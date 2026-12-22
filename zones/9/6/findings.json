@@ -1,0 +1,96 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/6",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:11Z",
+   "reviewed": {
+    "decor.svg": "06d06924772d90ce3842fc995f9502f4ace0436d",
+    "drawing.svg": "ecfe5df6a5b8db82d487b41b261c83880720609f",
+    "labels.json": "ad3090a687103784c656b5218ee0b53f3c14bc3d",
+    "map.svg": "ac0e5f83902dbb51b14f6c765de243c3a5f1ccb6"
+   },
+   "coverage": {
+    "G-7": "both passages run straight along their floor and join the halls; the north-west one fades towards 9/5 on purpose",
+    "H-7": "four doorways open, pits closed off as on the game's map; the shallow curved bulge of the hall floor over the pit is drawn straight, as the game's map does, and that is fine. Reach names (960,864), (1065,839) and (1078,839): a closed wall and the far side of a pit, no way on foot",
+    "G-8": "doorways open, door _i9x open, walls join, pits closed off; the bulge of the hall floor is straight as on the game's map. Reach names (946,967): the far side of the pit, nobody walks there",
+    "H-8": "the lift circle sits on the shaft's wall ring and is open to the south room",
+    "I-7": "the north-east passage bends straight and joins both halls; nothing else here",
+    "G-9": "both passages run straight along their floor and open into the south rooms",
+    "H-9": "doorways and door _i94 open, walls join; the red mark round the hole in the south-east room is clear as a one-way drop",
+    "I-8": "doors _09t and _09s open, rooms right; the staircase looks like a corridor on the hall's own level, see the finding",
+    "I-9": "the passage to the glacier leaves the east hall and turns east, walls straight and joined",
+    "J-9": "straight passage along its floor, both walls whole",
+    "K-9": "the way out fades and the arrow starts at its end; the label below is clear of lines, only grid line x 1472 passes behind it as on the game's map. The straight end instead of the bend south follows the game's map"
+   },
+   "summary": "The map is clean and close to the game's own: every hall, doorway, pit and passage is in place, walls join, and the exit reads well. One place is hard to read: the staircase of the east hall has the same floor tone as the hall it stands over, so its upper flight looks like a corridor on the hall's level."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "I-8/a1",
+   "box": [
+    1094,
+    965,
+    1132,
+    1046
+   ],
+   "ids": [
+    "floor-6",
+    "wall-tba5a3",
+    "wall-14"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "the staircase of the east hall reads as a corridor on the hall's level",
+   "text": "The upper flight and landing (floor-6, floor-L1) have exactly the tone of the hall floor below them: #f1daa4 at (1128,972), (1101,995) and (1103,1024), and the same at (1138,990) in the hall. The landing is 4 yalm above the hall and the top of the flight about 14 (-2 against -16). So the map shows a corridor: in by the north door at (1120,965), west, south along x 1101 and out at (1130,1024). Nobody can walk that; from the door people pass under the flight and go straight south, and the flight is reached only from its foot at (1130,1024). The top at (1132,972) also looks as if it opened onto the hall floor. Right looks like this: the raised piece stands out from the hall floor, so that the line at y 979 reads as the edge of something overhead. The one tone step is 15 yalm now, more than the whole flight climbs; a nearer highest point in mg tone would let the top of the flight differ. Keep the staircase, its edges and the door opening: they are in the right place in 3D.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "data",
+   "cell": "K-9/a2",
+   "box": [
+    1355,
+    1136,
+    1424,
+    1168
+   ],
+   "ids": [
+    "z096"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "exit z096 is spelled Beaucidine in the zone's name data",
+   "text": "exits.json and the brief's exit table say Beaucidine Glacier; the game's map prints Beaucedine Glacier. The label on this map is right. The name should be put right in the data, so that other maps do not take over the wrong spelling.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "06d06924772d90ce3842fc995f9502f4ace0436d",
+      "drawing.svg": "ecfe5df6a5b8db82d487b41b261c83880720609f",
+      "labels.json": "ad3090a687103784c656b5218ee0b53f3c14bc3d",
+      "map.svg": "ac0e5f83902dbb51b14f6c765de243c3a5f1ccb6"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "I-8/a1",
+       "severity": "med",
+       "category": "readability",
+       "title": "the staircase of the east hall reads as a corridor on the hall's level"
+      },
+      {
+       "id": "F002",
+       "agent": "data",
+       "cell": "K-9/a2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "exit z096 is spelled Beaucidine in the zone's name data"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: 1 med, sent back from the cartographer"
+  }
+ ]
+}
