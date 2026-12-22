@@ -1,0 +1,225 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (street 0.987, under-walkways 0.994; all floor 0.993); marked not floor, in none of these shares: 83.2 m.u.² of reached floor: note merchants-house 83.2 (its door only plays a cutscene and never opens: players never stand in it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
+    "surveyor.notes.json": "ed86cedc96d7431724fb1cb033eb6d976ae8cc77",
+    "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-layers",
+   "text": "street shows the place from above: street at 0, sunken middle at -6, walkways and bridges at +6, the upper shops 458 and 459. under-walkways shows what lies below them: the street under the +6 walkways, the sunken middle under the two flat bridges at 0, the lower shops 460 and 461, and the whole of 462 and 465. In street the walkway covers about half of 462 and of 465: take the outlines of those two rooms from under-walkways.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "inn-room-6td",
+   "text": "Note inn-room-6td: the data cannot confirm that players enter this guest room, nor that they cannot. The room is a full furnished model and the walkable floor of sub-area 455 runs through it, but that floor takes no account of locked doors. Take the door as probably locked, as the note says. Both guest rooms (_6td west, _6te east) show whole in the pictures.",
+   "applies_to": {
+    "feature": "door._6td"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "solid-towers",
+   "text": "The white gaps along the street are solid square towers and pillars (tops at 16.5 yalm), not holes in the floor. The game's map draws them as squares. The cut took their tops, because they are one mesh with the arches; their outlines stay as the edges of the gaps. Centres: (257,238), (269,244), (235,276), (247,284), (212,315), (224,321).",
+   "applies_to": {
+    "box": [
+     210,
+     234,
+     274,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "south-gate",
+   "text": "The south gate's roof (15 to 19 yalm) is removed, since the road runs under it. The rounded outlines and white gaps are its hollow side blocks; the way through lies between them.",
+   "applies_to": {
+    "box": [
+     178,
+     346,
+     212,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "north-gate",
+   "text": "The north gate (14 to 19 yalm) is removed: the street runs under it. The two rounded outlines at its sides are its piers.",
+   "applies_to": {
+    "box": [
+     280,
+     186,
+     304,
+     204
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "tower-rings",
+   "text": "The rings of the central tower and the Residential Area's arcs are cut to a band at about 14 yalm, so that the stairs show. Gaps the cut makes and the game's map does not have: the tower ring from (283,190) to (312,197), over the street; the large arc from (283,140) to (342,174), over the ramp. Carry both arcs on evenly there. The square end near (283,156) and the straight upper edge at y 191 from x 330 to 340 are cut edges, not shapes.",
+   "applies_to": {
+    "box": [
+     228,
+     54,
+     426,
+     200
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stairs-out",
+   "text": "Both stairways show for their full length without their tunnel roofs: Upper Jeuno from the domed hall to (258,122), rising to 13 yalm; Port Jeuno to (369,186), falling evenly to -10.8. This keeps F017 and F018 fixed.",
+   "applies_to": {
+    "box": [
+     254,
+     119,
+     371,
+     191
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "tenshodo-chain",
+   "text": "The way to the secret room shows whole in both layers: Neptune's Spire Inn (455), door _6tc, the passage and stairs down, door _6tf, the hall (456), door _6tg, the second passage, door _6th, Aldo's Room (457).",
+   "applies_to": {
+    "box": [
+     298,
+     202,
+     327,
+     260
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "kshama-strip",
+   "text": "The strip behind the counter at the east end of Gems by Kshama (sa459) shows as floor at +6 in street. The passage from _6ti to _6tj runs under it at -5.9: see it whole in under-walkways.",
+   "applies_to": {
+    "box": [
+     245,
+     294,
+     265,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "room-shells",
+   "text": "The vaulted roofs of the stacked shops and of sa463, and the plain outer shells round them, are dropped: they hid the floor along the walls. The rooms' own floors and walls stay.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "chamber-roof",
+   "text": "The roof of the Chamber of Commerce (6.8 yalm) is removed; the game's map draws the building as a filled block. The dark floor in its west half is the hollow of the model, far below, not a room.",
+   "applies_to": {
+    "box": [
+     246,
+     203,
+     272,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "scenery",
+   "text": "Not part of this map: the green ground in the south-west corner and the dark slab at the top edge near (270,10). Use none of their lines. The Rolanberry road runs on past the edge in the pictures; the note rolanberry-road says where to end it.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
+    "surveyor.notes.json": "ed86cedc96d7431724fb1cb033eb6d976ae8cc77",
+    "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+   },
+   "outputs": {
+    "trim.json": "9524bc86faac8b8fe7d376b024616d80409a8e39"
+   }
+  }
+ ]
+}
