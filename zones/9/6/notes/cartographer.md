@@ -1,6 +1,12 @@
-# Pso'Xja 9/6, round 1
+# Pso'Xja 9/6
 
-No notes and no findings this round.
+# Round 2
+
+- F001, partly: the staircase of the east hall is one tone lighter than the hall, by tone points -20 (main) and 10 (highest). No line or floor changed. The difference is soft, and the tool gave no second step.
+
+# Round 1
+
+No notes and no findings that round.
 
 ## Drawn
 - All rooms, halls and passages, on the traced lines; 2 px double walls became one line, pillars and jogs left out.
