@@ -342,14 +342,14 @@ class HeightTests(TempDir):
 class ZoneDirTests(unittest.TestCase):
     def test_paths(self):
         self.assertEqual(bundle.zone_dir('245'), os.path.join('.', 'zones', '245', '0'))
-        self.assertEqual(bundle.zone_dir('151/2', '/r'), '/r/zones/151/2')
+        self.assertEqual(bundle.zone_dir('151/2', '/r'), os.path.join('/r', 'zones', '151', '2'))
         with self.assertRaises(ValueError):
             bundle.zone_dir('x')
 
     def test_published_names_go_to_zones(self):
         b = bundle.Bundle('151/2', '/r')
-        self.assertEqual(b._file(('geometry', 'walkable.geojson')), '/r/zones/151/2/walkable.geojson')
-        self.assertEqual(b._file(('frame.json',)), '/r/zones/151/2/frame.json')
+        self.assertEqual(b._file(('geometry', 'walkable.geojson')), os.path.join('/r', 'zones', '151', '2', 'walkable.geojson'))
+        self.assertEqual(b._file(('frame.json',)), os.path.join('/r', 'zones', '151', '2', 'frame.json'))
         self.assertEqual(b._file(('geometry', 'summary.json')), '/r/build/cache/151/2/geometry/summary.json')
         self.assertEqual(b._file(('heights', 'L0.npy')), '/r/build/cache/151/2/heights/L0.npy')
         self.assertEqual(b._file(('check', 'report.md')), '/r/build/runs/151/2/check/report.md')

@@ -9,7 +9,7 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import advance as A
-from tools.mapgen import cli, findings as F, looked as L, review as R, run as U, sandbox, session as SN
+from tools.mapgen import cli, findings as F, looked as L, osys, review as R, run as U, sandbox, session as SN
 from tools.mapgen.tests import test_review as TR
 from tools.mapgen.tests.test_run import Base, BUILD, FIXED, LOW, MED
 
@@ -421,7 +421,7 @@ class TestSentBack(Base):
         folder = sandbox.folder_of(self.b, 'reviewer')
         with open(os.path.join(folder, 'views', 'cells', 'index.json'), 'w') as fh:
             json.dump({'drawn': TEN}, fh)
-        os.remove(os.path.join(folder, 'round.json'))                         # agent-in's, read-only
+        osys.remove(os.path.join(folder, 'round.json'))                        # agent-in's, read-only
         with open(os.path.join(folder, 'round.json'), 'w') as fh:
             json.dump({'loop': 1, 'review': 2}, fh)
         self.assertEqual(L.count(self.b, None)['needed'], ['A-5'])

@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 from shapely.geometry import Point, box
 
-from tools.mapgen import brief, imgio, notes, review, sandbox, sandgit, session
+from tools.mapgen import brief, imgio, notes, osys, review, sandbox, sandgit, session
 from tools.mapgen import notes as N
 from tools.mapgen import layout as LY
 from tools.mapgen.bundle import Bundle, feature
@@ -352,7 +352,8 @@ class AgentInTests(Sandbox):
         for d in sandbox.WRITABLE:
             self.assertTrue(os.access(self.path(d), os.W_OK), d)
         self.assertFalse(os.access(self.path('brief.md'), os.W_OK))
-        self.assertFalse(os.access(self.path('style'), os.W_OK))
+        if not osys.WINDOWS:                                                   # where a folder can be read-only
+            self.assertFalse(os.access(self.path('style'), os.W_OK))
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
     def test_copies_and_writers(self):
@@ -457,7 +458,7 @@ class AgentInTests(Sandbox):
     def test_exit_zone_names_resolved(self):
         """exits.json gives each zone name as its text, as compose names it, so svgq reads exits like any label."""
         repo = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, repo)
+        self.addCleanup(osys.rmtree, repo)
         os.makedirs(os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones'))
         with open(os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones', '100.json'), 'w') as fh:
             fh.write('{ // West Ronfaure\n}\n')
@@ -511,7 +512,9 @@ class AgentInTests(Sandbox):
     def test_the_repository_wrappers_run_the_pinned_versions(self):
         """One list for all: every package of it with its version, and what runs these tests has them."""
         read = lambda *p: open(os.path.join(TC.REPO, *p), encoding='utf-8', newline='').read()
-        pins = dict(x.split('==') for x in read('tools', 'mapgen', 'requirements.txt').splitlines() if not x.startswith('#'))
+        rows = [x.partition(' ; ') for x in read('tools', 'mapgen', 'requirements.txt').splitlines() if not x.startswith('#')]
+        self.assertLessEqual({only for _, _, only in rows}, {'', "sys_platform == 'win32'"})
+        pins = dict(x.split('==') for x, _, only in rows if not only or osys.WINDOWS)
         self.assertLessEqual({'numpy', 'shapely', 'scipy', 'pillow', 'pyyaml', 'jsonschema', 'lxml', 'moderngl'}, set(pins))
         python = read('tools', 'mapgen', 'python-version')
         self.assertRegex(python, r'\A3\.\d+\.\d+\n\Z')
@@ -774,7 +777,7 @@ class HandedTests(Sandbox):
 
     def second_run(self):
         sandbox._unlock(self.b.root)
-        shutil.rmtree(self.b.root)
+        osys.rmtree(self.b.root)
         sandbox.build(self.b, self.repo.root, pin=False)
 
     def handed_on(self):
@@ -871,7 +874,7 @@ class HandedTests(Sandbox):
         with open(os.path.join(self.b.zone, 'reports', 'cartographer.md')) as fh:
             self.assertEqual(fh.read(), 'line one\nas the [...] shows\n')
         sandbox._unlock(self.b.root)
-        shutil.rmtree(self.b.root)
+        osys.rmtree(self.b.root)
         sandbox.build(self.b, self.repo.root, pin=False)
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertEqual(os.listdir(self.path('scratch')), [])                    # no old script
@@ -1226,13 +1229,13 @@ class RefreshTests(Sandbox):
         mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
         self.out(mine)
         self.set_zones(None)
-        out, real = self.path('out', 'drawing.svg'), os.remove
+        out, real = self.path('out', 'drawing.svg'), osys.remove
 
         def die(p, *a, **kw):
             if p == out:
                 raise KeyboardInterrupt
             return real(p, *a, **kw)
-        with mock.patch('tools.mapgen.sandbox.os.remove', side_effect=die), self.assertRaises(KeyboardInterrupt):
+        with mock.patch('tools.mapgen.sandbox.osys.remove', side_effect=die), self.assertRaises(KeyboardInterrupt):
             sandbox.build(self.b, self.repo.root, pin=False)
         self.assertTrue(os.path.exists(out))
         sandbox.build(self.b, self.repo.root, pin=False)
@@ -1253,7 +1256,7 @@ class RefreshTests(Sandbox):
 
     def test_a_sandbox_without_its_manifest_is_not_wiped(self):
         self.out(PX_DRAWING)
-        os.remove(self.path('MANIFEST.txt'))
+        osys.remove(self.path('MANIFEST.txt'))
         before = self.all_files()
         with self.assertRaises(SystemExit) as e:
             sandbox.build(self.b, self.repo.root, pin=False)
@@ -1266,7 +1269,7 @@ class RefreshTests(Sandbox):
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertEqual(self.out(), PX_DRAWING)
         os.remove(session.path(self.b))                                        # no runs, but work in out/
-        os.remove(self.path('MANIFEST.txt'))
+        osys.remove(self.path('MANIFEST.txt'))
         with self.assertRaises(SystemExit):
             sandbox.build(self.b, self.repo.root, pin=False)
         sandbox.build(self.b, self.repo.root, pin=False, force=True)
@@ -1344,7 +1347,7 @@ class RefreshTests(Sandbox):
         N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x',
                                             'text': 'The gate is open.'})
         sandbox._unlock(self.b.root)
-        shutil.rmtree(self.b.root)
+        osys.rmtree(self.b.root)
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertIn('This is your first round', self.start())
         self.assertIn('Feedback for you, in cartographer.feedback.json: cartographer:gate.', self.start())

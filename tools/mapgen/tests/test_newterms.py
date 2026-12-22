@@ -1,12 +1,11 @@
 """`mapgen new-terms`: files in the terms of before 2026-12-22 become the ones of today, and old runs still open."""
 import json
 import os
-import shutil
 import subprocess
 import tempfile
 import unittest
 
-from tools.mapgen import findings as F, newterms as T, notes as N, ops, session as SN, zonecut, zonerun as ZR
+from tools.mapgen import findings as F, newterms as T, notes as N, ops, osys, session as SN, zonecut, zonerun as ZR
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.sandbox import blob_of
 
@@ -25,7 +24,7 @@ FINDING = {'id': 'F001', 'agent': 'cartographer', 'cell': 'H-9', 'box': [960, 10
 class Convert(unittest.TestCase):
     def setUp(self):
         self.repo = os.path.realpath(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.repo)
+        self.addCleanup(osys.rmtree, self.repo)
         self.b = Bundle('900/1', repo=self.repo)
         subprocess.run(['git', 'init', '-q', self.repo], check=True)
         self.put('trim.json', TRIM)
@@ -88,7 +87,7 @@ class OldRuns(unittest.TestCase):
     """What a computer still has from before opens, its rounds counted from r0."""
     def setUp(self):
         self.repo = os.path.realpath(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.repo)
+        self.addCleanup(osys.rmtree, self.repo)
 
     def test_a_run(self):
         b = Bundle('900', repo=self.repo)
