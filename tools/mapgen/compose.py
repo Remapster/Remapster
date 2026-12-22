@@ -25,19 +25,28 @@ Then, from the previous map.svg: every `.art` subtree, unknown top-level layers,
 and Inkscape's namedview are copied through, and the hide hook (`hidden` in metadata/mapgen/<map>.json) sets
 display="none" on the generated elements it lists.
 
+The heights, the tone and the hillshade depend on drawing.svg, the height maps, the frame, the tokens and the code
+alone, and take most of compose's time. `shading` keeps them in the map's cache (<cache>/shading/), so a compose of
+the same drawing with other decor or labels (the decorator's previews, the final map after them) takes them from
+there. Losing that folder costs only time.
+
 `--preview` reads a role's sandbox instead (the cartographer's agent-in/out/drawing.svg; the decorator's
 decor-in/drawing.svg with decor-in/out/decor.svg and labels.json), skips the copy-through and the hide hook, and
 writes only <sandbox>/preview/map.png and map.svg (which `ximap`'s `map` draws): nothing in zones/ or metadata/.
 """
+import ast
 import base64
 import copy
 import functools
 import glob
+import hashlib
 import importlib.util
 import io
 import json
+import logging
 import math
 import os
+import pickle
 import re
 import subprocess
 import sys
@@ -47,6 +56,8 @@ from concurrent.futures import ThreadPoolExecutor
 from xml.sax.saxutils import escape, quoteattr
 
 import numpy as np
+import PIL
+import scipy
 import shapely
 from lxml import etree
 from PIL import Image, ImageDraw
@@ -62,6 +73,8 @@ from . import svgread as SR
 from . import tone as TN
 from .bundle import file_hash, polygons
 from .params import load_settings
+
+log = logging.getLogger('mapgen')
 
 TOKENS = 'docs/style/tokens.json'
 TOKENS_CSS = 'docs/style/tokens.css'
@@ -751,7 +764,7 @@ def level_low_raises(bands, h, mask, small=0, apart=None):
         part, k = ndimage.label(solid & (bands == b))
         lab[part > 0] = part[part > 0] + n
         n += k
-    med = np.concatenate([[0.0], ndimage.median(h, lab, np.arange(1, n + 1))])
+    med = np.concatenate([[0.0], ndimage.median(h[solid], lab[solid], np.arange(1, n + 1))])   # not the rest's 0s too
     area = np.bincount(lab.ravel(), minlength=n + 1)
     seen = mask if apart is None else mask & ~apart
     near = np.where(seen, nearest(lab, solid, seen), 0)
@@ -918,6 +931,7 @@ def grow(mask, r):
 
 RIM = 8                                      # px an image reaches past what shows of it, so no edge of it shows
 SIDE_PX = 2                                  # px from its middle to its edge: a side of a wall, not a sliver beside it
+SIDE_DISC = np.hypot(*np.mgrid[1 - SIDE_PX:SIDE_PX, 1 - SIDE_PX:SIDE_PX]) < SIDE_PX   # the pixels nearer than that
 
 
 def nearest_side(a, known, within, apart):
@@ -950,9 +964,8 @@ def nearest_side(a, known, within, apart):
         if not todo.any():
             break
         left = todo.reshape(shape)
-        pocket, n = ndimage.label(left)
-        wide = np.flatnonzero(ndimage.maximum(ndimage.distance_transform_edt(left), pocket,
-                                              np.arange(1, n + 1)) >= SIDE_PX) + 1
+        pocket = ndimage.label(left)[0]
+        wide = np.unique(pocket[ndimage.binary_erosion(left, SIDE_DISC)])      # a pixel SIDE_PX from its edge
         from_ = np.flatnonzero(np.isin(pocket, wide).ravel() & np.isfinite(own) & ~tried)
         if not from_.size:
             break
@@ -1080,7 +1093,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
 
 def hillshade(floor, heights, frame):
     """(window, greys): the hillshade of the lowest level's heights over the drawn floor and a rim round it, which is
-    all that shows of it."""
+    all that shows of it. Only there are the gaps in the heights filled; the rest of the window is one grey."""
     from .heights import hillshade as hs
     k = min(heights.h) if heights.h else None
     if k is None or floor.is_empty:
@@ -1090,12 +1103,15 @@ def hillshade(floor, heights, frame):
         return None
     h = heights.h[k]
     known = np.isfinite(h)
+    near = grow(poly_part(floor, heights.size, win)[1], 2 * RIM)     # what the floor's clip shows, and a rim
     need = np.zeros(h.shape, bool)
-    need[win] = True
+    need[win] = near
     r, c, r1, c1 = nearest_at(known, need & ~known)
     part = np.where(known[win], h[win], 0).astype(np.float32)
     part[r - win[0].start, c - win[1].start] = h[r1, c1]
-    return win, hs(part, heights.size / 512.0 * frame['s'])
+    grey = hs(part, heights.size / 512.0 * frame['s'])
+    grey[~near] = 0                              # hidden by the clip: one grey, which the PNG packs to nothing
+    return win, grey
 
 
 def image_at(win, size):
@@ -1513,6 +1529,109 @@ def render_png(svg_path, png_path, size):
     subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size), svg_path, '-o', png_path], check=True)
 
 
+SHADED = 'shading'           # in the map's cache: the shading of the drawings composed last (shading), by their inputs
+SHADED_KEEP = 4             # how many are kept
+CODE = os.path.dirname(os.path.abspath(__file__))
+
+
+@functools.cache
+def shading_code():
+    """A hash of the code the shading runs: compose.py, the modules of tools/mapgen it imports at its top and theirs in
+    turn, and heights.py (hillshade's, imported where it is used). Worked out once a process, from the files it loaded."""
+    todo, seen = ['compose'], set()
+    while todo:
+        name = todo.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        with open(os.path.join(CODE, f'{name}.py'), encoding='utf-8') as fh:
+            tree = ast.parse(fh.read())
+        todo += [n for node in tree.body if isinstance(node, ast.ImportFrom) and node.level == 1
+                 for n in ([node.module] if node.module else [a.name for a in node.names])]
+    return hashlib.sha256(' '.join(file_hash(os.path.join(CODE, f'{n}.py')) for n in sorted(seen | {'heights'}))
+                          .encode()).hexdigest()[:16]
+
+
+def shading_key(bundle, src, frame, tokens, preview, repo='.'):
+    """The key of a drawing's shading: what it is worked out from (the drawing, its height maps, the frame, the tokens
+    as loaded and as stored, the preview's smaller rasters), the code and the versions of the packages it runs on."""
+    parts = [file_hash(src), file_hash(os.path.join(repo, TOKENS)), json.dumps(tokens, sort_keys=True),
+             json.dumps(frame, sort_keys=True), f'preview={bool(preview)}', shading_code(),
+             np.__version__, shapely.__version__, scipy.__version__, PIL.__version__]
+    parts += [f'{n} {file_hash(os.path.join(bundle.zone, n))}' for n in sorted(os.listdir(bundle.zone))
+              if n.startswith('heightmap.L')]
+    return hashlib.sha256('\n'.join(parts).encode()).hexdigest()[:32]
+
+
+def shading(bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo='.'):
+    """((Heights without its rasters, the pixels under_upper changed, tone(), the hillshade's window and PNG or None),
+    whether they came from the cache). Kept in <cache>/shading/<shading_key>.pkl, the newest SHADED_KEEP of them."""
+    folder = os.path.join(bundle.cache, SHADED)
+    path = os.path.join(folder, f'{shading_key(bundle, src, frame, tokens, preview, repo)}.pkl')
+    got = kept_shading(path)
+    if got is not None:
+        return got, True
+    town = frame['params']['theme_kind'] in ('town', 'dungeon')
+    heights, upper_px = heights_of(bundle, drawing, walls, frame, tokens, PREVIEW_PX if preview else None)
+    toned = tone(drawing, walls, heights, frame, tokens)
+    hs = None if town else hillshade(floor_all, heights, frame)
+    hs = hs and (hs[0], png_uri(hs[1]))               # its PNG, made once
+    heights.h = {}                                    # what comes after needs none of the rasters
+    got = (heights, upper_px, toned, hs)
+    keep_shading(folder, path, got)
+    return got, False
+
+
+def kept_shading(path):
+    """The shading kept at path, or None: when there is none, and when the file is damaged or not whole (a compose
+    that died while writing it, which the rename in keep_shading should rule out), so it is worked out again."""
+    try:
+        with open(path, 'rb') as fh:
+            got = pickle.load(fh)
+    except FileNotFoundError:
+        return None
+    except Exception as e:
+        log.warning(f'compose: the kept shading {path} does not load ({type(e).__name__}: {e}); working it out again')
+        return None
+    if not (isinstance(got, tuple) and len(got) == 4 and isinstance(got[0], Heights)):
+        log.warning(f'compose: the kept shading {path} is not one; working it out again')
+        return None
+    try:
+        os.utime(path)                                # the newest, for SHADED_KEEP
+    except OSError:
+        pass
+    return got
+
+
+def keep_shading(folder, path, got):
+    """Write the shading to a temporary file and rename it into place, so a compose at the same time reads the whole
+    file or none, then drop all but the newest SHADED_KEEP. A failure costs the next compose its time, nothing else."""
+    tmp = None
+    try:
+        os.makedirs(folder, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=folder, prefix=os.path.basename(path) + '.', suffix='.tmp')
+        with os.fdopen(fd, 'wb') as fh:
+            pickle.dump(got, fh, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp, path)
+    except Exception as e:
+        log.warning(f'compose: the shading was not kept ({type(e).__name__}: {e})')
+        return
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.remove(tmp)
+    old = []
+    for p in glob.glob(os.path.join(glob.escape(folder), '*.pkl')):
+        try:
+            old.append((os.path.getmtime(p), p))
+        except OSError:                               # another compose dropped it
+            continue
+    for _, p in sorted(old)[:-SHADED_KEEP]:
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+
+
 def build(bundle, repo='.', preview=False, previous=None, folder=None, png_size=None, labels=True, role='cartographer'):
     """_build, with a line in log.txt when it fails too (236's refused compose left none; 2026-12-21)."""
     t0 = time.time()
@@ -1547,7 +1666,6 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         MADE.forget(bundle, 'compose')
     frame = bundle.frame()
     tokens = load_tokens(repo)
-    town = frame['params']['theme_kind'] in ('town', 'dungeon')
     drawing = Drawing(src, repo)
     decor_skipped = [f'drawing.svg {g}' for g in DRAWING_DROPPED
                      if any(etree.QName(el).localname not in ('desc', 'title') for el in drawing.groups.get(g, []))]
@@ -1556,16 +1674,16 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     levels = drawing.levels
     sh = tokens['shading']['height']
     walls = walls_index(drawing, frame['s'])
-    heights, upper_px = heights_of(bundle, drawing, walls, frame, tokens, PREVIEW_PX if preview else None)
+    floor_all = shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
+    (heights, upper_px, (tone_paths, light_paths, tone_info), hs), kept = shading(
+        bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo)
     labels = read_labels(os.path.join(decor_folder, 'labels.json')) if with_labels else []
 
-    tone_paths, light_paths, tone_info = tone(drawing, walls, heights, frame, tokens)
     defs = []
     lit = any(not p.startswith('<path fill="#000000"') for p in light_paths)
     if lit:
         defs.append('<mask id="rm-tone-light" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
                     + ''.join(light_paths) + '</mask>')
-    floor_all = shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
     defs.append(f'<clipPath id="rm-clip-floor"><path d="{D.poly_d(floor_all)}"/></clipPath>')
     way_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
     shores = strokes_of([el for els in [*drawing.groups.values(), *decor.values()] for el in els]) + way_sides
@@ -1609,12 +1727,10 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'clip-path="url(#rm-clip-floor)"/>')
     if fade:
         by_id(root, 'water.gen').set('mask', 'url(#rm-water-fade)')
-    if not town:
-        hs = hillshade(floor_all, heights, frame)
-        if hs is not None:
-            t = tokens['shading']['hillshade']
-            add('shading.gen.hillshade', f'<image id="hillshade" {image_at(hs[0], heights.size)} opacity="{t["opacity"]}" '
-                f'clip-path="url(#rm-clip-floor)" href="{png_uri(hs[1])}"/>')
+    if hs is not None:
+        t = tokens['shading']['hillshade']
+        add('shading.gen.hillshade', f'<image id="hillshade" {image_at(hs[0], heights.size)} opacity="{t["opacity"]}" '
+            f'clip-path="url(#rm-clip-floor)" href="{hs[1]}"/>')
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
     doc = ornaments(bundle, labels, repo, write=not preview) if with_labels else None
     if doc:
@@ -1659,5 +1775,5 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         MADE.record(bundle, 'compose', [svg_path])
     bundle.log('compose', t0, preview=preview, levels=len(levels), regions=tone_info['regions'],
                shapes=tone_info['shapes'], labels=len(labels), art=len(copied['art']),
-               **({'tone_from_upper_px': upper_px} if upper_px else {}))
+               **({'tone_from_upper_px': upper_px} if upper_px else {}), **({'shading': 'kept'} if kept else {}))
     return out

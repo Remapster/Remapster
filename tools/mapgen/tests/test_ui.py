@@ -1,4 +1,4 @@
-"""`mapgen ui` (ui.py): the guard on what it serves, its JSON, the stage widget's figures, the gallery, the findings per
+"""`mapgen ui` (ui.py): the guard on what it serves, its JSON, the board's lanes, times and queue, the gallery, the findings per
 review round, the extract of an archived run, and the history of the map's SVGs."""
 import http.client
 import io
@@ -12,7 +12,7 @@ import time
 import unittest
 import unittest.mock
 
-from tools.mapgen import archive as AR, session as SN, ui
+from tools.mapgen import archive as AR, places as PL, session as SN, ui
 from tools.mapgen.bundle import Bundle
 
 MAP = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="10" height="10"/></svg>\n'
@@ -35,7 +35,8 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.repo = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.repo)
-        put(os.path.join(self.repo, 'local.settings.json'), json.dumps({'workDir': 'work'}))
+        put(os.path.join(self.repo, 'local.settings.json'), json.dumps({'workDir': 'work', 'agentPlaces': os.path.join(
+            self.repo, 'agents')}))                                   # not the machine's
         self.b = Bundle('900', self.repo)
         doc = SN.load(self.b)
         doc.update(state='build', repo=self.repo,
@@ -111,9 +112,8 @@ class Json(Base):
         got = ui.run_json(self.listed, self.w, '900')
         self.assertEqual(list(got['under']['texture']), ['L0'])
         self.assertEqual(list(got['under']['height']), ['L0'])
-        self.assertEqual(got['stages']['roles']['surveyor']['runs'], [
+        self.assertEqual(got['summary']['roles']['surveyor']['runs'], [
             {'r': 0, 'why': 'build', 's': 600, 'live': False, 'cost': 1.5, 'turns': 30}])
-        self.assertEqual(got['stages']['arrows']['surveyor'], {'s': 65.0, 'waits': 5.0, 'live': False})
         self.assertEqual([x['s'] for x in got['lock_waits']], [5.0])
         self.assertEqual(got['findings']['counts'], {'open': 1, 'fixed': 1})
         self.assertEqual((got['view'], got['history'], got['gallery']), (('map',), [], []))
@@ -273,72 +273,128 @@ def run(role, k, start, end=None, wall=None, why='build'):
     return {'round': k, 'why': why, 'start': start, 'end': end, 'wall_s': wall, 'launched': 'claude-p'}
 
 
-class Stages(Base):
-    """The stage widget's figures: each role's revisions and time, mg's time on the arrows between them."""
+class Board(Base):
+    """The board: each run's lane, the four roles' times and revisions, its place in the queue, the zones' names; and
+    what an old run.json, without the newer fields, shows (nothing)."""
     def doc(self, **kw):
-        doc = {'state': 'review', 'roles': {
+        doc = {'state': 'review', 'repo': self.repo, 'roles': {
             'surveyor': {'runs': [run('surveyor', 1, '2026-12-20T09:02:00', '2026-12-20T09:12:00', 600)]},
             'cartographer': {'runs': [
                 run('cartographer', 1, '2026-12-20T09:13:00', '2026-12-20T09:33:00', 1200),
                 run('cartographer', 2, '2026-12-20T09:50:00', '2026-12-20T09:55:00', 300, 'findings')]},
             'decorator': {'runs': [run('decorator', 1, '2026-12-20T09:34:00', '2026-12-20T09:40:00', 360)]},
             'reviewer': {'runs': [run('reviewer', 1, '2026-12-20T09:42:00', '2026-12-20T09:49:00', 400, 'review')]}},
-            'steps': [{'step': 'lock wait', 'start': '2026-12-20T08:59:00', 's': 30.0},
-                      {'step': 'data', 'start': '2026-12-20T09:00:00', 's': 60.0},
-                      {'step': 'commit', 'start': '2026-12-20T09:12:01', 's': 1.0},
-                      {'step': 'agent-in', 'role': 'cartographer', 'start': '2026-12-20T09:12:30', 's': 2.0},
-                      {'step': 'compose', 'start': '2026-12-20T09:40:10', 's': 7.0},
-                      {'step': 'lock wait', 'start': '2026-12-20T09:40:20', 's': 20.0},
-                      {'step': 'cells', 'role': 'reviewer', 'start': '2026-12-20T09:42:01', 's': 90.0},
-                      {'step': 'refresh', 'role': 'cartographer', 'start': '2026-12-20T09:49:30', 's': 1.0},
-                      {'step': 'sheets', 'start': '2026-12-20T09:56:00', 's': 40.0}]}
+            'rounds': [{'loop': 1, 'n': 1, 'review': {'counts': {'med': 1}}}, {'loop': 1, 'n': 2, 'review': {}}]}
         doc.update(kw)
         return doc
 
+    def ticket(self, **kw):
+        return {'name': '1-00000000000000000005-77.json', 'state': 'waiting', 'root': os.path.abspath(self.b.root),
+                'role': 'decorator', 'round': 2, 'since': 1.0, 'limit': 4, **kw}
+
     def test_revisions_and_times(self):
-        got = ui.stages(self.doc(), None, None, False)
-        self.assertEqual([x['r'] for x in got['roles']['cartographer']['runs']], [0, 1])
-        self.assertEqual({r: x['s'] for r, x in got['roles'].items()},
+        got = ui.role_runs(self.doc(), None)
+        self.assertEqual([x['r'] for x in got['cartographer']['runs']], [0, 1])
+        self.assertEqual({r: x['s'] for r, x in got.items()},
                          {'surveyor': 600, 'cartographer': 1500, 'decorator': 360, 'reviewer': 400})
 
-    def test_mg_time_on_the_arrow_into_the_next_role(self):
-        got = ui.stages(self.doc(), None, None, False)['arrows']
-        self.assertEqual({r: (x['s'], x['waits']) for r, x in got.items()},
-                         {'surveyor': (90.0, 30.0), 'cartographer': (4.0, 0.0), 'decorator': (0.0, 0.0),
-                          'reviewer': (117.0, 20.0)})              # the sheets after the last role: on no arrow
-        self.assertFalse(any(x['live'] for x in got.values()))
-
-    def test_a_role_at_work_is_live(self):
+    def test_only_the_session_at_work_is_live(self):
         doc = self.doc()
         doc['roles']['reviewer']['runs'].append(run('reviewer', 2, '2026-12-20T09:57:00', why='review'))
-        got = ui.stages(doc, 'reviewer', None, True)
-        self.assertEqual([(x['r'], x['live']) for x in got['roles']['reviewer']['runs']], [(0, False), (1, True)])
-        self.assertGreater(got['roles']['reviewer']['runs'][1]['s'], 0)
-        self.assertFalse(any(x['live'] for x in got['arrows'].values()))
+        got = ui.role_runs(doc, 'reviewer')['reviewer']['runs']
+        self.assertEqual([(x['r'], x['live']) for x in got], [(0, False), (1, True)])
+        self.assertGreater(got[1]['s'], 0)
+        waits = ui.role_runs(doc, 'reviewer', {'since': 1.0})['reviewer']['runs']     # its session waits for a place
+        self.assertEqual([(x['live'], x['s']) for x in waits], [(False, 400), (False, 0.0)])
+        self.assertFalse(ui.role_runs(doc, None)['reviewer']['runs'][1]['live'])      # crashed: no session
 
-    def test_between_roles_the_arrow_into_the_next_is_live(self):
+    def test_the_lanes(self):
+        old = ui.GRACE + 1
+        self.assertEqual(ui.lane(None, None, False, old), 'idle')
+        self.assertEqual(ui.lane(self.doc(state='ended'), None, True, 0), 'done')
+        self.assertEqual(ui.lane(self.doc(), 'cartographer', True, old), 'work')
+        self.assertEqual(ui.lane(self.doc(), None, True, old), 'queue')        # mg between two sessions
+        self.assertEqual(ui.lane(self.doc(), None, False, 1), 'queue')         # a session ended a moment ago
+        self.assertEqual(ui.lane(self.doc(), None, False, old), 'idle')        # stopped
+
+    def test_a_ticket_in_the_queue(self):
+        got = ui.queued(self.b, self.doc(), 'decorator', self.ticket(), self.b.zone)
+        self.assertEqual(got, {'role': 'decorator', 'order': '1-00000000000000000005-77.json', 'rev': 1, 'retry': None,
+                               'until': None, 'usage': None})
+
+    def test_a_usage_limit_says_when_it_goes_on(self):
         doc = self.doc()
-        del doc['roles']['cartographer']['runs'][1]                      # the reviewer ran last
-        got = ui.stages(doc, None, None, True)['arrows']
-        self.assertEqual([r for r, x in got.items() if x['live']], ['cartographer'])   # after the reviewer, none open
-        self.assertGreater(got['cartographer']['s'], 4.0 + 40.0)
-        findings = {'items': [{'agent': 'decorator', 'status': 'open'}, {'agent': 'cartographer', 'status': 'fixed'}]}
-        got = ui.stages(doc, None, None, True, findings)['arrows']
-        self.assertEqual([r for r, x in got.items() if x['live']], ['decorator'])
-        got = ui.stages(self.doc(), None, None, True)['arrows']           # after the cartographer's r1
-        self.assertEqual([r for r, x in got.items() if x['live']], ['decorator'])
-        ended = ui.stages(self.doc(state='ended'), None, None, True)['arrows']
-        self.assertFalse(any(x['live'] for x in ended.values()))
+        until = time.time() + 3600
+        doc['roles']['decorator']['runs'].append({**run('decorator', 2, None), 'limit': {'ns': 7, 'until': until}})
+        got = ui.queued(self.b, doc, 'decorator', self.ticket(usage='usage limit (weekly), goes on Thu 24 Dec'), self.b.zone)
+        self.assertEqual((got['until'], got['usage']), (until, 'usage limit (weekly), goes on Thu 24 Dec'))
+        doc['roles']['decorator']['runs'][-1]['limit']['until'] = time.time() - 5          # over: nothing to say
+        self.assertIsNone(ui.queued(self.b, doc, 'decorator', self.ticket(), self.b.zone)['until'])
 
-    def test_the_data_stages_light_the_arrow_into_the_surveyor(self):
-        got = ui.stages({'state': 'data', 'roles': {}, 'steps': []}, 'data', time.time() - 30, True)['arrows']
-        self.assertTrue(got['surveyor']['live'])
-        self.assertAlmostEqual(got['surveyor']['s'], 30, delta=5)
+    def test_a_retry_goes_first(self):
+        doc = self.doc()
+        doc['roles']['decorator']['runs'].append({**run('decorator', 2, '2026-12-20T09:56:00'),
+                                                  'retry': {'n': 2, 'of': 3, 'ns': 1234}})
+        got = ui.queued(self.b, doc, 'decorator', None, self.b.zone)      # crashed, its ticket not taken yet
+        self.assertEqual((got['role'], got['order'], got['rev'], got['retry']), ('decorator', f'0-{1234:020d}', 1,
+                                                                               {'n': 2, 'of': 3}))
+        self.assertLess(got['order'], self.ticket()['name'])
+
+    def test_between_roles_it_waits_for_the_next(self):
+        doc = self.doc()
+        del doc['roles']['cartographer']['runs'][1]                      # the reviewer ran last: F002 is open
+        got = ui.queued(self.b, doc, None, None, self.b.zone)
+        self.assertEqual((got['role'], got['rev'], got['retry'], got['until'], got['usage']),
+                         ('decorator', None, None, None, None))
+        self.assertTrue(got['order'].startswith('2-'))                   # after every ticket: it has none yet
+        self.assertEqual(ui.queued(self.b, self.doc(), None, None, self.b.zone)['role'], 'decorator')
+        self.assertEqual(ui.queued(self.b, {'state': 'data', 'roles': {}}, 'data', None, self.b.zone)['role'], 'surveyor')
+        put(SN.done_path(self.b, 'decorator'), '0')                       # its session ended: the next
+        self.assertEqual(ui.queued(self.b, self.doc(), 'decorator', None, self.b.zone)['role'], 'reviewer')
 
     def test_the_role_after(self):
         self.assertEqual([ui.following(r) for r in (None, 'surveyor', 'cartographer', 'decorator')],
                          ['surveyor', 'cartographer', 'decorator', 'reviewer'])
         self.assertEqual(ui.following('reviewer', {'items': [{'agent': 'surveyor', 'status': 'open'}]}), 'surveyor')
+
+    def test_a_run_on_the_board(self):
+        SN.save(self.b, self.doc())
+        got = ui.summary(self.w, self.b, SN.load(self.b))
+        self.assertEqual((got['zone'], got['lane'], got['session'], got['status'], got['reviews']), ('900', 'queue', None, None, 2))
+        self.assertEqual(got['roles']['cartographer']['s'], 1500)
+        self.assertEqual(got['queue']['role'], 'decorator')
+        self.assertEqual((got['zone_name'], got['name']), (None, None))              # no zone.json
+
+    def test_the_names_from_zone_json(self):
+        put(os.path.join(self.repo, 'zones', '900', 'zone.json'), json.dumps(
+            {'zone': 900, 'name': 'Rehearsal Halls', 'maps': [{'id': 0, 'name': 'Upper hall'}, {'id': 1, 'name': None}]}))
+        got = ui.runs_json(self.listed)['runs'][0]
+        self.assertEqual((got['zone_name'], got['name']), ('Rehearsal Halls', 'Upper hall'))
+
+    def test_an_old_run_json_shows_nothing_it_lacks(self):
+        SN.save(self.b, {'state': 'ended', 'repo': self.repo})            # no roles, steps, rounds, end
+        os.utime(SN.path(self.b), (1, 1))
+        got = ui.summary(self.w, self.b, SN.load(self.b))
+        self.assertEqual((got['lane'], got['role'], got['rev'], got['retry'], got['queue'], got['status'], got['end'],
+                          got['reviews']), ('done', None, None, None, None, None, None, 0))
+        self.assertEqual(got['roles'], {r: {'runs': [], 's': 0.0} for r in ('surveyor', 'cartographer', 'decorator',
+                                                                            'reviewer')})
+        page = ui.run_json(self.listed, self.w, '900')
+        self.assertEqual((page['notes'], page['view'], page['lock_waits']), ({'status': None, 'earlier': []}, ('map',), []))
+
+    def test_a_folder_without_run_json(self):
+        os.remove(SN.path(self.b))
+        got = ui.runs_json(self.listed)['runs'][0]
+        self.assertEqual((got['lane'], got['state'], got['zone']), ('idle', 'no run.json', '900'))
+        self.assertNotIn('roles', got)
+
+    def test_the_places_now(self):
+        got = ui.runs_json(self.listed)['places']
+        self.assertEqual(got, {'working': 0, 'limit': 4})
+        place = PL.Place(PL.folder(self.repo), {'map': '901/0', 'role': 'surveyor', 'root': '/elsewhere'})
+        self.addCleanup(place.close)
+        place.turn(4)                                                     # it takes the place
+        self.assertEqual(ui.runs_json(self.listed)['places'], {'working': 1, 'limit': 4})
 
 
 class Gallery(Base):

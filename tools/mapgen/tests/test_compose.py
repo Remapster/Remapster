@@ -1,10 +1,12 @@
 """Build step 5: compose on a synthetic map from hand-made drawing.svg files (SPEC 10, 11), the label helpers, and
 G10 (hand work survives a regeneration)."""
 import base64
+import glob
 import io
 import json
 import math
 import os
+import pickle
 import shutil
 import subprocess
 import tempfile
@@ -773,6 +775,177 @@ class ComposeTests(unittest.TestCase):
         self.assertIsNone(compose.build(b, self.repo.root))
 
 
+@unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+class ShadingTests(unittest.TestCase):
+    """The shading a compose keeps in the map's cache: taken again for the same inputs only, and a lost, damaged or
+    half-written file costs time and nothing else."""
+
+    def setUp(self):
+        self.repo = TempRepo().__enter__()
+        self.addCleanup(self.repo.__exit__)
+        self.b = self.repo.bundle(FIELD, {0: street(lambda x, y: np.where(y < 70, 6.0, 0.0))}, theme='field')
+        self.made = mock.patch.object(compose, 'heights_of', side_effect=compose.heights_of)
+        self.heights_of = self.made.start()
+        self.addCleanup(self.made.stop)
+
+    def compose(self, **kw):
+        """(map.svg's bytes, whether the shading was worked out)."""
+        n = self.heights_of.call_count
+        with open(compose.build(self.b, self.repo.root, **kw), 'rb') as fh:
+            return fh.read(), self.heights_of.call_count > n
+
+    def kept(self):
+        return glob.glob(os.path.join(self.b.cache, compose.SHADED, '*'))
+
+    def key(self, **kw):
+        args = {'bundle': self.b, 'src': os.path.join(self.b.zone, 'drawing.svg'), 'frame': self.b.frame(),
+                'tokens': compose.load_tokens(self.repo.root), 'preview': False, 'repo': self.repo.root, **kw}
+        return compose.shading_key(**args)
+
+    def test_the_same_drawing_takes_it_from_the_cache(self):
+        first, made = self.compose()
+        self.assertTrue(made)
+        again, made = self.compose()
+        self.assertFalse(made)
+        self.assertEqual(again, first)
+        self.assertIn(b'id="hillshade"', again)
+        with open(self.b.path('log.txt')) as fh:
+            self.assertEqual([' shading=kept' in ln for ln in fh.read().splitlines()], [False, True])
+
+    def test_other_decor_takes_it_from_the_cache(self):
+        self.compose()
+        with open(os.path.join(self.b.zone, 'decor.svg'), 'w') as fh:
+            fh.write(GATE_FLIGHT)
+        self.assertFalse(self.compose()[1])
+
+    def test_a_changed_drawing_is_a_miss(self):
+        self.compose()
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+            fh.write(FIELD.replace('M20,20 L220,20', 'M24,20 L220,20'))
+        self.assertTrue(self.compose()[1])
+
+    def test_a_changed_height_map_is_a_miss(self):
+        self.compose()
+        imgio.write_height(self.b.zone, 'heightmap.L0', street(lambda x, y: np.where(y < 70, 5.0, 0.0)), {'level': 0})
+        self.assertTrue(self.compose()[1])
+
+    def test_a_new_height_map_is_a_miss(self):
+        before = self.key()
+        imgio.write_height(self.b.zone, 'heightmap.L1', walkway(), {'level': 1})       # under_upper reads every level
+        self.assertNotEqual(self.key(), before)
+
+    def test_a_changed_frame_is_a_miss(self):
+        self.compose()
+        fr = self.b.frame()
+        fr['s'] = 1.5
+        self.b.write_json(fr, 'frame.json')
+        self.assertTrue(self.compose()[1])
+
+    def test_the_preview_flag_is_a_miss(self):
+        self.assertNotEqual(self.key(preview=True), self.key())
+
+    def test_changed_tokens_are_a_miss(self):
+        """In the file, which the drawing's stencils are read from too, and as loaded."""
+        before = self.key()
+        style = os.path.join(self.repo.root, 'docs', 'style')
+        os.remove(os.path.join(self.repo.root, 'docs'))
+        shutil.copytree(os.path.join(REPO, 'docs', 'style'), style)
+        self.assertEqual(self.key(), before)
+        with open(os.path.join(style, 'tokens.json'), 'a') as fh:
+            fh.write('\n')
+        self.assertNotEqual(self.key(), before)
+        tokens = compose.load_tokens(REPO)
+        tokens['shading']['hillshade']['opacity'] = 0.5
+        self.assertNotEqual(self.key(tokens=tokens), self.key())
+
+    def test_changed_code_is_a_miss(self):
+        """compose.py, a module it imports (and one that imports), heights.py: each changes the key."""
+        code = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, code)
+        for p in glob.glob(os.path.join(compose.CODE, '*.py')):
+            shutil.copy(p, code)
+        with mock.patch.object(compose, 'CODE', code):
+            compose.shading_code.cache_clear()
+            self.addCleanup(compose.shading_code.cache_clear)
+            keys = [self.key()]
+            for name in ('compose.py', 'tone.py', 'layout.py', 'heights.py'):
+                with open(os.path.join(code, name), 'a') as fh:
+                    fh.write('\n# changed\n')
+                compose.shading_code.cache_clear()
+                keys.append(self.key())
+            self.assertEqual(len(set(keys)), len(keys))
+
+    def test_a_damaged_or_half_written_file_is_composed_afresh(self):
+        want, _ = self.compose()
+        path, = self.kept()
+        with open(path, 'rb') as fh:
+            whole = fh.read()
+        for bad in (whole[:len(whole) // 2], b'', b'not a pickle', whole[:-1], pickle.dumps(('other', 1))):
+            with self.subTest(size=len(bad)):
+                with open(path, 'wb') as fh:
+                    fh.write(bad)
+                with self.assertLogs('mapgen', 'WARNING'):
+                    got, made = self.compose()
+                self.assertTrue(made)
+                self.assertEqual(got, want)
+                with open(path, 'rb') as fh:
+                    self.assertEqual(fh.read(), whole)                       # written again whole
+
+    def test_a_write_that_dies_leaves_no_file(self):
+        """It writes to a temporary name and renames it: a compose that dies while writing leaves nothing behind, and
+        the next one works the shading out again."""
+        def dies(obj, fh, protocol=None):
+            fh.write(pickle.dumps(obj)[:100])
+            raise OSError(28, 'No space left on device')
+        with mock.patch.object(compose.pickle, 'dump', dies), self.assertLogs('mapgen', 'WARNING'):
+            want, made = self.compose()
+        self.assertTrue(made)
+        self.assertEqual(self.kept(), [])
+        got, made = self.compose()
+        self.assertTrue(made)
+        self.assertEqual(got, want)
+        self.assertEqual(len(self.kept()), 1)
+        self.assertFalse(self.compose()[1])
+
+    def test_two_writers_at_once_leave_a_whole_file(self):
+        """Two composes write the same key at the same time, each half-way when the other starts: the file is one
+        of theirs, whole, and no temporary file is left."""
+        import threading
+        self.compose()
+        path, = self.kept()
+        with open(path, 'rb') as fh:
+            got = pickle.load(fh)
+        os.remove(path)
+        both, seen = threading.Barrier(2), []
+
+        def slow(obj, fh, protocol=None):
+            data = pickle.dumps(obj, protocol)
+            fh.write(data[:len(data) // 2])
+            both.wait(10)
+            seen.append(compose.kept_shading(path))                        # each half-way: no file there yet
+            fh.write(data[len(data) // 2:])
+            both.wait(10)
+        with mock.patch.object(compose.pickle, 'dump', slow):
+            folder = os.path.dirname(path)
+            runs = [threading.Thread(target=compose.keep_shading, args=(folder, path, got)) for _ in range(2)]
+            for t in runs:
+                t.start()
+            for t in runs:
+                t.join()
+        self.assertEqual(seen, [None, None])
+        self.assertEqual(self.kept(), [path])
+        self.assertIsNotNone(compose.kept_shading(path))
+
+    def test_the_newest_few_are_kept(self):
+        folder = os.path.join(self.b.cache, compose.SHADED)
+        for i in range(compose.SHADED_KEEP + 2):
+            compose.keep_shading(folder, os.path.join(folder, f'k{i}.pkl'), ('x', i))
+            os.utime(os.path.join(folder, f'k{i}.pkl'), (i, i))
+        compose.keep_shading(folder, os.path.join(folder, 'last.pkl'), ('x', 9))
+        self.assertEqual(sorted(os.path.basename(p) for p in self.kept()),
+                         ['k3.pkl', 'k4.pkl', 'k5.pkl', 'last.pkl'])
+
+
 def committed(sha, folder, names):
     """Copies of zones/ files as commit `sha` holds them, into a temp dir, or None when this clone lacks them."""
     out = tempfile.mkdtemp()
@@ -921,6 +1094,31 @@ class SpeedTests(unittest.TestCase):
         edge[100, 50:800] = edge[650, 20] = True
         want = np.clip(ndimage.distance_transform_edt(~edge) / 90, 0, 1)
         self.assertTrue(np.array_equal(compose.distance_to(edge, 90), want))
+
+    def test_side_disc_finds_what_the_distance_finds(self):
+        """nearest_side's wide pockets: a pixel eroded by SIDE_DISC is one SIDE_PX or more from the pocket's edge."""
+        left = np.pad(self.known, 1)                                             # nearest_side pads with a rim
+        want = ndimage.distance_transform_edt(left) >= compose.SIDE_PX
+        self.assertTrue(np.array_equal(ndimage.binary_erosion(left, compose.SIDE_DISC), want))
+
+    def test_hillshade_fills_only_what_shows(self):
+        """The gaps are filled within 2 * RIM px of the floor alone: there the picture is what a fill of the whole
+        window gives, short of its last px, and beyond it one grey."""
+        from tools.mapgen.heights import hillshade as hs
+        size = 900
+        h = np.where(self.known, ndimage.gaussian_filter(self.a, 3) * 40, np.nan)[:size, :size].astype(np.float32)
+        heights = mock.Mock(h={0: h}, size=size)
+        floor = box(80, 90, 260, 300).union(box(300, 320, 340, 360))
+        win, got = compose.hillshade(floor, heights, {'s': 1.0})
+        known = np.isfinite(h)
+        r, c, r1, c1 = compose.nearest_at(known, ~known)
+        full = np.where(known, h, 0).astype(np.float32)
+        full[r, c] = h[r1, c1]
+        want = hs(full[win], size / 512.0)
+        mask = compose.poly_part(floor, size, win)[1]
+        shows = compose.grow(mask, 2 * compose.RIM - 1)
+        self.assertTrue(np.array_equal(got[shows], want[shows]))
+        self.assertFalse(got[~compose.grow(mask, 2 * compose.RIM)].any())
 
     def test_grow(self):
         for r in (1, 2.4, 6):
