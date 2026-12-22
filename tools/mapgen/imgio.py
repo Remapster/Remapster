@@ -1,16 +1,21 @@
 """Images in zones/ (SPEC.md section 5): lossless 8-bit WebP with a sidecar JSON, tiled above 16383 px.
 
+A tile that is all one colour of nothing (alpha 0, or the `empty` colour the writer names) is not written: the sidecar's
+`empty` says which tiles those are and in what colour they read.
+
 The only code that reads and writes these files. `write_image` and `read_image` take (rows, cols, 3 or 4) uint8
 arrays; `write_height` and `read_height` take float heights in yalm with NaN for nodata, stored as RGBA with R = G = B,
 alpha 0 for nodata, and the level's min and max in the sidecar. Every write goes to a temporary file that is then
 renamed over the target, so a read-only original (hardlinked into agent-in) can still be replaced (review round 3, m2).
 A rewrite whose pixels and sidecar are unchanged keeps the old files and their date, so reruns leave no diff.
 """
+import collections
 import glob
 import io
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from PIL import Image
@@ -18,6 +23,7 @@ from PIL import Image
 FORMAT = 'remapster-raster/1'
 MAX_SIDE = 16383          # the WebP limit; larger images are tiled
 TILE = 8192               # tile side
+WRITERS = 3               # tiles encoded at once while the next is drawn (Pillow lets go of the GIL for it)
 WEBP = {'format': 'WEBP', 'lossless': True, 'exact': True, 'method': 1}
 
 
@@ -72,31 +78,55 @@ def windows(rows, cols):
     return [(f'{r}_{c}', x, y, w, h) for r, c, x, y, w, h in layout]
 
 
-def write_parts(folder, name, shape, channels, part, meta):
+def write_parts(folder, name, shape, channels, part, meta, empty=None):
     """As write_image, for an image made one part at a time: part(x, y, w, h) returns the (h, w, channels) uint8
-    pixels of one window of `windows(*shape)`. Only one encoded part is held at a time."""
+    pixels of one window of `windows(*shape)`. The parts are asked for in order, on the caller's thread, and encoded
+    beside it, at most WRITERS at a time. `empty`: the colour of a 3-channel image where it shows nothing. A tile that
+    is all `empty` is not written, and part may return None for one it knows to be so without drawing it; the
+    sidecar's `empty` lists them, so they read as they would have."""
     rows, cols = shape
     tiled = tile_layout(rows, cols) is not None
-    files, tiles, changed = [], [] if tiled else None, False
-    for suffix, x, y, w, h in windows(rows, cols):
-        px = np.ascontiguousarray(part(x, y, w, h), dtype=np.uint8)
-        if px.shape != (h, w, channels):
-            raise ValueError(f'{name}: part at {x},{y} is {px.shape}, want {(h, w, channels)}')
-        if tiled and channels == 4 and not px[..., 3].any():
-            continue                        # a tile with no content is not written
-        fn = f'{name}.webp' if suffix is None else f'{name}.{suffix}.webp'
+    files, tiles, blank, changed = [], [] if tiled else None, [], False
+
+    def store(px, p):
+        """Encode a part and write it; False when the file is that already."""
         data = encode(px)
-        files.append(fn)
-        if tiled:
-            tiles.append({'file': fn, 'x': x, 'y': y, 'w': w, 'h': h})
-        p = os.path.join(folder, fn)
         if os.path.exists(p):
             with open(p, 'rb') as fh:
                 if fh.read() == data:
-                    continue
-        changed = True
+                    return False
         atomic_write(p, data)
+        return True
+    with ThreadPoolExecutor(WRITERS) as pool:
+        writing = collections.deque()
+        for suffix, x, y, w, h in windows(rows, cols):
+            px = part(x, y, w, h)
+            if px is None:
+                if empty is None:
+                    raise ValueError(f'{name}: no part at {x},{y}, and no colour for an empty one')
+                if tiled:
+                    blank.append([x, y, w, h])
+                    continue
+                px = np.full((h, w, channels), empty, np.uint8)
+            px = np.ascontiguousarray(px, dtype=np.uint8)
+            if px.shape != (h, w, channels):
+                raise ValueError(f'{name}: part at {x},{y} is {px.shape}, want {(h, w, channels)}')
+            if tiled and channels == 4 and not px[..., 3].any():
+                continue                        # a tile with no content is not written
+            if tiled and empty is not None and (px == np.asarray(empty, np.uint8)).all():
+                blank.append([x, y, w, h])
+                continue
+            fn = f'{name}.webp' if suffix is None else f'{name}.{suffix}.webp'
+            files.append(fn)
+            if tiled:
+                tiles.append({'file': fn, 'x': x, 'y': y, 'w': w, 'h': h})
+            while len(writing) >= WRITERS:          # so many pictures in memory and no more
+                changed |= writing.popleft().result()
+            writing.append(pool.submit(store, px, os.path.join(folder, fn)))
+        changed |= any([f.result() for f in writing])
     side = {**meta, 'format': FORMAT, 'size': [cols, rows], 'channels': int(channels), 'tiles': tiles}
+    if blank:
+        side['empty'] = {'colour': [int(v) for v in empty], 'tiles': blank}
     side['source'] = {**side.get('source', {}), 'date': time.strftime('%Y-%m-%d')}
     old = sidecar(folder, name)
     remove_image(folder, name, keep=set(files) | {f'{name}.json'})   # stale tiles
@@ -129,7 +159,7 @@ def remove_image(folder, name, keep=()):
 
 def read_image(folder, name, window=None):
     """(array, sidecar). `window` is (x, y, w, h) in pixels; only the tiles it touches are decoded. Pixels of tiles
-    that were not written read as zero."""
+    that were not written read as the sidecar's `empty` colour, or zero."""
     side = sidecar(folder, name)
     if side is None:
         raise FileNotFoundError(os.path.join(folder, f'{name}.json'))
@@ -140,6 +170,8 @@ def read_image(folder, name, window=None):
     if side['tiles'] is None:
         return decode(os.path.join(folder, f'{name}.webp'), side['channels'])[y:y + h, x:x + w], side
     out = np.zeros((h, w, side['channels']), np.uint8)
+    if side.get('empty'):
+        out[:] = side['empty']['colour']
     for t in side['tiles']:
         x0, y0 = max(x, t['x']), max(y, t['y'])
         x1, y1 = min(x + w, t['x'] + t['w']), min(y + h, t['y'] + t['h'])
@@ -148,6 +180,40 @@ def read_image(folder, name, window=None):
         part = decode(os.path.join(folder, t['file']), side['channels'])
         out[y0 - y:y1 - y, x0 - x:x1 - x] = part[y0 - t['y']:y1 - t['y'], x0 - t['x']:x1 - t['x']]
     return out, side
+
+
+def reduced(folder, name, px):
+    """A whole picture as RGB, at most about `px` pixels a side, for a look at it: a tiled one is shrunk tile by tile
+    by a whole number, so it never sits in memory whole; one in a single file comes as it is."""
+    side = sidecar(folder, name)
+    if side is None:
+        raise FileNotFoundError(os.path.join(folder, f'{name}.json'))
+    if side['tiles'] is None:
+        with Image.open(os.path.join(folder, f'{name}.webp')) as im:
+            return im.convert('RGB')
+    cols, rows = side['size']
+    k = 1
+    while max(cols, rows) / k > px and TILE % (2 * k) == 0:
+        k *= 2
+    out = Image.new('RGB', (-(-cols // k), -(-rows // k)), tuple((side.get('empty') or {}).get('colour', (0, 0, 0))))
+    for t in side['tiles']:
+        with Image.open(os.path.join(folder, t['file'])) as im:
+            out.paste(im.convert('RGB').reduce(k), (t['x'] // k, t['y'] // k))
+    return out
+
+
+def crop(folder, name, box):
+    """The box (x0, y0, x1, y1) in px of a picture as RGB, only its tiles decoded; black outside, as Image.crop."""
+    side = sidecar(folder, name)
+    if side is None:
+        raise FileNotFoundError(os.path.join(folder, f'{name}.json'))
+    (cols, rows), (x0, y0, x1, y1) = side['size'], box
+    out = Image.new('RGB', (x1 - x0, y1 - y0))
+    a, b, c, d = max(x0, 0), max(y0, 0), min(x1, cols), min(y1, rows)
+    if a < c and b < d:
+        arr, _ = read_image(folder, name, (a, b, c - a, d - b))
+        out.paste(Image.fromarray(arr).convert('RGB'), (a - x0, b - y0))
+    return out
 
 
 def quantise(h, rng=None):

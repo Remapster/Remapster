@@ -20,7 +20,9 @@ the next review copies those three instead of drawing them again.
 
 `cells.py blocks CELL ...` (agent-in runs it after) cuts the larger pictures, few enough to show every cell this review
 needs: views/blocks/<H-8_I-9>/, 2 by 2 cells each, with map at zoom 5 (1280 px) and, at zoom 3, height, texture and
-original, and the sheet of those. views/blocks/index.json lists them.
+original, and the sheet of those. views/blocks/index.json lists them. One that fails leaves the others: it is named,
+here and by `pictures`. `cells.py blocks H-9` again, by hand, cuts what shows H-9 anew and leaves the rest of this
+review's pictures as they are.
 
 For the reviewer:
 
@@ -49,6 +51,7 @@ import shutil
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 
 sys.dont_write_bytecode = True      # nothing written beside the sandbox's ximap.py
 BOX = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # the sandbox: skill/ is in it
@@ -237,9 +240,10 @@ def cut(job):
     return cell, missing, keys, copied
 
 
-def draw(folder, at, box, order, cache, ids, zoom_of=lambda label: ZOOM):
+def draw(folder, at, box, order, cache, ids, zoom_of=lambda label: ZOOM, failed=None):
     """Cut the pictures `order` names of a box into a folder: the cached types from the cache where their key is there, the
-    others with ximap. Returns ([missing lines], [cache keys used], cached pictures copied)."""
+    others with ximap. One that a tool fault stops does not take the others along: it is a line in `failed`, or among
+    the missing ones without such a list. Returns ([missing lines], [cache keys used], cached pictures copied)."""
     place = _place
     keys, todo, copied = {}, [], 0
     for label, kind in order:
@@ -254,12 +258,23 @@ def draw(folder, at, box, order, cache, ids, zoom_of=lambda label: ZOOM):
         if k:
             keys[label] = k
     missing, groups = [], {}
+    failed = missing if failed is None else failed
     for label in todo:
         with_ids = ids if ids and label.split(':')[0] in MARKED else ()
         groups.setdefault((zoom_of(label), tuple(with_ids)), []).append(label)
     for (zoom, with_ids), group in groups.items():
         tmp = os.path.join(folder, 'png')
-        _, written, miss, _ = X.crop(place, box, zoom, ','.join(group), grid=True, out=tmp, sheet_too=False, ids=with_ids)
+        crop = lambda some: X.crop(place, box, zoom, ','.join(some), grid=True, out=tmp, sheet_too=False, ids=with_ids)
+        try:
+            _, written, miss, _ = crop(group)
+        except Exception:                         # which one is it: each on its own
+            written, miss = [], []
+            for label in group:
+                try:
+                    _, w, m, _ = crop([label])
+                    written, miss = written + w, miss + m
+                except Exception as e:
+                    failed.append(f'{label}: {type(e).__name__}: {e}')
         for path, _, label in written:            # stable names, and WebP: a tenth of the PNG's bytes
             with Image.open(path) as img:
                 img.load()
@@ -398,17 +413,95 @@ def windows(cells):
 
 
 def block(job):
-    """Cut one larger picture folder. Returns (name, [missing lines], cached pictures copied, [cache keys used])."""
-    c, r, root, cache, ids = job
-    cell = f'{name(c, r)}_{name(c + 1, r + 1)}'
+    """Cut one larger picture folder beside the one that is there, then put it in its place: a picture that fails leaves
+    the others, and what `keep` says still shows this map stays where no new one was made. Returns {name, cells, there:
+    whether it has its map, missing: [lines], failed: [lines], keys: [cache keys used]}."""
+    c, r, root, cache, ids, keep = job
+    at = f'{name(c, r)}_{name(c + 1, r + 1)}'
     x, y = X.ORIGIN + c * X.CELL, X.ORIGIN + r * X.CELL
-    folder = os.path.join(root, cell)
-    os.makedirs(folder, exist_ok=True)
+    folder, new = os.path.join(root, at), os.path.join(root, f'.{at}.new')
+    shutil.rmtree(new, ignore_errors=True)
+    os.makedirs(new)
     order_ = [(label, kind) for label, kind in labels(_place) if kind != 'roles']
-    missing, keys, copied = draw(folder, cell, (x, y, x + 2 * X.CELL, y + 2 * X.CELL), order_, cache, ids,
-                                 lambda label: BLOCK_ZOOM if label == 'map' else SHEET_ZOOM)
+    missing, keys, _ = draw(new, at, (x, y, x + 2 * X.CELL, y + 2 * X.CELL), order_, cache, ids,
+                            lambda label: BLOCK_ZOOM if label == 'map' else SHEET_ZOOM, failed := [])
+    os.makedirs(folder, exist_ok=True)
+    if not keep:
+        drop_pictures(folder)
+    for f in os.listdir(new):
+        os.replace(os.path.join(new, f), os.path.join(folder, f))
+    os.rmdir(new)
     sheet(folder, [label for label, _ in order_ if label != 'map'])
-    return cell, missing, copied, keys
+    there = os.path.exists(os.path.join(folder, 'map.webp'))
+    if not os.listdir(folder):
+        os.rmdir(folder)
+    return {'name': at, 'cells': block_cells(c, r), 'there': there, 'missing': missing, 'failed': failed, 'keys': keys}
+
+
+def block_cells(c, r):
+    return [name(c + i, r + j) for j in (0, 1) for i in (0, 1)]
+
+
+OWN = re.compile(r'(map|sheet|original|height\..+|texture\..+)\.(webp|json)$')      # cells.py's own files in a folder
+BLOCK_RE = re.compile(r'([A-O]-\d+)_[A-O]-\d+$')
+
+
+def drop_pictures(folder):
+    """Remove the pictures cells.py made in a folder; a file of the reviewer's own stays."""
+    for f in os.listdir(folder):
+        if OWN.match(f):
+            os.remove(os.path.join(folder, f))
+
+
+SHOWN = ('map.svg', 'drawing.svg', 'decor.svg', 'walls.svg', 'frame.json', 'ximap.py')
+
+
+def shown_from():
+    """What the larger pictures are drawn from, by content: the map, the SVGs with its ids, the data and the code. A file
+    of the reviewer's own beside them changes nothing."""
+    names = [n for n in os.listdir(BOX) if n in SHOWN or n.startswith(tuple(KEPT.values()))]
+    names.append(os.path.join('skill', 'cells.py'))
+    return hashlib.sha256('\n'.join(f'{n} {file_sha(os.path.join(BOX, n))}' for n in sorted(names)).encode()).hexdigest()
+
+
+def cut_blocks(jobs, n):
+    """block() of every job, by up to n processes. A folder whose cut fails altogether, or takes its process down, is
+    an answer too; the ones a dying process took with it are cut again, each on its own."""
+    def lost(job, e):
+        at = f'{name(job[0], job[1])}_{name(job[0] + 1, job[1] + 1)}'
+        shutil.rmtree(os.path.join(job[2], f'.{at}.new'), ignore_errors=True)
+        if not job[5] and os.path.isdir(os.path.join(job[2], at)):
+            drop_pictures(os.path.join(job[2], at))                     # they show another map
+        there = job[5] and os.path.exists(os.path.join(job[2], at, 'map.webp'))
+        return {'name': at, 'cells': block_cells(*job[:2]), 'there': there, 'missing': [], 'keys': [],
+                'failed': [f'all of it: {type(e).__name__}: {e}']}
+
+    def in_pool(some, k):
+        got = {}
+        with ProcessPoolExecutor(k, initializer=_init) as pool:
+            for job in some:
+                try:
+                    got[job[:2]] = pool.submit(block, job)
+                except BrokenProcessPool as e:    # a process died already
+                    got[job[:2]] = e
+            for at, f in got.items():
+                if not isinstance(f, Exception):
+                    got[at] = f.exception() or f.result()
+        return got
+    if n == 1:
+        _init()
+        out = {}
+        for job in jobs:
+            try:
+                out[job[:2]] = block(job)
+            except Exception as e:
+                out[job[:2]] = e
+    else:
+        out = in_pool(jobs, n)
+        for job in jobs:
+            if isinstance(out[job[:2]], BrokenProcessPool):
+                out.update(in_pool([job], 1))
+    return [lost(job, got) if isinstance(got := out[job[:2]], Exception) else got for job in jobs]
 
 
 CACHE_DAYS = 30                     # a cached picture no review used for this long goes
@@ -430,6 +523,15 @@ def prune(cache, used):
             pass
 
 
+def read_blocks():
+    """views/blocks/index.json, {} without one."""
+    try:
+        with open(os.path.join(BOX, 'views', 'blocks', INDEX), encoding='utf-8') as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
 def cmd_blocks(a):
     cells = []
     for text in a.cells:
@@ -439,38 +541,49 @@ def cmd_blocks(a):
             return 2
         cells.append(got[:2])
     root, t0 = os.path.join(BOX, 'views', 'blocks'), time.time()
-    for n in os.listdir(root) if os.path.isdir(root) else []:            # the last review's: cells.py's own files only
-        folder = os.path.join(root, n)
-        if re.match(r'[A-O]-\d+_[A-O]-\d+$', n) and os.path.isdir(folder):
-            for f in os.listdir(folder):
-                if re.match(r'(map|sheet|original|height\..+|texture\..+)\.(webp|json)$', f):
-                    os.remove(os.path.join(folder, f))
-            if not os.listdir(folder):
-                os.rmdir(folder)
     os.makedirs(root, exist_ok=True)
     if a.cache:
         os.makedirs(a.cache, exist_ok=True)
-    places = windows(cells)
-    n = workers_for(len(places), a.workers)
-    jobs = [(c, r, root, a.cache, X.id_sets('all')) for c, r in places]
-    if n == 1:
-        _init()
-        results = [block(j) for j in jobs]
-    else:
-        with ProcessPoolExecutor(n, initializer=_init) as pool:
-            results = list(pool.map(block, jobs))
-    for cell, missing, _, _ in results:
-        for line in missing:
-            print(f'{cell}: not available: {line}', file=sys.stderr)
+    # Pictures of this review and this very map stay, and their folder is the one cut again for a cell it shows.
+    was, state = read_blocks(), shown_from()
+    same = was.get('review') == review_key() and was.get('of') == state
+    old = {b['name']: b for b in was.get('blocks', []) + was.get('failed', [])} if same else {}
+    asked = {name(c, r) for c, r in cells}
+    places, shown = [], set()
+    for b in old.values():
+        if asked & set(b['cells']) - shown:
+            shown |= set(b['cells'])
+            places.append(parse_cell(b['name'].partition('_')[0])[:2])
+    places += [w for w in windows([cr for cr in cells if name(*cr) not in shown]) if w not in places]
+    jobs = [(c, r, root, a.cache, X.id_sets('all'), same) for c, r in places]
+    results = cut_blocks(jobs, workers_for(len(places), a.workers))
+    for b in results:
+        for line in b['missing']:
+            print(f'{b["name"]}: not available: {line}', file=sys.stderr)
     if a.cache:                                   # mg cuts no cell folders since 2026-12-21: the cache is kept here
-        prune(a.cache, {k for *_, keys in results for k in keys})
-    doc = {'review': review_key(), 'needed': sorted({name(c, r) for c, r in cells}, key=order), 'blocks': [
-        {'name': cell, 'cells': [name(c + i, r + j) for j in (0, 1) for i in (0, 1)]}
-        for (cell, *_), (c, r) in zip(results, places)]}
+        prune(a.cache, {k for b in results for k in b['keys']})
+    entry = lambda b: {'name': b['name'], 'cells': b['cells'], **({'lost': b['failed']} if b['failed'] else {})}
+    good = {n: b for n, b in old.items() if b in was.get('blocks', [])}
+    bad = {n: b for n, b in old.items() if n not in good}
+    for b in results:
+        good.pop(b['name'], None), bad.pop(b['name'], None)
+        (good if b['there'] else bad)[b['name']] = entry(b)
+    for n in os.listdir(root):                    # what the last review left: cells.py's own files only
+        folder = os.path.join(root, n)
+        if BLOCK_RE.match(n) and os.path.isdir(folder) and n not in good and n not in bad:
+            drop_pictures(folder)
+            if not os.listdir(folder):
+                os.rmdir(folder)
+    at = lambda b: order(b['name'].partition('_')[0])
+    doc = {'review': review_key(), 'of': state, 'needed': sorted(asked | set(was['needed'] if same else ()), key=order),
+           'blocks': sorted(good.values(), key=at), **({'failed': sorted(bad.values(), key=at)} if bad else {})}
     with open(os.path.join(root, INDEX), 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, indent=1)
-    print(f'{len(doc["needed"])} cells in {len(places)} larger pictures ({time.time() - t0:.0f} s)')
-    return 0
+    lost = [b for b in results if b['failed']]
+    print(f'{len(asked)} cells in {sum(b["there"] for b in results)} larger pictures ({time.time() - t0:.0f} s)'
+          + ('; FAILED: ' + '; '.join(f'{b["name"]}: {", ".join(b["failed"])}' for b in lost)
+             + '. The others are there' if lost else ''))
+    return 1 if lost else 0
 
 
 def worded():
@@ -484,13 +597,10 @@ def worded():
 
 
 def cmd_pictures(a):
-    try:
-        with open(os.path.join(BOX, 'views', 'blocks', INDEX), encoding='utf-8') as fh:
-            doc = json.load(fh)
-    except (OSError, ValueError):
-        doc = {}
+    doc = read_blocks()
     if doc.get('review') != review_key():
-        print('no larger pictures were cut for this review: START.md names the cells, views/cells/<cell>/map.webp has each')
+        print('no larger pictures were cut for this review. START.md names its cells: `cells.py blocks H-9 I-9` cuts '
+              'larger pictures that show them, `cells.py --cells H-9` one cell with its neighbours')
         return 0
     left = [c for c in doc['needed'] if c not in worded()] if a.left else doc['needed']
     n = 0
@@ -498,7 +608,14 @@ def cmd_pictures(a):
         here = [c for c in b['cells'] if c in left]
         if here:
             n += 1
-            print(f'{" ".join(here)}: views/blocks/{b["name"]}/map.webp, beside it sheet.webp')
+            print(f'{" ".join(here)}: views/blocks/{b["name"]}/map.webp, beside it sheet.webp'
+                  + (f' (FAILED: {"; ".join(b["lost"])})' if b.get('lost') else ''))
+    got = {c for b in doc['blocks'] for c in b['cells']}
+    for b in doc.get('failed', []):
+        here = [c for c in b['cells'] if c in left and c not in got]
+        if here:
+            print(f'{" ".join(here)}: no picture, it FAILED: {"; ".join(b["lost"])}. `cells.py blocks {" ".join(here)}` '
+                  f'tries it again, `cells.py --cells {" ".join(here)}` cuts each cell\'s own')
     print(f'{len(left)} of {len(doc["needed"])} cells' + (' have no words yet' if a.left else '') + f', {n} places')
     return 0
 

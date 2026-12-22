@@ -19,6 +19,20 @@ class CropTests(unittest.TestCase):
         small = Image.fromarray(a).resize((512, 512), Image.NEAREST)
         self.assertEqual(drawsheet.shifted_crop(small, (200, 100, 210, 110)).size, (10, 10))
 
+    def test_a_picture_in_tiles(self):
+        """A texture map stored in tiles gives the crop one file gives."""
+        import tempfile
+        from unittest import mock
+        from tools.mapgen import imgio
+        a = np.random.default_rng(3).integers(0, 255, (64, 64, 3), np.uint8)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(imgio, 'TILE', 16), \
+                mock.patch.object(imgio, 'MAX_SIDE', 31):
+            imgio.write_image(d, 'texturemap.L0', a, {})
+            r, img = drawsheet.Raster(d, 'texturemap.L0'), Image.fromarray(a)
+            for box, dx in (((100, 40, 300, 260), 0.0), ((0, 0, 512, 512), 0.0), ((400, 400, 500, 510), 40.0)):
+                np.testing.assert_array_equal(np.asarray(drawsheet.shifted_crop(r, box, dx, dx)),
+                                              np.asarray(drawsheet.shifted_crop(img, box, dx, dx)))
+
 
 if __name__ == '__main__':
     unittest.main()

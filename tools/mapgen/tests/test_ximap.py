@@ -40,6 +40,32 @@ def write_image(folder, name, arr, **side):
         json.dump({'size': [arr.shape[1], arr.shape[0]], 'tiles': None, **side}, fh)
 
 
+def tile(folder, name, side=512, empty=(90, 90, 90)):
+    """Store a picture that is there in tiles of `side` px, as imgio does one over 16383 px: `<name>.webp` goes, and a
+    tile that is all `empty` is not written (None: every one is)."""
+    whole, side_path = os.path.join(folder, f'{name}.webp'), os.path.join(folder, f'{name}.json')
+    with Image.open(whole) as im:
+        arr = np.asarray(im.convert('RGB'))
+    os.remove(whole)
+    with open(side_path, encoding='utf-8') as fh:
+        doc = json.load(fh)
+    tiles, blank = [], []
+    for r, y in enumerate(range(0, arr.shape[0], side)):
+        for c, x in enumerate(range(0, arr.shape[1], side)):
+            px = arr[y:y + side, x:x + side]
+            if empty is not None and (px == empty).all():
+                blank.append([x, y, side, side])
+                continue
+            Image.fromarray(px).save(os.path.join(folder, f'{name}.{r}_{c}.webp'), lossless=True)
+            tiles.append({'file': f'{name}.{r}_{c}.webp', 'x': x, 'y': y, 'w': side, 'h': side})
+    doc['tiles'] = tiles
+    if blank:
+        doc['empty'] = {'colour': list(empty), 'tiles': blank}
+    os.remove(side_path)                          # agent-in's are read-only links
+    with open(side_path, 'w', encoding='utf-8') as fh:
+        json.dump(doc, fh)
+
+
 def marked(n, colour, ground=(255, 255, 255), shift=(0, 0)):
     """An n px picture of the map (n / 2048 pixels per px) with MARK in `colour`, drawn where (x + dx, y + dy) is."""
     k = n / 2048
@@ -599,6 +625,19 @@ class RepoMode(unittest.TestCase):
         self.assertTrue(out['texture:L0'].startswith(os.path.join(self.b.root, 'views')), out)
         self.assertIn('texture:L0: from ', self.err)
 
+    def test_a_texture_in_tiles(self):
+        """The repository's own stamp and out-of-date check take a texture stored in tiles too."""
+        folder = next(d for d in (self.b.extract, self.b.cache) if os.path.exists(os.path.join(d, 'texturemap.L0.json')))
+        tile(folder, 'texturemap.L0', 1024, None)
+        os.makedirs(self.b.extract, exist_ok=True)
+        for n in os.listdir(folder):                        # as the replay leaves it, older than trim.json
+            if n.startswith('texturemap.L0.') and folder != self.b.extract:
+                shutil.move(os.path.join(folder, n), self.b.extract)
+        with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
+            fh.write('{}')
+        self.ximap('crop', '900', '1', '0,0', '256,256', '--maps', 'texture:L0')
+        self.assertIn('texturemap.L0.json (', self.err)
+
     @unittest.skipUnless(RSVG, 'needs rsvg-convert')
     def test_run_first_or_zones(self):
         """The run's out/ drawing by default (half the street: no floor at x = 800), zones/ with --from zones."""
@@ -890,6 +929,41 @@ class Windows(Base):
             json.dump(side, fh)
         self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'texture:L0', code=2)
         self.assertIn('leads out of this folder', self.err)
+
+    def test_a_texture_in_tiles(self):
+        """The largest outdoor maps' texture is stored in tiles, and there is no texturemap.<layer>.webp (111 and 112,
+        2026-12-21: every texture crop crashed on its date). Each type that reads it gives the picture it gave."""
+        types = ['texture:L0', 'steps:L0', 'walls:L0', 'walkable:L0'] + ['texture-overlay:L0'] * RSVG
+        types = [t for t in types if RSVG or not t.startswith('wal')]
+        for corners in (('900,900', '1100,1100'), ('0,0', '2048,2048'), ('1024,0', '1500,300')):   # the last: an empty tile
+            for name in ('texturemap.L0', 'texturemap.L1'):
+                write_image(self.dir, name, marked(1024, RED, (90, 90, 90)))
+            zoom = ('--zoom', '1')
+            args = ('crop', '900', '1', *corners, *zoom, '--maps', ','.join(types))
+            whole = {k: self.pixels(p) for k, p in self.run_x(*args).items()}
+            for empty in (None, (90, 90, 90)):
+                write_image(self.dir, 'texturemap.L0', marked(1024, RED, (90, 90, 90)))
+                tile(self.dir, 'texturemap.L0', empty=empty)
+                tiled = self.run_x(*args)
+                self.assertEqual(set(tiled), set(whole))
+                self.assertIn('texturemap.L0.json (the agent', self.err)
+                for k in types:                                     # off the bottom lines: they name the file
+                    np.testing.assert_array_equal(self.pixels(tiled[k])[:-24], whole[k][:-24], k)
+                for f in os.listdir(self.dir):
+                    if re.match(r'texturemap\.L0\.\d_\d\.webp', f):
+                        os.remove(os.path.join(self.dir, f))
+
+    def pixels(self, path):
+        with Image.open(path) as im:
+            return np.asarray(im.convert('RGB'))
+
+    def test_a_texture_in_tiles_placed_by_agent_in(self):
+        """MANIFEST.txt lists the sidecar and the tiles; the picture says where they came from."""
+        tile(self.dir, 'texturemap.L0')
+        self.put('MANIFEST.txt', '# role: cartographer\n' + ''.join(
+            f'0 0 {n}\n' for n in sorted(os.listdir(self.dir)) if n.startswith('texturemap.')))
+        self.run_x('crop', '900', '1', 'H-8', 'H-8', '--maps', 'texture:L0', '--filter', 'detail')
+        self.assertIn('texturemap.L0.json (placed by agent-in', self.err)
 
     def test_a_cp1252_console_never_crashes(self):
         """A folder named with characters cp1252 lacks: the paths print escaped, and the run succeeds."""
