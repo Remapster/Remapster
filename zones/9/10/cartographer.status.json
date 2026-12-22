@@ -19,12 +19,30 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "71266c5ef43c2f80c4bbcf02582d7f25ff4a73ab",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "rooms-from-game-map",
-   "text": "The west rooms and loop, the east and south-east rooms and loop, and the west room of the south wing with its long passage are drawn on purpose although no geometry lies there. The game's map draws them. Their shape is the measured north wing turned by quarter turns about the round hall's centre (1024, 1024), which fits the game's map within a few px. The south passage takes its line from the game's map alone. Checks against the texture or walkable floor will find nothing under them.",
+   "id": "north-rooms-only-drawn",
+   "text": "As note north-rooms-only asks, only the two north rooms and their corridors up to the warps are drawn. The round hall, the other wings, the south rooms and the glacier passage of the game's map are left out on purpose; so is the label Beaucedine Glacier.",
    "applies_to": {
     "box": [
      836,
@@ -42,14 +60,14 @@
    "at": "2026-12-22"
   },
   {
-   "id": "open-ends-joined",
-   "text": "The data stops at open arches at (896, 1056), (1152, 992) and (1024, 1184). The floor runs on through each into the room the game's map has there; the traced closing lines wall-td4a68, wall-t31cf9 and wall-t3cce4 are left out on purpose.",
+   "id": "corridor-ends-at-warps",
+   "text": "Three corridors end open at a warp, with no wall and no floor beyond: south at (992, 928), east at (1136, 864) and (1136, 928). They look cut off without a mark for the warp. exits.json lists no exit, so any label or marker must be added by hand.",
    "applies_to": {
     "box": [
-     892,
      976,
-     1156,
-     1200
+     848,
+     1140,
+     944
     ]
    },
    "for": [
@@ -78,44 +96,6 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-22"
-  },
-  {
-   "id": "glacier-exit",
-   "text": "The game's map has an arrow and the label Beaucedine Glacier at the south end of this passage, pointing south from about (896, 1374). exits.json is empty and the brief lists no such zone line, so the label must be added by hand.",
-   "applies_to": {
-    "box": [
-     880,
-     1336,
-     912,
-     1376
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "zone-lines-inside",
-   "text": "The zone lines z09e, z09g and zi9e lie inside the north loop and the north passage. The floor runs on past them and no wall or gap marks them.",
-   "applies_to": {
-    "box": [
-     976,
-     848,
-     1200,
-     944
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
   }
  ],
  "pending": [
@@ -132,6 +112,22 @@
    },
    "outputs": {
     "drawing.svg": "9e487598215af6903c9564f81581c5a75531da21"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "71266c5ef43c2f80c4bbcf02582d7f25ff4a73ab",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "drawing.svg": "9c95025f88f68336e4c013b6fea254944ba2a8bd"
    }
   }
  ]
