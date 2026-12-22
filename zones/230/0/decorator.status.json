@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "b6b39cb21a9071be6543a66632990bf7c629616d",
+    "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
+    "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
+    "trim.json": "f80e5ac6758e502eb152904440de53c9860478e8",
+    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "raimbroy-leader-crossings",
+   "text": "Raimbroy's Grocery keeps the place the game map prints it. Room 333 is shut in by the ring of streets, so its leader crosses the garden's walls (three lines) before the room's own outline. Of the one-bend routes tried from the printed text, none crossed fewer. It runs along no line. Note raimbroy-on-room-333: the anchor is on that room's floor.",
+   "applies_to": {
+    "box": [
+     530,
+     540,
+     722,
+     1007
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "auction-house-open",
+   "text": "Note no-auction-block: no filled block, although the game map shades the hall. The leader of the South Auction House starts just inside the hall's south-west corner, where there is no floor, passes about (1046,1290) and follows note auction-label-side, so it crosses both sides of the curved ramp.",
+   "applies_to": {
+    "box": [
+     692,
+     1204,
+     1272,
+     1720
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gate-labels-turned",
+   "text": "Westgate and Eastgate are turned 45 degrees along their squares. The level text of the game map crosses the squares' walls. Turned text long enough to read cannot keep off the grid line at y 1216.",
+   "applies_to": {
+    "box": [
+     735,
+     1098,
+     1569,
+     1326
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "tanners-porch-fill",
+   "text": "The game map fills a gold block at the Tanners' Guild entrance. That floor is the way in, so it is a fill with no line across it. The two paler strips beside it are not drawn, as the raised walkway covers their place.",
+   "applies_to": {
+    "box": [
+     540,
+     990,
+     570,
+     1025
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stables-back-open",
+   "text": "The gold Chocobo Stables follow the drawn walls. The game map closes their south side at y 1420; here the line stops where room 328 goes on south, so that the room does not look cut in two.",
+   "applies_to": {
+    "box": [
+     1090,
+     1380,
+     1192,
+     1474
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "fountain-water-hidden",
+   "text": "The fountain of Lion Square is an outline with an inner diamond, as on the game map. Its small basin of water is not drawn: the game map shows none, and the floor drawn there would hide it.",
+   "applies_to": {
+    "box": [
+     1518,
+     788,
+     1554,
+     824
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "no-step-lines",
+   "text": "The game map's lines across the streets, the second line round the terrace north of the auction house, the second line of the gate lawns and the sills of the two gates are steps or thresholds and are left out.",
+   "applies_to": {
+    "box": [
+     735,
+     740,
+     1660,
+     1326
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "b6b39cb21a9071be6543a66632990bf7c629616d",
+    "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
+    "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
+    "trim.json": "f80e5ac6758e502eb152904440de53c9860478e8",
+    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+   },
+   "outputs": {
+    "decor.svg": "f28ebafd55e406c08948ff690f2e3c5599339c4d",
+    "labels.json": "6bd3a21435b8153947eb39e48a636575eafd8951"
+   }
+  }
+ ]
+}
