@@ -1,0 +1,230 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+    "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sunk-rooms",
+   "text": "Rooms 431 to 436, with the three passages between them, lie 9 yalms under the plaza paving. Their thin outlines cross plaza floor and one wall corner on purpose; no plaza wall belongs there. The passages have an outline and no sub-area.",
+   "applies_to": {
+    "box": [
+     884,
+     1052,
+     1164,
+     1304
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gates-to-embassies",
+   "text": "The three short curved lines at the edge of the Quadrangle are the plaza's edge over the gates to rooms 431, 433 and 435. A player walks in under them; the dashed lines are the side walls below. They do not shut the way.",
+   "applies_to": {
+    "box": [
+     944,
+     1112,
+     1108,
+     1248
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "underpass",
+   "text": "The way from the Quadrangle to the eastern stairs and the lifts runs under the plaza strip here (dashed). The solid lines across it at x 1101 and x 1142 are the strip's own edges.",
+   "applies_to": {
+    "box": [
+     1098,
+     1168,
+     1146,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "palace-upper-floor",
+   "text": "The upper floor of the hall (5 yalms) is drawn over the ground floor (-2): audience room to the north, gallery round the opening, balcony to the south. The lines across the corridor at y 706 and y 942, and at x 973 and x 1075 beside the side chambers, are edges of the upper floor. The ground floor runs on below, north to the palace and out to rooms 438 and 439.",
+   "applies_to": {
+    "box": [
+     944,
+     700,
+     1104,
+     946
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "balcony-width",
+   "text": "The balcony is drawn as wide as the corridor (1009 to 1039). In the data it has a narrow neck (1018 to 1030) and a wider end (1005 to 1043); that left small boxes and doubled lines.",
+   "applies_to": {
+    "box": [
+     1003,
+     905,
+     1045,
+     944
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ring-walk",
+   "text": "The oval ring round the hall is an island nobody reaches, drawn as floor. Its outer and middle lines are smooth ellipses, up to about 3 px off the faceted model; the small blocks that stick out of it are left out.",
+   "applies_to": {
+    "box": [
+     862,
+     710,
+     1186,
+     954
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "surroundings",
+   "text": "The two great circles, the arc, the platforms and the small towers are structures outside the walked floor. They are drawn as outlines without floor, as on the game's map, at their true places, so some sit a little off the game's map.",
+   "applies_to": {
+    "box": [
+     470,
+     470,
+     1578,
+     1578
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "south-frame",
+   "text": "The frame round the south exit is open at the bottom so that the way to Upper Jeuno does not look shut. The game's map closes it.",
+   "applies_to": {
+    "box": [
+     986,
+     1340,
+     1062,
+     1430
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "plaza-corner",
+   "text": "The box at the south-west corner has no floor on purpose: its slab lies 9 yalms under the plaza.",
+   "applies_to": {
+    "box": [
+     872,
+     1243,
+     908,
+     1282
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "beds-and-basin",
+   "text": "Not in the drawing, and needed for the place to make sense: the planted beds of the palace court (they leave a cross of paving), the planters round the plaza, the basin in the middle of the Quadrangle (1012-1037, 1152-1178), and the auction house front with its counter and round step (752-806, 992-1107).",
+   "applies_to": {
+    "box": [
+     748,
+     612,
+     1204,
+     1312
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+    "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
+   },
+   "outputs": {
+    "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d"
+   }
+  }
+ ]
+}
