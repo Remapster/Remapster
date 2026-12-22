@@ -31,6 +31,8 @@ After a review with a medium or worse finding for a role, the earliest role with
 4. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops and needs you (exit 1). A full run takes hours; you are free meanwhile.
 5. When it has ended, open the pull request (below).
 
+At most `maxAgents` role agents work at once on this PC, over all runs. A run over that waits for a place and goes on by itself; `./mg config` shows who has the places. `./mg run` can then take long to return: run it in the background when many maps are at work.
+
 Both commands can be stopped and run again at any time. Never wrap them in the machine's heavy lock: they take it themselves.
 
 **Agents started by hand** (Windows, Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Note the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When an agent has finished: `./mg advance <map> --done <role>`, which prints the next one.
