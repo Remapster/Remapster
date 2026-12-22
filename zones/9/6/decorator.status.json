@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,6 +33,24 @@
     "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
     "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2307dfe4dbed57b4cb96b022cd1ead1a8405213f",
+    "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
+    "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+    "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+    "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+    "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -51,13 +69,13 @@
   },
   {
    "id": "drop-hole-mark",
-   "text": "The red square and triangle at the hole in the south-east room mark a one-way drop. The game's map does not draw the hole; it is in the 3D model and the marker drop_l stands on it.",
+   "text": "The red arrow at the hole in the south-east room marks a one-way drop. The game's map does not draw the hole; it is in the 3D model and the marker drop_l stands on it.",
    "applies_to": {
     "box": [
-     1044,
-     1172,
-     1068,
-     1207
+     1050,
+     1176,
+     1080,
+     1192
     ]
    },
    "for": [
@@ -69,13 +87,31 @@
   },
   {
    "id": "no-water-or-landmarks",
-   "text": "The game's map shows no water, no landmark symbols and no room names here, so none are drawn. The lift shaft, the open drops and their far walls are already in the floorplan.",
+   "text": "The game's map shows no water, no landmark symbols and no room names here, so none are drawn; the label Lift is the one addition. The open drops and their far walls are already in the floorplan.",
    "applies_to": {
     "box": [
      836,
      836,
      1212,
      1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-label",
+   "text": "The label Lift is not on the game's map. It is there because the shaft is now drawn open, without floor, and would not explain itself. The word comes from the brief (lift @093).",
+   "applies_to": {
+    "box": [
+     967,
+     967,
+     1081,
+     1081
     ]
    },
    "for": [
@@ -102,6 +138,23 @@
    "outputs": {
     "decor.svg": "06d06924772d90ce3842fc995f9502f4ace0436d",
     "labels.json": "ad3090a687103784c656b5218ee0b53f3c14bc3d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "2307dfe4dbed57b4cb96b022cd1ead1a8405213f",
+    "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
+    "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+    "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+    "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+    "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+   },
+   "outputs": {
+    "decor.svg": "5cd6f5bc6ddb223c05687a8305f89b634c0a34eb",
+    "labels.json": "b4305d17331504827fcd7e4b21ca1d9994964387"
    }
   }
  ]
