@@ -1,0 +1,62 @@
+{
+ "format": "remapster-findings/1",
+ "map": "151/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T10:47Z",
+   "reviewed": {
+    "decor.svg": "1b7da13691f6736045515b4417e016cda5c4b7f4",
+    "drawing.svg": "6cc3fa24e8c4030cb716ac0160ced582b837679f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8674934a9691d7fc7c62ff39f8475713bfa6ae79"
+   },
+   "coverage": {
+    "F-9": "only the faded end of the west passage, floor-2: open, no wall across it, but no sides on it (finding for compose)",
+    "G-8": "west passage corner with its cut north-west corner, walls joined",
+    "G-9": "west passage and its wider foot, both walls whole, open to the west",
+    "H-8": "passage bend with its small nook at the north-east, open south into the hall",
+    "H-9": "hall with wavy wall and green pool; both mouths open, corners closed. The drops listed here are the lamp stands, the pool's rim and the wall's own foot, not ledges",
+    "H-10": "south passage from the hall, its bend and the way back, walls joined, nothing across",
+    "I-10": "passage bend with cut north-east corner and short foot at the south, clean",
+    "H-11": "passage runs out west, open; floor-5 beyond has no sides (see the finding in F-9)"
+   },
+   "summary": "The map is right and complete: both passages, the wavy hall and the pool sit where the data and the game's map have them, all walls join and no wall crosses the way. The only blemish is that the two open ends stop short, because compose draws no sides on the floor beyond them."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "compose",
+   "cell": "F-9/d2",
+   "box": [
+    812,
+    1114,
+    832,
+    1126
+   ],
+   "ids": [
+    "floor-2",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The two open passage ends have no sides past the last wall",
+   "text": "At the west end the walls stop square at x 832, and floor-2 beyond (x 812 to 832) is a pale patch with no lines beside it, hard to see against the paper. The game's map runs both wall lines on beside this floor and fades them out, to about x 816. Right: thin sides along the top and bottom of floor-2 and floor-5 that fade out with the floor, as on the way beyond an exit, with the far end open. Also in: H-11, at floor-5 (x 1004 to 1024, y 1370 to 1382).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
