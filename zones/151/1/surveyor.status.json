@@ -1,0 +1,144 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (halls 0.992; all floor 0.985); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "0c1bcbec6e34f387dcbce7d59fe890ec5099c220",
+    "walkable.geojson": "bafa7f6ea3271d43de98db265fdd1323285de0db"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "statue-rock",
+   "text": "A solid rock platform with a statue on it, just inside the middle west arch of the great hall. It slopes up from the arch to about 2 yalm over the hall floor. The data also has floor at -0.2 inside the rock: that is the red patch in the cover, not a hidden way. The game's map does not draw the platform. The wall lines have none for it.",
+   "applies_to": {
+    "box": [
+     227,
+     259,
+     235,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The round shapes in the great hall are thick rock pillars, cut about 3 yalm over the floor; the smooth discs at (236, 254.5) and (239.5, 274.5) are lower rocks. The small grey octagons are thin fire stands. The game's map draws none of them. The wall lines have only scraps for the two discs.",
+   "applies_to": {
+    "box": [
+     227,
+     243,
+     269,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pilaster-gaps",
+   "text": "The corridor walls are straight. The small white notches along them are wall pillars cut open by the trim, and the wall lines break at each one. Draw the wall through, as the game's map does.",
+   "applies_to": {
+    "box": [
+     166,
+     212,
+     320,
+     332
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corner-rooms",
+   "text": "Three small rooms, centres (296, 248), (280, 296) and (264, 280). The white holes and loose scraps at their corners are rock corner columns cut by the trim, not openings. The room at (264, 280) holds a statue on a raised stone. The game's map draws the three as round.",
+   "applies_to": {
+    "box": [
+     259,
+     243,
+     304,
+     301
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lamps",
+   "text": "The dark dots along the middle of the corridors are fires and lamps, not holes in the floor.",
+   "applies_to": {
+    "box": [
+     166,
+     212,
+     320,
+     332
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "east-stairs",
+   "text": "The east corridor climbs: the two dark bands near u 309 and 316 are stairs. The wall lines miss most of its sides from u 306 on; the walls run straight on to the end.",
+   "applies_to": {
+    "box": [
+     300,
+     245,
+     321,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "0c1bcbec6e34f387dcbce7d59fe890ec5099c220",
+    "walkable.geojson": "bafa7f6ea3271d43de98db265fdd1323285de0db"
+   },
+   "outputs": {
+    "trim.json": "80a50cdc901556060044b15ccad756ac526118c5"
+   }
+  }
+ ]
+}
