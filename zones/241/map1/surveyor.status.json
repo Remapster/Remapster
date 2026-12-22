@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-21",
+   "what": "extract cover passed (street 0.996, under-decks 1.000; all floor 0.997); marked not floor, in none of these shares: 784.6 m.u.² of reached floor: street.ops[2] 469.4 (roofs and eaves of the four guild and shop houses, over their porches); street.ops[3] 60.3 (eave and roof of the Chocobo Stables, over the porch); street.ops[4] 32.1 (the crowns of two palms beside the road); street.ops[5] 125.1 (the hilltop over the tunnel from Bomingo Round towards the auction house: the road runs under it); street.ops[6] 97.7 (the hilltop over the tunnel between the two guild yards: the road runs under it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "999290de825584420f558edf8dbbfeb43e979a7c",
+    "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-layers",
+   "text": "street is the main picture and shows everything the game map draws. Use under-decks only for two places: the ground under the decks of Mithra Groves and the farm, and the Manustery's rooms (box 236 270 268 318). Elsewhere under-decks is an accidental cut (diagonal edge at the stables, hills missing): ignore it there.",
+   "applies_to": {
+    "box": [
+     236,
+     86,
+     362,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "decks",
+   "text": "The decks and bridges stand 2.4 yalm or more over ground that the walkable data counts as floor. Draw the decks as the upper floor and the edges of the ground under them as hidden walls.",
+   "applies_to": {
+    "box": [
+     253,
+     88,
+     360,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "manustery",
+   "text": "Rooms 422 and 423 lie under the Manustery's terrace (terrace at 8.3 yalm, rooms at 2.8) and show only in under-decks. In street the same place shows the terrace, reached by the stairs on its south side, and the dome over the north end. The ground under the dome is reached by no path.",
+   "applies_to": {
+    "box": [
+     236,
+     270,
+     268,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "mithra-houses",
+   "text": "The roofs of the four long houses and five round huts are kept, because the game map draws them and nobody enters. Their eaves hide a strip of deck about 1 map unit wide. The deck runs on under the houses, but no path reaches it there. The wall lines trace the house walls, a little inside the roof edge.",
+   "applies_to": {
+    "box": [
+     262,
+     88,
+     358,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "tunnel-hills",
+   "text": "Two roads pass through short tunnels: at 267 361 and at 220 412. The hilltops over them are cut away so the road shows without a break, as on the game map. Pale slits beside the roads are the hill sides cut open, not water or a gap.",
+   "applies_to": {
+    "box": [
+     214,
+     354,
+     276,
+     419
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Shapes the game map draws whose roofs the trim removes: the four guild and shop houses (417, 418, 419, 424), the consulate (420) and the Chocobo Stables (421). Each roof hid the room's own floor or its porch. Also gone are the eaves over the porches and the big trees on the hilltops, which the game map does not draw.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "roof-rims",
+   "text": "The curved brown bands inside the round ends of the guild and shop houses are leftover pieces of roof, over ground no path reaches. They are not walls or furniture.",
+   "applies_to": {
+    "box": [
+     186,
+     372,
+     280,
+     430
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "room-424-stripes",
+   "text": "The floor of room 424 shows black jagged stripes: the room and the zone each have a floor surface at 1.25 yalm, and they show through each other. Read it as one plain floor.",
+   "applies_to": {
+    "sub_area": "424"
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "hilltops",
+   "text": "The dark green ground outside the cliffs, with straight outer edges, is hilltop. The data counts it as floor, but it lies mostly 8 to 20 yalm up and I saw no way up from the street. The game map leaves it blank. The straight outer lines are the edges of the terrain blocks, not walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "999290de825584420f558edf8dbbfeb43e979a7c",
+    "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+   },
+   "outputs": {
+    "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264"
+   }
+  }
+ ]
+}
