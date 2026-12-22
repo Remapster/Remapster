@@ -24,7 +24,7 @@ class Advance(unittest.TestCase):
         self.root = self.repo.root
         self.b = TS.make_map(self.repo)
         self.git('init', '-q')
-        self.git('add', '-A', '--', 'zones', 'metadata')
+        self.git('add', '-A', '--', 'zones', 'addons')
         self.git('commit', '-q', '-m', 'start', env={**os.environ, **ME})
         self.settings(ownerName='The Owner', ownerEmail='owner@example.org', commitTrailer='Co-Authored-By: Test')
         p = mock.patch('tools.mapgen.advance.report', return_value=mock.Mock(returncode=0, stdout='ok\n'))

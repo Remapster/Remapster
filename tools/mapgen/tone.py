@@ -11,7 +11,7 @@ The cartographer may set any of them, in yalms:
 They are kept as data-tone-lowest, data-tone-main and data-tone-highest on the root of drawing.svg, so they go where the
 drawing goes: agent-out, the next round, compose, and away with `mg fresh`. The command edits the cartographer's
 agent-in/out/drawing.svg; where there is none it only shows the points of the map's own drawing. The minimum
-(`shading.height.min_range` and `min_side` in docs/style/tokens.json) is enforced when the points are used, and never
+(`shading.height.min_range` and `min_side` in assets/style/tokens.json) is enforced when the points are used, and never
 refuses anything: ends too close together are pushed apart, and a line says what is used instead.
 """
 import argparse

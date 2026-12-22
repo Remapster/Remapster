@@ -106,7 +106,7 @@ The label commands (leaders, room, inside, decor-vs-drawing, decor-check, label,
 svglabels.py beside this file; `svgq <command> --help` says more about each. `reach`, `doors` and `diff --cells` are in
 svgreach.py beside this file; its docstring says how they work. They report and never refuse.
 
-An exit label's zone name is read from the repository's metadata/zones (found from $REMAPSTER_REPO, this file's folder
+An exit label's zone name is read from the addon's metadata/zones (found from $REMAPSTER_REPO, this file's folder
 or the current one); without the repository, exit labels with a zone name are skipped as before.
 
 Needs numpy, shapely and lxml (reach also pillow and scipy). Exit codes: 0 done; 2 wrong arguments or a wrong id, nothing
@@ -159,7 +159,7 @@ DRAWING_LAYERS = ('context', 'interiors', 'buildings', 'walls', 'walls-hidden', 
 DECOR_LAYERS = ('water', 'landmarks', 'decorations')
 DECOR_DROPPED = ('stairs', 'doors')               # older decor files: the map draws no stairs or door symbols now
 AREA_LAYERS = ('interiors', 'context', 'water')   # closed shapes there are areas, whatever their class
-# The labels as compose draws them (tools/mapgen/draw.py and docs/style/tokens.json, which the tests compare with):
+# The labels as compose draws them (tools/mapgen/draw.py and assets/style/tokens.json, which the tests compare with):
 # the class of each type or style, its font size and sub-line size in px, and the average glyph width in font sizes.
 LABEL_SIZE = {'zone_title': (38, None), 'nation': (52, None), 'exit': (42, 28), 'exit_city': (48, None),
               'area': (34, None), 'building': (34, None), 'region': (30, None), 'door': (28, None),
@@ -172,7 +172,7 @@ TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door
 GLYPH_EM = 0.5
 TEXT_PAD = 2.0                  # px the checks add each side of the text
 # How wide each letter really is, in thousandths of the font size: Crimson Pro 600 and its italic 500, the faces of
-# docs/style/tokens.json, read from the font files (a word's sum is within 1% of the drawn width).
+# assets/style/tokens.json, read from the font files (a word's sum is within 1% of the drawn width).
 GLYPHS = ''.join(map(chr, range(32, 127))) + '’‘“”–—éèêëàâäöüôîïçñÉÀ'
 _UPRIGHT = ('190 278 482 520 485 763 737 262 371 371 470 527 262 377 262 390 591 357 496 481 527 481 531 475 565 531 '
             '262 262 527 527 527 364 927 582 571 600 681 559 512 639 673 322 322 613 522 854 671 682 533 682 588 485 '
@@ -186,7 +186,7 @@ _ITALIC = ('188 267 438 517 476 761 711 241 358 358 445 527 241 369 241 370 577 
            '388 486 486 486 436 518 436 281 281 363 523 551 575')
 UPRIGHT, ITALIC = (dict(zip(GLYPHS, map(int, t.split()))) for t in (_UPRIGHT, _ITALIC))
 ITALIC_CLASSES, UPPER_CLASSES = ('area', 'region', 'door', 'water'), ('zone_title', 'nation', 'sea')
-SEA_SPACING = 1.2                # em between the letters of a sea's name (docs/style/tokens.json)
+SEA_SPACING = 1.2                # em between the letters of a sea's name (assets/style/tokens.json)
 LABEL_CLEAR = 3.0               # px a label's text keeps from walls, room outlines and decoration, or it is NOT OK
 FRAME, FRAME_MARGIN = (64, 1984), 4.0    # the grid frame in px, and what a label keeps inside it
 CLEAR_LAYERS = ('walls', 'interiors', 'buildings', 'decorations', 'landmarks')
@@ -1278,12 +1278,12 @@ def read_labels(path):
     return labels
 
 
-ZONES = 'metadata/zones'
+ZONES = 'addons/remapster/metadata/zones'
 _NAMES = {}
 
 
 def repo_root():
-    """The repository (the folder holding metadata/zones): $REMAPSTER_REPO, else an ancestor of this file's folder or
+    """The repository (the folder holding ZONES): $REMAPSTER_REPO, else an ancestor of this file's folder or
     of the current folder; None in a sandbox with neither."""
     tries = [os.environ.get('REMAPSTER_REPO')]
     for start in (os.path.dirname(os.path.abspath(__file__)), os.getcwd()):
@@ -1301,7 +1301,7 @@ def repo_root():
 
 
 def zone_name(zone):
-    """A zone's name from the first line of metadata/zones/<zone>.json (`// Name`), as compose names it; None when
+    """A zone's name from the first line of ZONES/<zone>.json (`// Name`), as compose names it; None when
     the repository is not found."""
     if zone in _NAMES:
         return _NAMES[zone]

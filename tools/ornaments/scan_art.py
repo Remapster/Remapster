@@ -2,7 +2,7 @@
 
 Run from the repo root (needs tesseract on PATH, numpy and Pillow):
 
-    python3 -I docs/ornaments/scan_art.py <Windower>/res/zones.lua > scan.json
+    python3 -I tools/ornaments/scan_art.py <Windower>/res/zones.lua > scan.json
 
 Output: one record per map with the edge style, parchment colour, compass and banner positions
 (template match against 151_1), and the OCR'd labels with box, ink colour and a guessed kind.
@@ -23,7 +23,7 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image
 
-MAPS = 'img/maps'
+MAPS = 'addons/remapster/img/maps'
 GRID_MIN, GRID_MAX = 70, 1978          # inside the lettered border (margin 66 px at 2048)
 TEMPLATE_MAP = '151_1'
 # Template boxes in 151_1 at 2048 px: (x, y, w, h). Matched at 1/4 scale.

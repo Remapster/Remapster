@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Inventory every Remapster marker icon.
 
-Reads metadata/markers (incl. transitions/), img/markers (incl. big/, transitions/)
+Reads the addon's metadata/markers (incl. transitions/), img/markers (incl. big/, transitions/)
 and metadata/zones/*.json, and prints one JSON object per icon key with its image,
 label, layer, entity names, usage counts and mismatches.
 
-Usage (from the repo root): python3 -I docs/icons/inventory.py > inventory.json
+Usage (from the repo root): python3 -I tools/icons/inventory.py > inventory.json
 """
 import collections
 import glob
@@ -13,6 +13,9 @@ import json
 import os
 import re
 import sys
+
+MARKERS = 'addons/remapster/metadata/markers'
+ICONS = 'addons/remapster/img/markers'
 
 
 def load(path):
@@ -30,18 +33,18 @@ def key_of(path):
 def main(root='.'):
     os.chdir(root)
     meta = {}
-    for p in sorted(glob.glob('metadata/markers/*.json') + glob.glob('metadata/markers/transitions/*.json')):
+    for p in sorted(glob.glob(f'{MARKERS}/*.json') + glob.glob(f'{MARKERS}/transitions/*.json')):
         meta[key_of(p)] = (p, load(p))
 
     images = {}
-    for p in sorted(glob.glob('img/markers/*.png') + glob.glob('img/markers/transitions/*.png')):
+    for p in sorted(glob.glob(f'{ICONS}/*.png') + glob.glob(f'{ICONS}/transitions/*.png')):
         images[os.path.basename(p)] = p
-    big = {os.path.basename(p): p for p in glob.glob('img/markers/big/*.png')}
+    big = {os.path.basename(p): p for p in glob.glob(f'{ICONS}/big/*.png')}
 
     uses = collections.Counter()
     zones = collections.defaultdict(set)
     instance_layers = collections.defaultdict(set)
-    for p in glob.glob('metadata/zones/*.json'):
+    for p in glob.glob('addons/remapster/metadata/zones/*.json'):
         zone = key_of(p)
         if not zone.isdigit():
             continue
@@ -54,9 +57,9 @@ def main(root='.'):
                 if 'layer' in inst:
                     instance_layers[k].add(inst['layer'])
 
-    auto_collect = {e['marker']: e['names'] for e in load('metadata/debug/auto_collect.json')}
+    auto_collect = {e['marker']: e['names'] for e in load('addons/remapster/metadata/debug/auto_collect.json')}
     auto_data = collections.Counter()
-    for zone_maps in load('metadata/debug/auto_data.json').values():
+    for zone_maps in load('addons/remapster/metadata/debug/auto_data.json').values():
         for entries in zone_maps.values():
             for e in entries:
                 auto_data[e['marker']] += 1

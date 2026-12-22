@@ -19,14 +19,15 @@ from scipy import ndimage
 from shapely.geometry import box
 
 from tools.mapgen import compose, draw as D, imgio, svgread as SR
-from tools.mapgen.bundle import Bundle, feature
+from tools.mapgen.bundle import Bundle, feature, zone_dir
+from tools.mapgen.frame import ZONES_DIR
 from tools.mapgen.tests import soup
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 HAVE_RSVG = shutil.which('rsvg-convert') is not None
 KEY = '900'               # a map key no real map uses
 SIZE = 1024               # height grid: 2 px per map unit; the soup frame has 1 map unit per yalm
-with open(os.path.join(REPO, 'docs', 'style', 'tokens.json')) as _fh:
+with open(os.path.join(REPO, 'assets', 'style', 'tokens.json')) as _fh:
     TOKENS = json.load(_fh)
 
 HEAD = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
@@ -111,20 +112,18 @@ def link(src, dst):
 
 
 class TempRepo:
-    """A repo root in a temp dir: docs, assets and metadata/zones linked from the real repo."""
+    """A repo root in a temp dir: docs, assets, tools and the addon's metadata/zones linked from the real repo."""
     def __enter__(self):
         self.root = tempfile.mkdtemp()
-        for part in ('docs', 'assets'):
+        for part in ('docs', 'assets', 'tools'):
             link(os.path.join(REPO, part), os.path.join(self.root, part))
-        os.makedirs(os.path.join(self.root, 'metadata', 'mapgen'))
-        os.makedirs(os.path.join(self.root, 'metadata', 'ornaments'))
-        link(os.path.join(REPO, 'metadata', 'zones'), os.path.join(self.root, 'metadata', 'zones'))
+        os.makedirs(os.path.join(self.root, os.path.dirname(ZONES_DIR)))
+        link(os.path.join(REPO, ZONES_DIR), os.path.join(self.root, ZONES_DIR))
         return self
 
     def code(self):
-        """tools/ and .claude/ (the skills, ximap.py and measure.py that agent-in copies) linked from the real repo."""
-        for part in ('tools', '.claude'):
-            link(os.path.join(REPO, part), os.path.join(self.root, part))
+        """.claude/ (the skills that agent-in copies) linked from the real repo."""
+        link(os.path.join(REPO, '.claude'), os.path.join(self.root, '.claude'))
 
     def __exit__(self, *exc):
         shutil.rmtree(self.root)
@@ -148,12 +147,17 @@ class TempRepo:
                 json.dump({'labels': labels}, fh)
         return b
 
+    def in_zones(self, name):
+        folder = zone_dir(KEY, self.root)
+        os.makedirs(folder, exist_ok=True)
+        return os.path.join(folder, name)
+
     def settings(self, **parts):
-        with open(os.path.join(self.root, 'metadata', 'mapgen', f'{KEY}.json'), 'w') as fh:
+        with open(self.in_zones('settings.json'), 'w') as fh:
             json.dump(parts, fh)
 
     def ornaments(self, doc):
-        with open(os.path.join(self.root, 'metadata', 'ornaments', f'{KEY}.json'), 'w') as fh:
+        with open(self.in_zones('ornaments.json'), 'w') as fh:
             json.dump(doc, fh)
 
 
@@ -648,7 +652,7 @@ class ComposeTests(unittest.TestCase):
                    'label': {'text': 'Upper\nTerrace'}, 'note': 'gamemap: printed at (160, 60)'}]
         b = self.terraces(labels=labels)
         root = parse(compose.build(b, self.repo.root))
-        with open(os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')) as fh:
+        with open(self.repo.in_zones('ornaments.json')) as fh:
             doc = json.load(fh)
         self.assertEqual([o['id'] for o in doc['generated']], ['exit:z1', 'agent:square'])
         agent = doc['generated'][1]
@@ -658,7 +662,7 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual([t.text for t in by_id(root, 'agent:square')], ['Upper', 'Terrace'])
         self.assertEqual(''.join(by_id(root, 'exit:z1').itertext()), 'Way out')       # override merged
         compose.build(b, self.repo.root)
-        with open(os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')) as fh:
+        with open(self.repo.in_zones('ornaments.json')) as fh:
             self.assertEqual(len(json.load(fh)['generated']), 2)
 
     def test_exit_labels_from_labels_json(self):
@@ -688,7 +692,7 @@ class ComposeTests(unittest.TestCase):
         texts = root.findall('.//{http://www.w3.org/2000/svg}text[@id="exit:z1"]')
         self.assertEqual(len(texts), 1)
         self.assertEqual(texts[0].find('{http://www.w3.org/2000/svg}tspan').get('x'), '50.00')
-        with open(os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')) as fh:
+        with open(self.repo.in_zones('ornaments.json')) as fh:
             gen = {o['id']: o for o in json.load(fh)['generated']}
         self.assertEqual(sorted(gen), ['exit.passage_stub:z1', 'exit.zone_line:z2', 'exit:z1'])
         self.assertEqual(gen['exit:z1'], doc['generated'][0])                        # the file keeps the original
@@ -703,7 +707,7 @@ class ComposeTests(unittest.TestCase):
         doc['overrides'] = {}
         self.repo.ornaments(doc)
         b = self.terraces()
-        path = os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')
+        path = self.repo.in_zones('ornaments.json')
 
         def x_of(labels):
             root = parse(compose.build(self.terraces(labels=labels), self.repo.root))
@@ -732,7 +736,7 @@ class ComposeTests(unittest.TestCase):
         """The walkable drawing step: no label at all, exits included, and the ornament file untouched."""
         self.repo.settings()
         self.repo.ornaments(self.ornament_doc())
-        path = os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')
+        path = self.repo.in_zones('ornaments.json')
         with open(path) as fh:
             before = fh.read()
         labels = [{'id': 'square', 'type': 'place', 'anchor': {'map': [160, 60]}, 'label': {'text': 'Sq'},
@@ -745,7 +749,7 @@ class ComposeTests(unittest.TestCase):
     def test_preview_writes_only_the_preview(self):
         self.repo.settings(hidden=['wall.mid'])
         self.repo.ornaments(self.ornament_doc())
-        orn = os.path.join(self.repo.root, 'metadata', 'ornaments', f'{KEY}.json')
+        orn = self.repo.in_zones('ornaments.json')
         with open(orn) as fh:
             before = fh.read()
         b0 = Bundle(KEY, repo=self.repo.root)
@@ -847,9 +851,9 @@ class ShadingTests(unittest.TestCase):
     def test_changed_tokens_are_a_miss(self):
         """In the file, which the drawing's stencils are read from too, and as loaded."""
         before = self.key()
-        style = os.path.join(self.repo.root, 'docs', 'style')
-        os.remove(os.path.join(self.repo.root, 'docs'))
-        shutil.copytree(os.path.join(REPO, 'docs', 'style'), style)
+        style = os.path.join(self.repo.root, 'assets', 'style')
+        os.remove(os.path.join(self.repo.root, 'assets'))
+        shutil.copytree(os.path.join(REPO, 'assets', 'style'), style)
         self.assertEqual(self.key(), before)
         with open(os.path.join(style, 'tokens.json'), 'a') as fh:
             fh.write('\n')

@@ -440,7 +440,7 @@ class Repository(Place):
                 self.svgs[name] = [at(b.root, box, 'out', name), at(b.root, box, name), at(b.zone, name)]
             self.svgs['map.svg'] = [at(b.root, box, 'preview', 'map.svg') for box in ('decor-in', 'agent-in')] + [
                 at(b.zone, 'map.svg')]
-        self.css, self.stencils = at(repo, 'docs/style/tokens.css'), at(repo, 'assets/stencils/stencils.svg')
+        self.css, self.stencils = at(repo, 'assets/style/tokens.css'), at(repo, 'assets/stencils/stencils.svg')
         self.out = at(b.root, 'views')
 
     def stamp(self, path):

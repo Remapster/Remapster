@@ -29,7 +29,7 @@ Q = None                                     # svgq, set by svgq.helper when it 
 
 ALONG_PX, ALONG_LEN = 4.0, 16.0              # a leader within 4 px of a line for over 16 px runs along it
 BESIDE_PX = 12.0                             # a leader within 12 px of another for over 16 px runs beside it
-WALL_HALF = 1.5                              # half a drawn wall's stroke (docs/style/tokens.css, rm-s-wall_built)
+WALL_HALF = 1.5                              # half a drawn wall's stroke (assets/style/tokens.css, rm-s-wall_built)
 ON_WALL_LEN = 8.0                            # px of a wall a fill may touch before decor-check names it
 STICKS_OUT = 0.3                             # a decor line with no more of its length than this outside a room is the room's
 FAR_PX, FAR_ELSE = {'building': 40.0, 'door': 40.0, 'callout': 40.0, 'exit': 80.0}, 100.0   # px a label with no leader

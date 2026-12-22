@@ -1,8 +1,8 @@
-"""Validate ornament map and theme files against ornament.schema.json, then check what the schema cannot:
+"""Validate ornament map and theme files against docs/ornaments/ornament.schema.json, then check what the schema cannot:
 override ids exist, merged (generated + override) ornaments still validate, ids are unique, and every
 style key resolves in the theme chain.
 
-    uv run --with jsonschema python3 -I docs/ornaments/validate.py docs/ornaments/examples/*.json
+    uv run --with jsonschema python3 -I tools/ornaments/validate.py docs/ornaments/examples/*.json
 """
 import copy
 import json
@@ -12,7 +12,7 @@ import sys
 import jsonschema
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCHEMA = json.load(open(os.path.join(HERE, 'ornament.schema.json')))
+SCHEMA = json.load(open(os.path.join(HERE, '..', '..', 'docs', 'ornaments', 'ornament.schema.json')))
 
 
 def sub_validator(name):

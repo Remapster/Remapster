@@ -1,14 +1,13 @@
-"""Default parameters, per-zone kinds and art styles. metadata/mapgen/<map>.json overrides any of them per map
-(<map>: zonefile.data_name)."""
+"""Default parameters, per-zone kinds and art styles. zones/<zone>/<id>/settings.json overrides any of them per map."""
 import copy
 import json
 import os
 
 import numpy as np
 
-from . import zonefile
+from .bundle import zone_dir
 
-SETTINGS_DIR = 'metadata/mapgen'
+SETTINGS = 'settings.json'          # in the map's folder of zones/
 
 DEFAULTS = {
     # Floor rule (POC): a triangle is floor if its normal is within 50 degrees of up and its wall bit is clear.
@@ -55,7 +54,7 @@ def floor_cos(params):
 
 
 def settings_path(map_key, repo='.'):
-    return os.path.join(repo, SETTINGS_DIR, f'{zonefile.data_name(map_key, repo)}.json')
+    return os.path.join(zone_dir(map_key, repo), SETTINGS)
 
 
 def load_settings(map_key, repo='.'):

@@ -30,7 +30,7 @@ local function tempdir(keep)
 end
 
 -- Port Jeuno (246) entities. Ids and indices are the DAT's; home point positions are the hand-placed
--- markers of metadata/zones/246.json run back through client map record 246/0.
+-- markers of addons/remapster/metadata/zones/246.json run back through client map record 246/0.
 local ZONE = 246
 local function npc_id(zone, index) return 0x1000000 + zone * 0x1000 + index end
 local function jeuno_mobs()

@@ -139,9 +139,9 @@ class PlaceTests(unittest.TestCase):
         self.repo = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.repo)
         here = os.path.dirname(os.path.abspath(__file__))
-        tokens = os.path.join(self.repo, 'docs', 'style')
+        tokens = os.path.join(self.repo, 'assets', 'style')
         os.makedirs(tokens)
-        shutil.copyfile(os.path.join(here, '..', '..', '..', 'docs', 'style', 'tokens.json'),
+        shutil.copyfile(os.path.join(here, '..', '..', '..', 'assets', 'style', 'tokens.json'),
                         os.path.join(tokens, 'tokens.json'))
         self.zone = os.path.join(self.repo, 'zones', '9', '3')
         os.makedirs(self.zone)

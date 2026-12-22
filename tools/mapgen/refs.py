@@ -26,7 +26,7 @@ from . import imgio
 from . import made as MADE
 from . import zonefile
 
-ART_DIR = 'img/maps'
+ART_DIR = 'addons/remapster/img/maps'
 SHIFT_MAX = 4.0       # map units searched each way for the client map's shift
 SHIFT_STEP = 0.25     # map units: 1 px at 2048
 SHIFT_FIT = 7.0       # grey levels of 255 the lines must be darker than their surroundings along the edge. Six maps

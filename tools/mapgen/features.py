@@ -6,7 +6,7 @@ centre and kind (door `_`, zone_line `z`, sub_area `m`, lift `@`, event `e`). A 
 direction. Hand-placed and generated markers become `marker` points; where both exist the hand-placed one wins
 (owner's rule) and notes the generated one it replaced.
 
-Exit ornaments go into the `generated` section of metadata/ornaments/<map>.json (docs/ornaments/format.md): one
+Exit ornaments go into the `generated` section of zones/<zone>/<id>/ornaments.json (docs/ornaments/format.md): one
 `exit.zone_line` per destination cluster, one `exit.residential` per Mog House cluster, and one `exit.passage_stub`
 per departure box. `manual` and `overrides` are never touched; override ids the run no longer makes are listed in
 `generator.orphans`.
@@ -24,8 +24,8 @@ from shapely.geometry import Point, Polygon
 
 from tools.gatherers.gatherers import RidLinks
 
-from . import collision, zonefile
-from .bundle import feature
+from . import collision
+from .bundle import feature, zone_dir
 from .frame import project, remapster_entry, zone_doc
 from .params import TOWNS, settings_path
 
@@ -39,12 +39,13 @@ GRID_FRAME = (16.0, 496.0)  # map units: the grid's frame (64 to 1984 px), draw.
 FRAME_MARGIN = 1.0          # map units (4 px) a label's text keeps inside the frame (2026-12-21; svgq's FRAME_MARGIN)
 TEXT_EM, TEXT_PAD = 0.6, 0.5    # font sizes a glyph, on the safe side (svgq has each letter), and a margin (map units)
 MARKER_PAIR_PX = 250      # 2048 px: a generated marker this close to a hand-placed one of its family is the same one
-ORNAMENTS_DIR = 'metadata/ornaments'
+ORNAMENTS = 'ornaments.json'          # in the map's folder of zones/
+GENERATED = 'addons/remapster/metadata/generated/markers'
 
 
 def ornaments_path(bundle, repo='.'):
     """The map's committed ornament file, for the maps that have one."""
-    return os.path.join(repo, ORNAMENTS_DIR, f'{zonefile.data_name(bundle.map, repo)}.json')
+    return os.path.join(zone_dir(bundle.map, repo), ORNAMENTS)
 
 _links = weakref.WeakKeyDictionary()
 
@@ -191,7 +192,7 @@ def load_markers(frame, repo='.'):
     if not entry:
         return [], 2048
     hand = [m for m in entry.get('markers') or () if 'x' in m and 'y' in m]
-    gp = os.path.join(repo, 'metadata', 'generated', 'markers', f'{frame["zone"]}.json')
+    gp = os.path.join(repo, GENERATED, f'{frame["zone"]}.json')
     gen = []
     if os.path.exists(gp):
         with open(gp, encoding='utf-8') as fh:
@@ -427,7 +428,7 @@ def write_ornaments(bundle, frame, feats, client, repo='.', write_repo=True):
 
 def save_ornaments(bundle, frame, gen, client_date, repo='.', write_repo=True):
     """Rewrite the `generated` section of the map's ornament file; keep `manual` and `overrides`, and list override
-    ids the run no longer makes in `generator.orphans`. The committed file, metadata/ornaments/<map>.json, is written
+    ids the run no longer makes in `generator.orphans`. The committed file, zones/<zone>/<id>/ornaments.json, is written
     only for maps with a settings file (maps being generated, 245 today) or an ornament file already; every map gets
     the bundle copy ornaments.json, so regress never writes into the repo for the other maps."""
     path = ornaments_path(bundle, repo)

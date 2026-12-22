@@ -1,6 +1,6 @@
 """Measure colours and line widths off the hand-drawn maps for the style sheet.
 
-Run from the repo root:  python3 -I docs/style/measure.py [--crops DIR]
+Run from the repo root:  python3 -I tools/style/measure.py [--crops DIR]
 Prints JSON: one entry per sample with the measured value. With --crops, also saves each sample box
 as a PNG so you can check that the box holds what its name says.
 
@@ -20,7 +20,7 @@ from collections import Counter
 import numpy as np
 from PIL import Image
 
-MAPS = 'img/maps'
+MAPS = 'addons/remapster/img/maps'
 
 # name: (kind, [(map, box), ...], extra)
 SAMPLES = {

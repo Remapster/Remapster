@@ -24,9 +24,9 @@ ended (slot_files: the traced walls, the cartographer's drawing.svg, the decorat
 composed map.svg) and keeps each new version, so the page can replay them; it goes with the run when it is archived.
 And an archived run, extracted back into runs/ by its button (refused while that map has a run).
 
-**What it never serves.** Anything outside those folders (a link out of them included), anything under img/maps, an
-art.* file (the cache's ref/art.png), a ref/ folder, a path with `..`, and file types other than TYPES. Agents in their
-sandboxes can reach localhost too: the page strips scripts and event attributes from the SVGs it draws.
+**What it never serves.** Anything outside those folders (a link out of them included), anything under the addon's img/maps
+or assets/examples, an art.* file (the cache's ref/art.png), a ref/ folder, a path with `..`, and file types other than
+TYPES. Agents in their sandboxes can reach localhost too: the page strips scripts and event attributes from the SVGs it draws.
 """
 import base64
 import contextlib
@@ -82,7 +82,7 @@ VIEW = {'surveyor': ('walls',), 'cartographer': ('drawing',), 'decorator': ('dec
 GALLERY = 48                                # pictures shown, the newest
 PICTURES = ('.png', '.webp')
 CAMERA = 96                                 # px around a camera view's place, the box the map zooms to
-NEVER = re.compile(r'(^|/)(img/maps|ref)(/|$)|(^|/)art\.[^/]*$', re.I)
+NEVER = re.compile(r'(^|/)(img/maps|assets/examples|ref)(/|$)|(^|/)art\.[^/]*$', re.I)
 HEADER = 'X-Remapster'                      # a POST needs it: a page of another site cannot send it without asking
 ZONE_KEY = re.compile(r'(\d+)/' + ZR.FOLDER)   # the page's key of a zone run's zone review: its folder runs/<zone>/zone/
 AT_WORK = ('cut', 'maps', 'review', 'debrief')   # the states of a zone run that has not ended
@@ -92,7 +92,7 @@ AT_WORK = ('cut', 'maps', 'review', 'debrief')   # the states of a zone run that
 
 def blocked(rel):
     """Whether a path (/ separators) may never be served or extracted: empty, absolute, with `.` or `..` or an empty
-    part, under img/maps or a ref/ folder, or an art.* file."""
+    part, under img/maps, assets/examples or a ref/ folder, or an art.* file."""
     parts = rel.split('/')
     return not rel or rel.startswith('/') or '\\' in rel or any(p in ('', '.', '..') for p in parts) or \
         bool(NEVER.search(rel))

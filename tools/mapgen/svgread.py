@@ -24,8 +24,8 @@ SHAPES = {'path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse'}
 ALLOWED = SHAPES | {'g', 'use', 'desc', 'title'}
 FORBIDDEN = {'image', 'foreignObject', 'script', 'style', 'iframe', 'video', 'audio', 'a', 'text', 'filter', 'pattern',
              'mask', 'clipPath', 'linearGradient', 'radialGradient', 'font', 'font-face'}
-TOKENS_CSS = 'docs/style/tokens.css'
-TOKENS = 'docs/style/tokens.json'
+TOKENS_CSS = 'assets/style/tokens.css'
+TOKENS = 'assets/style/tokens.json'
 MARKERS_REQUIRED = ('homepoint', 'waypoint', 'survival')
 # yalm (lengths) and yalm² (areas): the floor's core (eroded by `core`) and reference outline (closed at `close`,
 # holes under `hole` filled), the shapes a drawing is measured against (SPEC 9.3)

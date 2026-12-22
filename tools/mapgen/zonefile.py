@@ -5,7 +5,8 @@ root's runs/ and cache/. The id is the number the game itself gives the map and 
 
 - `9/3` (or `9-3`) is the game's map 3 of zone 9.
 - `9` is the zone's map, where the zone has one to draw.
-- `9_3` is Remapster's map 3, the way img/maps names its pictures: the commands look its game map up here and say which it is.
+- `9_3` is Remapster's map 3, the way the addon's img/maps names its pictures: the commands look its game map up here
+  and say which it is.
 
     {"format": "remapster-zone/1", "zone": 9, "name": "Pso'Xja",
      "maps": [{"id": 1, "name": null, "remapster": 1, "image": "9_1.png", "linked_by": "zone file id"}, ...],
@@ -13,8 +14,8 @@ root's runs/ and cache/. The id is the number the game itself gives the map and 
 
 Where each field comes from (`mapgen zones` writes them again; it keeps what people wrote):
 - `id`: the client's map records (FFXiMain.dll, tools/gatherers/dat.py);
-- `remapster`, `image`: the map's place, from 1, in `maps` of metadata/zones/<zone>.json, and its `bg`, a file of img/maps.
-  null: Remapster has no map for it. One Remapster map may show two of the game's (9/8 and 9/9 are its map 16);
+- `remapster`, `image`: the map's place, from 1, in `maps` of the addon's (addons/remapster/) metadata/zones/<zone>.json, and its `bg`, a file
+  of its img/maps. null: Remapster has no map for it. One Remapster map may show two of the game's (9/8 and 9/9 are its map 16);
 - `linked_by`: what ties the two: `zone file id` (the `id` there), `zone file dat path` (its picture's DAT is the record's)
   or `only record` (both have one map);
 - `name` of the zone: the comment on the first line of metadata/zones/<zone>.json; null without one;
@@ -24,7 +25,7 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what peo
   drawn as part of that map. `"empty": true`: the game has the map, but no geometry of it. A marked map is not one to draw,
   so `50` is 50/0; naming it whole (`50/1`) still works.
 
-Old data keeps Remapster's numbers: metadata/, img/, and names from before 2026-12 (`map1` in old archives, old_id).
+Old data keeps Remapster's numbers: the addon's metadata/ and img/, and names from before 2026-12 (`map1` in old archives, old_id).
 """
 import json
 import os
@@ -152,8 +153,7 @@ def entry(key, repo='.'):
 
 
 def data_name(key, repo='.'):
-    """The stem of the map's files in metadata/mapgen/ and metadata/ornaments/ (<stem>.json): its picture's in img/maps, as
-    always (`245`, `151_1`). `9-3` for a map Remapster has no picture of, or one it shares with another map."""
+    """The stem of the map's picture in the addon's img/maps (`245`, `151_1`). `9-3` for a map Remapster has no picture of, or one it shares with another map."""
     zone, mid = resolve(key, repo)
     doc = load(zone, repo)
     if doc is None:

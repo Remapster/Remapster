@@ -28,7 +28,7 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
 - walkable.geojson (every role's, the surveyor's too): the walkable floor of each level and the rooms' floors, its
   `walkable` and `interior` features only (in px for the roles in px), and walkable.floor-L<k>.png, a picture of each
   level's floor on the 2048 px grid: inputs, to tell walkways from decoration and scenery; no check reads them;
-- gallery/: the wall-simplification examples of docs/mapgen/gallery (pinned like the style files) and their
+- gallery/: the wall-simplification examples of assets/examples/gallery (pinned like the style files) and their
   texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn, its caption in
   gallery.json too (SPEC 9.5);
 - the cartographer: its previous drawing.svg, or the prepared file to start from (layout.prepared: the canvas, the
@@ -111,12 +111,12 @@ SVGQ_PARTS = [('svglabels.py', 'tools/mapgen/agent/svglabels.py'),   # svgq's co
 COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), *SVGQ,
                *SVGQ_PARTS, SVGEDIT,
                ('style/style-sheet.md', 'docs/style/style-sheet.md')]
-TOKENS, TOKENS_CSS = 'docs/style/tokens.json', 'docs/style/tokens.css'
+TOKENS, TOKENS_CSS = 'assets/style/tokens.json', 'assets/style/tokens.css'
 WITHHELD = ('edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
 WALKABLE = 'walkable.geojson'               # the walkable floor by level and the rooms: every role's input (Akaden)
 WALK_KINDS = ('walkable', 'interior')       # of its features: not the floor nobody walks, the edges or the water
 ROOMS = 'rooms.geojson'                     # the rooms' floors from walkable.geojson, no street floor (SPEC 22.8)
-GALLERY = 'docs/mapgen/gallery'
+GALLERY = 'assets/examples/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
 CHECK_PARAMS = ('art_style', 'client_style')
 FINDINGS = 'findings.json'                  # the map's findings, placed
@@ -195,8 +195,10 @@ ORDER = tuple(ROLES)
 # The zone reviewer (zonereview.py) works on a zone, not on a map: it is in no map's order.
 ZONE_REVIEWER = 'zone-reviewer'
 ROLES[ZONE_REVIEWER] = Role(ZONE_REVIEWER, 'review-in', None, ('review-delta.json',), (), (), draws=False)
-TRACES = re.compile(r'mapgen\.agent|img/maps|art\.png|spalose|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
+TRACES = re.compile(r'mapgen\.agent|img/maps|assets/examples|art\.png|spalose|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
 TEXT = ('.md', '.json', '.geojson', '.txt', '.svg')
+# The folders of the hand-drawn maps and of their crops, wherever they stand (addons/remapster/img/maps): refs.ART_DIR
+DRAWN = ('img/maps', 'assets/examples')
 
 
 def sha(path):
@@ -1621,7 +1623,7 @@ def _bad_names(rels, zone, writable=False):
     out = []
     for rel in rels:
         name = rel.rsplit('/', 1)[-1]
-        if name == 'art.png' or 'img/maps' in rel or name.startswith('art.'):
+        if name == 'art.png' or any(d in rel for d in DRAWN) or name.startswith('art.'):
             out.append((rel, 'an art file'))
         if name in WITHHELD and not (name == 'floor.geojson' and (writable or top_of(rel) in WRITABLE)):
             out.append((rel, 'the checks\' reference floor'))
@@ -1643,7 +1645,7 @@ def _strays(folder, listed, zone, skip=()):
             rel = os.path.relpath(os.path.join(d, name), folder).replace(os.sep, '/')   # as MANIFEST.txt spells it
             if rel == 'MANIFEST.txt' or rel in skip and rel not in listed:
                 continue
-            if name == 'art.png' or 'img/maps' in rel or name.startswith('art.'):
+            if name == 'art.png' or any(d in rel for d in DRAWN) or name.startswith('art.'):
                 problems.append(f'{rel}: an art file in the sandbox')
             if name in WITHHELD and not (name == 'floor.geojson' and top_of(rel) in WRITABLE):
                 problems.append(f'{rel}: the floor is the checks\' reference only, never in a sandbox')

@@ -128,7 +128,7 @@ class Base(unittest.TestCase):
         write_image(self.dir, 'gamemap', marked(512, RED, (255, 255, 255, 255), (16, 0)), shift={'px_2048': [16, 0]})
         write_image(self.dir, 'water', marked(512, (100, 100, 100), (0, 0, 0, 0)), height={'min': 0.0, 'max': 1.0})
         os.makedirs(os.path.join(self.dir, 'style', 'stencils'))
-        with open(os.path.join(REPO, 'docs/style/tokens.css'), encoding='utf-8') as fh:
+        with open(os.path.join(REPO, 'assets/style/tokens.css'), encoding='utf-8') as fh:
             css = ''.join(re.findall(r'^\.rm-[sfc]-.*\n', fh.read(), re.M))       # as agent-in places it: px only
         with open(os.path.join(self.dir, 'style', 'tokens.css'), 'w') as fh:
             fh.write(css)
@@ -669,7 +669,7 @@ class Limits(Base):
         for path in (XIMAP, os.path.join(HERE, '..', 'ximap_repo.py')):
             with open(path, encoding='utf-8') as fh:
                 text = fh.read()
-            for word in ('img/maps', 'art.png', "'ref'", 'art_path'):
+            for word in ('img/maps', 'assets/examples', 'art.png', "'ref'", 'art_path', 'ART_DIR'):
                 self.assertNotIn(word, text, path)
 
 

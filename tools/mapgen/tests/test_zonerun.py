@@ -478,9 +478,9 @@ class Texts(Zone):
         here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
         self.assertEqual([zone_name(here, z) for z in (173, 9, 172, 99999)], ['Korroloka Tunnel', "Pso'Xja", 'Zeruhn Mines', ''])
         self.zone_says(1)
-        with open(os.path.join(self.root, 'metadata', 'world.json'), 'w') as fh:
+        with open(os.path.join(self.root, 'addons', 'remapster', 'metadata', 'world.json'), 'w') as fh:
             fh.write('{ "children": [\n  { "zone": 90, }, // Another\n  { "zone": 900, }, // Made-up Tunnel\n] }\n')
-        for z in (os.path.join(self.root, 'metadata', 'zones', '900.json'),):
+        for z in (os.path.join(self.root, 'addons', 'remapster', 'metadata', 'zones', '900.json'),):
             if os.path.exists(z):
                 os.remove(z)
         self.assertEqual(self.zone(), 0)

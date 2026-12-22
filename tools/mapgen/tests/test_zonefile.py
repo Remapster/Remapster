@@ -50,7 +50,7 @@ class Keys(unittest.TestCase):
             with self.assertRaises(Z.NoMap):
                 Z.key_of('900_2', d)
 
-    def test_the_files_of_metadata_keep_remapsters_names(self):
+    def test_the_addons_pictures_keep_remapsters_names(self):
         self.assertEqual([Z.data_name(k, REPO) for k in ('245', '151/1', '238/1', '9/2')], ['245', '151_1', '238_1', '9_3'])
         self.assertEqual([Z.data_name(k, REPO) for k in ('9/8', '9/16')], ['9-8', '9-16'])      # one picture for two; none
 
@@ -127,10 +127,10 @@ class Ignored(unittest.TestCase):
         self.assertEqual(set(paths) - self.ignored(paths), set())
 
     def test_nothing_committed_is_ignored(self):
-        got = subprocess.run(['git', 'ls-files', 'zones', 'docs/mapgen'], cwd=REPO, capture_output=True, text=True)
+        got = subprocess.run(['git', 'ls-files', 'zones', 'assets/examples/gallery'], cwd=REPO, capture_output=True, text=True)
         paths = got.stdout.split('\n')[:-1]
         self.assertGreater(len(paths), 200)
         self.assertEqual(self.ignored(paths), set())
         own = [f'zones/9/3/{n}' for n in ('frame.json', 'heightmap.L0.webp', 'heightmap.L0.json', 'walkable.geojson',
-                                          'drawing.svg', 'decor.svg', 'map.svg', 'trim.json', 'notes/surveyor.md', 'renders/map.webp')]
+                                          'drawing.svg', 'decor.svg', 'map.svg', 'trim.json', 'notes/surveyor.md', 'renders/map.webp', 'settings.json', 'ornaments.json')]
         self.assertEqual(self.ignored([*own, 'zones/9/zone.json']), set())

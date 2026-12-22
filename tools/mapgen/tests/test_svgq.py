@@ -347,7 +347,7 @@ class LintTests(Folder):
 class LabelTests(Folder):
     def test_boxes_match_compose(self):
         """svgq lays a label out as draw.label_layout does, at 4 px a map unit, for every type, alignment and wrap."""
-        tokens = json.load(open(os.path.join(REPO, 'docs', 'style', 'tokens.json')))
+        tokens = json.load(open(os.path.join(REPO, 'assets', 'style', 'tokens.json')))
         self.assertEqual({k: v['size_px'] for k, v in tokens['labels'].items() if k != 'note'},
                          {k: v[0] for k, v in Q.LABEL_SIZE.items()})
         self.assertEqual({k: v.get('sub_size_px') for k, v in tokens['labels'].items() if k != 'note'},
@@ -376,7 +376,7 @@ class LabelTests(Folder):
             np.testing.assert_allclose(np.array(ours.exterior.coords), np.array(theirs.exterior.coords) * 4,
                                        atol=1e-6, err_msg=json.dumps(lab))
         exit_ = {'type': 'exit', 'anchor': {'map': [0, 0]}, 'label': {'text': {'key': 'zone.name', 'args': {'zone': 2}}}}
-        self.assertEqual(Q.label_layout(exit_)['lines'], ["Carpenter's Landing"])     # read from metadata/zones
+        self.assertEqual(Q.label_layout(exit_)['lines'], ["Carpenter's Landing"])     # read from the addon's metadata
         root, names = Q.repo_root, dict(Q._NAMES)
         try:                                       # a sandbox: no repository, so the exit's text is unknown
             Q.repo_root, Q._NAMES = (lambda: None), {}
@@ -464,7 +464,7 @@ class LabelTests(Folder):
 
     def test_leaders_are_level(self):
         """245's F021: from a bend at the text's own height the leader runs level; a step or a slight slant is told."""
-        frame, tokens = {'zone': 1, 'remapster_map': 1}, json.load(open(os.path.join(REPO, 'docs', 'style', 'tokens.json')))
+        frame, tokens = {'zone': 1, 'remapster_map': 1}, json.load(open(os.path.join(REPO, 'assets', 'style', 'tokens.json')))
         for dy in (0, 1.7, -3, 40):
             lab = {'id': 'a', 'type': 'building', 'anchor': {'map': [400, 800]},
                    'label': {'text': 'Inn', 'offset': [200, -100], 'align': 'left'},

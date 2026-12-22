@@ -13,7 +13,7 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
   such as two terraces joined by a stair, or a deck over a street parted from it by a drop no wall follows), 12-band
   isobands in fields and the hillshade in fields;
 - the token wobble on natural `rm-m-wall` lines in fields, and on every such line of an area-layout drawing;
-- the grid, and the labels with leaders and line breaks: the exit ornaments of metadata/ornaments/<map>.json plus the
+- the grid, and the labels with leaders and line breaks: the exit ornaments of zones/<zone>/<id>/ornaments.json plus the
   agent's labels, which are written into its `generated` section with the rule `mapgen.agent`. An exit label in
   labels.json (the exit's id, type `exit`; agent-in seeds the missing ones, `exit_labels`) replaces the generated one
   on the map only: the ornament file keeps the generated one. The passage stubs stay.
@@ -22,7 +22,7 @@ compose.json reports, besides the counts, the layer contract ids map.svg lacks (
 never a failure.
 
 Then, from the previous map.svg: every `.art` subtree, unknown top-level layers, `<defs>` children not named `rm-*`
-and Inkscape's namedview are copied through, and the hide hook (`hidden` in metadata/mapgen/<map>.json) sets
+and Inkscape's namedview are copied through, and the hide hook (`hidden` in zones/<zone>/<id>/settings.json) sets
 display="none" on the generated elements it lists.
 
 The heights, the tone and the hillshade depend on drawing.svg, the height maps, the frame, the tokens and the code
@@ -76,9 +76,9 @@ from .params import load_settings
 
 log = logging.getLogger('mapgen')
 
-TOKENS = 'docs/style/tokens.json'
-TOKENS_CSS = 'docs/style/tokens.css'
-VALIDATE = 'docs/ornaments/validate.py'
+TOKENS = 'assets/style/tokens.json'
+TOKENS_CSS = 'assets/style/tokens.css'
+VALIDATE = 'tools/ornaments/validate.py'
 NS = {'svg': 'http://www.w3.org/2000/svg', 'inkscape': 'http://www.inkscape.org/namespaces/inkscape',
       'sodipodi': 'http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd', 'rm': 'urn:remapster',
       'xlink': 'http://www.w3.org/1999/xlink'}
@@ -150,7 +150,7 @@ def gen_ids(levels, repo='.'):
 
 
 def merge_patch(target, patch):
-    """RFC 7386, as docs/ornaments/validate.py."""
+    """RFC 7386, as tools/ornaments/validate.py."""
     if not isinstance(patch, dict):
         return copy.deepcopy(patch)
     out = copy.deepcopy(target) if isinstance(target, dict) else {}
@@ -180,7 +180,7 @@ def agent_ornament(lab):
 def ornament_validator(path):
     spec = importlib.util.spec_from_file_location('ornament_validate', path)
     mod = importlib.util.module_from_spec(spec)
-    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True      # docs/ornaments/__pycache__ is committed
+    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True      # no bytecode beside the validator
     try:
         spec.loader.exec_module(mod)
     finally:
@@ -1237,7 +1237,7 @@ def apply_hidden(root, hidden):
 
 
 def hidden_ids(map_key, repo='.'):
-    """The hide hook's ids: `hidden: []` in metadata/mapgen/<map>.json."""
+    """The hide hook's ids: `hidden: []` in zones/<zone>/<id>/settings.json."""
     return set(load_settings(map_key, repo).get('hidden', []))
 
 

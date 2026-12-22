@@ -1,7 +1,7 @@
 """The pipeline's settings a person tunes for a PC (Akaden, 2026-12-21; SPEC 29), and `mapgen config`, which shows them.
 Our own code.
 
-The defaults are in pipeline.settings.json at the repository root, committed. A PC's own value goes under the same key in
+The defaults are in mapgen.settings.json at the repository root, committed. A PC's own value goes under the same key in
 local.settings.json (git ignores it): this checkout's, else, in a git worktree, the main checkout's, so one edit there
 holds for every worktree that does not say otherwise. A benchmark would write its limits there too. A new setting needs a
 line in SETTINGS and one in the file; one that nothing reads has no place in either.
@@ -15,7 +15,7 @@ import time
 from .bundle import SETTINGS as LOCAL
 from .bundle import local_settings
 
-DEFAULTS = 'pipeline.settings.json'
+DEFAULTS = 'mapgen.settings.json'
 CODE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 

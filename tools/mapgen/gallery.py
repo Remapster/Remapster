@@ -1,13 +1,13 @@
 """The wall-simplification gallery (SPEC 9.5): side-by-side crops of the measured data and Spalose's art at the same
 spot, from maps other than the one being drawn, so the agent sees how real geometry becomes simple hand-drawn lines.
 
-docs/mapgen/gallery/gallery.json lists the spots (map key, level, centre and size in map units, caption). `build`
+assets/examples/gallery/gallery.json lists the spots (map key, level, centre and size in map units, caption). `build`
 writes, per spot:
-- docs/mapgen/gallery/<map>-<id>.webp: the height map crop beside the art crop (committed; the height map is our
+- assets/examples/gallery/<map>-<id>.webp: the height map crop beside the art crop (committed; the height map is our
   own measurement, like zones/*/heightmap.*);
 - <work root>/cache/gallery/<map>-<id>.texture.png: the texture map crop beside the same two (Square Enix-derived
   render: never committed);
-and docs/mapgen/gallery/contact.webp, every committed pair with its caption.
+and assets/examples/gallery/contact.webp, every committed pair with its caption.
 
 The art crop is taken at the art's measured offset (check's best edge shift), so both halves show the same place.
 """
@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 from . import imgio
 from .bundle import Bundle, work_root
 
-GALLERY = 'docs/mapgen/gallery'
+GALLERY = 'assets/examples/gallery'
 INDEX = f'{GALLERY}/gallery.json'
 PX = 384                  # px per half of a pair
 QUALITY = 80              # webp quality of the committed images

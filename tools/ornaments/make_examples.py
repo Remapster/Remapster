@@ -1,13 +1,13 @@
-"""Cut the example crops in docs/ornaments/examples/ from the hand-drawn maps.
+"""Cut the example crops in assets/examples/ornaments/ from the hand-drawn maps.
 
-Run from the repo root: python3 -I docs/ornaments/make_examples.py
+Run from the repo root: python3 -I tools/ornaments/make_examples.py
 Boxes are (x, y, w, h) in the 2048 px art; each crop is scaled to at most MAX_W px wide and saved as JPEG.
 """
 import os
 
 from PIL import Image
 
-OUT = 'docs/ornaments/examples'
+OUT = 'assets/examples/ornaments'
 MAX_W = 320
 CROPS = {
     # map furniture
@@ -60,7 +60,7 @@ CROPS = {
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, (m, (x, y, w, h)) in CROPS.items():
-        im = Image.open(f'img/maps/{m}.png').convert('RGB').crop((x, y, x + w, y + h))
+        im = Image.open(f'addons/remapster/img/maps/{m}.png').convert('RGB').crop((x, y, x + w, y + h))
         if im.width > MAX_W:
             im = im.resize((MAX_W, round(im.height * MAX_W / im.width)), Image.LANCZOS)
         im.save(os.path.join(OUT, f'{name}.jpg'), quality=65, optimize=True)

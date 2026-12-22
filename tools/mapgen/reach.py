@@ -395,7 +395,7 @@ def rid_boxes(client, zone):
 
 
 def extra_seeds(settings):
-    """Seeds from metadata/mapgen/<map>.json: [{"x":, "n":, "h":, "why":}] in world yalms, h up."""
+    """Seeds from zones/<zone>/<id>/settings.json: [{"x":, "n":, "h":, "why":}] in world yalms, h up."""
     return [Box(f's{k}', 's', d['x'], d['n'], d['h'], (1.0, 2.0, 1.0)) for k, d in enumerate(settings.get('seeds', []))]
 
 

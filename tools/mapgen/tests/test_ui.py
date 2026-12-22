@@ -72,6 +72,17 @@ class Guard(Base):
         self.assertIsNone(ui.resolve(self.b.root, 'img/maps/900.svg'))
         self.assertIsNone(ui.resolve(self.b.root, 'IMG/Maps/900.svg'))
 
+    def test_the_hand_drawn_maps_are_refused_where_they_stand_now(self):
+        """refs.ART_DIR and the crops of assets/examples, by path and through a link."""
+        from tools.mapgen import refs
+        for i, folder in enumerate((refs.ART_DIR, 'assets/examples/style', 'assets/examples/ornaments')):
+            put(os.path.join(self.b.root, *folder.split('/'), '900.png'))
+            self.assertIsNone(ui.resolve(self.b.root, f'{folder}/900.png'))
+            self.assertIsNone(ui.resolve(self.b.root, f'{folder.upper()}/900.png'))
+            self.assertIsNone(ui.resolve(os.path.join(self.b.root, *folder.split('/')), '900.png'))
+            os.symlink(os.path.join(self.b.root, *folder.split('/'), '900.png'), os.path.join(self.b.root, f'game{i}.png'))
+            self.assertIsNone(ui.resolve(self.b.root, f'game{i}.png'))
+
     def test_ref_art_png_is_refused(self):
         self.assertIsNone(ui.resolve(self.b.cache, 'ref/art.png'))
         put(os.path.join(self.b.cache, 'extract', 'art.png'))
@@ -170,7 +181,8 @@ class Server(Base):
     def test_files(self):
         got = self.get(f'/file?w={self.w}&map=900&area=run&path=agent-in/out/drawing.svg')
         self.assertEqual(got, (200, MAP.encode()))
-        for path in ('ref/art.png', '..%2Fwork%2Fcache%2F900%2F0%2Fref%2Fart.png', 'img/maps/900.png'):
+        for path in ('ref/art.png', '..%2Fwork%2Fcache%2F900%2F0%2Fref%2Fart.png', 'img/maps/900.png',
+                     'addons/remapster/img/maps/900.png', 'assets/examples/style/900.png'):
             self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=cache&path={path}')[0], 404, path)
         self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=run&path=..%2F..%2F..%2F..%2Flocal.settings.json')[0], 404)
 
@@ -220,7 +232,8 @@ class Extract(Base):
         with tarfile.open(path, 'w:xz') as tf:
             for arc, data in (('900/map1/run.json', b'{"state": "ended"}'), ('900/map1/ref/art.png', b'art'),
                               ('900/map1/agent-in/out/art.webp', b'art'), ('900/map1/../evil.txt', b'evil'),
-                              ('900/map1/img/maps/900.png', b'art'), ('900/map1/history.jsonl', b'{}\n')):
+                              ('900/map1/img/maps/900.png', b'art'),
+                              ('900/map1/addons/remapster/img/maps/900.png', b'art'), ('900/map1/history.jsonl', b'{}\n')):
                 info = tarfile.TarInfo(arc)
                 info.size = len(data)
                 tf.addfile(info, io.BytesIO(data))
