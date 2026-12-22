@@ -12,7 +12,7 @@ root's runs/ and cache/. The id is the number the game itself gives the map and 
      "maps": [{"id": 1, "name": null, "remapster": 1, "image": "9_1.png", "linked_by": "zone file id"}, ...],
      "remapster_only": [{"remapster": 2, "image": "9_2.png"}, ...]}
 
-Where each field comes from (`mapgen zones` writes them again; it keeps what people wrote):
+Where each field comes from (`mapgen zones` writes them again; it keeps what the editors wrote):
 - `id`: the client's map records (FFXiMain.dll, tools/gatherers/dat.py);
 - `remapster`, `image`: the map's place, from 1, in `maps` of the addon's (addons/remapster/) metadata/zones/<zone>.json, and its `bg`, a file
   of its img/maps. null: Remapster has no map for it. One Remapster map may show two of the game's (9/8 and 9/9 are its map 16);
@@ -20,8 +20,8 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what peo
   or `only record` (both have one map);
 - `name` of the zone: the comment on the first line of metadata/zones/<zone>.json; null without one;
 - `remapster_only`: Remapster's maps that no map of the game answers to (its lift rooms in Pso'Xja, say);
-- `name` of a map: the zone's when it has one map, else null until a person gives one;
-- `same_as`, `part_of`, `empty`: a person's marks. `"same_as": "275/3"`: identical, drawn once, there. `"part_of": "50/0"`:
+- `name` of a map: the zone's when it has one map, else null until an editor gives one;
+- `same_as`, `part_of`, `empty`: an editor's marks. `"same_as": "275/3"`: identical, drawn once, there. `"part_of": "50/0"`:
   drawn as part of that map. `"empty": true`: the game has the map, but no geometry of it. A marked map is not one to draw,
   so `50` is 50/0; naming it whole (`50/1`) still works.
 
@@ -121,7 +121,7 @@ def file_name(key, repo='.'):
 
 
 def told(key, repo='.', say=None):
-    """`key_of` for a key a person typed: what it stands for is said (stderr) when it is Remapster's, or of a map with a
+    """`key_of` for a key an editor typed: what it stands for is said (stderr) when it is Remapster's, or of a map with a
     mark; SystemExit when it names no map."""
     say = say or (lambda text: print(text, file=sys.stderr))
     try:
@@ -191,7 +191,7 @@ def links(records, entries, file_ids):
 
 
 def build(zone, client, repo='.', file_ids=None):
-    """The zone's zone.json as the client and metadata/ give it, with what people wrote in the one that is there; None for
+    """The zone's zone.json as the client and metadata/ give it, with what the editors wrote in the one that is there; None for
     a zone the client has no map of."""
     from tools.gatherers.cli import zone_name
     from tools.gatherers.maps import ZONES_DIR as OLD
@@ -212,14 +212,14 @@ def build(zone, client, repo='.', file_ids=None):
         maps.append({'id': r.map_id, 'name': was.get('name') or (title if len(records) == 1 else None), 'remapster': n,
                      'image': entries[n - 1].get('bg') if n else None, 'linked_by': how,
                      **{k: was[k] for k in MARKS if was.get(k)}})
-    maps += [m for i, m in sorted(had.items()) if i not in {r.map_id for r in records}]       # a person's own (101, ...)
+    maps += [m for i, m in sorted(had.items()) if i not in {r.map_id for r in records}]       # an editor's own (101, ...)
     used = {n for n, _ in by.values()}
     rest = [{'remapster': n, 'image': e.get('bg')} for n, e in enumerate(entries, 1) if n not in used]
     return {'format': FORMAT, 'zone': zone, 'name': title, 'maps': maps, **({'remapster_only': rest} if rest else {})}
 
 
 def text(doc):
-    """zone.json with a line per map, so two people's changes to different maps merge."""
+    """zone.json with a line per map, so two editors' changes to different maps merge."""
     rows = lambda xs: '[\n' + ',\n'.join('  ' + json.dumps(x, ensure_ascii=False) for x in xs) + '\n ]'
     parts = [f' {json.dumps(k)}: ' + (rows(v) if isinstance(v, list) else json.dumps(v, ensure_ascii=False))
              for k, v in doc.items()]

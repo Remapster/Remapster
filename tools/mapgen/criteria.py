@@ -1,6 +1,6 @@
-"""SPEC 13: the criteria for an agent's drawing, as report rows for the owner (L1, L5, L7, L9, L11, L12; L13 is the
-owner's review). `measure` reads the data, the drawing in zones/.../, map.png and the art, and returns rows for check's
-report; nothing here writes outside the work root, and nothing reads the rows back into the pipeline. The rows that
+"""SPEC 13: the criteria for an agent's drawing, as report rows for the editor (L1, L5, L7, L9, L11, L12; L13 is the
+editor's review). `measure` reads the data, the drawing in zones/.../, map.png and the art, and returns rows for check's
+report; nothing here writes outside the work root, and nothing reads the rows back into mapgen. The rows that
 came from drawcheck and decorcheck (L2, L3, L4, L6, L8, the decorator's) left with them (2026-12-19); L5 and L12 are
 measured here from svgread's readers.
 

@@ -2,7 +2,7 @@
 
 Art masks, IoU, shift searches, edge distance, overlay and diff are ported from the POC's compare.py with the same
 constants. Added: interiors and water left out of the main metric, a POC-comparable metric over all floor, the
-client map as a second reference, containment of zone lines and hand-placed markers, the SVG layer check, and
+game map as a second reference, containment of zone lines and hand-placed markers, the SVG layer check, and
 report.md. Needs rsvg-convert on PATH.
 """
 import math
@@ -131,7 +131,7 @@ def art_masks(art, style='line'):
 
 
 def client_masks(img):
-    """(floor, walls) of a client map. Its floors are a cream fill lighter and bluer than the parchment, with no dark
+    """(floor, walls) of a game map. Its floors are a cream fill lighter and bluer than the parchment, with no dark
     strokes, so the floor is the fill (blue above the local parchment's median) and the walls are its boundary."""
     blue = ndimage.uniform_filter(img[..., 2].astype(float), FILL_SMOOTH)
     small = blue[::4, ::4]
@@ -146,7 +146,7 @@ def client_masks(img):
 
 
 def client_style(img, setting='auto'):
-    """Mask style for the client map: 'dark' when its border is dark (old retail images), else 'client'."""
+    """Mask style for the game map: 'dark' when its border is dark (old retail images), else 'client'."""
     if setting != 'auto':
         return setting
     rgb = img[..., :3].astype(float)
@@ -386,7 +386,7 @@ def build(bundle, client, repo='.', baselines=None):
         result['g5_outside_u2'] = ST.enclosed_outside(geo, walls, size)
     game = np.asarray(Image.open(bundle.path('ref', 'game.png')).convert('RGBA'))
     result['client'], _, _ = compare(geo, game, client_style(game, params['client_style']))
-    # The client map's shift is the one `refs` measures from its lines, not the fit of its colour fill's edge.
+    # The game map's shift is the one `refs` measures from its lines, not the fit of its colour fill's edge.
     del result['client']['edge_mean_at_best_shift']
     result['client']['best_edge_shift'] = shift = refs.client_shift(bundle)
     result['client']['recorded_shift'] = ((imgio.sidecar(bundle.cache, 'gamemap') or {}).get('shift') or {}).get('px_2048')
@@ -479,8 +479,8 @@ def _s(s):
 
 
 def criteria_md(c):
-    """SPEC 13's table for the drawing in zones/.../ (L10 and L13 are the unit test and the owner's review)."""
-    out = ['', '## Criteria for the drawing (SPEC 13)', '', '| # | value | pass |', '|---|---|---|']
+    """SPEC 13's table for the drawing in zones/.../ (L10 and L13 are the unit test and the editor's review)."""
+    out = ['', '## Checks of the drawing (SPEC 13)', '', '| # | value | pass |', '|---|---|---|']
     a = c.get('L1')
     if a:
         out.append(f'| L1 walls on the art walls | judged at {a["judged_at"]} (best shift {a["shift"]}, quadrants '
@@ -489,7 +489,7 @@ def criteria_md(c):
                    f'{_pf(a["ok"])} |')
     out.append(f'| L5 no roofs | largest spill piece yalm² {c["L5"]["largest_spill_yalm2"]} (max {CR.ROOF_MAX}) | '
                f'{_pf(c["L5"]["ok"])} |')
-    out.append('| L7 crossings | ' + '; '.join(f'{r["id"]} ({r["grid"]}) cover {r["cover"]}, hidden {r["hidden"]}, '
+    out.append('| L7 bridges | ' + '; '.join(f'{r["id"]} ({r["grid"]}) cover {r["cover"]}, hidden {r["hidden"]}, '
                                                 f'in walls {r["in_walls"]}' for r in c['L7']['rows'])
                + f' | {_pf(c["L7"]["ok"])} |')
     h = c['L9']
@@ -499,14 +499,14 @@ def criteria_md(c):
                                           else h['note']) + f' | {_pf(h["ok"])} |')
     out.append('| L10 hand work survives | unit test G10, and a run with a test path in buildings.art | see report |')
     if 'L11' in c:
-        out.append(f'| L11 the agent never saw the art | {"; ".join(c["L11"]["problems"][:5]) or "sandbox verify clean"} '
+        out.append(f'| L11 no role ever saw the art | {"; ".join(c["L11"]["problems"][:5]) or "sandbox verify clean"} '
                    f'| {_pf(c["L11"]["ok"])} |')
     d, a1 = c['L12']['drawing'], c['L12']['attempt_1']
     out.append(f'| L12 simpler than attempt 1 | drawing {d.get("vertices_per_100_yalm")} vertices per 100 yalm, '
                f'{d.get("short_share")} short, {d.get("axis_share")} on the axes; attempt 1 '
                f'{a1.get("vertices_per_100_yalm")}, {a1.get("short_share")}, {a1.get("axis_share")} | '
                f'{_pf(c["L12"]["ok"])} |')
-    out.append('| L13 human review | owner checklist | owner |')
+    out.append('| L13 human review | the editors\' checklist | editor |')
     if a and a.get('miss_regions'):
         out += ['', 'Where L1 misses (grid squares by off-art wall length at the judged shift):', '',
                 '| grid | walls | wall px | within 4 px | share of the miss |', '|---|---|---|---|---|']
@@ -530,7 +530,7 @@ def _g(name, value, target, ok):
 
 
 def shift_text(client):
-    """The G2 value: the client map's shift, or that none stands out, and whether gamemap.json holds another one."""
+    """The G2 value: the game map's shift, or that none stands out, and whether gamemap.json holds another one."""
     shift, recorded = client['best_edge_shift'], client.get('recorded_shift')
     return (f'{shift or "no shift stands out"}'
             + ('' if shift == recorded else f' (gamemap.json records {recorded or "none"}: run refs and brief again)'))
@@ -563,7 +563,7 @@ def report(bundle, frame, r):
               _g('G5 walkable outside the art\'s walls', f'{r.get("g5_outside_u2")} m.u.²', 'reviewer', 'review'),
               _g('G6 interiors separate', f'{sum(i["ok"] for i in r["interiors"])}/{len(r["interiors"])} ok',
                  'all', 'pass' if all(i['ok'] for i in r['interiors']) else 'miss'),
-              _g('G7 crossings', f'{len(g7)}: ' + ', '.join(f'{o["cover"]} {o["id"]}' for o in g7),
+              _g('G7 bridges', f'{len(g7)}: ' + ', '.join(f'{o["cover"]} {o["id"]}' for o in g7),
                  'each a level piece', 'pass' if all(o['ok'] for o in g7) else 'agent'),
               _g('G8 R0 render', 'render/R0_L0.png', 'street visible under crossbars', 'review'),
               _g('G10 hand work', 'no map.svg yet' if not ag.get('composed') else f'previous map.svg: .art copied from {", ".join(copied.get("art", [])) or "none"}, '
@@ -577,7 +577,7 @@ def report(bundle, frame, r):
         for k, v in e.items():
             if v:
                 lines.append(f'| art, edge lines: {k} ({v["px"]} px) | {_fmt(v)} |')
-    lines.append(f'| client map, walkable ({r["client"]["style"]}) | {_fmt(r["client"])} |')
+    lines.append(f'| game map, walkable ({r["client"]["style"]}) | {_fmt(r["client"])} |')
     b = r.get('baseline')
     if b:
         lines.append(f'| baseline: {b["source"]} | {_fmt(b)} |')
@@ -600,14 +600,14 @@ def report(bundle, frame, r):
               '|---|---|---|---|---|---|']
     lines += [f'| W{w["component"]} | {w["area_u2"]} | {w["h"]} | {w["touches"]} | {w["drawn"]} | '
               f'{"WARN" if w["guard"] else ""} |' for w in r['water']]
-    lines += ['', '## Interiors (G6)', '', '| sub-area | reached spans | triangles kept | area m.u.² | h | '
+    lines += ['', '## Interiors (G6)', '', '| room | reached spans | triangles kept | area m.u.² | h | '
                                             '2D overlap with street m.u.² | same floor as street m.u.² | ok |',
                                             '|---|---|---|---|---|---|---|---|']
     lines += [f'| {i["sub_area"]} | {i["reached_spans"]} | {i["kept"]}/{i["triangles"]} | {i["area_u2"]} | {i["h"]} | '
               f'{i["overlap_2d_u2"]} | {i["same_floor_u2"]} | {i["ok"]} |' for i in r['interiors']]
     if r.get('seeds'):
         lines += ['', '## Seeds', '', 'RID boxes that seed the main bake, with the floor they seed (box centre h in '
-                  'brackets). Doors that seed no bake, main or sub-area: ' + (', '.join(r['unseeded']) or 'none') + '.'
+                  'brackets). Doors that seed no bake, the main one or a room\'s: ' + (', '.join(r['unseeded']) or 'none') + '.'
                   + (f' Fallback: {r["seed_fallback"]}.' if r.get('seed_fallback') else ''), '',
                   ', '.join(f'{sd["id"]} {sd["h"]} ({sd["box_h"]})' for sd in r['seeds'])]
     lines += ['', '## Containment', '', '| what | at (map units) | distance | ok |', '|---|---|---|---|']

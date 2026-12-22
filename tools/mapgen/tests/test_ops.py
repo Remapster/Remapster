@@ -112,7 +112,7 @@ class Doctor(unittest.TestCase):
 
 class Fresh(Base):
     def drawn(self):
-        """A finished run: every output there, one low finding open, a person's note that cites a finding."""
+        """A finished run: every output there, one low finding open, an editor's remark that cites a finding."""
         self.can('decorator', 2, **{'report.md': 'mine'})
         self.review(1, [MED, LOW])
         self.review(2, changes=FIXED)
@@ -142,7 +142,7 @@ class Fresh(Base):
         self.assertEqual([f['status'] for f in doc['findings']], ['fixed', 'withdrawn'])
         self.assertEqual(N.problems(self.b), [])                           # the note's F001 still resolves
         self.assertEqual(F.take_id(doc), 'F003')
-        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')           # committed, by the owner
+        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')           # committed, by the editor
         self.assertEqual(self.git('log', '-1', '--format=%an'), 'The Owner')
         self.assertIsNotNone(archive.last_archive(self.b))
         self.assertFalse(os.path.exists(SN.path(self.b)))
@@ -163,7 +163,7 @@ class Fresh(Base):
         self.assertEqual(R.record(self.b)['loops'][0]['loop'], 2)          # a number findings.json has not used
 
     def test_the_next_run_gets_nothing_of_the_old_agents(self):
-        """No scratch, handoffs, answers or notes of theirs, in any sandbox or message; people's words are there."""
+        """No scratch, handoffs, answers or notes of theirs, in any sandbox or message; the editors' words are there."""
         for role in ('surveyor', 'cartographer', 'decorator'):
             out = {'report.md': f'OLDWORK {role} notes', 'handoff.json': json.dumps(
                 [{'id': 'h', 'for': [r for r in ('cartographer', 'decorator', 'reviewer') if r != role], 'text': 'OLDWORK handoff'}])}
@@ -210,7 +210,7 @@ class Fresh(Base):
         self.assertEqual(len(words), 2)
         with open(os.path.join(self.b.root, 'decor-in', 'brief.md')) as fh:
             brief = fh.read()
-        self.assertIn('F003', brief)                                               # a person ruled on it
+        self.assertIn('F003', brief)                                               # an editor ruled on it
         self.assertNotIn('F001', brief)                                            # fixed on a map that is gone
         self.assertIn('OLDWORK answer', F.text(F.load(self.b)))                    # the history itself is kept
 
@@ -283,7 +283,7 @@ class Fresh(Base):
         self.assertEqual(SN.load(self.b)['state'], 'ended')
 
     def test_hand_work_stays(self):
-        """What people drew in map.svg is in no other file: compose carries it over from there."""
+        """What the editors drew in map.svg is in no other file: compose carries it over from there."""
         path = os.path.join(self.b.zone, 'map.svg')
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">'
                '<g id="buildings" inkscape:groupmode="layer"><g id="buildings.art">%s</g></g></svg>')

@@ -15,16 +15,16 @@ map, with its history, across review loops, runs and `mg fresh`:
                                 "changed": ["label.east-gate"]},
                                {"by": "Akaden", "at": "...", "text": "a leader across the gate wall is fine here"}]}]}
 
-- `role`: who fixes it: surveyor, cartographer, decorator, data or compose. Data and compose findings go to the owner and the PR:
+- `role`: who fixes it: surveyor, cartographer, decorator, data or compose. Data and compose findings go to the editor and the PR:
   they start no rerun and never hold the loop open.
 - `box`: px of the 2048 px map (the cell's box when the reviewer gives none). `ids`: element ids, optional.
 - A history entry with `fresh` is `mg fresh`'s: the map was started over there.
-- `status`: open, fixed, withdrawn or accepted. Only the reviewer (`merge_delta`) or a person (`person`) sets it.
+- `status`: open, fixed, withdrawn or accepted. Only the reviewer (`merge_delta`) or an editor (`person`) sets it.
   `accepted` is "looked at, it is OK". A repeat reopens the same id; it never gets a new one.
 - Role replies (`add_replies`) are history entries with `reply` (fixed, partly, refused, question). They never change
-  `status`: a role's "fixed" stays open until the reviewer or a person rules. One answers the round it carries.
+  `status`: a role's "fixed" stays open until the reviewer or an editor rules. One answers the round it carries.
 - Ids are F<nnn> from `next_id`, unique per map and never reused. `migrated` ({"review-1-2-03": "F007"}) maps the ids
-  of before 2026-12-19, the reviewer's `fix` notes, to them (findings_migrate.py).
+  of before 2026-12-19, the reviewer's `fix` remarks, to them (until 2026-12-22 by findings_migrate.py).
 - `loop` and `raised` are the loop and round a finding was first raised in; every history entry from a review or a
   role carries its loop and round (round numbers restart with each loop).
 
@@ -39,8 +39,8 @@ The reviewer never writes this file. It writes only its round, out/review-delta.
 `merge_delta` appends it: new ids from `next_id`, one history entry per change. Nothing is refused: an entry that
 cannot be taken (an unknown id, a bad cell, a leak) is skipped and listed in the report the reviewer gets next round.
 A change with only `why` is a comment ("still open, because ..."). `open_medplus` is what the loop-end rule reads.
-What a person settled stays: the reviewer may comment on a finding a person accepted or withdrew, not change its
-status, and may not change a severity a person set.
+What an editor settled stays: the reviewer may comment on a finding an editor accepted or withdrew, not change its
+status, and may not change a severity an editor set.
 
 A round's entry lists what was `skipped`: [{"entry": "new finding 2", "why": "...", "medplus": true}]. `medplus` says
 the entry was, or may have been, an open medium+ finding for a role; while the latest round has one, `loop_done` is False
@@ -70,7 +70,7 @@ DELTA_FORMAT = 'remapster-review-delta/1'
 FILE = 'findings.json'
 DELTA = 'review-delta.json'                 # the reviewer's out/ file for one round
 REVIEWER = 'reviewer'
-AGENTS = ROLES + ('data', 'compose')        # data and compose: the owner's, never a rerun (plan G17)
+AGENTS = ROLES + ('data', 'compose')        # data and compose: the editor's, never a rerun (plan G17)
 STATUSES = ('open', 'fixed', 'withdrawn', 'accepted')
 REPLIES = ('fixed', 'partly', 'refused', 'question')
 MEDPLUS = ('critical', 'high', 'medium')       # an open one of these for a role keeps the loop going (plan C.4)
@@ -84,7 +84,7 @@ ENUMS = ('role', 'severity', 'category', 'status', 'reply')                 # wr
 TITLE_MAX = 80
 EARLIER = 'history: about an older drawing of this map, no order for this one'     # for_agents' mark
 DEPTH = 20                                  # nesting kept in what an agent writes
-LEAK = 'names a source no agent may know of'            # worded to pass the leak check itself
+LEAK = 'names a source no role may know of'            # worded to pass the leak check itself
 SURROGATE = re.compile('[\ud800-\udfff]')    # half a character: JSON can hold one, UTF-8 cannot
 
 
@@ -371,7 +371,7 @@ def _commit(target, doc):
 
 
 def _settled(f):
-    """Did a person set the finding's present `accepted` or `withdrawn`? Only a person's entry has no round; a
+    """Did an editor set the finding's present `accepted` or `withdrawn`? Only an editor's entry has no round; a
     `mg fresh` withdrawal (`fresh`) settles nothing."""
     now_ = f['status']
     if now_ not in ('accepted', 'withdrawn'):
@@ -485,7 +485,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
         maybe = _change_maybe_medplus(f, c, unknown)
         c = _good_box(c, where, report)
         if 'severity' in c and c['severity'] != f['severity'] and _severity_settled(f):
-            skip(where, f'a person set the severity to {f["severity"]}, which settles it', False,
+            skip(where, f'an editor set the severity to {f["severity"]}, which settles it', False,
                  '; severity not changed')
             del c['severity']
         why = c.get('why')
@@ -498,7 +498,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
         if 'status' in c and c['status'] not in STATUSES:
             bad.append(f'status {_show(c["status"])} is not one of {", ".join(STATUSES)}')
         elif c.get('status', f['status']) != f['status'] and _settled(f):
-            bad.append(f'a person set it to {f["status"]}, which settles it')
+            bad.append(f'an editor set it to {f["status"]}, which settles it')
         if not bad:
             if 'cell' in sets and 'box' not in sets:
                 sets['box'] = cell_box(sets['cell'])
@@ -518,7 +518,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
         f['history'].append(entry)
         if 'status' not in c and f['status'] != 'open' and {'severity', 'text'} & set(changed):
             report.append(f'{where}: its {" and ".join(k for k in ("severity", "text") if k in changed)} changed, but it '
-                          f'is {f["status"]} and stays so' + ('; a person settled it' if _settled(f) else
+                          f'is {f["status"]} and stays so' + ('; an editor settled it' if _settled(f) else
                                                               ': send "status": "open" with it to reopen it'))
 
     raised = []
@@ -542,7 +542,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
             was = twin['severity']
             report.append(f'{where}: taken the first time, as {twin["id"]}')
             if n['severity'] != was and _severity_settled(twin):
-                report[-1] += f'; a person set its severity to {was}, which settles it'
+                report[-1] += f'; an editor set its severity to {was}, which settles it'
             elif n['severity'] != was:
                 twin['severity'] = n['severity']
                 twin['history'].append({**stamp, 'by': by, 'status': twin['status'], 'text': 'sent again with another '
@@ -567,7 +567,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
             if near:
                 report.append(f'{f["id"]} lies on {", ".join(near)} (dealt with this run): if it is the same point, '
                               f'it is a duplicate: reopen that one with every point {f["id"]} makes, and set '
-                              f'{f["id"]} withdrawn, why "duplicate of {near[0]}"; unless a person settled it')
+                              f'{f["id"]} withdrawn, why "duplicate of {near[0]}"; unless an editor settled it')
         doc['findings'].append(f)
         raised.append(f)
 
@@ -650,9 +650,9 @@ def add_replies(doc, role, replies, loop, rnd, comments=False, zone=None):
 
 
 def person(doc, fid, by, text, status=None, severity=None, at=None):
-    """A person's word on a finding (`mg findings reply`): a history entry, and the status or severity it sets.
-    A person's entry settles the point. Returns the entry. SystemExit, with nothing written, on text that leaks: the
-    person is there to reword it (as `notes add`)."""
+    """An editor's word on a finding (`mg findings reply`): a history entry, and the status or severity it sets.
+    An editor's entry settles the point. Returns the entry. SystemExit, with nothing written, on text that leaks: the
+    editor is there to reword it (as `feedback add`)."""
     f = find(doc, fid)
     if f is None:
         raise SystemExit(f'{doc["map"]}: no finding {fid}')
@@ -664,12 +664,12 @@ def person(doc, fid, by, text, status=None, severity=None, at=None):
         raise SystemExit('findings reply: give who (--by) and the text')
     by, text = (SURROGATE.sub('\ufffd', v).strip() for v in (by, text))
     for _, m in N.leaks(text):
-        raise SystemExit(f'findings reply: "{m}": findings reach the agents, they must not draw on the art')
+        raise SystemExit(f'findings reply: "{m}": findings reach the roles, they must not draw on the art')
     entry = {'by': by, 'at': at or now(), 'text': text}
     if status:
         f['status'] = entry['status'] = status
     if severity:
-        entry['severity'] = severity                   # also when it stays: the person settled it
+        entry['severity'] = severity                   # also when it stays: the editor settled it
     if severity and severity != f['severity']:
         entry['set'] = {'severity': [f['severity'], severity]}
         f['severity'] = severity
@@ -710,7 +710,7 @@ def earlier_run(f):
 
 def for_agents(doc):
     """The document as the agents get it: without what the roles answered before the last `mg fresh`. They draw anew;
-    what people and the reviewer said stays. A finding nobody but a role spoke on since, and no person ruled on, is
+    what the editors and the reviewer said stays. A finding nobody but a role spoke on since, and no editor ruled on, is
     marked `earlier_run`: its "fixed" is about a drawing that is gone, and no order for this one. The reviewer's words on each cell stay here too."""
     doc = copy.deepcopy(doc)
     for r in doc['rounds']:
@@ -733,7 +733,7 @@ def taken(doc):
 
 
 def replies_since(doc):
-    """The ids of the findings a role answered, or a person spoke on, since the latest review."""
+    """The ids of the findings a role answered, or an editor spoke on, since the latest review."""
     at = latest(doc)
     when = doc['rounds'][-1].get('at', '') if doc['rounds'] else ''
     return [f['id'] for f in doc['findings'] if any(
@@ -883,7 +883,7 @@ def this_run(f):
 
 def pr_open(doc):
     """(a line of counts, the open findings' lines, the low ones' lines) for a pull request (prtext.py). The counts are
-    this run's: the findings raised since the last `mg fresh`, and an older one the reviewer or a person ruled on again
+    this run's: the findings raised since the last `mg fresh`, and an older one the reviewer or an editor ruled on again
     since (reopened, say)."""
     now_ = [f for f in doc['findings'] if this_run(f)]
     n = {s: sum(1 for f in now_ if f['status'] == s) for s in STATUSES}

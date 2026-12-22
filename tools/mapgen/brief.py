@@ -201,13 +201,13 @@ def trim_doc(bundle):
 
 
 def pictures(bundle, trim):
-    """The section on the extracted layers: what each shows, its floor and height range, and what it keeps."""
+    """The section on the trims' pictures: what each shows, its floor and height range, and what it keeps."""
     lines = ['', '## The pictures', '',
-             'The texture and height maps come in layers. Each layer shows a set of floors seen from above, with '
-             'everything over them taken away (roofs, ceilings, the floor of a room stacked above). Layers are '
+             'The texture and height maps come one per trim. Each trim shows a set of floors seen from above, with '
+             'everything over them taken away (roofs, ceilings, the floor of a room stacked above). Trims are '
              'pictures, not drawing levels: the levels above decide `floor-L<k>`, and a floor of level 0 may show '
-             'in either layer. A layer named `L1` is a picture, not `floor-L1`. Name the layer after a colon in `ximap`\'s map types, as `texture:<layer>`.', '',
-             '| layer | what it shows | walkable floor (yalm) | height map range (yalm) | floor visible |',
+             'in either trim. A trim named `L1` is a picture, not `floor-L1`. Name the trim after a colon in `ximap`\'s map types, as `texture:<trim>`.', '',
+             '| trim | what it shows | walkable floor (yalm) | height map range (yalm) | floor visible |',
              '|---|---|---|---|---|']
     notes = []
     for lay in trim['trims']:
@@ -223,7 +223,7 @@ def pictures(bundle, trim):
     lines += ['', 'The height map is the height of whatever is on top: floor, but also walls and the bases of '
               'buildings. Heights past the range are drawn at its ends.']
     if notes:
-        lines += ['', 'What the layers keep beyond the walkable floor. "Kept" is context left in the picture on '
+        lines += ['', 'What the trims keep beyond the walkable floor. "Kept" is context left in the picture on '
                   'purpose. "Scenery" is the surroundings: landmarks and structures that are not floor of this map. '
                   'Draw all the floor, under them too where it runs on; the landmarks themselves are added in a '
                   'later step.', ''] + notes
@@ -247,11 +247,11 @@ def short(text):
 
 
 def notes_section(notes):
-    """The cartographer's notes for this map (SPEC 18), as written: when, what they apply to, and why. Not who: the
+    """The cartographer's feedback for this map (SPEC 18), as written: when, what they apply to, and why. Not who: the
     leak check skips the `by` field (SPEC 21), so it stays out of the agent's files."""
     if not notes:
         return []
-    out = ['', '## Notes for this map', '', 'From `cartographer.feedback.json`: instructions for this map from the owner. '
+    out = ['', '## Feedback for this map', '', 'From `cartographer.feedback.json`: instructions for this map from the editors. '
            'They override the general rules where they differ. `exclude` means: do not draw it.', '']
     for n in (px_entry(n, person=True) for n in notes):
         at = ', '.join(f'{k} {v}' for k, v in n.get('applies_to', {}).items())
@@ -291,8 +291,8 @@ def handoff_section(bundle):
 
 def answers_section(bundle):
     """One line per finding of the map that was answered or ruled on: what it asked, the role's last answer, and the last
-    word of the reviewer or a person on it. The full texts are in findings.json; the open ones are in their role's round
-    message too. Of a finding from before the last `mapgen fresh` only a person's ruling counts still."""
+    word of the reviewer or an editor on it. The full texts are in findings.json; the open ones are in their role's round
+    message too. Of a finding from before the last `mapgen fresh` only an editor's ruling counts still."""
     from . import findings as F
     from .sandbox import TRACES
     rows = {True: [], False: []}
@@ -307,7 +307,7 @@ def answers_section(bundle):
         if said:
             parts.append(f'{said["by"]}{", " + said["reply"] if said.get("reply") else ""}: {short(said.get("text", ""))}')
         if word and word is not f['history'][0]:
-            who = 'reviewer' if word['by'] == F.REVIEWER else 'a person'
+            who = 'reviewer' if word['by'] == F.REVIEWER else 'an editor'
             parts.append(f'{who}: {short(word.get("text", ""))}')
         line = f'- {f["id"]} ({f["role"]}{", " + f["cell"] if f.get("cell") else ""}, {f["status"]}): ' + ' / '.join(parts)
         if not TRACES.search(line) and f['status'] != 'withdrawn':      # a withdrawn one asks nothing to keep
@@ -331,14 +331,14 @@ def left_out(bundle, s):
     if not rows:
         return []
     return ['', f'## {LO.TITLE}', '', 'Floor the data has and the pictures do not: the surveyor\'s trim cut it away, no '
-            'layer aims at it, or something still lies over it. The texture and height maps show what is under or over '
+            'trim aims at it, or something still lies over it. The texture and height maps show what is under or over '
             'it instead, so "the data has only water there" may be wrong. Where the game map draws something at one of '
-            'these places, a bridge above all, look at it in 3D with `mg view` before you leave it out. What is not on '
+            'these spots, a bridge above all, look at it in 3D with `mg view` before you leave it out. What is not on '
             'the game map may be a roof or a rock over a tunnel. Heights in yalm.', ''] + [f'- {x}' for x in rows]
 
 
 def not_floor(summary, notes=()):
-    """What the surveyor's `notfloor` ops and the owner's `exclude` notes took out of the floor (notfloor.py; the
+    """What the surveyor's `notfloor` ops and the editors' `exclude` remarks took out of the floor (notfloor.py; the
     `walkable` stage lists it in the geometry summary): [] when there is none. `notes`: the ids of the notes this brief
     prints, so it points to no other."""
     rows, things, rooms, told = [], False, False, []
@@ -368,8 +368,8 @@ def not_floor(summary, notes=()):
     if things:
         words.append('Things (carts, crates, roof ornaments, canopy tops): the floor beside them runs on under them.')
     if rooms:
-        words.append('Rooms left out (the rows that name a whole sub-area): draw nothing of the room itself.'
-                     + (f' What stays, such as a door, is in the notes: {", ".join(told)}.' if told else ''))
+        words.append('Rooms left out (the rows that name a whole room): draw nothing of the room itself.'
+                     + (f' What stays, such as a door, is in the feedback: {", ".join(told)}.' if told else ''))
     return ['', '## Not floor', '', ' '.join(words), '',
             '| marked by | why | height (yalm) | box (px) |', '|---|---|---|---|'] + rows
 
@@ -559,9 +559,9 @@ def other_maps(bundle, repo='.'):
     names = {m['id']: m.get('name') for m in (zonefile.load(zone, repo) or {'maps': []})['maps']}
 
     def beyond(m):
-        return 'a place on no map' if m is None else f'{zone}/{m}' + (f' ({names[m]})' if names.get(m) else '')
+        return 'a spot on no map' if m is None else f'{zone}/{m}' + (f' ({names[m]})' if names.get(m) else '')
     out = ['', '## Passages to the other maps', '', 'Where people walk from this map to another map of the zone, measured from '
-           'the floor of both. This map\'s data stops there: a straight edge of the floor at such a place is where the data '
+           'the floor of both. This map\'s data stops there: a straight edge of the floor at such a spot is where the data '
            'was cut, not a wall. `at` is the middle of the way at the cut. `mg view` with `--of zone` shows what lies beyond.',
            '', '| leads to | kind | at (px) | width (yalm) | height (yalm) |', '|---|---|---|---|---|']
     for c in found:
@@ -673,18 +673,18 @@ def text(bundle, repo='.'):
     rooms = {sa: v for sa, v in rooms.items() if sa not in scenery}
     if rooms:
         import shapely
-        lines += ['', '## Rooms', '', 'The floor of each sub-area (shop, inn, house, stable), measured by its own '
+        lines += ['', '## Rooms', '', 'The floor of each room (shop, inn, house, stable), measured by its own '
                   'bake. Draw each room\'s own floor as one outline in `interiors`, open at its doors and nowhere else, in the shape the texture '
                   'map shows, not the trigger box in `features.geojson`, and nothing else in it. A room\'s floor includes the part nobody '
-                  'reaches (behind its counter, under its furniture): see "Floor nobody walks". Rooms the notes '
-                  'exclude are not listed. Rooms stacked one above the other get one outline each, even where the '
-                  'outlines cross: `stacked` says which is upper and which room it lies over, and which room holds two storeys of its own. `layers` lists the '
-                  'layers that show the room\'s floor, with the share of it visible in each (the surveyor\'s cover): '
-                  'find the room in those layers. `markers` are the markers on the room\'s floor (a stacked room '
+                  'reaches (behind its counter, under its furniture): see "Floor nobody walks". Rooms the feedback '
+                  'excludes are not listed. Rooms stacked one above the other get one outline each, even where the '
+                  'outlines cross: `stacked` says which is upper and which room it lies over, and which room holds two storeys of its own. `trims` lists the '
+                  'trims that show the room\'s floor, with the share of it visible in each (the surveyor\'s cover): '
+                  'find the room in those trims. `markers` are the markers on the room\'s floor (a stacked room '
                   'shares them with the room under or over it: the marker holds no height). '
                   '`doors` lists the doors within 1 yalm of the room: follow them to see how rooms and back passages '
                   'join.', '',
-                  '| sub-area | floor (yalm²) | height (yalm) | box (px) | layers | stacked | markers | doors |',
+                  '| room | floor (yalm²) | height (yalm) | box (px) | trims | stacked | markers | doors |',
                   '|---|---|---|---|---|---|---|---|']
         for sa in sorted(rooms):
             g = shapely.union_all([f['geometry'] for f in rooms[sa]])
@@ -762,7 +762,7 @@ def text(bundle, repo='.'):
     lines += ['', '## The game map', '']
     if side:
         sh = side.get('shift')
-        lines.append(f'`gamemap.webp` is the client\'s own map of this place, {side["size"][0]} px square.'
+        lines.append(f'`gamemap.webp` is the game map of this area, {side["size"][0]} px square.'
                      + ('' if field else ' Town maps often print the names of shops, squares and bridges.'))
         if sh:
             dx, dy = sh['px_2048']

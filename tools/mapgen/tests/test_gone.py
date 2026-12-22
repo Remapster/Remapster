@@ -114,7 +114,7 @@ class GoneTests(unittest.TestCase):
         self.assertIn('origin/master (commit abc1234)', t)
         self.assertLess(t.index('cornice'), t.index('rail-n'))
         self.assertIn('| 1 | ' + found[0].cell, t)
-        self.assertIn('the game\'s map', t)
+        self.assertIn('the game map', t)
         self.assertIsNone(sandbox.TRACES.search(t))
 
     def test_cell_of(self):

@@ -525,7 +525,7 @@ def cmd_diff(a):
     hand = [it for it in dr.items if it.layer in ('walls', 'walls-hidden') and not key_of(it.id)]
     hand_px = sum(_line(it).length for it in hand)
     text = [f'{wd.label} -> {dr.label}',
-            f'by place: {100 * place["near"]:.0f}% of the {place["drawn_px"]:.0f} px of drawn walls lies within {NEAR:g} px '
+            f'by position: {100 * place["near"]:.0f}% of the {place["drawn_px"]:.0f} px of drawn walls lies within {NEAR:g} px '
             f'of a traced line, {100 * place["far"]:.0f}% within {FAR:g} px; {100 * place["traced_drawn"]:.0f}% of the traced '
             f'length has a drawn line within {NEAR:g} px',
             f'traced, and no line drawn along it: {len(left)} lines, {sum(r["length"] for r in left):.0f} px, the longest '

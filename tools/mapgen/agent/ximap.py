@@ -1,4 +1,4 @@
-"""Cropped pictures of one map, for every agent of the pipeline and for people (SPEC 26).
+"""Cropped pictures of one map, for every agent of mapgen and for people (SPEC 26).
 
     ximap crop <zone> <map> <top-left> <bottom-right> [--zoom 1..16] [--gridlines] [--ruler] --maps KEY,KEY,...
                [--ids [traced,drawing,decor|all]] [--bold]
@@ -1195,7 +1195,7 @@ class View:
         """(the game's own map lined up with the data, what to know about its place)."""
         sh = self.place.side('gamemap').get('shift')
         shift = tuple(sh['px_2048']) if sh else (0, 0)
-        img = self.paint(self.shown('gamemap', shift, smooth=True))     # 512 px: blurred, as the owner chose
+        img = self.paint(self.shown('gamemap', shift, smooth=True))     # 512 px: blurred, as the editor chose
         off_map(img, self.box, self.zoom, (-shift[0], -shift[1], SIZE - shift[0], SIZE - shift[1]))
         return img, (f'moved by ({-shift[0]:g}, {-shift[1]:g}) px to fit the data' if sh else
                      'no shift stands out: it may lie off the data')
@@ -1485,7 +1485,7 @@ def draw_walls(v, layer):
     root = ET.parse(path).getroot()
     g = root.find(f'{{{SVG}}}g[@id="walls-{layer}"]')
     if g is None:
-        raise Missing(f'{v.place.show(path)} has no lines for layer {layer}', v.place.step('walls.svg'))
+        raise Missing(f'{v.place.show(path)} has no lines for trim {layer}', v.place.step('walls.svg'))
     ET.register_namespace('', SVG)
     lines = ET.Element(f'{{{SVG}}}g', {'fill': 'none', 'stroke': MAGENTA, 'stroke-width': f'{v.width:g}',
                                         'stroke-linejoin': 'round'})
@@ -1587,20 +1587,20 @@ TYPES = {t.key: t for t in (
     Type('floorplan', 'the cartographer\'s drawing alone, in its own style', ('drawing.svg',), draw_floorplan),
     Type('decor', 'the decorator\'s decor in its own style over the faded floorplan', ('drawing.svg', 'decor.svg'),
          draw_decor),
-    Type('texture', 'the place from above with its own textures', ('texturemap',), draw_texture),
-    Type('height', 'how high the surface is, blue to red on one scale for all layers', ('heightmap',), draw_height),
+    Type('texture', 'the map from above with its own textures', ('texturemap',), draw_texture),
+    Type('height', 'how high the surface is, blue to red on one scale for all trims', ('heightmap',), draw_height),
     Type('steps', 'the texture map, blue where the height ends or steps by over 1 yalm', ('texturemap', 'heightmap'),
          draw_steps, merge=False),
     Type('water', 'the water seen from above, with the floorplan\'s lines', ('water',), draw_water),
-    Type('gamemap', 'the game\'s own map, lined up with the data', ('gamemap',), draw_gamemap),
-    Type('gamemap-overlay', 'the game\'s own map with the floorplan\'s walls, rooms and ledges as red lines',
+    Type('gamemap', 'the game map, lined up with the data', ('gamemap',), draw_gamemap),
+    Type('gamemap-overlay', 'the game map with the floorplan\'s walls, rooms and ledges as red lines',
          ('gamemap', 'drawing.svg'), draw_gamemap_overlay),
     Type('gamemap-decor', 'gamemap-overlay with the decor\'s outlines in blue', ('gamemap', 'drawing.svg', 'decor.svg'),
          draw_gamemap_decor),
-    Type('walls', 'the texture map with the wall lines traced from that layer\'s geometry (walls.svg) in magenta; '
+    Type('walls', 'the texture map with the wall lines traced from that trim\'s geometry (walls.svg) in magenta; '
          'the cartographer starts from them', ('texturemap', 'walls.svg'), draw_walls, merge=False),
     Type('walkable', 'the texture map with the walkable floor of every level (walkable.geojson) on top, each level '
-         'in its colour and the rooms in blue: what people walk, to tell from decoration and scenery',
+         'in its colour and the rooms in blue: what players walk, to tell from decoration and scenery',
          ('texturemap', 'walkable.geojson'), draw_walkable, merge=False),
     Type('texture-overlay', 'the texture map with the floorplan as red lines', ('texturemap', 'drawing.svg'),
          draw_texture_overlay),
@@ -1643,7 +1643,7 @@ def wanted(place, text):
         if t is None:
             raise Wrong(f'no map type {name!r}; the types: {", ".join(TYPES)}')
         if colon and not t.layered:
-            raise Wrong(f'{name} has no layers; write it without `:{layer}`')
+            raise Wrong(f'{name} has no trims; write it without `:{layer}`')
         layers = [None]
         if t.layered:
             try:
@@ -1658,7 +1658,7 @@ def wanted(place, text):
                 known = [x for x in (layer,) if os.path.exists(os.path.join(place.folders(f'{t.layered}.')[0],
                                                                              f'{t.layered}.{x}.json'))]
                 if not known:
-                    raise Wrong(f'{name} has no layer {layer!r} here; its layers: {", ".join(have)}')
+                    raise Wrong(f'{name} has no trim {layer!r} here; its trims: {", ".join(have)}')
                 layers = known
             else:
                 layers = [layer]

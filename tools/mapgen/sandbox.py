@@ -7,7 +7,7 @@ cartographer agent-in/, the decorator decor-in/.
 Every sandbox holds:
 - skill/: the role's skill, the files of .claude/skills/remapster-<role>/ (SPEC 21), copies pinned by their git blob,
   which must equal the committed version;
-- the role's notes (<role>.feedback.json, SPEC 18), copied from zones/, so people can edit them while the sandbox stands;
+- the role's feedback (<role>.feedback.json, SPEC 18), copied from zones/, so the editors can edit it while the sandbox stands;
 - frame.json without the check settings (`params.art_style`, `params.client_style`); for the drawing roles in px;
 - the game map (gamemap.webp and its sidecar, from the map's cache folder);
 - svgq.py and svgreach.py (its reach, doors and diff --cells) from tools/mapgen/agent/ (the SVGs by element, SPEC 28),
@@ -41,25 +41,25 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   (the canvas with the drawing's areas, no labels).
 
 Every sandbox also holds wrappers that work from any folder (SPEC 29): `mg` (mapgen), `mgpy` (Python with every
-package the pipeline uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap); `.cmd` files on Windows.
+package mapgen uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap); `.cmd` files on Windows.
 
 history.json, when there is any: what earlier sessions of the role did on the map (history.py, SPEC 34).
 
 A sandbox lasts the whole run (tooling plan B.2). agent-in makes it on the role's first run and refreshes it on every
 later one (`build`): only the placed files that changed are rewritten, each old copy kept in previous/r<k>/ (k the
 round of the role's last run, from 0; previous/before/ for a sandbox from before run.json) and previous/<name> (the last run's copy, for
-`svgq diff`); out/, scratch/, views/, preview/ and the agent's notes stay. MANIFEST.txt and run.json's new run are
+`svgq diff`); out/, scratch/, views/, preview/ and the role's report stay. MANIFEST.txt and run.json's new run are
 written only once the refreshed sandbox passes `verify`: a refused refresh, run again, finds the same changes. "Changed"
-is against the last run that ended (agent-out, or the review taken), so a second refresh before that, after a person's
+is against the last run that ended (agent-out, or the review taken), so a second refresh before that, after an editor's
 edit say, still reports everything since (session.base_run). A placed file the agent changed itself is saved in
 previous/r<k>/yours/ before it is put back, and START.md names it. START.md
 holds the round message (session.py). After a surveyor rerun the cartographer's refresh gives the drawing's traced
 ids the new trace's names (`remap_traced`).
 
-People's edits win. run.json keeps the git blob each output had in zones/ at the refresh, and the one agent-out took
-(session.baseline). An output that differs from it at the next refresh was changed by a person: it replaces out/'s copy,
+The editors' edits win. run.json keeps the git blob each output had in zones/ at the refresh, and the one agent-out took
+(session.baseline). An output that differs from it at the next refresh was changed by an editor: it replaces out/'s copy,
 once, and the agent's goes to previous/r<k>/out/. An output that differs from it at agent-out was changed while the
-agent worked: nothing is copied, and the message names both files. One a person deleted there goes from out/ too. A
+agent worked: nothing is copied, and the message names both files. One an editor deleted there goes from out/ too. A
 sandbox with no such record takes zones/.
 
 Every placed file is a read-only copy (the wrappers read and run), never a hardlink: a mode set here reaches no other
@@ -73,11 +73,11 @@ Besides its main outputs a role leaves, in out/ (tooling plan C.3):
 - replies.json, its answers to the findings open for it, [{id, reply, text, changed}]: agent-out appends each to the
   finding's history in the map's findings.json (findings.add_replies). What was not taken or not answered is in its next
   round message. The next refresh moves a file that was taken to previous/, so no answer is given twice;
-- handoff.json, what it hands on to the later roles, the reviewer and the owner, [{id, for, text, applies_to}]: it
+- handoff.json, what it hands on to the later roles, the reviewer and the editor, [{id, for, text, applies_to}]: it
   replaces the one in its status file (notes.record_run), and the brief and round.json give it to those it is for;
-- report.md, its own notes, which agent-out checks in as reports/<role>.md.
+- report.md, its report, which agent-out checks in as reports/<role>.md.
 A sandbox made anew starts with the last two from the map's last run, and with the scratch files of its last archive.
-Roles never write notes files: those are people's (SPEC 21).
+Roles never write feedback files: those are the editors' (SPEC 21).
 """
 import hashlib
 import json
@@ -125,7 +125,7 @@ REPLIES = 'replies.json'                    # in out/: a role's answers to its f
 HANDOFF = 'handoff.json'                    # in out/: what a role hands on (notes.record_run)
 REPORT = 'report.md'                         # in out/: what a role writes for people, checked in as reports/<role>.md
 WRAPPERS = {'mg': 'mapgen from any folder, through the repository\'s mg',
-            'mgpy': 'Python with every package the pipeline uses, from any folder',
+            'mgpy': 'Python with every package mapgen uses, from any folder',
             'xi': 'this sandbox\'s ximap, from any folder'}
 
 # What each role reads from the map's folder in zones/ (SPEC 21): its approval records these files' git blobs, and the
@@ -137,7 +137,7 @@ SURVEYED = ('trim.json',)
 
 @dataclass(frozen=True)
 class Role:
-    """A pipeline agent (SPEC 18, 21): its sandbox folder in the map's run folder, its check at agent-out (the
+    """A role (SPEC 18, 21): its sandbox folder in the map's run folder, its check at agent-out (the
     surveyor's cover; None for the others, whose outputs agent-out takes once `verify` passes), the outputs agent-out
     copies from out/ to zones/, `made` (the zones/ files an
     approval of the role records: its outputs and what agent-out builds from them), `reads` (the zones/ files whose
@@ -288,7 +288,7 @@ def exits_doc(bundle, repo='.'):
 
 
 def _px_frame(frame):
-    """frame.json for a drawing role: the canvas and px per yalm instead of the client map's record."""
+    """frame.json for a drawing role: the canvas and px per yalm instead of the game map's record."""
     out = {k: frame[k] for k in ('map', 'zone', 'remapster_map', 'map_id', 'params') if k in frame}
     return {**out, 'units': 'px', 'size': LY.SIZE, 'px_per_yalm': round(frame['s'] * LY.PX, 6)}
 
@@ -411,7 +411,7 @@ def _px_text(name, text, css, repo):
 
 
 def _room_areas(bundle):
-    """(id, name) of an area group per room the cartographer draws: the sub-areas no `exclude` note leaves out."""
+    """(id, name) of an area group per room the cartographer draws: the sub-areas no `exclude` remark leaves out."""
     from .notes import excluded
     out = excluded(bundle)[0]
     if not bundle.exists('geometry', 'walkable.geojson'):
@@ -427,8 +427,8 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', by=None)
     A refresh never removes the sandbox: it fills a staging folder beside it as a first run would, then rewrites only
     the placed files that changed, moving each old copy to previous/r<k>/ (k the round of the role's last run) and to
     previous/<name> (always the copy from the last run, for `svgq diff`). out/, scratch/, views/, preview/ and notes are
-    the agent's and stay, except that an output a person changed in zones/ since the role's last refresh or agent-out
-    replaces out/'s copy, once (people's edits win; the old one goes to previous/r<k>/out/). What would be placed is
+    the agent's and stay, except that an output an editor changed in zones/ since the role's last refresh or agent-out
+    replaces out/'s copy, once (the editors' edits win; the old one goes to previous/r<k>/out/). What would be placed is
     verified first: a refused agent-in leaves the sandbox as it was, and records no run. The reviewer's last
     out/review-delta.json goes to previous/r<k>/out/ once that review is taken, so each review writes its own; before,
     it stays. A sandbox with work in it but no MANIFEST.txt is refused. `force` starts over from nothing;
@@ -443,7 +443,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', by=None)
     if R.name == REVIEWER:
         review.open_for_review(bundle, by or 'coordinator')
     else:
-        review.may_rerun(bundle, role)            # the cap on extra runs after failures (SPEC 22.7)
+        review.may_rerun(bundle, role)            # the cap on extra rounds after failures (SPEC 22.7)
         review.open_for_remarks(bundle, role, by or 'coordinator')
     for name in R.inputs:
         if not os.path.exists(os.path.join(bundle.zone, name)):
@@ -513,7 +513,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', by=None)
                  {x: open_run[x] for x in ('prior', 'history', 'notes_new') if x in (open_run or {})})
     if fresh and k == 0:
         entry.update({'history': True} if H.PLACED in placed else {})
-        doc = review.record(bundle)               # a map that was finished before: what people wrote since
+        doc = review.record(bundle)               # a map that was finished before: what the editors wrote since
         if role != REVIEWER and len(doc.get('loops', [])) > 1 and review.active(doc):
             new = [n for n in review.active(doc)['new_remarks'] if n.split(':', 1)[0] == role]
             entry.update({'notes_new': new} if new else {})
@@ -634,7 +634,7 @@ def _refuse_unlisted(bundle, R, folder):
 
 
 def _zones_blobs(bundle, R):
-    """{output: its git blob in zones/, None when it is not there}: what a person's later edit is seen against."""
+    """{output: its git blob in zones/, None when it is not there}: what an editor's later edit is seen against."""
     if R.name == REVIEWER:
         return {}
     paths = {n: os.path.join(bundle.zone, n) for n in R.outputs}
@@ -691,12 +691,12 @@ def _fill(bundle, repo, R, folder, css, home):
                 continue                          # map.svg: _review_files places it, without hand work
         elif not (name == R.notes or name in R.inputs + R.outputs):
             continue
-        src, dst = os.path.join(bundle.zone, name), os.path.join(folder, name)   # copies: people edit notes meanwhile
+        src, dst = os.path.join(bundle.zone, name), os.path.join(folder, name)   # copies: the editors edit feedback meanwhile
         if R.in_px or name == R.notes:
             try:
                 with open(src, encoding='utf-8') as fh:
                     text = _px_text(name, fh.read(), LY.px_css(css), repo) if R.in_px else for_surveyor(fh.read())
-            except Exception as e:                # a person's edit, say: a role's output is parsed at agent-out
+            except Exception as e:                # an editor's edit, say: a role's output is parsed at agent-out
                 raise SystemExit(f'{src}: cannot be read: {e or type(e).__name__}; correct it, then run agent-in '
                                  'again') from None
             atomic_write(dst, text)
@@ -806,7 +806,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
     longer placed go. Changed means: not as the manifest of run `base` has it, the last run that ended. That run's copy
     of each changed input is in previous/r<base>/ and previous/; previous/<name> of one that did not change is removed
     (it would show an older change). A placed file that is neither what mg wrote last nor what a refused refresh left
-    (`st`, the refresh state) was changed by the agent: it goes to previous/r<last>/yours/ first. Then people's edits
+    (`st`, the refresh state) was changed by the agent: it goes to previous/r<last>/yours/ first. Then the editors' edits
     to the outputs in zones/ replace out/'s copies, and one deleted there goes from out/; `zones` gets the blobs of what
     was applied. `st['undo']` says what out/ held before a refresh that was stopped before its run was recorded, for an
     edit taken back meanwhile. The reviewer's out/ moves aside unless this is the `same` review, refreshed. Returns
@@ -948,7 +948,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
                 if name in undo and os.path.exists(p):            # later it is the agent's, written again on purpose
                     os.remove(p)
                 mine = f'; yours is {kept[name]}' if name in kept else ''
-                edits[name] = (f'{name} (a person deleted it in zones/ since your last run, so out/{name} is gone '
+                edits[name] = (f'{name} (an editor deleted it in zones/ since your last run, so out/{name} is gone '
                                f'too{mine}; nothing puts it back unless you write it again)')
             continue
         with open(z, 'rb') as fh:
@@ -981,7 +981,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
             os.replace(tmp, p)
         mine = f', yours is {kept[name]}' if name in kept else ''
         if known:
-            edits[name] = (f'{name} (a person changed it in zones/ since your last run; out/{name} is now that '
+            edits[name] = (f'{name} (an editor changed it in zones/ since your last run; out/{name} is now that '
                            f'version{mine})')
         elif mine:
             edits[name] = (f'{name} (zones/ differs from your out/ and no record says who changed it last; out/{name} '
@@ -1255,7 +1255,7 @@ def _cut_cells(bundle, folder, workers):
                                        'review': f'{asked.get("loop", 1)}.{asked.get("review")}', 'at': SN.now()}))
     state['files'] = sorted({n for c in folders() for n in os.listdir(os.path.join(root, c))})    # mg's names there
     atomic_write(made, json_text(state))
-    again = ' (every cell again: the layers, the traced lines or the viewer changed)' if todo == 'all' and was else ''
+    again = ' (every cell again: the trims, the traced lines or the viewer changed)' if todo == 'all' and was else ''
     return line + again, tell(), True
 
 
@@ -1294,7 +1294,7 @@ def cells_differing(a, b, cell=128, origin=64, n=15):
 
 def wrapper_text(kind, folder, repo, nt=None):
     """A sandbox's wrapper, `mg` (mapgen through the repository's mg, with REMAPSTER_SANDBOX set so `view` writes
-    into the sandbox's views/), `mgpy` (Python with the pipeline's packages)
+    into the sandbox's views/), `mgpy` (Python with mapgen's packages)
     or `xi` (the sandbox's ximap.py, with REMAPSTER_REPO set so `map` can run the preview), each working from any
     folder: a sh script, or on Windows a .cmd (SPEC 29)."""
     nt = os.name == 'nt' if nt is None else nt
@@ -1324,7 +1324,7 @@ def _seed_out(folder, R, placed, only_missing=False, leave=()):
     """out/ starts with a writable copy of each output the role starts from (its previous one or the prepared file),
     so the agent edits it there directly: the placed file is read-only, and a copy that kept its mode could not be
     written (SPEC 29). On a refresh only a missing one is seeded: out/ is the agent's
-    (and one a person deleted in zones/, in `leave`, is not). The reviewer starts from
+    (and one an editor deleted in zones/, in `leave`, is not). The reviewer starts from
     nothing. Returns the paths, relative."""
     if R.name == REVIEWER:
         return []
@@ -1463,7 +1463,7 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
 
 def without_hand_work(path):
     """map.svg as text with every `.art` group (hand work kept from an older map, SPEC v1 9.4) taken out, and how
-    many of them held something. The reviewer judges the pipeline's work only and never sees the old maps."""
+    many of them held something. The reviewer judges mapgen's work only and never sees the old maps."""
     from lxml import etree
     root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
     held = 0
@@ -1681,7 +1681,7 @@ def take_out(bundle, repo='.', role='cartographer'):
         bundle.log('git', t0, role=role, s=left[0], commit=left[1] or '-')
     main = os.path.join(folder, 'out', R.outputs[0])
     if not os.path.exists(main):
-        gone = SN.refresh_state(bundle, role).get('deleted', [])          # by a person, in zones/: the rest is taken
+        gone = SN.refresh_state(bundle, role).get('deleted', [])          # by an editor, in zones/: the rest is taken
         if R.outputs[0] not in gone or not any(os.path.exists(os.path.join(folder, 'out', n)) for n in R.outputs):
             raise SystemExit(f'{main}: nothing to take out')
     clear_torn(folder)
@@ -1794,12 +1794,12 @@ def _stairs_or_doors_found(folder, R):
 
 
 def is_stale(refusal):
-    """Whether agent-out refused because zones/ changed under the agent (a person's edit): a refresh settles it."""
+    """Whether agent-out refused because zones/ changed under the agent (an editor's edit): a refresh settles it."""
     return STALE in refusal or WINS in refusal
 
 
 def _people_first(bundle, folder, R, repo='.'):
-    """Refuse an agent-out that would write over a person's edit: an output that changed in zones/, or went, since the
+    """Refuse an agent-out that would write over an editor's edit: an output that changed in zones/, or went, since the
     refresh (session.baseline; a sandbox with no record: that is no longer what agent-in placed). Nothing is copied;
     the agent's versions are kept in previous/r<k>/out/ too, and the message names both files."""
     from . import session as SN
@@ -1827,7 +1827,7 @@ def _people_first(bundle, folder, R, repo='.'):
             clash.append(f'{z} ({theirs}) and {os.path.join(folder, _keep_out(folder, name, k))} (the {R.name}\'s)')
     if clash:
         raise SystemExit(
-            f'{bundle.map}: a person changed the {R.name}\'s output in zones/ since its sandbox was refreshed; {WINS}, '
+            f'{bundle.map}: an editor changed the {R.name}\'s output in zones/ since its sandbox was refreshed; {WINS}, '
             'nothing copied:\n  ' + '\n  '.join(clash) + f'\nRun `mapgen agent-in {bundle.map} --role {R.name}` '
             f'(out/ follows zones/, the {R.name}\'s version stays in previous/), then resume the {R.name} with the new '
             f'{os.path.join(folder, START)}')
@@ -1861,10 +1861,10 @@ def role_check(bundle, folder, R, repo='.', keep=None):
     out = f'; {out}' if out else ''
     if report['passed']:
         return [], (f"extract cover passed ({shares}; all floor {report['overall']['visible_share']:.3f}){out}")
-    errors = [f"cover: layer {x['layer']} shows {x['visible_share']:.3f} of its floor (goal {report['goal']})"
+    errors = [f"cover: trim {x['layer']} shows {x['visible_share']:.3f} of its floor (goal {report['goal']})"
               for x in report['layers'] if x['visible_share'] < report['goal']]
     if report['overall']['visible_share'] < report['goal']:
-        errors.append(f"cover: all layers show {report['overall']['visible_share']:.3f} of the floor (goal "
+        errors.append(f"cover: all trims show {report['overall']['visible_share']:.3f} of the floor (goal "
                       f"{report['goal']})")
     return errors, f'extract cover fails ({shares}){out}'
 
@@ -2030,7 +2030,7 @@ def _read_handed(bundle, folder):
 
 def _check_handoff(entries, p):
     """The handoff entries, checked: a list, each with an id, a text, and if it has them a `for` (roles, the reviewer or
-    the owner; made a list) and an `applies_to` object (the brief and the sheets read its keys), and no trace of the art
+    the editor; made a list) and an `applies_to` object (the brief and the sheets read its keys), and no trace of the art
     outside the `by` fields. SystemExit on a problem."""
     from . import notes as N
     from .looked import is_box
@@ -2051,7 +2051,7 @@ def _check_handoff(entries, p):
         out.append({**{k: v for k, v in f.items() if k != 'for'}, **({'for': to} if to else {})})
     bad = N.leaks(out)
     if bad:
-        raise SystemExit(f'{p}: {bad[0][0]}: "{bad[0][1]}": it reaches later agents and must not draw on the art')
+        raise SystemExit(f'{p}: {bad[0][0]}: "{bad[0][1]}": it reaches later sessions and must not draw on the art')
     return out
 
 

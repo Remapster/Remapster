@@ -148,7 +148,7 @@ class TestNeeded(unittest.TestCase):
             json.dump(doc, fh)
 
     def test_a_review_in_between(self):
-        """The changed cells, the open findings (also where nothing is drawn), the new notes and handoffs."""
+        """The changed cells, the open findings (also where nothing is drawn), the new remarks and handoffs."""
         self.assertEqual(L.needed(self.tmp.name, self.drawn, ['B-2']), ['B-2', 'C-3', 'D-4', 'O-15'])
         self.assertEqual(L.needed(self.tmp.name, self.drawn, [], handoffs=set()), ['D-4', 'O-15'])
         self.assertEqual(L.needed(self.tmp.name, self.drawn, [], handoffs={L.handoff_key(self.hand)}),

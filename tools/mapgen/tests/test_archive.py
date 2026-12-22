@@ -272,7 +272,7 @@ class SweepTests(Base):
         self.assertIsNone(A.live(b, ended=False, command='fresh'))
         SN.update_run(b, 'decorator', launched=AD.ByHand.name)
         self.assertIn('has not finished', A.live(b, ended=False))
-        SN.update_run(b, 'decorator', launched=None)                               # agent-in by hand, or waits for a place
+        SN.update_run(b, 'decorator', launched=None)                               # agent-in by hand, or waits for a slot
         self.assertIn('has not finished', A.live(b, ended=False))
         SN.put(b, starting={'role': 'decorator', 'n': {}, 'new': False})
         self.assertIsNone(A.live(b, ended=False))

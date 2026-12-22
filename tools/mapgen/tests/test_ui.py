@@ -322,7 +322,7 @@ class Board(Base):
         got = ui.role_runs(doc, 'reviewer')['reviewer']['runs']
         self.assertEqual([(x['r'], x['live']) for x in got], [(0, False), (1, True)])
         self.assertGreater(got[1]['s'], 0)
-        waits = ui.role_runs(doc, 'reviewer', {'since': 1.0})['reviewer']['runs']     # its session waits for a place
+        waits = ui.role_runs(doc, 'reviewer', {'since': 1.0})['reviewer']['runs']     # its session waits for a slot
         self.assertEqual([(x['live'], x['s']) for x in waits], [(False, 400), (False, 0.0)])
         self.assertFalse(ui.role_runs(doc, None)['reviewer']['runs'][1]['live'])      # crashed: no session
 

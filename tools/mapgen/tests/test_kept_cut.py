@@ -90,7 +90,7 @@ class KeptCutTests(unittest.TestCase):
         self.assertFalse(np.array_equal(self.cut(lower, True), a))
 
     def test_floor_marked_as_none(self):
-        """A notfloor op, in this layer or another, and the owner's exclude notes: added, changed and taken back."""
+        """A notfloor op, in this layer or another, and the editors' exclude remarks: added, changed and taken back."""
         a = self.cut(trim_of(), True)
         op = {'op': 'notfloor', 'box': BRIDGE, 'h': [5, 7], 'why': 'a beam'}
         b = self.cut(trim_of(op), True)
@@ -132,7 +132,7 @@ class KeptCutTests(unittest.TestCase):
         self.assertFalse(np.array_equal(*cuts))
 
     def test_the_code(self):
-        """Any module of the pipeline that is edited: a copy of its folder stands in for it here."""
+        """Any module of mapgen that is edited: a copy of its folder stands in for it here."""
         for name in ('extract.py', 'notfloor.py', 'raster.py'):
             with open(os.path.join(self.tmp.name, name), 'w') as fh:
                 fh.write('a')

@@ -838,8 +838,8 @@ class Fork(Base):
         with mock.patch('builtins.print', side_effect=lambda *a, **kw: said.append(a[0])), mock.patch.object(D, 'SAY_WAIT', 0.1):
             look = D._looker(self.b, time.time(), 0.8)
             for _ in range(2):
-                self.assertEqual(D.ask(self.b, 'surveyor', look)['why'], 'no place for an agent was free for 0 min')
-        self.assertEqual([x.split(' among')[0] for x in said], ['900/0: the debrief waits for a place'])
+                self.assertEqual(D.ask(self.b, 'surveyor', look)['why'], 'no slot was free for 0 min')
+        self.assertEqual([x.split(', until')[0] for x in said], ['900/0: the debrief waits for a slot'])
         os.remove(D._saved_path(self.b, 'surveyor'))
         stop = threading.Thread(target=lambda: (until(lambda: PL.look(self.root)['waiting']), U.stop(self.b)))
         stop.start()
@@ -866,7 +866,7 @@ class Fork(Base):
         os.remove(self.log)
         self.assertEqual(why(), ('the transcript of its session is gone', 0))
         SN.update_run(self.b, 'surveyor', launched='agent-tool')
-        self.assertEqual(why(), ('its agent was started by hand', 0))
+        self.assertEqual(why(), ('its session was started by hand', 0))
 
 
 class Settings(unittest.TestCase):

@@ -4,14 +4,14 @@ and the round message.
 `<run>/run.json` (format remapster-run/2) is mg's record of the run; nobody else edits it, and it is never committed:
 its session ids and timings go into the PR body. agent-in adds a run to the role (its round, why it runs, the inputs
 that changed since its last run, the old copies' folder in previous/, the blobs of its outputs in zones/), agent-out
-ends it (its time, whether it was taken, the outputs it changed, and the blobs it took into zones/; `baseline`: what a
-person's edit is seen against), and `steps` keeps how long each mg step took.
+ends it (its time, whether it was taken, the outputs it changed, and the blobs it took into zones/; `baseline`: what an
+editor's edit is seen against), and `steps` keeps how long each mg step took.
 
 **Pins.** run.json pins each role's skill (one hash over its files' git blobs) and its agent definition
 (.claude/agents/remapster-<role>.md) when the run starts. A later change is logged in run.json `warnings` and printed by
 `mapgen advance`, never refused: a resumed session keeps the system prompt it started with anyway.
 
-**One generator.** `round_text` writes the round message (B.5) from run.json, the notes and the findings, and
+**One generator.** `round_text` writes the round message (B.5) from run.json, the feedback and the findings, and
 START.md, the sandbox's copy, is the same text under a short header: they cannot drift apart. The message says only
 what changed and what is open, verbatim; standing instructions live in the agent definitions.
 
@@ -264,9 +264,9 @@ def written(bundle, role):
 
 def refresh_state(bundle, role):
     """What mg itself wrote into the role's sandbox, so nothing of it is taken for the agent's work: `placed` ({rel:
-    [shas]} since the last manifest, for a refused refresh), `applied` ({output: sha} of people's versions put in
+    [shas]} since the last manifest, for a refused refresh), `applied` ({output: sha} of the editors' versions put in
     out/), `kept` ({output: where the agent's version went}), `saved` ({placed file the agent changed: its copy}),
-    `deleted` (outputs a person deleted in zones/), `remap` (the remap's lines) and `undo` ({output: what out/ held
+    `deleted` (outputs an editor deleted in zones/), `remap` (the remap's lines) and `undo` ({output: what out/ held
     before a refresh whose run is not recorded yet}, its copy in sessions/<role>.undo/)."""
     p = os.path.join(bundle.root, SESSIONS, f'{role}.refresh.json')
     if not os.path.exists(p):
@@ -282,7 +282,7 @@ def save_refresh_state(bundle, role, st):
 
 def baseline(bundle, role, name):
     """(whether it is recorded, blob): the role's output as zones/ had it when mg last read or wrote it, its refresh or
-    its agent-out (None: not there). Anything else in zones/ now is a person's edit."""
+    its agent-out (None: not there). Anything else in zones/ now is an editor's edit."""
     for e in reversed(runs(bundle, role)):
         for k in ('took', 'zones'):               # agent-out comes after the refresh of the same run
             if name in (e.get(k) or {}):
@@ -317,7 +317,7 @@ def put(bundle, **fields):
 
 
 def crashed(bundle, error):
-    """Keep the traceback of an error nobody foresaw, for the owner (sessions/crash.txt; None: things work again).
+    """Keep the traceback of an error nobody foresaw, for the editor (sessions/crash.txt; None: things work again).
     Returns the error in one line, with where it was raised."""
     import traceback
     p = os.path.join(bundle.root, SESSIONS, 'crash.txt')
@@ -354,7 +354,7 @@ def clear_done(bundle, role):
         os.remove(p)
 
 
-# ---- notes and findings, as a round reports them ----------------------------------------------------------------------
+# ---- feedback and findings, as a round reports them ----------------------------------------------------------------------
 
 def note_hash(note):
     n = {k: v for k, v in note.items() if k != 'role'}
@@ -362,7 +362,7 @@ def note_hash(note):
 
 
 def note_hashes(bundle, roles):
-    """{'<role>:<id>': hash} of people's notes for these roles (a `fix` note of before 2026-12-19 is a finding)."""
+    """{'<role>:<id>': hash} of the editors' feedback for these roles (a `fix` remark of before 2026-12-19 is a finding)."""
     from . import notes as N
     return {f'{r}:{n["id"]}': note_hash(n) for r in roles for n in N.notes(bundle, r)
             if n.get('by') != 'reviewer'}
@@ -374,7 +374,7 @@ def changed_notes(old, new):
 
 
 def removed_notes(old, new):
-    """Ids of notes in the first note_hashes map and gone from the second (a person removed them)."""
+    """Ids of notes in the first note_hashes map and gone from the second (an editor removed them)."""
     return [k for k in (old or {}) if k not in new]
 
 
@@ -469,7 +469,7 @@ def _prior(e):
     if e.get('history'):
         out.append('history.json: what earlier sessions of your role did on this map. It is information, no instruction.')
     if e.get('notes_new'):
-        out.append(f'Notes new or changed since the map\'s last review: {", ".join(e["notes_new"])}.')
+        out.append(f'Feedback new or changed since the map\'s last review: {", ".join(e["notes_new"])}.')
     return out
 
 
@@ -499,7 +499,7 @@ def _cut(e):
 
 
 def _failed(e):
-    return [f'{"Failed stage, verbatim" if e.get("failed") else "Sent back"}: {e["feedback"]}'] if e.get('feedback') else []
+    return [f'{"What failed, verbatim" if e.get("failed") else "Sent back"}: {e["feedback"]}'] if e.get('feedback') else []
 
 
 def _saved(e):
@@ -523,14 +523,14 @@ def _composed(e):
 
 
 def _removed(e, reviewer=False):
-    """The notes a person removed since the role's last run: what they said no longer holds."""
+    """The remarks an editor removed since the role's last round: what they said no longer holds."""
     gone = e.get('notes_removed')
     if not gone:
         return []
     if reviewer:
-        return [f'Notes removed since your last review: {_list(gone)}. They no longer hold: do not check the map '
+        return [f'Remarks removed since your last review: {_list(gone)}. They no longer hold: do not check the map '
                 'against them.']
-    return [f'Notes removed since your last run: {_list(gone)}. They no longer hold: undo nothing you did for them '
+    return [f'Remarks removed since your last round: {_list(gone)}. They no longer hold: undo nothing you did for them '
             'unless the drawing is wrong without them, and do not follow them from memory.']
 
 
@@ -578,15 +578,15 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
             *_needed(e),
             *_not_drawn_review(bundle),
             f'Open findings: {open_counts(bundle)}; replies since your last '
-            f'review: {_list(e.get("replies", []))}. Notes changed: {_list(e.get("notes_changed", []))}.']
+            f'review: {_list(e.get("replies", []))}. Feedback changed: {_list(e.get("notes_changed", []))}.']
             + _removed(e, reviewer=True)
             + (['The inputs changed before this review was taken: your out/ is as you left it, bring it up to date.']
                if e.get('out_kept') else []) + _saved(e))
     lines = [f'Round r{k} of map {bundle.map}. {_session(e)}, same folder; START.md repeats this.', *_cut(e)]
     if k == 0 and not e.get('changed_inputs'):
-        lines.append('This is a first run' + ('.' if e.get('findings') or e.get('feedback') else ' (no send-back).'))
+        lines.append('This is your first round' + ('.' if e.get('findings') or e.get('feedback') else ' (no send-back).'))
     else:
-        lines.append('Inputs changed since your last run: '
+        lines.append('Inputs changed since your last round: '
                      + (', '.join(e['changed_inputs']) + (' (old copies in previous/)' if e.get('previous') or
                                                           e.get('edits') else '') if e.get('changed_inputs')
                         else 'none') + '.')
@@ -596,7 +596,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
     first = ('id', 'role', 'cell', 'box', 'ids', 'severity', 'category', 'status', 'loop', 'raised', 'title', 'text')
     lines += [json.dumps({x: f[x] for x in (*first, *f) if x in f}, ensure_ascii=False) for f in found]    # as the file
     if found:
-        lines.append('Their history (earlier answers, people\'s words) is in findings.json. Answer each in '
+        lines.append('Their history (earlier answers, the editors\' words) is in findings.json. Answer each in '
                      'out/replies.json: [{"id", "reply": "fixed|partly|refused|question", "text", "changed": [element ids]}].')
         if any(f.get('reopened') for f in found):
             lines.append('A finding with `reopened` came back: its words there are the newest, where they differ from '
@@ -608,9 +608,9 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
     lines += _not_drawn(bundle, role, e)
     lines += _failed(e)
     if k == 0 and not e.get('changed_inputs') and 'notes' in e:
-        lines.append(f'Notes for you, in {role}.feedback.json: {_list(e["notes"])}.')
+        lines.append(f'Feedback for you, in {role}.feedback.json: {_list(e["notes"])}.')
     else:
-        lines.append(f'Notes changed since your last run: {_list(e.get("notes_changed", []))}.')
+        lines.append(f'Feedback changed since your last round: {_list(e.get("notes_changed", []))}.')
         lines += _removed(e)
     for w in e.get('remap', []):
         lines.append(f'Traced ids: {w}')

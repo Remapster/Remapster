@@ -340,7 +340,7 @@ def parse_path(path):
         elif m.group(2):
             out.append(int(m.group(2)))
     if pos != len(path) or not out:
-        raise SystemExit(f'bad path {path!r}: say <layer>.<key>[<i>].<key>, as L0.ops[2].above')
+        raise SystemExit(f'bad path {path!r}: say <trim>.<key>[<i>].<key>, as L0.ops[2].above')
     return out
 
 
@@ -351,7 +351,7 @@ def walk(trim, parts, make=False):
     if make and parts[1:2] == [TS.KEY] and len(parts) == 3:
         obj.setdefault(TS.KEY, {})
     if len(parts) == 1:
-        raise SystemExit('a path names something in a layer, as L0.why or L0.ops[1].h')
+        raise SystemExit('a path names something in a trim, as L0.why or L0.ops[1].h')
     for p in parts[1:-1]:
         try:
             obj = obj[p]
@@ -388,7 +388,7 @@ def show(trim, layer=None):
         lines += [op_line(i, op) for i, op in enumerate(lay.get('ops', []))]
         if lay.get(TS.KEY):
             lines.append(f'  {TS.KEY} {TS.text(lay[TS.KEY])}')
-    return '\n'.join(lines) or 'no layers'
+    return '\n'.join(lines) or 'no trims'
 
 
 def edit(trim, action, args):
@@ -445,7 +445,7 @@ def edit(trim, action, args):
                                      f'{args[1]}')
                 lay.update(more)
             if any(x['name'] == lay['name'] for x in t['trims']):
-                raise SystemExit(f'there is a layer {lay["name"]!r} already')
+                raise SystemExit(f'there is a trim {lay["name"]!r} already')
             t['trims'].append(lay)
         else:
             X.layer_named(t, args[0])
@@ -569,7 +569,7 @@ def load_history(folder, which, current=None):
 
 
 def history_text(folder):
-    lines = [f'cover history in {folder}', 'n | time | trim sha | passed | all floor visible | per layer']
+    lines = [f'cover history in {folder}', 'n | time | trim sha | passed | all floor visible | per trim']
     for n, d in history(folder):
         with open(os.path.join(d, 'meta.json'), encoding='utf-8') as fh:
             m = json.load(fh)
@@ -615,12 +615,12 @@ def cover_changes(new, old, n_old):
 def cover_diff(new, old, n_old):
     """cover_changes as text."""
     ch = cover_changes(new, old, n_old)
-    lines = [f'change since cover run {n_old} (now - then)', 'layer | visible | hidden | empty | target m.u.²']
+    lines = [f'change since cover run {n_old} (now - then)', 'trim | visible | hidden | empty | target m.u.²']
     for c in ch['layers']:
         if c['change'] == 'new':
-            lines.append(f'{c["layer"]} | new layer: visible {c["visible_share"]:.4f}')
+            lines.append(f'{c["layer"]} | new trim: visible {c["visible_share"]:.4f}')
         elif c['change'] == 'removed':
-            lines.append(f'{c["layer"]} | layer removed')
+            lines.append(f'{c["layer"]} | trim removed')
         else:
             lines.append(f'{c["layer"]} | {c["visible_share"]:+.4f} | {c["hidden_share"]:+.4f} | '
                          f'{c["empty_share"]:+.4f} | {c["target_u2"]:+.1f}')
@@ -629,7 +629,7 @@ def cover_diff(new, old, n_old):
                      f'{ch["overall"]["untargeted_share"]:+.4f}')
     if not ch['rooms']:
         return '\n'.join(lines + ['no room changed by 0.5% or more'])
-    lines.append('rooms that changed (visible in some layer, then -> now; per layer change of the share shown there)')
+    lines.append('rooms that changed (visible in some trim, then -> now; per trim change of the share shown there)')
     for r in ch['rooms']:
         a, b = r['then'], r['now']
         flag = ' FLAG' if b < FLAG <= a else (' ok now' if a < FLAG <= b else '')
@@ -888,8 +888,8 @@ def room_tag(r):
 
 def rooms_text(rooms, layer=None, flag_only=False):
     lines = [f'rooms, lowest visible share first ({FLAG:.0%} or less is FLAG; report only). Shares are of the room\'s '
-             'reached floor; "layers" gives each layer\'s targeted / visible share.',
-             'room | box u0 v0 u1 v1 | floor h | storeys | stacked | visible | layers | top hider | over floor | '
+             'reached floor; "trims" gives each trim\'s targeted / visible share.',
+             'room | box u0 v0 u1 v1 | floor h | storeys | stacked | visible | trims | top hider | over floor | '
              'markers | doors']
     for r in rooms:
         if flag_only and not r['flag']:
@@ -1151,7 +1151,7 @@ def probe(bundle, layer_name, u, v, r=1.0, client=None, trim_path=None, ctx=None
     lines += [f'  {s} | {lv} | {hh} | {st} | {n}' for (s, lv, hh, st), n in
               sorted(groups.items(), key=lambda t: (-t[0][2], t[0][0]))] or ['  none (no floor here)']
     cuts, raw, smooth = cut_ops_at(layer, sp, frame, u, v, surf=d.surf, tm=tm)
-    lines.append(f'layer floor surface here: raw {"-" if raw is None else f"{raw:.2f}"} (highest target floor in this '
+    lines.append(f'the trim\'s floor surface here: raw {"-" if raw is None else f"{raw:.2f}"} (highest target floor in this '
                  f'0.25 m.u. pixel), smoothed {"-" if smooth is None else f"{smooth:.2f}"} (filled from the nearest '
                  f'floor and averaged over {X.SMOOTH_YALM:g} yalm: `above` cuts sit on this)')
     live = [(i, op, c) for i, op, c in cuts if c is not None]
@@ -1179,7 +1179,7 @@ def probe(bundle, layer_name, u, v, r=1.0, client=None, trim_path=None, ctx=None
     rows = near_rows(sc, [u, v, u, v])
     (rr, hh), = heights_at(sc, [[u, v]], rows)
     ops = layer.get('ops', [])
-    lines.append('surfaces over the point, highest first, down to 3 under the top: h | mesh | fate in this layer')
+    lines.append('surfaces over the point, highest first, down to 3 under the top: h | mesh | fate in this trim')
     found, under = False, 0
     for row, hv in zip(rr, hh):
         if found:
@@ -1399,9 +1399,9 @@ def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=No
     if len(layers) > 1:
         was = sum(len(ls) for _, ls in groups)
         groups = W.once(groups, layers, frame)
-        lines.append(f'{was - sum(len(ls) for _, ls in groups)} lines another layer has too are there once (data-also)')
+        lines.append(f'{was - sum(len(ls) for _, ls in groups)} lines another trim has too are there once (data-also)')
     if tries:
-        lines.append(f'--try saves nothing: mg trim set <layer>.{TS.KEY}.<name> <value> does')
+        lines.append(f'--try saves nothing: mg trim set <trim>.{TS.KEY}.<name> <value> does')
     tag = '-'.join([layer_name or 'all'] + ([f'{x:g}' for x in box] if box else []))
     folder = views or bundle.path(X.OUT_DIR, 'views')
     os.makedirs(folder, exist_ok=True)

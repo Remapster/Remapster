@@ -3,7 +3,7 @@
 Once a map's last review is through, or for a zone with several maps its zone review, every role's session is asked once
 more: what it did, which choices it made, what worked, and what got in its way. The answers go into git: the first three
 into the map's history, for the role's next session, and the last, with what only mg knows (crashes, waits, refused outputs,
-failed composes), into the zone's debrief.json, for the people who look after the pipeline (history.py has both formats).
+failed composes), into the zone's debrief.json, for the people who look after mapgen (history.py has both formats).
 
 **The question goes to a copy.** `claude -p --resume <id> --fork-session --no-session-persistence`, from the role's sandbox
 with the flags its session always had, so that its cache is read: on 240 (2026-12-22) 8 to 10 s and $0.03 to $0.06 a role. The
@@ -11,7 +11,7 @@ session itself is not touched, and a hook refuses the copy every tool, so it cha
 run.json's step `debrief`, never in the role's own.
 
 **It stops nothing.** A copy that fails is asked once more, not at all when that cannot help (`Lost`); then mg writes the
-entry from the role's notes and handoff and says so. An error in here is a line of the run's output, and the run goes on to
+entry from the role's report and handoff and says so. An error in here is a line of the run's output, and the run goes on to
 its end; `mapgen debrief` tries again (`broken`). An answer is kept in <run>/debrief/<role>.json, and all that will be written
 in <run>/debrief/entries.json (READY) before the first file in git is touched: a debrief that was stopped or broke goes on from
 there, and an entry is written once per run and part. A commit that failed is made up for by the next `mapgen run` or `mapgen
@@ -19,7 +19,7 @@ debrief` (`uncommitted` in run.json). How far each role's entries reach is in <r
 were asked: what a run does during its debrief is the next one's.
 
 **Places.** Each copy takes a place among the `maxAgents` of places.py, in line with the role agents: first come, first served.
-When none came free for PLACE_WAIT, mg writes the entry from the notes.
+When none came free for PLACE_WAIT, mg writes the entry from the report.
 
 **After it** a run that ended is closed (`closed`). Nothing resumes its sessions: what brings the map back (a note, `mg
 review`, changes asked for, the zone review of a later zone run) begins a new run (`renew`), in new sandboxes made from git.
@@ -81,11 +81,11 @@ Look back on {span}. Answer with one JSON object and nothing else:
  "happened": ["what you were asked and what you did, in order, one short sentence each"],
  "choices": [{{"what": "a decision someone could question", "why": "your reason then"}}],
  "worked": ["a way of working that paid off and is worth repeating here, with the command or values that matter"],
- "issues": [{{"severity": "critical|high|medium|low", "what": "the problem", "where": "the tool, file, instruction or place on the map", "cost": "what it cost: minutes, turns, or what is wrong on the map for it; null if you don't know"}}]}}
+ "issues": [{{"severity": "critical|high|medium|low", "what": "the problem", "where": "the tool, file, instruction or spot on the map", "cost": "what it cost: minutes, turns, or what is wrong on the map for it; null if you don't know"}}]}}
 
-The first four go into this {what}'s history. Your successor in this role reads them, starts from a clean folder and has never seen this session. It does have the {has}, so leave out what those already say.
+The first four go into your role's history on this {what}. Your successor in this role reads them, starts from a clean folder and has never seen this session. It does have the {has}, so leave out what those already say.
 
-"issues" goes to the people who keep the pipeline going. Name all that got in your way, also what you worked around: a command that failed, misled you or was slow, an instruction that was unclear or contradicted another, an input that was wrong or missing, something you could not check. Describe the problem only, with no suggestion or fix. critical: the map is wrong or could not be finished because of it. high: it cost much time or probably left a mistake. medium: it cost some time. low: a nuisance. An empty list is a good answer when there were none.
+"issues" goes to the people who keep mapgen going. Name all that got in your way, also what you worked around: a command that failed, misled you or was slow, an instruction that was unclear or contradicted another, an input that was wrong or missing, something you could not check. Describe the problem only, with no suggestion or fix. critical: the map is wrong or could not be finished because of it. high: it cost much time or probably left a mistake. medium: it cost some time. low: a nuisance. An empty list is a good answer when there were none.
 
 Write only what you saw or did yourself, never a guess. If you are not sure, say so. Plain English, at most 400 words in all. Do not quote the game's own text (dialogue, descriptions of items or quests); names of places are fine. Positions in px and element ids are fine; no paths outside your folder."""
 
@@ -238,7 +238,7 @@ def prompt(b, role):
         f'what came after your session was cut off in r{was[0] - 1}: an earlier debrief had what was before'
     return PROMPT.format(
         what='zone' if zone else 'map',
-        has='maps, your notes and the findings' if zone else 'drawing, your notes and handoff, and the findings', span=span)
+        has='maps, your report and the findings' if zone else 'drawing, your report and handoff, and the findings', span=span)
 
 
 def _text(v):
@@ -418,7 +418,7 @@ class Early:
 
     def _still(self, end):
         if self.over.is_set() or time.time() > end:
-            raise Lost('no place for an agent was free in time')
+            raise Lost('no slot was free in time')
 
     def look(self, now=None):
         """One look at every map. Returns the (map, role) asked."""
@@ -508,7 +508,7 @@ def known(b, doc):
         elif x.get('ok') is False:
             broken[x['step']] += 1
     for step, s in waits.items():
-        what = {'lock wait': 'mg\'s lock for heavy or light steps', 'agent wait': 'a place for an agent',
+        what = {'lock wait': 'mg\'s lock for heavy or light steps', 'agent wait': 'a slot',
                 'limit wait': 'a usage limit to end'}.get(step, step)
         add('medium' if step == 'limit wait' or sum(s) >= LONG_WAIT else 'low',
             f'Waited for {what}{_times(len(s))}', None, f'{sum(s) / 60:.1f} min')
@@ -609,7 +609,7 @@ def _commit_ready(main, out):
             h = _commit(main, [os.path.join(main.repo, p) for p in x['paths']], x['what'])
         SN.put(main, uncommitted=None)
         if h:
-            out.append(f'committed {h} as the owner: debrief')
+            out.append(f'committed {h} as the editor: debrief')
     except A.Stop as e:
         out.append(f'the debrief is written, but not committed; the next `mapgen run {main.map}` or `mapgen debrief {main.map}` '
                    f'commits it: {e}')
@@ -631,7 +631,7 @@ def issue_text(x, head):
     rows = [f'- Run: {name}, begun {head["run"].replace("T", " ")}, {head["outcome"]}',
             f'- Reported by: {"mg itself" if x["by"] == "mg" else "the " + x["by"]}, in the debrief']
     rows += [f'- {k.capitalize()}: {x[k]}' for k in ('where', 'cost') if x.get(k)]
-    rows += [f'- Pipeline: {head["pipeline"]}'] if head.get('pipeline') else []
+    rows += [f'- mapgen: {head["pipeline"]}'] if head.get('pipeline') else []
     return f'{name.capitalize()}: {_short(x["what"], 90)}', '\n'.join([x['what'], '', *rows])
 
 
@@ -645,7 +645,7 @@ def _tell(main, found, head, out):
         atomic_write(path, f'{title}\n\n{text}\n')
         out.append(f'CRITICAL ({x["map"]}, {x["by"]}): {_short(x["what"])}; the text for a GitHub issue: {path}')
     if bad:
-        out.append('mg opens no issue: ask the owner whether to open one for each critical point')
+        out.append('mg opens no issue: ask an editor whether to open one for each critical point')
 
 
 def _news(b, how):
@@ -715,9 +715,9 @@ def _looker(main, t0, wait):
             if os.path.getmtime(_stopped(main)) > t0:
                 raise A.Stop('the run was stopped on purpose in its debrief')
         if time.time() > t0 + wait:
-            raise Lost(f'no place for an agent was free for {wait / 60:.0f} min')
+            raise Lost(f'no slot was free for {wait / 60:.0f} min')
         if waited > SAY_WAIT and quiet.acquire(blocking=False):
-            print(f'{main.map}: the debrief waits for a place among the role agents, until {SN.stamp(t0 + wait)[11:16]} at most '
+            print(f'{main.map}: the debrief waits for a slot, until {SN.stamp(t0 + wait)[11:16]} at most '
                   '(`mapgen config` shows them)', flush=True)
     return look
 

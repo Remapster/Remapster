@@ -16,7 +16,7 @@ DIR = 'made'
 INPUTS = {'compose': ['drawing.svg', 'decor.svg', 'labels.json', 'heightmap.L*.webp', 'heightmap.L*.json'],
           'check': ['map.svg'],
           'refs': ['frame.json'],
-          'extract': ['trim.json']}             # and the exclude notes (`_inputs`)
+          'extract': ['trim.json']}             # and the exclude remarks (`_inputs`)
 EXCLUDES = 'exclude notes'
 DATA = ['frame.json', 'walkable.geojson', 'edges.geojson', 'features.geojson']     # what the data stages make in zones/
 # The code of the data stages (`data`) that decides what is in those files.
@@ -33,7 +33,7 @@ def path(bundle, stage):
 
 
 def _inputs(bundle, stage):
-    """{input: blob} as they are now. `extract` also reads the owner's exclude notes as notfloor ops: what they mark,
+    """{input: blob} as they are now. `extract` also reads the editors' exclude remarks as notfloor ops: what they mark,
     as a digest, so another note, or other words, never makes the replay out of date."""
     from . import notes as N
     if stage == 'data':                           # its other input, the geometry, is in frame.json (`notes.stale_data`)

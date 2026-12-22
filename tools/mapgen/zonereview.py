@@ -344,7 +344,7 @@ def take(z, maps, repo='.'):
 
 
 def people_first(z, maps):
-    """What a person settled on a map's copy of a finding, its status or its severity, holds for the zone's too. Returns
+    """What an editor settled on a map's copy of a finding, its status or its severity, holds for the zone's too. Returns
     whether anything changed."""
     doc, changed = F.load(z), False
     for b in maps:

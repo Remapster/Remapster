@@ -343,7 +343,7 @@ class Notes(Base):
         C = P.Change
         self.assertEqual(P.side([C('scratch/a.svg', '+', [], [])])[1], 'Testing with a script of its own')
         self.assertEqual(P.side([C('scratch/a.svg', '+', [], []), C('out/handoff.json', '~', [], [])]),
-                         ('Wrote its notes and the handoff', 'Writing its notes and the handoff'))
+                         ('Wrote its report and the handoff', 'Writing its report and the handoff'))
         self.assertIsNone(P.side([C('out/report.md', '~', [], []), C('out/trim.json', '~', [], [])]))
 
     def test_the_diff_names_no_file_to_claude(self):

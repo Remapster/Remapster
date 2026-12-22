@@ -476,14 +476,14 @@ class RoomTests(Labels):
         self.assertEqual([x['sub_area'] for x in self.json_q('room', '--at', 700, 700)], [455])
         self.assertEqual([(x['sub_area'], x['floor']) for x in self.json_q('room', '--at', 630, 600)], [(456, None)])
         self.run_q('room', '--at', 300, 300, code=2)
-        self.assertIn('not known: the floor of sub-area 456', self.err)
+        self.assertIn('not known: the floor of room 456', self.err)
 
     def test_room_not_in_the_data(self):
         doc = json.loads(json.dumps(LABELS))
         doc['labels'][0]['room'] = 999
         with open(self.path('labels.json'), 'w') as fh:
             json.dump(doc, fh)
-        self.assertIn('features.geojson has no such sub-area', self.run_q('leaders', '--label', 'shop.a'))
+        self.assertIn('features.geojson has no such room', self.run_q('leaders', '--label', 'shop.a'))
 
 
 class Rooms245Tests(Folder):

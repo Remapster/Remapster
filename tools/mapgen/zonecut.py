@@ -1,7 +1,7 @@
 """`cut <zone>`: which map of the game each object of a zone belongs to (SPEC.md section 32). Our own code.
 
 The zone is decoded once. Its cache folder, <work root>/cache/<zone>/, gets
-- geometry.json: every object with its map, the step that placed it and why, its hash, and the list for a person;
+- geometry.json: every object with its map, the step that placed it and why, its hash, and the list for an editor;
 - passages.json: where maps meet;
 - collision.npz, scene.pkl: the whole zone's collision (`map_id` is the cut's) and its textured geometry;
 - <id>/cut.json for each map, 0 included: the map's own objects.
@@ -26,7 +26,7 @@ The rules. An object is one transform record of the collision, or one placement 
    down is a ceiling: only floor below it counts, if one of these maps has any there.
    Far. What is left goes, seen from above, to the map with the nearest walkable floor, if the next floor, that of no map
    included, is at least FARTHER times as far. Not in a zone too high for the bake (walk), whose floor is not all known.
-5. What no step placed belongs to no map. It is listed for a person, with the objects far from the rest of their map and
+5. What no step placed belongs to no map. It is listed for an editor, with the objects far from the rest of their map and
    those that stand on another map's floor only.
 6. The patch, zones/<zone>/geometry_patch.json (geopatch.py), comes last and wins.
 
@@ -566,7 +566,7 @@ def called(z, m):
 
 
 def doubtful(z, c):
-    """Step 5's list for a person: [(why, visible object)]."""
+    """Step 5's list for an editor: [(why, visible object)]."""
     out = [('no step placed it', int(i)) for i in np.flatnonzero(c.vstep == 0)]
     if c.whole() is not None:
         return out
@@ -682,7 +682,7 @@ def _lines(head, name, rows):
 
 
 def parts(zone, repo='.'):
-    """{map: the maps a person marked as part of it} (`part_of` in zone.json): its drawing shows them too."""
+    """{map: the maps an editor marked as part of it} (`part_of` in zone.json): its drawing shows them too."""
     out = collections.defaultdict(list)
     for m in (zonefile.load(zone, repo) or {'maps': []})['maps']:
         if m.get('part_of'):
@@ -864,7 +864,7 @@ def scene(bundle, client=None, of=None):
 # ---- the command --------------------------------------------------------------------------------------------------------
 
 def report(doc):
-    """What `cut` prints: the maps, and what a person should look at."""
+    """What `cut` prints: the maps, and what an editor should look at."""
     out = [f'zone {doc["zone"]}: cut in {doc["seconds"]:g} s']
     steps = collections.defaultdict(collections.Counter)
     for o in doc['objects']:
@@ -878,7 +878,7 @@ def report(doc):
     out += [f'  not applied, {G.FILE}: {m["hash"]} to {m["to"]} ({m.get("mesh") or "collision"} at {m.get("at")}): {m["left"]}'
             for m in doc['moves_left']]
     if doc['for_a_person']:
-        out.append(f'for a person to look at ({len(doc["for_a_person"])}):')
+        out.append(f'for an editor to look at ({len(doc["for_a_person"])}):')
         out += [f'  {x["hash"]} {x["id"]} {x["mesh"]} at {x["at"]}, '
                 f'{"in no map" if x["map"] is None else "in " + str(x["map"])} ({x["step"]}): {x["why"]}' for x in doc['for_a_person']]
     return '\n'.join(out)
@@ -886,7 +886,7 @@ def report(doc):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen cut', description='Give each object of a zone to one of its maps, '
-                                'and find where the maps meet. The stages of a map do it themselves when it is missing.',
+                                'and find where the maps meet. The steps of a map do it themselves when it is missing.',
                                 epilog='cut <zone> move|unmove|map|unmap ... changes the zone\'s geometry_patch.json and '
                                 'cuts it again: `cut <zone> move -h`')
     p.add_argument('zone', type=int)

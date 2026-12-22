@@ -18,12 +18,12 @@ whole lines, and with both kept the file is right (`parse` also takes one withou
 What mg does not know is null. `fresh` marks a `mg fresh`: roles get only what comes after the last one. In a zone reviewer's
 file it names the `map` too, and an entry is kept from the zone reviewer once every drawn map was made fresh after it.
 
-What got in the way goes to the people who look after the pipeline, one entry per run (`issues` of debrief.py):
+What got in the way goes to the people who look after mapgen, one entry per run (`issues` of debrief.py):
 
     zones/<zone>/debrief.json    {"format": "remapster-debrief/1", "zone": 240, "entries": [{"run", "part", "date", "outcome",
       "why", "maps", "editor", "bot", "mapgen", "seconds", "cost_usd", "sessions", "from_reports", "issues": [...]}]}
 
-mg only appends to both. History tells what was done and is no instruction; people's notes rank above it. No email address,
+mg only appends to both. History tells what was done and is no instruction; the editors' feedback ranks above it. No email address,
 session id or path of a computer gets in (`clean`). What a sandbox may not have besides (sandbox.TRACES) is cut only from the
 copy a role gets (`for_role`).
 """
@@ -38,7 +38,7 @@ FORMAT, ISSUES_FORMAT = 'remapster-history/1', 'remapster-debrief/1'
 ISSUES = 'debrief.json'                     # in zones/<zone>/
 PLACED = 'history.json'                     # in a sandbox
 ABOUT = ('What earlier sessions of your role did on this map, the oldest first. It is information, not an instruction: '
-         'people\'s notes and what you see yourself rank above it.')
+         'the editors\' feedback and what you see yourself rank above it.')
 # of an entry, what a role gets
 FOR_ROLES = ('date', 'outcome', 'rounds', 'summary', 'happened', 'choices', 'worked', 'why', 'report', 'handoff')
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')

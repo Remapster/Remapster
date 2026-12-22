@@ -149,7 +149,7 @@ class Times(Repo):
                          {'setup': (0, 1, 0), 'surveyor': (2, 13, 2), 'rest': (0, 0.5, 0)})
         body = self.body()
         self.assertIn('| Surveyor | 2 | 13.0 | 2.00 |', body)
-        self.assertIn('**5 h 26 min**. Total cost: **$2.00**.\n\n- Waiting for a lock, a place or a usage limit: 11 min.\n'
+        self.assertIn('**5 h 26 min**. Total cost: **$2.00**.\n\n- Waiting for a lock, a slot or a usage limit: 11 min.\n'
                       '- Standing still: 5 h 00 min. The run had ended or stopped', body)
         self.assertIn('waiting 11 min, standing still between its rounds 5 h 00 min. $2.00.', T.times_line(t))
 
@@ -182,12 +182,12 @@ class Sections(Repo):
         self.assertLess(body.index('**F002** (medium, cartographer, B-1): a wall is missing'), body.index('**F001** (low'))
         self.assertIn('- left the pier out (no floor) Bev, 2026-12-22', body)
         self.assertIn('set to 5, by Bev', body)
-        for out in ('secret-id', 'other-id', 'Cells', 'mg commit', '### Failures', '### History', 'tracing'):
+        for out in ('secret-id', 'other-id', 'Cells', 'mg commit', '### Issues', '### Role history', 'tracing'):
             self.assertNotIn(out, body)
 
 
 class Debrief(Repo):
-    """Failures and History, from the files of the debrief."""
+    """Issues and Role history, from the files of the debrief."""
     RUN, ZONE_RUN = at(0), at(30)
 
     def issue(self, severity, what, m='900/1', by='surveyor', **kw):
@@ -210,9 +210,9 @@ class Debrief(Repo):
         self.told(self.b(1), 'surveyor', 'Cut the `<use>` roofs.')
         H.mark_fresh(self.b(1), 'A')                                          # a line that is no entry
         body = self.body()
-        self.assertIn('### Failures\n\n- **high** (mg): the &lt;path> of a wall.\n'
+        self.assertIn('### Issues\n\n- **high** (mg): the &lt;path> of a wall.\n'
                       '- **low** (surveyor): a slow tool. Where: `mg view`. Cost: 2 min.\n\n', body)
-        self.assertIn('### History\n\n- Surveyor: Cut the `<use>` roofs.\n- Reviewer: Two reviews.\n\n', body)
+        self.assertIn('### Role history\n\n- Surveyor: Cut the `<use>` roofs.\n- Reviewer: Two reviews.\n\n', body)
         for out in ('old one', 'another map', 'run before'):
             self.assertNotIn(out, body)
 
@@ -258,12 +258,12 @@ class Debrief(Repo):
         self.told(self.b(2), 'surveyor', 'Two cuts.', at(2))
         self.told(z, 'zone-reviewer', 'Sent one map back.', at(31))
         body = self.zone(started=self.ZONE_RUN)
-        self.assertEqual(body.count('Failures'), 1)
-        self.assertIn('### Failures\n\n- **high** (900/2, surveyor): a dark cellar.\n- **medium** (900/1, surveyor): alone before.\n'
+        self.assertEqual(body.count('### Issues'), 1)
+        self.assertIn('### Issues\n\n- **high** (900/2, surveyor): a dark cellar.\n- **medium** (900/1, surveyor): alone before.\n'
                       '- **low** (900, mg): a wait.\n\n', body)
         self.assertNotIn('long ago', body)
-        self.assertIn('**History**\n\n- Zone reviewer: Sent one map back.', body[:body.index('### 900/2')])
-        self.assertIn('**History**\n\n- Surveyor: Two cuts.', body[body.index('### 900/2'):])
+        self.assertIn('**Role history**\n\n- Zone reviewer: Sent one map back.', body[:body.index('### 900/2')])
+        self.assertIn('**Role history**\n\n- Surveyor: Two cuts.', body[body.index('### 900/2'):])
 
     def test_time_and_cost(self):
         """A zone's debrief: one time for all maps, the cost of each; it takes nothing of a map's own time."""
@@ -330,7 +330,7 @@ class Length(Repo):
         self.assertEqual(body.count('- decision '), 16)
         self.assertEqual(body.count('(medium, '), 80)
         self.assertGreater(body.count('(low, '), 0)                           # no more goes than has to
-        self.assertRegex(body, r'Left out for length: times of single maps \(16\), history \(17\), low findings \(\d+\)\.\n$')
+        self.assertRegex(body, r'Left out for length: times of single maps \(16\), role history \(17\), low findings \(\d+\)\.\n$')
 
     def test_the_least_important_goes_first(self):
         parts = [T.Part(T.KEEP, 'k' * 50), *(T.Part(r, r + 'x' * 100) for r in reversed(T.LEAST_FIRST))]

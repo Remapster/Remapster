@@ -68,7 +68,7 @@ class NotesTests(unittest.TestCase):
             self.note('loft', 'exclude', {'sub_area': 7, 'h': [4, 5]}),
             self.note('cart', 'exclude', {'box': [1, 2, 3, 4], 'h': [4, 5]})]})
         (p,) = N.problems(self.b)
-        self.assertIn('note loft: h is ignored on a sub_area', p)
+        self.assertIn('remark loft: h is ignored on a room', p)
         self.assertIn('use a box, or a notfloor op with source and h', p)
 
     def test_boxes_in_px(self):
@@ -86,7 +86,7 @@ class NotesTests(unittest.TestCase):
         self.assertEqual(mine[0]['applies_to']['box'], [4, 8, 12, 16])
 
     def test_add_note(self):
-        """`notes add`: who, when and why recorded; refuses a duplicate id, an action note with no place, a leak."""
+        """`feedback add`: who, when and why recorded; refuses a duplicate id, an action note with no place, a leak."""
         def note(nid, **kw):
             return {'id': nid, 'by': 'Akaden (owner)', 'kind': 'exclude', 'text': 'leave the porch roof out',
                     'why': 'a roof, not floor', 'applies_to': {'box': [1, 2, 3, 4]}, 'reason': None, **kw}
@@ -169,7 +169,7 @@ class NotesTests(unittest.TestCase):
         self.assertEqual(sandbox.git_blob(a), sandbox.git_blob(b))
 
     def test_leaks_skip_by(self):
-        """SPEC 21: a runner named Spalose may sign notes and status entries; anywhere else the name is a leak."""
+        """SPEC 21: someone named Spalose may sign notes and status entries; anywhere else the name is a leak."""
         self.write('cartographer.feedback.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'remarks': [
             self.note('wall', 'note', {}, by='Spalose', text='a wall')]})
         self.write('decorator.status.json', {'format': N.STATUS_FORMAT, 'role': 'decorator',
@@ -179,7 +179,7 @@ class NotesTests(unittest.TestCase):
 
 
 class ApprovalTests(unittest.TestCase):
-    """SPEC 21: approvals record real inputs, `stale` follows them down the pipeline, `pending` and `approve` are
+    """SPEC 21: approvals record real inputs, `stale` follows them down the roles, `pending` and `approve` are
     commands, and agent-out's record of a run carries findings."""
 
     def setUp(self):
@@ -219,7 +219,7 @@ class ApprovalTests(unittest.TestCase):
                                         'decorator': ['it has no run on record', 'after the surveyor']})
 
     def test_merging_approves(self):
-        """What is on origin/master is approved, with nothing recorded; what differs waits for the owner. Either way a
+        """What is on origin/master is approved, with nothing recorded; what differs waits for the editor. Either way a
         role is up to date while its inputs are those of its run."""
         for role in N.ROLES:
             N.mark_pending(self.b, role, 'runner', 'pipeline run')
@@ -235,10 +235,10 @@ class ApprovalTests(unittest.TestCase):
         self.assertEqual(N.pending(self.b), {'decorator': ['labels.json']})
         os.remove(os.path.join(self.b.zone, 'trim.json'))                # a role's only output
         self.assertEqual(N.pending(self.b), {'surveyor': ['trim.json'], 'decorator': ['labels.json']})
-        self.assertIn('surveyor: pending, the owner approves by merging the pull request: trim.json (deleted)',
+        self.assertIn('surveyor: pending, an editor approves by merging the pull request: trim.json (deleted)',
                       cli.pending_lines(self.b))
         self.git('checkout', '--', '.')
-        self.put('map.svg', '<svg/>')                                     # a person drew in it
+        self.put('map.svg', '<svg/>')                                     # an editor drew in it
         self.assertEqual(N.pending(self.b), {'compose': ['map.svg']})
         os.remove(os.path.join(self.b.zone, 'map.svg'))
         self.put('decorator.feedback.json', '{"remarks": [{}]}')             # a note on a merged map: that role runs

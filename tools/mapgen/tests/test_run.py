@@ -156,7 +156,7 @@ BUILD = ['surveyor1', 'cartographer1', 'decorator1', 'reviewer1']
 
 class Loops(Base):
     def test_a_run_ends_with_no_open_medplus(self):
-        """Build, a review with a med finding, its fixes, a review that closes it."""
+        """Build, a review with a medium finding, its fixes, a review that closes it."""
         self.review(1, [MED, TR.finding('decorator', 'low', 'D-4'), TR.finding('data', 'high', 'A-1')])
         self.review(2, [LOW], FIXED)
         code, text = self.go()
@@ -236,7 +236,7 @@ class Loops(Base):
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), ['surveyor1', 'surveyor2', 'cartographer1', 'decorator1', 'reviewer1'])
         self.assertEqual(self.why('surveyor', 2), 'cover')
-        self.assertIn('Failed stage, verbatim: extract cover failed on your last trim: cover: layer ground shows 0.900',
+        self.assertIn('What failed, verbatim: extract cover failed on your last trim: cover: trim ground shows 0.900',
                       self.message('surveyor', 2))
 
     def test_a_failed_compose_resumes_the_role_whose_file_it_is(self):
@@ -249,7 +249,7 @@ class Loops(Base):
                                                   'decorator3', 'decorator4', 'reviewer2'])
         self.assertEqual([self.why('cartographer', 2), self.why('decorator', 2), self.why('decorator', 4)],
                          ['compose', 'upstream', 'compose'])
-        self.assertIn('Failed stage, verbatim: compose failed: drawing.svg: not a valid drawing: no floor-L0',
+        self.assertIn('What failed, verbatim: compose failed: drawing.svg: not a valid drawing: no floor-L0',
                       self.message('cartographer', 2))
         self.assertNotIn('compose failed', self.message('decorator', 2))
         self.assertEqual(len(self.composed), 4)
@@ -321,7 +321,7 @@ class Loops(Base):
         code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), ['cartographer1', 'decorator1', 'reviewer1'])
-        self.assertIn("Notes new or changed since the map's last review: cartographer:gate.", self.message('cartographer', 1))
+        self.assertIn("Feedback new or changed since the map's last review: cartographer:gate.", self.message('cartographer', 1))
         self.assertEqual([(x['loop'], x['round']) for x in F.load(self.b)['rounds']], [(1, 0), (2, 0)])
 
     def test_a_new_run_on_a_reviewed_map(self):
@@ -339,7 +339,7 @@ class Loops(Base):
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), ['reviewer1', 'cartographer1', 'decorator1', 'reviewer2'])
         self.assertRegex(self.message('cartographer', 1),
-                         r'This is a first run\.\nhistory\.json: .*\nOpen findings for you, verbatim: \n{"id": "F001"')
+                         r'This is your first round\.\nhistory\.json: .*\nOpen findings for you, verbatim: \n{"id": "F001"')
 
     def test_the_newest_words_of_a_reopened_finding(self):
         """Words a later review kept it open with are newer than those that reopened it; a finding that never came
@@ -437,7 +437,7 @@ class Loops(Base):
         self.assertEqual(code, 0, text)
         cut.assert_called_once()
         self.assertIn('Cells changed: H-9 (`cells.py before CELL` shows one as the last review saw it).', self.message('reviewer', 2))
-        self.assertIn('Failed stage, verbatim: agent-out refused your last attempt: ', self.message('reviewer', 2))
+        self.assertIn('What failed, verbatim: agent-out refused your last attempt: ', self.message('reviewer', 2))
         self.assertEqual(self.ran(), ['reviewer2'])
         self.assertNotIn('starting', SN.load(self.b))
 
@@ -666,7 +666,7 @@ class Loops(Base):
         self.review(1, remarks={'decorator:n': 'followed'})
         code, text = self.go()
         self.assertEqual(code, 0, text)
-        self.assertIn('Notes changed: decorator:n.', self.message('reviewer', 1))
+        self.assertIn('Feedback changed: decorator:n.', self.message('reviewer', 1))
 
     def test_a_note_removed_after_the_loop(self):
         N.add_note(self.b, 'decorator', {'id': 'n', 'by': 'owner', 'kind': 'note', 'text': 'x', 'why': 'y'})
@@ -680,7 +680,7 @@ class Loops(Base):
         self.review(1)
         code, text = self.go()
         self.assertEqual(code, 0, text)
-        self.assertIn('Notes removed since your last review: decorator:n.', self.message('reviewer', 1))
+        self.assertIn('Remarks removed since your last review: decorator:n.', self.message('reviewer', 1))
 
     def test_a_refused_review_is_not_told_that_the_inputs_changed(self):
         self.can('reviewer', 1, **{'review-delta.json': '[]'})
@@ -698,7 +698,7 @@ class Loops(Base):
             code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), BUILD + ['reviewer2'])
-        self.assertIn('Notes changed: decorator:late.', self.message('reviewer', 2))
+        self.assertIn('Feedback changed: decorator:late.', self.message('reviewer', 2))
         self.assertEqual(SN.load(self.b)['end']['how'], 'r1: no open medium+')
 
     def test_a_note_after_the_last_review(self):
@@ -708,7 +708,7 @@ class Loops(Base):
             code, text = self.go()
         self.assertEqual(code, 0, text)
         with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:
-            self.assertIn('not reviewed, written after that review began: the notes decorator:late', fh.read())
+            self.assertIn('not reviewed, written after that review began: the remarks decorator:late', fh.read())
         self.assertEqual(R.start(self.b, 'owner', 'again')['new_remarks'], ['decorator:late'])
 
     def note_first(self, bundle, repo='.', role='cartographer'):

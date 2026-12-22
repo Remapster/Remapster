@@ -85,7 +85,7 @@ class OtherMapsTests(unittest.TestCase):
     def test_each_map_gets_its_own_ways_in_its_own_pixels(self):
         self.assertEqual(self.section('900/1', self.DOC)[-2:], [
             '| 900/2 (Lower Floor) | floor | (256, 1217) | 23.5 | -0.5 |',
-            '| a place on no map | door _4t1 | (700, 710) | 4.0 | 1.0 |'])
+            '| a spot on no map | door _4t1 | (700, 710) | 4.0 | 1.0 |'])
         self.assertEqual(self.section('900/2', self.DOC)[-2:], [
             '| 900/1 | floor | (1792, 961) | 23.5 | -0.5 |', '| 900/3 | stairs | (384, 1024) | 9.5 | 5.5 |'])
 
@@ -104,7 +104,7 @@ class OtherMapsTests(unittest.TestCase):
                 fh.write('\n'.join(['# A map', *self.section('900/1', self.DOC), '', '## Doors', '',
                                     '| x | floor | (1, 2) | 3 | 4 |']))
             self.assertEqual(R.ways(os.path.join(d, 'drawing.svg')), [
-                ('900/2 (Lower Floor)', 256.0, 1217.0, 23.5), ('a place on no map', 700.0, 710.0, 4.0)])
+                ('900/2 (Lower Floor)', 256.0, 1217.0, 23.5), ('a spot on no map', 700.0, 710.0, 4.0)])
 
 
 class RoomsTests(unittest.TestCase):
@@ -138,7 +138,7 @@ class RoomsTests(unittest.TestCase):
                          'extract', 'cover.json')
             text = B.text(b, repo.root)
         rooms = text[text.index('## Rooms'):]
-        self.assertIn('| layers | stacked | markers | doors |', rooms)
+        self.assertIn('| trims | stacked | markers | doors |', rooms)
         self.assertRegex(rooms, r'\| 1 \|[^\n]*\| `ground` 97% \| lower, under 2 \| weaponshop \|')
         self.assertRegex(rooms, r'\| 2 \|[^\n]*\| `upper` 90% \| upper, over 1 \| weaponshop \|')
         self.assertNotRegex(rooms, r'\| 3 \|')
@@ -210,7 +210,7 @@ class NotFloorTests(unittest.TestCase):
                          ['| note house (sub-area 466) | a cutscene | 6.0 to 10.1 | (888, 1352) to (948, 1404) |'])
         self.assertIn('Rooms left out', '\n'.join(text))
         self.assertNotIn('in the notes', '\n'.join(text))            # a surveyor's note: the brief does not print it
-        self.assertIn('is in the notes: house.', '\n'.join(B.not_floor(room, ['door', 'house'])))
+        self.assertIn('is in the feedback: house.', '\n'.join(B.not_floor(room, ['door', 'house'])))
         self.assertNotIn('runs on under them', '\n'.join(text))
 
     def test_the_same_words_are_one_row(self):

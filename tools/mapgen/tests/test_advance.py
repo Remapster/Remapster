@@ -1,5 +1,5 @@
 """SPEC 29: `mapgen advance` drives a run from one agent to the next: the agent's time, agent-out, the pending entry,
-the owner's commit, then agent-in for the next step and the prompt; it stops on a failed stage."""
+the editor's commit, then agent-in for the next step and the prompt; it stops on a failed stage."""
 import json
 import os
 import subprocess
@@ -58,7 +58,7 @@ class Advance(unittest.TestCase):
         self.put(TS.PX_DRAWING)
         code, text = self.advance(done='cartographer')
         self.assertEqual(code, 0, text)
-        self.assertIn('cartographer: agent time', text)
+        self.assertIn('cartographer: session time', text)
         with open(os.path.join(self.b.root, 'log.txt')) as fh:
             self.assertRegex(fh.read(), r' agent [\d.]+s role=cartographer\n')
         self.assertEqual(N.status(self.b, 'cartographer')['state'], 'pending')
@@ -75,7 +75,7 @@ class Advance(unittest.TestCase):
         self.assertIn(f'Map key: 900/0 (', text)
         self.assertIn(f'Your sandbox: {sandbox.folder_of(self.b, "surveyor")}{os.sep}.', text)
         self.assertIn('Round r0 of map 900/0.', text)
-        self.assertIn('This is a first run (no send-back).', text)
+        self.assertIn('This is your first round (no send-back).', text)
         self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
         with open(os.path.join(self.b.root, 'sessions', 'surveyor-r0.msg')) as fh:
             msg = fh.read()
@@ -127,20 +127,20 @@ class Advance(unittest.TestCase):
         for k in range(1, 5):
             self.assertEqual(A.in_flight(self.b)[0], 'surveyor')
             code, text = self.advance(done='surveyor')
-            if k == 4:                                                     # its 3 extra runs are used
+            if k == 4:                                                     # its 3 extra rounds are used
                 break
             self.assertEqual(code, 0, text)
-            self.assertIn('Failed stage, verbatim: extract cover failed on your last trim: cover: layer ground', text)
+            self.assertIn('What failed, verbatim: extract cover failed on your last trim: cover: trim ground', text)
             self.assertIn(f'Round r{k} of map 900/0.', text)
             self.assertEqual(session.last_run(self.b, 'surveyor')['why'], 'cover')
             self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')     # the failure is committed
             with open(os.path.join(folder, 'out', 'trim.json')) as fh:     # the same session's attempt, kept
                 self.assertEqual(json.load(fh), trim)
             with open(os.path.join(folder, 'START.md')) as fh:
-                self.assertIn('Failed stage, verbatim: extract cover failed', fh.read())
+                self.assertIn('What failed, verbatim: extract cover failed', fh.read())
         self.assertEqual(code, 1, text)
-        self.assertIn('has used its 3 extra runs: the coordinator decides', text)
-        self.assertIn('errors: cover: layer ground shows 0.900 of its floor', text)
+        self.assertIn('has used its 3 extra rounds: the coordinator decides', text)
+        self.assertIn('errors: cover: trim ground shows 0.900 of its floor', text)
         self.assertIsNone(A.in_flight(self.b))
 
     def test_a_refused_attempt_goes_back_to_its_role(self):
@@ -151,7 +151,7 @@ class Advance(unittest.TestCase):
             if k == 4:
                 break
             self.assertEqual(code, 0, text)
-            self.assertIn('Failed stage, verbatim: agent-out refused your last attempt: ', text)
+            self.assertIn('What failed, verbatim: agent-out refused your last attempt: ', text)
             self.assertIn('an output does not parse, nothing copied', text)
             e = session.last_run(self.b, 'cartographer')
             self.assertEqual((e['round'], e['why']), (k, 'refused'))
@@ -175,8 +175,8 @@ class Advance(unittest.TestCase):
         code, text = self.advance(done='cartographer')
         self.assertEqual(code, 0, text)
         self.assertIn('their edit wins, nothing copied', text)
-        self.assertIn('a person changed it in zones/ since your last run', text)
-        self.assertNotIn('Failed stage', text)
+        self.assertIn('an editor changed it in zones/ since your last run', text)
+        self.assertNotIn('What failed', text)
         self.assertEqual(session.last_run(self.b, 'cartographer')['why'], 'edited')
         self.assertEqual(A.in_flight(self.b)[0], 'cartographer')
         code, text = self.advance(done='cartographer')

@@ -370,7 +370,7 @@ class Types(Base):
                 self.assertLess(magenta.mean(), 0.05)                    # only that layer's line
         self.put('walls.svg', WALLS.replace('walls-L1', 'walls-L7'))
         self.run_x('crop', '900', '0', '960,960', '1056,1056', '--maps', 'walls:L1', code=X.ALL_MISSING)
-        self.assertIn('walls.svg has no lines for layer L1', self.err)
+        self.assertIn('walls.svg has no lines for trim L1', self.err)
 
     def test_out_first(self):
         self.put(os.path.join('out', 'drawing.svg'), PX_DRAWING.replace('x1="1008" y1="900" x2="1008"',

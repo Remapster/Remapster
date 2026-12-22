@@ -587,9 +587,9 @@ class OddOutput(unittest.TestCase):
         F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'why': 'noted'}]), 1, 2)          # a comment is fine
         for k, status in enumerate(('open', 'withdrawn'), 3):
             rep = merge(self.doc, delta(changes=[{'id': 'F001', 'status': status, 'why': 'no'}]), 1, k)
-            self.assertIn('a person set it to accepted', rep[0])
+            self.assertIn('an editor set it to accepted', rep[0])
             self.assertEqual(self.doc['findings'][0]['status'], 'accepted')
-        F.person(self.doc, 'F001', 'Akaden', 'On second thought.', status='open')               # a person can
+        F.person(self.doc, 'F001', 'Akaden', 'On second thought.', status='open')               # an editor can
         F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': 'accepted', 'why': 'ok'}]), 1, 5)
         F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': 'open', 'why': 'no'}]), 1, 6)
         self.assertEqual(self.doc['findings'][0]['status'], 'open')               # its own accept it may take back
@@ -600,10 +600,10 @@ class OddOutput(unittest.TestCase):
                                                       'why': 'drawn'}]), 1, 2)
         f = self.doc['findings'][0]
         self.assertEqual((f['severity'], f['status'], got.medplus), ('low', 'fixed', False))    # the rest is taken
-        self.assertIn('a person set the severity to low', got.report[0])
+        self.assertIn('an editor set the severity to low', got.report[0])
         F.person(self.doc, 'F001', 'Akaden', 'Not a fault.', status='withdrawn')
         got = F.merge_delta(self.doc, delta(changes=[{'id': 'F001', 'status': 'open', 'why': 'it is'}]), 1, 3)
-        self.assertIn('a person set it to withdrawn', got.report[0])
+        self.assertIn('an editor set it to withdrawn', got.report[0])
         self.assertEqual(self.doc['findings'][0]['status'], 'withdrawn')
         self.assertTrue(F.loop_done(self.doc))                                    # settled, so it holds nothing
         doc = F.new('900')
@@ -616,7 +616,7 @@ class OddOutput(unittest.TestCase):
         self.assertEqual(doc['findings'][1]['status'], 'open')
 
     def test_findings_of_an_earlier_run_are_history(self):
-        """Fixes of 2026-12-20, 6: after `mg fresh` an old "fixed" is marked, until someone speaks on it again; a person's
+        """Fixes of 2026-12-20, 6: after `mg fresh` an old "fixed" is marked, until someone speaks on it again; an editor's
         ruling and the findings of this run are not. The record itself says nothing new."""
         doc = F.new('900')
         F.merge_delta(doc, delta([new() for _ in range(4)], coverage={'H-9': 'quay'}), 1, 1)

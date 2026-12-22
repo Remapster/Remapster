@@ -196,5 +196,5 @@ def text(x):
     if x['reset']:
         return f'usage limit ({x["kind"]}), goes on {when(x["until"])}'
     if time.time() >= x['until']:
-        return f'usage limit ({x["kind"]}, no reset time given), one agent tries whether it is over'
+        return f'usage limit ({x["kind"]}, no reset time given), one session tries whether it is over'
     return f'usage limit ({x["kind"]}, no reset time given), tries again {when(x["until"])}'

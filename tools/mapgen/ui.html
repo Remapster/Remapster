@@ -217,14 +217,14 @@ const livePhase = (r) => PHASES.find((p) => r.phases?.[p]?.live);
 function phaseSay(x, p) {      // what a phase at work is at: the setup's step, the sessions that answered the debrief
   if (p === 'setup') return x.at || '';
   const said = x.asked != null ? `${x.answered ?? 0} of ${plural(x.asked, 'session')} answered` : 'asking the sessions';
-  return said + (x.waiting ? `, ${x.waiting} waiting for a place` : '');
+  return said + (x.waiting ? `, ${x.waiting} waiting for a slot` : '');
 }
 
 function where(r) {
   const p = livePhase(r);
   if (p) return `${p}: ${phaseSay(r.phases[p], p)}`;
   if (r.waiting && r.waiting.usage) return `${label(r.role)} r${r.rev ?? ''}: ${r.waiting.usage}`;
-  if (r.waiting) return `${label(r.role)} r${r.rev ?? ''} waits for a place${r.retry ? ` for ${r.retry}` : ''} (at work: ${r.waiting.working} of ${r.waiting.limit})`;
+  if (r.waiting) return `${label(r.role)} r${r.rev ?? ''} waits for a slot${r.retry ? ` for ${r.retry}` : ''} (at work: ${r.waiting.working} of ${r.waiting.limit})`;
   if (r.session) return `${label(r.session)} r${r.rev ?? ''}${r.retry ? ', ' + r.retry : ''}`;
   if (r.queue && r.queue.behind) return 'waits for the zone\'s maps to finish';
   if (r.queue) return `waits for the ${label(r.queue.role)}${r.queue.retry ? `, retry ${r.queue.retry.n} of ${r.queue.retry.of}` : ''}`;
@@ -305,7 +305,7 @@ function paintRow(e, r) {
   });
 }
 
-function lit(el, name, say) {   // a card at work: its name, time and revision, and what it says below, scrolling when long
+function lit(el, name, say) {   // a card at work: its name, time and round, and what it says below, scrolling when long
   if (el.dataset.sig !== 'on' + say) {
     el.dataset.sig = 'on' + say;
     el.className = 'a on';
@@ -388,9 +388,9 @@ function drawBoard() {
   $('title').textContent = title;
   document.title = title;
   const p = runs.places;
-  $('tot').textContent = p.limit ? `${p.working} of ${p.limit} places in use` : '';
+  $('tot').textContent = p.limit ? `${p.working} of ${p.limit} slots in use` : '';
   once('legend', 'x', () => {
-    $('leg').innerHTML = ['setup', ...ROLES, 'debrief'].map((r) => `<span style="${colors(r)}"><i></i>${r}</span>`).join('') + '<span class="retry"><i></i>a crashed agent\'s retry</span>';
+    $('leg').innerHTML = ['setup', ...ROLES, 'debrief'].map((r) => `<span style="${colors(r)}"><i></i>${r}</span>`).join('') + '<span class="retry"><i></i>a crashed session\'s retry</span>';
   });
   const maps = (list) => list.filter((r) => !zoned(r)), reviews = (list) => list.length - maps(list).length;
   const ended = maps(done).filter((r) => r.lane === 'done').length, idle = maps(done).length - ended, queued = maps(next).length;
@@ -744,7 +744,7 @@ function drawRun() {
           </div>
           <div class="scrub">
             <button id="ui-prev" title="The version before (&larr;)">&#9664;</button><button id="ui-play">Play</button><button id="ui-next" title="The version after (&rarr;)">&#9654;</button>
-            <div class="track" id="ui-track" title="Every version of the map's SVGs, all its agents', oldest left: drag to replay"><svg id="ui-ticks" preserveAspectRatio="none"></svg><div class="head" id="ui-head-mark"></div></div>
+            <div class="track" id="ui-track" title="Every version of the map's SVGs, of all its roles, oldest left: drag to replay"><svg id="ui-ticks" preserveAspectRatio="none"></svg><div class="head" id="ui-head-mark"></div></div>
             <button id="ui-live" title="Follow the newest version">Live</button>
           </div>
           <div class="caption" id="ui-caption"></div>
@@ -769,7 +769,7 @@ function drawRun() {
     : s.lane === 'queue' || s.waiting ? `<span class="now-role">${esc(where(s))}</span>` : s.lane === 'idle' ? '<span class="now-role">not at work</span>' : '';
   $('head').innerHTML = `<h1>${esc(s.key)}</h1>${names ? `<span class="muted">${esc(names)}</span>` : ''}<span class="state">${esc(s.state)}${s.working ? ', at work' : ''}</span>${at}
     ${s.end ? `<span class="muted">ended ${esc(s.end.at.replace('T', ' '))}: ${esc(s.end.how)}</span>` : ''}
-    <span class="muted">${waits.length ? `waits for the lock, a place or a usage limit: ${waits.length}, ${esc(dur(waited))}` : 'no waits'}</span>
+    <span class="muted">${waits.length ? `waits for the lock, a slot or a usage limit: ${waits.length}, ${esc(dur(waited))}` : 'no waits'}</span>
     ${status ? `<span class="muted">status: ${esc(status)}</span>` : ''}
     ${broke(s)}${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
   stillRow(s);

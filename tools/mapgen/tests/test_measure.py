@@ -120,7 +120,7 @@ def fixture_stacked_245(d):
         return (f'| {sa} | {g.area / PPY ** 2:.1f} | {h} | ({b[0]:.0f}, {b[1]:.0f}) to ({b[2]:.0f}, {b[3]:.0f}) | '
                 f'`{layer}` 100% | - | - | {", ".join(sorted(doors[sa])) or "-"} |')
     brief = '\n'.join(['# Brief', '', '## Rooms', '', 'The floor of each sub-area.', '',
-                       '| sub-area | floor (yalm²) | height (yalm) | box (px) | layers | stacked | markers | doors |',
+                       '| room | floor (yalm²) | height (yalm) | box (px) | trims | stacked | markers | doors |',
                        '|---|---|---|---|---|---|---|---|', row(458, 'L0'), row(461, 'lower'), '', '## Notes', '',
                        '| 999 | not | a | room | row |'])
     return {'features.geojson': json.dumps({'type': 'FeatureCollection', 'units': 'px', 'features': feats}),
@@ -339,7 +339,7 @@ class HeightTests(Folder):
 
     def test_grid(self):
         out = self.measure('grid', 400, 100, 560, 140, '--step', 40)
-        self.assertIn('layer L0, heights in yalm every 40 px', out)
+        self.assertIn('trim L0, heights in yalm every 40 px', out)
         self.assertRegex(out, r'\n\s+100\s+0\.0\s+0\.0\s+6\.0\s+6\.0\s+6\.0\n')
         data = self.json('grid', 0, 0, 1000, 1000, '--step', 2)
         self.assertLessEqual(len(data['u']), 48)                          # the step grew to fit

@@ -87,7 +87,7 @@ class Loop(unittest.TestCase):
     def test_a_review_with_only_low_findings_ends_the_loop(self):
         R.start(self.b, 'runner', 'after the decorator')
         rnd = R.take(self.b, delta([finding('cartographer', 'low'), finding('data', 'high'), finding('compose')]), {})
-        self.assertFalse(rnd['sent_back'])                                 # data and compose are the owner's
+        self.assertFalse(rnd['sent_back'])                                 # data and compose are the editor's
         doc = R.record(self.b)
         self.assertEqual((doc['state'], doc['loops'][0]['end']['how']), ('completed', 'r0: no open medium+'))
         self.assertEqual(len(F.load(self.b)['findings']), 3)               # kept for the PR
@@ -95,7 +95,7 @@ class Loop(unittest.TestCase):
 
     def test_a_held_review_is_sent_again(self):
         """p4-notes 1 and 5: a delta that may have lost a medium+ finding is no clean review: the reviewer sends it again,
-        as the same review; after the extra runs the coordinator decides."""
+        as the same review; after the extra rounds the coordinator decides."""
         R.start(self.b, 'runner', 'x')
         told = {}
         rnd = R.take(self.b, {'summary': 'all good'}, {}, told=told)
@@ -195,7 +195,7 @@ class Loop(unittest.TestCase):
         self.assertIn('completed', R.summary(self.b))
 
     def test_restart_at_review(self):
-        """People add notes to a finished map; a new loop checks them first and has its own count."""
+        """The editors add feedback to a finished map; a new loop checks them first and has its own count."""
         R.start(self.b, 'runner', 'after the decorator')
         R.take(self.b, listed(self.b, finding('cartographer', 'high')), {})
         with self.assertRaises(SystemExit):
@@ -287,12 +287,12 @@ class BeforeTheLoop(unittest.TestCase):
         note('cartographer', 'gate')
         nxt = R.next_step(self.b)
         self.assertEqual(nxt['step'], 'cartographer')
-        self.assertIn('notes for the cartographer and the decorator', nxt['why'])
+        self.assertIn('feedback for the cartographer and the decorator', nxt['why'])
         loop = R.start(self.b, 'runner', 'notes')
         self.assertEqual(loop['redo'], ['cartographer', 'decorator', 'compose'])
         self.assertEqual(loop['new_remarks'], ['cartographer:gate', 'decorator:label'])
         self.assertTrue(R.summary(self.b).endswith(
-            'open: the notes are for cartographer, decorator, compose first, then the review'))
+            'open: the feedback is for cartographer, decorator, compose first, then the review'))
         R.step_done(self.b, 'decorator')                                   # not in its turn: nothing
         self.assertEqual(R.next_step(self.b)['step'], 'cartographer')
 
@@ -312,7 +312,7 @@ class BeforeTheLoop(unittest.TestCase):
 
 
 class Failures(unittest.TestCase):
-    """SPEC 22.7: a failed stage waits for the coordinator, who reruns it or accepts it, at most RERUNS extra runs
+    """SPEC 22.7: a failed stage waits for the coordinator, who reruns it or accepts it, at most RERUNS extra rounds
     per stage per review loop."""
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -354,7 +354,7 @@ class Failures(unittest.TestCase):
             self.assertEqual(R.reruns_left(self.b, 'surveyor'), 4 - n)
         nxt = R.next_step(self.b)
         self.assertEqual((nxt['step'], nxt['errors']), ('coordinator', ['cover: error 4']))
-        self.assertIn('has used its 3 extra runs', nxt['why'])
+        self.assertIn('has used its 3 extra rounds', nxt['why'])
         self.assertIn('mapgen accept 900/0 surveyor', nxt['commands'][0])
         self.assertIn('mapgen reruns 900/0 --cap N --by WHO', nxt['commands'][-1])
         with self.assertRaises(SystemExit) as e:
@@ -366,7 +366,7 @@ class Failures(unittest.TestCase):
         self.assertEqual(R.raised_md(self.b), [])                           # before this run: no run.json yet
         session.save(self.b, session.load(self.b))
         R.set_cap(self.b, 4, 'Akaden')
-        self.assertEqual(R.raised_md(self.b), [f'- extra runs per stage per loop set to 4, by Akaden on {N.today()}'])
+        self.assertEqual(R.raised_md(self.b), [f'- extra rounds per role or step and review loop set to 4, by Akaden on {N.today()}'])
         self.assertEqual(R.reruns_left(self.b, 'surveyor'), 1)
         R.may_rerun(self.b, 'surveyor')
         R.start(self.b, 'runner', 'x')
@@ -376,7 +376,7 @@ class Failures(unittest.TestCase):
         self.assertEqual(R.problems(self.b), [])
 
     def test_a_failed_compose(self):
-        """The role whose file it could not read, every later role, then compose; a person's own fix settles it."""
+        """The role whose file it could not read, every later role, then compose; an editor's own fix settles it."""
         self.composed_and_checked()
         R.fail(self.b, 'compose', ['decor.svg: no such area', 'drawing.svg: not a valid drawing'], 'compose failed')
         nxt = R.next_step(self.b)
@@ -393,7 +393,7 @@ class Failures(unittest.TestCase):
         self.assertEqual(R.next_step(self.b)['step'], 'compose')
         R.fail(self.b, 'compose', ['labels.json: no text'], 'compose failed')
         self.assertEqual(R.next_step(self.b)['step'], 'decorator')
-        with open(os.path.join(self.b.zone, 'labels.json'), 'w') as fh:          # a person mended it
+        with open(os.path.join(self.b.zone, 'labels.json'), 'w') as fh:          # an editor mended it
             fh.write('{"new": 1}\n')
         self.assertIsNone(R.open_failure(self.b, 'compose'))
         self.assertEqual(R.next_step(self.b)['step'], 'compose')
@@ -482,7 +482,7 @@ class Sandbox(unittest.TestCase):
         put('map.svg', MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,60"'))
         sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
         self.write_out([], 'mine: kept')
-        put('labels.json', json.dumps({'units': 'px', 'labels': []}))      # a person, during review 2
+        put('labels.json', json.dumps({'units': 'px', 'labels': []}))      # an editor, during review 2
         for _ in range(2):
             sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
             with open(self.path('previous', 'map.svg')) as fh:
@@ -568,7 +568,7 @@ class Sandbox(unittest.TestCase):
             self.assertIn('Inputs changed: drawing.svg', fh.read())
 
     def test_walls_and_round_json_refreshed(self):
-        """The reviewer gets walls.svg; a note a person adds mid-loop is in the next round.json."""
+        """The reviewer gets walls.svg; a remark an editor adds mid-loop is in the next round.json."""
         with open(os.path.join(self.path('round.json'))) as fh:
             self.assertEqual(json.load(fh)['new_remarks'], ['cartographer:street'])
         self.write_out([finding('cartographer', 'high', 'B-2')], 'street: followed')
@@ -583,7 +583,7 @@ class Sandbox(unittest.TestCase):
         self.assertEqual((rd['review'], rd['new_remarks']), (1, ['decorator:westgate']))
         self.assertTrue(os.path.exists(self.path('previous', 'r0', 'out', 'review-delta.json')))
         self.assertFalse(os.path.exists(self.path('out', 'review-delta.json')))         # each review writes its own
-        self.assertIn('Notes changed: decorator:westgate', open(self.path('START.md')).read())
+        self.assertIn('Feedback changed: decorator:westgate', open(self.path('START.md')).read())
         TS.extracted(self.b, 100)                                         # the surveyor's replay, with walls.svg
         self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
         self.assertIn('walls.svg', sandbox.read_manifest(self.folder))
@@ -684,7 +684,7 @@ class Sandbox(unittest.TestCase):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 cli.main(['review', TC.KEY, '--by', 'Spalose'])
-            self.assertIn('review loop 2 started; notes to check first: reviewer:stairs', out.getvalue())
+            self.assertIn('review loop 2 started; remarks to check first: reviewer:stairs', out.getvalue())
             self.assertIn('next: review (review loop 2, r0 (at most 8 reviews))', out.getvalue())
         finally:
             os.chdir(cwd)
@@ -831,7 +831,7 @@ class Sandbox(unittest.TestCase):
         from PIL import Image
         with Image.open(self.path('views', 'before', 'B-2.webp')) as img:
             self.assertEqual(img.size, (3 * 128 * 4, 3 * 128 * 4))
-        with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:        # a person's edit in the same review
+        with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:        # an editor's edit in the same review
             fh.write(MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,64"'))
         self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
         stale = self.path('views', 'cells', next(c for c in cells if c not in drawn), 'before.webp')

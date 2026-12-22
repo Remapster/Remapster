@@ -126,7 +126,7 @@ def _quiet(repo, force=False, hold=False):
                 (lambda r: r and f'the {r} is at work')(run.working(b))
             if said:
                 said, _, forced = said.partition('; if none')
-                why.append(f'{b.root}: {said}' + (' (`--force` if that agent is dead)' if forced else ''))
+                why.append(f'{b.root}: {said}' + (' (`--force` if that session is dead)' if forced else ''))
         yield why
 
 
@@ -278,7 +278,7 @@ def main(argv=None, repo='.'):
                                 'work root the names with the game\'s map numbers: runs/239/map1 becomes runs/239/0. Without '
                                 '--go it only shows what it would do. Nothing is deleted; run it again after a stop.')
     p.add_argument('--go', action='store_true', help='do it')
-    p.add_argument('--force', action='store_true', help='an agent that has its sandbox and has not finished is dead')
+    p.add_argument('--force', action='store_true', help='a session that has its sandbox and has not finished is dead')
     a = p.parse_args(argv)
     print(f'work root: {os.path.abspath(work_root(repo))}')
     if not _old_dirs(repo) and not plan(repo)[0]:

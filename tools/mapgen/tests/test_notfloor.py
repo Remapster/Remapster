@@ -1,4 +1,4 @@
-"""notfloor.py (tooling plan F.4 #34): the trim's `notfloor` op and the owner's exclude notes take floor out of the
+"""notfloor.py (tooling plan F.4 #34): the trim's `notfloor` op and the editors' exclude remarks take floor out of the
 spans, the walkable pieces, the level height maps, the tone and the sidecars measure.py reads."""
 import json
 import os

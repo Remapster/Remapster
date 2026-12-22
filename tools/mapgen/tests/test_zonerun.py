@@ -362,7 +362,7 @@ class LowFindings(Zone):
 
 
 class PeopleAndStops(Zone):
-    """What a person does while a zone runs, or between two runs of it."""
+    """What an editor does while a zone runs, or between two runs of it."""
     IDS = (1, 2)
 
     def first(self):
@@ -511,9 +511,9 @@ class Texts(Zone):
         self.assertEqual(cut.call_count, 1)
 
     def test_the_cut_says_what_a_person_should_look_at(self):
-        said = 'zone 900: cut in 7 s\nfor a person to look at (4):\n  a1b2 0:7 crate at [1, 2, 3], in 2 (nearest floor): far'
+        said = 'zone 900: cut in 7 s\nfor an editor to look at (4):\n  a1b2 0:7 crate at [1, 2, 3], in 2 (nearest floor): far'
         with mock.patch('subprocess.run', return_value=mock.Mock(returncode=0, stdout=said)):
-            self.assertRegex(CUT('900', self.root), r'^zone 900: cut in 0 s; 4 objects for a person to look at')
+            self.assertRegex(CUT('900', self.root), r'^zone 900: cut in 0 s; 4 objects for an editor to look at')
 
     def test_a_cut_that_fails_says_why(self):
         with mock.patch('subprocess.run', return_value=mock.Mock(returncode=2, stderr='no such zone')), \

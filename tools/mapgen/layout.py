@@ -394,7 +394,7 @@ def _attr(text):
 
 def prepared(css, areas=()):
     """The file an agent starts from: the 2048 px canvas, the styles and an empty group per area (id, name). It draws
-    nothing: the owner wants no scripted pre-fill."""
+    nothing: the editor wants no scripted pre-fill."""
     return _document(css, ''.join(f'<g id="{a}" data-name="{_attr(name)}">\n</g>\n' for a, name in areas))
 
 
@@ -511,7 +511,7 @@ def units_box(entry):
 
 
 def px_entry(entry, person=False):
-    """A note or finding in px: its box and the map-unit coordinates its words give. A person's note (`person`) is an
+    """A note or finding in px: its box and the map-unit coordinates its words give. An editor's remark (`person`) is an
     instruction in their own words, which may give px, map units or only directions: its words stay as written, and
     only a place marked as map units gets its px added beside it (`px_gloss`). A role's finding without `units` was
     written in map units, so its coordinates become px (`px_text`). `units` is left out of what it returns."""
@@ -540,7 +540,7 @@ _COORDS = re.compile('|'.join((
     rf'(?<![\d.]){_N} (?:map )?units')))                 # 8 map units
 _IN_PX = re.compile(r' ?px\b')                           # (912,1668) px: in px already
 _MU = r'(?:map units|m\.u\.)'
-_MARKED = re.compile('|'.join((                          # a place a person marks as map units
+_MARKED = re.compile('|'.join((                          # a place an editor marks as map units
     rf'(?:\({_R}, ?{_R}\)|(?<![\d.]){_N}, ?{_N} to {_N}, ?{_N}|\bbox {_N}(?:,? {_N}){{3}}|\[{_N}(?:, {_N}){{3}}\]) ?'
     rf'(?:in )?{_MU}',                                    # (103, 417) map units, box 10 20 30 40 in map units
     rf'\b[uv](?: ?[<>=]| ) ?{_N}(?: ?(?:-|to) ?{_N})?',   # u 262-282: u and v are map-unit axes
@@ -564,7 +564,7 @@ def px_text(text):
 
 
 def px_gloss(text):
-    """A person's words as written, with the px of each place they mark as map units added after it: '(103, 417) map
+    """An editor's words as written, with the px of each place they mark as map units added after it: '(103, 417) map
     units' reads '(103, 417) map units (412, 1668 px)', 'u 262-282' reads 'u 262-282 (x 1048-1128 px)'. Numbers in px
     or unmarked stay as they are: a note may give either, and only its writer knows which."""
     def one(m):

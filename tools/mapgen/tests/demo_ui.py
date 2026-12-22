@@ -14,7 +14,7 @@ thirds of the way in, and is retried. `--limit S`: after a session and a half, a
 seconds holds up every session that has not started, a retry too.
 
 `--zone N`: a zone of N maps (2 or more), 900/1 to 900/N, in one checkout, run as `mapgen run 900` runs it (zonerun.py),
-with PLACES places of their own; then its zone review, which sends 900/1 back with a med finding (900/2 gets a low one),
+with PLACES places of their own; then its zone review, which sends 900/1 back with a medium finding (900/2 gets a low one),
 900/1's loop of fixes and its review, and a second zone review that finds it fixed."""
 import argparse
 import json

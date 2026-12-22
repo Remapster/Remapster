@@ -272,11 +272,11 @@ def describe(p):
 
 def text(found, commit, ref=REF):
     head = ['# What the last map had that this one has not', '',
-            f'The last generated map of this map on {ref} (commit {commit}) against the one you review: the places '
+            f'The last generated map of this map on {ref} (commit {commit}) against the one you review: the spots '
             f'where it had lines, shapes, fills or names and this map has nothing within {NEAR:g} px, the largest '
             'first. Only what is gone is listed: nothing that was added, and no line that only moved a little.', '',
-            'It is for your information and asks no answer per place. The old map may be wrong: check a place '
-            'against the game\'s map and the data before you raise anything.', '']
+            'It is for your information and asks no answer per spot. The old map may be wrong: check a spot '
+            'against the game map and the data before you raise anything.', '']
     if not found:
         return '\n'.join(head + ['Nothing is gone.', ''])
     rows = ['| # | cell | px (x, y) | what was there | size |', '|---|---|---|---|---|']
@@ -285,9 +285,9 @@ def text(found, commit, ref=REF):
         rows.append(f'| {n} | {p.cell} | {x0}-{x1}, {y0}-{y1} | {"; ".join(describe(q) for q in p.pieces)} | '
                     f'{round(p.size)} px |')
     more = len(found) - LISTED
-    tail = ['', *([f'And {more} smaller places.', ''] if more > 0 else []),
-            f'`{OVERVIEW}`: the old map with each place numbered, what is gone in red. `{CLOSEUP}`: the first '
-            f'{min(CLOSE, len(found))} places close up, the old map (gone in red) left, this map right.', '']
+    tail = ['', *([f'And {more} smaller spots.', ''] if more > 0 else []),
+            f'`{OVERVIEW}`: the old map with each spot numbered, what is gone in red. `{CLOSEUP}`: the first '
+            f'{min(CLOSE, len(found))} spots close up, the old map (gone in red) left, this map right.', '']
     return '\n'.join(head + rows + tail)
 
 
@@ -314,7 +314,7 @@ def _mark(draw, geom, k=1.0, dx=0.0, dy=0.0, width=3, ink=RED, wash=WASH):
 
 
 def pictures(found, pics, folder):
-    """gone.webp, the old map with every listed place numbered, and gone-close.webp, the first places close up;
+    """gone.webp, the old map with every listed place numbered, and gone-close.webp, the first spots close up;
     `pics` are pictures of the old and new map at SIZE."""
     from PIL import Image, ImageDraw, ImageFont
     old, new = pics

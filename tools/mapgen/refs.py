@@ -1,8 +1,8 @@
-"""The `refs` stage (SPEC.md 6.8): the client's own map image and Spalose's art, both at 2048 in the bundle, and the
-client map as gamemap.webp in the map's cache folder (Square Enix data, never committed) at its own size. Its sidecar holds the
-measured shift of the client map against the game transform (`game_map_shift`, the one place that measures it), in px at
-2048 and in map units, or null when none stands out: the offset at which the client map's dark lines best fit the walkable
-area's edge (the client map only, never the art). A viewer lines the client map up with the data by sampling it at
+"""The `refs` stage (SPEC.md 6.8): the game map's image and Spalose's art, both at 2048 in the bundle, and the
+game map as gamemap.webp in the map's cache folder (Square Enix data, never committed) at its own size. Its sidecar holds the
+measured shift of the game map against the game transform (`game_map_shift`, the one place that measures it), in px at
+2048 and in map units, or null when none stands out: the offset at which the game map's dark lines best fit the walkable
+area's edge (the game map only, never the art). A viewer lines the game map up with the data by sampling it at
 (u + dx, v + dy).
 
 Map image DAT layout: flag byte at 0x30, a 16-byte name, a BITMAPINFOHEADER at 0x41 (width and height at 0x45).
@@ -27,7 +27,7 @@ from . import made as MADE
 from . import zonefile
 
 ART_DIR = 'addons/remapster/img/maps'
-SHIFT_MAX = 4.0       # map units searched each way for the client map's shift
+SHIFT_MAX = 4.0       # map units searched each way for the game map's shift
 SHIFT_STEP = 0.25     # map units: 1 px at 2048
 SHIFT_FIT = 7.0       # grey levels of 255 the lines must be darker than their surroundings along the edge. Six maps
                       # fit their own floor at 8.8 (100) to 24.7 (235), and another or a moved map's floor at most at 5.4
@@ -58,7 +58,7 @@ def art_path(map_key, repo='.'):
 
 
 def game_map_shift(game, walk):
-    """(dx, dy) in map units at which the client map's dark lines, sampled at (u + dx, v + dy), best fit the edge of
+    """(dx, dy) in map units at which the game map's dark lines, sampled at (u + dx, v + dy), best fit the edge of
     the walkable area `walk`, or None when no shift stands out: the lines are too faint there (a map drawn without
     them), the best fit is at the limit of the search, or the halves of the map disagree. The edge of the floor's
     colour fill is no measure: it takes in labels, icons and parchment, and was up to 3.5 units off."""
@@ -90,7 +90,7 @@ def game_map_shift(game, walk):
 
 def client_shift(bundle, game=None):
     """`game_map_shift` of the map as [dx, dy] px at 2048, or None when no shift stands out or there is no geometry.
-    `game` is the client map at its own size, by default the one in the map's cache."""
+    `game` is the game map at its own size, by default the one in the map's cache."""
     from .bundle import union
     if game is None and imgio.sidecar(bundle.cache, 'gamemap'):
         game, _ = imgio.read_image(bundle.cache, 'gamemap')

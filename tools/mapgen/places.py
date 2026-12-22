@@ -151,7 +151,7 @@ class Place:
 
     def turn(self, limit, hurry=False):
         """Take the place if it is this ticket's turn. Returns (whether it did, sessions at work, runs ahead, the usage limit
-        that holds it up or None). `hurry`: a person wants it to try in spite of one."""
+        that holds it up or None). `hurry`: an editor wants it to try in spite of one."""
         with _mutex(self.top):
             found, known, now = _scan(self.top), L.load(self.top), self.about
             held = lambda x: None if x.get('hurry') else L.active(known, x.get('account'), x.get('model'))

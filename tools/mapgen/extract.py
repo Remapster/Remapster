@@ -32,7 +32,7 @@ highest target floor per pixel, filled from the nearest floor and smoothed over 
   a `box`, a `source` (main, sub, sa<id>), `ids` or `names` (the floor lying on those meshes), all given keys must
   hold, with `h` and `why`, and it holds for the whole map, whichever layer it is in. The spans leave `reached` as a
   vehicle's do, and the `walkable` stage leaves them out too, so they leave the level height maps, compose's tone and
-  the brief; `build` reruns `walkable` and `heights` when these ops changed. The owner's `exclude` notes on a sub-area
+  the brief; `build` reruns `walkable` and `heights` when these ops changed. The editors' `exclude` remarks on a sub-area
   or a box count as such ops (tools/mapgen/notfloor.py). It changes no pixel: add a `drop` to take the object away.
 A mesh id is "<source>:<placement>": source 0 is the zone DAT, otherwise the sub-area; the placement indexes the DAT's
 object list. Box is (u0, v0, u1, v1) in map units, h in yalm, up positive.
@@ -150,7 +150,7 @@ def floor_spans(bundle, trim=None, sc=None):
     """Every floor and water span of the main and sub-area bakes: dict of u, v (map units), h, source name, level,
     reached (dry floor only), was_reached (the same before the marks below), water, vehicle, notfloor and the bake cell
     i, j. Floor on a vehicle (the `trim`'s scenery boxes) is not reached: it is not the place's floor. Nor is what a
-    `notfloor` op or an `exclude` note marks (notfloor.mark; only with a trim, {'trims': []} for the notes alone). `sc`
+    `notfloor` op or an `exclude` remark marks (notfloor.mark; only with a trim, {'trims': []} for the notes alone). `sc`
     saves loading the scene for ops by mesh."""
     frame = bundle.frame()
     rz = R.load(bundle, ('level', 'reached'))
@@ -301,7 +301,7 @@ def kept_cut(bundle, trim, layer):
     nav = sorted(glob.glob(os.path.join(glob.escape(os.path.dirname(bundle.path('nav', '-'))), '*.npz')))
     if not nav:                                       # nothing to tell a changed bake by
         return cut_raster(layer, floor_spans(bundle, trim), bundle.frame())
-    # any module of the pipeline: which ones the floor goes through is easy to get wrong, and a new cut takes a second
+    # any module of mapgen: which ones the floor goes through is easy to get wrong, and a new cut takes a second
     code = sorted(glob.glob(os.path.join(glob.escape(os.path.dirname(os.path.abspath(__file__))), '*.py')))
     of = [layer.get('target'), layer.get('exclude'), [op for op in layer['ops'] if op['op'] == 'cut'], vehicles(trim),
           [{k: v for k, v in op.items() if k not in ('by', 'why')} for op in NF.ops(bundle, trim)], bundle.frame(),
@@ -825,7 +825,7 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
     try:
         if kind == 'cover':
             if layer is None:
-                raise SystemExit('cover needs a layer')
+                raise SystemExit('cover needs a trim')
             summ, status, hider, vis, _ = coverage(sc, layer, sp, frame, ctx)
             rgb, _, _ = render_layer(sc, layer, sp, frame, px, v, ctx)
             rgb = filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx)
@@ -898,8 +898,8 @@ def rooms_summary(rooms):
     if not rooms:
         return []
     bad = [r for r in rooms if r['flag']]
-    lines = [f'\nrooms (each sub-area\'s reached floor): visible in some layer, lowest first; {len(bad)} under '
-             f'{FLAG:.0%} (FLAG, report only: say why in handoff.json). Per layer: share of the room shown there. '
+    lines = [f'\nrooms (the reached floor of each): visible in some trim, lowest first; {len(bad)} under '
+             f'{FLAG:.0%} (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. '
              '`extract rooms` has more.']
     for r in rooms:
         tag = room_tag(r)
@@ -908,13 +908,13 @@ def rooms_summary(rooms):
             (f', lower under {",".join(map(str, st["under"]))}' if st['under'] else '')
         th = r.get('top_hider')
         lines.append(f'  {r["room"]} {r["visible_share"]:.3f}{tag}: ' +
-                     (', '.join(f'{k} {v["visible"]:.3f}' for k, v in r['layers'].items()) or 'in no layer') + stack +
+                     (', '.join(f'{k} {v["visible"]:.3f}' for k, v in r['layers'].items()) or 'in no trim') + stack +
                      (f'; hidden most by {th["id"]} {th["mesh"]} in {th["layer"]}' if th and r['flag'] else ''))
     return lines
 
 
 def summary_text(summs, tot=None, rooms=None):
-    lines = ['layer | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²',
+    lines = ['trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²',
              '---|---|---|---|---|---|---|---']
     for s in summs:
         lines.append(f'{s["layer"]} | {s["target_u2"]} | {s["bare_u2"]} | {s["visible_share"]:.4f} | '
@@ -925,8 +925,8 @@ def summary_text(summs, tot=None, rooms=None):
     if tot:
         lines.append(f'all reached floor: {tot["reached_u2"]} m.u.² (bare {tot["bare_u2"]} left out), visible in a '
                      f'layer {tot["visible_share"]:.4f}, '
-                     f'in no layer\'s target {tot["untargeted_share"]:.4f}; by bake {tot["by_source"]}; unreached floor '
-                     f'visible in a layer {tot["unreached_floor_visible_share"]:.4f}')
+                     f'in no trim\'s target {tot["untargeted_share"]:.4f}; by bake {tot["by_source"]}; unreached floor '
+                     f'visible in a trim {tot["unreached_floor_visible_share"]:.4f}')
     for s in summs:
         if s['hiders']:
             lines.append(f'\n{s["layer"]}: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, '
@@ -1006,7 +1006,7 @@ def build(bundle, client=None, measured=None):
     frame = bundle.frame()
     trim = read_trim(bundle)
     if not trim['trims']:
-        raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no layers')
+        raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no trims')
     redone = NF.refresh(bundle, trim)          # the data's floor without what is not floor, before anything reads it
     if not measured or measured['trim'] != trim:
         measured = None
@@ -1126,7 +1126,7 @@ def stack(rows, gap=12):
 
 def sheet(bundle, client=None, px=560):
     """Review images in the run's review/extract/: per layer the texture map, height map and coverage; per
-    review spot (the `review` notes, SPEC 18) texture and coverage before (BEFORE) and after (trim.json).
+    review spot (the `review` remarks, SPEC 18) texture and coverage before (BEFORE) and after (trim.json).
     The layers drawn for a spot are those with target floor in it. Returns the paths."""
     from .notes import review_spots
     from .texture import context

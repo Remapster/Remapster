@@ -9,7 +9,7 @@
    minus the wall-between-floors cells. Sub-area bakes give one `interior` per sub-area the same way.
    With reach off (zones with three or more maps) there is one union of every floor triangle instead: each part has
    the lowest level in it, and the floors over that come on top, one union per level.
-   Floor the trim's `notfloor` ops or the owner's `exclude` notes mark (notfloor.py) counts as not reached
+   Floor the trim's `notfloor` ops or the editors' `exclude` remarks mark (notfloor.py) counts as not reached
    throughout, and summary.json's `notfloor` lists it.
 3. Water triangles are kept if their water spans touch reached floor in 3D (within climb), or are reached (`wade`).
 4. Hidden edges: level-0 outline and inner edges under level-1+ pieces.

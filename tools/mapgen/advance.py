@@ -6,8 +6,8 @@ same step for a coordinator that starts the agents by hand (the fallback, the on
    line after it), once it has finished: its done file (`<run>/sessions/<role>.done`, the launcher's) is there, or
    the coordinator says so with `--done <role>`. Its wall time goes into the run log and run.json, and agent-out takes
    its outputs (the reviewer's are merged into findings.json).
-2. The roles' outputs not yet recorded are recorded with their inputs (pending: the owner approves by merging the
-   PR), and the map's files (zones/<zone>/<id>/ and its ornament file) are committed with the owner
+2. The roles' outputs not yet recorded are recorded with their inputs (pending: the editor approves by merging the
+   PR), and the map's files (zones/<zone>/<id>/ and its ornament file) are committed with the editor
    as author and committer: `editorName` and `editorEmail` in local.settings.json, else the repository's git config
    user.name and user.email, never a name written here. `commitTrailer` in local.settings.json, if set, ends each
    message.
@@ -17,8 +17,8 @@ same step for a coordinator that starts the agents by hand (the fallback, the on
 
 Nothing waits for a decision: an attempt agent-out refuses (a missing or broken output, a trim that fails its cover)
 goes back to the same session with the refusal verbatim, and a compose that fails goes to the role whose file it could
-not read, then through every later role again. After review.RERUNS extra runs it stops for the coordinator. When the review
-loop ends, the map's picture and the PR's text are made (`wrap_up`); `mapgen check <map>`, a report for the owner, runs
+not read, then through every later role again. After review.RERUNS extra rounds it stops for the coordinator. When the review
+loop ends, the map's picture and the PR's text are made (`wrap_up`); `mapgen check <map>`, a report for the editor, runs
 only when asked for. Every step's time goes into
 run.json.
 """
@@ -89,7 +89,7 @@ def in_flight(bundle):
     return last
 
 
-# ---- the owner's commits --------------------------------------------------------------------------------------------
+# ---- the editor's commits --------------------------------------------------------------------------------------------
 
 def _git(repo, *args, env=None, check=True):
     return subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True, check=check,
@@ -97,7 +97,7 @@ def _git(repo, *args, env=None, check=True):
 
 
 def owner(repo='.'):
-    """(name, email) of the owner for the run's commits: local.settings.json's editorName and editorEmail, else the
+    """(name, email) of the editor for the run's commits: local.settings.json's editorName and editorEmail, else the
     repository's git config. Stop when neither names them."""
     st = local_settings(repo)
     name, email = st.get('editorName'), st.get('editorEmail')
@@ -105,7 +105,7 @@ def owner(repo='.'):
         name = name or _git(repo, 'config', 'user.name', check=False).stdout.strip()
         email = email or _git(repo, 'config', 'user.email', check=False).stdout.strip()
     if not (name and email):
-        raise Stop('no owner to commit as: set "editorName" and "editorEmail" in local.settings.json, or git config '
+        raise Stop('no editor to commit as: set "editorName" and "editorEmail" in local.settings.json, or git config '
                    'user.name and user.email in this repository')
     return name, email
 
@@ -116,7 +116,7 @@ def stage_paths(bundle, repo='.'):
 
 
 def commit(bundle, what, repo='.', extra=()):
-    """Commit the map's files (and the `extra` paths) as the owner, when they changed. Returns the short hash, or
+    """Commit the map's files (and the `extra` paths) as the editor, when they changed. Returns the short hash, or
     None."""
     with _committing(repo):
         return _commit(bundle, what, repo, stage_paths(bundle, repo) + list(extra))
@@ -168,7 +168,7 @@ def _commit(bundle, what, repo, paths):
 
 
 def commit_paths(repo, paths, msg):
-    """Commit these paths and nothing else of the checkout, whatever else is staged or half written in it, as the owner.
+    """Commit these paths and nothing else of the checkout, whatever else is staged or half written in it, as the editor.
     Under _committing. Returns the short hash, or None when none changed."""
     _git_write(repo, 'add', '-A', '--', *paths)
     if not _git(repo, 'diff', '--cached', '--name-only', '--', *paths).stdout.strip():
@@ -195,7 +195,7 @@ def mark_pending(bundle, by='coordinator'):
         held = [x.get('outputs', {}) for x in doc.get('approvals', [])[-1:] + doc.get('pending', [])[-1:]]
         if any(not N._diff(N._current(h, S.ROLES[role].made), now) for h in held):
             continue
-        N.mark_pending(bundle, role, by, 'pipeline run')
+        N.mark_pending(bundle, role, by, 'mapgen run')
         out.append(role)
     return out
 
@@ -218,7 +218,7 @@ class ByHand:
         SN.clear_done(bundle, role)
         SN.update_run(bundle, role, launched=self.name)
         if role == S.REVIEWER:                    # its transcript is read for the cells it opened
-            out.append(f'the reviewer\'s agent: note its id once it has one, `mapgen run note {bundle.map} --role {role} '
+            out.append(f'the reviewer\'s session: record its id once it has one, `mapgen run note {bundle.map} --role {role} '
                        '--agent-id ID`, so that the cells it opens can be counted')
         out.append(f'next: start (or resume) the remapster-{role} agent with this message, then run '
                    f'`mapgen advance {bundle.map} --done {role}` when it has finished:')
@@ -228,7 +228,7 @@ class ByHand:
         return False
 
     def running(self, bundle, role):
-        raise Stop(f'the {role} is in flight: run `mapgen advance {bundle.map} --done {role}` once its agent has '
+        raise Stop(f'the {role} is in flight: run `mapgen advance {bundle.map} --done {role}` once its session has '
                    'finished')
 
     def result(self, bundle, role):
@@ -236,7 +236,7 @@ class ByHand:
 
     def fork(self, bundle, role, text, look=None):
         from .debrief import Lost
-        raise Lost('its agent was started by hand')
+        raise Lost('its session was started by hand')
 
     def transcript(self, bundle, role):
         from .run import agent_transcript
@@ -359,7 +359,7 @@ def finish_agent(bundle, role, started, launcher, out, repo='.', heavy=contextli
     def log_time():                               # from agent-in to the agent's end, logged once agent-out is through
         SN.clear_done(bundle, role)
         bundle.log('agent', time.time() - wall, role=role)
-        out.append(f'{role}: agent time {wall:.0f} s (in the run log)')
+        out.append(f'{role}: session time {wall:.0f} s (in the run log)')
     try:
         with heavy(role) if role == 'surveyor' else contextlib.nullcontext():      # cover, and the trim's replay
             took = S.take_out(bundle, repo, role=role)
@@ -372,7 +372,7 @@ def finish_agent(bundle, role, started, launcher, out, repo='.', heavy=contextli
     except Stop:
         raise
     except Exception as e:                        # output nobody foresaw, or a bug here: the role gets the error, as
-        said = SN.crashed(bundle, e)              # often as for a refusal, then the owner the traceback
+        said = SN.crashed(bundle, e)              # often as for a refusal, then the editor the traceback
         out.append(f'agent-out crashed: {said}')
         SN.update_run(bundle, role, refused=f'agent-out could not read your output, it crashed with {said}', crashed=True)
         log_time()
@@ -440,8 +440,8 @@ def go_back(bundle, launcher, out, repo='.'):
 
 def refusal(bundle):
     """The attempt agent-out refused, while nothing came after it: a step as review.next_step's, the same role again
-    with the refusal verbatim (or nothing, when only a person's edit stood in the way: the refresh settles that), the
-    coordinator's after its extra runs. None otherwise."""
+    with the refusal verbatim (or nothing, when only an editor's edit stood in the way: the refresh settles that), the
+    coordinator's after its extra rounds. None otherwise."""
     from . import session as SN
     doc = SN.load(bundle)
     last = [(x['runs'][-1]['start'], role) for role, x in doc.get('roles', {}).items() if x.get('runs')]
@@ -460,7 +460,7 @@ def refusal(bundle):
             n += not S.is_stale(x['refused'])
         step = {'step': 'review' if role == S.REVIEWER else role, 'commands': [R.mapgen('run', bundle.map)]}
         if S.is_stale(e['refused']):
-            return {**step, 'cause': 'edited', 'why': f'a person changed the map while the {role} worked'}
+            return {**step, 'cause': 'edited', 'why': f'an editor changed the map while the {role} worked'}
         why = f'agent-out refused the {role}\'s attempt {n} time{"s" * (n > 1)} running'
         if n > R.cap(bundle):
             return {**R._owner(bundle, why, []), 'errors': [e['refused']]}
@@ -605,16 +605,16 @@ def advance(bundle, repo='.', launcher=None, by='coordinator', pin=True, done=No
 
 
 def settle(bundle, what, out, repo='.', by='coordinator'):
-    """Pending entries for new outputs, then the owner's commit of the map's files."""
+    """Pending entries for new outputs, then the editor's commit of the map's files."""
     from . import session as SN
     roles = mark_pending(bundle, by)
     if roles:
-        out.append(f'pending the owner\'s check: {", ".join(roles)}')
+        out.append(f'pending an editor\'s check: {", ".join(roles)}')
     t0 = time.time()
     h = commit(bundle, what, repo)
     if h:
         SN.step(bundle, 'commit', t0)
-        out.append(f'committed {h} as the owner: {what}')
+        out.append(f'committed {h} as the editor: {what}')
 
 
 def report(bundle, name, repo='.'):
@@ -637,7 +637,7 @@ def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
     out.append(f'picture{"" if r.returncode == 0 else " failed"}: {said[0]}')
     h = commit(bundle, 'picture', repo)
     if h:
-        out.append(f'committed {h} as the owner: picture')
+        out.append(f'committed {h} as the editor: picture')
     SN.put(bundle, failed=None)
     more = debrief.of_map(bundle, out, repo)
     SN.set_state(bundle, 'ended', **more, end={'at': SN.now(), 'how': R.record(bundle)['loops'][-1]['end']['how']})

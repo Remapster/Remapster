@@ -118,9 +118,9 @@ def cut(zone, repo='.', heavy=contextlib.nullcontext):
                            stdin=subprocess.DEVNULL)
     if r.returncode:
         raise A.Stop(f'the cut of zone {zone} failed:\n  ' + '\n  '.join((r.stderr or r.stdout).strip().splitlines()[-12:]))
-    look = re.search(r'^for a person to look at \((\d+)\)', r.stdout, re.M)
+    look = re.search(r'^for an editor to look at \((\d+)\)', r.stdout, re.M)
     return f'zone {zone}: cut in {time.time() - t0:.0f} s' + (
-        f'; {look[1]} objects for a person to look at, `mapgen cut {zone}` lists them' if look else '')
+        f'; {look[1]} objects for an editor to look at, `mapgen cut {zone}` lists them' if look else '')
 
 
 # ---- the run ------------------------------------------------------------------------------------------------------------
@@ -200,7 +200,7 @@ class ZoneRun:
         return [b for b in self.maps if b.map not in self.out and not finished(b)]
 
     def run_maps(self, todo):
-        """Run these maps, side by side. A map that stopped is taken up again when a person starts it
+        """Run these maps, side by side. A map that stopped is taken up again when an editor starts it
         (`mapgen run 9/3`) while others are at work."""
         t0, threads = time.time_ns(), {}
 
@@ -317,7 +317,7 @@ class ZoneRun:
                     raise A.Stop('the run was stopped on purpose')
                 done = self.finished_maps()
                 if not A.in_flight(z) and Z.people_first(z, self.maps):
-                    Z.commit(z, 'what people said on the maps', self.repo)
+                    Z.commit(z, 'what the editors said on the maps', self.repo)
                 what, how = Z.next_step(F.load(z), done)
                 if what == 'done':
                     if not F.load(z)['rounds']:
@@ -382,7 +382,7 @@ def close(zone, repo='.'):
                     pass
             busy = [b.map for b in [*runs, z] if os.path.exists(SN.path(b)) and U.working(b)]
             if busy:
-                raise SystemExit(f'zone {zone}: agents are at work on {", ".join(busy)}; `mapgen stop {zone}` ends them')
+                raise SystemExit(f'zone {zone}: sessions are at work on {", ".join(busy)}; `mapgen stop {zone}` ends them')
             SN.ensure(z, repo)
             DB._commit_ready(z, out)
             was, left = r.doc.get('state'), [b.map for b in r.maps if not finished(b)]
@@ -420,7 +420,7 @@ def run(zone, repo='.', person=True, **kw):
                    os.path.dirname(x.get('root') or '') == os.path.abspath(os.path.dirname(z.root))]
         for x in hurried:
             atomic_write(os.path.join(x['root'], U.HURRY), SN.now() + '\n')
-        print(f'{len(hurried)} agents waited for a usage limit; they try now' if hurried else f'stop: {e}')
+        print(f'{len(hurried)} sessions waited for a usage limit; they try now' if hurried else f'stop: {e}')
         return 0 if hurried else 1
 
 

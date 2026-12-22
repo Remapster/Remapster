@@ -364,7 +364,7 @@ class Data:
     """The surveyor's floor per level (SPEC 18) and the features a drawing is measured against.
 
     floor[k] is the walkable area (kind `walkable`) of level k plus the floor nobody reaches that the layers show
-    (extract/floor.geojson), less what the `exclude` notes take out and the vehicles' decks (boxes the
+    (extract/floor.geojson), less what the `exclude` remarks take out and the vehicles' decks (boxes the
     trim marks as scenery, SPEC 23). The walkable area stays in walk[k]. `required` lists the levels with floor left
     after eroding it by `core` yalm; `ref` is the reference outline; `axes` the main axis of its edges."""
 

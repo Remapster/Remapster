@@ -1,4 +1,4 @@
-"""`mapgen run <map>` and `mapgen wait <map>` (tooling plan B.3, B.4, B.6): the pipeline's loop with role sessions mg
+"""`mapgen run <map>` and `mapgen wait <map>` (tooling plan B.3, B.4, B.6): mapgen's loop with role sessions mg
 launches itself, and the figures of a run. Our own code.
 
 `run` takes one step (advance.py): it ends the role session that has finished, commits, composes, and launches the next
@@ -23,11 +23,11 @@ holds in answer.txt what a copy of its session says to the debrief (and exit cod
 `agentRetries` times (config.py) until it completes; its place is kept for it, and its retry goes before every run that
 waits. It is the same session where its transcript is there, and the message says that it was cut off. The count is in
 run.json with the role's run (`retry`), the tries that failed in its `failed_launches`, with their own time and cost. After
-the last retry, on what only a person can put right (PERSON: a login, a model's name) and after `mapgen stop`, the run stops
+the last retry, on what only an editor can put right (PERSON: a login, a model's name) and after `mapgen stop`, the run stops
 with what the session said; `mapgen run` goes on with it and counts from the start.
 
 **A usage limit** (limits.py) is no crash: the step waits, with no place, until the limit is over and goes on with the same
-session. The limit holds for every run of the account on the machine. `mapgen run` by a person on a run that waits for one
+session. The limit holds for every run of the account on the machine. `mapgen run` by an editor on a run that waits for one
 goes on at once.
 
 **The end.** A run that ended has its debrief (debrief.py) and is over: the next `run` that finds something to do on the map
@@ -73,16 +73,16 @@ POLL = 1                                    # seconds between two looks at a wor
                                             # 243 and 245 lost 22 to 24 s a run noticing a finished one late)
 AGENTS_JSON, ROLE_SETTINGS = 'agents.json', 'role-settings.json'
 EFFORT = 'medium'                           # for an agent definition that names none
-# what a session says when only a person can help: a retry would end the same way
+# what a session says when only an editor can help: a retry would end the same way
 PERSON = re.compile(r'credit balance|not logged in|/login|invalid api key|oauth token|authentication_error|failed to authenticate|'
                     r'issue with the selected model|access to the model', re.I)
-HURRY = 'hurry'                             # <run>/hurry: a person's `mapgen run` while the run waits for a usage limit
+HURRY = 'hurry'                             # <run>/hurry: an editor's `mapgen run` while the run waits for a usage limit
 STOPPED = 'stopped'                         # <run>/stopped: `mapgen stop` was here
 TOOLS = ('Bash', 'Read', 'Write', 'Edit')
 MAX_ARG = 100_000                           # bytes of a message given as an argument (Linux allows 128 KiB)
 # claude's auto-compact window per role, where it is not claude's default. On a model with a 1M context the default
 # window is 400K: the session compacts near 367K tokens (https://code.claude.com/docs/en/model-config#set-the-auto-compact-window).
-# The reviewer of 230 and 235 compacted there in the middle of its picture pass (2026-12-20); the owner set it to 800K.
+# The reviewer of 230 and 235 compacted there in the middle of its picture pass (2026-12-20); the editor set it to 800K.
 # 231's cartographer compacted at 367K in round 2 and slipped after it (2026-12-20); it gets the 800K window too
 # (Akaden, 2026-12-21). Cost: each turn past 367K reads its whole context from cache, $0.20 a million tokens on Opus
 # 5.5, so about $0.07 a turn more than a compacted session would, against the summary's own cost.
@@ -350,7 +350,7 @@ def stop(bundle):
             while time.time() - t0 < 5 and start and _process(pid) == start:
                 time.sleep(0.05)
     PL.let_go(bundle.repo, os.path.abspath(bundle.root))
-    return f'{bundle.map}: stopped' + (f' the {role}' if role else ', no agent was at work') + \
+    return f'{bundle.map}: stopped' + (f' the {role}' if role else ', no session was at work') + \
         f'; `mapgen run {bundle.map}` goes on'
 
 
@@ -369,7 +369,7 @@ def ended_by_stop(bundle, role):
 
 
 def go_on(bundle):
-    """A person's `run`, or the start of a `wait`, after `stop`: the session that was stopped is no crash, and starts again."""
+    """An editor's `run`, or the start of a `wait`, after `stop`: the session that was stopped is no crash, and starts again."""
     if not os.path.exists(_stopped(bundle)):
         return
     flight = A.in_flight(bundle)
@@ -532,7 +532,7 @@ class Session:
 class ClaudeP(Session):
     """`claude -p`, one session per role, detached."""
     name = 'claude-p'
-    hurry = False                                 # a person wants it to start in spite of a usage limit
+    hurry = False                                 # an editor wants it to start in spite of a usage limit
     place = None                                  # of the session about to start (places.Place)
 
     def take_place(self, bundle, role, out, repo='.'):
@@ -550,7 +550,7 @@ class ClaudeP(Session):
                 mins = f'{(time.time() - t) / 60:.1f} min'
                 bundle.log('agent-wait', t, role=role, what=what)       # its time starts here (advance.in_flight)
                 SN.step(bundle, 'limit wait' if what == 'limit' else 'agent wait', t, role=role)
-                said = f'after waiting {mins} for {"the usage limit" if what == "limit" else "a place"}'
+                said = f'after waiting {mins} for {"the usage limit" if what == "limit" else "a slot"}'
                 P.say(bundle, role, e, f'Went on {said}', f'Going on {said}')
                 out.append(f'the {role} went on {said}')
 
@@ -565,11 +565,11 @@ class ClaudeP(Session):
         def waits(n, limit, ahead):
             ends()
             waited.append(('place', time.time()))
-            text = f'{n} role agent{"s are" if n != 1 else " is"} at work on this PC, {limit} may be' + (
+            text = f'{n} session{"s are" if n != 1 else " is"} at work on this PC, {limit} may be' + (
                 f', and {ahead} waiting run{"s" * (ahead > 1)} go{"es" * (ahead == 1)} first' if ahead else '')
-            print(f'the {role} waits for a place: {text} (`mapgen config` shows them)', flush=True)
+            print(f'the {role} waits for a slot: {text} (`mapgen config` shows them)', flush=True)
             bundle.log('agent-queue', time.time(), role=role, working=n, limit=limit, ahead=ahead)
-            P.say(bundle, role, e, f'Waited for a place: {text}', f'Waiting for a place: {text}')
+            P.say(bundle, role, e, f'Waited for a slot: {text}', f'Waiting for a slot: {text}')
         self.place = PL.take(repo, {'map': bundle.map, 'role': role, 'round': e.get('round', 0), 'root':
                                     os.path.abspath(bundle.root), 'repo': os.path.abspath(repo), 'retry': retry_text(e),
                                     'account': L.account(), 'model': self.model(bundle, role, repo)}, waits,
@@ -840,7 +840,7 @@ QUIET = 600                                 # seconds between `wait`'s lines on 
 
 def at_work(bundle, role):
     """One line on the session in flight: since when, and how long its transcript has not grown (no time limit: the
-    owner decides)."""
+    editor decides)."""
     doc = SN.load(bundle)
     e, log = SN.last_run(bundle, role), transcript(SN.role_doc(doc, role)['session'])
     since = SN.began(e)
@@ -898,7 +898,7 @@ def wait(bundle, step, poll=POLL, say=print):
 # ---- the coordinator's and the PR's --------------------------------------------------------------------------------------
 
 def decide(bundle, what, why, by):
-    """`mapgen decide`: the coordinator's log for the owner. It reaches no role. On a run that has ended the PR's text is
+    """`mapgen decide`: the coordinator's log for the editor. It reaches no role. On a run that has ended the PR's text is
     written again with it."""
     if not (what and what.strip() and why and why.strip() and by):
         raise SystemExit('decide <map> --what ... --why ... --by WHO')

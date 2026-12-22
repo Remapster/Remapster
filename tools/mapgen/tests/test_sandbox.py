@@ -310,7 +310,7 @@ class BriefTests(Sandbox):
         for x in ('cost', 'trim', 'wall'):
             self.assertNotIn(f'**{x}**', text)
         self.assertIn('- F002 (cartographer, H-8/b3, open): No ledge. / cartographer, question: Which one? / '
-                      'a person: The east one.', text)
+                      'an editor: The east one.', text)
         self.assertIn('- F001 (cartographer, H-8/b3, fixed): The wall stops short. / cartographer, fixed: Joined it. / '
                       'reviewer: joined', text[text.index('## Done'):])
         self.assertNotIn('More words', text)
@@ -718,7 +718,7 @@ class HandedTests(Sandbox):
         self.assertTrue(os.path.exists(self.path('previous', 'r1', 'out', 'replies.json')))
         self.assertIn("About your last replies:\n- reply 2: no finding 'F009'; skipped\n- no reply from the cartographer "
                       'to F002', self.start())
-        self.assertIn('Inputs changed since your last run: brief.md', self.start())  # findings.json is the message's own
+        self.assertIn('Inputs changed since your last round: brief.md', self.start())  # findings.json is the message's own
         sandbox.take_out(self.b, self.repo.root)
         self.assertEqual(len(self.history('F001')), 3)                              # not taken twice
 
@@ -875,28 +875,28 @@ class RefreshTests(Sandbox):
         start = self.start()
         self.assertIn('Round r1 of map', start)
         self.assertIn('cartographer.feedback.json', start)
-        self.assertIn('Notes changed since your last run: cartographer:gate.', start)
+        self.assertIn('Feedback changed since your last round: cartographer:gate.', start)
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
         sandbox.build(self.b, self.repo.root, pin=False)       # again before the agent started: it still has to hear
-        self.assertRegex(self.start(), r'Inputs changed since your last run: [^\n]*brief\.md')
-        self.assertIn('Notes changed since your last run: cartographer:gate.', self.start())
+        self.assertRegex(self.start(), r'Inputs changed since your last round: [^\n]*brief\.md')
+        self.assertIn('Feedback changed since your last round: cartographer:gate.', self.start())
         self.assertTrue(os.path.exists(self.path('previous', 'brief.md')))
         session.update_run(self.b, 'cartographer', end='then')
         sandbox.build(self.b, self.repo.root, pin=False)                       # its run ended, and nothing changed
-        self.assertIn('Inputs changed since your last run: none.', self.start())
+        self.assertIn('Inputs changed since your last round: none.', self.start())
         self.assertFalse(os.path.exists(self.path('previous', 'brief.md')))   # an older change is not "the last"
         self.assertTrue(os.path.exists(self.path('previous', 'r0', 'brief.md')))
         runs = session.runs(self.b, 'cartographer')
         self.assertEqual([r['round'] for r in runs], [0, 1, 2, 3])
         session.update_run(self.b, 'cartographer', end='then')
-        p = N.notes_path(self.b, 'cartographer')                               # a person removes the note
+        p = N.notes_path(self.b, 'cartographer')                               # an editor removes the remark
         with open(p) as fh:
             doc = json.load(fh)
         sandbox._unlock(p) if not os.access(p, os.W_OK) else None
         with open(p, 'w') as fh:
             json.dump({**doc, 'remarks': []}, fh)
         sandbox.build(self.b, self.repo.root, pin=False)
-        self.assertIn('Notes removed since your last run: cartographer:gate. They no longer hold', self.start())
+        self.assertIn('Remarks removed since your last round: cartographer:gate. They no longer hold', self.start())
 
     def test_peoples_edits_win(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
@@ -905,7 +905,7 @@ class RefreshTests(Sandbox):
         sandbox.build(self.b, self.repo.root, pin=False)                       # nobody touched zones/
         with open(self.path('out', 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), PX_DRAWING)
-        self.assertNotIn('a person changed', self.start())
+        self.assertNotIn('an editor changed', self.start())
         edited = PX_DRAWING.replace('L880,480 L80,480 L80,320', 'L880,480 L80,480')
         z = os.path.join(self.b.zone, 'drawing.svg')
         os.chmod(z, 0o644)
@@ -916,11 +916,11 @@ class RefreshTests(Sandbox):
             self.assertNotIn('L80,320', fh.read())
         with open(self.path('previous', 'r1', 'out', 'drawing.svg')) as fh:
             self.assertIn('L80,320', fh.read())
-        self.assertIn('drawing.svg (a person changed it in zones/', self.start())
+        self.assertIn('drawing.svg (an editor changed it in zones/', self.start())
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
     def edit(self, old, new):
-        """A person changes the drawing in zones/."""
+        """An editor changes the drawing in zones/."""
         z = os.path.join(self.b.zone, 'drawing.svg')
         text = PX_DRAWING
         if os.path.exists(z):
@@ -966,7 +966,7 @@ class RefreshTests(Sandbox):
         self.out(later)
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertEqual(self.out(), later)
-        self.assertNotIn('a person changed', self.start())
+        self.assertNotIn('an editor changed', self.start())
         self.edit('L880,480 L80,480', 'L860,480 L80,480')                      # a new edit is applied
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertIn('L860,480', self.out())
@@ -996,8 +996,8 @@ class RefreshTests(Sandbox):
         os.remove(self.path('stray.txt'))
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertIn('Round r2 of map', self.start())
-        self.assertRegex(self.start(), r'Inputs changed since your last run: [^\n]*walls\.svg')
-        self.assertIn('drawing.svg (a person changed it', self.start())
+        self.assertRegex(self.start(), r'Inputs changed since your last round: [^\n]*walls\.svg')
+        self.assertIn('drawing.svg (an editor changed it', self.start())
         for rel in (('previous', 'walls.svg'), ('previous', 'r1', 'walls.svg')):
             with open(self.path(*rel)) as fh:
                 self.assertEqual(fh.read(), seen)                              # what the last run saw
@@ -1027,7 +1027,7 @@ class RefreshTests(Sandbox):
         sandbox.take_out(self.b, self.repo.root)
 
     def test_an_edit_while_the_agent_works_stops_agent_out(self):
-        """People's edits win: agent-out copies nothing over one, names both files, and a refresh brings it in."""
+        """The editors' edits win: agent-out copies nothing over one, names both files, and a refresh brings it in."""
         sandbox.build(self.b, self.repo.root, pin=False)
         mine = PX_DRAWING.replace('L880,480 L80,480', 'L870,480 L80,480')
         self.out(mine)
@@ -1046,7 +1046,7 @@ class RefreshTests(Sandbox):
             self.assertEqual(fh.read(), mine)
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertNotIn('L80,320', self.out())
-        self.assertIn('drawing.svg (a person changed it', self.start())
+        self.assertIn('drawing.svg (an editor changed it', self.start())
         self.assertIn('yours is previous/r1/out/drawing.svg', self.start())
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
 
@@ -1141,7 +1141,7 @@ class RefreshTests(Sandbox):
                 self.set_zones(was)
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertEqual(self.out(), mine)
-        self.assertIn('Inputs changed since your last run: none.', self.start())
+        self.assertIn('Inputs changed since your last round: none.', self.start())
         sandbox.take_out(self.b, self.repo.root)
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
             self.assertEqual(fh.read(), mine)
@@ -1243,7 +1243,7 @@ class RefreshTests(Sandbox):
         sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
 
     def test_a_file_the_agent_put_where_one_is_placed_now(self):
-        """An unlisted trim.json at the root, and then a person adds one in zones/: the agent's is kept."""
+        """An unlisted trim.json at the root, and then an editor adds one in zones/: the agent's is kept."""
         folder = sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
         with open(os.path.join(folder, 'trim.json'), 'w') as fh:
             fh.write('{"mine": 1}')
@@ -1300,17 +1300,17 @@ class RefreshTests(Sandbox):
                                             'text': 'The gate is open.'})
         os.remove(session.path(self.b))
         sandbox.build(self.b, self.repo.root, pin=False)
-        self.assertIn('Notes changed since your last run: cartographer:gate.', self.start())
+        self.assertIn('Feedback changed since your last round: cartographer:gate.', self.start())
 
     def test_a_first_run_names_its_notes(self):
-        """Not "Notes changed: none" on a first run that has notes (fixes after the Jeuno runs, 18)."""
+        """Not "Feedback changed: none" on a first run that has notes (fixes after the Jeuno runs, 18)."""
         N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x',
                                             'text': 'The gate is open.'})
         sandbox._unlock(self.b.root)
         shutil.rmtree(self.b.root)
         sandbox.build(self.b, self.repo.root, pin=False)
-        self.assertIn('This is a first run', self.start())
-        self.assertIn('Notes for you, in cartographer.feedback.json: cartographer:gate.', self.start())
+        self.assertIn('This is your first round', self.start())
+        self.assertIn('Feedback for you, in cartographer.feedback.json: cartographer:gate.', self.start())
         self.assertNotIn('Notes changed', self.start())
 
     def test_an_output_that_does_not_parse_is_refused(self):
@@ -1373,7 +1373,7 @@ class RefreshTests(Sandbox):
         for _ in range(2):
             sandbox.build(self.b, self.repo.root, pin=False)
             self.assertFalse(os.path.exists(self.path('out', 'drawing.svg')))
-            self.assertIn('a person deleted it in zones/', self.start())
+            self.assertIn('an editor deleted it in zones/', self.start())
             self.assertIn('yours is previous/r1/out/drawing.svg', self.start())
         with self.assertRaises(SystemExit):
             sandbox.take_out(self.b, self.repo.root)
@@ -1499,7 +1499,7 @@ class CoverTests(Sandbox):
         z = os.path.join(self.b.zone, 'trim.json')
         theirs = '{"format": "remapster-trim/2", "trims": [], "by": "a person"}'
 
-        def slow(*a, **kw):                                                    # a person saves while cover runs
+        def slow(*a, **kw):                                                    # an editor saves while cover runs
             os.remove(z)
             with open(z, 'w') as fh:
                 fh.write(theirs)
@@ -1536,8 +1536,8 @@ class CoverTests(Sandbox):
         self.assertIn('Recorded as surveyor-failure-1', str(e.exception))
         nxt = review.next_step(self.b)
         self.assertEqual((nxt['step'], nxt['cause']), ('surveyor', 'cover'))
-        self.assertEqual(nxt['errors'], ['cover: layer ground shows 0.900 of its floor (goal 0.98)',
-                                         'cover: all layers show 0.900 of the floor (goal 0.98)'])
+        self.assertEqual(nxt['errors'], ['cover: trim ground shows 0.900 of its floor (goal 0.98)',
+                                         'cover: all trims show 0.900 of the floor (goal 0.98)'])
         with open(os.path.join(self.sfolder, 'out', 'trim.json'), 'a') as fh:      # not what agent-out saw
             fh.write('\n')
         with self.assertRaises(SystemExit) as e:
@@ -1575,7 +1575,7 @@ class SurveyorTests(Sandbox):
         folder = sandbox.build(self.b, self.repo.root, pin=False, role='surveyor')
         man = sandbox.read_manifest(folder)
         self.assertEqual(sandbox.role_of(folder).name, 'surveyor')
-        self.assertTrue(os.access(os.path.join(self.b.zone, 'surveyor.feedback.json'), os.W_OK))   # people edit notes
+        self.assertTrue(os.access(os.path.join(self.b.zone, 'surveyor.feedback.json'), os.W_OK))   # the editors edit feedback
         with open(os.path.join(folder, 'surveyor.feedback.json')) as fh:
             self.assertEqual(json.load(fh)['remarks'][0]['applies_to'], {'box': [1, 2, 3, 4], 'box_mu': [1, 2, 3, 4]})
         for rel in ('skill/SKILL.md', 'surveyor.feedback.json', 'trim.json', 'frame.json',
@@ -1649,7 +1649,7 @@ class ProcessTests(Sandbox):
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
     def test_scratch_scripts_are_the_agents(self):
-        """SPEC 22: the owner allows tracing, and with no checks left to run around, the pipeline's code too."""
+        """SPEC 22: the editor allows tracing, and with no checks left to run around, mapgen's code too."""
         for ok in ('from skimage.measure import find_contours\n', 'import cv2\n', 'cs = plt.contour(h)\n',
                    'poly = approximate_polygon(c, 1.0)\n', 'from tools.mapgen import compose\n'):
             with open(self.path('scratch', 'outline.py'), 'w') as fh:
