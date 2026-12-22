@@ -312,6 +312,19 @@ class HeightTests(TempDir):
         np.testing.assert_array_equal(imgio.read_height(self.d, 'L0')[0], h0)     # flat level reads back exactly
         self.assertEqual(float(imgio.read_height(self.d, 'L1')[0][0, 0]), 40.0)
 
+    def test_whole_read_matches_the_rgba_read(self):
+        """A whole one-file picture is read from its red and alpha alone: the same bits as from the RGBA array, with
+        nodata and without (libwebp keeps the second as RGB)."""
+        for h in (self.heights(), np.linspace(-3.3, 7.1, 30 * 40, dtype=np.float32).reshape(30, 40)):
+            imgio.write_height(self.d, 'hm', h, META)
+            a, side = imgio.read_image(self.d, 'hm')
+            lo, hi = side['height']['min'], side['height']['max']
+            want = (lo + a[..., 0].astype(np.float32) / 255 * (hi - lo)).astype(np.float32)
+            want[a[..., 3] == 0] = np.nan
+            got = imgio.read_height(self.d, 'hm')[0]
+            self.assertEqual(got.dtype, np.float32)
+            np.testing.assert_array_equal(got.view(np.uint32), want.view(np.uint32))
+
     def test_all_nodata(self):
         imgio.write_height(self.d, 'hm', np.full((8, 8), np.nan, np.float32), META)
         self.assertTrue(np.isnan(imgio.read_height(self.d, 'hm')[0]).all())

@@ -1,10 +1,15 @@
 """extract.py (SPEC 16): selectors, trims, cuts and coverage on synthetic scenes."""
+import os
+import subprocess
+import sys
 import unittest
 
 import numpy as np
 
 from tools.mapgen import extract as X
 from tools.mapgen.tests.test_texture import FRAME, HAVE_GL, quad
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 
 def spans(points, reached=True, source='main', level=0):
@@ -89,6 +94,17 @@ class TrimTests(unittest.TestCase):
         self.assertAlmostEqual(float(cut[32, 10]), 4.0, places=3)
         self.assertAlmostEqual(float(cut[32, 50]), 5.0, places=3)
         self.assertIsNone(X.cut_raster({'ops': []}, sp, FRAME))
+
+
+class StartTests(unittest.TestCase):
+    def test_a_view_starts_without_the_other_stages(self):
+        """The surveyor calls `extract view` and `mg view` by the hundred: neither loads scipy or the CLI's
+        stages before it needs them."""
+        for mod in ('extract', 'view'):
+            code = (f"import sys, tools.mapgen.{mod}; "
+                    "print([m for m in ('scipy', 'urllib.request', 'tools.mapgen.cli') if m in sys.modules])")
+            r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, cwd=REPO)
+            self.assertEqual((r.returncode, r.stdout.strip()), (0, '[]'), r.stderr)
 
 
 @unittest.skipUnless(HAVE_GL, 'needs moderngl and a headless EGL context')

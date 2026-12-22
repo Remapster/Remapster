@@ -170,7 +170,7 @@ class FilterTests(unittest.TestCase):
             views = os.path.join(b.root, 'views')
             plain, filtered = 'view_10_10_yaw0_pitch0_h1.png', 'view_10_10_yaw0_pitch0_h1-filter-dark-gamma3.png'
             self.assertEqual(sorted(n for n in os.listdir(views) if n.endswith('.png')), sorted([plain, filtered]))
-            Image.fromarray(rgb).save(os.path.join(d, 'as-before.png'))
+            Image.fromarray(rgb).save(os.path.join(d, 'as-before.png'), compress_level=1)
             with open(os.path.join(d, 'as-before.png'), 'rb') as x, open(os.path.join(views, plain), 'rb') as y:
                 self.assertEqual(x.read(), y.read())
             with open(os.path.join(views, plain[:-4] + '.json')) as fh:

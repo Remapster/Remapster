@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from shapely.geometry import Point, box, shape
 
@@ -233,6 +234,30 @@ class LabelspotTests(Labels):
         a.at = None
         self.assertEqual(Q._labels_mod()._target_and_area(a, {**lab, 'note': 'brief: x'}, [])[0], (600, 600))
 
+    def test_a_range_in_a_note(self):
+        """230's tavern (2026-12-22): a note that gives the printed text's box, x and y as ranges, stopped labelspot
+        and labels. It is where the label goes; a note the code cannot read is plain text."""
+        L = Q._labels_mod()
+        for note, want in (('gamemap: printed at (941-1319, 376-409), leader into the tavern', (941, 376, 1319, 409)),
+                           ('gamemap: printed on two lines at (894 \u2013 1094, 859.5-949)', (894, 859.5, 1094, 949)),
+                           ('gamemap: at (160-280, 805)', (160, 805, 280, 805)), ('gamemap: (12.5, -3)', (12.5, -3, 12.5, -3)),
+                           ('gamemap: in red at (in red at 160-280, 805)', None), ('gamemap: (1-2-3, 4)', None),
+                           ('gamemap: (., -)', None), ('gamemap: (1.2.3, 4)', None), ('gamemap: left of it', None), ('', None)):
+            self.assertEqual(L.printed_at({'note': note}), want, note)
+        self.assertIsNone(L.printed_at(None))
+        lab = {'id': 'x', 'note': 'gamemap: printed at (941-1319, 376-409)', 'anchor': {'map': [600, 600]}}
+        a = type('A', (), {'area': None, 'within': None, 'at': None})()
+        self.assertEqual(L._target_and_area(a, lab, [])[0], (1130, 392.5))
+        self.assertTrue(L.as_printed(lab, box(1250, 380, 1300, 400)))
+        self.assertFalse(L.as_printed(lab, box(100, 100, 200, 120)))
+        doc = json.loads(json.dumps(LABELS))
+        for x, note in zip(doc['labels'], ('gamemap: printed at (300-420, 690-720)', 'gamemap: (1-2-3, x)')):
+            x['note'] = note
+        with open(self.path('labels.json'), 'w') as fh:
+            json.dump(doc, fh)
+        self.assertTrue(self.json_q('labelspot', '--label', 'shop.a', '--label', 'shop.b', '--all')[0]['spots'])
+        self.run_q('labels')
+
     def test_rank_tries_wrap_and_smaller(self):
         """With nothing clear (a ring of walls round the target), the wrap and the smaller class are tried too."""
         ring = ''.join(f'<polyline id="r{i}" class="rm-s-wall_built" points="{x},300 {x},1700"/>'
@@ -258,6 +283,38 @@ class LabelspotTests(Labels):
         b1, b2 = (box(*x['spots'][0]['box']) for x in out)
         self.assertFalse(b1.intersects(b2))
         self.run_q('labelspot', '--label', 'shop.b', '--label', 'shop.c', code=2)        # several need --all
+
+    def test_the_obstacles_are_grown_once(self):
+        """A search ranks each label and its variants against the same obstacles: they are grown and put in a tree
+        once for each --soft and --clear, and the spots are those of a scene that kept nothing."""
+        L = Q._labels_mod()
+        ds = [Q.Doc(self.path(n)) for n in ('drawing.svg', 'decor.svg')]
+        labs = [x for x in LABELS['labels'] if x['id'].startswith('shop.')]
+
+        def scene():
+            return L.Scene(ds, [], (), [])
+
+        def spots(sc, lab, soft, clear):
+            return L.rank(lab, lab['anchor']['map'], lab['anchor']['map'], sc, None, 60, 6, clear, soft,
+                          [('other', box(560, 480, 640, 520))], 200)
+        one, grown = scene(), []
+        real = L._grown
+        with mock.patch.object(L, '_grown', side_effect=lambda g, c: grown.append(len(g)) or real(g, c)):
+            for lab in labs * 2:
+                for soft, clear in ((['landmarks'], 4), ([], 4), ([], 0)):
+                    spots(one, lab, soft, clear)
+        self.assertEqual(sum(n > 1 for n in grown), 3)                 # the scene's; the rest: the label to avoid, softs
+        self.assertEqual(len(one.__dict__['_grown']), 3)
+        for lab in labs:
+            for soft, clear in ((['landmarks'], 4), ([], 0)):
+                got = spots(one, lab, soft, clear)
+                self.assertTrue(got)
+                self.assertEqual(got, spots(scene(), lab, soft, clear))
+                for _, s in got:                                       # the boxes' crossings, counted plainly
+                    bx = box(*s['box'])
+                    want = {n for lay, n, g in one.obs if lay not in soft
+                            and bx.intersects(g.buffer(clear) if clear else g)}
+                    self.assertEqual(want - set(s['crosses']), set(), s)
 
     def test_clear_zero_still_blocks_lines(self):
         """--clear 0 used to buffer the lines by 0, which empties them: every line stopped blocking."""
