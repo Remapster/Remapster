@@ -220,9 +220,16 @@ def beside(lines, natural, px=3.0):
     """Per line: whether half of it or more runs within px of a natural line."""
     if not natural:
         return np.zeros(len(lines), bool)
-    u = shapely.unary_union([shapely.LineString(ln.ring()[:, :2]) for ln in natural]).buffer(px)
-    return np.array([shapely.LineString(ln.ring()[:, :2]).intersection(u).length >= 0.5 * ln.length() for ln in lines],
-                    bool)
+    segs, _, A, B = C._segments(natural)
+    g = [shapely.LineString(ln.ring()[:, :2]) for ln in lines]
+    who, seg = shapely.STRtree(segs).query(g, predicate='dwithin', distance=px)
+    out = np.zeros(len(lines), bool)
+    for i in np.unique(who):                                 # only the pieces near the line: a buffer round all is slow
+        k = np.sort(seg[who == i])
+        on = np.any(A[k[1:]] != B[k[:-1]], axis=1) | (np.diff(k) > 1)       # where the next piece is not the next segment
+        near = [shapely.LineString(np.vstack([A[q, :2], B[q[-1:], :2]])) for q in np.split(k, np.flatnonzero(on) + 1)]
+        out[i] = g[i].intersection(shapely.unary_union(shapely.buffer(near, px))).length >= 0.5 * lines[i].length()
+    return out
 
 
 def _besides(new, lines, owner, but, s):
