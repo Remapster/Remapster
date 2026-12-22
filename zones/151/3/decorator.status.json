@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6cc3fa24e8c4030cb716ac0160ced582b837679f",
+    "edges.geojson": "7a3feb4110e5bbadaa650321b1c8dec1fa91b2b6",
+    "features.geojson": "f5adee06cca52b915cf074393b39242aa8cd144e",
+    "frame.json": "c7dda72c8ca7281d23c75cb93755887719802ba5",
+    "trim.json": "ad723de0a6af404c03fba4d4d9493f46a5890475",
+    "walkable.geojson": "e84c755de0615ef1480342fd2f27ad6333d93907"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool",
+   "text": "The pool is filled in pond green to the rim wall-1, radius 15 px. The brief calls its water flag unsure (44%), but the game's map prints green inside the ring and the picture shows water: the low share comes from the thick printed ring. No second ring for the wider stone rim: the game's map draws one.",
+   "applies_to": {
+    "box": [
+     1007,
+     1135,
+     1041,
+     1169
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game's map prints no name here, and the brief lists no exit. The two open ends have no name in the data given; map_g and map_h stand there, but nothing says where they lead.",
+   "applies_to": {
+    "box": [
+     800,
+     1030,
+     1140,
+     1390
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-posts",
+   "text": "The four lamp stands round the pool and the two thin posts are left out on purpose: the game's map draws none of them.",
+   "applies_to": {
+    "box": [
+     986,
+     1114,
+     1062,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "6cc3fa24e8c4030cb716ac0160ced582b837679f",
+    "edges.geojson": "7a3feb4110e5bbadaa650321b1c8dec1fa91b2b6",
+    "features.geojson": "f5adee06cca52b915cf074393b39242aa8cd144e",
+    "frame.json": "c7dda72c8ca7281d23c75cb93755887719802ba5",
+    "trim.json": "ad723de0a6af404c03fba4d4d9493f46a5890475",
+    "walkable.geojson": "e84c755de0615ef1480342fd2f27ad6333d93907"
+   },
+   "outputs": {
+    "decor.svg": "1b7da13691f6736045515b4417e016cda5c4b7f4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
