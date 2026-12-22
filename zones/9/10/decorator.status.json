@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -39,12 +39,26 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "5333a0cae70313e8ec4897b037c9abe43e32ceab",
+    "drawing.svg": "6f1ba34ff62fd6c09cec0ddc9913a900aeb29a41",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
   }
  ],
  "handoff": [
   {
    "id": "no-decor-or-labels",
-   "text": "decor.svg and labels.json are empty on purpose. Note north-rooms-only leaves two north rooms and their corridors; the game's map draws no water, landmark or name in them, and the note wants no label or mark saying which map a passage leads to. The three open corridor ends at (992, 928), (1136, 864) and (1136, 928) are warps and carry no mark for that reason.",
+   "text": "decor.svg and labels.json are empty on purpose. Note north-rooms-only leaves two north rooms and their corridors; the game's map draws no water, landmark or name in them, and the note wants no label or mark saying which map a passage leads to. The three corridors that fade out at (992, 928), (1136, 864) and (1136, 928) end at warps and carry no mark for that reason.",
    "applies_to": {
     "box": [
      964,
