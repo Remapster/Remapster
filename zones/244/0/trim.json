@@ -1,0 +1,88 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "street",
+   "why": "Artisan Bridge, its shops, the sunken stables yard and the tower plaza",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa443"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, upper storeys, arches and tower tops over the street and the shops"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "tou01",
+      "tou02",
+      "tou02b"
+     ],
+     "why": "the two square towers beside the bridge: the game map draws them, no walkable floor under them"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:98"
+     ],
+     "why": "the closed shop block east of Viette's: the game map draws it, no walkable floor under it"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:55"
+     ],
+     "why": "the awning over the stables door, not a floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_ju_w02_h"
+     ],
+     "why": "the tops of the potted trees at the item shop and the temple steps, not a floor"
+    }
+   ]
+  },
+  {
+   "name": "stables",
+   "why": "the Chocobo Stables room, which lies under the street at -8",
+   "target": [
+    {
+     "source": "sa443"
+    },
+    {
+     "source": "main",
+     "box": [
+      220,
+      217,
+      247,
+      242
+     ],
+     "h": [
+      -8.4,
+      -4.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -4.5,
+     "why": "the street and everything on it, over the stables room"
+    }
+   ]
+  }
+ ]
+}
