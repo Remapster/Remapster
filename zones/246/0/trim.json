@@ -1,0 +1,507 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "bridge",
+   "why": "Harbor Bridge at street height, with the tower at its west end and the ways to Qufim Island, Lower Jeuno and the Residential Area",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      130,
+      120,
+      224,
+      300
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      224,
+      240,
+      400,
+      275
+     ],
+     "h": [
+      -1,
+      8
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, vaults, gates and towers over the streets"
+    },
+    {
+     "op": "drop",
+     "box": [
+      224,
+      120,
+      330,
+      240.3
+     ],
+     "h": [
+      -60,
+      30
+     ],
+     "why": "the Air Travel Agency halls, terminal rooms and docks of this side, a storey lower: the port layer shows them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      224,
+      271.7,
+      330,
+      392
+     ],
+     "h": [
+      -60,
+      30
+     ],
+     "why": "the Air Travel Agency halls, terminal rooms and docks of this side, a storey lower: the port layer shows them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:115",
+      "0:528",
+      "0:529",
+      "0:69",
+      "0:70",
+      "0:91",
+      "0:92"
+     ],
+     "why": "the outer walls and flat roofs of the halls and terminal rooms, and the clock tower on the south side"
+    }
+   ]
+  },
+  {
+   "name": "port",
+   "why": "the storey under the bridge: stairs, Air Travel Agency halls, terminal rooms, shops and the four docks",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      224,
+      120,
+      330,
+      400
+     ],
+     "h": [
+      -13,
+      -1
+     ]
+    },
+    {
+     "source": "sub"
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      240,
+      262,
+      246
+     ],
+     "h": [
+      -13,
+      0.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      266.2,
+      262,
+      272
+     ],
+     "h": [
+      -13,
+      0.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      287.2,
+      240,
+      313.2,
+      246
+     ],
+     "h": [
+      -13,
+      0.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      287.2,
+      266.2,
+      313.2,
+      272
+     ],
+     "h": [
+      -13,
+      0.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the bridge deck over the storey below, the roofs of the halls and terminal rooms, the canopies of the docks"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224.6,
+      131,
+      273,
+      205
+     ],
+     "h": [
+      -5.5,
+      -1.2
+     ],
+     "why": "north-west dock: top of the brick wall behind the quay and roof of the corridor, 8 yalms over the quay, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229.5,
+      158.5,
+      236.5,
+      166.5
+     ],
+     "h": [
+      -8.2,
+      -4.3
+     ],
+     "why": "north-west dock: the awning over the gangway"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      275.8,
+      131,
+      324.2,
+      205
+     ],
+     "h": [
+      -5.5,
+      -1.2
+     ],
+     "why": "north-east dock: top of the brick wall behind the quay and roof of the corridor, 8 yalms over the quay, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.7,
+      158.5,
+      287.7,
+      166.5
+     ],
+     "h": [
+      -8.2,
+      -4.3
+     ],
+     "why": "north-east dock: the awning over the gangway"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224.6,
+      307,
+      273,
+      381
+     ],
+     "h": [
+      -5.5,
+      -1.2
+     ],
+     "why": "south-west dock: top of the brick wall behind the quay and roof of the corridor, 8 yalms over the quay, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261.2,
+      345.5,
+      268,
+      353.5
+     ],
+     "h": [
+      -8.2,
+      -4.3
+     ],
+     "why": "south-west dock: the awning over the gangway"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      275.8,
+      307,
+      324.2,
+      381
+     ],
+     "h": [
+      -5.5,
+      -1.2
+     ],
+     "why": "south-east dock: top of the brick wall behind the quay and roof of the corridor, 8 yalms over the quay, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      312.4,
+      345.5,
+      319.2,
+      353.5
+     ],
+     "h": [
+      -8.2,
+      -4.3
+     ],
+     "why": "south-east dock: the awning over the gangway"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      237,
+      141,
+      263,
+      166.5
+     ],
+     "h": [
+      -13,
+      -2
+     ],
+     "why": "north-west dock: the docked airship's cabin and deck, a vehicle (note airship-decks)"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      288.2,
+      141,
+      314.2,
+      166.5
+     ],
+     "h": [
+      -13,
+      -2
+     ],
+     "why": "north-east dock: the docked airship's cabin and deck, a vehicle (note airship-decks)"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      234.8,
+      345.5,
+      260.8,
+      370
+     ],
+     "h": [
+      -13,
+      -2
+     ],
+     "why": "south-west dock: the docked airship's cabin and deck, a vehicle (note airship-decks)"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      286.0,
+      345.5,
+      312.0,
+      370
+     ],
+     "h": [
+      -13,
+      -2
+     ],
+     "why": "south-east dock: the docked airship's cabin and deck, a vehicle (note airship-decks)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      203.5,
+      262,
+      225.8
+     ],
+     "h": [
+      -7,
+      -1
+     ],
+     "why": "north-west terminal rooms and their passages: counters, ceiling slabs and door heads at -7 to -2 yalms; the floor is at -8 and lower"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      287.2,
+      203.5,
+      313.2,
+      225.8
+     ],
+     "h": [
+      -7,
+      -1
+     ],
+     "why": "north-east terminal rooms and their passages: counters, ceiling slabs and door heads at -7 to -2 yalms; the floor is at -8 and lower"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      286.2,
+      262,
+      308.5
+     ],
+     "h": [
+      -7,
+      -1
+     ],
+     "why": "south-west terminal rooms and their passages: counters, ceiling slabs and door heads at -7 to -2 yalms; the floor is at -8 and lower"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      287.2,
+      286.2,
+      313.2,
+      308.5
+     ],
+     "h": [
+      -7,
+      -1
+     ],
+     "why": "south-east terminal rooms and their passages: counters, ceiling slabs and door heads at -7 to -2 yalms; the floor is at -8 and lower"
+    },
+    {
+     "op": "drop",
+     "box": [
+      244.5,
+      142.5,
+      254.7,
+      156.2
+     ],
+     "h": [
+      -14,
+      5
+     ],
+     "why": "north-west dock: the airship's cabin (note airship-decks); the pit stays open"
+    },
+    {
+     "op": "drop",
+     "box": [
+      295.7,
+      142.5,
+      305.9,
+      156.2
+     ],
+     "h": [
+      -14,
+      5
+     ],
+     "why": "north-east dock: the airship's cabin (note airship-decks); the pit stays open"
+    },
+    {
+     "op": "drop",
+     "box": [
+      242.9,
+      355.8,
+      253.1,
+      369.5
+     ],
+     "h": [
+      -14,
+      5
+     ],
+     "why": "south-west dock: the airship's cabin (note airship-decks); the pit stays open"
+    },
+    {
+     "op": "drop",
+     "box": [
+      294.1,
+      355.8,
+      304.3,
+      369.5
+     ],
+     "h": [
+      -14,
+      5
+     ],
+     "why": "south-east dock: the airship's cabin (note airship-decks); the pit stays open"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247.5,
+      254,
+      258.4,
+      264.5
+     ],
+     "h": [
+      -6.7,
+      -1
+     ],
+     "why": "shop under the bridge (sub-area 469): shelves, crates and the roof of its stall"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:46",
+      "0:47",
+      "0:48",
+      "0:49"
+     ],
+     "why": "the deck of Harbor Bridge over the storey below"
+    },
+    {
+     "op": "drop",
+     "box": [
+      0,
+      0,
+      224,
+      512
+     ],
+     "h": [
+      -60,
+      200
+     ],
+     "why": "the tower, the ways to Qufim Island and Lower Jeuno, and the ring wall: the bridge layer shows them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:115",
+      "0:528",
+      "0:529",
+      "0:69",
+      "0:70",
+      "0:91",
+      "0:92"
+     ],
+     "why": "the outer walls and flat roofs of the halls and terminal rooms, and the clock tower on the south side"
+    },
+    {
+     "op": "drop",
+     "box": [
+      324.5,
+      225,
+      512,
+      290
+     ],
+     "h": [
+      -60,
+      200
+     ],
+     "why": "the bridge's east end and its gate towards Sauromugue Champaign: nothing of the port storey lies under it, and the bridge layer shows it"
+    }
+   ]
+  }
+ ]
+}
