@@ -23,6 +23,12 @@
     "tables_date": "2026-11-27",
     "zone_dat": "ROM/0/80.DAT"
   },
+  "cut": {
+    "input": "998794088dd8c60d",
+    "patch": null,
+    "version": 1,
+    "whole": true
+  },
   "format": "remapster-mapframe/1",
   "grid": 2048,
   "grids": {
@@ -31,27 +37,35 @@
   },
   "levels": [
     {
-      "area_u2": 21853.0,
+      "area_u2": 22001.2,
       "h": [
         1.75,
         26.05
       ],
       "level": 0,
-      "pieces": 42
+      "pieces": 48
     },
     {
-      "area_u2": 353.5,
+      "area_u2": 768.8,
       "h": [
         3.85,
-        13.05
+        20.55
       ],
       "level": 1,
-      "pieces": 12
+      "pieces": 19
+    },
+    {
+      "area_u2": 7.8,
+      "h": [
+        20.55,
+        20.55
+      ],
+      "level": 2,
+      "pieces": 1
     }
   ],
   "map": "240/0",
   "map_id": 0,
-  "notfloor": "371932a2a606",
   "params": {
     "agent_height": 2.0,
     "art_style": "line",
