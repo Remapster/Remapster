@@ -37,6 +37,7 @@ Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). N
   local.settings.json), or without it when its disk is 90% full, the oldest go until it is at 50%.
 - cache/<zone>/<id>/: rebuilt from the game's DATs (texture and game map renders, the extraction, geometry,
   collision, nav, heights, and made/: the blobs each stage last ran from). Delete it whenever you like; `mapgen all <map>` and `mapgen extract build <map>` rebuild it.
+- cache/<zone>/: what the maps of a zone share (`mapgen cut <zone>`): geometry.json, connections.json, the decoded zone.
 - cache/gallery/: the gallery's texture-map crops (`mapgen gallery`).
 """
 PUBLISHED = {('frame.json',): 'frame.json',

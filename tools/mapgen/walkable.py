@@ -17,6 +17,7 @@
 
 Also writes `geometry/summary.json` (pieces, interiors, unreached components, water components) for the check.
 """
+import os
 import time
 
 import numpy as np
@@ -32,6 +33,7 @@ from . import collision
 from . import features as F
 from . import notfloor as NF
 from . import reach as R
+from . import zonecut
 from .bundle import feature, polygons, stable_id
 from .frame import project
 from .params import floor_cos
@@ -39,16 +41,17 @@ from .raster import cover
 
 
 def decode(bundle, client):
-    """`collision` stage: decode the zone DAT and the sub-area DATs its RID `m` records name."""
-    # A zone with several maps: this is the whole zone, every map's floors with their `map_id`. The cut (SPEC 32) goes in
-    # here for the collision and in extract.scene for the textured geometry. map_floor below and bake.area_ids choose the
-    # map's floors by `map_id`; the rest of the zone's collision stays, as what blocks the way.
+    """`collision` stage: the collision of the zone DAT and of the sub-area DATs its RID `m` records name, as the zone's cut
+    has it (zonecut.py, SPEC 32)."""
+    # The whole zone, every map's floors with their `map_id`: map_floor below and bake.area_ids choose the map's floors by
+    # it, and the rest of the zone's collision stays, as what blocks the way. Of the sub-areas only the map's own are its.
     t0 = time.time()
     frame = bundle.frame()
-    subs = sorted({b.param for b in client.rid_boxes(frame['zone']) if b.id[:1] == 'm' and b.param > 0})
-    tris, loaded = collision.load_zone(client, frame['zone'], subs)
+    mine, tris = zonecut.part(bundle, client), zonecut.collision(bundle, client)
     collision.save(bundle.path('collision.npz'), tris)
+    loaded = {k: os.path.relpath(client.path(collision.interior_file_id(k)), client.root) for k in mine['sub_areas']}
     frame['client']['sub_area_dats'] = {str(k): v for k, v in loaded.items()}
+    frame['cut'] = {k: mine[k] for k in ('version', 'input', 'whole')}
     bundle.write_json(frame, 'frame.json')
     bundle.log('collision', t0, triangles=len(tris['a']), placements=tris['pairs'], sub_areas=len(loaded),
                map_ids=','.join(map(str, sorted(set(tris['map_id'].tolist())))))

@@ -57,6 +57,8 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git r
 
 `./xi types 246 0` lists the pictures. Use `mg view` when the pictures do not say what a line is (a wall, a kerb or a roof) or how two levels join. The reports are there to help you look; nothing has to come out empty.
 
+In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` shows the whole zone, `--of 3` map 3.
+
 `--filter dark` on `xi crop` (texture and game map) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./xi crop -h`). Use them where they help; the colours are then not the real ones.
 
 ## The drawing
