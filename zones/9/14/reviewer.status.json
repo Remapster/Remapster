@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -47,8 +47,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "2f2970bf5a6ad70bfd4528a80e97ac88e417d3f9",
+      "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "fd937c44f460db88f90577d65568d78cac1776f3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "agent": "compose",
+       "cell": "J-9/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The corridor's end past the data is a hard-edged pale block"
+      }
+     ],
+     "notes": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+      "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+      "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+     },
+     "cartographer": {
+      "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+      "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+      "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+      "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+      "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+     },
+     "decorator": {
+      "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1",
+      "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+      "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+      "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+      "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+      "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -61,6 +111,16 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 1 review 1: open for the roles: 1 med, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 completed: review 2: no open med+"
   }
  ]
 }

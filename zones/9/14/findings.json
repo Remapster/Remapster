@@ -34,6 +34,31 @@
     "J-9": "corridor open at its east end as in the game's map; the context piece past it has a hard edge, raised for compose"
    },
    "summary": "The plan is sound: every room, door, corridor and the great hall sit on the data and follow the game's map, and every place can be reached. The one thing to put right is the red marks at the eight floor openings, which read as one-way signs through the doors south of them. The faded end of the southeast corridor is a small blemish for compose."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T11:17Z",
+   "reviewed": {
+    "decor.svg": "2f2970bf5a6ad70bfd4528a80e97ac88e417d3f9",
+    "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fd937c44f460db88f90577d65568d78cac1776f3"
+   },
+   "coverage": {
+    "F-6": "drop-x's arrow now leads into the opening from the north; the south door is clear",
+    "F-7": "end room and corridor mouth unchanged and clean",
+    "G-6": "both drop marks lead into their openings, clear of walls and doors",
+    "G-7": "corridor, end room and hall wall unchanged and clean",
+    "H-6": "drop-z and drop-aa now lead into their openings; the south doors are clear",
+    "H-7": "north balcony edge and both doorways unchanged and clean",
+    "I-6": "drop-bb and drop-ee lead into their openings, clear of the walls",
+    "I-7": "end room and hall wall unchanged and clean",
+    "J-6": "drop-cc leads into its opening; the ways north and south of it stay clear",
+    "J-7": "corridor and end room unchanged and clean",
+    "J-9": "corridor and rubble unchanged; the context piece past x 1280 still has its hard edge (F002)"
+   },
+   "summary": "The map is sound and reads well: rooms, doors, corridors and the great hall follow the data and the game's map, and every place can be reached. The drop marks now lead into their floor openings. Only a low blemish for compose is left, the hard-edged end of the southeast corridor."
   }
  ],
  "findings": [
@@ -67,7 +92,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The drop marks read as one-way signs through the south doors",
@@ -104,6 +129,13 @@
       "drop-ee-line",
       "drop-ee-tip"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all eight arrows stand north of their squares with the tip just short of the edge, clear of the walls, and nothing is left between the squares and the south doors"
     }
    ]
   },
@@ -134,6 +166,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "floor-9 is drawn as before: one even opacity, a straight edge at x 1296 and no thin sides"
     }
    ]
   }

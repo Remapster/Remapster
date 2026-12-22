@@ -1,4 +1,6 @@
-# Review 1, map 9/14
+# Review 2, map 9/14
+
+The drop marks are fixed (F001). F002, for compose, is unchanged. The points below still hold from review 1.
 
 Unsure of:
 
