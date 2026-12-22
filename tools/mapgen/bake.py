@@ -12,7 +12,6 @@ import struct
 import subprocess
 import tarfile
 import time
-import urllib.request
 
 import numpy as np
 
@@ -42,6 +41,7 @@ def build_recast(force=False):
         os.makedirs(THIRD_PARTY, exist_ok=True)
         tgz = os.path.join(THIRD_PARTY, f'recastnavigation-{RECAST_TAG}.tar.gz')
         if not os.path.exists(tgz):
+            import urllib.request
             urllib.request.urlretrieve(RECAST_URL, tgz)
         with open(tgz, 'rb') as fh:
             digest = hashlib.sha256(fh.read()).hexdigest()
@@ -116,9 +116,11 @@ def save_spans(path, s):
     np.savez_compressed(path, **{k: np.asarray(v) for k, v in s.items()})
 
 
-def load_spans(path):
+def load_spans(path, only=None):
+    """A bake's spans. `only`: the per-span arrays to read (the numbers of the grid always come), as unpacking all of
+    them takes most of the time and the memory."""
     with np.load(path) as z:
-        s = {k: z[k] for k in z.files}
+        s = {k: z[k] for k in z.files if only is None or k in only or k in ('width', 'height', 'cs', 'ch', 'bmin')}
     for k in ('width', 'height'):
         s[k] = int(s[k])
     for k in ('cs', 'ch'):

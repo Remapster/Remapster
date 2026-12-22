@@ -1,29 +1,49 @@
-"""python -m tools.mapgen.tests.demo_ui [SECONDS]: a rehearsal run for `mapgen ui` to show. The synthetic map of
-test_run in a temporary checkout, the fake launcher holding each role session SECONDS (default 20) while it edits its
-SVG a step at a time (the surveyor the traced walls.svg, the cartographer drawing.svg, the decorator decor.svg) and
-leaves pictures in its views/ and preview/; compose held COMPOSE seconds; four reviews (one finding fixed, reopened and
-fixed again). It starts the machine's ui server from this checkout (its local.settings.json's uiLock), prints its URL
-and the checkout, and leaves the checkout behind in /tmp for the page. The progress notes (progress.py) come every
-HOLD / 6 seconds, counted from the diff; `progressModel` in this checkout's local.settings.json has a model write them."""
+"""python -m tools.mapgen.tests.demo_ui [SECONDS] [--maps N] [--crash K] [--limit S]: rehearsal runs for `mapgen ui` to
+show. The synthetic map of test_run in a temporary checkout, the fake launcher holding each role session SECONDS (default
+20) while it edits its SVG a step at a time (the surveyor the traced walls.svg, the cartographer drawing.svg, the
+decorator decor.svg) and leaves pictures in its views/ and preview/; compose held COMPOSE seconds; four reviews (one
+finding fixed, reopened and fixed again). It starts the machine's ui server from this checkout (its local.settings.json's
+uiLock), prints its URL and the checkout, and leaves the checkout behind in /tmp for the page. The progress notes
+(progress.py) come every HOLD / 6 seconds, counted from the diff; `progressModel` in this checkout's local.settings.json
+has a model write them.
+
+`--maps N`: N maps (1 or more) of one zone, 900/0 to 900/N-1, each in a checkout and a process of its own, started a
+second apart. Their sessions take places as claude -p's do, at most 4 at once, from one places folder of their own (not
+the machine's), so the rest wait in the queue. `--crash K`: the first session of map K's cartographer crashes two
+thirds of the way in, and is retried. `--limit S`: after a session and a half, a usage limit of the account for S
+seconds holds up every session that has not started, a retry too."""
+import argparse
 import json
 import logging
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
 from PIL import Image, ImageDraw
 
-from tools.mapgen import run as U, sandbox, session as SN, ui
+from tools.mapgen import limits as L, run as U, sandbox, session as SN, ui, zonefile
 from tools.mapgen.bundle import local_settings
 from tools.mapgen.imgio import atomic_write
+from tools.mapgen.tests import test_compose as TC
 from tools.mapgen.tests import test_review as TR
 from tools.mapgen.tests import test_run as T
 from tools.mapgen.tests import test_sandbox as TS
 
-HOLD = float(sys.argv[1]) if len(sys.argv) > 1 else 20.0
+ARGS = argparse.ArgumentParser(description=__doc__)
+ARGS.add_argument('hold', nargs='?', type=float, default=20.0, help='seconds each role session works')
+ARGS.add_argument('--maps', type=int, help='maps of one zone, run at once')
+ARGS.add_argument('--crash', type=int, help='the map whose first cartographer session crashes')
+ARGS.add_argument('--limit', type=float, help='seconds of a usage limit that begins after a session and a half')
+ARGS.add_argument('--one', type=int, help=argparse.SUPPRESS)          # a child: this map only
+ARGS.add_argument('--places', help=argparse.SUPPRESS)                 # a child: the places folder
+A = ARGS.parse_args()
+HOLD = A.hold
+ZONE = 'Rehearsal Halls'
+PLACES = 4
 COMPOSE = 6.0                                   # seconds compose is held: the page's arrow into the reviewer lights up
 with open(os.path.join(T.REPO, 'docs', 'style', 'tokens.css'), encoding='utf-8') as fh:
     STYLE = f'<defs><style id="rm-tokens">{fh.read()}</style></defs>'       # as real outputs carry it, to show alone
@@ -88,7 +108,15 @@ def picture(path, box, svg):
 
 class Slow(U.Fake):
     """The fake launcher, each session held HOLD seconds by a process of its own, as claude -p's would be, while a
-    thread edits the role's SVG a step at a time and leaves pictures."""
+    thread edits the role's SVG a step at a time and leaves pictures. With a places folder its sessions take places as
+    claude -p's do (run.ClaudeP's): the session's process holds the ticket, and removes it when it ends well."""
+    hurry, place, crash = False, None, None
+    leave_place, model, files = U.ClaudeP.leave_place, U.ClaudeP.model, U.ClaudeP.files
+
+    def take_place(self, bundle, role, out, repo='.'):
+        if A.places:
+            U.ClaudeP.take_place(self, bundle, role, out, repo)
+
     def launch(self, bundle, role, text, out, repo='.'):
         made = self.made(bundle, role)
         before = None
@@ -98,8 +126,18 @@ class Slow(U.Fake):
         super().launch(bundle, role, text, out, repo)            # the canned outputs: the last step writes them again
         done = SN.done_path(bundle, role)
         os.remove(done)                           # the session's process writes it when it ends
-        p = subprocess.Popen(['sh', '-c', f'sleep {HOLD}; echo 0 > "{done}.tmp"; mv "{done}.tmp" "{done}"'],
-                             start_new_session=True)
+        crash = role == 'cartographer' and self.crash and not os.path.exists(self.crash)
+        ticket = f'rm -f "{self.place.fh.name}"; ' if self.place else ''
+        if crash:
+            atomic_write(self.crash, 'crashed once')
+            sh = f'sleep {HOLD * 2 / 3}; exit 1'  # no done file, the ticket kept: a crash, retried
+        else:
+            sh = f'sleep {HOLD}; {ticket}echo 0 > "{done}.tmp"; mv "{done}.tmp" "{done}"'
+        p = subprocess.Popen(['sh', '-c', sh], start_new_session=True,
+                             stdin=self.place.fh if self.place else subprocess.DEVNULL)
+        if self.place:
+            self.place.owner(p.pid)
+        self.leave_place()
         SN.update_run(bundle, role, pid=p.pid, pid_start=U._process(p.pid))
         threading.Thread(target=self.work, args=(bundle, role, before), daemon=True).start()
 
@@ -141,15 +179,27 @@ class Slow(U.Fake):
             picture(os.path.join(folder, 'preview', 'map.png'), [0, 0, 2048, 2048], svg)
 
 
-def main():
+def one(k=None):
+    """One map's rehearsal: 900, or 900/k of A.maps with the places folder A.places."""
     U.LAUNCHERS[U.Fake.name] = Slow
+    if k is not None:
+        TC.KEY = f'900/{k}'
+        stem = zonefile.data_name(TC.KEY)           # 900-3: the test checkout names its files by the plain key
+        for sub, name in (('mapgen', 'settings'), ('ornaments', 'ornaments')):
+            setattr(TC.TempRepo, name, lambda self, doc=None, _s=sub, **parts: atomic_write(
+                os.path.join(self.root, 'metadata', _s, f'{stem}.json'), json.dumps(parts if doc is None else doc)))
     t = T.Base('setUp')
     t.compose = lambda bundle: (time.sleep(COMPOSE), t.final_compose(bundle))[1]   # the real compose, held a while
     t.setUp()
     with open(os.path.join(t.root, 'local.settings.json'), encoding='utf-8') as fh:
         st = json.load(fh)
+    more = {'agentPlaces': A.places, 'maxAgents': PLACES} if A.places else {}
     atomic_write(os.path.join(t.root, 'local.settings.json'), json.dumps(
-        {**st, 'progressEvery': HOLD / 6, 'progressModel': local_settings(T.REPO).get('progressModel', False)}))
+        {**st, **more, 'progressEvery': HOLD / 6, 'progressModel': local_settings(T.REPO).get('progressModel', False)}))
+    if k is not None:
+        atomic_write(zonefile.path(900, t.root), json.dumps({'format': zonefile.FORMAT, 'zone': 900, 'name': ZONE, 'maps': [
+            {'id': i, 'name': None, 'remapster': None, 'image': None} for i in range(A.maps)]}))
+        Slow.crash = os.path.join(t.root, 'crashed') if k == A.crash else None
     t.can('cartographer', 1, **{'drawing.svg': DRAWING1})
     t.can('decorator', 1, **{'decor.svg': DECOR, 'labels.json': T.LABELS})
     t.can('cartographer', 2, **{'drawing.svg': DRAWING2})
@@ -165,10 +215,34 @@ def main():
     got, _ = ui.ensure(T.REPO)                     # served from this checkout: the temporary one is left behind
     print(f'ui: {got}\ncheckout: {t.root}\nrun: {t.b.root}', flush=True)
     code, text = t.go()
-    print(text)
-    print(f'ended with {code}; the checkout stays: {t.root}')
+    print(text if k is None else f'{t.b.map}: {text.splitlines()[-1] if text else ""}')
+    print(f'ended with {code}; the checkout stays: {t.root}', flush=True)
+
+
+def many():
+    """A.maps maps at once, a process each, with places of their own; the usage limit of --limit."""
+    places = tempfile.mkdtemp(prefix='demo-places-')
+    print(f'places: {places}', flush=True)
+    kids = []
+    for k in range(A.maps):
+        kids.append(subprocess.Popen([sys.executable, '-m', 'tools.mapgen.tests.demo_ui', str(HOLD), '--maps',
+                                      str(A.maps), '--one', str(k), '--places', places] +
+                                     (['--crash', str(A.crash)] if A.crash is not None else []), cwd=T.REPO))
+        time.sleep(1)
+    if A.limit:
+        time.sleep(1.5 * HOLD)
+        reset = time.time() + A.limit
+        L.save(places, L.add(L.load(places), L.account(), {'kind': 'five-hour', 'model': None, 'reset': reset})[0])
+        print(f'a usage limit until {time.strftime("%H:%M:%S", time.localtime(reset + L.MARGIN))}', flush=True)
+    for p in kids:
+        p.wait()
 
 
 if __name__ == '__main__':
     logging.basicConfig()
-    main()
+    if A.one is not None:
+        one(A.one)
+    elif A.maps:
+        many()
+    else:
+        one()

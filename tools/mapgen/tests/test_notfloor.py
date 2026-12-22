@@ -11,7 +11,8 @@ import numpy as np
 import shapely
 from shapely.geometry import box
 
-from tools.mapgen import compose as C, extract as X, extract_tools as XT, heights, notfloor as NF, walkable
+from tools.mapgen import (bake, compose as C, extract as X, extract_tools as XT, heights, notfloor as NF, reach,
+                          walkable)
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.tests import soup
 from tools.mapgen.tests.test_extract import scene
@@ -129,6 +130,18 @@ class StageTests(unittest.TestCase):
 
     def levels(self):
         return sorted({f['properties']['level'] for f in self.floors()})
+
+    def test_reading_only_some_arrays(self):
+        """The surveyor's tools read the few arrays they need of the bake (load_spans and load with `only`)."""
+        p = self.b.path('nav', 'sa7.spans.npz')
+        full, some = bake.load_spans(p), bake.load_spans(p, ('i', 'y'))
+        self.assertEqual(set(some), {'i', 'y', 'width', 'height', 'cs', 'ch', 'bmin'})
+        for k in some:
+            np.testing.assert_array_equal(some[k], full[k])
+        full, some = reach.load(self.b), reach.load(self.b, ('level', 'reached'))
+        self.assertEqual(set(some), {'main_level', 'main_reached', 'sa7_level', 'sa7_reached'})
+        for k in some:
+            np.testing.assert_array_equal(some[k], full[k])
 
     def test_bridge_leaves_everything_and_comes_back(self):
         b = self.b

@@ -8,7 +8,9 @@
 <style>
 :root {
   --bg: #17191c; --panel: #1e2125; --line: #2d3137; --text: #d8d5ce; --muted: #8b9099; --link: #9cb8d8;
+  --on: #f5f1e8; --on2: #ddd7ca; --card: #33383f; --retry: #ff9a7a;
   --surveyor: #7a9cc6; --cartographer: #c9a55a; --decorator: #8fb07a; --reviewer: #c98a9a; --mg: #9aa0a8;
+  --surveyor-d: #2f4d73; --cartographer-d: #6b4f16; --decorator-d: #3c5a2c; --reviewer-d: #73394a;
   --add: #4fe08a; --del: #ff5a4f; --grid: #a77fe0;
 }
 * { box-sizing: border-box; }
@@ -21,59 +23,63 @@ h2 { font-size: 14px; font-weight: 600; margin: 0 0 8px; color: var(--text); }
 .muted { color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
 code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-#ui-app { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
-nav { border-right: 1px solid var(--line); padding: 14px 10px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
-nav h2 { padding: 0 6px; margin-top: 18px; }
-nav h2:first-child { margin-top: 0; }
-.run { display: block; width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit;
-       padding: 7px 8px; border-radius: 4px; cursor: pointer; border-left: 3px solid transparent; }
-.run:hover { background: var(--panel); }
-.run.sel { background: var(--panel); border-left-color: var(--link); }
-.run .k { font-weight: 600; }
-.run .s { color: var(--muted); font-size: 12px; }
-.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: #5a6068; vertical-align: 1px; }
-.dot.on { background: var(--decorator); }
-.arch { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 8px; font-size: 12px; }
+#ui-app { padding: 16px 20px 40px; }
 button.small, .zoombar button, .scrub button { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 4px;
                padding: 2px 8px; font: inherit; font-size: 12px; cursor: pointer; }
 button.small:disabled, .scrub button:disabled { opacity: .4; cursor: default; }
-main { padding: 16px 20px 40px; min-width: 0; }
-header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
 .state { color: var(--muted); }
 .now-role { font-weight: 600; }
 section { margin-bottom: 22px; }
 
-/* the stages */
-.stages { display: flex; align-items: stretch; gap: 0; max-width: 1100px; }
-.stage { flex: 0 0 auto; min-width: 150px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--c);
-         border-radius: 5px; padding: 8px 12px; }
-.stage .name { font-weight: 600; color: var(--c); }
-.stage .t { font-size: 18px; margin: 2px 0 4px; }
-.stage.idle .t { color: var(--muted); }
-.stage.lit { border-color: var(--c); animation: pulse 1.8s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 0%, transparent); }
-                   50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent), 0 0 18px color-mix(in srgb, var(--c) 45%, transparent); } }
-.revs { display: flex; gap: 4px; flex-wrap: wrap; }
-.rev { font-size: 11px; padding: 0 5px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); }
-.rev.last { color: var(--text); border-color: var(--c); }
-.rev.live { background: var(--c); color: #15171a; animation: blink 1.8s ease-in-out infinite; }
-@keyframes blink { 50% { opacity: .55; } }
-.arrow { flex: 1 1 0; min-width: 64px; display: flex; flex-direction: column; justify-content: center; padding: 0 6px; }
-.arrow .line { position: relative; height: 2px; background: var(--line); margin-right: 7px; }
-.arrow .line::after { content: ''; position: absolute; right: -8px; top: -5px; border: 6px solid transparent; border-left: 8px solid var(--line); border-right: 0; }
-.arrow .lbl { text-align: center; font-size: 12px; color: var(--muted); margin-top: 5px; white-space: nowrap; }
-.arrow.lit .line { background: repeating-linear-gradient(90deg, var(--text) 0 8px, transparent 8px 14px); background-size: 14px 2px; animation: flow .7s linear infinite; }
-.arrow.lit .line::after { border-left-color: var(--text); }
-.arrow.lit .lbl { color: var(--text); }
-@keyframes flow { to { background-position: 14px 0; } }
-
-.doing { display: flex; gap: 10px; align-items: baseline; margin: 12px 0 4px; font-size: 16px; }
-.doing .who { color: var(--c); font-weight: 600; }
-.doing .muted { font-size: 13px; white-space: nowrap; }
+/* the board: completed maps, the maps at work, the queue */
+.bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-bottom: 8px; }
+.bar .tot { color: var(--muted); }
+.leg { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+.leg i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--d); border: 1px solid var(--c); margin-right: 5px; vertical-align: -1px; }
+.leg .retry i { background: var(--card); border: 2px solid var(--retry); }
+.h { color: var(--muted); font-size: 12px; margin: 0 0 4px; }
+.deck { position: relative; height: 54px; margin-bottom: 14px; }
+.deck.empty { height: 0; margin-bottom: 8px; }
+.mini { position: absolute; top: 2px; width: 150px; height: 50px; background: var(--d, var(--card)); color: var(--on); font: inherit; font-size: 13px;
+        text-align: left; border: 1px solid color-mix(in srgb, var(--d, var(--card)) 70%, #fff); border-radius: 6px; padding: 5px 9px;
+        overflow: hidden; white-space: nowrap; box-shadow: 3px 2px 7px #000a; cursor: pointer; transition: left .3s, transform .15s; }
+.mini:hover, .mini:focus-visible { transform: translateY(-3px); z-index: 99 !important; }
+.mini:not(.front):not(:hover):not(:focus-visible) > * { visibility: hidden; }
+.mini small { display: block; color: var(--on2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.mini.retry { border: 2px solid var(--retry); padding: 4px 8px; }
+.mini.idle { border-style: dashed; color: var(--on2); }
+.mini.sel { outline: 2px solid var(--link); outline-offset: 1px; }
+.top { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.top .t { margin-left: auto; color: var(--on2); font-size: 12px; }
+.top .t + .t { margin-left: 0; }
+.act { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 14px; }
+.act > p { margin: 0 0 4px; }
+.row { display: flex; gap: 6px; width: 100%; align-items: stretch; text-align: left; background: none; border: 1px solid transparent;
+       border-radius: 8px; padding: 5px; color: inherit; font: inherit; cursor: pointer; }
+.row:hover { border-color: var(--line); }
+.row.sel { background: #24282e; border-color: var(--link); }
+.row.still { cursor: default; padding: 0; margin-bottom: 12px; }
+.row.still:hover { border-color: transparent; }
+.nm { white-space: nowrap; flex: 0 0 64px; font-weight: 600; font-size: 15px; align-self: center; padding-left: 4px; overflow: hidden; text-overflow: ellipsis; }
+.a { flex: 0 0 66px; height: 50px; border-radius: 6px; background: color-mix(in srgb, var(--d) 72%, var(--bg)); color: var(--on);
+     display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 12px; box-shadow: 2px 2px 5px #0008; transition: flex .4s; }
+.a small { color: var(--on2); }
+.a[hidden] { display: none; }
+.a.no { background: color-mix(in srgb, var(--d) 30%, #1b1d20); color: #aaa79f; }
+.a.on { flex: 1 1 0; min-width: 0; background: var(--d); display: block; padding: 6px 10px; border: 1px solid var(--c); animation: glow 2s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 5px 0 color-mix(in srgb, var(--c) 45%, transparent); }
+                  50% { box-shadow: 0 0 14px 3px color-mix(in srgb, var(--c) 75%, transparent); } }
+.a.on b { font-size: 14px; }
+.say { display: block; overflow: hidden; white-space: nowrap; font-size: 12px; color: var(--on); }
+.say > span { display: inline-block; }
 .told { max-height: 30vh; overflow-y: auto; font-size: 13px; }
 .told table { width: auto; }
 .told td { white-space: nowrap; }
 .told td:last-child { white-space: normal; }
+.who { font-weight: 600; }
+.view { border-top: 1px solid var(--line); padding-top: 12px; }
+.arch { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 0; font-size: 12px; max-width: 520px; }
 
 /* the map */
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 430px); gap: 20px; align-items: start; }
@@ -129,20 +135,24 @@ td.r, th.r { text-align: right; }
 .err { color: #e08a7e; }
 details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 @media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } .mapcol { max-width: none; } }
-@media (max-width: 900px) { #ui-app { grid-template-columns: 1fr; } nav { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); } .stages { flex-wrap: wrap; } }
-@media (prefers-reduced-motion: reduce) { .stage.lit, .rev.live, .arrow.lit .line { animation: none; } }
+@media (max-width: 560px) { #ui-app { padding: 12px 10px 30px; } .nm { flex-basis: 48px; font-size: 13px; } .a { flex-basis: 46px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) {
+  .a.on { animation: none; box-shadow: 0 0 12px 2px var(--c); }
+  .mini, .a { transition: none; }
+  .say { text-overflow: ellipsis; }
+  .say > span { display: inline; }
+}
 </style>
 </head>
 <body>
 <div id="ui-app">
-  <nav>
-    <h2>Runs</h2>
-    <div id="ui-runs"></div>
-    <h2>Archived</h2>
-    <div id="ui-archived"></div>
-    <p id="ui-note" class="muted" style="padding:0 8px;font-size:12px"></p>
-  </nav>
-  <main id="ui-main"><p class="muted">Pick a run on the left.</p></main>
+  <div class="bar"><h1 id="ui-title">Remapster runs</h1><span class="tot num" id="ui-tot"></span><span id="ui-note" class="err"></span></div>
+  <div class="leg" id="ui-leg"></div>
+  <p class="h" id="ui-dh"></p><div class="deck" id="ui-done"></div>
+  <p class="h">At work</p><div class="act" id="ui-act"></div>
+  <p class="h" id="ui-qh"></p><div class="deck" id="ui-next"></div>
+  <main class="view" id="ui-main"><p class="muted">Loading.</p></main>
+  <details id="ui-arch"><summary class="muted" id="ui-arch-n"></summary><div id="ui-archived"></div></details>
 </div>
 <script>
 'use strict';
@@ -153,7 +163,8 @@ const GROUP = { walls: ['walls'], drawing: ['drawing'], 'decor-drawing': ['decor
 const LEAVES = 'path, rect, circle, ellipse, line, polyline, polygon, text, use';
 const NS = 'http://www.w3.org/2000/svg', SIDE = 2048, CELL = 128, ORIGIN = 64, CELLS = 15;
 const POLL = 2000, PLAY = 650, MARKS = 800;
-let runs = null, sel = null, run = null;
+const CARD = 150, PEEK = 24;   // px: a card's width, and at most how much of each card behind sticks out
+let runs = null, sel = null, run = null, chosen = false;
 let pos = null;              // the version picked on the timeline, null follows the newest
 let pinned = null;           // the picture picked in the gallery, null follows the newest
 let vb = { x: 0, y: 0, w: SIDE };
@@ -161,6 +172,7 @@ let player = null, gen = 0, drawn = {};
 const texts = new Map();     // sha -> text of a version
 const shown = new Map();     // slot -> { sha, el } on the map now
 const opts = { texture: null, height: false, walls: false, grid: false, level: 'L0', opacity: 1, off: new Set() };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 const $ = (id) => document.getElementById('ui-' + id);   // ui-: agents' SVGs inline in the page may use any id
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -173,10 +185,17 @@ function dur(s) {
 }
 const clock = (t) => t ? new Date(t * 1000).toLocaleTimeString([], { hour12: false }) : '';
 const day = (t) => t ? new Date(t * 1000).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+function goesOn(t) {          // when a usage limit ends: the time, with the weekday when it is not today
+  const d = new Date(t * 1000), hm = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+  return d.toDateString() === new Date().toDateString() ? hm : `${d.toLocaleDateString([], { weekday: 'short' })} ${hm}`;
+}
 const kib = (n) => n < 1024 * 1024 ? `${Math.ceil(n / 1024)} KiB` : `${(n / 1048576).toFixed(1)} MiB`;
 const cost = (v) => v == null || v === '' ? '' : `$${Number(v).toFixed(2)}`;
 const roleColor = (r) => `var(--${r})`;
+const colors = (r) => ROLES.includes(r) ? `--c:var(--${r});--d:var(--${r}-d)` : '';
+const rev = (x) => x && x.r != null ? `r${x.r}` : '';
 const once = (key, value, draw) => { if (drawn[key] !== value) { drawn[key] = value; draw(); } };
+const idOf = (r) => `${r.w}/${r.map}`;
 
 async function api(path, body) {
   const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Remapster': '1' }, body: JSON.stringify(body) } : {});
@@ -188,57 +207,167 @@ async function api(path, body) {
 function where(r) {
   if (r.waiting && r.waiting.usage) return `${r.role} r${r.rev ?? ''}: ${r.waiting.usage}`;
   if (r.waiting) return `${r.role} r${r.rev ?? ''} waits for a place${r.retry ? ` for ${r.retry}` : ''} (at work: ${r.waiting.working} of ${r.waiting.limit})`;
-  if (r.role && r.role !== 'data') return `${r.role} r${r.rev ?? ''}${r.retry ? ', ' + r.retry : ''}`;
+  if (r.session) return `${r.session} r${r.rev ?? ''}${r.retry ? ', ' + r.retry : ''}`;
+  if (r.queue) return `waits for the ${r.queue.role}${r.queue.retry ? `, retry ${r.queue.retry.n} of ${r.queue.retry.of}` : ''}`;
   if (r.role === 'data') return 'data stages';
-  return r.end ? `ended: ${r.end.how}` : (r.state || '');
+  return r.end ? `ended: ${r.end.how}` : (r.lane === 'idle' && r.state !== 'no run.json' ? 'not at work' : (r.state || ''));
 }
 
-function drawRuns() {
-  if (!runs) return;
-  $('runs').innerHTML = runs.runs.map((r) => {
-    const on = sel && sel.w === r.w && sel.map === r.map;
-    const from = r.waiting ? r.waiting.since : r.since, since = from && r.working ? `, ${dur(runs.now - from)}` : '';
-    return `<button class="run${on ? ' sel' : ''}" data-w="${esc(r.w)}" data-map="${esc(r.map)}" title="${esc(r.root)}">
-      <div><span class="dot${r.working ? ' on' : ''}" title="${r.working ? 'at work' : 'idle'}"></span><span class="k">${esc(r.key)}</span>
-      <span class="s">${esc(r.state || '')}</span></div>
-      <div class="s">${esc(where(r))}${esc(since)}</div>
-      <div class="s">${r.working ? 'at work' : 'changed ' + esc(day(r.changed))}${r.checkout ? ', ' + esc(r.checkout) : ''}</div>
-    </button>`;
-  }).join('') || '<p class="muted" style="padding:0 8px">No runs in the work root.</p>';
-  $('archived').innerHTML = runs.archived.map((a) => `<div class="arch"><span><span class="num">${esc(a.date)}</span> ${esc(a.map)}
-      <span class="muted">${kib(a.size)}</span></span>
-      <button class="small" data-x="${esc(a.name)}" data-w="${esc(a.w)}" ${a.restorable ? '' : 'disabled title="This map has a run folder already"'}>Extract</button></div>`).join('')
-    || '<p class="muted" style="padding:0 8px">None.</p>';
+// ---- the board ----
+
+function sync(box, items, make, paint) {     // box's children, one per item by its id, made once and painted each time
+  const have = new Map([...box.children].filter((e) => e.dataset.id).map((e) => [e.dataset.id, e]));
+  const keep = new Set(items.map(idOf));
+  for (const [id, e] of have) if (!keep.has(id)) e.remove();
+  let before = null;
+  for (const [i, r] of items.entries()) {
+    let e = have.get(idOf(r));
+    if (!e) { e = make(r); e.dataset.id = idOf(r); }
+    if (e.previousElementSibling !== before || e.parentNode !== box) box.insertBefore(e, before ? before.nextSibling : box.firstChild);
+    paint(e, r, i, items.length);
+    before = e;
+  }
 }
 
-// ---- the stages ----
+function cardOf(r) {          // [class, style, top right, second line, title] of a card in a deck
+  const name = [r.name, r.zone_name].filter(Boolean).join(', ');
+  if (r.lane === 'queue') {
+    const q = r.queue, retry = q.retry ? `, retry ${q.retry.n}/${q.retry.of ?? '?'}` : '';
+    const line = q.until ? `goes on ${goesOn(q.until)}` : q.usage ? 'usage limit' : q.role + retry;
+    return [q.retry ? 'retry' : '', colors(q.role), q.rev != null ? `r${q.rev}` : '', line,
+      [r.map, name, `waits for the ${q.role}${retry}`, q.usage].filter(Boolean).join('\n')];
+  }
+  const total = r.roles ? Object.values(r.roles).reduce((a, x) => a + x.s, 0) : null;
+  const line = r.lane === 'idle' ? where(r) : r.reviews != null ? `${r.reviews} review${r.reviews === 1 ? '' : 's'}` : '';
+  return [r.lane === 'idle' ? 'idle' : '', '', total ? dur(total) : '', line,
+    [r.map, name, r.end ? `ended ${r.end.at.replace('T', ' ')}: ${r.end.how}` : where(r), r.root].filter(Boolean).join('\n')];
+}
 
-function stagesHtml(st) {
-  const arrow = (role, first) => {
-    const a = st.arrows[role];
-    const tip = `mg's time on the way into the ${role}${first ? ' (the data stages)' : ' (compose, commits, sandboxes)'}` +
-      (a.waits ? `, of it waiting for the heavy lock, a place or a usage limit ${dur(a.waits)}` : '');
-    return `<div class="arrow${a.live ? ' lit' : ''}" title="${esc(tip)}"><div class="line"></div>
-      <div class="lbl num">${first ? 'data ' : ''}${a.s ? esc(dur(a.s)) : (first ? '' : '–')}${a.waits ? `, waits ${esc(dur(a.waits))}` : ''}</div></div>`;
+function paintCard(e, r, i, n) {
+  const [cls, style, right, line, title] = cardOf(r), box = e.parentNode.clientWidth || 600;
+  const step = n > 1 ? Math.max(0, Math.min(PEEK, (box - CARD - 4) / (n - 1))) : 0;
+  e.className = `mini ${cls}${i === 0 ? ' front' : ''}${sel && idOf(r) === idOf(sel) ? ' sel' : ''}`;
+  e.setAttribute('style', `${style};left:${i * step}px;z-index:${n - i}`);
+  e.title = title;
+  if (e.dataset.sig !== right + '\n' + line) {
+    e.dataset.sig = right + '\n' + line;
+    e.innerHTML = `<div class="top"><b>${esc(r.map)}</b><span class="t">${esc(right)}</span></div><small>${esc(line)}</small>`;
+  }
+}
+
+function newCard() { const e = document.createElement('button'); e.className = 'mini'; return e; }
+
+function newRow(tag = 'button') {
+  const e = document.createElement(tag);
+  e.className = 'row';
+  e.innerHTML = '<span class="nm"></span>' + ROLES.map((r) => `<span class="a" style="${colors(r)}"></span>`).join('');
+  e.addEventListener('mouseenter', () => motion(e, 'pause'));
+  e.addEventListener('mouseleave', () => motion(e, 'play'));
+  return e;
+}
+const motion = (e, how) => e.querySelectorAll('.say > span').forEach((s) => s.getAnimations().forEach((a) => a[how]()));
+
+function paintRow(e, r) {
+  const nm = e.querySelector('.nm');
+  nm.textContent = r.map;
+  nm.title = [r.name, r.zone_name].filter(Boolean).join(', ');
+  if (e.tagName === 'BUTTON') {
+    const on = sel && idOf(r) === idOf(sel);
+    e.classList.toggle('sel', on);
+    e.setAttribute('aria-pressed', on);
+  }
+  ROLES.forEach((role, i) => {          // the roles its run has: all four for a map, the reviewer alone for a zone's review
+    const el = e.children[i + 1];
+    el.hidden = !!r.roles && !(role in r.roles);
+    if (!el.hidden) paintRect(el, r, role);
+  });
+}
+
+function paintRect(el, r, role) {
+  const x = (r.roles || {})[role] || { runs: [], s: 0 };
+  const ran = x.runs.filter((y) => y.live || y.s), last = ran[ran.length - 1];   // not one that waits to start
+  if (r.lane === 'work' && r.session === role) {
+    const live = x.runs.find((y) => y.live) || last;
+    const say = (r.retry ? r.retry[0].toUpperCase() + r.retry.slice(1) + '. ' : '') + (r.status ? r.status.text : '');
+    if (el.dataset.sig !== 'on' + say) {
+      el.dataset.sig = 'on' + say;
+      el.className = 'a on';
+      el.title = '';
+      el.innerHTML = `<span class="top"><b>${role}</b><span class="t num"></span><span class="t"></span></span><span class="say" title="${esc(say)}"><span>${esc(say)}</span></span>`;
+      slide(el.querySelector('.say > span'));
+    }
+    const [t, v] = el.querySelectorAll('.t');
+    t.textContent = dur(live && live.s);
+    v.textContent = rev(live);
+    return;
+  }
+  const sig = `off${ran.length}${dur(x.s)}${rev(last)}`;
+  if (el.dataset.sig === sig) return;
+  el.dataset.sig = sig;
+  el.className = `a${ran.length ? '' : ' no'}`;
+  el.title = ran.length ? `${role}: ` + ran.map((y) => [rev(y), y.why, dur(y.s), y.turns ? y.turns + ' turns' : '', cost(y.cost)].filter(Boolean).join(', ')).join('; ') : `${role}: not yet`;
+  el.innerHTML = ran.length ? `<span class="num">${esc(dur(x.s))}</span><small>${esc(rev(last))}</small>` : '&ndash;';
+}
+
+function slide(s) {           // a status too long for its line scrolls to its end, waits, and starts again
+  if (!s || !s.isConnected) return;
+  s.getAnimations().forEach((a) => a.cancel());
+  const d = s.offsetWidth - s.parentElement.clientWidth;
+  if (still.matches || d < 4) return;
+  const go = d * 35, T = 2500 + go + 2500 + 500, x = `translateX(${-d}px)`;
+  const a = s.animate([{ transform: 'none', offset: 0 }, { transform: 'none', offset: 2500 / T }, { transform: x, offset: (2500 + go) / T },
+    { transform: x, offset: (5000 + go) / T }, { transform: 'none', offset: 1 }], { duration: T, iterations: Infinity });
+  if (s.closest('.row').matches(':hover')) a.pause();
+}
+const slideAll = () => document.querySelectorAll('.say > span').forEach(slide);
+
+function lanes() {
+  const all = runs.runs, by = (f) => (a, b) => f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0;
+  return {
+    done: all.filter((r) => r.lane === 'done' || r.lane === 'idle').sort(by((r) => -r.changed)),
+    work: all.filter((r) => r.lane === 'work').sort(by((r) => `${String(Math.round(r.since || 0)).padStart(12, '0')} ${r.map}`)),
+    next: all.filter((r) => r.lane === 'queue').sort(by((r) => r.queue.order)),
   };
-  return '<div class="stages">' + ROLES.map((role, i) => {
-    const r = st.roles[role], live = r.runs.some((x) => x.live);
-    const revs = r.runs.map((x, j) => `<span class="rev${x.live ? ' live' : ''}${j === r.runs.length - 1 ? ' last' : ''}"
-        title="${esc([`r${x.r}`, x.why, dur(x.s), x.turns ? x.turns + ' turns' : '', cost(x.cost)].filter(Boolean).join(', '))}">r${esc(x.r)}</span>`).join('');
-    return arrow(role, i === 0) + `<div class="stage${live ? ' lit' : ''}${r.runs.length ? '' : ' idle'}" style="--c:${roleColor(role)}">
-      <div class="name">${role}</div><div class="t num">${r.runs.length ? esc(dur(r.s)) : 'not yet'}</div>
-      <div class="revs">${revs}</div></div>`;
-  }).join('') + '</div>';
 }
 
-// ---- what the roles are doing: a note a minute ----
+function drawBoard() {
+  if (!runs) return;
+  const { done, work, next } = lanes(), zones = new Map();
+  for (const r of runs.runs) zones.set(r.zone, [r.zone_name || `Zone ${r.zone}`, (zones.get(r.zone)?.[1] || 0) + 1]);
+  const title = [...zones.values()].map(([n, k]) => `${n} (${k})`).join(', ') || 'Remapster runs';
+  $('title').textContent = title;
+  document.title = title;
+  const p = runs.places;
+  $('tot').textContent = p.limit ? `${p.working} of ${p.limit} places in use` : '';
+  once('legend', 'x', () => {
+    $('leg').innerHTML = ROLES.map((r) => `<span style="${colors(r)}"><i></i>${r}</span>`).join('') + '<span class="retry"><i></i>a crashed agent\'s retry</span>';
+  });
+  const ended = done.filter((r) => r.lane === 'done').length, idle = done.length - ended;
+  $('dh').textContent = `Completed maps: ${ended || 'none'}${ended > 1 ? ', the latest in front' : ''}${idle ? `; not at work: ${idle}` : ''}`;
+  $('qh').textContent = `Queued maps: ${next.length ? next.length + (next.length > 1 ? ', the next in front' : '') : 'none'}`;
+  for (const [box, list] of [[$('done'), done], [$('next'), next]]) {
+    box.classList.toggle('empty', !list.length);
+    sync(box, list, newCard, paintCard);
+  }
+  const act = $('act');
+  act.querySelector('p')?.remove();
+  sync(act, work, () => newRow(), paintRow);
+  if (!work.length) act.insertAdjacentHTML('afterbegin', `<p class="muted">${runs.runs.length ? 'No map at work.' : 'No runs in the work roots.'}</p>`);
+  once('archived', JSON.stringify(runs.archived), () => {
+    $('arch').hidden = !runs.archived.length;
+    $('arch-n').textContent = `Archived runs: ${runs.archived.length}`;
+    $('archived').innerHTML = runs.archived.map((a) => `<div class="arch"><span><span class="num">${esc(a.date)}</span> ${esc(a.map)}
+        <span class="muted">${kib(a.size)}</span></span>
+        <button class="small" data-x="${esc(a.name)}" data-w="${esc(a.w)}" ${a.restorable ? '' : 'disabled title="This map has a run folder already"'}>Extract</button></div>`).join('');
+  });
+}
 
-const who = (n) => `<span class="who" style="--c:${ROLES.includes(n.role) ? roleColor(n.role) : 'inherit'};color:var(--c)">${esc(n.role)} r${esc(n.rev ?? '')}</span>`;
+// ---- what the roles said: a note a minute ----
+
+const who = (n) => `<span class="who" style="color:${ROLES.includes(n.role) ? roleColor(n.role) : 'inherit'}">${esc(n.role)} r${esc(n.rev ?? '')}</span>`;
 
 function drawNotes() {
   const { status, earlier } = run.notes;
-  $('doing').innerHTML = status ? `<div class="doing">${who(status)}<span>${esc(status.text)}</span>
-    <span class="muted num">${esc(dur(run.now - status.at))} ago</span></div>` : '';
   once('told', JSON.stringify(earlier), () => {          // the details element stays, so it stays open
     $('told').hidden = !earlier.length;
     $('told-n').textContent = `${earlier.length} ${status ? 'earlier ' : ''}progress note${earlier.length === 1 ? '' : 's'}`;
@@ -317,7 +446,7 @@ function changes(was, now) {
 
 function mark(els, cls) {
   const hl = $('hl'), base = hl && hl.getScreenCTM();
-  if (!base) return;
+  if (!base || still.matches) return;    // the marks flash: not where less motion is asked for
   const inv = base.inverse();
   for (const e of els.slice(0, MARKS)) {
     const m = e.getScreenCTM();
@@ -532,16 +661,15 @@ function cellBox(c) {
 function drawRun() {
   const m = $('main');
   if (!run) return;
-  const s = run.summary;
-  if (!run.stages) {
-    m.innerHTML = `<header><h1>${esc(s.key)}</h1><span class="state">${esc(s.state)}</span></header><p class="muted">This run folder has no run.json: it is older than mapgen run.</p>`;
+  const s = run.summary, names = [s.name, s.zone_name].filter(Boolean).join(', ');
+  if (!run.lock_waits) {
+    m.innerHTML = `<header><h1>${esc(s.key)}</h1><span class="muted">${esc(names)}</span><span class="state">${esc(s.state)}</span></header><p class="muted">This run folder has no run.json: it is older than mapgen run.</p>`;
     return;
   }
   if (!$('viewer')) {
     drawn = {};
-    m.innerHTML = `<header id="ui-head"></header>
-      <section><div id="ui-stages"></div><div id="ui-doing"></div>
-        <details id="ui-told" hidden><summary id="ui-told-n"></summary><div class="told" id="ui-told-list"></div></details></section>
+    m.innerHTML = `<header id="ui-head"></header><div id="ui-selrow"></div>
+      <details id="ui-told" hidden><summary id="ui-told-n"></summary><div class="told" id="ui-told-list"></div></details>
       <div class="cols">
         <section class="mapcol">
           <div class="viewer" id="ui-viewer">
@@ -561,7 +689,7 @@ function drawRun() {
           </div>
           <div class="scrub">
             <button id="ui-prev" title="The version before (&larr;)">&#9664;</button><button id="ui-play">Play</button><button id="ui-next" title="The version after (&rarr;)">&#9654;</button>
-            <div class="track" id="ui-track" title="Every version kept, oldest left: drag to replay"><svg id="ui-ticks" preserveAspectRatio="none"></svg><div class="head" id="ui-head-mark"></div></div>
+            <div class="track" id="ui-track" title="Every version of the map's SVGs, all its agents', oldest left: drag to replay"><svg id="ui-ticks" preserveAspectRatio="none"></svg><div class="head" id="ui-head-mark"></div></div>
             <button id="ui-live" title="Follow the newest version">Live</button>
           </div>
           <div class="caption" id="ui-caption"></div>
@@ -580,15 +708,20 @@ function drawRun() {
   }
   const waits = run.lock_waits, waited = waits.reduce((a, x) => a + x.s, 0);
   const status = Object.entries(run.status).map(([k, v]) => `${k} ${v}`).join(', ');
-  const into = Object.entries(run.stages.arrows).find(([, a]) => a.live)?.[0];
-  const at = s.role ? `<span class="now-role">${esc(s.role === 'data' ? 'data stages' : s.role + ' r' + (s.rev ?? ''))}</span> for ${esc(dur(run.now - s.since))}`
-    : into ? `<span class="now-role">mg</span> on the way into the ${esc(into)}` : '';
-  $('head').innerHTML = `<h1>${esc(s.key)}</h1><span class="state">${esc(s.state)}${s.working ? ', at work' : ''}</span>${at}
+  const live = s.session && s.roles[s.session].runs.find((y) => y.live);
+  const at = s.session ? `<span class="now-role">${esc(s.session + ' r' + (s.rev ?? ''))}</span>${live ? ` for ${esc(dur(live.s))}` : ''}`
+    : s.lane === 'queue' || s.waiting ? `<span class="now-role">${esc(where(s))}</span>` : s.lane === 'idle' ? '<span class="now-role">not at work</span>' : '';
+  $('head').innerHTML = `<h1>${esc(s.key)}</h1>${names ? `<span class="muted">${esc(names)}</span>` : ''}<span class="state">${esc(s.state)}${s.working ? ', at work' : ''}</span>${at}
     ${s.end ? `<span class="muted">ended ${esc(s.end.at.replace('T', ' '))}: ${esc(s.end.how)}</span>` : ''}
     <span class="muted">${waits.length ? `waits for the lock, a place or a usage limit: ${waits.length}, ${esc(dur(waited))}` : 'no waits'}</span>
     ${status ? `<span class="muted">status: ${esc(status)}</span>` : ''}
     ${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
-  $('stages').innerHTML = stagesHtml(run.stages);
+  const box = $('selrow');             // the map's four roles, when the board above has no row of it
+  if (s.lane === 'work') box.replaceChildren();
+  else {
+    if (!box.firstChild) { const e = newRow('div'); e.classList.add('still'); box.append(e); }
+    paintRow(box.firstChild, s);
+  }
   drawNotes();
   once('gallery', JSON.stringify(run.gallery) + pinned, () => { $('gallery').innerHTML = galleryHtml(run.gallery); });
   once('findings', JSON.stringify(run.findings), () => { $('findings').innerHTML = findingsHtml(run.findings); });
@@ -602,37 +735,45 @@ function drawRun() {
 async function tick() {
   try {
     runs = await api('/api/runs');
-    if (!sel && runs.runs.length) pick(runs.runs[0].w, runs.runs[0].map, false);
-    drawRuns();
+    if (!chosen) {                       // nothing picked: the first map at work, else the next in the queue, else the latest done
+      const { done, work, next } = lanes(), first = work[0] || next[0] || done[0];
+      if (first && (!sel || !runs.runs.some((r) => idOf(r) === idOf(sel)))) pick(first.w, first.map, false, false);
+    }
+    drawBoard();
     $('note').textContent = '';
   } catch (e) {
     $('note').textContent = `Cannot reach the server (${e.message}). It stops 15 minutes after no run is at work: \`./mg ui\` starts it again.`;
     return;
   }
-  if (!sel) return;
+  if (!sel) { $('main').innerHTML = ''; return; }
   const asked = sel;
   try {
     const got = await api(`/api/run?w=${encodeURIComponent(asked.w)}&map=${encodeURIComponent(asked.map)}`);
     if (sel !== asked) return;
     run = got;
     drawRun();
-  } catch (e) { sel = null; run = null; $('main').innerHTML = `<p class="muted">That run is not there any more (${esc(e.message)}). Pick one on the left.</p>`; drawRuns(); }
+  } catch (e) {
+    sel = null; run = null; chosen = false;
+    $('main').innerHTML = `<p class="muted">That run is not there any more (${esc(e.message)}).</p>`;
+    drawBoard();
+  }
 }
 
-function pick(w, map, now = true) {
+function pick(w, map, now = true, byHand = true) {
   if (!sel || sel.w !== w || sel.map !== map) {
     run = null; pos = null; pinned = null; vb = { x: 0, y: 0, w: SIDE }; shown.clear(); texts.clear();
     if (player) { clearInterval(player); player = null; }
     $('main').innerHTML = '<p class="muted">Loading.</p>';
   }
   sel = { w, map };
-  location.hash = `${w}/${map}`;
-  if (now) tick();
+  chosen = chosen || byHand;
+  if (byHand) history.replaceState(null, '', `#${w}/${map}`);
+  if (now) { drawBoard(); tick(); }
 }
 
 document.addEventListener('click', async (e) => {
-  const r = e.target.closest('.run');
-  if (r) return pick(r.dataset.w, r.dataset.map);
+  const r = e.target.closest('#ui-act .row, .mini');
+  if (r) { const [w, ...map] = r.dataset.id.split('/'); return pick(w, map.join('/')); }
   const id = e.target.closest('button')?.id.replace(/^ui-/, '');
   if (id === 'zoom-in' || id === 'zoom-out') return zoomAt(id === 'zoom-in' ? 1 / 1.5 : 1.5, vb.x + vb.w / 2, vb.y + vb.w / 2);
   if (id === 'extents') return setView({ x: 0, y: 0, w: SIDE });
@@ -669,11 +810,12 @@ document.addEventListener('keydown', (e) => {
   const n = run.history.length, cur = pos ?? n - 1;
   setPos(e.key === 'ArrowLeft' ? cur - 1 : (pos == null ? null : cur + 1));
 });
+still.addEventListener('change', slideAll);
+new ResizeObserver(() => { drawBoard(); slideAll(); }).observe($('leg'));
 
-const h = location.hash.slice(1).split('/');
-if (h.length === 2 && h[1]) sel = { w: h[0], map: h[1] };
+const h = location.hash.slice(1), cut = h.indexOf('/');   // #<work root's id>/<zone>/<map id>
+if (cut > 0 && h.slice(cut + 1)) { sel = { w: h.slice(0, cut), map: h.slice(cut + 1) }; chosen = true; }
 tick();
 setInterval(tick, POLL);
 </script>
 </body>
-</html>
