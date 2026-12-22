@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,6 +33,24 @@
     "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
     "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b21a9ee510028fa6c537561326a539575e2a5c8d",
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -107,6 +125,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-22"
+  },
+  {
+   "id": "north-drop-mark",
+   "text": "The red line on the ledge at y 588 and the triangle pointing north mark the one-way drop of about 6 yalm down to map 2. They lie on the cartographer's ledge line on purpose.",
+   "applies_to": {
+    "box": [
+     984,
+     574,
+     1000,
+     596
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
   }
  ],
  "pending": [
@@ -124,6 +160,23 @@
    },
    "outputs": {
     "decor.svg": "fec37801173eb0ee939fc0f9688d419d22edcd86",
+    "labels.json": "648646670c877fea49b5a8d24c234900fe8bf31d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "b21a9ee510028fa6c537561326a539575e2a5c8d",
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   },
+   "outputs": {
+    "decor.svg": "492b01e7dc8c9e30f79b4e4647879dca298bef77",
     "labels.json": "648646670c877fea49b5a8d24c234900fe8bf31d"
    }
   }
