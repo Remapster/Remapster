@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "241",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -90,6 +90,74 @@
     "N-14": "compass rose of the game map, no floor in the data: right to leave out"
    },
    "summary": "A clear, faithful map: every exit, shop and grove can be reached, no wall crosses a road, the doors are open and all of the game map's names are there. What needs work: two holes in the Mithra decks are drawn as floor, straight data-end walls cut through the two towers of the residential gate, and the street floor can hardly be told from the paper. The rest is blemishes, and two tone faults for compose."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T01:00Z",
+   "reviewed": {
+    "decor.svg": "ff691ab3f920b301248906e470b817489633a11a",
+    "drawing.svg": "95ce2cd9fd7d4623723ef7df306d20b6150ea15b",
+    "labels.json": "274e6fe101b51bd50fc0018ef3ac2b2811da0b33",
+    "map.svg": "390c2bf578476969e88e1d3e70e01c355cec1001"
+   },
+   "coverage": {
+    "I-3": "unchanged but for the ground's colour; deck, house and cliff right",
+    "J-3": "platform, hut and cliff right",
+    "I-4": "walkway south open, edges right",
+    "J-4": "walkways right; the new gap's west side at d4 is in place",
+    "K-4": "the gap by the short bridge is outlined, links on both sides open; deck and the low ground round it now have one colour (low, compose)",
+    "J-5": "walkway and cliff right",
+    "K-5": "platform is open to the deck by the bridge and the plank link; hut right",
+    "F-5": "road mouth open; the way past the exit is faint as the rules ask, now a shade off the paper",
+    "G-5": "road's bank and the farm's name right",
+    "F-6": "road past the exit right",
+    "G-6": "road's east bank and farm cliff right",
+    "I-5": "walkway open, lines unchanged and right",
+    "I-6": "farm deck, ramp and walkway right; free ends are the ramp's foot",
+    "J-6": "walkways and cliffs right",
+    "H-6": "farm, river, hut and tree right",
+    "G-7": "road now stands out from the hills",
+    "H-7": "river and outcrop right; the outcrop reads as rock against the lighter ground",
+    "K-6": "deck, house and cliff right",
+    "J-7": "walkway right; the new gap begins at a4, drawn as asked",
+    "K-7": "hut, platform and Vashai's leader right",
+    "E-7": "gate wall and cliff meet at the north tower",
+    "E-8": "both towers stand clean, floor ends at the gate wall, the way through is open and evenly toned",
+    "F-7": "plaza cliff right",
+    "F-8": "plaza and road mouth right",
+    "G-8": "junction reads clearly now; bridge end open",
+    "H-8": "bridge and river right",
+    "I-7": "crossing and walkways right",
+    "I-8": "road's landing, platform and hut right",
+    "J-8": "the gap at a1 is outlined, with the join north of it and the bridge south of it open",
+    "D-8": "way to the Mog House ends open, its tone steps follow the stairs",
+    "E-9": "south tower and cliff join with a tiny spur at c1, harmless",
+    "F-9": "plaza's cliff and the consulate's leader right",
+    "G-9": "outcrop's outline is closed on the bank now; road clear",
+    "F-10": "consulate and closed yard right",
+    "G-10": "consulate open at its door; the tone's edge beside the terrace is as before (F007)",
+    "H-9": "Manustery right; the outcrop ends on the building's corner",
+    "I-9": "road right",
+    "H-10": "bank has both its edges, and the stairs stay open from the west and at the gate _6p9",
+    "I-10": "junction is clear without the palm; the stepped edge of the dark tone shows more now (F007)",
+    "J-9": "Manustery's name clear",
+    "K-9": "cliff and gate name right",
+    "J-10": "road east and fork clear against the hills",
+    "K-10": "gate open in the middle, closed bays as before",
+    "H-11": "fountain, canal and kiosk right; road south-east open, the tone changes at its mouth (F007)",
+    "I-11": "name beside its plaza, clear of the wall",
+    "J-11": "both roads clear, cliffs right",
+    "D-11": "arrow runs level out of the road's end",
+    "E-11": "road's north bank right",
+    "D-12": "Port Windurst's name stands below its arrow, clear of lines",
+    "E-12": "road's south bank right",
+    "F-11": "road and exit right",
+    "G-11": "road south open; tone's straight edge at b4 stays (F007)",
+    "F-12": "west guild house right, open at its door",
+    "F-13": "Weavers' leaders clear"
+   },
+   "summary": "A clear map a player can follow: streets now stand out from the hills, the gate towers are clean, the holes in the decks are drawn, and every exit, shop and door is open. All findings for the cartographer and the decorator are fixed. What is left is for compose: the blocky edge of the dark tone at Bomingo Round, and decks and the ground under them sharing one tone."
   }
  ],
  "findings": [
@@ -111,7 +179,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "two holes between deck and platform are drawn as floor",
@@ -135,6 +203,13 @@
       "wall-t5b6d7",
       "floor-11"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both gaps are outlined and cut out of the deck, and the short bridges and plank links beside them are open."
     }
    ]
   },
@@ -155,7 +230,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "street floor has nearly the colour of the paper",
@@ -179,6 +254,13 @@
       "floor-2",
       "floor-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three floors use the town colour. Streets measure 241,218,164 against paper 237,208,142 and read lighter than the hills; the ways past the exits are fainter, as the rules ask."
     }
    ]
   },
@@ -199,7 +281,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "straight walls run through both gate towers",
@@ -224,6 +306,13 @@
       "floor-5",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The straight walls and the floor behind them are gone; both towers stand clean and the way through is open."
     }
    ]
   },
@@ -242,7 +331,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "pale patches on level floor at the residential gate",
@@ -254,6 +343,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The closed floor that carried the pale patches is no longer drawn; what is left at the gate has the plaza's tone."
     }
    ]
   },
@@ -273,7 +369,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "outcrop's outline stops short of the bank",
@@ -295,6 +391,13 @@
      "changed": [
       "wall-tfde4f"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outcrop's outline comes back to the bank and is closed."
     }
    ]
   },
@@ -315,7 +418,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "inner edge of the bank south of the Manustery",
@@ -340,6 +443,13 @@
       "wall-t773ab",
       "floor-8"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The bank's inner edge runs from the canal to the ridge. Ending the outcrop on the building's corner is right, as the building stands between them. The stairs stay open."
     }
    ]
   },
@@ -370,6 +480,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The dark tone still ends in stepped edges east of the plaza (1060 to 1127, 1228 to 1300), across the terrace and at the road south, and it shows more against the lighter streets."
     }
    ]
   },
@@ -388,7 +505,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "palm covers the mouth of the road east",
@@ -410,6 +527,13 @@
      "changed": [
       "palm.crossroads"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The palm is gone and the junction is clear. The game map has none, so leaving it out is fine."
     }
    ]
   },
@@ -428,7 +552,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "arrow to Port Windurst leaves the road's line",
@@ -450,6 +574,44 @@
      "changed": [
       "exit.zone_line:z6p2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow runs level out of the road's end at y 1467 with the name below it."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "agent": "compose",
+   "cell": "K-4/d3",
+   "box": [
+    1048,
+    352,
+    1432,
+    1048
+   ],
+   "ids": [
+    "floor-1",
+    "floor-11"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "decks and the ground under them have the same tone",
+   "text": "In the Mithra Groves the decks and walkways (floor-11, 4 to 6 yalm) and the low ground round them that nobody reaches (floor-1, about 1.5 yalm) both measure 241,218,164. Before F002 the ground's own colour told them apart. Now only the lines do, and the ring between deck and cliff reads as a path. The game map shows the ground darker than the decks. Right looks like the low ground one tone darker than the decks. Also in: I-3, J-3, I-4, J-4, I-7, J-7, I-8, J-8, K-5 to K-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

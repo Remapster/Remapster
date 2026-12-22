@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -105,8 +105,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "ff691ab3f920b301248906e470b817489633a11a",
+      "drawing.svg": "95ce2cd9fd7d4623723ef7df306d20b6150ea15b",
+      "labels.json": "274e6fe101b51bd50fc0018ef3ac2b2811da0b33",
+      "map.svg": "390c2bf578476969e88e1d3e70e01c355cec1001"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "agent": "compose",
+       "cell": "I-10/a2",
+       "severity": "med",
+       "category": "wrong",
+       "title": "dark tone of Bomingo Round ends in blocky patches"
+      },
+      {
+       "id": "F010",
+       "agent": "compose",
+       "cell": "K-4/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "decks and the ground under them have the same tone"
+      }
+     ],
+     "notes": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-21",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+      "frame.json": "999290de825584420f558edf8dbbfeb43e979a7c",
+      "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+     },
+     "cartographer": {
+      "edges.geojson": "29f61b00dd555390d7d4b5f490632c3bb647cf94",
+      "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+      "frame.json": "999290de825584420f558edf8dbbfeb43e979a7c",
+      "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264",
+      "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+     },
+     "decorator": {
+      "drawing.svg": "95ce2cd9fd7d4623723ef7df306d20b6150ea15b",
+      "edges.geojson": "29f61b00dd555390d7d4b5f490632c3bb647cf94",
+      "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+      "frame.json": "999290de825584420f558edf8dbbfeb43e979a7c",
+      "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264",
+      "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -119,6 +177,16 @@
    "by": "reviewer",
    "at": "2026-12-21",
    "what": "loop 1 review 1: open for the roles: 3 med, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 completed: review 2: no open med+"
   }
  ]
 }
