@@ -9,7 +9,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 
 ## You make, in `out/`
 
-- `decor.svg`: water, landmarks and decorations. It is there from the start, with the drawing's groups, or as your last decor. Edit it in place.
+- `decor.svg`: water, landmarks and decorations. It is there from the start, with the drawing's groups, or as the last decor. Edit it in place.
 - `labels.json`: every label, the exits too. The format is in `skill/labels.md`.
 - `handoff.json`: what other roles must know.
 - `notes.md`: for people. What you did with each note, what you are unsure of.
@@ -28,6 +28,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 - `style/tokens.css`: the classes you may use. `style/stencils.json`: the stencils.
 - `gallery/`: places in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how plain the shapes are. It is not a source for this map, and you leave out the stairs and doors you see in it.
 - `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
+- `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: people's notes and what you see yourself rank above it.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
 Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you write, but no picture a command can make again: `views/`, `preview/` and the pictures in `scratch/` stay out of git. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
@@ -86,7 +87,7 @@ If the floorplan is wrong, do not draw over it. Write it in `handoff.json` `for`
 
 ## Later rounds
 
-You keep your session and folder. Read the new message. The floorplan under your work has often changed, so you run even with no findings. When it changed, `previous/drawing.svg` is the old one: `./mgpy svgq.py diff previous/drawing.svg drawing.svg` lists the changes, `./mgpy svgq.py decor-vs-drawing` what of yours they touch.
+You keep your session and folder until the run is over. Read the new message. The floorplan under your work has often changed, so you run even with no findings. When it changed, `previous/drawing.svg` is the old one: `./mgpy svgq.py diff previous/drawing.svg drawing.svg` lists the changes, `./mgpy svgq.py decor-vs-drawing` what of yours they touch.
 
 Change what the findings and the drawing ask for and leave the rest. Answer each finding in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides.
 

@@ -23,6 +23,7 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 - `brief.md`: levels, exits, the ways to the other maps of the zone, rooms, water and floor nobody walks, from the data. Its positions are px: divide by 4.
 - `walkable.geojson` (map units) and `walkable.floor-L<k>.png` (4 px per map unit): the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery.
 - `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
+- `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: people's notes and what you see yourself rank above it.
 
 Positions are in map units: 512 by 512, x east, y south. Other roles and findings use px, which is map units times 4. Heights are in yalms, up is positive.
 Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you write, but no picture a command can make again: `views/`, `preview/` and the pictures in `scratch/` stay out of git. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
@@ -103,7 +104,7 @@ The cartographer draws from your pictures and starts from your wall lines. Tell 
 
 ## Later rounds
 
-You keep your session and folder. Read the new message, then fix each finding in `out/trim.json` with as small a change as does it: a changed trim moves the ground under every later role. Answer each in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides. `./mg extract cover 246 --diff` compares the cover with your run before.
+You keep your session and folder until the run is over. Read the new message, then fix each finding in `out/trim.json` with as small a change as does it: a changed trim moves the ground under every later role. Answer each in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides. `./mg extract cover 246 --diff` compares the cover with your run before.
 
 ## Done
 

@@ -6,8 +6,9 @@ missing. It changes nothing.
 `fresh` makes a map ready to be drawn from nothing: its run is archived, the roles' outputs, notes/<role>.md and status
 files go, and what people made stays: every <role>.notes.json, findings.json, whose open findings are withdrawn
 (`fresh run`), so a note that cites F012 still finds it and no id is used again, and a map.svg with hand work in it, which
-the next compose carries over. The next run gets nothing of the old agents' work: no scratch files, handoffs or notes of
-theirs, and not what they answered to a finding (findings.for_agents). Stopped part way, it goes on when it is run again.
+the next compose carries over. The next run gets nothing of the old agents' work: no handoffs or notes of
+theirs, and not what they answered to a finding (findings.for_agents). The map's history (history.py) stays in git, with a
+mark at its end: roles get only what comes after it. Stopped part way, it goes on when it is run again.
 """
 import fnmatch
 import glob
@@ -19,6 +20,7 @@ import tempfile
 
 from . import advance as A
 from . import config as C
+from . import history as H
 from . import notes as N
 from . import picture
 from . import sandbox as S
@@ -59,6 +61,17 @@ def _config(repo):
         return MISSING, str(e)
     n, jobs = got['maxAgents'][0], got['maxHeavyJobs'][0]
     return OK, f'at most {n} role agent{"s" * (n > 1)} and {jobs} heavy job{"s" * (jobs > 1)} at once (`mapgen config`)'
+
+
+def _history(repo):
+    """Whose name the history and the debriefs in git get."""
+    try:
+        who, bot = C.name(repo, 'owner'), C.name(repo, 'bot')
+    except C.Bad as e:
+        return MISSING, str(e)
+    if not who:
+        return WARN, f'no "owner" in {SETTINGS}: the history of the maps in git says null for who ran them'
+    return OK, f'runs go into the history as {who}\'s' + (f', by {bot}' if bot else ' (no "bot" named)')
 
 
 def _ffxi(repo):
@@ -154,7 +167,8 @@ def doctor(repo='.', smoke=False):
     claude for one answer."""
     rows = [('settings', *_settings(repo))]
     if rows[0][1] != MISSING or not os.path.exists(os.path.join(repo, SETTINGS)):      # broken: the rest reads it too
-        rows += [('config', *_config(repo)), ('FFXI', *_ffxi(repo)), ('owner', *_owner(repo)), ('git', *_git_user(repo))]
+        rows += [('config', *_config(repo)), ('FFXI', *_ffxi(repo)), ('owner', *_owner(repo)), ('history', *_history(repo)),
+                 ('git', *_git_user(repo))]
     return rows + [('claude', *_claude(smoke)), ('rsvg-convert', *_rsvg()), ('Recast', *_recast(repo)),
                    ('memory', *_memory())]
 
@@ -177,7 +191,7 @@ def _head(repo, path):
 
 def _unexplained(bundle, repo, paths):
     """The map's uncommitted changes, as git status gives them, that a `fresh` stopped part way did not make: it deletes
-    what `made` names and withdraws the open findings."""
+    what `made` names, withdraws the open findings and marks the history."""
     from . import findings as F
     from .compose import hand_work
     said = A._git(repo, 'status', '--porcelain', '--no-renames', '--untracked-files=all', '-z', '--', *paths).stdout
@@ -204,6 +218,10 @@ def _unexplained(bundle, repo, paths):
                     f['history'][-1].update(by='', at='', text='')
             if was == now_:
                 continue
+        elif how == 'M' and name in {f'{r}.history.json' for r in N.NOTE_ROLES}:
+            with open(os.path.join(bundle.zone, name), encoding='utf-8') as fh:
+                if H.only_marked(_head(repo, path) or b'', fh.read()):
+                    continue
         out.append(line)
     return out
 
@@ -228,9 +246,8 @@ def fresh(bundle, by, repo='.', force=False):
         raise SystemExit(str(e)) from None
     doc, composed = F.load(bundle), os.path.join(bundle.zone, 'map.svg')
     hand = hand_work(composed, repo) if os.path.exists(composed) else []
-    worked = os.path.isdir(bundle.root) and set(os.listdir(bundle.root)) - {'seed', 'run.lock'}
+    worked = os.path.isdir(bundle.root) and set(os.listdir(bundle.root)) - {'run.lock'}
     out = [f'archived: {archive.archive(bundle, force=force, command='fresh')}'] if worked else []
-    os.makedirs(os.path.join(bundle.root, 'seed'), exist_ok=True)      # empty: archive.seed_scratch has nothing to give
     before = F.text(doc)
     gone = F.withdraw_open(doc, by, 'fresh run')
     if F.text(doc) != before:
@@ -242,12 +259,18 @@ def fresh(bundle, by, repo='.', force=False):
     for p in drop:
         os.remove(p)
     out.append('removed: ' + (', '.join(os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in drop) or 'nothing'))
+    n = H.mark_fresh(bundle, by)
+    if n:
+        out.append(f'history: kept, {n} roles start without it')
+    mine, empty = H.mark_zone_fresh(bundle, by)
+    if empty:
+        out.append('history: every map of the zone was made fresh, so the zone reviewer starts without its own too')
     shutil.rmtree(bundle.extract, ignore_errors=True)             # the replay of the trim that went
     kept = sum(len(N.notes(bundle, r)) for r in N.NOTE_ROLES)
     out.append(f'kept: {kept} notes of people and {len(doc["findings"])} findings'
                + (f', and map.svg for the hand work in it ({", ".join(hand)})' if hand else ''))
     try:
-        c = A.commit(bundle, 'fresh run: the outputs and status files removed', repo)
+        c = A.commit(bundle, 'fresh run: the outputs and status files removed', repo, [os.path.relpath(mine, repo)] if mine else [])
     except A.Stop as e:
         raise SystemExit('\n'.join([*out, str(e)])) from None
     return out + ([f'committed: {c}'] if c else []) + [f'next: `mapgen run {bundle.map}`']

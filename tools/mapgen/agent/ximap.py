@@ -237,7 +237,7 @@ def safe_output():
 
 REPLAY = "the surveyor's replay, `mapgen extract build {map}`"
 STEPS = {'texturemap': REPLAY, 'heightmap': REPLAY, 'water': REPLAY + ' (none where no water shows)',
-         'walls.svg': REPLAY, 'walkable.geojson': 'the data stages, `mapgen walkable {map}`',
+         'walls.svg': REPLAY, 'walkable.geojson': 'setup, `mapgen walkable {map}`',
          'gamemap': '`mapgen refs {map}`', 'drawing.svg': 'the cartographer', 'decor.svg': 'the decorator',
          'map.svg': '`mapgen compose {map}`', 'trim.json': 'the surveyor', 'findings.json': 'the review loop',
          'reach.npz': '`mapgen bake {map}` and `mapgen reach {map}`'}

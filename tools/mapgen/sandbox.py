@@ -43,6 +43,8 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
 Every sandbox also holds wrappers that work from any folder (SPEC 29): `mg` (mapgen), `mgpy` (Python with every
 package the pipeline uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap); `.cmd` files on Windows.
 
+history.json, when there is any: what earlier sessions of the role did on the map (history.py, SPEC 34).
+
 A sandbox lasts the whole run (tooling plan B.2). agent-in makes it on the role's first run and refreshes it on every
 later one (`build`): only the placed files that changed are rewritten, each old copy kept in previous/r<k>/ (k the
 round of the role's last run, 0 for a sandbox from before run.json) and previous/<name> (the last run's copy, for
@@ -87,6 +89,7 @@ import subprocess
 import time
 from dataclasses import dataclass, field
 
+from . import history as H
 from . import layout as LY
 from . import sandgit as SG
 from .imgio import atomic_write, json_text
@@ -505,8 +508,14 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', from_fai
         for d in WRITABLE:
             os.makedirs(os.path.join(target, d))
     seeded = _seed_out(target, R, placed) if fresh else []
-    entry.update(_seed_last_run(bundle, R, target, scratch=k == 1) if fresh else
-                 {x: open_run[x] for x in ('prior', 'unread') if x in (open_run or {})})
+    entry.update(_seed_last_run(bundle, R, target) if fresh else
+                 {x: open_run[x] for x in ('prior', 'history', 'notes_new') if x in (open_run or {})})
+    if fresh and k == 1:
+        entry.update({'history': True} if H.PLACED in placed else {})
+        doc = review.record(bundle)               # a map that was finished before: what people wrote since
+        if role != REVIEWER and len(doc.get('loops', [])) > 1 and review.active(doc):
+            new = [n for n in review.active(doc)['new_notes'] if n.split(':', 1)[0] == role]
+            entry.update({'notes_new': new} if new else {})
     start_md(target)                              # a refresh: what it says beside the changes, which are file names
     placed[START] = None
     manifest, problems = seal(target, seeded)
@@ -703,6 +712,11 @@ def _fill(bundle, repo, R, folder, css, home):
         from . import review
         atomic_write(os.path.join(folder, review.ROUND), json_text(review.round_doc(bundle)))
         placed[review.ROUND] = None
+    from . import session as SN
+    text = H.for_role(bundle, R.name, SN.load(bundle).get('started'))
+    if text:
+        atomic_write(os.path.join(folder, H.PLACED), text)
+        placed[H.PLACED] = None
     _wrappers(folder, R, repo, placed, home)
     return placed
 
@@ -1323,12 +1337,11 @@ def _seed_out(folder, R, placed, only_missing=False, leave=()):
     return seeded
 
 
-def _seed_last_run(bundle, R, folder, scratch=True):
-    """A sandbox made anew starts with what the map's last run left (tooling plan C.5): out/notes.md from
-    notes/<role>.md, out/handoff.json from the role's status file, and (`scratch`: the role's first run of this run) its
-    scratch/ from the map's last archive. Returns what run.json keeps of it: `prior`, the paths, relative;
-    `handoff_seeded`, the sha of the handoff; `unread`, an archive that is damaged."""
-    from . import archive
+def _seed_last_run(bundle, R, folder):
+    """A sandbox made anew starts with what the map's last run left in git (tooling plan C.5): out/notes.md from
+    notes/<role>.md and out/handoff.json from the role's status file, and no scratch file (Akaden, 2026-12-22: old scripts
+    carried old mistakes along). Returns what run.json keeps of it: `prior`, the paths, relative; `handoff_seeded`, the sha
+    of the handoff."""
     from . import notes as N
     out, more, note = [], {}, checked_in(bundle, R.name)
     if os.path.exists(note):
@@ -1340,12 +1353,6 @@ def _seed_last_run(bundle, R, folder, scratch=True):
             [{k: v for k, v in (LY.px_entry(e) if R.in_px else e).items() if k not in ('by', 'at')} for e in handoff]))
         out.append(f'out/{HANDOFF}')
         more['handoff_seeded'] = sha(os.path.join(folder, 'out', HANDOFF))
-    if scratch:
-        if archive.seed_scratch(bundle, R.folder, os.path.join(folder, 'scratch')):
-            out.append('scratch/')
-        unread = archive.seed_unread(bundle)
-        if unread:
-            more['unread'] = unread
     return {'prior': out, **more}
 
 

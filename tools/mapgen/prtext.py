@@ -1,8 +1,11 @@
 """The text of a pull request (SPEC 29, 33): `<run>/pr/body.md` of a map, or of a zone with several. Our own code.
 
 It is for the owner, who decides on it: the picture of each map that changed against the base, the open findings, what the
-coordinator let through or decided, the time and the cost. Figures of single steps stay in the run folder (`mapgen
-timings`).
+coordinator let through or decided, what went wrong and what each role did, the time and the cost. Figures of single steps
+stay in the run folder (`mapgen timings`).
+
+**Failures and history** are this run's entries in zones/<zone>/debrief.json and <role>.history.json (debrief.py, history.py;
+SPEC 34), joined by the run's start. They are short here; the files have the rest.
 
 **The pictures** are zones/<zone>/<id>/renders/map.webp (picture.py) at the commit that made them, in the form GitHub's
 documentation gives for issues and pull requests, `../blob/<commit>/<path>?raw=true`. In a private repository it shows to
@@ -18,11 +21,11 @@ import subprocess
 from typing import NamedTuple
 
 from . import findings as F
+from . import history as H
 from . import notes as N
 from . import picture
 from . import progress as P
 from . import review as R
-from . import sandbox as S
 from . import session as SN
 from .imgio import atomic_write
 
@@ -30,11 +33,15 @@ BODY = 60_000                               # characters of a text; GitHub takes
 KEEP = None                                 # the rank of what always stays
 LEAST_FIRST = {'time': 'times of single maps', 'history': 'history', 'roles': 'remarks of the roles',
                'low': 'low findings', 'failures': 'failures', 'decided': 'decisions', 'open': 'open findings'}
-SETUP, REST = 'setup', 'rest'
+SETUP, DEBRIEF, REST = 'setup', 'debrief', 'rest'
 PHASES = {SETUP: 'Setup', 'surveyor': 'Surveyor', 'cartographer': 'Cartographer', 'decorator': 'Decorator',
-          'reviewer': 'Reviewer', SN.ZONE_REVIEWER: 'Zone reviewer', REST: 'Compose, commits, notes'}
+          'reviewer': 'Reviewer', SN.ZONE_REVIEWER: 'Zone reviewer',
+          DEBRIEF: 'Debrief', REST: 'Compose, commits, notes'}
 STEPS = {'data': SETUP, 'setup': SETUP}     # mg's steps that are a phase; those for a role count as the role's
-WAIT = 'lock wait'
+WAITS = ('lock wait', 'agent wait', 'limit wait')          # mg's steps that are no work
+SEVERITIES = ('critical', 'high', 'medium', 'low')
+STILL = 60                                  # seconds without work: less is a moment between two steps
+MOST_OF_MAP, MOST_OF_ZONE = 8, 15           # lines of Failures; a critical one always has its line
 
 
 class Part(NamedTuple):
@@ -109,7 +116,7 @@ class Work(NamedTuple):
     start: float                            # seconds since the epoch
     end: float
     cost: float
-    session: bool                           # a role's, not a step of mg
+    sessions: int                           # of a role; the debrief's are the copies it asked
 
 
 def _epoch(stamp):
@@ -120,7 +127,7 @@ def _epoch(stamp):
 
 
 def works(bundle):
-    """([Work], [(start, end) of a wait for a lock]) of a run."""
+    """([Work], [(start, end) of a wait for a lock, a place or a usage limit]) of a run."""
     from .run import timing_rows
     out, waits = [], []
     for start, what, round_, _, wall, _, _, _, cost in timing_rows(bundle):
@@ -129,12 +136,18 @@ def works(bundle):
             continue
         span = (t, t + (wall or 0))
         step, _, role = what.removeprefix('mg ').partition(' (')
+        if what == f'mg {DEBRIEF}':               # below: its row lacks the sessions
+            continue
         if not what.startswith('mg '):
-            out.append(Work(step, *span, cost or 0, not role and 'sent back' not in str(round_)))
-        elif step == WAIT:
+            out.append(Work(step, *span, cost or 0, int(not role and 'sent back' not in str(round_))))
+        elif step in WAITS:
             waits.append(span)
         else:
-            out.append(Work(role.rstrip(')') or STEPS.get(step, REST), *span, 0, False))
+            out.append(Work(role.rstrip(')') or STEPS.get(step, REST), *span, 0, 0))
+    for x in SN.load(bundle).get('steps', []):
+        t = _epoch(x['start']) if x['step'] == DEBRIEF else None
+        if t is not None:
+            out.append(Work(DEBRIEF, t, t + x['s'], x.get('cost_usd') or 0, x.get('sessions') or 0))
     return out, waits
 
 
@@ -166,33 +179,38 @@ def less(span, holes):
 class Times(NamedTuple):
     phases: dict                            # phase: [sessions, seconds, dollars]
     total: float                            # seconds from the first start to the last end
-    idle: float                             # of them, after the run had ended and before it was taken up again
-    waiting: float                          # of the rest, when nothing worked
+    waiting: float                          # of them, waiting for a lock, a place or a usage limit while nothing worked
+    still: float                            # of them, when nothing worked and nothing was waited for: nobody went on with it
     cost: float
     notes: list                             # what to know of the cost
 
 
-def times(bundles, more=(), ends=()):
-    """The Times of runs together, or None. `more`: Work besides theirs; `ends`: when the whole had ended."""
-    phases, busy = {}, []
+def times(bundles, more=(), alone=True):
+    """The Times of runs together, or None. `more`: Work besides theirs. `alone`: not one map of a zone
+    run, whose debrief comes hours later with the zone's: that costs, but takes none of the map's time."""
+    phases, busy, asked, waited = {}, [], [], []
     runs = [works(b) for b in bundles] + [(list(more), [])]
     for b, (work, waits) in zip([*bundles, None], runs):
         holes = union(waits)
+        waited += waits
         for w in work:
-            spans = less((w.start, w.end), holes)
-            busy += spans or [(w.start, w.start)]
+            spans = less((w.start, w.end), holes) if alone or w.phase != DEBRIEF else []
+            busy += spans or [(w.start, w.start)] * (alone or w.phase != DEBRIEF)
+            asked += spans if w.phase == DEBRIEF else []
             p = phases.setdefault(w.phase if w.phase in PHASES else REST, [0, 0, 0])
-            p[0], p[1], p[2] = p[0] + w.session, p[1] + length(spans), p[2] + w.cost
+            p[0], p[1], p[2] = p[0] + w.sessions, p[1] + length(spans), p[2] + w.cost
         said = b and P.totals(b.root)             # the progress notes: beside the roles, so no time of their own
         if said:
             phases.setdefault(REST, [0, 0, 0])[2] += said['cost_usd']
     if not busy:
         return None
+    if DEBRIEF in phases:                         # one for all maps of a zone: each map's step lies within the zone's
+        phases[DEBRIEF][1] = length(union(asked))
     busy = union(busy)
-    gaps = [(a[1], b[0]) for a, b in zip(busy, busy[1:])]
-    idle = length({g for g in gaps for t in ends if t is not None and g[0] - 1 <= t <= g[1]})
-    total = busy[-1][1] - busy[0][0]
-    return Times(phases, total, idle, max(0, total - idle - length(busy)), sum(p[2] for p in phases.values()),
+    waiting = sum(length(less(w, busy)) for w in union(waited))
+    known = union([*map(tuple, busy), *waited])
+    still = sum(b[0] - a[1] for a, b in zip(known, known[1:]) if b[0] - a[1] >= STILL)
+    return Times(phases, known[-1][1] - known[0][0], waiting, still, sum(p[2] for p in phases.values()),
                  cost_notes(bundles))
 
 
@@ -203,11 +221,6 @@ def cost_notes(bundles):
     unknown = sum(sum(f['usage'].values()) for f in dead if f.get('cost_usd') is None)
     return ([f'${known:.2f} of the cost is an estimate, for sessions that were cut off.'] if known else []) + \
         ([f'Not in the cost: {unknown:,} tokens of sessions that were cut off, at a price mg does not know.'] if unknown else [])
-
-
-def ended(doc):
-    """When a run had ended, each time (run.json or zone-run.json)."""
-    return [_epoch(x) for x in doc.get('ends', [])]
 
 
 def span_text(s):
@@ -222,32 +235,98 @@ def times_md(t, side_by_side=False):
         if key in t.phases:
             n, s, usd = t.phases[key]
             out.append(f'| {title} | {n or ""} | {s / 60:.1f} | {f"{usd:.2f}" if usd else ""} |')
-    out += ['', f'Total from start to end: **{span_text(t.total)}**, of it waiting {span_text(t.waiting)}' + (
-        f' and {span_text(t.idle)} after it had ended, before it went on' if t.idle else '') +
-        f'. Total cost: **${t.cost:.2f}**.']
-    if side_by_side:
-        out[-1] += ' The minutes are those of all maps added up; the maps run side by side.'
-    return '\n'.join(out + t.notes)
+    out += ['', f'Total from start to end: **{span_text(t.total)}**. Total cost: **${t.cost:.2f}**.' + (
+        ' The minutes in the table are those of all maps added up; the maps run side by side.' if side_by_side else '')]
+    out += ['', f'- Waiting for a lock, a place or a usage limit: {span_text(t.waiting)}.']
+    if t.still:
+        out.append(f'- Standing still: {span_text(t.still)}. The run had ended or stopped, and nothing was done until somebody went '
+                   'on with it, for example after asking for changes.')
+    return '\n'.join(out + [''] * bool(t.notes) + t.notes)
 
 
 def times_line(t):
     """The same on one line, for a map of a zone."""
-    phases = ', '.join(f'{PHASES[k].lower()} {t.phases[k][1] / 60:.0f}' for k in PHASES if k in t.phases and k != REST)
+    phases = ', '.join(f'{PHASES[k].lower()} {t.phases[k][1] / 60:.0f}' for k in PHASES
+                       if k in t.phases and k not in (DEBRIEF, REST))
     return (f'Minutes: {phases}. From start to end {span_text(t.total)}, waiting {span_text(t.waiting)}' + (
-        f', ended in between {span_text(t.idle)}' if t.idle else '') + f'. ${t.cost:.2f}.')
+        f', standing still between its rounds {span_text(t.still)}' if t.still else '') + f'. ${t.cost:.2f}.')
 
 
 # ---- what it says of a run ----------------------------------------------------------------------------------------------
 
-def failures(bundle):
-    """**Failures**: the lines of what went wrong in the run, from its debrief. A place for them: nothing writes them
-    yet."""
-    return []
+def quoted(text, most=None):
+    """A role's words on one line, as they were: no tag of theirs is taken for HTML, and a code span that was cut ends."""
+    parts = flat(text, most).split('`')
+    parts += [''] * (len(parts) % 2 == 0)
+    return '`'.join(p if i % 2 else p.replace('<', '&lt;') for i, p in enumerate(parts))
+
+
+def _stop(text):
+    return text if text.endswith(('.', '!', '?', '…')) else text + '.'
+
+
+def _entries(read, name):
+    """(the entries, None), or ([], a line) for a file that cannot be read: it stops no text."""
+    try:
+        return [x for x in read() if x.get('run')], None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        return [], f'- `{name}` cannot be read ({type(e).__name__}).'
+
+
+def failures(bundle, maps=(), run=None):
+    """**Failures**: the issues of the run from the zone's debrief.json as lines, the worst first. Of a zone run: `bundle` the
+    zone, `run` its start, and `maps`, where one's own last run may have been before the zone's."""
+    zone = bundle.map.split('/')[0]
+    name = f'zones/{zone}/{H.ISSUES}'
+    entries, bad = _entries(lambda: H.issues(zone, bundle.repo), name)
+    started = {b.map: SN.load(b).get('started') for b in maps or [bundle] if os.path.exists(SN.path(b))}
+    try:
+        its = [x for x in entries if run and x['run'] == run or any(started.get(m) == x['run'] for m in x['maps'])]
+        found = sorted((i for x in its for i in x['issues']), key=lambda i: SEVERITIES.index(i['severity']))
+        lines = []
+        for i in found:
+            where = ', '.join([i['map']] * bool(maps) + [i['by']])
+            lines.append(f'- **{i["severity"]}** ({where}): {_stop(quoted(i["what"], 260))}' + ''.join(
+                f' {k.capitalize()}: {_stop(quoted(i[k], 100))}' for k in ('where', 'cost') if i.get(k)))
+        most = max(MOST_OF_ZONE if maps else MOST_OF_MAP, sum(i['severity'] == SEVERITIES[0] for i in found))
+        rest = [i['severity'] for i in found[most:]]
+        asked, silent = (sum(x.get(k) or 0 for x in its) for k in ('sessions', 'from_notes'))
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        return [f'- `{name}` cannot be read ({type(e).__name__}).']
+    out = [bad] * bool(bad) + lines[:most]
+    broke = {(SN.load(b).get('debrief') or {}).get('error') for b in [bundle, *maps] if os.path.exists(SN.path(b))} - {None}
+    out += [f'- The debrief itself failed: {_stop(quoted(H.clean(e, (bundle.repo,)), 260))} `mapgen debrief {bundle.map}` tries again.' for e in sorted(broke)]
+    if rest:
+        out += ['', f'Left out, the least severe: {", ".join(f"{rest.count(s)} {s}" for s in SEVERITIES if s in rest)}. '
+                    f'`{name}` has them all.']
+    if silent:
+        out += ['', f'{silent} of the {asked} sessions could not be asked: what got in their way is missing here.']
+    return out
+
+
+def _from_notes(x):
+    """What stands for the summary of an entry mg made from the role's notes and handoff."""
+    note = [s.strip().lstrip('-* ') for s in (x.get('notes') or '').splitlines() if s.strip() and not s.lstrip().startswith('#')]
+    return next((quoted(t, 200) for t in [*note, *(x.get('handoff') or [])] if t), 'it left none')
 
 
 def history(bundle):
-    """**History**: a sentence per role, from the session history. A place for them: nothing writes it yet."""
-    return []
+    """**History**: the sentence of each role's session of this run, from its history, as lines."""
+    from .run import roles_of
+    out, run = [], SN.load(bundle).get('started') if os.path.exists(SN.path(bundle)) else None
+    for role in roles_of(bundle) if run else ():
+        entries, bad = _entries(lambda: H.entries(bundle, role), f'{role}.{H.PLACED}')
+        out += [bad] * bool(bad)
+        for x in entries:
+            if x['run'] != run:
+                continue
+            marks = ['until the run stopped'] * (x.get('outcome') == 'failed')
+            if x.get('from') == 'notes':
+                marks.append('from its notes, as its session could not be asked'
+                             + (f': {quoted(x["why"], 100)}' if x.get('why') else ''))
+            out.append(f'- {PHASES[role]}{f" ({"; ".join(marks)})" if marks else ""}: '
+                       + (_from_notes(x) if x.get('from') == 'notes' else quoted(x.get('summary') or 'nothing', 300)))
+    return out
 
 
 def decided(bundle):
@@ -264,14 +343,16 @@ def remarks(bundle):
     return [f'- {r}: {flat(e["text"])}' for r in N.ROLES for e in N.handoff(bundle, r) if N.OWNER in e.get('for', [])]
 
 
-def sections(bundle, head):
-    """The Parts on a map's run that a map's text and a zone's share; `head(title)`: a heading, at the right depth."""
+def sections(bundle, head, alone=True):
+    """The Parts on a map's run that a map's text and a zone's share; `head(title)`: a heading, at the right depth. Not
+    `alone`: in a zone's text, which has the failures of all maps in one list."""
     said, worse, low = F.pr_open(F.load(bundle))
     ran = bool(SN.load(bundle).get('roles'))
     out = [Part(KEEP, f'{head("Open findings")}\n\n{said}'), Part('open', '\n'.join(worse)), Part('low', '\n'.join(low))]
     for rank, title, lines in (('decided', 'Let through and decided', decided(bundle) if ran else []),
                                ('roles', 'From the roles, for the owner', remarks(bundle) if ran else []),
-                               ('failures', 'Failures', failures(bundle)), ('history', 'History', history(bundle))):
+                               ('failures', 'Failures', failures(bundle) if alone else []),
+                               ('history', 'History', history(bundle))):
         if lines:
             out.append(Part(rank, '\n'.join([head(title), '', *lines])))
     return out
@@ -298,13 +379,13 @@ def write_map(bundle):
     parts = [Part(KEEP, f'The run ended: {flat((doc.get("end") or {}).get("how", "not yet"), 1000)}.'),
              Part(KEEP, picture_md(bundle, name) if changed(bundle) else 'The map did not change.')]
     parts += sections(bundle, lambda title: f'### {title}')
-    t = times([bundle], ends=ended(doc))
+    t = times([bundle])
     return _write(bundle, parts + ([Part(KEEP, times_md(t))] if t else []))
 
 
 def write_zone(z, maps, state):
     """pr/body.md in the zone's run folder: the maps that are not finished, the zone review and what it left open, a
-    section for each map that changed or has something to say, the time and the cost. Returns its path."""
+    section for each map that changed or has something to say, the failures of all, the time and the cost. Returns its path."""
     from . import zonereview as Z
     from .brief import zone_title
     from .run import write_timings
@@ -312,6 +393,7 @@ def write_zone(z, maps, state):
     names = {f'{z.map}/{m["id"]}': m.get('name') for m in z.doc['maps']}
     told = lambda m: m + (f' ({names[m]})' if names.get(m) else '')
     of = lambda b: state['maps'].get(b.map, {})
+    undecided = lambda b: os.path.exists(SN.path(b)) and SN.load(b).get('decision')           # no stage failed
     bad = [b for b in maps if of(b).get('state') != FINISHED]
     title = zone_title(z.frame(), z.repo)
     parts = [Part(KEEP, f'{title}{"" if title == f"Zone {z.map}" else f" (zone {z.map})"}: {len(maps) - len(bad)} of '
@@ -319,7 +401,7 @@ def write_zone(z, maps, state):
     if bad:
         parts.append(Part(KEEP, '\n'.join(
             ['### Not finished', '', 'What is there of these maps is a draft; `mapgen run` goes on with them.', ''] +
-            [f'- **{told(b.map)}**: {of(b).get("state", "not started")}' +
+            [f'- **{told(b.map)}**: {"waits for the coordinator to decide" if undecided(b) else of(b).get("state", "not started")}' +
              (f': {flat(of(b)["why"], 500)}' if of(b).get('why') else '') for b in bad])))
     found = F.load(z)
     if found['rounds']:
@@ -332,6 +414,8 @@ def write_zone(z, maps, state):
     else:
         parts.append(Part(KEEP, '### Zone review\n\nNone: '
                                 f'{flat(state.get("why") or (state.get("review") or {}).get("end") or "not yet", 500)}.'))
+    told_of = history(z)
+    parts += [Part('history', '\n'.join(['**History**', '', *told_of]))] if told_of else []
     ran, same = [], []
     for b in maps:
         its = [b] if os.path.exists(SN.path(b)) and SN.load(b).get('roles') else []
@@ -339,23 +423,25 @@ def write_zone(z, maps, state):
         for x in its:
             write_timings(x)
         new = changed(b)
-        body = sections(b, lambda title: f'**{title}**')
-        if not new and not any(p.rank in ('decided', 'roles', 'failures', 'history') for p in body):
+        body = sections(b, lambda title: f'**{title}**', alone=False)
+        if not new and not any(p.rank in ('decided', 'roles', 'history') for p in body):
             left = sum(f['status'] == 'open' for f in F.load(b)['findings'])
             same.append(told(b.map) + (f', {left} open' if left else ''))
             continue
         parts += [Part(KEEP, f'### {told(b.map)}'),
                   Part(KEEP, picture_md(b, f'{title}, {told(b.map)}') if new else 'It did not change.'),
                   Part(KEEP, f'State: {of(b).get("state", "not started")}, {reviews(b)}.'), *body]
-        t = times(its, ends=ended(SN.load(b)))
+        t = times(its, alone=False)
         parts += [Part('time', times_line(t))] if t else []
     if same:
         parts.append(Part(KEEP, '### Not changed\n\n' + '; '.join(same) + '.'))
     none = [f'- {told(m)}: {flat(x["why"], 300)}' for m, x in state['maps'].items() if x['state'] == NONE]
     if none:
         parts.append(Part(KEEP, '\n'.join(['### Not drawn', '', *none])))
-    ran += [z] if os.path.exists(SN.path(z)) and SN.runs(z, S.ZONE_REVIEWER) else []
+    wrong = failures(z, maps, state.get('started'))
+    parts += [Part('failures', '\n'.join(['### Failures', '', *wrong]))] if wrong else []
+    ran += [z] if os.path.exists(SN.path(z)) else []
     cut = state.get('cut') or {}
     t0 = _epoch(cut.get('at'))
-    t = times(ran, [Work(SETUP, t0, t0 + cut['s'], 0, False)] if t0 is not None and cut.get('s') else [], ended(state))
+    t = times(ran, [Work(SETUP, t0, t0 + cut['s'], 0, 0)] if t0 is not None and cut.get('s') else [])
     return _write(z, parts + ([Part(KEEP, times_md(t, True))] if t else []))

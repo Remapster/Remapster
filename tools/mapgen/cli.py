@@ -1,7 +1,7 @@
 """python -m tools.mapgen <stage> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
 
 Stages: frame, collision, bake, reach, features, walkable, heights, render, texture, refs, brief, compose, check,
-all (the data stages in order, frame to brief), and regress (all + check on the regression set, one table against the
+setup (the stages frame to brief in order; `all`, its old name, works too), and regress (all + check on the regression set, one table against the
 POC and survey numbers). `compose` builds map.svg from the agent's drawing.svg (SPEC 11) and skips maps with no
 drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `check` is a report for the
 owner, made only when asked for; nothing in a run waits on it. `texprobe <map>` runs the texture map
@@ -18,9 +18,10 @@ next on the map, review loop included, and `review <map> --by WHO` starts a new 
 [--status S] [--cell C]` prints the map's findings as the round messages quote them, `findings reply <map> F012 --by WHO
 --text T [--status S] [--severity V]` adds a person's word to one, which settles it, `findings render <map>` writes
 review.md into the run's review/, and `findings migrate <map>` moves the reviews of before
-2026-12-19 into findings.json. `run <map>` takes the run one step on (the
-data stages, the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
-stops; on a zone with several maps `run <zone>` runs them all, then the zone review (SPEC 33); `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
+2026-12-19 into findings.json. `run <map>` takes the run one step on (setup,
+the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
+stops; on a zone with several maps `run <zone>` runs them all, then the zone review (SPEC 33); `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `debrief <map>` asks the roles of a
+run that stopped and will not go on what got in their way, and closes it (SPEC 34; a run that ends does it itself). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the owner. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
 geometry (`view -h`). `cut <zone>` gives each object of a zone to one of its maps and finds where the maps meet (SPEC 32,
 `cut -h`); the stages of a map do it themselves when it is missing. `tone <map>` shows or sets the three heights its floor colours run between (`tone -h`). `filters [<map> ...]` lists the picture filters the agents used. `zones [<zone> ...]`
@@ -52,7 +53,8 @@ REGRESS = ['151/1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
 STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'refs',
           'brief', 'compose', 'check']
-DATA_STAGES = STAGES[:STAGES.index('brief') + 1]          # `all`: the data, before any agent (no compose, no check)
+SETUP_PARTS = {'geometry': ('frame', 'collision', 'bake', 'reach', 'features'), 'floor': ('walkable', 'heights'),
+               'texture': ('render', 'texture', 'refs'), 'brief': ('brief',)}       # `setup`: before any agent
 
 
 def baselines():
@@ -96,14 +98,24 @@ def run_stage(stage, bundle, client):
     raise ValueError(stage)
 
 
-def run_all(map_key, client):
-    """`mapgen all`: the data stages, frame to brief. Returns the brief's result."""
+def run_all(map_key, client, told=False):
+    """`mapgen setup`: the stages frame to brief. Returns the brief's result. `told`: run.json's `setup` says at which part
+    it is and how long each took, for the run that waits for it (run.run_setup)."""
     from . import made
+    from . import session as SN
     bundle = Bundle(map_key)
     result = None
     made.forget(bundle, 'data')
-    for stage in DATA_STAGES:
-        result = run_stage(stage, bundle, client)
+    took = {}
+    for part, stages in SETUP_PARTS.items():
+        t0 = time.time()
+        if told:
+            SN.put(bundle, setup={**(SN.load(bundle).get('setup') or {}), 'at': part, 'since': SN.stamp(t0), 'parts': took})
+        for stage in stages:
+            result = run_stage(stage, bundle, client)
+        took[part] = round(time.time() - t0, 1)
+    if told:
+        SN.put(bundle, setup={**(SN.load(bundle).get('setup') or {}), 'parts': took})
     made.record(bundle, 'data', made.data_files(bundle))
     return result
 
@@ -235,13 +247,13 @@ def findings_main(a, p):
 
 
 def zone_main(a, p):
-    """`run`, `wait`, `stop`, `next` and `findings` on a zone with several maps (SPEC 33)."""
+    """`run`, `wait`, `stop`, `next`, `debrief` and `findings` on a zone with several maps (SPEC 33)."""
     from . import config, zonerun
     zone = a.maps[-1] if a.stage != 'findings' else a.maps[1]
     if a.stage == 'findings':
         return findings_main(a, p)
-    if a.stage in ('stop', 'next'):
-        print('\n'.join((zonerun.stop if a.stage == 'stop' else zonerun.status)(zone)))
+    if a.stage in ('stop', 'next', 'debrief'):
+        print('\n'.join({'stop': zonerun.stop, 'next': zonerun.status, 'debrief': zonerun.close}[a.stage](zone)))
         return 0
     try:
         config.values()
@@ -307,7 +319,7 @@ def main(argv=None):
         from . import ui
         return ui.main(argv[1:])
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
-    p.add_argument('stage', choices=STAGES + ['all', 'regress', 'build-recast', 'texprobe', 'agent-in',
+    p.add_argument('stage', choices=STAGES + ['setup', 'all', 'debrief', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'picture', 'notes', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
@@ -374,7 +386,7 @@ def main(argv=None):
         for path in zonefile.write(Client(a.client), [int(z) for z in a.maps]) or ['every zone.json is up to date']:
             print(path)
         return 0
-    if a.stage in ('run', 'wait', 'stop', 'next', 'advance') and len(a.maps) == 1 or a.stage == 'findings' and len(a.maps) > 1:
+    if a.stage in ('run', 'wait', 'stop', 'next', 'advance', 'debrief') and len(a.maps) == 1 or a.stage == 'findings' and len(a.maps) > 1:
         from . import zonerun
         if zonerun.is_zone(a.maps[0] if a.stage != 'findings' else a.maps[1]):
             return zone_main(a, p)
@@ -469,7 +481,7 @@ def main(argv=None):
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'up to date'))
-            print(f'{m}: data: {notes.stale_data(Bundle(m))}')
+            print(f'{m}: setup: {notes.stale_data(Bundle(m))}')
             for line in pending_lines(Bundle(m)):
                 print(f'{m}: {line}')
             print(f'{m}: reviewer: {review.summary(Bundle(m)) or "never reviewed"}')
@@ -507,6 +519,13 @@ def main(argv=None):
         from . import advance, run
         if len(a.maps) != 1:
             p.error('advance <map> [--done ROLE]: take the run to the next agent, started by hand (SPEC 29)')
+        from . import debrief
+        try:
+            said = debrief.map_again(Bundle(a.maps[0]))
+        except advance.Stop as e:
+            raise SystemExit(str(e)) from None
+        if said:
+            print(said)
         code, lines = advance.advance(Bundle(a.maps[0]), by=a.by or 'runner', done=a.done,
                                         heavy=run.heavy_lock(bundle=Bundle(a.maps[0])))
         print('\n'.join(lines))
@@ -516,6 +535,17 @@ def main(argv=None):
         if len(a.maps) != 2 or not a.agent_id:
             p.error('run note <map> --role R --agent-id ID')
         run.note_agent(Bundle(a.maps[1]), a.role, a.agent_id)
+        return 0
+    if a.stage == 'debrief':
+        from . import debrief, run, session
+        if len(a.maps) != 1:
+            p.error('debrief <map>: ask the roles of a run that stopped and will not go on, and close it')
+        out = []
+        b = Bundle(a.maps[0])
+        debrief.close(b, out)
+        if session.load(b).get('state') == 'ended':          # it quotes the debrief
+            out.append(f'the PR\'s text: {run.write_pr(b)}')
+        print('\n'.join(out))
         return 0
     if a.stage == 'stop':
         from . import run
@@ -593,7 +623,13 @@ def main(argv=None):
         from . import advance, run, sandbox, session
         for m in a.maps:
             if a.stage == 'agent-in':
-                try:                              # not beside a `mapgen run`, nor while the run is archived
+                from . import debrief
+                try:
+                    said = debrief.renew(Bundle(m), lambda: a.role != 'reviewer' or
+                                         advance.next_step(Bundle(m))['step'] == 'review')     # a run that is over
+                    if said:
+                        print(said)
+                    # not beside a `mapgen run`, nor while the run is archived
                     with run._flock(os.path.join(Bundle(m).root, 'run.lock'), wait=False):
                         folder = sandbox.build(Bundle(m), force=a.force, role=a.role, from_failed=a.from_failed, by=a.by)
                         print(f'{m}: {folder}')
@@ -633,7 +669,7 @@ def main(argv=None):
         return 0
     ok = True
     for m in a.maps:
-        if a.stage == 'all':
+        if a.stage in ('setup', 'all'):
             r = run_all(m, client)
         elif a.stage == 'compose':
             from . import compose
@@ -657,8 +693,8 @@ def main(argv=None):
                 review.step_done(Bundle(m), 'compose')
         else:
             r = run_stage(a.stage, Bundle(m), client)
-        if a.stage == 'all':
-            print(f'{m}: the data stages ran, frame to brief')
+        if a.stage in ('setup', 'all'):
+            print(f'{m}: setup is done, frame to brief')
         if a.stage == 'check':                    # a report for the owner: it fails nothing (plan A.4)
             print(f'{m}: report {os.path.join(Bundle(m).root, "check", "report.md")} (gates for the owner: '
                   + ', '.join(f'{k} {"ok" if r["gate"].get(k) else "missed"}' for k in r['gate_enforced']) + ')')

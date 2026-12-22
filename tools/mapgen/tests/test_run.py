@@ -296,11 +296,12 @@ class Loops(Base):
                 cli.main(['review', '900', '--by', 'Akaden'])
         finally:
             os.chdir(cwd)
-        self.assertEqual(SN.load(self.b)['state'], 'review')               # live again: never archived
-        self.review(2, notes={'reviewer:stairs': 'followed'})
+        self.assertEqual(SN.load(self.b)['state'], 'ended')                # that run is over
+        self.review(1, notes={'reviewer:stairs': 'followed'})
         code, text = self.go()
         self.assertEqual(code, 0, text)
-        self.assertEqual(self.ran(), ['reviewer2'])                        # the same session
+        self.assertEqual(self.ran(), ['reviewer1'])                        # of a new run, a new session
+        self.assertIn('a new run: the last one is over', text)
         self.assertEqual([x['loop'] for x in F.load(self.b)['rounds']], [1, 2])
         self.assertEqual(SN.load(self.b)['state'], 'ended')
 
@@ -310,11 +311,12 @@ class Loops(Base):
         self.assertEqual(self.go()[0], 0)
         N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'before the PR',
                                             'text': 'The gate is open.'})
-        self.can('cartographer', 2, **{'drawing.svg': TS.PX_DRAWING.replace('L80,320', 'L80,330')})
-        self.review(2, notes={'cartographer:gate': 'followed'})
+        self.can('cartographer', 1, **{'drawing.svg': TS.PX_DRAWING.replace('L80,320', 'L80,330')})
+        self.review(1, notes={'cartographer:gate': 'followed'})
         code, text = self.go()
         self.assertEqual(code, 0, text)
-        self.assertEqual(self.ran(), ['cartographer2', 'decorator2', 'reviewer2'])
+        self.assertEqual(self.ran(), ['cartographer1', 'decorator1', 'reviewer1'])
+        self.assertIn("Notes new or changed since the map's last review: cartographer:gate.", self.message('cartographer', 1))
         self.assertEqual([(x['loop'], x['round']) for x in F.load(self.b)['rounds']], [(1, 1), (2, 1)])
 
     def test_a_new_run_on_a_reviewed_map(self):
@@ -331,8 +333,8 @@ class Loops(Base):
         code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), ['reviewer1', 'cartographer1', 'decorator1', 'reviewer2'])
-        self.assertIn('This is a first run.\nOpen findings for you, verbatim: \n{"id": "F001"',
-                      self.message('cartographer', 1))
+        self.assertRegex(self.message('cartographer', 1),
+                         r'This is a first run\.\nhistory\.json: .*\nOpen findings for you, verbatim: \n{"id": "F001"')
 
     def test_the_newest_words_of_a_reopened_finding(self):
         """Words a later review kept it open with are newer than those that reopened it; a finding that never came
@@ -656,10 +658,10 @@ class Loops(Base):
             text = fh.read()
         with open(p, 'w') as fh:
             fh.write(text.replace('"x"', '"another"'))
-        self.review(2, notes={'decorator:n': 'followed'})
+        self.review(1, notes={'decorator:n': 'followed'})
         code, text = self.go()
         self.assertEqual(code, 0, text)
-        self.assertIn('Notes changed: decorator:n.', self.message('reviewer', 2))
+        self.assertIn('Notes changed: decorator:n.', self.message('reviewer', 1))
 
     def test_a_note_removed_after_the_loop(self):
         N.add_note(self.b, 'decorator', {'id': 'n', 'by': 'owner', 'kind': 'note', 'text': 'x', 'why': 'y'})
@@ -670,10 +672,10 @@ class Loops(Base):
             doc = json.load(fh)
         with open(p, 'w') as fh:
             json.dump({**doc, 'notes': []}, fh)
-        self.review(2)
+        self.review(1)
         code, text = self.go()
         self.assertEqual(code, 0, text)
-        self.assertIn('Notes removed since your last review: decorator:n.', self.message('reviewer', 2))
+        self.assertIn('Notes removed since your last review: decorator:n.', self.message('reviewer', 1))
 
     def test_a_refused_review_is_not_told_that_the_inputs_changed(self):
         self.can('reviewer', 1, **{'review-delta.json': '[]'})
@@ -832,9 +834,9 @@ class LightSteps(Base):
         heavy.light = lock('light')
         out = []
         with mock.patch('subprocess.run', return_value=mock.Mock(returncode=0, stdout='', stderr='')):
-            U.run_data(self.b, out, self.root, heavy)
+            U.run_setup(self.b, out, self.root, heavy)
             zonerun.cut(900, self.root, heavy)
-        self.assertEqual(took, [('heavy', None)] * 2)                          # the data stages, a zone's cut
+        self.assertEqual(took, [('heavy', None)] * 2)                          # setup, a zone's cut
         took.clear()
         self.review(1)
         code, text = self.go(heavy=heavy)
@@ -966,15 +968,16 @@ class LightStepsAtOnce(unittest.TestCase):
 
 
 
-class Data(Base):
-    def test_the_data_stages_come_first_once(self):
+class Setup(Base):
+    def test_setup_comes_first_once(self):
         mock.patch.stopall()
-        with mock.patch('subprocess.run', return_value=mock.Mock(returncode=1, stdout='', stderr='no DATs\n')):
+        with mock.patch('subprocess.run', return_value=mock.Mock(returncode=1, stdout='', stderr='no DATs\n')), \
+                mock.patch('tools.mapgen.debrief.debrief') as told:                # git is mocked too
             self.assertTrue(U.data_due(self.b))
             code, lines = U.run(self.b, self.root, launcher=U.Fake(), pin=False)
-        self.assertEqual((code, 'no DATs' in lines[-1]), (1, True))
+        self.assertEqual((code, any('no DATs' in x for x in lines), told.call_count), (1, True, 1))
         self.assertTrue(U.data_due(self.b))                                # they failed: still due
-        SN.step(self.b, 'data', time.time(), ok=True)
+        SN.step(self.b, 'setup', time.time(), ok=True)
         self.assertFalse(U.data_due(self.b))
 
 
@@ -1110,7 +1113,7 @@ class Claude(Base):
         os.killpg(pid, 9)                                                  # the machine went down
         time.sleep(0.1)
         self.assertEqual(self.step(launcher=self.how), 1)
-        self.assertIn('it ended without a result', self.said[-1])
+        self.assertIn('it ended without a result', '\n'.join(self.said))
         self.assertEqual(self.step(launcher=self.how), 0)                  # the same session, the same message
         self.finished()
         self.assertEqual(self.calls()[-1]['args'][1], '--resume')
@@ -1172,7 +1175,7 @@ class Claude(Base):
         self.step(launcher=self.how)
         self.finished()
         self.assertEqual(self.step(launcher=self.how), 1)
-        self.assertIn("the surveyor's session failed", self.said[-1])
+        self.assertIn("the surveyor's session failed", '\n'.join(self.said))
         os.remove(fail)
         self.assertEqual(self.step(launcher=self.how), 0)
 

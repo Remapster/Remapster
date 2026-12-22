@@ -220,7 +220,7 @@ def stale_data(bundle, client=None):
     rules or the patch are others than then. Else whether the code of the data stages changed since (`made.data_late`)."""
     from . import geopatch, made, zonecut
     if not bundle.exists('frame.json'):
-        return 'no data yet'
+        return 'not done yet'
     frame = bundle.frame()
     cut = frame.get('cut')
     if not cut:

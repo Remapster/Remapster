@@ -253,7 +253,7 @@ Merging approves every role run here. To ask for changes, comment on this PR: <r
 
 ### 6.5 Change requests on the PR
 
-A reviewer who wants changes comments on the PR. The runner goes on with the same run on the same branch. On another machine, or with the run archived, any runner may start a new orchestrator on the branch with "continue PR #<m>"; the roles then start new sessions from what is in `zones/`.
+A reviewer who wants changes comments on the PR. The run is over by then (SPEC 34), so a new one begins on the same branch, with new sessions that start from what is in `zones/`. Any runner may do it: a new orchestrator on the branch with "continue PR #<m>".
 
 The orchestrator:
 1. **Records the request as a note** for each role it is about: `mg notes add <map> --role R --by <who asked>` (never `reviewer`: that is the role), with `--why "review of PR #<m>"` and the request in the reviewer's words, within the notes' leak rule. A request about one finding is `mg findings reply`, with `--severity med` when a low one is to be fixed.

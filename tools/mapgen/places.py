@@ -9,7 +9,8 @@ and has it until the session ends. A session that ends well removes its ticket. 
 keeps the place for that run's retry for GRACE seconds: longer than `mapgen wait` takes to start it, and not for ever when
 nobody does. Tickets are read and written under one short lock, the folder's `lock`.
 
-The tickets of retries come before all others, in the order of the crashes.
+The tickets of retries come before all others, in the order of the crashes. A copy that the debrief asks (debrief.py) has a ticket
+like any role agent: first come, first served.
 
 A run may start when fewer sessions than its own limit are at work, in the order of the tickets. Workspaces may have
 different limits: each counts all sessions and keeps to its own, and one held back only by its own lower limit holds up
