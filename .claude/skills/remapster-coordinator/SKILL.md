@@ -7,7 +7,23 @@ description: How to take a map through mapgen, from its data to an open pull req
 
 You run mapgen on one map. mg starts the role sessions, checks what they leave, commits it and goes on by itself. You start it, answer its stops and open the pull request. You do not draw, review, or message a role. Use the terms of the skill `remapster-terminology`, also with the editors.
 
-Run `./mg` from the repository root (`mg.cmd` on Windows). A map's key is the zone where it has one map, `246`, and `<zone>/<map>` in any zone: `246/0`, `9/3` (`zones/<zone>/zone.json` lists them). `151_2` is a Remapster number: the commands say which map that is.
+Run `./mg` from the repository root (`mg.cmd` on Windows; in cmd, put the folder that `mg workdir` prints where a command here has `$(./mg workdir)`). A map's key is the zone where it has one map, `246`, and `<zone>/<map>` in any zone: `246/0`, `9/3` (`zones/<zone>/zone.json` lists them). An editor may say only a name ("draw Rabao"): search the `zone.json` files for it. `151_2` is a Remapster number: the commands say which map that is.
+
+In the commands below, `--by WHO` is the editor whose words you pass on, and `--by YOU` your own name (`bot` in `local.settings.json`), or "coordinator". Whose computer it is stands there too, as `editor`; where it is missing, ask once and write it in.
+
+## Who decides
+
+The editors are Akaden and Spalose. Either one's word is enough.
+
+| an editor | you, alone |
+|---|---|
+| which maps run, and when a finished one is drawn again | how to get there: the branch, the order, what runs side by side |
+| how maps look, and the feedback on a map | nothing about the drawing: add no wish of your own, to a role or to the feedback |
+| a finding that stays open, or one for `data` or `compose` | a role or step that is out of rounds, a review of too few cells: more rounds, or accept where that is possible ("When it stops") |
+| whether a map is good: the merge | when the pull request is ready to look at |
+| a change to a run that is going; a GitHub issue | going on after a crash; stopping a run that a broken tool spoils |
+
+Log what you decided with `./mg decide`, unless the command took your reason. When you need an editor, ask one short question with what you would do, and go on with whatever does not depend on it.
 
 ## The roles
 
@@ -25,10 +41,10 @@ After a review with a medium or worse finding for a role, the earliest role with
 
 ## Run a map
 
-1. `git fetch`, then a branch of its own from `origin/master`: `mapgen/<zone>-<id>-<n>` (`mapgen/9-3-1`). One map per branch, but a zone run has one for the zone. The feedback the editors have for this run goes in now (below).
+1. `git fetch`, then a branch of its own from `origin/master`: `mapgen/<zone>-<id>-<n>` (`mapgen/9-3-1`), `<n>` counting that map's branches. If the checkout has changes of an editor's, or a run is going in it, take a checkout of its own ("Several runs at once"). One map per branch, but a zone run has one for the zone. `gh pr list` shows whether somebody already has that map; then ask the editor before you start. The feedback the editors have for this run goes in now (below).
 2. `./mg doctor`. Put right every `missing` line. `warning` lines do not stop a run.
 3. `./mg run <map>`. It runs setup (the data the roles draw from) and starts the surveyor.
-4. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops and needs you (exit 1). A full run takes hours; you are free meanwhile.
+4. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops and needs you (exit 1). A map took 15 to 80 minutes in December 2026, longer when it waits for a slot; a zone with many maps takes hours. You are free meanwhile. Claude Code may end a background command after a time limit (30 minutes unless you set `timeout`, 2 hours at most): the role works on, so start `wait` again.
 5. Then see to the end of the run and open the pull request (both below).
 
 At most `maxAgents` sessions work at once on this PC, over all runs. A run over that waits for a slot and goes on by itself; `./mg config` shows who has the slots. `./mg run` can then take long to return: run it in the background when many maps are at work.
@@ -37,9 +53,37 @@ A session that crashes is retried by itself, up to `agentRetries` times and ahea
 
 At a usage limit all runs of the account wait and go on by themselves after the reset; `./mg wait` and `./mg config` say when. Leave `./mg wait` running. To go on sooner, for example after a change of the account, use `./mg run <map>`.
 
+Leave the checkout alone while its run goes on: no pull, merge or change of branch. The run uses the tools and skills that are in it.
+
 Both commands can be stopped and run again at any time. Never wrap them in the machine's heavy lock: they take it themselves.
 
 **Sessions started by hand** (Windows, Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Record the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When a session has finished: `./mg advance <map> --done <role>`, which prints the next one.
+
+## Watch a run
+
+- `./mg ui` prints the address of the watch page: every run on this computer, who works, who waits, the drawing as it grows. `run` and `wait` start it too. Give the address to the editor.
+- `./mg next <map>` says where a run stands, `./mg config` who has the slots, `./mg timings <map>` where the time went.
+- A long quiet spell is seldom a fault: a role reads pictures for minutes, and a run may wait for a slot, for a heavy step of another run, or for a usage limit. Look there before you stop anything.
+- Tell the editor when a run ends or needs them, not each step.
+
+## After a crash or a restart
+
+Nothing starts mg again by itself, and a new coordinator session knows nothing of the last one. Everything needed is on disk:
+
+1. Find the runs: `git worktree list` shows the checkouts, `$(./mg workdir)/runs/<zone>/<id>` in each its runs, `gh pr list` what was already handed in. `./mg ui` shows the runs too, also those that ended or stand still.
+2. In the checkout the run was started from, `./mg next <map>`.
+3. A run that was going: `./mg wait <map>` in the background, for a zone `./mg run <zone>`. A role still at work is taken up; one that died is started again in its own session and sandbox, with its files. A file `stopped` in the run folder means that somebody stopped it on purpose: ask before you go on, since `wait` would undo the stop.
+4. A run that ended: go on at "The end of a run".
+
+Repair nothing in the run folder by hand, and do not begin again with `fresh` because of a crash.
+
+## Several runs at once
+
+- `maxAgents` limits the sessions, so more maps than slots only wait. Its default is 4. A heavy step takes up to about 10 GB of memory, and `maxHeavyJobs` keeps them to one at a time.
+- If runs wait mostly for slots (`agent wait` in `./mg timings`) while memory is free, tell the editor that `maxAgents` in `local.settings.json` could go up; if the computer runs short of memory, that it should go down.
+- Maps of different zones that run side by side need a checkout each: `git worktree add ../<name> -b mapgen/<zone>-<id>-<n> origin/master` (about 3 GB). Copy `local.settings.json` into it, then `./mg doctor` there says what else it lacks. Give all of them the same `workDir`, an absolute path: without it each checkout keeps its runs and caches in its own `build/`. While a run is going, do not change the `workDir` of its checkout, or mg no longer finds the run; give the others that checkout's `build/` as an absolute path instead.
+- When its map is merged and swept, `git worktree remove ../<name>`. That deletes a `build/` in it too, with the archived runs.
+- Other heavy work, such as the full tests, slows the runs: leave it until they are done.
 
 ## Run a zone with several maps
 
@@ -59,8 +103,9 @@ mg does this by itself after the last review (for a zone, after the zone review)
 2. **The debrief**: mg asks a copy of every role's session what it did and what got in its way. It takes about a minute, or longer while other sessions have all slots, changes nothing on the map, and holds nothing up. The issues, with those mg saw itself (crashes, waits, refused outputs), go into `zones/<zone>/debrief.json`; what each role did goes into its `<role>.history.json`, for the roles of the next run. A run that failed has its debrief when it stops.
 3. **The text**, `pr/body.md` in the run folder: the pictures of the maps that changed, the open findings, what you let through or decided, the issues (the worst first), the role history (a sentence per role), the time and the cost.
 
-mg commits the picture and the debrief's files. You then:
+mg commits the picture and the debrief's files. The debrief asks for nothing more: no review of the sessions by you, no list of proposals. You then:
 
+- **Look at the picture**, beside the map on `master` where there is one. You judge nothing by it and send nobody back; if something looks lost or odd, say so to the editor with the pull request.
 - **Read what mg printed.** For each `CRITICAL` line, tell an editor and ask whether to open a GitHub issue. The text is ready in the file it names; its first line is the title. Open no issue by yourself: mg opens none either.
 - A session that could not be asked (one you started by hand, another account's, a usage limit) has an entry from its report, and the text says so. There is nothing to repeat.
 - `picture failed`: `./mg picture <map>` and commit the picture. The text does not get it any more: after the push put `![<name>](../blob/<commit>/zones/<zone>/<id>/renders/map.webp?raw=true)` in the body yourself.
@@ -77,6 +122,12 @@ What to know of it:
 
 `wait` prints why, the errors, and the commands that go on. `./mg next <map>` says it again.
 
+Where the choice is yours, read the error and the role's `out/report.md` in its sandbox first. Send it back when the last rounds came nearer or the role says what it would still do. Accept when what is left does no harm on the map: name it in the reason, since the pull request shows it. When the same error comes back unchanged, more rounds seldom help; look whether the tool is at fault.
+
+Only the surveyor's trims and a review can be accepted. When the cartographer, the decorator or compose gets no further, there is no map to hand in: tell the editor what stands in the way and let them choose: more rounds, mending the tool and starting over, or closing the run with `./mg debrief <map>`.
+
+`reruns` takes no reason, so give it with `./mg decide`. A role out of rounds also comes out as a `CRITICAL` issue: that is for the editor to know, and does not take the decision from you.
+
 | stop | do |
 |---|---|
 | a session failed (a login, or its last retry) | fix the cause, then `./mg run <map>`: the session goes on |
@@ -92,14 +143,18 @@ For the editors: findings for `data` and `compose`, findings still open at the e
 
 ## Say something about the map
 
-- **An editor's feedback for a role**, one remark a time: `./mg feedback add <map> --role R --by WHO --id ID --kind K --text T --why W [--box U0 V0 U1 V1] [--finding F012]`. Only what an editor asked for, in their words. The box is in map units (px / 4).
+- **An editor's feedback for a role**, one remark a time: `./mg feedback add <map> --role R --by WHO --id ID --kind K --text T --why W [--box U0 V0 U1 V1] [--finding F012]`. Only what an editor asked for, in their words. The box is in map units (px / 4) and optional: "the wall north of the gate" is enough.
+  - From a chat message or a comment you choose the rest: one remark per thing asked for, the role from the table above, a short ID such as `north-gate`, the kind `draw` (or `note`, for something to know), and for `--why` the editor's reason, or "asked for by <editor>". Ask only when the role or the spot is not clear. If the remark goes against the style guide or the game's data ("a bigger pond"), pass it on all the same, since feedback ranks first, and tell the editor what may stand against it.
+  - Three kinds act on the data and need a `--box`, `--room` or `--feature`: `exclude` (no floor is expected there), `floor` (the floor there cannot be walked on, `--reason` says why), `review` (show this spot close up).
+  - Feedback stays for every later run, `fresh` too. When an editor takes a remark back or changes it, edit it in `zones/<zone>/<id>/<role>.feedback.json` and commit that.
+  - mg refuses a remark with the word "art", or with a path to the hand-drawn maps: no role may see those. Say it in another word, and tell the editor.
 - **An editor's word on a finding**: `./mg findings reply <map> F012 --by WHO --text T [--status accepted]`. It settles the finding. To have a low finding fixed, add `--severity medium`, or add a remark: on its own, an open low finding sends nobody back.
-- **What you saw or decided yourself**: `./mg decide <map> --what W --why Y --by WHO`. It goes in the pull request's text and reaches no role. Run it on the map's branch: it writes the text from the findings of the checkout it runs in. After the run has ended it writes the map's `pr/body.md` again, and `./mg run 9` does so for a zone that is done: update the pull request from it.
+- **What you saw or decided yourself**: `./mg decide <map> --what W --why Y --by YOU`. It goes in the pull request's text and reaches no role. Run it on the map's branch: it writes the text from the findings of the checkout it runs in. After the run has ended it writes the map's `pr/body.md` again, and `./mg run 9` does so for a zone that is done: update the pull request from it.
 - **Read the findings**: `./mg findings list <map> --open`.
 
 **A run that is going is never changed.** Feedback and replies go in before it starts. Once it runs, add one only when an editor says to apply it to this run; otherwise it waits for the next one.
 
-**How maps look** is in the style guide (skill `remapster-style-guide`). A remark holds for its map; only an editor makes a rule. A map's type stands in `zones/<zone>/zone.json` (`./mg zones 85 --type dungeon`, when an editor says so); a map that is drawn takes it with `./mg fresh`.
+**How maps look** is in the style guide (skill `remapster-style-guide`). A remark holds for its map; only an editor makes a rule. If the same remark comes up on map after map, ask whether it should be one. A map's type stands in `zones/<zone>/zone.json` (`./mg zones 85 --type dungeon`, when an editor says so); a map that is drawn takes it with `./mg fresh`.
 
 ## Commits
 
@@ -109,15 +164,18 @@ Never commit anything from the work root: renders are Square Enix data. Tool fix
 
 ## The pull request
 
-1. Push the branch first: the text shows the picture of each changed map from the pushed commit. `gh pr create --title "Map generation: <zone name> (<map key>)" --body-file <run>/pr/body.md`, with your signature added to the body. `<run>` is `$(./mg workdir)/runs/<zone>/<id>`.
-2. `./mg feedback <map>` must be clean. It lists the outputs that are not on `origin/master` as pending.
-3. Leave the run folder until the merge: the sweep needs it to see that the run has merged.
+1. `./mg feedback <map>` must say `clean`. The outputs it lists as pending are those not on `origin/master` yet: before the merge that is as it should be.
+2. Push the branch: the text shows the picture of each changed map from the pushed commit. `gh pr create --title "Map generation: <zone name> (<map key>)" --body-file <run>/pr/body.md`, with a last line that says who wrote it, such as "by <bot> for <editor>": put it in a copy, since mg writes `body.md` again. `<run>` is `$(./mg workdir)/runs/<zone>/<id>`.
+3. Give the editor the link, with the open findings and what you let through in a sentence or two.
+4. Leave the run folder until the merge: the sweep needs it to see that the run has merged.
 
-Only an editor approves, and merging the pull request is the approval. There is nothing to record. `feedback approve` is the editors' command; do not run it.
+Only an editor approves, and merging the pull request is the approval. An editor merges it, or tells you to: `gh pr merge <number> --merge`. Never merge without that word. There is nothing to record. `feedback approve` is the editors' command; do not run it.
 
-**Changes asked for on the pull request**: add them as feedback (or finding replies), `./mg review <map> --by WHO`, then `run` and `wait`: a new run, whose roles know the last one from its files, the feedback, the handoffs and the role history. Push, and replace the body with the new `pr/body.md`. Its issues, history, times and cost are the new run's; the last run's are in `debrief.json` and the history files.
+**Approved, with remarks.** "Merge it, and next time ...": add the remarks as feedback, commit and push them on the branch, then merge. They are for the next run; start none for them. "Looks good, but ...", with no word on when: ask whether to merge now or draw it again first.
 
-**After the merge**: `git fetch`, then `./mg archive --sweep`. It packs every ended run whose map is on `origin/master`.
+**Changes asked for on the pull request**: add them as feedback (or finding replies), `./mg review <map> --by WHO`, then `run` and `wait`: a new run, whose roles know the last one from its files, the feedback, the handoffs and the role history. Push, and replace the body with the new `pr/body.md` and your last line (`gh pr edit <number> --body-file FILE`). Its issues, history, times and cost are the new run's; the last run's are in `debrief.json` and the history files.
+
+**After the merge**: check that it went through (`gh pr view <number> --json state` says `MERGED`), `git fetch`, then `./mg archive --sweep`. It packs every ended run whose map is on `origin/master`.
 
 ## Start over
 
