@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "bbf11e87372d321dc1f24297f58fc35c7bba6fe1",
@@ -23,22 +23,22 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "F-6/d2",
-       "severity": "med",
+       "severity": "medium",
        "category": "readability",
        "title": "The drop marks read as one-way signs through the south doors"
       },
       {
        "id": "F002",
-       "agent": "compose",
+       "role": "compose",
        "cell": "J-9/c3",
        "severity": "low",
        "category": "design",
        "title": "The corridor's end past the data is a hard-edged pale block"
       }
      ],
-     "notes": {},
+     "remarks": {},
      "redo": [
       "decorator",
       "compose"
@@ -49,7 +49,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "2f2970bf5a6ad70bfd4528a80e97ac88e417d3f9",
@@ -61,21 +61,21 @@
      "findings": [
       {
        "id": "F002",
-       "agent": "compose",
+       "role": "compose",
        "cell": "J-9/c3",
        "severity": "low",
        "category": "design",
        "title": "The corridor's end past the data is a hard-edged pale block"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-22",
     "how": "review 2: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
@@ -86,7 +86,7 @@
       "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
       "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
       "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
-      "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+      "trim.json": "8199b580208cdbbd76d28202303746815760d520",
       "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
      },
      "decorator": {
@@ -94,7 +94,7 @@
       "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
       "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
       "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
-      "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+      "trim.json": "8199b580208cdbbd76d28202303746815760d520",
       "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
      }
     }
@@ -105,10 +105,10 @@
    "by": "zone-reviewer",
    "at": "2026-12-22",
    "why": "zone review 1.1",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "2f2970bf5a6ad70bfd4528a80e97ac88e417d3f9",
@@ -120,20 +120,20 @@
      "findings": [
       {
        "id": "F002",
-       "agent": "compose",
+       "role": "compose",
        "cell": "J-9/c3",
        "severity": "low",
        "category": "design",
        "title": "The corridor's end past the data is a hard-edged pale block"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "reviews": 1,
    "zone": [
     1,
-    1
+    0
    ],
    "redo": [
     "cartographer",
@@ -149,7 +149,7 @@
     "at": "2026-12-22",
     "how": "review 1: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
@@ -160,7 +160,7 @@
       "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
       "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
       "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
-      "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+      "trim.json": "8199b580208cdbbd76d28202303746815760d520",
       "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
      },
      "decorator": {
@@ -168,7 +168,7 @@
       "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
       "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
       "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
-      "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+      "trim.json": "8199b580208cdbbd76d28202303746815760d520",
       "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
      }
     }

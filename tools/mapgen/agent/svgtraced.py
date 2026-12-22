@@ -1,7 +1,7 @@
 """svgq traced: the lines traced from the geometry (walls.svg) and what the drawing made of them (plan D, F.1 #2), and
 `svgq diff --traced`.
 
-    svgq traced list [--box X0 Y0 X1 Y1] [--layer L] [--unused | --used | --moved] [--walls FILE] [-f DRAWING]
+    svgq traced list [--box X0 Y0 X1 Y1] [--trim L] [--unused | --used | --moved] [--walls FILE] [-f DRAWING]
         each traced line: id, layer, height, the floor round it (its layer's height map 3 px each side, the lower
         side), length, bounds, and what the drawing made of it; first, the lines more than 1.5 yalm under the floor
         round them (a room or passage below, a wall under a deck: look before you copy them). Then:
@@ -14,7 +14,7 @@
           joined into ID another piece took it in (its data-joined names it), "moved N px" too when it lies off it
         then the totals by status (lines and px), and the drawing's traced ids that walls.svg no longer has (a retrace
         changed those lines).
-    svgq traced copy (ID ... | --box X0 Y0 X1 Y1 | --all) --area AREA [--layer L] [--hidden] [--dry-run]
+    svgq traced copy (ID ... | --box X0 Y0 X1 Y1 | --all) --area AREA [--trim L] [--hidden] [--dry-run]
         adds traced lines to the drawing (out/drawing.svg, or -f out/FILE) in the area group AREA, each as it was traced,
         with its traced id, class rm-s-wall_built, data-layer walls (walls-hidden with --hidden), and its data-trace and
         data-h. Its first line names those added that lie more than 1.5 yalm under the floor round them. Left out
@@ -282,7 +282,7 @@ def total(rows):
 # ---- list ------------------------------------------------------------------------------------------------------------
 
 def layers_wanted(a):
-    return {x for v in (a.layer or []) for x in v.split(',') if x}
+    return {x for v in (a.trim or []) for x in v.split(',') if x}
 
 
 def select(lines, a):
@@ -432,7 +432,7 @@ def cmd_copy(a):
                         f'is a wall on another level ({i}: {at(el.get("data-h") if el is not None else None)}, '
                         f'{ln.id}: {at(ln.h)}), take the id off it: svgq set {i} "{JOINED_GONE}={" ".join(left)}"')
     if other:
-        text.append('on another layer than --layer, left out: ' + ', '.join(f'{ln.id} ({ln.layer})' for ln in other))
+        text.append('on another trim than --trim, left out: ' + ', '.join(f'{ln.id} ({ln.layer})' for ln in other))
     Q.emit(a, {'file': d.label, 'area': a.area, 'added' if not a.dry_run else 'would_add': [ln.id for ln in new],
                'under_floor': low,
                'left_out': [ln.id for ln in have + joined + held + over],
@@ -525,7 +525,7 @@ def cmd_diff(a):
     hand = [it for it in dr.items if it.layer in ('walls', 'walls-hidden') and not key_of(it.id)]
     hand_px = sum(_line(it).length for it in hand)
     text = [f'{wd.label} -> {dr.label}',
-            f'by place: {100 * place["near"]:.0f}% of the {place["drawn_px"]:.0f} px of drawn walls lies within {NEAR:g} px '
+            f'by position: {100 * place["near"]:.0f}% of the {place["drawn_px"]:.0f} px of drawn walls lies within {NEAR:g} px '
             f'of a traced line, {100 * place["far"]:.0f}% within {FAR:g} px; {100 * place["traced_drawn"]:.0f}% of the traced '
             f'length has a drawn line within {NEAR:g} px',
             f'traced, and no line drawn along it: {len(left)} lines, {sum(r["length"] for r in left):.0f} px, the longest '
@@ -919,7 +919,7 @@ def add_parser(sub, common):
     ts = t.add_subparsers(dest='traced_cmd', required=True)
     s = ts.add_parser('list', parents=[common], help='each traced line and what the drawing made of it')
     s.add_argument('--box', type=float, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'), help='only lines touching this box')
-    s.add_argument('--layer', action='append', help='only lines traced from these layers (L0, L1, ...; comma-separated '
+    s.add_argument('--trim', action='append', help='only lines traced from these trims (street, cellars; comma-separated '
                    'or repeated)')
     g = s.add_mutually_exclusive_group()
     g.add_argument('--unused', action='store_true', help='only lines no piece carries')
@@ -931,7 +931,7 @@ def add_parser(sub, common):
     s.add_argument('--box', type=float, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'), help='or every line touching this box')
     s.add_argument('--all', action='store_true', help='or every line')
     s.add_argument('--area', required=True, help='the area group they go in')
-    s.add_argument('--layer', action='append', help='only lines traced from these layers')
+    s.add_argument('--trim', action='append', help='only lines traced from these trims')
     s.add_argument('--hidden', action='store_true', help='as walls-hidden (under a floor drawn over them)')
     s.add_argument('--dry-run', action='store_true', help='print what would be added, change nothing')
     s.add_argument('--walls', help='the walls.svg (default out/walls.svg, else walls.svg)')

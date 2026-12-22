@@ -6,7 +6,7 @@
 no picture: the reviewer reads the larger pictures (below) and cuts a cell's own folder only when it wants one,
 `cells.py --cells H-9`. It reads only the sandbox (review-in/), through the sandbox's own ximap.py, and writes views/cells/<cell>/,
 each picture showing the cell and its 8 neighbours at zoom 4 (1536 px), with the grid: map, roles, height.<layer>,
-texture.<layer>, original, and sheet (all of them side by side, smaller), as WebP. map and roles carry the element ids
+texture.<layer>, gamemap, and sheet (all of them side by side, smaller), as WebP. map and roles carry the element ids
 (ximap --ids: drawing, decor and traced lines, by status colour; --ids none leaves them off); the cached types do not.
 Each picture has its ximap sidecar <picture>.json, so `xi px views/cells/H-9/map.webp IX IY` gives map px, on the
 sheet too. A cell counts as drawn when the
@@ -14,15 +14,15 @@ floorplan has anything in it, or when it lies near a drawn one and the game's ma
 no ink for (game_only: what the trim or a role may have left out). It replaces a cell's earlier folder.
 
 The cells are cut in parallel, by up to --workers processes (default: the CPUs, at most 6). With --cache (agent-in
-gives the map's cache, <cache>/cells/), the height, texture and original pictures are kept there under a key made of the
+gives the map's cache, <cache>/cells/), the height, texture and gamemap pictures are kept there under a key made of the
 contents of the files they are drawn from, ximap.py and this file: only the map and roles change between reviews, so
 the next review copies those three instead of drawing them again.
 
 `cells.py blocks CELL ...` (agent-in runs it after) cuts the larger pictures, few enough to show every cell this review
 needs: views/blocks/<H-8_I-9>/, 2 by 2 cells each, with map at zoom 5 (1280 px) and, at zoom 3, height, texture and
-original, and the sheet of those. views/blocks/index.json lists them. One that fails leaves the others: it is named,
+gamemap, and the sheet of those. views/blocks/index.json lists them. One that fails leaves the others: it is named,
 here and by `pictures`. `cells.py blocks H-9` again, by hand, cuts what shows H-9 anew and leaves the rest of this
-review's pictures as they are. With --cache, the height, texture and original pictures the cache lacks are cut into
+review's pictures as they are. With --cache, the height, texture and gamemap pictures the cache lacks are cut into
 it first, one type and one stretch of the map per process, which keeps its last four decoded files (ximap.KEEP): each
 source picture is decoded about once, not once per larger picture.
 
@@ -64,8 +64,8 @@ from PIL import Image, ImageDraw    # noqa: E402
 
 ZOOM = 4
 BLOCK_ZOOM, SHEET_ZOOM = 5, 3        # of the larger pictures: the map, the data beside it
-TYPES = 'map,roles,height:all,texture:all,original'
-KEPT = {'height': 'heightmap.', 'texture': 'texturemap.', 'original': 'gamemap.'}   # cached type: its files' prefix
+TYPES = 'map,roles,height:all,texture:all,gamemap'
+KEPT = {'height': 'heightmap.', 'texture': 'texturemap.', 'gamemap': 'gamemap.'}   # cached type: its files' prefix
 MAX_WORKERS = 6                     # each process may hold decoded 8192 px pictures (ximap.WORKERS threads each)
 LOSSLESS = ('map', 'roles')
 MARKED = ('map', 'roles')           # the types the ids are drawn on (ximap --ids); the cached ones stay plain
@@ -108,7 +108,7 @@ def game_only(place, drawn):
     from scipy import ndimage
     v = X.View(place, (0, 0, X.SIZE, X.SIZE), 1)
     try:
-        game = np.asarray(v.original()[0]).astype(float) @ (0.2126, 0.7152, 0.0722)
+        game = np.asarray(v.gamemap()[0]).astype(float) @ (0.2126, 0.7152, 0.0722)
         ours = np.asarray(X.draw_map(v, None).img).astype(float) @ (0.2126, 0.7152, 0.0722)
     except X.Missing:
         return []
@@ -494,7 +494,7 @@ def block_cells(c, r):
     return [name(c + i, r + j) for j in (0, 1) for i in (0, 1)]
 
 
-OWN = re.compile(r'(map|sheet|original|height\..+|texture\..+)\.(webp|json)$')      # cells.py's own files in a folder
+OWN = re.compile(r'(map|sheet|gamemap|height\..+|texture\..+)\.(webp|json)$')      # cells.py's own files in a folder
 BLOCK_RE = re.compile(r'([A-O]-\d+)_[A-O]-\d+$')
 
 
@@ -771,7 +771,7 @@ Without a command it cuts each drawn cell's own pictures, views/cells/<cell>/ (-
     p.add_argument('--cells', nargs='*', help='only these cells (H-9)')
     p.add_argument('--workers', type=int, help=f'processes cutting cells at once (default: the CPUs, at most '
                    f'{MAX_WORKERS})')
-    p.add_argument('--cache', help='a folder outside the sandbox that keeps the height, texture and original pictures '
+    p.add_argument('--cache', help='a folder outside the sandbox that keeps the height, texture and gamemap pictures '
                    'between reviews')
     p.add_argument('--index', action='store_true', help='only list the drawn cells in views/cells/index.json, cutting '
                    'no picture (what mg runs at agent-in)')

@@ -1,11 +1,11 @@
-"""`view`: a perspective picture of the zone's textured geometry from a place on a map.
+"""`view`: a perspective picture of the zone's textured geometry from a spot on a map.
 
     python -m tools.mapgen view <zone> <map> --at (X,Y | H-8 | H-8/b3) --yaw DEG --pitch DEG [--fov DEG] [--size WxH]
                                 [--level Ln | --height YALMS] [--out PATH]
 
 It draws the FULL scene: every placed submesh of the map (--of zone: of all the zone's maps), roofs and overhangs included (the
 untrimmed scene of extract.py, `scene.pkl` in the map's cache folder, decoded once and reused; sky meshes are left
-out as everywhere in the pipeline). Render state is texture.py's: vertex colour x 2 x texture, opaque, alpha-tested
+out as everywhere in mapgen). Render state is texture.py's: vertex colour x 2 x texture, opaque, alpha-tested
 ('_' names) and blended (flag 0x8000) submeshes, the blended ones drawn last over the colour only, here with a
 perspective camera and the depth test, and no cut.
 
@@ -478,18 +478,18 @@ filters    --filter and the single values work on the whole picture, sky include
            at the bottom say so. Local contrast goes by 128 px parts of the picture, so a spot changes with the view
 geometry   every mesh of the map, roofs and overhangs included (the untrimmed scene, cached as scene.pkl in the
            map's cache folder; the first view of a map decodes the DATs). In a zone with several maps the other maps'
-           meshes are left out: --of zone shows them all, --of 3 those of map 3, at the same place'''
+           meshes are left out: --of zone shows them all, --of 3 those of map 3, at the same spot'''
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen view', formatter_class=argparse.RawDescriptionHelpFormatter,
-                                description='A perspective picture of the full textured geometry from a place on a '
+                                description='A perspective picture of the full textured geometry from a spot on a '
                                             'map.', epilog=EPILOG)
     p.add_argument('zone', help='zone id, such as 246, or the map key, such as 246/0')
     p.add_argument('map', nargs='?', help='the game\'s number of the map, 0 for most zones with one map (map1, map2, ...: '
                    'Remapster\'s number); not with a map key')
     p.add_argument('--at', required=True, metavar='X,Y|CELL', type=parse_at,
-                   help='the camera\'s place, in drawing pixels (0-2048), or a cell (H-8) or sub-cell (H-8/b3): its '
+                   help='the camera\'s position, in drawing pixels (0-2048), or a cell (H-8) or sub-cell (H-8/b3): its '
                    'centre')
     p.add_argument('--yaw', type=float, required=True, help='degrees clockwise from the map\'s top (north)')
     p.add_argument('--pitch', type=float, default=0.0, help='degrees, negative looks down (default 0, level)')
@@ -522,7 +522,7 @@ def main(argv=None):
     except ValueError as e:
         p.error(str(e))
     if not os.path.exists(os.path.join(bundle.zone, 'frame.json')):
-        p.error(f'no {os.path.join(bundle.zone, "frame.json")}: run the pipeline\'s frame stage for this map first')
+        p.error(f'no {os.path.join(bundle.zone, "frame.json")}: run mapgen\'s frame step for this map first')
     client = None
     if a.client:
         from tools.gatherers.dat import Client

@@ -353,7 +353,7 @@ def ways(path):
     if not p:
         return []
     with open(p, encoding='utf-8') as fh:
-        part = re.search(r'^## Ways to the other maps$(.*?)(?=^## |\Z)', fh.read(), re.M | re.S)
+        part = re.search(r'^## Passages to the other maps$(.*?)(?=^## |\Z)', fh.read(), re.M | re.S)
     return [(m[1], float(m[2]), float(m[3]), float(m[4])) for m in WAY.finditer(part[1])] if part else []
 
 

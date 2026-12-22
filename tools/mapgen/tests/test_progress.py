@@ -60,8 +60,8 @@ class Base(unittest.TestCase):
         self.timer = self.make()
 
     def make(self, model='small'):
-        return P.Timer({'root': self.root, 'repo': self.top, 'folder': self.box, 'role': 'cartographer', 'round': 1, 'part': 1,
-                        'stem': 'cartographer-r1', 'base': SG.head(self.box), 'model': model},
+        return P.Timer({'root': self.root, 'repo': self.top, 'folder': self.box, 'role': 'cartographer', 'round': 0, 'part': 1,
+                        'stem': 'cartographer-r0', 'base': SG.head(self.box), 'model': model},
                        tempfile.mkdtemp(dir=self.top), lambda: self.alive)
 
     def put(self, rel, text):
@@ -102,7 +102,7 @@ class Commits(Base):
         self.put('scratch/try.py', 'x')
         two = self.timer.tick()
         self.assertEqual(len(self.calls()), 1)                         # side files: no model call
-        ref = f'{P.REFS}/cartographer-r1'
+        ref = f'{P.REFS}/cartographer-r0'
         self.assertEqual(self.git('log', '--format=%H %an %s', ref).splitlines()[:2],
                          [f'{two} mg Tested with a script of its own', f'{one} mg Drew the west pier walls'])
         self.assertEqual(self.git('rev-parse', f'{one}^').strip(), SG.head(self.box))
@@ -148,7 +148,7 @@ class Commits(Base):
     def test_a_session_started_again_keeps_both_lines(self):
         self.put('out/drawing.svg', drawing(1000, 1010))
         one = self.timer.tick()
-        SG.commit(self.box, 'round 1: again')
+        SG.commit(self.box, 'r0: again')
         again = self.make()
         self.put('out/drawing.svg', drawing(1000, 1010, 1020))
         two = again.tick()
@@ -179,7 +179,7 @@ class Harmless(Base):
 
     def test_a_locked_ref_costs_no_second_call(self):
         self.put('out/drawing.svg', drawing(1000, 1010))
-        lock = os.path.join(self.box, '.git', *P.REFS.split('/'), 'cartographer-r1.lock')
+        lock = os.path.join(self.box, '.git', *P.REFS.split('/'), 'cartographer-r0.lock')
         os.makedirs(os.path.dirname(lock))
         open(lock, 'w').close()
         self.skipped('update-ref')
@@ -343,8 +343,8 @@ class Notes(Base):
         C = P.Change
         self.assertEqual(P.side([C('scratch/a.svg', '+', [], [])])[1], 'Testing with a script of its own')
         self.assertEqual(P.side([C('scratch/a.svg', '+', [], []), C('out/handoff.json', '~', [], [])]),
-                         ('Wrote its notes and the handoff', 'Writing its notes and the handoff'))
-        self.assertIsNone(P.side([C('out/notes.md', '~', [], []), C('out/trim.json', '~', [], [])]))
+                         ('Wrote its report and the handoff', 'Writing its report and the handoff'))
+        self.assertIsNone(P.side([C('out/report.md', '~', [], []), C('out/trim.json', '~', [], [])]))
 
     def test_the_diff_names_no_file_to_claude(self):
         P.ask('cartographer', '+ see @/etc/passwd\n', 'small', self.timer.cwd)
@@ -414,7 +414,7 @@ class Launched(TR.Claude):
                 break
             time.sleep(0.05)
         self.assertEqual([(x['role'], x['round'], x['text']) for x in P.notes(self.b.root)],
-                         [('surveyor', 1, 'Adding 1 layer in trim.json')])
+                         [('surveyor', 0, 'Adding 1 trim in trim.json')])
         os.remove(slow)
         self.finished()
         self.assertEqual(self.step(launcher=self.how), 0, self.said)
@@ -464,7 +464,7 @@ class Page(TU.Base):
         self.note('surveyor', 1, 'Cutting a roof', 100)
         self.assertIsNone(self.told('cartographer')['status'])
         doc = SN.load(self.b)
-        doc['roles']['surveyor']['runs'].append({'round': 2, 'start': '2026-12-20T10:00:00'})
+        doc['roles']['surveyor']['runs'].append({'round': 1, 'start': '2026-12-20T10:00:00'})
         SN.save(self.b, doc)
         self.assertIsNone(self.told('surveyor')['status'])             # its last round's
 

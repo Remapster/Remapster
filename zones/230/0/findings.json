@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "230/0",
  "next_id": 36,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-19",
    "reviewed": {
     "decor.svg": "3bf97a55d1e7ad21c02cb77bd60d2e73ab41d800",
@@ -17,7 +17,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-19",
    "reviewed": {
     "decor.svg": "9dbb49922810b46f8b36444ddbc0f64b934194ff",
@@ -29,7 +29,7 @@
   },
   {
    "loop": 1,
-   "round": 3,
+   "round": 2,
    "at": "2026-12-19",
    "reviewed": {
     "decor.svg": "3ac8412ee6d19a5af7e29644624b887fb326d876",
@@ -41,7 +41,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-21T00:23Z",
    "reviewed": {
     "decor.svg": "74604f2c0bc56b14863046c7c4ac660e99b07265",
@@ -112,7 +112,7 @@
     "J-11": "Stable yard east wall, clean.",
     "I-12": "Chocobo Stables label and leader as in the game map. Clean."
    },
-   "notes": {
+   "remarks": {
     "cartographer:tanners-one-room": "partly followed: the guild is one outline (floor-21), open once at _6e6/_6e7, and the walkway is one bar (floor-22) with one edge line (wall-1), with P50/P54 left out. But the traced street notches wall-8 (a triangle) and wall-11 (a small filled sliver), and the loose line wall-tdbc8f, still show on and beside the walkway, so it does not read as one simple shape. See the new finding at D-8/c1.",
     "decorator:auction-label-side": "followed: leader from (1046,1292) diagonally to (912,1426), down to the bend at (912,1668), text 'South / Auction House' right-aligned to the left of the bend, as in the game map. The anchor sits about 10 px south-west of the hall, on the ramp, which is within the note's 'about'.",
     "decorator:no-auction-block": "followed: no filled block; the hall stays as the hole in the street floor between the two curved ramps, with its label and leader.",
@@ -122,7 +122,7 @@
   },
   {
    "loop": 2,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-21T00:33Z",
    "reviewed": {
     "decor.svg": "3c99915179dff6880a8adbf7ade90b98cb9954be",
@@ -193,7 +193,7 @@
   },
   {
    "loop": 3,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:55Z",
    "reviewed": {
     "decor.svg": "f28ebafd55e406c08948ff690f2e3c5599339c4d",
@@ -263,7 +263,7 @@
     "L-10": "east gate open between its posts, road beyond faint; walls run on to its start",
     "M-10": "road to East Ronfaure fades out, arrow starts at its end, clean"
    },
-   "notes": {
+   "remarks": {
     "cartographer:tanners-one-room": "followed: rooms 326 and 327 are one outline, open at the doors; the walkway is one shape with one edge line",
     "decorator:auction-label-side": "followed: the leader leaves the hall's south-west corner, runs south-west, then down to a bend at (912,1680), with the text left of it and right-aligned",
     "decorator:no-auction-block": "followed: no fill, the hall is only its outline with label and leader",
@@ -273,7 +273,7 @@
   },
   {
    "loop": 3,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T11:57Z",
    "reviewed": {
     "decor.svg": "8c17c77182c977e8e2497850993c1923c1d0c87c",
@@ -314,7 +314,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-9/b2",
    "box": [
     864,
@@ -326,20 +326,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The arcade between the Westgate street and the Westgate square (G-9/a1 to…",
    "text": "The arcade between the Westgate street and the Westgate square (G-9/a1 to G-9/d4, px about 835,1095 to 965,1215) is drawn as a closed double wall: walls wall-113, wall-130, wall-135, wall-136, wall-139, wall-140, wall-142, wall-143, wall-276, wall-279, wall-288 to wall-291, wall-300, wall-327, plus the arch-top boxes floor-357/358/359. Only gaps of a few px are left, so the square (and the exit to West Ronfaure on its SW side, F-10/c2) reads as walled off from the street and Victory Square. The height map (L0) and the steps:L0 view show the street level running straight through the arcade: the only raised parts are the planter blocks (about 5 to 7 yalm, at about 860-885,1100-1135; 878-905,1130-1160; 900-925,1155-1180; 920-945,1180-1205) and the thin arch pillars. Between the blocks the floor is at street level (about 0 yalm) with no step edge, at about (880,1127), (906,1163) and (930,1186), and the square's NE side has no edge between the blocks. Draw each planter block as a small closed shape, leave the floor between them open from the street to the square, and keep the arch tops (L1) as a plain bar or a dashed line that does not read as a barrier. Also in: K-9, L-9 (Eastgate, mirrored: wall-120, wall-124, wall-126, wall-127, wall-275, wall-281, wall-286, wall-287, wall-292 to wall-295, floor-354/355/356). I am fairly sure about the open ground between the blocks; how wide each opening should be needs a close look at the height map.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -354,7 +354,7 @@
   },
   {
    "id": "F002",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "D-8",
    "box": [
     448,
@@ -362,24 +362,24 @@
     576,
     1088
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The Tanners' Guild veranda and porch (D-8/c1 to E-8/a3, px about 520,960 to…",
    "text": "Owner note tanners-one-room partly followed: the room is now one union outline (floor-386), but the gallery, one continuous L1 band about 9 yalm long from D-8/c1 to E-8/a3 in height L1 and texture L1, is still three pieces: floor-369 (511-532 x 958-974) with stubs wall-274 and hidden wall-71 at D-8/c1; floor-367 (534-578 x 984-1027, 332 points of ragged blotches); floor-366 (587-602 x 1038-1051) with hook walls wall-261 and wall-336 at E-8/a3. Draw the gallery as one simple shape with one edge line and no small pieces, stubs or dashes. Repeats review-1-2-05 and, in part, review-1-1-02. Also in: E-8.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised again",
@@ -410,7 +410,7 @@
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised again",
@@ -423,7 +423,7 @@
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "cartographer",
      "text": "D-8 Tanners' Guild gallery: replaced the three ragged L1 pieces (floor-369, floor-367, floor-366), the stubs and dashes at D-8/c1 (wall-274, wall-71) and E-8/a3 (wall-261, wall-336) and the split street edge (wall-219, wall-262, wall-144) with one L1 polygon, floor-413 (the crossing over the passage to the Tanners' door), and one edge line, wall-414, along the gallery's whole street side. The rest of the band is level 0 at 8.7 yalm in the data and stays in floor-347: one L1 shape over the whole band fails spill/roofs."
     },
@@ -438,7 +438,7 @@
   },
   {
    "id": "F003",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "L-6/c2",
    "box": [
     1536,
@@ -446,24 +446,24 @@
     1568,
     768
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Several short flights are drawn as two long parallel lines across the full…",
    "text": "Several short flights are drawn as two long parallel lines across the full width of the way, and they read as a pair of walls closing the street, not as steps: flight.lion-ne (L-6/c2 to d3, two lines 56 and 63 px long), flight.ring-e (G-7/a3-b3, two lines 37 px across the ring street), flight.ring-s (E-8/c3, two lines 39 px), flight.ring-sw (D-7/c3, 37 px), flight.ring-se (F-7/d4 to G-8/a1), flight.ring-mid (E-7/d3) and flight.octagon-s (L-8/b3 and c3, 2 + 2 lines across the street, between the cartographer's kerb brackets). The texture map shows several tread lines at each of these places. Draw at least 3 to 4 treads, spaced more closely than they are long so that they read as steps, or leave the small flights out, as the rules allow in towns. Also in: D-7, E-7, E-8, F-7, G-7, L-8.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -484,7 +484,7 @@
   },
   {
    "id": "F004",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "G-7/d2",
    "box": [
     928,
@@ -492,24 +492,24 @@
     960,
     896
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The label 'Watchdog Alley' (box 922-1058, 867-939) is laid over the outline…",
    "text": "The label 'Watchdog Alley' (box 922-1058, 867-939) is laid over the outline of house 343 (floor-403, the thin room outline at about 884-944, 862-893): the 'W' crosses the outline's east side and bottom edge at G-7/d2. Move the label east or south, for example to start at about x 950, so that no letter touches the outline and about half a letter's height stays clear. Also in: H-7.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -522,14 +522,14 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "It is back on this drawing: the 'Watchdog Alley' text box (904-1040, 871-943) overlaps house 343's outline (floor-19, to x 942 and y 893); the 'Wat' letters sit over the outline's east side and bottom edge, so the house reads as the one named. Move the label east or south so about half a letter's height stays clear of the outline."
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "I moved 'Watchdog Alley' east: its box is now 958-1094, 868-939, which leaves 16 px between the 'W' and the east side of house 343's outline (x 942). The short second line ('Alley') keeps clear of Victory Square's corner wall wall-t19520. labels finds nothing crossing it.",
@@ -539,7 +539,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The 'Watchdog Alley' box now starts at x 958, about 16 px east of house 343's outline. No letter touches it, and the tail stays clear of the square's corner wall."
@@ -554,7 +554,7 @@
   },
   {
    "id": "F005",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "J-7",
    "box": [
     1216,
@@ -562,24 +562,24 @@
     1344,
     960
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The leaders of 'Helbort's Blades' and 'Rosel's Armour Shop' (and nearby that…",
    "text": "Repeats review-1-1-05 in a new form. The Helbort and Rosel leaders now run as two parallel lines 15 px apart, about 400 px north through the paper (x 1325 and 1340, J-6 to J-8). They use the same colour and weight as room outlines, so the pair reads as a walled lane. The Helbort leader then runs level at y 906 inside room 331 (floor-392), 6 px above and parallel to its south edge (y 912), for 70 px (x 1368-1438). The Rosel leader cuts through the middle of room 332 at y 966. The Chocobo Stables leader likewise runs about 110 px straight down through the stable room (x 1126, I-11/b2 to I-12/b3), splitting the room. Bring the labels closer, or use short leaders that do not run along or through outlines, and make leaders visibly lighter than outlines. Also in: J-6, K-7, K-8, I-11.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised again",
@@ -610,7 +610,7 @@
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -631,7 +631,7 @@
   },
   {
    "id": "F006",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "M-4/c4",
    "box": [
     1664,
@@ -643,20 +643,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Many walls stop 3 to 6 px short of the wall they meet (svgq lint lists 173…",
    "text": "Many walls stop 3 to 6 px short of the wall they meet (svgq lint lists 173 such gaps, most of them about 5.5 px). At map size, several of them make a solid wall read as a dashed one, which on this map means a hidden wall under an upper floor. Examples: the Mog House street at M-4/c4 and M-5 (wall-5, wall-3, wall-4, wall-6, wall-7, wall-316, wall-317, wall-318); the west wall of the passage at E-6/c4 (wall-106, wall-297 and wall-155, drawn as three dashes); the hook in Pikeman's Way's north wall at D-6/a2 (wall-59 has a loose end at 469,760, 5 px from wall-60); and the U ramp walls at F-7/b1-b2. Join each wall to the one it meets, except where a door, exit or walkway opening is meant. Also in: D-6, E-6, F-7, M-5.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -669,7 +669,7 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "Lint now finds 29 small gaps rather than 173, and the examples named (M-4/c4, M-5, E-6, D-6, F-7) read as solid walls at map size."
@@ -684,7 +684,7 @@
   },
   {
    "id": "F007",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "L-8/b3",
    "box": [
     1504,
@@ -696,20 +696,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "wall-21 (1519-1528, 1028-1034) and wall-32 (1519-1528, 1052-1058) are two…",
    "text": "wall-21 (1519-1528, 1028-1034) and wall-32 (1519-1528, 1052-1058) are two small U-shaped brackets standing inside the street south of the octagonal block (L-8/b3 and b4). The texture map shows only low kerb or bench outlines there, and the height map shows no step over 1 yalm (steps:L0 has no edge). Kerbs and blocks are not drawn by the cartographer: remove them.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -724,7 +724,7 @@
   },
   {
    "id": "F008",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "B-6/a2",
    "box": [
     192,
@@ -736,20 +736,20 @@
    "category": "correctness",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Count Caffaule's manor room (sub-area 335, floor-395, outline 173-270 x…",
    "text": "Count Caffaule's manor room (sub-area 335, floor-395, outline 173-270 x 750-800) has doors _6e0 (211,758) and _6ez (211,790) about 8 to 10 px inside its north and south edges, but the outline is closed there. As a result, the decorator's two door symbols float inside the room. The height and texture maps show the doors on the room's inner walls toward the side rooms. Either open the outline where the doors are (move them onto it if needed) or say in a finding that these doors lead nowhere on this map so that the decorator can drop the symbols. I am unsure where these doors lead.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -770,7 +770,7 @@
   },
   {
    "id": "F009",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-11",
    "box": [
     1088,
@@ -782,27 +782,27 @@
    "category": "correctness",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "In the stable square, wall-57 starts with a loose stub at about (1150-1163,…",
    "text": "wall-58 still starts with a free 13 px stub (1163,1391)-(1163,1404) on the stable square's floor; lint flags the loose end. Remove the stub. Repeats review-1-1-09.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised again",
@@ -833,7 +833,7 @@
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "cartographer",
      "text": "I-11: cut the 13 px stub (1163,1391)-(1163,1404) off the start of wall-58; it now starts at its corner (1162.9,1403.9)."
     },
@@ -848,7 +848,7 @@
   },
   {
    "id": "F010",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "L-7",
    "box": [
     1472,
@@ -860,20 +860,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "The raised walkway along the west face of the block east of the sunken Lion…",
    "text": "The raised walkway along the west face of the block east of the sunken Lion Square street is not drawn. Height L1 shows a walkway at about 3 yalm, x 1475-1497, y 910-1020 (L-7/a3 to L-8/a2), standing about 6 yalm above the street (L0 about -3). It mirrors the walkway on the west side (floor-353, x 1434-1457), which is drawn. The map shows the strip in the same dark tint as the street below it, with only the block wall, the wall-27/wall-319 alcove and a loose bracket (wall-161) on it. Draw it as an L1 walkway with its drop edge facing the street, joined to the Lion Square flights at its north end. Also in: L-8/a1-a2.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -888,7 +888,7 @@
   },
   {
    "id": "F011",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "F-7",
    "box": [
     704,
@@ -900,20 +900,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "wall-247 is a solid wall at x 717.4, y 830.5-847.4.",
    "text": "wall-247 is a solid wall at x 717.4, y 830.5-847.4. It copies the hidden wall-94 and cuts across the L1 bridge walkway floor-363 (718-744 x 833-845). The bridge links the E-7/d1 walkway to the ramp at F-7/b1, and there is no drop at that joint, so the line reads as a wall closing the bridge. Remove wall-247 and keep wall-94 dashed.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -928,7 +928,7 @@
   },
   {
    "id": "F012",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "F-7",
    "box": [
     704,
@@ -936,24 +936,24 @@
     832,
     960
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "The three flight.ring-n treads (y 832, 840 and 848, x 713-744) lie on the L1…",
    "text": "The three flight.ring-n treads (y 832, 840 and 848, x 713-744) lie on the L1 bridge (floor-363, y 833-845), not on the stairs. One runs down the middle of the bridge and two sit on its edges, so the bridge reads as a flight of stairs. The real flight is on the L0 street under and south of the bridge, about y 848-870. Move the treads south of the bridge.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -974,7 +974,7 @@
   },
   {
    "id": "F013",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "F-8",
    "box": [
     704,
@@ -982,24 +982,24 @@
     832,
     1088
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "15 solid walls lie exactly on top of hidden walls, so edges that should be…",
    "text": "15 solid walls lie exactly on top of hidden walls, so edges that should be dashed draw solid: wall-237/62, 239/66, 247/94, 248/101, 250/107, 251/104, 273/71, 244/79, 252/217, 282/218, 231/11, 232/14, 236/25, 277/208 and 278/210. At the porches (F-6/c3 wall-251, about 40 px; F-8/a4 wall-282 and 252), at the K-7 walkway edge (wall-231 and 236) and at Squire Alley (wall-232, 277 and 278), these close openings under overhangs. Delete the solid copy in each pair; wall-247 is reported on its own above. Also in: F-6, K-7, M-7, B-6, D-7.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -1014,7 +1014,7 @@
   },
   {
    "id": "F014",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "B-6",
    "box": [
     192,
@@ -1026,20 +1026,20 @@
    "category": "wrong",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "Repeats review-1-1-08.",
    "text": "Repeats review-1-1-08. door._6e0 and door._6ez are now upright (206-216 x 746-770 and 778-802) but still float inside the manor room outline (floor-395, 173-270 x 750-800), with no wall to sit in, and stick out 2-4 px past the outline. The cartographer reports them as interior doors. Drop them, or draw them as interior doors on the room's partition.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -1060,7 +1060,7 @@
   },
   {
    "id": "F015",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "L-6",
    "box": [
     1472,
@@ -1072,20 +1072,20 @@
    "category": "wrong",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "Small kerb and bench boxes are drawn as walls, like the brackets removed for…",
    "text": "wall-203 is three sides of an inner diamond (1528-1544 x 798-814 px, data-h 0.90) inside the decorator's fountain at L-6/c4. It has two loose ends and doubles the fountain rim. Landmarks are the decorator's, so remove wall-203.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised again",
@@ -1098,7 +1098,7 @@
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "cartographer",
      "text": "L-6: removed wall-203, the inner diamond inside the fountain; the fountain is the decorator's."
     },
@@ -1113,7 +1113,7 @@
   },
   {
    "id": "F016",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "F-8",
    "box": [
     704,
@@ -1125,20 +1125,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "18 solid walls are under 6 px long and read as specks: wall-61, 162, 237,…",
    "text": "18 solid walls are under 6 px long and read as specks: wall-61, 162, 237, 280, 81, 84, 246, 258, 271, 243, 269, 308, 10, 165, 188, 190, 266 and 339. Also the stub wall-159 at J-9/d4 (1323,1181-1200), the tick off the courtyard wall at G-10/c3 and K-10/b3, and isolated hidden fragments such as wall-158 (2 px, F-8/a2) and wall-171. Delete them or join them to the wall they belong to. Also in: B-6, C-6, E-8, J-9, K-7, M-7, I-11.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -1153,7 +1153,7 @@
   },
   {
    "id": "F017",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "J-11",
    "box": [
     1216,
@@ -1165,20 +1165,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "The stable square's outer wall has two 8 px gaps that open onto ground that…",
    "text": "The stable square's outer wall has two 8 px gaps that open onto ground that is not walkable: wall-48 to wall-55 at (1253,1372-1380), J-11/b2, and wall-198 to wall-56 at (1206-1214,1420), I-11/d3. Lint does not flag them because they are over 6 px. Close them. Also in: I-11.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -1193,7 +1193,7 @@
   },
   {
    "id": "F018",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "I-10",
    "box": [
     1088,
@@ -1201,31 +1201,31 @@
     1216,
     1344
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "The gold auction-hall landmark is outlined 3-5 px inside the cartographer's…",
    "text": "Owner note no-auction-block not followed: auction-house.hall (1050-1254 x 1229-1281 px) is still a filled gold rm-f-building block on landmarks. Remove it; the hall stays as the floorplan's outline with its label and leader. Repeats review-1-2-11. Also in: H-10, J-10.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised again",
      "set": {
       "severity": [
        "low",
-       "med"
+       "medium"
       ],
       "category": [
        "design",
@@ -1239,7 +1239,7 @@
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "decorator",
      "text": "Removed auction-house.hall, the filled gold block on landmarks (owner note no-auction-block). The hall is now only the floorplan's outline, with its label and leader."
     },
@@ -1259,7 +1259,7 @@
   },
   {
    "id": "F019",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-8",
    "box": [
     1088,
@@ -1271,20 +1271,20 @@
    "category": "missing",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "The two Victory Square lawn beds (H-8/c4 to I-9, I-8/c4 to J-9) sit about 2…",
    "text": "The two Victory Square lawn beds (H-8/c4 to I-9, I-8/c4 to J-9) sit about 2 yalm below the paving (L0 about -1 against about 1). The flights mark their north and outer sides, but their inner sides on the central N-S strip and their south sides are not drawn, so the drop is invisible there. Draw a light edge (kerb) on those sides.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -1305,7 +1305,7 @@
   },
   {
    "id": "F020",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "E-8",
    "box": [
     576,
@@ -1317,20 +1317,20 @@
    "category": "missing",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "Two side-by-side stair flights at E-8/c1-d2 (x 653-680, y 956-1000) rise…",
    "text": "Two side-by-side stair flights at E-8/c1-d2 (x 653-680, y 956-1000) rise about 3 yalm from the street, per the texture and L0. They are drawn only as two narrow walled dead ends with no treads. Add treads, or confirm with the cartographer that they are not walkable.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "the next review does not list it"
@@ -1351,7 +1351,7 @@
   },
   {
    "id": "F021",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "K-7",
    "box": [
     1344,
@@ -1363,20 +1363,20 @@
    "category": "correctness",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 3,
+   "raised": 2,
    "title": "Rosel's Armour Shop label (box 1235-1354 x 850-957 px) sits level with room…",
    "text": "Rosel's Armour Shop label (box 1235-1354 x 850-957 px) sits level with room 331 (Helbort's weapon shop, 1369-1442 x 873-912), not with room 332 (Rosel's, 1367-1441 x 948-985), and its 's' is about 2 px from room 331's outline corner at (1356,872). Helbort's Blades floats about 50 px higher with no leader, so a reader pairs each name with the wrong shop. Move Rosel's label level with room 332 (y about 948-985), or give both labels short level leaders, and keep half a letter's height of clearance. Also in: J-7, K-8.",
    "history": [
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "decorator",
      "text": "Rosel's and Helbort's now each have a leader to their own shop. Helbort's Blades sits right above the weapon shop (room 331, box 1249-1402 x 760-831) with a short leader to a dot on the shop's east wall (1433, 889). Rosel's Armour Shop sits in the open paper west of the shops (box 1225-1344 x 843-950, 12 px clear of room 331), and its leader starts at the armour shop's door (1436, 974.5), runs under room 332 and level west, then bends once up into the text. No spot level with room 332 fits the name: the 960 grid line runs through the room, Victory Square's wall closes the paper to the west, and the paper below is only about 100 px wide."
     },
@@ -1391,7 +1391,7 @@
   },
   {
    "id": "F022",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-11",
    "box": [
     960,
@@ -1399,24 +1399,24 @@
     1088,
     1472
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "correctness",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 3,
+   "raised": 2,
    "title": "Owner note auction-label-side not followed: the South Auction House label was…",
    "text": "Owner note auction-label-side not followed: the South Auction House label was moved to box 828-1049 x 1344-1416 px, left-aligned, and its leader runs from the dot at (1084,1308) to a bend on wall-54 at (1050,1358), then hooks back in a small '<' about 20 px short of the text. The note asks to keep the earlier leader and put the label left of its bend at about (912,1668) px, right-aligned, so the leader does not double back and does not cross wall-54. Also in: I-10, G-11.",
    "history": [
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "decorator",
      "text": "South Auction House: the leader follows the game map's own. It runs from the floor at the hall's south-west corner (1046, 1292) diagonally to (912, 1426), then straight down to the bend at (912, 1668). The label sits left of that bend, right-aligned (box 684-905 x 1632-1704), so the leader does not double back and does not cross wall-54 (owner note auction-label-side). The earlier leader was not in my sandbox, so I rebuilt it from the game map and the note's bend point."
     },
@@ -1436,7 +1436,7 @@
   },
   {
    "id": "F023",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "D-8",
    "box": [
     448,
@@ -1444,24 +1444,24 @@
     576,
     1088
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 3,
+   "raised": 2,
    "title": "Owner note tanners-one-flight not followed: the tanners-guild group has no…",
    "text": "Owner note tanners-one-flight not followed: the tanners-guild group has no flight at all. Texture L0 shows treads in the Tanners' stair box (wall-150, about 502-537 x 991-1036 px), the climb from the landing to the gallery. Draw one flight there, treads across the climb. Also in: E-8.",
    "history": [
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "decorator",
      "text": "Added flight.tanners: one flight of 3 treads in the Tanners' stair box (wall-150), on the run up to the gallery floor-413 (owner note tanners-one-flight). See the stairs finding."
     },
@@ -1481,7 +1481,7 @@
   },
   {
    "id": "F024",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "D-8",
    "box": [
     448,
@@ -1489,24 +1489,24 @@
     576,
     1088
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 3,
+   "raised": 2,
    "title": "Owner note tanners-one-flight, doors part, not followed: door symbols…",
    "text": "Owner note tanners-one-flight, doors part, not followed: door symbols _6e6/_6e7 (538-563 x 1014-1042 px, rotated 41 deg) are two large 24 px symbols laid across wall-412 (the gallery slab's solid end edge) and the dashed wall-409, so they read as a flight or a blot rather than doors. Make them small and put them on the guild's own wall. Also in: E-8.",
    "history": [
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "decorator",
      "text": "Door symbols _6e6 and _6e7 are now half size (12 x 5 px instead of 24 x 10) and lie along the guild's own wall, in the opening of floor-386 at about (551, 1025), rotated 45 degrees. They no longer lie across wall-412 or the dashed wall-409. The two symbols overlap into one small door. Owner to judge: decorcheck accepts the smaller size, but the style sheet gives only the stencil's full size."
     },
@@ -1526,7 +1526,7 @@
   },
   {
    "id": "F025",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "E-7",
    "box": [
     576,
@@ -1534,24 +1534,24 @@
     704,
     960
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 3,
+   "raised": 2,
    "title": "Raimbroy's Grocery leader runs from the text at (557,554) as a straight…",
    "text": "Raimbroy's Grocery leader runs from the text at (557,554) as a straight diagonal of about 470 px to the anchor at (684,1006). It crosses wall-260, wall-77, wall-85 and wall-95, runs through the E-7 lawn courtyard and the L1 walkway, and ends lying across the flight.switch-up treads at E-8/d1-d2, so it reads as one more line through the town. Bring the label nearer room 333, or route the leader level with one bend over open ground. Follows on from review-1-2-03. Also in: B-4, C-4, D-5, E-6, E-8.",
    "history": [
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "decorator",
      "text": "Raimbroy's Grocery: the long 470 px diagonal is gone. Nothing within about 250 px of room 333 fits the name, and the room's only edge on drawn floor is its door at the bottom. So the label sits south-west, in the open paper below the Tanners' Guild (box 380-550 x 1112-1183). Its leader leaves the door, crosses the street south-west over open ground (clear of house 330 and of every flight) and runs level into the text: one bend. Taumila's label moved 8 px down to stay clear of it."
     },
@@ -1566,7 +1566,7 @@
   },
   {
    "id": "F026",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "D-8",
    "box": [
     448,
@@ -1574,24 +1574,24 @@
     576,
     1088
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 3,
+   "raised": 2,
    "title": "Three labels are squeezed against lines, each 2-3 px clear where about half a…",
    "text": "Three labels are squeezed against lines, each 2-3 px clear where about half a letter's height (about 6 px) is needed: 'Tanners' Guild' (the 'd' ends at about x 521, 2 px from the guild outline vertex at about (522.5,1075)); 'Taumila's Sundries' (the 's' ends at about x 730, 3 px from the Westgate square wall at (733,1178)); 'Victory Square' (the descenders of 'y' and 'q' are about 3-5 px above the auction-court outline at y about 1179-1181). Nudge each label clear. Also in: E-9, F-9, H-9, I-9.",
    "history": [
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "decorator",
      "text": "Nudged three labels clear of nearby lines. Tanners' Guild moved 5 px west (box ends at x 516, 7 px from the guild vertex). Taumila's Sundries moved 4 px west (ends at x 726.5, 7.5 px from the Westgate wall corner at (734, 1181)), and 8 px down to clear the Raimbroy leader. Victory Square moved 4 px up (box 1138-1173), so its descenders clear the auction court outline at y 1179 by about 6 px; its capitals are about 5 px under the plinths."
     },
@@ -1606,7 +1606,7 @@
   },
   {
    "id": "F027",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "E-8",
    "box": [
     576,
@@ -1618,20 +1618,20 @@
    "category": "correctness",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 3,
+   "raised": 2,
    "title": "Owner note raimbroy-on-room-333 partly followed: the label now names room…",
    "text": "Owner note raimbroy-on-room-333 partly followed: the label now names room 333, but its anchor (684,1006) is about 2 px outside room 333's outline (floor-394 ends at y 1004), in the door gap on street floor-347. Move the anchor inside the room outline.",
    "history": [
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "decorator",
      "text": "Raimbroy's anchor is now (689, 1003.5): inside room 333's outline (floor-394), in its door gap, 0.5 px above the gap line. That is the only place that is both inside the room and on drawn floor: the room outlines are open paths, so decorcheck counts no floor inside them."
     },
@@ -1646,7 +1646,7 @@
   },
   {
    "id": "F028",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "M-4/c4",
    "box": [
     1652,
@@ -1659,24 +1659,24 @@
     "wall-84",
     "wall-86"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The residential exit zmr0 is drawn shut by a wall",
    "text": "wall-82, wall-84 and wall-86 form one straight line from (1655,550) by (1663,544) to (1697,578), and it runs right through the exit point of zmr0 at (1680,561). In the finished map the alley to the Residential Area ends in a closed wall with the 'Residential Area' arrow pointing at it, so a player reads a dead end. The rule is to leave the wall open across every exit; for a residential exit nothing is drawn beyond, but the line across still goes. Right looks like: the two side walls of the alley end at about (1655,550) and (1697,578) (keep the gate stubs and wall-t04e3a if they are real), with no line between them, as the other three exits are drawn.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "I removed the line across the residential exit (wall-82, wall-84, wall-86). I trimmed wall-t04e3a and wall-t31752 down to the two short gate posts the texture shows at the alley mouth: their outer halves crossed the mouth as a chevron. The alley's side walls now end at about (1655,550) and (1690,585), with nothing between them. I also trimmed the sliver of street floor-1 that ran past the zone line.",
@@ -1691,7 +1691,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The exit zmr0 is open between the two gate posts, and the floor stops at the zone line. This is not the point of F006, which was about small gaps in walls in general, so F028 stays as its own finding and F006 stays fixed."
@@ -1706,7 +1706,7 @@
   },
   {
    "id": "F029",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "D-8/c1",
    "box": [
     516,
@@ -1719,24 +1719,24 @@
     "wall-11",
     "wall-tdbc8f"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Stray traced bits on the Tanners' walkway, against note tanners-one-room",
    "text": "Note tanners-one-room asks for the raised walkway over the guild's entrance landing to be one simple shape with one edge line. The bar floor-22 with edge wall-1 is right, but three traced street lines still show on it and beside it: wall-8 (519,970 to 529,973 to 525,980), a small triangle that reads as an arrowhead on the walkway; wall-11 (534-540, 979-986), a tiny sliver that renders as a filled blob; and wall-tdbc8f (526,1014 to 542,998), a loose 23 px line with a free end under the walkway's south-west edge. They are the outline of notches in street floor-1 (the posts under the walkway), not walls a player meets. Remove the three lines and smooth those notches out of floor-1, so the walkway reads as one plain bar.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "I removed wall-8, wall-11 and wall-tdbc8f. Street floor-1 is now filled solid under the walkway bar (floor-22), with the notches left by the posts closed and the guild outline kept clear. The walkway reads as one bar with its single edge line, wall-1.",
@@ -1749,7 +1749,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-8, wall-11 and wall-tdbc8f are gone. The walkway reads as one bar with one edge line, as note tanners-one-room asks."
@@ -1764,7 +1764,7 @@
   },
   {
    "id": "F030",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "F-6/c3",
    "box": [
     784,
@@ -1783,20 +1783,20 @@
    "category": "readability",
    "status": "withdrawn",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Tiny closed wall triangles read as arrow symbols",
    "text": "Several traced posts are drawn as closed triangles 4 to 8 px across; at map size the wall stroke fills them, so they read as black arrowheads (one-way marks) rather than walls: wall-27 at (786-792, 793-798) right in front of house 338's door; wall-80 at (1649-1653, 945-949) by house 339's door; wall-43 at (1137-1141, 1218-1226) on the auction street; and wall-17 with wall-18 at (678-683, 1011-1023) beside room 333's door. Drop them, or where a post matters draw it as a short straight stub joined to its wall. Also in: M-7/b3, I-10/b1, E-8/d2.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "I dropped the five named posts (wall-27, wall-80, wall-43, wall-17, wall-18). I also dropped every other wall whose box is 10 px or less, traced or hand-drawn, since they were posts, pillar corners or notch slivers: wall-t65f4e, wall-t7e4ac, wall-t0ba30, wall-t085f9, wall-t67732, wall-tf76ba, wall-t2c62f, wall-tb09dd, wall-tb301b, wall-t77b7a, wall-4 to wall-7, wall-19, wall-34, wall-36, wall-45, wall-46, wall-51, wall-53, wall-55, wall-56, wall-60, wall-72, wall-76, wall-77, wall-83, and the sliver wall-40. I kept the 12 to 14 px diamond and box posts (wall-tcfdc5, wall-t0a050, wall-t3f462, wall-t37a37): they read as small blocks, as the game map draws them.",
@@ -1839,7 +1839,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "The five named triangles are gone. A tiny closed loop is still there at the start of wall-t35647, at (1051-1059, 1315-1318) in H-10/d4. It was missed because it is part of a long wall. Cut that loop off and start the wall at (1051,1318). The corners opened by dropping walls by size are raised as their own finding."
@@ -1855,7 +1855,7 @@
   },
   {
    "id": "F031",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "E-7/d3",
    "box": [
     670,
@@ -1871,20 +1871,20 @@
    "category": "readability",
    "status": "withdrawn",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Raimbroy's Grocery leader grazes the courtyard lawn",
    "text": "The leader from (712,950) to (488,554) is accepted as the game map's route (handoff raimbroy-leader-crossings), but on its way it runs along the lawn's south-east chamfer for about 25 px (676-686, 888-904), a few px off the lawn edge, so the two lines merge at map size. Move the leader's bend (or the anchor a little within room 333) so the leader crosses the lawn corner cleanly or passes clear of it, keeping the text where it is.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The leader keeps its route, with the anchor still at (712,950) and the text where it was. I cut the lawn's north-east corner back instead: its east edge is now at x 668 down to y 906, then a slant to (686,928). The leader now passes at least 9 px clear of the lawn and crosses no fill. Its other crossings are unchanged: room 333's outline, wall-t9bf2e and wall-t73376, as in handoff raimbroy-leader-crossings.",
@@ -1894,7 +1894,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "The leader was not moved. Instead the lawn was cut back to x 668 with a slant to (686,928), but the lawn in the texture runs to about x 698. The lawn now has the wrong shape to suit a label, and the rule is that the label makes way. Put the lawn back to the texture outline, and move the leader's bend or anchor so that it crosses the lawn corner cleanly or passes clear of it. This is not the point of F012 (stair treads, settled by a person)."
@@ -1910,7 +1910,7 @@
   },
   {
    "id": "F032",
-   "agent": "compose",
+   "role": "compose",
    "cell": "F-10/b3",
    "box": [
     657,
@@ -1927,20 +1927,20 @@
    "category": "readability",
    "status": "withdrawn",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Floor past the exits draws at full strength, not faint",
    "text": "The roads beyond the zone lines are in the context layer (floor-3 to West Ronfaure, floor-2 to East Ronfaure, floor-4 to Northern San d'Oria), and the brief asks for them drawn faintly. In map.svg they get the same fill as the streets and their edge walls the full wall weight, so the curved bridges read as part of the town. Fade context floor, and the walls that bound only context floor, as the style means it.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "There is no reply, and map.svg still draws the context floor (floor-2/3/4, class floor_built) with the same fill and wall weight as the streets. The bridges in E-10, F-10 and L-10 still read as part of the town."
@@ -1956,7 +1956,7 @@
   },
   {
    "id": "F033",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "M-6/c1",
    "box": [
     1656,
@@ -1973,13 +1973,13 @@
    "category": "correctness",
    "status": "withdrawn",
    "loop": 2,
-   "raised": 2,
+   "raised": 1,
    "title": "Dropping every wall of 10 px or less opened two corners",
    "text": "Dropping every wall whose box is 10 px or less also took out two short pieces that closed corners. That goes against the rule to look at each traced line and never filter by size. wall-83 closed the corner at about (1664-1672, 704). Without it there is a gap of about 6-8 px, and wall-t3d1dd ends loose at (1664,704), where the texture shows a closed corner. wall-40 closed the corner at about (1068-1072, 1297) in H-10/c4. Without it there is a gap of about 5 px, and a sliver of floor pokes into the auction hole. Put back a short joining piece at each place, so that the walls meet at the corner. Look at each of the other dropped walls to check that none of them was holding a corner. Also in: H-10.",
    "history": [
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -1995,7 +1995,7 @@
   },
   {
    "id": "F034",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "D-6/b4",
    "box": [
     448,
@@ -2006,24 +2006,24 @@
    "ids": [
     "planter-pikeman-w"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "correctness",
    "status": "fixed",
    "loop": 3,
-   "raised": 1,
+   "raised": 0,
    "title": "planter-pikeman-w is drawn outside the street wall",
    "text": "The planter line runs straight from (448,793) to (500,844). wall-t21d6d bends out to the east between those two points (461,806 / 474,806 / 487,819 / 487,832), so the line lies west of the wall, over ground with no floor, and closes off a sliver that does not exist. The planter is the green strip on the street side of the wall (texture street, D-6/a4 to D-7/b1; height about 0.5 to 1 yalm over the street), and the game's map draws its edge there. Right: the thin line runs along the strip's street edge, about (448,793), (478,793), (499,815), (499,844), so that the planter lies between it and the wall. Check the points on texture:street. planter-pikeman-e needs no change for this.",
    "history": [
     {
      "loop": 3,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 3,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The line now runs along the planter's street edge, so the planter lies between it and the wall: (448,793), (474,793), (500,819), (500,844). The two bends are read off texture:street and differ by about 4 px from the ones suggested.",
@@ -2033,7 +2033,7 @@
     },
     {
      "loop": 3,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the line runs (448,793), (474,793), (500,819), (500,844) on the street side of the wall, along the planter's edge as the texture shows it, and meets the wall at both ends"
@@ -2042,7 +2042,7 @@
   },
   {
    "id": "F035",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "F-9/c2",
    "box": [
     766,
@@ -2058,20 +2058,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 3,
-   "raised": 1,
+   "raised": 0,
    "title": "The gate lawns' edges stop short of the square's wall",
    "text": "lawn-gate-w ends at (773,1152), about 6 px before the Westgate square's north-west wall (wall-tc0f54), so the lawn's line hangs loose in the floor. On texture:street the lawn's border and its steps run on to the wall. Right: its first point lies on the wall, about (769,1148). The same on the mirrored side: lawn-gate-e starts at (1531,1152), its wall wall-tbc503 is met at about (1535,1148). Their other ends do meet the wall. Also in: L-9/b2.",
    "history": [
     {
      "loop": 3,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 3,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Both lawn edges now reach the wall: lawn-gate-w starts at (769,1148), lawn-gate-e at (1535,1148).",
@@ -2082,7 +2082,7 @@
     },
     {
      "loop": 3,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "both lawn edges end on their walls now, lawn-gate-w at (769,1148) and lawn-gate-e at (1535,1148)"

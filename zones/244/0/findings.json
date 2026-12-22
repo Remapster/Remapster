@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "244/0",
  "next_id": 6,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-21T05:33Z",
    "reviewed": {
     "decor.svg": "a90619476dafd5aa26cc346733aa4a819ce656fc",
@@ -59,7 +59,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-21T05:39Z",
    "reviewed": {
     "decor.svg": "a90619476dafd5aa26cc346733aa4a819ce656fc",
@@ -154,7 +154,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:56Z",
    "reviewed": {
     "decor.svg": "5152f7b44d2433ad2db912639b667373c3a146c9",
@@ -208,7 +208,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "D-3/c4",
    "box": [
     388,
@@ -224,20 +224,20 @@
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Batallia Downs label lies on the context road",
    "text": "The exit label for z6s0 lies across the faint context road floor-13: the road's edge runs through 'Downs' (D-3/d4 to E-3/a4). The game map prints the name at the same height (about 509-687, 412-477) but draws no road there, so it stands on plain paper. Our road runs on to the frame, so shift the label west or wrap it in two lines as the game does, so that it sits beside the road, not on it; keep its arrow. Also in: E-3.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Batallia Downs is now two lines and shifted west (box 380-548, 358-446), standing on plain paper beside floor-13. Its id, link and arrow are kept.",
@@ -247,7 +247,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "Better: two lines and on paper, but the last letters still reach over the road. 'Batallia' ends at about x 548 and the road's edge is at about x 540 at that height (D-3/c3-d3), and the 's' of 'Downs' sits on the edge at D-3/d4. Shift the label about 15 px further west so that both lines stop short of the road."
@@ -263,7 +263,7 @@
   },
   {
    "id": "F002",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "F-6/a3",
    "box": [
     702,
@@ -279,20 +279,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Chocobo Stables label presses against the street wall",
    "text": "The label 'Chocobo / Stables' has 2.5 px clearance to wall-te80a8 (svgq labels): the last 'o' of 'Chocobo' and the end of 'Stables' touch the west street wall in F-6/c3-d3. Give it clear paper round it; if the label moves to where the game map prints it (see the finding on the shop labels' type and place), this goes with it.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The stables label moved east of the street with F003 (box 1260-1515, 645-680). The nearest thing to it is now another label, 113 px away.",
@@ -302,7 +302,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The stables label is now east of the street on open paper (1260-1515, 645-680), far from any wall; F-6 is clear."
@@ -317,7 +317,7 @@
   },
   {
    "id": "F003",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-7",
    "box": [
     500,
@@ -333,24 +333,24 @@
     "infirmary",
     "temple"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Shop labels shrunk and pulled in, unlike the game map",
    "text": "The game map prints all seven shop names in one large type on open paper, with long leaders: Chocobo Stables at about (1418, 631) east of the street, Viette's Finest Weapons (1426, 837), Durable Shields (1452, 1063), Marble Bridge Eatery (403, 890), Infirmary Monberaux (588, 1330), Temple of the Goddess (551, 1468, in italics). Our map gives only shop.mp the type building; the others are region (30 px) and stables is door (28 px), all set close to the street, so they read as a second, paler rank of names and stables ends up pressed against a wall on the wrong side of the street. There is plenty of free paper where the game prints them, so the smaller type is not needed to fit. Set these labels to type building and place them as the game map does (Chocobo Stables east, near M & P's Market's label), with leaders ending in each room as now. Also in: F-6, I-7, I-8, I-9, F-8, G-10, H-10.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "All seven shop names now use type building and sit on open paper where the game map prints them: M & P's Market moved up to about (1129, 514), Chocobo Stables is east at (1260-1515, 645-680) below it, Viette's Finest Weapons at (1270, 864-935), Durable Shields at (1260, 1009-1044), Marble Bridge Eatery west at (339-560, 864-935), Infirmary Monberaux at (537-690, 1258-1329) and Temple of the Goddess at (474-695, 1376-1447). Each leader still ends on its room's floor. I put the infirmary leader on one bend so it clears terrace.sw. Temple is not set in italics: the label format has no italic field.",
@@ -366,7 +366,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "All seven shop names are type building, set on open paper where the game map prints them, give or take 30-60 px, with leaders ending in their rooms. Temple is not in italics, which the label format cannot do, and I accept that."
@@ -381,7 +381,7 @@
   },
   {
    "id": "F004",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-7/d3",
    "box": [
     888,
@@ -396,13 +396,13 @@
    "category": "readability",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The sunken stables yard has the same tone as the street",
    "text": "The yard (floor-2) lies at -8, eight yalms under the street at 0, but the finished map shows both in exactly the same colour (241, 218, 164), so it reads as a walled court at street level. mg tone says why: no heights are set, so one step of tone is 15 yalms. With the lowest height set nearer (-30 is the closest allowed, about 7.5 yalms a step) the yard should come out one step darker while the street, quay and terraces stay plain. Check in the preview that no other floor turns patchy.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -411,7 +411,7 @@
   },
   {
    "id": "F005",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-9/c2",
    "box": [
     872,
@@ -427,13 +427,13 @@
    "category": "correctness",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Court ledge lies over part of the warehouse steps",
    "text": "The steps from the west court up to the warehouse door have their top edge from about (886, 1135) to (903, 1125) and people walk the whole width. wall-t9bb9f runs from (917, 1117) on to (897, 1128), so its last 6 px or so stand across the top of the steps, while on the other side wall-t6ed44 stops at (874, 1142), 10 px short of them, though the ledge there drops 1.1 yalm. End wall-t9bb9f at about (904, 1124) and carry wall-t6ed44 on to about (884, 1136), so that the gap is the steps.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

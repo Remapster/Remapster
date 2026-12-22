@@ -3,7 +3,7 @@
 Once a map's last review is through, or for a zone with several maps its zone review, every role's session is asked once
 more: what it did, which choices it made, what worked, and what got in its way. The answers go into git: the first three
 into the map's history, for the role's next session, and the last, with what only mg knows (crashes, waits, refused outputs,
-failed composes), into the zone's debrief.json, for the people who look after the pipeline (history.py has both formats).
+failed composes), into the zone's debrief.json, for the people who look after mapgen (history.py has both formats).
 
 **The question goes to a copy.** `claude -p --resume <id> --fork-session --no-session-persistence`, from the role's sandbox
 with the flags its session always had, so that its cache is read: on 240 (2026-12-22) 8 to 10 s and $0.03 to $0.06 a role. The
@@ -11,7 +11,7 @@ session itself is not touched, and a hook refuses the copy every tool, so it cha
 run.json's step `debrief`, never in the role's own.
 
 **It stops nothing.** A copy that fails is asked once more, not at all when that cannot help (`Lost`); then mg writes the
-entry from the role's notes and handoff and says so. An error in here is a line of the run's output, and the run goes on to
+entry from the role's report and handoff and says so. An error in here is a line of the run's output, and the run goes on to
 its end; `mapgen debrief` tries again (`broken`). An answer is kept in <run>/debrief/<role>.json, and all that will be written
 in <run>/debrief/entries.json (READY) before the first file in git is touched: a debrief that was stopped or broke goes on from
 there, and an entry is written once per run and part. A commit that failed is made up for by the next `mapgen run` or `mapgen
@@ -19,7 +19,7 @@ debrief` (`uncommitted` in run.json). How far each role's entries reach is in <r
 were asked: what a run does during its debrief is the next one's.
 
 **Places.** Each copy takes a place among the `maxAgents` of places.py, in line with the role agents: first come, first served.
-When none came free for PLACE_WAIT, mg writes the entry from the notes.
+When none came free for PLACE_WAIT, mg writes the entry from the report.
 
 **After it** a run that ended is closed (`closed`). Nothing resumes its sessions: what brings the map back (a note, `mg
 review`, changes asked for, the zone review of a later zone run) begins a new run (`renew`), in new sandboxes made from git.
@@ -81,11 +81,11 @@ Look back on {span}. Answer with one JSON object and nothing else:
  "happened": ["what you were asked and what you did, in order, one short sentence each"],
  "choices": [{{"what": "a decision someone could question", "why": "your reason then"}}],
  "worked": ["a way of working that paid off and is worth repeating here, with the command or values that matter"],
- "issues": [{{"severity": "critical|high|medium|low", "what": "the problem", "where": "the tool, file, instruction or place on the map", "cost": "what it cost: minutes, turns, or what is wrong on the map for it; null if you don't know"}}]}}
+ "issues": [{{"severity": "critical|high|medium|low", "what": "the problem", "where": "the tool, file, instruction or spot on the map", "cost": "what it cost: minutes, turns, or what is wrong on the map for it; null if you don't know"}}]}}
 
-The first four go into this {what}'s history. Your successor in this role reads them, starts from a clean folder and has never seen this session. It does have the {has}, so leave out what those already say.
+The first four go into your role's history on this {what}. Your successor in this role reads them, starts from a clean folder and has never seen this session. It does have the {has}, so leave out what those already say.
 
-"issues" goes to the people who keep the pipeline going. Name all that got in your way, also what you worked around: a command that failed, misled you or was slow, an instruction that was unclear or contradicted another, an input that was wrong or missing, something you could not check. Describe the problem only, with no suggestion or fix. critical: the map is wrong or could not be finished because of it. high: it cost much time or probably left a mistake. medium: it cost some time. low: a nuisance. An empty list is a good answer when there were none.
+"issues" goes to the people who keep mapgen going. Name all that got in your way, also what you worked around: a command that failed, misled you or was slow, an instruction that was unclear or contradicted another, an input that was wrong or missing, something you could not check. Describe the problem only, with no suggestion or fix. critical: the map is wrong or could not be finished because of it. high: it cost much time or probably left a mistake. medium: it cost some time. low: a nuisance. An empty list is a good answer when there were none.
 
 Write only what you saw or did yourself, never a guess. If you are not sure, say so. Plain English, at most 400 words in all. Do not quote the game's own text (dialogue, descriptions of items or quests); names of places are fine. Positions in px and element ids are fine; no paths outside your folder."""
 
@@ -234,11 +234,11 @@ def prompt(b, role):
     zone = role == S.ZONE_REVIEWER
     was = _covered(b, role)
     span = 'the whole session, all its rounds' if not was else \
-        f'what came after round {was[0]} of it: an earlier debrief had the rounds before' if was[3] else \
-        f'what came after your session was cut off in round {was[0]}: an earlier debrief had what was before'
+        f'what came after r{was[0] - 1} of it: an earlier debrief had the rounds before' if was[3] else \
+        f'what came after your session was cut off in r{was[0] - 1}: an earlier debrief had what was before'
     return PROMPT.format(
         what='zone' if zone else 'map',
-        has='maps, your notes and the findings' if zone else 'drawing, your notes and handoff, and the findings', span=span)
+        has='maps, your report and the findings' if zone else 'drawing, your report and handoff, and the findings', span=span)
 
 
 def _text(v):
@@ -323,7 +323,7 @@ def fork(how, b, role, text, look=lambda waited=0: None):
     cmd[i] = path
     cmd[-1:-1] = ['--fork-session', '--no-session-persistence']
     since = time.time()
-    place = PL.take(b.repo, {'map': b.map, 'role': role, 'round': len(r['runs']), 'debrief': True, 'repo': os.path.abspath(b.repo),
+    place = PL.take(b.repo, {'map': b.map, 'role': role, 'round': len(r['runs']) - 1, 'debrief': True, 'repo': os.path.abspath(b.repo),
                              'root': os.path.abspath(os.path.join(b.root, FOLDER))}, look=lambda: look(time.time() - since))      # no role's
     with contextlib.closing(place) if place else contextlib.nullcontext(), \
             tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
@@ -418,7 +418,7 @@ class Early:
 
     def _still(self, end):
         if self.over.is_set() or time.time() > end:
-            raise Lost('no place for an agent was free in time')
+            raise Lost('no slot was free in time')
 
     def look(self, now=None):
         """One look at every map. Returns the (map, role) asked."""
@@ -457,7 +457,7 @@ def _times(n):
 
 
 def _counts(c):
-    order = {k: i for i, k in enumerate(('critical', 'high', 'med', 'medium', 'low'))}
+    order = {k: i for i, k in enumerate(SEVERITIES)}
     return ', '.join(f'{v} {k}' for k, v in sorted(c.items(), key=lambda x: order.get(x[0], 9)) if v) or 'nothing open'
 
 
@@ -474,7 +474,8 @@ def known(b, doc):
     for role in roles_of(b):
         was, tries = _covered(b, role) or NEW, 0
         for e in doc.get('roles', {}).get(role, {}).get('runs', []):
-            k, new = e['round'], e['round'] > was[0] or e['round'] == was[0] and not was[3] and _done(e)
+            k, n = e['round'], e['round'] + 1     # n: how many rounds there were with it, as the marks count
+            new = n > was[0] or n == was[0] and not was[3] and _done(e)
             fails = e.get('failed_launches', [])
             mine = [f for i, f in enumerate(fails, tries + 1) if i > was[2] and f['why'] != 'stopped on purpose']
             tries += len(fails)
@@ -483,19 +484,19 @@ def known(b, doc):
                 if some:
                     usd = [f['cost_usd'] for f in some if f.get('cost_usd') is not None]
                     add('medium', f'The {role}\'s session ' + ('met a usage limit' if hit else 'crashed') + f'{_times(len(some))}: '
-                        + _short(some[-1]['why']), f'{role}, round {k}', f'{sum(f.get("wall_s", 0) for f in some) / 60:.1f} min'
+                        + _short(some[-1]['why']), f'{role}, r{k}', f'{sum(f.get("wall_s", 0) for f in some) / 60:.1f} min'
                         + (f', ${sum(usd):.2f}' if sum(usd) else '') + ' of tries that were cut off')
-            if e.get('new_session') and k > 1 and new:
-                add('medium', f'The {role}\'s session was gone, a new one took over', f'{role}, round {k}')
+            if e.get('new_session') and k > 0 and new:
+                add('medium', f'The {role}\'s session was gone, a new one took over', f'{role}, r{k}')
             if e.get('refused') and new and not S.is_stale(e['refused']) and e['refused'] != 'a map changed since it began':
                 add('high' if e.get('crashed') else 'medium', ('mg crashed on' if e.get('crashed') else 'mg refused') +
-                    f' the {role}\'s output: {_short(e["refused"])}', f'agent-out, {role}, round {k}')
-            if e.get('why') == 'cover' and e.get('feedback') and k > was[0]:
-                add('medium', _short(e['feedback']), f'extract cover, before the {role}\'s round {k}')
-            if e.get('part', 1) > (was[1] if k == was[0] else 1) and k >= was[0]:
-                add('low', f'The {role} had not looked at every cell it had to and was sent back to its session', f'{role}, round {k}')
+                    f' the {role}\'s output: {_short(e["refused"])}', f'agent-out, {role}, r{k}')
+            if e.get('why') == 'cover' and e.get('feedback') and n > was[0]:
+                add('medium', _short(e['feedback']), f'extract cover, before the {role}\'s r{k}')
+            if e.get('part', 1) > (was[1] if n == was[0] else 1) and n >= was[0]:
+                add('low', f'The {role} had not looked at every cell it had to and was sent back to its session', f'{role}, r{k}')
     for x in doc.get('rounds', [])[since.get('rounds', 0):]:
-        at = f'review {x.get("loop", 1)}.{x["n"]}'
+        at = f'review {R.name(x.get("loop", 1), x["n"])}'
         if x.get('route'):
             add('low', f'{at[0].upper()}{at[1:]} sent the map back to the {x["route"]["first"]}: {_counts(x["review"]["counts"])}', at)
         if x.get('sends', 1) > 1:
@@ -507,7 +508,7 @@ def known(b, doc):
         elif x.get('ok') is False:
             broken[x['step']] += 1
     for step, s in waits.items():
-        what = {'lock wait': 'mg\'s lock for heavy or light steps', 'agent wait': 'a place for an agent',
+        what = {'lock wait': 'mg\'s lock for heavy or light steps', 'agent wait': 'a slot',
                 'limit wait': 'a usage limit to end'}.get(step, step)
         add('medium' if step == 'limit wait' or sum(s) >= LONG_WAIT else 'low',
             f'Waited for {what}{_times(len(s))}', None, f'{sum(s) / 60:.1f} min')
@@ -533,26 +534,27 @@ def _runs_since(b, doc, role):
         fails = e.get('failed_launches', [])
         new = fails[max(0, was[2] - tries):]
         tries += len(fails)
-        if e['round'] > was[0]:
+        n = e['round'] + 1
+        if n > was[0]:
             parts = [{'wall_s': e.get('wall_s'), 'cost_usd': usd}]
-        elif e['round'] < was[0]:
+        elif n < was[0]:
             parts = []
         elif e.get('part', 1) > 1:                # of a run that was sent back, the parts since
             parts = e.get('parts', [])[was[1] - (not was[3]):]
         else:                                     # its session was cut off then, and has ended well since
             parts = [{'wall_s': e.get('wall_s'), 'cost_usd': usd}] if not was[3] and _done(e) else []
-        if e['round'] > was[0] or parts or new:
+        if n > was[0] or parts or new:
             get = lambda k: [x[k] for x in (*parts, *new) if x.get(k) is not None]
             out.append((get('wall_s'), get('cost_usd')))
     return out
 
 
 def _who(repo):
-    """{owner, bot} of the settings, null where they say nothing or cannot be read."""
+    """{editor, bot} of the settings, null where they say nothing or cannot be read."""
     try:
-        return {k: C.name(repo, k) for k in ('owner', 'bot')}
+        return {k: C.name(repo, k) for k in ('editor', 'bot')}
     except C.Bad:
-        return {'owner': None, 'bot': None}
+        return {'editor': None, 'bot': None}
 
 
 def _entry(b, doc, role, x, head):
@@ -560,7 +562,7 @@ def _entry(b, doc, role, x, head):
     rs = _runs_since(b, doc, role)
     walls, spent = [s for w, _ in rs for s in w], [usd for _, u in rs for usd in u]
     out = {**head, 'minutes': round(sum(walls) / 60, 1) if walls else None, 'cost_usd': round(sum(spent), 2) if spent else None,
-           **_who(b.repo), 'model': x.get('model') or _model_of(doc, role), 'pipeline': (doc.get('base') or '')[:8] or None,
+           **_who(b.repo), 'model': x.get('model') or _model_of(doc, role), 'mapgen': (doc.get('base') or '')[:8] or None,
            'rounds': len(rs)}
     if x.get('answer'):
         return {**out, 'from': 'session', **{k: x['answer'][k] for k in ('summary', 'happened', 'choices', 'worked')}}
@@ -569,8 +571,8 @@ def _entry(b, doc, role, x, head):
         with open(note, encoding='utf-8') as fh:
             text = fh.read().strip() or None
     said = [e['text'] for e in N.handoff(b, role) if e.get('text')] if role in N.ROLES else []
-    return {**out, 'from': 'notes', 'summary': f'mg wrote this from the {role}\'s notes and handoff: its session could not be '
-            'asked.', 'happened': [], 'choices': [], 'worked': [], 'why': x.get('why'), 'notes': text, 'handoff': said}
+    return {**out, 'from': 'report', 'summary': f'mg wrote this from the {role}\'s report and handoff: its session could not be '
+            'asked.', 'happened': [], 'choices': [], 'worked': [], 'why': x.get('why'), 'report': text, 'handoff': said}
 
 
 def _model_of(doc, role):
@@ -607,7 +609,7 @@ def _commit_ready(main, out):
             h = _commit(main, [os.path.join(main.repo, p) for p in x['paths']], x['what'])
         SN.put(main, uncommitted=None)
         if h:
-            out.append(f'committed {h} as the owner: debrief')
+            out.append(f'committed {h} as the editor: debrief')
     except A.Stop as e:
         out.append(f'the debrief is written, but not committed; the next `mapgen run {main.map}` or `mapgen debrief {main.map}` '
                    f'commits it: {e}')
@@ -629,7 +631,7 @@ def issue_text(x, head):
     rows = [f'- Run: {name}, begun {head["run"].replace("T", " ")}, {head["outcome"]}',
             f'- Reported by: {"mg itself" if x["by"] == "mg" else "the " + x["by"]}, in the debrief']
     rows += [f'- {k.capitalize()}: {x[k]}' for k in ('where', 'cost') if x.get(k)]
-    rows += [f'- Pipeline: {head["pipeline"]}'] if head.get('pipeline') else []
+    rows += [f'- mapgen: {head["pipeline"]}'] if head.get('pipeline') else []
     return f'{name.capitalize()}: {_short(x["what"], 90)}', '\n'.join([x['what'], '', *rows])
 
 
@@ -643,7 +645,7 @@ def _tell(main, found, head, out):
         atomic_write(path, f'{title}\n\n{text}\n')
         out.append(f'CRITICAL ({x["map"]}, {x["by"]}): {_short(x["what"])}; the text for a GitHub issue: {path}')
     if bad:
-        out.append('mg opens no issue: ask the owner whether to open one for each critical point')
+        out.append('mg opens no issue: ask an editor whether to open one for each critical point')
 
 
 def _news(b, how):
@@ -679,7 +681,7 @@ def _after(its, how):
 def debrief(main, units, out, how=ENDED, why=None, run=None, tell=lambda asked, answered: None,
             wait=None):
     """The debrief of a run: `main`, the map or zone whose run it is, and `units` [(bundle, how)], every run folder in it.
-    Returns {seconds, cost_usd, sessions, from_notes, part}, or None when there was nothing to do or it failed; it raises
+    Returns {seconds, cost_usd, sessions, from_reports, part}, or None when there was nothing to do or it failed; it raises
     nothing but A.Stop, when the run is stopped on purpose while it waits for a place. `run`: the run's name when main's
     run.json has another (a zone's). `tell(asked, answered)` as the answers come. `wait`: seconds for places, else PLACE_WAIT."""
     were = [(b, SN.load(b)['debrief']) for b, _ in units if broken(b)]
@@ -713,9 +715,9 @@ def _looker(main, t0, wait):
             if os.path.getmtime(_stopped(main)) > t0:
                 raise A.Stop('the run was stopped on purpose in its debrief')
         if time.time() > t0 + wait:
-            raise Lost(f'no place for an agent was free for {wait / 60:.0f} min')
+            raise Lost(f'no slot was free for {wait / 60:.0f} min')
         if waited > SAY_WAIT and quiet.acquire(blocking=False):
-            print(f'{main.map}: the debrief waits for a place among the role agents, until {SN.stamp(t0 + wait)[11:16]} at most '
+            print(f'{main.map}: the debrief waits for a slot, until {SN.stamp(t0 + wait)[11:16]} at most '
                   '(`mapgen config` shows them)', flush=True)
     return look
 
@@ -775,7 +777,7 @@ def _debrief(main, units, out, how, why, run, tell, wait):
         clean = lambda v: H.clean(v, (S.folder_of(b, role), b.root, b.repo), ids[b.map])
         at = shown[b.map]
         e = _entry(b, docs[b.map], role, x, {'run': run_id(b), 'part': at['part'], 'date': N.today(), 'outcome': at['how']})
-        entries.append({'map': b.map, 'role': role, 'entry': {k: v if k in ('owner', 'bot') else clean(v) for k, v in e.items()}})
+        entries.append({'map': b.map, 'role': role, 'entry': {k: v if k in ('editor', 'bot') else clean(v) for k, v in e.items()}})
         found += [{**clean({k: i[k] for k in ('severity', 'what', 'where', 'cost')}), 'map': b.map, 'by': role}
                   for i in (x.get('answer') or {}).get('issues', [])]
     for b, _ in units:
@@ -786,13 +788,13 @@ def _debrief(main, units, out, how, why, run, tell, wait):
     found = [{k: i[k] for k in ('severity', 'map', 'by', 'what', 'where', 'cost')}
              for i in sorted(found, key=lambda i: SEVERITIES.index(i['severity']))]
     paid = lambda xs: round(sum((x.get('cost_usd') or 0) + (x.get('before_usd') or 0) for x in xs), 6)
-    from_notes = sum(x.get('answer') is None for x in got)
+    from_reports = sum(x.get('answer') is None for x in got)
     plan = {'t0': t0, 'units': [], 'histories': entries,
             'not_asked': sorted({x['why'] for x in got if x.get('why')}),
             'issues': {**outcome, 'why': H.clean(why, (main.root, main.repo), ids[main.map]),
                        'maps': [b.map for b, _ in units if '/' in b.map], **_who(main.repo),
-                       'pipeline': (docs[main.map].get('base') or '')[:8] or None, 'seconds': round(time.time() - t0, 1),
-                       'cost_usd': paid(got), 'sessions': len(jobs), 'from_notes': from_notes, 'issues': found}}
+                       'mapgen': (docs[main.map].get('base') or '')[:8] or None, 'seconds': round(time.time() - t0, 1),
+                       'cost_usd': paid(got), 'sessions': len(jobs), 'from_reports': from_reports, 'issues': found}}
     for b, its in units:
         mine, doc = [x for (c, _), x in zip(jobs, got) if c is b], docs[b.map]
         plan['units'].append({
@@ -836,15 +838,15 @@ def _go_on(main, units, out):
             if ok:
                 if not any(y['step'] == 'debrief' and y.get('part') == d['part'] for y in SN.load(b).get('steps', [])):
                     SN.step(b, 'debrief', plan['t0'], ok=True, cost_usd=u['cost_usd'], sessions=d['asked'],
-                            from_notes=d['asked'] - d['answered'], part=d['part'], s=u['s'])
+                            from_reports=d['asked'] - d['answered'], part=d['part'], s=u['s'])
                 SN.put(b, debrief={**d, 'end': SN.now()})
     os.remove(ready)
     n = collections.Counter(i['severity'] for i in x['issues'])
     out.append(f'debrief: {x["sessions"]} sessions in {x["seconds"]:.0f} s, ${x["cost_usd"]:.2f}'
-               + (f', {x["from_notes"]} of them from the notes ({"; ".join(plan["not_asked"])})' if x['from_notes'] else '')
+               + (f', {x["from_reports"]} of them from the reports ({"; ".join(plan["not_asked"])})' if x['from_reports'] else '')
                + f'; issues: {_counts({s: n[s] for s in SEVERITIES}) if x["issues"] else "none"}')
     _tell(main, x['issues'], x, out)
-    return {k: x[k] for k in ('part', 'seconds', 'cost_usd', 'sessions', 'from_notes')}
+    return {k: x[k] for k in ('part', 'seconds', 'cost_usd', 'sessions', 'from_reports')}
 
 
 # ---- where a run calls it -----------------------------------------------------------------------------------------------

@@ -134,9 +134,9 @@ class TestNeeded(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.drawn = ['B-2', 'A-1', 'C-3', 'D-4', 'E-5', 'F-6']
         self.hand = {'from': 'cartographer', 'id': 'h', 'text': 'x', 'applies_to': {'box': [320, 320, 330, 330]}}     # C-3
-        self.put('round.json', {'loop': 1, 'review': 2, 'new_notes': ['decorator:here', 'decorator:nowhere'],
+        self.put('round.json', {'loop': 1, 'review': 2, 'new_remarks': ['decorator:here', 'decorator:nowhere'],
                                 'handoffs': [self.hand]})
-        self.put('decorator.notes.json', {'notes': [{'id': 'here', 'applies_to': {'sub_area': 456}}, {'id': 'nowhere'},
+        self.put('decorator.feedback.json', {'remarks': [{'id': 'here', 'applies_to': {'sub_area': 456}}, {'id': 'nowhere'},
                                                     {'id': 'old', 'applies_to': {'box': [704, 704, 720, 720]}}]})     # F-6
         self.put('rooms.geojson', {'features': [{'properties': {'sub_area': 456}, 'geometry': {
             'type': 'Polygon', 'coordinates': [[[450, 450], [470, 450], [470, 470]]]}}]})                             # D-4
@@ -148,7 +148,7 @@ class TestNeeded(unittest.TestCase):
             json.dump(doc, fh)
 
     def test_a_review_in_between(self):
-        """The changed cells, the open findings (also where nothing is drawn), the new notes and handoffs."""
+        """The changed cells, the open findings (also where nothing is drawn), the new remarks and handoffs."""
         self.assertEqual(L.needed(self.tmp.name, self.drawn, ['B-2']), ['B-2', 'C-3', 'D-4', 'O-15'])
         self.assertEqual(L.needed(self.tmp.name, self.drawn, [], handoffs=set()), ['D-4', 'O-15'])
         self.assertEqual(L.needed(self.tmp.name, self.drawn, [], handoffs={L.handoff_key(self.hand)}),
@@ -167,7 +167,7 @@ class TestNeeded(unittest.TestCase):
     def test_a_full_review(self):
         every = ['A-1', 'B-2', 'C-3', 'D-4', 'E-5', 'F-6']
         self.assertEqual(L.needed(self.tmp.name, self.drawn, 'all'), every)
-        for k in (1, 8):
+        for k in (0, 7):
             self.put('round.json', {'loop': 1, 'review': k})
             self.assertEqual(L.needed(self.tmp.name, self.drawn, []), every)
         self.assertIsNone(L.needed(self.tmp.name, None, 'all'))               # the cut failed: not "nothing to see"
@@ -199,10 +199,10 @@ class TestSentBack(Base):
         self.assertEqual(len(SN.runs(self.b, 'reviewer')), reviews)
         self.assertEqual(len(R.record(self.b)['loops'][0]['rounds']), reviews)
         self.assertEqual([(x['round'], x.get('sends', 1)) for x in F.load(self.b)['rounds']],
-                         [(k, 1) for k in range(1, reviews + 1)])
+                         [(k, 1) for k in range(reviews)])
         doc = SN.load(self.b)
-        self.assertEqual([(x['n'], x['sends']) for x in doc['rounds']], [(k, 1) for k in range(1, reviews + 1)])
-        self.assertEqual(doc['round'], reviews)
+        self.assertEqual([(x['n'], x['sends']) for x in doc['rounds']], [(k, 1) for k in range(reviews)])
+        self.assertEqual(doc['round'], reviews - 1)
         self.assertIn(f'{reviews} of 8 reviews', R.summary(self.b))
 
     def test_every_cell_opened(self):
@@ -231,15 +231,15 @@ class TestSentBack(Base):
         self.assertIn('9 of 10 needed cells opened; not: J-5', text)
         self.once(2)
         self.assertEqual([f['id'] for f in F.load(self.b)['findings']], ['F001', 'F002'])
-        self.assertEqual([len([h for h in f['history'] if h['round'] == 1]) for f in F.load(self.b)['findings']], [1, 1])
+        self.assertEqual([len([h for h in f['history'] if h['round'] == 0]) for f in F.load(self.b)['findings']], [1, 1])
         one = SN.runs(self.b, 'reviewer')[0]
         self.assertEqual((one['looked']['opened'], one['looked']['missing'], one['part']), (TEN, [], 2))
         msg = self.message('reviewer', '1-2')
         self.assertIn('SENT BACK: you opened no picture of 1 of the 10 cells this review needs: J-5.', msg)
         self.assertIn('still the same review', msg)
-        self.assertNotIn('Review 2', msg)
-        self.assertIn('Review 2 of 8', self.message('reviewer', 2))
-        self.assertIn('| 1 | 1 | 10 of 10, sent back for the rest |', U.timings_md(self.b))
+        self.assertNotIn('Review r1', msg)
+        self.assertIn('Review r1 of map 900/0 (at most 8 in a loop, from r0)', self.message('reviewer', 2))
+        self.assertIn('| 1 | r0 | 10 of 10, sent back for the rest |', U.timings_md(self.b))
 
     def test_a_compaction_in_the_middle_of_the_pass(self):
         """The cells read before it go through the send-back; the parts are still one review, counted once."""
@@ -293,7 +293,7 @@ class TestSentBack(Base):
 
     def test_the_last_review_sent_back(self):
         """It does not use up one of the 8, nor end the loop early."""
-        with mock.patch.object(R, 'REVIEWS', 2), mock.patch.object(L, 'FULL_REVIEWS', (1, 2)):
+        with mock.patch.object(R, 'REVIEWS', 2), mock.patch.object(L, 'FULL_REVIEWS', (0, 1)):
             self.review(1, [MED])
             self.opens(1, *TEN[:5])
             self.review(2)
@@ -301,7 +301,7 @@ class TestSentBack(Base):
             code, text = self.go()
             self.assertEqual(code, 0, text)
             self.once_of(2)
-            self.assertEqual(SN.load(self.b)['end']['how'], '2 reviews; fixes after review 2 unreviewed')
+            self.assertEqual(SN.load(self.b)['end']['how'], '2 reviews; the fixes after r1 are not reviewed')
 
     def once_of(self, n):
         self.assertEqual(len(R.record(self.b)['loops'][0]['rounds']), n)
@@ -332,7 +332,7 @@ class TestSentBack(Base):
     def test_below_it_the_coordinator_accepts(self):
         self.stopped_below()
         acc = R.accept(self.b, 'reviewer', 'Bev', 'two cells of open sea')
-        self.assertEqual((acc['stage'], acc['failure']), ('reviewer', 'review-1-1-cells'))
+        self.assertEqual((acc['stage'], acc['failure']), ('reviewer', 'loop-1-r0-cells'))
         self.review(2, changes=FIXED)
         self.opens(2, *TEN)
         code, text = self.go()
@@ -510,7 +510,7 @@ class TestSentBack(Base):
         code, text = self.go()
         self.assertEqual(code, 1, text)
         self.assertIn('usage limit', text)
-        os.remove(os.path.join(self.canned.name, 'reviewer-r1-2', 'exit'))
+        os.remove(os.path.join(self.canned.name, 'reviewer-r0-2', 'exit'))
         code, text = self.go()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), ['reviewer1'])
@@ -605,7 +605,7 @@ class TestFigures(Base):
         self.assertEqual((e['duration_api_ms'], e['start']), (75000, SN.stamp(t)))
         rows = [r for r in U.timing_rows(self.b) if r[1] == 'reviewer']
         self.assertEqual([(r[2], r[3], r[4], r[6], r[7], r[8]) for r in rows],
-                         [(1, 'review', 100.0, 60.0, 5, 1.0), ('1, sent back', 'cells', 40.0, 15.0, 5, 0.4)])
+                         [('r0', 'review', 100.0, 60.0, 5, 1.0), ('r0, sent back', 'cells', 40.0, 15.0, 5, 0.4)])
         self.assertIn('| reviewer | 1 | 2.3 | 1.2 | 10 | 1.40 |', U.timings_md(self.b))
         # the next review, the same session
         SN.start_run(self.b, 'reviewer', '.', why='review')

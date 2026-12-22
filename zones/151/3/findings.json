@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "151/3",
  "next_id": 2,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:47Z",
    "reviewed": {
     "decor.svg": "1b7da13691f6736045515b4417e016cda5c4b7f4",
@@ -29,7 +29,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "compose",
+   "role": "compose",
    "cell": "F-9/d2",
    "box": [
     812,
@@ -45,13 +45,13 @@
    "category": "design",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The two open passage ends have no sides past the last wall",
    "text": "At the west end the walls stop square at x 832, and floor-2 beyond (x 812 to 832) is a pale patch with no lines beside it, hard to see against the paper. The game's map runs both wall lines on beside this floor and fades them out, to about x 816. Right: thin sides along the top and bottom of floor-2 and floor-5 that fade out with the floor, as on the way beyond an exit, with the far end open. Also in: H-11, at floor-5 (x 1004 to 1024, y 1370 to 1382).",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

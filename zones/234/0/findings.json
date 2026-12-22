@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "234/0",
  "next_id": 15,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-21T05:19Z",
    "reviewed": {
     "decor.svg": "8a5ccefe288a3c9742d3264f65ee675d4c27bfe6",
@@ -66,7 +66,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-21T05:28Z",
    "reviewed": {
     "decor.svg": "7299907bdef8b84f8c28b2f7a1ba80877f74a655",
@@ -124,7 +124,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:16Z",
    "reviewed": {
     "decor.svg": "1499fa1e4ac79f7a983f342700bcce144a5a1e83",
@@ -193,7 +193,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "F-6/a3",
    "box": [
     704,
@@ -209,20 +209,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "wall-1 stops 6 px short of wall-te7dc4",
    "text": "wall-1 (the east face of the rock knob) ends at 716,788, 6 px above wall-te7dc4 at 717,794, so a notch opens into the empty block north of the yard shed. The height map shows no floor there, so the two lines should meet: end wall-1 on wall-te7dc4 at 717,794.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-1 now starts at 717,794, on wall-te7dc4.",
@@ -232,7 +232,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-1 now starts at 717,794 on wall-te7dc4; the notch is closed."
@@ -247,7 +247,7 @@
   },
   {
    "id": "F002",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-6/a2",
    "box": [
     960,
@@ -266,20 +266,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Ore Street lower level shut off from its ramp",
    "text": "svgq reach finds the whole -7 trench of Ore Street cut off from every exit (islands at J-7 1120 yalm2, I-7 720, J-6 618, I-6 406, I-6 219), so the map shows the lower street and the doors on it as places nobody can reach. The way down is the plank ramp at [976,723,1037,755]: height L0 and L1 show it falling east from 0 at x 976 to -7 at x 1030, and the 3D view (mg view at 1010,790, yaw 0, pitch -50) shows its top meeting the street by the round tower with no step and its foot running on into the trench under the stair at x 1037-1050. Now wall-t43bbb closes its top at x 976, and wall-tdcb0d (x 1037) and the 1050,723-1050,749 part of wall-t63d28 run across the trench floor at its foot. The stair at x 1037-1050 (P11, at 0 over the trench in height L0) is drawn as a walled strip closed at both ends by wall-t21615 (1034-1050 at y 723) and wall-tb465f. Right: wall-t43bbb removed so the ramp opens to the street; the crossing drawn as a floor-L1 bar like floor-14 and floor-15, its side edges solid, with the trench floor running on under it and no wall across the trench; then reach should join the trench to the town. While there, look at the smaller slopes into the trench that height L1 shows at [1145,770,1165,810] and [1215,800,1240,818].",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "partly",
      "text": "I removed wall-t43bbb, so the ramp now opens to the street at x 976. The crossing at x 1037-1050 is a floor-L1 bar (floor-107). The trench walls under it at y 723 and y 749 are in walls-hidden (wall-30, wall-31), and the trench floor runs on under it in floor-L0. wall-tb465f now stops at the bar. The bar's two side edges (wall-tdcb0d at x 1037 and the 1050,723-749 part of wall-t63d28) stay solid, as for floor-14 and floor-15: the rules say a bridge's own edges are solid lines. reach treats all levels as one plane, so those edges still split the trench in its report, as every bridge over the trench does. On the map the ramp now plainly runs down into the trench under the bar. The slopes at [1145,770,1165,810] and [1215,800,1240,818] show only in height L1, under the walkway and its roofs. In height L0 the walkway covers them, so I drew nothing new there; the stairwell passage is drawn under F004.",
@@ -294,7 +294,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-t43bbb is gone, so the ramp opens to the street at x 976. The stair crossing is now a floor-L1 bar (floor-107) with the trench edges under it dashed (wall-30, wall-31), and the trench reads as running on under it. reach still splits the trench at bridge edges, which is how it treats every bridge; accepted. The slopes I named are under the walkway in height L0, so leaving them out is fair."
@@ -309,7 +309,7 @@
   },
   {
    "id": "F003",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-5/c4",
    "box": [
     1008,
@@ -326,20 +326,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Cellar walls cut the north walkway at x 1050",
    "text": "The plank walkway along the north side of Ore Street runs unbroken at height 0 from x 960 to 1100, y 700 to 726 (height L0). Across it stand lines of the -7 cellar room 264, which lies under the inn and the walkway: wall-t4a460 (1027,715 to 1011,715 to 1011,708), wall-t3a6b4 (1027,716 to 1027,723) and the head of wall-t21615 (1050,689 down to 1050,715, then to 1034,715 and 1034,723). wall-t21615 closes the walkway at x 1050, and reach cuts everything east of it off (island 406 yalm2 at I-6, box 1035 to 1177, 700 to 818). These are the cellar front and its door frame at -7, under the walkway, seen through it. Right: the walkway drawn whole across y 700 to 723, and these cellar pieces either left out or put in walls-hidden. Room 264 keeps its outline in interiors, open at _6i1.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "I removed the cellar front and door frame (wall-t4a460, wall-t3a6b4). wall-t21615 now ends at 1050,723, so the walkway runs unbroken across y 700-723. Room 264 keeps its outline, open at _6i1. The trench's north wall is open there for that door, and the stretch under the stair bar is hidden.",
@@ -352,7 +352,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-t4a460 and wall-t3a6b4 are gone, and wall-t21615 now ends at 1050,723, so the walkway is unbroken across y 700-723. Only the thin stacked outline of room 264 crosses it, as the rules allow. The 7 px gap left in the walkway edge at x 1027-1034 is a new finding (low)."
@@ -367,7 +367,7 @@
   },
   {
    "id": "F004",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-6/d4",
    "box": [
     1170,
@@ -383,20 +383,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "wall-t1d090 crosses the Ore Street walkway at x 1179",
    "text": "The walkway on the north side of the main trench runs at height 0 from x 1140 to 1390, y 794 to 818 (height L0, no break). wall-t1d090 runs straight across it at x 1179 from y 794 to 819, and the 1179 to 1214 stretch is shaded as the trench floor, so the walkway looks cut in two; reach splits it as well (islands at I-6 and J-6). Under the walkway is the -7 passage from the stairwell at [1179,742,1214,795] (texture L1 shows the stairs going down at x 1180 to 1195 and the passage at x 1200 to 1215 running on south into the trench). Right: the walkway drawn over the passage as a plain bar, like floor-14 and floor-15, with the passage edges under it in walls-hidden and no solid wall across the walkway. The stairwell box (wall-t3a6dc, wall-29, wall-tb900e) should open where the stairs are entered.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The deck over the -7 passage and the walkway over it are now one floor-L1 piece (floor-108: 1197-1214 x 757-794, plus 1179-1214 x 794-818). wall-t1d090 (x 1179) is moved to walls-hidden, and the passage's east edge under the walkway is wall-32 in walls-hidden. The stairwell box now opens at its foot from the walkway (x 1198-1214, y 794): wall-tb900e no longer closes the landing at y 762, and wall-t0f310 ends at 1214. wall-t3a6dc now runs down x 1179 to the walkway as the stair's west side. wall-29 stays as the solid edge between the stairs and the deck. People come off the walkway onto the deck, reach the landing at y 742-762, and the stairs go down south under the deck into the passage.",
@@ -411,7 +411,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-t1d090 is now dashed in walls-hidden and the walkway runs unbroken across x 1179-1214 as part of floor-108. The stairwell opens off the walkway at x 1198-1214, and wall-29 separates the stairs from the deck."
@@ -426,7 +426,7 @@
   },
   {
    "id": "F005",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "J-6/d2",
    "box": [
     1300,
@@ -442,20 +442,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "wall-tcd40a.2 runs across room 265",
    "text": "Room 265 should be an empty outline (floor-7), but wall-tcd40a.2 goes on from the door at 1316,792 up the east side and then across the room at y 754 from x 1330 to 1306; with wall-tcd40a.1 it also doubles the room outline on the west and south. The bar at y 754 is the counter (height L0 about 4 there), which needs no line. Right: drop the 1330,754 to 1306,752 part, and let floor-7 alone show the room.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "I removed wall-tcd40a.1 and wall-tcd40a.2, counter bar included, so floor-7 alone shows room 265, open at _6i7.",
@@ -466,7 +466,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-tcd40a.1 and .2 are gone; floor-7 alone outlines room 265, open at _6i7, with nothing across it."
@@ -481,7 +481,7 @@
   },
   {
    "id": "F006",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-8/c1",
    "box": [
     900,
@@ -499,20 +499,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Spiky floor and an open corner where the channel meets the Depot wing",
    "text": "At the south end of the sunken channel, floor-101 has thin triangular spikes (about 912-922,952-958 and 925-935,976-990) that show as pale slivers in the map, and wall-tdbd40 stops at 909,947 while the channel floor (height L0 about -3) runs on to y 963, so its west side is open for 16 px toward wall-18. It reads as scan noise. Right: straighten floor-101 along the walls there, and close the channel end by running wall-tdbd40 down to 909,963 to meet wall-t94c17 (918,963). Also in G-9/c2: floor-103 has the same kind of spike at 917-932,1120-1130 (lint calls it a sliver).",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-tdbd40 now runs down to 909,963 and across to 918,963, meeting wall-t94c17. The slits in floor-101 at the channel end and the Depot wing are filled. The channel strip at x 909-918, y 900-963 is now floor (it was missing). floor-103's spike is gone, and lint no longer lists it as a sliver.",
@@ -524,7 +524,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-tdbd40 now closes the channel end at 909,963 to 918,963, and the slivers in floor-101 and floor-103 are gone; G-8/c1 reads clean."
@@ -539,7 +539,7 @@
   },
   {
    "id": "F007",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "K-8/b3",
    "box": [
     1386,
@@ -555,24 +555,24 @@
     "wall-t316a5",
     "wall-tf5272"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Mog Court centrepiece is a traced squiggle",
    "text": "In the middle of the Mog Court the raised stone plinth (floor nobody walks, about 7.9 yalm, at [1390,1026,1406,1098]; pale in texture L2) is drawn as six traced pieces that zigzag down its middle, cross themselves in loops at both ends and leave a spur with a loose end at 1398,1067. It reads as scan noise in an open hall. The game map draws it as a plain upright rectangle. Right: one clean closed outline of the plinth, about 1390,1027 to 1406,1097, in place of these six pieces, with the plinth top inside it as floor.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "I replaced the six traced pieces with one closed rectangle, wall-33 (1390,1027 to 1406,1097). The plinth top inside it is floor-L0 (floor-101).",
@@ -588,7 +588,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The six traced pieces are replaced by one clean rectangle, wall-33 (1390,1027 to 1406,1097), as the game map draws the plinth."
@@ -603,7 +603,7 @@
   },
   {
    "id": "F008",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "I-9/d4",
    "box": [
     1205,
@@ -618,20 +618,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Chocobo Stables leader splits the stable in two",
    "text": "The leader of shop.chocobo starts at 1213,1166, just inside door _6ib, and runs 140 px straight down the middle of the gold stable fill, out through floor-1 and wall-t915e2, to the label at y 1306. At map scale it reads as a wall cutting the stable in half. Right: anchor it low in the room, about 1215,1250, so only a short leader crosses the south edge to the label below. The label itself is placed well.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "shop.chocobo is now anchored low in the stable at 1213,1252. Its leader runs 55 px straight down, across the outline and wall-t915e2, to the label below, and no longer splits the stable fill. leaders reports the new anchor as off room 261's data floor, because that floor is only the top strip by door _6ib. The anchor is inside the drawn outline floor-1, which the stable-outline handoff says runs to y 1268.",
@@ -641,7 +641,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "shop.chocobo now starts low in the stable at 1213,1252, and a 55 px leader runs down to the label, so the fill is no longer split. The anchor sits off the small data floor but inside the drawn outline floor-1, as the stable-outline handoff explains; accepted."
@@ -656,7 +656,7 @@
   },
   {
    "id": "F009",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-6/c1",
    "box": [
     1024,
@@ -672,13 +672,13 @@
    "category": "missing",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "Walkway edge left open over the cellar door at x 1027-1034",
    "text": "The north edge of the trench at y 723 now stops at 1027 (wall-t7aaff) and goes on at 1034 (wall-30, dashed), so the walkway at 0 has a 7 px opening straight down to the -7 trench floor. Door _6i1 is the cellar 264 door at -7, under the walkway, so it opens room 264 outline (floor-6) onto the trench, not the walkway edge. Right: the walkway edge continuous there, for example wall-t7aaff running on to 1034,723 to meet wall-30, while floor-6 keeps its opening at _6i1.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -694,7 +694,7 @@
   },
   {
    "id": "F010",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-6/a1",
    "box": [
     960,
@@ -710,13 +710,13 @@
    "category": "design",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The two ramp towers read as a square blob and a struck-through ring",
    "text": "The ramp into Ore Street starts between two round towers of the same size (3D view at 925,738, yaw 80). The game map draws two equal small circles. Here the north one is the circle ramp-post-north with the square wall-6 (966-976,713-723) drawn round it, so its corners stick out; the south one is ramp-post-south with wall-td0eda running straight through its middle at y 749. Right: two clean rings. Let wall-6 give way to the circle (or follow it as an octagon), and let wall-td0eda end on the south ring's edge at both sides instead of crossing it. Keep the ramp open at y 723-749 and the walkway door open at y 706-713.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -725,7 +725,7 @@
   },
   {
    "id": "F011",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-6/c2",
    "box": [
     976,
@@ -740,13 +740,13 @@
    "category": "readability",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The sunken Ore Street has the same tone as the walkways over it",
    "text": "The ramp, the trench and the yard before the guild lie at -7 (height layer lower), the walkways and bridges at 0, but all are the same plain tone on the map, so only the dashes hint which one is below. mg tone 234 shows why: the lowest point is unset and stands at -59.97, 15 yalm to a step. Right: the sunken street one tone darker than the walkways. Try mg tone 234 with --lowest -30 --main 0 --highest 90, which its limits allow, and look at the preview; the square and the walkways should stay plain. Also in: I-6, J-6, I-7, J-7, K-7.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -755,7 +755,7 @@
   },
   {
    "id": "F012",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "L-6/a2",
    "box": [
     1440,
@@ -770,13 +770,13 @@
    "category": "readability",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The last letter of Ore Street hangs over the end of the gold",
    "text": "The gold row (row-north) stops at x 1476 with a plain cut, and the t of the label place.ore ends about x 1481, so the edge of the fill runs through the letter. Right: the whole name on the gold. Move the label about 14 px west; the gold is unbroken there, and it stays where the game map prints it.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -785,7 +785,7 @@
   },
   {
    "id": "F013",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-9/c1",
    "box": [
     964,
@@ -800,13 +800,13 @@
    "category": "design",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "South Auction House is printed paler than the other buildings",
    "text": "The label is of type door, so it comes out small and in the light label colour (#977a54), while the inn, the shops, the guild and the stables are dark. The game map prints this name like theirs, and it is one of the first places a player looks for. The place and the short leader are fine, and the small size is needed to keep clear of the walls. Right: keep the size and the place, but give the name the dark label colour of the other buildings, with a style of its own on this label.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
@@ -815,7 +815,7 @@
   },
   {
    "id": "F014",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-10/c4",
    "box": [
     968,
@@ -830,13 +830,13 @@
    "category": "readability",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The road's side lines run through the South Gate name",
    "text": "The road past the gate (floor-8) keeps thin faded side lines at x 1024 and x 1049, and place.southgate lies across it, so one line passes through the t and the other touches the h. The game map prints the name here, but it draws no road. Right: the name whole on one side of the road, at the same height, for example with its left edge at about x 1060, east of the road and below the end of wall-19 (1120,1305); keep it 3 px clear of that wall as now.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

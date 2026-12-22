@@ -9,7 +9,7 @@ from tools.mapgen import filteruse as F
 
 
 def line(at, role='cartographer', preset='dark', zone='900'):
-    return json.dumps({'at': at, 'map': zone, 'role': role, 'round': 1, 'tool': 'crop', 'types': ['texture:L0'],
+    return json.dumps({'at': at, 'map': zone, 'role': role, 'round': 'r0', 'tool': 'crop', 'types': ['texture:L0'],
                        'box': [0, 0, 9, 9], 'zoom': 2, 'preset': preset, 'values': {'local_contrast': 1.5}})
 
 
@@ -35,7 +35,7 @@ class Uses(unittest.TestCase):
         self.assertEqual([u['role'] for u in got], ['reviewer', 'cartographer'])
         self.assertEqual(F.uses(self.work, ['901']), [])
         text = F.table(got)
-        self.assertIn('cartographer r1', text)
+        self.assertIn('cartographer r0', text)
         self.assertIn('local-contrast=1.5', text)
         self.assertIn('1  reviewer: values only', text)
 

@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "06d06924772d90ce3842fc995f9502f4ace0436d",
@@ -23,22 +23,22 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "I-8/a1",
-       "severity": "med",
+       "severity": "medium",
        "category": "readability",
        "title": "the staircase of the east hall reads as a corridor on the hall's level"
       },
       {
        "id": "F002",
-       "agent": "data",
+       "role": "data",
        "cell": "K-9/a2",
        "severity": "low",
        "category": "wrong",
        "title": "exit z096 is spelled Beaucidine in the zone's name data"
       }
      ],
-     "notes": {},
+     "remarks": {},
      "redo": [
       "cartographer",
       "decorator",
@@ -51,7 +51,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "06d06924772d90ce3842fc995f9502f4ace0436d",
@@ -63,21 +63,21 @@
      "findings": [
       {
        "id": "F002",
-       "agent": "data",
+       "role": "data",
        "cell": "K-9/a2",
        "severity": "low",
        "category": "wrong",
        "title": "exit z096 is spelled Beaucidine in the zone's name data"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-22",
     "how": "review 2: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
@@ -88,7 +88,7 @@
       "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
       "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
       "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
-      "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+      "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
       "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
      },
      "decorator": {
@@ -96,7 +96,7 @@
       "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
       "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
       "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
-      "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+      "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
       "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
      }
     }
@@ -107,10 +107,10 @@
    "by": "zone-reviewer",
    "at": "2026-12-22",
    "why": "zone review 1.1",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "5cd6f5bc6ddb223c05687a8305f89b634c0a34eb",
@@ -122,20 +122,20 @@
      "findings": [
       {
        "id": "F002",
-       "agent": "data",
+       "role": "data",
        "cell": "K-9/a2",
        "severity": "low",
        "category": "wrong",
        "title": "exit z096 is spelled Beaucidine in the zone's name data"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "reviews": 1,
    "zone": [
     1,
-    1
+    0
    ],
    "redo": [
     "cartographer",
@@ -151,7 +151,7 @@
     "at": "2026-12-22",
     "how": "review 1: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
@@ -162,7 +162,7 @@
       "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
       "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
       "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
-      "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+      "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
       "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
      },
      "decorator": {
@@ -170,7 +170,7 @@
       "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
       "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
       "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
-      "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+      "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
       "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
      }
     }

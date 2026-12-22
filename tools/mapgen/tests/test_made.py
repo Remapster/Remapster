@@ -201,7 +201,7 @@ class Replays(Base):
     def test_exclude_notes_are_inputs_of_the_replay(self):
         """Only what an exclude note marks counts: not its words, nor another kind of note."""
         def notes(*ns):
-            self.write('cartographer.notes.json', json.dumps({'notes': [
+            self.write('cartographer.feedback.json', json.dumps({'remarks': [
                 {'id': f'n{i}', 'text': t, 'kind': k, 'applies_to': at} for i, (k, t, at) in enumerate(ns)]}))
         self.write('trim.json', '{"layers": []}\n')
         img = self.write('heightmap.L0.webp', '', self.b.extract)
@@ -212,7 +212,7 @@ class Replays(Base):
         notes(('exclude', 'the house', {'sub_area': 7}))
         self.assertEqual(MADE.holds(self.b, 'extract'), ['new exclude notes'])
         late = [w for _, w in XR.warnings(self.place(), [img]) if 'replay is older' in w]
-        self.assertEqual(late, ["the replay is older than the owner's exclude notes; run `mapgen extract build 900`"])
+        self.assertEqual(late, ["the replay is older than the editors' exclude remarks; run `mapgen extract build 900`"])
         MADE.record(self.b, 'extract')
         notes(('exclude', 'leave the house out', {'sub_area': 7}), ('draw', 'the alley', {'sub_area': 5}))
         self.assertEqual(MADE.holds(self.b, 'extract'), [])

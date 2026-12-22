@@ -1,6 +1,6 @@
-# Installing the map pipeline
+# Installing mapgen
 
-What you need to run `tools/mapgen` (the map pipeline) and its role agents on Windows, Linux or macOS. The commands and the pipeline itself are described in [`tools/mapgen/README.md`](../../tools/mapgen/README.md).
+What you need to run `tools/mapgen` (mapgen) and the sessions of its roles on Windows, Linux or macOS. The commands and mapgen itself are described in [`tools/mapgen/README.md`](../../tools/mapgen/README.md).
 
 Only Linux is tested. Steps marked **(not verified)** come from the tools' own documentation and have not been run on that system yet. If you run them, fix this page with what actually worked.
 
@@ -9,7 +9,7 @@ Only Linux is tested. Steps marked **(not verified)** come from the tools' own d
 | Tool | Needed for |
 |---|---|
 | uv, with Python 3.12 or newer | everything |
-| The Python packages below | everything; `ximap.py` in an agent's sandbox needs only numpy and Pillow |
+| The Python packages below | everything; `ximap.py` in a role's sandbox needs only numpy and Pillow |
 | `rsvg-convert` (librsvg) | `compose`, `picture`, the vector map types of `ximap`, the style previews |
 | A C++ compiler (g++ or clang++) | `build-recast`, once per checkout |
 | A headless OpenGL context (moderngl) | `texture` and `extract`, the texture and height maps; their tests skip without one |
@@ -21,7 +21,7 @@ Node is not needed. Nothing in the repository runs JavaScript.
 
 ## 1. uv and Python
 
-uv runs the pipeline with its packages in a cached environment, so nothing is installed into your system Python. It fetches a Python if you don't have one.
+uv runs mapgen with its packages in a cached environment, so nothing is installed into your system Python. It fetches a Python if you don't have one.
 
 | OS | Install |
 |---|---|
@@ -59,7 +59,7 @@ Check with `rsvg-convert --version`. On Windows the DLLs it needs sit beside it 
 
 `ximap` (SPEC 26) runs the same commands in PowerShell, cmd and bash. **(not verified on Windows; checked with PowerShell 7.7 on Linux)**
 
-- **Commas.** PowerShell 7 passes `1200,640`, `--maps texture,original` and uv's `--with numpy,pillow` as one word each. If an older Windows PowerShell 5.1 splits them, ximap still reads `1200 640` as one corner and `--maps texture original` as two types. uv's `--with` can also be written `--with numpy --with pillow`.
+- **Commas.** PowerShell 7 passes `1200,640`, `--maps texture,gamemap` and uv's `--with numpy,pillow` as one word each. If an older Windows PowerShell 5.1 splits them, ximap still reads `1200 640` as one corner and `--maps texture gamemap` as two types. uv's `--with` can also be written `--with numpy --with pillow`.
 - **Paths.** `--out` takes `C:\...` and `build/...` alike. Don't end a quoted path with a backslash (`"C:\x\views\"`): leave it off.
 - **Drives.** A sandbox only ever reads its own folder. The repository and the work root may sit on different drives.
 - **Long paths.** A picture's name is up to about 100 characters. Keep the work root short (`C:\work`), or turn on Windows' long paths, so a run folder's `views\` stays under 260 characters.
@@ -97,7 +97,7 @@ Check with `uv run --with moderngl python -c "import moderngl; print(moderngl.cr
 
 ## 5. The FFXI client
 
-The pipeline reads the game's files and never writes them. The client's folder is a machine setting and is never committed. Give it one of three ways:
+mapgen reads the game's files and never writes them. The client's folder is a machine setting and is never committed. Give it one of three ways:
 
 - the `FFXI_DIR` environment variable:
   - bash, zsh: `export FFXI_DIR='/path/to/FINAL FANTASY XI'`
@@ -110,17 +110,17 @@ The pipeline reads the game's files and never writes them. The client's folder i
 
 On Linux and macOS the client usually lives in a Wine prefix, for example `~/.wine/drive_c/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI`.
 
-Everything the pipeline writes outside git (the runs, the caches rebuilt from the DATs, archived runs) goes to one folder, the work root. Set it with `workDir` in the same `local.settings.json`; without it the work root is `build/` in the repository, which git ignores. A relative path is taken from the repository, and `~` is expanded. `workDirCapacity` (a number, in GB) is optional: when the work root is at 90% of it or more, `archive --sweep` deletes the oldest archived runs until it is at 50%. Without it the same rule applies to the disk that holds the work root.
+Everything mapgen writes outside git (the runs, the caches rebuilt from the DATs, archived runs) goes to one folder, the work root. Set it with `workDir` in the same `local.settings.json`; without it the work root is `build/` in the repository, which git ignores. A relative path is taken from the repository, and `~` is expanded. `workDirCapacity` (a number, in GB) is optional: when the work root is at 90% of it or more, `archive --sweep` deletes the oldest archived runs until it is at 50%. Without it the same rule applies to the disk that holds the work root.
 
 ```json
 {"ffxi_dir": "C:/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI",
  "workDir": "D:/remapster-work",
  "workDirCapacity": 75,
- "owner": "Akaden",
+ "editor": "Akaden",
  "bot": "Bev"}
 ```
 
-`owner` is the name under which this computer's runs go into the maps' history in git, and `bot`, optional, the agent that runs the pipeline for you. Names only, no email address. `mapgen doctor` says when `owner` is missing.
+`editor` is the name under which this computer's runs go into the roles' history in git, and `bot`, optional, the agent that runs mapgen for you. Names only, no email address. `mapgen doctor` says when `editor` is missing, and names a key of before 2026-12-22 that is still there.
 
 `python -m tools.mapgen workdir` prints the work root. Renders and decoded images are Square Enix data, so they stay there and are never committed.
 
@@ -163,4 +163,4 @@ gh --version
 uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m unittest discover -s tools/mapgen/tests -t .
 ```
 
-Tests that need OpenGL or `rsvg-convert` skip without them. The Lower Jeuno texture tests (`test_texture.LowerJeunoTextureMapTests`) run whenever OpenGL works, and need the client and a built 245: run `build-recast` and `all 245` first, or expect those three to fail in a fresh checkout.
+Tests that need OpenGL or `rsvg-convert` skip without them. The Lower Jeuno texture tests (`test_texture.LowerJeunoTextureMapTests`) run whenever OpenGL works, and need the client and a built 245: run `build-recast` and `setup 245` first, or expect those three to fail in a fresh checkout.

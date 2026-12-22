@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-21",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-21",
      "reviewed": {
       "decor.svg": "7fccffda041f9869b09e6b0b28b38acee6c58a82",
@@ -23,7 +23,7 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "F-3/d4",
        "severity": "low",
        "category": "readability",
@@ -31,15 +31,15 @@
       },
       {
        "id": "F002",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "L-4/c2",
-       "severity": "med",
+       "severity": "medium",
        "category": "missing",
        "title": "Acolyte Hostel ridge has gaps on its east and west sides"
       },
       {
        "id": "F003",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "F-5/c3",
        "severity": "low",
        "category": "design",
@@ -47,7 +47,7 @@
       },
       {
        "id": "F004",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "H-5/b4",
        "severity": "low",
        "category": "readability",
@@ -55,7 +55,7 @@
       },
       {
        "id": "F005",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "J-5/a2",
        "severity": "low",
        "category": "correctness",
@@ -63,14 +63,62 @@
       },
       {
        "id": "F006",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "G-12/a3",
        "severity": "low",
        "category": "design",
        "title": "Road south to the other half of Windurst Waters is not shown"
       }
      ],
-     "notes": {},
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "0daf4bc8b8180f5d9d0f8b7e943176cac882d8aa",
+      "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb",
+      "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
+      "map.svg": "0a7e71b52c31b4ba10f2ec6906882e9352b8bc99"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "G-6/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Pond banks with no shore line at the water's edge north of the Optistery"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Pond fill fades almost to the floor's tone near its edges"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "K-4/a2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Hostel ridge drawn as a floored band that reach reports as an island"
+      }
+     ],
+     "remarks": {},
      "redo": [
       "cartographer",
       "decorator",
@@ -86,54 +134,6 @@
      "round": 2,
      "at": "2026-12-21",
      "reviewed": {
-      "decor.svg": "0daf4bc8b8180f5d9d0f8b7e943176cac882d8aa",
-      "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb",
-      "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
-      "map.svg": "0a7e71b52c31b4ba10f2ec6906882e9352b8bc99"
-     },
-     "sent_back": true,
-     "findings": [
-      {
-       "id": "F007",
-       "agent": "cartographer",
-       "cell": "G-6/c2",
-       "severity": "med",
-       "category": "missing",
-       "title": "Pond banks with no shore line at the water's edge north of the Optistery"
-      },
-      {
-       "id": "F008",
-       "agent": "compose",
-       "cell": "G-6/b3",
-       "severity": "low",
-       "category": "readability",
-       "title": "Pond fill fades almost to the floor's tone near its edges"
-      },
-      {
-       "id": "F009",
-       "agent": "cartographer",
-       "cell": "K-4/a2",
-       "severity": "med",
-       "category": "wrong",
-       "title": "Hostel ridge drawn as a floored band that reach reports as an island"
-      }
-     ],
-     "notes": {},
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 3,
-     "at": "2026-12-21",
-     "reviewed": {
       "decor.svg": "e09ceda1ac43eb1fc1b4f1287a43b081acc989b3",
       "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
       "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
@@ -143,21 +143,21 @@
      "findings": [
       {
        "id": "F008",
-       "agent": "compose",
+       "role": "compose",
        "cell": "G-6/b3",
        "severity": "low",
        "category": "readability",
        "title": "Pond fill fades almost to the floor's tone near its edges"
       }
      ],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-21",
     "how": "review 3: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
@@ -168,7 +168,7 @@
       "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
       "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
       "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-      "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+      "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
       "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
      },
      "decorator": {
@@ -176,7 +176,7 @@
       "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
       "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
       "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-      "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+      "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
       "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
      }
     }

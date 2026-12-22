@@ -2,7 +2,7 @@
 
 Two things say so, and both end up as the same list of ops (`ops`):
 - a `notfloor` op in any layer of trim.json: `box`, `source`, `ids` or `names`, with `h` and `why`;
-- an `exclude` note of the owner's (surveyor.notes.json or cartographer.notes.json) that applies to a `sub_area` (the
+- an `exclude` remark of the editors (surveyor.feedback.json or cartographer.feedback.json) that applies to a `sub_area` (the
   whole room, as in notes.excluded: a `box` beside it only says where the room is) or to a `box`, with an optional `h`.
 
 An op holds for the whole map, whichever layer it is in, and all its keys must hold:
@@ -32,11 +32,11 @@ PART_YALM2 = 1.0            # smaller scraps of an op are not listed, unless it 
 
 
 def ops(bundle, trim):
-    """[{by, why, and the KEYS given}] of the trim's notfloor ops and the owner's exclude notes."""
+    """[{by, why, and the KEYS given}] of the trim's notfloor ops and the editors' exclude remarks."""
     from . import notes as N
     from .layout import units_box
     out = []
-    for lay in (trim or {}).get('layers', []):
+    for lay in (trim or {}).get('trims', []):
         for i, op in enumerate(lay.get('ops', [])):
             if op.get('op') == 'notfloor':
                 out.append({'by': f'{lay["name"]}.ops[{i}]', 'why': op.get('why', ''),
@@ -170,7 +170,7 @@ def text(rs):
     """rows as text, '' for none."""
     if not rs:
         return ''
-    lines = ['', 'not floor (notfloor ops and exclude notes; left out of every figure above): by | keys | reached floor '
+    lines = ['', 'not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor '
              'taken out m.u.² | why']
     for r in rs:
         keys = ' '.join(f'{k} {json.dumps(r[k])}' for k in KEYS if k in r)
@@ -311,7 +311,7 @@ def candidates_text(cs):
     todo = [c for c in cs if not c['marked']]
     if todo:
         lines += ['', 'Look at each before you mark it (a stair landing or a balcony is floor). An op to paste for '
-                  '`mg extract trim <map> add-op <layer>`, with the why filled in. A piece is only the part of a thing that '
+                  '`mg extract trim <map> add-op <trim>`, with the why filled in. A piece is only the part of a thing that '
                   'lies over other floor; the rest may count as level 0, so widen the box to take it all. `names` or '
                   '`ids` take the floor on the whole mesh, which may be a whole shop and not only its ornament: keep `h` '
                   'with them.']

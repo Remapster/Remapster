@@ -35,7 +35,7 @@ DEFAULTS = {
     'cut_above': 3.0,      # yalms above the cut surface that the level renders keep
     'theme_kind': None,    # town | field | dungeon; None = from ZONE_KIND
     'art_style': None,     # line | field | dark; None = from ART_STYLE
-    'client_style': 'auto',  # mask style for the client map; auto = dark if the map's border is dark, else line
+    'client_style': 'auto',  # mask style for the game map; auto = dark if the map's border is dark, else line
     'water_terrain': 9,
 }
 

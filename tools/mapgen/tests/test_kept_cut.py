@@ -32,7 +32,7 @@ small = functools.partial(X.cut_raster, g=512)          # a quarter of a view's 
 
 
 def trim_of(*ops, target=({},), **layer):
-    return {'format': 'remapster-trim/1', 'layers': [
+    return {'format': 'remapster-trim/2', 'trims': [
         {'name': 'L0', 'why': 'all', 'target': list(target), 'ops': [CUT, *ops], **layer}]}
 
 
@@ -57,9 +57,9 @@ class KeptCutTests(unittest.TestCase):
     def cut(self, trim, new):
         """The kept cut of the trim's first layer: the one worked out from today's floor, and made again or not."""
         with mock.patch.object(X, 'cut_raster', side_effect=small) as made:
-            got = X.kept_cut(self.b, trim, trim['layers'][0])
+            got = X.kept_cut(self.b, trim, trim['trims'][0])
         self.assertEqual(made.call_count, int(new))
-        want = small(trim['layers'][0], X.floor_spans(self.b, trim), self.b.frame())
+        want = small(trim['trims'][0], X.floor_spans(self.b, trim), self.b.frame())
         np.testing.assert_array_equal(got, want)
         self.assertEqual(got.dtype, want.dtype)
         return got
@@ -71,7 +71,7 @@ class KeptCutTests(unittest.TestCase):
         a = self.cut(trim_of(), True)
         self.assertGreater(np.ptp(a), 5)                              # the bridge's floor is in it
         with mock.patch.object(X, 'floor_spans', side_effect=AssertionError('read the spans')):
-            X.kept_cut(self.b, trim_of(), trim_of()['layers'][0])
+            X.kept_cut(self.b, trim_of(), trim_of()['trims'][0])
         self.assertIsNone(X.kept_cut(self.b, trim_of(), {'name': 'L0', 'target': [{}], 'ops': []}))
         # a drop or a keep takes triangles, not floor: the cut stays, and is still the right one
         for op in ({'op': 'drop', 'ids': ['0:1'], 'why': 'x'}, {'op': 'keep', 'box': BRIDGE, 'why': 'x'}):
@@ -86,17 +86,17 @@ class KeptCutTests(unittest.TestCase):
             self.assertFalse(np.array_equal(self.cut(trim, True), a))
             self.cut(trim, False)
         lower = trim_of()
-        lower['layers'][0]['ops'] = [{**CUT, 'above': 1.5}]
+        lower['trims'][0]['ops'] = [{**CUT, 'above': 1.5}]
         self.assertFalse(np.array_equal(self.cut(lower, True), a))
 
     def test_floor_marked_as_none(self):
-        """A notfloor op, in this layer or another, and the owner's exclude notes: added, changed and taken back."""
+        """A notfloor op, in this layer or another, and the editors' exclude remarks: added, changed and taken back."""
         a = self.cut(trim_of(), True)
         op = {'op': 'notfloor', 'box': BRIDGE, 'h': [5, 7], 'why': 'a beam'}
         b = self.cut(trim_of(op), True)
         self.assertFalse(np.array_equal(a, b))
         other = trim_of()
-        other['layers'].append({'name': 'L1', 'why': 'x', 'target': [{}], 'ops': [op]})
+        other['trims'].append({'name': 'L1', 'why': 'x', 'target': [{}], 'ops': [op]})
         np.testing.assert_array_equal(self.cut(other, False), b)      # the same floor is marked
         write_notes(self.b, 'cartographer')
         self.cut(trim_of(), False)
@@ -132,7 +132,7 @@ class KeptCutTests(unittest.TestCase):
         self.assertFalse(np.array_equal(*cuts))
 
     def test_the_code(self):
-        """Any module of the pipeline that is edited: a copy of its folder stands in for it here."""
+        """Any module of mapgen that is edited: a copy of its folder stands in for it here."""
         for name in ('extract.py', 'notfloor.py', 'raster.py'):
             with open(os.path.join(self.tmp.name, name), 'w') as fh:
                 fh.write('a')

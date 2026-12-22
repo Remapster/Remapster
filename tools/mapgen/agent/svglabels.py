@@ -3,14 +3,14 @@ set/add/rm, room, inside and decor-vs-drawing. svgq.py loads this file from besi
 command here reports and refuses nothing but wrong arguments.
 
 The rules the reports measure against (Akaden, 2026-12-19): a shop's leader ends on its room's data floor (the
-sub-area's floor); it may cross one line (its own room's outline, or the street edge when the room lies under it); it
+room's floor); it may cross one line (its own room's outline, or the street edge when the room lies under it); it
 never runs along a line (closer than ALONG_PX for longer than ALONG_LEN px) nor beside another leader (closer than
 BESIDE_PX). Landmarks always stay: a label wraps, drops one class, or moves out with a leader. No grid line runs
 through a label's text.
 
-The data, found beside the drawing, in its folder's parent or beside svgq.py: features.geojson (sub-area boxes, doors,
+The data, found beside the drawing, in its folder's parent or beside svgq.py: features.geojson (the rooms' boxes, doors,
 markers) and each room's floor as baked, with its level and height, from walkable.geojson (the repository) or, when that
-is absent, rooms.geojson (its interior features only, in px, for a sandbox). A sub-area box is not the room's floor: it
+is absent, rooms.geojson (its interior features only, in px, for a sandbox). A room's box there is not the room's floor: it
 is the trigger at the door and covers 0-9% of the room. Where only the box is known the floor is unknown: the reports
 say so, judge no leader's end by it, match outlines by name only, and suggest no anchor.
 """
@@ -503,13 +503,13 @@ def leader_notes(r):
     if e.get('room') is not None:
         if e.get('on_room_floor') is None:
             out.append(f'room {e["room"]}{guess}: whether it ends on the data floor is not known ('
-                       + e.get('room_floor_source', 'unknown: features.geojson has no such sub-area')
+                       + e.get('room_floor_source', 'unknown: features.geojson has no such room')
                        .removeprefix('unknown: ') + ')')
         elif e['on_room_floor']:
             out.append(f'ends on room {e["room"]}\'s data floor{guess}')
         else:
             out.append(f'ends {e["room_floor_px"]:g} px off room {e["room"]}\'s data floor{guess}'
-                       + (f' (on sub-area {", ".join(map(str, e["sub_areas"]))})' if e['sub_areas'] else '')
+                       + (f' (on room {", ".join(map(str, e["sub_areas"]))})' if e['sub_areas'] else '')
                        + ': `svgq room` gives a point on it')
     if not e['floor']:
         out.append('ends on no drawn floor')
@@ -636,7 +636,7 @@ def full_text(r):
     out = [f'{r.get("type") or "-"}, class {r.get("class")} ({r.get("size_px")} px), anchor '
            f'{" ".join(Q.fmt(v) for v in r["anchor"]) if r.get("anchor") else "-"}'
            + (f', room {r["room"]}' if r.get('room') is not None else '')
-           + (f', on sub-area {", ".join(map(str, r["sub_areas"]))}' if r.get('sub_areas') else '')]
+           + (f', on room {", ".join(map(str, r["sub_areas"]))}' if r.get('sub_areas') else '')]
     if r.get('leader'):
         out.append('leader ' + ' '.join(f'{Q.fmt(x)},{Q.fmt(y)}' for x, y in r['leader']))
     if r.get('clearance'):
@@ -1199,7 +1199,7 @@ def room_text(x):
 def _no_floor(data):
     """'' or the sub-areas no file gives a floor for: a point may lie in one of them."""
     none = [str(k) for k, r in sorted(data.rooms.items()) if r['floor'] is None]
-    return f'; not known: the floor of sub-area {", ".join(none)} (it may be there)' if none else ''
+    return f'; not known: the floor of room {", ".join(none)} (it may be there)' if none else ''
 
 
 def cmd_room(a):
@@ -1212,7 +1212,7 @@ def cmd_room(a):
         pass
     scene = Scene(ds, labels, (), [lpath] if lpath else [])
     if not scene.data.rooms:
-        raise Q.Wrong('no sub-areas: no features.geojson beside the files (or it has no sub_area)')
+        raise Q.Wrong('no rooms: no features.geojson beside the files (or it has no sub_area)')
     if a.at:
         p = Point(*a.at)
         rs = scene.data.rooms_at(p, tol=2.0)
@@ -1223,7 +1223,7 @@ def cmd_room(a):
             rs = [r for r in scene.data.rooms.values() if r['box'].distance(p) <= 2.0]
             if not rs:
                 raise Q.Wrong(f'which room is at {Q.fmt(a.at[0])},{Q.fmt(a.at[1])} is not known: no '
-                              f'{" or ".join(FLOORS)} here gives the rooms\' floors. Give the sub-area: '
+                              f'{" or ".join(FLOORS)} here gives the rooms\' floors. Give the room: '
                               + ', '.join(str(k) for k in sorted(scene.data.rooms)))
         if not rs:
             near = min(known, key=lambda r: r['floor'].distance(p))
@@ -1231,11 +1231,11 @@ def cmd_room(a):
                           f'{near["sub_area"]}, {near["floor"].distance(p):.0f} px away' + _no_floor(scene.data))
     else:
         if a.id is None:
-            raise Q.Wrong('give a sub-area (room 455, or room-455) or --at X Y')
+            raise Q.Wrong('give a room (455, or room-455) or --at X Y')
         key = re.sub(r'^room-', '', str(a.id))
         r = scene.data.room(key)
         if r is None:
-            raise Q.Wrong(f'no sub-area {a.id}; there are {", ".join(str(k) for k in sorted(scene.data.rooms))}')
+            raise Q.Wrong(f'no room {a.id}; there are {", ".join(str(k) for k in sorted(scene.data.rooms))}')
         rs = [r]
     rows = [room_report(r, scene) for r in rs]
     text = []
@@ -1437,7 +1437,7 @@ def add_parsers(sub, common):
     s.add_argument('-l', '--labels', help='the labels.json (default out/labels.json, else labels.json)')
     s.add_argument('--label', action='append', help='only this label (repeatable)')
     s = sub.add_parser('room', parents=[common], help='a room: data floor, outline, markers, height, stacked rooms')
-    s.add_argument('id', nargs='?', help='the sub-area (455 or room-455)')
+    s.add_argument('id', nargs='?', help='the room (455 or room-455)')
     s.add_argument('--at', type=float, nargs=2, metavar=('X', 'Y'), help='or the rooms whose data floor holds this point')
     s.add_argument('-l', '--labels', help='the labels.json, for the labels in the room')
     s = sub.add_parser('inside', parents=[common], help='whether points lie inside an element (open lines closed)')

@@ -90,7 +90,7 @@ def busy():
     ids = range(1, 17)
     zone_json(repo, 900, 'Rehearsal Halls', ids, {1: 'Upper hall', 2: 'Lower hall', 4: 'Bell tower', 6: 'East wing'})
     maps = {}
-    told = {'step': 'debrief', 'start': ago(9500), 's': 14.0, 'ok': True, 'cost_usd': 0.18, 'sessions': 4, 'from_notes': 0,
+    told = {'step': 'debrief', 'start': ago(9500), 's': 14.0, 'ok': True, 'cost_usd': 0.18, 'sessions': 4, 'from_reports': 0,
             'part': 1}
     for k in (1, 2, 3):                           # completed: the zone's debrief is still to come
         write_map(repo, f'900/{k}', done_roles(9000 - k * 600, k - 1), 'ended',

@@ -29,7 +29,7 @@
                                                                           anchor, best first
     svgq leaders [--label ID]                                             each leader: where it ends, what it crosses,
                                                                           runs along or runs beside
-    svgq room   (SUB-AREA | --at X Y)                                     a room: its data floor, drawn outline,
+    svgq room   (ROOM | --at X Y)                                         a room: its data floor, drawn outline,
                                                                           markers, height, doors, stacked rooms, and
                                                                           a point for its label
     svgq inside ID X Y [X Y ...]                                          whether points lie inside an element
@@ -1330,7 +1330,7 @@ def text_of(text):
         return zone_name(args.get('zone'))           # None: the repository is not here
     if key in STRINGS:
         return STRINGS[key].format(**{k: v for k, v in args.items() if not isinstance(v, dict)})
-    return None                                    # a text only the pipeline knows
+    return None                                    # a text only mapgen knows
 
 
 def wrap(text, width, size):
@@ -1357,7 +1357,7 @@ def label_class(lab):
 
 def label_layout(lab):
     """{x, y, cx, cy, size, lines, box (x0, y0, x1, y1), rotate} of a label in px, as compose lays it out (draw.py's
-    label_layout at 4 px a map unit), or None without an anchor or with a text only the pipeline knows."""
+    label_layout at 4 px a map unit), or None without an anchor or with a text only mapgen knows."""
     a = lab.get('anchor') or {}
     if 'map' not in a:
         return None

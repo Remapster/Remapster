@@ -242,7 +242,7 @@ def svg(groups):
 def once(groups, layers, frame):
     """The layers' lines, each wall that several of them have only once (combine.once)."""
     groups, n = K.once(groups, [lay.walk for lay in layers], frame['s'] * 4)
-    log.info('walls: %d lines another layer has too are left out', n)
+    log.info('walls: %d lines another trim has too are left out', n)
     return groups
 
 

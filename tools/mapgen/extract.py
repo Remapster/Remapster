@@ -6,8 +6,8 @@ them without the agent. The visibility target is our own Recast bake: every reac
 of the sub-area bakes. A span is visible in a layer when the top surface over it is at most TOL above the span's floor.
 
 trim.json:
-    {"format": "remapster-trim/1",
-     "layers": [{"name": "L0", "why": "...",
+    {"format": "remapster-trim/2",
+     "trims": [{"name": "L0", "why": "...",
                  "target": [selector, ...], "exclude": [selector, ...],
                  "ops": [{"op": "cut", "above": 3.0, "box": [u0, v0, u1, v1], "why": "..."},
                          {"op": "cut", "h": 12.0, ...},
@@ -32,7 +32,7 @@ highest target floor per pixel, filled from the nearest floor and smoothed over 
   a `box`, a `source` (main, sub, sa<id>), `ids` or `names` (the floor lying on those meshes), all given keys must
   hold, with `h` and `why`, and it holds for the whole map, whichever layer it is in. The spans leave `reached` as a
   vehicle's do, and the `walkable` stage leaves them out too, so they leave the level height maps, compose's tone and
-  the brief; `build` reruns `walkable` and `heights` when these ops changed. The owner's `exclude` notes on a sub-area
+  the brief; `build` reruns `walkable` and `heights` when these ops changed. The editors' `exclude` remarks on a sub-area
   or a box count as such ops (tools/mapgen/notfloor.py). It changes no pixel: add a `drop` to take the object away.
 A mesh id is "<source>:<placement>": source 0 is the zone DAT, otherwise the sub-area; the placement indexes the DAT's
 object list. Box is (u0, v0, u1, v1) in map units, h in yalm, up positive.
@@ -88,6 +88,7 @@ SMOOTH_YALM = 2.0
 VIEW_PX = 1200
 CUTS = 4                    # layer cuts kept for the next picture (kept_cut)
 TRIM = 'trim.json'
+FORMAT = 'remapster-trim/2'                 # trim.json's
 OUT_DIR = 'extract'
 FLOOR = 'floor.geojson'     # the surveyor's floor that is not walkable (SPEC 18), next to the layer maps
 FLOOR_MIN = 9.0             # yalm²: smaller unreached pieces are furniture, posts and kerbs (svgread's hole size)
@@ -149,7 +150,7 @@ def floor_spans(bundle, trim=None, sc=None):
     """Every floor and water span of the main and sub-area bakes: dict of u, v (map units), h, source name, level,
     reached (dry floor only), was_reached (the same before the marks below), water, vehicle, notfloor and the bake cell
     i, j. Floor on a vehicle (the `trim`'s scenery boxes) is not reached: it is not the place's floor. Nor is what a
-    `notfloor` op or an `exclude` note marks (notfloor.mark; only with a trim, {'layers': []} for the notes alone). `sc`
+    `notfloor` op or an `exclude` remark marks (notfloor.mark; only with a trim, {'trims': []} for the notes alone). `sc`
     saves loading the scene for ops by mesh."""
     frame = bundle.frame()
     rz = R.load(bundle, ('level', 'reached'))
@@ -179,7 +180,7 @@ def floor_spans(bundle, trim=None, sc=None):
     out['cell_u2'] = (float(cs) * frame['s']) ** 2
     out['was_reached'] = out['reached'].copy()
     out['vehicle'] = np.zeros(len(out['u']), bool)
-    for op in vehicles(trim or {'layers': []}):
+    for op in vehicles(trim or {'trims': []}):
         out['vehicle'] |= in_box(out['u'], out['v'], op['box']) & (
             (out['h'] >= op['h'][0]) & (out['h'] <= op['h'][1]) if 'h' in op else True)
     out['reached'] &= ~out['vehicle']
@@ -190,14 +191,14 @@ def floor_spans(bundle, trim=None, sc=None):
 
 def vehicles(trim):
     """The scenery ops that mark floor in a box (and h range) as a vehicle's deck: an airship, a boat."""
-    return [op for lay in trim['layers'] for op in lay.get('ops', []) if op['op'] == 'scenery' and 'box' in op]
+    return [op for lay in trim['trims'] for op in lay.get('ops', []) if op['op'] == 'scenery' and 'box' in op]
 
 
 def read_trim(bundle, path=None):
     """The trim at `path`, by default zones/<zone>/<id>/trim.json; no layers when there is none."""
     p = path or os.path.join(bundle.zone, TRIM)
     if not os.path.exists(p):
-        return {'format': 'remapster-trim/1', 'layers': []}
+        return {'format': FORMAT, 'trims': []}
     with open(p, encoding='utf-8') as fh:
         return json.load(fh)
 
@@ -211,10 +212,10 @@ def working_trim(bundle):
 
 
 def layer_named(trim, name):
-    for lay in trim['layers']:
+    for lay in trim['trims']:
         if lay['name'] == name:
             return lay
-    raise SystemExit(f'no layer {name!r} in {TRIM}; layers: {", ".join(x["name"] for x in trim["layers"]) or "none"}')
+    raise SystemExit(f'no trim {name!r} in {TRIM}; trims: {", ".join(x["name"] for x in trim["trims"]) or "none"}')
 
 
 # ---- selection -----------------------------------------------------------------------------------------------------
@@ -300,7 +301,7 @@ def kept_cut(bundle, trim, layer):
     nav = sorted(glob.glob(os.path.join(glob.escape(os.path.dirname(bundle.path('nav', '-'))), '*.npz')))
     if not nav:                                       # nothing to tell a changed bake by
         return cut_raster(layer, floor_spans(bundle, trim), bundle.frame())
-    # any module of the pipeline: which ones the floor goes through is easy to get wrong, and a new cut takes a second
+    # any module of mapgen: which ones the floor goes through is easy to get wrong, and a new cut takes a second
     code = sorted(glob.glob(os.path.join(glob.escape(os.path.dirname(os.path.abspath(__file__))), '*.py')))
     of = [layer.get('target'), layer.get('exclude'), [op for op in layer['ops'] if op['op'] == 'cut'], vehicles(trim),
           [{k: v for k, v in op.items() if k not in ('by', 'why')} for op in NF.ops(bundle, trim)], bundle.frame(),
@@ -531,8 +532,8 @@ def survey(bundle, sp, per, trim):
     pick = np.zeros(len(sp['u']), bool)
     layers_of = np.zeros(len(sp['u']), np.int64)
     off = sp['vehicle'] | sp.get('notfloor', False)
-    names = [lay['name'] for lay in trim['layers']]
-    for bit, lay in enumerate(trim['layers']):
+    names = [lay['name'] for lay in trim['trims']]
+    for bit, lay in enumerate(trim['trims']):
         surf = floor_surface(sp, targets(lay, sp), frame, 2048)
         m = per[lay['name']][2] & ~sp['reached'] & ~off & (np.abs(sp['h'] - surf[rr, cc]) <= near)
         pick |= m
@@ -679,7 +680,7 @@ def layer_tops(bundle, sc, sp, trim, ctx):
     """{layer: its top surface height on the height grid}, as build writes them."""
     frame = bundle.frame()
     g = grids(frame['s'])['height']
-    return {lay['name']: render_layer(sc, lay, sp, frame, g, ctx=ctx)[1] for lay in trim['layers']}
+    return {lay['name']: render_layer(sc, lay, sp, frame, g, ctx=ctx)[1] for lay in trim['trims']}
 
 
 # ---- pictures ------------------------------------------------------------------------------------------------------
@@ -824,7 +825,7 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
     try:
         if kind == 'cover':
             if layer is None:
-                raise SystemExit('cover needs a layer')
+                raise SystemExit('cover needs a trim')
             summ, status, hider, vis, _ = coverage(sc, layer, sp, frame, ctx)
             rgb, _, _ = render_layer(sc, layer, sp, frame, px, v, ctx)
             rgb = filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx)
@@ -897,8 +898,8 @@ def rooms_summary(rooms):
     if not rooms:
         return []
     bad = [r for r in rooms if r['flag']]
-    lines = [f'\nrooms (each sub-area\'s reached floor): visible in some layer, lowest first; {len(bad)} under '
-             f'{FLAG:.0%} (FLAG, report only: say why in handoff.json). Per layer: share of the room shown there. '
+    lines = [f'\nrooms (the reached floor of each): visible in some trim, lowest first; {len(bad)} under '
+             f'{FLAG:.0%} (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. '
              '`extract rooms` has more.']
     for r in rooms:
         tag = room_tag(r)
@@ -907,13 +908,13 @@ def rooms_summary(rooms):
             (f', lower under {",".join(map(str, st["under"]))}' if st['under'] else '')
         th = r.get('top_hider')
         lines.append(f'  {r["room"]} {r["visible_share"]:.3f}{tag}: ' +
-                     (', '.join(f'{k} {v["visible"]:.3f}' for k, v in r['layers'].items()) or 'in no layer') + stack +
+                     (', '.join(f'{k} {v["visible"]:.3f}' for k, v in r['layers'].items()) or 'in no trim') + stack +
                      (f'; hidden most by {th["id"]} {th["mesh"]} in {th["layer"]}' if th and r['flag'] else ''))
     return lines
 
 
 def summary_text(summs, tot=None, rooms=None):
-    lines = ['layer | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²',
+    lines = ['trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²',
              '---|---|---|---|---|---|---|---']
     for s in summs:
         lines.append(f'{s["layer"]} | {s["target_u2"]} | {s["bare_u2"]} | {s["visible_share"]:.4f} | '
@@ -924,8 +925,8 @@ def summary_text(summs, tot=None, rooms=None):
     if tot:
         lines.append(f'all reached floor: {tot["reached_u2"]} m.u.² (bare {tot["bare_u2"]} left out), visible in a '
                      f'layer {tot["visible_share"]:.4f}, '
-                     f'in no layer\'s target {tot["untargeted_share"]:.4f}; by bake {tot["by_source"]}; unreached floor '
-                     f'visible in a layer {tot["unreached_floor_visible_share"]:.4f}')
+                     f'in no trim\'s target {tot["untargeted_share"]:.4f}; by bake {tot["by_source"]}; unreached floor '
+                     f'visible in a trim {tot["unreached_floor_visible_share"]:.4f}')
     for s in summs:
         if s['hiders']:
             lines.append(f'\n{s["layer"]}: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, '
@@ -950,15 +951,15 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=N
     ctx = ctx or context()
     summs, per, left = [], {}, None
     try:
-        h_all = bare_heights(sc, sp, frame, ctx) if trim['layers'] else None
+        h_all = bare_heights(sc, sp, frame, ctx) if trim['trims'] else None
         seen = np.zeros(len(sp['u']), bool)
-        for lay in trim['layers']:
+        for lay in trim['trims']:
             s, st, hd, vis, (rgb, h, _) = coverage(sc, lay, sp, frame, ctx, h_all=h_all)
             summs.append(s)
             if rooms:
                 seen |= LO.shown(h, sp, TOL)
             per[lay['name']] = (st, hd, vis, (rgb, None, None))      # build draws the colour; the rest is 134 MB
-        if rooms and trim['layers']:
+        if rooms and trim['trims']:
             try:
                 left = LO.report(sp, seen, frame['s'], h_all, TOL)
             except Exception:                         # a report: a fault in it stops no surveyor
@@ -1004,8 +1005,8 @@ def build(bundle, client=None, measured=None):
     MADE.forget(bundle, 'extract')
     frame = bundle.frame()
     trim = read_trim(bundle)
-    if not trim['layers']:
-        raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no layers')
+    if not trim['trims']:
+        raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no trims')
     redone = NF.refresh(bundle, trim)          # the data's floor without what is not floor, before anything reads it
     if not measured or measured['trim'] != trim:
         measured = None
@@ -1018,7 +1019,7 @@ def build(bundle, client=None, measured=None):
     ctx = context()
     tops = {}
     from .extract_tools import resolve_names
-    named = {lay['name']: lay for lay in resolve_names(trim, sc)['layers']}
+    named = {lay['name']: lay for lay in resolve_names(trim, sc)['trims']}
     try:
         text, report, per = [measured[k] for k in ('text', 'report', 'per')] if measured else \
             cover_all(bundle, sc=sc, sp=sp, ctx=ctx)
@@ -1027,7 +1028,7 @@ def build(bundle, client=None, measured=None):
         by_name = {s['layer']: s for s in report['layers']}
         with imgio.Encoders() as encoders:                       # one layer's maps encode while the next is drawn
             finish = []
-            for lay in trim['layers']:
+            for lay in trim['trims']:
                 name = lay['name']
                 placed, meta = trimmed(sc, lay)
                 cut = cut_raster(lay, sp, frame)
@@ -1071,7 +1072,7 @@ def build(bundle, client=None, measured=None):
     finally:
         ctx.release()
     report['water_share'] = write_water(bundle, tops)
-    keep = {f'{kind}.{lay["name"]}' for lay in trim['layers'] for kind in ('texturemap', 'heightmap')} | {WATER}
+    keep = {f'{kind}.{lay["name"]}' for lay in trim['trims'] for kind in ('texturemap', 'heightmap')} | {WATER}
     for p in glob.glob(os.path.join(glob.escape(folder), '*.json')):
         if os.path.basename(p)[:-5] not in keep:
             imgio.remove_image(folder, os.path.basename(p)[:-5])
@@ -1083,7 +1084,7 @@ def build(bundle, client=None, measured=None):
         fh.write(text + '\n')
     MADE.record(bundle, 'extract')
     tracing = TS.trim_changes(trim)
-    bundle.log('extract', t0, layers=len(trim['layers']), visible=report['overall']['visible_share'],
+    bundle.log('extract', t0, layers=len(trim['trims']), visible=report['overall']['visible_share'],
                passed=report['passed'], **({'tracing': json.dumps(tracing)} if tracing else {}),
                **({'walkable': 'redone'} if redone else {}))
     return text, report
@@ -1125,7 +1126,7 @@ def stack(rows, gap=12):
 
 def sheet(bundle, client=None, px=560):
     """Review images in the run's review/extract/: per layer the texture map, height map and coverage; per
-    review spot (the `review` notes, SPEC 18) texture and coverage before (BEFORE) and after (trim.json).
+    review spot (the `review` remarks, SPEC 18) texture and coverage before (BEFORE) and after (trim.json).
     The layers drawn for a spot are those with target floor in it. Returns the paths."""
     from .notes import review_spots
     from .texture import context
@@ -1137,11 +1138,11 @@ def sheet(bundle, client=None, px=560):
     ctx = context()
     try:
         cov, h_all = {}, bare_heights(sc, sp, frame, ctx)
-        for tag, layers in (('before', BEFORE), ('after', trim['layers'])):
+        for tag, layers in (('before', BEFORE), ('after', trim['trims'])):
             for lay in layers:
                 summ, st, hd, vis, _ = coverage(sc, lay, sp, frame, ctx, h_all=h_all)
                 cov[tag, lay['name']] = (lay, summ, st, hd, vis)
-        for lay in trim['layers']:
+        for lay in trim['trims']:
             name = lay['name']
             _, summ, st, hd, vis = cov['after', name]
             tex = imgio.reduced(folder, f'texturemap.{name}', 4096).resize((1400, 1400), Image.LANCZOS)
@@ -1196,7 +1197,7 @@ def views_folder(bundle):
 
 
 def trim_arg(bundle, which):
-    """--trim: out (the surveyor's out/trim.json), zones, or a path; None: the working trim."""
+    """--trim-file: out (the surveyor's out/trim.json), zones, or a path; None: the working trim."""
     from .sandbox import folder_of
     if which is None:
         return working_trim(bundle)
@@ -1208,7 +1209,7 @@ def trim_arg(bundle, which):
     if which == 'zones':
         which = os.path.join(bundle.zone, TRIM)
     if not os.path.isfile(which):                 # without a trim every floor would count as in no layer: 0% visible
-        raise SystemExit(f'--trim: no file {which}' + ('' if os.path.isabs(which) else
+        raise SystemExit(f'--trim-file: no file {which}' + ('' if os.path.isabs(which) else
                          f' in {os.getcwd()}: give the full path, or `out` for the surveyor\'s out/{TRIM}'))
     return which
 
@@ -1227,7 +1228,7 @@ def parse(argv):
                                 'tools/mapgen/extract_tools.py. `extract trim -h` for trim edits.')
     p.add_argument('action', choices=ACTIONS)
     p.add_argument('map', nargs='?', help='the map key (walls --diff needs none)')
-    p.add_argument('--layer', help='a layer of trim.json, or none for the untrimmed scene (view, meshes)')
+    p.add_argument('--trim', metavar='NAME', help='a trim of trim.json, or none for the untrimmed scene (view, meshes)')
     p.add_argument('--kind', default='tex', choices=['tex', 'depth', 'cover', 'compare', 'gamemap'],
                    help='view: texture, height, coverage, the game map, or game map | untrimmed | trimmed')
     p.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='map units (default: whole map)')
@@ -1237,7 +1238,7 @@ def parse(argv):
     p.add_argument('--px', type=int, default=VIEW_PX, help='view: picture size in pixels')
     p.add_argument('--of', metavar='MAP|zone', help='view (not compare and gamemap), meshes: the geometry of another map of '
                    'the zone, by its number, or of the whole zone (default: this map\'s own)')
-    p.add_argument('--trim', help='the trim to read: out (the surveyor\'s out/trim.json), zones, or a path '
+    p.add_argument('--trim-file', help='the trim.json to read: out (the surveyor\'s out/trim.json), zones, or a path '
                    '(default: out/trim.json when there is one, else zones\')')
     p.add_argument('--json', action='store_true', help='cover, rooms: the report as JSON')
     p.add_argument('--diff', **({'nargs': 2, 'metavar': ('OLD', 'NEW')} if walls else
@@ -1299,7 +1300,7 @@ def main(argv=None):
     from .geolines import settings as TS
     tries = TS.parse(a.tries)
     b = Bundle(zonefile.told(a.map))
-    work = trim_arg(b, a.trim) if a.action in ('view', 'meshes', 'cover', 'probe', 'rooms', 'hidden', 'bare') or \
+    work = trim_arg(b, a.trim_file) if a.action in ('view', 'meshes', 'cover', 'probe', 'rooms', 'hidden', 'bare') or \
         (a.action == 'walls' and a.preview) else None
     if work and not a.json:
         print(f'trim: {work}')
@@ -1307,10 +1308,10 @@ def main(argv=None):
         views = views_folder(b)
         filt = None if a.kind == 'depth' else a.filt
         if a.kind in ('compare', 'gamemap'):
-            path, text = XT.compare_view(b, a.layer, a.kind, a.box, min(a.px, 800), trim_path=work, views=views,
+            path, text = XT.compare_view(b, a.trim, a.kind, a.box, min(a.px, 800), trim_path=work, views=views,
                                          filt=filt)
         else:
-            path, text = view(b, a.layer, a.kind, a.box, a.px, trim_path=work, views=views, filt=filt, of=a.of)
+            path, text = view(b, a.trim, a.kind, a.box, a.px, trim_path=work, views=views, filt=filt, of=a.of)
         print(path)
         if text:
             print(text)
@@ -1321,7 +1322,7 @@ def main(argv=None):
             if a.kind not in ('compare', 'gamemap'):
                 u, v, side = parse_view(a.box)
                 box = [u, v, u + side, v + side]
-            layer = '' if a.kind == 'gamemap' else f':{a.layer or "none"}'
+            layer = '' if a.kind == 'gamemap' else f':{a.trim or "none"}'
             XI.log_use_of(b, 'extract view', filt, types=[a.kind + layer], box=[round(4 * x) for x in box],
                           zoom=round((min(a.px, 800) if a.kind in ('compare', 'gamemap') else a.px)
                                      / max(box[2] - box[0], box[3] - box[1]) / 4, 2))
@@ -1334,7 +1335,7 @@ def main(argv=None):
                 print('id | mesh | tris | mesh box u0 v0 u1 v1')
                 print('\n'.join(f'{r[0]} | {r[1]} | {r[2]} | {r[3]}' for r in rows) or 'no mesh matches')
         else:
-            print(meshes(b, a.layer, a.box, a.at, trim_path=work, of=a.of))
+            print(meshes(b, a.trim, a.box, a.at, trim_path=work, of=a.of))
             box = a.box or ([a.at[0] - 0.5, a.at[1] - 0.5, a.at[0] + 0.5, a.at[1] + 0.5] if a.at else None)
             if box:
                 miss = XT.overlap_only(scene(b, of=a.of), box)
@@ -1363,12 +1364,12 @@ def main(argv=None):
         if old:
             print(XT.cover_diff(report, old[1], old[0]))
     elif a.action == 'probe':
-        if not (a.layer and a.at):
-            raise SystemExit('probe needs --layer and --at U V')
+        if not (a.trim and a.at):
+            raise SystemExit('probe needs --trim and --at U V')
         if len(a.at) == 2:
-            print(XT.probe(b, a.layer, a.at[0], a.at[1], a.r, trim_path=work))
+            print(XT.probe(b, a.trim, a.at[0], a.at[1], a.r, trim_path=work))
             return 0
-        rows, texts = XT.probes(b, a.layer, list(zip(a.at[::2], a.at[1::2])), a.r, trim_path=work)
+        rows, texts = XT.probes(b, a.trim, list(zip(a.at[::2], a.at[1::2])), a.r, trim_path=work)
         path = os.path.join(os.path.dirname(XT.history_dir(b)), 'probe.txt')      # scratch/ in the surveyor's sandbox
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w', encoding='utf-8') as fh:
@@ -1384,7 +1385,7 @@ def main(argv=None):
         if a.json:
             print(json.dumps({'rooms': rooms, 'small': small} if a.small else rooms, indent=1))
         else:
-            print(XT.rooms_text(rooms, a.layer, a.flagged))
+            print(XT.rooms_text(rooms, a.trim, a.flagged))
         if a.small and not a.json:
             print(f'\nwalkable pieces above level 0 under {XT.SMALL_YALM2:g} yalm² (notfloor candidates: carts, crates, '
                   'canopy tops)')
@@ -1393,17 +1394,17 @@ def main(argv=None):
         print(XT.floors_text(b, a.level, a.box))
     elif a.action == 'hidden':
         from .texture import context
-        if not a.layer:
-            raise SystemExit('hidden needs --layer')
+        if not a.trim:
+            raise SystemExit('hidden needs --trim')
         trim = read_trim(b, work)
         sc, frame = scene(b), b.frame()
         sp = floor_spans(b, trim)
         ctx = context()
         try:
-            _, st, hd, _, (_, h, _) = coverage(sc, layer_named(trim, a.layer), sp, frame, ctx)
+            _, st, hd, _, (_, h, _) = coverage(sc, layer_named(trim, a.trim), sp, frame, ctx)
         finally:
             ctx.release()
-        print(XT.hidden_text(a.layer, XT.hidden_blobs(sc, sp, st, hd, h, a.min_area), a.as_selectors))
+        print(XT.hidden_text(a.trim, XT.hidden_blobs(sc, sp, st, hd, h, a.min_area), a.as_selectors))
     elif a.action == 'bare':
         from .texture import context
         trim = read_trim(b, work)
@@ -1439,12 +1440,12 @@ def main(argv=None):
               f'{b.map}: no water shows from above')
     elif a.action == 'walls':
         if a.preview:
-            text, svg_path, pngs = XT.walls_preview(b, read_trim(b, work), a.layer, a.box, views_folder(b), tries=tries)
+            text, svg_path, pngs = XT.walls_preview(b, read_trim(b, work), a.trim, a.box, views_folder(b), tries=tries)
             print(text)
             print('\n'.join([svg_path] + pngs))
             return 0
-        if a.trim or a.layer or a.box or tries:
-            raise SystemExit('walls with --trim, --layer, --box or --try traces a preview: add --preview (the cache\'s '
+        if a.trim_file or a.trim or a.box or tries:
+            raise SystemExit('walls with --trim, --trim-file, --box or --try traces a preview: add --preview (the cache\'s '
                              'walls.svg comes from zones\' trim only)')
         trim = read_trim(b)
         for name, st in write_walls(b, scene(b), floor_spans(b, trim), trim).items():

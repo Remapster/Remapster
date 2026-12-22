@@ -11,7 +11,7 @@ single cell's picture with its 8 neighbours, counts for the cell in its middle. 
 
 **The cells a review needs** (`needed`, kept in run.json when the pictures are cut): every drawn cell in a full review (the
 first and the last of a loop, or when mg cannot say what changed); in the others the changed cells and their neighbours,
-and the places of the open findings (a finding's own cell and the drawn cells in its box), the new notes and the new
+and the places of the open findings (a finding's own cell and the drawn cells in its box), the new remarks and the new
 handoffs.
 
 **What follows** (`verdict`). With every needed cell opened the review goes on. The first time one is missing, mg sends the
@@ -77,7 +77,7 @@ def _bounds(geometry):
 
 
 def is_box(v):
-    """Four finite numbers, as a person or a role writes a box."""
+    """Four finite numbers, as an editor or a role writes a box."""
     return isinstance(v, (list, tuple)) and len(v) == 4 and all(
         isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in v)
 
@@ -118,9 +118,9 @@ def needed(folder, drawn, changed, handoffs=None):
             inside = set(box_cells(f['box'])) & set(drawn) if f.get('box') else set()
             out |= own | inside or set(box_cells(f['box']))
     places = []
-    for key in asked.get('new_notes', []):
+    for key in asked.get('new_remarks', []):
         role, _, nid = key.partition(':')
-        places += [n for n in (_json(os.path.join(folder, f'{role}.notes.json')) or {}).get('notes', []) if n.get('id') == nid]
+        places += [n for n in (_json(os.path.join(folder, f'{role}.feedback.json')) or {}).get('remarks', []) if n.get('id') == nid]
     places += [h for h in asked.get('handoffs', []) if handoffs is None or handoff_key(h) in handoffs]
     for e in places:
         box = place_of(folder, e)
@@ -232,7 +232,7 @@ def opened(transcript, since, folder, compacted=None):
 # ---- the count ----------------------------------------------------------------------------------------------------------
 
 def of_review(bundle):
-    """The reviewer's runs for the review its last run is for, on the same map, that one last. After a person's edit of the
+    """The reviewer's runs for the review its last run is for, on the same map, that one last. After an editor's edit of the
     map the cells are looked at anew, and nobody has accepted that yet."""
     from . import session as SN
     runs = SN.runs(bundle, ROLE)
@@ -321,7 +321,7 @@ def why_stopped(bundle):
     got = e.get('looked')
     if not got or e.get('end') or not SN.is_done(bundle, ROLE) or SN.part_due(e) or verdict(bundle, got) != 'stop':
         return None
-    return (f'the reviewer did not look at enough of the map (loop {e.get("loop")}, review {e.get("review")}'
+    return (f'the reviewer did not look at enough of the map (loop {e.get("loop")} r{e.get("review")}'
             f'{", sent back " + str(sent(bundle)) + " time" + "s" * (sent(bundle) > 1) if sent(bundle) else ""}): {said(got)}')
 
 
@@ -330,7 +330,7 @@ def commands(bundle):
     from .review import mapgen
     e = SN.last_run(bundle, ROLE) or {}
     by_hand = e.get('launched') == 'agent-tool' and (e.get('looked') or {}).get('problem')
-    note = [f'note the id of the agent you started, so that its transcript is found: '
+    note = [f'record the id of the session you started, so that its transcript is found: '
             f'{mapgen("run", "note", bundle.map, "--role", ROLE, "--agent-id", "ID")}, then '
             + mapgen('advance', bundle.map, '--done', ROLE)] if by_hand else []
     return note + [f'send it back once more: {mapgen("review", bundle.map, "--again", "--by", "WHO")}, then '

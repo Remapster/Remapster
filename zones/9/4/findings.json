@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "9/4",
  "next_id": 2,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:17Z",
    "reviewed": {
     "decor.svg": "01b2e137502c00973fc1be3e73ad0485296d9669",
@@ -24,7 +24,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:27Z",
    "reviewed": {
     "decor.svg": "01b2e137502c00973fc1be3e73ad0485296d9669",
@@ -47,22 +47,22 @@
    "id": "F001",
    "zone_finding": "F008",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Named: Lift, in the same style as the other four, on the open paper north-west of the hall, with a leader to the lift mark. The leader crosses three lines, which the leaders report flags: the shaft's wall and the platform's edge, both the lift's own, and the hall's wall. The only way round the first two is along the bridge, and that would hide the bridge and end in the narrow gap between the west rooms, where no label fits.",
@@ -72,13 +72,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "Lift stands north-west of the hall in the style of the other four, with a leader that ends on the lift's mark. The three lines it crosses are accepted: two are the lift's own rings and the third is the hall's wall, which any leader from outside must cross unless it runs along a passage. It covers no opening and runs along no line."
     }
    ],
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-8",
    "box": [
     1003,
@@ -89,7 +89,7 @@
    "ids": [
     "lift-hall"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "title": "The lift in the round hall has no name",
    "text": "The four side lifts are named, but lift @092 at (1024, 1024), the way down into the round hall, is a bare circle of radius 7. Beside four named lifts a player takes it for something else. Name it Lift in the same style; there is room outside the hall, with a leader, as 9/16 and 9/2 do it.",

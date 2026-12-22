@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "239/0",
  "next_id": 13,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T01:08Z",
    "reviewed": {
     "decor.svg": "72787d69d2f155b0239db295e4c30b5ded494e6b",
@@ -133,7 +133,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T01:16Z",
    "reviewed": {
     "decor.svg": "9deee312d8ad92823b62dc216be606c4a353366a",
@@ -235,7 +235,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "G-4/c3",
    "box": [
     908,
@@ -246,24 +246,24 @@
    "ids": [
     "exit.zone_line:z6n6"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the canal exit's arrow floats in the lake",
    "text": "The arrow of exit.zone_line:z6n6 stands alone in open water south of the hero isle, beside the bridge, 76 px from the exit at (965, 468) and beyond the isle's edge. Its name is far to the east, so a player reads it as a way out over the lake or along the bridge. The exit is the end of the passage under the hill. Right: the arrow starts at the passage's south-west end and stays on the isle, for example gap 10 and length 28 at the same angle (about (958, 475) to (938, 495)), short of wall-10. Keep the id, the link, the label and the leader.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The arrow has gap 8 and length 24 at the same angle, a little less than proposed, because the tip touched wall-10 at 28. It starts at the end of the passage and stays on the isle. Id, link, label and leader are kept.",
@@ -273,7 +273,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the arrow starts at the end of the passage and its tip stops on the isle, short of wall-10; nothing is left in the lake"
@@ -282,7 +282,7 @@
   },
   {
    "id": "F002",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "K-5/c2",
    "box": [
     1386,
@@ -295,24 +295,24 @@
     "floor-27",
     "floor-26"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "three manor rooms are drawn without their back corner",
    "text": "floor-29 (room 404) stops at a straight line at x 1403. The texture map (layer under) and the brief's floor piece in room 404, (1387, 616) to (1420, 651), show the room running on to a corner at about (1419, 628), and the game's map draws that corner too. The same cut is in floor-27 (room 402): its west corner reaches about (637, 625), drawn only to x 652; and in floor-26 (room 401): its south corner reaches about (635, 926), drawn only to y 916, and its west side runs straight from (617, 874) to there. Right: each outline goes round the whole floor in the texture map, the part nobody reaches included, with its door opening kept. Also in: E-5, E-7.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The three outlines now go round the whole floor in the texture map: room 404 to its corner at (1419, 628), room 402 to (637, 625), room 401 to (616, 874) and (635, 926). The door openings are as they were. The terrace lines behind the rooms (wall-tc72ef, wall-t04a88, wall-t66439) now end on the new outlines.",
@@ -327,7 +327,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "rooms 404, 402 and 401 now go round to their corners at (1419, 628), (637, 625) and (635, 926), as in the texture map, with their doors open"
@@ -336,7 +336,7 @@
   },
   {
    "id": "F003",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "K-5/c2",
    "box": [
     1386,
@@ -349,24 +349,24 @@
     "yoran-oran",
     "koru-moru"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the gold fill of three manors lacks a back corner",
    "text": "The fills follow the cut room outlines, so each of these manors misses a corner that the game's map fills and the texture map shows: zonpa-zippa the east corner at about (1419, 628), yoran-oran the west corner at about (637, 625), koru-moru the south corner at about (635, 926). Right: each fill covers the whole building, room and terrace, out to that corner; follow the cartographer's new outlines. Also in: E-5, E-7.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The three fills follow the new room outlines and cover room, terrace and stair, out to the back corner. The leaders of the manors end on new points that keep clear of the turrets.",
@@ -383,7 +383,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the three fills follow the new outlines out to those corners"
@@ -392,7 +392,7 @@
   },
   {
    "id": "F004",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "G-3/d2",
    "box": [
     925,
@@ -411,20 +411,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the manors lack the inner line of the raised bay",
    "text": "The game's map draws in each of the five manors the raised bay behind the turret as a shape of its own: a line on both sides from the bay to the circle. In our map the bay runs into the rest of the fill and only the circle is left inside. The step is in the data too (the bay stands about 4 yalms over the terrace). Right: a thin landmark outline on both sides of the bay, down to the turret circle. Also in: E-5, E-7, K-5, K-7.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Each manor has a thin line on both sides of the bay, from the bay's wall to the turret. The turret circles are 18 px in radius instead of 16, so that the lines meet them.",
@@ -443,7 +443,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "all five manors have a line on both sides of the bay, meeting the turret circle"
@@ -452,7 +452,7 @@
   },
   {
    "id": "F005",
-   "agent": "compose",
+   "role": "compose",
    "cell": "K-5/c2",
    "box": [
     1326,
@@ -464,20 +464,20 @@
    "category": "wrong",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "a pale halo of height tone round the manors",
    "text": "Pale patches with ragged edges stick out round the manors on ground that is flat in the height map, clearest at (1410, 628) and (1335, 655). They are the tone of the raised terrace spilling past the building. Right: the ground up to the outline has the tone of the ground beside it. Also in: E-5, F-5, E-7, G-3, K-7.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "unchanged: the pale patches still stick out round the manors, clearest at (1335, 655) and (1410, 640); for the owner of compose"
@@ -486,7 +486,7 @@
   },
   {
    "id": "F006",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "E-5/c4",
    "box": [
     650,
@@ -497,24 +497,24 @@
    "ids": [
     "wall-tbfd6f"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "wall-tbfd6f stops short of Yoran-Oran's manor",
    "text": "The bank between the yard and the outer slope has its line only from (666, 682) on. The height map shows the same step running on north-west: 14.1 down to 12.5 yalms at (669, 662) and at (668, 681), more than the 1 yalm a player can climb, up to the house at about (653, 650). The game's map draws the line all the way to the house. Right: wall-tbfd6f runs on from (666, 682) along that step and ends on the corner of the house's outline.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The line runs on from (666, 682) by (662, 664) along the step and ends on the corner of the house's outline at (658, 651).",
@@ -524,7 +524,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-tbfd6f runs along the step in the height map and ends on the corner of the house's outline"
@@ -533,7 +533,7 @@
   },
   {
    "id": "F007",
-   "agent": "compose",
+   "role": "compose",
    "cell": "B-6/c3",
    "box": [
     128,
@@ -549,20 +549,20 @@
    "category": "readability",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the roads past the exits can hardly be seen",
    "text": "The context floor past the exits to Windurst Waters (floor-19) and Windurst Woods (floor-22) is there, but its tone is so near the paper that it does not show, and the road looks cut off at the zone line. Right: faint, but still to be made out. Also in: K-14, J-15.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "unchanged: floor-19 and floor-22 still have nearly the tone of the paper; for the owner of compose"
@@ -571,7 +571,7 @@
   },
   {
    "id": "F008",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "K-6/d4",
    "box": [
     1436,
@@ -586,20 +586,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the consulate's court lacks its south side",
    "text": "The game's map draws the court inside the Consulate of Jeuno with three sides: north, west and south, open to the east wall. consulate-court has only the north and the west one and ends loose at (1438, 809). Right: run it on to about (1438, 813) and east to (1464, 813).",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The court has its south side: the line runs on to (1438, 813) and east to (1464, 813).",
@@ -609,7 +609,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the court now has its south side at y 813, as on the game's map"
@@ -618,7 +618,7 @@
   },
   {
    "id": "F009",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "K-7/d4",
    "box": [
     1452,
@@ -633,20 +633,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "wall-tdb4e6 ends 6 px short of Shantotto's house",
    "text": "The bank line ends at (1462, 946), 6 px from the house's bay (wall-tf502f), too narrow to be a way and too wide to be closed. In the data the bank dies out against the bay. Right: end wall-tdb4e6 on wall-tf502f, at about (1460, 940).",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "wall-tdb4e6 now ends on the house's bay, wall-tf502f, at (1460, 939).",
@@ -656,7 +656,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-tdb4e6 meets the house's bay at (1460, 939), no gap left"
@@ -665,7 +665,7 @@
   },
   {
    "id": "F010",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "B-7/a1",
    "box": [
     182,
@@ -680,20 +680,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the arrow to Windurst Waters lies on the grid line",
    "text": "The arrow of exit.zone_line:z6n0 runs along y 833, right on the grid line at y 832, and also stands 92 px from the end of the road, so it reads as part of the grid. The game's map has it beside the road. Right: a few px off the grid line and close to the road's end, for example at y 822 with a gap of about 20 px, clear of the name.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The arrow is at y 822, 20 px from the end of the road, clear of the grid line and the name. The label's anchor moved to y 822 for it; the name stays where it was.",
@@ -703,7 +703,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the arrow is at y 822, 10 px off the grid line, 20 px from the road's end and clear of the name"
@@ -712,7 +712,7 @@
   },
   {
    "id": "F011",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "J-8/d2",
    "box": [
     1306,
@@ -723,24 +723,24 @@
    "ids": [
     "wall-22"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "wall-22 joins the mound to the south bank and closes a way",
    "text": "The mound north-east of the bridge is an island of its own: 4 to 5 yalms high, with level ground at 2.4 yalms all round it. South of it a way about 2 yalms wide runs between the mound and the bank wall-tdb4e6, through (1314, 1000), (1332, 994) and (1344, 988); the game's map shows it as well. wall-22 runs down to (1335, 999) onto that bank, which shuts the way, and leaves the mound's own south side open, where the ground drops 2.3 yalms. Right: a closed line round the mound, from (1341, 980) back along its south side by about (1332, 991) and (1318, 996) to a point at (1307, 995), then up to (1317, 988), with no line to wall-tdb4e6.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The mound is a closed line of its own, with the tail to (1307, 994). The way south of it is open. The bank line wall-tdb4e6 moved 1 px south there, so that the way reads.",
@@ -751,7 +751,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-22 is a closed line round the mound and no longer meets wall-tdb4e6; the way between them reads as open"
@@ -760,7 +760,7 @@
   },
   {
    "id": "F012",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-13/b1",
    "box": [
     948,
@@ -776,20 +776,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the south islets look like land to walk on",
    "text": "The two islets in the south lake (wall-32, wall-31) have the heavy edge of the walkable isles, though nobody reaches them and the game's map leaves them out; the two islets in the north-east lake have a thin outline. Right: the thin rm-s-water_edge line for both, like the lake shore, so that a player does not look for a way there.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Both islets now have the thin rm-s-water_edge line, like the lake shore. Their floor stays, so that no water is drawn over them.",
@@ -800,7 +800,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "both islets have the thin shore line and no longer look like land to walk on"

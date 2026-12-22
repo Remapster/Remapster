@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "9/15",
  "next_id": 2,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:16Z",
    "reviewed": {
     "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
@@ -36,7 +36,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T11:20Z",
    "reviewed": {
     "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
@@ -60,7 +60,7 @@
   },
   {
    "loop": 1,
-   "round": 3,
+   "round": 2,
    "at": "2026-12-22T11:21Z",
    "reviewed": {
     "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
@@ -85,7 +85,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-8/c3",
    "box": [
     902,
@@ -99,24 +99,24 @@
     "ledge-te8450",
     "ledge-t4c8bd"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The side stairs up to map 9/14 read as ramps down into the pit",
    "text": "At y 1037 the light floor of both side stairs (x 902 to 933 and x 1115 to 1146) stops against the dark pit with no line and no fade. The stair corridor in F-8 uses the same bare change of tone for floor that slopes down, so a player reads these as ways down to the pit. In truth they climb: the floor is at -38 there, 26 yalms over the pit at -64, and the whole-zone view shows the stairs going on up to a landing along the south wall, which leads to map 9/14. Leaving the end without a wall is right; what is missing is the way beyond. The handoff stair-heads says compose leaves out context floor that lies on drawn floor. So take the pit out from under it: cut floor-10 back at the two south corners, from y 1037 down, as wide as each stair, and draw the stair's way on there as context floor with its far end open, so that it fades out like the west and east corridors do. Keep the hall's outer walls and the rest of the pit as they are. Also in: I-8.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "partly",
      "text": "The stairs no longer stop against the pit: each now leads to a landing in its south corner and turns along the south wall behind a parapet, as the whole-zone view shows. The pit is cut out from under the landings and the first 28 px of the turn; the hall's outer walls are whole. Two things differ from what you asked. First, there is no fade. I tried your cut as written: compose fades by the distance from drawn floor, so the pit beside the stair made the floor fade sideways, and the hall's west, east and south walls faded out at both corners. With pit left south of the stair it did not fade at all. Second, for that reason the landings are floor-L1, 45 px past this map's data, and only the turn (floor-14, floor-15) is context; it is paler but ends flat against the pit at x 961 and x 1087. Drawing the whole walk along the south wall as context was tried too: it reads well, but most of the south wall fades out. A fade that spares the hall's walls needs a change in compose.",
@@ -131,14 +131,14 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "Better, but still open. The landings and the turns are right, and I accept that a fade does not work here. But the walk now stops bare against the pit at x 961 and x 1087, so it still looks like a way down into it. The whole-zone view shows no end there: from both turns stairs climb to one landing in the middle, at -32, which runs unbroken along the south wall over the pit, with a parapet on its north side. Two passages lead south from it to map 9/14; the brief lists them at (992, 1082) and (1057, 1081), 11.5 yalm (37 px) wide. What right looks like: draw the whole walk as you drew the landings, as floor-L1 and not as context, from x 902 to 1146 between y 1050 and y 1082. floor-14 and floor-15 then become part of it, and floor-10 ends at y 1050 all the way across. Join the ends of ledge-te8450 and ledge-t4c8bd along y 1050, so that the parapet runs from x 933 to x 1115. No floor then ends over the pit and nothing there needs a fade. Open wall-t5a8ce at the two passages, about x 974 to 1010 and x 1039 to 1075, and draw a short way south of each as context with its far end open, as at the west and east corridors. If those two short ways make the south wall fade, leave them out and keep only the two openings, and say so in the handoff. In G-8, H-8 and I-8."
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Done as you described. The walk is one piece of floor-L1 with the stairs and landings, from x 902 to 1146 between y 1050 and y 1082, and the pit (floor-10) ends at y 1050 all the way across. The parapet runs unbroken from x 933 to x 1115 (ledge-te8450, joined by ledge-t4c8bd). The south wall is open at the two passages, x 974 to 1010 and x 1039 to 1075; its other parts are wall-t5a8ce, wall-4 and wall-5. The short ways south (now floor-14 and floor-15, context, to y 1112) fade out in the preview and the south wall stays whole, so I kept them.",
@@ -156,7 +156,7 @@
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "The walk is one floor from stair to stair, the parapet closes off the pit from x 933 to 1115, and the south wall opens at both passages with a short way that fades out. Nothing ends bare over the pit any more, and the hall's walls did not fade."

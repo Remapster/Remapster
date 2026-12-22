@@ -38,15 +38,15 @@ class Doctor(unittest.TestCase):
     def test_nothing_set_up(self):
         rows = self.rows(which=lambda c: None, gb=3.2)
         self.assertEqual({k: v[0] for k, v in rows.items()},
-                         {'settings': 'missing', 'config': 'ok', 'FFXI': 'missing', 'owner': 'missing', 'history': 'warning',
+                         {'settings': 'missing', 'config': 'ok', 'FFXI': 'missing', 'commits': 'missing', 'history': 'warning',
                           'git': 'warning',
                           'claude': 'warning', 'rsvg-convert': 'missing', 'Recast': 'missing', 'memory': 'warning'})
         self.assertIn('build-recast', rows['Recast'][1])
         self.assertIn('3.2 GB free', rows['memory'][1])
 
     def test_all_there(self):
-        self.settings(workDir='work', ffxi_dir=self.repo, ownerName='The Owner', ownerEmail='owner@example.org',
-                      owner='Akaden')
+        self.settings(workDir='work', ffxi_dir=self.repo, editorName='The Owner', editorEmail='owner@example.org',
+                      editor='Akaden')
         path = os.path.join(self.repo, 'build', 'third_party', 'bin', 'bake')
         os.makedirs(os.path.dirname(path))
         open(path, 'w').close()
@@ -112,8 +112,8 @@ class Doctor(unittest.TestCase):
 
 class Fresh(Base):
     def drawn(self):
-        """A finished run: every output there, one low finding open, a person's note that cites a finding."""
-        self.can('decorator', 2, **{'notes.md': 'mine'})
+        """A finished run: every output there, one low finding open, an editor's remark that cites a finding."""
+        self.can('decorator', 2, **{'report.md': 'mine'})
         self.review(1, [MED, LOW])
         self.review(2, changes=FIXED)
         self.assertEqual(self.go()[0], 0, self.said)
@@ -132,17 +132,17 @@ class Fresh(Base):
         text = '\n'.join(ops.fresh(self.b, 'owner', self.root))
         self.assertIn('withdrawn: F002', text)
         left = {os.path.relpath(os.path.join(d, n), self.b.zone) for d, _, ns in os.walk(self.b.zone) for n in ns}
-        for gone in ('trim.json', 'drawing.svg', 'decor.svg', 'labels.json', 'map.svg', 'notes/decorator.md',
+        for gone in ('trim.json', 'drawing.svg', 'decor.svg', 'labels.json', 'map.svg', 'reports/decorator.md',
                      *(f'{r}.status.json' for r in N.NOTE_ROLES)):
             self.assertNotIn(gone, left)
-        for kept in ('decorator.notes.json', 'findings.json', 'frame.json', 'walkable.geojson'):
+        for kept in ('decorator.feedback.json', 'findings.json', 'frame.json', 'walkable.geojson'):
             self.assertIn(kept, left)
         doc = F.load(self.b)
         self.assertEqual([f['id'] for f in doc['findings']], ids)
         self.assertEqual([f['status'] for f in doc['findings']], ['fixed', 'withdrawn'])
         self.assertEqual(N.problems(self.b), [])                           # the note's F001 still resolves
         self.assertEqual(F.take_id(doc), 'F003')
-        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')           # committed, by the owner
+        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')           # committed, by the editor
         self.assertEqual(self.git('log', '-1', '--format=%an'), 'The Owner')
         self.assertIsNotNone(archive.last_archive(self.b))
         self.assertFalse(os.path.exists(SN.path(self.b)))
@@ -153,7 +153,7 @@ class Fresh(Base):
         os.makedirs(os.path.dirname(scratch), exist_ok=True)
         open(scratch, 'w').close()
         ops.fresh(self.b, 'owner', self.root)
-        self.review(1, [MED], notes={'decorator:gate': 'followed'})      # asked about again
+        self.review(1, [MED], remarks={'decorator:gate': 'followed'})      # asked about again
         self.review(2, changes=[{'id': 'F003', 'status': 'fixed', 'why': 'drawn'}])
         code, text = self.go()
         self.assertEqual(code, 0, text)
@@ -163,14 +163,14 @@ class Fresh(Base):
         self.assertEqual(R.record(self.b)['loops'][0]['loop'], 2)          # a number findings.json has not used
 
     def test_the_next_run_gets_nothing_of_the_old_agents(self):
-        """No scratch, handoffs, answers or notes of theirs, in any sandbox or message; people's words are there."""
+        """No scratch, handoffs, answers or notes of theirs, in any sandbox or message; the editors' words are there."""
         for role in ('surveyor', 'cartographer', 'decorator'):
-            out = {'notes.md': f'OLDWORK {role} notes', 'handoff.json': json.dumps(
+            out = {'report.md': f'OLDWORK {role} notes', 'handoff.json': json.dumps(
                 [{'id': 'h', 'for': [r for r in ('cartographer', 'decorator', 'reviewer') if r != role], 'text': 'OLDWORK handoff'}])}
             for k in (1, 2):
                 if role == 'decorator' or k == 1:
                     self.can(role, k, **out)
-        self.can('decorator', 2, **{'notes.md': 'OLDWORK', 'replies.json': json.dumps(
+        self.can('decorator', 2, **{'report.md': 'OLDWORK', 'replies.json': json.dumps(
             [{'id': f'F00{i}', 'reply': 'fixed', 'text': 'OLDWORK answer'} for i in (1, 2)])})
         self.review(1, [MED, LOW, {**LOW, 'cell': 'G-5'}])
         self.review(2, changes=FIXED)
@@ -194,7 +194,7 @@ class Fresh(Base):
         self.can('surveyor', 1, **{'trim.json': TRIM})
         self.can('cartographer', 1, **{'drawing.svg': PX_DRAWING})
         self.can('decorator', 1, **{'decor.svg': DECOR, 'labels.json': LABELS})
-        self.review(1, [], notes={'decorator:gate': 'followed'})
+        self.review(1, [], remarks={'decorator:gate': 'followed'})
         code, text = self.go()
         self.assertEqual(code, 0, text)
         found, words = [], set()
@@ -210,7 +210,7 @@ class Fresh(Base):
         self.assertEqual(len(words), 2)
         with open(os.path.join(self.b.root, 'decor-in', 'brief.md')) as fh:
             brief = fh.read()
-        self.assertIn('F003', brief)                                               # a person ruled on it
+        self.assertIn('F003', brief)                                               # an editor ruled on it
         self.assertNotIn('F001', brief)                                            # fixed on a map that is gone
         self.assertIn('OLDWORK answer', F.text(F.load(self.b)))                    # the history itself is kept
 
@@ -254,7 +254,7 @@ class Fresh(Base):
         real = sandbox._review_taken
 
         def late(bundle, asked, *a, **kw):
-            if asked['review'] == 2:
+            if asked['review'] == 1:
                 raise RuntimeError('late')
             return real(bundle, asked, *a, **kw)
         with mock.patch.object(sandbox, '_review_taken', late):
@@ -278,12 +278,12 @@ class Fresh(Base):
             self.assertEqual(archive.sweep(self.root), [])
         self.assertIn("its state is 'build', not ended", '\n'.join(logs.output))
         os.chdir(here)
-        self.review(3, notes={'decorator:gate': 'followed'})
+        self.review(3, remarks={'decorator:gate': 'followed'})
         self.assertEqual(self.go()[0], 0, self.said)
         self.assertEqual(SN.load(self.b)['state'], 'ended')
 
     def test_hand_work_stays(self):
-        """What people drew in map.svg is in no other file: compose carries it over from there."""
+        """What the editors drew in map.svg is in no other file: compose carries it over from there."""
         path = os.path.join(self.b.zone, 'map.svg')
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">'
                '<g id="buildings" inkscape:groupmode="layer"><g id="buildings.art">%s</g></g></svg>')

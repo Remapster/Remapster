@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "aadb989fca4529c1fb78e3fb09fbc78c5778af0f",
@@ -23,14 +23,14 @@
      "findings": [
       {
        "id": "F010",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "I-11/c1",
-       "severity": "med",
+       "severity": "medium",
        "category": "readability",
        "title": "The arc's two wall lines run through the Residential Area label"
       }
      ],
-     "notes": {},
+     "remarks": {},
      "redo": [
       "decorator",
       "compose"
@@ -41,7 +41,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "aadb989fca4529c1fb78e3fb09fbc78c5778af0f",
@@ -51,14 +51,14 @@
      },
      "sent_back": false,
      "findings": [],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-22",
     "how": "review 2: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
@@ -69,7 +69,7 @@
       "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
       "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
       "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
-      "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+      "trim.json": "1e724da10d04a463ebdd49cbc1b8bdd86b5cede1",
       "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
      },
      "decorator": {
@@ -77,7 +77,7 @@
       "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
       "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
       "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
-      "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+      "trim.json": "1e724da10d04a463ebdd49cbc1b8bdd86b5cede1",
       "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
      }
     }

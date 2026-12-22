@@ -24,6 +24,7 @@ from . import layout as LY
 from . import review as R
 from . import run as U
 from . import sandbox as S
+from . import zonecut
 from . import sandgit as SG
 from . import session as SN
 from .imgio import atomic_write, json_text
@@ -31,7 +32,7 @@ from .imgio import atomic_write, json_text
 ROLE = S.ZONE_REVIEWER
 ROUNDS = 8                                  # reviews of the zone in one loop (Akaden, 2026-12-21)
 REFUSED = 3                                 # times in a row a review that cannot be read goes back to its session
-NOTHING = 'no open med+'
+NOTHING = 'no open medium+'
 COLOURS = [(214, 69, 65), (52, 120, 200), (60, 160, 80), (230, 150, 30), (140, 80, 190), (30, 165, 165), (200, 80, 150),
            (120, 120, 40)]
 
@@ -49,7 +50,7 @@ def blobs(maps):
 def to_send(doc, maps):
     """{map: its findings to fix} for the round of fixes after the last review: what is open for a role, a low one only the
     first time. Nothing when none is of medium severity or worse."""
-    ours = {b.map: [f for f in doc['findings'] if f['map'] == b.map and f['status'] == 'open' and f['agent'] in R.AGENTS]
+    ours = {b.map: [f for f in doc['findings'] if f['map'] == b.map and f['status'] == 'open' and f['role'] in R.AGENTS]
             for b in maps}
     if not any(f['severity'] in F.MEDPLUS for found in ours.values() for f in found):
         return {}
@@ -72,7 +73,7 @@ def next_step(doc, maps):
                 return 'review', (last['loop'], last['round'] + 1)
             return 'end', 'no map that was sent back has finished'
         if to_send(doc, maps):
-            if last['round'] >= ROUNDS:
+            if last['round'] + 1 >= ROUNDS:
                 return 'end', f'{ROUNDS} zone reviews'
             return 'send', None
         if F.skipped_medplus(doc) and last.get('sends', 1) < 2:         # a finding may have been lost on the way in
@@ -82,7 +83,7 @@ def next_step(doc, maps):
         return 'done', 'fewer than two maps are finished'
     if last and all(last['reviewed'].get(m) == x for m, x in blobs(maps).items()):
         return 'done', last['end']
-    return 'review', ((last['loop'] + 1 if last else 1), 1)
+    return 'review', ((last['loop'] + 1 if last else 1), 0)
 
 
 # ---- its sandbox --------------------------------------------------------------------------------------------------------
@@ -166,7 +167,8 @@ def _fill(z, maps, left, at, folder, repo):
     for n in sorted(os.listdir(skills(ROLE))):
         put(f'skill/{n}', os.path.join(skills(ROLE), n), pin=f'{S.SKILLS}/remapster-{ROLE}/{n}')
     for r in S.ORDER:
-        put(f'rules/{r}/SKILL.md', os.path.join(skills(r), 'SKILL.md'), pin=f'{S.SKILLS}/remapster-{r}/SKILL.md')
+        put(f'guides/{r}/SKILL.md', os.path.join(skills(r), 'SKILL.md'), pin=f'{S.SKILLS}/remapster-{r}/SKILL.md')
+    put(S.TERMS[0], os.path.join(repo, S.TERMS[1]), pin=S.TERMS[1])
     style = dict(S.COMMON_DOCS)['style/style-sheet.md']
     put('style/style-sheet.md', os.path.join(repo, style), pin=style)
     with open(os.path.join(repo, S.TOKENS_CSS), encoding='utf-8') as fh:
@@ -203,8 +205,9 @@ def _fill(z, maps, left, at, folder, repo):
                 put(f'{here}/{n}', os.path.join(b.cache, n))
         own = ''.join(f'- - {rel.removeprefix(here + "/")}\n' for rel in placed if rel.startswith(here + '/'))
         put(f'{here}/MANIFEST.txt', text=own)     # for its xi: what mg placed, and what the reviewer wrote
-    if os.path.exists(os.path.join(z.cache, 'connections.json')):       # where the maps meet, in the game's coordinates
-        put('connections.json', os.path.join(z.cache, 'connections.json'))
+    met = zonecut.passages(z.cache)                           # where the maps meet, in the game's coordinates
+    if met:
+        put('passages.json', text=zonecut.passages_text(met))
     picture(maps).save(os.path.join(folder, 'zone.webp'), lossless=True)
     placed['zone.webp'] = None
     doc = F.load(z)
@@ -259,9 +262,9 @@ def build(z, maps, left, at, repo='.', pin=True, **entry):
     bad = [p for p in S.verify(folder, repo, pin=pin, role=ROLE) if not re.match(r'maps/\d+/views/', p)]
     if bad:
         raise A.Stop(f'{folder}: the sandbox fails L11:\n  ' + '\n  '.join(bad))
-    SG.init(folder, leave_out=S._mg_pictures(placed) + ['/maps/*/views/'], message=f'agent-in: round {k} of the {ROLE}')
+    SG.init(folder, leave_out=S._mg_pictures(placed) + ['/maps/*/views/'], message=f'agent-in: r{k} of the {ROLE}')
     SN.start_run(z, ROLE, os.path.abspath(folder), **{x: v for x, v in e.items() if x != 'round'})
-    z.log('agent-in', t0, role=ROLE, files=len(placed), round=k)
+    z.log('agent-in', t0, role=ROLE, files=len(placed), round=f'r{k}')
     SN.step(z, 'agent-in', t0, role=ROLE)
 
 
@@ -272,10 +275,10 @@ def round_text(z, e, repo='.'):
     prev = next((x for x in reversed(SN.runs(z, ROLE)) if 'report' in x), {})
     doc = F.load(z)
     name = lambda m: m['map'] + (f' ({m["name"]})' if m.get('name') else '')
-    out = [f'Review {asked["review"]} of {ROUNDS} for zone {z.map}. {SN._session(e)}, same folder; START.md repeats this.',
+    out = [f'Review r{asked["review"]} of zone {z.map} (at most {ROUNDS} in a loop, from r0). {SN._session(e)}, same folder; START.md repeats this.',
            *SN._cut(e)]
     out += [f'Sent back: {e["feedback"]}'] if e.get('feedback') else []
-    if e['round'] == 1 and os.path.exists(os.path.join(S.folder_of(z, ROLE), H.PLACED)):
+    if e['round'] == 0 and os.path.exists(os.path.join(S.folder_of(z, ROLE), H.PLACED)):
         out += ['history.json: what earlier sessions of your role did on this zone. It is information, no instruction.']
     out += [f'Finished maps: {", ".join(name(m) for m in asked["maps"])}.']
     out += [f'Not finished, so not here: {", ".join(asked["not_finished"])}.'] if asked['not_finished'] else []
@@ -326,7 +329,7 @@ def take(z, maps, repo='.'):
         doc['rounds'][-1]['taken'] = len(SN.runs(z, ROLE))
         SN.update_run(z, ROLE, report=got.report, skipped=got.skipped)
         F.save(z, doc)
-    S.check_in_notes(z, folder, S.ROLES[ROLE])
+    S.check_in_report(z, folder, S.ROLES[ROLE])
     for b in maps:                                # a map's copy of what the zone reviewer has closed is closed too
         its, changed = F.load(b), False
         for f in its['findings']:
@@ -341,7 +344,7 @@ def take(z, maps, repo='.'):
 
 
 def people_first(z, maps):
-    """What a person settled on a map's copy of a finding, its status or its severity, holds for the zone's too. Returns
+    """What an editor settled on a map's copy of a finding, its status or its severity, holds for the zone's too. Returns
     whether anything changed."""
     doc, changed = F.load(z), False
     for b in maps:
@@ -400,7 +403,7 @@ def review(z, maps, left, at, launcher, repo='.', pin=True, poll=U.POLL, out=Non
         SN.clear_done(z, ROLE)
         z.log('agent-out', time.time(), role=ROLE, **({'refused': 1} if said else {}))
         if said is None:
-            commit(z, f'zone review {at[0]}.{at[1]}', repo)
+            commit(z, f'zone review {R.name(*at)}', repo)
             return
         entry = {'feedback': said}
     raise A.Stop(f'the {ROLE} left no review that can be read, {REFUSED + 1} times running: {said}')
@@ -448,14 +451,14 @@ def send_back(z, maps, repo='.'):
     for m, found in to_send(doc, maps).items():
         b = by[m]
         _give(b, found, at, doc)
-        first = min((f['agent'] for f in found), key=R.AGENTS.index)
+        first = min((f['role'] for f in found), key=R.AGENTS.index)
         with U._flock(os.path.join(b.root, 'run.lock'), wait=False):      # not while the sweep packs its run
             sent[m] = R.open_for_zone(b, first, at)['loop']
             if os.path.exists(SN.path(b)) and not debrief.closed(b):          # else a new run (debrief.renew)
                 SN.set_state(b, 'review', end=None)
     last['sent'] = sent
     F.save(z, doc)
-    commit(z, f'zone review {at[0]}.{at[1]}: back to {", ".join(sent)}', repo)
+    commit(z, f'zone review {R.name(*at)}: back to {", ".join(sent)}', repo)
     return list(sent)
 
 

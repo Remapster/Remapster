@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,13 +8,13 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [
+   "new_remarks": [
     "cartographer:auction-hall",
     "decorator:auction-counter"
    ],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "379428c9077e573f97cb37c29c8584ac2f7dd615",
@@ -26,7 +26,7 @@
      "findings": [
       {
        "id": "F043",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "D-4/b4",
        "severity": "low",
        "category": "correctness",
@@ -34,7 +34,7 @@
       },
       {
        "id": "F044",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "G-7/d4",
        "severity": "low",
        "category": "readability",
@@ -42,7 +42,7 @@
       },
       {
        "id": "F045",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "C-10/a3",
        "severity": "low",
        "category": "readability",
@@ -50,7 +50,7 @@
       },
       {
        "id": "F046",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "F-10/b3",
        "severity": "low",
        "category": "correctness",
@@ -58,22 +58,22 @@
       },
       {
        "id": "F047",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "D-12/b1",
-       "severity": "med",
+       "severity": "medium",
        "category": "missing",
        "title": "The cliff round the West Gate has no line"
       },
       {
        "id": "F048",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "C-8/b4",
        "severity": "low",
        "category": "design",
        "title": "The bank line runs through the truss feet"
       }
      ],
-     "notes": {
+     "remarks": {
       "cartographer:auction-hall": "a26d63183df6",
       "decorator:auction-counter": "6165a5dd6512"
      },
@@ -89,7 +89,7 @@
      ]
     },
     {
-     "round": 2,
+     "round": 1,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "a64be78ac5118d66acae7071b313fe76b55b8dc1",
@@ -101,14 +101,14 @@
      "findings": [
       {
        "id": "F049",
-       "agent": "decorator",
+       "role": "decorator",
        "cell": "H-7/c4",
        "severity": "low",
        "category": "readability",
        "title": "Firewater Circle reads as the name of the street to the Residential Area"
       }
      ],
-     "notes": {
+     "remarks": {
       "cartographer:auction-hall": "a26d63183df6",
       "decorator:auction-counter": "6165a5dd6512"
      }
@@ -121,7 +121,7 @@
      "cartographer:auction-hall",
      "decorator:auction-counter"
     ],
-    "notes": {
+    "remarks": {
      "cartographer:auction-hall": "a26d63183df6",
      "decorator:auction-counter": "6165a5dd6512"
     },
@@ -132,20 +132,20 @@
       "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
      },
      "cartographer": {
-      "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+      "cartographer.feedback.json": "58db7b2b664a73ea3e29c42b17c6ce5925a81827",
       "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
       "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
       "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
-      "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+      "trim.json": "6a52377e0e5650f8cdeacca3aec481707e2efb95",
       "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
      },
      "decorator": {
-      "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
+      "decorator.feedback.json": "8ea7a5b60bcb45438890a536fa8dc194523064dd",
       "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b",
       "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
       "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
       "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
-      "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+      "trim.json": "6a52377e0e5650f8cdeacca3aec481707e2efb95",
       "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
      }
     }

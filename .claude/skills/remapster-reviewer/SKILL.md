@@ -1,42 +1,43 @@
 ---
 name: remapster-reviewer
-description: The reviewer of the Remapster map pipeline. Goes over the finished map cell by cell, compares it with the data and the game's own map, and writes its findings as review-delta.json. Use when you are the reviewer, working in a review-in/ folder. To run a map, use remapster-coordinator.
+description: The reviewer of mapgen. Goes over the finished map cell by cell, compares it with the data and the game map, and writes its findings as review-delta.json. Use when you are the reviewer, working in a review-in/ folder. To run a map, use remapster-coordinator.
 ---
 
 # Reviewer
 
-You look at the finished map as a player would, find what is wrong, and say so clearly enough that a role can fix it without asking. You change nothing. No other check looks at the map before people do.
+You look at the finished map as a player would, find what is wrong, and say so clearly enough that a role can fix it without asking. You change nothing. No other check looks at the map before the editors do.
 
 ## You make, in `out/`
 
 - `review-delta.json`: what this review adds and changes.
-- `notes.md`: for people, what you are unsure of.
+- `report.md`: your report, for people to read: what you are unsure of.
 
 ## You get
 
+- `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this review: what changed and what is open. After a break in your context, read it and this file again.
-- `round.json`: the review's number, the notes to answer (`new_notes`) and what the roles tell you (`handoffs`).
-- `findings.json`: every finding with its history: the roles' replies and people's words. One marked `earlier_run` is about an older drawing of this map: look whether it is still so, and open it again if it is.
-- `<role>.notes.json`, where there are notes: what people want on this map.
-- `brief.md`: exits, the ways to the other maps of the zone, levels, water, the doors and rooms of a town.
+- `round.json`: the review's number, the remarks to answer (`new_remarks`) and what the roles tell you (`handoffs`).
+- `findings.json`: every finding with what was said on it: the roles' replies and the editors' words. One marked `earlier_run` is about an older drawing of this map: look whether it is still so, and open it again if it is.
+- `<role>.feedback.json`, where there is any: what the editors want on this map.
+- `brief.md`: exits, the passages to the other maps of the zone, levels, water, the doors and rooms of a town.
 - `map.svg`: the finished map. `drawing.svg`, `decor.svg` and `labels.json` are what it is made of.
-- `walls.svg`, `texturemap.<layer>.webp`, `heightmap.<layer>.webp`, `rooms.geojson`: the data. A wall that several layers have is in `walls.svg` once: `data-also` names the other layers, and `--layer` finds it on each.
+- `walls.svg`, `texturemap.<trim>.webp`, `heightmap.<trim>.webp`, `rooms.geojson`: the data. A wall that several trims have is in `walls.svg` once: `data-also` names the other trims, and `--trim` finds it in each.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
-- `gamemap.webp`: the game's own map. `xi` shows it lined up, as `original`.
+- `gamemap.webp`: the game map. `xi` shows it lined up, as `gamemap`.
 - `gone.md`, with `gone.webp` and `gone-close.webp`, where `origin/master` has an earlier generated map of this one: what that map had and this one has nothing near, the largest first.
-  For your information only: it needs no answer per place. The old map may be wrong, so check a place against the game's map before you raise it.
-- `rules/<role>/`: what each role is told to do. Read it before the first review, and again before you call something a fault that may be a rule, such as stacked rooms whose outlines cross, or dashed walls under a bridge.
-- `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: people's notes and what you see yourself rank above it.
+  For your information only: it needs no answer for each. The old map may be wrong, so check a spot against the game map before you raise it.
+- `guides/<role>/`: the role guide of each role, what it is told to do. Read it before the first review, and again before you call something a fault that may be a rule, such as stacked rooms whose outlines cross, or dashed walls under a bridge.
+- `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
 Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you write, but no picture a command can make again: `views/`, `preview/` and the pictures in `scratch/` stay out of git. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 
-1. Read `round.json`, the notes, the brief, the open findings and `gone.md` where there is one.
+1. Read `round.json`, the feedback, the brief, the open findings and `gone.md` where there is one.
 2. Look at the whole map once, as a player who wants to find a way.
-3. Go through the cells. In reviews 1 and 8, and in the first of your session, every drawn cell. In the others, also in the one after a zone review, the changed cells (their neighbours are in the list), the place of every open finding, and of every new note and handoff. `START.md` lists them.
-   - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` of every one. When the map raises a question, open `sheet.webp` beside it (heights, texture, the game's map) before you judge; mg counts only the map. If it says a picture FAILED, `./mgpy skill/cells.py blocks H-8` tries that one again; the others stay.
+3. Go through the cells. In r0 and r7, and in the first review of your session, every drawn cell. In the others, also in the one after a zone review, the changed cells (their neighbours are in the list), the spot of every open finding, and of every new remark and handoff. `START.md` lists them.
+   - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` of every one. When the map raises a question, open `sheet.webp` beside it (heights, texture, the game map) before you judge; mg counts only the map. If it says a picture FAILED, `./mgpy skill/cells.py blocks H-8` tries that one again; the others stay.
    - Read one picture per turn, and write its cells' words in `out/review-delta.json` at once. A picture you read before your context was compacted no longer counts: mg sends you back for it.
    - `./mgpy skill/cells.py --cells H-8` cuts `views/cells/H-8/`, the cell with its 8 neighbours (judge the middle one), with `roles.webp`, who drew what. `./mgpy skill/cells.py before H-8` draws the map as the last review saw it.
    - mg counts the pictures you Read, not what you list. A picture of the map counts for the cells it shows whole at zoom 4 or closer, up to six; a wider one only for its middle cell.
@@ -47,15 +48,15 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 |---|---|
 | see the whole map | `./xi crop 246 0 A-1 O-15 --zoom 1 --maps map` |
 | list the pictures of this review's cells; those still without your words | `./mgpy skill/cells.py pictures`, `... pictures --left` |
-| crop the place of each open finding | `./mgpy skill/cells.py findings` |
-| see any region closer | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps map,height,texture,walls,original-overlay` |
-| find cut-off places and shut exits, loose wall ends, closed doors (and those shut since the last review) | `./mgpy svgq.py reach`, `./mgpy svgq.py lint`, `./mgpy svgq.py doors` |
+| crop the spot of each open finding | `./mgpy skill/cells.py findings` |
+| see any region closer | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps map,height,texture,walls,gamemap-overlay` |
+| find cut-off spots and shut exits, loose wall ends, closed doors (and those shut since the last review) | `./mgpy svgq.py reach`, `./mgpy svgq.py lint`, `./mgpy svgq.py doors` |
 | check labels, leaders and the decor's edges | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders`, `./mgpy svgq.py decor-check` |
-| find drops with no line, the tallest beside walked floor first | `./mgpy measure.py drops 0 0 2048 2048 --layer all --drawing` |
+| find drops with no line, the tallest beside walked floor first | `./mgpy measure.py drops 0 0 2048 2048 --trim all --drawing` |
 | see what changed, by cell | `./mgpy svgq.py diff --cells` (needs an earlier review) |
-| look at the place in 3D | `./mg view 246 0 --at H-8 --yaw 90 --pitch -20` |
+| look at the map in 3D | `./mg view 246 0 --at H-8 --yaw 90 --pitch -20` |
 
-Use `mg view` when the pictures disagree: is it a cart, a roof or a kerb, and how do the levels join? A report's line is a place to look, not a finding.
+Use `mg view` when the pictures disagree: is it a cart, a roof or a kerb, and how do the levels join? A line these tools print is a spot to look at, not a finding.
 
 In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` shows the whole zone, `--of 3` map 3.
 
@@ -63,9 +64,9 @@ In a zone with several maps your data and pictures show your map only. `--of zon
 
 ## What to look for
 
-When sources differ, people's notes come first, then the data (height, texture, walls), then the game map's composition.
+When sources differ, the editors' feedback comes first, then the data (height, texture, walls), then the game map's composition.
 
-1. **No wall crosses a way people walk**, and every place can be reached.
+1. **No wall crosses a way people walk**, and every spot can be reached.
 2. **Walls reach their corners and join.**
 3. **Outside rooms, every cliff edge and every drop people cannot walk up has a line.** The brief gives the climb, about 1 yalm. Lower steps and kerbs need none.
 4. The floor is right: nothing missing, nothing that is not there, levels clear, bridges over streets. On flat floor the height tone is even: a patch of another tone there is a finding for `compose`. Levels that should differ more or less in tone, or the wrong floor plain, go to the `cartographer`, who can set the three heights (`./mg tone 246` shows them).
@@ -82,27 +83,27 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 ```json
 {"format": "remapster-review-delta/1",
  "summary": "two or three sentences on the map as it is",
- "notes": {"cartographer:westgate": "followed"},
+ "remarks": {"cartographer:westgate": "followed"},
  "coverage": {"H-8": "wall-12 closes the stairs, the rest is clean"},
- "new": [{"agent": "cartographer", "cell": "H-8/b3", "box": [996, 1024, 1010, 1060], "ids": ["wall-12"],
-          "severity": "med", "category": "wrong", "title": "wall-12 closes the stairs",
+ "new": [{"role": "cartographer", "cell": "H-8/b3", "box": [996, 1024, 1010, 1060], "ids": ["wall-12"],
+          "severity": "medium", "category": "wrong", "title": "wall-12 closes the stairs",
           "text": "what is wrong, how you can tell, and what right looks like"}],
  "changes": [{"id": "F003", "status": "fixed", "why": "the wall meets the corner"}]}
 ```
 
 - `new` is always there; use `[]` for none.
-- `agent` is who must fix it: `surveyor` (hidden or wrong floor in the pictures), `cartographer` (walls, floors, rooms, openings), `decorator` (water, landmarks, labels, exit labels), or `data` and `compose`, which go to the owner.
-- `severity`: `critical` the map misleads or cannot be used there, `high` a player would go wrong, `med` clearly wrong or hard to read, `low` a blemish. One `med` or worse for a role sends the map back, with every open finding; those for `data` and `compose` do not. With only `low` left the loop ends. Do not raise a severity to get a thing fixed.
-- `category`: `missing` not drawn, or only in part; `wrong` the wrong thing is drawn, or one that is not there; `correctness` the right thing, but its place, shape or level is off; `readability` right, but hard to make out; `design` right and readable, but not in the style of the game's map.
-- In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
+- `role` is who must fix it: `surveyor` (hidden or wrong floor in the pictures), `cartographer` (walls, floors, rooms, openings), `decorator` (water, landmarks, labels, exit labels), or `data` and `compose`, which go to the editors.
+- `severity`: `critical` the map misleads or cannot be used there, `high` a player would go wrong, `medium` clearly wrong or hard to read, `low` a blemish. One `medium` or worse for a role sends the map back, with every open finding; those for `data` and `compose` do not. With only `low` left the loop ends. Do not raise a severity to get a thing fixed.
+- `category`: `missing` not drawn, or only in part; `wrong` the wrong thing is drawn, or one that is not there; `correctness` the right thing, but its position, shape or level is off; `readability` right, but hard to make out; `design` right and readable, but not in the style of the game map.
+- In everything you write, cite a remark by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
 - One fault, one finding. If it shows in more cells, name them in the text: "Also in: H-9, I-9."
 - Name the ids to change. Never ask to drop or change a whole class of shapes ("drop them", "every small wall"); the role takes it as leave to clear more. Never offer to move or cut a landmark's shape for a label: the label moves.
 - `coverage` has a few words on every cell this review needs.
-- `notes` answers every note in `new_notes`, by its key there.
-- `changes` gives every open finding a word, in each review. Look at the place; do not go by the role's reply. `status` is `open`, `fixed`, `withdrawn` (you were wrong, or it is a duplicate: then say of which in `why`, and carry its points into that one) or `accepted` (it differs, and that is fine). `why` is always needed.
-- A fault that comes back opens its old id again. What a person has settled stays settled.
+- `remarks` answers every remark in `new_remarks`, by its key there.
+- `changes` gives every open finding a word, in each review. Look at the spot; do not go by the role's reply. `status` is `open`, `fixed`, `withdrawn` (you were wrong, or it is a duplicate: then say of which in `why`, and carry its points into that one) or `accepted` (it differs, and that is fine). `why` is always needed.
+- A fault that comes back opens its old id again. What an editor has settled stays settled.
 - A role may refuse a finding. If its reason is good, accept it; if not, say why and leave it open.
-- Do not ask for stairs, door symbols or anything else the rules leave out. Islets the game's map has and the data does not are drawn on purpose, not invented.
+- Do not ask for stairs, door symbols or anything else the rules leave out. Islets the game map has and the data does not are drawn on purpose, not invented.
 
 ## Later rounds
 
@@ -110,4 +111,4 @@ You keep your session and folder until the run is over. Read the new message: it
 
 ## Done
 
-`./mgpy skill/cells.py pictures --left` lists nothing more, and every open finding and new note has its word.
+`./mgpy skill/cells.py pictures --left` lists nothing more, and every open finding and new remark has its word.

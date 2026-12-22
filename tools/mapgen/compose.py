@@ -1208,7 +1208,7 @@ def carry_over(new_root, old_root, known):
 
 
 def hand_work(path, repo='.'):
-    """The ids of what people drew in a composed map (what `carry_over` would save): filled `.art` groups, layers and
+    """The ids of what the editors drew in a composed map (what `carry_over` would save): filled `.art` groups, layers and
     defs of their own."""
     root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
     known, out = {lid for lid, _ in layer_ids(repo)}, []

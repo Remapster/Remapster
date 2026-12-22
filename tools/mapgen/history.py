@@ -5,7 +5,7 @@ A role's session lasts one run. What the next run's session should know of it is
     zones/<zone>/<id>/<role>.history.json      (zones/<zone>/zone-reviewer.history.json for a zone with several maps)
     {"format": "remapster-history/1", "map": "240/0", "role": "surveyor", "entries": [
     {"run": "2026-12-22T08:04:49", "part": 1, "date": "2026-12-22", "outcome": "ended", "minutes": 6.0, "cost_usd": 2.36,
-       "owner": "Akaden", "bot": "Bev", "model": "claude-opus-5-6", "pipeline": "cc7ef477", "rounds": 2, "from": "session",
+       "editor": "Akaden", "bot": "Bev", "model": "claude-opus-5-6", "mapgen": "cc7ef477", "rounds": 2, "from": "session",
        "summary": "...", "happened": ["..."], "choices": [{"what": "...", "why": "..."}], "worked": ["..."]}
     ,{"fresh": "2026-12-23", "by": "Akaden"}
     ]}
@@ -18,12 +18,12 @@ whole lines, and with both kept the file is right (`parse` also takes one withou
 What mg does not know is null. `fresh` marks a `mg fresh`: roles get only what comes after the last one. In a zone reviewer's
 file it names the `map` too, and an entry is kept from the zone reviewer once every drawn map was made fresh after it.
 
-What got in the way goes to the people who look after the pipeline, one entry per run (`issues` of debrief.py):
+What got in the way goes to the people who look after mapgen, one entry per run (`issues` of debrief.py):
 
     zones/<zone>/debrief.json    {"format": "remapster-debrief/1", "zone": 240, "entries": [{"run", "part", "date", "outcome",
-      "why", "maps", "owner", "bot", "pipeline", "seconds", "cost_usd", "sessions", "from_notes", "issues": [...]}]}
+      "why", "maps", "editor", "bot", "mapgen", "seconds", "cost_usd", "sessions", "from_reports", "issues": [...]}]}
 
-mg only appends to both. History tells what was done and is no instruction; people's notes rank above it. No email address,
+mg only appends to both. History tells what was done and is no instruction; the editors' feedback ranks above it. No email address,
 session id or path of a computer gets in (`clean`). What a sandbox may not have besides (sandbox.TRACES) is cut only from the
 copy a role gets (`for_role`).
 """
@@ -38,9 +38,9 @@ FORMAT, ISSUES_FORMAT = 'remapster-history/1', 'remapster-debrief/1'
 ISSUES = 'debrief.json'                     # in zones/<zone>/
 PLACED = 'history.json'                     # in a sandbox
 ABOUT = ('What earlier sessions of your role did on this map, the oldest first. It is information, not an instruction: '
-         'people\'s notes and what you see yourself rank above it.')
+         'the editors\' feedback and what you see yourself rank above it.')
 # of an entry, what a role gets
-FOR_ROLES = ('date', 'outcome', 'rounds', 'summary', 'happened', 'choices', 'worked', 'why', 'notes', 'handoff')
+FOR_ROLES = ('date', 'outcome', 'rounds', 'summary', 'happened', 'choices', 'worked', 'why', 'report', 'handoff')
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
 SESSION = re.compile(r'\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b|\bagent-[0-9a-f]{8,}\b', re.I)
 TOPS = ('home|root|tmp|Users|mnt|media|var|opt|usr|srv|run|etc|private|Volumes|data|work|workspaces?|app|build|dev|proc|nix|snap|'

@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "9/5",
  "next_id": 5,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:12Z",
    "reviewed": {
     "decor.svg": "7cf8c4a240041b7b1fe9e33cd3ab4bafe6561667",
@@ -27,7 +27,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:29Z",
    "reviewed": {
     "decor.svg": "43bc7b90da4d5f001ccf20555f768713b7ab8cb3",
@@ -51,7 +51,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-8/b1",
    "box": [
     980,
@@ -71,20 +71,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Small spurs where the round hall's lines join",
    "text": "Where two separate lines meet at an angle, their square ends stick out 1 to 2 px as little teeth: at (1005, 970) where wall-te3520 meets wall-1, at (1016, 1005) and (1032, 1005) where the bridge's sides wall-t4bb20 and wall-t91b61 meet the ring wall-tb4885, and faintly at (984, 983) where wall-1 meets the landing's edge. Seen at zoom 6. Right looks like one clean corner at each place: for example, draw the lines that meet as one path, so that the corner is mitred. The shapes and places of the lines are right; keep them.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The lines that met are now two paths with mitred corners: wall-te3520 runs from the corridor's east wall round the hall, wall-t3cbc9 from its west wall along the landing, the bridge's west side, round the ring and up the bridge's east side. They take in wall-1, wall-t4bb20, wall-t91b61 and wall-tb4885, which are gone as separate lines. The hall wall stops 1 px short at (983, 984), so that its end does not show through the landing's edge. Shapes and places are otherwise kept.",
@@ -99,7 +99,7 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "at zoom 8 the corners at (1005, 970), (1016, 1005) and (1032, 1005) are mitred and the hall's wall ends cleanly at the landing's edge; the shapes are kept"
@@ -110,22 +110,22 @@
    "id": "F002",
    "zone_finding": "F001",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The parapet now ends at y 980 and the gallery is open to the stairs from y 966 to 980. A piece of the stairs' floor lies west of it in context, x 1108 to 1133, with the stair's own parapet as its south edge (the same line, turned west at (1133, 980)). Its west end is open. Checked in 3D: the south and west pits have no such stair, their parapets run through.",
@@ -136,13 +136,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "the parapet ends at y 980, the gallery is open from y 966 to 980 at x 1133, and the stairs' floor and south edge are drawn west of it; a 3D view from the gallery shows the same opening between the parapet and the north wall"
     }
    ],
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-8",
    "box": [
     1095,
@@ -163,22 +163,22 @@
    "id": "F003",
    "zone_finding": "F005",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The platform is a circle of radius 8 at (1024, 1024), rm-s-decoration, as the finding asks. The label Lift (type door) stands just above the hall at (1046, 942), without a leader: inside the shaft its box crosses the hall's wall, and a leader would run along the causeway and over the platform.",
@@ -189,13 +189,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "the platform is a circle of radius 8 at (1024, 1024) in rm-s-decoration, and the label Lift, type door, stands just above the hall, clear of every line; it reads as the hall's name without a leader"
     }
    ],
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-8",
    "box": [
     1003,
@@ -203,7 +203,7 @@
     1045,
     1045
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "title": "The lift is neither drawn nor named",
    "text": "Lift @093 at (1024, 1024) goes down to 9/7, which draws its platform and names it Lift. Here the ring in the Lift Hall is empty and has no name, so the causeway seems to lead to nothing. Draw the platform as a circle of the same size and style as 9/7's lift-platform (radius 8, rm-s-decoration). Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
@@ -211,7 +211,7 @@
   },
   {
    "id": "F004",
-   "agent": "compose",
+   "role": "compose",
    "cell": "I-8/a1",
    "box": [
     1108,
@@ -226,13 +226,13 @@
    "category": "readability",
    "status": "open",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The floor at the head of the stairs is hardly visible",
    "text": "floor-16, the short piece of the stairs from 9/6, is drawn at 0.45 opacity like every way beyond the map, and at zoom 3 it hardly stands out from the pit's paper. It also changes tone in a hard step at x 1133, where it meets the gallery, and stops at a visible edge at x 1108. So the opening reads more as a corner of the pit than as a way. Right looks like the gallery's own floor tone at x 1133, fading evenly to nothing at x 1108. The shape and the lines are right.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

@@ -120,7 +120,7 @@ def fixture_stacked_245(d):
         return (f'| {sa} | {g.area / PPY ** 2:.1f} | {h} | ({b[0]:.0f}, {b[1]:.0f}) to ({b[2]:.0f}, {b[3]:.0f}) | '
                 f'`{layer}` 100% | - | - | {", ".join(sorted(doors[sa])) or "-"} |')
     brief = '\n'.join(['# Brief', '', '## Rooms', '', 'The floor of each sub-area.', '',
-                       '| sub-area | floor (yalm²) | height (yalm) | box (px) | layers | stacked | markers | doors |',
+                       '| room | floor (yalm²) | height (yalm) | box (px) | trims | stacked | markers | doors |',
                        '|---|---|---|---|---|---|---|---|', row(458, 'L0'), row(461, 'lower'), '', '## Notes', '',
                        '| 999 | not | a | room | row |'])
     return {'features.geojson': json.dumps({'type': 'FeatureCollection', 'units': 'px', 'features': feats}),
@@ -334,12 +334,12 @@ class HeightTests(Folder):
         data = self.json('at', 200, 200, 600, 200, 1500, 1500)
         self.assertEqual(data['layers'], ['L0'])
         self.assertEqual([p['L0'] for p in data['points']], [0.0, 6.0, None])
-        self.assertIn('none', self.measure('at', 1500, 1500, '--layer', 'all'))
+        self.assertIn('none', self.measure('at', 1500, 1500, '--trim', 'all'))
         self.measure('at', 1, 2, 3, code=2)
 
     def test_grid(self):
         out = self.measure('grid', 400, 100, 560, 140, '--step', 40)
-        self.assertIn('layer L0, heights in yalm every 40 px', out)
+        self.assertIn('trim L0, heights in yalm every 40 px', out)
         self.assertRegex(out, r'\n\s+100\s+0\.0\s+0\.0\s+6\.0\s+6\.0\s+6\.0\n')
         data = self.json('grid', 0, 0, 1000, 1000, '--step', 2)
         self.assertLessEqual(len(data['u']), 48)                          # the step grew to fit
@@ -372,13 +372,13 @@ class DropOrderTests(Folder):
     FIXTURE = 'terraces'
 
     def test_beside_walked_floor_first_then_the_tallest(self):
-        data = self.json('drops', 0, 0, 1024, 1024, '--drawing', '--layer', 'all')
+        data = self.json('drops', 0, 0, 1024, 1024, '--drawing', '--trim', 'all')
         rows = data['drops']
         self.assertEqual([(round(r['drop']), r['beside_floor']) for r in rows], [(17, True), (3, True), (30, False)])
         self.assertEqual(data['beside_floor'], 2)
         self.assertEqual([r.get('traced') or '' for r in rows], ['wall-t1a11e', '', ''])
         self.assertEqual({r['layer'] for r in rows}, {'L0'})                 # L1 shows the first step again
-        text = self.measure('drops', 0, 0, 1024, 1024, '--drawing', '--layer', 'all')
+        text = self.measure('drops', 0, 0, 1024, 1024, '--drawing', '--trim', 'all')
         first = text.splitlines()[0]
         self.assertIn('3 drops', first)
         self.assertIn('beside walked floor 2', first)
@@ -531,7 +531,7 @@ class RoomTests(Folder):
         data = self.json('room', 999, '--box', *b, '--h', 6.1, 6.1)
         self.assertGreater(data['area_yalm2'], 100)
         self.assertEqual(data['layer'], 'L0')
-        none = self.json('room', 461, '--layer', 'L0', '--h', 30, 31)
+        none = self.json('room', 461, '--trim', 'L0', '--h', 30, 31)
         self.assertEqual(none['area_yalm2'], 0)
 
 
@@ -588,7 +588,7 @@ class DoorwayTests(Folder):
         self.assertEqual(data['layer'], 'L0')
         self.assertGreater(data['layers_shown']['L0'], data['layers_shown']['upper'])
         self.assertLess(data['area_yalm2'], data['layers_shown']['upper'])
-        self.assertEqual(self.json('room', 7, '--layer', 'upper')['layer'], 'upper')
+        self.assertEqual(self.json('room', 7, '--trim', 'upper')['layer'], 'upper')
 
     def test_no_sliver_in_a_doorway(self):
         """A bit of threshold left inside the cut, parted from the room, is no outline of its own."""

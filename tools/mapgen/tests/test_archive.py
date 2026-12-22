@@ -247,7 +247,7 @@ class SweepTests(Base):
         p = subprocess.Popen(['sleep', '60'])
         self.addCleanup(p.wait)
         self.addCleanup(p.kill)
-        self.put(os.path.join(b.root, 'sessions', 'decorator-r1.pid'), f'{p.pid} {U._process(p.pid)}\n')
+        self.put(os.path.join(b.root, 'sessions', 'decorator-r0.pid'), f'{p.pid} {U._process(p.pid)}\n')
         with self.assertRaisesRegex(SystemExit, 'the decorator is at work'):
             A.archive(b, force=True)
         p.kill()
@@ -272,7 +272,7 @@ class SweepTests(Base):
         self.assertIsNone(A.live(b, ended=False, command='fresh'))
         SN.update_run(b, 'decorator', launched=AD.ByHand.name)
         self.assertIn('has not finished', A.live(b, ended=False))
-        SN.update_run(b, 'decorator', launched=None)                               # agent-in by hand, or waits for a place
+        SN.update_run(b, 'decorator', launched=None)                               # agent-in by hand, or waits for a slot
         self.assertIn('has not finished', A.live(b, ended=False))
         SN.put(b, starting={'role': 'decorator', 'n': {}, 'new': False})
         self.assertIsNone(A.live(b, ended=False))
@@ -403,12 +403,12 @@ class SweepTests(Base):
         self.assertIn('not archived: FileNotFoundError: gone', '\n'.join(logs.output))
 
     def test_only_when_asked(self):
-        """`mapgen all` and `regress` archive nothing; `archive` takes maps or --sweep."""
+        """`mapgen setup` and `regress` archive nothing; `archive` takes maps or --sweep."""
         with unittest.mock.patch.object(A, 'sweep', return_value=[]) as sweep, \
                 unittest.mock.patch.object(cli, 'run_all'), unittest.mock.patch.object(cli, 'regress', return_value=True), \
                 unittest.mock.patch.object(cli, 'write_readme'), unittest.mock.patch.object(cli, 'Client'), \
                 contextlib.redirect_stdout(io.StringIO()) as said, contextlib.redirect_stderr(io.StringIO()):
-            cli.main(['all', '245'])
+            cli.main(['setup', '245'])
             cli.main(['regress'])
             sweep.assert_not_called()
             cli.main(['archive', '--sweep'])

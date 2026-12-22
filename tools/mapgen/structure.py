@@ -76,7 +76,7 @@ def overlaps(feats, edges=()):
                     'level': p.get('level'), 'piece': p.get('piece'), 'component': p.get('component'),
                     'h': p.get('h'), 'overlap_u2': round(over.area, 1), 'cover_u2': round(cover.area, 1),
                     'kind': kind, 'at': [round(c.x, 1), round(c.y, 1)],
-                    'g7': ('drawn as a level piece' if p['kind'] == 'walkable' else 'candidate: agent classes it')
+                    'g7': ('drawn as a level piece' if p['kind'] == 'walkable' else 'candidate: the role classes it')
                     if kind == 'crossing' else None})
     return sorted(out, key=lambda o: -o['overlap_u2'])
 

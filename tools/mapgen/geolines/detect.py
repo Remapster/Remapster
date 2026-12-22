@@ -111,11 +111,11 @@ def load_layers(sc, sp, trim, frame, only=None, water=None):
     water: watersurface.raster, for the shores."""
     from .. import extract as X
     from .ray_tracer import walk_raster
-    masks = {lay['name']: X.targets(lay, sp) for lay in trim['layers']}
+    masks = {lay['name']: X.targets(lay, sp) for lay in trim['trims']}
     walks = {name: walk_raster(sp, m) for name, m in masks.items()}
     every = np.fmax.reduce(list(walks.values())) if walks else None
     out = []
-    for lay in trim['layers']:
+    for lay in trim['trims']:
         if only and lay['name'] != only:
             continue
         placed, meta = X.trimmed(sc, lay)

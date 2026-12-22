@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "238/1",
  "next_id": 10,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-21T10:14Z",
    "reviewed": {
     "decor.svg": "7fccffda041f9869b09e6b0b28b38acee6c58a82",
@@ -111,7 +111,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-21T10:22Z",
    "reviewed": {
     "decor.svg": "0daf4bc8b8180f5d9d0f8b7e943176cac882d8aa",
@@ -171,7 +171,7 @@
   },
   {
    "loop": 1,
-   "round": 3,
+   "round": 2,
    "at": "2026-12-21T10:26Z",
    "reviewed": {
     "decor.svg": "e09ceda1ac43eb1fc1b4f1287a43b081acc989b3",
@@ -220,7 +220,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "F-3/d4",
    "box": [
     785,
@@ -232,20 +232,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "West Sarutabaruta exit arrow runs across the context road edge",
    "text": "The exit arrow for z6m0 stands at x 831 from y 424 up to y 332. The faint context road past the exit bends north-west there and ends at y 392 around x 789-812, so the arrow shaft starts inside the bend and crosses the road's diagonal east edge. Move the arrow off the road: start it at the road's north end (about x 800, y 388) and point it north, or start it north of y 392.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The z6m0 arrow now starts north of the context road's end: gap 128, length 66, so it runs from y 388 up to y 322 and no longer crosses the road's bend. The label stays right of it, as the game map prints it.",
@@ -255,7 +255,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The z6m0 arrow now runs from y 388 up to y 322, north of the context road's end, and crosses nothing."
@@ -264,7 +264,7 @@
   },
   {
    "id": "F002",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "L-4/c2",
    "box": [
     1360,
@@ -277,24 +277,24 @@
     "wall-1112",
     "wall-1118"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Acolyte Hostel ridge has gaps on its east and west sides",
    "text": "The rock ridge round the Acolyte Hostel court is drawn on the north (wall-1112/wall-1118 band) and on the east from y 585 down to y 645, but the walkable floor (walkable.geojson) and the texture show it running on without a break: on the east at x 1525-1545 from y 485 to y 585 (traced wall-t2e7bc, wall-t5322f, wall-t77525 there), and on the west at x 1368-1380 from the end of wall-1119 (about y 510) down to y 560 (traced wall-t48fe4, wall-t5659a, wall-t1ec05). As drawn, the court seems open to the grass outside on both sides; a player would look for a way out there. Carry the ridge band on along both sides so it meets the east band at y 585 and ends where the walkable outline turns at the west, about (1372, 560). Also in: K-4.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Carried the ridge band on along both sides. East: the outer line wall-1115 now runs from the north band down to (1539,582) to meet wall-1057; the new inner line wall-1903 meets wall-1058 at (1529,584), and wall-1115's old end cap is gone. West: wall-1119 runs as the outer line down to (1372,560), and the new inner line wall-1904 closes on it there, so the band ends where the walkable outline turns. The north band's floor is now filled, as the east and west parts are.",
@@ -309,14 +309,14 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The ridge now closes the court on both sides, as asked. How it is drawn (a floored band, and its east position) is a new finding."
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "Carries F009's points: the ridge must close the court, be no floored band and no island, and sit east of the stairs. It is now one line on the court's side of the rock, as the game map draws it (wall-1112..1114, wall-1904, and wall-1903 at x 1534 east of the stairs), meeting wall-1057/1058. reach no longer lists an island there."
@@ -325,7 +325,7 @@
   },
   {
    "id": "F003",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "F-5/c3",
    "box": [
     780,
@@ -337,20 +337,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Odin's Gate road cannot be told from the grass on its west side",
    "text": "From the gate (y 580) down to the boardwalk (y 830) the road has its east drop drawn (wall-1124..wall-1128) but nothing on its west side, where it runs into the walkable grass slope (traced wall-t015e0, wall-t176e0, wall-t608ce follow the road edge). The game map draws it as a corridor with two sides. As with east-paths-as-trails, a dashed trail (rm-s-trail) along the road's west edge as the texture shows it would let a player follow the road. Also in: F-6.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Added a dashed trail along the Odin's Gate road's west edge, from the gate (815, 586) down to the boardwalk (819, 798), following the dirt road in the texture. The east side keeps the cartographer's drawn edge.",
@@ -360,7 +360,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "path.odin-west, a dashed trail, now follows the road's west edge from the gate (815, 586) to the boardwalk (819, 798); the road reads as a road."
@@ -369,7 +369,7 @@
   },
   {
    "id": "F004",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-5/b4",
    "box": [
     900,
@@ -381,20 +381,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Floor edge line runs through the Ensasa's Catalyst Shop label",
    "text": "The thin outline at the north edge of floor-1 (y about 672, where the data stops) runs straight through the second line of the label, through the letters alyst Sh. Move the label so its lines sit wholly above y 664 or below y 680 (it can stay where the game map prints it, a few px up), or ask compose to leave that edge unstroked. Also in: I-5 (the label end).",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Moved the Ensasa's Catalyst Shop label up into the same row, so both lines sit in y 589 to 661, wholly above the floor edge at y 672. Its leader is lengthened to match.",
@@ -404,7 +404,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The label's two lines now sit at y 589 to 661, above the floor edge at y 672; nothing runs through them."
@@ -413,7 +413,7 @@
   },
   {
    "id": "F005",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "J-5/a2",
    "box": [
     1206,
@@ -429,20 +429,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Pond shore wall-1147 stops 6 px short of wall-1148",
    "text": "lint: wall-1147 ends 6 px from wall-1148 at (1216, 614), on the north-west corner of the Aurastery pond. No door or path is there; the shore runs on. Join the two ends.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Removed the spike into the empty slot at (1216,614). The shore wall-1148 now runs straight on to (1243,625), where it meets wall-1162. wall-1147 is now the slot's east edge, from (1243,625) to (1235,608), joining wall-1163.",
@@ -455,7 +455,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-1148 runs straight on to (1243, 625) and joins wall-1162; no gap is left at (1216, 614)."
@@ -464,7 +464,7 @@
   },
   {
    "id": "F006",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "G-12/a3",
    "box": [
     815,
@@ -476,20 +476,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Road south to the other half of Windurst Waters is not shown",
    "text": "From where the south causeway lands (about 840, 1490) the road runs on south to the map's edge and the zone's other map (marker map_a at 852, 1610). The texture shows the road (traced wall-t2cbd3, wall-t994bc and the lines down x 830-860), and the game map draws it as a corridor with a down arrow below it at about (843, 1610 to 1700). Our map shows only grass there, so a player cannot see that the way goes on. Draw the road's edges as a dashed trail (rm-s-trail, as east-paths-as-trails) and, if your rules allow a plain arrow without a label, the game map's arrow below it. Also in: F-12.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Drew the south road's two edges as dashed trails from the causeway's landing to the floor's south edge (y 1566), as the texture shows it, and the game map's plain down arrow below it (836, 1590 to 1688) as decoration, with no label: no exit in exits.json names it.",
@@ -502,7 +502,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The south road has dashed trail edges (path.south-west, path.south-east) from the causeway's landing to y 1566, with the game map's plain down arrow below it."
@@ -511,7 +511,7 @@
   },
   {
    "id": "F007",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-6/c2",
    "box": [
     730,
@@ -527,24 +527,24 @@
     "wall-1027",
     "wall-1028"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "Pond banks with no shore line at the water's edge north of the Optistery",
    "text": "Two pond corners beside the Odin's road have no line where the land meets the water. (1) North-east pond: between the road's wall-1129 (842, 805) and wall-1145 (956, 743) the grass bank falls from 6 to 8 yalm to the water at -2.4 within about 3 yalm (profile at x 879: 6.3 at y 800, -2.1 at y 810). water.pond-ne is drawn out to it, along (842,805) (863,808) (901,799) (913,756) (932,749) (956,743), but no line marks the shore, while the pond's other shores have one. The game map draws the shore there, curving from (845, 750) to (960, 740). (2) North-west pond, east corner: wall-1025..wall-1028 follow a small step at y 768-775 (12.5 down to 9.8 yalm). The real bank is about 30 px further south, at y 800-805, where the ground falls from 8.8 to -2 yalm (profile at x 790), and it has no line. Both banks are too steep to walk and drop straight into water. Draw a shore wall along the water's edge in each place: from the end of wall-1129 to wall-1145, and from about (740, 800) along the pond's edge to the road's wall-1024 at (832, 805). In (2), keep wall-1028 only if the step matters. Also in: F-6.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "cartographer",
      "reply": "fixed",
      "text": "(1) North-east pond: new shore wall-1905 runs from the road's east wall at (842,805) through (863,808), (901,799), (913,756) and (932,749) to (961,741), where wall-1145 starts. The bank between it and the empty gap is floored (floor-901). (2) North-west pond: wall-1025 now follows the water's edge from the road at (822,801) through (786,801), (752,787) and (730,760) to (730,742), where it meets wall-1030. I removed the step lines wall-1026..wall-1029 and floored the bank down to the new shore (floor-902). I also took a spike out of wall-1030. The new bank pieces lie beyond the road's walls and are too steep to climb, so reach lists them as small islands.",
@@ -562,7 +562,7 @@
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "fixed",
      "text": "New shore lines at the water's edge: wall-1905 from the road (842, 805) to wall-1145, and wall-1025 from (822, 801) round to wall-1030. The water now reads up to them. The bank pieces behind them are the small islands that reach lists (bank-islands handoff), accepted."
@@ -571,7 +571,7 @@
   },
   {
    "id": "F008",
-   "agent": "compose",
+   "role": "compose",
    "cell": "G-6/b3",
    "box": [
     840,
@@ -586,20 +586,20 @@
    "category": "readability",
    "status": "open",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "Pond fill fades almost to the floor's tone near its edges",
    "text": "The pond fill is shaded lighter toward its edges: at (870, 840), inside water.pond-ne, it is about rgb(216,197,129), close to the grass at about rgb(237,208,141). Where the shore has a wall this only softens the edge, but in the north-west corner of the north-east pond, and at (1240, 660) in the Aurastery pond, the water cannot be told from the land. Keep the fill near the game map's even green up to the shore, or limit how far the shading lightens it. Also in: J-5.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "No reply. The Aurastery pond's north-west corner at (1225-1255, 660-690) is still about rgb(208,192,125), close to the grass tone."
@@ -608,7 +608,7 @@
   },
   {
    "id": "F009",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "K-4/a2",
    "box": [
     1365,
@@ -627,24 +627,24 @@
     "wall-1058",
     "floor-1"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "Hostel ridge drawn as a floored band that reach reports as an island",
    "text": "The rock ridge round the Acolyte Hostel court is now drawn as a closed band of two lines with floor filled between them: wall-1118/wall-1112 on the north, wall-1119/wall-1904 on the west, wall-1115/wall-1903 on the east, joining wall-1057/wall-1058. reach reports the band as a walled-off island of 259.9 yalm² (box 1372 470 1551 596). The rock is not floor: walkable.geojson has it as holes, and nobody walks on it. As drawn, it reads as a raised walkway round the court. On the east the band is also about 6 px too far west: the rock is at x 1533 to 1555, and wall-1903 runs down the walkway at the foot of the east stairs (x 1520 to 1533, stairs at y 507 to 530). Take the band out of floor-1 so it is not floor. Better, draw the ridge the way the game map does, as one line along the court's side of the rock: the inner lines wall-1112, wall-1904 and wall-1903, with wall-1903 moved east to about x 1534 below y 530. The outer lines go, unless you need them for the drop outside.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The ridge is now one line on the court's side of the rock, as the game map draws it: wall-1112, wall-1113 and wall-1114 on the north, wall-1904 on the west, and wall-1903 on the east. I moved wall-1903 to x 1533-1534 from y 498 down, east of the stairs, to meet wall-1057/wall-1058 at (1537,582). The outer lines wall-1115..wall-1119 are gone, so there is no closed band and no island. The rock is left as floor, joined to the walkable grass outside the court: with one line there is nothing to cut it against, and a hole without an outer line would read as a gap in the map.",
@@ -661,7 +661,7 @@
     },
     {
      "loop": 1,
-     "round": 3,
+     "round": 2,
      "by": "reviewer",
      "status": "withdrawn",
      "text": "duplicate of F002"

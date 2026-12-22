@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "151/2",
  "next_id": 6,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:43Z",
    "reviewed": {
     "decor.svg": "19af8afd34a30075435eaaf0c164668de9630a14",
@@ -35,7 +35,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T10:49Z",
    "reviewed": {
     "decor.svg": "19af8afd34a30075435eaaf0c164668de9630a14",
@@ -67,7 +67,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-6/b3",
    "box": [
     984,
@@ -85,20 +85,20 @@
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The north corridor is drawn open at its south end, where a high wall closes it",
    "text": "wall-t1feae and wall-t3dcdf stop at y 768, and floor-2 leads on as a faded way to y 782, so a player would climb the whole corridor to walk on south. In 3D the floor runs on level from y 768 to about y 781 and there meets a stone wall across the full width, about 6 yalm high (55.7 at its foot, about 61.8 at its top). Another passage starts only on top of it, too high to walk up to. See it with ./mg view 151/2 --of zone --at 992,772 --height 63 --yaw 180 --pitch -20. The game's map also closes the corridor, at about (992, 782). Right: both side walls run on to y 782 and a wall joins them there, from (986, 782) to (998, 782). The floor to y 782 is part of floor-1, and floor-2 is no way on. The open-ends handoffs of the surveyor and the cartographer count this end among five open ones; the other four, seen the same way in 3D, do go on and stay open.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Seen in 3D: the stone wall closes the corridor. Both side walls now run on to y 782 and wall-t1feae turns across from (986, 782) to (998, 782). floor-1 reaches y 782 and floor-2 is gone. The open-ends handoff names the other four ends only.",
@@ -111,7 +111,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "both side walls run on to y 782 and wall-t1feae closes the end between them; the faded way is gone"
@@ -120,7 +120,7 @@
   },
   {
    "id": "F002",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-10/d2",
    "box": [
     1080,
@@ -136,20 +136,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The stone door's two stubs lie half under the grid line",
    "text": "wall-tea386 and wall-1 stand at x 1087, and the grid line at x 1088 (2 px wide) is drawn over their east half. At normal size they look like a thicker bit of grid, and the closed end with the braziers reads as one hall with the rest. Right: both stubs clear of the grid line, for example at x 1085, still joined to the hall's walls at y 1235 and y 1261, with the opening between them as it is. That is about 1 yalm off the door's true place (1086.7), too little to mislead. Also in: I-10.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Both stubs moved to x 1085, clear of the grid line, still joined to the hall's walls at y 1235 and y 1261, with the same opening.",
@@ -160,7 +160,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-tea386 and wall-1 stand at x 1085, clear of the grid line, joined at y 1235 and y 1261, with the same opening"
@@ -169,7 +169,7 @@
   },
   {
    "id": "F003",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-6/c1",
    "box": [
     986,
@@ -184,27 +184,27 @@
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The long climb in the north corridor has no height tone",
    "text": "The height map gives 15.6 yalm at (1120, 900), 32.7 at (1120, 760) and 55.1 at (992, 760), but map.svg gives all of floor-1 one plain tone (only tone.L0.b0, white), so nothing shows that this way climbs about 40 yalm. The same holds for the west corridor, 28.4 at (800, 1120) and 31.8 at (830, 1120), and the east one, down to 8.2 at (1284, 992). Right: the high end a little lighter and the low end a little darker than the halls, which stay plain. Try closer heights with mg tone, such as lowest 8, main 15.7, highest 55. If the floor still comes out in one tone, compose takes the whole floor as one area: say so in the reply, and it goes to compose. The game's map shows no tone here, so this is only a help. Also in: I-6, I-7, F-9, J-8.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "partly",
      "text": "Not solved in the drawing; it goes to compose. mg tone with lowest 8, main 15.7, highest 55 was widened to -14.3, 15.7, 105.7, as the scale has a minimum of 120 yalm, and the floor stayed in one tone (tone.L0.b0). Cutting floor-1 into five pieces at the climbs gave one tone too: compose takes the whole floor as one area. The style sheet says an area that spans more than one band is banded inside, which does not happen here. I took the tone heights and the cuts out again: they changed nothing, and the default step of 15 yalm shows the climb better than the 22.5 the set heights gave."
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "withdrawn",
      "text": "a duplicate of the new finding for compose on the same fault: the cartographer showed that neither tone heights nor cuts in floor-1 change it, so the drawing cannot fix it; its points are carried there"
@@ -213,7 +213,7 @@
   },
   {
    "id": "F004",
-   "agent": "compose",
+   "role": "compose",
    "cell": "G-8/c3",
    "box": [
     898,
@@ -228,20 +228,20 @@
    "category": "design",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "The rough wall's end juts past the corner at the west hall",
    "text": "In map.svg the wobbled outline of wall-tda7f2 ends in a small point about 1.5 px east of the corner at (904, 1043), where it meets the straight wall-t15c1d. drawing.svg has both lines ending on the same point, so the point comes from the wobble's cut end. Right: the rough line's end stays within the corner of the straight wall.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "the point at (904, 1043) is still there in map.svg; it is compose's to fix, and only a blemish"
@@ -250,7 +250,7 @@
   },
   {
    "id": "F005",
-   "agent": "compose",
+   "role": "compose",
    "cell": "H-6/c1",
    "box": [
     986,
@@ -265,13 +265,13 @@
    "category": "readability",
    "status": "open",
    "loop": 1,
-   "raised": 2,
+   "raised": 1,
    "title": "The climbs get no height tone: the whole floor is toned as one area",
    "text": "Taken over from F003. map.svg has one tone for all of floor-1 (tone.L0.b0, white), though the floor runs from 7.8 to 56 yalm with a step of 15 yalm: 15.6 at (1120, 900), 32.7 at (1120, 760), 55.1 at (992, 760). The cartographer tried other tone heights and cut floor-1 into five pieces, and it stayed in one tone. The style sheet says an area that spans more than one band is banded inside; that does not happen here. Right: the north corridor gets lighter in bands as it climbs, and the west one, 31.8 at (830, 1120), at its high end. The halls stay plain. Also in: I-6, I-7, F-9.",
    "history": [
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

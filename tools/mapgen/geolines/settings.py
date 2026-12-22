@@ -19,11 +19,11 @@ def _number(default, low, high, unit, text):
 @dataclasses.dataclass(frozen=True)
 class Tracing:
     tracers: str = dataclasses.field(default=BOTH, metadata={
-        'choices': (BOTH, CITY), 'help': f'which tracers run on the layer: "{BOTH}", or "{CITY}" alone (no natural lines)'})
+        'choices': (BOTH, CITY), 'help': f'which tracers run on the trim: "{BOTH}", or "{CITY}" alone (no natural lines)'})
     city_shortest_line_yalm: float = _number(4.0, 2.0, 8.0, 'yalm', 'a built line standing alone and shorter than this '
                                              'goes (a crate, a stall); the limits for lines that touch others and for '
                                              'loops follow it')
-    city_deepest_line_yalm: float = _number(8.0, 5.0, 20.0, 'yalm', 'a built line further than this under the layer\'s '
+    city_deepest_line_yalm: float = _number(8.0, 5.0, 20.0, 'yalm', 'a built line further than this under the trim\'s '
                                             'top surface goes: it belongs to a floor below')
     waist_yalm: float = _number(1.0, 0.3, 5.0, 'yalm', 'height over the floor of the level rays: a natural wall lower '
                                 'than this gives no line')
@@ -139,12 +139,12 @@ def text(changed):
 
 def trim_changes(trim):
     """{layer: its settings that are not the defaults} for the layers of a trim that have any."""
-    got = {lay['name']: of(lay).changed() for lay in trim.get('layers', [])}
+    got = {lay['name']: of(lay).changed() for lay in trim.get('trims', [])}
     return {k: v for k, v in got.items() if v}
 
 
 def help_text():
-    out = ['Settings of a layer\'s walls, all optional (saved in the trim as <layer>.tracing.<name>). Those that begin '
+    out = ['Settings of a trim\'s walls, all optional (saved in the trim as <trim>.tracing.<name>). Those that begin '
            f'with city_ are the {CITY}\'s (built walls), the others the {RAYS}\'s (natural walls and cliffs):']
     for f in FIELDS.values():
         m = f.metadata

@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "173/3",
  "next_id": 3,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:01Z",
    "reviewed": {
     "decor.svg": "78eeac8610e853b2318c92bfdba236644887720e",
@@ -39,7 +39,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T10:03Z",
    "reviewed": {
     "decor.svg": "4b26c10e941a9fb411403a2aa32ab0479eaa9e76",
@@ -64,7 +64,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "J-7/a2",
    "box": [
     1236,
@@ -76,24 +76,24 @@
     "floor-1",
     "wall-t67aab"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Rock column in the upper tunnel is drawn as open floor",
    "text": "A rock column stands free in the upper tunnel at about (1241,877) and the map shows plain floor there. The walkable floor has a hole round it, x 1237 to 1246 and y 872 to 882; the height rises from about 6 to over 10 yalm; the texture shows the hollow of the cut column, and in 3D (mg view from 1245,905, yaw 355) it goes up to the ceiling. Right: a small closed uneven outline (rm-s-wall) round that hole, about 9 by 10 px, with no floor inside, and the way open on both sides of it. A second, thinner column stands in the lower tunnel at the west end of ledge-5, about x 1315 to 1322, y 1039 to 1048 (texture hollow at (1318,1043), heights near 9 yalm round it over a footing at about 7). The walkable data runs over this one, but the texture, the heights and 3D (from 1322,1022, yaw 189) show it: give it a small closed outline too, clear of ledge-5 or with ledge-5 ending on it. The game's map draws neither. Also in: J-8.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "Both rock columns now have a small closed uneven outline (rm-s-wall) with no floor inside: wall-15 at (1241,877) in the upper tunnel, the way open on both sides, and wall-16 at (1318,1043) in the lower tunnel. The west end of ledge-5 now ends on wall-16.",
@@ -107,7 +107,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-15 at (1241,877) and wall-16 at (1318,1043) are closed uneven outlines, cut out of the floor and in the place the heights and texture show; the way stays open round both, and ledge-5 ends on wall-16"
@@ -116,7 +116,7 @@
   },
   {
    "id": "F002",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "J-7/c2",
    "box": [
     1254,
@@ -134,20 +134,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Pale slivers between the pit fills and their edges",
    "text": "The dark fills stop 1 to 2 px short of the ledge lines, and where the drawn line sways outward a thin pale strip of floor shows between the two: on the east side of pit-1 near (1291,884), of pit-2 near (1280,916) and of pit-4 near (1287,1048), and more faintly on the west side of pit-3 near (1280,1006) and the south side of pit-4 near (1276,1059). Right: bring each fill out to the middle of its line, using the points of ledge-1 to ledge-4 and of the tunnel wall, as the pools already do with their shore lines. Also in: J-8.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The four fills now use the points of ledge-1 to ledge-4 and the tunnel wall, so they reach the middle of the lines. The fill alone still left slivers at pit-2 and pit-4 and covered the inner half of the wall line, so each pit also has a landmark outline (rm-s-building) on the same points, in the wall's colour. No sliver shows in the preview at zoom 6. decor-check now lists the four pits as lying on the wall: that follows from this fix.",
@@ -160,7 +160,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "no pale strip shows beside any of the four fills at zoom 5 and closer; the outline in the wall's colour merges with the ledge and wall lines, so the overlap decor-check reports is fine"

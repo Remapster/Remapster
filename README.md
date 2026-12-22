@@ -1,12 +1,12 @@
 # Remapster
 
-Remapster shows better maps in Final Fantasy XI: a Windower 4 addon by Akaden with hand-drawn maps by Spalose. This repository also holds `mapgen`, the pipeline that draws new maps as SVG from the game's own data.
+Remapster shows better maps in Final Fantasy XI: a Windower 4 addon by Akaden with hand-drawn maps by Spalose. This repository also holds `mapgen`, the tool that draws new maps as SVG from the game's own data.
 
 | folder | what it is |
 |---|---|
 | [`addons/`](addons/) | Addons for Windower 4. `remapster/` is the map addon with its images and metadata; [`remapster_capture/`](addons/remapster_capture/README.md) records where NPCs stand. |
 | [`assets/`](assets/README.md) | Stencils, the style's data, and example pictures. |
-| [`docs/`](docs/README.md) | Texts: the pipeline's spec and installation, the style sheet, the rules for icons and ornaments. |
+| [`docs/`](docs/README.md) | Texts: mapgen's spec and installation, the style sheet, the rules for icons and ornaments. |
 | [`tools/`](tools/) | Scripts. [`mapgen/`](tools/mapgen/README.md) makes maps, [`gatherers/`](tools/gatherers/README.md) places markers; `style/`, `icons/` and `ornaments/` hold the small ones. |
 | [`zones/`](zones/README.md) | What mapgen made, one folder per zone and map: the data, the drawings and the finished `map.svg`. |
 | `.claude/` | Skills and agents for Claude Code. |
@@ -16,6 +16,7 @@ At the root are `mg` (mapgen), `mgpy` (Python with its packages) and `xi` (the m
 ## Where to start
 
 - **Make a map:** [install](docs/mapgen/INSTALL.md), run `./mg doctor`, then read [`tools/mapgen/README.md`](tools/mapgen/README.md).
+- **The terms** we use for maps, runs and roles: [the terminology skill](.claude/skills/remapster-terminology/SKILL.md).
 - **Change how maps look:** [`docs/style/README.md`](docs/style/README.md).
 - **Use the addon:** below.
 

@@ -1,5 +1,5 @@
 {
- "format": "remapster-status/1",
+ "format": "remapster-status/2",
  "role": "reviewer",
  "state": "completed",
  "loops": [
@@ -8,10 +8,10 @@
    "by": "runner",
    "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_remarks": [],
    "rounds": [
     {
-     "round": 1,
+     "round": 0,
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
@@ -23,14 +23,46 @@
      "findings": [
       {
        "id": "F001",
-       "agent": "cartographer",
+       "role": "cartographer",
        "cell": "G-8/c3",
-       "severity": "med",
+       "severity": "medium",
        "category": "readability",
        "title": "The side stairs up to map 9/14 read as ramps down into the pit"
       }
      ],
-     "notes": {},
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
+      "drawing.svg": "6746522cb6027cc2f7c2a01c8382b512fc44b683",
+      "labels.json": "5e892d6550e5e7942d2434077144745b4ab240c2",
+      "map.svg": "29d671b33aeb6710e7c20c000c8570e0afe1092e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/c3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The side stairs up to map 9/14 read as ramps down into the pit"
+      }
+     ],
+     "remarks": {},
      "redo": [
       "cartographer",
       "decorator",
@@ -47,52 +79,20 @@
      "at": "2026-12-22",
      "reviewed": {
       "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
-      "drawing.svg": "6746522cb6027cc2f7c2a01c8382b512fc44b683",
-      "labels.json": "5e892d6550e5e7942d2434077144745b4ab240c2",
-      "map.svg": "29d671b33aeb6710e7c20c000c8570e0afe1092e"
-     },
-     "sent_back": true,
-     "findings": [
-      {
-       "id": "F001",
-       "agent": "cartographer",
-       "cell": "G-8/c3",
-       "severity": "med",
-       "category": "readability",
-       "title": "The side stairs up to map 9/14 read as ramps down into the pit"
-      }
-     ],
-     "notes": {},
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 3,
-     "at": "2026-12-22",
-     "reviewed": {
-      "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
       "drawing.svg": "f3d575a6c7b39aef197a309cff4b50b24ac09c1a",
       "labels.json": "5e892d6550e5e7942d2434077144745b4ab240c2",
       "map.svg": "0a23d4ea9772a8fa0505faa141d105208e6e909f"
      },
      "sent_back": false,
      "findings": [],
-     "notes": {}
+     "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-22",
     "how": "review 3: no open med+",
     "seen": [],
-    "notes": {},
+    "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
@@ -103,7 +103,7 @@
       "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
       "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
       "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
-      "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+      "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
       "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
      },
      "decorator": {
@@ -111,7 +111,7 @@
       "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
       "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
       "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
-      "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+      "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
       "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
      }
     }

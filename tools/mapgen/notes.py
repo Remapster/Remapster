@@ -1,57 +1,57 @@
-"""Notes and status files of the three map agents (SPEC.md section 18). Our own code.
+"""Feedback and status files of the three drawing roles (SPEC.md section 18). Our own code.
 
 Each map's folder (zones/<zone>/<id>/) holds, per role (surveyor, cartographer, decorator):
-- <role>.notes.json: instructions and things to look at for that role on this map, written by people only (SPEC 21);
-  reviewer.notes.json holds people's notes for the reviewer. What the reviewer finds is in findings.json (findings.py);
-- <role>.status.json: the role's state, decisions, handoff, its runs and the revision history, for the next agent;
-- notes/<role>.md: the notes the role's agent keeps for itself and for people (its out/notes.md), from its last run.
+- <role>.feedback.json: instructions and things to look at for that role on this map, written by the editors only (SPEC 21);
+  reviewer.feedback.json holds the editors' feedback for the reviewer. What the reviewer finds is in findings.json (findings.py);
+- <role>.status.json: the role's state, decisions, handoff, its runs and the role's history, for the role's next session;
+- reports/<role>.md: the report the role keeps for itself and for the editors (its out/report.md), from its last run.
 
-    notes:  {"format": "remapster-notes/1", "role": "cartographer",
-             "notes": [{"id": "tenshodo-hall", "by": "owner", "at": "2026-12-15", "kind": "draw",
+    feedback: {"format": "remapster-feedback/1", "role": "cartographer",
+             "remarks": [{"id": "tenshodo-hall", "by": "editor", "at": "2026-12-15", "kind": "draw",
                         "applies_to": {"box": [10, 20, 30, 40]}, "units": "map", "text": "...", "why": "...",
                         "refs": ["F012"]}]}
-    status: {"format": "remapster-status/1", "role": "surveyor", "state": "approved",
-             "approvals": [{"by": "owner", "at": "2026-12-15", "what": "...", "pr": "<PR URL>", "commit": "<sha>",
-                            "inputs": {"surveyor.notes.json": "<git blob>", "frame.json": "<git blob>", ...},
+    status: {"format": "remapster-status/2", "role": "surveyor", "state": "approved",
+             "approvals": [{"by": "editor", "at": "2026-12-15", "what": "...", "pr": "<PR URL>", "commit": "<sha>",
+                            "inputs": {"surveyor.feedback.json": "<git blob>", "frame.json": "<git blob>", ...},
                             "outputs": {"trim.json": "<git blob>", ...}}],
              "decisions": [{"at": ..., "by": ..., "text": ..., "applies_to": ...}],
              "handoff": [{"id": ..., "at": ..., "by": ..., "for": ["decorator"], "text": ..., "applies_to": ...}],
              "history": [{"at": ..., "by": ..., "what": ..., "commit": ...}],
              "pending": [{"at": ..., "by": ..., "what": ..., "outputs": {"drawing.svg": "<git blob>"}}]}
 
-`applies_to` names what a note is about: any of `sub_area` (an id), `box` ([u0, v0, u1, v1] map units), `feature`
-(a feature id of features.geojson) and `name`. `units` says what a box is in: `map` (`add_note` writes it, and a note
-without `units` is the same) or `px`; the surveyor's sandbox has `box_mu`, the box in map units, beside it. Note
+`applies_to` names what a remark is about: any of `sub_area` (an id), `box` ([u0, v0, u1, v1] map units), `feature`
+(a feature id of features.geojson) and `name`. `units` says what a box is in: `map` (`add_note` writes it, and a remark
+without `units` is the same) or `px`; the surveyor's sandbox has `box_mu`, the box in map units, beside it. Remark
 kinds that tools act on:
 - `exclude`: no floor, room or door is expected there (the brief, the criteria). On a `sub_area` (the whole
   room; a `box` beside it only says where it is, and an `h` is ignored: `problems` reports it) or a `box` (`h`,
-  [lo, hi] yalm, limits it to those heights), in the surveyor's or the cartographer's notes (`excludes`), it counts
+  [lo, hi] yalm, limits it to those heights), in the surveyor's or the cartographer's feedback (`excludes`), it counts
   as a `notfloor` op of the trim (notfloor.py): the next `extract build` takes the floor out of walkable.geojson and
   the level height maps;
 - `floor`: floor there is not walkable, for the reason in `reason`; the brief lists it with that reason;
 - `review`: a spot (`name`, `box`) that `drawsheet` and `extract sheet` show close up.
-Other kinds (`draw`, `confirm`, `note`, ...) are read by the agent and by people.
+Other kinds (`draw`, `confirm`, `note`, ...) are read by the role and by the editors.
 
-`refs` names findings of findings.json the note is about (`notes add --finding F012`).
+`refs` names findings of findings.json the remark is about (`feedback add --finding F012`).
 
-A person's `text` is an instruction in their own words: it may give px of the 2048 px map, map units or only
-directions. Nothing converts it (layout.px_gloss adds the px of a place marked as map units in the sandboxes).
+An editor's `text` is an instruction in their own words: it may give px of the 2048 px map, map units or only
+directions. Nothing converts it (layout.px_gloss adds the px of a position marked as map units in the sandboxes).
 
-Notes are inputs to agents, so they pass the same leak check as the agent's sandbox (sandbox.TRACES): no Spalose art
+Feedback is input to the roles, so it passes the same leak check as the agent's sandbox (sandbox.TRACES): no Spalose art
 and no description of his map of the zone.
 
-The owner approves by merging the map's pull request (SPEC 21): a role's outputs that are the files on origin/master are
-approved, others are pending (`pending`). Nothing records that. `approve` is for the owner, to approve outputs no merge
+The editor approves by merging the map's pull request (SPEC 21): a role's outputs that are the files on origin/master are
+approved, others are pending (`pending`). Nothing records that. `approve` is for the editor, to approve outputs no merge
 has brought there yet.
 
-A run records the git blobs of the role's real inputs (`inputs`: its notes and every zones/ file it reads,
+A run records the git blobs of the role's real inputs (`inputs`: its feedback and every zones/ file it reads,
 sandbox.Role.reads) and of what it made (`outputs`), under `pending` (`mark_pending`). A role is stale when its inputs
 are not those of its last record, and every later role is stale after it (`stale`); skill or tool edits never make a role
 stale. Only the files the role reads or makes today count: older records also have the extraction's files (extract/*),
 which are no longer committed (trim.json stands for them), and those entries are ignored.
 `record_run` is agent-out's entry: the run in the history and the role's `handoff` (its out/handoff.json), which is how
-a role hands facts to the later ones (the brief prints them), to the reviewer (round.json) and to the owner. An entry's
-`for` says whom: roles, `reviewer` or `owner`; without it, everyone later. A status file written before 2026-12-19 has
+a role hands facts to the later ones (the brief prints them), to the reviewer (round.json) and to the editor. An entry's
+`for` says whom: roles, `reviewer` or `editor`; without it, everyone later. A status file written before 2026-12-19 has
 `findings` instead, until the role's next run.
 """
 import fnmatch
@@ -64,17 +64,17 @@ import time
 from .imgio import json_text
 
 ROLES = ('surveyor', 'cartographer', 'decorator')
-OWNER = 'owner'
+EDITOR = 'editor'
 MAIN = 'origin/master'                      # where the map's pull request merges: what is there is approved
-NOTE_ROLES = ROLES + ('reviewer',)          # reviewer.notes.json: what people ask the reviewer to look at (SPEC 27)
-NOTES_FORMAT = 'remapster-notes/1'
-STATUS_FORMAT = 'remapster-status/1'
-EXCLUDE_ROLES = ('surveyor', 'cartographer')    # whose `exclude` notes count
+NOTE_ROLES = ROLES + ('reviewer',)          # reviewer.feedback.json: what the editors ask the reviewer to look at (SPEC 27)
+NOTES_FORMAT = 'remapster-feedback/1'
+STATUS_FORMAT = 'remapster-status/2'
+EXCLUDE_ROLES = ('surveyor', 'cartographer')    # whose `exclude` remarks count
 ACTIONS = ('exclude', 'floor', 'review')
 
 
 def notes_path(bundle, role):
-    return os.path.join(bundle.zone, f'{role}.notes.json')
+    return os.path.join(bundle.zone, f'{role}.feedback.json')
 
 
 def status_path(bundle, role):
@@ -93,7 +93,7 @@ def notes(bundle, role=None):
     out = []
     for r in ([role] if role else ROLES):
         doc = _read(notes_path(bundle, r)) or {}
-        out += [{**n, 'role': r} for n in doc.get('notes', [])]
+        out += [{**n, 'role': r} for n in doc.get('remarks', [])]
     return out
 
 
@@ -102,12 +102,12 @@ def status(bundle, role):
 
 
 def excludes(bundle):
-    """The `exclude` notes that count, for the checks (`excluded`) and for the floor (notfloor.ops) alike."""
+    """The `exclude` remarks that count, for the checks (`excluded`) and for the floor (notfloor.ops) alike."""
     return [n for r in EXCLUDE_ROLES for n in notes(bundle, r) if n.get('kind') == 'exclude']
 
 
 def excluded(bundle):
-    """(sub-area ids, boxes, feature ids) that the `exclude` notes take out of the checks, as notfloor.ops reads
+    """(sub-area ids, boxes, feature ids) that the `exclude` remarks take out of the checks, as notfloor.ops reads
     them: a note on a sub-area takes the room, and its box only says where that is, so the street floor in the box stays.
     The checks cut a box at every height, so one with an `h` is not returned: only the floor at those heights goes,
     with the next `extract build`."""
@@ -134,7 +134,7 @@ def in_map_units(note):
 def for_surveyor(text):
     """The surveyor's notes as its sandbox holds them: `box_mu`, the box in map units, beside every box."""
     doc = json.loads(text)
-    for n in doc.get('notes', []):
+    for n in doc.get('remarks', []):
         box = in_map_units(n).get('box')
         if box:
             n['applies_to'] = {**n['applies_to'], 'box_mu': box}
@@ -142,13 +142,13 @@ def for_surveyor(text):
 
 
 def floor_reasons(bundle):
-    """[(applies_to, reason, note id)] from every role's `floor` notes."""
+    """[(applies_to, reason, note id)] from every role's `floor` remarks."""
     return [(in_map_units(n), n.get('reason') or n.get('text', ''), n['id'])
             for n in notes(bundle) if n.get('kind') == 'floor']
 
 
 def review_spots(bundle):
-    """[{name, why, box}] from every role's `review` notes, in file order."""
+    """[{name, why, box}] from every role's `review` remarks, in file order."""
     return [{'name': n['applies_to'].get('name', n['id']), 'why': n.get('text', ''), 'box': in_map_units(n)['box']}
             for n in notes(bundle) if n.get('kind') == 'review' and 'box' in n.get('applies_to', {})]
 
@@ -164,7 +164,7 @@ def meant_for(entry, role, reader):
     to = entry.get('for')
     if to:
         return reader in to
-    return reader == OWNER or NOTE_ROLES.index(reader) > NOTE_ROLES.index(role)
+    return reader == EDITOR or NOTE_ROLES.index(reader) > NOTE_ROLES.index(role)
 
 
 def handoffs_to_reviewer(bundle):
@@ -254,9 +254,9 @@ def _current(recorded, patterns):
 
 
 def stale(bundle):
-    """[(role, reasons)] in pipeline order; no reasons means the role is up to date. A role is stale when it has no
+    """[(role, reasons)] in the roles' order; no reasons means the role is up to date. A role is stale when it has no
     record (review.records: an approval, a run, the end of a review loop) of its inputs as they are checked out (HEAD in
-    a clean checkout), and every later role is stale after it. Whether the owner approved it is another matter
+    a clean checkout), and every later role is stale after it. Whether the editor approved it is another matter
     (`pending`)."""
     from .review import records
     from .sandbox import ROLES as R
@@ -282,7 +282,7 @@ def on_main(bundle, ref=MAIN):
 
 
 def pending(bundle):
-    """{role: [outputs]} that wait for the owner, who approves by merging the map's pull request: those that are not the
+    """{role: [outputs]} that wait for the editor, who approves by merging the map's pull request: those that are not the
     files on origin/master, deleted ones too, unless the role's last approval by hand (`approve`) holds them all. Also
     `compose`: map.svg, which people draw in."""
     from .sandbox import ROLES as R
@@ -306,7 +306,7 @@ def _git(bundle, *args):
 
 
 def _text(doc):
-    """A notes or status file as people write them: one-space indent, keys in their order, UTF-8."""
+    """A notes or status file as the editors write them: one-space indent, keys in their order, UTF-8."""
     return json.dumps(doc, indent=1, ensure_ascii=False) + '\n'
 
 
@@ -320,12 +320,12 @@ def today():
 
 
 def approve(bundle, role, by, what=None, pr=None):
-    """Record the owner's approval by hand of the role's current outputs, before a merge: the blobs of its inputs and outputs, the commit, and
+    """Record the editor's approval by hand of the role's current outputs, before a merge: the blobs of its inputs and outputs, the commit, and
     the answer (`what`) or the pull request whose merge is the approval (`pr`). Every file it records must be
     committed, so the approval names what is in git. Returns the approval."""
     from .sandbox import ROLES as R
     if not (what or pr):
-        raise SystemExit('approve: give the owner\'s answer (--what) or the pull request (--pr)')
+        raise SystemExit('approve: give the editor\'s answer (--what) or the pull request (--pr)')
     ins, outs = blobs(bundle, R[role].reads), blobs(bundle, R[role].made)
     if not outs:
         raise SystemExit(f'{bundle.map}: the {role} has no outputs in {bundle.zone} to approve')
@@ -362,29 +362,29 @@ def mark_pending(bundle, role, by, what):
 
 
 def add_note(bundle, role, note):
-    """Append a person's note (id, kind, text, why, applies_to, ...) to <role>.notes.json, stamped with today's date;
+    """Append an editor's remark (id, kind, text, why, applies_to, ...) to <role>.feedback.json, stamped with today's date;
     `by` says who. Refuses an id the file already has, and `refs` to findings the map has not. Returns the note as
     written."""
     if not all(note.get(k) for k in ('id', 'by', 'kind', 'text', 'why')):
-        raise SystemExit('notes add: give --id, --by, --kind, --text and --why')
+        raise SystemExit('feedback add: give --id, --by, --kind, --text and --why')
     if note['kind'] in ACTIONS and not note.get('applies_to'):
-        raise SystemExit(f'notes add: a {note["kind"]} note needs what it applies to (--box, --sub-area or --feature)')
+        raise SystemExit(f'feedback add: a {note["kind"]} remark needs what it applies to (--box, --room or --feature)')
     from . import findings as F
     known = F.load(bundle) if note.get('refs') else None
     for fid in note.get('refs') or ():
         if F.find(known, fid) is None:
-            raise SystemExit(f'notes add: {bundle.map} has no finding {fid}')
+            raise SystemExit(f'feedback add: {bundle.map} has no finding {fid}')
     path = notes_path(bundle, role)
-    doc = _read(path) or {'format': NOTES_FORMAT, 'role': role, 'notes': []}
-    if any(n.get('id') == note['id'] for n in doc['notes']):
-        raise SystemExit(f'{path}: a note {note["id"]!r} is there already')
+    doc = _read(path) or {'format': NOTES_FORMAT, 'role': role, 'remarks': []}
+    if any(n.get('id') == note['id'] for n in doc['remarks']):
+        raise SystemExit(f'{path}: a remark {note["id"]!r} is there already')
     if (note.get('applies_to') or {}).get('box'):
         note = {**note, 'units': note.get('units') or 'map'}
     note = {'id': note['id'], 'by': note['by'], 'at': today(),
             **{k: v for k, v in note.items() if k not in ('id', 'by') and v not in (None, {}, '', [])}}
     for where, m in leaks(note):
-        raise SystemExit(f'notes add: {where[1:]}: "{m}": notes reach agents, they must not draw on the art')
-    doc['notes'].append(note)
+        raise SystemExit(f'feedback add: {where[1:]}: "{m}": feedback reaches the roles, they must not draw on the art')
+    doc['remarks'].append(note)
     from .imgio import atomic_write
     atomic_write(path, _text(doc))
     return note
@@ -400,7 +400,7 @@ def _stamped(items, old, role):
 def record_run(bundle, role, what, handoff=None, accepted=None):
     """agent-out's record of a run (SPEC 21): a history entry with the blobs of the role's inputs (so `mapgen next`
     knows the run covers them, SPEC 27), state `review`, and the role's handoff, its whole word: it replaces the earlier
-    one (None: the run left no file, so the earlier one stands). Notes are people's, never a role's. A run the
+    one (None: the run left no file, so the earlier one stands). Notes are the editors', never a role's. A run the
     coordinator accepted despite its check's errors (`mapgen accept`) carries `accepted` (who, when, why, the errors),
     in its history entry and in the `accepted` list the report and the PR show."""
     from .sandbox import ROLES as R
@@ -419,7 +419,7 @@ def record_run(bundle, role, what, handoff=None, accepted=None):
 
 def leaks(doc, where=''):
     """[(where, match)] for each string in a notes or status document that draws on the art (sandbox.TRACES), keys
-    included. The `by` fields are skipped: whoever signs an entry, a runner named Spalose included (SPEC 21)."""
+    included. The `by` fields are skipped: whoever signs an entry, someone named Spalose included (SPEC 21)."""
     from .sandbox import TRACES
     out = []
     if isinstance(doc, dict):
@@ -446,35 +446,35 @@ def problems(bundle):
     out, found = [], _read(F.path(bundle)) if os.path.exists(F.path(bundle)) else None
     if found is not None:
         out += [f'{F.FILE}: {p}' for p in F.problems(found)]
-        out += [f'{F.FILE}: {where[1:]}: "{m}": findings reach agents, they must not draw on the art'
+        out += [f'{F.FILE}: {where[1:]}: "{m}": findings reach the roles, they must not draw on the art'
                 for where, m in leaks(found)]
     cited = {f.get('id') for f in (found or {}).get('findings', []) if isinstance(f, dict)}
     for role in NOTE_ROLES:
-        for path, fmt, key in ((notes_path(bundle, role), NOTES_FORMAT, 'notes'),
+        for path, fmt, key in ((notes_path(bundle, role), NOTES_FORMAT, 'remarks'),
                                (status_path(bundle, role), STATUS_FORMAT, None) if role in ROLES else (None,) * 3):
             if not path or not os.path.exists(path):
                 continue
             rel = os.path.relpath(path, bundle.zone)
             doc = _read(path)
             for where, m in leaks(doc):
-                out.append(f'{rel}: {where[1:]}: "{m}": notes and status files reach agents, they must not draw on '
+                out.append(f'{rel}: {where[1:]}: "{m}": feedback and status files reach the roles, they must not draw on '
                            'the art')
             if doc.get('format') != fmt or doc.get('role') != role:
                 out.append(f'{rel}: want format {fmt} and role {role}')
             for n in doc.get(key, []) if key else []:
                 miss = [k for k in ('id', 'by', 'at', 'kind', 'text') if not n.get(k)]
                 if miss:
-                    out.append(f'{rel}: note {n.get("id", "?")} lacks {", ".join(miss)}')
-                out += [f'{rel}: note {n.get("id", "?")} cites {x}, which is not in {F.FILE}'
+                    out.append(f'{rel}: remark {n.get("id", "?")} lacks {", ".join(miss)}')
+                out += [f'{rel}: remark {n.get("id", "?")} cites {x}, which is not in {F.FILE}'
                         for x in n.get('refs', []) if x not in cited]
                 if n.get('kind') == 'fix' and n.get('by') == 'reviewer':
-                    out.append(f'{rel}: note {n.get("id", "?")} is a review finding of before 2026-12-19: run `mapgen '
-                               f'findings migrate {bundle.map}`')
+                    out.append(f'{rel}: remark {n.get("id", "?")} is a review finding of before 2026-12-19: it '
+                               'belongs in findings.json')
                 if n.get('kind') in ACTIONS and not n.get('applies_to'):
-                    out.append(f'{rel}: note {n["id"]} ({n["kind"]}) says nothing about what it applies to')
+                    out.append(f'{rel}: remark {n["id"]} ({n["kind"]}) says nothing about what it applies to')
                 at = n.get('applies_to') or {}
                 if role in EXCLUDE_ROLES and n.get('kind') == 'exclude' and 'sub_area' in at and 'h' in at:
-                    out.append(f'{rel}: note {n.get("id", "?")}: h is ignored on a sub_area, the whole room is left '
+                    out.append(f'{rel}: remark {n.get("id", "?")}: h is ignored on a room, the whole room is left '
                                'out; use a box, or a notfloor op with source and h')
     from .review import problems as loop_problems
     return out + loop_problems(bundle)

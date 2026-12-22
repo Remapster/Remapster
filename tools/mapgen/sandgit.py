@@ -7,7 +7,7 @@ The pictures mg makes and can make again stay out, through the repository's own 
 the role writes goes in.
 
 The repository is the sandbox's alone: its identity is mg's (IDENTITY, in its own config, so an agent's commit never
-carries a person's name), it has no remote and nothing pushes it. It lives in <sandbox>/.git: the sandbox's checks
+carries an editor's name), it has no remote and nothing pushes it. It lives in <sandbox>/.git: the sandbox's checks
 (L11) and refreshes leave that folder alone, agent-out copies only the named outputs, and `archive` packs it with the
 run. A sandbox is in the work root, outside the Remapster checkout (or in its ignored build/). Git is a help, not a
 gate: when git is missing or a command fails, mg says so in the log and goes on.

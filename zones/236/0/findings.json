@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "236/0",
  "next_id": 14,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-21T05:18Z",
    "reviewed": {
     "decor.svg": "9c5dcff3c1c7488d335e9ea589e33e22107c4739",
@@ -81,7 +81,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-21T05:29Z",
    "reviewed": {
     "decor.svg": "46647b53d8972c34d32258a16e960450fa9f79d7",
@@ -175,7 +175,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T10:37Z",
    "reviewed": {
     "decor.svg": "68049c33b34ba1a368eb45e3c6e5076a42fd4990",
@@ -248,7 +248,7 @@
   },
   {
    "loop": 2,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T10:40Z",
    "reviewed": {
     "decor.svg": "4269acdda6d02af0ce96ef2cd4fbd48cdffaa66a",
@@ -301,7 +301,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "G-5/b3",
    "box": [
     858,
@@ -316,20 +316,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "no line along the raised band at the ore heaps' foot",
    "text": "The band of floor nobody walks between the heaps' foot (y 640) and y 664-672, x 858-1080, stands about 2 yalm over the back yard south of it (measure.py drops: (860,648)-(916,664), -2.8 down to -4.8). Its south edge has no line, so the band reads as part of the yard a player can walk to. The traced lines there (wall-tc66ee, wall-t0bd65, wall-t5ba50) were left out. Draw one straight line along the band's south edge, from the yard's west wall to its east wall. Also in: H-5.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "There is now one line along the band's south edge, from the yard's west wall at (845,653) to its east end at (1088,653). It follows the heaps' foot as the game map draws it (y 664 under the west heap, y 672 under the east heap). It replaces wall-t62a7c and wall-t73ee5, which ran on the same edge. The band is now a walled-off strip of floor nobody walks.",
@@ -341,7 +341,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-t6c5ad now runs along the band's south edge from the yard's west wall at (845,653) to the loading-platform nook, following the notch between the heaps; reach lists the band as an island, which is right for floor nobody walks"
@@ -356,7 +356,7 @@
   },
   {
    "id": "F002",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "N-5",
    "box": [
     1669,
@@ -367,24 +367,24 @@
    "ids": [
     "exit.zone_line:z6k0"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "North Gustaberg exit label cut off at the map's east edge",
    "text": "The label's box runs to x 1984, the frame edge, and the rendered text runs past it: the finished map reads 'North Gustabe' (see ./xi crop 236 1 M-4 O-6 --zoom 2 --maps map). The game map prints it as two lines, 'North' over 'Gustaberg', at about (1670-1915, 520-600). Move it west or break it into two lines so all of it lies inside the frame with room to spare. Also in: M-5, O-5.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The label now wraps to two lines, 'North' over 'Gustaberg' (wrap 220). Its box is (1669-1858, 592-680), well inside the frame, between the grid lines at y 576 and 704.",
@@ -394,7 +394,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "'North / Gustaberg' is two lines in the box (1669-1858, 592-680), well inside the frame; the render reads whole"
@@ -409,7 +409,7 @@
   },
   {
    "id": "F003",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "M-6/a3",
    "box": [
     1613,
@@ -425,20 +425,20 @@
    "category": "readability",
    "status": "withdrawn",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "North Gate label presses on the passage wall",
    "text": "The 'N' of 'North' sits 2 px from wall-t67a22 (labels --full: clearance 2.1 px), so the letter touches the passage's east wall at zoom 4 and closer. Move the label about 8-10 px east (the land-edge line to its NE leaves room) so it stands clear of the wall.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Moved 9 px east and 5 px down (offset [57, 8]). The box is (1622-1692, 771-830): clear of wall-t67a22 and of deco.land-edge-east, and still inside the band 704-832.",
@@ -448,7 +448,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "The label is clear of wall-t67a22 now, but it moved onto two other lines: the 'h' of 'North' touches deco.land-edge-east (labels --full: clearance 1.7 px), and the bottom of 'Gate' (y 830) sits 2 px above the new deco.ground-edge-square-east along y 832. Put it where it has a few px of room from all three, for example a little west and up inside the band between the passage wall and the land edge, or set it as one line 'North Gate' turned along the passage."
@@ -464,7 +464,7 @@
   },
   {
    "id": "F004",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "G-8/a4",
    "box": [
     742,
@@ -477,24 +477,24 @@
     "wall-tdb06b.2",
     "floor-10"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Air Travel Agency label sits in the river, its leader runs along the walkway wall",
    "text": "The label is set small (region type) at (742-997, 1046-1078), south of the airship walkway, and its straight leader from (835,895) runs down x 835 right beside the walkway's west wall for about 43 px (leaders report: runs along wall-tdb06b.2), then crosses it. The label's right end also stands 0.5 px from room 315's outline (floor-10), so 'Agency' touches that box. The game map prints 'Air Travel Agency' to the north-west, outside the town at about (200-560, 530-560), with a long leader down to the agency, as this map already does for the restaurant and the warehouses. Put the label there (or another spot clear of walls) at building size, with a leader that ends on room 316's floor, crosses at most one line, and runs along none. Also in: F-7, G-7, H-8.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The label is building size now, at (880-1169, 1152-1187) in the river south of the airship walkway, clear of room 315. Its leader starts on room 316's floor in the south door (_6k9), so it crosses no room outline and no gold fill. It goes down the middle of the passage to the walkway (x 850, 12 px from both walls) and crosses one line, the walkway's edge at (850, 1007). The leaders report gives 1 crossing and runs along nothing. I did not use the game map's north-west spot: from there any leader crosses the town wall, the arcs round the agency's north and west doors, and the agency's outline, so several lines.",
@@ -504,7 +504,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The label is building size in open river at (880-1169, 1152-1187), clear of room 315; the leader leaves room 316's door _6k9, runs down the middle of the passage, crosses only the walkway's edge and runs along nothing. The decorator's reason for not using the game map's north-west spot holds."
@@ -519,7 +519,7 @@
   },
   {
    "id": "F005",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "J-9/a1",
    "box": [
     1216,
@@ -532,24 +532,24 @@
     "wall-t9ae37",
     "wall-t1ba62"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "side square west of the drawbridge is walled off from it",
    "text": "The paved square with crates at (1218-1254, 1100-1126), about 2 yalm below the drawbridge's floor, is reached by a short stair at (1240-1258, 1116-1126) that climbs east onto the drawbridge (texture L0 shows the treads, heights go from -7.5 to -5.5). wall-t9ae37 and wall-t6eaad run down x 1254 from y 1014 to 1139 and cross the head of that stair, so reach reports the square as an island (100.5 yalm², J-9/a1). The brief lists this piece as floor behind doors _6ks/_6ke. Leave the line at x 1254 open across the stair, about y 1114-1127, so the square joins the drawbridge's floor, and keep the wall north of it beside the raised block. Also in: J-8.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The line at x 1254 is now open across the head of the stair, y 1114-1126. wall-t9ae37 now ends at y 1114 and keeps the north part beside the raised block. wall-t6eaad starts at y 1126. wall-t1ba62 runs along the stair's south side to meet it. reach no longer lists the square as an island.",
@@ -561,7 +561,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-t9ae37 ends at y 1114 and wall-t6eaad starts at 1126, so the stair from the side square reaches the drawbridge's floor; reach no longer lists the square"
@@ -576,7 +576,7 @@
   },
   {
    "id": "F006",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "M-8/c3",
    "box": [
     1580,
@@ -591,20 +591,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "edge of the high ground east of Beligen Square not drawn",
    "text": "The game map draws a ground edge east of Beligen Square: from the square's NE corner at about (1580,832) east to (1672,832), down x 1672 to y 1060, then SW to the river bank near (1640,1086). The data has no floor there, so this is a land line like deco.land-edge-east, not a wall. Our map shows only the outer land edge at x 1700-1800, so the ground between the square and that edge reads the same as the open land north of it. Add it as one decoration line in the same style as deco.land-edge-east. Also in: M-7, L-7.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Added deco.ground-edge-square-east as the game map draws it: from (1580,832) east to (1672,832), down x 1672 to y 1060, then SW to (1640,1086). Same style as deco.land-edge-east.",
@@ -614,7 +614,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "deco.ground-edge-square-east runs from (1580,832) east, down x 1672 and to the bank at (1640,1086), as the game map draws it"
@@ -629,7 +629,7 @@
   },
   {
    "id": "F007",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "D-10/a2",
    "box": [
     440,
@@ -644,20 +644,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "Bastok Markets arrow is far from its label",
    "text": "The exit arrow for Bastok Markets stands on Rye Bridge at about (468, 1170-1230), while the label 'Bastok Markets' is at (301-637, 1606-1656), some 380 px further south past the pier's end. A player sees an arrow with no name beside it. The game map puts the arrow just under the pier's square end, at about (470, 1555-1620), with the name right below. Bring the arrow and the label together there (keep the arrow pointing south along the bridge). Also in: D-9, C-13.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The arrow now stands just south of the pier's square end: gap 454, length 70, so about y 1555-1625, still pointing south. The label sits right under it (offset [0, 530], box from y 1631).",
@@ -667,7 +667,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "The arrow now stands just under the pier's square end (about y 1555-1625) with 'Bastok Markets' right under it, as on the game map"
@@ -682,7 +682,7 @@
   },
   {
    "id": "F008",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "K-11/c2",
    "box": [
     240,
@@ -698,20 +698,20 @@
    "category": "missing",
    "status": "fixed",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the river's south bank has no line",
    "text": "The game map draws the Dalha River's south bank as a firm brown line: from x 320 at y 1590 (with an arch round the pylon at (250-320, 1560-1600)) north to y 1390, east along about y 1390-1410 to the Rye Bridge pier, and east of the drawbridge's south quay from (1381,1420) up to (1405,1370), along y 1370 to x 1462, down to y 1440 and on east along y 1440 to the map's edge. Our map shows that bank only where water.river's fill fades out, so the south shore has no edge at zoom 1-2, while the north shore and the town's outer land have lines (deco.land-edge-west/east). There is no floor there, so this is a land line, not a wall: draw it as decoration lines in the style of deco.land-edge-west, along water.river's south edge as the game map has it, and carry deco.land-edge-west on from (316,1462) to meet it. Also in: B-12, C-11, D-11, E-11, L-11, M-11, N-11.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Added the south bank as decoration lines along water.river's south edge, stopped at the drawn floor. deco.bank-west runs from x 318 along y 1420 to the pier, then on east with the step down to y 1461-1471 and back up to 1420 and 1367. deco.bank-east runs from the residential quay (1384,1414) up to (1405,1370), along y 1370 to x 1463, down to 1447 and east to the edge. I moved water.river's east bank to match. deco.land-edge-west now carries on south to (320,1590), with a small arch round the pylon (deco.bank-pylon). The west bank stays at y 1420 (the river's edge here), not the game map's 1390-1410, so that the line and the water fill meet.",
@@ -725,7 +725,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "deco.bank-west and deco.bank-east give the south bank a firm line from x 318 to 1910 following the game map's steps, and deco.land-edge-west carries on to (320,1590) with the arch round the pylon"
@@ -740,7 +740,7 @@
   },
   {
    "id": "F009",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "F-7/d1",
    "box": [
     762,
@@ -754,24 +754,24 @@
     "porch.agency-east",
     "porch.agency-south"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The four porches shut the Air Travel Agency's doors",
    "text": "The agency's outline is open at _6k7 (832,818), _6k6 (781,857), _6k8 (898,857) and _6k9 (832,911), but each porch is a closed shape whose inner side runs along the building and draws a dark line across that opening: y 817, x 780, x 899 and y 912. So the agency looks shut on every side, while all other buildings show their doors open, though it is a way between the upper street and the lower quay. Right: keep the gold fill of each porch, but draw its outline as an open line, with a gap at the building's door as wide as the door, and with an opening on the outer side where people step in. Also in: F-6, G-6, G-7.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Each porch keeps its gold fill, now without a stroke, and has its outline as an open line: nothing is drawn along the building, so the agency's own door gaps show, and the outer side has a gap of 10 px where people step in.",
@@ -788,7 +788,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "all four porches keep their gold fill, have an open outline, and leave the doors _6k6, _6k7, _6k8 and _6k9 free, with a gap of the same width on the outer side; the fills cover part of the agency's line beside the doors, which only shows at zoom 8"
@@ -797,7 +797,7 @@
   },
   {
    "id": "F010",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "M-7/a2",
    "box": [
     1564,
@@ -812,20 +812,20 @@
    "category": "readability",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "North Gate stands on the high ground, not at the gate",
    "text": "place.north-gate lies inside the outlined high ground east of Beligen Square, behind a wall and about 50 px from the gate at (1575,825), so it reads as the name of that ground. The game's map prints it higher, round (1606,795), beside the passage. Right: the same two lines north of the line at y 831, between the passage and the land edge, near x 1618-1686, y 770-829; or, if that is too tight, where it is with a short leader to the gate. Also in: L-7, M-6.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "Tried the place north of the line at y 831: 'North' is about 80 px wide as rendered, and its 'h' touches the land edge or its 'N' the passage (the old F003 again). So the label stays south-east of the gate, clear of the lines round it, with a short leader that ends on the gate's floor.",
@@ -835,7 +835,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the label stays on the high ground but has a short leader that ends on the gate's floor at (1566,824), so it names the gate; the two lines it crosses are the gate's wall and the start of the high ground's line, and it reads clearly"
@@ -844,7 +844,7 @@
   },
   {
    "id": "F011",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "I-7/b3",
    "box": [
     1138,
@@ -859,20 +859,20 @@
    "category": "design",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "The crane on the quay is gold, the game's map only outlines it",
    "text": "The game's map draws this post as an outline in the pale tone of the quay, with its arm as a line; ours has the gold fill of buildings and stalls, so it reads as a stall standing half in the water. Right: the same outline without rm-f-building, in the floor's tone where it stands over the quay's edge, and crane-arm as it is.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "decorator",
      "reply": "fixed",
      "text": "The post has the same outline without the gold, filled in the pale paper tone so that the quay's edge and the water do not show through it; the floor classes are not for decor. crane-arm is as it was.",
@@ -882,7 +882,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "the crane's post has no gold any more: a pale fill inside the same outline, which hides the quay's edge and the water under it, with its arm as before"
@@ -891,7 +891,7 @@
   },
   {
    "id": "F012",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "D-11/a2",
    "box": [
     432,
@@ -907,20 +907,20 @@
    "category": "correctness",
    "status": "fixed",
    "loop": 2,
-   "raised": 1,
+   "raised": 0,
    "title": "Rye Bridge's floor changes tone before the bridge ends",
    "text": "floor-1 stops at y 1368 and floor-2 goes on in context, so the bridgehead (434-500, 1368-1395) is painted in the pale tone of ground past the exit, with a hard edge across flat floor inside the walls. The texture shows the same paving at the same height there, and the game's map paints it as floor down to about y 1440. Right: take floor-1 down to y 1395, with the bridgehead's flare, and start floor-2 there at the narrow way (448-486). Also in: C-11.",
    "history": [
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "fixed",
      "text": "floor-1 now runs down to y 1395 with the whole flare of the bridgehead (434-500, 1368-1395). floor-2 starts there in context, at the narrow way (448-486), and ends at y 1446 as before. The walls are unchanged.",
@@ -931,7 +931,7 @@
     },
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "fixed",
      "text": "floor-1 runs to y 1395 with the whole bridgehead, and floor-2 begins there at the narrow way; the change of tone now lies where the way out starts and fades"
@@ -940,7 +940,7 @@
   },
   {
    "id": "F013",
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "E-5/d1",
    "box": [
     670,
@@ -955,13 +955,13 @@
    "category": "correctness",
    "status": "open",
    "loop": 2,
-   "raised": 2,
+   "raised": 1,
    "title": "The line west of the yard stops just short of the land edge",
    "text": "deco.ground-yard-west begins at (682,598), about 3 px inside deco.land-edge-north, which passes there from (675,600) to (700,578). The gap shows at a closer look; the game's map joins the two lines. Right: begin the line on the land edge, near (680,596). I missed it in the first review.",
    "history": [
     {
      "loop": 2,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

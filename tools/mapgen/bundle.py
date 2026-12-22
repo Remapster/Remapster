@@ -25,21 +25,21 @@ SETTINGS = 'local.settings.json'           # machine settings at the repository 
 WORK_KEY = 'workDir'                       # its key for the work root
 WORK_DEFAULT = 'build'                     # the work root when the key is absent, relative to the repository
 CACHED = {'collision.npz', 'geometry', 'nav', 'heights', 'render', 'texture', 'ref', 'ornaments.json', 'scene.pkl'}
-README = """# Remapster map pipeline work root
+README = """# mapgen work root
 
 Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). Nothing here is committed.
 
-- runs/<zone>/<id>/ (<id>: the game's number of the map): one pipeline run per map: the agents' sandboxes (survey-in/, agent-in/, decor-in/), check/,
-  compose/, log.txt, the run's notes and reports, and review/ (sheets and reports before the map's pull request picks
+- runs/<zone>/<id>/ (<id>: the game's number of the map): one run per map: the roles' sandboxes (survey-in/, agent-in/, decor-in/), check/,
+  compose/, log.txt, the roles' reports, and review/ (sheets and reports before the map's pull request picks
   them). Once the map's pull request has merged, `mapgen archive --sweep` archives the run into archive/ (`mapgen
   archive <map>` does one by hand).
 - archive/<date>-<zone>-<id>.tar.xz: archived runs. When the work root reaches 90% of `workDirCapacity` (GB, in
   local.settings.json), or without it when its disk is 90% full, the oldest go until it is at 50%.
 - cache/<zone>/<id>/: rebuilt from the game's DATs (texture and game map renders, the extraction, geometry,
-  collision, nav, heights, and made/: the blobs each stage last ran from), and shading/, the shading of the drawings
+  collision, nav, heights, and made/: the blobs each step last ran from), and shading/, the shading of the drawings
   composed last (compose.py). Delete it whenever you like; `mapgen setup <map>` and `mapgen extract build <map>` rebuild
   it, and compose works the shading out again.
-- cache/<zone>/: what the maps of a zone share (`mapgen cut <zone>`): geometry.json, connections.json, the decoded zone.
+- cache/<zone>/: what the maps of a zone share (`mapgen cut <zone>`): geometry.json, passages.json, the decoded zone.
 - cache/gallery/: the gallery's texture-map crops (`mapgen gallery`).
 """
 PUBLISHED = {('frame.json',): 'frame.json',
@@ -69,7 +69,7 @@ def local_settings(repo='.'):
 
 
 def work_root(repo='.'):
-    """The folder for everything the pipeline writes outside git: `workDir` in local.settings.json (~ expanded, a
+    """The folder for everything mapgen writes outside git: `workDir` in local.settings.json (~ expanded, a
     relative path taken from the repository), else build/ in the repository."""
     return os.path.join(repo, os.path.expanduser(local_settings(repo).get(WORK_KEY) or WORK_DEFAULT))
 

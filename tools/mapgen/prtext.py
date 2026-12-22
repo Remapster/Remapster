@@ -1,10 +1,10 @@
 """The text of a pull request (SPEC 29, 33): `<run>/pr/body.md` of a map, or of a zone with several. Our own code.
 
-It is for the owner, who decides on it: the picture of each map that changed against the base, the open findings, what the
+It is for the editor, who decides on it: the picture of each map that changed against the base, the open findings, what the
 coordinator let through or decided, what went wrong and what each role did, the time and the cost. Figures of single steps
 stay in the run folder (`mapgen timings`).
 
-**Failures and history** are this run's entries in zones/<zone>/debrief.json and <role>.history.json (debrief.py, history.py;
+**Issues and role history** are this run's entries in zones/<zone>/debrief.json and <role>.history.json (debrief.py, history.py;
 SPEC 34), joined by the run's start. They are short here; the files have the rest.
 
 **The pictures** are zones/<zone>/<id>/renders/map.webp (picture.py) at the commit that made them, in the form GitHub's
@@ -31,17 +31,17 @@ from .imgio import atomic_write
 
 BODY = 60_000                               # characters of a text; GitHub takes 65,536, and a signature is added
 KEEP = None                                 # the rank of what always stays
-LEAST_FIRST = {'time': 'times of single maps', 'history': 'history', 'roles': 'remarks of the roles',
-               'low': 'low findings', 'failures': 'failures', 'decided': 'decisions', 'open': 'open findings'}
+LEAST_FIRST = {'time': 'times of single maps', 'history': 'role history', 'roles': 'remarks of the roles',
+               'low': 'low findings', 'failures': 'issues', 'decided': 'decisions', 'open': 'open findings'}
 SETUP, DEBRIEF, REST = 'setup', 'debrief', 'rest'
 PHASES = {SETUP: 'Setup', 'surveyor': 'Surveyor', 'cartographer': 'Cartographer', 'decorator': 'Decorator',
           'reviewer': 'Reviewer', SN.ZONE_REVIEWER: 'Zone reviewer',
-          DEBRIEF: 'Debrief', REST: 'Compose, commits, notes'}
+          DEBRIEF: 'Debrief', REST: 'Compose, commits, progress notes'}
 STEPS = {'data': SETUP, 'setup': SETUP}     # mg's steps that are a phase; those for a role count as the role's
 WAITS = ('lock wait', 'agent wait', 'limit wait')          # mg's steps that are no work
 SEVERITIES = ('critical', 'high', 'medium', 'low')
 STILL = 60                                  # seconds without work: less is a moment between two steps
-MOST_OF_MAP, MOST_OF_ZONE = 8, 15           # lines of Failures; a critical one always has its line
+MOST_OF_MAP, MOST_OF_ZONE = 8, 15           # lines of Issues; a critical one always has its line
 
 
 class Part(NamedTuple):
@@ -127,7 +127,7 @@ def _epoch(stamp):
 
 
 def works(bundle):
-    """([Work], [(start, end) of a wait for a lock, a place or a usage limit]) of a run."""
+    """([Work], [(start, end) of a wait for a lock, a slot or a usage limit]) of a run."""
     from .run import timing_rows
     out, waits = [], []
     for start, what, round_, _, wall, _, _, _, cost in timing_rows(bundle):
@@ -179,7 +179,7 @@ def less(span, holes):
 class Times(NamedTuple):
     phases: dict                            # phase: [sessions, seconds, dollars]
     total: float                            # seconds from the first start to the last end
-    waiting: float                          # of them, waiting for a lock, a place or a usage limit while nothing worked
+    waiting: float                          # of them, waiting for a lock, a slot or a usage limit while nothing worked
     still: float                            # of them, when nothing worked and nothing was waited for: nobody went on with it
     cost: float
     notes: list                             # what to know of the cost
@@ -237,7 +237,7 @@ def times_md(t, side_by_side=False):
             out.append(f'| {title} | {n or ""} | {s / 60:.1f} | {f"{usd:.2f}" if usd else ""} |')
     out += ['', f'Total from start to end: **{span_text(t.total)}**. Total cost: **${t.cost:.2f}**.' + (
         ' The minutes in the table are those of all maps added up; the maps run side by side.' if side_by_side else '')]
-    out += ['', f'- Waiting for a lock, a place or a usage limit: {span_text(t.waiting)}.']
+    out += ['', f'- Waiting for a lock, a slot or a usage limit: {span_text(t.waiting)}.']
     if t.still:
         out.append(f'- Standing still: {span_text(t.still)}. The run had ended or stopped, and nothing was done until somebody went '
                    'on with it, for example after asking for changes.')
@@ -274,7 +274,7 @@ def _entries(read, name):
 
 
 def failures(bundle, maps=(), run=None):
-    """**Failures**: the issues of the run from the zone's debrief.json as lines, the worst first. Of a zone run: `bundle` the
+    """**Issues**: those of the run from the zone's debrief.json as lines, the worst first. Of a zone run: `bundle` the
     zone, `run` its start, and `maps`, where one's own last run may have been before the zone's."""
     zone = bundle.map.split('/')[0]
     name = f'zones/{zone}/{H.ISSUES}'
@@ -290,7 +290,7 @@ def failures(bundle, maps=(), run=None):
                 f' {k.capitalize()}: {_stop(quoted(i[k], 100))}' for k in ('where', 'cost') if i.get(k)))
         most = max(MOST_OF_ZONE if maps else MOST_OF_MAP, sum(i['severity'] == SEVERITIES[0] for i in found))
         rest = [i['severity'] for i in found[most:]]
-        asked, silent = (sum(x.get(k) or 0 for x in its) for k in ('sessions', 'from_notes'))
+        asked, silent = (sum(x.get(k) or 0 for x in its) for k in ('sessions', 'from_reports'))
     except (KeyError, TypeError, ValueError, AttributeError) as e:
         return [f'- `{name}` cannot be read ({type(e).__name__}).']
     out = [bad] * bool(bad) + lines[:most]
@@ -305,13 +305,13 @@ def failures(bundle, maps=(), run=None):
 
 
 def _from_notes(x):
-    """What stands for the summary of an entry mg made from the role's notes and handoff."""
-    note = [s.strip().lstrip('-* ') for s in (x.get('notes') or '').splitlines() if s.strip() and not s.lstrip().startswith('#')]
+    """What stands for the summary of an entry mg made from the role's report and handoff."""
+    note = [s.strip().lstrip('-* ') for s in (x.get('report') or '').splitlines() if s.strip() and not s.lstrip().startswith('#')]
     return next((quoted(t, 200) for t in [*note, *(x.get('handoff') or [])] if t), 'it left none')
 
 
 def history(bundle):
-    """**History**: the sentence of each role's session of this run, from its history, as lines."""
+    """**Role history**: the sentence of each role's session of this run, from its history, as lines."""
     from .run import roles_of
     out, run = [], SN.load(bundle).get('started') if os.path.exists(SN.path(bundle)) else None
     for role in roles_of(bundle) if run else ():
@@ -321,11 +321,11 @@ def history(bundle):
             if x['run'] != run:
                 continue
             marks = ['until the run stopped'] * (x.get('outcome') == 'failed')
-            if x.get('from') == 'notes':
-                marks.append('from its notes, as its session could not be asked'
+            if x.get('from') == 'report':
+                marks.append('from its report, as its session could not be asked'
                              + (f': {quoted(x["why"], 100)}' if x.get('why') else ''))
             out.append(f'- {PHASES[role]}{f" ({"; ".join(marks)})" if marks else ""}: '
-                       + (_from_notes(x) if x.get('from') == 'notes' else quoted(x.get('summary') or 'nothing', 300)))
+                       + (_from_notes(x) if x.get('from') == 'report' else quoted(x.get('summary') or 'nothing', 300)))
     return out
 
 
@@ -339,20 +339,20 @@ def decided(bundle):
 
 
 def remarks(bundle):
-    """What the roles say to the owner, as lines."""
-    return [f'- {r}: {flat(e["text"])}' for r in N.ROLES for e in N.handoff(bundle, r) if N.OWNER in e.get('for', [])]
+    """What the roles say to the editor, as lines."""
+    return [f'- {r}: {flat(e["text"])}' for r in N.ROLES for e in N.handoff(bundle, r) if N.EDITOR in e.get('for', [])]
 
 
 def sections(bundle, head, alone=True):
     """The Parts on a map's run that a map's text and a zone's share; `head(title)`: a heading, at the right depth. Not
-    `alone`: in a zone's text, which has the failures of all maps in one list."""
+    `alone`: in a zone's text, which has the issues of all maps in one list."""
     said, worse, low = F.pr_open(F.load(bundle))
     ran = bool(SN.load(bundle).get('roles'))
     out = [Part(KEEP, f'{head("Open findings")}\n\n{said}'), Part('open', '\n'.join(worse)), Part('low', '\n'.join(low))]
     for rank, title, lines in (('decided', 'Let through and decided', decided(bundle) if ran else []),
-                               ('roles', 'From the roles, for the owner', remarks(bundle) if ran else []),
-                               ('failures', 'Failures', failures(bundle) if alone else []),
-                               ('history', 'History', history(bundle))):
+                               ('roles', 'From the roles, for the editors', remarks(bundle) if ran else []),
+                               ('failures', 'Issues', failures(bundle) if alone else []),
+                               ('history', 'Role history', history(bundle))):
         if lines:
             out.append(Part(rank, '\n'.join([head(title), '', *lines])))
     return out
@@ -385,7 +385,7 @@ def write_map(bundle):
 
 def write_zone(z, maps, state):
     """pr/body.md in the zone's run folder: the maps that are not finished, the zone review and what it left open, a
-    section for each map that changed or has something to say, the failures of all, the time and the cost. Returns its path."""
+    section for each map that changed or has something to say, the issues of all, the time and the cost. Returns its path."""
     from . import zonereview as Z
     from .brief import zone_title
     from .run import write_timings
@@ -407,7 +407,7 @@ def write_zone(z, maps, state):
     if found['rounds']:
         last = found['rounds'][-1]
         said, worse, low = F.pr_open(found)
-        parts += [Part(KEEP, f'### Zone review\n\nReview {last["loop"]}.{last["round"]} of at most {Z.ROUNDS}: '
+        parts += [Part(KEEP, f'### Zone review\n\nReview {R.name(last["loop"], last["round"])} (at most {Z.ROUNDS} in a loop): '
                              f'{flat(last.get("summary", ""), 1000)} It ended: '
                              f'{flat(last.get("end") or state.get("why") or "not yet", 500)}.\n\n{said}'),
                   Part('open', '\n'.join(worse)), Part('low', '\n'.join(low))]
@@ -415,7 +415,7 @@ def write_zone(z, maps, state):
         parts.append(Part(KEEP, '### Zone review\n\nNone: '
                                 f'{flat(state.get("why") or (state.get("review") or {}).get("end") or "not yet", 500)}.'))
     told_of = history(z)
-    parts += [Part('history', '\n'.join(['**History**', '', *told_of]))] if told_of else []
+    parts += [Part('history', '\n'.join(['**Role history**', '', *told_of]))] if told_of else []
     ran, same = [], []
     for b in maps:
         its = [b] if os.path.exists(SN.path(b)) and SN.load(b).get('roles') else []
@@ -439,7 +439,7 @@ def write_zone(z, maps, state):
     if none:
         parts.append(Part(KEEP, '\n'.join(['### Not drawn', '', *none])))
     wrong = failures(z, maps, state.get('started'))
-    parts += [Part('failures', '\n'.join(['### Failures', '', *wrong]))] if wrong else []
+    parts += [Part('failures', '\n'.join(['### Issues', '', *wrong]))] if wrong else []
     ran += [z] if os.path.exists(SN.path(z)) else []
     cut = state.get('cut') or {}
     t0 = _epoch(cut.get('at'))

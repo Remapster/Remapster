@@ -68,14 +68,14 @@ class Repo(unittest.TestCase):
                 fh.write(f'{name} {text}')
 
     def ran(self, i, **kw):
-        SN.save(self.b(i), {**SN.load(self.b(i)), 'state': 'ended', 'end': {'at': at(60), 'how': 'review 1: no open med+'},
+        SN.save(self.b(i), {**SN.load(self.b(i)), 'state': 'ended', 'end': {'at': at(60), 'how': 'r0: no open medium+'},
                             'roles': {'surveyor': {'session': 'secret-id', 'runs': [session(1, 5, 1.5)]}},
                             'steps': [step('data', 0, 1), step('picture', 6, 0, ok=True)], **kw})
 
     def find(self, i, *severities, title='a wall is missing'):
         doc = F.new(f'900/{i}')
         F.merge_delta(doc, {'format': F.DELTA_FORMAT, 'summary': 's', 'changes': [], 'new': [
-            {'agent': 'cartographer', 'cell': f'{"ABCDEFGHIJKLMNO"[k % 15]}-{k // 15 + 1}', 'severity': s, 'category': 'missing',
+            {'role': 'cartographer', 'cell': f'{"ABCDEFGHIJKLMNO"[k % 15]}-{k // 15 + 1}', 'severity': s, 'category': 'missing',
              'title': title, 'text': f'{title} {k}'} for k, s in enumerate(severities)]}, 1, 1)
         F.save(self.b(i), doc)
 
@@ -149,7 +149,7 @@ class Times(Repo):
                          {'setup': (0, 1, 0), 'surveyor': (2, 13, 2), 'rest': (0, 0.5, 0)})
         body = self.body()
         self.assertIn('| Surveyor | 2 | 13.0 | 2.00 |', body)
-        self.assertIn('**5 h 26 min**. Total cost: **$2.00**.\n\n- Waiting for a lock, a place or a usage limit: 11 min.\n'
+        self.assertIn('**5 h 26 min**. Total cost: **$2.00**.\n\n- Waiting for a lock, a slot or a usage limit: 11 min.\n'
                       '- Standing still: 5 h 00 min. The run had ended or stopped', body)
         self.assertIn('waiting 11 min, standing still between its rounds 5 h 00 min. $2.00.', T.times_line(t))
 
@@ -174,27 +174,27 @@ class Times(Repo):
 
 class Sections(Repo):
     def test_what_is_in_and_what_is_out(self):
-        self.find(1, 'low', 'med')
+        self.find(1, 'low', 'medium')
         self.ran(1, decisions=[{'at': at(3), 'by': 'Bev', 'what': 'left the pier out', 'why': 'no floor'}],
                  caps=[{'n': 5, 'by': 'Bev', 'at': '2026-12-22'}], warnings=[{'at': at(1), 'what': 'the session other-id is gone'}])
         body = self.body()
         self.assertIn('Of 2 findings in this run: 2 open.', body)
-        self.assertLess(body.index('**F002** (med, cartographer, B-1): a wall is missing'), body.index('**F001** (low'))
+        self.assertLess(body.index('**F002** (medium, cartographer, B-1): a wall is missing'), body.index('**F001** (low'))
         self.assertIn('- left the pier out (no floor) Bev, 2026-12-22', body)
         self.assertIn('set to 5, by Bev', body)
-        for out in ('secret-id', 'other-id', 'Cells', 'mg commit', '### Failures', '### History', 'tracing'):
+        for out in ('secret-id', 'other-id', 'Cells', 'mg commit', '### Issues', '### Role history', 'tracing'):
             self.assertNotIn(out, body)
 
 
 class Debrief(Repo):
-    """Failures and History, from the files of the debrief."""
+    """Issues and Role history, from the files of the debrief."""
     RUN, ZONE_RUN = at(0), at(30)
 
     def issue(self, severity, what, m='900/1', by='surveyor', **kw):
         return {'severity': severity, 'map': m, 'by': by, 'what': what, 'where': None, 'cost': None, **kw}
 
     def issues(self, *found, run=None, maps=('900/1',), **kw):
-        H.add_issues(900, {'run': run or self.RUN, 'part': 1, 'maps': list(maps), 'sessions': 4, 'from_notes': 0, 'issues': list(found), **kw},
+        H.add_issues(900, {'run': run or self.RUN, 'part': 1, 'maps': list(maps), 'sessions': 4, 'from_reports': 0, 'issues': list(found), **kw},
                      self.root)
 
     def told(self, b, role, summary, run=None, **kw):
@@ -210,9 +210,9 @@ class Debrief(Repo):
         self.told(self.b(1), 'surveyor', 'Cut the `<use>` roofs.')
         H.mark_fresh(self.b(1), 'A')                                          # a line that is no entry
         body = self.body()
-        self.assertIn('### Failures\n\n- **high** (mg): the &lt;path> of a wall.\n'
+        self.assertIn('### Issues\n\n- **high** (mg): the &lt;path> of a wall.\n'
                       '- **low** (surveyor): a slow tool. Where: `mg view`. Cost: 2 min.\n\n', body)
-        self.assertIn('### History\n\n- Surveyor: Cut the `<use>` roofs.\n- Reviewer: Two reviews.\n\n', body)
+        self.assertIn('### Role history\n\n- Surveyor: Cut the `<use>` roofs.\n- Reviewer: Two reviews.\n\n', body)
         for out in ('old one', 'another map', 'run before'):
             self.assertNotIn(out, body)
 
@@ -233,15 +233,15 @@ class Debrief(Repo):
         self.ran(1, started=self.RUN)
         b = self.b(1)
         b.roles = ('surveyor', 'cartographer', 'decorator')
-        self.issues(sessions=4, from_notes=3)
+        self.issues(sessions=4, from_reports=3)
         mg = 'mg wrote this from the notes'
-        self.told(b, 'surveyor', mg, **{'from': 'notes', 'why': 'a usage limit', 'notes': '# Notes\n\n- Two layers.\n', 'handoff': ['x']})
-        self.told(b, 'cartographer', mg, **{'from': 'notes', 'why': None, 'notes': None, 'handoff': ['The pier is moved.']})
-        self.told(b, 'decorator', mg, **{'from': 'notes', 'why': 'gone', 'notes': None, 'handoff': [], 'outcome': 'failed'})
+        self.told(b, 'surveyor', mg, **{'from': 'report', 'why': 'a usage limit', 'report': '# Notes\n\n- Two layers.\n', 'handoff': ['x']})
+        self.told(b, 'cartographer', mg, **{'from': 'report', 'why': None, 'report': None, 'handoff': ['The pier is moved.']})
+        self.told(b, 'decorator', mg, **{'from': 'report', 'why': 'gone', 'report': None, 'handoff': [], 'outcome': 'failed'})
         body = self.body()
-        self.assertIn('- Surveyor (from its notes, as its session could not be asked: a usage limit): Two layers.\n'
-                      '- Cartographer (from its notes, as its session could not be asked): The pier is moved.\n'
-                      '- Decorator (until the run stopped; from its notes, as its session could not be asked: gone): it left none', body)
+        self.assertIn('- Surveyor (from its report, as its session could not be asked: a usage limit): Two layers.\n'
+                      '- Cartographer (from its report, as its session could not be asked): The pier is moved.\n'
+                      '- Decorator (until the run stopped; from its report, as its session could not be asked: gone): it left none', body)
         self.assertIn('3 of the 4 sessions could not be asked: what got in their way is missing here.', body)
         self.assertNotIn(mg, body)
 
@@ -258,16 +258,16 @@ class Debrief(Repo):
         self.told(self.b(2), 'surveyor', 'Two cuts.', at(2))
         self.told(z, 'zone-reviewer', 'Sent one map back.', at(31))
         body = self.zone(started=self.ZONE_RUN)
-        self.assertEqual(body.count('Failures'), 1)
-        self.assertIn('### Failures\n\n- **high** (900/2, surveyor): a dark cellar.\n- **medium** (900/1, surveyor): alone before.\n'
+        self.assertEqual(body.count('### Issues'), 1)
+        self.assertIn('### Issues\n\n- **high** (900/2, surveyor): a dark cellar.\n- **medium** (900/1, surveyor): alone before.\n'
                       '- **low** (900, mg): a wait.\n\n', body)
         self.assertNotIn('long ago', body)
-        self.assertIn('**History**\n\n- Zone reviewer: Sent one map back.', body[:body.index('### 900/2')])
-        self.assertIn('**History**\n\n- Surveyor: Two cuts.', body[body.index('### 900/2'):])
+        self.assertIn('**Role history**\n\n- Zone reviewer: Sent one map back.', body[:body.index('### 900/2')])
+        self.assertIn('**Role history**\n\n- Surveyor: Two cuts.', body[body.index('### 900/2'):])
 
     def test_time_and_cost(self):
         """A zone's debrief: one time for all maps, the cost of each; it takes nothing of a map's own time."""
-        late = lambda usd, s, n: [step('data', 0, 1), step('debrief', 100, s / 60, cost_usd=usd, sessions=n, from_notes=0)]
+        late = lambda usd, s, n: [step('data', 0, 1), step('debrief', 100, s / 60, cost_usd=usd, sessions=n, from_reports=0)]
         for i in self.IDS:
             self.ran(i, steps=late(0.2, 9, 4), decisions=[{'at': at(3), 'by': 'B', 'what': 'x', 'why': 'y'}])
         z = ZR.ZoneBundle('900', self.root)
@@ -321,16 +321,16 @@ class Length(Repo):
         for i in self.IDS:
             self.ran(i, decisions=[{'at': at(3), 'by': 'Bev', 'what': f'decision {i} ' + 'x' * 1500, 'why': 'y'}])
             self.map(i, 'new')
-            self.find(i, *['med'] * 5, *['low'] * 40, title='a long title ' + 'z' * 60)
+            self.find(i, *['medium'] * 5, *['low'] * 40, title='a long title ' + 'z' * 60)
         self.commit('pictures')
         with mock.patch.object(T, 'history', return_value=['- ' + 'h' * 900] * 4):
             body = self.zone()
         self.assertLessEqual(len(body), T.BODY)                               # the history: the zone reviewer's too
         self.assertEqual(body.count('!['), 16)
         self.assertEqual(body.count('- decision '), 16)
-        self.assertEqual(body.count('(med, '), 80)
+        self.assertEqual(body.count('(medium, '), 80)
         self.assertGreater(body.count('(low, '), 0)                           # no more goes than has to
-        self.assertRegex(body, r'Left out for length: times of single maps \(16\), history \(17\), low findings \(\d+\)\.\n$')
+        self.assertRegex(body, r'Left out for length: times of single maps \(16\), role history \(17\), low findings \(\d+\)\.\n$')
 
     def test_the_least_important_goes_first(self):
         parts = [T.Part(T.KEEP, 'k' * 50), *(T.Part(r, r + 'x' * 100) for r in reversed(T.LEAST_FIRST))]

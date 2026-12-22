@@ -1,4 +1,4 @@
-"""notfloor.py (tooling plan F.4 #34): the trim's `notfloor` op and the owner's exclude notes take floor out of the
+"""notfloor.py (tooling plan F.4 #34): the trim's `notfloor` op and the editors' exclude remarks take floor out of the
 spans, the walkable pieces, the level height maps, the tone and the sidecars measure.py reads."""
 import json
 import os
@@ -23,23 +23,23 @@ BRIDGE = {'op': 'notfloor', 'box': [-1, 489, 31, 495], 'h': [5.5, 6.5], 'why': '
 
 
 def write_notes(b, role, *notes):
-    b_path = os.path.join(b.zone, f'{role}.notes.json')
+    b_path = os.path.join(b.zone, f'{role}.feedback.json')
     os.makedirs(b.zone, exist_ok=True)
     with open(b_path, 'w', encoding='utf-8') as fh:
-        json.dump({'format': 'remapster-notes/1', 'role': role, 'notes': list(notes)}, fh)
+        json.dump({'format': 'remapster-feedback/1', 'role': role, 'remarks': list(notes)}, fh)
 
 
 def write_trim(b, *ops):
     with open(os.path.join(b.zone, X.TRIM), 'w', encoding='utf-8') as fh:
-        json.dump({'format': 'remapster-trim/1', 'layers': [
+        json.dump({'format': 'remapster-trim/2', 'trims': [
             {'name': 'L0', 'why': 'all', 'target': [{'source': 'main'}, {'source': 'sub'}], 'ops': list(ops)}]}, fh)
 
 
 class OpTests(unittest.TestCase):
     def test_schema(self):
         def errs(**op):
-            lay = {**TRIM['layers'][0], 'ops': [{'op': 'notfloor', 'why': 'a cart', **op}]}
-            return '\n'.join(XT.check_trim({**TRIM, 'layers': [lay]}))
+            lay = {**TRIM['trims'][0], 'ops': [{'op': 'notfloor', 'why': 'a cart', **op}]}
+            return '\n'.join(XT.check_trim({**TRIM, 'trims': [lay]}))
         for ok in ({'box': [0, 0, 1, 1], 'h': [1, 2]}, {'source': 'sa459'}, {'names': ['cart*']}, {'ids': ['0:5']},
                    {'source': 'main', 'h': [20, 30]}):
             self.assertEqual(errs(**ok), '', ok)
@@ -60,7 +60,7 @@ class OpTests(unittest.TestCase):
                         {'id': 'spot', 'kind': 'review', 'text': 'x', 'applies_to': {'box': [0, 0, 9, 9]}})
             write_notes(b, 'surveyor', {'id': 'cart', 'kind': 'exclude', 'text': 'a cart',
                                         'applies_to': {'box': [5, 5, 6, 6], 'h': [8, 10]}})
-            got = NF.ops(b, {'layers': [{'name': 'L1', 'ops': [{'op': 'cut', 'h': 3}, BRIDGE]}]})
+            got = NF.ops(b, {'trims': [{'name': 'L1', 'ops': [{'op': 'cut', 'h': 3}, BRIDGE]}]})
             self.assertEqual([o['by'] for o in got], ['L1.ops[1]', 'note cart', 'note house'])
             self.assertEqual({k: got[1][k] for k in ('box', 'h', 'why')},
                              {'box': [5, 5, 6, 6], 'h': [8, 10], 'why': 'a cart'})
@@ -156,7 +156,7 @@ class StageTests(unittest.TestCase):
         gone = before['reached'] & ~sp['reached']
         self.assertEqual(set(np.round(sp['h'][gone])), {6.0})
         self.assertTrue(np.array_equal(sp['notfloor'] & before['reached'], gone))
-        self.assertFalse((X.targets(trim['layers'][0], sp) & sp['notfloor']).any())
+        self.assertFalse((X.targets(trim['trims'][0], sp) & sp['notfloor']).any())
         shown = np.where(sp['reached'], 'visible', '')                             # nothing shows the bridge ...
         tot = X.overall(sp, [shown])
         self.assertEqual((tot['visible_share'], tot['untargeted_share']), (1.0, 0.0))   # ... and nothing is missing
@@ -217,7 +217,7 @@ class StageTests(unittest.TestCase):
         heights.build(b)
         self.assertEqual(self.floors('interior'), [])
         self.assertEqual(self.levels(), [0, 1])
-        self.assertFalse(X.floor_spans(b, {'layers': []})['reached'][X.floor_spans(b)['source'] == 'sa7'].any())
+        self.assertFalse(X.floor_spans(b, {'trims': []})['reached'][X.floor_spans(b)['source'] == 'sa7'].any())
 
     def test_reach_off(self):
         """With the flood off every floor triangle joins a piece, but not those that are not floor."""
@@ -302,7 +302,7 @@ class FloorTests(unittest.TestCase):
                                       level=0, piece=0, h=[0.0, 0.0])], 'geometry', 'walkable.geojson')
             b.write_features([], 'geometry', 'features.geojson')
             per = {'ground': (None, None, np.ones(n, bool), None)}
-            trim = {'layers': [{'name': 'ground', 'target': [{}]}]}
+            trim = {'trims': [{'name': 'ground', 'target': [{}]}]}
             self.assertEqual(len(X.survey(b, sp, per, trim)), 1)
             sp['notfloor'] = inner
             self.assertEqual(X.survey(b, sp, per, trim), [])

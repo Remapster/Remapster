@@ -241,8 +241,8 @@ class Sizes(Base):
         for zoom in (1, 2, 4, 8, 16):
             with self.subTest(zoom=zoom):
                 out = self.run_x('crop', '900', '0', '992,992', '1024,1040', '--zoom', str(zoom), '--maps',
-                                 'texture,height,original,floorplan')
-                for label in ('texture:L0', 'height:L0', 'original', 'floorplan'):
+                                 'texture,height,gamemap,floorplan')
+                for label in ('texture:L0', 'height:L0', 'gamemap', 'floorplan'):
                     self.assertEqual(self.image(out[label]).shape[:2], (48 * zoom, 32 * zoom))
 
     def test_any_whole_zoom_and_map_as_map1(self):
@@ -286,13 +286,13 @@ class Alignment(Base):
         """MARK lies at the same pixels in the texture, height, steps, game map (moved back by its shift), water and
         the overlays; the drawing's wall at x = 1008 runs through its middle."""
         out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '4', '--maps',
-                         'texture,texture:L1,height,original,water' + (',original-overlay,floorplan' if RSVG else ''))
+                         'texture,texture:L1,height,gamemap,water' + (',gamemap-overlay,floorplan' if RSVG else ''))
         want = ((1008 - 960) * 4, (1008 - 960) * 4)
-        for label, colour in (('texture:L0', RED), ('texture:L1', GREEN), ('original', RED)):
+        for label, colour in (('texture:L0', RED), ('texture:L1', GREEN), ('gamemap', RED)):
             a = self.image(out[label])
-            mask = (a[..., 1] < 128) if label == 'original' else (np.abs(a - colour).sum(-1) < 60)   # blurred: half way
+            mask = (a[..., 1] < 128) if label == 'gamemap' else (np.abs(a - colour).sum(-1) < 60)   # blurred: half way
             mask[-24:] = False                                  # the source line
-            self.assertAlmostEqual(mask.sum(), 64 * 64, delta=128 if label == 'original' else 0, msg=label)
+            self.assertAlmostEqual(mask.sum(), 64 * 64, delta=128 if label == 'gamemap' else 0, msg=label)
             self.assertEqual(centre_of(mask), (want[0] - 0.5, want[1] - 0.5), label)
         h = self.image(out['height:L0'])
         hot = h[..., 0] > 150                                   # red: the high square
@@ -300,7 +300,7 @@ class Alignment(Base):
         w = self.image(out['water'])
         self.assertEqual(centre_of(np.all(w == X.WATER, -1)), (want[0] - 0.5, want[1] - 0.5))
         if RSVG:
-            red = self.image(out['original-overlay'])
+            red = self.image(out['gamemap-overlay'])
             line = (red[..., 0] > 200) & (red[..., 1] < 60) & (red[..., 2] < 60)
             cols = np.nonzero(line[40])[0]                      # a row above MARK: only the wall
             self.assertAlmostEqual(cols.mean(), want[0], delta=1.5)
@@ -370,7 +370,7 @@ class Types(Base):
                 self.assertLess(magenta.mean(), 0.05)                    # only that layer's line
         self.put('walls.svg', WALLS.replace('walls-L1', 'walls-L7'))
         self.run_x('crop', '900', '0', '960,960', '1056,1056', '--maps', 'walls:L1', code=X.ALL_MISSING)
-        self.assertIn('walls.svg has no lines for layer L1', self.err)
+        self.assertIn('walls.svg has no lines for trim L1', self.err)
 
     def test_out_first(self):
         self.put(os.path.join('out', 'drawing.svg'), PX_DRAWING.replace('x1="1008" y1="900" x2="1008"',
@@ -425,7 +425,7 @@ class Filters(Base):
         return folder, self.run_x(*self.BOX, '--maps', maps, *args, '--out', folder, code=code)
 
     def test_neutral_values_change_nothing(self):
-        maps = 'texture,original,height,water'
+        maps = 'texture,gamemap,height,water'
         a, _ = self.draw('a', maps, '--gridlines')
         b, _ = self.draw('b', maps, '--gridlines', '--gamma', '1', '--local-contrast', '0', '--saturation', '1.0')
         self.assertEqual(self.bytes_of(a), self.bytes_of(b))
@@ -534,17 +534,17 @@ class Filters(Base):
         with open(os.path.join(box, 'MANIFEST.txt'), 'w') as fh:
             fh.write('# agent-in\n# role: cartographer\n')
         with open(os.path.join(run, 'run.json'), 'w') as fh:
-            json.dump({'roles': {'cartographer': {'runs': [{'round': 1}, {'round': 2}]}}}, fh)
+            json.dump({'roles': {'cartographer': {'runs': [{'round': 0}, {'round': 1}]}}}, fh)
         self.x = load(os.path.join(box, 'ximap.py'))
         self.run_x(*self.BOX, '--maps', 'texture,height')
         log = os.path.join(run, X.USES)
         self.assertFalse(os.path.exists(log))
-        self.run_x(*self.BOX, '--maps', 'texture,original,height', '--filter', 'dark', '--gamma', '3')
+        self.run_x(*self.BOX, '--maps', 'texture,gamemap,height', '--filter', 'dark', '--gamma', '3')
         with open(log) as fh:
             line, = map(json.loads, fh)
         self.assertTrue(line.pop('at'))
-        self.assertEqual(line, {'map': '900/0', 'role': 'cartographer', 'round': 2, 'tool': 'crop',
-                                'types': ['texture:L0', 'original'], 'box': [940, 940, 1080, 1080], 'zoom': 2,
+        self.assertEqual(line, {'map': '900/0', 'role': 'cartographer', 'round': 'r1', 'tool': 'crop',
+                                'types': ['texture:L0', 'gamemap'], 'box': [940, 940, 1080, 1080], 'zoom': 2,
                                 'preset': 'dark', 'values': {**X.PRESETS['dark'][0], 'gamma': 3.0}})
 
     def test_use_log_of_the_zone_reviewer(self):
@@ -553,7 +553,7 @@ class Filters(Base):
         box = os.path.join(run, 'review-in')
         os.makedirs(box)
         with open(os.path.join(run, 'run.json'), 'w') as fh:
-            json.dump({'roles': {'zone-reviewer': {'runs': [{'round': 1}]}}}, fh)
+            json.dump({'roles': {'zone-reviewer': {'runs': [{'round': 0}]}}}, fh)
         filt = SimpleNamespace(record={'preset': 'dark', 'values': {}})
         X.log_use(run, box, 'view', '900/2', filt)                        # no manifest: nobody's
         with open(os.path.join(box, 'MANIFEST.txt'), 'w') as fh:
@@ -565,7 +565,7 @@ class Filters(Base):
         with open(os.path.join(run, X.USES)) as fh:
             got = [json.loads(x) for x in fh]
         self.assertEqual([(x['role'], x['round'], x['map']) for x in got],
-                         [(None, None, '900/2'), ('zone-reviewer', 1, '900/2'), ('zone-reviewer', None, '900/2')])
+                         [(None, None, '900/2'), ('zone-reviewer', 'r0', '900/2'), ('zone-reviewer', None, '900/2')])
 
 
 class MissingData(Base):
@@ -596,7 +596,7 @@ class MissingData(Base):
     def test_wrong_arguments(self):
         for args in (('crop', '900', '0', 'H-8', 'H-8', '--maps', 'textures'),
                      ('crop', '900', '0', 'H-8', 'H-8', '--maps', 'texture:L7'),
-                     ('crop', '900', '0', 'H-8', 'H-8', '--maps', 'original:L0'),
+                     ('crop', '900', '0', 'H-8', 'H-8', '--maps', 'gamemap:L0'),
                      ('crop', '901', '0', 'H-8', 'H-8', '--maps', 'texture'),
                      ('crop', '900', '0', 'H-8', 'G-8', '--maps', 'texture')):
             with self.subTest(args=args):
@@ -799,10 +799,10 @@ T_DRAWING = """<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048
 </g>
 </svg>
 """
-FINDINGS = {'format': 'remapster-findings/1', 'map': '900', 'next_id': 9, 'rounds': [], 'findings': [
-    {'id': 'F007', 'agent': 'cartographer', 'cell': 'H-8/b3', 'box': [1000, 1000, 1016, 1016], 'ids': ['wall-1'],
-     'severity': 'med', 'status': 'open', 'title': 'a wall through the square', 'history': []},
-    {'id': 'F008', 'agent': 'decorator', 'cell': 'H-8/b3', 'severity': 'low', 'status': 'open', 'history': []}]}
+FINDINGS = {'format': 'remapster-findings/2', 'map': '900', 'next_id': 9, 'rounds': [], 'findings': [
+    {'id': 'F007', 'role': 'cartographer', 'cell': 'H-8/b3', 'box': [1000, 1000, 1016, 1016], 'ids': ['wall-1'],
+     'severity': 'medium', 'status': 'open', 'title': 'a wall through the square', 'history': []},
+    {'id': 'F008', 'role': 'decorator', 'cell': 'H-8/b3', 'severity': 'low', 'status': 'open', 'history': []}]}
 
 
 def exact(a, colour):
@@ -927,7 +927,7 @@ class Coordinates(Base):
 
     def test_sidecar_round_trip(self):
         out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--ruler', '--maps',
-                         'texture:L0,original')
+                         'texture:L0,gamemap')
         self.assertIn('x = 960 + (ix - 38) / 2, y = 960 + (iy - 58) / 2', self.err)
         for label in ('texture:L0', 'sheet'):
             path = out[label]
@@ -1072,9 +1072,9 @@ class Windows(Base):
                 X.two_corners(words)
         with self.assertRaises(X.Wrong):                          # a number left alone is no corner
             X.parse_box(*X.two_corners(['1200', '640', '1456']))
-        got = self.run_x('crop', '900', '0', '960', '960', '1088', '1088', '--maps', 'texture:L0', 'original')
-        self.assertEqual(set(got), {'texture:L0', 'original', 'sheet'})
-        self.assertIn('960-960-1088-1088', got['original'])
+        got = self.run_x('crop', '900', '0', '960', '960', '1088', '1088', '--maps', 'texture:L0', 'gamemap')
+        self.assertEqual(set(got), {'texture:L0', 'gamemap', 'sheet'})
+        self.assertIn('960-960-1088-1088', got['gamemap'])
 
     def test_git_output_with_crlf(self):
         from unittest import mock
@@ -1110,7 +1110,7 @@ class Windows(Base):
         self.addCleanup(self.x.font.cache_clear)
         with mock.patch.object(self.x.ImageFont, 'load_default', side_effect=old):
             self.assertIs(self.x.font(20), plain)
-            self.run_x('crop', '900', '0', 'H-8', 'H-8', '--gridlines', '--maps', 'texture,original')
+            self.run_x('crop', '900', '0', 'H-8', 'H-8', '--gridlines', '--maps', 'texture,gamemap')
 
     @unittest.skipUnless(RSVG, 'needs rsvg-convert')
     def test_rsvg_gets_full_paths_and_closed_files(self):

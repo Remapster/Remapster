@@ -201,7 +201,7 @@ def lines(rep, per_yalm=None):
         lo, hi = x['h']
         out.append(f'at {x["px"][0]},{x["px"][1]} px (box {x["box_px"]}): {area(x["area_u2"])}, height '
                    f'{f"{lo:g}" if lo == hi else f"{lo:g} to {hi:g}"}, under it {under}; '
-                   + ('the data says people reach it' if x['reached'] else 'nobody reaches it, but it crosses from ground to ground')
+                   + ('the data says players reach it' if x['reached'] else 'nobody reaches it, but it crosses from ground to ground')
                    + ('; marked as not floor' if x['marked'] else '')
                    + ('; nothing is drawn there even untrimmed, so no trim can show it' if x['undrawn'] else ''))
     if rep.get('more'):
@@ -212,11 +212,11 @@ def lines(rep, per_yalm=None):
 def text(rep):
     """For `extract cover`."""
     ls = lines(rep)
-    head = f'\n{TITLE} (patches of {MIN_U2:g} m.u.² or more that no layer shows or the trim marks as not floor; a ' \
+    head = f'\n{TITLE} (patches of {MIN_U2:g} m.u.² or more that no trim shows or the trim marks as not floor; a ' \
            'report, it fails nothing; what the trim marks comes last)'
     other = f'  not named: {rep["other"]} patches ({rep["other_u2"]:g} m.u.²) nobody reaches that cross nothing: ' \
             'roofs, hilltops, ledges' if rep['other'] else ''
     if not ls:
         return '\n'.join([f'{head}: none'] + ([other] if other else []))
-    return '\n'.join([f'{head}. Is one a bridge, a way or a deck the game\'s map draws? Keep it in a layer, or say in '
+    return '\n'.join([f'{head}. Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in '
                       'handoff.json why not:'] + [f'  {x}' for x in ls] + ([other] if other else []))

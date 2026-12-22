@@ -1,4 +1,4 @@
-"""The pipeline's settings (config.py) and the places for role agents (places.py): the limit across processes, waiting,
+"""mapgen's settings (config.py) and the places for role agents (places.py): the limit across processes, waiting,
 killed holders, a PC's own values."""
 import contextlib
 import io
@@ -154,7 +154,7 @@ class Config(unittest.TestCase):
         text = '\n'.join(C.show(self.repo))
         self.assertRegex(text, r'maxAgents +2 .*local\.settings\.json\)')
         self.assertRegex(text, r'maxHeavyJobs +1 .*\(mapgen\.settings\.json\)')
-        self.assertIn('role agents at work: 0 of 2', text)
+        self.assertIn('sessions at work: 0 of 2', text)
 
     def test_a_bad_value_is_named(self):
         for key, bad in (('maxAgents', 0), ('maxAgents', '4'), ('maxAgents', True), ('maxAgents', 2.5), ('maxHeavyJobs', None), ('agentRetries', -1),
@@ -247,7 +247,7 @@ class Runs(TR.Claude):
         t = threading.Thread(target=lambda: got.append(self.step(launcher=self.how)))
         with contextlib.redirect_stdout(io.StringIO()) as said:
             t.start()
-            until(lambda: self.at()[1] and 'waits for a place' in said.getvalue())
+            until(lambda: self.at()[1] and 'waits for a slot' in said.getvalue())
             time.sleep(2.2)
             self.assertIsNone(SN.last_run(self.b, 'surveyor').get('launched_at'))
             self.assertEqual(ui.waiting_for(self.b)['limit'], 1)
@@ -310,7 +310,7 @@ class Runs(TR.Claude):
         PL.let_go(self.root, first['root'])                 # no `mapgen wait` there that would retry it
         self.assertEqual([p.wait(20) for p in ps], [0, 0, 0])
         said = [p.communicate()[0] for p in ps]
-        self.assertEqual(sum('waits for a place: 2 role agents are at work' in s for s in said), 1)
+        self.assertEqual(sum('waits for a slot: 2 sessions are at work' in s for s in said), 1)
         done = os.path.join(third, 'sessions', 'surveyor.done')
         until(lambda: os.path.exists(done))
 
@@ -417,7 +417,7 @@ class Retries(Runs):
         # claude gives the session's total each time, 0.25 USD here: the first try has it, the later ones added nothing
         self.assertEqual([x['cost_usd'] for x in e['failed_launches']], [0.25, 0, 0, 0])
         os.remove(fail)
-        self.assertEqual(self.step(launcher=self.how), 0)   # a person's `run`: the same round
+        self.assertEqual(self.step(launcher=self.how), 0)   # an editor's `run`: the same round
         self.finished()
         self.step(launcher=self.how)
         self.assertEqual(SN.runs(self.b, 'surveyor')[0]['cost_usd'], 0)
@@ -551,7 +551,7 @@ class Limits(Retries):
         return t
 
     def begun(self, o):
-        with open(os.path.join(o.b.root, 'sessions', 'surveyor-r1.pid')) as fh:
+        with open(os.path.join(o.b.root, 'sessions', 'surveyor-r0.pid')) as fh:
             return os.fstat(fh.fileno()).st_mtime
 
     def test_a_run_goes_on_after_the_reset(self):
@@ -569,7 +569,7 @@ class Limits(Retries):
         self.assertEqual(p.communicate('')[0], 'has\n')     # another account is not held up
         shown = '\n'.join(C.show(self.root))
         self.assertRegex(shown, r'(?m)^usage limit \(5-hour\), goes on at \d\d:\d\d$')
-        self.assertRegex(shown, r'the surveyor, round 1.*usage limit \(5-hour\), goes on at')
+        self.assertRegex(shown, r'the surveyor, r0.*usage limit \(5-hour\), goes on at')
         until(lambda: any(x.get('commit') for x in P.read(self.b.root)))     # the cut off session's last picture, late
         self.assertRegex([x['text'] for x in P.notes(self.b.root)][-1], r'^Waiting: usage limit')
         t.join(30)
@@ -675,7 +675,7 @@ class Limits(Retries):
         p.kill()
         p.communicate()
         os.remove(self.flag('limit'))
-        self.assertEqual(self.step(launcher=self.how, person=True), 0)       # a person's `run`: at once
+        self.assertEqual(self.step(launcher=self.how, person=True), 0)       # an editor's `run`: at once
         self.finished()
         self.assertEqual(len(self.calls()), 2)
 

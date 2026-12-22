@@ -1,4 +1,4 @@
-"""zones/<zone>/geometry_patch.json: what people change in the cut of a zone (zonecut.py, SPEC.md section 32). Our own code.
+"""zones/<zone>/geometry_patch.json: what the editors change in the cut of a zone (zonecut.py, SPEC.md section 32). Our own code.
 
     {"format": "remapster-geometry-patch/1", "zone": 9,
      "maps": [{"id": 101, "name": "Lift", "scale": 5, "off_x": -256, "off_y": -256, "boxes": [{"x": [0, 9], "n": [0, 9], "h": [-9, 9]}]}],
@@ -8,9 +8,9 @@ It comes after the rules and wins. `maps` are maps the game does not have, 101 t
 collision keeps a map's number in a byte): every object whose middle lies in a box goes to it. `scale`, `off_x` and
 `off_y` are as in the client's map records. `moves` come after the boxes: the object with that hash goes to map `to`. The
 hash covers the object's place, turn, size, points and triangles as the game file has them, so a changed object is another
-one: its move is then reported (`left`), and the rest applies. `mesh` and `at` only tell a person what it was.
+one: its move is then reported (`left`), and the rest applies. `mesh` and `at` only tell an editor what it was.
 
-`mapgen cut <zone> move|unmove|map|unmap` change the file. It is sorted, one map and one move per line, so that two people's
+`mapgen cut <zone> move|unmove|map|unmap` change the file. It is sorted, one map and one move per line, so that two editors'
 changes merge.
 """
 import argparse
@@ -103,7 +103,7 @@ def records(doc):
 # ---- the commands: `mapgen cut <zone> move ...` ---------------------------------------------------------------------------
 
 def _named(what, objects):
-    """The object a person named by its hash or, for a visible one, by its id (`0:459`)."""
+    """The object an editor named by its hash or, for a visible one, by its id (`0:459`)."""
     found = [o for o in objects if what in (o['hash'], o.get('id'))]
     if not found:
         raise SystemExit(f'{what}: the zone has no object of that hash or id (geometry.json lists them)')

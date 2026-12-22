@@ -1,11 +1,11 @@
 {
- "format": "remapster-findings/1",
+ "format": "remapster-findings/2",
  "map": "9/6",
  "next_id": 5,
  "rounds": [
   {
    "loop": 1,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:11Z",
    "reviewed": {
     "decor.svg": "06d06924772d90ce3842fc995f9502f4ace0436d",
@@ -30,7 +30,7 @@
   },
   {
    "loop": 1,
-   "round": 2,
+   "round": 1,
    "at": "2026-12-22T11:17Z",
    "reviewed": {
     "decor.svg": "06d06924772d90ce3842fc995f9502f4ace0436d",
@@ -55,7 +55,7 @@
   },
   {
    "loop": 2,
-   "round": 1,
+   "round": 0,
    "at": "2026-12-22T11:29Z",
    "reviewed": {
     "decor.svg": "5cd6f5bc6ddb223c05687a8305f89b634c0a34eb",
@@ -82,7 +82,7 @@
  "findings": [
   {
    "id": "F001",
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "I-8/a1",
    "box": [
     1094,
@@ -95,24 +95,24 @@
     "wall-tba5a3",
     "wall-14"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "readability",
    "status": "accepted",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "the staircase of the east hall reads as a corridor on the hall's level",
    "text": "The upper flight and landing (floor-6, floor-L1) have exactly the tone of the hall floor below them: #f1daa4 at (1128,972), (1101,995) and (1103,1024), and the same at (1138,990) in the hall. The landing is 4 yalm above the hall and the top of the flight about 14 (-2 against -16). So the map shows a corridor: in by the north door at (1120,965), west, south along x 1101 and out at (1130,1024). Nobody can walk that; from the door people pass under the flight and go straight south, and the flight is reached only from its foot at (1130,1024). The top at (1132,972) also looks as if it opened onto the hall floor. Right looks like this: the raised piece stands out from the hall floor, so that the line at y 979 reads as the edge of something overhead. The one tone step is 15 yalm now, more than the whole flight climbs; a nearer highest point in mg tone would let the top of the flight differ. Keep the staircase, its edges and the door opening: they are in the right place in 3D.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "cartographer",
      "reply": "partly",
      "text": "The landing and upper flight are now one tone lighter than the hall floor (#f3e0b2 against #f1daa4), so the raised piece ends visibly at its top (x 1132) and at the foot of the landing. Set with mg tone: main floor -20, highest 10. A nearer highest point alone did nothing: mg keeps it at least 30 yalm above the main floor, one step is then 7.5 yalm, and the staircase, toned as one piece, stays under it. So the main point sits 4 yalm under the real floor; the hall and all other floor keep the plain colour. One step is the most I got: main points down to -24 and a separate piece for the upper flight gave the staircase no second step, and from -21 a false light patch shows in the lift shaft. The step is soft, so please judge if it is enough. Staircase, edges and door opening are unchanged.",
@@ -122,7 +122,7 @@
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "accepted",
      "text": "The landing and upper flight are now #f3e0b2 against #f1daa4 in the hall, and the change of tone shows at the top (x 1132) and at the foot of the landing, so the piece can be told from the hall floor. The step is soft at normal size, but the reply shows that the tone heights give no second step without a false patch in the lift shaft. Shapes, edges and doors are right, so nothing more is asked."
@@ -131,7 +131,7 @@
   },
   {
    "id": "F002",
-   "agent": "data",
+   "role": "data",
    "cell": "K-9/a2",
    "box": [
     1355,
@@ -146,27 +146,27 @@
    "category": "wrong",
    "status": "open",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "title": "exit z096 is spelled Beaucidine in the zone's name data",
    "text": "exits.json and the brief's exit table say Beaucidine Glacier; the game's map prints Beaucedine Glacier. The label on this map is right. The name should be put right in the data, so that other maps do not take over the wrong spelling.",
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "exits.json still says Beaucidine Glacier; the label on the map is right. For the owner of the data."
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "exits.json still says Beaucidine Glacier; the label on the map is right. For the owner of the data."
@@ -177,22 +177,22 @@
    "id": "F003",
    "zone_finding": "F002",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "cartographer",
      "reply": "fixed",
      "text": "The shaft is open now. Floor is drawn only on the balcony along the south wall, from (984,1065) to (1064,1065), with its passage to the south room. A new line follows the parapet on its north edge, as the height map shows it. The circle's wall is unchanged. The reach check now names ways inside the shaft without floor, such as the lift at (1024,1024); that is meant. The surveyor's note lift-disc in the brief still asks for a full round floor; the 3D view agrees with this finding, not with the note.",
@@ -203,13 +203,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "Floor-7 is now only the balcony and its passage to the south room, and wall-t9813d follows the balcony's edge as texture, heights and 3D show it. The circle's wall is kept and the shaft has no floor. In 3D the parapet has short gaps, but the edge there is still a drop into the shaft, so the unbroken line is right."
     }
    ],
-   "agent": "cartographer",
+   "role": "cartographer",
    "cell": "H-8",
    "box": [
     966,
@@ -221,7 +221,7 @@
     "floor-7",
     "wall-tc009b"
    ],
-   "severity": "med",
+   "severity": "medium",
    "category": "wrong",
    "title": "The lift shaft is drawn as a round floor",
    "text": "This is the shaft of lift @093, which passes between 9/5 and 9/7. At this level (-16) only a balcony stands in it: a strip along the south wall from about (984, 1064) to (1064, 1066), reached from the south rooms, with a parapet on its north side. The rest is open shaft, 16 yalms deep. The map fills the whole circle with floor and draws no edge, so it reads as a hall one can cross, while 9/5 draws the same shaft open with the ledge's edge. Right: floor only on the balcony, a line along its north edge as the height map shows it, the circle's wall kept, and the shaft left without floor as on 9/5.",
@@ -231,22 +231,22 @@
    "id": "F004",
    "zone_finding": "F012",
    "loop": 1,
-   "raised": 1,
+   "raised": 0,
    "history": [
     {
      "loop": 1,
-     "round": 1,
+     "round": 0,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised",
      "zone": [
       1,
-      1
+      0
      ]
     },
     {
      "loop": 1,
-     "round": 2,
+     "round": 1,
      "by": "decorator",
      "reply": "fixed",
      "text": "The red square and the loose triangle are gone. The drop is now a red arrow: a short line and a tip that points west into the hole and ends at its edge. It stands on the east side, where the room has the most free floor and no door. 9/5, 9/12 and 9/14 are not in this sandbox, so size and side were not compared with theirs.",
@@ -258,13 +258,13 @@
     },
     {
      "loop": 2,
-     "round": 1,
+     "round": 0,
      "by": "reviewer",
      "status": "fixed",
      "text": "The square and the loose triangle are gone. A short red line with a tip points west and ends at the hole's edge, clear of the walls and the doors, as the finding asks. The other maps are not in this folder, so size and side were not compared with theirs."
     }
    ],
-   "agent": "decorator",
+   "role": "decorator",
    "cell": "H-9",
    "box": [
     1045,

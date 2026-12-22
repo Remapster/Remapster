@@ -136,7 +136,7 @@ class RefsTests(unittest.TestCase):
 
 
 class GameMapShiftTests(unittest.TestCase):
-    """The client map's shift comes from its dark lines, in map units: the data's (u, v) shows at (u + dx, v + dy)."""
+    """The game map's shift comes from its dark lines, in map units: the data's (u, v) shows at (u + dx, v + dy)."""
     ROOMS = shapely.union_all([box(100, 120, 300, 260), box(250, 200, 400, 350), box(120, 300, 180, 380)])
 
     @staticmethod

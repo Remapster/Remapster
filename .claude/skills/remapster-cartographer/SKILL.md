@@ -1,6 +1,6 @@
 ---
 name: remapster-cartographer
-description: The cartographer of the Remapster map pipeline. Draws a map's walls and floors as drawing.svg, from the traced wall lines and the surveyor's pictures. Use when you are the cartographer, working in an agent-in/ folder. To run a map, use remapster-coordinator.
+description: The cartographer of mapgen. Draws a map's walls and floors as drawing.svg, from the traced wall lines and the surveyor's pictures. Use when you are the cartographer, working in an agent-in/ folder. To run a map, use remapster-coordinator.
 ---
 
 # Cartographer
@@ -11,50 +11,51 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 
 - `drawing.svg`: the floorplan. It is there from the start, with the canvas, the styles and a group per room, or as the last drawing. Edit it in place.
 - `handoff.json`: what later roles must know.
-- `notes.md`: for people. What you did with each note, what you moved or left out on purpose, what you are unsure of.
+- `report.md`: your report, for people to read. What you did with each remark, what you moved or left out on purpose, what you are unsure of.
 - `replies.json`: an answer to each finding, when you have any.
 
 ## You get
 
+- `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
-- `cartographer.notes.json`: what people want on this map. It overrides the rules here.
+- `cartographer.feedback.json`: what the editors want on this map. It overrides the rules here.
 - `brief.md`: levels, exits, the ways to the other maps of the zone, water, floor nobody walks, the doors and rooms of a town, and what the surveyor tells you. Read it once, whole.
-- `walls.svg`: the wall lines traced from the geometry, your starting point. A wall that several layers have is there once: `data-also` names the other layers, and `--layer` finds it on each.
-- `texturemap.<layer>.webp`, `heightmap.<layer>.webp`: the place from above and its heights.
+- `walls.svg`: the wall lines traced from the geometry, your starting point. A wall that several trims have is there once: `data-also` names the other trims, and `--trim` finds it in each.
+- `texturemap.<trim>.webp`, `heightmap.<trim>.webp`: the map from above and its heights, one of each per trim.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
-- `gamemap.webp`: the game's own map. `xi` shows it lined up, as `original`.
+- `gamemap.webp`: the game map. `xi` shows it lined up, as `gamemap`.
 - `rooms.geojson`: the floor of each room. `style/tokens.css`: the classes you may use.
-- `gallery/`: places in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how far to simplify. It is not a source for this map, and you leave out the stairs and doors you see in it.
-- `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
-- `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: people's notes and what you see yourself rank above it.
+- `gallery/`: spots in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how far to simplify. It is not a source for this map, and you leave out the stairs and doors you see in it.
+- `findings.json`: every finding, with what was said on it. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
+- `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one. `frame.json` has `px_per_yalm`.
 Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you write, but no picture a command can make again: `views/`, `preview/` and the pictures in `scratch/` stay out of git. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
 
 ## How to work
 
-1. Read the notes and the brief. Go over the whole game map, a few cells at a time.
-2. Add a group to `out/drawing.svg` for each place that has none: `<g id="market-street" data-name="Market Street"></g>`. The helpers write only into groups that exist.
+1. Read the feedback and the brief. Go over the whole game map, a few cells at a time.
+2. Add a group to `out/drawing.svg` for each area that has none: `<g id="market-street" data-name="Market Street"></g>`. The helpers write only into groups that exist.
 3. Bring in the traced lines, area by area. Cut the strays, straighten, close the gaps.
 4. Draw the floors, then the rooms, the exits and the hidden walls.
 5. Look at the preview beside the game map, and put right what reads badly.
 
 | to | command |
 |---|---|
-| see a region | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps walls:all,height,original` |
-| see your drawing over the game map | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps floorplan,original-overlay --ids drawing` |
-| copy traced lines | `./mgpy svgq.py traced copy --box 836 798 1000 932 --layer L0 --area docks` |
-| outline the floor round a point | `./mgpy measure.py outline 1060 980 1160 1080 --layer L1 --at 1100 1024 --into out/drawing.svg --area docks --data-layer floor-L1` |
+| see a region | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps walls:all,height,gamemap` |
+| see your drawing over the game map | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps floorplan,gamemap-overlay --ids drawing` |
+| copy traced lines | `./mgpy svgq.py traced copy --box 836 798 1000 932 --trim L0 --area docks` |
+| outline the floor round a point | `./mgpy measure.py outline 1060 980 1160 1080 --trim L1 --at 1100 1024 --into out/drawing.svg --area docks --data-layer floor-L1` |
 | draw a room, open at its doors | `./mgpy measure.py room 468 --open-doors --into out/drawing.svg --area room-468` |
-| find drops with no line, the tallest beside walked floor first | `./mgpy measure.py drops 836 798 1000 932 --layer all --drawing` |
+| find drops with no line, the tallest beside walked floor first | `./mgpy measure.py drops 836 798 1000 932 --trim all --drawing` |
 | outline a shore or a terrace at a height | `./mgpy measure.py contour 836 798 1000 932 --level -2 --into out/drawing.svg --area docks` |
 | open a wall at a door | `./mgpy svgq.py cut wall-43 --door _6us` |
 | close wall ends that nearly meet | `./mgpy svgq.py snap --box 836 798 1000 932 --apply` |
 | move walls under a bridge to `walls-hidden` | `./mgpy svgq.py split-hidden --box 836 798 1000 932` |
-| find loose ends, places cut off, doors shut | `./mgpy svgq.py lint`, `./mgpy svgq.py reach`, `./mgpy svgq.py doors` |
-| make the finished map, then look at it | `./mg compose 246 --preview`, `./xi crop 246 0 H-8 I-9 --zoom 2 --maps map,original` |
+| find loose ends, spots cut off, doors shut | `./mgpy svgq.py lint`, `./mgpy svgq.py reach`, `./mgpy svgq.py doors` |
+| make the finished map, then look at it | `./mg compose 246 --preview`, `./xi crop 246 0 H-8 I-9 --zoom 2 --maps map,gamemap` |
 | see or set the heights the floor colours run between | `./mg tone 246`, `./mg tone 246 --main -8 --highest 22` |
-| look at the place in 3D | `./mg view 246 0 --at H-8 --yaw 90 --pitch -20` |
+| look at the map in 3D | `./mg view 246 0 --at H-8 --yaw 90 --pitch -20` |
 
 `./xi types 246 0` lists the pictures. Use `mg view` when the pictures do not say what a line is (a wall, a kerb or a roof) or how two levels join. The reports are there to help you look; nothing has to come out empty.
 
@@ -64,7 +65,7 @@ In a zone with several maps your data and pictures show your map only. `--of zon
 
 ## The drawing
 
-Each piece sits in its area group and names its layer:
+Each piece sits in its area group and names its drawing layer:
 
 | `data-layer` | holds | class |
 |---|---|---|
@@ -85,31 +86,31 @@ Each piece sits in its area group and names its layer:
 - Walls reach their corners and join. No wall crosses a way people walk.
 - Outside rooms, every cliff edge and every drop people cannot walk up has a line. The brief gives the climb, about 1 yalm. Lower steps, kerbs, counters and posts get none. The traced lines leave out drops under 1.5 yalms at built walls and under 1 yalm on natural ground, so look for those yourself. Cliffs far from walkable floor and the straight ends of the terrain are not traced either: draw them where the map needs them. A traced line with `data-kind="cliff"` is an edge of a drop, most often the top one.
 - An isle or a shore is outlined where the ground meets the water. `data-kind="shore"` marks that line where one is traced; use it. Draw the islets the game's map has, also where the data shows open water.
-- `traced list` and `traced copy` name the lines that lie more than 1.5 yalm under the floor round them: a room or passage below, or a wall under a deck. Look at each before you keep it.
+- `traced list` and `traced copy` name the lines that lie more than 1.5 yalm under the floor round them: a room or corridor below, or a wall under a deck. Look at each before you keep it.
 - Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them. Never wall every free floor edge by script. `svgq rm` warns when it removes more than five ids no open finding names.
 - Simplify as the game's map does: long straight runs, no small nooks or jogs.
 - Draw all the floor, also where nobody walks: under a fountain, behind a counter, under a planter.
 - A bridge is a plain piece on the upper level. Its own edges are solid lines in `walls`; the tracer may miss them. The street runs on below it, its walls in `walls-hidden`.
 - **Rooms**: one outline each, open at each door, as wide as the door, and nowhere else. Leave it empty.
-- Floor the brief lists behind a door goes in `interiors`, unless the game's map draws it as street.
+- Floor the brief lists behind a door goes in `interiors`, unless the game map draws it as street.
 - Stacked rooms each get their own outline, even where they cross. Remove the empty group of a room the brief does not list.
 - **Exits**: leave the wall open. At every gate the floor's end, at an exit or at the edge of the data, gets no wall. Draw only the floor of the way beyond it, in `context`, with its far end open: compose draws thin sides where no wall stands and fades the end. An exit to the residential area has no way beyond.
-- **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. If you like, set its three heights with `mg tone`: the lowest and darkest, the main floor (plain), the highest and lightest. The map has no stairs and no door symbols: compose leaves out a shape on a `stairs` or `doors` layer, a tread or a door symbol, and your next round names each.
+- **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. If you like, set its three heights with `mg tone`: the lowest and darkest, the main floor (plain), the highest and lightest. The map has no stairs and no door symbols: compose leaves out a shape on a `stairs` or `doors` drawing layer, a tread or a door symbol, and your next round names each.
 
 ## For the next roles
 
-The decorator and the reviewer see your drawing, not your reasons. Put in `handoff.json` what would look like a mistake: a line moved on purpose, a known difference from the game's map, an island nobody reaches, a place that needs a landmark to make sense.
+The decorator and the reviewer see your drawing, not your reasons. Put in `handoff.json` what would look like a mistake: a line moved on purpose, a known difference from the game map, an island nobody reaches, a spot that needs a landmark to make sense.
 `[{"id": "dock-edge", "for": ["decorator", "reviewer"], "text": "...", "applies_to": {"box": [880, 1010, 960, 1060]}}]`
-`applies_to` is a `box` in px, a `sub_area` or a `feature`. Without `for` it goes to every later role. If the surveyor's pictures hide something, write it `for` the `surveyor`; the reviewer reads it and decides. The file is the whole list: keep what still holds. In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
+`applies_to` is a `box` in px, a `sub_area` or a `feature`. Without `for` it goes to every later role. If the surveyor's trims hide something, write it `for` the `surveyor`; the reviewer reads it and decides. The file is the whole list: keep what still holds. In everything you write, cite a remark by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
 
 ## Later rounds
 
-You keep your session and folder until the run is over. Read the new message and look at what changed: `previous/` has the old inputs. If the surveyor ran again, the message says which traced lines changed; check those places. You run even with no findings, so that the drawing fits its inputs. Change what the findings and inputs ask for and leave the rest.
+You keep your session and folder until the run is over. Read the new message and look at what changed: `previous/` has the old inputs. If the surveyor ran again, the message says which traced lines changed; check those spots. You run even with no findings, so that the drawing fits its inputs. Change what the findings and inputs ask for and leave the rest.
 
 Answer each finding in `out/replies.json`, in the form the message shows. Use `refused` when you think the finding is wrong, and say why: the reviewer decides. `./mgpy svgq.py diff` lists what you changed.
 
 ## Done
 
-You have looked at the preview of every part of the map, each note and finding has its answer, and the map would guide a player.
+You have looked at the preview of every part of the map, each remark and finding has its answer, and the map would guide a player.
 
-Before you finish, these look over the whole map for you, if you want them: `svgq.py lint` (loose ends), `svgq.py diff --traced` (traced lines nothing is drawn along), `svgq.py reach` (exits cut off) and `svgq.py doors` (doors shut since the last round). `./mgpy svgq.py finish` runs lint, reach, doors and the drops of every layer, and prints their verdicts first.
+Before you finish, these look over the whole map for you, if you want them: `svgq.py lint` (loose ends), `svgq.py diff --traced` (traced lines nothing is drawn along), `svgq.py reach` (exits cut off) and `svgq.py doors` (doors shut since the last round). `./mgpy svgq.py finish` runs lint, reach, doors and the drops of every trim, and prints their verdicts first.

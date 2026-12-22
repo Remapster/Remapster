@@ -14,7 +14,7 @@ thirds of the way in, and is retried. `--limit S`: after a session and a half, a
 seconds holds up every session that has not started, a retry too.
 
 `--zone N`: a zone of N maps (2 or more), 900/1 to 900/N, in one checkout, run as `mapgen run 900` runs it (zonerun.py),
-with PLACES places of their own; then its zone review, which sends 900/1 back with a med finding (900/2 gets a low one),
+with PLACES places of their own; then its zone review, which sends 900/1 back with a medium finding (900/2 gets a low one),
 900/1's loop of fixes and its review, and a second zone review that finds it fixed."""
 import argparse
 import json
@@ -207,9 +207,9 @@ def one(k=None):
     t.can('cartographer', 2, **{'drawing.svg': DRAWING2})
     t.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': T.LABELS})
     t.can('cartographer', 3, **{'drawing.svg': DRAWING2.replace('x="880" y="200"', 'x="900" y="200"')})
-    t.review(1, [T.MED, TR.finding('decorator', 'low', 'D-4')], summary='1 med, 1 low')
-    t.review(2, [TR.finding('decorator', 'med', 'C-3', 'readability', 'The label crosses the wall.')],
-             [{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}], summary='1 med')
+    t.review(1, [T.MED, TR.finding('decorator', 'low', 'D-4')], summary='1 medium, 1 low')
+    t.review(2, [TR.finding('decorator', 'medium', 'C-3', 'readability', 'The label crosses the wall.')],
+             [{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}], summary='1 medium')
     t.review(3, [], [{'id': 'F001', 'status': 'open', 'why': 'the wall is gone again'},
                      {'id': 'F003', 'status': 'fixed', 'why': 'moved'}], summary='1 reopened')
     t.review(4, [], [{'id': 'F001', 'status': 'fixed', 'why': 'drawn again'}], summary='none open')

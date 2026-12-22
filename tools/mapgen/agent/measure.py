@@ -1,16 +1,16 @@
-"""Measure and trace the height maps of the layers, and the water (SPEC 22: tracing is allowed; tooling plan F.2).
+"""Measure and trace the height maps of the trims, and the water (SPEC 22: tracing is allowed; tooling plan F.2).
 
-    python measure.py outline <u0> <v0> <u1> <v1> [--layer L] [--tol 0.5] [--climb C] [--at U V] [--min-area 4] [--json]
+    python measure.py outline <u0> <v0> <u1> <v1> [--trim L] [--tol 0.5] [--climb C] [--at U V] [--min-area 4] [--json]
                       [--into out/drawing.svg --area A [--data-layer floor-L0] [--id auto] [--class rm-f-floor_built]]
-    python measure.py room    SUB-AREA [--layer L] [--open-doors] [--box U0 V0 U1 V1] [--h LO HI] [--pad 0.5] [--json]
+    python measure.py room    ROOM     [--trim L] [--open-doors] [--box U0 V0 U1 V1] [--h LO HI] [--pad 0.5] [--json]
                       [--into out/drawing.svg --area A [--id auto]]
-    python measure.py contour <u0> <v0> <u1> <v1> --level H [--below] [--layer L] [--smooth 2] [--tol 0.5]
+    python measure.py contour <u0> <v0> <u1> <v1> --level H [--below] [--trim L] [--smooth 2] [--tol 0.5]
                       [--min-area 20] [--at U V] [--json] [--into out/drawing.svg --area A [--as line|floor] [--id auto]]
-    python measure.py line    <u0> <v0> <u1> <v1> [--layer L] [--climb C]
-    python measure.py profile <u0> <v0> <u1> <v1> [--layer L[,L...]|all] [--n N] [--json]
-    python measure.py at      U V [U V ...] [--layer L[,L...]|all] [--json]
-    python measure.py grid    <u0> <v0> <u1> <v1> [--step 8] [--layer L[,L...]|all] [--json]
-    python measure.py drops   <u0> <v0> <u1> <v1> [--layer L[,L...]|all] [--tall 0] [--min 1] [--drawing [FILE]]
+    python measure.py line    <u0> <v0> <u1> <v1> [--trim L] [--climb C]
+    python measure.py profile <u0> <v0> <u1> <v1> [--trim L[,L...]|all] [--n N] [--json]
+    python measure.py at      U V [U V ...] [--trim L[,L...]|all] [--json]
+    python measure.py grid    <u0> <v0> <u1> <v1> [--step 8] [--trim L[,L...]|all] [--json]
+    python measure.py drops   <u0> <v0> <u1> <v1> [--trim L[,L...]|all] [--tall 0] [--min 1] [--drawing [FILE]]
                       [--near 2] [--top 0] [--json]
     python measure.py water   <u0> <v0> <u1> <v1> [--minus-floor] [--simplify 1] [--json]
                       [--into out/decor.svg --area A [--id ID]]
@@ -18,44 +18,44 @@
 
 outline  the floors in the box as straight runs. A floor is a stretch of the height map whose neighbouring pixels differ
          by at most --climb yalm (default: the frame's climb), so its outline runs along walls, ledges and the edge of
-         what the layer shows. Each floor over --min-area yalm² (or only the one under --at U V) is printed with its
+         what the trim shows. Each floor over --min-area yalm² (or only the one under --at U V) is printed with its
          heights, area and box, then its outline and holes (over --min-area) as straight runs simplified at --tol yalm: from and to in
          px, length in yalm, bearing in degrees (0 east, 90 south) and residual, the farthest the height map's
          edge strays from the run, in yalm. Runs along the box's border are marked: the floor goes on past the box.
          Last comes an SVG path of the outline, on whole px. The runs are a measurement: choose which to keep, join
-         and straighten, the way the game map draws the place. --json prints the same as {floors: [{n, h_min, h_max,
+         and straighten, the way the game map draws the area. --json prints the same as {floors: [{n, h_min, h_max,
          h_median, area_yalm2, box, rings: [{kind, runs: [{from, to, len_yalm, bearing, residual, box_edge}]}], d}]}.
          --into writes each floor shown as a floor piece (a <path> with that d, on --data-layer, default floor-L0)
          into the area group --area of an out/ SVG; --id auto (the default) takes the next free floor-<n>.
-room     one room's floor, from its layer's height map inside the room's box: the pixels at the room's height (its
+room     one room's floor, from its trim's height map inside the room's box: the pixels at the room's height (its
          range in brief.md's Rooms table, ± --htol yalm) in the box (brief.md's, grown by --pad yalm) that touch the
-         room's sub-area boxes in features.geojson. The room's rows in "Floor nobody walks" widen the box, and an
-         outline that still lies on the box is said. Prints the layers that show it, its area, its outline as runs, its
+         room's boxes in features.geojson. The room's rows in "Floor nobody walks" widen the box, and an
+         outline that still lies on the box is said. Prints the trims that show it, its area, its outline as runs, its
          doors (those brief.md lists, else the door boxes within 1 yalm) and whether the outline meets each, the share
-         of it under an upper floor (another layer higher by over the agent's height), and the rooms stacked over or
+         of it under an upper floor (another trim higher by over the agent's height), and the rooms stacked over or
          under it. The floor is cut at the room's doors before it is traced, so floor that runs on through a doorway
-         stays out: an entrance is a door with one of the room's sub-area boxes before it, and what lies on that side
+         stays out: an entrance is a door with one of the room's boxes before it, and what lies on that side
          goes (said when the floor runs on round it and cannot be parted); at any other door both sides stay. A door
          whose foot is outside the room's heights belongs to a room over or under it: named, never opened.
          --open-doors cuts the outline across each door it meets (the gap as wide as the door box), so the
          outline is open at its doors and nowhere else. --into writes it as one interiors piece (floor-<n>,
-         rm-s-detail, data-sub-area="SUB-AREA"). Rooms stacked one above the other each get their own outline, even
+         rm-s-detail, data-sub-area="ROOM"). Rooms stacked one above the other each get their own outline, even
          where the outlines cross: measure each on its own. --box and --h stand in for a room brief.md does not list.
 contour  where the ground passes the height --level (yalm): the foot of a shore at the water's height, the edge of a
          terrace, a hill's foot. Prints each piece of ground over that height in the box (--below: under it) of at
          least --min-area yalm² (or the one under --at), with its area and box, its closed shape as d, and the
          contour alone as line: the shape's edge without the parts that lie on the box, open there. --smooth rounds
          off spits and notches narrower than this many yalm (0 keeps every one), --tol simplifies in yalm. Where the
-         layer shows nothing counts as low. --into writes the lines as walls (rm-s-wall), or with --as floor the
+         trim shows nothing counts as low. --into writes the lines as walls (rm-s-wall), or with --as floor the
          shapes as floor pieces.
 line     the heights along a line, as stretches of floor (neighbouring samples within --climb) with where each starts
          and ends, its height range, and the steps between them.
-profile  the height of each layer at N + 1 points evenly along a line (default 20 steps; `--layer all` or several
-         layers, comma-separated): the place along the line, how far along it is in yalm, and each layer's height
-         (- where the layer shows nothing).
-at       the height of each layer (default all) at each point, or none.
-grid     a table of heights every --step px over the box (columns u, rows v), one per layer (default the first);
-         - where the layer shows nothing. Over 48 columns or rows, the step grows to fit, and says so.
+profile  the height of each trim at N + 1 points evenly along a line (default 20 steps; `--trim all` or several
+         trims, comma-separated): the position along the line, how far along it is in yalm, and each trim's height
+         (- where the trim shows nothing).
+at       the height of each trim (default all) at each point, or none.
+grid     a table of heights every --step px over the box (columns u, rows v), one per trim (default the first);
+         - where the trim shows nothing. Over 48 columns or rows, the step grows to fit, and says so.
 drops    stretches where the floor drops by more than the climb (between two floors at least 1.5 yalm wide, so the
          tops of walls do not count), each at least --min yalm long and --tall yalm down. Those beside walked floor
          (walkable.geojson, within 1 yalm) come first, then the rest, the tallest first in both: how far down, how
@@ -63,19 +63,19 @@ drops    stretches where the floor drops by more than the climb (between two flo
          (wall, ledge, room outline; not a floor's fill) within --near yalm are listed. A row names the traced line of
          walls.svg that runs along it. A drop with a drawn line just past --near (a quarter of its height more) comes
          after the others beside walked floor and says how far off the line is: often it is the same bank, drawn at
-         its other edge. Of several layers, what an earlier one shows is not listed again. --top N prints N of each
+         its other edge. Of several trims, what an earlier one shows is not listed again. --top N prints N of each
          group and counts the rest.
 water    the water seen from above (water.webp) in the box as polygons on whole px, simplified at --simplify px, each
          over 1 yalm²; --minus-floor takes away the drawing's floor (floors, context, and rooms, an
          outline open at its doors taken as closed). --into writes them as
-         one <path> on the water layer (rm-f-water_city in a town, else rm-f-water) with --id (default water-<n>).
+         one <path> on the water trim (rm-f-water_city in a town, else rm-f-water) with --id (default water-<n>).
 fit      a circle through points (--points, or the points of the elements --ids in the drawing and decor, or -f
          FILEs), in order: its centre, radius, the residual (how far the points stray from it, the largest and the
          root mean square, px and yalm), and an SVG arc from the first point to the last through the others (arc) or
          a <circle> (circle).
 
-What the surveyor marked as not floor (a cart, a crate, a canopy top: `notfloor` in a layer's sidecar) is still in the
-picture, but outline, room and drops leave it out as if the layer showed nothing there, and say so; at names it.
+What the surveyor marked as not floor (a cart, a crate, a canopy top: `notfloor` in a trim's sidecar) is still in the
+picture, but outline, room and drops leave it out as if the trim showed nothing there, and say so; at names it.
 
 Every command reports and refuses nothing but wrong arguments. Coordinates are px of the 2048 px map, as in
 drawing.svg (u east, v south). Reads only files in this folder: the height maps (heightmap.<L>.webp and their
@@ -144,7 +144,7 @@ def layer_list(text, default_all=True):
     names = [x for x in text.split(',') if x]
     for n in names:
         if not os.path.exists(os.path.join(HERE, f'heightmap.{n}.json')):
-            raise Wrong(f'no layer {n} here (the layers: {", ".join(all_layers())})')
+            raise Wrong(f'no trim {n} here (the trims: {", ".join(all_layers())})')
     return names
 
 
@@ -373,13 +373,13 @@ def outline(a):
     s = px_per_yalm()
     climb = climb_of(a)
     u0, v0, u1, v1 = a.box
-    f, k, origin, off = floor_heights(a.layer, u0, v0, u1, v1)
+    f, k, origin, off = floor_heights(a.trim, u0, v0, u1, v1)
     lab = floors(f, climb)
     want = None
     if a.at:
         c, r = int((a.at[0] - origin[0]) * k), int((a.at[1] - origin[1]) * k)
         if not (0 <= r < f.shape[0] and 0 <= c < f.shape[1]) or lab[r, c] < 0:
-            raise Wrong(f'--at {a.at[0]:g} {a.at[1]:g}: no floor there in layer {a.layer}')
+            raise Wrong(f'--at {a.at[0]:g} {a.at[1]:g}: no floor there in trim {a.trim}')
         want = lab[r, c]
     ids, counts = np.unique(lab[lab >= 0], return_counts=True)
     order = [i for _, i in sorted(zip(-counts, ids)) if want is None or i == want]
@@ -396,13 +396,13 @@ def outline(a):
             continue
         rep, _ = floor_report(m, f[w], k, here, s, eps, a.min_area, a.box)
         out.append({'n': n + 1, **rep})
-    data = {'layer': a.layer, 'box': list(a.box), 'climb': climb, 'tol': a.tol, 'px_per_yalm': s, 'floors': out,
+    data = {'layer': a.trim, 'box': list(a.box), 'climb': climb, 'tol': a.tol, 'px_per_yalm': s, 'floors': out,
             'left_out': small, 'not_floor': off}
     if a.into:
         cls = a.cls or 'rm-f-floor_built'
         data['into'] = write_into(a, [('path', {'data-layer': a.data_layer, 'class': cls, 'fill-rule': 'evenodd',
                                                 'd': fl['d']}, 'floor') for fl in out if fl['d']])
-    lines = [f'layer {a.layer}, box {u0:g} {v0:g} {u1:g} {v1:g}, climb {climb} yalm, runs simplified at {a.tol} yalm '
+    lines = [f'layer {a.trim}, box {u0:g} {v0:g} {u1:g} {v1:g}, climb {climb} yalm, runs simplified at {a.tol} yalm '
              f'({s:g} px per yalm)']
     for fl in out:
         b = fl['box']
@@ -429,7 +429,7 @@ def contour(a):
     s = px_per_yalm()
     r = a.smooth * s / 2
     pad = 3 * r + 2                               # smoothed with what lies round the box, then cut to it
-    f, k, origin = heights(a.layer, a.box[0] - pad, a.box[1] - pad, a.box[2] + pad, a.box[3] + pad)
+    f, k, origin = heights(a.trim, a.box[0] - pad, a.box[1] - pad, a.box[2] + pad, a.box[3] + pad)
     with np.errstate(invalid='ignore'):
         m = f > a.level
     if a.below:
@@ -454,9 +454,9 @@ def contour(a):
                      'holes': len(rings) - 1, 'length_yalm': round(sum(q.length for q in parts) / s, 1),
                      'd': ' '.join('M' + pts(shapely.LineString(q.coords[:-1])) + ' Z' for q in rings),
                      'line': ' '.join('M' + pts(q) for q in parts)})
-    data = {'layer': a.layer, 'level': a.level, 'side': 'below' if a.below else 'above', 'box': list(a.box), 'pieces': rows}
+    data = {'layer': a.trim, 'level': a.level, 'side': 'below' if a.below else 'above', 'box': list(a.box), 'pieces': rows}
     side = 'under' if a.below else 'over'
-    lines = [f'layer {a.layer}: {len(rows)} pieces {side} {a.level:g} yalm, smoothed at {a.smooth:g} yalm, simplified at '
+    lines = [f'layer {a.trim}: {len(rows)} pieces {side} {a.level:g} yalm, smoothed at {a.smooth:g} yalm, simplified at '
              f'{a.tol:g} yalm']
     for i, x in enumerate(rows, 1):
         lines += [f'piece {i}: {x["area_yalm2"]:g} yalm², box {" ".join(map(str, x["box"]))}, contour {x["length_yalm"]:g} '
@@ -518,7 +518,7 @@ def brief_rooms():
         if set(''.join(row)) <= set('-: '):
             continue
         try:
-            sa = int(cell(row, 'sub-area'))
+            sa = int(cell(row, 'room', 'sub-area'))
         except ValueError:
             continue
         r = {}
@@ -530,7 +530,7 @@ def brief_rooms():
             r['reached'] = [float(x) for x in b.groups()]
             all_ = [r['reached']] + free.get(sa, [])
             r['box'] = [f(b_[i] for b_ in all_) for i, f in enumerate((min, min, max, max))]
-        lay = cell(row, 'layers', 'layer')
+        lay = cell(row, 'trims', 'layers', 'layer')
         r['layers'] = re.findall(r'`([^`]+)`', lay) or ([lay] if lay not in ('', '-') else [])
         r['doors'] = [d.strip() for d in cell(row, 'doors').split(',') if d.strip() not in ('', '-')]
         r['stacked'] = cell(row, 'stacked')
@@ -695,10 +695,10 @@ def room(a):
     pad = a.pad * s
     u0, v0, u1, v1 = bx[0] - pad, bx[1] - pad, bx[2] + pad, bx[3] + pad
     layers = all_layers()
-    cand = [a.layer] if a.layer else [x for x in rec.get('layers', []) if x in layers] + \
+    cand = [a.trim] if a.trim else [x for x in rec.get('layers', []) if x in layers] + \
         [x for x in layers if x not in rec.get('layers', [])]
-    if a.layer and a.layer not in layers:
-        raise Wrong(f'--layer {a.layer}: no such layer here (the layers: {", ".join(layers)})')
+    if a.trim and a.trim not in layers:
+        raise Wrong(f'--trim {a.trim}: no such trim here (the trims: {", ".join(layers)})')
     near = shapely.union_all(triggers).buffer(s) if triggers else None
     reach = a.door_reach * s
     listed = rec.get('doors')
@@ -707,10 +707,10 @@ def room(a):
         f, _, _ = heights(cand[0], u0, v0, u1, v1)
         v = f[np.isfinite(f)]
         if not len(v):
-            raise Wrong(f'room {sa}: no height known and layer {cand[0]} shows nothing in the box: give --h LO HI')
+            raise Wrong(f'room {sa}: no height known and trim {cand[0]} shows nothing in the box: give --h LO HI')
         mid = float(np.median(v))
         hr = [mid, mid]
-        notes.append(f'no height for room {sa} in brief.md: took {mid:.1f} yalm, the median of layer {cand[0]} in the box')
+        notes.append(f'no height for room {sa} in brief.md: took {mid:.1f} yalm, the median of trim {cand[0]} in the box')
     lo, hi = hr[0] - a.htol, hr[1] + a.htol
     doors = room_doors(feats, rec, sa, hr, param('climb', 1.0), s)
     if listed:
@@ -748,7 +748,7 @@ def room(a):
         shown[L] = room_mask(L)
     area = {L: float(v[0].sum() / (v[2] ** 2) / (s * s)) for L, v in shown.items()}
     # by the area before the doors are cut: after it, layers that show the room alike differ by what the cut left
-    layer = a.layer or max(cand, key=lambda L: (area[L], -cand.index(L)))
+    layer = a.trim or max(cand, key=lambda L: (area[L], -cand.index(L)))
     m, f, k, origin = shown[layer]
     m, mine, leaks = cut_mask(m, k, origin)
     data = {'sub_area': sa, 'layer': layer, 'h': hr, 'box': [round(x, 1) for x in (u0, v0, u1, v1)],
@@ -756,14 +756,14 @@ def room(a):
     lines = [f'room {sa}: height {hr[0]:g} to {hr[1]:g} yalm (± {a.htol:g}), box {u0:.0f} {v0:.0f} {u1:.0f} {v1:.0f} '
              f'({a.pad:g} yalm round ' + ("--box" if a.box else "brief.md\'s"
              + (" with the room\'s floor that nobody walks" if rec.get("reached") != rec.get("box") else ""))
-             + f'), sub-area boxes: {len(triggers) or "none in features.geojson"}']
+             + f'), the room\'s boxes in the data: {len(triggers) or "none in features.geojson"}']
     lines += [f'  {x}' for x in notes]
-    lines.append('  floor at that height per layer, before the doors are cut: ' + ', '.join(f'{L} {v:.1f} yalm²' for L, v in area.items())
+    lines.append('  floor at that height per trim, before the doors are cut: ' + ', '.join(f'{L} {v:.1f} yalm²' for L, v in area.items())
                  + f'; measured in {layer}')
     if not m.any():
         data.update(area_yalm2=0, d='', doors=[], under_upper=None, stacked=[])
-        lines.append(f'  layer {layer} shows no floor of room {sa} at its height: look in the other layers '
-                     '(--layer), or give --h and --box')
+        lines.append(f'  trim {layer} shows no floor of room {sa} at its height: look in the other trims '
+                     '(--trim), or give --h and --box')
         emit(a, data, lines)
         return
     rep, poly = floor_report(m, f, k, origin, s, a.tol * s, a.min_area)
@@ -823,7 +823,7 @@ def room(a):
         if over.any():
             under[L] = round(float(over.sum() / m.sum()), 3)
     data['under_upper'] = under
-    lines.append('  under an upper floor: ' + (', '.join(f'{100 * v:.0f}% (layer {L} shows floor over it)'
+    lines.append('  under an upper floor: ' + (', '.join(f'{100 * v:.0f}% (trim {L} shows floor over it)'
                                                          for L, v in under.items()) or 'none'))
     # stacked rooms
     stacked = []
@@ -919,7 +919,7 @@ def at(a):
     if len(a.points) % 2:
         raise Wrong('at: give the points as U V pairs')
     us, vs = a.points[0::2], a.points[1::2]
-    layers = layer_list(a.layer)
+    layers = layer_list(a.trim)
     cols = {L: lookup(L, us, vs) for L in layers}
     rows = [{'u': u, 'v': v, **{L: _h(cols[L][i]) for L in layers}} for i, (u, v) in enumerate(zip(us, vs))]
     lines = ['       u       v  ' + '  '.join(f'{L:>7}' for L in layers)]
@@ -946,7 +946,7 @@ def grid(a):
         grown = step
     us = np.arange(u0, u1 + 1e-9, step)
     vs = np.arange(v0, v1 + 1e-9, step)
-    layers = layer_list(a.layer, default_all=False)
+    layers = layer_list(a.trim, default_all=False)
     uu, vv = np.meshgrid(us, vs)
     data = {'box': list(a.box), 'step': step, 'u': [round(float(x), 1) for x in us],
             'v': [round(float(x), 1) for x in vs], 'layers': {}}
@@ -956,7 +956,7 @@ def grid(a):
     for L in layers:
         h = lookup(L, uu.ravel(), vv.ravel()).reshape(uu.shape)
         data['layers'][L] = [[_h(x) for x in row] for row in h]
-        lines += [f'layer {L}, heights in yalm every {step:g} px (- where the layer shows nothing)',
+        lines += [f'trim {L}, heights in yalm every {step:g} px (- where the trim shows nothing)',
                   '   v \\ u ' + ''.join(f'{x:>6.0f}' for x in us)]
         lines += [f'  {v:6.0f} ' + ''.join(f'{"-" if not np.isfinite(x) else format(x, ".1f"):>6}' for x in row)
                   for v, row in zip(vs, h)]
@@ -1119,7 +1119,7 @@ def drops(a):
     import shapely
     s = px_per_yalm()
     climb = climb_of(a)
-    layers = layer_list(a.layer, default_all=False)
+    layers = layer_list(a.trim, default_all=False)
     geo, drawn_name = drawn_lines(a.drawing or None) if a.drawing is not None else (None, None)
     floor = walked_floor(BESIDE * s)
     traces = trace_lines(a.drawing or None)
@@ -1176,7 +1176,7 @@ def drops(a):
         if a.top and len(group) > a.top:
             lines.append(f'  and {len(group) - a.top} more, {group[a.top]["drop"]:g} yalm down or less (--top 0: all)')
     if again:
-        lines.append(f'  left out: {again} yalm of drops that an earlier layer shows too')
+        lines.append(f'  left out: {again} yalm of drops that an earlier trim shows too')
     if rows:
         lines.append(f'  {sum(x["len_yalm"] for x in rows):.1f} yalm in all')
     emit(a, data, lines)
@@ -1338,18 +1338,18 @@ def line(a):
     s = px_per_yalm()
     climb = climb_of(a)
     u0, v0, u1, v1 = a.box
-    name = f'heightmap.{a.layer}'
+    name = f'heightmap.{a.trim}'
     side = sidecar(name)
     k = side['size'][0] / ximap.SIZE
     n = max(2, int(math.hypot(u1 - u0, v1 - v0) * k) + 1)
     t = np.linspace(0, 1, n)
     us, vs = u0 + t * (u1 - u0), v0 + t * (v1 - v0)
     lo_u, lo_v = min(u0, u1) - 4, min(v0, v1) - 4
-    f, kk, origin = heights(a.layer, lo_u, lo_v, max(u0, u1) + 4, max(v0, v1) + 4)
+    f, kk, origin = heights(a.trim, lo_u, lo_v, max(u0, u1) + 4, max(v0, v1) + 4)
     c = np.clip(((us - origin[0]) * kk).astype(int), 0, f.shape[1] - 1)
     r = np.clip(((vs - origin[1]) * kk).astype(int), 0, f.shape[0] - 1)
     h = f[r, c]
-    print(f'layer {a.layer}, line ({u0:g}, {v0:g}) -> ({u1:g}, {v1:g}), {n} samples, climb {climb} yalm')
+    print(f'layer {a.trim}, line ({u0:g}, {v0:g}) -> ({u1:g}, {v1:g}), {n} samples, climb {climb} yalm')
     i = 0
     while i < n:
         j = i
@@ -1370,7 +1370,7 @@ def line(a):
 
 def profile(a):
     s = px_per_yalm()
-    layers = layer_list(a.layer)
+    layers = layer_list(a.trim)
     u0, v0, u1, v1 = a.box
     t = np.linspace(0, 1, a.n + 1)
     us, vs = u0 + t * (u1 - u0), v0 + t * (v1 - v0)
@@ -1397,7 +1397,7 @@ def parser():
     boxed = argparse.ArgumentParser(add_help=False)
     boxed.add_argument('box', type=float, nargs=4, metavar='N', help='u0 v0 u1 v1 in px of the 2048 px map')
     layer = argparse.ArgumentParser(add_help=False)
-    layer.add_argument('--layer', help='the layer (default the one that shows the most floor, as in ximap)')
+    layer.add_argument('--trim', help='the trim (default the one that shows the most floor, as in ximap)')
     climb = argparse.ArgumentParser(add_help=False)
     climb.add_argument('--climb', type=float, help='the largest step within one floor in yalm (default the frame\'s)')
     into = argparse.ArgumentParser(add_help=False)
@@ -1413,10 +1413,10 @@ def parser():
     s.add_argument('--min-area', type=float, default=4.0, help='leave out floors and holes under this many yalm² (4)')
     s.add_argument('--data-layer', default='floor-L0', help='--into: the drawing layer of the floor piece (floor-L0)')
     s = sub.add_parser('room', parents=[layer, common, into], help='one room\'s floor outline, open at its doors')
-    s.add_argument('sub_area', type=int, metavar='SUB-AREA')
+    s.add_argument('sub_area', type=int, metavar='ROOM')
     s.add_argument('--open-doors', action='store_true', help='cut the outline across each door it meets')
     s.add_argument('--box', type=float, nargs=4, metavar=('U0', 'V0', 'U1', 'V1'), help='the room\'s box (default '
-                   'brief.md\'s, else its sub-area boxes\')')
+                   'brief.md\'s, else its boxes in features.geojson\')')
     s.add_argument('--h', type=float, nargs=2, metavar=('LO', 'HI'), help='its floor height (default brief.md\'s)')
     s.add_argument('--htol', type=float, default=0.5, help='yalm round the height that still counts (0.5)')
     s.add_argument('--pad', type=float, default=0.5, help='yalm round the box to look in (0.5)')
@@ -1433,18 +1433,18 @@ def parser():
     s.add_argument('--at', type=float, nargs=2, metavar=('U', 'V'), help='only the piece under this point')
     s.add_argument('--as', dest='as_', choices=['line', 'floor'], default='line', help='--into: what to write (line)')
     s = sub.add_parser('line', parents=[boxed, layer, climb], help='heights along a line as stretches and steps')
-    s = sub.add_parser('profile', parents=[boxed, common], help='each layer\'s height at points along a line')
-    s.add_argument('--layer', help='several, comma-separated, or all (default all)')
+    s = sub.add_parser('profile', parents=[boxed, common], help='each trim\'s height at points along a line')
+    s.add_argument('--trim', help='several, comma-separated, or all (default all)')
     s.add_argument('--n', type=int, default=20, help='steps along the line (20)')
-    s = sub.add_parser('at', parents=[common], help='each layer\'s height at points')
+    s = sub.add_parser('at', parents=[common], help='each trim\'s height at points')
     s.add_argument('points', type=float, nargs='+', metavar='U V')
-    s.add_argument('--layer', help='several, comma-separated, or all (default all)')
+    s.add_argument('--trim', help='several, comma-separated, or all (default all)')
     s = sub.add_parser('grid', parents=[boxed, common], help='a table of heights over a box')
     s.add_argument('--step', type=float, default=8.0, help='px between samples (8)')
-    s.add_argument('--layer', help='several, comma-separated, or all (default the first)')
+    s.add_argument('--trim', help='several, comma-separated, or all (default the first)')
     s = sub.add_parser('drops', parents=[boxed, climb, common], help='where the floor drops, with no drawn line: beside '
                        'walked floor first, the tallest first')
-    s.add_argument('--layer', help='several, comma-separated, or all (default the first)')
+    s.add_argument('--trim', help='several, comma-separated, or all (default the first)')
     s.add_argument('--tall', type=float, default=0.0, help='list drops of this many yalm down or more (default all)')
     s.add_argument('--top', type=int, default=0, help='print only this many of each group (default all)')
     s.add_argument('--min', type=float, default=1.0, help='list drops this many yalm long or longer (1)')
@@ -1471,7 +1471,7 @@ def main(argv=None):
     a = parser().parse_args(argv)
     try:
         if a.what in ('outline', 'contour', 'line', 'drops'):
-            a.layer = a.layer or (None if a.what == 'drops' else all_layers()[0])
+            a.trim = a.trim or (None if a.what == 'drops' else all_layers()[0])
             if a.box[2] <= a.box[0] or a.box[3] <= a.box[1]:
                 if a.what != 'line':
                     raise Wrong(f'{a.what}: the box is u0 v0 u1 v1 with u1 > u0 and v1 > v0')

@@ -1,34 +1,34 @@
 # zones
 
-One directory per zone, with fixed file names, so tools and people find a zone's data without a lookup. The map generation spec defines it: [docs/mapgen/SPEC.md](../docs/mapgen/SPEC.md), sections 4 and 5. Add new names here when a stage starts writing them.
+One directory per zone, with fixed file names, so tools and people find a zone's data without a lookup. mapgen's spec defines it: [docs/mapgen/SPEC.md](../docs/mapgen/SPEC.md), sections 4 and 5. Add new names here when a step starts writing them.
 
 ```
 zones/<zone>/                zone-wide files (npcs.json, icons.json: names reserved)
-  zone.json                  the zone's maps: the game's id, the name, Remapster's number and picture, or none; and people's
-                             marks, "same_as", "part_of", "empty" (SPEC 32; `mg zones` writes it and keeps what people wrote)
+  zone.json                  the zone's maps: the game's id, the name, Remapster's number and picture, or none; and the editors'
+                             marks, "same_as", "part_of", "empty" (SPEC 32; `mg zones` writes it and keeps what they wrote)
   review.json                the zone review's findings, in a zone with several maps (SPEC 33)
-  notes/zone-reviewer.md     what the zone reviewer is unsure of, for people
-  debrief.json               what got in the way of each run, one entry per run, for the people who keep the pipeline (SPEC 34)
+  reports/zone-reviewer.md   the zone reviewer's report: what it is unsure of, for the editors
+  debrief.json               what got in the way of each run, one entry per run, for the people who keep mapgen going (SPEC 34)
   zone-reviewer.history.json what the zone reviewer's sessions did, as <role>.history.json below
 zones/<zone>/<id>/           per-map files; <id> is the number the game gives the map, 0 in most zones with one map (9/3 is
                              zones/9/3; Remapster's number for it is in zone.json);
                              L<k> below is the 0-based level (0 is the lowest floor)
   frame.json                 the map frame: record, transform, bounds, grids, levels
   heightmap.L<k>.webp .json  height per level, 8-bit gray stored as RGBA; the sidecar holds that level's min and max in yalm
-                             (compose's tone source, for every map; a map with trim.json also has layer maps, below)
-  trim.json                  the surveyor's trim: layers and the geometry each removes (SPEC 16)
-  <role>.notes.json          notes from people for the surveyor, cartographer or decorator on this map (SPEC 18, 21)
+                             (compose's tone source, for every map; a map with trim.json also has a map per trim, below)
+  trim.json                  the surveyor's trims, and the geometry each removes (SPEC 16)
+  <role>.feedback.json       the editors' feedback for the surveyor, cartographer, decorator or reviewer on this map (SPEC 18, 21)
   <role>.status.json         that role's state, decisions, handoff to the later roles, approvals and history
   findings.json              every finding of the reviewer on this map, with its history and the roles' answers (SPEC 27)
   <role>.history.json        what each session of the role did, chose and found worth repeating; mg only appends (SPEC 34)
-  notes/<role>.md            the notes the role's agent kept for itself and for people, from its last run
+  reports/<role>.md          the role's report, for itself and for the editors, from its last run
   walkable.geojson           walkable pieces, interiors, water, unreached components (map units)
   edges.geojson              outline and inner edges
-  features.geojson           doors, zone lines, lifts, sub-area boxes, markers
+  features.geojson           doors, zone lines, lifts, the rooms' boxes, markers
   drawing.svg                the cartographer's drawing: 2048 px, pieces grouped by area (SPEC 25; older maps 512, by layer)
   labels.json                the decorator's labels (ornament entries; in px when it says "units": "px")
   ornaments.json             the map's labels and ornaments (docs/ornaments/format.md), for a map that has the file or settings.json
-  settings.json              people's settings for this map: params, hidden, seeds (tools/mapgen/params.py); few maps have one
+  settings.json              the editors' settings for this map: params, hidden, seeds (tools/mapgen/params.py); few maps have one
   map.svg                    the composed map, committed after review
   map.png                    map.svg rendered by compose                not in git (rebuilt)
   renders/map.webp           the composed map cropped to the drawing with its labels, 2048 px: the picture the pull requests
@@ -41,10 +41,10 @@ Rebuilt from the DATs, so never here: they go to the map's cache folder in the w
 ```
   texturemap.L<k>.webp .json textured top-down render per level (Square Enix data)
   texturemap.full.webp .json the same with no cut
-  gamemap.webp .json         the client's own map, decoded
-  extract/                   the replay of trim.json: heightmap.<layer> and texturemap.<layer> per layer; floor.geojson,
+  gamemap.webp .json         the game map, decoded
+  extract/                   the replay of trim.json: heightmap.<trim> and texturemap.<trim> per trim; floor.geojson,
                              the floor nobody walks (SPEC 18); water.webp .json, the water seen from above (SPEC 23);
-                             walls.svg, each layer's wall lines traced from its trimmed geometry (SPEC 30)
+                             walls.svg, the wall lines traced from each trim's geometry (SPEC 30)
 ```
 
 Rules:
@@ -52,7 +52,7 @@ Rules:
 - **Map directories.** Every per-map file goes in `<id>/`, even for a zone with one map. Until 2026-12-22 the folders were `map<n>/`, with Remapster's number.
 - **Images.** Every image here is lossless WebP. Any image over 16383 px a side (in practice the texture maps at scale 3 and below) is tiled as `<name>.<row>_<col>.webp`, for example `texturemap.L0.0_1.webp`, and its sidecar lists the tiles. Every image but `renders/map.webp` has a sidecar `<name>.json` with its frame and resolution, and for a height map that level's min and max height in yalm.
 - **Levels.** A level with no floor gets no file of any kind.
-- **Committed**: `zone.json`, `frame.json`, the geojsons, `trim.json`, the notes, status and findings files, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg` and its picture `renders/map.webp`. Stages write them deterministically (sorted keys, floats rounded to 3 places, the same WebP settings), so a rerun leaves no diff. Nothing here shows Spalose's art.
-- **Writes** go through a temporary file and a rename, so a file made read-only through a hardlink (the agent's sandbox) can still be replaced. `tools/mapgen/imgio.py` reads and writes the images; `zone_dir()` in `tools/mapgen/bundle.py` is the one place that maps a map key to its folder.
-- **Caches and runs.** Collision triangles, Recast spans, renders and the extraction go to the work root's `cache/<zone>/<id>/`; the agents' sandboxes, check output and run reports to its `runs/<zone>/<id>/`. Not here.
+- **Committed**: `zone.json`, `frame.json`, the geojsons, `trim.json`, the feedback, reports, status and findings files, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg` and its picture `renders/map.webp`. The steps write them deterministically (sorted keys, floats rounded to 3 places, the same WebP settings), so a rerun leaves no diff. Nothing here shows Spalose's art.
+- **Writes** go through a temporary file and a rename, so a file made read-only through a hardlink (the role's sandbox) can still be replaced. `tools/mapgen/imgio.py` reads and writes the images; `zone_dir()` in `tools/mapgen/bundle.py` is the one place that turns the map's number into its folder.
+- **Caches and runs.** Collision triangles, Recast spans, renders and the extraction go to the work root's `cache/<zone>/<id>/`; the roles' sandboxes, check output and run reports to its `runs/<zone>/<id>/`. Not here.
 - **What the addon loads stays with the addon:** `addons/remapster/metadata/zones` and `addons/remapster/img/maps`.
