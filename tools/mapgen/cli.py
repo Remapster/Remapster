@@ -20,7 +20,7 @@ next on the map, review loop included, and `review <map> --by WHO` starts a new 
 review.md and the pull request's section into the run's review/, and `findings migrate <map>` moves the reviews of before
 2026-12-19 into findings.json. `run <map>` takes the run one step on (the
 data stages, the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
-stops; `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
+stops; on a zone with several maps `run <zone>` runs them all, then the zone review (SPEC 33); `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the owner. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
 geometry (`view -h`). `tone <map>` shows or sets the three heights its floor colours run between (`tone -h`). `filters [<map> ...]` lists the picture filters the agents used. `zones [<zone> ...]`
 writes zones/<zone>/zone.json, the list of a zone's maps, again from the client and metadata/ (SPEC 32), and `move-names
@@ -51,7 +51,6 @@ REGRESS = ['151/1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
 STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'refs',
           'brief', 'compose', 'check']
-CUT = None                                  # the stage that cuts a zone into its maps, `cut`, once it is there
 DATA_STAGES = STAGES[:STAGES.index('brief') + 1]          # `all`: the data, before any agent (no compose, no check)
 
 

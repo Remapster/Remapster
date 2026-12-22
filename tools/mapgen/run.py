@@ -684,7 +684,11 @@ def data_due(bundle):
 
 def run_data(bundle, out, repo='.', heavy=contextlib.nullcontext):
     """The data stages, frame to brief, in a process of their own (its memory goes with it)."""
+    from . import zonefile, zonerun
     SN.set_state(bundle, 'data')
+    zone = bundle.map.split('/')[0]
+    if zonefile.several(zone, repo) and not os.path.exists(os.path.join(os.path.dirname(bundle.cache), 'geometry.json')):
+        out.append(zonerun.cut(zone, repo, heavy))              # `mapgen run 9/3` on a zone nobody has cut here
     with heavy():
         t0 = time.time()
         r = subprocess.run([sys.executable, '-c', 'import sys; from tools.gatherers.dat import Client; from tools.mapgen.cli '

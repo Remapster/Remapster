@@ -6,6 +6,8 @@ One directory per zone, with fixed file names, so tools and people find a zone's
 zones/<zone>/                zone-wide files (npcs.json, icons.json: names reserved)
   zone.json                  the zone's maps: the game's id, the name, Remapster's number and picture, or none; and people's
                              marks, "same_as", "part_of", "empty" (SPEC 32; `mg zones` writes it and keeps what people wrote)
+  review.json                the zone review's findings, in a zone with several maps (SPEC 33)
+  notes/zone-reviewer.md     what the zone reviewer is unsure of, for people
 zones/<zone>/<id>/           per-map files; <id> is the number the game gives the map, 0 in most zones with one map (9/3 is
                              zones/9/3; Remapster's number for it is in zone.json);
                              L<k> below is the 0-based level (0 is the lowest floor)

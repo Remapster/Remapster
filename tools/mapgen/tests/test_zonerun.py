@@ -271,6 +271,30 @@ class Runs(Zone):
 class Texts(Zone):
     IDS = (1, 2)
 
+    def test_the_zone_reviewer_is_started_as_every_role(self):
+        U.launcher_of(self.z, 'claude-p', repo=self.root)
+        cmd = U.ClaudeP().command(self.z, Z.ROLE, 'hello', 'an-id', True, self.root)
+        self.assertEqual(cmd[cmd.index('--agent') + 1], 'remapster-zone-reviewer')
+        with open(cmd[cmd.index('--agents') + 1]) as fh:
+            self.assertEqual(list(json.load(fh)), ['remapster-zone-reviewer'])
+        self.assertNotIn(Z.ROLE, S.ORDER)
+
+    def test_one_map_of_a_zone_that_is_not_cut_has_it_cut_first(self):
+        b = self.map(1)
+        with mock.patch.object(ZR, 'cut', return_value='cut') as cut, \
+                mock.patch('subprocess.run', return_value=mock.Mock(returncode=0)):
+            U.run_data(b, [], self.root)
+            open(os.path.join(os.path.dirname(b.cache), 'geometry.json'), 'w').close()
+            U.run_data(b, [], self.root)
+        self.assertEqual(cut.call_count, 1)
+
+    def test_a_checkout_without_the_cut(self):
+        with mock.patch('subprocess.run', return_value=mock.Mock(returncode=2, stderr="error: invalid choice: 'cut' (")):
+            self.assertIn('no `cut`', ZR.cut('900', self.root))
+        with mock.patch('subprocess.run', return_value=mock.Mock(returncode=2, stderr='no such zone')), \
+                self.assertRaisesRegex(A.Stop, 'no such zone'):
+            ZR.cut('900', self.root)
+
     def test_the_commands(self):
         with contextlib.chdir(self.root) if hasattr(contextlib, 'chdir') else mock.patch('os.curdir'):
             out = io.StringIO()

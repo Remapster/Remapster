@@ -94,13 +94,12 @@ def load(z):
 
 def cut(zone, repo='.', heavy=contextlib.nullcontext):
     """`mapgen cut <zone>`: decode the zone once and give each map its part, in a process of its own. Returns a line."""
-    from .cli import CUT
-    if not CUT:                                   # until the cut has landed each map reads the whole zone's geometry
-        return f'zone {zone}: no `cut` in this checkout, each map uses the whole zone\'s geometry'
     with heavy():
         t0 = time.time()
-        r = subprocess.run([sys.executable, '-m', 'tools.mapgen', CUT, str(zone)], cwd=repo, capture_output=True, text=True,
+        r = subprocess.run([sys.executable, '-m', 'tools.mapgen', 'cut', str(zone)], cwd=repo, capture_output=True, text=True,
                            stdin=subprocess.DEVNULL)
+    if r.returncode == 2 and "invalid choice: 'cut'" in r.stderr:      # until the cut has landed
+        return f'zone {zone}: no `cut` in this checkout, each map uses the whole zone\'s geometry'
     if r.returncode:
         raise A.Stop(f'the cut of zone {zone} failed:\n  ' + '\n  '.join((r.stderr or r.stdout).strip().splitlines()[-12:]))
     return f'zone {zone}: cut in {time.time() - t0:.0f} s'

@@ -43,6 +43,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 |---|---|
 | `./mg run 246` | take the run one step on, starting the next agent |
 | `./mg wait 246` | go on until the run ends or stops; in the background |
+| `./mg run 9` | a zone with several maps: run all that need drawing, then the zone review; in the background (SPEC 33) |
 | `./mg advance 246 --done ROLE` | the same step for agents started by hand |
 | `./mg next 246` | what comes next, and why |
 | `./mg accept 246 surveyor --by WHO --why W`, `./mg reruns 246 --cap N --by WHO` | the coordinator's: accept a failed trim (`reviewer`: a review of too few cells); set how many extra runs a stage has in all |
@@ -57,7 +58,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg sheets 246` | the PR's review sheets, in `docs/mapgen/sheets/` |
 | `./mg fresh 246 --by WHO` | start the map over, keeping people's notes and the findings (`--force`, here and for `archive`: its agent is dead) |
 | `./mg archive 246`, `./mg archive --sweep` | archive a run; every ended run whose map PR has merged, then prune old archives |
-| `./mg stop 246` | stop a run on purpose: its agent is ended and not retried. `./mg run 246` goes on |
+| `./mg stop 246` | stop a run on purpose: its agent is ended and not retried. `./mg run 246` goes on. `./mg stop 9` stops a zone run |
 | `./mg config` | the settings in use on this PC, where each comes from, and who has the places for agents now |
 | `./mg doctor [--smoke]` | what this machine lacks; `--smoke` also asks claude for an answer |
 | `./mg agent-in\|agent-out 246 --role R` | one role's sandbox by hand (`run` does this) |

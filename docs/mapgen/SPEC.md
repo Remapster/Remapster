@@ -1323,7 +1323,49 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
 
 **The move.** `zones/<zone>/map1/` of the 18 finished maps became `zones/<zone>/0/`, Windurst Waters' `zones/238/1/`; their review sheets too. `mg move-names` does the same in a computer's work root (`tools/mapgen/README.md`). Archives open with the old name or the new one; what is inside an old archive stays as it was.
 
-**Several maps in a zone.** Each still runs as before, with the whole zone's geometry. The cut goes in `walkable.decode` (collision) and `extract.scene` (textured geometry).
+**Several maps in a zone.** Section 33 has the zone run. Each map still runs as before, with the whole zone's geometry. The cut goes in `walkable.decode` (collision) and `extract.scene` (textured geometry).
+
+## 33. A zone run and the zone review
+
+Added 2026-12-22, for zones with several maps to draw (Akaden's plan of 2026-12-21; `zonerun.py`, `zonereview.py`). A zone with one map runs as in section 29.
+
+**`mapgen run <zone>`** runs the whole zone and returns when it has ended or was stopped; `wait <zone>` is the same. Run it in the background. One computer runs a zone, in one worktree and one branch.
+
+1. `mapgen cut <zone>` runs once, before any map, under the heavy lock.
+2. Every map that needs drawing runs as `wait <map>` would run it, all at the same time. `maxAgents` and the tickets decide who works. A map is left out when it is finished (its last review loop ended and nothing it was made from has changed, here or on another computer) or `zone.json` marks it (section 32).
+3. A map that fails or is stopped holds up no other, and this run leaves it alone. `mapgen run 9/3` while the zone runs takes it up again at once; `mapgen run 9` later goes on with every map that is not finished.
+4. When no map runs any more, the zone review looks at the finished ones (below), and maps it sends back run again.
+5. `runs/<zone>/zone/pr/body.md` has the text of the zone's one pull request: the maps that did not finish, a table of all, what the zone review left open, and each map's own section. It is written also when a map or the zone review failed.
+
+`stop <zone>` stops the zone and all its maps, `stop <zone>/<id>` one map, `next <zone>` says how each map stands, `findings list <zone>` and `findings reply <zone> F003 ...` are for the zone review's findings.
+
+**The queue.** First come, first served over all maps: a role's ticket is made when it is ready to start, so a map's next role goes to the back. All maps are in line from the start of the zone run (`queued` in their `run.json`), so a first role goes before any second one that waits, even when its data stages took longer. Only a session that was cut off, by a crash or a usage limit, goes to the front (section 29).
+
+**Memory.** The heavy steps of all maps share the heavy lock, and the data stages of no more than `maxHeavyJobs` maps are started at once. A step of a zone's map ends after its heavy work (`run --step --lean`, exit code 75), and a new process waits for the agent's place: it holds about 90 MB, where the end of a `compose` holds 400 MB (Southern San d'Oria, 2026-12-22). The review sheets take the lock too in a zone with several maps.
+
+**Commits.** Each commit takes the paths of one map only (its folder and its ornament file), or of the zone's own files, one commit at a time per checkout. What another map has half written, or staged, stays out. The message names the map.
+
+**The zone review.** The role `zone-reviewer` (skill and agent `remapster-zone-reviewer`) gets the finished maps, the game's maps, people's notes, `connections.json` from the cache, where each map lies in the game (`world_to_px`) and `zone.webp`, the walkable floor of all maps in one picture. It looks for what one map alone does not show: stairs and exits that do not line up, names and label styles that differ, floor missing from every map or drawn on two.
+
+- Its findings are in `zones/<zone>/review.json`, a findings file (section 27) with a `map` on each finding. It writes the same `review-delta.json` as a map's reviewer.
+- A finding of medium severity or worse for a role sends its map back, with every finding open for that map. They are copied into the map's `findings.json` (`zone_finding` has the id in `review.json`), and the map gets a loop of one round of fixes, from the earliest role named, and one review of the changed cells. What that review leaves open sends nobody back.
+- Then the zone reviewer looks again, at most 8 times in a loop. The 8th review sends nothing back: what it leaves open is in the pull request. With only low findings, or none, the loop ends sooner.
+- It never holds up the pull request. When its session fails, the text says so, and `run <zone>` tries again.
+- A map that changed after the last loop, or finished later, starts a new loop at the next `run <zone>`. With fewer than two finished maps there is no zone review.
+- What a person settled on the map's copy holds for the zone's finding too.
+
+**Where the state is**, for the watch page:
+
+| what | where |
+|---|---|
+| the zone run and its maps | `runs/<zone>/zone/zone-run.json`: `state` (`cut`, `maps`, `review`, `ended`, `stopped`, `failed`), `pid` while it runs, and `maps`: per map `state` (`waiting`: its data stages come later, `running`, `finished`, `failed`, `stopped`, `no run`), `since`, `why` |
+| what a running map does now | its own `run.json` and `log.txt`, as for every map (section 29) |
+| who works, who waits for a place, for which role, in what order | the tickets, `places.look()`: `working` and `waiting`, the next first; each has `map`, `role`, `round`, `root`, `since` |
+| maps not in line yet | `queued` (ns) in the map's `run.json` until its first agent starts: its place in the line. Their next role is the surveyor |
+| a crashed agent's retry | `retry` of the ticket ("retry 1 of 3"), and `retry` (`n`, `of`) of the role's last run in `run.json` |
+| a usage limit | `usage` of the ticket in words, `limit.until` of the role's last run in `run.json`, `<agentPlaces>/limits` for the machine |
+| the zone review | `review` in `zone-run.json` (`loop`, `round`, `of`, and `end` once it is over). Its session is in `runs/<zone>/zone/run.json`, its ticket has the zone as `map` and `zone-reviewer` as `role` |
+| which maps it sent back, and what is open | `rounds[].sent` and `findings` in `zones/<zone>/review.json` |
 
 ## Review responses
 
