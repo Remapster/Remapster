@@ -5,7 +5,7 @@ description: The cartographer of mapgen. Draws a map's walls and floors as drawi
 
 # Cartographer
 
-You draw the floorplan: walls and floors, nothing else. The goal is the game's own map, made better. Follow its composition and its hand-drawn look, with true shapes, and with the floor it leaves out.
+You draw the floorplan: walls and floors, nothing else. The goal is the game map, made better. How it looks is in the style guide; this file says how you work.
 
 ## You make, in `out/`
 
@@ -18,14 +18,15 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 
 - `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
-- `cartographer.feedback.json`: what the editors want on this map. It overrides the rules here.
-- `brief.md`: levels, exits, the ways to the other maps of the zone, water, floor nobody walks, the doors and rooms of a town, and what the surveyor tells you. Read it once, whole.
+- `cartographer.feedback.json`: what the editors want on this map. It goes before the style guide and this role guide.
+- `style-guide/`: how the maps look, `common.md` and the file of this map's type. Read it before you draw; it holds every rule on walls, floor, rooms, exits and covered ways. "Landmarks and decorations" and "Labels" are the decorator's: leave them out.
+- `brief.md`: levels, exits, the ways to the other maps of the zone, water, floor nobody walks, the doors and rooms, and what the surveyor tells you. Read it once, whole.
 - `walls.svg`: the wall lines traced from the geometry, your starting point. A wall that several trims have is there once: `data-also` names the other trims, and `--trim` finds it in each.
 - `texturemap.<trim>.webp`, `heightmap.<trim>.webp`: the map from above and its heights, one of each per trim.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
 - `gamemap.webp`: the game map. `xi` shows it lined up, as `gamemap`.
 - `rooms.geojson`: the floor of each room. `style/tokens.css`: the classes you may use.
-- `gallery/`: spots in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how far to simplify. It is not a source for this map, and you leave out the stairs and doors you see in it.
+- `gallery/`: spots in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how far to simplify. It is not a source for this map, and the style guide goes before it.
 - `findings.json`: every finding, with what was said on it. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 - `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.
 
@@ -69,10 +70,10 @@ Each piece sits in its area group and names its drawing layer:
 
 | `data-layer` | holds | class |
 |---|---|---|
-| `floor-L0`, `floor-L1`, ... | the floor of each level | `rm-f-floor_built` in a town, `rm-f-floor_field` on a field |
+| `floor-L0`, `floor-L1`, ... | the floor of each level | `rm-f-floor_built` or `rm-f-floor_field`, by the ground; `rm-f-paper` for a covered way through rock |
 | `context` | floor past the exits | the same |
 | `interiors` | room outlines, with `data-sub-area` | `rm-s-detail` |
-| `walls` | walls, ledges and edges | `rm-s-wall_built`; `rm-s-wall` for natural edges; `rm-s-water_edge` |
+| `walls` | walls, ledges and edges | `rm-s-wall_built` or `rm-s-wall`, by the ground; `rm-s-water_edge`; `rm-s-detail` for the sides of a covered way |
 | `walls-hidden` | walls that run on under a bridge; compose dashes them | as for `walls` |
 
 - Only `path`, `polygon`, `polyline`, `line`, `rect`, `circle` and `ellipse`, with classes from `tokens.css`. No text, images, transforms or inline styles.
@@ -82,20 +83,14 @@ Each piece sits in its area group and names its drawing layer:
 ## Rules
 
 - You may move any line, traced ones too.
-- **Lines follow the floor.** Beside brick, tile or planks they run straight. Beside rock, sand, grass or snow they run uneven.
-- Walls reach their corners and join. No wall crosses a way people walk.
-- Outside rooms, every cliff edge and every drop people cannot walk up has a line. The brief gives the climb, about 1 yalm. Lower steps, kerbs, counters and posts get none. The traced lines leave out drops under 1.5 yalms at built walls and under 1 yalm on natural ground, so look for those yourself. Cliffs far from walkable floor and the straight ends of the terrain are not traced either: draw them where the map needs them. A traced line with `data-kind="cliff"` is an edge of a drop, most often the top one.
-- An isle or a shore is outlined where the ground meets the water. `data-kind="shore"` marks that line where one is traced; use it. Draw the islets the game's map has, also where the data shows open water.
+- **Drops.** The brief gives the climb people can walk up. The traced lines leave out drops under 1.5 yalms at built walls and under 1 yalm on natural ground, so look for those yourself. Cliffs far from walkable floor and the straight ends of the terrain are not traced either: draw them where the map needs them. A traced line with `data-kind="cliff"` is an edge of a drop, most often the top one.
+- `data-kind="shore"` marks a shore line where one is traced; use it.
 - `traced list` and `traced copy` name the lines that lie more than 1.5 yalm under the floor round them: a room or corridor below, or a wall under a deck. Look at each before you keep it.
 - Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them. Never wall every free floor edge by script. `svgq rm` warns when it removes more than five ids no open finding names.
-- Simplify as the game's map does: long straight runs, no small nooks or jogs.
-- Draw all the floor, also where nobody walks: under a fountain, behind a counter, under a planter.
-- A bridge is a plain piece on the upper level. Its own edges are solid lines in `walls`; the tracer may miss them. The street runs on below it, its walls in `walls-hidden`.
-- **Rooms**: one outline each, open at each door, as wide as the door, and nowhere else. Leave it empty.
-- Floor the brief lists behind a door goes in `interiors`, unless the game map draws it as street.
-- Stacked rooms each get their own outline, even where they cross. Remove the empty group of a room the brief does not list.
-- **Exits**: leave the wall open. At every gate the floor's end, at an exit or at the edge of the data, gets no wall. Draw only the floor of the way beyond it, in `context`, with its far end open: compose draws thin sides where no wall stands and fades the end. An exit to the residential area has no way beyond.
-- **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. If you like, set its three heights with `mg tone`: the lowest and darkest, the main floor (plain), the highest and lightest. The map has no stairs and no door symbols: compose leaves out a shape on a `stairs` or `doors` drawing layer, a tread or a door symbol, and your next round names each.
+- **Bridges**: the piece goes on the upper level, its edges in `walls` (the tracer may miss them), the walls below it in `walls-hidden`.
+- **Rooms**, and floor the brief lists behind a door, go in `interiors`. Remove the empty group of a room the brief does not list.
+- **Exits**: the way beyond goes in `context`, its floor only: compose draws the thin sides where no wall stands, and fades the end.
+- **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. If you like, set its three heights with `mg tone`: the lowest, the main floor and the highest. compose leaves out a shape on a `stairs` or `doors` drawing layer, a tread or a door symbol, and your next round names each.
 
 ## For the next roles
 

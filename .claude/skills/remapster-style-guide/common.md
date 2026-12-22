@@ -1,6 +1,6 @@
 # Common guide
 
-Holds for every map. Px are those of the 2048 px map. What the marks behind a rule mean is in `SKILL.md`.
+Holds for every map. Px are those of the 2048 px map. A name behind a rule: that editor said so. `(proposed, ...)`: not decided yet. All rules count the same while you draw or review.
 
 ## The aim
 
@@ -18,7 +18,7 @@ Holds for every map. Px are those of the 2048 px map. What the marks behind a ru
 - **Lines follow the ground.** Beside brick, tile or planks a wall is built: `rm-s-wall_built`, straight. Beside rock, sand, grass or snow it is natural: `rm-s-wall`, uneven. This goes by the ground at each place, whatever the map's type. (Akaden, 2026-12-17 and 2026-12-22)
 - Draw a natural wall as a plain line. compose gives it the uneven, hand-drawn edge.
 - Walls reach their corners and join. No wall crosses a way people walk.
-- Outside rooms, every cliff edge and every drop people cannot walk up, about 1 yalm, has a line. (Akaden, 2026-12-17)
+- Outside rooms, every cliff edge and every drop people cannot walk up, about 1 yalm, has a line, the ledge. (Akaden, 2026-12-17)
 - Lower steps, kerbs, counters and posts have none. (Akaden, 2026-12-17)
 - A low step that the game map draws may have its line. (proposed, 2026-12-22)
 - Simplify as the game map does: long straight runs, no small nooks or jogs.
@@ -40,7 +40,7 @@ Holds for every map. Px are those of the 2048 px map. What the marks behind a ru
 - Not floor: carts, crates, canopy tops, roof ornaments, and hilltops nobody can reach.
 - What the game map draws stays, such as fountains, towers, bridges and stairways that leave the zone, as long as it hides no floor people walk on. That holds for a bridge nobody reaches as well.
 - A bridge is plain floor on the upper level with solid edges. What lies below runs on under it, its walls dashed.
-- A whole storey above another is drawn the same way. (proposed, 2026-12-22)
+- A whole level above another is drawn the same way. (proposed, 2026-12-22)
 - No stairs and no treads. (Akaden, 2026-12-19)
 - A change of height without a wall is plain floor.
 
@@ -60,7 +60,7 @@ An exit leads to another zone. A passage leads to another map of the same zone.
 - The wall is open at every exit and passage, and where the floor ends at the edge of the data.
 - The way past an exit is drawn as far as the game map draws it. Where it draws none, a short piece of at least 32 px is enough. Its far end is open; compose makes it faint, gives it thin sides and fades the end. (proposed, 2026-12-22)
 - A drawing never says which map a passage leads to. (Akaden, 2026-12-22)
-- Exits, ramps and passages line up on both maps, and both sides are open.
+- Exits, stairways, ramps and passages line up on both maps, and both sides are open.
 - **A covered way through rock** has the colour of the land, `rm-f-paper`, and thin sides, `rm-s-detail`. (Akaden, 2026-12-22)
 - The mouths of a covered way are open, with no line across, and it counts as floor.
 - A drop or gate that works one way only is a red line, `rm-s-decoration rm-c-one_way`, with a small triangle, `rm-f-one_way`.
@@ -130,7 +130,7 @@ compose shades; the cartographer may set its three heights. *The height tone sta
 
 These are planned, and no finished map has them. A map without them is complete.
 
-- the title banner, nation header, grid letters, compass, legend and small picture of the floors
+- the title banner, nation header, grid letters, compass, legend and small picture of the levels
 - papers in other colours for [S] zones, Abyssea, Dynamis and Escha, painted backgrounds, and the torn or clean edge of the map
 - the ochre band inside the edge of natural floor, and the soft shadow under ink lines
 - the lettering for the names of seas

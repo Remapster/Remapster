@@ -18,7 +18,8 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 
 - `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
-- `surveyor.feedback.json`, if there is any: what the editors want on this map. It overrides the rules here. `box_mu` is the box in map units.
+- `surveyor.feedback.json`, if there is any: what the editors want on this map. It goes before the style guide and this role guide. `box_mu` is the box in map units.
+- `style-guide/`: how the maps look, `common.md` and the file of this map's type. Read "Floor" in `common.md`: what counts as floor, what does not, and what must stay on the map.
 - `trim.json`, if there is one: the last trims. Work in its copy in `out/`.
 - `gamemap.webp`: the game map, 1 px per map unit. Its `.json` has the `shift` to line it up.
 - `brief.md`: levels, exits, the passages to the other maps of the zone, rooms, water and floor nobody walks, from the data. Its positions are px: divide by 4.
@@ -73,8 +74,8 @@ In a zone with several maps your data and pictures show your map only. `--of zon
 | `cut` | remove everything more than `above` yalms over the floor, or over the fixed height `h` |
 | `drop` | remove objects, by `ids`, `names`, or `box` with `h` |
 | `keep` | save objects from a `cut` or `drop` |
-| `scenery` | things that are not part of the map, and the decks of ships: give a tight `box` and `h` |
-| `notfloor` | things one could stand on that are no floor: carts, crates, canopy tops, roof ornaments, and hilltops nobody can reach (by `box`; a lower slope limit would take real slopes too). It holds in every trim and removes nothing; add a `drop` to remove the object. By `ids` or `names` it takes the floor on the object's flatter faces only, not the street its sides reach down to |
+| `scenery` | things that are not part of the map, such as a ship at its quay: give a tight `box` and `h` |
+| `notfloor` | things one could stand on that are no floor, as the style guide lists them; hilltops by `box` (a lower slope limit would take real slopes too). It holds in every trim and removes nothing; add a `drop` to remove the object. By `ids` or `names` it takes the floor on the object's flatter faces only, not the street its sides reach down to |
 
 **Wall lines.** The defaults do for most maps. Look along the natural edges in the preview: where a bank, shore or cliff has no line, or there are too many, a trim may say otherwise in `tracing`. No setting gives a line to cliffs far from walkable floor, or a shore to a map whose data has no water surface. Try a value first, `./mg extract walls 246 --preview --trim street --try waist_yalm=0.6`, which prints what it changed; save it with `./mg trim 246 set street.tracing.waist_yalm 0.6`. `./mg trim -h` lists all of them.
 
@@ -90,10 +91,10 @@ The other settings seldom move a line.
 ## Rules
 
 - **Every walkable floor shows in some trim.** `extract cover` must pass: 98% of each trim's target and of the whole floor. This is the only gate. If it fails you get what it printed and go on.
-- `scenery` and `notfloor` take floor out of the count. Use them only for what is truly no floor, not for real floor that is hard to show.
+- `scenery` and `notfloor` take floor out of the count. Use them only for what the style guide says is no floor, not for real floor that is hard to show.
 - **Read "Floor no picture shows" at the end of the cover, also when it passes.** The share misses a bridge nobody can reach, a small way no trim targets, and floor a `cut` of yours took away. Look at each patch with `mg view` (its position is in px); `keep` the bridge, way or deck the game map draws, or give it a trim. The list fails nothing.
 - The cover only measures what is visible from above. Judge by eye whether rooms and ways still read as one.
-- Keep what the game map draws, such as fountains, towers and stairways that leave the zone, as long as it hides no walkable floor. List in `handoff.json`, `for` the reviewer, each shape the game map draws that your trims remove, and why ("the trusses over the canal: no floor under them").
+- List in `handoff.json`, `for` the reviewer, each shape the game map draws that your trims remove, and why ("the trusses over the canal: no floor under them").
 - Use few operations, each on a real object, with a `why` others can check.
 - Do not trim for stray wall lines. The cartographer cuts those.
 

@@ -110,10 +110,8 @@ sources:
     tier: own
 
 zone_kinds:
-  town: [26, 48, 50, 53, 80, 87, 94, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 252, 256, 257]
-  town_note: 'The 21 zones with Mog House RID boxes (48 50 80 87 94 230 231 232 234 235 236 238 239 240 241 243 244 245 246 256 257)
-              plus town zones without one. Every clean-edged map in the art is a town, a Dynamis town clone or unfinished.'
-  dynamis_town: [185, 186, 187, 188, 294, 295, 296, 297, 42]
+  source: "`type` in zones/<zone>/zone.json (docs/mapgen/SPEC.md, section 37), for a battlefield its `look`"
+  town: city, and a battlefield with the look city (a Dynamis town)
   field_or_dungeon: everything else
 
 rules:
@@ -143,7 +141,7 @@ rules:
     scope: all
     anchor: {source: none, how: whole map}
     text: none
-    notes: 'clean for zone_kinds town and dynamis_town, torn otherwise.'
+    notes: 'clean for zone_kinds town, torn otherwise.'
     evidence: '380 torn, 57 clean. All 57 clean maps are towns, Dynamis town clones, Outer Ra''Kaznar [U1] (275) or the unfinished cloisters.'
     pitfalls:
     - 275 (Outer Ra'Kaznar [U1]) is clean in the art and not a town; decide which is right (open question).
@@ -308,8 +306,8 @@ rules:
     pitfalls:
     - Several zone lines to one destination get one label (cluster within 40 units), or a legend (furniture.legend).
     - 61 zone lines lead back into the same zone (teleport lines); they are not exits. Treat as floor links or skip.
-    - 'Sublabels "(Map #2)" appear when the destination has several maps: add sub {key: map.link.sub, args: {n}} when the
-       destination zone has more than one map record. "(Exit)" marks one-way exits (Bostaunieux, Garlaige): manual.'
+    - 'No sublabel "(Map #2)", though hand-drawn maps have it (style guide, 2026-12-22). "(Exit)" marks one-way exits
+       (Bostaunieux, Garlaige): manual.'
     - Tower sublabels "(Lilac Tower)" in East Sarutabaruta name a part of the destination, not a map: manual retext.
     - Remapster's hand-placed zone markers are sometimes off the RID box (Oztroja 672 px vs 765 px). Prefer the RID box.
     id_key: 'RID id of the departure box, e.g. z470'
@@ -528,7 +526,7 @@ rules:
     to_remove: own MZB decoder
     scope: {zone_kind: field_or_dungeon}
     anchor: {source: dat_mzb, how: 'UNVERIFIED candidate: shared floor edges of the same mapId where the height step is above the climb
-                                    height (about 2 yalms) one way and walkable the other. (LSB navmesh off-mesh links would be fallback 2; not planned.)'}
+                                    height (about 1 yalm) one way and walkable the other. (LSB navmesh off-mesh links would be fallback 2; not planned.)'}
     placement: 'small red arrow pointing down the drop'
     double_up: 'Remapster drop_*/land_* markers (49 each) mark drops that change map. One-way arrows in the art mark drops inside one map.'
     evidence: 'Small red arrows seen on Davoi, Jugner Forest [S], Crawlers'' Nest, Sea Serpent Grotto, Temple of Uggalepih, Uleguerand,

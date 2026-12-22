@@ -99,6 +99,8 @@ For the editors: findings for `data` and `compose`, findings still open at the e
 
 **A run that is going is never changed.** Feedback and replies go in before it starts. Once it runs, add one only when an editor says to apply it to this run; otherwise it waits for the next one.
 
+**How maps look** is in the style guide (skill `remapster-style-guide`). A remark holds for its map; only an editor makes a rule. A map's type stands in `zones/<zone>/zone.json` (`./mg zones 85 --type dungeon`, when an editor says so); a map that is drawn takes it with `./mg fresh`.
+
 ## Commits
 
 mg commits the map's files after every role, compose and review, and the map's picture and the debrief's files at the end. It takes your changes in the map's folder with the next step. Commit by hand only feedback or replies added after the run ended, when you do not run it again; the `git` line of `./mg doctor` says who such a commit is by.

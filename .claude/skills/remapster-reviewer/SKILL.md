@@ -18,15 +18,16 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `START.md`: the message for this review: what changed and what is open. After a break in your context, read it and this file again.
 - `round.json`: the review's number, the remarks to answer (`new_remarks`) and what the roles tell you (`handoffs`).
 - `findings.json`: every finding with what was said on it: the roles' replies and the editors' words. One marked `earlier_run` is about an older drawing of this map: look whether it is still so, and open it again if it is.
-- `<role>.feedback.json`, where there is any: what the editors want on this map.
-- `brief.md`: exits, the passages to the other maps of the zone, levels, water, the doors and rooms of a town.
+- `<role>.feedback.json`, where there is any: what the editors want on this map. It goes before the style guide.
+- `style-guide/`: how the maps look, `common.md` and the file of this map's type. This is what you judge by. Read it before the first review.
+- `brief.md`: exits, the passages to the other maps of the zone, levels, water, the doors and rooms.
 - `map.svg`: the finished map. `drawing.svg`, `decor.svg` and `labels.json` are what it is made of.
 - `walls.svg`, `texturemap.<trim>.webp`, `heightmap.<trim>.webp`, `rooms.geojson`: the data. A wall that several trims have is in `walls.svg` once: `data-also` names the other trims, and `--trim` finds it in each.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
 - `gamemap.webp`: the game map. `xi` shows it lined up, as `gamemap`.
 - `gone.md`, with `gone.webp` and `gone-close.webp`, where `origin/master` has an earlier generated map of this one: what that map had and this one has nothing near, the largest first.
   For your information only: it needs no answer for each. The old map may be wrong, so check a spot against the game map before you raise it.
-- `guides/<role>/`: the role guide of each role, what it is told to do. Read it before the first review, and again before you call something a fault that may be a rule, such as stacked rooms whose outlines cross, or dashed walls under a bridge.
+- `guides/<role>/`: the role guide of each role, how it is told to work. Read it when you need to know what a role can do about a fault.
 - `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
@@ -64,15 +65,15 @@ In a zone with several maps your data and pictures show your map only. `--of zon
 
 ## What to look for
 
-When sources differ, the editors' feedback comes first, then the data (height, texture, walls), then the game map's composition.
+Judge by the style guide: what it asks for and the map lacks is a finding. **What it leaves open, calls optional or waiting, or lists under "Not built yet" is none.** Look above all at these:
 
-1. **No wall crosses a way people walk**, and every spot can be reached.
-2. **Walls reach their corners and join.**
-3. **Outside rooms, every cliff edge and every drop people cannot walk up has a line.** The brief gives the climb, about 1 yalm. Lower steps and kerbs need none.
-4. The floor is right: nothing missing, nothing that is not there, levels clear, bridges over streets. On flat floor the height tone is even: a patch of another tone there is a finding for `compose`. Levels that should differ more or less in tone, or the wrong floor plain, go to the `cartographer`, who can set the three heights (`./mg tone 246` shows them).
-5. Rooms are in the right place and open at their doors.
-6. The landmarks and names of the game's map are there, and point at the right thing, each drawn in its style there: outline or gold fill, with its inner shapes. Check every label: no line runs through it or presses against it.
-7. It looks like a map drawn by hand, not like a scan.
+1. The ways: no wall across one, and every spot can be reached.
+2. Walls that do not reach their corner or do not join.
+3. Drops with no line. The brief gives the climb.
+4. The floor: missing, invented, or on the wrong level. A patch of another tone on flat floor is a finding for `compose`. Levels that should differ more or less in tone, or the wrong floor plain, go to the `cartographer`, who can set the three heights (`./mg tone 246` shows them).
+5. Rooms: their place and their doors.
+6. The landmarks and names of the game map: all there, at the right thing, and as it draws them. Check every label for lines through it or against it.
+7. The whole: a map drawn by hand, not a scan.
 
 A role's handoff may explain what looks wrong. If it is for an earlier role, judge it, and raise a finding if you agree.
 
@@ -94,7 +95,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 - `new` is always there; use `[]` for none.
 - `role` is who must fix it: `surveyor` (hidden or wrong floor in the pictures), `cartographer` (walls, floors, rooms, openings), `decorator` (water, landmarks, labels, exit labels), or `data` and `compose`, which go to the editors.
 - `severity`: `critical` the map misleads or cannot be used there, `high` a player would go wrong, `medium` clearly wrong or hard to read, `low` a blemish. One `medium` or worse for a role sends the map back, with every open finding; those for `data` and `compose` do not. With only `low` left the loop ends. Do not raise a severity to get a thing fixed.
-- `category`: `missing` not drawn, or only in part; `wrong` the wrong thing is drawn, or one that is not there; `correctness` the right thing, but its position, shape or level is off; `readability` right, but hard to make out; `design` right and readable, but not in the style of the game map.
+- `category`: `missing` not drawn, or only in part; `wrong` the wrong thing is drawn, or one that is not there; `correctness` the right thing, but its position, shape or level is off; `readability` right, but hard to make out; `design` right and readable, but not as the style guide has it.
 - In everything you write, cite a remark by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
 - One fault, one finding. If it shows in more cells, name them in the text: "Also in: H-9, I-9."
 - Name the ids to change. Never ask to drop or change a whole class of shapes ("drop them", "every small wall"); the role takes it as leave to clear more. Never offer to move or cut a landmark's shape for a label: the label moves.
@@ -103,7 +104,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 - `changes` gives every open finding a word, in each review. Look at the spot; do not go by the role's reply. `status` is `open`, `fixed`, `withdrawn` (you were wrong, or it is a duplicate: then say of which in `why`, and carry its points into that one) or `accepted` (it differs, and that is fine). `why` is always needed.
 - A fault that comes back opens its old id again. What an editor has settled stays settled.
 - A role may refuse a finding. If its reason is good, accept it; if not, say why and leave it open.
-- Do not ask for stairs, door symbols or anything else the rules leave out. Islets the game map has and the data does not are drawn on purpose, not invented.
+- Do not ask for anything the style guide leaves out.
 
 ## Later rounds
 
