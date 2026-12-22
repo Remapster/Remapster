@@ -555,6 +555,7 @@ class Limits(Retries):
             return os.fstat(fh.fileno()).st_mtime
 
     def test_a_run_goes_on_after_the_reset(self):
+        put(self.root, progressEvery=60)                    # its last picture comes after the limit
         lifts = self.limit(12)
         self.step(launcher=self.how)
         self.finished()

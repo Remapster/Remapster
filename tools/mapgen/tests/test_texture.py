@@ -1,5 +1,6 @@
 """The mesh decoder port (mmb.py) on synthetic payloads, and the texture renderer (texture.py) on synthetic quads.
 Render tests need moderngl and a headless EGL context; they are skipped without them."""
+import functools
 import os
 import struct
 import tempfile
@@ -9,6 +10,7 @@ from unittest import mock
 import numpy as np
 
 from tools.mapgen import mmb
+from tools.mapgen.tests.soup import HAVE_RECAST
 
 try:
     from tools.mapgen import texture
@@ -264,20 +266,37 @@ if __name__ == '__main__':
     unittest.main()
 
 
-def _have_245():
-    import os
+def _have_client():
     from tools.gatherers.dat import DEFAULT_ROOT
+    return os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll'))
+
+
+@functools.lru_cache(None)
+def lower_jeuno():
+    """245 up to the `render` stage, built from the game's data in a temporary repository: neither the finished map's files
+    nor the machine's cache. Both classes below share it."""
+    from tools.gatherers.dat import Client
+    from tools.mapgen import bake, features, frame, heights, reach, render, walkable
     from tools.mapgen.bundle import Bundle
-    return (os.path.exists('zones/245/0/walkable.geojson') and Bundle('245').exists('render', 'cut_L0.npy')
-            and os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll')))
+    tmp = tempfile.TemporaryDirectory()
+    unittest.addModuleCleanup(tmp.cleanup)
+    b, client = Bundle('245', repo=tmp.name), Client()
+    frame.build(b, client)
+    walkable.decode(b, client)
+    bake.build(b)
+    reach.build(b, client, {})
+    features.build(b, client, write_repo=False)
+    walkable.build(b)
+    heights.build(b)
+    render.build(b)
+    return b
 
 
-@unittest.skipUnless(HAVE_GL and _have_245(), 'needs a built 245 bundle, the client install and EGL')
+@unittest.skipUnless(HAVE_GL and _have_client() and HAVE_RECAST, 'needs a GL context, the FFXI install and Recast')
 class LowerJeunoProbeTests(unittest.TestCase):
     def test_probe_gate(self):
         from tools.gatherers.dat import Client
-        from tools.mapgen.bundle import Bundle
-        r = texture.probe(Bundle('245'), Client())
+        r = texture.probe(lower_jeuno(), Client())
         self.assertEqual(r['zone_meshes'], {'direct': 219, 'collision-only': 7})
         self.assertEqual(r['zone_texture_sections'], {'sections': 98, 'decoded': 98})
         self.assertGreaterEqual(r['mesh_share_direct_or_alternate'], texture.GATE_MESHES)
@@ -351,7 +370,7 @@ class StandsTests(unittest.TestCase):
         self.assertTrue(self.builds())
 
 
-@unittest.skipUnless(HAVE_GL, 'no moderngl or headless EGL')
+@unittest.skipUnless(HAVE_GL and _have_client() and HAVE_RECAST, 'needs a GL context, the FFXI install and Recast')
 class LowerJeunoTextureMapTests(unittest.TestCase):
     """The texture stage on 245 (SPEC 7): the level maps cover the walkable area, and the stairwell to the Upper Jeuno
     exit (north-east of the crossroads at map (304, 167)) shows its treads in the rendered height."""
@@ -359,10 +378,7 @@ class LowerJeunoTextureMapTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from tools.gatherers.dat import Client
-        from tools.mapgen.bundle import Bundle
-        cls.bundle = Bundle('245')
-        if not cls.bundle.exists('render', 'cut_L0.npy'):
-            raise unittest.SkipTest('no 245 data stages in the work root: run `mapgen all 245` first')
+        cls.bundle = lower_jeuno()
         cls.out = texture.build(cls.bundle, Client())
 
     def test_sizes_and_levels(self):
