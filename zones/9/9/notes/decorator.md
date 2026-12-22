@@ -10,3 +10,7 @@ No notes from people and no findings this round.
 Unsure of:
 - The exit label has no `link`, as no file here gives the zone id of Beaucedine Glacier.
 - Whether the ring's arcs across the arms could still be taken for walls.
+
+## Round 2
+
+The floorplan now has the nine doorways at their measured width (note narrow-doorways). None of the changes touch the decor or the label, so both stay as they were; the preview was looked at again. The two points above are still open. The one about the arcs matters a little more now: with real door walls drawn, the arcs across the hall's arms must keep reading as an open way, which the thinner brown line is for.
