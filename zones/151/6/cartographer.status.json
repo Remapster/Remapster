@@ -36,6 +36,23 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -60,7 +77,7 @@
   },
   {
    "id": "gallery-bays",
-   "text": "The thirteen round bays along the gallery's outer wall are solid stone, not rooms or alcoves: no floor inside them. The brief calls their tops alcoves.",
+   "text": "The thirteen round bays in front of the gallery's straight outer wall are solid stone, not rooms or alcoves: no floor inside them, though their outlines are closed. The brief calls their tops alcoves.",
    "applies_to": {
     "box": [
      966,
@@ -79,12 +96,12 @@
   },
   {
    "id": "west-passage",
-   "text": "The passage to the Altar Room is on the garden storey and runs under the gallery and its first west bay. The bay's front is drawn across it on purpose, so svgq reach calls the garden and gallery cut off from this exit. The passage's dark floor shows inside the bay, and dashed lines show its mouth below the gallery. The game's map leaves this passage out.",
+   "text": "The passage to the Altar Room is on the garden storey and runs under the first west bay and the gallery into the garden. The outer wall is open for it at x 966, y 922 to 934. The front of the bay is drawn across it on purpose, as it stands on the gallery above, so svgq reach calls the garden and gallery cut off from this exit. Two dashed lines lead from the bay to the edge of the gallery: keep labels and decorations off them. The game map leaves this passage out.",
    "applies_to": {
     "box": [
      832,
      856,
-     990,
+     1008,
      946
     ]
    },
@@ -201,6 +218,21 @@
    },
    "outputs": {
     "drawing.svg": "653f9a05d496f9b64bcf22964c73af898e474b20"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   },
+   "outputs": {
+    "drawing.svg": "b9c1b9b6e0971273ade2ef2f9ca6cba4b52177be"
    }
   }
  ]
