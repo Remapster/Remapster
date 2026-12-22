@@ -318,6 +318,14 @@ class Files(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.cut_cmd('move', hashes[0], '--to', '7', '--by', 'me', '--why', 'no such map')
 
+    def test_the_command_line(self):
+        with mock.patch('tools.gatherers.dat.Client'), mock.patch.object(Z, 'ensure') as ensure, mock.patch.object(G, 'main') as patch, \
+                mock.patch.object(Z, 'report', return_value=''), mock.patch('builtins.print'):
+            Z.main(['9', '--force'])
+            self.assertEqual((ensure.call_args.args[0], ensure.call_args.kwargs), (9, {'force': True}))
+            Z.main(['9', 'move', '0:1', '--to', '3'])
+            self.assertEqual(patch.call_args.args[:2], (9, ['move', '0:1', '--to', '3']))
+
     def test_a_map_of_our_own(self):
         hashes = [f'{k:016x}' for k in range(4)]
         for (_, o), h in zip(self.m.c + self.m.v, hashes):

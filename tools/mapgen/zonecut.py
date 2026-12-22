@@ -34,6 +34,7 @@ import hashlib
 import os
 import pickle
 import struct
+import sys
 import time
 
 import numpy as np
@@ -725,16 +726,18 @@ def report(doc):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen cut', description='Give each object of a zone to one of its maps, '
-                                'and find where the maps meet. The stages of a map do it themselves when it is missing.')
+                                'and find where the maps meet. The stages of a map do it themselves when it is missing.',
+                                epilog='cut <zone> move|unmove|map|unmap ... changes the zone\'s geometry_patch.json and '
+                                'cuts it again: `cut <zone> move -h`')
     p.add_argument('zone', type=int)
     p.add_argument('--force', action='store_true', help='again, even if it is up to date')
     p.add_argument('--client', help='FFXI install folder (default as mapgen)')
-    p.add_argument('change', nargs=argparse.REMAINDER, metavar='move|unmove|map|unmap ...', help='change the zone\'s '
-                   'geometry_patch.json and cut it again: `cut <zone> move -h`')
-    a = p.parse_args(argv)
+    argv = list(sys.argv[2:] if argv is None else argv)
+    at = next((k for k, x in enumerate(argv) if x in G.COMMANDS), len(argv))     # `cut 9 move ...`: the rest is geopatch's
+    a = p.parse_args(argv[:at])
     from tools.gatherers.dat import Client
-    if a.change:
-        return G.main(a.zone, a.change, Client(a.client))
+    if argv[at:]:
+        return G.main(a.zone, argv[at:], Client(a.client))
     doc = ensure(a.zone, Client(a.client), force=a.force)
     print(report(doc))
     print(folder(a.zone))

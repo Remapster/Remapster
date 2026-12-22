@@ -25,6 +25,7 @@ from .imgio import atomic_write
 FILE = 'geometry_patch.json'
 FORMAT = 'remapster-geometry-patch/1'
 FIRST, LAST = 101, 127
+COMMANDS = ('move', 'unmove', 'map', 'unmap')
 HASH = re.compile(r'[0-9a-f]{16}')
 
 
