@@ -1,0 +1,214 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0b79bcd025764734ede4585a62e79597192b2b6e",
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "trim.json": "dc943e1f47a66d46fa3c249bd5bd27435b9f6e26",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-west",
+   "text": "The ring in the middle of the west hall is the edge of the lift shaft (lift @096). It is drawn as floor inside its edge because the lift platform carries people there, though the data is open at that spot. The game's map does not show it. It needs a lift landmark or label to make sense.",
+   "applies_to": {
+    "box": [
+     940,
+     876,
+     980,
+     916
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-east",
+   "text": "The same lift shaft in the east hall (lift @095), drawn the same way.",
+   "applies_to": {
+    "box": [
+     1068,
+     876,
+     1108,
+     916
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hole-u",
+   "text": "The small square is a real hole in the floor (marker drop_u), so it has an edge line and no floor. It is not a pillar. The game's map leaves it out. It needs a drop symbol.",
+   "applies_to": {
+    "box": [
+     794,
+     858,
+     806,
+     870
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hole-t",
+   "text": "A real hole in the floor (marker drop_t), as hole-u.",
+   "applies_to": {
+    "box": [
+     858,
+     922,
+     870,
+     934
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hole-w",
+   "text": "A real hole in the floor (marker drop_w), as hole-u.",
+   "applies_to": {
+    "box": [
+     1178,
+     858,
+     1190,
+     870
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hole-v",
+   "text": "A real hole in the floor (marker drop_v), as hole-u.",
+   "applies_to": {
+    "box": [
+     1242,
+     922,
+     1254,
+     934
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "narrow-doors",
+   "text": "Each passage meets a room through a stone door frame about 3 yalms wide, narrower than the passage. The 3D view shows them, so the walls close in to that width. The game's map draws the passages open at full width. The free wall ends at these doors are the frames, not gaps to close.",
+   "applies_to": {
+    "box": [
+     774,
+     838,
+     1274,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "no-other-ways",
+   "text": "The brief lists floor ways to 9/12, 9/14 and 9/15. Those at the outer walls of the halls and rooms are solid wall in 3D, so no wall is opened for them. Those at (902, 928), (1145, 927), (1184, 890) and (1222, 928) lie in passages of this map, which are drawn open. The maps' data seems to overlap here. The lifts and the four floor holes are the links drawn.",
+   "applies_to": {
+    "box": [
+     774,
+     838,
+     1274,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "two-wings",
+   "text": "The west and east halls are not joined on this floor, in the data and on the game's map.",
+   "applies_to": {
+    "box": [
+     1010,
+     850,
+     1040,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "0b79bcd025764734ede4585a62e79597192b2b6e",
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "trim.json": "dc943e1f47a66d46fa3c249bd5bd27435b9f6e26",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   },
+   "outputs": {
+    "drawing.svg": "882480fa4422afe7e1f26068c549306a895e9a42"
+   }
+  }
+ ]
+}
