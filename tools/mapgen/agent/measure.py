@@ -1245,7 +1245,7 @@ def water(a):
     if a.into:
         if not out:
             raise Wrong('--into: no water in the box to write')
-        cls = a.cls or ('rm-f-water_city' if param('theme_kind', 'town') in ('town', 'dungeon') else 'rm-f-water')
+        cls = a.cls or ('rm-f-water_city' if param('theme_kind', 'town') == 'town' else 'rm-f-water')
         data['into'] = write_into(a, [('path', {'data-layer': 'water', 'class': cls, 'fill-rule': 'evenodd', 'd': d},
                                        'water')])
         lines.append(into_text(data['into']))

@@ -648,6 +648,14 @@ class WaterTests(Folder):
         self.assertIn('<path id="water-1" data-layer="water" class="rm-f-water_city" fill-rule="evenodd" d="M',
                       self.out_svg('decor.svg'))
         self.measure('water', 0, 0, 60, 60, '--into', 'out/decor.svg', '--area', 'canal', code=2)
+        for theme in ('dungeon', 'field'):                                 # only a city has the lighter wash (style guide)
+            with open(os.path.join(self.dir, 'frame.json'), encoding='utf-8') as fh:
+                frame = json.load(fh)
+            frame['params']['theme_kind'] = theme
+            with open(os.path.join(self.dir, 'frame.json'), 'w', encoding='utf-8') as fh:
+                json.dump(frame, fh)
+            self.measure('water', 0, 0, 1024, 1024, '--into', 'out/decor.svg', '--area', 'canal', '--id', f'w-{theme}')
+            self.assertIn(f'<path id="w-{theme}" data-layer="water" class="rm-f-water" ', self.out_svg('decor.svg'))
         os.remove(os.path.join(self.dir, 'water.json'))
         self.measure('water', 0, 0, 1024, 1024, code=2)
         self.assertIn('no water.webp here', self.err)

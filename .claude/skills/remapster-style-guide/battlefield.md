@@ -3,6 +3,7 @@
 The zone's `look` names the file to read as well: `city.md`, `world.md` or `dungeon.md`. Below is only what differs.
 
 - **An event takes the look of the place it copies:** the same walls, floor, landmarks and names, as far as they are there. (Akaden, 2026-12-22)
+- Where nothing names the place it copies, go by this map's game map and its data. (proposed, 2026-12-22)
 - **An arena takes the dungeon's look.** (proposed, 2026-12-22)
 
 ## Events: Dynamis, Assault, Salvage, Odyssey, the [U] zones

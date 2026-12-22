@@ -756,7 +756,7 @@ def text(bundle, repo='.'):
         warn.append(f'Floor behind a door: {yalm2(area)} yalm² at {_bbox(b)}, a separate piece of level 0 that doors '
                     f'{", ".join(near_ids(g, door_feats, s))} open onto (a back passage, yard or stair down). Draw it '
                     'as one outline in `interiors`, open at those doors, not as street, unless the game map draws '
-                    'it as street. No wall is needed round it.')
+                    'it as street or people walk through it to get on. No wall is needed round it.')
     lines += ['', '## Warnings', '']
     lines += [f'- {w}' for w in warn] or ['None.']
 

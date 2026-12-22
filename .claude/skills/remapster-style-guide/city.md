@@ -30,4 +30,4 @@ Adds to `common.md`.
 
 ## Shading
 
-- Each area between walls has one flat tone, in five steps. Slopes have no light and shadow.
+- Each area between walls has one flat tone, in five steps. A long ramp changes tone step by step. Slopes have no light and shadow.

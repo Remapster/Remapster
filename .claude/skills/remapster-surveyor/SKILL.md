@@ -74,7 +74,7 @@ In a zone with several maps your data and pictures show your map only. `--of zon
 | `cut` | remove everything more than `above` yalms over the floor, or over the fixed height `h` |
 | `drop` | remove objects, by `ids`, `names`, or `box` with `h` |
 | `keep` | save objects from a `cut` or `drop` |
-| `scenery` | things that are not part of the map, such as a ship at its quay: give a tight `box` and `h` |
+| `scenery` | things that are not part of the map, such as a ship at its quay with its decks: give a tight `box` and `h` |
 | `notfloor` | things one could stand on that are no floor, as the style guide lists them; hilltops by `box` (a lower slope limit would take real slopes too). It holds in every trim and removes nothing; add a `drop` to remove the object. By `ids` or `names` it takes the floor on the object's flatter faces only, not the street its sides reach down to |
 
 **Wall lines.** The defaults do for most maps. Look along the natural edges in the preview: where a bank, shore or cliff has no line, or there are too many, a trim may say otherwise in `tracing`. No setting gives a line to cliffs far from walkable floor, or a shore to a map whose data has no water surface. Try a value first, `./mg extract walls 246 --preview --trim street --try waist_yalm=0.6`, which prints what it changed; save it with `./mg trim 246 set street.tracing.waist_yalm 0.6`. `./mg trim -h` lists all of them.

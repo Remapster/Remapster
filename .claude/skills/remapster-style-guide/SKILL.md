@@ -24,7 +24,7 @@ Read `common.md`, then the file of the map's type. That file holds only what dif
 
 `zones/<zone>/zone.json` gives the zone's `type`: `city`, `world`, `dungeon` or `battlefield`. A map with a `type` of its own, such as an arena in a dungeon, goes by that one. A battlefield also has a `look`: the type whose look it takes (`look`: proposed, 2026-12-22).
 
-An editor can change both, with `./mg zones 85 --type dungeon` or `./mg zones 71/3 --type battlefield --look dungeon`; `--wade on` or `off` says whether its water can be walked through. A change shows once the map is drawn again from the start. Where the type is missing, mapgen takes `dungeon` and says so; the map is drawn all the same.
+An editor can change both, with `./mg zones 85 --type dungeon` or `./mg zones 71/2 --type battlefield --look dungeon`; `--wade on` or `off` says whether its water can be walked through. A change shows once the map is drawn again from the start. Where the type is missing, mapgen takes `dungeon` and says so; the map is drawn all the same.
 
 ## Which rule goes first
 
@@ -38,7 +38,7 @@ A remark holds for its own map. It becomes a rule here only when an editor says 
 
 The editors, Akaden and Spalose, decide the rules. What stands behind a rule says where it comes from:
 
-- **a name and a date**: that editor said so, in their own words.
+- **a name and a date**: that editor decided it. The wording is the guide's.
 - **`(proposed, <date>)`**: nobody has decided it yet. It is new, or it settles a contradiction between older rules. It counts until an editor changes or confirms it; once confirmed it gets the editor's name and the date.
 - **nothing**: how the maps have been drawn so far.
 

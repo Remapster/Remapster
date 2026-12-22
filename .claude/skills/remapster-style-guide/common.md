@@ -21,19 +21,19 @@ Holds for every map. Px are those of the 2048 px map. A name behind a rule: that
 - Outside rooms, every cliff edge and every drop people cannot walk up, about 1 yalm, has a line, the ledge. (Akaden, 2026-12-17)
 - Lower steps, kerbs, counters and posts have none. (Akaden, 2026-12-17)
 - A low step that the game map draws may have its line. (proposed, 2026-12-22)
-- Simplify as the game map does: long straight runs, no small nooks or jogs.
-- A nook under 1.5 yalms deep or 2 yalms wide can go. A hole under 9 square yalms, such as a post or planter, is no wall. (proposed, 2026-12-22)
+- Simplify as the game map does: no small nooks or jogs. Built walls run long and straight; a natural edge keeps its shape.
+- A nook or bump under 1.5 yalms deep or 2 yalms wide can go. A hole under 9 square yalms, such as a post or planter, is no wall. (proposed, 2026-12-22)
 - A thin building with less than 2 yalms of floor round it is one line. (proposed, 2026-12-22)
 - A sunken channel has one line along each long side, from end to end. (proposed, 2026-12-22)
 
 ## Floor
 
-- **The fill follows the ground too:** `rm-f-floor_built` on laid floor, `rm-f-floor_field` on natural ground. One map can have both. (Akaden, 2026-12-22)
+- **The fill follows the ground too:** `rm-f-floor_built` on laid floor, `rm-f-floor_field` on natural ground. One map can have both. (proposed, 2026-12-22)
 - Every floor people can walk on shows.
 - Small floor nobody walks on is floor too, as under a fountain or behind a counter. (Akaden, 2026-12-15)
 - So is the floor under a planter.
 - A whole part of a map that players cannot reach is drawn, unless a remark leaves it out. (proposed, 2026-12-22)
-- Where the data has no floor, none is drawn, except the short way past an exit.
+- Where the data has no floor, none is drawn, except the short way past an exit or passage.
 - Where floor begins that the game gives no map, the map ends. That is no gap. (proposed, 2026-12-22)
 - Not floor: the decks and cabins of ships and airships. (Akaden, 2026-12-16 and 2026-12-20)
 - Where the ship itself is the map, its deck is floor. (proposed, 2026-12-22)
@@ -50,7 +50,7 @@ Holds for every map. Px are those of the 2048 px map. A name behind a rule: that
 - One thin outline, `rm-s-detail`, open at each door, as wide as the door, and nowhere else.
 - The opening is the door: there are no door symbols. (Akaden, 2026-12-19)
 - Rooms one above the other each have their own outline, even where the lines cross. (Akaden, 2026-12-19)
-- Floor behind a door is a room, unless the game map draws it as street.
+- Floor behind a door is a room, unless the game map draws it as street or people walk through it to get on. (proposed, 2026-12-22)
 - The cartographer leaves rooms empty. The decorator adds something where it helps; counters are optional and have no shading. (Akaden, 2026-12-17)
 
 ## Exits, passages and covered ways
@@ -58,7 +58,7 @@ Holds for every map. Px are those of the 2048 px map. A name behind a rule: that
 An exit leads to another zone. A passage leads to another map of the same zone.
 
 - The wall is open at every exit and passage, and where the floor ends at the edge of the data.
-- The way past an exit is drawn as far as the game map draws it. Where it draws none, a short piece of at least 32 px is enough. Its far end is open; compose makes it faint, gives it thin sides and fades the end. (proposed, 2026-12-22)
+- The way past an exit or passage is drawn as far as the game map draws it. Where it draws none, a short piece of at least 32 px is enough. Its far end is open; compose makes it faint, gives it thin sides and fades the end. (proposed, 2026-12-22)
 - A drawing never says which map a passage leads to. (Akaden, 2026-12-22)
 - Exits, stairways, ramps and passages line up on both maps, and both sides are open.
 - **A covered way through rock** has the colour of the land, `rm-f-paper`, and thin sides, `rm-s-detail`. (Akaden, 2026-12-22)
@@ -68,13 +68,13 @@ An exit leads to another zone. A passage leads to another map of the same zone.
 
 ## Water
 
-*The colours and pond edges stay as they are until Akaden and Spalose have talked about them.*
+*The colours and pond edges stay as they are until the editors have talked about them.*
 
 - Water lies under the floor and stops at it. (Akaden, 2026-12-16)
-- It is drawn where the game map shows it, inside the water of the data, up to its shore line.
+- It is drawn where the game map shows it, inside the water of the data, up to or under its shore line.
 - The cartographer outlines the shore where ground meets water. The decorator draws the water, and the edges of ponds and basins inside the floor. (proposed, 2026-12-22)
 - Islets that only the game map has are drawn, though the data shows open water there. (Akaden, 2026-12-21)
-- Open sea reaches only a little way out, and compose fades it. It ends without a fade at a drawn line within 8 px. No paper-coloured shape lies over the fade.
+- Open sea reaches only a little way out, and compose fades it. It ends without a fade where floor or a drawn line is within 8 px. No paper-coloured shape lies over the fade.
 - `rm-f-water` is for sea, lakes and rivers, `rm-f-pond` for ponds and springs. A plain wash, no ripples. Ponds have an edge, `rm-s-water_edge`; open sea has none.
 
 ## Landmarks and decorations
@@ -101,8 +101,9 @@ An exit leads to another zone. A passage leads to another map of the same zone.
 - Places have labels. Enemies, chests and characters are markers in Remapster, not part of the drawing. (proposed, 2026-12-22)
 
 **Leaders**
-- Only a label far from its place needs one: more than about 40 px for a building or door, 80 for an exit, 100 for a place or region. (proposed, 2026-12-22)
-- A shop's leader ends on that room's floor. It may cross its own building, the edges of water and one line more. It never runs along a line, and two leaders side by side keep 12 px apart. (proposed, 2026-12-22)
+- A label where the game map prints it, or near its place, needs none. Near is up to about 40 px for a building or door, 80 for an exit, 100 for a place or region. (proposed, 2026-12-22)
+- A shop's leader ends on that room's floor. (Akaden, 2026-12-19)
+- A leader may cross its own building, the edges of water and one line more: the room's outline or the street's edge. It never runs along a line, and two leaders side by side keep 12 px apart. (proposed, 2026-12-22)
 
 **Exits**
 - The label is the zone's name alone, with no second line such as "(Map #2)". (Akaden, 2026-12-22)
@@ -111,7 +112,7 @@ An exit leads to another zone. A passage leads to another map of the same zone.
 
 ## Shading
 
-compose shades; the cartographer may set its three heights. *The height tone stays as it is until Akaden and Spalose have talked about it.*
+compose shades; the cartographer may set its three heights. *The height tone stays as it is until the editors have talked about it.*
 
 - The floor's tone shows its height: the main floor is plain, higher floor lighter, lower floor darker. A map with little height hardly changes colour. (Akaden, 2026-12-16 and 2026-12-21)
 - On flat floor the tone is even.

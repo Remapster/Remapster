@@ -12,7 +12,7 @@ Adds to `common.md`.
 
 ## Passages
 
-- At a passage the floor and its two walls run on a little past the edge of the map, open at the end.
+- At a passage the floor and its two walls run on a little past the edge of the map, open at the end. The cartographer draws its floor in `context`.
 
 ## Decorations
 
