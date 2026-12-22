@@ -353,11 +353,8 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
     png = os.path.join(folder, 'map.png')
     if os.path.exists(png):
         tokens = C.load_tokens(repo)
-        town = frame['params']['theme_kind'] in ('town', 'dungeon')
-        sh = tokens['shading']['height']
-        lv = sorted(floors) or [0]
-        heights = C.Heights(bundle.zone, lv, sh['bands_town'] if town else sh['bands_field'])
         cd = C.Drawing(path, repo)
+        heights, _ = C.heights_of(bundle, cd, C.walls_index(cd, Y), frame, tokens)
         walls = [(ln, C.wall_level(lns, floors, Y)) for _, lns in cd.lines('walls') for ln in lns]
         L = lum(png)
         drawn = [ln for ln, _ in walls] + list(drawing.hidden)

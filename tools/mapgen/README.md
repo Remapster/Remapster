@@ -57,6 +57,7 @@ Data and tools:
 | `./mg build-recast` | fetch and build Recast into `build/third_party/` (checked against a pinned SHA-256) |
 | `./mg all 246` | the data stages, `frame` to `brief` |
 | `./mg compose 246 [--preview --role R]` | `map.svg` from the agents' files; `--preview` from a sandbox, into its `preview/` |
+| `./mg tone 246 [--lowest H] [--main H] [--highest H] [--clear]` | the heights the floor colours run between: show them, or set them in the cartographer's drawing (SPEC 23) |
 | `./mg check 246` | the report against the client map and the criteria (SPEC 13); it fails nothing, and a run no longer makes it by itself |
 | `./mg regress` | data stages and `check` on 151_1, 230, 235, 100 and 245 against `baselines.json` |
 | `./mg extract -h`, `./mg trim -h` | the surveyor's tools (SPEC 16) |

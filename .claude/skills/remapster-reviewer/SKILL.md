@@ -61,7 +61,7 @@ When sources differ, people's notes come first, then the data (height, texture, 
 1. **No wall crosses a way people walk**, and every place can be reached.
 2. **Walls reach their corners and join.**
 3. **Outside rooms, every cliff edge and every drop people cannot walk up has a line.** The brief gives the climb, about 1 yalm. Lower steps and kerbs need none.
-4. The floor is right: nothing missing, nothing that is not there, levels clear, bridges over streets. On flat floor the height tone is even: a patch of another tone there is a finding for `compose`.
+4. The floor is right: nothing missing, nothing that is not there, levels clear, bridges over streets. On flat floor the height tone is even: a patch of another tone there is a finding for `compose`. Levels that should differ more or less in tone, or the wrong floor plain, go to the `cartographer`, who can set the three heights (`./mg tone 246` shows them).
 5. Rooms are in the right place and open at their doors.
 6. The landmarks and names of the game's map are there, and point at the right thing, each drawn in its style there: outline or gold fill, with its inner shapes. Check every label: no line runs through it or presses against it.
 7. It looks like a map drawn by hand, not like a scan.

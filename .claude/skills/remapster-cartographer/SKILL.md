@@ -52,6 +52,7 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git r
 | find loose ends and gaps | `./mgpy svgq.py lint` |
 | check that places can be reached; the opening at each door | `./mgpy svgq.py reach`, `./mgpy svgq.py doors` |
 | make the finished map, then look at it | `./mg compose 246 --preview`, `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,original` |
+| see or set the heights the floor colours run between | `./mg tone 246`, `./mg tone 246 --main -8 --highest 22` |
 | look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
 
 `./xi types 246 1` lists the pictures. Use `mg view` when the pictures do not say what a line is (a wall, a kerb or a roof) or how two levels join. The reports are there to help you look; nothing has to come out empty.
@@ -88,7 +89,7 @@ Each piece sits in its area group and names its layer:
 - Stacked rooms each get their own outline, even where they cross.
 - Remove the empty group of a room the brief does not list.
 - **Exits**: leave the wall open: a floor edge at an exit gets no wall. Draw the way beyond it in `context`. An exit to the residential area has no way beyond.
-- **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. The map has no stairs and no door symbols: compose leaves out a shape on a `stairs` or `doors` layer, a tread or a door symbol, and your next round names each.
+- **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. If you like, set its three heights with `mg tone`: the lowest and darkest, the main floor (plain), the highest and lightest. The map has no stairs and no door symbols: compose leaves out a shape on a `stairs` or `doors` layer, a tread or a door symbol, and your next round names each.
 
 ## For the next roles
 

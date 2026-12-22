@@ -58,6 +58,7 @@ from . import imgio
 from . import layout as LY
 from . import made as MADE
 from . import svgread as SR
+from . import tone as TN
 from .bundle import file_hash, polygons
 from .params import load_settings
 
@@ -317,6 +318,7 @@ class Drawing:
         self.levels = sorted(self.floors) or [0]
         self.rooms = shapely.make_valid(d.interiors)         # rooms and back passages: never shaded
         self.root, self.px = d.root, d.px
+        self.tone = TN.given(d.root)                         # the tone points the agent set, what is wrong with them
         self.groups = {g.get('id'): [c for c in g if isinstance(c.tag, str)] for g in self.root
                        if isinstance(g.tag, str) and etree.QName(g).localname == 'g'}
 
@@ -411,8 +413,9 @@ UPPER_RING = 4.0        # yalm: how far round such a patch the floor of its tone
 
 
 class Heights:
-    """The height raster per drawn level, its grid, and the tone scale: the 5th to 95th percentile of all levels, and
-    the main floor, which keeps the plain floor colour (`set_main`; the top of the scale until it is set)."""
+    """The height raster per drawn level, its grid, the map's heights (`lo`, `hi`: the 5th to 95th percentile of all
+    levels; `all`: the lowest and highest) and the tone scale, its three `points` (`set_main`; until it is called the
+    main floor is the map's top)."""
 
     def __init__(self, folder, levels, bands):
         self.h = {}
@@ -425,8 +428,15 @@ class Heights:
         vals = np.concatenate([v[np.isfinite(v)] for v in self.h.values()]) if self.h else np.zeros(1)
         vals = vals if vals.size else np.zeros(1)
         self.lo, self.hi = (float(np.percentile(vals, 5)), float(np.percentile(vals, 95)))
-        self.main = self.hi
+        self.all = (float(vals.min()), float(vals.max()))
         self.bands = bands
+        self.fit(self.hi)
+
+    def fit(self, median, **how):
+        """The tone scale from a main floor's height and tone.fit's `points`, `min_range`, `min_side`."""
+        self.median = median
+        self.points, self.notes = TN.fit(self.lo, self.hi, median, **how)
+        self.main = self.points['main']
 
     def under_upper(self, folder, drawing, regions, Y):
         """A drawn floor of level k over a data floor of a higher level that the drawing draws no floor of (Ru'Lude
@@ -494,27 +504,28 @@ class Heights:
             self.h[k] = raster
         return changed
 
-    def set_main(self, level, floor):
+    def set_main(self, level, floor, **how):
         """The main floor: the area-weighted median height of the drawn floor of the lowest level (`level`), so the
-        stretch of floor with the most area at one height (the streets) keeps the plain floor colour."""
+        stretch of floor with the most area at one height (the streets) keeps the plain floor colour. `how`: as fit."""
         v = self.values(level, floor)
-        if v.size:
-            self.main = float(np.clip(np.median(v), self.lo, self.hi))
+        self.fit(float(np.clip(np.median(v), self.lo, self.hi)) if v.size else self.median, **how)
 
     def band(self, v):
-        """The tone step: 0 on the main floor, bands-1 steps each way, one scale for both sides: the main floor's
-        distance to the farther end of the map's range (5th to 95th percentile), so a shallow dip under a main floor
-        that lies low on the scale stays near the plain colour. A flat map is all on the main floor, untinted."""
+        """The tone step: 0 on the main floor, bands-1 steps down to the lowest point and as many up to the highest,
+        each side on its own scale; beyond an end, the end's step. A side with no height has no steps."""
         n = self.bands - 1
-        span = max(self.main - self.lo, self.hi - self.main)
-        if span < 1e-3:
-            return np.zeros(np.shape(v), int) if np.ndim(v) else 0
-        b = np.clip(np.trunc((np.asarray(v, float) - self.main) / span * n), -n, n).astype(int)
+        d = np.asarray(v, float) - self.main
+        down, up = (s if s >= 1e-3 else np.inf for s in self.sides())
+        b = np.clip(np.trunc(d / np.where(d < 0, down, up) * n), -n, n).astype(int)
         return b if np.ndim(v) else int(b)
 
+    def sides(self):
+        """How far the lowest and the highest point lie from the main floor, in yalm."""
+        return self.main - self.points['lowest'], self.points['highest'] - self.main
+
     def step(self):
-        """The height of one tone step (Heights.band), in yalm; 0 on a flat map."""
-        return max(self.main - self.lo, self.hi - self.main) / max(self.bands - 1, 1)
+        """The height of one tone step (Heights.band) on the steeper side, in yalm; 0 on a flat map."""
+        return min([s for s in self.sides() if s >= 1e-3], default=0.0) / max(self.bands - 1, 1)
 
     def values(self, level, geom):
         h = self.h.get(level)
@@ -540,6 +551,22 @@ class Heights:
         k = self.size / 512.0
         c, r = int(x * k), int(y * k)
         return float(h[r, c]) if 0 <= r < self.size and 0 <= c < self.size else float('nan')
+
+
+def heights_of(bundle, drawing, walls, frame, tokens):
+    """(the Heights compose tones `drawing` by, the pixels under_upper changed), on the scale of the drawing's own tone
+    points and the tokens' minimum. `walls`: walls_index."""
+    town = frame['params']['theme_kind'] in ('town', 'dungeon')
+    sh, levels = tokens['shading']['height'], drawing.levels
+    h = Heights(bundle.zone, levels, sh['bands_town'] if town else sh['bands_field'])
+    upper_px = h.under_upper(bundle.zone, drawing, {
+        k: (tone_regions(g, walls.get(k, []), frame['s']) if town else polygons(g))
+        for k, g in drawing.floors.items() if not g.is_empty}, frame['s'])
+    points, bad = drawing.tone
+    h.set_main(levels[0], drawing.floors.get(levels[0], Polygon()), points=points,
+               min_range=sh.get('min_range', 0), min_side=sh.get('min_side', 0))
+    h.notes = bad + h.notes
+    return h, upper_px
 
 
 def luminance(rgb):
@@ -1200,12 +1227,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     decor = read_decor(os.path.join(decor_folder, 'decor.svg'), repo, decor_skipped)
     levels = drawing.levels
     sh = tokens['shading']['height']
-    heights = Heights(bundle.zone, levels, sh['bands_town'] if town else sh['bands_field'])
     walls = walls_index(drawing, frame['s'])
-    upper_px = heights.under_upper(bundle.zone, drawing, {
-        k: (tone_regions(g, walls.get(k, []), frame['s']) if town else polygons(g))
-        for k, g in drawing.floors.items() if not g.is_empty}, frame['s'])
-    heights.set_main(levels[0], drawing.floors.get(levels[0], Polygon()))
+    heights, upper_px = heights_of(bundle, drawing, walls, frame, tokens)
     labels = read_labels(os.path.join(decor_folder, 'labels.json')) if with_labels else []
 
     tone_paths, light_paths, tone_info = tone(drawing, walls, heights, frame, tokens)
@@ -1288,7 +1311,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'decor_skipped': decor_skipped, 'copied': copied, 'hidden_missing': missing,
             'contract_missing': contract, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
-            'tone_from_upper_px': upper_px}
+            'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
+            'tone_notes': heights.notes, 'tone_from_upper_px': upper_px}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:
         MADE.record(bundle, 'compose', [svg_path])
