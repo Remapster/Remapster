@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (hall 0.994, pit 0.998; all floor 0.993); marked not floor, in none of these shares: 400.7 m.u.² of reached floor: hall.ops[2] 161.5 (the arch rings of the lift shafts are ornament, nobody stands on them); hall.ops[3] 162.2 (ledges, beams and wall tops high on the hall's walls; the highest real floor here is the head of the side stairs at -37); hall.ops[4] 28.6 (wall mouldings and the underside rim of the stage; the lowest real platform is at -49.6); hall.ops[5] 4.8 (ceiling beams of the small rooms, whose floor is at -48); hall.ops[6] 119.8 (tops of the corridors' wall columns, floor at -48); hall.ops[7] 9 (tops of the wall columns in the north-west corner, floor at -48); hall.ops[8] 10.2 (tops of the wall columns in the north-east corner, floor at -48); hall.ops[9] 10.5 (tops of the wall columns in the south-west corner, floor at -24); hall.ops[10] 10.9 (tops of the wall columns in the south-east corner, floor at -24); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-floor",
+   "text": "The dark paving round and under the hall's platforms is a floor at -64, about 16 yalms below the platforms at -48. The data counts it as walkable, but no stair or ramp to it was found. The game's map draws the hall as one plain square and does not tell the two apart. The hall layer shows it between the platforms, the pit layer shows all of it. The small squares and two circles in the pit layer are the piers and the round bases that carry the platforms.",
+   "applies_to": {
+    "box": [
+     224,
+     208,
+     288,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stair-corridor",
+   "text": "A stair corridor goes down from the hall's west door, from -48 to -64, and ends in a straight edge at (176, 240). The game's map does not draw it. No way to another map is listed at its end and the whole-zone picture shows nothing beyond. Few of its side walls are traced: take them from the edge of its floor.",
+   "applies_to": {
+    "box": [
+     172,
+     212,
+     224,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-crossing",
+   "text": "The west corridor at about -16 passes over the stair corridor at about -50. They do not meet. The hall layer shows the upper one, the pit layer the lower one. The dark collar round the end of the upper corridor in the hall layer is a leftover strip of the lower corridor's vault, not a wall.",
+   "applies_to": {
+    "box": [
+     204,
+     244,
+     210,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-cuts",
+   "text": "The upper west corridor stops at x 208 and the upper east one at x 304 because this map's data is cut there: they go on into map 9/12. The game's map draws both on to the hall's side, over floor this data does not hold. Leave both ends open.",
+   "applies_to": {
+    "box": [
+     204,
+     244,
+     308,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-shafts",
+   "text": "The two round platforms are the lifts to maps 9/12 and 9/13. The open arch rings stacked over them were removed: they are ornament and hid the platforms' edge. The game's map does not draw them.",
+   "applies_to": {
+    "box": [
+     235,
+     219,
+     277,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Apart from ceilings, no shape the game's map draws was found removed by the trim.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448"
+   }
+  }
+ ]
+}
