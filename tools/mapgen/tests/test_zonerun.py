@@ -44,6 +44,11 @@ class Zone(TR.Base):
 
     def setUp(self):
         super().setUp()
+        settings = os.path.join(self.root, 'local.settings.json')
+        with open(settings) as fh:
+            own = json.load(fh)
+        with open(settings, 'w') as fh:           # not the machine's lock: real work holds it for minutes
+            json.dump({**own, 'heavyLock': os.path.join(self.root, 'heavy.lock')}, fh)
         for i in self.IDS:                        # the made-up map, once per map of the zone
             for top in (os.path.join(self.root, 'zones', '900'), os.path.dirname(self.b.cache)):
                 shutil.copytree(os.path.join(top, '0'), os.path.join(top, str(i)))
