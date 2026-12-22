@@ -26,6 +26,7 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 - `rooms.geojson`: the floor of each room. `style/tokens.css`: the classes you may use.
 - `gallery/`: places in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how far to simplify. It is not a source for this map, and you leave out the stairs and doors you see in it.
 - `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
+- `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: people's notes and what you see yourself rank above it.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one. `frame.json` has `px_per_yalm`.
 Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you write, but no picture a command can make again: `views/`, `preview/` and the pictures in `scratch/` stay out of git. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.

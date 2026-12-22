@@ -182,7 +182,8 @@ class Runs(Zone):
         self.assertEqual(len(self.launched), 3)
         # each commit has files of one map, or the zone's own
         for row in self.git('log', '--format=%H', 'HEAD~30..HEAD').split():
-            files = self.git('show', '--format=', '--name-only', row).splitlines()
+            files = [] if self.git('show', '-s', '--format=%s', row).split(' of ')[0].endswith('debrief') else \
+                self.git('show', '--format=', '--name-only', row).splitlines()             # one for all of them
             self.assertLessEqual(len({f.split('/')[2] for f in files if f.startswith('zones/')}), 1, files)
 
     def test_a_stopped_zone_goes_on(self):
@@ -504,9 +505,9 @@ class Texts(Zone):
         b = self.map(1)
         with mock.patch.object(ZR, 'cut', return_value='cut') as cut, \
                 mock.patch('subprocess.run', return_value=mock.Mock(returncode=0)):
-            U.run_data(b, [], self.root)
+            U.run_setup(b, [], self.root)
             open(os.path.join(os.path.dirname(b.cache), 'geometry.json'), 'w').close()
-            U.run_data(b, [], self.root)
+            U.run_setup(b, [], self.root)
         self.assertEqual(cut.call_count, 1)
 
     def test_the_cut_says_what_a_person_should_look_at(self):

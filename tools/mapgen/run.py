@@ -2,7 +2,7 @@
 launches itself, and the figures of a run. Our own code.
 
 `run` takes one step (advance.py): it ends the role session that has finished, commits, composes, and launches the next
-role, detached, then returns. The first time, on a new run folder, it runs the data stages (`mapgen all`'s) first. `wait`
+role, detached, then returns. The first time, on a new run folder, it runs setup (`mapgen setup`'s stages) first. `wait`
 repeats that until the run ends or stops; run it in the background, the coordinator stays free. Both can be
 stopped and started again at any time: everything they know is in the run folder and the map's status files. One map has
 one `run` at a time (`<run>/run.lock`) and at most one role session.
@@ -16,7 +16,8 @@ session's JSON result goes to `<run>/sessions/<role>-r<k>.json` and its exit cod
 coordinator starts the agents (advance.ByHand). `fake`: canned outputs, for tests and rehearsals (`--fake DIR`, kept in
 run.json): DIR/<role>-r<k>/ holds what the role's k-th run leaves in out/ (and its reply in reply.txt, its exit code in
 exit, and the cells whose pictures a reviewer reads in opened.txt: by default all it needs, `no-transcript` for none to be
-found); DIR/reviewer-r<k>-2/ is for the reviewer sent back; with no such folder the run changes nothing.
+found); DIR/reviewer-r<k>-2/ is for the reviewer sent back; with no such folder the run changes nothing. DIR/<role>-debrief/
+holds in answer.txt what a copy of its session says to the debrief (and exit codes in exit, one per try).
 
 **A session that crashes** (killed, out of memory, an error of the API, a reboot) is started again by the same step, up to
 `agentRetries` times (config.py) until it completes; its place is kept for it, and its retry goes before every run that
@@ -29,7 +30,10 @@ with what the session said; `mapgen run` goes on with it and counts from the sta
 session. The limit holds for every run of the account on the machine. `mapgen run` by a person on a run that waits for one
 goes on at once.
 
-**The heavy lock.** What loads a zone's geometry (a zone's cut, the data stages, cover and the trim's replay) runs under
+**The end.** A run that ended has its debrief (debrief.py) and is over: the next `run` that finds something to do on the map
+archives its folder and begins a new one. A run that failed has one too, and goes on in the same sessions.
+
+**The heavy lock.** What loads a zone's geometry (a zone's cut, setup, cover and the trim's replay) runs under
 one lock shared by the machine: `heavyLock` in local.settings.json, default /tmp/remapster-heavy.lock. Do not wrap
 `mapgen run` or `wait` in that lock yourself: they would wait for each other.
 `maxHeavyJobs` (config.py) lets more than one run at once: the second takes <heavyLock>.2, and so on.
@@ -431,7 +435,7 @@ class Session:
         api, usd, total = self.own(doc, role, got.get('session_id') or r['session'], got)
         tried = {'at': SN.now(), 'why': why, 'start': SN.stamp(began), 'wall_s': round(wall, 1),
                  'duration_api_ms': api, 'cost_usd': usd, **({'session_total': total} if usd is not None else {}),
-                 'files': self.keep(base, len(e.get('failed_launches', [])) + 1)}
+                 'files': self.keep(base, len(e.get('failed_launches', [])) + 1), **({'limit': True} if hit else {})}
         if usd is None:                           # killed: claude said nothing
             tokens, usd = cost.of_transcript(log, began)
             tried.update({'usage': tokens, 'cost_usd': usd, 'cost_estimated': True} if tokens else {})
@@ -456,6 +460,8 @@ class Session:
             raise A.Crashed(f'{said}. Retry {n + 1} of {of} is next in line')
         PL.let_go(bundle.repo, os.path.abspath(bundle.root))
         P.say(bundle, role, now, f'Stopped: {short}', f'Stopping: {short}')
+        if not person:                            # a login that is missing, or a stop on purpose, only interrupts the run
+            SN.put(bundle, failed=said)
         raise A.Stop(said + (f' ({n} of {of} retries used)' if n and not person else '') +
                      f'. `mapgen run {bundle.map}` resumes it')
 
@@ -588,6 +594,10 @@ class ClaudeP(Session):
     def completed(self, bundle, role, e):
         PL.limit_over(bundle.repo, L.account(), self.model(bundle, role, bundle.repo), e.get('try_s') or SN.began(e))
 
+    def fork(self, bundle, role, text):
+        from . import debrief
+        return debrief.fork(self, bundle, role, text)
+
     def leave_place(self):
         """Let go of the place here; a session that was started with it has it still."""
         if self.place:
@@ -653,7 +663,7 @@ class ClaudeP(Session):
         if self.place:
             self.place.owner(p.pid)
         self.leave_place()
-        SN.update_run(bundle, role, launched=self.name, pid=p.pid, pid_start=_process(p.pid))
+        SN.update_run(bundle, role, launched=self.name, pid=p.pid, pid_start=_process(p.pid), account=L.account())
         out.append(f'launched: the {role}, round {k}, {"new session" if new else "session"} {r["session"]}; '
                    f'`mapgen wait {bundle.map}` goes on when it has finished')
 
@@ -661,6 +671,7 @@ class ClaudeP(Session):
 class Fake(Session):
     """Canned outputs (the module's docstring): the whole loop with no agent."""
     name = 'fake'
+    asked = {}                                    # how often each role was asked in this process (`fork`)
 
     def is_new(self, bundle, role):
         return False
@@ -695,6 +706,19 @@ class Fake(Session):
         SN.update_run(bundle, role, launched=self.name)
         atomic_write(SN.done_path(bundle, role), f'{code}\n')
         out.append(f'launched: the {role}, round {SN.last_run(bundle, role)["round"]} (fake)')
+
+    def fork(self, bundle, role, text):
+        from .debrief import Bad
+        src = os.path.join(SN.load(bundle).get('fake') or '', f'{role}-debrief')
+        texts = {}
+        for name in os.listdir(src) if os.path.isdir(src) else []:
+            with open(os.path.join(src, name), encoding='utf-8') as fh:
+                texts[name] = fh.read()
+        self.asked[bundle.root, role] = n = self.asked.get((bundle.root, role), 0) + 1
+        codes = texts.get('exit', '0').split()
+        if codes[min(n, len(codes)) - 1] != '0':
+            raise Bad(f'exit {codes[min(n, len(codes)) - 1]}: canned')
+        return {'result': texts.get('answer.txt') or json.dumps({'summary': f'The {role} did as it was told.', 'issues': []})}
 
     def open(self, bundle, cells):
         """Write the transcript of a reviewer that read the pictures of `cells` (None: of every cell it needs); the word
@@ -741,29 +765,39 @@ def launcher_of(bundle, name=None, fake=None, repo='.'):
 # ---- the run ------------------------------------------------------------------------------------------------------------
 
 def data_due(bundle):
-    """Whether the data stages come first: a run folder no role has worked in, and no data stages run for it yet."""
+    """Whether setup comes first: a run folder no role has worked in, and no setup done for it yet."""
     doc = SN.load(bundle)
-    return not (any(x['step'] == 'data' and x.get('ok') for x in doc.get('steps', []))
+    return not (any(x['step'] in SN.SETUP and x.get('ok') for x in doc.get('steps', []))
                 or any(x.get('runs') for x in doc.get('roles', {}).values())
                 or any(os.path.isdir(S.folder_of(bundle, r)) for r in S.ORDER))
 
 
-def run_data(bundle, out, repo='.', heavy=contextlib.nullcontext):
-    """The data stages, frame to brief, in a process of their own (its memory goes with it)."""
+def run_setup(bundle, out, repo='.', heavy=contextlib.nullcontext):
+    """Setup: the stages frame to brief, in a process of their own (its memory goes with it). While it runs, run.json's
+    `setup` says at which part it is (cli.run_all)."""
     from . import zonefile, zonerun
-    SN.set_state(bundle, 'data')
-    zone = bundle.map.split('/')[0]
-    if zonefile.several(zone, repo) and not os.path.exists(os.path.join(os.path.dirname(bundle.cache), 'geometry.json')):
-        out.append(zonerun.cut(zone, repo, heavy))              # `mapgen run 9/3` on a zone nobody has cut here
-    with heavy():
-        t0 = time.time()
-        r = subprocess.run([sys.executable, '-c', 'import sys; from tools.gatherers.dat import Client; from tools.mapgen.cli '
-                            'import run_all; run_all(sys.argv[1], Client(None))', bundle.map], cwd=repo,
-                           capture_output=True, text=True, stdin=subprocess.DEVNULL)
-    SN.step(bundle, 'data', t0, ok=r.returncode == 0)
-    if r.returncode:
-        raise A.Stop('the data stages failed:\n  ' + '\n  '.join(r.stderr.strip().splitlines()[-12:]))
-    out.append(f'data: frame to brief in {time.time() - t0:.0f} s')
+    SN.set_state(bundle, 'setup', failed=None, setup={'at': 'geometry', 'since': SN.now(), 'start': SN.now()})
+    zone, t0 = bundle.map.split('/')[0], time.time()
+    try:
+        if zonefile.several(zone, repo) and not os.path.exists(os.path.join(os.path.dirname(bundle.cache), 'geometry.json')):
+            SN.put(bundle, setup={**SN.load(bundle)['setup'], 'at': 'cut'})
+            out.append(zonerun.cut(zone, repo, heavy))          # `mapgen run 9/3` on a zone nobody has cut here
+        with heavy():
+            t0 = time.time()
+            r = subprocess.run([sys.executable, '-c', 'import sys; from tools.gatherers.dat import Client; from tools.mapgen.cli '
+                                'import run_all; run_all(sys.argv[1], Client(None), told=True)', bundle.map], cwd=repo,
+                               capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        parts = (SN.load(bundle).get('setup') or {}).get('parts')
+        SN.step(bundle, 'setup', t0, ok=r.returncode == 0, **({'parts': parts} if parts else {}))
+        if r.returncode:
+            raise A.Stop('setup failed:\n  ' + '\n  '.join(r.stderr.strip().splitlines()[-12:]))
+    except A.Stop as e:
+        if not os.path.exists(_stopped(bundle)):
+            SN.put(bundle, failed=str(e))
+        raise
+    finally:
+        SN.put(bundle, setup=None)
+    out.append(f'setup: frame to brief in {time.time() - t0:.0f} s')
 
 
 def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy=None, person=False, lean=False):
@@ -775,11 +809,19 @@ def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy
         atomic_write(os.path.join(bundle.root, HURRY), SN.now() + '\n')
         return 0, ['the run waited for a usage limit; it tries now']
     try:
+        from . import debrief
+        said = debrief.map_again(bundle)
+        out += [said] if said else []
         with _flock(os.path.join(bundle.root, 'run.lock'), wait=False):
             SN.ensure(bundle, repo)
             go_on(bundle) if person else _not_stopped(bundle)       # a step never undoes a stop
             if data_due(bundle):
-                run_data(bundle, out, repo, heavy)
+                try:
+                    run_setup(bundle, out, repo, heavy)
+                except A.Stop as e:
+                    out.append(f'stop: {e}')
+                    debrief.of_failed(bundle, out)
+                    return e.code, out
                 if lean:
                     return A.AGAIN, out
             launcher = launcher or launcher_of(bundle, repo=repo)
@@ -787,7 +829,10 @@ def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy
             e = flight and SN.last_run(bundle, flight[0]) or {}
             launcher.hurry = bool(person and e.get('limit') and not e.get('launched'))
             code, lines = A.advance(bundle, repo, launcher, by, pin, done, heavy, lean)
-            return code, out + lines
+            out += lines
+            if code not in (0, A.AGAIN):
+                debrief.of_failed(bundle, out)
+            return code, out
     except A.Stop as e:
         return e.code, out + [f'stop: {e}']
 
@@ -895,8 +940,8 @@ def timing_rows(bundle):
                              e.get('why', '') if not i else 'cells', p.get('wall_s', ''), sec(p.get('duration_ms')),
                              sec(p.get('duration_api_ms')), p.get('num_turns') or '',
                              '' if p.get('cost_usd') is None else round(p['cost_usd'], 2)))
-    rows += [(x['start'], 'mg ' + x['step'] + (f' ({x["role"]})' if x.get('role') else ''), '', '', x['s'], '', '', '', '')
-             for x in doc.get('steps', [])]
+    rows += [(x['start'], 'mg ' + (SN.SETUP[0] if x['step'] in SN.SETUP else x['step']) + (f' ({x["role"]})' if x.get('role') else ''),
+              '', '', x['s'], '', '', '', '' if x.get('cost_usd') is None else round(x['cost_usd'], 2)) for x in doc.get('steps', [])]
     return sorted(rows, key=lambda r: r[0])
 
 
@@ -914,7 +959,7 @@ def timings_md(bundle):
     for k in order:
         n, wall, api, turns, cost = groups[k]
         out.append(f'| {k} | {n} | {wall / 60:.1f} | ' + (f'{api / 60:.1f} | {turns} | {cost:.2f} |' if not k.startswith('mg ')
-                                                          else ' | | |'))
+                                                          else f' | | {f"{cost:.2f} " if cost else ""}|'))
     total = [sum(groups[k][i] for k in groups) for i in range(5)]
     out.append(f'| all | | {total[1] / 60:.1f} | {total[2] / 60:.1f} | {total[3]} | {total[4]:.2f} |')
     dead = [f for x in doc.get('roles', {}).values() for e in x.get('runs', []) for f in e.get('failed_launches', [])

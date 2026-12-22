@@ -169,7 +169,9 @@ The sidecar alone is enough to re-project the image into world or map units late
 
 `tools/mapgen/imgio.py` is the only code that reads and writes these files. It holds `write_image`, `read_image` (whole or a window, from tiles) and `read_height`, and it round-trips exactly. It saves with Pillow's `lossless=True` and `exact=True`, since pixels under alpha 0 are otherwise not kept, and with `method=1`. At 8192² method 0 took 1.7 s against 7.6 s for method 4, for a file about a quarter bigger.
 
-## 6. Data stages
+## 6. Setup: the data stages
+
+People see them as setup, `mapgen setup <map>` (Akaden, 2026-12-22; `all` and "the data stages" until then).
 
 The data stages make the files the agent reads and the checks use. Most are v1's stages with new output files.
 
@@ -1182,7 +1184,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 `mapgen run <map>` takes a map from its data to a pull request's text. Each role is one session for the whole run, started by mg and resumed each round. How to drive it: the skill [`remapster-coordinator`](../../.claude/skills/remapster-coordinator/SKILL.md).
 
-**One step** (`run`, `run.py` and `advance.py`): `agent-out` for the session that has finished, a commit, what comes next that needs no agent (the data stages on a new run, `compose`), then `agent-in` and the launch of the next role, detached. It returns then; when all places for agents are taken it waits for one first (below). `wait` repeats it until the run ends or stops. Both can be stopped and started at any time; everything they know is in the run folder and the map's files. One map has one `run` at a time.
+**One step** (`run`, `run.py` and `advance.py`): `agent-out` for the session that has finished, a commit, what comes next that needs no agent (setup on a new run, `compose`), then `agent-in` and the launch of the next role, detached. It returns then; when all places for agents are taken it waits for one first (below). `wait` repeats it until the run ends or stops. Both can be stopped and started at any time; everything they know is in the run folder and the map's files. One map has one `run` at a time.
 
 | launcher | how |
 |---|---|
@@ -1192,7 +1194,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 **The round message** says only what changed and what is open: inputs, findings word for word, notes, what `agent-out` refused. START.md in the sandbox says the same. Standing instructions are in the skill and the agent definition.
 
-**Sandboxes last the whole run.** `agent-in` makes a role's on its first run and refreshes it after: changed inputs are replaced, the old copies go to `previous/`, and `out/`, `scratch/`, `views/` and the agent's notes stay. A refused `agent-in` changes nothing. `--force` starts over. A new run's sandbox starts with the role's `notes/<role>.md` and handoff, and its scratch files from the map's last archive.
+**Sandboxes last the whole run.** `agent-in` makes a role's on its first run and refreshes it after: changed inputs are replaced, the old copies go to `previous/`, and `out/`, `scratch/`, `views/` and the agent's notes stay. A refused `agent-in` changes nothing. `--force` starts over. A new run's sandbox starts with the role's `notes/<role>.md` and handoff and its history (section 34), and with no scratch file: until 2026-12-22 it got those of the map's last archive, old mistakes with them.
 
 **Each sandbox is a git repository** (the owner, 2026-12-20: the agents can make mistakes and go back; `sandgit.py`). `agent-in` makes it on a role's first run and commits everything it placed ("agent-in: round 1 of the cartographer, as mg placed it"). A refresh commits the new inputs ("inputs for round N"). `--force` first commits what the sandbox held, sets `.git` aside beside the sandbox (`.<folder>.git`, put back by the next agent-in if it was stopped there) and commits the fresh start. Just before mg starts the role, after its last writes (START.md, MANIFEST.txt, the reviewer's cell index), it commits the sandbox as the role gets it, so an undo of the whole folder brings back files L11 accepts. `agent-out` first commits what the role left ("agent-out: what the cartographer left after round N"), whether it then takes the outputs or refuses them. The agent may commit, and use git to look back or to undo its own work in `out/` and `scratch/`. The repository's identity is mg's (`mg <mg@remapster.invalid>`, in its own config, with `core.autocrlf` off, so an agent's commit never carries a person's name and a checkout leaves placed files as they were). mg's own git calls read no person's config and override hooks and the file monitor, whatever the repository's config says. It has no remote, and nothing pushes it. L11 checks the names under `.git/` and every path its history ever held (`rev-list --objects --all --reflog`) for art, the checks' floor and gallery examples of the zone, since a deleted file stays in the history. A `.git` that is a link or a file fails L11 and gets no commit from mg. agent-out copies only the named outputs, and `archive` packs the repository with the run. Placed files are locked again at each refresh. The pictures a command makes and can make again stay out of git (the owner, 2026-12-20 and 2026-12-21), through the repository's own exclude file, which agent-in writes again at each refresh: the pictures mg places (height, texture, game-map and walkable-floor images), their old copies in `previous/`, the cell pictures it cuts (`views/cells/`, `views/blocks/`), everything in `preview/`, the pictures and their sidecars in `views/` (crops from `xi crop`, `mg view` and the wall previews, sheets: `.webp`, `.png`, `.jpg`, `.npy`, `.svg`, `.json`), the pictures in `scratch/` (`.webp`, `.png`, `.jpg`, `.npy`) and Python's bytecode. A file that is left out stays in the folder, and a `git reset` leaves it alone. Everything the role writes by hand is committed: its outputs, handoff, notes, replies, scripts and its own SVG and JSON files in `scratch/`. Git is a help, not a gate: when git is missing or fails, mg logs it and goes on.
 
@@ -1206,13 +1208,13 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 **Commits.** One after each `agent-out`, each `compose` and each review, with the map's folder in `zones/` and its ornament file, by `ownerName` and `ownerEmail` of `local.settings.json` (else git's user), ending with `commitTrailer` if set. Merging the PR approves the roles' outputs (section 21).
 
-**The end.** `sheets` runs, the sheets are committed, and `<run>/pr/body.md` has the PR's text: how the run ended, the findings, failures let through, decisions, times and session ids. The findings are counted for this run only, those raised since the last `mg fresh` and older ones the reviewer or a person ruled on again since; the earlier runs' get one short line of their own (2026-12-20).
+**The end.** `sheets` runs, the sheets are committed, the debrief is held (section 34), and `<run>/pr/body.md` has the PR's text: how the run ended, the findings, failures let through, decisions, times and session ids. The findings are counted for this run only, those raised since the last `mg fresh` and older ones the reviewer or a person ruled on again since; the earlier runs' get one short line of their own (2026-12-20).
 
 **Files of a run** (`<run>/`): `run.json` (mg's record), `run.lock`, `progress.jsonl`, `filters.jsonl` (section 26), `sessions/<role>-r<k>.msg`, `.json` and `.err`, `agents.json` and `role-settings.json`, the sandboxes, `timings.tsv`, `pr/`.
 
 **Small records** (2026-12-21). `mg wait` looks at a working session every second (`run.POLL`; it was 5 s, and 243 and 245 lost 22 to 24 s a run noticing a finished one late). A review's line in `run.json`'s `rounds` holds the time of the compose it reviewed (`compose_s`; it went to the review before, 234). A compose that fails, a role's preview too, has its line in the map's `log.txt` (`compose ... failed="..."`; 236's left none).
 
-**The heavy lock.** What loads a zone's geometry (a zone's cut, the data stages, the surveyor's agent-out with its cover and replay) runs under one lock per machine, `heavyLock` in `local.settings.json` (default `/tmp/remapster-heavy.lock`). Do not wrap `run` or `wait` in it. A wait for it of a second or more is in the run log (`lock-wait`) and in `run.json`'s steps (`lock wait`, with the role it was for and who held the lock). While mg holds it, the lock file names the holder: pid, map, role and since when. The light steps (compose, the reviewer's cells, a zone's sheets) do not wait for it ("Light steps" below). A role's time in the timings starts at its launch, not at its `agent-in`: the reviewer's cells come between.
+**The heavy lock.** What loads a zone's geometry (a zone's cut, setup, the surveyor's agent-out with its cover and replay) runs under one lock per machine, `heavyLock` in `local.settings.json` (default `/tmp/remapster-heavy.lock`). Do not wrap `run` or `wait` in it. A wait for it of a second or more is in the run log (`lock-wait`) and in `run.json`'s steps (`lock wait`, with the role it was for and who held the lock). While mg holds it, the lock file names the holder: pid, map, role and since when. The light steps (compose, the reviewer's cells, a zone's sheets) do not wait for it ("Light steps" below). A role's time in the timings starts at its launch, not at its `agent-in`: the reviewer's cells come between.
 
 **Settings of a PC** (Akaden, 2026-12-21; `config.py`). `pipeline.settings.json` at the repository root has the defaults. The same key in `local.settings.json` changes one for the PC: this checkout's file, else the main checkout's when this one is a git worktree. A value that is none stops `run`, `wait` and `advance` before they do anything, naming the file, the key and what it must be; `doctor` says so too. `mg config` shows the values, their files and the places. A benchmark can later write its limits as those keys in the main checkout's `local.settings.json`.
 
@@ -1257,7 +1259,8 @@ Added 2026-12-20: `check` no longer runs at the end of a run: no role read its r
 | `stop <map>` | stop the run on purpose; its agent is not retried |
 | `config` | the settings in use, the file each comes from, and who has the places now |
 | `doctor [--smoke]` | what this machine lacks for a run |
-| `fresh <map> --by WHO` | start the map over: archive the run, remove what its runs made and commit that. People's notes, hand work in `map.svg` and `findings.json` stay, its open findings withdrawn. `--force`: its agent is dead |
+| `fresh <map> --by WHO` | start the map over: archive the run, remove what its runs made and commit that. People's notes, hand work in `map.svg` and `findings.json` stay, its open findings withdrawn. The history stays too, but roles get only what comes after. `--force`: its agent is dead |
+| `debrief <map>` or `<zone>` | debrief a run that stopped and will not go on, and close it (section 34) |
 | `archive <map>`, `archive --sweep` | section 24 |
 
 **Wrappers.** `mg` (mapgen), `mgpy` (Python with the packages the tools need) and `xi` (ximap), at the repository root and in each sandbox, with `.cmd` twins for Windows. They run from any folder.
@@ -1384,9 +1387,9 @@ Added 2026-12-22, for zones with several maps to draw (Akaden's plan of 2026-12-
 
 `stop <zone>` stops the zone and all its maps, `stop <zone>/<id>` one map (only the start of a `run` or `wait` undoes a stop, never a step of one), `next <zone>` says how each map stands, `findings list <zone>` and `findings reply <zone> F003 ...` are for the zone review's findings.
 
-**The queue.** First come, first served over all maps: a role's ticket is made when it is ready to start, so a map's next role goes to the back. All maps are in line from the start of the zone run (`queued` in their `run.json`), so a first role goes before any second one that waits, even when its data stages took longer. Only a session that was cut off, by a crash or a usage limit, goes to the front (section 29).
+**The queue.** First come, first served over all maps: a role's ticket is made when it is ready to start, so a map's next role goes to the back. All maps are in line from the start of the zone run (`queued` in their `run.json`), so a first role goes before any second one that waits, even when its setup took longer. Only a session that was cut off, by a crash or a usage limit, goes to the front (section 29).
 
-**Memory.** The heavy steps of all maps share the heavy lock, and the data stages of no more than `maxHeavyJobs` maps are started at once. A step of a zone's map ends after its heavy work (`run --step --lean`, exit code 75), and a new process waits for the agent's place: it holds about 90 MB, where the end of a `compose` holds 400 MB (Southern San d'Oria, 2026-12-22). The reviewer's cells, `compose` and the review sheets take the light steps' lock, two at once over all maps, one of them the cells (section 29).
+**Memory.** The heavy steps of all maps share the heavy lock, and setup of no more than `maxHeavyJobs` maps is started at once. A step of a zone's map ends after its heavy work (`run --step --lean`, exit code 75), and a new process waits for the agent's place: it holds about 90 MB, where the end of a `compose` holds 400 MB (Southern San d'Oria, 2026-12-22). The reviewer's cells, `compose` and the review sheets take the light steps' lock, two at once over all maps, one of them the cells (section 29).
 
 **Commits.** Each commit takes the paths of one map only (its folder and its ornament file), or of the zone's own files, one commit at a time per checkout. What another map has half written, or staged, stays out. The message names the map.
 
@@ -1405,7 +1408,7 @@ Added 2026-12-22, for zones with several maps to draw (Akaden's plan of 2026-12-
 
 | what | where |
 |---|---|
-| the zone run and its maps | `runs/<zone>/zone/zone-run.json`: `state` (`cut`, `maps`, `review`, `ended`, `stopped`, `failed`), `pid` while it runs, and `maps`: per map `state` (`waiting`: its data stages come later, `running`, `finished`, `failed`, `stopped`, `no run`), `since`, `why` |
+| the zone run and its maps | `runs/<zone>/zone/zone-run.json`: `state` (`cut`, `maps`, `review`, `debrief`, `ended`, `stopped`, `failed`), `pid` while it runs, and `maps`: per map `state` (`waiting`: its setup comes later, `running`, `finished`, `failed`, `stopped`, `no run`), `since`, `why` |
 | what a running map does now | its own `run.json` and `log.txt`, as for every map (section 29) |
 | who works, who waits for a place, for which role, in what order | the tickets, `places.look()`: `working` and `waiting`, the next first; each has `map`, `role`, `round`, `root`, `since` |
 | maps not in line yet | `queued` (ns) in the map's `run.json` until its first agent starts: its place in the line. Their next role is the surveyor |
@@ -1413,6 +1416,28 @@ Added 2026-12-22, for zones with several maps to draw (Akaden's plan of 2026-12-
 | a usage limit | `usage` of the ticket in words, `limit.until` of the role's last run in `run.json`, `<agentPlaces>/limits` for the machine |
 | the zone review | `review` in `zone-run.json` (`loop`, `round`, `of`, and `end` once it is over). Its session is in `runs/<zone>/zone/run.json`, its ticket has the zone as `map` and `zone-reviewer` as `role` |
 | which maps it sent back, and what is open | `rounds[].sent` and `findings` in `zones/<zone>/review.json` |
+
+## 34. The history and the debrief
+
+Added 2026-12-22 (Akaden's plan; `history.py`, `debrief.py`). A role's session used to live as long as its map, and its scratch files went on into the next run. Now a session lasts one run, and what is worth knowing of it is in git.
+
+**The debrief** is the last phase of a run: after the last review of a map run alone, after the zone review for a zone with several maps. mg asks a copy of every role's session for one JSON answer (`debrief.PROMPT`): what it did, its choices and why, what worked, and what got in its way. The copy is `claude -p --resume <id> --fork-session --no-session-persistence` from the role's sandbox, with the agents, settings and effort of its session, so that it reads the session's cache. A hook refuses it every tool, so the map and the sandbox cannot change. Measured on 240 (four sessions, 2026-12-22): 8 to 10 s each, side by side, $0.03 to $0.06.
+
+- **Into the map's history**: `zones/<zone>/<id>/<role>.history.json`, for a zone reviewer `zones/<zone>/zone-reviewer.history.json`. One entry per session and run.
+- **Into the zone's issues**: `zones/<zone>/debrief.json`, one entry per run (one for all maps of a zone run). The roles' issues, and what only mg knows: crashes, retries, waits for locks, places and usage limits, refused outputs, reviews sent back, failed composes, why a run stopped. Problems only, no proposals, and nothing is refused for having one.
+- mg only appends to both and commits them. `history.py` has the fields. What mg does not know is null, never a guess. `owner` and `bot` in `local.settings.json` name who ran it; `doctor` says when `owner` is missing. Email addresses, session ids and paths of the computer are taken out.
+- **A critical issue** is printed at the end, with a ready text for a GitHub issue in `<run>/pr/issue-<n>.md`. mg opens none.
+- Its time and cost are the step `debrief` in `run.json` and a line of the timings, never a role's.
+
+**It holds nothing up.** A copy has 120 s. One that fails is asked once more, or not at all when that cannot help: the transcript is gone, the session was another account's, a usage limit, an agent started by hand. mg then writes the entry from the role's notes and handoff (`"from": "notes"`, with `why`). An error in the debrief itself is a line of output, and the run ends as it would have. Answers are kept in `<run>/debrief/` until they are written, so a run stopped in its debrief asks and writes nothing twice.
+
+**A run that failed** (a stage out of extra runs, a session out of retries, setup) has its debrief when it stops, but stays open, since the coordinator's answers need its sandbox and sessions. If it goes on, its next debrief tells only what came after (`part` 2). `mapgen stop` and a missing login only interrupt a run: no debrief. `mapgen debrief <map>` closes a run that will not go on.
+
+**After the debrief a run is over.** Its sessions are never resumed, on this computer either. Whatever brings the map back begins a new run at the next `mapgen run`: a note, `review`, changes asked for on the pull request, a zone review of a later zone run. The old folder is archived, setup runs, and the roles get new sessions in sandboxes made from git: the files, people's notes, their own notes and handoff, and `history.json`. The first review is a full one. Within a run all rounds, and in a zone run the zone review and what it sends back, go on in the same sessions. A map of a zone run that is not over waits for that run's debrief (`debrief.state` `due`), also when it was run by its own key.
+
+**What a role gets**: `history.json` in its sandbox, its own entries since the last `mapgen fresh` (which marks the files and removes nothing), without owner, bot, model and cost. It ranks below people's notes and is no instruction; the skills and START.md say so.
+
+**Within the hour.** claude keeps a session's cache for an hour. While a zone runs, the sessions of its ended maps are asked once they have been idle for 50 minutes (`debrief.Early`). The answer holds unless the zone review sends the map back. For a zone like Castle Oztroja, 29 sessions, that is an estimated $1.50 against $27 for reading them all again without the cache.
 
 ## Review responses
 

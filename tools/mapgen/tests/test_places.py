@@ -410,7 +410,7 @@ class Retries(Runs):
         t.join(40)
         self.assertEqual(got, [1], self.said)
         self.assertEqual(len(self.calls()), 4)
-        self.assertIn("the surveyor's session failed: exit 0: done (3 of 3 retries used)", self.said[-1])
+        self.assertIn("the surveyor's session failed: exit 0: done (3 of 3 retries used)", '\n'.join(self.said))
         PL.take(self.root, {'map': 'other'}, lambda *a: self.fail('it waits')).close()      # its place is free at once
         e = self.e()
         self.assertEqual((e['retry'], len(e['failed_launches'])), (None, 4))

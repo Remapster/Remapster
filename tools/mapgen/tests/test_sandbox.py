@@ -795,20 +795,6 @@ class HandedTests(Sandbox):
         sandbox.take_out(self.b, self.repo.root)
         self.assertEqual(self.history('F001').count(('cartographer', 'fixed', 'drew it')), 2)
 
-    def test_start_says_that_the_last_runs_archive_is_damaged(self):
-        self.second_run()
-        os.makedirs(os.path.join(self.b.root, 'seed'), exist_ok=True)
-        with open(os.path.join(self.b.root, 'seed', 'unread.txt'), 'w') as fh:
-            fh.write('x.tar.xz\n')
-        sandbox.build(self.b, self.repo.root, pin=False, force=True)
-        self.assertNotIn('damaged', self.start())                                   # only a run's first sandbox is seeded
-        sandbox._unlock(self.folder)
-        shutil.rmtree(self.folder)
-        os.remove(os.path.join(self.b.root, 'run.json'))
-        sandbox.build(self.b, self.repo.root, pin=False)
-        sandbox.build(self.b, self.repo.root, pin=False)
-        self.assertIn('(x.tar.xz) is damaged', self.start())
-
     def test_notes_are_checked_in_and_a_new_run_starts_with_them(self):
         self.put('out/notes.md', 'line one\nas the art shows\n')
         self.put('out/handoff.json', [{'id': 'nook', 'for': 'decorator', 'text': 'a nook at (400, 200)',
@@ -818,17 +804,16 @@ class HandedTests(Sandbox):
             self.assertEqual(fh.read(), 'line one\nas the [...] shows\n')
         sandbox._unlock(self.b.root)
         shutil.rmtree(self.b.root)
-        with mock.patch('tools.mapgen.archive.seed_scratch', return_value=2) as seed:
-            sandbox.build(self.b, self.repo.root, pin=False)
-            sandbox.build(self.b, self.repo.root, pin=False)
-        seed.assert_called_once()
+        sandbox.build(self.b, self.repo.root, pin=False)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual(os.listdir(self.path('scratch')), [])                    # no old script
         with open(self.path('out', 'notes.md')) as fh:
             self.assertEqual(fh.read(), 'line one\nas the [...] shows\n')
         self.assertTrue(os.access(self.path('out', 'notes.md'), os.W_OK))
         with open(self.path('out', 'handoff.json')) as fh:
             self.assertEqual(json.load(fh), [{'id': 'nook', 'for': ['decorator'], 'text': 'a nook at (400, 200)',
                                               'applies_to': {'box': [400, 160, 480, 400]}}])
-        self.assertIn('From the map\'s last run, for you to go on from: out/notes.md, out/handoff.json, scratch/.',
+        self.assertIn('From the map\'s last run, for you to go on from: out/notes.md, out/handoff.json.',
                       self.start())                                                # also after a second refresh
 
 

@@ -2,7 +2,7 @@
 
 Generates Remapster SVG maps from the game's own data. The design is [`docs/mapgen/SPEC.md`](../../docs/mapgen/SPEC.md). To run a map, read the skill [`remapster-coordinator`](../../.claude/skills/remapster-coordinator/SKILL.md).
 
-A map goes through the data stages, three agents (surveyor, cartographer, decorator), `compose`, and a reviewer whose findings go back to the agents until none of medium severity or worse is open (SPEC 27).
+A map goes through setup, three agents (surveyor, cartographer, decorator), `compose`, and a reviewer whose findings go back to the agents until none of medium severity or worse is open (SPEC 27).
 
 ## Setup
 
@@ -29,6 +29,7 @@ What a person tunes for a PC has its defaults in `pipeline.settings.json`, which
 | `agentRetries` | 3 | how often a role agent that crashed is started again before its run stops; `0`: never (SPEC 29) |
 | `maxHeavyJobs` | 1 | the most heavy steps of `mg run` and `wait` at once. What an agent runs itself is not counted |
 | `maxLightJobs` | 2 | the most light steps of `mg run` and `wait` at once: compose, the reviewer's cells, a zone's sheets. They do not wait for a heavy one (SPEC 29) |
+| `owner`, `bot` | none | who runs the pipeline here, and the agent that does it for them: names for the history and the debriefs in git (SPEC 34), no email address |
 | `progressEvery` | 60 | the progress notes (SPEC 29): seconds between two looks at the role's sandbox; `0`: none |
 | `progressModel` | `claude-haiku-5-5` | the model that writes them; `false`: no model calls, notes counted from the diff |
 
@@ -69,11 +70,12 @@ Data and tools:
 | command | what it does |
 |---|---|
 | `./mg build-recast` | fetch and build Recast into `build/third_party/` (checked against a pinned SHA-256) |
-| `./mg all 246` | the data stages, `frame` to `brief` |
+| `./mg setup 246` | setup: the stages `frame` to `brief` (`all` still works) |
+| `./mg debrief 246` | ask the roles of a run that stopped and will not go on what got in their way, and close it (SPEC 34) |
 | `./mg compose 246 [--preview --role R]` | `map.svg` from the agents' files; `--preview` from a sandbox, into its `preview/` |
 | `./mg tone 246 [--lowest H] [--main H] [--highest H] [--clear]` | the heights the floor colours run between: show them, or set them in the cartographer's drawing (SPEC 23) |
 | `./mg check 246` | the report against the client map and the criteria (SPEC 13); it fails nothing, and a run no longer makes it by itself |
-| `./mg regress` | data stages and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |
+| `./mg regress` | setup and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |
 | `./mg extract -h`, `./mg trim -h` | the surveyor's tools (SPEC 16) |
 | `./mg zones [<zone> ...]` | writes `zones/<zone>/zone.json` again from the client and `metadata/`; keeps the names and marks people gave |
 | `./mg cut <zone>` | gives each object of a zone to one of its maps, finds where the maps meet, and lists what a person should look at (SPEC 32). A map's stages do it themselves when it is missing |
@@ -94,7 +96,7 @@ Data and tools:
 
 - **Top: completed maps**, cards in a row, the latest in front and the others behind it with a strip showing; a run not at work (stopped, or a folder with no `run.json`) is among them with a dashed edge. A card gives the map's total role time and its reviews.
 - **Middle: the maps at work**, a row each with four rectangles in the roles' order. An idle one shows its sessions' wall time and its last revision (r0 is the first pass, then one more for each time the reviewer sent it back), or a dash when it has not run. The role at work fills the rest of the row and glows: its name, time and revision, and under them its newest progress note (SPEC 29) on one line, which scrolls sideways when it does not fit, waits and starts again, and pauses under the mouse.
-- **Bottom: the queue**, in the order the runs get their places (`places.py`): a crashed agent's retry first, with an orange outline, then first come, first served. A card has the colour of the role it waits for; a wait for a usage limit says when it goes on. A run between two sessions (compose, the reviewer's cells, the data stages) has no ticket yet and comes after those that have one.
+- **Bottom: the queue**, in the order the runs get their places (`places.py`): a crashed agent's retry first, with an orange outline, then first come, first served. A card has the colour of the role it waits for; a wait for a usage limit says when it goes on. A run between two sessions (compose, the reviewer's cells, setup) has no ticket yet and comes after those that have one.
 - The title names the zones (their `zone.json`) with their number of runs, and how many places for agents are in use. Where the computer asks for less motion, nothing scrolls or pulses.
 - **The map picked.** Click a row or a card (`#<work root>/<zone>/<id>` links to it); the view stays on the map when its agent finishes. Its state, its four roles when it has no row at work, and the run's earlier progress notes, oldest first.
 - **The map.** The SVG the role at work is editing, redrawn as it changes: the surveyor's traced `walls.svg` (over the texture map), the cartographer's `drawing.svg`, the decorator's `drawing.svg` and `decor.svg` (each with its own toggle), and `map.svg` once composed. Elements added or changed since the last version flash thick and green and fade over 5 s; removed ones flash red and vanish (neither where less motion is asked for). Scroll to zoom toward the cursor and drag to pan; the zoom bar has a whole-map button. The texture map, height map, traced walls and the grid can be turned on.

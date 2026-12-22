@@ -239,6 +239,10 @@ class ByHand:
     def result(self, bundle, role):
         return {}
 
+    def fork(self, bundle, role, text):
+        from .debrief import Lost
+        raise Lost('its agent was started by hand')
+
     def transcript(self, bundle, role):
         from .run import agent_transcript
         from . import session as SN
@@ -316,7 +320,7 @@ def launch(bundle, role, launcher, out, repo='.'):
     SG.commit(S.folder_of(bundle, role), f'round {e.get("round", 1)}{part}: the sandbox as the {role} gets it')
     base = SG.head(S.folder_of(bundle, role))
     launcher.launch(bundle, role, text, out, repo)
-    SN.put(bundle, starting=None)
+    SN.put(bundle, starting=None, failed=None)
     P.start(bundle, role, base, repo)
 
 
@@ -410,6 +414,8 @@ def looked_enough(bundle, launcher, out, repo='.'):
             from .imgio import atomic_write
             os.makedirs(os.path.dirname(SN.done_path(bundle, S.REVIEWER)), exist_ok=True)
             atomic_write(SN.done_path(bundle, S.REVIEWER), '0\n')
+        if by.name != ByHand.name:                # by hand without a transcript this is how every review ends
+            SN.put(bundle, failed=L.why_stopped(bundle))
         raise Stop(f'{L.why_stopped(bundle)}: the coordinator decides\n  ' + '\n  '.join(L.commands(bundle)))
     send_back(bundle, got, launcher, out, repo)
     return False
@@ -568,6 +574,7 @@ def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, h
         while True:                               # compose, then an agent or a stop
             n = next_step(bundle)
             if n['step'] == 'coordinator':
+                SN.put(bundle, failed='; '.join([n['why'], *n.get('errors', [])[:3]]))
                 out.append(f'stop: {n["why"]}')
                 out += [f'  errors: {e}' for e in n.get('errors', [])[:10]] + [f'  {c}' for c in n['commands']]
                 trace = SN.crash(bundle)
@@ -620,8 +627,9 @@ def report(bundle, name, repo='.'):
 
 
 def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
-    """The end of a run (B.4): the review sheets, whose failure stops nothing, the PR's text in <run>/pr/, and run.json's
-    end. Opening the pull request is the coordinator's."""
+    """The end of a run (B.4): the review sheets, whose failure stops nothing, the debrief (debrief.py), run.json's end, and
+    the PR's text in <run>/pr/. Opening the pull request is the coordinator's."""
+    from . import debrief
     from . import session as SN
     from . import sheets
     from .run import write_pr
@@ -636,5 +644,7 @@ def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
     h = commit(bundle, 'review sheets', repo, [folder] if os.path.isdir(os.path.join(repo, folder)) else [])
     if h:
         out.append(f'committed {h} as the owner: review sheets')
-    SN.set_state(bundle, 'ended', end={'at': SN.now(), 'how': R.record(bundle)['loops'][-1]['end']['how']})
+    SN.put(bundle, failed=None)
+    more = debrief.of_map(bundle, out, repo)
+    SN.set_state(bundle, 'ended', **more, end={'at': SN.now(), 'how': R.record(bundle)['loops'][-1]['end']['how']})
     out.append(f'the PR\'s text: {write_pr(bundle)}')
