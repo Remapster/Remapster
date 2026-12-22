@@ -89,6 +89,7 @@ The other settings seldom move a line.
 
 - **Every walkable floor shows in some layer.** `extract cover` must pass: 98% of each layer's target and of the whole floor. This is the only gate. If it fails you get its report and go on.
 - `scenery` and `notfloor` take floor out of the count. Use them only for what is truly no floor, not for real floor that is hard to show.
+- **Read "Floor no picture shows" at the end of the cover, also when it passes.** The share misses a bridge nobody can reach, a small way no layer targets, and floor your cut took away. Look at each patch with `mg view` (its place is in px); `keep` the bridge, way or deck the game's map draws, or give it a layer. The list fails nothing.
 - The cover only measures what is visible from above. Judge by eye whether rooms and ways still read as one place.
 - Keep what the game's map draws, such as fountains, towers and stairways that leave the zone, as long as it hides no walkable floor. List in `handoff.json`, `for` the reviewer, each shape the game's map draws that your trim removes, and why ("the trusses over the canal: no floor under them").
 - Use few operations, each on a real object, with a `why` a person can check.

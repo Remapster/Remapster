@@ -64,6 +64,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from . import bake as B, imgio, reach as R
+from . import leftout as LO
 from . import made as MADE
 from . import notfloor as NF
 from . import zonefile
@@ -146,9 +147,10 @@ def scene(bundle, client=None, of=None):
 
 def floor_spans(bundle, trim=None, sc=None):
     """Every floor and water span of the main and sub-area bakes: dict of u, v (map units), h, source name, level,
-    reached (dry floor only), water, vehicle, notfloor and the bake cell i, j. Floor on a vehicle (the `trim`'s scenery
-    boxes) is not reached: it is not the place's floor. Nor is what a `notfloor` op or an `exclude` note marks
-    (notfloor.mark; only with a trim, {'layers': []} for the notes alone). `sc` saves loading the scene for ops by mesh."""
+    reached (dry floor only), was_reached (the same before the marks below), water, vehicle, notfloor and the bake cell
+    i, j. Floor on a vehicle (the `trim`'s scenery boxes) is not reached: it is not the place's floor. Nor is what a
+    `notfloor` op or an `exclude` note marks (notfloor.mark; only with a trim, {'layers': []} for the notes alone). `sc`
+    saves loading the scene for ops by mesh."""
     frame = bundle.frame()
     rz = R.load(bundle, ('level', 'reached'))
     names = ['main'] + [f'sa{k}' for k in sorted(int(k) for k in frame['client'].get('sub_area_dats', {}))]
@@ -175,6 +177,7 @@ def floor_spans(bundle, trim=None, sc=None):
         a = parts.pop(k)
         out[k] = a[0] if len(a) == 1 else np.concatenate(a)
     out['cell_u2'] = (float(cs) * frame['s']) ** 2
+    out['was_reached'] = out['reached'].copy()
     out['vehicle'] = np.zeros(len(out['u']), bool)
     for op in vehicles(trim or {'layers': []}):
         out['vehicle'] |= in_box(out['u'], out['v'], op['box']) & (
@@ -936,8 +939,8 @@ def summary_text(summs, tot=None, rooms=None):
 
 def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=None, rooms=True):
     """Coverage of every layer of `trim` (default zones' trim.json) and overall: (text, report dict, per-layer
-    (status, hider, visible, (render colour, None, None))). `rooms`: with the room table. `keep`, a dict, gets all
-    of it, for a `build` of the same trim."""
+    (status, hider, visible, (render colour, None, None))). `rooms`: with the room table and the floor no picture
+    shows (leftout.py). `keep`, a dict, gets all of it, for a `build` of the same trim."""
     from .texture import context
     frame = bundle.frame()
     sc = sc or scene(bundle, client)
@@ -945,24 +948,33 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=N
     sp = sp or floor_spans(bundle, trim, sc)
     own = ctx is None
     ctx = ctx or context()
-    summs, per = [], {}
+    summs, per, left = [], {}, None
     try:
         h_all = bare_heights(sc, sp, frame, ctx) if trim['layers'] else None
+        seen = np.zeros(len(sp['u']), bool)
         for lay in trim['layers']:
-            s, st, hd, vis, (rgb, _, _) = coverage(sc, lay, sp, frame, ctx, h_all=h_all)
+            s, st, hd, vis, (rgb, h, _) = coverage(sc, lay, sp, frame, ctx, h_all=h_all)
             summs.append(s)
+            if rooms:
+                seen |= LO.shown(h, sp, TOL)
             per[lay['name']] = (st, hd, vis, (rgb, None, None))      # build draws the colour; the rest is 134 MB
+        if rooms and trim['layers']:
+            try:
+                left = LO.report(sp, seen, frame['s'], h_all, TOL)
+            except Exception:                         # a report: a fault in it stops no surveyor
+                log.warning('no list of the floor no picture shows', exc_info=True)
     finally:
         if own:
             ctx.release()
-    text, report = cover_report(bundle, sc, sp, per, trim, summs, rooms)
+    text, report = cover_report(bundle, sc, sp, per, trim, summs, rooms, left)
     if keep is not None:
         keep.update(trim=trim, sc=sc, sp=sp, text=text, report=report, per=per)
     return text, report, per
 
 
-def cover_report(bundle, sc, sp, per, trim, summs, rooms=True):
-    """cover_all's (text, report) from its per-layer runs and summaries. The rooms are walkable.geojson's."""
+def cover_report(bundle, sc, sp, per, trim, summs, rooms=True, left=None):
+    """cover_all's (text, report) from its per-layer runs and summaries. The rooms are walkable.geojson's; `left`:
+    leftout.report's, which has no say in `passed`."""
     tot = overall(sp, [v[0] for v in per.values()])
     un = ~sp['reached']
     seen = np.any([v[2] for v in per.values()], axis=0) if per else np.zeros(len(un), bool)
@@ -974,8 +986,10 @@ def cover_report(bundle, sc, sp, per, trim, summs, rooms=True):
         report['rooms'] = room_report(bundle, sc, sp, per, trim)
     report['notfloor'] = NF.rows(sp)
     report['notfloor_u2'] = round(sp.get('notfloor_reached', 0) * sp['cell_u2'], 1)
+    if left:
+        report['left_out'] = left
     text = summary_text(summs, tot, report.get('rooms')) + NF.text(report['notfloor']) + \
-        f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}'
+        (LO.text(left) if left else '') + f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}'
     return text, report
 
 
@@ -1009,7 +1023,7 @@ def build(bundle, client=None, measured=None):
         text, report, per = [measured[k] for k in ('text', 'report', 'per')] if measured else \
             cover_all(bundle, sc=sc, sp=sp, ctx=ctx)
         if measured and redone:     # the spans and renders do not read walkable.geojson; only the rooms do
-            text, report = cover_report(bundle, sc, sp, per, trim, report['layers'])
+            text, report = cover_report(bundle, sc, sp, per, trim, report['layers'], left=report.get('left_out'))
         by_name = {s['layer']: s for s in report['layers']}
         with imgio.Encoders() as encoders:                       # one layer's maps encode while the next is drawn
             finish = []
