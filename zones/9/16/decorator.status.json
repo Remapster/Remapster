@@ -20,12 +20,30 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bfc34ac322135055fd3c417fefb49f2bc178db81",
+    "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+    "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+    "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+    "trim.json": "322add761be49a84236e444b99dab2930955dc5e",
+    "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "beaucedine-without-road",
-   "text": "The game's map prints Beaucedine Glacier at (938, 1538), below a road that runs south from the south group of rooms and ends at about (894, 1380). The drawing has neither the road nor that group (three-arms-missing), so the name stands alone on empty paper, without an arrow. If the south group is brought in, add the arrow from the road's end. If it stays out, decide whether the name should stay. The brief lists no exit to Beaucedine Glacier, so the label has no link.",
+   "id": "beaucedine-left-out",
+   "text": "The game's map prints Beaucedine Glacier at (938, 1538) with a road from the south rooms. The name is left out on purpose (F003): this map has no exit there, and the passage to the glacier stands on 9/8.",
    "applies_to": {
     "box": [
      802,
@@ -35,8 +53,6 @@
     ]
    },
    "for": [
-    "cartographer",
-    "surveyor",
     "reviewer"
    ],
    "units": "px",
@@ -78,6 +94,23 @@
    "outputs": {
     "decor.svg": "5fa28a0d0e7c76a4aa57cd8de0a34739ad2117fd",
     "labels.json": "e26b08ff6f498d04eb78afc6d2dbdce59c794355"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "bfc34ac322135055fd3c417fefb49f2bc178db81",
+    "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+    "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+    "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+    "trim.json": "322add761be49a84236e444b99dab2930955dc5e",
+    "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+   },
+   "outputs": {
+    "decor.svg": "5fa28a0d0e7c76a4aa57cd8de0a34739ad2117fd",
+    "labels.json": "9cf5a6fa9b800a9717242d89beff88e44d1da225"
    }
   }
  ]
