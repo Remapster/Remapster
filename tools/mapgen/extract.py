@@ -914,13 +914,16 @@ def build(bundle, client=None, measured=None):
         if os.path.basename(p)[:-5] not in keep:
             imgio.remove_image(folder, os.path.basename(p)[:-5])
     report['floor'] = len(write_floor(bundle, sp, per, trim))
+    from .geolines import settings as TS
     report['walls'] = write_walls(bundle, sc, sp, trim)
     bundle.write_json(report, OUT_DIR, 'cover.json')
     with open(bundle.path(OUT_DIR, 'cover.md'), 'w', encoding='utf-8') as fh:
         fh.write(text + '\n')
     MADE.record(bundle, 'extract')
+    tracing = TS.trim_changes(trim)
     bundle.log('extract', t0, layers=len(trim['layers']), visible=report['overall']['visible_share'],
-               passed=report['passed'], **({'walkable': 'redone'} if redone else {}))
+               passed=report['passed'], **({'tracing': json.dumps(tracing)} if tracing else {}),
+               **({'walkable': 'redone'} if redone else {}))
     return text, report
 
 
@@ -1073,10 +1076,14 @@ def parse(argv):
     p.add_argument('--diff', **({'nargs': 2, 'metavar': ('OLD', 'NEW')} if walls else
                                 {'nargs': '?', 'const': 'prev', 'metavar': 'N|prev'}),
                    help='cover: compare with cover run N or the previous one (default prev); '
-                   'walls: compare two walls.svg files OLD NEW')
+                   'walls: compare two walls.svg files OLD NEW (lines kept, moved, removed and added, and the line '
+                   'quality of each)')
     p.add_argument('--history', action='store_true', help='cover: list the kept cover runs')
     p.add_argument('--no-history', action='store_true', help='cover: do not keep this run in the history')
     p.add_argument('--preview', action='store_true', help='walls: trace into views/ (not the cache) with a PNG')
+    p.add_argument('--try', dest='tries', action='append', metavar='NAME=VALUE', help='walls --preview: a tracing '
+                   'setting to try without saving it, as waist_yalm=0.6 (again for more); prints what it changed '
+                   'against the defaults. The settings: mg trim -h')
     p.add_argument('--small', action='store_true', help='rooms: also list walkable pieces above level 0 under '
                    '20 yalm² (carts, crates, canopy tops: notfloor candidates), with an op to paste')
     p.add_argument('--flagged', action='store_true', help='rooms: only the rooms under 95%%')
@@ -1106,8 +1113,13 @@ def main(argv=None):
     logging.basicConfig(level=logging.WARNING, format='%(message)s')
     from . import extract_tools as XT
     if a.action == 'walls' and a.diff:
+        from .geolines import measure
         print(XT.walls_diff(*a.diff)[0])
+        for name, path in zip(('old', 'new'), a.diff):
+            print(f'line quality, {name} (geolines.measure):\n' + measure.text(measure.svg_quality(path)))
         return 0
+    from .geolines import settings as TS
+    tries = TS.parse(a.tries)
     b = Bundle(a.map)
     work = trim_arg(b, a.trim) if a.action in ('view', 'meshes', 'cover', 'probe', 'rooms', 'hidden', 'bare') or \
         (a.action == 'walls' and a.preview) else None
@@ -1228,12 +1240,12 @@ def main(argv=None):
               f'{b.map}: no water shows from above')
     elif a.action == 'walls':
         if a.preview:
-            text, svg_path, pngs = XT.walls_preview(b, read_trim(b, work), a.layer, a.box, views_folder(b))
+            text, svg_path, pngs = XT.walls_preview(b, read_trim(b, work), a.layer, a.box, views_folder(b), tries=tries)
             print(text)
             print('\n'.join([svg_path] + pngs))
             return 0
-        if a.trim or a.layer or a.box:
-            raise SystemExit('walls with --trim, --layer or --box traces a preview: add --preview (the cache\'s '
+        if a.trim or a.layer or a.box or tries:
+            raise SystemExit('walls with --trim, --layer, --box or --try traces a preview: add --preview (the cache\'s '
                              'walls.svg comes from zones\' trim only)')
         trim = read_trim(b)
         for name, st in write_walls(b, scene(b), floor_spans(b, trim), trim).items():

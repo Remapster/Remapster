@@ -18,6 +18,7 @@ import shapely
 from tools.mapgen.geolines import clean as C
 from tools.mapgen.geolines import detect as D
 from tools.mapgen.geolines import walls as W
+from tools.mapgen.geolines.settings import Tracing
 
 SVG = '{http://www.w3.org/2000/svg}'
 
@@ -397,6 +398,17 @@ class Parallel(unittest.TestCase):
         self.assertIsNone(W._LAYERS)
 
 
+class Alike(unittest.TestCase):
+    def test_one_geometry_with_two_settings_runs_the_city_wall_tracer_once(self):
+        tri = np.zeros((2, 3, 3))
+        layers = [SimpleNamespace(name='L0', tri=tri, k=0), SimpleNamespace(name='L1', tri=tri + 1, k=1),
+                  SimpleNamespace(name='L0', tri=tri, k=2)]
+        with mock.patch.object(W.CW, 'lines', return_value='city') as city, \
+                mock.patch.object(W, 'layer_lines', side_effect=lambda lay, fr, city=None: (lay.k, city)):
+            got = W.trace(layers, {'s': 1}, workers=1)
+        self.assertEqual((got, city.call_count), ([(0, 'city'), (1, None), (2, 'city')], 1))
+
+
 class Kept(unittest.TestCase):
     """A layer traced before comes from the map's cache; anything the trace depends on makes another key."""
 
@@ -429,7 +441,8 @@ class Kept(unittest.TestCase):
 
     def test_what_makes_it_another(self):
         self.trace([self.lay()])
-        for kw in ({'alpha': np.ones(2, bool)}, {'scenery': np.ones(2, bool)}, {'cut': np.zeros((4, 4))}):
+        for kw in ({'alpha': np.ones(2, bool)}, {'scenery': np.ones(2, bool)}, {'cut': np.zeros((4, 4))},
+                   {'walk': np.zeros((4, 4))}, {'floor': np.zeros((4, 4))}, {'tracing': Tracing(waist_yalm=0.5)}):
             self.assertEqual(self.trace([self.lay(**kw)])[1], 1, kw)
         self.assertEqual(self.trace([self.lay()], {**self.FRAME, 's': 2.0})[1], 1)
         self.assertEqual(self.trace([self.lay()], {**self.FRAME, 'record': {'off_x': 4, 'off_y': 0}})[1], 1)

@@ -38,6 +38,7 @@ import numpy as np
 
 from . import extract as X
 from .frame import project
+from .geolines import settings as TS
 
 FLAG = 0.95                 # rooms with less of their floor visible in some layer are flagged (R5, report only)
 SMALL_YALM2 = 20.0          # walkable pieces above level 0 smaller than this are candidates for notfloor (235's carts: 19)
@@ -299,8 +300,10 @@ def check_trim(trim):
             errs.append(f'{w}.name: two layers named {name!r}')
         if isinstance(name, str):
             seen.add(name)
-        errs += [f'{w}: unknown key {k!r} (name, why, target, exclude, ops)' for k in lay
-                 if k not in ('name', 'why', 'target', 'exclude', 'ops')]
+        errs += [f'{w}: unknown key {k!r} (name, why, target, exclude, ops, tracing)' for k in lay
+                 if k not in ('name', 'why', 'target', 'exclude', 'ops', TS.KEY)]
+        if TS.KEY in lay:
+            errs += TS.check(f'{w}.{TS.KEY}', lay[TS.KEY])
         if 'why' in lay and not isinstance(lay['why'], str):
             errs.append(f'{w}.why: text')
         for key in ('target', 'exclude', 'ops'):
@@ -339,9 +342,12 @@ def parse_path(path):
     return out
 
 
-def walk(trim, parts):
-    """(parent, key) for a path whose first part names a layer."""
+def walk(trim, parts, make=False):
+    """(parent, key) for a path whose first part names a layer. make: a layer without tracing settings gets the object
+    that holds them (`trim set L0.tracing.waist_yalm 0.6`)."""
     obj = X.layer_named(trim, parts[0])
+    if make and parts[1:2] == [TS.KEY] and len(parts) == 3:
+        obj.setdefault(TS.KEY, {})
     if len(parts) == 1:
         raise SystemExit('a path names something in a layer, as L0.why or L0.ops[1].h')
     for p in parts[1:-1]:
@@ -378,6 +384,8 @@ def show(trim, layer=None):
             for j, sel in enumerate(lay.get(key, [])):
                 lines.append(f'  {key}[{j}] {json.dumps(sel)}')
         lines += [op_line(i, op) for i, op in enumerate(lay.get('ops', []))]
+        if lay.get(TS.KEY):
+            lines.append(f'  {TS.KEY} {TS.text(lay[TS.KEY])}')
     return '\n'.join(lines) or 'no layers'
 
 
@@ -409,7 +417,7 @@ def edit(trim, action, args):
                 raise SystemExit(f'{args[0]} has no {key}[{i}]')
             del lay[key][i]
     elif action in ('set', 'unset'):
-        parent, key = walk(t, parse_path(args[0]))
+        parent, key = walk(t, parse_path(args[0]), action == 'set')
         if action == 'set':
             if isinstance(key, int) and not (isinstance(parent, list) and -len(parent) <= key < len(parent)):
                 raise SystemExit(f'no item [{key}] to set')
@@ -422,6 +430,9 @@ def edit(trim, action, args):
                 del parent[key]
             except (KeyError, IndexError, TypeError):
                 raise SystemExit(f'nothing at {args[0]} to unset') from None
+            for lay in t['layers']:
+                if lay.get(TS.KEY) == {}:
+                    del lay[TS.KEY]
     elif action == 'layer':
         sub = args[0]
         if sub == 'add':
@@ -1257,39 +1268,86 @@ def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_p
 
 # ---- walls ---------------------------------------------------------------------------------------------------------
 
-def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=None, px=1200):
+def near_box(lay, frame, box, pad=8.0):
+    """The layer with only the geometry and the floor within pad map units of a box (512 frame)."""
+    from .geolines import detect as D
+    uv = D.to_px(frame, lay.tri.reshape(-1, 3), 512).reshape(-1, 3, 2)
+    keep = ((uv[:, :, 0].max(1) >= box[0] - pad) & (uv[:, :, 0].min(1) <= box[2] + pad) &
+            (uv[:, :, 1].max(1) >= box[1] - pad) & (uv[:, :, 1].min(1) <= box[3] + pad))
+    x0, y0, x1, y1 = (int(round(v * 4)) for v in (box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad))
+
+    def cut(a):                                   # floor well inside the kept triangles' own reach only
+        if a is None:
+            return None
+        out = np.full_like(a, np.nan)
+        w = (slice(max(y0, 0), max(y1, 0)), slice(max(x0, 0), max(x1, 0)))
+        out[w] = a[w]
+        return out
+    return dataclasses.replace(lay, tri=lay.tri[keep], alpha=lay.alpha[keep], scenery=lay.scenery[keep],
+                               walk=cut(lay.walk), floor=cut(lay.floor))
+
+
+def tracing_diff(name, before, after, changed, ppy):
+    """What a layer's settings did to its lines against the defaults, as text."""
+    from .geolines import measure as M
+    q = [M.quality([ln.pts[:, :2] for ln in ls], [ln.closed for ln in ls], [ln.height() for ln in ls])
+         for ls in (before, after)]
+    short = [sum(ln.length() < TS.Tracing.shortest_line_yalm * ppy for ln in ls) for ls in (before, after)]
+    rows = [('lines', *(len(ls) for ls in (before, after))), ('length px', *(round(x['length_px']) for x in q)),
+            ('loose ends', *(x['free_ends'] for x in q)),
+            (f'pieces under {TS.Tracing.shortest_line_yalm:g} yalm', *short)]
+    return f'{name}: {TS.text(changed)}, against the defaults: ' + ', '.join(
+        f'{what} {a} -> {b} ({b - a:+d})' for what, a, b in rows)
+
+
+def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=None, px=1200, tries=None):
     """Traces the wall lines of the trim (one layer, or all) into views/: walls-<tag>.svg and a PNG of the lines over
-    the layer's texture; a whole trace also keeps its layers in the cache's geometry/traces/ for agent-out. With a box, only geometry near it is traced (lines at the box's edge may
-    be cut short). Returns (text, svg path, png paths)."""
+    the layer's texture; a whole trace also keeps its layers in the cache's geometry/traces/ for agent-out. With a box,
+    only geometry near it is traced (lines at the box's edge may be cut short). tries: tracing settings ({name: value})
+    over the trim's, for this preview only. Where a layer's settings are not the defaults the text says what they
+    changed. Returns (text, svg path, png paths)."""
     from PIL import ImageDraw
-    from .geolines import detect as D, walls as W
+    from .geolines import city_wall_tracer as CW, detect as D, walls as W
     from .texture import context
     frame = bundle.frame()
     sc = X.scene(bundle, client)
     sp = X.floor_spans(bundle, trim)
     t = resolve_names(trim, sc)
     if layer_name:
-        t = {**t, 'layers': [X.layer_named(t, layer_name)]}
+        X.layer_named(t, layer_name)                              # says which layers there are
+    if tries:
+        t = {**t, 'layers': [{**lay, TS.KEY: {**lay.get(TS.KEY, {}), **tries}} for lay in t['layers']]}
     groups, lines = [], []
-    layers = D.load_layers(sc, sp, t, frame)
-    whole = None if box is not None else W.trace(layers, frame, cache=bundle.path(*X.TRACES))      # agent-out's replay finds them
+    layers = D.load_layers(sc, sp, t, frame, layer_name)
+    t = {**t, 'layers': [lay for lay in t['layers'] if not layer_name or lay['name'] == layer_name]}
+    plain = [dataclasses.replace(lay, tracing=TS.Tracing()) for lay in layers if lay.tracing.changed()]
+    whole = base = None
+    if box is None:                                               # agent-out's replay finds them
+        got = W.trace(layers + plain, frame, cache=bundle.path(*X.TRACES))
+        whole, base = got[:len(layers)], {lay.name: g for lay, g in zip(plain, got[len(layers):])}
     for k, lay in enumerate(layers):
+        changed = lay.tracing.changed()
         if box is not None:
-            uv = D.to_px(frame, lay.tri.reshape(-1, 3), 512).reshape(-1, 3, 2)
-            pad = 8.0
-            keep = ((uv[:, :, 0].max(1) >= box[0] - pad) & (uv[:, :, 0].min(1) <= box[2] + pad) &
-                    (uv[:, :, 1].max(1) >= box[1] - pad) & (uv[:, :, 1].min(1) <= box[3] + pad))
-            lay = dataclasses.replace(lay, tri=lay.tri[keep], alpha=lay.alpha[keep], scenery=lay.scenery[keep])
-        ln, st = whole[k] if whole else W.layer_lines(lay, frame)
+            lay = near_box(lay, frame, box)
+            city = CW.lines(lay, frame)
+            ln, st = W.layer_lines(lay, frame, city)
+            was = W.layer_lines(dataclasses.replace(lay, tracing=TS.Tracing()), frame, city)[0] if changed else None
+        else:
+            ln, st = whole[k]
+            was = base[lay.name][0] if changed else None
         if box is not None:
             b = [x * 4 for x in box]
-            ln = [x for x in ln if (x.pts[:, 0].max() >= b[0]) and (x.pts[:, 0].min() <= b[2]) and
-                  (x.pts[:, 1].max() >= b[1]) and (x.pts[:, 1].min() <= b[3])]
+            ln, was = ([x for x in ls or [] if (x.pts[:, 0].max() >= b[0]) and (x.pts[:, 0].min() <= b[2]) and
+                        (x.pts[:, 1].max() >= b[1]) and (x.pts[:, 1].min() <= b[3])] for ls in (ln, was))
         groups.append((lay.name, ln))
         ck = st.get('check', {})
         lines.append(f'{lay.name}: {len(ln)} lines, {sum(x.length() for x in ln):.0f} px, '
                      f'{st.get("clean_rounds")} clean-up rounds, check {ck}, tidy {st.get("tidy")}, '
                      f'{st.get("seconds")} s')
+        if changed:
+            lines.append(tracing_diff(lay.name, was, ln, changed, frame['s'] * 4))
+    if tries:
+        lines.append(f'--try saves nothing: mg trim set <layer>.{TS.KEY}.<name> <value> does')
     tag = '-'.join([layer_name or 'all'] + ([f'{x:g}' for x in box] if box else []))
     folder = views or bundle.path(X.OUT_DIR, 'views')
     os.makedirs(folder, exist_ok=True)
@@ -1390,13 +1448,14 @@ def walls_diff(old_path, new_path, tol=1.5):
 
 def trim_main(argv=None):
     """`mg trim <map> <action> ...` (also `mg extract trim`): schema-checked edits of the surveyor's trim."""
-    p = argparse.ArgumentParser(prog='mg trim', description=trim_main.__doc__)
+    p = argparse.ArgumentParser(prog='mg trim', description=trim_main.__doc__, epilog=TS.help_text(),
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('map')
     p.add_argument('action', choices=['show', 'validate', 'add-op', 'rm-op', 'set', 'unset', 'add-sel', 'rm-sel',
                                       'layer', 'restore', 'history'])
     p.add_argument('args', nargs='*', help='add-op L JSON [AT] | rm-op L I | set PATH JSON | unset PATH | '
                    'add-sel L target|exclude JSON | rm-sel L target|exclude I | layer add NAME [JSON] | layer rm NAME '
-                   '| restore N | show [L]. A PATH names a layer first: L0.why, L0.ops[2].above, L0.target[0].h')
+                   '| restore N | show [L]. A PATH names a layer first: L0.why, L0.ops[2].above, L0.target[0].h, L0.tracing.waist_yalm')
     p.add_argument('--file', help='the trim to edit (default out/trim.json in the surveyor\'s sandbox)')
     p.add_argument('--dry-run', action='store_true', help='print the diff, write nothing')
     p.add_argument('--cover', action='store_true', help='run cover on the result (and keep it in the history)')

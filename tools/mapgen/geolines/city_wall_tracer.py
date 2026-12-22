@@ -1,0 +1,202 @@
+"""city-wall-tracer: built walls, from exact meetings of floor and wall in the textured geometry.
+
+A line is where a floor-ish triangle meets a wall-ish one (detect.meetings), kept where a wall stands WALL_UP over the
+floor or the floor ends over a drop (a ledge), or where the floor's rim runs out over nothing (detect.open_edges); with
+floor FLOOR_DEPTH in on one side, not BURIED under the floor above. The kept meetings are chained (clean.chain),
+straightened (clean.collinear), columns flattened (clean.columns), and lines too small to be walls dropped (sized).
+
+It keeps straight walls straight and corners sharp. On natural ground (a bank, a cliff, roots) its meetings come and
+go, and ray_tracer.py draws those walls instead; walls.layer_lines puts the two together.
+"""
+import logging
+import time
+
+import numpy as np
+import shapely
+
+from . import clean as C, detect as D
+
+log = logging.getLogger('mapgen')
+
+# Keep or drop, from the geometry alone.
+WALL_UP = 1.5         # yalm: a wall must stand this high over the floor it meets (stairs, kerbs, planters are lower)
+WALL_DOWN = 1.5       # yalm: a drop off a floor's edge this deep is a ledge or cliff; a step is not
+FLOOR_DEPTH = 1.5     # yalm: a line must have floor this far in on one side (a wall top or rail top has not)
+BURIED = 8.0          # yalm under the top surface (under the cut): deeper lines are hidden under the floor above
+FACE_PROBE = 1.0      # yalm off a line, away from its side-by-side partner, where the face test looks for floor
+FLOOR_BAND = 0.5      # yalm: ... at the line's height, give or take this
+SPUR = 1.0            # yalm: a dangling stub this short at a junction is a corner's tail or a bump's side
+MIN_LENGTH = 2.0      # yalm: shorter lines are posts, door jambs, furniture feet
+MIN_STUB = 3.0        # yalm: a line with one end on another line and one free: shorter is a jamb, a bench, a tick
+MIN_ALONE = 4.0       # yalm: a line touching no other: shorter is a crate side, a cart, a bench
+MIN_LOOP = 8.0        # yalm round: smaller closed lines are wells, posts, crates, planters
+TOUCH = 1.0           # px: an end this close to another line touches it
+NATURAL = 0.5         # share of a line along leaning faces that makes it a natural line
+LEAN_NEAR = 4.0       # px: evidence further from a point of a line says nothing about it ...
+VARY_NEAR = 10.0      # px: ... but the faces this near it (about 3 yalm) say whether its ground varies (detect.VARIED)
+NATURAL_SCALE = 2.0   # a natural line alone or with one free end must be this many times as long as a built one
+
+
+def sized(lines, ppy, natural=None):
+    """Drop lines too small to be walls, by length and by how they touch other lines. With `natural` (a flag per
+    line: it runs along leaning ground), returns (lines, flags), and a natural line must be NATURAL_SCALE times as
+    long when it touches one line or none (a tuft, a boulder's foot, a bump in the ground)."""
+    if natural is not None and not lines:
+        return lines, []
+    if not lines:
+        return lines
+    geoms = [shapely.LineString(ln.ring()[:, :2]) for ln in lines]
+    tree = shapely.STRtree(geoms)
+    out, flags = [], []
+    for i, ln in enumerate(lines):
+        L = ln.length() / ppy
+        if ln.closed:
+            if L >= MIN_LOOP:
+                out.append(ln)
+                flags.append(natural[i] if natural is not None else False)
+            continue
+        if L < MIN_LENGTH:
+            continue
+        touch = 0
+        for e in (ln.pts[0, :2], ln.pts[-1, :2]):
+            near = tree.query(shapely.Point(e), predicate='dwithin', distance=TOUCH)
+            touch += any(j != i for j in near)
+        k = NATURAL_SCALE if natural is not None and natural[i] and touch < 2 else 1.0
+        if L >= (MIN_ALONE, MIN_STUB, MIN_LENGTH)[touch] * k:
+            out.append(ln)
+            flags.append(natural[i] if natural is not None else False)
+    return (out, flags) if natural is not None else out
+
+
+def lines(layer, frame):
+    """(lines, stats, floors, solids, natural, lean) of one layer: the tracer's lines before the clean-up
+    rounds, the detect.Surfaces of its floor and of all its surfaces, whether each line is natural, and the Lean of
+    its meetings."""
+    st = {}
+    t0 = time.time()
+
+    def lap(name):
+        st.setdefault('t', {})[name] = round(time.time() - t0, 1)
+        log.info('  %s %s: %.1f s', layer.name, name, time.time() - t0)
+    floor, wall = D.classify(layer.tri)
+    floor &= ~layer.alpha & ~layer.scenery
+    wall &= ~layer.alpha & ~layer.scenery
+    m = D.meetings(layer.tri, floor, wall)
+    st['meetings'] = len(m.p0)
+    lap('meetings')
+    keep = D.below_cut(layer, frame, m.p0) & D.below_cut(layer, frame, m.p1)
+    st['under_cut'] = int(keep.sum())
+    idx = np.flatnonzero(keep)
+    mid = (m.p0[idx] + m.p1[idx]) / 2
+    walls = D.Walls(layer.tri, wall)
+    up = D.standing(walls, mid[:, :2], mid[:, 2], WALL_UP)
+    st['standing'] = int(up.sum())
+    rest = idx[~up]
+    floors = D.Surfaces(layer.tri, floor)
+    down = D.ledge(floors, m.p0[rest], m.p1[rest], WALL_DOWN, WALL_UP)
+    st['ledge'] = int(down.sum())
+    keep[:] = False
+    keep[idx[up]] = True
+    keep[rest[down]] = True
+    st['tall'] = int(keep.sum())
+    solids = D.Surfaces(layer.tri, ~layer.alpha & (D.normals(layer.tri)[1] > 1e-6))
+    e0, e1 = D.open_edges(layer.tri, floor, solids, WALL_DOWN, WALL_UP)
+    e_mid = (e0 + e1) / 2
+    e_keep = D.below_cut(layer, frame, e0) & D.below_cut(layer, frame, e1) & \
+        ~D.standing(walls, e_mid[:, :2], e_mid[:, 2], WALL_UP)       # a rim running on under a wall is not seen
+    e0, e1 = e0[e_keep], e1[e_keep]
+    st['open_edges'] = len(e0)
+    p0, p1 = np.vstack([m.p0[keep], e0]), np.vstack([m.p1[keep], e1])
+    n, _ = D.normals(layer.tri[m.wall[keep]])
+    lean = np.r_[np.degrees(np.arccos(np.clip(np.abs(n[:, 2]), 0, 1))), np.full(len(e0), 90.0)]   # face slope
+    ok = D.floored(floors, p0, p1, FLOOR_DEPTH, FLOOR_BAND)
+    p0, p1, lean = p0[ok], p1[ok], lean[ok]
+    st['bounds_floor'] = int(ok.sum())
+    mid = (p0 + p1) / 2
+    ok = mid[:, 2] >= solids.top(mid[:, :2], D.cut_at(layer, frame, mid)) - BURIED
+    p0, p1, lean = p0[ok], p1[ok], lean[ok]
+    st['not_buried'] = int(ok.sum())
+    lap('tests')
+    ppy = frame['s'] * 4          # px per yalm on the 2048 frame
+    a = np.c_[D.to_px(frame, p0), p0[:, 2]]
+    b = np.c_[D.to_px(frame, p1), p1[:, 2]]
+    inside = np.all((a[:, :2] >= 0) & (a[:, :2] <= 2048) & (b[:, :2] >= 0) & (b[:, :2] <= 2048), axis=1)
+    a, b, lean = a[inside], b[inside], lean[inside]     # scenery past the map's frame
+    lines = C.chain(a, b, ppy, SPUR * ppy)
+    st['chained'] = len(lines)
+    lap('chain')
+    lines = C.collinear(lines)
+
+    def is_floor(q, h):
+        r, sc = frame['record'], frame['s']
+        w = np.stack([(q[:, 0] / 4 + r['off_x']) / sc, -(q[:, 1] / 4 + r['off_y']) / sc], 1)
+        return floors.near(w, h, FLOOR_BAND, FLOOR_BAND)
+    lines, st['columns_flattened'], st['columns_cornered'] = C.columns(lines, is_floor)
+    lap('columns')
+    lines = C.collinear(lines)
+    ev = Lean(((a + b) / 2)[:, :2], lean)
+    lines, nat = sized(lines, ppy, ev.lines(lines))
+    st['sized'] = len(lines)
+    st['natural'] = int(sum(nat))
+    return lines, st, floors, solids, nat, ev
+
+
+class Lean:
+    """Where the traced faces lean (ground, a bank, roots) and where they are plumb (built): points on the 2048 px
+    frame and the slope of the face there (degrees; nan: known natural, as a ray tracer's line). A line is natural when at
+    least NATURAL of its px have leaning evidence (under detect.PLUMB_DEG) nearest (within LEAN_NEAR px) and that evidence
+    is known natural, or the leaning faces around it (within VARY_NEAR px) vary in slope (detect.VARIED)."""
+
+    def __init__(self, pts, slope):
+        self.pts, self.slope = np.asarray(pts, float).reshape(-1, 2), np.asarray(slope, float)
+        self.lean = ~(self.slope >= D.PLUMB_DEG)
+
+    def add(self, lines):
+        """More evidence: every px of these lines, known natural."""
+        q = [C._samples(ln)[0][:, :2] for ln in lines]
+        q = np.vstack(q) if q else np.zeros((0, 2))
+        return Lean(np.vstack([self.pts, q]), np.r_[self.slope, np.full(len(q), np.nan)])
+
+    def lines(self, lines):
+        if not len(lines) or not len(self.pts):
+            return [False] * len(lines)
+        from scipy.spatial import cKDTree
+        tree = cKDTree(self.pts)
+        out = []
+        for ln in lines:
+            P = C._samples(ln)[0][:, :2]
+            d, k = tree.query(P, distance_upper_bound=LEAN_NEAR)
+            ok = np.isfinite(d)
+            kk = k[ok][self.lean[k[ok]]]
+            if not len(kk) or len(kk) < NATURAL * len(d):
+                out.append(False)
+                continue
+            if np.isnan(self.slope[kk]).any():
+                out.append(True)
+                continue
+            around = np.unique(np.concatenate([np.asarray(q, int) for q in tree.query_ball_point(P, VARY_NEAR)]
+                                              + [kk]))
+            sl = self.slope[around]
+            sl = sl[sl < D.PLUMB_DEG]
+            out.append(bool(np.isnan(sl).any() or sl.std() >= D.VARIED))
+        return out
+
+
+def specks(lines, lean, ppy, shortest=MIN_ALONE * NATURAL_SCALE):
+    """Drop natural lines (Lean) that touch no other line at either end and are shorter than `shortest` yalm (a natural
+    line alone: Tracing.shortest_line_yalm): what the clean-up rounds leave of a bank's stray pieces. Returns (lines,
+    dropped)."""
+    if not lines:
+        return lines, 0
+    geoms = [shapely.LineString(ln.ring()[:, :2]) for ln in lines]
+    tree = shapely.STRtree(geoms)
+    nat = lean.lines(lines)
+    out = []
+    for i, ln in enumerate(lines):
+        if not ln.closed and nat[i] and ln.length() < shortest * ppy:
+            lone = all(not any(j != i for j in tree.query(shapely.Point(e), predicate='dwithin', distance=TOUCH))
+                       for e in (ln.pts[0, :2], ln.pts[-1, :2]))
+            if lone:
+                continue
+        out.append(ln)
+    return out, len(lines) - len(out)

@@ -98,6 +98,15 @@ Each needs the ones before it; `frame` alone resets what later stages add to `fr
 | `refs` | the client's own map and its shift against the data |
 | `brief` | the facts and notes the cartographer reads |
 
+## Wall lines
+
+`extract` traces the wall lines the cartographer starts from (`walls.svg`, SPEC 30) with two tracers, both on every layer:
+
+- **city-wall-tracer**, for built walls: exact lines, where a floor and a wall of the game's geometry meet.
+- **ray-tracer**, for natural walls and cliffs: lines through the points that rays hit, sent out from the edge of the walkable floor.
+
+A layer of `trim.json` may change how, in its optional `tracing` object; the defaults do for most maps. `./mg trim -h` lists the settings, `./mg extract walls 246 --preview --layer L0 --try waist_yalm=0.6` tries one without saving it, and `./mg trim 246 set L0.tracing.waist_yalm 0.6` saves it.
+
 ## Where things go
 
 - **Committed**, in `zones/<zone>/map<N>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `<role>.notes.json` (people's), `<role>.status.json`, `findings.json`, `notes/<role>.md`. Also the review sheets, the `generated` section of `metadata/ornaments/<map>.json`, and per-map settings in `metadata/mapgen/<map>.json` (`params`, and `hidden`: ids `compose` hides).
