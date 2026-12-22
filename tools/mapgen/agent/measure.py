@@ -385,12 +385,16 @@ def outline(a):
     order = [i for _, i in sorted(zip(-counts, ids)) if want is None or i == want]
     eps = a.tol * s
     out, small = [], 0
+    from scipy import ndimage
+    at = ndimage.find_objects(lab + 1)            # each floor's own window: a scan of the whole box per floor took 50 s
     for n, i in enumerate(order):
-        m = lab == i
+        w = at[i]
+        m = lab[w] == i
+        here = origin[0] + w[1].start / k, origin[1] + w[0].start / k
         if want is None and m.sum() / (k * k) / (s * s) < a.min_area:
             small += 1
             continue
-        rep, _ = floor_report(m, f, k, origin, s, eps, a.min_area, a.box)
+        rep, _ = floor_report(m, f[w], k, here, s, eps, a.min_area, a.box)
         out.append({'n': n + 1, **rep})
     data = {'layer': a.layer, 'box': list(a.box), 'climb': climb, 'tol': a.tol, 'px_per_yalm': s, 'floors': out,
             'left_out': small, 'not_floor': off}
