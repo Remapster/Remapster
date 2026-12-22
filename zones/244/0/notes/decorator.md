@@ -1,21 +1,13 @@
-# Decorator, map 244 (Upper Jeuno), round 1
+# Upper Jeuno, decor, round 1
 
-No notes and no findings this round. There is no water on this map.
+No notes and no open findings. No water on this map.
 
-## Landmarks
-- Gold building fills, as the game map draws them: shops 444 to 452 (the room outline, filled). Also the roof blocks with no floor: two X-marked roofs (nw, ne), blocks e1, e2, w1 and w2, and the block over wall-38.
-- Outlined terraces the game map draws: the fork-shaped terraces ne and w, and the sw terrace with its small octagonal well.
-- The great tower rings south-east: four arcs following the game map, cut where they would cross the floor.
+- Landmarks of the game's map: the two square clock towers with their crossed roofs, all gold blocks, the small block south of the eatery, the temple's roof line, the square in the tower hall, and the five rings round the tower with their two cross walls.
+- Names: all seven shops, Artisan Bridge and the four exits. The shop names keep the large type (F003) and Chocobo Stables stands east of the street on open paper (F002).
+- Labels printed across a grid line on the game's map (Viette's, Infirmary, Temple, Residential Area) are moved between the lines.
+- Batallia Downs stands west of the drawn road, which runs through the printed place.
+- Left out: stairs and doors, and the shop icons. No small decorations are drawn; the game's map has none.
 
-## Labels
-From the game map: M & P's Market, Chocobo Stables, Viette's Finest Weapons, Durable Shields, Marble Bridge Eatery, Infirmary Monberaux, Temple of the Goddess, Artisan Bridge. I moved the exit labels to sit between grid lines.
-
-## What I am unsure of
-- I matched Viette's Finest Weapons to room 445 and Temple of the Goddess to room 449 by where the game map's leaders end. The weaponshop marker stands far east at (1162, 902).
-- The tower arcs are fitted by eye from the blurry game map.
-- Shops 450, 451, 452 and the auction house have no name on the game map, so they have no label.
-
-## Round 2
-- F003: all shop labels set to building type and placed on open paper where the game map prints them, with long leaders into their rooms. F002 went with it: the stables label is now east of the street.
-- F001: Batallia Downs is now two lines, shifted west off the context road.
-- Unsure: the label format has no italic field, so Temple of the Goddess is not in italics. Five leaders still cross both the room outline and the street edge (see handoff leaders-cross-street-edge).
+Unsure of:
+- Artisan Bridge is small (type door) and crosses the grid line x=832; the piers leave no room for more.
+- The rings are circles fitted by eye to the game's map, good to a few px. The texture shows the core ring further out; the game's map is followed.

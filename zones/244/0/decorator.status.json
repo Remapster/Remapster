@@ -5,105 +5,33 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "4d1312f36af6f96ea54830a9fea1dad62399e862",
-    "edges.geojson": "4fa5ffc52280b773a7911d752bd5491bf1338fa7",
+    "drawing.svg": "cf95b6f8673f6ecc2791f641919fd1faad7bea98",
+    "edges.geojson": "c3c61bb1dfa226531b6554b9f7da7630e149c7f5",
     "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
-    "frame.json": "5bf50dd3a1cdad392c30ba0021ce46d69dc68fbd",
-    "trim.json": "8b515b8507ec5daca1cf7aa83a0d5c4e19ee328e",
-    "walkable.geojson": "c26d94cca93e33b197734361592bb512bafb2b76"
+    "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
+    "trim.json": "a9fedb9f84c22f74f919bc86fddf31b021cf9e98",
+    "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-20",
-   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
-   "inputs": {
-    "drawing.svg": "4d1312f36af6f96ea54830a9fea1dad62399e862",
-    "edges.geojson": "4fa5ffc52280b773a7911d752bd5491bf1338fa7",
-    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
-    "frame.json": "5bf50dd3a1cdad392c30ba0021ce46d69dc68fbd",
-    "trim.json": "8b515b8507ec5daca1cf7aa83a0d5c4e19ee328e",
-    "walkable.geojson": "c26d94cca93e33b197734361592bb512bafb2b76"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "gold-over-gap-ne",
-   "text": "bldg.gap-ne fills wall-38 gold. The cartographer calls wall-38 an open gap between buildings, but the game map draws a gold block there, so I filled it as the game does. The light well wall-39 is left unfilled.",
-   "applies_to": {
-    "box": [
-     995,
-     935,
-     1055,
-     1005
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "tower-rings-from-gamemap",
-   "text": "The tower rings south-east (tower.ring-*) follow the game map's arcs, fitted as circles by eye. They are cut where they would cross drawn floor. They will not match the texture's tower_a2 and tower_b2 pieces exactly.",
-   "applies_to": {
-    "box": [
-     976,
-     1200,
-     1730,
-     1870
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "leaders-cross-street-edge",
-   "text": "Each shop here sits inside a building's wall mass, so a leader to a label off the street crosses the room outline and the street edge (M & P's Market, Chocobo Stables, Viette's Finest Weapons, Infirmary Monberaux, Temple of the Goddess). The game map's own leaders cross the same lines. No label fits on the street beside these shops.",
-   "applies_to": {
-    "box": [
-     700,
-     600,
-     1240,
-     1420
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "artisan-bridge-slanted",
-   "text": "Artisan Bridge is turned 59 degrees along the street, as the game map prints it. Grid lines cross it, which a slanted street name cannot avoid. It is set one type smaller (door) to fit between building 452 and wall-3.",
+   "id": "artisan-bridge-label",
+   "text": "The Artisan Bridge label is type door and stands about 60 px up the street from where the game's map prints it: two piers of the drawing stand in the printed place. No turned label of this length fits between two vertical grid lines, so it crosses x=832, as the game's own crosses a grid line.",
    "applies_to": {
     "box": [
      815,
-     865,
-     950,
-     1060
+     870,
+     930,
+     1030
     ]
    },
    "for": [
@@ -111,42 +39,79 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gold-on-rooms",
+   "text": "The gold fill follows each room's drawn outline, so it is a little smaller than the game map's blocks, and the narrow strips between a room and the street wall stay floor. The stables (room 443) have no gold: the game's map draws none, the room lies under the street.",
+   "applies_to": {
+    "box": [
+     715,
+     756,
+     1207,
+     1281
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rings-cut-at-roads",
+   "text": "The tower rings are cut where the drawn roads and the residential corridor pass over them, so nothing looks like a barrier on a road.",
+   "applies_to": {
+    "box": [
+     990,
+     1200,
+     1715,
+     1860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "viette-leader",
+   "text": "The game's leader to Viette's runs over two closed blocks. Ours leaves the shop beside its door and crosses the east court, and the label is about 80 px lower than printed.",
+   "applies_to": {
+    "box": [
+     980,
+     880,
+     1520,
+     1030
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "drawing.svg": "4d1312f36af6f96ea54830a9fea1dad62399e862",
-    "edges.geojson": "4fa5ffc52280b773a7911d752bd5491bf1338fa7",
+    "drawing.svg": "cf95b6f8673f6ecc2791f641919fd1faad7bea98",
+    "edges.geojson": "c3c61bb1dfa226531b6554b9f7da7630e149c7f5",
     "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
-    "frame.json": "5bf50dd3a1cdad392c30ba0021ce46d69dc68fbd",
-    "trim.json": "8b515b8507ec5daca1cf7aa83a0d5c4e19ee328e",
-    "walkable.geojson": "c26d94cca93e33b197734361592bb512bafb2b76"
+    "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
+    "trim.json": "a9fedb9f84c22f74f919bc86fddf31b021cf9e98",
+    "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
    },
    "outputs": {
-    "decor.svg": "a90619476dafd5aa26cc346733aa4a819ce656fc",
-    "labels.json": "41c911a2287f24443daa13caa6e59c93d14185a9"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-20",
-   "what": "pipeline run",
-   "inputs": {
-    "drawing.svg": "4d1312f36af6f96ea54830a9fea1dad62399e862",
-    "edges.geojson": "4fa5ffc52280b773a7911d752bd5491bf1338fa7",
-    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
-    "frame.json": "5bf50dd3a1cdad392c30ba0021ce46d69dc68fbd",
-    "trim.json": "8b515b8507ec5daca1cf7aa83a0d5c4e19ee328e",
-    "walkable.geojson": "c26d94cca93e33b197734361592bb512bafb2b76"
-   },
-   "outputs": {
-    "decor.svg": "a90619476dafd5aa26cc346733aa4a819ce656fc",
-    "labels.json": "a6567165420ea9daa49449fb72e633c23fc1a09c"
+    "decor.svg": "5152f7b44d2433ad2db912639b667373c3a146c9",
+    "labels.json": "e4e84b93fb408c4af604a58251ab037008aa2875"
    }
   }
  ]

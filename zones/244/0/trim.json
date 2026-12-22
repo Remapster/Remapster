@@ -2,8 +2,8 @@
  "format": "remapster-trim/1",
  "layers": [
   {
-   "name": "L0",
-   "why": "the street, the bridge and every shop",
+   "name": "street",
+   "why": "Artisan Bridge, its shops, the sunken stables yard and the tower plaza",
    "target": [
     {
      "source": "main"
@@ -15,41 +15,49 @@
    "exclude": [
     {
      "source": "sa443"
-    },
-    {
-     "source": "main",
-     "box": [
-      216,
-      200,
-      244,
-      244
-     ],
-     "h": [
-      -9,
-      -3
-     ]
     }
    ],
    "ops": [
     {
      "op": "cut",
      "above": 3,
-     "why": "roofs over the street and the shops"
+     "why": "roofs, upper storeys, arches and tower tops over the street and the shops"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "tou01",
+      "tou02",
+      "tou02b"
+     ],
+     "why": "the two square towers beside the bridge: the game map draws them, no walkable floor under them"
     },
     {
      "op": "keep",
      "ids": [
-      "0:411",
-      "0:413",
-      "0:415"
+      "0:98"
      ],
-     "why": "the outer rings of the great tower south-east (tower_a2, tower_b2), which the game map draws as arcs; no floor under them"
+     "why": "the closed shop block east of Viette's: the game map draws it, no walkable floor under it"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:55"
+     ],
+     "why": "the awning over the stables door, not a floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_ju_w02_h"
+     ],
+     "why": "the tops of the potted trees at the item shop and the temple steps, not a floor"
     }
    ]
   },
   {
-   "name": "L1",
-   "why": "the chocobo stables and the ramp down to them, sunk under the street",
+   "name": "stables",
+   "why": "the Chocobo Stables room, which lies under the street at -8",
    "target": [
     {
      "source": "sa443"
@@ -57,50 +65,22 @@
     {
      "source": "main",
      "box": [
-      216,
-      200,
-      244,
-      244
+      220,
+      217,
+      247,
+      242
      ],
      "h": [
-      -9,
-      -3
+      -8.4,
+      -4.6
      ]
     }
    ],
    "ops": [
     {
      "op": "cut",
-     "above": 3,
-     "why": "the street deck and the stable ceiling over the stables"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      225.1,
-      225.2,
-      228.1,
-      228.4
-     ],
-     "h": [
-      -6.15,
-      -3.35
-     ],
-     "why": "the canopy (tento) over the stable ramp"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      224.5,
-      224.3,
-      226.7,
-      225.9
-     ],
-     "h": [
-      -5.05,
-      -3.65
-     ],
-     "why": "the top of the stable entrance frame (iriguti)"
+     "h": -4.5,
+     "why": "the street and everything on it, over the stables room"
     }
    ]
   }
