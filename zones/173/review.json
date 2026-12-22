@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "173",
- "next_id": 15,
+ "next_id": 16,
  "rounds": [
   {
    "loop": 1,
@@ -20,6 +20,20 @@
     "173/1": 2,
     "173/2": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T10:13Z",
+   "reviewed": {
+    "173/1": "b3ceed0e959d0349d8c20f1ccea71d6117fc3913",
+    "173/2": "e16b570f35de063afe926ee672124d3432af7607",
+    "173/3": "03664919860b861fe0d48dc48a36bf051f325d8c",
+    "173/4": "2ccbf4e0568b20465fab28bc7a7b3fd1c59a0461",
+    "173/5": "b87f657c2930efabda0f0c0c5c20d5cb7be84e59"
+   },
+   "summary": "Maps 1 and 2 now fit together: the great hall has one tone across the seam, the two pits are brown on both, and all six openings of map 2 show the way on. Nothing worse than low is left: the pits, pools and clams of maps 3, 4 and 5 still differ from the others, and the south pit at the seam meets the wall on map 1 but not on map 2.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -42,7 +56,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The two pits at the east end are drawn as water",
@@ -54,6 +68,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both holes are brown pits with no ripples and match the pair on map 173/1."
     }
    ]
   },
@@ -73,7 +94,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "No way on is drawn at the six openings to the other maps",
@@ -85,6 +106,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six openings now have a short way on with thin sides that fades out, as on the maps they lead to."
     }
    ]
   },
@@ -105,7 +133,7 @@
    ],
    "severity": "med",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The main hall is darker here than where it goes on in map 2",
@@ -117,6 +145,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The hall has the plain floor colour on this map and on 173/2, so the seam at (256, 1217) shows no change; the patches on the bridges and the tone edge are gone."
     }
    ]
   },
@@ -137,7 +172,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "No dashed hall walls under the two rock bridges",
@@ -149,6 +184,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The hall's walls run on under both bridges as dashes, as on 173/2 and 173/5."
     }
    ]
   },
@@ -168,7 +210,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The way to Eastern Altepa Desert curls west under a north arrow",
@@ -180,6 +222,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The way on goes straight north from the wall ends and the arrow goes on from it."
     }
    ]
   },
@@ -199,7 +248,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Eastern Altepa Desert is centred, Western Altepa Desert is not",
@@ -211,6 +260,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both lines are flush left, as Western Altepa Desert on 173/5."
     }
    ]
   },
@@ -245,6 +301,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The map has not changed: the four pits are still dark brown, while 173/1 and now 173/2 have the lighter brown."
     }
    ]
   },
@@ -277,6 +340,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The map has not changed: the two pits are still pale tan, while 173/1 and now 173/2 have the brown."
     }
    ]
   },
@@ -322,6 +392,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The map has not changed: the fifteen small pools are still green."
     }
    ]
   },
@@ -353,6 +430,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The map has not changed: there are still no thin sides at (1185, 1472). The other side, on 173/2 at (960, 960), has them now."
     }
    ]
   },
@@ -372,7 +456,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The clam is a bare ring; map 2 draws it as a shell",
@@ -384,6 +468,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The clam is a ribbed shell of about the size of the one on 173/2. It has a light fill and the other has none, which does not matter at this size."
     }
    ]
   },
@@ -415,6 +506,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The map has not changed: the clam is still a bare ring, while 173/1 and 173/2 have a ribbed shell."
     }
    ]
   },
@@ -446,6 +544,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The map has not changed: the clam is still a filled dot, while 173/1 and 173/2 have a ribbed shell."
     }
    ]
   },
@@ -469,7 +574,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Only this map has boulders in its hall",
@@ -478,6 +583,45 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The five boulders are gone. The two rocks now at (558, 1150) and (531, 1114) stand for tall outcrops one walks round, which is another thing and fine."
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "173/2",
+   "agent": "cartographer",
+   "cell": "N-8",
+   "box": [
+    1712,
+    998,
+    1748,
+    1020
+   ],
+   "ids": [
+    "wall-t3089e",
+    "wall-t62aa1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "A gap shows between the south pit and the wall, where nobody can pass",
+   "text": "Here a strip of floor about 8 px wide runs between the pit's south edge at (1730, 1005) and the hall's wall at (1730, 1014), as if one could walk round the pit. The walkable floor breaks off there, at about x 1728 to 1741: the pit's rim goes straight up into the cave wall. Map 173/1 now draws the same pit, at its (196, 1238), joined to the wall, and the game's map has it so too. Let the pit's south side meet the wall here, so the only way past is between the two pits.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
