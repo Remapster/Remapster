@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "246/0",
- "next_id": 20,
+ "next_id": 21,
  "rounds": [
   {
    "loop": 1,
@@ -97,6 +97,76 @@
     "decorator:terminal-counters": "followed"
    },
    "summary": "The map is clear and complete. The eight terminal rooms are now filled, walled floor with their counters, and the way from the street through the halls and rooms to the docks can be followed without a break. Nothing new is wrong."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-22T12:00Z",
+   "reviewed": {
+    "decor.svg": "38169c699057d83389cd53bf6ab887ad812b20b4",
+    "drawing.svg": "8fa2e0160357879be2376a8b7718f6d6f959c21c",
+    "labels.json": "9f8e15229a7d4ab4621d9fe6f3fe1385fcc25c65",
+    "map.svg": "641a7c3309ca65d1a2f2be609031d858b76b3b61"
+   },
+   "coverage": {
+    "G-4": "north-west arm of the San d'Oria dock wall closed at y 524, water fades out beyond; clean",
+    "H-4": "east arm closed at y 524, San d'Oria label clear between the grid lines; clean",
+    "I-4": "west arm of the Kazham dock closed at y 524, Kazham label left of the grid line x 1216; clean",
+    "J-4": "east arm closed at y 524, water fades out; clean",
+    "F-5": "way to Qufim Island open past z6u4, short faint floor and arrow; clean",
+    "E-6": "gatehouse follows the texture; the four _ou5 doors stand in beam pillars against the side walls, no way through there, so shut is right",
+    "F-6": "passage from the gatehouse to the exit open and filled; clean",
+    "G-5": "quay and gangway platform follow the texture; platform open to the pit where the ship docks; wall-t2fc5a starts free at y 694 because the quay rises over the ledge there, fine",
+    "H-5": "far ledge is the unreachable island of the handoff dock-ledges, San d'Oria label clear; clean",
+    "G-6": "curve of quay, ledge and dock wall joins well; clean",
+    "H-6": "ramp from the corridor to the quay is open, dock wall top meets the corridor; clean",
+    "I-5": "Kazham quay and platform as at San d'Oria, open where the ship docks; label clear of grid and quay; wall-tf924a starts free on purpose",
+    "J-5": "far ledge is the unreachable island of the handoff dock-ledges; clean",
+    "I-6": "quay curve and ramp to the corridor open; clean",
+    "J-6": "ledge and dock wall top join the corridor; clean",
+    "E-7": "great ring and the two north arcs meet and stop at the Qufim way; clean",
+    "F-7": "Qufim way open along its length, arcs end on its walls; clean",
+    "E-8": "way to the Residential Area open, steps in at x 659 as in the texture, nothing drawn past the exit; clean",
+    "F-8": "ring.inner-south-e stops short of the bridge wall; tower crossing open on all four sides, ornament and court block there",
+    "G-7": "west side of terminal room 470 and its hall, solid walls and counters; outer ring arc meets the bridge; clean",
+    "H-7": "rooms 470 and 495 filled and walled, all four doors open, counters sit as in the texture and leave the doors free; hall opens to the stair at x 950 to 969",
+    "G-8": "the three islands are the railed-off strips and the ledge of the brief, no way in; stair opening at x 948 to 965 is right; the Duty-Free leader crosses the street edge, a double line here, as on the game's map, fine",
+    "H-8": "wall-t6aaaf and wall-t2b50d end free at x 1008 because the stairs turn round them there; the 3.8 yalm drops at x 994 are the roof over the lower flight, the port heights run smoothly; Duty-Free Shop open at _6uh, passage dashed; clean",
+    "I-7": "rooms 473 and 498 filled and walled with their counters, doors open; Air Travel Agency label clear of the walls; clean",
+    "J-7": "room 498 and the hall opening at x 1226 to 1240 as in the texture; clean",
+    "I-8": "both stair railings open at the end one steps in, passage and stables under the street in dashed and thin lines, _6ui open; the 4 px beside the street wall at 1118,990 is railing along wall, no way",
+    "J-8": "stair opening at x 1231 to 1248 right; stables outline with its east nook as in the texture; the leader crosses the double street edge as on the game's map, fine",
+    "K-8": "gate to Sauromugue Champaign open between its two blocks, their shape as in the texture; clean",
+    "L-8": "bridge fades out past the zone line, arrow in line with it; clean",
+    "E-9": "great ring and south arcs meet as on the game's map and stop at the road; clean",
+    "F-9": "road to Lower Jeuno open past z6u2 and drawn faintly as a way beyond; arcs stop at it; clean",
+    "E-10": "the road fades at y 1284 as the brief lists it, arrow carries on in line; clean",
+    "F-10": "great ring wall to the south-west as on the game's map; clean",
+    "G-9": "west side of the hall and room 496, walls and counters right; Duty-Free leader runs clear of all walls; clean",
+    "G-10": "dock wall top, ledge and pit edge follow the texture; leader 31 px clear of the wall; clean",
+    "H-9": "rooms 496 and 471 filled and walled, four doors open, counters right; hall opens to the stair at x 950 to 969; clean",
+    "H-10": "ramp to the Bastok quay open at x 991 to 999, walls beside it closed as the heights show; clean",
+    "I-9": "rooms 497 and 472 filled and walled, counters and doors as at the other pairs; label clear of the walls; clean",
+    "J-9": "room 472 and the hall opening to the stair at x 1226 to 1240 open; Chocobo leader well clear; clean",
+    "I-10": "ramp to the Windurst quay open at x 1196 to 1204, ledge and dock wall join; clean",
+    "J-10": "quay curve, ledge and dock wall top join well; clean",
+    "G-11": "far ledge of the Bastok dock, the unreachable island of the handoff dock-ledges; clean",
+    "H-11": "platform open to the pit where the ship docks, quay end at y 1456 as in the texture; wall-t527f0 ends free at y 1354 because the quay sinks to the ledge there; label clear",
+    "G-12": "west arm closed at y 1523, water fades out; clean",
+    "H-12": "east arm closed at y 1523, Bastok label clear of the vertical grid lines; clean",
+    "I-11": "far ledge of the Windurst dock, the unreachable island of the handoff dock-ledges; label clear; clean",
+    "J-11": "platform open to the pit where the ship docks; wall-tbb1fd ends free at y 1354 because the quay sinks to the ledge there; clean",
+    "I-12": "arms closed at y 1523, Windurst label ends left of the grid line x 1216; clean",
+    "J-12": "east arm closed at y 1523, water fades out; clean"
+   },
+   "notes": {
+    "surveyor:airship-decks": "followed: no cabin or deck of an airship shows in the pictures, the four pits are empty",
+    "surveyor:terminal-rooms": "followed: all eight terminal rooms show open from above in the port layer",
+    "cartographer:airship-decks": "followed: no airship is drawn, the four pits stay open and each platform is open towards its pit",
+    "cartographer:terminal-rooms": "followed: the eight rooms are filled floor with solid walls, open at all sixteen doors",
+    "decorator:terminal-counters": "followed: all eight rooms have their four counters, in the shape and place the port heights show, and none stands in a door"
+   },
+   "summary": "The map is clear and complete. All four exits, the halls, the eight terminal rooms and the four docks can be followed from the street without a break, and every name and landmark of the game's map is there. One small blemish: a ring arc stops just short of the bridge."
   }
  ],
  "findings": [
@@ -1037,6 +1107,36 @@
      "at": "2026-12-22T11:44Z",
      "text": "fresh run",
      "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "agent": "decorator",
+   "cell": "F-8/d4",
+   "box": [
+    818,
+    1062,
+    834,
+    1082
+   ],
+   "ids": [
+    "ring.inner-south-e"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 1,
+   "title": "The inner ring arc stops just short of the bridge wall",
+   "text": "ring.inner-south-e ends free at (825.3, 1072), about 4 px west of the corner of the bridge wall at (829, 1072), so a thin slit and a square loose end show there. Its twin in the north, ring.inner-north-e, meets the wall at (829, 986), and the game's map runs the south arc into the bridge too. Right: carry the end of the arc to the wall corner at (829, 1072). Keep the rest of the arc as it is.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
