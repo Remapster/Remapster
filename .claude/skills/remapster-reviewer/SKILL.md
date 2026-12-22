@@ -23,6 +23,8 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `walls.svg`, `texturemap.<layer>.webp`, `heightmap.<layer>.webp`, `rooms.geojson`: the data. A wall that several layers have is in `walls.svg` once: `data-also` names the other layers, and `--layer` finds it on each.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
 - `gamemap.webp`: the game's own map. `xi` shows it lined up, as `original`.
+- `gone.md`, with `gone.webp` and `gone-close.webp`, where `origin/master` has an earlier generated map of this one: what that map had and this one has nothing near, the largest first.
+  For your information only: it needs no answer per place. The old map may be wrong, so check a place against the game's map before you raise it.
 - `rules/<role>/`: what each role is told to do. Read it before the first review, and again before you call something a fault that may be a rule, such as stacked rooms whose outlines cross, or dashed walls under a bridge.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
@@ -30,7 +32,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 
 ## How to work
 
-1. Read `round.json`, the notes, the brief and the open findings.
+1. Read `round.json`, the notes, the brief, the open findings and `gone.md` where there is one.
 2. Look at the whole map once, as a player who wants to find a way.
 3. Go through the cells. In reviews 1 and 8, every drawn cell. In between, and in the one review after a zone review, the changed cells (their neighbours are in the list), the place of every open finding, and of every new note and handoff. `START.md` lists them.
    - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` of every one. When the map raises a question, open `sheet.webp` beside it (heights, texture, the game's map) before you judge; mg counts only the map. If it says a picture FAILED, `./mgpy skill/cells.py blocks H-8` tries that one again; the others stay.
