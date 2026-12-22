@@ -1,14 +1,12 @@
-# Decorator, 173/2, round 1
+# Decorator, 173/2, round 2
 
-No notes or findings to answer.
-
-- Water: the two stream openings and the seven small pools, each on the shape the floorplan cuts out.
-- Landmark: the giant shell in the shell cave. Its fan shape is simplified and slightly enlarged.
-- Label: only Eastern Altepa Desert, the one name on the game's map beside the title. It stands where it is printed, with the same line break.
+- F005: the two holes at the east end are pits now, not water. The bottom is bare rock in 3D.
+- F008: Eastern Altepa Desert is set flush left where the game's map prints it. Its arrow starts at the end of the new short way.
+- The seven small pools stay water. Those looked at in 3D are blue-green, unlike the pits. The game's map does not draw them.
+- The giant shell in the shell cave is a simplified fan shape, slightly enlarged.
 
 Unsure of:
 
-- Whether the pools should show at all: the game's map leaves them out.
 - The shell has no label. Its description comes from the brief, not from a printed name.
 - The drops from the galleries and the north shelf have no one-way marks: the data here does not say where people can jump down or climb up.
 - Sea urchins, plants and coral on the cave floor are left out to keep the map plain.

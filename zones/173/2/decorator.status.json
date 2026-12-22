@@ -20,12 +20,30 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7f9a0b62238777335e76c4507565ecd752ea96b4",
+    "edges.geojson": "c210e9b22af39c4bfe091671e32f9d444e6a94e2",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+    "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31",
+    "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
    "id": "decor-pools",
-   "text": "The seven small pools are filled as water although the game's map does not draw them: the textures and the measured water show them, and the floorplan has holes there.",
+   "text": "The seven small pools are filled as water although the game's map does not draw them: the textures and the measured water show them, and the floorplan has holes there. Checked again in mg view with the dark filter: those seen (the hall, the passage, the shell cave's east side) are blue-green water, unlike the two pits at the east end.",
    "applies_to": {
     "box": [
      904,
@@ -42,8 +60,8 @@
    "at": "2026-12-22"
   },
   {
-   "id": "decor-stream",
-   "text": "The two openings in the floor are filled as water with a few ripple lines. The game's map draws them as filled dark shapes; the stream lies 5 to 11 yalms below. The land bridge between them stays open floor.",
+   "id": "decor-pits",
+   "text": "The two openings at the east end are filled as dry pits, after finding F005. The brief lists them as a stream, but mg view shows bare rock at the bottom. The fill stops about 1 px inside the outlines, so that it covers little of the walls and leaves only hairline gaps.",
    "applies_to": {
     "box": [
      1694,
@@ -76,24 +94,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-22"
-  },
-  {
-   "id": "decor-exit-arrow",
-   "text": "The arrow to Eastern Altepa Desert points north from the zone line, as on the game's map, and not along the faded bend, which goes on west past the zone line.",
-   "applies_to": {
-    "box": [
-     170,
-     720,
-     510,
-     1080
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
   }
  ],
  "pending": [
@@ -112,6 +112,23 @@
    "outputs": {
     "decor.svg": "bc68a702b9911acd9b9abdcbabf443ffb71233ff",
     "labels.json": "9d52dbeb3eedcce7ca2857de38a929bf6ba438c5"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "7f9a0b62238777335e76c4507565ecd752ea96b4",
+    "edges.geojson": "c210e9b22af39c4bfe091671e32f9d444e6a94e2",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+    "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31",
+    "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+   },
+   "outputs": {
+    "decor.svg": "b2cda1eb33628beeb9affda6daf564a1146509d5",
+    "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab"
    }
   }
  ]

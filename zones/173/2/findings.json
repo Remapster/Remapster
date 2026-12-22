@@ -215,6 +215,21 @@
       1,
       1
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Seen in mg view with the dark filter: the bottom is bare rock. Both holes are now filled with rm-f-edge_glow on the landmarks layer, as pit-north and pit-south, and the water and ripples are gone. The fill stops about 1 px inside wall-5 and wall-t3089e, because on the landmarks layer it would otherwise cover the inner half of those lines; a thin overlap is left, and hairline gaps show only at high zoom.",
+     "changed": [
+      "pit-north",
+      "pit-south",
+      "water.stream-north",
+      "water.stream-south",
+      "ripple.stream-north",
+      "ripple.stream-south"
+     ]
     }
    ],
    "agent": "decorator",
@@ -347,6 +362,16 @@
      "zone": [
       1,
       1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label is flush left, with its left edge at x 170 where the game's map prints it, and the same line break. The arrow now starts at y 1035, at the end of the new short way.",
+     "changed": [
+      "exit.zone_line:z4t2"
      ]
     }
    ],
