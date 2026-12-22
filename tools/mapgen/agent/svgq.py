@@ -70,7 +70,7 @@ Files. -f FILE (repeatable) names the SVGs; a name that is not found from the cu
 file. Without -f the commands read the files beside this file the way ximap does: out/drawing.svg, else drawing.svg,
 and out/decor.svg, else decor.svg (whichever exist); `floor` and `lint` read only the drawing; `labels` and
 `labelspot` read out/labels.json, else labels.json (-l FILE for another). In the repository give the files:
-`svgq list -f zones/230/map1/drawing.svg --box 800 900 900 1000`.
+`svgq list -f zones/230/0/drawing.svg --box 800 900 900 1000`.
 
 `diff` without files compares each placed drawing.svg, decor.svg and labels.json with its copy in out/ (what this round
 changed), or, where out/ has none, the copy in previous/ with the placed file (in the reviewer's sandbox: what changed
@@ -97,7 +97,7 @@ room outline it touches, a wall, room outline or decoration closer than 3 px, te
 past it, or a label over water that is not a water name. Its first line is the verdict, naming every problem.
 
 `labelspot` tries boxes every --step px within --radius of the target (default the game map's place its note gives as
-`gamemap: printed at (X, Y)`, else the label's anchor; with --rank the label's own size first while it fits there) and keeps those
+`gamemap: printed at (X, Y)` or `(X0-X1, Y0-Y1)`, else the label's anchor; with --rank the label's own size first while it fits there) and keeps those
 that lie between two grid lines, inside the area, and clear (by --clear px) of every line of the drawing and the decor
 (walls, ledges, room outlines, decorations, landmarks), every building, and every other label's box and
 leader. With --label it prints the `offset` that puts the label there.

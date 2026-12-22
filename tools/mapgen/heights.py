@@ -4,7 +4,7 @@ heights/L<k>.npy is float32 yalms on the frame grid (2048 by default), NaN where
 surface wins inside a level. heights/L<k>.png previews it, heights/hillshade.png shades level 0 (azimuth 315°,
 altitude 45°, slope in yalms) with the gaps filled from the nearest floor. These stay in the map's cache folder (bundle.work_root).
 
-The data of record is zones/<zone>/map<N>/heightmap.L<k>.webp (SPEC v2 sections 5 and 6): 8-bit, on the height grid
+The data of record is zones/<zone>/<id>/heightmap.L<k>.webp (SPEC v2 sections 5 and 6): 8-bit, on the height grid
 G_d, one per level that has floor in walkable.geojson (so without what is marked as not floor, notfloor.py); files of
 other levels are removed. They are compose's tone source, committed for every map, so a clean checkout shades the same
 as one with the cache (SPEC 23). A map with an extraction (trim.json, SPEC 16) also has its layer height maps, rebuilt from trim.json in the map's cache folder
@@ -16,12 +16,10 @@ import time
 
 import numpy as np
 from PIL import Image
-from scipy import ndimage
 
 from . import collision, imgio
 from .frame import grids
 from .raster import cover, zbuffer
-from .walkable import projected
 
 AZIMUTH, ALTITUDE = 315.0, 45.0
 
@@ -39,6 +37,7 @@ def fill_nearest(a):
     bad = np.isnan(a)
     if not bad.any() or bad.all():
         return np.where(bad, 0.0, a).astype(np.float32)
+    from scipy import ndimage
     idx = ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True)
     return a[tuple(idx)].astype(np.float32)
 
@@ -99,6 +98,7 @@ def build(bundle):
     tris = collision.load(bundle.path('collision.npz'))
     with np.load(bundle.path('geometry', 'kept.npz')) as z:
         kept, level = z['tri'], z['level']
+    from .walkable import projected
     tri2d = projected(tris, frame, kept)
     h = np.stack([tris[k][kept, 2] for k in ('a', 'b', 'c')], axis=1)
     out = {}

@@ -37,7 +37,7 @@ class Schema(unittest.TestCase):
 
     def test_empty_when_missing(self):
         doc = F.load(self.b)
-        self.assertEqual(doc, F.new('900'))
+        self.assertEqual(doc, F.new('900/0'))
         self.assertEqual(F.problems(doc), [])
 
     def test_round_trip(self):

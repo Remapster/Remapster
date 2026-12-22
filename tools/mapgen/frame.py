@@ -1,22 +1,15 @@
 """The `frame` stage: map key -> client map record, bounds and parameters (SPEC.md sections 5 and 6.1)."""
 import os
-import re
 import time
 
 from tools.gatherers.dat import zone_model_file
 from tools.gatherers.maps import load_lenient
 
+from . import geopatch
 from . import params as P
+from . import zonefile
 
 ZONES_DIR = 'metadata/zones'
-
-
-def parse_key(map_key):
-    """'245' -> (245, 1); '151_1' -> (151, 1). The number is the Remapster map: 1-based index into maps[]."""
-    m = re.fullmatch(r'(\d+)(?:_(\d+))?', map_key)
-    if not m:
-        raise ValueError(f'map key {map_key!r} is not <zone> or <zone>_<n>')
-    return int(m.group(1)), int(m.group(2) or 1)
 
 
 def zone_doc(zone, repo='.'):
@@ -26,30 +19,14 @@ def zone_doc(zone, repo='.'):
     return load_lenient(p)
 
 
-def find_record(client, zone, number, doc, settings):
-    """The client map record of Remapster map `number`: from the settings' map_id, the zone file's `id`, its DAT path
-    (matched against the record's file id), or the zone's only record."""
-    records = client.map_records().get(zone, [])
-    by_id = {r.map_id: r for r in records}
-    maps = doc.get('maps') or []
-    if not 1 <= number <= len(maps):
-        raise ValueError(f'zone {zone} has {len(maps)} maps, not {number}')
-    entry = maps[number - 1]
-    if 'map_id' in settings:
-        return by_id[settings['map_id']], 'settings map_id'
-    mid = entry.get('id')
-    for m in (mid if isinstance(mid, list) else [mid]):
-        if m in by_id:
-            return by_id[m], 'zone file id'
-    rev = {rel.replace('\\', '/'): fid for fid, rel in client.file_table().items()}
-    for d in entry.get('dats') or ():
-        fid = rev.get(d.get('dat', '').replace('\\', '/'))
-        for r in records:
-            if r.file_id == fid:
-                return r, 'zone file dat path'
-    if len(records) == 1:
-        return records[0], 'only record'
-    raise ValueError(f'no client map record for {zone} map {number}; set "map_id" in metadata/mapgen/<map>.json')
+def find_record(client, zone, map_id, repo='.'):
+    """The client map record of the game's map `map_id`, or what the zone's patch says of a map of our own (geopatch.py)."""
+    records = client.map_records().get(zone, []) + list(geopatch.records(geopatch.load(zone, repo)).values())
+    for r in records:
+        if r.map_id == map_id:
+            return r
+    raise ValueError(f'the game has no map {zone}/{map_id}: ' + (f'zone {zone} has ' + ', '.join(
+        f'{zone}/{r.map_id}' for r in records) if records else f'it has none of zone {zone}'))
 
 
 def world_bounds(scale, off_x, off_y, margin):
@@ -74,18 +51,17 @@ def grids(s):
 
 def build(bundle, client, repo='.'):
     t0 = time.time()
-    zone, number = parse_key(bundle.map)
-    doc = zone_doc(zone, repo)
-    settings = P.load_settings(bundle.map, repo)
-    rec, how = find_record(client, zone, number, doc, settings)
+    zone, map_id = zonefile.resolve(bundle.map, repo)
+    rec, entry = find_record(client, zone, map_id, repo), zonefile.entry(bundle.map, repo)
     n_records = len(client.map_records().get(zone, []))
     params = P.effective(bundle.map, zone, n_records, repo)
     bx, bn = world_bounds(rec.scale, rec.off_x, rec.off_y, params['bounds_margin_yalm'])
     frame = {
         'format': 'remapster-mapframe/1',
-        'map': bundle.map, 'zone': zone, 'map_id': rec.map_id, 'remapster_map': number,
+        'map': bundle.map, 'zone': zone, 'map_id': rec.map_id,
+        'remapster_map': entry.get('remapster'),  # its place in metadata/zones, or None (zone.json)
         'record': {'scale': rec.scale, 'off_x': rec.off_x, 'off_y': rec.off_y, 'file_id': rec.file_id},
-        'record_found_by': how,
+        'record_found_by': entry.get('linked_by') or 'map id',
         's': rec.scale / 5,
         'grid': params['grid'],
         'grids': grids(rec.scale / 5),
@@ -97,8 +73,18 @@ def build(bundle, client, repo='.'):
         'tiers': ['own', 'tool:gordianxi-mit'],
     }
     bundle.write_json(frame, 'frame.json')
-    bundle.log('frame', t0, zone=zone, map_id=rec.map_id, scale=rec.scale, record_by=how.replace(' ', '_'))
+    bundle.log('frame', t0, zone=zone, map_id=rec.map_id, scale=rec.scale, remapster=entry.get('remapster') or 'none')
     return frame
+
+
+def remapster_entry(frame, repo='.'):
+    """What metadata/zones/<zone>.json has on the map: its entry in `maps`, {} when Remapster has no such map."""
+    n = frame['remapster_map']
+    try:
+        maps = zone_doc(frame['zone'], repo).get('maps') or []
+    except FileNotFoundError:
+        return {}
+    return maps[n - 1] if n and n <= len(maps) else {}
 
 
 def project(frame, x, n):

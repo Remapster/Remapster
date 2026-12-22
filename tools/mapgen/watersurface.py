@@ -101,10 +101,12 @@ def is_water(tri, wet):
 
 
 def surfaces(bundle, client=None):
-    """The zone's water as triangles (T, 3, 3) world x, n, h; none when it has none. Kept in the map's cache
+    """The map's water as triangles (T, 3, 3) world x, n, h; none when it has none. Kept in the map's cache
     (geometry/water.npz); without the kept file and without the game's files there is none, and the log says so."""
     frame, path = bundle.frame(), bundle.path(*FILE)
     key = f'{RULES} {frame["client"].get("zone_dat")}'
+    if not (frame.get('cut') or {'whole': True})['whole']:
+        key += f' {frame["cut"]["input"]}'
     try:
         with np.load(path) as z:
             if str(z['key']) == key:
@@ -123,7 +125,7 @@ def surfaces(bundle, client=None):
         log.warning('water: the zone\'s water surfaces are not read (%s): no shore lines', e)
         return np.zeros((0, 3, 3))
     c = collision.load(bundle.path('collision.npz'))
-    wet = c['terrain'] == frame['params']['water_terrain']
+    wet = (c['terrain'] == frame['params']['water_terrain']) & collision.own(c, frame)      # the map's own
     wet = np.stack([c[k][wet] for k in ('a', 'b', 'c')], 1).astype(float)
     tri = [t for _, t in found if is_water(t, wet)]
     tri = np.concatenate(tri) if tri else np.zeros((0, 3, 3))

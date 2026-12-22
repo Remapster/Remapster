@@ -22,7 +22,10 @@ review.md and the pull request's section into the run's review/, and `findings m
 data stages, the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
 stops; `advance <map> [--done ROLE]` is the same step for agents started by hand (SPEC 29). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the owner. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
-geometry (`view -h`). `tone <map>` shows or sets the three heights its floor colours run between (`tone -h`). `filters [<map> ...]` lists the picture filters the agents used. `workdir` prints
+geometry (`view -h`). `cut <zone>` gives each object of a zone to one of its maps and finds where the maps meet (SPEC 32,
+`cut -h`); the stages of a map do it themselves when it is missing. `tone <map>` shows or sets the three heights its floor colours run between (`tone -h`). `filters [<map> ...]` lists the picture filters the agents used. `zones [<zone> ...]`
+writes zones/<zone>/zone.json, the list of a zone's maps, again from the client and metadata/ (SPEC 32), and `move-names
+[--go]` gives this computer's own runs, caches and archives the map names of 2026-12-22 (`move-names -h`). `workdir` prints
 the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
 run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps people's notes and the findings,
@@ -39,13 +42,13 @@ import time
 
 from tools.gatherers.dat import Client
 
-from . import bake, check, frame, reach, refs, walkable
+from . import bake, check, frame, reach, refs, walkable, zonefile
 from .params import load_settings
 from .bundle import Bundle, work_root, write_readme
 
 log = logging.getLogger('mapgen')
 
-REGRESS = ['151_1', '230', '235', '100', '245']
+REGRESS = ['151/1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
 STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'refs',
           'brief', 'compose', 'check']
@@ -254,6 +257,9 @@ def main(argv=None):
     if argv[:1] == ['trim']:
         from .extract_tools import trim_main
         return trim_main(argv[1:])
+    if argv[:1] == ['cut']:
+        from . import zonecut
+        return zonecut.main(argv[1:])
     if argv[:1] == ['view']:
         from . import view
         return view.main(argv[1:])
@@ -263,6 +269,9 @@ def main(argv=None):
     if argv[:1] == ['filters']:
         from . import filteruse
         return filteruse.main(argv[1:])
+    if argv[:1] == ['move-names']:
+        from . import movenames
+        return movenames.main(argv[1:])
     if argv[:1] == ['ui']:
         from . import ui
         return ui.main(argv[1:])
@@ -271,10 +280,10 @@ def main(argv=None):
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'sheets', 'notes', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
-                                                'trim'],
+                                                'trim', 'zones', 'cut', 'move-names'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
-    p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> or <zone>_<n>, as the image in img/maps (regress: '
+    p.add_argument('maps', nargs='*', help='notes: optionally `approve`, `pending` or `add` first; map keys: <zone> (its one map) or <zone>/<game map id>; <zone>_<n> is Remapster\'s map n (regress: '
                    f'default {",".join(REGRESS)})')
     p.add_argument('--client', help='FFXI install folder (read-only; default $FFXI_DIR or local.settings.json)')
     p.add_argument('--role', default='cartographer', choices=['surveyor', 'cartographer', 'decorator', 'reviewer'],
@@ -329,10 +338,21 @@ def main(argv=None):
     p.add_argument('-v', action='store_true', help='log each stage to stderr')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
+    if a.stage == 'zones':
+        for path in zonefile.write(Client(a.client), [int(z) for z in a.maps]) or ['every zone.json is up to date']:
+            print(path)
+        return 0
+    if a.stage != 'gallery':                      # each map by its one name; what is no key (`add`, F012) stays
+        named = a.maps[:1] if a.stage in ('drawsheet', 'accept') else a.maps
+        a.maps = [zonefile.told(m) if zonefile.is_key(m) else m for m in named] + a.maps[len(named):]
+        from . import movenames
+        for m in a.maps:
+            if zonefile.is_key(m) and movenames.waits(Bundle(m)):
+                print(movenames.HINT.format(m), file=sys.stderr)
     if a.stage not in ('archive', 'doctor', 'fresh'):                # what an archiving that was stopped left of the run
         from . import archive
         for m in a.maps:
-            if re.fullmatch(r'\d+(_\d+)?', m):
+            if zonefile.is_key(m):
                 archive.put_back(Bundle(m))
     if a.stage == 'workdir':
         print(os.path.abspath(work_root()))
@@ -413,6 +433,7 @@ def main(argv=None):
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'up to date'))
+            print(f'{m}: data: {notes.stale_data(Bundle(m))}')
             for line in pending_lines(Bundle(m)):
                 print(f'{m}: {line}')
             print(f'{m}: reviewer: {review.summary(Bundle(m)) or "never reviewed"}')

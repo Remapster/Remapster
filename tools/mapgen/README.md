@@ -31,7 +31,7 @@ What a person tunes for a PC has its defaults in `pipeline.settings.json`, which
 | `progressEvery` | 60 | the progress notes (SPEC 29): seconds between two looks at the role's sandbox; `0`: none |
 | `progressModel` | `claude-haiku-5-5` | the model that writes them; `false`: no model calls, notes counted from the diff |
 
-Below, `<run>` is `<work root>/runs/<zone>/map<N>/` and `<cache>` is `<work root>/cache/<zone>/map<N>/`. A map key is the zone, with `_<n>` on a zone of several maps (`151_1`).
+Below, `<run>` is `<work root>/runs/<zone>/<id>/` and `<cache>` is `<work root>/cache/<zone>/<id>/`. A map key is `<zone>/<id>`, `<id>` the number the game gives the map (`9/3`; `9-3` in branch and file names), or only the zone where it has one map (`246` is `246/0`). `151_1`, the way `img/maps` names its pictures, is Remapster's map 1: the commands look up the game's map in `zones/<zone>/zone.json` and say which it is ([SPEC section 32](../../docs/mapgen/SPEC.md#32-map-names-and-zonejson)).
 
 Three wrappers at the repository root work from any folder: `./mg` (mapgen), `./mgpy` (Python with the packages the tools need) and `./xi` (ximap).
 
@@ -71,12 +71,16 @@ Data and tools:
 | `./mg compose 246 [--preview --role R]` | `map.svg` from the agents' files; `--preview` from a sandbox, into its `preview/` |
 | `./mg tone 246 [--lowest H] [--main H] [--highest H] [--clear]` | the heights the floor colours run between: show them, or set them in the cartographer's drawing (SPEC 23) |
 | `./mg check 246` | the report against the client map and the criteria (SPEC 13); it fails nothing, and a run no longer makes it by itself |
-| `./mg regress` | data stages and `check` on 151_1, 230, 235, 100 and 245 against `baselines.json` |
+| `./mg regress` | data stages and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |
 | `./mg extract -h`, `./mg trim -h` | the surveyor's tools (SPEC 16) |
+| `./mg zones [<zone> ...]` | writes `zones/<zone>/zone.json` again from the client and `metadata/`; keeps the names and marks people gave |
+| `./mg cut <zone>` | gives each object of a zone to one of its maps, finds where the maps meet, and lists what a person should look at (SPEC 32). A map's stages do it themselves when it is missing |
+| `./mg cut <zone> move <hash or id> ... --to 3 --by WHO --why ...` | gives objects to another map in `zones/<zone>/geometry_patch.json`; `unmove`, and `map` / `unmap` for a map the game does not have (from 101) |
+| `./mg move-names [--go]` | gives this computer's runs, caches and archives the map names of 2026-12-22 (below) |
 | `./mg view -h` | a perspective picture (below) |
 | `./mg drawsheet 246 NAME`, `./mg gallery`, `./mg texprobe 246` | a local side-by-side sheet; the gallery of SPEC 9.5; the texture probe of SPEC 7 |
 | `./mg workdir` | print the work root |
-| `./xi crop 246 1 H-8 I-9 --zoom 2 --maps texture,original-overlay` | pictures of any part (SPEC 26) |
+| `./xi crop 246 0 H-8 I-9 --zoom 2 --maps texture,original-overlay` | pictures of any part (SPEC 26) |
 | `./xi crop ... --filter dark`, `--filter detail`, `--gamma 2` | the texture and game map in other tones, to see into dark water and banks, or ledges and paving; also on `./mg view` and `./mg extract view` (SPEC 26) |
 | `./mg filters [246 ...] [--json]` | which filters the agents used, on what and how often, over all runs and archived ones |
 | `./mgpy tools/mapgen/agent/svgq.py list -f FILE --box 800 900 900 1000` | the SVGs by element (SPEC 28) |
@@ -84,12 +88,15 @@ Data and tools:
 
 ## ui: a page that shows the runs
 
-`./mg ui` prints the URL of a page (default http://127.0.0.1:8790/) that shows each run in the work root:
+`./mg ui` prints the URL of a page (default http://127.0.0.1:8790/) that shows every run of the work roots it knows, a board of three lanes, and below it the map picked:
 
-- **Stages.** surveyor, cartographer, decorator and reviewer, left to right. Each shows its sessions' total wall time and its revisions: r0 is the first pass, then one more for each time the reviewer sends it back. The role at work pulses. The arrows between them carry mg's time: the data stages on the arrow into the surveyor, and compose, commits, sandbox refreshes, the reviewer's cell cut and lock waits on the arrow into the role they led to. An arrow lights up while mg is on it.
-- **What the role is doing.** Under the stages, the newest progress note of the role at work and its age; the run's earlier notes are under it, oldest first (SPEC 29).
-- **The map.** The SVG the role at work is editing, redrawn as it changes: the surveyor's traced `walls.svg` (over the texture map), the cartographer's `drawing.svg`, the decorator's `drawing.svg` and `decor.svg` (each with its own toggle), and `map.svg` once composed. Elements added or changed since the last version flash thick and green and fade over 5 s; removed ones flash red and vanish. Scroll to zoom toward the cursor and drag to pan; the zoom bar has a whole-map button. The texture map, height map, traced walls and the grid can be turned on.
-- **History.** The timeline under the map holds every version the server saw of those files, oldest left, coloured by role. Drag it, step with the arrow keys or press Play to replay them with the same highlights. Live goes back to the newest.
+- **Top: completed maps**, cards in a row, the latest in front and the others behind it with a strip showing; a run not at work (stopped, or a folder with no `run.json`) is among them with a dashed edge. A card gives the map's total role time and its reviews.
+- **Middle: the maps at work**, a row each with four rectangles in the roles' order. An idle one shows its sessions' wall time and its last revision (r0 is the first pass, then one more for each time the reviewer sent it back), or a dash when it has not run. The role at work fills the rest of the row and glows: its name, time and revision, and under them its newest progress note (SPEC 29) on one line, which scrolls sideways when it does not fit, waits and starts again, and pauses under the mouse.
+- **Bottom: the queue**, in the order the runs get their places (`places.py`): a crashed agent's retry first, with an orange outline, then first come, first served. A card has the colour of the role it waits for; a wait for a usage limit says when it goes on. A run between two sessions (compose, the reviewer's cells, the data stages) has no ticket yet and comes after those that have one.
+- The title names the zones (their `zone.json`) with their number of runs, and how many places for agents are in use. Where the computer asks for less motion, nothing scrolls or pulses.
+- **The map picked.** Click a row or a card (`#<work root>/<zone>/<id>` links to it); the view stays on the map when its agent finishes. Its state, its four roles when it has no row at work, and the run's earlier progress notes, oldest first.
+- **The map.** The SVG the role at work is editing, redrawn as it changes: the surveyor's traced `walls.svg` (over the texture map), the cartographer's `drawing.svg`, the decorator's `drawing.svg` and `decor.svg` (each with its own toggle), and `map.svg` once composed. Elements added or changed since the last version flash thick and green and fade over 5 s; removed ones flash red and vanish (neither where less motion is asked for). Scroll to zoom toward the cursor and drag to pan; the zoom bar has a whole-map button. The texture map, height map, traced walls and the grid can be turned on.
+- **History.** The timeline under the map holds every version the server saw of those files, all its agents', oldest left, coloured by role. Drag it, step with the arrow keys or press Play to replay them with the same highlights. Live goes back to the newest.
 - **Pictures.** The crops, previews and camera views in the sandboxes' `views/` and `preview/`, newest first and large beside the map (mg's cut of the reviewer's cells is left out). A picture deleted on disk drops out. Clicking a picture whose sidecar, name or cell gives a box zooms the map to that box; so does a finding's cell.
 - **Findings** raised, closed and reopened per review, then the run's warnings and decisions.
 
@@ -126,7 +133,7 @@ A layer of `trim.json` may change how, in its optional `tracing` object; the def
 
 ## Where things go
 
-- **Committed**, in `zones/<zone>/map<N>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `<role>.notes.json` (people's), `<role>.status.json`, `findings.json`, `notes/<role>.md`. Also the review sheets, the `generated` section of `metadata/ornaments/<map>.json`, and per-map settings in `metadata/mapgen/<map>.json` (`params`, and `hidden`: ids `compose` hides).
+- **Committed**, in `zones/<zone>/<id>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `<role>.notes.json` (people's), `<role>.status.json`, `findings.json`, `notes/<role>.md`. Also the review sheets, the `generated` section of `metadata/ornaments/<map>.json`, and per-map settings in `metadata/mapgen/<map>.json` (`params`, and `hidden`: ids `compose` hides).
 - **`<cache>`**, rebuilt from the DATs: texture maps, game map, collision, bake, heights, renders and the replay of `trim.json` (`extract/`).
 - **`<run>`**: the sandboxes, `run.json`, `sessions/`, `brief.md`, `check/`, `review/`, `pr/`, `maps/`.
 
@@ -134,17 +141,28 @@ Renders and decoded images are Square Enix data: they stay in the work root, nev
 
 The tests write into a temporary work root, so those that need a built 245 skip.
 
+## After an update: the names of 2026-12-22
+
+A map's folders are now `<zone>/<id>` with the game's number, not `<zone>/map<N>`. Git moves `zones/`. Your own runs, caches and archives are not in git, so each computer moves them once:
+
+1. Let running maps finish, or stop them (`./mg stop <map>`). Then `git pull`, in every worktree you still use.
+2. `./mg move-names` shows what it would rename. It changes nothing.
+3. `./mg move-names --go` does it. It refuses while a run, an archiving or a heavy step is at work. Nothing is deleted; if it stops half way, run it again. A folder it cannot place stays where it is and is listed.
+4. If the page with the runs was open, stop it as the command says; the next `./mg run` or `./mg ui` starts the new one.
+
+Until then `mg` does not see the old folders, and says so when a map has some. A branch from before the move still uses the old names: merge `master` into it first.
+
 ## view: a perspective picture from a place on a map
 
-`./mg view <zone> <map> --at X,Y --yaw DEG [--pitch DEG] [--fov DEG] [--size WxH] [--level Ln | --height YALMS] [--out PATH]` renders the zone's FULL textured geometry (every placed zone and sub-area mesh, roofs and overhangs included, not the trimmed layers of `extract`; sky meshes left out) through a perspective camera, with `texture`'s render state (vertex colour x 2 x texture, alpha test, blended submeshes drawn last), the depth test and no cut. Use it to see what the maps flatten: a wall against a low edge, what is under an overhang, a ledge against a ramp, which way stairs run, stacked levels.
+`./mg view <zone> <map> --at X,Y --yaw DEG [--pitch DEG] [--fov DEG] [--size WxH] [--level Ln | --height YALMS] [--out PATH]` renders the map's FULL textured geometry (every placed mesh of it, roofs and overhangs included, not the trimmed layers of `extract`; sky meshes left out) through a perspective camera, with `texture`'s render state (vertex colour x 2 x texture, alpha test, blended submeshes drawn last), the depth test and no cut. In a zone with several maps it shows the map's own geometry; `--of zone` shows the whole zone's, `--of 3` map 3's. Use it to see what the maps flatten: a wall against a low edge, what is under an overhang, a ledge against a ramp, which way stairs run, stacked levels.
 
-- `<zone> <map>`: `246 map1` (or `246 1`); the map's `frame.json` turns its pixels into world coordinates.
+- `<zone> <map>`: `246 0` (or `246/0`); the map's `frame.json` turns its pixels into world coordinates.
 - `--at X,Y`: pixels of the map's 2048 x 2048 drawing (x right, y down; map units x 4), as in `drawing.svg`.
 - `--yaw`: degrees clockwise from the map's top: 0 looks up the map (north on the drawing), 90 right, 180 down, 270 left.
 - `--pitch`: degrees, 0 level, negative looks down (-90 straight down, the map's top at the picture's top, as the texture map), positive up. Default 0.
 - `--fov`: the horizontal field of view in degrees (default 90); the vertical one follows from `--size` (default 1024x768).
 - The camera stands 1.5 yalms over the lowest walkable floor at the pixel: the lowest of the level height rasters (`<cache>/heights/L<k>.npy`, else the committed `heightmap.L<k>.webp`) and the bake's reached floor spans there (`nav/`), which also hold a room under a walkway of the same level. `--level Ln` stands on level n's floor as its height map shows it (the level's top floor there; in a room, which the height maps leave out, the bake's floor of a room of that level); `--height` sets the camera's own height in yalms (world up, the height maps' units) and is needed where no walkable floor lies under the pixel (the error names the nearest floor). The command prints every floor at the pixel.
 - `--filter dark|detail`, `--gamma`, `--brightness`, `--contrast`, `--saturation`, `--local-contrast`: other tones for the picture (SPEC 26); its name, sidecar and bottom line say so.
-- Output: `<work root>/runs/<zone>/map<N>/views/view_<X>_<Y>_yaw<..>_pitch<..>_<low|Ln|h..>.png` and a `.json` sidecar with the camera, the floors at the pixel and the timings; `--out` may name another PNG outside the repository (inside it only under the work root); in a sandbox it must be in its `views/` or `scratch/`, and a relative one is the sandbox's. The renders are Square Enix data: never commit them or attach them to GitHub.
+- Output: `<work root>/runs/<zone>/<id>/views/view_<X>_<Y>_yaw<..>_pitch<..>_<low|Ln|h..>.png` and a `.json` sidecar with the camera, the floors at the pixel and the timings; `--out` may name another PNG outside the repository (inside it only under the work root); in a sandbox it must be in its `views/` or `scratch/`, and a relative one is the sandbox's. The renders are Square Enix data: never commit them or attach them to GitHub.
 - Speed: the first view of a map decodes the zone and sub-area DATs into `<cache>/scene.pkl` (the untrimmed scene `extract` caches too, keyed by the zone and sub-area DATs), about 1 s on 245 and 246; after that a view takes about half a second plus Python's start.
 - Limits: there is no sky, fog or lighting beyond the vertex colours: where no mesh is (the open dock pits of 246, past the zone's edge) the picture shows a flat sky colour; blended surfaces (water, decals) are drawn in texture order, not back to front; faces are not culled, so a camera inside a wall sees through it. A pixel at a room's edge can put the camera in its wall: move it a few pixels in.

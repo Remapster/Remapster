@@ -1,6 +1,8 @@
-"""`mapgen ui`: a page that shows what the map pipeline's runs are doing (run.py): the stages with their times and
-revisions, the SVG the role at work is editing, live, with each change marked, every version of it to replay, the
-pictures the roles made, the findings, and the archived runs. View only. Our own code.
+"""`mapgen ui`: a page that shows what the map pipeline's runs are doing (run.py), as a board: the completed maps, the
+maps at work, one row each with the four roles' times and revisions and the status of the one at work, and the queue for
+places (places.py), in its order. Below it the map picked: the SVG its role is editing, live, with each change marked,
+every version of it to replay, the pictures the roles made, the findings; and the archived runs. View only. Our own
+code.
 
 **One server per machine.** The first `mapgen run` or `mapgen wait` starts it in the background when it is not up;
 `mapgen ui` starts it by hand and prints its URL. While it serves it holds `uiLock` (local.settings.json, default
@@ -9,10 +11,10 @@ a `mapgen run` holding its run.lock), counted from its start. Each checkout that
 the list beside the lock (`.repos`), so the runs of every work root on the machine show. It binds to `uiBind` (default
 127.0.0.1) and port `uiPort` (default 8790, any free one when that is taken).
 
-**What it reads.** Run folders (run.json, the sandboxes' out/, views/ and preview/, history.jsonl,
-progress.jsonl), the map's cache
-(texture maps, the traced walls.svg) and the map's zones/ folder in the checkout run.json names (findings.json, status
-files, height maps, map.svg).
+**What it reads.** Run folders (run.json, the sandboxes' out/, views/ and preview/, history.jsonl, progress.jsonl,
+sessions/), the map's cache (texture maps, the traced walls.svg), the map's zones/ folder in the checkout run.json names
+(findings.json, status files, height maps, map.svg), the zone's zone.json, and the tickets of the places folder
+(places.look, which also clears the tickets of dead owners, as every look does).
 
 **What it writes.** <run>/history.jsonl (History): every EVERY seconds it looks at the SVGs of each run that has not
 ended (slot_files: the traced walls, the cartographer's drawing.svg, the decorator's drawing.svg and decor.svg, the
@@ -54,6 +56,7 @@ from . import review as RV
 from . import run as U
 from . import sandbox as S
 from . import session as SN
+from . import zonefile
 from .bundle import Bundle, local_settings, map_parts, work_root, zone_dir
 
 log = logging.getLogger('mapgen.ui')
@@ -73,7 +76,6 @@ VIEW = {'surveyor': ('walls',), 'cartographer': ('drawing',), 'decorator': ('dec
 GALLERY = 48                                # pictures shown, the newest
 PICTURES = ('.png', '.webp')
 CAMERA = 96                                 # px around a camera view's place, the box the map zooms to
-ARCHIVED = re.compile(r'(\d{4}-\d{2}-\d{2})-(\d+)-map(\d+)(?:-[\w.-]+)?\.tar\.xz')
 NEVER = re.compile(r'(^|/)(img/maps|ref)(/|$)|(^|/)art\.[^/]*$', re.I)
 HEADER = 'X-Remapster'                      # a POST needs it: a page of another site cannot send it without asking
 
@@ -206,12 +208,17 @@ def lock_held(path):
     return False
 
 
+def session_of(b):
+    """The role whose session is at work now, or None."""
+    try:
+        return U.working(b)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def at_work(b):
     """Whether the run is at work: a role session of it runs, or a `mapgen run` holds its lock."""
-    try:
-        return U.working(b) is not None or lock_held(os.path.join(b.root, 'run.lock'))
-    except (OSError, ValueError, KeyError, TypeError):
-        return False
+    return session_of(b) is not None or lock_held(os.path.join(b.root, 'run.lock'))
 
 
 def _load(b):
@@ -228,59 +235,172 @@ def _t(stamp):
         return None
 
 
+def _runs(doc, role):
+    return doc.get('roles', {}).get(role, {}).get('runs') or []
+
+
 def current(b, doc):
     """(role or 'data' or None, round, when it began in seconds) of what the run is in now."""
     flight = A.in_flight(b)
     if flight:
-        runs = doc['roles'].get(flight[0], {}).get('runs') or [{}]
+        runs = _runs(doc, flight[0]) or [{}]
         return flight[0], runs[-1].get('round'), SN.began(runs[-1]) if runs[-1].get('start') else flight[1]
     if doc.get('state') == 'data':
         return 'data', None, os.path.getmtime(SN.path(b))       # set when the data stages began
     return None, None, None
 
 
-def waiting_for(b):
+def places(repo, seen=None):
+    """PL.look of the checkout's places folder; `seen` keeps them for one look at every run, one per folder."""
+    seen = {} if seen is None else seen
+    top = PL.folder(repo)
+    if top not in seen:
+        try:
+            seen[top] = PL.look(repo)
+        except (OSError, ValueError):
+            seen[top] = {'working': [], 'waiting': []}
+    return seen[top]
+
+
+def ticket_of(b, at):
+    """The run's ticket among those waiting for a place (`at`: places'), or None."""
+    return next((x for x in at['waiting'] if x.get('root') == os.path.abspath(b.root)), None)
+
+
+def waiting_for(b, at=None):
     """{since, working, limit, usage} of the run when it waits for a place for its next session, or for a usage limit
-    (`usage`: which and until when, in words); else None."""
-    try:
-        at = PL.look(b.repo)
-    except (OSError, ValueError):
-        return None
-    x = next((x for x in at['waiting'] if x.get('root') == os.path.abspath(b.root)), None)
+    (`usage`: which and until when, in words); else None. `at`: the places now, else read."""
+    if at is None:
+        try:
+            at = PL.look(b.repo)
+        except (OSError, ValueError):
+            return None
+    x = ticket_of(b, at)
     return x and {'since': x.get('since'), 'working': len(at['working']), 'limit': x.get('limit'), 'usage': x.get('usage')}
 
 
-def summary(w, b, doc):
-    """One run, as the list shows it."""
-    out = {'w': w, 'map': b.map, 'key': (doc or {}).get('map') or b.map, 'root': b.root, 'working': at_work(b),
-           'changed': max((os.path.getmtime(p) for p in (SN.path(b), os.path.join(b.root, 'log.txt'))
-                           if os.path.exists(p)), default=os.path.getmtime(b.root))}
+def changed(b):
+    """When the run last changed: its run.json, log and sessions/ (a session that ended or crashed leaves a file there)."""
+    sessions = os.path.join(b.root, SN.SESSIONS)
+    found = [os.path.join(b.root, 'log.txt'), SN.path(b)]
+    with contextlib.suppress(OSError):
+        found += [os.path.join(sessions, n) for n in os.listdir(sessions)]
+    times = []
+    for p in found:
+        with contextlib.suppress(OSError):
+            times.append(os.path.getmtime(p))
+    return max(times, default=os.path.getmtime(b.root))
+
+
+def queued(b, doc, role, ticket, zone):
+    """Where a run that is between two sessions is in the machine's queue: {role, order, rev, retry, until, usage}.
+    `role`: the one it waits for; the ticket's, else the role in flight that has not finished (a retry, a usage limit),
+    else the one mg gets ready next. `order` sorts the queue as places.py does: the tickets' names, a retry or a run cut
+    off by a usage limit first (0-), then first come, first served (1-); a run with no ticket yet (mg composing, cutting
+    cells, or the data stages) comes after them all (2-), as its ticket will. `rev`, `retry` ({n, of}), `until` (when a
+    usage limit ends) and `usage` (it in words) are None where nothing says."""
+    pending = role in S.ORDER and not SN.is_done(b, role)
+    if ticket and ticket.get('role') in S.ORDER:
+        waits = ticket['role']
+    elif pending:
+        waits = role
+    elif role == 'data':
+        waits = S.ORDER[0]
+    else:                                         # after the role in flight, which has finished, or the last to start
+        last = role if role in S.ORDER else max(((SN.began(e), r) for r in S.ORDER for e in _runs(doc, r)
+                                                 if e.get('start')), default=(0, None))[1]
+        waits = following(last, findings_json(zone))
+    e = (_runs(doc, waits) or [{}])[-1] if ticket or pending else {}
+    retry, limit = e.get('retry') or {}, e.get('limit') or {}
+    first = limit.get('ns') or retry.get('ns')
+    order = ticket['name'] if ticket else f'0-{first:020d}' if first else f'2-{changed(b) * 1e9:020.0f}'
+    until = limit.get('until')
+    return {'role': waits, 'order': order, 'rev': _rev((ticket or e).get('round')),
+            'retry': {'n': retry['n'], 'of': retry.get('of')} if retry.get('n') else None,
+            'until': until if until and until > time.time() else None, 'usage': (ticket or {}).get('usage')}
+
+
+GRACE = 20                                  # seconds a run that is neither at work nor ended stays in the queue after its
+                                            # last change: `mg wait` takes a second to see that a session ended
+
+
+def lane(doc, session, working, since_change):
+    """Where the board shows a run: 'work' (a role session runs), 'queue' (mg is at it between two sessions, or was a
+    moment ago), 'done' (it ended) or 'idle' (stopped, or no run.json)."""
+    if doc is None:
+        return 'idle'
+    if doc.get('state') == 'ended':
+        return 'done'
+    if session:
+        return 'work'
+    return 'queue' if working or since_change < GRACE else 'idle'
+
+
+def zone_doc(repo, zone, seen=None):
+    """The zone's zone.json, or {}; `seen` keeps them for one look at every run."""
+    seen = {} if seen is None else seen
+    if (repo, zone) not in seen:
+        try:
+            seen[repo, zone] = zonefile.load(zone, repo) or {}
+        except (OSError, ValueError):
+            seen[repo, zone] = {}
+    return seen[repo, zone]
+
+
+def summary(w, b, doc, seen=None):
+    """One run, as the board shows it. `seen`: what one look at every run reads once, {places, zones} (places',
+    zone_doc's)."""
+    seen = seen or {'places': {}, 'zones': {}}
+    session = session_of(b)
+    zone, mid = b.map.split('/')
+    names = zone_doc((doc or {}).get('repo') or b.repo, zone, seen['zones'])
+    out = {'w': w, 'map': b.map, 'key': b.map, 'root': b.root,
+           'working': session is not None or lock_held(os.path.join(b.root, 'run.lock')), 'changed': changed(b),
+           'zone': zone, 'zone_name': names.get('name'),
+           'name': next((x.get('name') for x in names.get('maps', []) if str(x.get('id')) == mid), None)}
+    out['session'] = session
+    out['lane'] = lane(doc, session, out['working'], time.time() - out['changed'])
     if doc is None:
         return {**out, 'state': 'no run.json'}
+    at = places(b.repo, seen['places'])
+    ticket = ticket_of(b, at)
     role, k, since = current(b, doc)
-    out['retry'] = U.retry_text(SN.last_run(b, role)) if role in S.ORDER else None
-    out['waiting'] = waiting_for(b) if out['working'] and role in S.ORDER else None
+    out['retry'] = U.retry_text((_runs(doc, role) or [None])[-1]) if role in S.ORDER else None
+    out['waiting'] = waiting_for(b, at) if out['working'] and role in S.ORDER else None
+    out['roles'] = role_runs(doc, session, out['waiting'])
+    out['status'] = notes_json(b, doc, session)['status'] if session else None
+    out['queue'] = queued(b, doc, role, ticket, zone_of(b, doc)) if out['lane'] == 'queue' else None
+    out['reviews'] = len(doc.get('rounds', []))           # a line per review (advance.py)
     return {**out, 'state': doc.get('state'), 'role': role, 'rev': _rev(k), 'since': since,
             'checkout': os.path.basename(doc.get('repo') or '') or None, 'end': doc.get('end')}
 
 
 def runs_json(listed):
-    """Every run and archived run of the listed checkouts' work roots."""
-    runs, archived = [], []
+    """Every run and archived run of the listed checkouts' work roots, and the places for agents now: {working, limit},
+    the sessions at work in all their places folders (one per machine, unless a checkout names its own) and the largest
+    of their limits."""
+    runs, archived, seen = [], [], {'places': {}, 'zones': {}}
     found = roots(listed)
     for w, (work, repo) in found.items():
         for b in AR.runs(repo):
             if os.path.isdir(b.root):
-                runs.append(summary(w, b, _load(b)))
+                runs.append(summary(w, b, _load(b), seen))
         folder = AR.archive_dir(repo)
         for name in sorted(os.listdir(folder), reverse=True) if os.path.isdir(folder) else []:
-            m = ARCHIVED.fullmatch(name)
-            if m:
-                there = os.path.isdir(Bundle(f'{m[2]}_{int(m[3])}', repo).root)
-                archived.append({'w': w, 'name': name, 'date': m[1], 'map': f'{m[2]}_{int(m[3])}',
+            of = AR.map_of(name, repo)
+            if of:
+                there = os.path.isdir(Bundle(of, repo).root)
+                archived.append({'w': w, 'name': name, 'date': name[:10], 'map': of,
                                  'size': os.path.getsize(os.path.join(folder, name)), 'restorable': not there})
     runs.sort(key=lambda r: (not r['working'], -r['changed']))
-    return {'now': time.time(), 'roots': {w: work for w, (work, _) in found.items()}, 'runs': runs, 'archived': archived}
+    limits = []
+    for _, repo in found.values():
+        places(repo, seen['places'])
+        with contextlib.suppress(C.Bad, OSError, KeyError, ValueError):
+            limits.append(C.value(repo, 'maxAgents'))
+    return {'now': time.time(), 'roots': {w: work for w, (work, _) in found.items()}, 'runs': runs, 'archived': archived,
+            'places': {'working': sum(len(x['working']) for x in seen['places'].values()),
+                       'limit': max(limits, default=None)}}
 
 
 def _rev(k):
@@ -288,54 +408,19 @@ def _rev(k):
     return k - 1 if isinstance(k, int) else None
 
 
-def stages(doc, role, since, working, findings=None, waiting=None):
-    """The stage widget: {roles: {role: {runs: [{r, why, s, live, cost, turns}], s}}, arrows: {role: {s, waits, live}}}.
-    A role's s is its sessions' wall time. An arrow is the way into a role: mg's time between the roles, its steps
-    (lock waits, commits, compose, the sandboxes' agent-in, the reviewer's cells), each counted on the arrow into the
-    role it led to; the data stages always on the arrow into the surveyor. `live` marks the role or arrow the run is
-    in now; between roles that is the arrow into the role mg is getting ready, and while its session waits for a place
-    (`waiting`, waiting_for's) the arrow into it."""
+def role_runs(doc, session, waiting=None):
+    """Each role's rectangle on the board: {role: {runs: [{r, why, s, live, cost, turns}], s}}, `s` its sessions' wall
+    time. `live` marks the run of the session at work now (`session`), counted to now; not while it waits for a place or
+    a usage limit (`waiting`, waiting_for's)."""
     now = time.time()
-    runs = sorted((SN.began(e), r, e) for r, x in doc.get('roles', {}).items() if r in S.ORDER
-                  for e in x.get('runs', []) if e.get('start'))
     out = {r: {'runs': [], 's': 0.0} for r in S.ORDER}
-    for t, r, e in runs:
-        live = not e.get('end') and r == role and not waiting
+    for t, r, e in sorted((SN.began(e), r, e) for r in S.ORDER for e in _runs(doc, r) if e.get('start')):
+        live = not e.get('end') and r == session and not waiting
         s = e['wall_s'] if e.get('wall_s') is not None else now - (_t(e.get('launched_at')) or t) if live else 0.0
         out[r]['runs'].append({'r': _rev(e.get('round')), 'why': e.get('why'), 's': s, 'live': live,
                                'cost': e.get('cost_usd'), 'turns': e.get('num_turns')})
         out[r]['s'] += s
-    arrows = {r: {'s': 0.0, 'waits': 0.0, 'live': False} for r in S.ORDER}
-    starts = [(t, r) for t, r, _ in runs]
-    last = max((_t(e.get('end')) or 0 for _, _, e in runs), default=0)
-    loose = 0.0                                   # steps after the last role's start: mg is between roles, or done
-    for x in doc.get('steps', []):
-        t = _t(x.get('start'))
-        if t is None:
-            continue
-        s = x.get('s') or 0.0
-        last = max(last, t + s)
-        if x['step'] == 'data':
-            to = 'surveyor'
-        elif x['step'] in ('agent-in', 'refresh', 'cells', 'agent wait', 'limit wait') and x.get('role') in arrows:
-            to = x['role']
-        else:
-            to = next((r for st, r in starts if st >= t), None)
-        if to is None:
-            loose += s
-            continue
-        arrows[to]['s'] += s
-        if x['step'] in WAITS:
-            arrows[to]['waits'] += s
-    if waiting and role in arrows:
-        s = max(0.0, now - (waiting['since'] or now))
-        arrows[role].update(live=True, s=arrows[role]['s'] + s, waits=arrows[role]['waits'] + s)
-    elif role == 'data':
-        arrows['surveyor'].update(live=True, s=arrows['surveyor']['s'] + max(0.0, now - (since or last or now)))
-    elif role is None and working and doc.get('state') != 'ended':
-        nxt = following(runs[-1][1] if runs else None, findings)
-        arrows[nxt].update(live=True, s=arrows[nxt]['s'] + loose + max(0.0, now - (last or now)))
-    return {'roles': out, 'arrows': arrows}
+    return out
 
 
 def following(last, findings=None):
@@ -507,7 +592,6 @@ def run_json(listed, w, key, history=None):
     doc = _load(b)
     if doc is None:
         return {'summary': summary(w, b, None)}
-    role, _, since = current(b, doc)
     zone = zone_of(b, doc)
     status = {}
     for r in S.ORDER:
@@ -515,15 +599,14 @@ def run_json(listed, w, key, history=None):
             with open(os.path.join(zone, f'{r}.status.json'), encoding='utf-8') as fh:
                 status[r] = json.load(fh).get('state')
     head = summary(w, b, doc)
-    told = notes_json(b, doc, role if head['working'] else None)
-    found = findings_json(zone)
+    role = head['role'] if head['working'] else None
     hist = history or History(b.root)
     hist.refresh()
-    return {'summary': head, 'now': time.time(), 'stages': stages(doc, role, since, head['working'], found, head['waiting']),
-            'lock_waits': [x for x in doc.get('steps', []) if x['step'] in WAITS],
-            'notes': told, 'view': VIEW.get(role, ('map',)), 'history': hist.index(), 'under': under(w, b, zone),
-            'gallery': gallery(w, b), 'findings': found, 'status': status, 'warnings': doc.get('warnings', []),
-            'decisions': doc.get('decisions', []), 'crash': bool(SN.crash(b)), 'zone': zone}
+    return {'summary': head, 'now': time.time(), 'lock_waits': [x for x in doc.get('steps', []) if x['step'] in WAITS],
+            'notes': notes_json(b, doc, role), 'view': VIEW.get(role, ('map',)), 'history': hist.index(),
+            'under': under(w, b, zone), 'gallery': gallery(w, b), 'findings': findings_json(zone), 'status': status,
+            'warnings': doc.get('warnings', []), 'decisions': doc.get('decisions', []), 'crash': bool(SN.crash(b)),
+            'zone': zone}
 
 
 # ---- the history of the map's SVGs -----------------------------------------------------------------------------------
@@ -698,23 +781,26 @@ def file_path(listed, w, key, area, rel):
 def extract(repo, name):
     """Extract the archived run `name` back into runs/, where it shows as a recent run. Refused while the map has a run
     folder. Returns the run folder."""
-    m = ARCHIVED.fullmatch(name or '')
+    of = AR.map_of(name or '', repo)
     src = os.path.join(AR.archive_dir(repo), name or '')
-    if not m or os.path.basename(name) != name or not os.path.isfile(src):
+    if not of or os.path.basename(name) != name or not os.path.isfile(src):
         raise LookupError(f'no archive {name!r}')
-    b = Bundle(f'{m[2]}_{int(m[3])}', repo)
-    zone, n = map_parts(b.map)
-    top = f'{zone}/{n}/'
+    b = Bundle(of, repo)
+    n = map_parts(b.map)[1]
     with AR._locked(repo):
         if os.path.exists(b.root):
             raise FileExistsError(f'{b.root} is there already: archive that run first (`mapgen archive {b.map}`)')
         tmp = os.path.join(os.path.dirname(b.root), f'.{n}.extracting')
         shutil.rmtree(tmp, ignore_errors=True)
         os.makedirs(tmp)
+        inside = set()                            # the run folder's name in the archive
         try:
             with AR._reading(src) as tf:
                 for mem in tf:
-                    rel = mem.name[len(top):] if mem.name.startswith(top) else ''
+                    top = re.match(AR.TOP, mem.name)
+                    rel = mem.name[top.end():] if top else ''
+                    if top:
+                        inside.add(top.group().split('/')[1])
                     if not (mem.isfile() or mem.isdir()) or blocked(rel):
                         continue
                     p = os.path.join(tmp, *rel.split('/'))
@@ -728,6 +814,9 @@ def extract(repo, name):
         except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:
             shutil.rmtree(tmp, ignore_errors=True)
             raise OSError(f'{name} could not be read: {e}') from None
+        if inside != {n}:                         # archived under the map's old name
+            from .movenames import _at, fix_run
+            fix_run(_at(of, tmp, repo), os.path.join(os.path.dirname(b.root), min(inside, default=n)), b.root)
         os.replace(tmp, b.root)
     AR._note(repo, f'extracted {name} back to {b.root} (mapgen ui)')
     return b.root

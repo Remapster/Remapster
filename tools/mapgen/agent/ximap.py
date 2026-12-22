@@ -10,7 +10,8 @@
 A corner is a point in px of the 2048 px map ("1200,640"), a map cell ("H-8") or a sub-cell ("H-8/b3": columns a-d from
 west to east, rows 1-4 from north to south). A cell as the first corner means its top-left corner, as the second its
 bottom-right one, so "H-8 H-8" is the whole cell. The two may mix. A box may run past the map; that part is dark grey.
-The map is its number in the zone, `1` or `map1`.
+The map is the game's number of it in the zone, `0` for most zones with one map; `246/0` says both (`map1` is
+Remapster's number).
 
 At --zoom 1 one image pixel is one px of the map; --zoom N (any whole number from 1 to 16) gives N times as many each way. Vector maps are drawn at the
 zoomed size, pictures are read from their sharpest file and resampled once. --maps takes the keys `ximap types` lists.
@@ -315,9 +316,10 @@ class Sandbox(Place):
         if not os.path.exists(frame):
             raise Wrong(f'{folder} is neither a sandbox (no frame.json) nor the repository')
         with open(frame, encoding='utf-8') as fh:
-            self.key = str(json.load(fh)['map'])
-        zone, _, n = self.key.partition('_')
-        self.zone, self.n = int(zone), int(n or 1)
+            doc = json.load(fh)
+        self.key = str(doc['map'])                # '246/0'
+        self.zone, self.n = int(re.match(r'\d+', self.key).group()), doc.get('map_id')
+        self.names = {str(self.n), f'map{doc.get("remapster_map")}'}
         here = functools.partial(os.path.join, folder)
         self.svgs = {'drawing.svg': [here('out', 'drawing.svg'), here('drawing.svg')],
                      'decor.svg': [here('out', 'decor.svg'), here('decor.svg')],
@@ -415,17 +417,24 @@ class Repository(Place):
             sys.path.insert(0, repo)
         try:
             from tools.mapgen.bundle import Bundle
-            from tools.mapgen import ximap_repo
+            from tools.mapgen import ximap_repo, zonefile
         except ModuleNotFoundError as e:
             if e.name.split('.')[0] == 'tools':
                 raise
             raise Wrong(f'no Python package {e.name}: run it as docs/mapgen/SPEC.md section 26 says') from None
         self.more = ximap_repo
-        self.zone, self.n, self.key = zone, n, f'{zone}_{n}' if n > 1 else str(zone)
         self.base = repo
-        b = self.bundle = Bundle(self.key, repo)
+        n = str(n)
+        try:
+            b = self.bundle = Bundle(zonefile.told(f'{zone}_{n[3:]}' if n.startswith('map') else f'{zone}/{n}', repo), repo)
+        except SystemExit as e:                   # Remapster's number of a map the game does not have
+            raise Wrong(str(e)) from None
+        self.key = b.map
+        self.zone, self.n = zonefile.resolve(b.map, repo)
         if not any(os.path.isdir(d) for d in (b.zone, b.cache, b.root)):
-            raise Wrong(f'nothing here for zone {zone} map {n}: no {b.zone}, {b.cache} or {b.root}')
+            has = [f'{zone}/{m["id"]}' for m in (zonefile.load(zone, repo) or {'maps': []})['maps']]
+            raise Wrong(f'nothing here for map {b.map}: no {b.zone}, {b.cache} or {b.root}'
+                        + (f'. The game\'s maps of zone {zone}: {", ".join(has)}' if has else ''))
         at = os.path.join
         self.source = source
         self.svgs = {name: [at(b.zone, name)] for name in ('drawing.svg', 'decor.svg', 'map.svg', 'labels.json')}
@@ -492,6 +501,24 @@ def read_window(folder, name, x, y, w, h, side=None):
     return out
 
 
+KEEP = 0                          # decoded files a process keeps for its next crops (cells.py: many boxes of one map)
+_kept, _keeping = {}, threading.Lock()
+
+
+def _decoded(path):
+    """The picture of a file, decoded, from the newest KEEP files this process decoded or anew."""
+    key = (path, os.stat(path).st_mtime_ns)
+    with _keeping:
+        im = _kept.pop(key, None)
+        if im is None:
+            with Image.open(path) as f:
+                im = f.copy()                             # the pixels alone: no file, no decoder's buffers
+        _kept[key] = im
+        while len(_kept) > KEEP:
+            del _kept[next(iter(_kept))]
+    return im
+
+
 def _parts(folder, name, x, y, w, h, side=None):
     """(RGBA picture, its x, its y) of each file's share of a window; one file is decoded at a time."""
     if side is None:
@@ -503,6 +530,10 @@ def _parts(folder, name, x, y, w, h, side=None):
         if x0 < x1 and y0 < y1:
             if t['file'] is None:
                 yield Image.new('RGBA', (x1 - x0, y1 - y0), t['colour'] + (255,)), x0, y0
+                continue
+            if KEEP:
+                im = _decoded(os.path.join(folder, t['file']))
+                yield im.crop((x0 - t['x'], y0 - t['y'], x1 - t['x'], y1 - t['y'])).convert('RGBA'), x0, y0
                 continue
             with Image.open(os.path.join(folder, t['file'])) as im:
                 yield im.crop((x0 - t['x'], y0 - t['y'], x1 - t['x'], y1 - t['y'])).convert('RGBA'), x0, y0
@@ -2025,30 +2056,37 @@ def cell_lines(words):
 
 
 def map_number(text):
-    """The map of the zone: `1` or `map1`."""
-    m = re.fullmatch(r'(?:map)?(\d+)', str(text).strip(), re.I)
+    """The map of the zone: `0`, the game's number, or `map1`, Remapster's."""
+    m = re.fullmatch(r'(map)?(\d+)', str(text).strip(), re.I)
     if not m:
-        raise argparse.ArgumentTypeError(f'{text!r}: the map is a number, 1 or map1')
-    return int(m.group(1))
+        raise argparse.ArgumentTypeError(f'{text!r}: the map is the game\'s number of it, 0 for most zones with one map')
+    return ('map' if m.group(1) else '') + str(int(m.group(2)))
+
+
+def split_key(argv):
+    """`crop 246/0 ...` as `crop 246 0 ...`."""
+    m = re.fullmatch(r'(\d+)/(\d+)', argv[1].strip()) if argv[:1] in (['crop'], ['types']) and len(argv) > 1 else None
+    return [argv[0], *m.groups(), *argv[2:]] if m else argv
 
 
 def place_of(a):
     if IN_REPO:
         return Repository(a.zone, a.map, a.source) if a.zone is not None else None
     place = Sandbox()
-    if a.zone is not None and (a.zone, a.map) != (place.zone, place.n):
+    if a.zone is not None and (a.zone != place.zone or a.map not in place.names):
         raise Wrong(f'this folder holds zone {place.zone} map {place.n}, not zone {a.zone} map {a.map}')
     return place
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else list(argv)
+    argv = split_key(argv)
     argv = [' ' + s if re.match(r'-\d[\d.]*,', s) else s for s in argv]      # a corner left of the map is no option
     p = argparse.ArgumentParser(prog='ximap', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='what', required=True)
     c = sub.add_parser('crop', help='draw a box of the map')
     c.add_argument('zone', type=int)
-    c.add_argument('map', type=map_number, help='the map of the zone, 1 (or map1) for most')
+    c.add_argument('map', type=map_number, help='the game\'s number of the map, 0 for most zones with one map')
     c.add_argument('corners', nargs='*', metavar='corner',
                    help='top-left, then bottom-right: 1200,640 or H-8 or H-8/b3; a cell as the second means its '
                    'bottom-right corner (none with --finding: its box)')
@@ -2073,7 +2111,7 @@ def main(argv=None):
     e.add_argument('where', nargs='+', metavar='CELL|X,Y')
     t = sub.add_parser('types', help='list the map types, and which are available')
     t.add_argument('zone', type=int, nargs='?')
-    t.add_argument('map', type=map_number, nargs='?', default=1)
+    t.add_argument('map', type=map_number, nargs='?', default='0')
     if IN_REPO:
         for q in (c, t):
             q.add_argument('--from', dest='source', choices=('run', 'zones'), default='run',

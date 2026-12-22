@@ -522,7 +522,7 @@ class CommittedDrawingTests(unittest.TestCase):
 
     def test_every_line_reads_and_writes_the_same(self):
         for z in (230, 235, 245, 246):
-            d = Q.Doc(os.path.join(REPO, 'zones', str(z), 'map1', 'drawing.svg'))
+            d = Q.Doc(os.path.join(REPO, 'zones', str(z), '0', 'drawing.svg'))
             for it in list(d.items):
                 was = it.geom
                 E.write(it.el, E.subpaths(it.el))

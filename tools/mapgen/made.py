@@ -1,5 +1,5 @@
 """What a stage made, and from what (SPEC 26, 27): the git blobs of a stage's inputs in the map's zones/ folder, and of
-the files it made, recorded in <work root>/cache/<zone>/map<N>/made/<stage>.json when the stage runs.
+the files it made, recorded in <work root>/cache/<zone>/<id>/made/<stage>.json when the stage runs.
 
 `mapgen next` and `ximap`'s out-of-date flag compare these blobs with the files as they are, not
 file or commit times: committing a file changes no blob, so a commit alone never makes something out of date. When
@@ -33,6 +33,9 @@ def _inputs(bundle, stage):
         marks = NF.digest(NF.ops(bundle, None))
         if marks:
             out[EXCLUDES] = marks
+        cut = bundle.frame().get('cut') if bundle.exists('frame.json') else None
+        if cut and not cut['whole']:              # another cut of the zone may have given the map other objects
+            out['cut'] = cut['input']
     return out
 
 

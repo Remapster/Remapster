@@ -42,17 +42,19 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 
 | to | command |
 |---|---|
-| see the whole map | `./xi crop 246 1 A-1 O-15 --zoom 1 --maps map` |
+| see the whole map | `./xi crop 246 0 A-1 O-15 --zoom 1 --maps map` |
 | list the pictures of this review's cells; those still without your words | `./mgpy skill/cells.py pictures`, `... pictures --left` |
 | crop the place of each open finding | `./mgpy skill/cells.py findings` |
-| see any region closer | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,height,texture,walls,original-overlay` |
+| see any region closer | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps map,height,texture,walls,original-overlay` |
 | find cut-off places and shut exits, loose wall ends, closed doors (and those shut since the last review) | `./mgpy svgq.py reach`, `./mgpy svgq.py lint`, `./mgpy svgq.py doors` |
 | check labels, leaders and the decor's edges | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders`, `./mgpy svgq.py decor-check` |
 | find drops with no line, the tallest beside walked floor first | `./mgpy measure.py drops 0 0 2048 2048 --layer all --drawing` |
 | see what changed, by cell | `./mgpy svgq.py diff --cells` (needs an earlier review) |
-| look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
+| look at the place in 3D | `./mg view 246 0 --at H-8 --yaw 90 --pitch -20` |
 
 Use `mg view` when the pictures disagree: is it a cart, a roof or a kerb, and how do the levels join? A report's line is a place to look, not a finding.
+
+In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` shows the whole zone, `--of 3` map 3.
 
 `--filter dark` on `xi crop` (texture and game map) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./xi crop -h`). Use them where they help; the colours are then not the real ones.
 

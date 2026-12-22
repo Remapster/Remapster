@@ -41,7 +41,7 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git r
 
 | to | command |
 |---|---|
-| see your work over the game map | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps original-decor,texture-decor` |
+| see your work over the game map | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps original-decor,texture-decor` |
 | trace the water in a box | `./mgpy measure.py water 600 900 900 1200 --minus-floor --into out/decor.svg --area docks --id water.docks` |
 | add a shape | `./mgpy svgq.py add docks '<circle id="fountain" data-layer="landmarks" class="rm-s-building" cx="1104" cy="784" r="12"/>'` (add `rm-f-building` only where the game's map fills it) |
 | find a room's floor and a point for its label | `./mgpy svgq.py room 468` |
@@ -49,10 +49,12 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git r
 | change a label | `./mgpy svgq.py label set shop.gems label.offset=[40,-12]` |
 | check the labels and the leaders | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders` |
 | find fills that lie on a wall and lines that stick out of their room | `./mgpy svgq.py decor-check` |
-| make the finished map, then look at it | `./mg compose 246 --preview --role decorator`, `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,original` |
-| look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
+| make the finished map, then look at it | `./mg compose 246 --preview --role decorator`, `./xi crop 246 0 H-8 I-9 --zoom 2 --maps map,original` |
+| look at the place in 3D | `./mg view 246 0 --at H-8 --yaw 90 --pitch -20` |
 
-`./xi types 246 1` lists the pictures. Use `mg view` when you cannot tell from above what a landmark is or what shape it has. The reports are there to help you look; nothing has to come out empty.
+`./xi types 246 0` lists the pictures. Use `mg view` when you cannot tell from above what a landmark is or what shape it has. The reports are there to help you look; nothing has to come out empty.
+
+In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` shows the whole zone, `--of 3` map 3.
 
 `--filter dark` on `xi crop` (texture and game map) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./xi crop -h`). Use them where they help; the colours are then not the real ones.
 

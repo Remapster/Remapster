@@ -40,8 +40,8 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git r
 
 | to | command |
 |---|---|
-| see a region | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps walls:all,height,original` |
-| see your drawing over the game map | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps floorplan,original-overlay --ids drawing` |
+| see a region | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps walls:all,height,original` |
+| see your drawing over the game map | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps floorplan,original-overlay --ids drawing` |
 | copy traced lines | `./mgpy svgq.py traced copy --box 836 798 1000 932 --layer L0 --area docks` |
 | outline the floor round a point | `./mgpy measure.py outline 1060 980 1160 1080 --layer L1 --at 1100 1024 --into out/drawing.svg --area docks --data-layer floor-L1` |
 | draw a room, open at its doors | `./mgpy measure.py room 468 --open-doors --into out/drawing.svg --area room-468` |
@@ -51,11 +51,13 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git r
 | close wall ends that nearly meet | `./mgpy svgq.py snap --box 836 798 1000 932 --apply` |
 | move walls under a bridge to `walls-hidden` | `./mgpy svgq.py split-hidden --box 836 798 1000 932` |
 | find loose ends, places cut off, doors shut | `./mgpy svgq.py lint`, `./mgpy svgq.py reach`, `./mgpy svgq.py doors` |
-| make the finished map, then look at it | `./mg compose 246 --preview`, `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,original` |
+| make the finished map, then look at it | `./mg compose 246 --preview`, `./xi crop 246 0 H-8 I-9 --zoom 2 --maps map,original` |
 | see or set the heights the floor colours run between | `./mg tone 246`, `./mg tone 246 --main -8 --highest 22` |
-| look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
+| look at the place in 3D | `./mg view 246 0 --at H-8 --yaw 90 --pitch -20` |
 
-`./xi types 246 1` lists the pictures. Use `mg view` when the pictures do not say what a line is (a wall, a kerb or a roof) or how two levels join. The reports are there to help you look; nothing has to come out empty.
+`./xi types 246 0` lists the pictures. Use `mg view` when the pictures do not say what a line is (a wall, a kerb or a roof) or how two levels join. The reports are there to help you look; nothing has to come out empty.
+
+In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` shows the whole zone, `--of 3` map 3.
 
 `--filter dark` on `xi crop` (texture and game map) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./xi crop -h`). Use them where they help; the colours are then not the real ones.
 

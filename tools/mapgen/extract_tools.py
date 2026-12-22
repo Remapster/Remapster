@@ -811,7 +811,11 @@ def room_report(bundle, sc, sp, per, trim, ceilings=False):
     some layer (flagged under FLAG), the mesh hiding most of it, and the vehicle share. With ceilings, also the
     lowest surface of the untrimmed scene over its floor (ceiling or lintel). Sorted by visible share, lowest first."""
     out = []
+    whole, every = sp, per
     for rm in room_geometry(bundle, trim, sc):
+        own = np.flatnonzero(whole['source'] == rm['room'])         # a room is one bake: a few of millions of spans
+        sp = {k: v[own] if isinstance(v, np.ndarray) and len(v) == len(whole['u']) else v for k, v in whole.items()}
+        per = {k: (st[own], hd[own], None, None) for k, (st, hd, _, _) in every.items()}
         m = room_spans(sp, rm)
         off = sp.get('notfloor', np.zeros(len(sp['u']), bool)) & (sp['source'] == rm['room'])
         allsp = (sp['source'] == rm['room']) & (sp['reached'] | sp['vehicle'])
@@ -1088,7 +1092,7 @@ class Probed:
         self.layer = X.layer_named(trim, layer_name)
         self.targets = X.targets(self.layer, self.sp)
         self.surf = X.floor_surface(self.sp, self.targets, self.frame, 2048) if self.targets.any() else None
-        self.cut = X.cut_raster(self.layer, self.sp, self.frame)
+        self.cut = X.cut_raster(self.layer, self.sp, self.frame, surf=self.surf)
 
 
 def probes(bundle, layer_name, points, r=1.0, client=None, trim_path=None):
@@ -1249,12 +1253,12 @@ def box_px(box, px):
     return max(int(round(w * s)), 1), max(int(round(h * s)), 1)
 
 
-def render_box(sc, layer, sp, frame, box, px, ctx, filt=None):
+def render_box(sc, layer, sp, frame, box, px, ctx, filt=None, cut=None):
     """The texture of a layer (None: untrimmed) over a box of any aspect, its longer side px, with `filt` on it."""
     from PIL import Image
     v = X.parse_view(box)
-    rgb, _, _ = X.render_layer(sc, layer, sp, frame, px, v, ctx)
-    rgb = X.filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx)
+    rgb, _, _ = X.render_layer(sc, layer, sp, frame, px, v, ctx, cut)
+    rgb = X.filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx, cut)
     k = px / v[2]
     x0, y0 = int(round((box[0] - v[0]) * k)), int(round((box[1] - v[1]) * k))
     w, h = box_px(box, px)
@@ -1298,12 +1302,12 @@ def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_p
     if kind == 'compare':
         sc = X.scene(bundle, client)
         trim = X.read_trim(bundle, trim_path)
-        sp = X.floor_spans(bundle, trim)
         layer = X.layer_named(trim, layer_name or (trim['layers'][0]['name'] if trim['layers'] else 'none'))
+        cut = X.kept_cut(bundle, trim, layer)
         ctx = context()
         try:
             for lay, said in ((None, 'untrimmed'), (layer, f'trimmed: {layer["name"]}')):
-                img = X.filter_line(render_box(sc, lay, sp, frame, box, px, ctx, filt), filt)
+                img = X.filter_line(render_box(sc, lay, None, frame, box, px, ctx, filt, cut if lay else None), filt)
                 tiles.append(X.captioned(ruled_box(img, box), said))
         finally:
             ctx.release()
@@ -1314,7 +1318,7 @@ def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_p
     name = f'{layer_name or "none"}-{kind}-{tag}{"-" + filt.tag if filt else ""}.png'
     path = os.path.join(views, name) if views else bundle.path(X.OUT_DIR, 'views', name)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    img.save(path)
+    img.save(path, compress_level=1)
     return path, note
 
 
@@ -1513,8 +1517,9 @@ def trim_main(argv=None):
     p.add_argument('--dry-run', action='store_true', help='print the diff, write nothing')
     p.add_argument('--cover', action='store_true', help='run cover on the result (and keep it in the history)')
     a = p.parse_args(argv)
+    from . import zonefile
     from .bundle import Bundle
-    b = Bundle(a.map)
+    b = Bundle(zonefile.told(a.map))
     if a.action == 'history':
         print(history_text(history_dir(b)))
         return 0

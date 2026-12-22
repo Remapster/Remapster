@@ -46,9 +46,11 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 | add an operation | `./mg trim 246 add-op street '{"op": "cut", "above": 3, "why": "roofs over the street"}'` |
 | check the cover | `./mg extract cover 246`, once per trim: it keeps its text in a file and says where; grep that |
 | preview the wall lines (every layer, or one) | `./mg extract walls 246 --preview`, `... --preview --layer street` |
-| look at the place in 3D | `./mg view 246 1 --at 1100,1024 --yaw 90 --pitch -20` |
+| look at the place in 3D | `./mg view 246 0 --at 1100,1024 --yaw 90 --pitch -20` |
 
 `mg view` takes px and shows the place untrimmed. Use it when the top view does not tell you what a thing is: a cart, a roof or a raised floor.
+
+In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` and `mg extract view` shows the whole zone, `--of 3` map 3.
 
 `--filter dark` on `mg extract view` (not on `--kind depth`) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./mg extract -h`). Use them where they help; the colours are then not the real ones.
 
