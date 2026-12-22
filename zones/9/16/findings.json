@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/16",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -81,6 +81,76 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "G-12",
+   "box": [
+    800,
+    1490,
+    1050,
+    1585
+   ],
+   "ids": [
+    "exit.beaucedine"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "title": "Beaucedine Glacier is named where no way leads out",
+   "text": "The label stands alone at (925, 1537), 450 px from the nearest floor, with no passage and no arrow. This map has no exit: exits.json is empty, and its floor is the north rooms, the north-east loop and the round hall. The game prints one picture for 9/8, 9/9, 9/10, 9/11 and this map; the passage to the glacier stands on 9/8. A player here would look for a way out that is not there. Right: take the label exit.beaucedine out.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    885,
+    1005,
+    1045,
+    1045
+   ],
+   "ids": [
+    "lift"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Lift is lettered in another style than on the other maps",
+   "text": "Bold and dark here (type callout); 9/4, 9/13 and 9/15 set it in light italics (type door). Use type door; the place and the leader are fine.",
+   "status": "open"
   }
  ]
 }
