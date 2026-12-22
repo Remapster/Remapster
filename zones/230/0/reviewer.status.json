@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -57,8 +57,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "8c17c77182c977e8e2497850993c1923c1d0c87c",
+      "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
+      "labels.json": "6bd3a21435b8153947eb39e48a636575eafd8951",
+      "map.svg": "830fe177fe36b2997a21777d73d3e611227c45a3"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {
+      "cartographer:tanners-one-room": "7ebbbfedd1f0",
+      "decorator:auction-label-side": "ece35dcd5a3f",
+      "decorator:no-auction-block": "8c2dd7f5f2ad",
+      "decorator:raimbroy-on-room-333": "3509bd7b2066"
+     }
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 2: no open med+",
+    "seen": [
+     "cartographer:tanners-one-room",
+     "decorator:auction-label-side",
+     "decorator:no-auction-block",
+     "decorator:raimbroy-on-room-333"
+    ],
+    "notes": {
+     "cartographer:tanners-one-room": "7ebbbfedd1f0",
+     "decorator:auction-label-side": "ece35dcd5a3f",
+     "decorator:no-auction-block": "8c2dd7f5f2ad",
+     "decorator:raimbroy-on-room-333": "3509bd7b2066"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
+      "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
+      "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
+      "trim.json": "f80e5ac6758e502eb152904440de53c9860478e8",
+      "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+     },
+     "decorator": {
+      "decorator.notes.json": "b6b39cb21a9071be6543a66632990bf7c629616d",
+      "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
+      "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
+      "trim.json": "f80e5ac6758e502eb152904440de53c9860478e8",
+      "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -71,6 +129,16 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 3 review 1: open for the roles: 1 med, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 review 2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 completed: review 2: no open med+"
   }
  ]
 }

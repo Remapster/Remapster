@@ -270,6 +270,45 @@
     "decorator:raimbroy-on-room-333": "followed: the leader ends at (704,970), inside room 333"
    },
    "summary": "The map reads as a whole: all four exits are open, every street, bridge and arcade can be followed, rooms open at their doors, and every name of the game's map is there. Two small decor lines are off: the planter edge on Pikeman's Way lies outside the street wall, and the gate lawns' edges stop short of theirs. All four notes are followed."
+  },
+  {
+   "loop": 3,
+   "round": 2,
+   "at": "2026-12-22T11:57Z",
+   "reviewed": {
+    "decor.svg": "8c17c77182c977e8e2497850993c1923c1d0c87c",
+    "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
+    "labels.json": "6bd3a21435b8153947eb39e48a636575eafd8951",
+    "map.svg": "830fe177fe36b2997a21777d73d3e611227c45a3"
+   },
+   "coverage": {
+    "C-6": "way from the manor open, planter line starts on the wall's corner; clean",
+    "D-6": "planter line now follows the strip's street edge, inside the floor, clear of the balcony; the rest as before",
+    "C-7": "courtyard corner joins, clean",
+    "D-7": "planter line meets the wall where the balcony of house 341 starts; door open, balcony stairs' free end meant",
+    "F-8": "unchanged and clean: house 336 open, balconies edged, raised passage open at its head",
+    "G-8": "street wall and stall 1 unchanged, clean",
+    "F-9": "lawn edge now meets the square's wall",
+    "G-9": "arcade unchanged, reads open at its arches; lawn edge clean",
+    "K-8": "shop 332 and the street wall unchanged, clean",
+    "L-8": "Cavalry Way and the raised passage unchanged, clean",
+    "K-9": "arcade unchanged, open at its arches; stalls in place",
+    "L-9": "lawn edge now meets the square's wall",
+    "C-5": "courtyard corner joins, labels clear; unchanged",
+    "E-6": "passage at balcony height unchanged, open at both ends",
+    "E-7": "garden, balcony and passages unchanged; leader crossings as handed on",
+    "D-8": "Tanners' Guild, walkway and porch unchanged, open at the doors",
+    "E-8": "double stair and balconies unchanged; east planter line right",
+    "E-9": "house 330 and Taumila's leader unchanged",
+    "M-8": "house 344 and the balcony end unchanged, clean",
+    "E-10": "road to West Ronfaure and its arrow unchanged",
+    "F-10": "west gate open between its posts, unchanged",
+    "G-10": "south end of the west lawn edge still meets the wall, label clear",
+    "K-10": "south end of the east lawn edge still meets the wall, label clear",
+    "L-10": "east gate open between its posts, unchanged",
+    "M-10": "road to East Ronfaure and its arrow unchanged"
+   },
+   "summary": "The map is ready: all four exits are open, streets, bridges and arcades can be followed, rooms open at their doors, and every name of the game's map is there. The planter line on Pikeman's Way and the edges of the two gate lawns are put right. Nothing is open."
   }
  ],
  "findings": [
@@ -1969,7 +2008,7 @@
    ],
    "severity": "med",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "planter-pikeman-w is drawn outside the street wall",
@@ -1991,6 +2030,13 @@
      "changed": [
       "planter-pikeman-w"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the line runs (448,793), (474,793), (500,819), (500,844) on the street side of the wall, along the planter's edge as the texture shows it, and meets the wall at both ends"
     }
    ]
   },
@@ -2010,7 +2056,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "The gate lawns' edges stop short of the square's wall",
@@ -2033,6 +2079,13 @@
       "lawn-gate-w",
       "lawn-gate-e"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both lawn edges end on their walls now, lawn-gate-w at (769,1148) and lawn-gate-e at (1535,1148)"
     }
    ]
   }
