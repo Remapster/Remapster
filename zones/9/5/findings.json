@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/5",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -24,6 +24,28 @@
     "I-9": "corridor turns and joins the south walkway and the gallery, clear"
    },
    "summary": "The map is true to the data and follows the game's own map: every room, corridor and door is open where it should be, and the pits and the lift shaft read as drops. Only small spurs where lines join in the round hall are left."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:29Z",
+   "reviewed": {
+    "decor.svg": "43bc7b90da4d5f001ccf20555f768713b7ab8cb3",
+    "drawing.svg": "6c6ce18f5df467fcc799efb309318c2caf4b47ed",
+    "labels.json": "174cee7ca0c87719493f8799b038c979ac4dd5dc",
+    "map.svg": "c8b8fa83be9f8efeaf5c17c4d66336575535da4a"
+   },
+   "coverage": {
+    "G-7": "corridor open to the west and faded, unchanged and right",
+    "H-7": "corridor clear; Lift stands free of walls and grid lines just above its hall",
+    "G-8": "unchanged: both rooms, stand and pit fit the data. _i9y is the door of the device on the stand, no wall due there",
+    "H-8": "the lines join cleanly now; lift platform drawn inside its ring, the way to it from the north is open",
+    "G-9": "unchanged: corridor joins the rooms at both ends, clear",
+    "H-9": "unchanged and right; the way to 9/6 that reach reports at 1068,1095 is solid wall in 3D, so no floor is due there",
+    "I-8": "the gallery is open to the stairs from 9/6, as in 3D; their floor is very faint. The loose end lint reports at 1108,980 is the stair's parapet, stopping with the piece of floor drawn",
+    "I-9": "unchanged: corridor turns and joins the walkway and the gallery, clear"
+   },
+   "summary": "The map is true to the data and follows the game's own map, and all three open findings are fixed: the round hall's lines join cleanly, the stairs from 9/6 reach the east gallery, and the lift is drawn and named. Only the faint floor at the head of those stairs is left, a low point for compose."
   }
  ],
  "findings": [
@@ -47,7 +69,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Small spurs where the round hall's lines join",
@@ -74,6 +96,13 @@
       "wall-t91b61",
       "wall-tb4885"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 8 the corners at (1005, 970), (1016, 1005) and (1032, 1005) are mitred and the hall's wall ends cleanly at the landing's edge; the shapes are kept"
     }
    ]
   },
@@ -104,6 +133,13 @@
       "wall-te849f",
       "floor-16"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the parapet ends at y 980, the gallery is open from y 966 to 980 at x 1133, and the stairs' floor and south edge are drawn west of it; a 3D view from the gallery shows the same opening between the parapet and the north wall"
     }
    ],
    "agent": "cartographer",
@@ -121,7 +157,7 @@
    "category": "wrong",
    "title": "wall-te849f closes the head of the stairs from 9/6",
    "text": "The stairs of 9/6's east room climb along its north wall to (1132, 972) and arrive on this gallery at height 0; 9/6 draws them and leaves their head open. Here wall-te849f runs up the gallery's edge from y 1005 to 966 with no gap, so the way between the two maps is shut. In 3D the parapet begins only at y 980; north of it the gallery is open to the stairs. Right: end the parapet line at y 980, leave y 966 to 980 open at x 1133, and draw a short piece of the stairs' floor west of it in context, about x 1108 to 1133, with its south edge.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -150,6 +186,13 @@
       "lift-platform",
       "lift"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the platform is a circle of radius 8 at (1024, 1024) in rm-s-decoration, and the label Lift, type door, stands just above the hall, clear of every line; it reads as the hall's name without a leader"
     }
    ],
    "agent": "decorator",
@@ -164,7 +207,37 @@
    "category": "missing",
    "title": "The lift is neither drawn nor named",
    "text": "Lift @093 at (1024, 1024) goes down to 9/7, which draws its platform and names it Lift. Here the ring in the Lift Hall is empty and has no name, so the causeway seems to lead to nothing. Draw the platform as a circle of the same size and style as 9/7's lift-platform (radius 8, rm-s-decoration). Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "agent": "compose",
+   "cell": "I-8/a1",
+   "box": [
+    1108,
+    966,
+    1133,
+    980
+   ],
+   "ids": [
+    "floor-16"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The floor at the head of the stairs is hardly visible",
+   "text": "floor-16, the short piece of the stairs from 9/6, is drawn at 0.45 opacity like every way beyond the map, and at zoom 3 it hardly stands out from the pit's paper. It also changes tone in a hard step at x 1133, where it meets the gallery, and stops at a visible edge at x 1108. So the opening reads more as a corner of the pit than as a way. Right looks like the gallery's own floor tone at x 1133, fading evenly to nothing at x 1108. The shape and the lines are right.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

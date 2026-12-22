@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,30 @@
    "at": "2026-12-22",
    "why": "zone review 1.1",
    "new_notes": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "43bc7b90da4d5f001ccf20555f768713b7ab8cb3",
+      "drawing.svg": "6c6ce18f5df467fcc799efb309318c2caf4b47ed",
+      "labels.json": "174cee7ca0c87719493f8799b038c979ac4dd5dc",
+      "map.svg": "c8b8fa83be9f8efeaf5c17c4d66336575535da4a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "agent": "compose",
+       "cell": "I-8/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The floor at the head of the stairs is hardly visible"
+      }
+     ],
+     "notes": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -83,7 +106,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+      "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+      "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+     },
+     "cartographer": {
+      "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+      "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+      "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+      "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de",
+      "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+     },
+     "decorator": {
+      "drawing.svg": "6c6ce18f5df467fcc799efb309318c2caf4b47ed",
+      "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+      "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+      "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+      "trim.json": "f26c990673c269ff43b680a87f66005f9d0063de",
+      "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +157,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-22",
    "what": "loop 2 started: zone review 1.1; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }

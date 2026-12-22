@@ -1,8 +1,9 @@
-# Notes, review 1 of map 9/5
+# Notes, second look at map 9/5 (after the zone review)
 
-- One low finding: small spurs at joins in the round hall (H-8).
-- The round hall differs from the game's map on purpose: the game fills the whole circle as floor, this map leaves the lift shaft open. The data supports it. A person may prefer the plain circle.
-- Not in the game's map, but in the data: the two stands with their devices, the drop hole and its arrow.
-- Reports looked at and judged fine: door _i9y (it belongs to the device on the west stand) and the way to 9/6 at (1068, 1095), which the brief puts at 16 yalm; not checked in 3D, taken for a wall top over the pit.
-- The map has no labels. The game's map prints only the title PSO'XJA in its banner, and exits.json lists no exits. The way west to map 9/6 fades out without a label.
-- The crops of map.svg show no title banner and no compass, which the game's map has. Taken for part of the frame, not of this drawing; no finding raised.
+- F001, F002 and F003 are fixed.
+- One new low finding, for compose: the floor at the head of the stairs from 9/6 (I-8) is very faint.
+- The label Lift stands above the round hall, 65 px from the platform, without a leader. It reads as the hall's name; a person may prefer it closer to the platform.
+- The round hall differs from the game's map on purpose: the game fills the whole circle as floor, this map leaves the lift shaft open. The data supports it.
+- Not in the game's map, but in the data: the stairs to the east gallery, the two stands with their devices, the drop hole and its arrow.
+- Reports looked at and judged fine: door _i9y (the device on the west stand), the way to 9/6 at (1068, 1095) (solid wall in 3D), and the loose end at (1108, 980) (the stair's parapet).
+- The crops of map.svg show no title banner and no compass, which the game's map has. Taken for part of the frame; no finding raised.
