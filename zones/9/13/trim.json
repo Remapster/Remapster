@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "lower-halls",
+   "why": "the two lift halls, their corridors and side rooms: one floor at about -16",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, door lintels and wall tops over the floor at -16"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      200,
+      327,
+      280
+     ],
+     "h": [
+      -13.0,
+      20.0
+     ],
+     "why": "no floor: tops of the arched stone cage around each lift (-8, 0.4), door lintels and pillars (-12 to -10), wall tops by the ceilings (-2) and a few slivers at 2 and 18 on the shaft walls; the one floor is at -16"
+    }
+   ]
+  }
+ ]
+}
