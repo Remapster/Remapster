@@ -72,10 +72,10 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 | `scenery` | things that are not part of the place, and the decks of ships: give a tight `box` and `h` |
 | `notfloor` | things one could stand on that are no floor: carts, crates, canopy tops, roof ornaments, and hilltops nobody can reach (by `box`; a lower slope limit would take real slopes too). It holds on every layer and removes nothing; add a `drop` to remove the object. By `ids` or `names` it takes the floor on the object's flatter faces only, not the street its sides reach down to |
 
-**Wall lines.** The defaults do for most maps. Look along the natural edges in the preview: where a bank, shore or cliff has no line, or there are too many, a layer may say otherwise in `tracing`. Try a value first, `./mg extract walls 246 --preview --layer street --try waist_yalm=0.6`, which prints what it changed; save it with `./mg trim 246 set street.tracing.waist_yalm 0.6`. `./mg trim -h` lists all of them.
+**Wall lines.** The defaults do for most maps. Look along the natural edges in the preview: where a bank, shore or cliff has no line, or there are too many, a layer may say otherwise in `tracing`. No setting gives a line to cliffs far from walkable floor, or a shore to a map whose data has no water surface. Try a value first, `./mg extract walls 246 --preview --layer street --try waist_yalm=0.6`, which prints what it changed; save it with `./mg trim 246 set street.tracing.waist_yalm 0.6`. `./mg trim -h` lists all of them.
 
-- `shortest_line_yalm` 12 to 16 (default 8): many short strokes on open ground (14 took a snow field from 523 lines to 241). It costs a few short real edges.
-- `waist_yalm` 0.4 to 0.6 (1): low banks are missing, for a line starts where the ground is this high over the floor. It does little for high cliffs. Higher: lines along banks one steps over.
+- `shortest_line_yalm` 12 to 16 (default 8): many short strokes on open ground. It costs real edges too: 14 took a snow field from 293 lines to 204 and lost a twelfth of what followed the drawing.
+- `waist_yalm` (1): a natural line starts where the ground is this high over the floor. 2 suits high banks, as on snow fields, and drops lines along banks one steps over. 0.4 to 0.6 may bring a missing low bank, but gains little and makes high banks worse.
 - `cliff_drop_yalm` (1) and `reach_yalm` (2): small drops traced that should not be, or a wall that stands back from the floor missed.
 - `tracers` `"city-wall-tracer"`: natural lines where everything is built.
 - `city_shortest_line_yalm` 6 to 8 (4): built places crowded with door jambs, stalls and steps. It costs some short real walls.

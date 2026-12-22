@@ -19,7 +19,7 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `cartographer.notes.json`: what people want on this map. It overrides the rules here.
 - `brief.md`: levels, exits, water, floor nobody walks, the doors and rooms of a town, and what the surveyor tells you. Read it once, whole.
-- `walls.svg`: the wall lines traced from the geometry, per layer. Your starting point.
+- `walls.svg`: the wall lines traced from the geometry, your starting point. A wall that several layers have is there once: `data-also` names the other layers, and `--layer` finds it on each.
 - `texturemap.<layer>.webp`, `heightmap.<layer>.webp`: the place from above and its heights.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
 - `gamemap.webp`: the game's own map. `xi` shows it lined up, as `original`.
@@ -34,7 +34,7 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git r
 
 1. Read the notes and the brief. Go over the whole game map, a few cells at a time.
 2. Add a group to `out/drawing.svg` for each place that has none: `<g id="market-street" data-name="Market Street"></g>`. The helpers write only into groups that exist.
-3. Bring in the traced lines, area by area. Each layer is traced on its own: where two show the same wall, take it once. Cut the strays, straighten, close the gaps.
+3. Bring in the traced lines, area by area. Cut the strays, straighten, close the gaps.
 4. Draw the floors, then the rooms, the exits and the hidden walls.
 5. Look at the preview beside the game map, and put right what reads badly.
 
@@ -80,8 +80,8 @@ Each piece sits in its area group and names its layer:
 - You may move any line, traced ones too.
 - **Lines follow the floor.** Beside brick, tile or planks they run straight. Beside rock, sand, grass or snow they run uneven.
 - Walls reach their corners and join. No wall crosses a way people walk.
-- Outside rooms, every cliff edge and every drop people cannot walk up has a line. The brief gives the climb, about 1 yalm. Lower steps, kerbs, counters and posts get none. The traced lines leave out drops under 1.5 yalms at built walls and under 1 yalm on natural ground, so look for those yourself. A traced line with `data-kind="cliff"` is an edge of a drop, most often the top one.
-- An isle or a shore is outlined at its foot, at the water. Draw the islets the game's map has, also where the data shows open water.
+- Outside rooms, every cliff edge and every drop people cannot walk up has a line. The brief gives the climb, about 1 yalm. Lower steps, kerbs, counters and posts get none. The traced lines leave out drops under 1.5 yalms at built walls and under 1 yalm on natural ground, so look for those yourself. Cliffs far from walkable floor and the straight ends of the terrain are not traced either: draw them where the map needs them. A traced line with `data-kind="cliff"` is an edge of a drop, most often the top one.
+- An isle or a shore is outlined where the ground meets the water. `data-kind="shore"` marks that line where one is traced; use it. Draw the islets the game's map has, also where the data shows open water.
 - `traced list` and `traced copy` name the lines that lie more than 1.5 yalm under the floor round them: a room or passage below, or a wall under a deck. Look at each before you keep it.
 - Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them. Never wall every free floor edge by script. `svgq rm` warns when it removes more than five ids no open finding names.
 - Simplify as the game's map does: long straight runs, no small nooks or jogs.
@@ -90,7 +90,7 @@ Each piece sits in its area group and names its layer:
 - **Rooms**: one outline each, open at each door, as wide as the door, and nowhere else. Leave it empty.
 - Floor the brief lists behind a door goes in `interiors`, unless the game's map draws it as street.
 - Stacked rooms each get their own outline, even where they cross. Remove the empty group of a room the brief does not list.
-- **Exits**: leave the wall open. At every gate the floor's end, at an exit or at the edge of the data, gets no wall. Draw the way beyond it in `context`. An exit to the residential area has no way beyond.
+- **Exits**: leave the wall open. At every gate the floor's end, at an exit or at the edge of the data, gets no wall. Draw only the floor of the way beyond it, in `context`, with its far end open: compose draws thin sides where no wall stands and fades the end. An exit to the residential area has no way beyond.
 - **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. If you like, set its three heights with `mg tone`: the lowest and darkest, the main floor (plain), the highest and lightest. The map has no stairs and no door symbols: compose leaves out a shape on a `stairs` or `doors` layer, a tread or a door symbol, and your next round names each.
 
 ## For the next roles
