@@ -433,7 +433,7 @@ class Retries(Runs):
         self.assertEqual(len(self.calls()), 1)
         PL.take(self.root, {'map': 'other'}, lambda *a: self.fail('it waits')).close()
         os.remove(slow)
-        self.assertEqual(self.step(launcher=self.how), 0)
+        self.assertEqual(self.step(launcher=self.how, person=True), 0)
         self.finished()
         self.assertIsNone(self.e()['retry'])
         self.assertEqual(self.calls()[-1]['args'][1], '--resume')

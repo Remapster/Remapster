@@ -36,6 +36,7 @@ from . import run as U
 from . import session as SN
 from . import zonefile
 from . import zonereview as Z
+from .brief import zone_title
 from .bundle import ZONES_DIR, Bundle, work_root
 from .imgio import atomic_write, json_text
 
@@ -191,6 +192,10 @@ class ZoneRun:
             threads[b.map] = threading.Thread(target=self._map, args=(b,), daemon=True)
             threads[b.map].start()
         for i, b in enumerate(todo):              # all in line now, before any map's second role
+            of = SN.load(self.z)
+            if not os.path.exists(SN.path(b)) and of.get('launched_by_run'):         # the launcher asked for the zone
+                fake = of.get('fake') and os.path.join(os.path.dirname(of['fake']), os.path.basename(b.root))
+                U.launcher_of(b, of['launcher'], fake, self.repo)
             SN.ensure(b, self.repo)
             if not any(x.get('runs') for x in SN.load(b).get('roles', {}).values()):
                 SN.put(b, queued=SN.load(b).get('queued') or t0 + i)
@@ -247,6 +252,8 @@ class ZoneRun:
                 if self.stopped():
                     raise A.Stop('the run was stopped on purpose')
                 done = self.finished_maps()
+                if not A.in_flight(z) and Z.people_first(z, self.maps):
+                    Z.commit(z, 'what people said on the maps', self.repo)
                 what, how = Z.next_step(F.load(z), done)
                 if what == 'done':
                     if not F.load(z)['rounds']:
@@ -338,7 +345,8 @@ def write_pr(z, maps, state):
     told = lambda m: m + (f' ({names[m]})' if names.get(m) else '')
     of = lambda b: state['maps'].get(b.map, {})
     bad = [b for b in maps if of(b).get('state') != FINISHED]
-    out = [f'Zone {z.map}: {len(maps) - len(bad)} of {len(maps)} maps finished.']
+    title = zone_title(z.frame(), z.repo)
+    out = [f'{title}{"" if title == f"Zone {z.map}" else f" (zone {z.map})"}: {len(maps) - len(bad)} of {len(maps)} maps finished.']
     if bad:
         out += ['', '### Not finished', '', 'What is there of these maps is a draft; `mapgen run` goes on with them.', '']
         out += [f'- **{told(b.map)}**: {of(b).get("state", "not started")}' + (

@@ -321,24 +321,48 @@ def take(z, maps, repo='.'):
 
 
 def people_first(z, maps):
-    """What a person settled on a map's copy of a finding holds for the zone's too."""
+    """What a person settled on a map's copy of a finding, its status or its severity, holds for the zone's too. Returns
+    whether anything changed."""
     doc, changed = F.load(z), False
     for b in maps:
         for f in F.load(b)['findings']:
             f0 = F.find(doc, f.get('zone_finding'))
-            if f0 and f0['status'] == 'open' and F._settled(f):
+            if not f0 or f0['status'] != 'open':
+                continue
+            said = next((h for h in reversed(f['history']) if 'severity' in h and 'round' not in h), None)
+            if said and said not in f0['history']:          # else it was taken before: what the zone's says now is later
+                f0['severity'], changed = said['severity'], True
+                f0['history'].append(dict(said))
+            if F._settled(f):
                 said = next(h for h in reversed(f['history']) if 'status' in h and 'round' not in h)
                 f0['status'], changed = said['status'], True
-                f0['history'].append(dict(said))
+                if said not in f0['history']:
+                    f0['history'].append(dict(said))
     if changed:
         F.save(z, doc)
+    return changed
+
+
+def _outdated(z, maps, poll):
+    """Whether a map was drawn again since the review in flight began (the zone run stood still between): that review is
+    given up, once a session that still works on it has ended."""
+    with open(os.path.join(S.folder_of(z, ROLE), R.ROUND), encoding='utf-8') as fh:
+        if json.load(fh)['reviewed'] == blobs(maps):
+            return False
+    while U.working(z):
+        time.sleep(poll)
+    U._not_stopped(z)
+    SN.clear_done(z, ROLE)
+    SN.update_run(z, ROLE, end=SN.now(), refused='a map changed since it began')
+    z.log('agent-out', time.time(), role=ROLE, refused=1)
+    return True
 
 
 def review(z, maps, left, at, launcher, repo='.', pin=True, poll=U.POLL, out=None):
     """One review of the zone, from the sandbox to review.json. A.Stop when its session cannot go on."""
     out, entry = [] if out is None else out, {}
     for n in range(REFUSED + 1):
-        if not A.in_flight(z):
+        if not A.in_flight(z) or _outdated(z, maps, poll):
             people_first(z, maps)
             build(z, maps, left, at, repo, pin, **entry)
         started = A.in_flight(z)[1]

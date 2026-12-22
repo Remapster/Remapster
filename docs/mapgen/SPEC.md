@@ -1374,7 +1374,7 @@ Added 2026-12-22, for zones with several maps to draw (Akaden's plan of 2026-12-
 4. When no map runs any more, the zone review looks at the finished ones (below), and maps it sends back run again.
 5. `runs/<zone>/zone/pr/body.md` has the text of the zone's one pull request: the maps that did not finish, a table of all, what the zone review left open, and each map's own section. It is written also when a map or the zone review failed.
 
-`stop <zone>` stops the zone and all its maps, `stop <zone>/<id>` one map, `next <zone>` says how each map stands, `findings list <zone>` and `findings reply <zone> F003 ...` are for the zone review's findings.
+`stop <zone>` stops the zone and all its maps, `stop <zone>/<id>` one map (only the start of a `run` or `wait` undoes a stop, never a step of one), `next <zone>` says how each map stands, `findings list <zone>` and `findings reply <zone> F003 ...` are for the zone review's findings.
 
 **The queue.** First come, first served over all maps: a role's ticket is made when it is ready to start, so a map's next role goes to the back. All maps are in line from the start of the zone run (`queued` in their `run.json`), so a first role goes before any second one that waits, even when its data stages took longer. Only a session that was cut off, by a crash or a usage limit, goes to the front (section 29).
 
@@ -1389,7 +1389,8 @@ Added 2026-12-22, for zones with several maps to draw (Akaden's plan of 2026-12-
 - Then the zone reviewer looks again, at most 8 times in a loop. The 8th review sends nothing back: what it leaves open is in the pull request. With only low findings, or none, the loop ends sooner.
 - It never holds up the pull request. When its session fails, the text says so, and `run <zone>` tries again.
 - A map that changed after the last loop, or finished later, starts a new loop at the next `run <zone>`. With fewer than two finished maps there is no zone review.
-- What a person settled on the map's copy holds for the zone's finding too.
+- What a person settled on the map's copy, its status or its severity, holds for the zone's finding too, also when they do it after the zone run (the next `run <zone>` puts it in the text).
+- A map that is drawn again while an unfinished zone review stands still (a stop in between) makes that review start again, on the maps as they are now.
 
 **Where the state is**, for the watch page:
 

@@ -23,6 +23,7 @@ from tools.mapgen.tests import test_sandbox as TS
 from tools.mapgen.tests.test_advance import ME
 
 MED, LOW = TV.finding(severity='med'), TV.finding('decorator', 'low', 'D-4')
+CUT = ZR.cut                               # the real one: a zone's setUp puts a stand-in there
 ROLES = ('surveyor', 'cartographer', 'decorator', 'reviewer')
 
 
@@ -62,6 +63,9 @@ class Zone(TR.Base):
         zone_json(self.root, (*self.IDS, 6), m6={'empty': True})
         self.git('add', '-A', '--', 'zones')
         self.git('commit', '-q', '-m', 'the zone', env={**os.environ, **ME})
+        cut = mock.patch.object(ZR, 'cut', return_value='zone 900: cut')           # the game has no zone 900
+        cut.start()
+        self.addCleanup(cut.stop)
         self.launched, self.lines, self.hook, self.guard = [], [], lambda b, role: None, threading.Lock()
 
     def can(self, role, k, i=None, **files):
@@ -289,7 +293,136 @@ class Runs(Zone):
             V.sandbox_out(Bundle('901/3', self.root), 'v.png', folder=box)
 
 
+class PeopleAndStops(Zone):
+    """What a person does while a zone runs, or between two runs of it."""
+    IDS = (1, 2)
+
+    def first(self):
+        return F.load(self.z)['findings'][0]
+
+    def says(self, b, **kw):
+        doc = F.load(b)
+        F.person(doc, 'F001', 'a person', 'it is fine', **kw)
+        F.save(b, doc)
+
+    def test_a_severity_a_person_lowers_on_the_map_sends_it_back_no_more(self):
+        self.zone_says(1, [on('900/1', MED)])
+        for k in range(2, 5):
+            self.zone_says(k, changes=[{'id': 'F001', 'why': 'still apart', **({'severity': 'high'} if k == 2 else {})}])
+            self.can('reviewer', k, 1, **{'review-delta.json': json.dumps(TV.delta(changes=[{'id': 'F001', 'why': 'not yet'}]))})
+        said = []
+
+        def hook(b, role):
+            if (b.map, role) == ('900/1', 'reviewer') and 'reviewer2' in self.of(1) and not said:
+                said.append(self.says(b, severity='low'))
+        self.hook = hook
+        self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
+        self.assertEqual((self.first()['severity'], self.first()['status']), ('low', 'open'))
+        self.assertEqual(self.of(1), AGAIN)
+        self.assertEqual(len(F.load(self.z)['rounds']), 2)
+        self.assertFalse(Z.people_first(self.z, [self.map(1)]))         # once
+        self.says(self.z, severity='med')                               # and a later word on the zone's own holds
+        self.assertFalse(Z.people_first(self.z, [self.map(1)]))
+        self.assertEqual(self.first()['severity'], 'med')
+
+    def test_what_a_person_settles_on_a_map_after_the_run_is_in_the_text(self):
+        self.zone_says(1, [on('900/1', MED)])
+        self.zone_says(2, changes=[{'id': 'F001', 'why': 'still apart'}])
+        self.can('reviewer', 2, 1, **{'review-delta.json': json.dumps(TV.delta())})
+        with mock.patch.object(Z, 'ROUNDS', 2):
+            self.assertEqual(self.zone(), 0)
+            self.assertIn('| F001 | med | 900/1 |', self.body())
+            self.says(self.map(1), status='accepted')
+            launched = list(self.launched)
+            self.assertEqual(self.zone(), 0)
+        self.assertEqual((self.launched, self.first()['status']), (launched, 'accepted'))
+        self.assertNotIn('| F001 | med | 900/1 |', self.body())
+        self.assertEqual(self.git('status', '--porcelain', '--', 'zones/900/review.json'), '')
+
+    def test_a_map_drawn_again_while_the_zone_review_stood_still_is_reviewed_as_it_is_now(self):
+        self.zone_says(1)
+        self.zone_says(2)
+        self.can('reviewer', 2, 1, **{'review-delta.json': json.dumps({**TV.delta(), 'notes': {'decorator:n1': 'followed'}})})
+        # drawn again: with another decoration
+        self.can('decorator', 2, 1, **{'decor.svg': TR.DECOR.replace('</svg>', '<!-- again --></svg>'), 'labels.json': TR.LABELS})
+        stops = []
+
+        def hook(b, role):
+            if role == Z.ROLE and not stops:
+                stops.append(ZR.stop('900', self.root))
+        self.hook = hook
+        self.assertEqual(self.zone(), 1)
+        was = Z.blobs([self.map(1), self.map(2)])
+        with open(os.path.join(self.map(1).zone, 'decorator.notes.json'), 'w') as fh:
+            json.dump({'format': 'remapster-notes/1', 'role': 'decorator', 'notes': [
+                {'id': 'n1', 'by': 'a person', 'at': '2026-12-22', 'kind': 'fix', 'text': 'move it', 'why': 'x'}]}, fh)
+        self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
+        last = F.load(self.z)['rounds'][-1]
+        self.assertNotEqual(last['reviewed'], was)
+        self.assertEqual(last['reviewed'], Z.blobs([self.map(1), self.map(2)]))
+        self.assertEqual((last['loop'], last['round'], last['summary']), (1, 1, 'look 2'))
+
+    def test_a_stop_just_before_a_step_holds(self):
+        """The wait has looked for a stop, the step's process starts, and only then the stop comes."""
+        self.zone_says(1)
+        real, stops, after = self.step, [], []
+
+        def step(b, say):
+            if not stops and b.map == '900/1' and 'surveyor1' in self.of(1):
+                stops.append(ZR.stop('900', self.root))
+                after.append(len(self.of(1)))
+            return real(b, say)
+        self.step = step
+        self.assertEqual(self.zone(), 1)
+        self.assertEqual(ZR.load(self.z)['state'], 'stopped')
+        self.assertEqual([len(self.of(1))], after)                      # nothing started after it
+        self.assertTrue(os.path.exists(U._stopped(self.map(1))))
+        self.assertEqual(self.zone(), 0, '\n'.join(self.lines))         # the next run goes on
+
+    def test_the_launcher_leaves_a_map_finished_elsewhere_finished(self):
+        self.zone_says(1, [on('900/1', MED)])
+        self.can('reviewer', 2, 1, **{'review-delta.json': json.dumps(TV.delta(changes=TR.FIXED))})
+        self.zone_says(2, changes=[{'id': 'F001', 'status': 'fixed', 'why': 'they meet'}])
+        self.assertEqual(self.zone(), 0)
+        for i in self.IDS:                        # as on a computer that has only the repository
+            S._unlock(self.map(i).root)
+            shutil.rmtree(self.map(i).root)
+        there = os.getcwd()
+        self.addCleanup(os.chdir, there)
+        os.chdir(self.root)
+        with mock.patch.object(ZR, 'run', return_value=0), mock.patch.object(cli, 'start_ui', return_value=None), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(['run', '900', '--launcher', 'fake', '--fake', self.canned.name]), 0)
+        os.chdir(there)
+        self.assertEqual([ZR.finished(self.map(i)) for i in self.IDS], [True, True])
+        self.assertEqual(SN.load(self.z)['launcher'], 'fake')
+        r = ZR.ZoneRun('900', self.root, launcher=self.fake(), say=lambda *a, **kw: None)
+        with mock.patch.object(r, '_map'):        # one that runs after all has the zone's launcher
+            r.run_maps([self.map(1)])
+        self.assertEqual((SN.load(self.map(1))['launcher'], SN.load(self.map(1))['fake']),
+                         ('fake', os.path.join(self.canned.name, '1')))
+
+
 class Texts(Zone):
+    def test_the_zone_has_its_name(self):
+        """Its own file may have none on its first line: the list of zones has it."""
+        from tools.gatherers.cli import zone_name
+        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        self.assertEqual([zone_name(here, z) for z in (173, 9, 172, 99999)], ['Korroloka Tunnel', "Pso'Xja", 'Zeruhn Mines', ''])
+        self.zone_says(1)
+        with open(os.path.join(self.root, 'metadata', 'world.json'), 'w') as fh:
+            fh.write('{ "children": [\n  { "zone": 90, }, // Another\n  { "zone": 900, }, // Made-up Tunnel\n] }\n')
+        for z in (os.path.join(self.root, 'metadata', 'zones', '900.json'),):
+            if os.path.exists(z):
+                os.remove(z)
+        self.assertEqual(self.zone(), 0)
+        self.assertTrue(self.body().startswith('Made-up Tunnel (zone 900): 2 of 2 maps finished.'), self.body()[:80])
+        with open(os.path.join(S.folder_of(self.z, Z.ROLE), S.START)) as fh:
+            self.assertIn('Zone: 900 (Made-up Tunnel)', fh.read())
+        with open(os.path.join(S.folder_of(self.map(1), 'reviewer'), S.START)) as fh:
+            self.assertIn('Map key: 900/1 (Made-up Tunnel)', fh.read())
+        self.assertIn('Made-up Tunnel (900) zone review 1.1', self.git('log', '--format=%s', '-20'))
+
     IDS = (1, 2)
 
     def test_the_zone_reviewer_is_started_as_every_role(self):
@@ -312,12 +445,12 @@ class Texts(Zone):
     def test_the_cut_says_what_a_person_should_look_at(self):
         said = 'zone 900: cut in 7 s\nfor a person to look at (4):\n  a1b2 0:7 crate at [1, 2, 3], in 2 (nearest floor): far'
         with mock.patch('subprocess.run', return_value=mock.Mock(returncode=0, stdout=said)):
-            self.assertRegex(ZR.cut('900', self.root), r'^zone 900: cut in 0 s; 4 objects for a person to look at')
+            self.assertRegex(CUT('900', self.root), r'^zone 900: cut in 0 s; 4 objects for a person to look at')
 
     def test_a_cut_that_fails_says_why(self):
         with mock.patch('subprocess.run', return_value=mock.Mock(returncode=2, stderr='no such zone')), \
                 self.assertRaisesRegex(A.Stop, 'no such zone'):
-            ZR.cut('900', self.root)
+            CUT('900', self.root)
 
     def test_the_commands(self):
         with contextlib.chdir(self.root) if hasattr(contextlib, 'chdir') else mock.patch('os.curdir'):

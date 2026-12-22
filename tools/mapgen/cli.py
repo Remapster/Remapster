@@ -247,7 +247,8 @@ def zone_main(a, p):
         raise SystemExit(str(e)) from None
     if a.launcher or a.fake:
         from . import run
-        for b in [*zonerun.maps_of(zone), zonerun.ZoneBundle(zone)]:
+        from .session import path                 # a map with no run here takes the zone's when it starts one
+        for b in [*(b for b in zonerun.maps_of(zone) if os.path.exists(path(b))), zonerun.ZoneBundle(zone)]:
             run.launcher_of(b, a.launcher, a.fake and os.path.join(a.fake, os.path.basename(b.root)))
     if a.done:                                    # the zone reviewer, started by hand
         from . import session

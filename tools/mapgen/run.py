@@ -319,7 +319,7 @@ def stop(bundle):
 
 
 def go_on(bundle):
-    """A person's `run` after `stop`: the session that was stopped is no crash, and starts again."""
+    """A person's `run`, or the start of a `wait`, after `stop`: the session that was stopped is no crash, and starts again."""
     if not os.path.exists(_stopped(bundle)):
         return
     flight = A.in_flight(bundle)
@@ -711,7 +711,7 @@ def run(bundle, repo='.', launcher=None, pin=True, done=None, by='runner', heavy
     try:
         with _flock(os.path.join(bundle.root, 'run.lock'), wait=False):
             SN.ensure(bundle, repo)
-            go_on(bundle)
+            go_on(bundle) if person else _not_stopped(bundle)       # a step never undoes a stop
             if data_due(bundle):
                 run_data(bundle, out, repo, heavy)
                 if lean:
@@ -756,9 +756,9 @@ def working(bundle):
 def wait(bundle, step, poll=POLL, say=print):
     """`mapgen wait`: `step()` (a `run`, returning its exit code) each time the role session in flight has ended, until
     the run ends or stops. Returns the last exit code."""
-    before = None
-    with contextlib.suppress(FileNotFoundError):
-        before = os.path.getmtime(_stopped(bundle))         # of a stop before this `wait`: it goes on from there
+    if os.path.exists(_stopped(bundle)):          # of a stop before this `wait`: it goes on from there
+        with _flock(os.path.join(bundle.root, 'run.lock')):
+            go_on(bundle)
     while True:
         flight = A.in_flight(bundle)
         if flight:
@@ -768,7 +768,7 @@ def wait(bundle, step, poll=POLL, say=print):
                 if time.time() - told > QUIET:
                     told = time.time()
                     say(at_work(bundle, role), flush=True)
-        if os.path.exists(_stopped(bundle)) and os.path.getmtime(_stopped(bundle)) != before:
+        if os.path.exists(_stopped(bundle)):
             say(f'stop: the run was stopped on purpose; `mapgen run {bundle.map}` goes on', flush=True)
             return 1
         code = step()
