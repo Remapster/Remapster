@@ -25,6 +25,26 @@
     "H-9": "entrance corridor and its bend match the game map; the east end is open and fades as there; clean"
    },
    "summary": "The halls, their four rooms and the entrance corridor match the game map and the data, and the arena beyond it is drawn well from the pictures. One place misleads: the terrace edge is open above door _479, so the north bridge seems to climb onto the terrace. The rest is small: the buttresses under the long ramps are missing, and the corridor's north end does not fade like the east one."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T10:53Z",
+   "reviewed": {
+    "decor.svg": "fec37801173eb0ee939fc0f9688d419d22edcd86",
+    "drawing.svg": "73ad5766262c665fca1abde39446f950f561410e",
+    "labels.json": "648646670c877fea49b5a8d24c234900fe8bf31d",
+    "map.svg": "72067dee3db19d5c97d854a23c8f2b1c4966af07"
+   },
+   "coverage": {
+    "G-5": "the west buttresses follow the lower height map, bays between them open; the islands reach lists are their solid insides, fine",
+    "H-5": "terrace edge closed over the dashed passage, a door report on _479 is expected; east buttresses mirror the west; the north end still has no thin sides",
+    "G-6": "west buttress nearest the bridge ends clear of the ramp foot; ramp, bridge and nests unchanged and clean",
+    "H-6": "bridge sides meet the terrace edge and the platform; east buttress clear of the ramp foot; the rest unchanged and clean",
+    "G-7": "unchanged, north-west room and its passage clean",
+    "H-7": "unchanged, trap room, its mark and label, hall and north-east room clean"
+   },
+   "summary": "The terrace edge now runs over the passage as one curve, so the way under the terrace reads right, and the buttresses under both long ramps are drawn where the heights show them. The map is right and can be used. Only a low finding for compose is left: the north corridor's open end does not fade like the east one."
   }
  ],
  "findings": [
@@ -44,7 +64,7 @@
    ],
    "severity": "med",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The terrace edge is open above door _479, so the north bridge seems to lead onto the terrace",
@@ -68,6 +88,13 @@
       "ledge-tab373",
       "ledge-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tec48e is one solid curve across x 986 to 998 at y 697, the passage under it stays dashed and the bridge's sides end at it"
     }
    ]
   },
@@ -87,7 +114,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The buttresses under the two long ramps are not drawn",
@@ -114,6 +141,13 @@
       "ledge-tf628e",
       "ledge-ta96d5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "three buttresses under each long ramp, joined to its ledge; on the west they lie on the rock in the lower heights and texture, the east mirrors them, and the bays are open"
     }
    ]
   },
@@ -144,6 +178,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed it: both walls still stop square at y 588 and no thin sides run over floor-2"
     }
    ]
   }
