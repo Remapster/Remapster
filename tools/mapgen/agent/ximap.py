@@ -392,7 +392,8 @@ class Sandbox(Place):
         role = self.role()
         args = [mg, 'compose', self.key, '--preview', '--role', role] + (['--no-labels'] if role == 'cartographer'
                                                                        else [])
-        r = subprocess.run(args, capture_output=True, text=True, cwd=repo, stdin=subprocess.DEVNULL)
+        r = subprocess.run(args, capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=repo,
+                           stdin=subprocess.DEVNULL)
         for line in (r.stdout + r.stderr).splitlines():
             print(f'compose --preview: {line}', file=sys.stderr)
         return (f'no preview yet: ran `mapgen compose {self.key} --preview` for it (one of this round\'s previews)'

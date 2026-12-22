@@ -302,7 +302,8 @@ def pending(bundle):
 
 
 def _git(bundle, *args):
-    return subprocess.run(['git', '-C', bundle.zone, *args], capture_output=True, text=True, check=True).stdout.strip()
+    return subprocess.run(['git', '-C', bundle.zone, *args], capture_output=True, text=True,
+                          encoding='utf-8', check=True).stdout.strip()
 
 
 def _text(doc):

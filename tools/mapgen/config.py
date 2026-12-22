@@ -61,7 +61,7 @@ def _main(repo):
     """The main checkout of the git worktree `repo` (an absolute path), or None: it is no worktree."""
     try:
         r = subprocess.run(['git', '-C', repo, 'rev-parse', '--path-format=absolute', '--git-common-dir', '--show-toplevel'],
-                           capture_output=True, text=True, stdin=subprocess.DEVNULL)
+                           capture_output=True, text=True, encoding='utf-8', stdin=subprocess.DEVNULL)
     except OSError:
         return None
     said = r.stdout.splitlines()
@@ -87,6 +87,11 @@ def _local(repo='.'):
             raise Bad(f'{path} is not an object')
         out.append((path, doc))
     return out
+
+
+def child_env(**more):
+    """The environment of a session mg starts: its commands read and print UTF-8 on every system."""
+    return {**os.environ, 'PYTHONUTF8': '1', **more}
 
 
 def local(repo, key, default=None):

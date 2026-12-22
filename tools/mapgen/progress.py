@@ -362,7 +362,7 @@ def ask(role, text, model, cwd, alive=lambda: True, timeout=TIMEOUT, own=None):
     # an @ would have claude read the file it names
     own = f'<said>{own}</said>\n' if own else ''
     said = f'Role: {role}\n{own}<diff>\n{text}</diff>\nWrite the two notes as JSON.'.replace('@', '(at)')
-    env = {**os.environ, 'CLAUDE_CODE_DISABLE_AUTO_MEMORY': '1', 'MAX_THINKING_TOKENS': '0'}
+    env = C.child_env(CLAUDE_CODE_DISABLE_AUTO_MEMORY='1', MAX_THINKING_TOKENS='0')
     try:
         p = subprocess.Popen(command(model), cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE, text=True, encoding='utf-8', errors='replace',

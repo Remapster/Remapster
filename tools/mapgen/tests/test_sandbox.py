@@ -508,11 +508,24 @@ class AgentInTests(Sandbox):
                                             'types'])
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
-    def test_the_repository_wrappers_name_every_package(self):
-        for name, cmd in (('mg', 'mg.cmd'), ('mgpy', 'mgpy.cmd')):
-            for n in (name, cmd):
-                with open(os.path.join(TC.REPO, n)) as fh:
-                    self.assertIn('DEPS=numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl', fh.read(), n)
+    def test_the_repository_wrappers_run_the_pinned_versions(self):
+        """One list for all: every package of it with its version, and what runs these tests has them."""
+        read = lambda *p: open(os.path.join(TC.REPO, *p), encoding='utf-8', newline='').read()
+        pins = dict(x.split('==') for x in read('tools', 'mapgen', 'requirements.txt').splitlines() if not x.startswith('#'))
+        self.assertLessEqual({'numpy', 'shapely', 'scipy', 'pillow', 'pyyaml', 'jsonschema', 'lxml', 'moderngl'}, set(pins))
+        python = read('tools', 'mapgen', 'python-version')
+        self.assertRegex(python, r'\A3\.\d+\.\d+\n\Z')
+        for n in ('mg', 'mgpy', 'mg.cmd', 'mgpy.cmd'):
+            text = read(n)
+            self.assertRegex(text, r'--with-requirements "?\S*tools[/\\]mapgen[/\\]requirements\.txt|\$PINS/requirements\.txt', n)
+            self.assertIn('python-version', text)
+            self.assertIn('PYTHONUTF8=1', text)
+            self.assertNotIn('--with ', text)
+            self.assertEqual('\r\n' in text, n.endswith('.cmd'), n)
+        r = subprocess.run([os.path.join(TC.REPO, 'mgpy'), '-c', 'import json, platform, sys; from importlib.metadata import version; '
+                            'print(json.dumps([platform.python_version(), sys.flags.utf8_mode, {n: version(n) for n in sys.argv[1:]}]))',
+                            *pins], capture_output=True, text=True, cwd=tempfile.gettempdir())
+        self.assertEqual(json.loads(r.stdout), [python.strip(), 1, pins], r.stderr)
 
     def test_verify_finds(self):
         v = lambda: sandbox.verify(self.folder, self.repo.root, pin=False)

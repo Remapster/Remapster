@@ -997,7 +997,7 @@ if '--resume' in a and not os.path.exists(t):
     sys.exit('No conversation found')
 os.makedirs(home, exist_ok=True)
 with open(t, 'a') as fh:
-    fh.write(json.dumps(dict(args=a, cwd=os.getcwd(), stdin=sys.stdin.read())) + '\n')
+    fh.write(json.dumps(dict(args=a, cwd=os.getcwd(), stdin=sys.stdin.read(), utf8=os.environ.get('PYTHONUTF8'))) + '\n')
 limit = os.path.join(home, 'limit')                 # a usage limit, refused as claude 2.1.354 does (limits.py) until it lifts
 limit = json.load(open(limit)) if os.path.exists(limit) else dict(lifts=0)
 if time.time() < limit['lifts']:
@@ -1076,6 +1076,7 @@ class Claude(Base):
         with open(U.transcript(SN.load(self.b)['roles']['surveyor']['session'])) as fh:
             return [x for x in map(json.loads, fh) if 'args' in x]
 
+    @mock.patch.dict(os.environ, {'PYTHONUTF8': '0'})
     def test_one_session_for_the_run(self):
         """A uuid mg made, the sandbox as cwd, no stdin, the agent definition's effort, and the same flags on a resume."""
         self.assertEqual(self.step(launcher=self.how), 0, self.said)
@@ -1099,6 +1100,7 @@ class Claude(Base):
             self.assertEqual(json.load(fh)['permissions'], {'defaultMode': 'dontAsk', 'allow': list(U.TOOLS)})
         self.assertEqual({x['cwd'] for x in (one, two)}, {os.path.realpath(sandbox.folder_of(self.b, 'surveyor'))})
         self.assertEqual((one['stdin'], one['args'][-1] + '\n'), ('', self.message('surveyor', 1)))
+        self.assertEqual(one['utf8'], '1')                                 # whatever mg itself was started with
         e = SN.runs(self.b, 'surveyor')[0]
         self.assertEqual((e['num_turns'], e['duration_api_ms'], e['cost_usd'], e['usage']), (3, 4000, 0.25,
                                                                                              {'input_tokens': 7}))

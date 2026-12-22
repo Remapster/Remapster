@@ -411,7 +411,7 @@ def merged(bundle, ref=MAIN):
         if not os.path.exists(p):
             continue
         r = subprocess.run(['git', '-C', bundle.repo, 'rev-parse', '--verify', '-q', f'{ref}:{rel}/{n}'],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding='utf-8')
         if r.returncode or r.stdout.strip() != git_blob(p):
             return False
     return True

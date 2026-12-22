@@ -1,5 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Text files have LF line ends in git and in every checkout, on Windows too: the sandboxes get copies of them
+* text=auto eol=lf
 
 # The wrappers: sh scripts keep LF, cmd scripts CRLF, on every checkout
 mg text eol=lf

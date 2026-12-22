@@ -8,7 +8,7 @@ Only Linux is tested. Steps marked **(not verified)** come from the tools' own d
 
 | Tool | Needed for |
 |---|---|
-| uv, with Python 3.12 or newer | everything |
+| uv | everything |
 | The Python packages below | everything; `ximap.py` in a role's sandbox needs only numpy and Pillow |
 | `rsvg-convert` (librsvg) | `compose`, `picture`, the vector map types of `ximap`, the style previews |
 | A C++ compiler (g++ or clang++) | `build-recast`, once per checkout |
@@ -29,19 +29,19 @@ uv runs mapgen with its packages in a cached environment, so nothing is installe
 | macOS | `brew install uv`, or the same curl installer **(not verified)** |
 | Windows | `winget install --id astral-sh.uv -e` in PowerShell **(not verified)** |
 
-The packages are the `--with` list every command in the README uses:
+The versions of Python and of the packages are pinned, so that every computer draws the same: [`tools/mapgen/python-version`](../../tools/mapgen/python-version) and [`tools/mapgen/requirements.txt`](../../tools/mapgen/requirements.txt), which `mg` and `mgpy` read:
 
 ```
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen --help
+./mg --help
 ```
 
-Run that once from the repository root; uv downloads the packages and later runs start at once. The tests use the same list:
+Run that once from the repository root; uv downloads that Python and the packages, and later runs start at once. In PowerShell it is `.\mg`. The tests use the same versions:
 
 ```
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m unittest discover -s tools/mapgen/tests -t .
+./mgpy -m unittest discover -s tools/mapgen/tests -t .
 ```
 
-There is no lock file, so uv takes the newest release of each package. `build-recast` unpacks with `tarfile`'s `filter='data'`, so use Python 3.12 or newer (`uv python install 3.13` if uv picks an older one).
+`build-recast` unpacks with `tarfile`'s `filter='data'`, which needs Python 3.12 or newer. `requirements.txt` says how to take newer versions.
 
 ## 2. rsvg-convert
 
@@ -81,7 +81,7 @@ Check with `rsvg-convert --version`. On Windows the DLLs it needs sit beside it 
 Then, from the repository root:
 
 ```
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m tools.mapgen build-recast
+./mg build-recast
 ```
 
 `$CXX` must be the compiler's path alone, without flags.
@@ -93,7 +93,7 @@ The texture render (`texture.py`) asks moderngl for a standalone context: EGL on
 - Linux: an EGL driver, which every Mesa or NVIDIA install has. On Debian and Ubuntu, `sudo apt-get install libegl1 libgl1` if it is missing.
 - macOS and Windows: the system's OpenGL **(not verified)**. moderngl ships wheels for both.
 
-Check with `uv run --with moderngl python -c "import moderngl; print(moderngl.create_standalone_context().info['GL_RENDERER'])"` (on Linux add `backend='egl'` inside the call).
+Check with `./mgpy -c "import moderngl; print(moderngl.create_standalone_context().info['GL_RENDERER'])"` (on Linux add `backend='egl'` inside the call).
 
 ## 5. The FFXI client
 
@@ -160,7 +160,7 @@ uv --version
 rsvg-convert --version
 g++ --version            # or clang++ --version, or "$CXX" --version
 gh --version
-uv run --with numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl python -m unittest discover -s tools/mapgen/tests -t .
+./mgpy -m unittest discover -s tools/mapgen/tests -t .
 ```
 
 Tests that need OpenGL or `rsvg-convert` skip without them. The Lower Jeuno texture tests (`test_texture.LowerJeunoTextureMapTests`) run whenever OpenGL works, and need the client and a built 245: run `build-recast` and `setup 245` first, or expect those three to fail in a fresh checkout.

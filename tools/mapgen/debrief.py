@@ -329,7 +329,7 @@ def fork(how, b, role, text, look=lambda waited=0: None):
             tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
         try:
             p = subprocess.Popen(cmd, cwd=os.path.abspath(S.folder_of(b, role)), stdin=subprocess.DEVNULL, stdout=out,
-                                 stderr=err, start_new_session=True)
+                                 stderr=err, start_new_session=True, env=C.child_env())
         except OSError as e:
             raise Lost(f'claude could not be started: {e.strerror}') from None
         try:
