@@ -19,6 +19,23 @@
    "by": "runner",
    "at": "2026-12-21",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "29f61b00dd555390d7d4b5f490632c3bb647cf94",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "999290de825584420f558edf8dbbfeb43e979a7c",
+    "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264",
+    "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -133,7 +150,7 @@
   },
   {
    "id": "gate-towers",
-   "text": "Both gates have closed-off floor beside the way through: x 640 to 685 at the Residential Area, x 1370 to 1408 at Leviathan's Gate. Its outer edge is where the data ends, closed with a straight line.",
+   "text": "The Residential Area's floor ends at the gate wall and the fronts of its two oval towers: the closed-off ground west of it, x 640 to 664, is left out on purpose (F003). At Leviathan's Gate the closed-off floor beside the way through, x 1370 to 1408, is drawn; its straight outer edge is where the data ends.",
    "applies_to": {
     "box": [
      561,
@@ -186,6 +203,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-21"
+  },
+  {
+   "id": "manustery-bank",
+   "text": "South of the stairs a grassy bank nobody reaches lies between two uneven lines: the inner one is the yard's edge, the outer one the drop to Bomingo Round.",
+   "applies_to": {
+    "box": [
+     998,
+     1240,
+     1074,
+     1294
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
   }
  ],
  "pending": [
@@ -202,6 +238,21 @@
    },
    "outputs": {
     "drawing.svg": "98806bfb504b3475a6833dc6807321c6750e0168"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "29f61b00dd555390d7d4b5f490632c3bb647cf94",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "999290de825584420f558edf8dbbfeb43e979a7c",
+    "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264",
+    "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+   },
+   "outputs": {
+    "drawing.svg": "95ce2cd9fd7d4623723ef7df306d20b6150ea15b"
    }
   }
  ]
