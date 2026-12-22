@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/1",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -89,6 +89,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    1003,
+    1003,
+    1045,
+    1045
+   ],
+   "ids": [
+    "lift-090"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "The lift has no name",
+   "text": "Lift @090 in the round hall is the way down from this map, but only a thin circle marks it. The same kind of lift is named on 9/2, 9/7 and 9/16. Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
+   "status": "open"
   }
  ]
 }
