@@ -61,6 +61,7 @@ MARGIN, FAR = 8.0, 40.0      # yalms
 FEW = 4
 DOWN = .7
 SMALL = .05                  # a group of a map's objects FAR from the rest is listed under this share of its triangles
+THREADS = 4                  # of the searches for the nearest floor
 WIDTH = 1.0                  # yalms: a narrower seam between the floors of two maps is no connection
 STEPS = {1: 'number', 11: 'stray, by its room', 2: 'same place', 3: 'same room', 4: 'nearest floor', 5: 'the only map',
          6: 'patch', 0: 'no step'}
@@ -289,8 +290,8 @@ def distances(z, sel):
         w = z.wx[z.wnum == k]
         if not len(w) or not len(o):
             continue
-        np.minimum.at(d2[:, j], r, cKDTree(_thin(w, .5, 2)).query(p[:, :2], distance_upper_bound=25.)[0])
-        d = np.minimum(cKDTree(_thin(w, 1., 3)).query(p, distance_upper_bound=60.)[0], 60)
+        np.minimum.at(d2[:, j], r, cKDTree(_thin(w, .5, 2)).query(p[:, :2], distance_upper_bound=25., workers=THREADS)[0])
+        d = np.minimum(cKDTree(_thin(w, 1., 3)).query(p, distance_upper_bound=60., workers=THREADS)[0], 60)
         d3[:, j] = np.bincount(r, weights=d, minlength=len(sel)) / n
     return d2, d3
 
@@ -430,7 +431,7 @@ def doubtful(z, c):
     for j, k in enumerate(z.floors):
         w = z.wx[z.wnum == k]
         if len(w):
-            d = cKDTree(w * [1, 1, 1 / high]).query((p - [0, 0, up]) * [1, 1, 1 / high], distance_upper_bound=1.)[0]
+            d = cKDTree(w * [1, 1, 1 / high]).query((p - [0, 0, up]) * [1, 1, 1 / high], distance_upper_bound=1., workers=THREADS)[0]
             np.add.at(at[:, j], o, d <= 1)
     own = at[np.arange(z.N), [z.floors.index(m) for m in c.vmap.tolist()]]
     for i in np.flatnonzero((own == 0) & (at.max(1) >= 5) & (c.vstep > 0) & (c.vstep < 5)):
