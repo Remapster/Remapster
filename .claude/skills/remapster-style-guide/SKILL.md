@@ -20,9 +20,9 @@ Read `common.md`, then the file of the map's type. That file holds only what dif
 
 ## How a map's type is known
 
-`zones/<zone>/zone.json` gives the zone's `type`: `city`, `world`, `dungeon` or `battlefield`. A map with a `type` of its own, such as an arena in a dungeon, goes by that one. A battlefield also has a `look`: the type whose look it takes.
+`zones/<zone>/zone.json` gives the zone's `type`: `city`, `world`, `dungeon` or `battlefield`. A map with a `type` of its own, such as an arena in a dungeon, goes by that one. A battlefield also has a `look`: the type whose look it takes (`look`: proposed, 2026-12-22).
 
-An editor can change both. Where the type is missing, mapgen takes `dungeon` and says so; the map is drawn all the same.
+An editor can change both. A change shows once the map is drawn again from the start. Where the type is missing, mapgen takes `dungeon` and says so; the map is drawn all the same.
 
 ## Which rule goes first
 
@@ -34,6 +34,12 @@ A remark holds for its own map. It becomes a rule here only when an editor says 
 
 ## Who changes the guide
 
-The editors, Akaden and Spalose, decide the rules. A rule one of them decided has the name and date behind it. A rule without a name is how the maps are drawn until an editor says otherwise; it counts the same.
+The editors, Akaden and Spalose, decide the rules. What stands behind a rule says where it comes from:
+
+- **a name and a date**: that editor said so, in their own words.
+- **`(proposed, <date>)`**: nobody has decided it yet. It is new, or it settles a contradiction between older rules. It counts until an editor changes or confirms it; once confirmed it gets the editor's name and the date.
+- **nothing**: how the maps have been drawn so far.
+
+All three count the same while you draw or review.
 
 Each rule stands in one place: in `common.md` if it holds everywhere, else in the file of its type. Colours, widths and sizes are in `docs/style/tokens.json`; the guide names the class, and gives a number only where a role needs it.
