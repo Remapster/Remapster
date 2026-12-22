@@ -1,0 +1,8 @@
+{"format": "remapster-trim/1", "layers": [
+ {"name": "halls", "why": "the rooms, corridors and the two ends of the great hall, all near one height (-32), with the stepped warp platform (-29.5) in the southwest room",
+  "target": [{"source": "main", "level": 0}, {"source": "main", "box": [202, 284, 212, 292], "h": [-29.9, -29.2]}],
+  "exclude": [{"source": "main", "box": [203, 284.6, 211, 291.4], "h": [-32.3, -31.8]}],
+  "ops": [
+   {"op": "cut", "above": 3, "why": "ceilings and upper walls over the rooms and corridors"},
+   {"op": "drop", "names": ["bos_ten00"], "why": "the ceiling of the great hall (-18): the cut leaves scraps of it where this map has no floor below"},
+   {"op": "notfloor", "box": [185, 170, 330, 300], "h": [-28.9, -15.9], "why": "tops of wall mouldings (-28 to -26) and backs of ceilings (-18): no way leads up there, the highest walked floor is the warp platform at -29.5"}]}]}

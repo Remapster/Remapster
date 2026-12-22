@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (halls 0.998; all floor 0.989); marked not floor, in none of these shares: 469.1 m.u.² of reached floor: halls.ops[2] 469.1 (tops of wall mouldings (-28 to -26) and backs of ceilings (-18): no way leads up there, the highest walked floor is the warp platform at -29.5); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-middle",
+   "text": "The game's map draws the great hall as one full square, about (226, 210) to (286, 270). This map's data holds only its two ends: the north balcony and the south balcony, both near -32. The middle is a lower deck and a pit that belong to map 9/15, so the picture is empty there and the wall preview gives no line for the hall's east and west sides. Those sides are walls: thin slices of them show in the picture at x 226 and x 286. The curved inner edges of both balconies are parapets over the drop.",
+   "applies_to": {
+    "box": [
+     226,
+     210,
+     286,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-ceiling",
+   "text": "The trim drops the great hall's ceiling (bos_ten00, at -18). It exists in this map's data only for the south half, and the cut left scraps of it over the empty middle. No floor is lost. The game's map draws the outline of the hall, not this ceiling.",
+   "applies_to": {
+    "box": [
+     224,
+     240,
+     288,
+     272
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-stairs",
+   "text": "Two stairways lead from the corner landings at the ends of the south balcony, near (229.5, 259) and (282.5, 259), down to the deck of map 9/15 at -38. Leave the north edge of each landing open.",
+   "applies_to": {
+    "box": [
+     226,
+     258,
+     286,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "floor-holes",
+   "text": "The small white squares in the middle of eight rooms are real openings in the floor with a raised rim, not gaps in the trim. They match the markers drop_x, drop_y, drop_z, drop_aa, drop_bb, drop_cc, drop_dd and drop_ee.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "warp-platform",
+   "text": "The southwest room holds a raised platform with steps on its east side (mesh 'warp', top at -29.5, room floor at -32). It is walked on and shows. It has nearly the colour of the floor, so it is hard to see in the picture; its edge is in the wall lines. The floor under it is solid ground and is excluded.",
+   "applies_to": {
+    "box": [
+     203,
+     284,
+     216,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rubble",
+   "text": "A heap of fallen blocks lies across the southeast corridor. It is part of the corridor's own mesh and hides about 5 square map units of floor. The floor data goes on past it to the east end at x 320, and the game's map draws the corridor through. The dark tone east of it is the game's own shading, not a hole.",
+   "applies_to": {
+    "box": [
+     296,
+     284,
+     309,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99"
+   }
+  }
+ ]
+}
