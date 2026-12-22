@@ -5,258 +5,219 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
+    "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
     "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-    "frame.json": "1cd0e894de2f9362cea5a1e863fbc90dfb43ba1b",
-    "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
-    "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+    "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
+    "trim.json": "33acc6245e328b65c1104acaf15ca7616ef07e6c",
+    "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-20",
-   "what": "sandbox clean; agent-out took drawing.svg into zones/",
-   "inputs": {
-    "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
-    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-    "frame.json": "1cd0e894de2f9362cea5a1e863fbc90dfb43ba1b",
-    "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
-    "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "parade-fountain",
-   "text": "The Parade Ground's central monument (a fountain basin with a 2-yalm rim and two planters at 2.5 yalm) has no walls on purpose: rims and planters count as posts or counters, not drops. It is plain floor and needs a landmark to read.",
+   "id": "south-court-way",
+   "text": "The south court of Laborman's Way (height -12) is entered from the north court under the gallery bar at y 602 to 627; the stair from the walk at -6 also comes down under that bar, at its east end. The bar's two edges are solid lines, as on the game's map, so reach lists the court as an island. It is not cut off.",
    "applies_to": {
     "box": [
-     1176,
-     1036,
-     1256,
-     1140
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "lawns-field",
-   "text": "The lawns are floor pieces in rm-f-floor_field over the paved floor. Their edges are kerbs (checked in 3D, no fence), so the traced lines along them were cut on purpose. The fields alone show the paths, as the game map's path outlines do.",
-   "applies_to": {
-    "box": [
-     380,
-     840,
-     1720,
-     1340
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "moat-floor",
-   "text": "The water is left out of the floor (paper): the moat round the drawbridge and cathedral, the channels at -20 round Laborman's Way, the pool south-east of it, and the water south-west of the residential way. The moat is ruled as an octagon on its railings, with the east side at x 1788, where the railing is in the texture and steps maps. The west and north sides run from the Ranperre side to the bridge. Water is the decorator's to draw.",
-   "applies_to": {
-    "box": [
-     820,
-     570,
-     1800,
-     1290
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "drawbridge-end",
-   "text": "The north end of the drawbridge road is left open on purpose. It is the Chateau d'Oraguille gate (a zone marker at 1218,728), though the data has no zone line there. Close it if the gate should read as a wall.",
-   "applies_to": {
-    "box": [
-     1200,
-     716,
-     1232,
-     730
-    ]
-   },
-   "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "cathedral-outline",
-   "text": "The cathedral is ruled as one 45-degree cross: the NW-SE hall with the west wing (room 359) and the long NE nave. It is open only at the porch where the road arrives (1570,861 to 1596,887). The nave behind doors _6fa/_6fc is shut inside its walls, as the brief says. Rooms 360 (below) and 361 (gallery above) each keep their own outline, and they cross. The three small corner turrets in the moat (near 1466,810, 1527,749 and 1709,930) are left out; a tower stencil would suit them.",
-   "applies_to": {
-    "box": [
-     1480,
-     710,
-     1746,
-     940
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "furniture-landing",
-   "text": "floor-114 in room-354 is the separate floor behind door _6f6 (the shop's landing and stair head). Per the brief it is an interiors outline, open at the door; reach shows it as an island.",
-   "applies_to": {
-    "box": [
-     862,
-     1041,
-     920,
-     1087
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "upper-pieces",
-   "text": "In floor-L1 so far: bar P7 across Laborman's Way plaza (718-791, 603-626), walkway P2 over the lower east passage (806-832, 634-800), and the landings P4 (blacksmiths) and P6 (carpenters). The walls under them are in walls-hidden. Left out: the Ranperre gate alcoves P203/P204/P215/P216 (niches in the gate wall), P22 at the residential gate, the cathedral's inner galleries P5/P12/P16/P171/P148, P209/P233 by the furniture shop, and the small stair pieces.",
-   "applies_to": {
-    "box": [
+     666,
      600,
-     300,
-     1680,
-     1200
+     808,
+     770
     ]
    },
    "for": [
-    "reviewer",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "guild-stack",
+   "text": "The guild workshops 349 and 352 lie at -12 under the galleries and halls: their outlines cross the hall and gallery walls above, and doors _6f1 and _6f4 open on the lower storey only. The dashed lines are the sides of the passages from the courts to the lower halls.",
+   "applies_to": {
+    "box": [
+     573,
+     281,
+     722,
+     778
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "landing-exit",
+   "text": "The exit to Carpenter's Landing is a small door at court height under the stair: the stair's side wall is open there from (818,590) to (808,600). Nothing is drawn beyond it, the stair lies over it.",
+   "applies_to": {
+    "box": [
+     800,
+     580,
+     830,
+     612
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "statue-plinths",
+   "text": "The two closed diamonds beside the carpenters' stairs are raised statue plinths, and the two yards west of the channel in the south court hold statues too. The game's map fills them gold. They need a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     666,
+     320,
+     762,
+     756
+    ]
+   },
+   "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
+  },
+  {
+   "id": "cathedral-wings",
+   "text": "The outer lines round the cathedral are the building's outside, as on the game's map. Between them and the hall is solid building, not water and not floor: it wants the building fill. Room 360 is the cellar and room 361 the upper room, both over or under the nave. The galleries at 6.5 are left out, they lie over the hall.",
+   "applies_to": {
+    "box": [
+     1467,
+     720,
+     1738,
+     995
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "moat-shores",
+   "text": "The far shores of the moat, the pool and the channel run along the outer walls in the texture, not along the edge of the data's water, which is a box past them. Clip the water to the walls.",
+   "applies_to": {
+    "box": [
+     819,
+     384,
+     1792,
+     1190
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lawns",
+   "text": "The game's map draws faint lines round the lawns, paths and the fountain's square. They are kerbs far under the climb, so the floorplan leaves them out. The fountain has floor under it.",
+   "applies_to": {
+    "box": [
+     691,
+     896,
+     1485,
+     1303
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "chateau-gate",
+   "text": "The north end of the drawbridge is a gate to Chateau d'Oraguille that the brief does not list as an exit. Its end at y 723 is left open.",
+   "applies_to": {
+    "box": [
+     1190,
+     723,
+     1242,
+     896
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
   },
   {
    "id": "residential-end",
-   "text": "The residential way stops at the Mog House exit line (between 1632,1261 and 1662,1229). Nothing is drawn past it, though the path goes on south-east in the geometry.",
+   "text": "The Residential Way ends open at the zone line. The data's floor beyond it is left out on purpose: nothing goes past a residential exit.",
    "applies_to": {
     "box": [
-     1600,
-     1200,
-     1700,
-     1300
+     1614,
+     1194,
+     1728,
+     1408
     ]
    },
    "for": [
-    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "exit-roads",
-   "text": "The roads past the exits are in the exit-roads group (context): the West Ronfaure corridor west of 409, the stub west of the Watchtower gate at 452, the road south to Southern San d'Oria past y 1332, and the ramp north-east to Port San d'Oria. Their far ends are open. The detached squares at their ends (bits of the neighbouring zones) are left out.",
+   "id": "inn-back-room",
+   "text": "Door _6fd is inside room 353, between the inn's front and back room. The room has one outline, so no line stands at that door.",
    "applies_to": {
-    "box": [
-     228,
-     280,
-     1270,
-     1600
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "guild-district-traced",
-   "text": "Laborman's Way, round 2: the carpenters' rooms 349/350, the shop room 355 and the blacksmiths' rooms 351/352 each keep one outline. The traced copies of those outlines, the hidden balcony lines and the stair jogs between them are cut, and the street walls are fewer and longer runs. The P6 landing edge is wall-12. Left as traced: the parallel step-lane edge wall-t2a702 beside wall-t38711, the east channel's outer edge, and the pool's bridge roofs (840-900, 840-900, about 10 yalm).",
-   "applies_to": {
-    "box": [
-     568,
-     280,
-     910,
-     860
-    ]
+    "sub_area": "353"
    },
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
+    "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
     "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-    "frame.json": "1cd0e894de2f9362cea5a1e863fbc90dfb43ba1b",
-    "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
-    "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+    "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
+    "trim.json": "33acc6245e328b65c1104acaf15ca7616ef07e6c",
+    "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
    },
    "outputs": {
-    "drawing.svg": "7617b0a91c8171549b30be6b3b3099b56e095d98"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-20",
-   "what": "pipeline run",
-   "inputs": {
-    "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
-    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-    "frame.json": "1cd0e894de2f9362cea5a1e863fbc90dfb43ba1b",
-    "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
-    "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
-   },
-   "outputs": {
-    "drawing.svg": "cf7125fb1d84667b0640147f67b36716d36f0e92"
+    "drawing.svg": "c337c4491ce8dfbe2f631d78bda2dc567cf96bf9"
    }
   }
  ]

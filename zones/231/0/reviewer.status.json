@@ -4,204 +4,76 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "why": "after the decorator",
    "new_notes": [],
    "rounds": [
     {
      "round": 1,
-     "at": "2026-12-20",
+     "at": "2026-12-22",
      "reviewed": {
-      "decor.svg": "5a1444cae5ba5a98005c29a99f53ca528e55bcdb",
-      "drawing.svg": "7617b0a91c8171549b30be6b3b3099b56e095d98",
-      "labels.json": "0ea2068312831798bf6600f41e2f5b1e0c467c70",
-      "map.svg": "72341b308bd99cf21e3e08da1e76f2d61a014066"
-     },
-     "sent_back": true,
-     "findings": [
-      {
-       "id": "F001",
-       "agent": "cartographer",
-       "cell": "F-4",
-       "severity": "high",
-       "category": "wrong",
-       "title": "Water drawn as walkable floor: moat and channels read as street"
-      },
-      {
-       "id": "F002",
-       "agent": "cartographer",
-       "cell": "E-3",
-       "severity": "med",
-       "category": "readability",
-       "title": "Carpenters' guild is a tangle of short traced pieces"
-      },
-      {
-       "id": "F003",
-       "agent": "decorator",
-       "cell": "E-4/b4",
-       "severity": "low",
-       "category": "readability",
-       "title": "Royal Armoury leader crosses a wall as well as its room outline"
-      },
-      {
-       "id": "F004",
-       "agent": "decorator",
-       "cell": "G-4/a3",
-       "severity": "low",
-       "category": "design",
-       "title": "Laborman's Way sits outside the street, its leader across the channel"
-      },
-      {
-       "id": "F005",
-       "agent": "cartographer",
-       "cell": "M-5/d1",
-       "severity": "med",
-       "category": "wrong",
-       "title": "Moat floor drawn as boxes past the moat's own edges"
-      },
-      {
-       "id": "F006",
-       "agent": "decorator",
-       "cell": "C-7/a2",
-       "severity": "med",
-       "category": "readability",
-       "title": "Watchtower exit label runs off the frame, its arrow through the text"
-      },
-      {
-       "id": "F007",
-       "agent": "cartographer",
-       "cell": "H-7/c2",
-       "severity": "med",
-       "category": "missing",
-       "title": "Moat round the drawbridge has no outline on its west and north sides"
-      },
-      {
-       "id": "F008",
-       "agent": "decorator",
-       "cell": "C-8/a4",
-       "severity": "low",
-       "category": "readability",
-       "title": "West Ronfaure label presses on the road's wall"
-      },
-      {
-       "id": "F009",
-       "agent": "decorator",
-       "cell": "D-9/d2",
-       "severity": "low",
-       "category": "design",
-       "title": "Ranperre Gate label stands outside the square, against its wall"
-      },
-      {
-       "id": "F010",
-       "agent": "decorator",
-       "cell": "J-7/b1",
-       "severity": "low",
-       "category": "readability",
-       "title": "Drawbridge label touches the bridge's east wall"
-      },
-      {
-       "id": "F011",
-       "agent": "cartographer",
-       "cell": "I-10/b3",
-       "severity": "med",
-       "category": "missing",
-       "title": "South-west lawn by the south gate has no west wall, and its floor runs past the data"
-      },
-      {
-       "id": "F012",
-       "agent": "cartographer",
-       "cell": "J-9/d4",
-       "severity": "low",
-       "category": "correctness",
-       "title": "Room outlines open wider than their doors at _6f9 and _6f5"
-      },
-      {
-       "id": "F013",
-       "agent": "decorator",
-       "cell": "O-11",
-       "severity": "low",
-       "category": "readability",
-       "title": "Residential Area label touches the right frame"
-      }
-     ],
-     "notes": {},
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 2,
-     "at": "2026-12-20",
-     "reviewed": {
-      "decor.svg": "6e541a893ac67bdabe507e7f5ca533bad2d9c22d",
-      "drawing.svg": "cf7125fb1d84667b0640147f67b36716d36f0e92",
-      "labels.json": "a4a22622d265afae96a9b16e95a73c6f44962f7b",
-      "map.svg": "4f609508e652735e78f7e35b44a2dbe413b230f5"
+      "decor.svg": "6b273ada032416dcdbab2f8cf99944a07880f812",
+      "drawing.svg": "c337c4491ce8dfbe2f631d78bda2dc567cf96bf9",
+      "labels.json": "1b08885b0f4859752473b196967f08160a65f043",
+      "map.svg": "16b61d62d797de2db84f6bfa163c4b3ecf62f010"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F014",
+       "id": "F017",
        "agent": "decorator",
-       "cell": "E-5/a4",
+       "cell": "E-5/d3",
        "severity": "low",
-       "category": "readability",
-       "title": "Blacksmiths' Guild leader crosses a wall as well as its room outline"
+       "category": "missing",
+       "title": "Channel water stops short of two corners by the plinths"
       },
       {
-       "id": "F015",
-       "agent": "decorator",
-       "cell": "B-7/c3",
-       "severity": "low",
-       "category": "readability",
-       "title": "Watchtower and West Ronfaure labels stack between their two arrows"
-      },
-      {
-       "id": "F016",
+       "id": "F018",
        "agent": "cartographer",
-       "cell": "M-9/c1",
+       "cell": "H-6/d4",
        "severity": "low",
-       "category": "wrong",
-       "title": "A sliver of floor-106 lies outside the moat below its south bank"
+       "category": "design",
+       "title": "Small niches in the moat's outer wall where the game's map has plain corners"
+      },
+      {
+       "id": "F019",
+       "agent": "decorator",
+       "cell": "I-8/d1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Parade Ground presses against the kerb"
       }
      ],
      "notes": {}
     }
    ],
    "end": {
-    "at": "2026-12-20",
-    "how": "review 2: no open med+",
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
     "seen": [],
     "notes": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-      "frame.json": "1cd0e894de2f9362cea5a1e863fbc90dfb43ba1b",
-      "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+      "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
+      "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
      },
      "cartographer": {
-      "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
+      "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
       "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-      "frame.json": "1cd0e894de2f9362cea5a1e863fbc90dfb43ba1b",
-      "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
-      "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+      "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
+      "trim.json": "33acc6245e328b65c1104acaf15ca7616ef07e6c",
+      "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
      },
      "decorator": {
-      "drawing.svg": "cf7125fb1d84667b0640147f67b36716d36f0e92",
-      "edges.geojson": "700d025621b141a4b71f9a28c0fed8c8c5688ba7",
+      "drawing.svg": "c337c4491ce8dfbe2f631d78bda2dc567cf96bf9",
+      "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
       "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-      "frame.json": "1cd0e894de2f9362cea5a1e863fbc90dfb43ba1b",
-      "trim.json": "e9e12b02d29989e2fd5ebf400cebaeafd5d88db6",
-      "walkable.geojson": "7924e501aef45ec20b2d71da8261648879b8ca1b"
+      "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
+      "trim.json": "33acc6245e328b65c1104acaf15ca7616ef07e6c",
+      "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
      }
     }
    }
@@ -210,23 +82,18 @@
  "history": [
   {
    "by": "runner",
-   "at": "2026-12-20",
-   "what": "loop 1 started: after the decorator"
+   "at": "2026-12-22",
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 1 review 1: open for the roles: 1 high, 5 med, 7 low, sent back from the cartographer"
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 3 low"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 1 review 2: open for the roles: 3 low"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 1 completed: review 2: no open med+"
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }

@@ -1,6 +1,9 @@
-# Review 2, map 231 (Northern San d'Oria)
+# Review 1, map 231/0
 
-- I was wrong about F005's east edge: the moat's east rail is at x 1788, not 1730; I misread the cell offsets last round. Withdrew that part (marked fixed, since the rest is done).
-- Cell offsets I used for other places in review 1 came from the tools' own coordinates, so the other findings stand; still worth a second look by people if anything I cited by cell seems off.
-- The water fill reaches a few px past wall-9 on the east side (to 1799); too faint to raise.
-- New findings are all low: Blacksmiths' Guild leader crosses a wall, Watchtower and West Ronfaure labels stack between their arrows, and a sliver of floor-106 below the moat's south bank.
+Nothing worse than low. Unsure of:
+
+- Parade Ground: the preview has no Crimson Pro and falls back to a wider font, so the kerb through the last letter may not show in the real one. Judged low for that reason.
+- The south court of Laborman's Way is entered only under the gallery bar, whose edges are solid as on the game's map. reach calls it an island; the lower texture shows the way and the stair.
+- The north end of the drawbridge is open for the chateau gate; the game's map closes it with a line. Left as the cartographer explains.
+- Cathedral: the outlines of rooms 359 to 361 over the gold are dense where cellar, hall and upper room cross. Right by the rules for stacked rooms.
+- The drops report lists mostly upper-layer roofs, tree crowns and wall tops. The tallest entries and those near the streets were compared with the pictures; the lower ones were not gone through one by one.
