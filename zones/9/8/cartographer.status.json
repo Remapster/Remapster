@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "ef920e12e95354422f87fd7303e95ff6b25fc986",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "loops-from-game-map",
+   "text": "The three corridor loops are drawn as ordinary floor from the game's map, though this map's data has no geometry there. The doorways to them are real and open on nothing. Other copies of the tower in the zone (seen with mg view --of zone at 1470,900 and 1540,1340) have such loops, and hand-placed markers stand in all three. Leg widths follow the data's door strips, mirrored.",
+   "applies_to": {
+    "box": [
+     838,
+     838,
+     1210,
+     1210
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "long-rooms",
+   "text": "Three rooms are drawn long, as on the game's map: north-east (1030-1082, 838-954), upper west (838-954, 966-1018), lower east (1094-1210, 1030-1082). In this map's data each is a 52 px square closed by a real wall (y 890, x 890, x 1158). That wall is left out on purpose: other copies of the tower have the long room, the game uses one map for all, and the wall would cut off one leg of each loop.",
+   "applies_to": {
+    "box": [
+     838,
+     838,
+     1210,
+     1082
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "door-jambs",
+   "text": "The doorways between halls and rooms are about 10 px wide in the data, in a 2 px wall. They are drawn as wide as the hall, as the game's map does; pillars along the halls are left out too.",
+   "applies_to": {
+    "box": [
+     838,
+     838,
+     1210,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-zone-lines",
+   "text": "The zone lines in the north, west and east halls (992,928), (928,1056), (1120,992) lead to other copies of this tower. The halls stay open and unbroken there, as on the game's map.",
+   "applies_to": {
+    "box": [
+     890,
+     890,
+     1158,
+     1069
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stair-end",
+   "text": "The staircase walls stop at the zone line (y 1360) and a short way fades out to the south, as on the game's map. The data's landing round the corner to (960,1408) lies past the zone line and is left out.",
+   "applies_to": {
+    "box": [
+     880,
+     1344,
+     964,
+     1424
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "exit-spelling",
+   "text": "The exit label comes in as 'Beaucidine Glacier'; the game's map prints 'Beaucedine Glacier'.",
+   "applies_to": {
+    "box": [
+     780,
+     1450,
+     1040,
+     1640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "ef920e12e95354422f87fd7303e95ff6b25fc986",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   },
+   "outputs": {
+    "drawing.svg": "0f95b7d36c00d033f288557a74647a2db3798ff4"
+   }
+  }
+ ]
+}
