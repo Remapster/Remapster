@@ -5,7 +5,7 @@ description: The official terms of Remapster and mapgen, what each one means exa
 
 # Terminology
 
-One word for one thing. The editors (Akaden and Spalose) approved these terms on 2026-12-22.
+One word for one thing. Akaden approved these terms on 2026-12-22; Spalose has not seen them yet.
 
 ## How to use them
 
