@@ -216,7 +216,8 @@ async function api(path, body) {
 const livePhase = (r) => PHASES.find((p) => r.phases?.[p]?.live);
 function phaseSay(x, p) {      // what a phase at work is at: the setup's step, the sessions that answered the debrief
   if (p === 'setup') return x.at || '';
-  return x.asked != null ? `${x.answered ?? 0} of ${plural(x.asked, 'session')} answered` : 'asking the sessions';
+  const said = x.asked != null ? `${x.answered ?? 0} of ${plural(x.asked, 'session')} answered` : 'asking the sessions';
+  return said + (x.waiting ? `, ${x.waiting} waiting for a place` : '');
 }
 
 function where(r) {
@@ -331,14 +332,15 @@ function paintPhase(el, r, p) {
     v.textContent = part;
     return;
   }
-  const over = x && (p === 'setup' || x.state === 'done'), time = over ? dur(x.s) || 'done' : '';
-  const bad = over && (x.error || x.ok === false) ? 'failed' : '';
+  const again = x && x.state === 'due' && x.s != null;   // a part done; the zone run that failed has the next one
+  const over = x && (p === 'setup' || x.state === 'done' || again), time = over ? dur(x.s) || 'done' : '';
+  const bad = over && (x.error || x.ok === false) ? 'failed' : '', shown = again ? `part ${x.part}` : part;
   const more = !x ? ['not yet'] : !over ? [x.state] : p === 'setup'
     ? [time, bad, ...Object.entries(x.parts || {}).map(([k, s]) => `${k} ${dur(s)}`)]
     : [time, part, x.sessions != null ? plural(x.sessions, 'session') : '', x.from_notes ? `${x.from_notes} from the notes` : '',
-       cost(x.cost), x.error ? `failed: ${x.error}` : ''];
+       cost(x.cost), x.error ? `failed: ${x.error}` : '', again ? 'the next part when the zone run goes on' : ''];
   off(el, `off${p}${more}`, `${p}: ${more.filter(Boolean).join(', ')}`,
-      over ? `<span class="num">${esc(time)}</span><small${bad ? ' class="err"' : ''}>${esc(bad || part)}</small>` : '&ndash;', !over);
+      over ? `<span class="num">${esc(time)}</span><small${bad ? ' class="err"' : ''}>${esc(bad || shown)}</small>` : '&ndash;', !over);
 }
 
 function paintRect(el, r, role) {

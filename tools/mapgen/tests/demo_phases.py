@@ -2,8 +2,9 @@
 debrief, written as run.json and zone-run.json have them (PR #166), served by a ui server of its own until stopped. No
 agent and no mg run: the sessions at work and the locks held are the scene's, told to the server in this process.
 
-`busy`: zone 900 with 16 maps run as a zone run: three completed whose debrief is the zone's, two in setup, four roles at
-work, one between two roles, six waiting for setup, and the zone review behind them, its cut over. `debrief`: map 901/0
+`busy`: zone 900 with 16 maps run as a zone run: three completed whose debrief is the zone's (900/1 debriefed once, in a
+zone run before this one that failed), two in setup, four roles at work, one between two roles, six waiting for setup, and
+the zone review behind them, its cut over. `debrief`: map 901/0
 alone, in its debrief. The temporary checkout stays in /tmp for a look."""
 import argparse
 import json
@@ -89,9 +90,14 @@ def busy():
     ids = range(1, 17)
     zone_json(repo, 900, 'Rehearsal Halls', ids, {1: 'Upper hall', 2: 'Lower hall', 4: 'Bell tower', 6: 'East wing'})
     maps = {}
+    told = {'step': 'debrief', 'start': ago(9500), 's': 14.0, 'ok': True, 'cost_usd': 0.18, 'sessions': 4, 'from_notes': 0,
+            'part': 1}
     for k in (1, 2, 3):                           # completed: the zone's debrief is still to come
-        write_map(repo, f'900/{k}', done_roles(9000 - k * 600, k - 1), 'ended', steps=[setup_step(9100)],
-                  debrief={'state': 'due'}, rounds=[{'loop': 1, 'round': n} for n in range(k + 1)],
+        write_map(repo, f'900/{k}', done_roles(9000 - k * 600, k - 1), 'ended',
+                  steps=[setup_step(9100), *([told] if k == 1 else [])],
+                  debrief={'state': 'due', **({'part': 1, 'start': ago(9500), 'end': ago(9486), 'asked': 4, 'answered': 4}
+                                              if k == 1 else {})},
+                  rounds=[{'loop': 1, 'round': n} for n in range(k + 1)],
                   end={'at': ago(4000 - k * 600), 'how': 'no open findings'})
         maps[f'900/{k}'] = 'finished'
     write_map(repo, '900/4', (), 'setup', held=True, setup={'at': 'texture', 'since': ago(9), 'start': ago(41),

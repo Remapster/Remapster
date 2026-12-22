@@ -410,14 +410,12 @@ def ago(s):
 class Phases(Base):
     """The setup and the debrief on a map's row: the step the setup is at, the sessions that answered the debrief, and
     their times once over; an old run's 'data' setup; a zone's map, debriefed with its zone."""
-    def summary(self, working=False, zone=False, **kw):
-        """The map's entry with run.json updated by `kw`; `working`: mg holds the map's run, `zone`: a zone run (or
-        `mapgen debrief <zone>`) holds the zone's."""
+    def summary(self, working=False, **kw):
+        """The map's entry with run.json updated by `kw`; `working`: mg holds the map's run."""
         doc = {**SN.load(self.b), **kw}
         SN.save(self.b, doc)
         os.utime(SN.path(self.b), (1, 1))                 # not a moment ago
-        held = lambda path: zone if os.path.basename(os.path.dirname(path)) == ZR.FOLDER else working
-        with unittest.mock.patch.object(ui, 'lock_held', held):
+        with unittest.mock.patch.object(ui, 'lock_held', lambda path: working):
             return ui.summary(self.w, self.b, SN.load(self.b))
 
     def test_the_setup_at_work(self):
@@ -472,14 +470,36 @@ class Phases(Base):
         self.assertEqual((got['lane'], got['queue']['role'], got['phases']['debrief']['live']), ('queue', 'debrief', False))
 
     def test_a_zones_map_is_completed_while_its_debrief_is_the_zones(self):
-        for state in ('due', 'running'):                  # `mapgen debrief <zone>` holds the maps' runs too
-            got = self.summary(True, True, state='ended', debrief={'state': state, 'part': 1})
+        for state in ('due', 'running'):                  # the zone run holds the zone's run, not the map's
+            got = self.summary(state='ended', debrief={'state': state, 'part': 1, 'asked': 4, 'answered': 1})
             x = got['phases']['debrief']
             self.assertEqual((got['lane'], x['live'], x['state'], x['s']), ('done', False, state, None), state)
         got = self.summary(True, state='ended', debrief={'state': 'running', 'part': 1, 'start': ago(3)})
         self.assertEqual((got['lane'], got['phases']['debrief']['live']), ('work', True))   # `mapgen debrief <map>`
         got = self.summary(state='ended', debrief={'state': 'done', 'part': 1, 'start': ago(40), 'end': ago(2)})
         self.assertAlmostEqual(got['phases']['debrief']['s'], 38, delta=1)    # no step of its own: from start to end
+
+    def test_a_finished_map_of_a_failed_zone_run_is_due_again(self):
+        """Its sessions stay open for the zone run's next debrief: its part is over, with its time, and it is completed."""
+        got = self.summary(state='ended', steps=[{'step': 'debrief', 's': 9.0, 'ok': True, 'cost_usd': 0.1, 'sessions': 4,
+                                                  'from_notes': 1, 'part': 1}],
+                           debrief={'state': 'due', 'part': 1, 'how': 'ended', 'start': ago(30), 'end': ago(20), 'asked': 4,
+                                    'answered': 3})
+        x = got['phases']['debrief']
+        self.assertEqual((got['lane'], x['live'], x['state'], x['s'], x['part']), ('done', False, 'due', 9.0, 1))
+
+    def test_the_debriefs_copies_wait_for_places(self):
+        """They take places as role agents do: tickets with `debrief`, their root <run>/debrief, after every other."""
+        about = {'map': '900/0', 'role': 'cartographer', 'debrief': True, 'root': os.path.join(self.b.root, 'debrief')}
+        for _ in range(2):
+            place = PL.Place(PL.folder(self.repo), dict(about), last=True)
+            self.addCleanup(place.close)
+        got = self.summary(True, state='debrief', debrief={'state': 'running', 'part': 1, 'start': ago(5), 'asked': 4,
+                                                          'answered': 1})
+        self.assertEqual((got['phases']['debrief']['waiting'], got['queue'], got['waiting']), (2, None, None))
+        self.assertTrue(place.name.startswith('2-'))
+        place.turn(4)                                     # one has its place: it counts as at work
+        self.assertEqual(ui.runs_json(self.listed)['places']['working'], 1)
 
     def test_a_map_waits_for_its_setup(self):
         for role in ('agent-in', 'survey-in'):
@@ -599,25 +619,26 @@ class ZoneReview(Base):
         self.assertEqual((got['lane'], got['phases']['setup']['s'], got['phases']['setup']['live']), ('queue', 61.0, False))
 
     def test_the_zones_debrief_at_work(self):
-        self.held()
-        SN.save(ui.ZR.ZoneBundle('900', self.repo), {'roles': {}, 'debrief': {
-            'state': 'running', 'part': 1, 'how': 'ended', 'start': ago(20)}})
-        for state in ('debrief', 'stopped'):              # a zone run's own, and `mapgen debrief <zone>`'s
-            self.zone_run(state=state, review={'loop': 1, 'round': 2, 'of': 8, 'end': 'no open med+'})
-            got = self.entry()
-            x = got['phases']['debrief']
-            self.assertEqual((got['lane'], x['live']), ('work', True), state)
-            self.assertAlmostEqual(x['s'], 20, delta=2)
+        self.held()                                       # a zone run, or `mapgen debrief <zone>`: both say debrief
+        self.zone_run(state='debrief', review={'loop': 1, 'round': 2, 'of': 8, 'end': 'no open med+'},
+                      debrief={'start': ago(20), 'asked': 29, 'answered': 11})
+        got = self.entry()
+        x = got['phases']['debrief']
+        self.assertEqual((got['lane'], x['live'], x['asked'], x['answered']), ('work', True, 29, 11))
+        self.assertAlmostEqual(x['s'], 20, delta=2)
+        self.zone_run(state='stopped', debrief={'start': ago(20), 'asked': 29, 'answered': 11})
+        self.assertEqual(self.entry()['phases']['debrief']['live'], False)
 
     def test_the_zones_debrief_over(self):
         self.zone_run(state='ended', ended='2026-12-22T10:00:00', review={'loop': 1, 'round': 2, 'of': 8, 'end': 'no open med+'},
                       debrief={'part': 1, 'start': '2026-12-22T09:59:00', 's': 38.0, 'cost_usd': 1.48, 'sessions': 29,
-                               'from_notes': 0})
+                               'from_notes': 0, 'asked': 29, 'answered': 29})
         z = ui.ZR.ZoneBundle('900', self.repo)            # the zone reviewer's own step: a part of the whole
         SN.save(z, {'roles': {}, 'steps': [{'step': 'debrief', 's': 38.0, 'cost_usd': 0.06, 'sessions': 1, 'part': 1}],
                     'debrief': {'state': 'done', 'part': 1, 'how': 'ended', 'asked': 1, 'answered': 1}})
         x = self.entry()['phases']['debrief']
-        self.assertEqual((x['live'], x['s'], x['cost'], x['sessions'], x['from_notes']), (False, 38.0, 1.48, 29, 0))
+        self.assertEqual((x['live'], x['state'], x['s'], x['cost'], x['sessions'], x['from_notes']),
+                         (False, 'done', 38.0, 1.48, 29, 0))
 
     def test_its_page(self):
         server = ui.Server(('127.0.0.1', 0), self.listed)
