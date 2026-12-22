@@ -55,10 +55,11 @@ class NotesTests(unittest.TestCase):
 
     def test_245_merchants_house(self):
         """245's note (sub-area 466, the box round it): the room goes, the street floor in the box stays."""
-        repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-        with open(os.path.join(repo, 'zones', '245', '0', 'cartographer.notes.json'), encoding='utf-8') as fh:
-            (house,) = [n for n in json.load(fh)['notes'] if n['id'] == 'merchants-house']
-        self.assertEqual(house['applies_to'], {'sub_area': 466, 'box': [224, 337, 239, 352]})
+        house = {'id': 'merchants-house', 'by': 'owner', 'at': '2026-12-15', 'kind': 'exclude',      # as 245 had it then
+                 'applies_to': {'sub_area': 466, 'box': [224, 337, 239, 352]},
+                 'text': "Leave out the Merchant's House above the Chocobo Stables (sub-area 466, behind door _6t2). Keep the "
+                         'wall closed there: no opening, no door symbol and no room behind it.',
+                 'why': 'its door only plays a cutscene and never opens: players never stand in it'}
         self.write('cartographer.notes.json', {'format': N.NOTES_FORMAT, 'role': 'cartographer', 'notes': [house]})
         self.assertEqual(N.excluded(self.b), ({466}, [], set()))
 
