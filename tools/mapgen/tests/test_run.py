@@ -250,7 +250,7 @@ class Loops(Base):
         self.assertEqual(self.ran(), BUILD + ['reviewer2', 'reviewer3'])
         self.assertEqual([self.why('reviewer', 2), self.why('reviewer', 3)], ['resend', 'refused'])
         msg = self.message('reviewer', 2)
-        self.assertIn('Review 1 of 8 for map 900 again, the same review.', msg)
+        self.assertIn('Review 1 of 8 for map 900/0 again, the same review.', msg)
         self.assertIn('NOT TAKEN from your last review, send it again if it still holds:\n- new: missing', msg)
         self.assertIn('nothing in it that is known', self.message('reviewer', 3))
         self.assertEqual(SN.load(self.b)['end']['how'], 'review 1: no open med+')
@@ -266,7 +266,7 @@ class Loops(Base):
         self.can('cartographer', 1, exit='1', reply__txt='Not logged in')
         code, text = self.go()
         self.assertEqual(code, 1, text)
-        self.assertIn("the cartographer's session failed: exit 1: Not logged in. `mapgen run 900` resumes it",
+        self.assertIn("the cartographer's session failed: exit 1: Not logged in. `mapgen run 900/0` resumes it",
                       text)
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))    # nothing was taken
         os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))

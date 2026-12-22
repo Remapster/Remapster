@@ -1,6 +1,6 @@
 """Review sheets for a map's pull request (SPEC 21): python -m tools.mapgen sheets <map>
 
-Writes docs/mapgen/sheets/<zone>/map<N>/, which is committed with the map's PR:
+Writes docs/mapgen/sheets/<zone>/<id>/, which is committed with the map's PR:
 - full.webp: the composed map (zones/.../map.svg) whole, FULL_PX wide;
 - street.webp: the drawn floor and its labels at STREET_PX_PER_UNIT;
 - spot-<name>.webp: a close-up of each spot the run flagged (the `review` notes, and the findings with a box in the
@@ -22,6 +22,7 @@ import tempfile
 from PIL import Image
 
 from . import imgio
+from .bundle import map_parts
 from .drawsheet import height_panel
 from .extract import captioned, row, stack
 from .layout import units_box
@@ -35,8 +36,7 @@ SPOT_PX = 640                    # each close-up panel
 
 
 def folder(bundle, repo='.'):
-    zone, n = os.path.relpath(bundle.zone, os.path.join(repo, 'zones')).replace(os.sep, '/').split('/')
-    return os.path.join(repo, SHEETS_DIR, zone, n)
+    return os.path.join(repo, SHEETS_DIR, *map_parts(bundle.map))
 
 
 def render(svg_text, box, width):

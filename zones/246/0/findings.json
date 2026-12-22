@@ -1,0 +1,1040 @@
+{
+ "format": "remapster-findings/1",
+ "map": "246/0",
+ "next_id": 20,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-19",
+   "reviewed": {
+    "decor.svg": "580cb22ef57bac601c7289b9ce8983eaf66138e6",
+    "drawing.svg": "4de67f1f694345fd1e18ba7ecd889a5b016156f1",
+    "labels.json": "08f459ad28c0b97485a5e1495efcdf6edf4781bf",
+    "map.svg": "36c1954fe901115ee5c408d00e822a2e4a845207"
+   },
+   "summary": "9 findings listed"
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-19",
+   "reviewed": {
+    "decor.svg": "a737342e18afaabc38d812f6b993f6a31b0f64f6",
+    "drawing.svg": "356555913c71bbb98b7f306540549e9ace210efa",
+    "labels.json": "1adbde331b0bc629082332095dad5f80fff9c793",
+    "map.svg": "593856dbdef7a4488b4f4ca9af37d8a2348951d1"
+   },
+   "summary": "6 findings listed"
+  },
+  {
+   "loop": 1,
+   "round": 3,
+   "at": "2026-12-19",
+   "reviewed": {
+    "decor.svg": "a27b8602f33e32efd67bb071fd668c7cdf6f8b32",
+    "drawing.svg": "b2d8cdbf4d96a889a32e080d415372375dbec151",
+    "labels.json": "669edf3a69bba7a9cd36a6d16b9a086e123ac0f3",
+    "map.svg": "d1a44735c80223deedb04923bb6eec6042cb811d"
+   },
+   "summary": "3 findings listed"
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-20T18:53Z",
+   "reviewed": {
+    "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
+    "drawing.svg": "c51a13e7987cddcc536b019cbaee139c9fa54176",
+    "labels.json": "59256d5c158720763ae17333c4ecaf89fede21a8",
+    "map.svg": "4314ccb9b1ec9b4fd3692a41c1a7adc253f1723e"
+   },
+   "notes": {
+    "surveyor:airship-decks": "followed",
+    "cartographer:airship-decks": "followed"
+   },
+   "summary": "A clear, faithful map: all four exits, the ten rooms and the four docks can be reached and followed, the pits are open, and every name and landmark of the game's map is there. One label, Kazham, has a grid line running along it. The other findings are blemishes."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-20T18:56Z",
+   "reviewed": {
+    "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
+    "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459",
+    "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
+    "map.svg": "4edd0002636d794400c263fe9f717fb4d51a4707"
+   },
+   "summary": "The map is clear and complete. All three findings of the last review are put right, and the changes brought no new fault."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-20T19:04Z",
+   "reviewed": {
+    "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
+    "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459",
+    "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
+    "map.svg": "4edd0002636d794400c263fe9f717fb4d51a4707"
+   },
+   "notes": {
+    "surveyor:terminal-rooms": "followed",
+    "cartographer:terminal-rooms": "not followed yet: the rooms are still thin outlines without floor, see the new finding"
+   },
+   "summary": "The map is as it was at the last review: clear, with every exit and dock in reach. It does not follow the new note terminal-rooms yet: the eight terminal rooms between the halls and the docks are still empty thin outlines, so the way from the street to the airships breaks off in blank paper."
+  },
+  {
+   "loop": 3,
+   "round": 2,
+   "at": "2026-12-20T19:07Z",
+   "reviewed": {
+    "decor.svg": "307bdfb1c9b984abdc69377721036c91e7ce35a6",
+    "drawing.svg": "4e7bb23b038ca2e5cc07f82fd62a41ee3a43abaf",
+    "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
+    "map.svg": "50d5280c87bda364a7b9993d115680c4836735f8"
+   },
+   "notes": {
+    "decorator:terminal-counters": "followed"
+   },
+   "summary": "The map is clear and complete. The eight terminal rooms are now filled, walled floor with their counters, and the way from the street through the halls and rooms to the docks can be followed without a break. Nothing new is wrong."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "H-6/b3",
+   "box": [
+    992,
+    768,
+    1024,
+    800
+   ],
+   "severity": "critical",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The only way from the agency corridor onto the San d'Oria dock walkway is…",
+   "text": "The only way from the agency corridor onto the San d'Oria dock walkway is closed by a wall. At H-6/b3, x 989 to 1001, y 788 to 803, the height map L0 runs smoothly from the walkway (-11) to the corridor (-10): it is a short ramp about 4 yalm wide (sampled along x 994: -11.0, -10.8, -10.5, -10.0). Our map draws a solid wall across it: wall-42 goes 988.8,793.6 -> 995.2,787.2 -> 998.4,790.4 (the little '^'), with only a 2 px hidden piece (wall-196) before the solid wall-42 carries on east. Every other side of the walkway is walled too, so a player cannot see how to reach the gangway and the airship. Cut the solid pieces of wall-42 between x 988.8 and 1001.6 at y 787 to 794 (the '^') so the walkway and the corridor read as one open way; keep the walkway's own sides up to the ramp. The same closed ramp is at all four docks: Kazham at I-6/d3 (x 1193 to 1206, y 788 to 803), Bastok at H-10/b2 (x 988 to 1002, y 1252 to 1262) and Windurst at I-10/d2 (x 1192 to 1206, y 1252 to 1262), each with the same 'V' or '^' of solid wall. Also in: I-6, H-10, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "cartographer",
+   "cell": "G-4/c3",
+   "box": [
+    896,
+    512,
+    928,
+    544
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The far ends of the eight quay strips along the dock pits have no line.",
+   "text": "The far ends of the eight quay strips along the dock pits have no line. The north strips end at y 525 (x 899 to 918 at G-4/c3, x 1071 to 1091 at H-4/d3, x 1104 to 1123 at I-4/a3, x 1277 to 1296 at J-4/c3) and the south strips at y 1523 (same x, G-12/c2, H-12/d2, I-12/a2, J-12/c2). Our map shows the floor simply stopping at paper, with the side walls ending loose (lint: wall-40 at 899.2,524.8, wall-52 at 1296,524.8, wall-63 at 899.2,1523.2, wall-73 at 1296,1523.2). The height maps L0 and L1 show the quay at about -4 yalm ending there with nothing beyond (the water is at -17), a sudden drop; the game map closes each strip with a short cross line. Add a line across each strip end, joined to both side walls. Also in: H-4, I-4, J-4, G-12, H-12, I-12, J-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "cartographer",
+   "cell": "F-9/a1",
+   "box": [
+    704,
+    1088,
+    736,
+    1120
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The faint approach past the Lower Jeuno exit (z6u2, 733,1097) is only a 20 x…",
+   "text": "The faint approach past the Lower Jeuno exit (z6u2, 733,1097) is only a 20 x 10 px stub (floor-352, x 722 to 743, y 1095 to 1105). The texture map L0 shows the road carrying on beyond the zone line as a wide paved way to the south-west, from about (690 to 800, 1110) down to (610 to 700, 1340), and the brief lists it as floor past exit z6u2 at (654,1099) to (741,1284). On our map the compose arrow points into blank paper. Draw the road faintly in context for its whole length, both its sides, as the texture map shows it, up to where it leaves the picture. Also in: F-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "decorator",
+   "cell": "H-7/b2",
+   "box": [
+    992,
+    864,
+    1024,
+    896
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Both 'Air Travel Agency' labels are laid across the thin room outlines of the…",
+   "text": "Both 'Air Travel Agency' labels are laid across the thin room outlines of the four agency rooms: ata.north (box 953 to 1242, 855 to 890) crosses the outlines at about x 993, 997, 1044, 1151, 1198 and 1202, and ata.south (box 953 to 1242, 1163 to 1198) does the same; letters such as the 'A', 'T', 'g' and 'y' sit on the lines (svgq labels: touches floor-297 to floor-304). Move each label onto clear paper or floor with half a letter's height clear of every line, for example as two shorter labels, one per pair of agencies, or set beside the blocks; no letter may touch an outline. Also in: I-7, H-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "decorator",
+   "cell": "F-10/d4",
+   "box": [
+    800,
+    1312,
+    832,
+    1344
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Two of the decorator's lines run through the compose exit label 'Lower Jeuno'…",
+   "text": "Two of the decorator's lines run through the compose exit label 'Lower Jeuno' (F-10/a3 to d4, about x 590 to 830, y 1300 to 1335): the Duty-Free Shop leader (vertical at x 802 from y 1240 to 1612) passes between the 'n' and the 'o', and the tower-ring arc ring.outer-south crosses the 'r J' at about (700 to 720, 1300 to 1330). Reroute the leader so it keeps clear of the label (for example bend it west of x 760 or east of x 840 before y 1290), and break the ring arc where it meets the label, as it is already broken at the walkways.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "cartographer",
+   "cell": "E-8/b2",
+   "box": [
+    608,
+    992,
+    640,
+    1024
+   ],
+   "severity": "med",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Both side walls of the bridge to the Residential Area have a gap at x 619 to…",
+   "text": "Both side walls of the bridge to the Residential Area have a gap at x 619 to 627 (y 1006 north, y 1041 south), and the south wall has two short slanted stubs at (590 to 600, 1042) and (636 to 648, 1042). The height and texture maps L0 show the bridge deck running on unbroken past these points with nothing outside it, so the gaps read as openings off the bridge onto nothing. Add the missing pieces so each side wall runs unbroken from x 587 to the stairs at x 660, and cut the two slanted stubs. Also in E-8/b3.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "decorator",
+   "cell": "G-5/d3",
+   "box": [
+    928,
+    640,
+    960,
+    672
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "withdrawn",
+   "loop": 1,
+   "raised": 1,
+   "title": "At each gangway platform the three door symbols (door.ou4.0, door.ou4.1…",
+   "text": "The three gangway door symbols now overlap again, this time end to end. door.ou4.1 (939-949, 629.5-653.5), door.6us.0 (939-949, 638-662) and door.ou4.0 (939-949, 645.5-669.5) are all drawn vertical on the same line at x 939-949. Each is 24 px long, but the doors are only about 10 px apart (639, 650, 660), so the three merge into one 40 px dark column of rungs that reads as a ladder or a rail, not as doors. The game data has three door triggers in one opening on the platform's east face (x about 949, y 630-670). Draw a single door symbol across that opening, along the face and inside the platform edge, or three symbols shortened so they do not overlap. This repeats review-1-2-05 and review-1-1-07. Also in: I-5, H-11, J-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised again",
+     "set": {
+      "text": [
+       "At each gangway platform the three door symbols (door.ou4.0, door.ou4.1 horizontal and door.6us.0 turned 90 degrees, all at about 933 to 957, 634 to 665) overlap into one 'H' glyph that sticks about 8 px past the platform edge (x 949) into the water. It reads as a gangway drawing rather than doors. Place each symbol in its own opening without overlapping the others, inside the platform's edge. Also in: I-5, H-11, J-11.",
+       "The three gangway door symbols (door.6us.0, door.ou4.0, door.ou4.1) no longer overlap, but all three are drawn horizontal, across the opening in the vertical wall at x 944, instead of turned along it. They stick out to x 955, past the platform edge, and read as ladder rungs. Turn them along the opening and keep them inside the edge. The same applies to the other gangways. This repeats review-1-1-07. Also in: I-5, H-11, J-11."
+      ]
+     }
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised again",
+     "set": {
+      "text": [
+       "The three gangway door symbols (door.6us.0, door.ou4.0, door.ou4.1) no longer overlap, but all three are drawn horizontal, across the opening in the vertical wall at x 944, instead of turned along it. They stick out to x 955, past the platform edge, and read as ladder rungs. Turn them along the opening and keep them inside the edge. The same applies to the other gangways. This repeats review-1-1-07. Also in: I-5, H-11, J-11.",
+       "The three gangway door symbols now overlap again, this time end to end. door.ou4.1 (939-949, 629.5-653.5), door.6us.0 (939-949, 638-662) and door.ou4.0 (939-949, 645.5-669.5) are all drawn vertical on the same line at x 939-949. Each is 24 px long, but the doors are only about 10 px apart (639, 650, 660), so the three merge into one 40 px dark column of rungs that reads as a ladder or a rail, not as doors. The game data has three door triggers in one opening on the platform's east face (x about 949, y 630-670). Draw a single door symbol across that opening, along the face and inside the platform edge, or three symbols shortened so they do not overlap. This repeats review-1-2-05 and review-1-1-07. Also in: I-5, H-11, J-11."
+      ]
+     }
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "decorator",
+     "text": "Gangway doors, all four docks (also fixes review-1-2-05 and review-1-1-07). decorcheck needs a symbol within 1 yalm of each of the three triggers (_6us/_6uv/_6ut/_6uu and the two _ou4): one symbol for the whole opening failed (decorcheck round 1, the _ou4 doors had no symbol). So each gangway now has three door stencils shrunk to 0.4 (9.6 x 4 px) by a scale about the door point in the <use> transform, each turned along the opening and centred on its own trigger (about 10.7 px apart). They do not overlap (gaps of about 1 px), lie wholly within the opening between the wall ends (y 634.6 to 664.5 and the like) and inside the platform edge (x 943.5 to 947.5 at San d'Oria). The owner should judge whether three small doors read as one opening; decorcheck does not accept fewer."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "agent": "cartographer",
+   "cell": "G-8/a2",
+   "box": [
+    832,
+    992,
+    864,
+    1024
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Two kerb outlines in the street at the west junction end loose: the north one…",
+   "text": "Two kerb outlines in the street at the west junction end loose: the north one (G-8/a2 to b2, about 838 to 868, 990 to 1004, loose end of wall-6 at 867.2,1000) and the south one (G-8/a3 to b4, about 838 to 870, 1043 to 1060). The texture and steps maps L1 show low rims round two raised strips nobody walks (brief: floor.0.6123ccb4 and floor.0.14618712). As drawn they read as two stray wall ends in the street. Add the closing side of each so it reads as a closed raised strip, or cut both lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "agent": "cartographer",
+   "cell": "H-5/d1",
+   "box": [
+    1056,
+    576,
+    1088,
+    608
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "Tiny wall pieces (lint stubs under 6 px and 2 to 4 px hidden-wall pieces such…",
+   "text": "The quay edge wall between the -11 walkway and the -4 quay has 4-11 px gaps where stubs were removed. Places: wall-42 at 1076,574-585 (hidden wall-153 shows there as a light patch), wall-53 at 1119,573-577 and 1281,573, wall-65/68 at 1076,1463-1474, and wall-75 at 1281,1412 and 1469-1475. Add short lines that join each wall across its gap. This repeats part of review-1-1-09. Also in: I-5, J-5, H-11, J-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised again",
+     "set": {
+      "category": [
+       "design",
+       "correctness"
+      ],
+      "text": [
+       "Tiny wall pieces (lint stubs under 6 px and 2 to 4 px hidden-wall pieces such as wall-196, wall-205, wall-206, wall-209, wall-212, wall-199, wall-200) show as dark blobs and specks: at H-5/d1 (1072 to 1080, 576 to 590), along the bottom of each dock U (H-6/b3 to c4, I-6/c3 to d4, H-10/a2 to b2, I-10/c2 to d2) and at the walkway ends (H-11/d4, I-11/a3, J-11/c4). Cut these stubs; keep the lines they hang from. Also in: H-6, I-5, I-6, H-10, I-10, H-11, I-11.",
+       "The quay edge wall between the -11 walkway and the -4 quay has 4-11 px gaps where stubs were removed. Places: wall-42 at 1076,574-585 (hidden wall-153 shows there as a light patch), wall-53 at 1119,573-577 and 1281,573, wall-65/68 at 1076,1463-1474, and wall-75 at 1281,1412 and 1469-1475. Add short lines that join each wall across its gap. This repeats part of review-1-1-09. Also in: I-5, J-5, H-11, J-11."
+      ]
+     }
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "agent": "cartographer",
+   "cell": "F-6/a2",
+   "box": [
+    704,
+    736,
+    736,
+    768
+   ],
+   "severity": "critical",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "wall-37's segment (696.2,715.2)->(703.8,725.7), with its jog to…",
+   "text": "wall-37's segment (696.2,715.2)->(703.8,725.7), with its jog to (705.6,724.4), runs straight across the passage from the Qufim gatehouse to the exit z6u4 stub (L0 floor at 700-722 x 697-724). The only opening is a 5 px gap at the corner (693.8,709.9 to 697.5,713.4) over empty ground, so the exit to Qufim cannot be reached. Cut that piece of wall-37 so the passage opens onto the floor out to the zone line at (713,704). Add the passage's two side lines from the gatehouse face to the zone line. Close the 5 px corner gap by adding a line that joins wall-36 to the passage's NW side. Review 1 missed this, and the diff leaves it unchanged. Also in: E-6/d1.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "agent": "decorator",
+   "cell": "G-9/d3",
+   "box": [
+    928,
+    1152,
+    960,
+    1184
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "'Duty-Free Shop' is squeezed against the agency block.",
+   "text": "'Duty-Free Shop' is squeezed against the agency block. 'Shop' ends at x 939, 5.5 px from the room outline at 944.5. 'Free' ends 8.5 px from the block wall at 947.5. The cap height is about 19 px. The leader starts right at the 'e' and runs diagonally through the agency stair treads at H-8/a4-b4, crossing wall-123 and wall-99. Move the label at least 6 px west, and route the leader so it crosses no walls, for example level with one bend. Also in: F-9, H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "agent": "cartographer",
+   "cell": "H-6/a4",
+   "box": [
+    960,
+    800,
+    992,
+    832
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "The agency corridor walls under the L1 quay decks are solid in the north…",
+   "text": "The agency corridor walls under the L1 quay decks are solid in the north docks (wall-47, wall-48, wall-59, wall-60 under floor-336/floor-317, y 790-811). In the south docks the matching walls are partly hidden (wall-164, wall-165, wall-169, wall-170), but wall-70 and wall-81 stay solid from 1238 to 1248, and so do stubs wall-254 and wall-277. Under the deck these solid lines half-close each end of the deck crossing. wall-48 and wall-60 also have 4 px gaps at y 806.8-810.7, left after the stub removal. Cut the pieces under the deck from the solid walls and add them to walls-hidden. Also in: I-6, H-10, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "agent": "cartographer",
+   "cell": "F-10/a4",
+   "box": [
+    704,
+    1312,
+    736,
+    1344
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 2,
+   "title": "On the lower stretch of the Lower Jeuno road (context floor-352, x 576-700, y…",
+   "text": "On the lower stretch of the Lower Jeuno road (context floor-352, x 576-700, y 1290-1440), the south-east edge lies 12-15 px inside the road surface the texture shows. At x 640 the map edge is at y ~1390 and the texture at ~1405; at x 576 it is ~1428 against ~1440. The north-west edge and the road's end match. Trace the south-east edge to the textured road. Also in: E-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the next review does not list it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "agent": "decorator",
+   "cell": "J-9/a1",
+   "box": [
+    1216,
+    1088,
+    1248,
+    1120
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "withdrawn",
+   "loop": 1,
+   "raised": 3,
+   "title": "The Chocobo Stables leader runs on top of a wall and ends inside it.",
+   "text": "The Chocobo Stables leader runs on top of a wall and ends inside it. It starts at the dot in the stables (1238,1040), crosses the street's south wall at about (1243,1062), then runs down J-8/a4-b4 to J-9/a1 within 1 to 4 px of the agency block's east walls (wall-11, wall-174 and wall-107 at x 1246-1248, y 1062-1107). It ends at (1246,1107), right on the knot where wall-107 and wall-294 meet. For about 20 px (y 1088-1107) the leader lies over the wall and reads as part of it. The label's 'C' (box from x 1254) is also only 7 to 8 px from that wall line, less than half a letter's height. Move the label at least 6 px east. End the leader on clear paper beside the label's first letter, not on a wall. Route the leader so it does not run along any wall: for example, take it straight from the stables across the street and the street wall to a point east of x 1256, then to the label. Also in: J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "decorator",
+     "text": "Chocobo Stables label moved 14 px east (text now starts at x 1268, 20 px clear of the agency block's east wall at 1248). The leader no longer runs along wall-11/174/107: it goes straight from the dot in the stables (1238,1040) south-east across the street's south wall at about x 1254, bends at (1262,1072) and drops on clear paper at x 1262 to end at (1262,1100), beside the label's 'C'. It touches no wall but the street wall it crosses."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "agent": "cartographer",
+   "cell": "G-8/d4",
+   "box": [
+    928,
+    1056,
+    960,
+    1088
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "withdrawn",
+   "loop": 1,
+   "raised": 3,
+   "title": "wall-12 ends loose at (937.6,1088) (lint: loose end).",
+   "text": "wall-12 ends loose at (937.6,1088) (lint: loose end). It runs down from the street's south wall at (938,1072) beside the raised strip floor.0.39ea04ac. floor-307 goes on south of the wall's end to y 1093 in a 6 to 10 px wide strip (x 938-949). The agency block's west wall starts at (949,1085.5). The height map L0 shows this strip at street height ending at about y 1093 against the block, so it is a dead-end nook. On our map the wall stops 11 px short of the block wall and leaves a loose end and a speck of floor at G-8/d4 to G-9/d1. Add a short line from wall-12's end across the strip's south end to the block wall at about (949,1088), so the nook is closed. Cut nothing.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "cartographer",
+     "text": "Fixed: added wall-373 (port-street), a short line from wall-12's loose end (937.6,1088) across the south end of the dead-end nook to the agency block's west wall at (948.8,1088), where wall-173 and wall-101 meet. The nook is now closed. Nothing was cut."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-20T18:34Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "agent": "decorator",
+   "cell": "I-5/d3",
+   "box": [
+    1200,
+    598,
+    1230,
+    682
+   ],
+   "ids": [
+    "dock.kazham"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "A grid line runs through the whole length of 'Kazham'",
+   "text": "The turned label Kazham is centred on x 1213, so its letters span about x 1200 to 1230 and the vertical grid line x 1216 (between columns I and J) runs lengthwise through all six letters, as if the word were struck out. svgq labels says OK because it only tests the horizontal grid lines. The other three dock names stand clear of the vertical lines. Right: move the label west to about x 1194, so that its letters end at least 4 px before x 1216. The game's map prints it there too, at x 1182 to 1216. Keep y 640.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Kazham now stands at x 1194, y 640. Its box is x 1181 to 1211, 5 px clear of the grid line at x 1216 and 29 px from the quay's edge.",
+     "changed": [
+      "dock.kazham"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Kazham now stands at x 1181 to 1211, left of the grid line x 1216 and clear of the quay."
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "agent": "cartographer",
+   "cell": "G-4/c3",
+   "box": [
+    898,
+    524,
+    1298,
+    532
+   ],
+   "ids": [
+    "wall-t69b2e",
+    "wall-t7cbdc"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "The arms of the dock walls stop about 6 px short",
+   "text": "All eight arms of the dock walls end at y 530 in the north and y 1517 or 1518 in the south. The brief gives the top of the dock wall as reaching y 524 and y 1523, the foot strip in texture L0 runs to the same ends, and the game's map ends the arms at about y 522 and y 1525. Right: take the end lines, the side lines and the strip floors out to y 524 and y 1523. Also in: H-4, I-4, J-4, G-12, H-12, I-12, J-12.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All eight arms of the dock walls, their end lines and the foot strips now run to y 524 in the north and y 1523 in the south.",
+     "changed": [
+      "floor-18",
+      "floor-19",
+      "wall-te7a8d",
+      "wall-t74c8c",
+      "wall-tfb953",
+      "wall-t7cbdc",
+      "wall-t69b2e",
+      "wall-14",
+      "floor-22",
+      "floor-23",
+      "wall-te5c3e",
+      "wall-ta1b3e",
+      "wall-t92f72",
+      "wall-t549fb",
+      "wall-tba2b0",
+      "wall-15",
+      "floor-26",
+      "floor-27",
+      "wall-t31934",
+      "wall-t6a747",
+      "wall-t5a3d8",
+      "wall-tb659b",
+      "wall-te2875",
+      "wall-t3a310",
+      "floor-30",
+      "floor-31",
+      "wall-t50e7e",
+      "wall-ta3397",
+      "wall-td055a",
+      "wall-t0f4c7",
+      "wall-t5e2d9",
+      "wall-16"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight arms, their end lines and the foot strips now reach y 524 in the north and y 1523 in the south, as texture L0 shows. This is not the point of F002: F002 was about missing lines across the ends, and those lines are still there. F017 was about the length of the arms, so F002 stays fixed."
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "agent": "cartographer",
+   "cell": "H-7/b3",
+   "box": [
+    945,
+    899,
+    1045,
+    905
+   ],
+   "ids": [
+    "wall-3",
+    "wall-t819e6",
+    "wall-4",
+    "wall-t79a16",
+    "wall-t6f5a8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "Shared room edges are drawn twice, one line on top of the other",
+   "text": "Where an agency hall meets its two rooms (y 902 in the north, y 1146 in the south), the thin brown room outline lies exactly on the thick hall wall, so the wall shows a pale stripe and looks washed out beside the other walls. The same happens under the street: the dashed passage wall lies on the outline of the Duty-Free Shop at x 1032 and of the Chocobo Stables at x 1163, which gives a muddled line of two colours. Right: one line for each shared edge, for example by leaving out the wall piece where the room outline already draws it, with the door openings kept as they are. Also in: H-8, I-7, I-8, J-7, H-9, I-9, J-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "One line for each shared edge: the room outlines draw it. The hall wall pieces at y 902 and y 1146 are gone, and the dashed passage wall stops where the outlines of the Duty-Free Shop (x 1032) and the Chocobo Stables (x 1163) take over. The door openings are as they were.",
+     "changed": [
+      "wall-3",
+      "wall-4",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9",
+      "wall-11",
+      "wall-12",
+      "wall-t819e6",
+      "wall-t1eee4",
+      "wall-ta573d",
+      "wall-t179b2",
+      "wall-t2fd0d",
+      "wall-t6f5a8",
+      "wall-tc73c3",
+      "wall-t79a16"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shared edges at y 902, y 1146, x 1032 and x 1163 are now one line, the room outline. The doors are still open, and the thick and dashed walls meet the outlines."
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "agent": "cartographer",
+   "cell": "H-7/b2",
+   "box": [
+    945,
+    839,
+    1045,
+    902
+   ],
+   "ids": [
+    "floor-8",
+    "floor-9",
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "floor-13",
+    "floor-14",
+    "floor-15"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "The eight terminal rooms are drawn as hidden rooms, not as walkable map",
+   "text": "Note terminal-rooms asks for the arrivals and departures rooms as real walkable map. They are still rm-s-detail outlines in interiors with no floor, so the filled hall and the filled dock passage are parted by blank paper, though players walk through here to the docks. Sub-areas 470 and 495 (x 945 to 1045) and 473 and 498 (x 1150 to 1250) lie at y 839 to 902; 496 and 471 (x 945 to 1045) and 497 and 472 (x 1150 to 1250) at y 1146 to 1209. Height L0 shows their floor at -8.0, level with the halls. Right: give each room a filled floor (rm-f-floor_built, floor-L0) that meets the floor of the hall and of the dock passage at the doors, and solid walls (rm-s-wall_built, in walls) in place of the thin outline. Draw each shared wall once, so that F018 does not come back: one wall between the two rooms of a pair (x 995, x 1200) and one between rooms and hall (y 902, y 1146). Keep the 7 px door openings where they are now, on the hall side and on the dock side (_6u1 to _6u9 and _6ua to _6ug). The handoff shared-edges then no longer holds for y 902 and y 1146. The two shops under the street stay as they are. Also in: G-7, I-7, J-7, G-9, H-9, I-9, J-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The eight terminal rooms (470, 471, 472, 473, 495, 496, 497, 498) are filled floor on floor-L0 that meets the halls and the dock passages at the doors, with solid walls in place of the thin outlines (note terminal-rooms). Each shared wall is one line: between the two rooms of a pair, between rooms and hall, and between rooms and dock passage. All 16 door openings keep their 7 px. The two shops under the street are unchanged.",
+     "changed": [
+      "floor-8",
+      "wall-t21695",
+      "wall-t23cee",
+      "wall-t819e6",
+      "wall-taf2dd",
+      "floor-9",
+      "wall-tcbf8c",
+      "floor-10",
+      "wall-td25df",
+      "wall-tb8841",
+      "wall-t1eee4",
+      "wall-t62af8",
+      "floor-11",
+      "wall-t4010d",
+      "floor-12",
+      "wall-t7b156",
+      "wall-t55b66",
+      "wall-ta573d",
+      "wall-te6c99",
+      "floor-13",
+      "wall-t6c302",
+      "floor-14",
+      "wall-tff49f",
+      "wall-t8ae8a",
+      "wall-t179b2",
+      "wall-te9100",
+      "floor-15",
+      "wall-ta024c"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight terminal rooms are filled floor with solid walls, in the tone of the halls, and all 16 doors are open 7 px. Each shared wall is one line. This is not the point of F018: F018 was about two lines on top of each other, which has not come back; F019 was about rooms drawn as hidden rooms, as note terminal-rooms says. So F018 stays fixed."
+    }
+   ]
+  }
+ ],
+ "migrated": {
+  "review-1-1-01": "F001",
+  "review-1-1-02": "F002",
+  "review-1-1-03": "F003",
+  "review-1-1-04": "F004",
+  "review-1-1-05": "F005",
+  "review-1-1-06": "F006",
+  "review-1-1-07": "F007",
+  "review-1-1-08": "F008",
+  "review-1-1-09": "F009",
+  "review-1-2-01": "F010",
+  "review-1-2-02": "F011",
+  "review-1-2-03": "F012",
+  "review-1-2-04": "F009",
+  "review-1-2-05": "F007",
+  "review-1-2-06": "F013",
+  "review-1-3-01": "F014",
+  "review-1-3-02": "F007",
+  "review-1-3-03": "F015"
+ }
+}

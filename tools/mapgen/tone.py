@@ -118,17 +118,18 @@ def report(bundle, path, repo='.'):
 
 
 def main(argv=None, repo='.'):
+    from . import zonefile
     from .bundle import Bundle
     p = argparse.ArgumentParser(prog='mg tone', description=__doc__.split('\n\n')[0],
                                 epilog='Heights in yalms, as the height maps give them. Without a value it only shows '
                                        'the points.')
-    p.add_argument('map', help='the map key, <zone> or <zone>_<n>')
+    p.add_argument('map', help='the map key, <zone> or <zone>/<game map id>')
     p.add_argument('--lowest', type=float, metavar='YALM', help='floor here and below gets the darkest tone')
     p.add_argument('--main', type=float, metavar='YALM', help='floor here keeps the plain colour')
     p.add_argument('--highest', type=float, metavar='YALM', help='floor here and above gets the lightest tone')
     p.add_argument('--clear', action='store_true', help='take out the points set before (new ones may follow)')
     a = p.parse_args(argv)
-    b = Bundle(a.map, repo)
+    b = Bundle(zonefile.told(a.map, repo), repo)
     values = {k: getattr(a, k) for k in POINTS if getattr(a, k) is not None}
     if not all(math.isfinite(v) for v in values.values()):
         p.error('a point is a height in yalms')

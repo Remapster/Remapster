@@ -1,0 +1,229 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+    "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "fb48dd894b4ad4a265bd8150b874ec369b4eda31",
+    "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
+    "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-20",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+    "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "fb48dd894b4ad4a265bd8150b874ec369b4eda31",
+    "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
+    "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "firewater-ring",
+   "text": "The Firewater Circle is drawn as one closed circle (wall-1). The floor inside it is the raised basin nobody reaches, kept as floor. The fountain, monument and green fill are the decorator's.",
+   "applies_to": {
+    "box": [
+     752,
+     989,
+     874,
+     1110
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "auction-hall",
+   "text": "Per note auction-hall: the hall behind the auction counter (x 607-645) is floor joined to the arcade, with no line between them. The counter is left for the decorator. The auction house body west of the hall is cut out of the floor (a closed building the game map draws).",
+   "applies_to": {
+    "box": [
+     604,
+     984,
+     648,
+     1116
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "auction-stairs-l1",
+   "text": "The two stair blocks at the ends of the auction arcade (P14, P15) are plain floor-L1 pieces. Their outer edges (wall-t161ae, wall-t31baf) stay solid. No street walls were moved to walls-hidden under them, because the only lines there are the stairs' own edges.",
+   "applies_to": {
+    "box": [
+     620,
+     950,
+     700,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "gold-channels",
+   "text": "The dry channels across Gold Street (height about 0, 4 to 7 yalm below the street) and the trench along the south corridor are not floor. They are left unfilled and walled. Four street-level walkways cross them; the walls are opened there and the walkway sides drawn (wall-2 to wall-9).",
+   "applies_to": {
+    "box": [
+     955,
+     950,
+     1640,
+     1195
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "west-gate-upper",
+   "text": "The upper storeys of the three West Gate shops and their terraces are one floor-L1 piece (floor-102), walled by wall-11 and wall-12. It is open at the two stair heads, (713,1281)-(738,1307) and (658,1335)-(683,1360). The ground-floor shops share the same footprint, so they have no separate outer wall: the lower rooms (275, 276, 279) and the upper rooms (285, 286, 287) each have their own outline, crossing each other. svgq doors reports _6jb and _6jd as shut: the lower room outlines run past those upper-storey doors, which belong to rooms 286 and 287 (whose own outlines are open).",
+   "applies_to": {
+    "box": [
+     600,
+     1200,
+     830,
+     1420
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "oval-shops",
+   "text": "The roof mask hid the oval shop floors from the room tool, so the outlines of rooms 274, 277, 278, 280-284 were drawn by hand from the texture and clipped to the brief's room boxes. Each building's outer wall, wings included, is a wall open only at the door. The black wings are floored as part of the building.",
+   "applies_to": {
+    "box": [
+     940,
+     540,
+     1650,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "metalworks-exit",
+   "text": "The Metalworks zone line lies inside the west alcove of the middle passage. The alcove's back wall is left open to mark the exit; nothing is drawn beyond it (the tower base is there).",
+   "applies_to": {
+    "box": [
+     980,
+     800,
+     1045,
+     860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  },
+  {
+   "id": "west-gate-south",
+   "text": "The game map draws the West Gate square reaching further south and west (to about y 1530, x 450-650) than the L0 picture shows; that area is 'nothing' in the heights. Only what the data shows is drawn. The South Gustaberg path beyond the zone line is in context.",
+   "applies_to": {
+    "box": [
+     420,
+     1340,
+     660,
+     1560
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-20"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+    "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "fb48dd894b4ad4a265bd8150b874ec369b4eda31",
+    "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
+    "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
+   },
+   "outputs": {
+    "drawing.svg": "ff829facc1c4d9279dc714cd2967548fffc19794"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-20",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+    "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "fb48dd894b4ad4a265bd8150b874ec369b4eda31",
+    "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
+    "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
+   },
+   "outputs": {
+    "drawing.svg": "31b7f6a56aa8241a979e5aba42d6ac499e8c9181"
+   }
+  }
+ ]
+}

@@ -17,7 +17,7 @@ class Uses(unittest.TestCase):
     def setUp(self):
         self.work = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.work)
-        self.run_dir = os.path.join(self.work, 'runs', '900', 'map1')
+        self.run_dir = os.path.join(self.work, 'runs', '900', '0')
         self.kept = os.path.join(self.work, 'archive')
         os.makedirs(self.run_dir)
         os.makedirs(self.kept)

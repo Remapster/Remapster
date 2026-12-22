@@ -90,14 +90,14 @@ class Composed(Base):
         self.assertEqual(XR.map_late(place, self.m), [])
         os.remove(MADE.path(self.b, 'compose'))   # the times alone read it as stale
         self.assertFalse(R.composed(self.b))
-        self.assertIn('older than zones/900/map1/decor.svg', XR.map_late(place, self.m)[0])
+        self.assertIn('older than zones/900/0/decor.svg', XR.map_late(place, self.m)[0])
 
     def test_changed_content_is_stale(self):
         place = types.SimpleNamespace(bundle=self.b, base=self.root, key='900',
                                       show=lambda p: os.path.relpath(p, self.root).replace(os.sep, '/'))
         self.write('labels.json', '{"labels": [{"id": "a"}]}\n')
         self.assertFalse(R.composed(self.b))
-        self.assertEqual(XR.map_late(place, self.m), ['older than zones/900/map1/labels.json; run `mapgen compose 900`'])
+        self.assertEqual(XR.map_late(place, self.m), ['older than zones/900/0/labels.json; run `mapgen compose 900`'])
 
 
 class Replays(Base):
@@ -160,7 +160,7 @@ class Replays(Base):
         self.assertTrue(late())
         MADE.record(self.b, 'refs', [side])
         self.write('frame.json', '{"changed": 1}\n')
-        self.assertEqual(late(), ['older than zones/900/map1/frame.json; run `mapgen refs 900`'])
+        self.assertEqual(late(), ['older than zones/900/0/frame.json; run `mapgen refs 900`'])
 
 
 if __name__ == '__main__':

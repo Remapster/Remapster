@@ -18,7 +18,7 @@ SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewB
 class SheetTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.b = Bundle('900_2', repo=self.tmp.name)
+        self.b = Bundle('900/2', repo=self.tmp.name)
         os.makedirs(self.b.zone)
 
     def tearDown(self):
@@ -30,7 +30,7 @@ class SheetTests(unittest.TestCase):
 
     def test_folder(self):
         self.assertEqual(os.path.relpath(sheets.folder(self.b, self.tmp.name), self.tmp.name).replace(os.sep, '/'),
-                         'docs/mapgen/sheets/900/map2')
+                         'docs/mapgen/sheets/900/2')
 
     def test_spots_add_findings_no_review_spot_shows(self):
         self.write('surveyor.notes.json', {'format': 'remapster-notes/1', 'role': 'surveyor', 'notes': [

@@ -268,7 +268,7 @@ class CommandTests(unittest.TestCase):
     def test_diff_never_takes_the_map(self):
         for argv, want in ((['cover', '230', '--diff'], ('230', 'prev')),
                            (['cover', '--diff', '230'], ('230', 'prev')),
-                           (['cover', '--diff', '151_2'], ('151_2', 'prev')),
+                           (['cover', '--diff', '151/2'], ('151/2', 'prev')),
                            (['cover', '230', '--diff', '3'], ('230', '3')),
                            (['cover', '--diff', '3', '230'], ('230', '3')),
                            (['cover', '--diff', 'prev', '230', '--json'], ('230', 'prev')),
@@ -600,7 +600,7 @@ def cache_230():
     from tools.mapgen import tests
     try:
         b = Bundle('230', repo=REPO)
-        cache = os.path.join(tests.real_work_root(REPO), 'cache', '230', 'map1')
+        cache = os.path.join(tests.real_work_root(REPO), 'cache', '230', '0')
         frame = b.frame()
     except Exception:                                     # noqa: BLE001 - no zones/230 or settings: not this machine
         return None
