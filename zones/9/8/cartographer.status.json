@@ -19,6 +19,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "b7ef3978e331485cb4c21fc3e1788d5d5dd01dde",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "ef920e12e95354422f87fd7303e95ff6b25fc986",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -63,8 +81,8 @@
    "at": "2026-12-22"
   },
   {
-   "id": "door-jambs",
-   "text": "The doorways between halls and rooms are about 10 px wide in the data, in a 2 px wall. They are drawn as wide as the hall, as the game's map does; pillars along the halls are left out too.",
+   "id": "narrow-doorways",
+   "text": "By note narrow-doorways, seven doorways are drawn at their measured width of 10 px, though the game's map shows them at full width: (992,890), (890,1056), (1158,992), (1030,1184), and the ways to the loops at (1082,864), (864,966), (1184,1082). They are open, not gaps to close. The south hall, the staircase corridor and the passages between paired rooms are full width in the data. The far leg of each loop stays at full width: it has no measured geometry. Pillars along the halls are left out.",
    "applies_to": {
     "box": [
      838,
@@ -74,6 +92,7 @@
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -152,6 +171,22 @@
    },
    "outputs": {
     "drawing.svg": "0f95b7d36c00d033f288557a74647a2db3798ff4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "b7ef3978e331485cb4c21fc3e1788d5d5dd01dde",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "ef920e12e95354422f87fd7303e95ff6b25fc986",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   },
+   "outputs": {
+    "drawing.svg": "b862d6b9d9fc9debc53882f2e47b048f4c796760"
    }
   }
  ]
