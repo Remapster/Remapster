@@ -1,9 +1,9 @@
-# Review 1, map 9/15
+# Review 2, map 9/15
 
-One finding: the hall's two side stairs go up to map 9/14 but read as ramps down into the pit.
+F001 stays open: the walk along the hall's south wall is drawn only at its two ends and stops over the pit.
 
 Unsure of:
-- Whether the fix works as proposed: it rests on the cartographer's handoff that compose drops context floor lying on drawn floor. I did not test cutting the pit floor there. If it fails, the matter goes to `compose`.
-- The stair corridor's end at (704, 960). It is open and nothing lies beyond it in the whole-zone view. No label can say where it leads.
-- The pit at -64: the data counts it as walkable, but no way down is known. It is drawn as a darker floor.
-- The Lift labels are 0 to 1 px clear beyond the checker's margin. They read well, so I raised nothing.
+- The fix draws floor that this map's data does not hold (it belongs to map 9/14). I ask for it because the stairs make no sense without it. The game's map draws the hall as a plain square with a closed south wall.
+- The passages' width and place are from the brief's list of ways, checked roughly in the whole-zone view.
+- Whether short ways south of the hall would make its south wall fade. I did not test it; F001 says what to do if they do.
+- The stair corridor's open end at (704, 960): nothing lies beyond it in the whole-zone view.
