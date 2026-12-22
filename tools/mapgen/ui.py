@@ -26,8 +26,10 @@ sandboxes can reach localhost too: the page strips scripts and event attributes 
 import base64
 import contextlib
 import difflib
+import functools
 import hashlib
 import http.server
+import io
 import json
 import logging
 import lzma
@@ -388,12 +390,35 @@ def _levels(folder, pattern):
     return {f'L{m[1]}': n for n in sorted(names) for m in [re.fullmatch(pattern, n)] if m}
 
 
+TILED = re.compile(r'texturemap\.L(\d+)\.json')    # the sidecar that stands for a texture map stored in tiles
+TILED_PX = 4096                             # what the page gets of one: shrunk, as its tiles are up to 32768 px a side
+
+
+def _tiled(w, b):
+    """{'L0': {url, path}} of the level textures stored in tiles, which have no single file: `/tiled` shrinks them."""
+    out = {}
+    for level, n in _levels(b.cache, TILED.pattern).items():
+        if not os.path.exists(os.path.join(b.cache, n[:-len('.json')] + '.webp')):
+            f = _file(w, b, 'cache', n, b.cache)
+            out[level] = {**f, 'url': f['url'].replace('/file?', '/tiled?', 1)}
+    return out
+
+
+@functools.lru_cache(maxsize=4)
+def tiled_picture(path, stamp):
+    """A tiled texture map as one WebP of at most TILED_PX a side; `path` its sidecar, `stamp` when it was written."""
+    from . import imgio
+    buf = io.BytesIO()
+    imgio.reduced(os.path.dirname(path), os.path.basename(path)[:-len('.json')], TILED_PX).save(buf, 'WEBP', quality=88)
+    return buf.getvalue()
+
+
 def under(w, b, zone):
     """What can go under the map: the traced walls, the texture and the height maps."""
     return {'walls': _file(w, b, 'cache', 'extract/walls.svg', b.cache)
             if os.path.exists(os.path.join(b.cache, 'extract', 'walls.svg')) else None,
-            'texture': {k: _file(w, b, 'cache', n, b.cache)
-                        for k, n in _levels(b.cache, r'texturemap\.L(\d+)\.webp').items()},
+            'texture': {**{k: _file(w, b, 'cache', n, b.cache)
+                           for k, n in _levels(b.cache, r'texturemap\.L(\d+)\.webp').items()}, **_tiled(w, b)},
             'height': {k: _file(w, b, 'zones', n, zone) for k, n in _levels(zone, r'heightmap\.L(\d+)\.webp').items()}}
 
 
@@ -737,6 +762,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 with open(p, 'rb') as fh:
                     shutil.copyfileobj(fh, self.wfile)
                 return None
+            if u.path == '/tiled':
+                p = file_path(listed, q.get('w', ''), q.get('map', ''), 'cache', q.get('path', ''))
+                if not p or not TILED.fullmatch(os.path.basename(p)):
+                    return self.send(404, {'error': 'not served'})
+                return self.send(200, tiled_picture(p, os.path.getmtime(p)), 'image/webp', 'no-cache')
             return self.send(404, {'error': 'no such page'})
         except (LookupError, ValueError) as e:
             return self.send(404, {'error': str(e)})

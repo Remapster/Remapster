@@ -104,86 +104,154 @@ def context():
         raise RuntimeError(f'texture: no headless OpenGL context ({e}); see SPEC.md Q8') from e
 
 
+class Drawing:
+    """Placed submeshes on the GPU, ready to be drawn over any window of the map: the vertex buffers and textures go
+    there once, however many windows (the tiles of a large map) are drawn from them. `meta`: as for `render`."""
+
+    def __init__(self, placed, textures, frame, ctx, scale=COLOUR_SCALE, meta=None):
+        self.ctx, self.meta, self.frame, self.placed = ctx, meta is not None, frame, placed
+        self.prog = prog = ctx.program(vertex_shader=VERT, fragment_shader=FRAG)
+        s, r = frame['s'], frame['record']
+        prog['frame'].value = (s, r['off_x'], r['off_y'], 0.0)
+        hs = np.concatenate([p.xnh[:, 2] for p in placed]) if placed else np.zeros(1)
+        prog['hrange'].value = (float(hs.min()) - 1, float(hs.max()) + 1)
+        prog['scale'].value = scale
+        prog['tex'].value = 0
+        self.target, self.gl_tex, self.parts, self._boxes = None, {}, [], None      # parts: (mode, texture, vao, vbo)
+        groups = collections.defaultdict(list)
+        for k, p in enumerate(placed):
+            groups[(2 if p.blend else int(p.alpha_test), p.texture)].append(k)
+        for (mode, name), ks in sorted(groups.items()):
+            img = mmb.find_texture(textures, name)
+            if img is not None and id(img) not in self.gl_tex:
+                t = ctx.texture(img.shape[1::-1], 4, np.ascontiguousarray(img).tobytes())
+                t.build_mipmaps()
+                t.repeat_x = t.repeat_y = True
+                self.gl_tex[id(img)] = t
+            verts = np.concatenate([np.concatenate([
+                placed[k].xnh[placed[k].tri.ravel()].astype(np.float32),
+                placed[k].color[placed[k].tri.ravel()].astype(np.float32) / 255,
+                placed[k].uv[placed[k].tri.ravel()].astype(np.float32),
+                (np.repeat(np.asarray(meta[k], np.float32) + np.float32([1, 0]), 3, axis=0) if meta is not None
+                 else np.zeros((placed[k].tri.size, 2), np.float32))], axis=1, dtype=np.float32) for k in ks])
+            if not len(verts):
+                continue
+            vbo = ctx.buffer(verts.tobytes())
+            vao = ctx.vertex_array(prog, [(vbo, '3f 4f 2f 2f', 'xnh', 'colour', 'uv', 'meta')])
+            self.parts.append((mode, None if img is None else self.gl_tex[id(img)], vao, vbo))
+
+    def empty(self, view, size):
+        """Whether no triangle reaches the window `view` drawn at `size` px, so that there is nothing to draw. One the
+        cut takes away still counts: False says nothing."""
+        if self._boxes is None:
+            s, r = self.frame['s'], self.frame['record']
+            lo, hi = [], []
+            for p in self.placed:
+                if len(p.tri):
+                    c = p.xnh[p.tri]
+                    uv = np.stack([s * c[..., 0] - r['off_x'], -s * c[..., 1] - r['off_y']], axis=-1)
+                    lo.append(uv.min(1))
+                    hi.append(uv.max(1))
+            self._boxes = (np.concatenate(lo), np.concatenate(hi)) if lo else (np.zeros((0, 2)), np.zeros((0, 2)))
+        lo, hi = self._boxes
+        pad = 2 * view[2] / size                      # two pixels: what rounding on the GPU could reach
+        return not ((hi[:, 0] >= view[0] - pad) & (lo[:, 0] <= view[0] + view[2] + pad)
+                    & (hi[:, 1] >= view[1] - pad) & (lo[:, 1] <= view[1] + view[2] + pad)).any()
+
+    def _draw(self, size, view, cut):
+        ctx, prog = self.ctx, self.prog
+        if self.target is None or self.target[0].size != (size, size):
+            self._drop_target()
+            colour, data = ctx.texture((size, size), 4), ctx.texture((size, size), 4, dtype='f4')
+            depth = ctx.depth_texture((size, size))
+            self.target = colour, data, depth, ctx.framebuffer([colour, data], depth)
+        colour, data, _, fbo = self.target
+        prog['view'].value = (view[0], view[1], view[2], 0.0)
+        fbo.use()
+        ctx.disable(ctx.BLEND)
+        ctx.depth_mask = True
+        fbo.clear(0.0, 0.0, 0.0, 0.0, depth=1.0)       # clears both attachments: the background is painted after
+        ctx.enable(ctx.DEPTH_TEST)
+        ctx.disable(ctx.CULL_FACE)
+        ct = None
+        if cut is not None:
+            ct = ctx.texture(cut.shape[::-1], 1, np.ascontiguousarray(cut, np.float32).tobytes(), dtype='f4')
+            ct.filter = (ctx.LINEAR, ctx.LINEAR)
+            ct.use(1)
+            prog['cut'].value = 1
+        prog['has_cut'].value = int(cut is not None)
+        for mode, tex, vao, _ in self.parts:
+            prog['mode'].value = mode
+            if mode == 2:
+                ctx.enable(ctx.BLEND)              # the colour's alpha stays the opaque pass's: 1 where it drew
+                ctx.blend_func = ctx.SRC_ALPHA, ctx.ONE_MINUS_SRC_ALPHA, ctx.ZERO, ctx.ONE
+                ctx.depth_mask = False
+            else:
+                ctx.disable(ctx.BLEND)
+                ctx.depth_mask = True
+            if tex is not None:
+                tex.use(0)
+            prog['has_tex'].value = int(tex is not None)
+            vao.render()
+        ctx.disable(ctx.BLEND)
+        ctx.depth_mask = True
+        if ct is not None:
+            ct.release()
+        return colour, data
+
+    def picture(self, size, view=(0.0, 0.0, 512.0), cut=None):
+        """(rgb, where an opaque surface is drawn) of a window: `window` without the heights, a fifth of the bytes to
+        fetch from the GPU."""
+        colour, _ = self._draw(size, view, cut)
+        px = np.frombuffer(colour.read(), np.uint8).reshape(size, size, 4)[::-1]
+        covered = px[..., 3] > 0
+        rgb = px[..., :3].copy()
+        rgb[~covered] = BACKGROUND
+        return rgb, covered
+
+    def window(self, size, view=(0.0, 0.0, 512.0), cut=None):
+        """What `render` returns, of a window."""
+        colour, data = self._draw(size, view, cut)
+        rgb = np.frombuffer(colour.read(), np.uint8).reshape(size, size, 4)[::-1, :, :3].copy()
+        d = np.frombuffer(data.read(), np.float32).reshape(size, size, 4)[::-1]
+        covered = d[..., 2] > 0.5
+        rgb[~covered] = BACKGROUND
+        height = np.where(covered, d[..., 0], np.nan).astype(np.float32)
+        textured = covered & (d[..., 1] > 0.5)
+        if not self.meta:
+            return rgb, height, textured
+        return rgb, height, textured, np.where(covered, np.rint(d[..., 2]).astype(np.int32) - 1, -1)
+
+    def _drop_target(self):
+        for t in self.target or ():
+            t.release()                               # a tile's buffers are 1.6 GB at 8192 px
+        self.target = None
+
+    def release(self):
+        self._drop_target()
+        for _, _, vao, vbo in self.parts:
+            vao.release()
+            vbo.release()
+        for t in list(self.gl_tex.values()) + [self.prog]:
+            t.release()
+        self.parts, self.gl_tex = [], {}
+
+
 def render(placed, textures, frame, size, view=(0.0, 0.0, 512.0), cut=None, ctx=None, scale=COLOUR_SCALE, meta=None):
     """(rgb uint8 (size, size, 3), height float32 with NaN, textured bool) of the placed submeshes over the map
     window view = (u0, v0, side in map units). `cut` is a float32 raster over the same window (any size).
     `meta`, a list parallel to `placed` of (T, 2) float arrays per triangle (instance id, 1 if the cut spares it),
-    adds a fourth result: the id of the top opaque surface per pixel, int32, -1 where nothing was drawn."""
+    adds a fourth result: the id of the top opaque surface per pixel, int32, -1 where nothing was drawn. For several
+    windows of the same submeshes, a Drawing."""
     own = ctx is None
     ctx = ctx or context()
-    prog = ctx.program(vertex_shader=VERT, fragment_shader=FRAG)
-    s, r = frame['s'], frame['record']
-    prog['frame'].value = (s, r['off_x'], r['off_y'], 0.0)
-    prog['view'].value = (view[0], view[1], view[2], 0.0)
-    hs = np.concatenate([p.xnh[:, 2] for p in placed]) if placed else np.zeros(1)
-    prog['hrange'].value = (float(hs.min()) - 1, float(hs.max()) + 1)
-    prog['scale'].value = scale
-    colour = ctx.texture((size, size), 4)
-    data = ctx.texture((size, size), 4, dtype='f4')
-    depth = ctx.depth_texture((size, size))
-    fbo = ctx.framebuffer([colour, data], depth)
-    fbo.use()
-    fbo.clear(0.0, 0.0, 0.0, 0.0, depth=1.0)       # clears both attachments: the background is painted after
-    ctx.enable(ctx.DEPTH_TEST)
-    ctx.disable(ctx.CULL_FACE)
-    ct = None
-    if cut is not None:
-        ct = ctx.texture(cut.shape[::-1], 1, np.ascontiguousarray(cut, np.float32).tobytes(), dtype='f4')
-        ct.filter = (ctx.LINEAR, ctx.LINEAR)
-        ct.use(1)
-        prog['cut'].value = 1
-    prog['has_cut'].value = int(cut is not None)
-    prog['tex'].value = 0
-    groups = collections.defaultdict(list)
-    for k, p in enumerate(placed):
-        groups[(2 if p.blend else int(p.alpha_test), p.texture)].append(k)
-    gl_tex = {}
-    for (mode, name), parts in sorted(groups.items()):
-        prog['mode'].value = mode
-        if mode == 2:
-            ctx.enable(ctx.BLEND)
-            ctx.blend_func = ctx.SRC_ALPHA, ctx.ONE_MINUS_SRC_ALPHA
-            ctx.depth_mask = False
-        else:
-            ctx.disable(ctx.BLEND)
-            ctx.depth_mask = True
-        img = mmb.find_texture(textures, name)
-        if img is not None:
-            if id(img) not in gl_tex:
-                t = ctx.texture(img.shape[1::-1], 4, np.ascontiguousarray(img).tobytes())
-                t.build_mipmaps()
-                t.repeat_x = t.repeat_y = True
-                gl_tex[id(img)] = t
-            gl_tex[id(img)].use(0)
-        prog['has_tex'].value = int(img is not None)
-        verts = np.concatenate([np.concatenate([
-            placed[k].xnh[placed[k].tri.ravel()].astype(np.float32),
-            placed[k].color[placed[k].tri.ravel()].astype(np.float32) / 255,
-            placed[k].uv[placed[k].tri.ravel()].astype(np.float32),
-            (np.repeat(np.asarray(meta[k], np.float32) + np.float32([1, 0]), 3, axis=0) if meta is not None
-             else np.zeros((placed[k].tri.size, 2), np.float32))], axis=1, dtype=np.float32) for k in parts])
-        if not len(verts):
-            continue
-        vbo = ctx.buffer(verts.tobytes())
-        vao = ctx.vertex_array(prog, [(vbo, '3f 4f 2f 2f', 'xnh', 'colour', 'uv', 'meta')])
-        vao.render()
-        vao.release()
-        vbo.release()
-    ctx.disable(ctx.BLEND)
-    ctx.depth_mask = True
-    rgb = np.frombuffer(colour.read(), np.uint8).reshape(size, size, 4)[::-1, :, :3].copy()
-    d = np.frombuffer(data.read(), np.float32).reshape(size, size, 4)[::-1]
-    covered = d[..., 2] > 0.5
-    rgb[~covered] = BACKGROUND
-    height = np.where(covered, d[..., 0], np.nan).astype(np.float32)
-    textured = covered & (d[..., 1] > 0.5)
-    top = np.where(covered, np.rint(d[..., 2]).astype(np.int32) - 1, -1) if meta is not None else None
-    del d
-    for t in list(gl_tex.values()) + [colour, data, depth, fbo, prog] + ([ct] if ct is not None else []):
-        t.release()                                   # a tile's buffers are 1.2 GiB at 8192 px
-    if own:
-        ctx.release()
-    return (rgb, height, textured) if meta is None else (rgb, height, textured, top)
+    drawing = Drawing(placed, textures, frame, ctx, scale, meta)
+    try:
+        return drawing.window(size, view, cut)
+    finally:
+        drawing.release()
+        if own:
+            ctx.release()
 
 
 def gather(models):
@@ -332,7 +400,9 @@ def build(bundle, client):
     ctx = context()
     out = {'grid': g, 'instances': len(placed)}
     t_render = 0.0
+    drawing = None
     try:
+        drawing = Drawing(placed, lookup, frame, ctx)            # the same meshes for every level: only the cut differs
         for lev in levels + [None]:
             name = 'texturemap.full' if lev is None else f'texturemap.L{lev}'
             cut = None if lev is None else np.load(bundle.path('render', f'cut_L{lev}.npy'))
@@ -342,26 +412,30 @@ def build(bundle, client):
             def part(x, y, w, h, cut=cut, drawn=drawn):
                 nonlocal t_render
                 t1 = time.time()
-                rgb, height, _ = render(placed, lookup, frame, w, (512 * x / g, 512 * y / g, 512 * w / g),
-                                        None if cut is None else tile_cut(cut, g, x, y, w, h), ctx)
+                view = (512 * x / g, 512 * y / g, 512 * w / g)
+                if drawing.empty(view, w):
+                    return None
+                rgb, covered = drawing.picture(w, view, None if cut is None else tile_cut(cut, g, x, y, w, h))
                 t_render += time.time() - t1
                 if drawn is not None:
                     step = g // fg
                     oy, ox = -y % step, -x % step
-                    seen = np.isfinite(height[oy::step, ox::step])
+                    seen = covered[oy::step, ox::step]
                     r0, c0 = (y + oy) // step, (x + ox) // step
                     drawn[r0:r0 + seen.shape[0], c0:c0 + seen.shape[1]] = seen
-                return rgb
+                return rgb if covered.any() else None
 
             imgio.write_parts(bundle.cache, name, (g, g), 3, part, {
                 'frame': 'frame.json', 'grid': g, 'px_per_yalm': round(ppy, 4), 'level': lev,
                 'cut': None if lev is None else {'above': frame['params']['cut_above'], 'smooth_yalm': 2.0},
-                'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen texture'}})
+                'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen texture'}}, BACKGROUND)
             if drawn is None:
                 continue
             floor = fill_mask(union([f for f in walk if f['properties']['level'] == lev], {'walkable'}), fg)
             out[f'L{lev}_walkable_drawn'] = round(float((drawn & floor).sum() / max(floor.sum(), 1)), 4)
     finally:
+        if drawing is not None:
+            drawing.release()
         ctx.release()
     keep = {f'texturemap.L{lev}' for lev in levels} | {'texturemap.full'}
     for p in glob.glob(os.path.join(glob.escape(bundle.cache), 'texturemap.*.json')):

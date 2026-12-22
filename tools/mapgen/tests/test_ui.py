@@ -174,6 +174,29 @@ class Server(Base):
             self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=cache&path={path}')[0], 404, path)
         self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=run&path=..%2F..%2F..%2F..%2Flocal.settings.json')[0], 404)
 
+    def test_a_texture_in_tiles(self):
+        """A texture map over 16383 px has no single file (111 and 112): the page gets it shrunk to one picture."""
+        import io
+        import numpy as np
+        from PIL import Image
+        from tools.mapgen import imgio
+        a = np.zeros((48, 48, 3), np.uint8) + np.uint8([200, 100, 50])
+        a[:16, :16] = (250, 248, 240)
+        with unittest.mock.patch.object(imgio, 'TILE', 16), unittest.mock.patch.object(imgio, 'MAX_SIDE', 31), \
+                unittest.mock.patch.object(ui, 'TILED_PX', 24):
+            imgio.write_parts(self.b.cache, 'texturemap.L1', (48, 48), 3, lambda x, y, w, h: a[y:y + h, x:x + w], {},
+                              (250, 248, 240))
+            got = json.loads(self.get(f'/api/run?w={self.w}&map=900')[1])['under']['texture']
+            self.assertEqual(sorted(got), ['L0', 'L1'])
+            self.assertTrue(got['L0']['url'].startswith('/file?'))
+            code, data = self.get(got['L1']['url'])
+        self.assertEqual(code, 200)
+        with Image.open(io.BytesIO(data)) as im:
+            self.assertEqual(im.size, (24, 24))
+            np.testing.assert_allclose(np.asarray(im.convert('RGB'))[20, 20], (200, 100, 50), atol=6)
+        for path in ('texturemap.L0.webp', 'made/texture.json', 'texturemap.L7.json', '..%2Ftexturemap.L1.json'):
+            self.assertEqual(self.get(f'/tiled?w={self.w}&map=900&path={path}')[0], 404, path)
+
     def test_it_stops_once_no_run_is_at_work(self):
         busy = [True]
         with unittest.mock.patch('tools.mapgen.ui.at_work', side_effect=lambda b: busy[0]):

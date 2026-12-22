@@ -351,14 +351,19 @@ def scenery(layer):
 
 # ---- coverage ------------------------------------------------------------------------------------------------------
 
-def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID):
+def bare_heights(sc, sp, frame, ctx=None, g=COVER_GRID):
+    """The heights of the whole scene, untrimmed: the same for every layer's `coverage`."""
+    return render_layer(sc, None, sp, frame, g, ctx=ctx)[1]
+
+
+def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID, h_all=None):
     """Per target span: 'visible', 'hidden' (a surface over TOL above it), 'empty' (nothing drawn), 'bare' (nothing
     drawn even untrimmed: collision with no visual mesh, such as an airship's gangway, which no trim can show and
     the shares leave out), 'outside' (off the frame). Returns (summary, status over all spans ('' off target), hider
-    index per span, visible over all spans, render)."""
+    index per span, visible over all spans, render). `h_all`: bare_heights, when the caller has them."""
     tmask = targets(layer, sp)
     rgb, h, top = render_layer(sc, layer, sp, frame, g, ctx=ctx)
-    _, h_all, _ = render_layer(sc, None, sp, frame, g, ctx=ctx)
+    h_all = bare_heights(sc, sp, frame, ctx, g) if h_all is None else h_all
     k = g / 512
     c, r = np.floor(sp['u'] * k).astype(int), np.floor(sp['v'] * k).astype(int)
     inside = (c >= 0) & (c < g) & (r >= 0) & (r < g)
@@ -853,8 +858,9 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=N
     ctx = ctx or context()
     summs, per = [], {}
     try:
+        h_all = bare_heights(sc, sp, frame, ctx) if trim['layers'] else None
         for lay in trim['layers']:
-            s, st, hd, vis, rend = coverage(sc, lay, sp, frame, ctx)
+            s, st, hd, vis, rend = coverage(sc, lay, sp, frame, ctx, h_all=h_all)
             summs.append(s)
             per[lay['name']] = (st, hd, vis, rend)
     finally:
@@ -884,7 +890,7 @@ def build(bundle, client=None, measured=None):
     """Replays trim.json: texture and height map per layer in the map's cache folder (Bundle.extract),
     coverage in the sidecars, overlays and cover.json in the run's extract/. `measured`: what cover_all kept a moment
     ago (agent-out's check), used as it is when it is of this very trim and the data's floor did not change since."""
-    from .texture import context
+    from .texture import BACKGROUND, Drawing, context
     t0 = time.time()
     MADE.forget(bundle, 'extract')
     frame = bundle.frame()
@@ -916,15 +922,21 @@ def build(bundle, client=None, measured=None):
             src = {'tiers': frame['tiers'], 'tool': 'tools/mapgen extract', 'trim': TRIM}
             g = gr['texture']
 
-            def part(x, y, w, h, lay=lay, cut=cut, g=g):
+            drawing = Drawing(placed, sc.lookup, frame, ctx, meta=meta)      # once for all the tiles
+
+            def part(x, y, w, h, cut=cut, g=g, drawing=drawing):
                 v = (512 * x / g, 512 * y / g, 512 * w / g)
-                return render_layer(sc, lay, sp, frame, w, v, ctx, cut)[0]
+                if drawing.empty(v, w):
+                    return None
+                rgb, covered = drawing.picture(w, v, window_cut(cut, v))
+                return rgb if covered.any() else None
 
             imgio.write_parts(folder, f'texturemap.{name}', (g, g), 3, part, {
                 'frame': '../frame.json', 'grid': g, 'px_per_yalm': round(frame['s'] * g / 512, 4), 'level': None,
-                'layer': name, 'coverage': cov, 'source': src})
+                'layer': name, 'coverage': cov, 'source': src}, BACKGROUND)
             gd = gr['height']
-            _, h, _ = render_layer(sc, lay, sp, frame, gd, ctx=ctx, cut=cut)
+            h = drawing.window(gd, cut=window_cut(cut, (0.0, 0.0, 512.0)))[1]
+            drawing.release()
             tops[name] = h
             floor, rng = height_range(lay, sp)
             ok = np.isfinite(h)
@@ -1009,16 +1021,15 @@ def sheet(bundle, client=None, px=560):
     paths = []
     ctx = context()
     try:
-        cov = {}
+        cov, h_all = {}, bare_heights(sc, sp, frame, ctx)
         for tag, layers in (('before', BEFORE), ('after', trim['layers'])):
             for lay in layers:
-                summ, st, hd, vis, _ = coverage(sc, lay, sp, frame, ctx)
+                summ, st, hd, vis, _ = coverage(sc, lay, sp, frame, ctx, h_all=h_all)
                 cov[tag, lay['name']] = (lay, summ, st, hd, vis)
         for lay in trim['layers']:
             name = lay['name']
             _, summ, st, hd, vis = cov['after', name]
-            tex = Image.open(os.path.join(folder, f'texturemap.{name}.webp')).convert('RGB').resize((1400, 1400),
-                                                                                                  Image.LANCZOS)
+            tex = imgio.reduced(folder, f'texturemap.{name}', 4096).resize((1400, 1400), Image.LANCZOS)
             h, side = imgio.read_height(folder, f'heightmap.{name}')
             dp, lo, hi = depth_picture(h, side['height']['min'], side['height']['max'])
             hm = Image.fromarray(dp).resize((1400, 1400), Image.LANCZOS)
