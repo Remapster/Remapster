@@ -2,8 +2,8 @@
 
     {"name": "L0", ..., "tracing": {"waist_yalm": 0.6, "tracers": "city-wall-tracer"}}
 
-Every key is optional and the defaults do for most maps. All but `tracers` belong to the ray tracer; the city wall
-tracer has none. check() is the trim's schema for it, Tracing what the tracers read."""
+Every key is optional and the defaults do for most maps. The city wall tracer's begin with `city_`; the others but
+`tracers` belong to the ray tracer. check() is the trim's schema for it, Tracing what the tracers read."""
 import dataclasses
 import json
 
@@ -20,6 +20,11 @@ def _number(default, low, high, unit, text):
 class Tracing:
     tracers: str = dataclasses.field(default=BOTH, metadata={
         'choices': (BOTH, CITY), 'help': f'which tracers run on the layer: "{BOTH}", or "{CITY}" alone (no natural lines)'})
+    city_shortest_line_yalm: float = _number(4.0, 2.0, 8.0, 'yalm', 'a built line standing alone and shorter than this '
+                                             'goes (a crate, a stall); the limits for lines that touch others and for '
+                                             'loops follow it')
+    city_deepest_line_yalm: float = _number(8.0, 5.0, 20.0, 'yalm', 'a built line further than this under the layer\'s '
+                                            'top surface goes: it belongs to a floor below')
     waist_yalm: float = _number(1.0, 0.3, 5.0, 'yalm', 'height over the floor of the level rays: a natural wall lower '
                                 'than this gives no line')
     cliff_drop_yalm: float = _number(1.0, 0.5, 10.0, 'yalm', 'how far the ground must fall past the floor\'s edge to '
@@ -42,6 +47,14 @@ class Tracing:
     @property
     def rays(self):
         return self.tracers == BOTH
+
+    @property
+    def city(self):                               # what city_wall_tracer.lines depends on
+        return self.city_shortest_line_yalm, self.city_deepest_line_yalm
+
+    @property
+    def city_scale(self):                         # of the city wall tracer's four length limits (its MIN_...)
+        return self.city_shortest_line_yalm / 4.0
 
     @property
     def scale(self):
@@ -131,7 +144,8 @@ def trim_changes(trim):
 
 
 def help_text():
-    out = ['Settings of a layer\'s walls, all optional (saved in the trim as <layer>.tracing.<name>):']
+    out = ['Settings of a layer\'s walls, all optional (saved in the trim as <layer>.tracing.<name>). Those that begin '
+           f'with city_ are the {CITY}\'s (built walls), the others the {RAYS}\'s (natural walls and cliffs):']
     for f in FIELDS.values():
         m = f.metadata
         lim = f'{m["low"]:g} to {m["high"]:g} {m["unit"]}' if 'low' in m else ' or '.join(m['choices'])

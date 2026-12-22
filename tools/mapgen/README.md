@@ -105,7 +105,7 @@ Each needs the ones before it; `frame` alone resets what later stages add to `fr
 - **city-wall-tracer**, for built walls: exact lines, where a floor and a wall of the game's geometry meet.
 - **ray-tracer**, for natural walls and cliffs: lines through the points that rays hit, sent out from the edge of the walkable floor.
 
-A layer of `trim.json` may change how, in its optional `tracing` object; the defaults do for most maps. `./mg trim -h` lists the settings, `./mg extract walls 246 --preview --layer L0 --try waist_yalm=0.6` tries one without saving it, and `./mg trim 246 set L0.tracing.waist_yalm 0.6` saves it.
+A layer of `trim.json` may change how, in its optional `tracing` object; the defaults do for most maps. `./mg trim -h` lists the settings (those that begin with `city_` are the city-wall-tracer's, the others the ray-tracer's), `./mg extract walls 246 --preview --layer L0 --try waist_yalm=0.6` tries one without saving it, and `./mg trim 246 set L0.tracing.waist_yalm 0.6` saves it.
 
 ## Where things go
 

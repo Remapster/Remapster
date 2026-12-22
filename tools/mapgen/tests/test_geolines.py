@@ -408,6 +408,12 @@ class Alike(unittest.TestCase):
             got = W.trace(layers, {'s': 1}, workers=1)
         self.assertEqual((got, city.call_count), ([(0, 'city'), (1, None), (2, 'city')], 1))
 
+    def test_other_settings_of_the_city_wall_tracer_run_it_again(self):
+        tri = np.zeros((2, 3, 3))
+        layers = [SimpleNamespace(tri=tri, tracing=t) for t in (
+            Tracing(), Tracing(waist_yalm=0.5), Tracing(city_shortest_line_yalm=6.0), Tracing(city_deepest_line_yalm=6.0))]
+        self.assertEqual(W._alike(layers), [[0, 1], [2], [3]])
+
 
 class Kept(unittest.TestCase):
     """A layer traced before comes from the map's cache; anything the trace depends on makes another key."""
@@ -442,7 +448,8 @@ class Kept(unittest.TestCase):
     def test_what_makes_it_another(self):
         self.trace([self.lay()])
         for kw in ({'alpha': np.ones(2, bool)}, {'scenery': np.ones(2, bool)}, {'cut': np.zeros((4, 4))},
-                   {'walk': np.zeros((4, 4))}, {'floor': np.zeros((4, 4))}, {'tracing': Tracing(waist_yalm=0.5)}):
+                   {'walk': np.zeros((4, 4))}, {'floor': np.zeros((4, 4))}, {'tracing': Tracing(waist_yalm=0.5)},
+                   {'tracing': Tracing(city_shortest_line_yalm=6.0)}, {'tracing': Tracing(city_deepest_line_yalm=6.0)}):
             self.assertEqual(self.trace([self.lay(**kw)])[1], 1, kw)
         self.assertEqual(self.trace([self.lay()], {**self.FRAME, 's': 2.0})[1], 1)
         self.assertEqual(self.trace([self.lay()], {**self.FRAME, 'record': {'off_x': 4, 'off_y': 0}})[1], 1)

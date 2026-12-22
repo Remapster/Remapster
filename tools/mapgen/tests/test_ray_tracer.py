@@ -1,9 +1,12 @@
 """ray-tracer (geolines.ray_tracer), natural walls and cliffs: waist-height rays and cliff probes from the floor."""
 import re
 import unittest
+from unittest import mock
 
 import numpy as np
 
+from tools.mapgen.geolines import city_wall_tracer as CW
+from tools.mapgen.geolines import clean as C
 from tools.mapgen.geolines import ray_tracer as RT
 from tools.mapgen.geolines import walls as W
 from tools.mapgen.geolines.settings import Tracing
@@ -193,6 +196,34 @@ class Settings(unittest.TestCase):
         lay = layer(grid(bank))
         self.assertEqual(len(middle(RT.lines(lay, FRAME, walk)[1])), 1)
         self.assertEqual(middle(RT.lines(lay, FRAME, walk, want=Tracing(cliff_drop_yalm=6.0))[1]), [])
+
+
+class CitySettings(unittest.TestCase):
+    """The city wall tracer's settings (city_...)."""
+
+    def test_a_longer_shortest_line_takes_a_crate_away_not_a_house(self):
+        tri = np.concatenate([grid(lambda x, y: 0 * x), box(8, 11, 18, 21, 3), box(20, 30, 14, 24, 3)])
+        for yalm, want in ((4, [12, 40]), (8, [40])):             # yalm round
+            lay = layer(tri)
+            lay.tracing = Tracing(city_shortest_line_yalm=yalm)
+            got = sorted(round(ln.length() / 4) for ln in middle(W.layer_lines(lay, FRAME)[0]))
+            self.assertEqual(got, [*want, 160])                   # 160: the test mesh's rim
+
+    def test_the_shortest_built_line_leaves_the_ray_tracers_lines(self):
+        def arm(x, y):                                            # 5 yalm, one end on the others
+            return C.Line(np.array([(100.0, 1920.0, 0.0), (100.0 + x, 1920.0 + y, 0.0)]), False)
+        lay = layer(grid(lambda x, y: 0 * x))
+        lay.walk = lay.floor = walk_where(lambda x, y: 0 * x)
+        for yalm in (4, 8):
+            lay.tracing = Tracing(city_shortest_line_yalm=yalm)
+            with mock.patch.object(RT, 'lines', return_value=([arm(20, 0), arm(-10, 17), arm(-10, -17)], [], {})):
+                self.assertEqual(len(middle(W.layer_lines(lay, FRAME)[0])), 3, yalm)
+
+    def test_how_deep_lines_are_kept(self):
+        for deck, yalm, want in ((6, 8, 1), (6, 5, 0), (12, 8, 0), (12, 20, 1)):
+            tri = np.concatenate([grid(lambda x, y: 0 * x), box(15, 25, 15, 25, 3), grid(lambda x, y: 0 * x + deck)])
+            got = CW.lines(layer(tri), FRAME, Tracing(city_deepest_line_yalm=yalm))[0]
+            self.assertEqual(len([ln for ln in middle(got) if ln.height() < 1 and ln.length() < 100 * 4]), want, (deck, yalm))
 
 
 class Outline(unittest.TestCase):

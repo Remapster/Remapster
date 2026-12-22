@@ -39,18 +39,22 @@ log = logging.getLogger('mapgen')
 # Clean-up, after both tracers.
 CLEAN_ROUNDS = 6      # most rounds of dedupe, uncross, join, square and tidy (rounding can bring a cut end back beside)
 FACE_PROBE = CW.FACE_PROBE
-CLIFF_NEAR = 3.0      # px: a line with half its length this near the ray tracer's cliffs is a cliff
+RAY_NEAR = 3.0        # px: a line with half its length this near the ray tracer's lines is one (near its cliffs: a cliff)
+
+
+def _want(layer):
+    return getattr(layer, 'tracing', None) or Tracing()
 
 
 def layer_lines(layer, frame, city=None):
     """(lines, stats) of one layer: the city wall tracer's and the ray tracer's lines, put together (combine) and
     cleaned (clean.py's rounds) until the hard checks pass. layer.tracing says how (settings.Tracing). city: what
-    city_wall_tracer.lines gave for this layer, when it is known (no setting changes it)."""
+    city_wall_tracer.lines gave for this layer and its Tracing.city, when it is known."""
     t0 = time.time()
-    lines, st, floors, solids, nat, lean = city or CW.lines(layer, frame)
+    want = _want(layer)
+    lines, st, floors, solids, nat, lean = city or CW.lines(layer, frame, want)
     st = {**st, 't': dict(st.get('t', {}))}
     ppy = frame['s'] * 4
-    want = getattr(layer, 'tracing', None) or Tracing()
     walk = getattr(layer, 'walk', None)
     floor = getattr(layer, 'floor', None)
     floor = walk if floor is None else floor
@@ -58,6 +62,7 @@ def layer_lines(layer, frame, city=None):
     def lap(name):
         st['t'][name] = round(time.time() - t0, 1)
         log.info('  %s %s: %.1f s', layer.name, name, time.time() - t0)
+    kept_rays = None                                         # where the ray tracer's lines run, once put together
     natural, cliffs, built = [], [], []                      # what the rays found, as found: evidence for the steps below
     if want.rays and walk is not None:
         ray_walls, cliffs, rst = RT.lines(layer, frame, walk, want)
@@ -74,7 +79,15 @@ def layer_lines(layer, frame, city=None):
         rays, st['closed'] = K.close(rays, natural, floor, ppy)
         lean = lean.add(rays)
         lines = rays + lines
-    lines = CW.sized(lines, ppy)
+        if want.city_scale != 1:
+            kept_rays = _near(rays)
+
+    def sized(lines):
+        """CW.sized; the trim's city_shortest_line_yalm is not for the ray tracer's lines."""
+        if kept_rays is None:
+            return CW.sized(lines, ppy, scale=want.city_scale)
+        return CW.sized(lines, ppy, scale=[1.0 if _along(ln, kept_rays) else want.city_scale for ln in lines])
+    lines = sized(lines)
     st['taken'] = len(lines)
     lap('rays')
 
@@ -92,7 +105,7 @@ def layer_lines(layer, frame, city=None):
         """The lines after at most `most` clean-up rounds, and their checks."""
         for r in range(most):
             st['clean_rounds'] += 1
-            lines, n = C.duplicates(lines, is_floor, FACE_PROBE * ppy, CW.MIN_STUB * ppy)
+            lines, n = C.duplicates(lines, is_floor, FACE_PROBE * ppy, CW.MIN_STUB * want.city_scale * ppy)
             st['beside_cut'] += n
             lines, n = C.uncross(lines)
             st['crossing_pieces_dropped'] += n
@@ -101,7 +114,7 @@ def layer_lines(layer, frame, city=None):
             lines = C.collinear(lines)
             lines, squared, n = C.square(lines)
             st['corners_refused'] += n
-            lines = CW.sized(lines, ppy)
+            lines = sized(lines)
             errs = C.square_errs(lines, squared)
             st['squared'], st['square_err_deg'] = len(errs), max(errs, default=0.0)
             # whole pixels last, so the checks below hold for the lines as written
@@ -133,14 +146,23 @@ def layer_lines(layer, frame, city=None):
     return lines, st
 
 
+def _near(rays):
+    """The places within RAY_NEAR px of these lines of the ray tracer."""
+    return shapely.unary_union([shapely.LineString(ln.ring()[:, :2]) for ln in rays]).buffer(RAY_NEAR)
+
+
+def _along(ln, near):
+    return shapely.LineString(ln.ring()[:, :2]).intersection(near).length >= 0.5 * ln.length()
+
+
 def _mark_cliffs(lines, cliffs):
     """kind 'cliff' on every line that half its length or more follows the ray tracer's cliffs: the ground falls away
     past it, where a wall stands up."""
     if not cliffs:
         return
-    near = shapely.unary_union([shapely.LineString(c.ring()[:, :2]) for c in cliffs]).buffer(CLIFF_NEAR)
+    near = _near(cliffs)
     for ln in lines:
-        if shapely.LineString(ln.ring()[:, :2]).intersection(near).length >= 0.5 * ln.length():
+        if _along(ln, near):
             ln.kind = 'cliff'
 
 
@@ -209,19 +231,19 @@ _LAYERS = None          # the layers a forked worker traces (set in the parent b
 
 
 def _trace_one(ks, frame):
-    """The layers ks, which share one geometry and differ in their settings at most: the city wall tracer, the slow
-    part, which has none, runs once for them."""
+    """The layers ks, which share one geometry and the city wall tracer's settings, and differ in the ray tracer's at
+    most: the city wall tracer, the slow part, runs once for them."""
     if len(ks) == 1:
         return [layer_lines(_LAYERS[ks[0]], frame)]
-    city = CW.lines(_LAYERS[ks[0]], frame)
+    city = CW.lines(_LAYERS[ks[0]], frame, _want(_LAYERS[ks[0]]))
     return [layer_lines(_LAYERS[k], frame, city) for k in ks]
 
 
 def _alike(layers):
-    """The layers' indexes, those that share their triangles together."""
+    """The layers' indexes, those that share their triangles and Tracing.city together."""
     by = {}
     for k, lay in enumerate(layers):
-        by.setdefault(id(getattr(lay, 'tri', lay)), []).append(k)
+        by.setdefault((id(getattr(lay, 'tri', lay)), _want(lay).city), []).append(k)
     return list(by.values())
 
 

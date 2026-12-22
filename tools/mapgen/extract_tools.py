@@ -1329,9 +1329,11 @@ def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=No
         changed = lay.tracing.changed()
         if box is not None:
             lay = near_box(lay, frame, box)
-            city = CW.lines(lay, frame)
+            city = CW.lines(lay, frame, lay.tracing)
             ln, st = W.layer_lines(lay, frame, city)
-            was = W.layer_lines(dataclasses.replace(lay, tracing=TS.Tracing()), frame, city)[0] if changed else None
+            base_lay = dataclasses.replace(lay, tracing=TS.Tracing())
+            same = base_lay.tracing.city == lay.tracing.city
+            was = W.layer_lines(base_lay, frame, city if same else None)[0] if changed else None
         else:
             ln, st = whole[k]
             was = base[lay.name][0] if changed else None
