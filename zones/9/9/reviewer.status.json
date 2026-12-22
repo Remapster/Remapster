@@ -52,6 +52,79 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "Bev",
+   "at": "2026-12-22",
+   "why": "Akaden's note: narrow doorways (relayed by Bev)",
+   "new_notes": [
+    "cartographer:narrow-doorways",
+    "reviewer:narrow-doorways"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "cb7de359412b14db98562d36ee2bdae50504cf54",
+      "drawing.svg": "73bd1c33c6a02eeb5f6338a0588df02f6b2995cb",
+      "labels.json": "bc7ea0d3251bffd4caea24b3838f60d781d4f059",
+      "map.svg": "30f35a854f7512f54d08d2a25593f77017039316"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {
+      "cartographer:narrow-doorways": "8dd3c1a72c32",
+      "reviewer:narrow-doorways": "8c6798a7f0f4"
+     }
+    }
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [
+     "cartographer:narrow-doorways",
+     "reviewer:narrow-doorways"
+    ],
+    "notes": {
+     "cartographer:narrow-doorways": "8dd3c1a72c32",
+     "reviewer:narrow-doorways": "8c6798a7f0f4"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+      "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+      "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "654dccba159bb49a17d9d5e35f83cb4f4a417760",
+      "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+      "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+      "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+      "trim.json": "27ab0ef9458bccca7f4dcb0777380a19a823ad7b",
+      "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+     },
+     "decorator": {
+      "drawing.svg": "73bd1c33c6a02eeb5f6338a0588df02f6b2995cb",
+      "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+      "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+      "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+      "trim.json": "27ab0ef9458bccca7f4dcb0777380a19a823ad7b",
+      "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +142,21 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 1 completed: review 1: no open med+"
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-22",
+   "what": "loop 2 started: Akaden's note: narrow doorways (relayed by Bev); first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }

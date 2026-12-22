@@ -1,8 +1,7 @@
-# Review 1, map 9/9
+# Review 1, map 9/9, after the note narrow-doorways
 
 No findings. Unsure of:
 
-- South-west wing (double room, corridor, exit to Beaucedine Glacier): it is not in this map's geometry or walkable floor. I could check it only against the game's map, which it matches. A person who knows the place should confirm it can be walked from the south room.
-- The exit label has no link, since exits.json lists no exit there. If the label should be clickable, the zone id must come from the owner.
-- Corridors are drawn at full width where they meet the square rooms; the data has a doorway about 10 px wide there. This follows the game's map.
-- The zone lines in the middle of corridors are not shown on the map; the game's map does not show them either.
+- Doorway width: the wall lines end 10 px apart, as measured, but the thick line ends take about 1.5 px on each side, so about 7 px of floor shows. All walls on the map are drawn on the measured edge in the same way, so this was not raised. If maps 9/11 and 9/16 show the full 10 px, these nine should match them.
+- South-west wing (double room, corridor, exit to Beaucedine Glacier): it is not in this map's geometry or walkable floor. It could be checked only against the game's map, which it matches. Its openings stay at full width, since there is nothing to measure here. The matching wing elsewhere in the zone data may have narrow doorways; that was not checked.
+- The exit label has no link, since exits.json lists no exit there. The zone id must come from the owner.

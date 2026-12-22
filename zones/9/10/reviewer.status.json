@@ -146,6 +146,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "Bev",
+   "at": "2026-12-22",
+   "why": "Akaden's note: narrow doorways (relayed by Bev)",
+   "new_notes": [
+    "cartographer:narrow-doorways",
+    "reviewer:narrow-doorways"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "8d30514b37e557b246221b4396e3979b86ff46e4",
+      "drawing.svg": "6f1ba34ff62fd6c09cec0ddc9913a900aeb29a41",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "09ea9228dc97fdf177b57533d5f3347f92a7a0f4"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {
+      "cartographer:narrow-doorways": "8dd3c1a72c32",
+      "cartographer:north-rooms-only": "5ded786348d9",
+      "decorator:north-rooms-only": "9d3c93325d17",
+      "reviewer:narrow-doorways": "8c6798a7f0f4",
+      "reviewer:north-rooms-only": "83ae27be3245",
+      "surveyor:north-rooms-only": "9c3b9f461476"
+     }
+    }
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [
+     "surveyor:north-rooms-only",
+     "cartographer:north-rooms-only",
+     "cartographer:narrow-doorways",
+     "decorator:north-rooms-only",
+     "reviewer:north-rooms-only",
+     "reviewer:narrow-doorways"
+    ],
+    "notes": {
+     "surveyor:north-rooms-only": "9c3b9f461476",
+     "cartographer:north-rooms-only": "5ded786348d9",
+     "cartographer:narrow-doorways": "8dd3c1a72c32",
+     "decorator:north-rooms-only": "9d3c93325d17",
+     "reviewer:north-rooms-only": "83ae27be3245",
+     "reviewer:narrow-doorways": "8c6798a7f0f4"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+      "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+      "surveyor.notes.json": "e1d5664cfeaacbcc0e877e8cfd2a566387e9f6bc",
+      "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "ef5ff790fb4b5adcfbabab29ce526e1bb0ae03db",
+      "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+      "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+      "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+      "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+      "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+     },
+     "decorator": {
+      "decorator.notes.json": "5333a0cae70313e8ec4897b037c9abe43e32ceab",
+      "drawing.svg": "6f1ba34ff62fd6c09cec0ddc9913a900aeb29a41",
+      "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+      "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+      "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+      "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+      "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -178,6 +265,21 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 2 completed: review 1: no open med+"
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-22",
+   "what": "loop 3 started: Akaden's note: narrow doorways (relayed by Bev); first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 completed: review 1: no open med+"
   }
  ]
 }

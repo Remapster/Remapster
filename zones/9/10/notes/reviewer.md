@@ -1,8 +1,8 @@
-# Review 1 (after note north-rooms-only), map 9/10
+# Review 1 (after note narrow-doorways), map 9/10
 
-One low finding: the hard cut of the floor at the three warps. Unsure of:
+F001 is fixed, no new findings. Unsure of:
 
-- Whether the fade is wanted. Note north-rooms-only neither asks for it nor rules it out. The finding keeps it inside the warps and adds no mark. If the plain cut is preferred, the finding can be accepted as it is.
-- That players never get past the warps to the hall. The note itself calls this a guess about the server; I did not check it.
-- The surveyor's handoff `past-the-warps-removed` and the brief give some warp positions four times too large ((3968, 3712), (4544, 3456)). The drawing uses the right ones, so nothing on the map is wrong.
+- The doorways are 10 px between the wall ends' coordinates, but the square line ends stick out 1.5 px on each side, so about 7 px of floor shows. All walls here are centred on the floor's edge, so I did not raise it. If note narrow-doorways means 10 px of visible opening, each wall end must be drawn back 1.5 px. I cannot see from here how maps 9/11 and 9/16 do it.
+- The fade takes 27 px of each corridor, and the last 8 px or so before a warp are hardly visible. The walkable floor there is real; the map only hints at it. The south corridor keeps 11 px of full wall.
+- That players never get past the warps to the hall is a guess in note north-rooms-only; I did not check it.
 - The game's map has a title banner and a compass that `map.svg` does not. I took them for ornaments added outside this pipeline's roles.

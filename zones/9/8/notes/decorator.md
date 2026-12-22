@@ -9,3 +9,7 @@ There were no notes and no findings.
 Unsure of:
 - Whether the arcs could be read as doorways. They are thin brown lines, lighter than the walls, to avoid that.
 - The step ring in the hub floor (radius about 40 px) is left out because the game's map does not draw it.
+
+## Round 2
+
+The floorplan now shows seven doorways at their measured width (note narrow-doorways). None of them touches the hub arcs or the exit label, so the decor and labels are unchanged. The preview was made again and looked at beside the game's map.
