@@ -5,30 +5,41 @@
  "history": [
   {
    "by": "surveyor",
-   "at": "2026-12-20",
-   "what": "extract cover passed (L0 0.988, L1 0.992, L2 0.988; all floor 0.985); agent-out took trim.json into zones/",
+   "at": "2026-12-22",
+   "what": "extract cover passed (gardens 0.994, gallery 0.999, embassies 0.984; all floor 0.995); marked not floor, in none of these shares: 155.1 m.u.² of reached floor: embassies.ops[7] 42.4 (the bottom of the stand-in box behind the counter of room 433: the room's own model has no floor there); embassies.ops[8] 42.4 (the bottom of the stand-in box behind the counter of room 431: the room's own model has no floor there); embassies.ops[9] 33.6 (the bottom of the stand-in box behind the counter of room 435: the room's own model has no floor there); embassies.ops[10] 26.1 (the tops of the three gate arches, closed in under the paving); embassies.ops[11] 10.5 (the beams of the three small gates round the quadrangle); agent-out took trim.json into zones/",
    "inputs": {
     "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-    "frame.json": "db7b373213361175fa55b0102070c6c6e8e9ab1e",
-    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "sunk-rooms",
-   "text": "The three embassies and the residence rooms (sa431-sa436) lie about 9 yalms under the Quadrangle plaza, right under its paving. They are drawn on L1 only, with the plaza cut away at -4.5. L0 shows the plaza over them. The two layers overlap there on purpose.",
+   "id": "three-levels",
+   "text": "gardens is the map as walked from above: the plaza (0), the quadrangle (-9), and the palace ground floor (-2) with rooms 438 to 441. gallery is the palace's upper floor (5 to 7.8), over that ground floor and reached by the stairs in the hall. embassies is the lower level (-9): the quadrangle again, rooms 431 to 436 with their back passages, and the underpass.",
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "embassies-under-paving",
+   "text": "Rooms 431 to 436 lie 9 yalms under flat garden paving. In gardens and gallery the tracer still gives lines along these rooms' walls; they are not walls of the plaza. Take the rooms' outlines from embassies.",
    "applies_to": {
     "box": [
-     214,
-     260,
-     296,
-     332
+     221,
+     263,
+     291,
+     326
     ]
    },
    "for": [
@@ -36,17 +47,17 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "room-doors-under-95",
-   "text": "sa431 (94%) is under 95%, and sa433 and sa435 are just over it (96%). What hides the rest is the door lintel of each room's entry stair (r_1ju01_1, with the gate frames 'mon' and the dummy shells 'dammy_0x' at about -5.7). Each covers a strip of about 2 by 0.6 m.u. at the foot of the stair. The floor runs on under them.",
+   "id": "underpass",
+   "text": "The way from the quadrangle to the eastern stairs and the Mog House lifts runs under the plaza here. The floor below shows only in embassies; gardens shows the plaza over it.",
    "applies_to": {
     "box": [
-     234,
-     283,
-     279,
-     312
+     275,
+     293,
+     286,
+     302.5
     ]
    },
    "for": [
@@ -54,83 +65,119 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "lift",
-   "text": "At [290, 314, 296, 320] is the residential-area lift: the cage 'elv' and its light 'elv_hikari'. L1 shows the shaft floor at -10 with the cage cut off. Draw it as a lift, not as a room.",
+   "id": "behind-counters",
+   "text": "Behind the counters of rooms 431, 433 and 435 the walkable data has a strip of floor, but it lies on the black stand-in box round the room and the room's model has nothing there. It is marked notfloor, and the picture is empty there. The same boxes reach a little past the room walls, so a thin rim round the rooms is empty too. Draw each room as its model shows it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "room-431-share",
+   "text": "Room 431 is 94% visible. The rest is the empty rim of the stand-in box along its walls and two hanging lamps. No part of the room is hidden by a roof.",
    "applies_to": {
     "box": [
-     290,
-     314,
-     296,
-     320
+     252,
+     310,
+     268,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "embassies-leftovers",
+   "text": "In embassies the picture also holds undersides of paving, bases of the palace and cut wall rings outside the target: the slabs at (266-300, 253-275), the dark base at (245-268, 192-222), and everything north of y 250. They are not floor of this layer. Follow gardens there.",
+   "applies_to": {
+    "box": [
+     180,
+     130,
+     310,
+     275
     ]
    },
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "palace-deck",
-   "text": "L2 is the raised walk of the audience hall in the palace ring (5 to 7.8 yalms) and the throne steps. It stands over the stair down from the palace gate. L0 shows the hall floor under it.",
+   "id": "gallery-context",
+   "text": "In gallery only the palace's upper floor is the subject: the hall gallery round the stairs, the audience room to the north, and the balcony to the south. The rest is there for context, with roofs and trees still on, and belongs to gardens.",
    "applies_to": {
     "box": [
-     243,
-     176,
-     269,
-     236
+     235,
+     170,
+     277,
+     240
     ]
    },
    "for": [
-    "cartographer",
-    "reviewer"
+    "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "outer-structures",
-   "text": "These hold no reached floor: the outer ring wall (kept, the game map draws it), the spiral ramp, and the free-standing platforms and bridges around the palace. Their wall lines in the preview are not the walls of floor.",
+   "id": "stair-head",
+   "text": "The pale stub with slanting ends at the head of the palace stairs in gardens is the underside of the gallery landing (4), not a wall.",
    "applies_to": {
     "box": [
-     128,
-     128,
-     384,
-     384
+     251,
+     203,
+     261,
+     208
     ]
    },
    "for": [
-    "cartographer",
-    "reviewer"
+    "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "removed-drawn-shapes",
-   "text": "These shapes the game map draws are removed: the palace roofs at the north end and the roofs of the side rooms in the palace ring, which have floor under them (sa438-sa441), and the dome over the audience hall, which has the hall under it. On L1 the Quadrangle plaza is removed too, because the sunk rooms lie under it.",
+   "id": "removed-from-game-map",
+   "text": "Shapes the game's map draws that the trim takes away in gardens: the upper part of the oval ring wall round the palace (it crosses the walk north and south; its lower part still shows the oval, with gaps at both ways through), the roof of the palace's north block, the roof over the auction counter, the entrance tower's roof in the south and the roof over the Mog House lifts. Each hid floor or the inside of the building. The outer ring, the arc and the free-standing towers are kept.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
+  },
+  {
+   "id": "trees-removed",
+   "text": "The garden trees are dropped in gardens so that the planted beds show; small shrubs remain. gallery still shows the trees.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
     "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-    "frame.json": "db7b373213361175fa55b0102070c6c6e8e9ab1e",
-    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
    },
    "outputs": {
-    "trim.json": "ebe18e599f6d8967f32c505b68c910d26b78b18f"
+    "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4"
    }
   }
  ]

@@ -4,116 +4,50 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "why": "after the decorator",
    "new_notes": [],
    "rounds": [
     {
      "round": 1,
-     "at": "2026-12-20",
+     "at": "2026-12-22",
      "reviewed": {
-      "decor.svg": "7e08ccd80c7f6e474887a475dc22f875b8953753",
-      "drawing.svg": "4bfb2f7ca6ff805f74187fcb088c035e227aca52",
-      "labels.json": "ec10d7b557a9581923a00cc167d38d133183c68c",
-      "map.svg": "0a5590197cb083ef383c51f05bf574d78d900ba4"
+      "decor.svg": "aadb989fca4529c1fb78e3fb09fbc78c5778af0f",
+      "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+      "labels.json": "ff404c30cb763899b5f454393a18e3c79cf67de4",
+      "map.svg": "d20b05ba93cd2c3b36f2b27b5a9e0949b23cff4c"
      },
      "sent_back": true,
      "findings": [
       {
-       "id": "F001",
+       "id": "F010",
        "agent": "decorator",
-       "cell": "H-4/c4",
+       "cell": "I-11/c1",
        "severity": "med",
        "category": "readability",
-       "title": "palace.hall fill hides the palace's walls, rooms 440 and 441 and their doors"
-      },
-      {
-       "id": "F002",
-       "agent": "decorator",
-       "cell": "H-5/b3",
-       "severity": "med",
-       "category": "missing",
-       "title": "Planted beds of the palace court are missing"
-      },
-      {
-       "id": "F003",
-       "agent": "cartographer",
-       "cell": "I-7/c1",
-       "severity": "med",
-       "category": "correctness",
-       "title": "East arc of the ring walk is broken into unjoined pieces and drawn too narrow"
-      },
-      {
-       "id": "F004",
-       "agent": "cartographer",
-       "cell": "F-8/b2",
-       "severity": "low",
-       "category": "missing",
-       "title": "North-west niche of the auction house has no wall"
-      },
-      {
-       "id": "F005",
-       "agent": "cartographer",
-       "cell": "H-8/c2",
-       "severity": "high",
-       "category": "wrong",
-       "title": "wall-ta5fc3 closes the corridor between the Quadrangle and the palace"
-      },
-      {
-       "id": "F006",
-       "agent": "cartographer",
-       "cell": "I-9/b2",
-       "severity": "high",
-       "category": "wrong",
-       "title": "Walls of the sunk rooms drawn as solid walls on the flat plaza"
-      },
-      {
-       "id": "F007",
-       "agent": "cartographer",
-       "cell": "H-10/c1",
-       "severity": "low",
-       "category": "readability",
-       "title": "Short wall pieces at the stair heads north of room 431 do not join"
-      },
-      {
-       "id": "F008",
-       "agent": "decorator",
-       "cell": "H-11/c2",
-       "severity": "low",
-       "category": "design",
-       "title": "Exit labels float far south of their exits"
-      },
-      {
-       "id": "F009",
-       "agent": "decorator",
-       "cell": "F-8/c4",
-       "severity": "low",
-       "category": "correctness",
-       "title": "Upper Auction House leader ends off the floor"
+       "title": "The arc's two wall lines run through the Residential Area label"
       }
      ],
      "notes": {},
      "redo": [
-      "cartographer",
       "decorator",
       "compose"
      ],
      "done": [
-      "cartographer",
       "decorator",
       "compose"
      ]
     },
     {
      "round": 2,
-     "at": "2026-12-20",
+     "at": "2026-12-22",
      "reviewed": {
-      "decor.svg": "b469b02ca8c380f4b45ee282fedaaf5dba3ad7d4",
-      "drawing.svg": "955f3cd5bb6e6d10826e595909b21c5717de7304",
-      "labels.json": "683f81f50430cebbe908c9fe7682645df0341db6",
-      "map.svg": "72def6b3ffabf31dc571bdc7ec2334998a54a537"
+      "decor.svg": "aadb989fca4529c1fb78e3fb09fbc78c5778af0f",
+      "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+      "labels.json": "b5f277ae3a85fc4945d40f4bdf61e9689c117c44",
+      "map.svg": "6e4b61f1e99f84837c213efb3237611aa3779f04"
      },
      "sent_back": false,
      "findings": [],
@@ -121,30 +55,30 @@
     }
    ],
    "end": {
-    "at": "2026-12-20",
+    "at": "2026-12-22",
     "how": "review 2: no open med+",
     "seen": [],
     "notes": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-      "frame.json": "db7b373213361175fa55b0102070c6c6e8e9ab1e",
-      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+      "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+      "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
      },
      "cartographer": {
-      "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+      "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
       "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-      "frame.json": "db7b373213361175fa55b0102070c6c6e8e9ab1e",
-      "trim.json": "ebe18e599f6d8967f32c505b68c910d26b78b18f",
-      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+      "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+      "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+      "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
      },
      "decorator": {
-      "drawing.svg": "955f3cd5bb6e6d10826e595909b21c5717de7304",
-      "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+      "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+      "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
       "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-      "frame.json": "db7b373213361175fa55b0102070c6c6e8e9ab1e",
-      "trim.json": "ebe18e599f6d8967f32c505b68c910d26b78b18f",
-      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+      "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+      "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+      "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
      }
     }
    }
@@ -153,23 +87,23 @@
  "history": [
   {
    "by": "runner",
-   "at": "2026-12-20",
-   "what": "loop 1 started: after the decorator"
+   "at": "2026-12-22",
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 1 review 1: open for the roles: 2 high, 3 med, 4 low, sent back from the cartographer"
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 1 med, sent back from the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 1 review 2: open for the roles: none"
+   "at": "2026-12-22",
+   "what": "loop 2 review 2: open for the roles: none"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 1 completed: review 2: no open med+"
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 2: no open med+"
   }
  ]
 }

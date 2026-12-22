@@ -1,17 +1,24 @@
-# Ru'Lude Gardens (243), surveyor, round 1
+# Ru'Lude Gardens, 243/0: notes on the trim
 
-No notes and no findings this round.
+No notes from people and no open findings in this round.
 
 ## Layers
-- **L0, the ground.** The Quadrangle plaza, the auction house and the palace courts, the audience hall floor, and the palace side rooms sa438-sa441. It uses `cut above 3` and keeps the outer ring wall (`en_wa01..05`), which the game map draws and which covers no floor.
-- **L1, the sunk rooms.** The embassies and residence rooms sa431-sa436, and the main-zone passages around them, all at -9 to -7.6, under the plaza at 0. It uses a fixed cut at -4.5, which removes the plaza and the room ceilings at -3, and a `cut above 2.5`, which removes the door lintels and the lift cage.
-- **L2, the palace deck.** The raised walk in the audience hall (5 to 7.8), over the gate stair. It uses `cut above 3`.
 
-## Cover
-The check passes. Visible share per layer: L0 0.988, L1 0.992, L2 0.988. All floor together: 0.985.
-Rooms: sa431 is at 0.94, held back by the door lintels at the foot of the stair; it is in the handoff. sa433 and sa435 are at 0.96, and every other room is at 0.95 or more.
+- **gardens**: the plaza, the quadrangle, the auction house, and the palace's ground floor with rooms 438 to 441. This is what the game's map draws.
+- **gallery**: the palace's upper floor. It lies over the ground floor of the hall, so it needs its own picture.
+- **embassies**: the lower level: the quadrangle, the three embassies (rooms 431 to 436) with their back passages under the paving, and the underpass to the Mog House lifts.
 
-## What I am unsure of
-- Whether a person can stand on the room ceiling top at -3 (16% of the "storeys" in sa431, sa433 and sa435). The cover counts it as no target floor, so it does not matter for the check, but I took it for a ceiling.
-- The lift: I show the shaft floor at -10 and cut the cage at -6.2.
-- The scenery around the palace (platforms, bridges, spiral ramp) is not floor, so I left it standing and did not mark it `scenery`.
+## What is not counted as floor
+
+- Strips behind the counters of rooms 431, 433 and 435 (118 square map units in all). The walkable data has them on the black stand-in boxes (`dammy_..`); the rooms' models have nothing there.
+- The tops of the three gate arches (26) and the beams of the three small gates (10).
+
+Marking the stand-in boxes by name was tried and taken back: it took the real room floors out of the count as well (887).
+
+The embassies target takes in the quadrangle. With only the rooms, passages and underpass the layer showed 97.4%, under the gate: the stand-in boxes leave a thin empty rim round each room, which no trim can fill. The quadrangle is on the same level and shows in the layer, so it belongs there, but it also lifts the share to 98.4%.
+
+## Unsure
+
+- The strips behind the counters: taken as no floor from the data and the picture, not checked in the game.
+- The tracer gives lines for the embassy rooms in gardens and gallery. `city_deepest_line_yalm` 5 took away only 7 of 207 lines in gardens, so the default stays.
+- Whether the gallery should be a picture of its own or an inset is for the later roles.

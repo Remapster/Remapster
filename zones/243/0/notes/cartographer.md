@@ -1,25 +1,25 @@
-# Ru'Lude Gardens (243), map 1: cartographer, round 1
+# Notes, map 243/0, round 1
 
-No notes or findings this round. This is the first drawing.
+There were no notes from people and no open findings.
 
-## What I did
-- Floor: one main L0 piece (floor-1) for the reached ground: Quadrangle, palace court, spine, hall and Auction House. It is cleaned from the measured outline. The voids round the sunk Quadrangle court are holes in it, redrawn from a height grid because the measured holes were wrong. Separate L0 pieces: the oval ring walk and its lower rim, the two palace side strips, and the pit at (1075-1095, 1066-1085), which nobody reaches.
-- L1: the audience-hall deck (floor-20). The L0 passage walls under it are in walls-hidden.
-- Rooms: all ten from `measure.py room --open-doors`. I redrew 440 and 441 as clean rectangles, each open at its door. The three back passages are separate interiors outlines, open at their doors. Traced walls that only doubled room outlines were removed (around 438, 439 and 441, and wall-t09255).
-- Exits: the gate walls stop at y=1376 for z6r0, and the way beyond is a small `context` piece. The lift area is open on the south for zmrm, with nothing beyond it.
-- Removed as strays: the outer platform line (t033e5), the curved outer ramp (t731ec), short ticks at the ring pits, palace and plaza planter edges, the counter front of the Auction House, the lift cage squares, and a line across the gate mouth (t828d0). Cut walls at doors _6r3 and _6r0.
+## Kept from earlier runs
+- F003: the ring walk has unbroken outer, middle and inner lines on both sides, and its floor is filled out to the inner edge.
+- F004: both west niches of the auction house are walled.
+- F005: no line crosses the corridor between the Quadrangle and the palace at y 1008.
+- F006: the sunk rooms are thin outlines only; no walls of theirs stand on the plaza.
+- F007: the walls north of room 431 are a few joined runs, open at door _6r0.
 
-## What I'm unsure of
-- The L0 lines on the plaza over the sunk rooms (round 432, 436, and the stair heads at 1090-1110) are kept as the edges of the stair openings and pavilions. Some may be roofs rather than walls.
-- `reach` reports islands and the Upper Jeuno exit as cut off. This is caused by the stacked room outlines over the plaza, not by real walls (see handoff `sunk-rooms-stacked`).
-- The audience hall's inner lines (t077fc, t8aa3f, t4e200, teb6dc) follow the game map. How the deck and the lower hall join (the throne steps) is simplified.
-- Many short gaps of 4-6 px remain round the sunk court's stairs. I left them open, because some may be real stair openings.
-- The palace side strips are drawn as floor even though no path reaches them.
+## Moved or left out on purpose
+- Corridor walls run straight at x 1009 and x 1039 from the plaza to the palace (traced at 1008 to 1011).
+- The balcony south of the hall is as wide as the corridor.
+- The narrow slit between the auction house landing and the west stairs (x 903 to 906) is one wall.
+- Rooms are simplified by hand from the measured outlines.
+- Two small tilted platforms (840-964, 1356-1442 and 1218-1274, 1167-1263) and the tower inside the void at (1085, 1075) are left out: the game's map does not show them there.
+- Three wall ends are free on purpose: the ends of the stair walls at (858, 1065), (886, 1086) and (1163, 1101).
 
-## Round 2
-- F005: removed wall-ta5fc3 (the end of the stair below the corridor). The corridor to the palace is open.
-- F006: removed the sunk-room box walls on the flat plaza (rooms 431-436). Plaza south edges are now ruled: wall-tb720d along y 1280, and the new wall-1 along y 1283 east of the gate.
-- F003: joined the east and the west ring arcs into continuous inner and walk/rim lines. I did not widen the walk, because the heights give about 8-12 px on the east, not 20. Answered as partly.
-- F004: walled the Auction House north niche.
-- F007: redrew the stair-head cluster as a corridor (closed at y 1228) with a small L1 bar across it, plus the plaza edges at y 1236.
-- Unsure: I could not move the corridor walls under the bar to walls-hidden (split-hidden found nothing; it is 6 px). The ring rim still tapers to open ends near (1140, 749) and (1140, 915), where the rim floor ends.
+## Unsure of
+- The upper floor of the palace covers much of the ground floor, so the openings to the side chambers of rooms 438 and 439 lie under a solid line.
+- The floor of the lifts is drawn to y 1280, past the paving, so that it meets the exit.
+- The planter rims are about 1 yalm high, at the climb limit. They are left to the decorator.
+- Many drops the check still lists are planter rims, counters and roofs in the gallery picture. For the gardens and embassies pictures I read the drops beside walked floor and drew none of them: planter rims, shrubs, counters, the lift shafts and the undersides of stairs. For the gallery picture I read only the tallest.
+- The heights span too little for the shading to show: the tone scale is at least 120 yalms, so the Quadrangle (-9) and the plaza (0) look alike.

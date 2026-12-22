@@ -5,87 +5,77 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "4bfb2f7ca6ff805f74187fcb088c035e227aca52",
-    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+    "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
     "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-    "frame.json": "db7b373213361175fa55b0102070c6c6e8e9ab1e",
-    "trim.json": "ebe18e599f6d8967f32c505b68c910d26b78b18f",
-    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+    "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   },
   {
    "by": "decorator",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "955f3cd5bb6e6d10826e595909b21c5717de7304",
-    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+    "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
     "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-    "frame.json": "db7b373213361175fa55b0102070c6c6e8e9ab1e",
-    "trim.json": "ebe18e599f6d8967f32c505b68c910d26b78b18f",
-    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+    "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "outer-structures-drawn",
-   "text": "The two city ring walls (full circles), the two spiral ramp arcs east of the palace, the free-standing platforms and bridges, and the small plinths are drawn as landmark outlines, measured from the game map. They hold no floor (as the surveyor and cartographer said). decor-check reports the ring circles as fills on walls because they are closed shapes; they carry no fill.",
+   "id": "residential-label-leader",
+   "text": "Residential Area stands east of the outer ring with a leader to the lifts, as on the game's map and as F010 asks. The leader takes the place of the exit arrow, so the name is far from its exit on purpose (F008).",
    "applies_to": {
-    "box": [
-     470,
-     470,
-     1575,
-     1575
-    ]
+    "feature": "exit.residential:zmrm"
    },
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "gold-fills-on-walls",
-   "text": "The gold fills (palace hall, rooms 440, 441, 438 and 439, the auction house counter, the lift) follow the game map's gold blocks. Each is drawn about 3 px inside its walls and room outline, so the lines and door gaps show over it.",
+   "id": "upper-jeuno-on-grid-line",
+   "text": "Upper Jeuno (48 px) is taller than the space between the south frame (y 1427) and the grid line at y 1472, so the line runs through its foot. It is where the game's map prints it.",
    "applies_to": {
-    "box": [
-     750,
-     550,
-     1200,
-     1285
-    ]
+    "feature": "exit.zone_line:z6r0"
    },
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "embassy-leaders",
-   "text": "The embassy rooms are sunk under the plaza. The San d'Oria and Bastok leaders cross their room outline and one plaza wall to get out. The Windurst leader now crosses only its own outline.",
+   "id": "basin-without-water",
+   "text": "The basin of the Quadrangle holds a dark stone block and no measured water, so it is drawn as an outline with the block, without a wash.",
    "applies_to": {
     "box": [
-     880,
-     1100,
-     1200,
-     1300
+     1008,
+     1149,
+     1040,
+     1181
     ]
    },
    "for": [
@@ -93,17 +83,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "quadrangle-small",
-   "text": "Quadrangle is set at door size (28 px) in the north corridor of the plaza. That is the only clear spot between the grid lines; the plaza below is crowded with walls.",
+   "id": "beds-over-sunk-rooms",
+   "text": "The planted beds lie on the plaza, 9 yalms above rooms 431 to 435. Their shapes cross the outlines of those rooms on purpose.",
    "applies_to": {
     "box": [
-     960,
-     1020,
-     1100,
-     1060
+     874,
+     1052,
+     1164,
+     1310
     ]
    },
    "for": [
@@ -111,42 +101,60 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
+  },
+  {
+   "id": "palace-hall-straight",
+   "text": "The game's map bows the sides of the palace's middle block. The measured walls are straight, so the gold fills follow the drawn walls and leave the room outlines and door gaps clear.",
+   "applies_to": {
+    "box": [
+     949,
+     552,
+     1099,
+     624
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "drawing.svg": "4bfb2f7ca6ff805f74187fcb088c035e227aca52",
-    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+    "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
     "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-    "frame.json": "db7b373213361175fa55b0102070c6c6e8e9ab1e",
-    "trim.json": "ebe18e599f6d8967f32c505b68c910d26b78b18f",
-    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+    "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
    },
    "outputs": {
-    "decor.svg": "7e08ccd80c7f6e474887a475dc22f875b8953753",
-    "labels.json": "ec10d7b557a9581923a00cc167d38d133183c68c"
+    "decor.svg": "aadb989fca4529c1fb78e3fb09fbc78c5778af0f",
+    "labels.json": "ff404c30cb763899b5f454393a18e3c79cf67de4"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "drawing.svg": "955f3cd5bb6e6d10826e595909b21c5717de7304",
-    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+    "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
     "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-    "frame.json": "db7b373213361175fa55b0102070c6c6e8e9ab1e",
-    "trim.json": "ebe18e599f6d8967f32c505b68c910d26b78b18f",
-    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
+    "trim.json": "e741f272d3d59c4be1590892bddc6aa41d3d2ba4",
+    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
    },
    "outputs": {
-    "decor.svg": "b469b02ca8c380f4b45ee282fedaaf5dba3ad7d4",
-    "labels.json": "683f81f50430cebbe908c9fe7682645df0341db6"
+    "decor.svg": "aadb989fca4529c1fb78e3fb09fbc78c5778af0f",
+    "labels.json": "b5f277ae3a85fc4945d40f4bdf61e9689c117c44"
    }
   }
  ]
