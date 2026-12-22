@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "68049c33b34ba1a368eb45e3c6e5076a42fd4990",
+      "drawing.svg": "39c8868ef0b0bd8321e9de87e221b6969da5b986",
+      "labels.json": "f75e0720f76f89499403d79d77828cf2acce689c",
+      "map.svg": "63fa024aef2e16a98ea2f221c850b52322fc539e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F009",
+       "agent": "decorator",
+       "cell": "F-7/d1",
+       "severity": "med",
+       "category": "wrong",
+       "title": "The four porches shut the Air Travel Agency's doors"
+      },
+      {
+       "id": "F010",
+       "agent": "decorator",
+       "cell": "M-7/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "North Gate stands on the high ground, not at the gate"
+      },
+      {
+       "id": "F011",
+       "agent": "decorator",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The crane on the quay is gold, the game's map only outlines it"
+      },
+      {
+       "id": "F012",
+       "agent": "cartographer",
+       "cell": "D-11/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Rye Bridge's floor changes tone before the bridge ends"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 1 med, 3 low, sent back from the cartographer"
+  }
+ ]
+}
