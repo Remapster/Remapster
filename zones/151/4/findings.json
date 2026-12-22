@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "151/4",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -187,6 +187,76 @@
      "text": "compose has not changed it: both walls still stop square at y 588 and no thin sides run over floor-2"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "H-5/b1",
+   "box": [
+    984,
+    576,
+    1000,
+    596
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "wall-t44d77",
+    "wall-t8023c"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "The ledge down to map 2 has no line",
+   "text": "The north corridor looks open and level into map 2, but it ends in a drop of about 6 yalms. The floor is at 61.8 at (992,590) and at 55.8 at (992,582). Map 2 draws the foot of this ledge as a wall across the same corridor, at y 782 there, which is y 590 here. So a player on map 2 sees a dead end, while map 4 shows an open way. People can only drop from map 4 to map 2. Right: a ledge line across the corridor from (986,588) to (998,588), with the floor beyond it left as it is. Map 15 draws its own 6-yalm drop at (1120,1100) this way, as ledge-t4cca5. Map 2 is right and stays.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-5/b1",
+   "box": [
+    984,
+    574,
+    1000,
+    596
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The one-way drop to map 2 has no red marker",
+   "text": "The corridor drops about 6 yalms at y 588, from map 4 down to map 2, with no way back up. Map 15 marks the same kind of drop with a red line and an arrow pointing down the drop (its drop-line and drop-arrow at (1120,1100)). Right: the same marker here on the ledge at (992,588), with the arrow pointing north.",
+   "status": "open"
   }
  ]
 }
