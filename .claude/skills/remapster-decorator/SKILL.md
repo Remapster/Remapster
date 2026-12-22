@@ -19,7 +19,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `decorator.notes.json`: what people want on this map. It overrides the rules here.
-- `brief.md`: exits, doors, rooms, markers, floor nobody walks, and what the earlier roles tell you. Read it once, whole.
+- `brief.md`: exits, markers, water, floor nobody walks, the doors and rooms of a town, and what the earlier roles tell you. Read it once, whole.
 - `drawing.svg`: the floorplan. It is not yours to change.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
 - `gamemap.webp`: the game's own map. `xi` shows it lined up, as `original`.
@@ -62,7 +62,7 @@ Put each thing in the group of its area and name its layer: `water`, `landmarks`
 
 - Simple, flat shapes: lines, circles, rectangles, polygons. Classes only from `tokens.css`, for dashes too (`rm-s-trail`). No inline styles, shading or hatching. No floor or wall classes, and no id the drawing uses.
 - A stencil is `<use href="#rm-tower" x=".." y=".." width=".." height=".."/>`. Width and height are its `size_px`; x and y are the place minus its `anchor_px`.
-- **Water**: where the game's map shows it and within `water.webp`. Stop at the floor. Draw open sea only a little way out from the shore; compose fades it.
+- **Water**: `brief.md` lists all that shows from above. Draw it where the game's map shows it, within `water.webp`, and stop at the floor. Draw open sea only a little way out from the shore; compose fades it.
 - **Landmarks**: every one the game's map has, drawn as it draws them: its outline and inner shapes where it draws an outline, gold fill only where it fills one. Never delete a landmark's shape to fit a label: move the label.
 - **Decorations**: what explains the place, such as trees, planters, plinths, or why floor is not walked. A room may stay empty; draw something in it where that helps.
 - **One-way drops and gates**: a line with `rm-s-decoration rm-c-one_way`, and a small triangle with `rm-f-one_way`.
@@ -72,13 +72,13 @@ Put each thing in the group of its area and name its layer: `water`, `landmarks`
 
 - The text comes from a file here, never from memory. `note` says which: `gamemap:`, `brief:`, `notes:`, `zone:` or `exits:`.
 - A label sits between two of the grid's horizontal lines (every 128 px from y = 64), one turned on its side between two vertical ones, and never crosses a wall. Put it where the game map prints it, at the game map's size, and write that place in `note` as `gamemap: printed at (X, Y)`: `labelspot --rank` starts there. Only if it does not fit there: wrap it, make it a size smaller by giving it the next smaller type (`skill/labels.md`), or move it out and give it a leader, and say why in `note`.
-- A label on or beside what it names needs no leader.
-- A shop's leader ends on that room's floor. It may cross one line, the room's outline or the street's edge. It never runs along a line, and two leaders never run side by side closer than 12 px.
-- The exit labels are in `labels.json` from the start. They are yours: move them to fit, inside the frame (64 to 1984), and keep their `id`, `link` and arrow.
+- A label on or beside what it names, or where the game's map prints it, needs no leader; one far off does.
+- A shop's leader ends on that room's floor. It may cross its own building's lines, the edges of water and one line more, the room's outline or the street's edge. It never runs along a line, and two leaders never run side by side closer than 12 px.
+- The exit labels are in `labels.json` from the start. They are yours: move them to fit, inside the frame (64 to 1984), and keep their `id` and `link`. The arrow starts where the drawn road ends: move its start there if it does not.
 
 ## For the other roles
 
-If the floorplan is wrong, do not draw over it. Write it in `handoff.json` `for` the `cartographer`; the reviewer reads it and decides. Put there too what the reviewer could take for a mistake.
+If the floorplan is wrong, do not draw over it. Write it in `handoff.json` `for` the `cartographer`; the reviewer reads it and decides. Put there too what the reviewer could take for a mistake, such as a known difference from the game's map.
 `[{"id": "wall-across-path", "for": ["cartographer"], "text": "...", "applies_to": {"box": [880, 1010, 960, 1060]}}]`
 `applies_to` is a `box` in px, a `sub_area` or a `feature`. The file is the whole list: keep what still holds. In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
 

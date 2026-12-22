@@ -632,6 +632,14 @@ class On230Tests(unittest.TestCase):
         self.assertIn('sa331 | 0 | -3.0 | hidden', text)
         self.assertIn('| TOP', text)
 
+    def test_many_points_in_one_run(self):
+        """A line a point, and the text of each as a probe of that point alone gives it."""
+        points = [(359, 224), (300, 250)]
+        rows, texts = XT.probes(self.b, 'L0', points, 0.5, trim_path=self.trim)
+        self.assertEqual(texts, [XT.probe(self.b, 'L0', u, v, 0.5, trim_path=self.trim) for u, v in points])
+        self.assertEqual(len(rows), 3)
+        self.assertRegex(rows[1], r'^359 224 \| .*hidden -3\.0.* \| h -?[\d.]+, .* \| -?[\d.]+ \(ops\[\d+\]\)$')
+
     def test_rooms_flag_sa331(self):
         trim = X.read_trim(self.b, self.trim)
         sc = X.scene(self.b)

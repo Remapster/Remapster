@@ -18,7 +18,7 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `cartographer.notes.json`: what people want on this map. It overrides the rules here.
-- `brief.md`: levels, exits, doors, rooms, floor nobody walks, and what the surveyor tells you. Read it once, whole.
+- `brief.md`: levels, exits, water, floor nobody walks, the doors and rooms of a town, and what the surveyor tells you. Read it once, whole.
 - `walls.svg`: the wall lines traced from the geometry, per layer. Your starting point.
 - `texturemap.<layer>.webp`, `heightmap.<layer>.webp`: the place from above and its heights.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
@@ -45,12 +45,12 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git r
 | copy traced lines | `./mgpy svgq.py traced copy --box 836 798 1000 932 --layer L0 --area docks` |
 | outline the floor round a point | `./mgpy measure.py outline 1060 980 1160 1080 --layer L1 --at 1100 1024 --into out/drawing.svg --area docks --data-layer floor-L1` |
 | draw a room, open at its doors | `./mgpy measure.py room 468 --open-doors --into out/drawing.svg --area room-468` |
-| find drops with no line | `./mgpy measure.py drops 836 798 1000 932 --layer L0 --drawing` |
+| find drops with no line, the tallest beside walked floor first | `./mgpy measure.py drops 836 798 1000 932 --layer all --drawing` |
+| outline a shore or a terrace at a height | `./mgpy measure.py contour 836 798 1000 932 --level -2 --into out/drawing.svg --area docks` |
 | open a wall at a door | `./mgpy svgq.py cut wall-43 --door _6us` |
 | close wall ends that nearly meet | `./mgpy svgq.py snap --box 836 798 1000 932 --apply` |
 | move walls under a bridge to `walls-hidden` | `./mgpy svgq.py split-hidden --box 836 798 1000 932` |
-| find loose ends and gaps | `./mgpy svgq.py lint` |
-| check that places can be reached; the opening at each door | `./mgpy svgq.py reach`, `./mgpy svgq.py doors` |
+| find loose ends, places cut off, doors shut | `./mgpy svgq.py lint`, `./mgpy svgq.py reach`, `./mgpy svgq.py doors` |
 | make the finished map, then look at it | `./mg compose 246 --preview`, `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,original` |
 | see or set the heights the floor colours run between | `./mg tone 246`, `./mg tone 246 --main -8 --highest 22` |
 | look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
@@ -65,7 +65,7 @@ Each piece sits in its area group and names its layer:
 
 | `data-layer` | holds | class |
 |---|---|---|
-| `floor-L0`, `floor-L1`, ... | the floor of each level | `rm-f-floor_built` or `rm-f-floor_field` |
+| `floor-L0`, `floor-L1`, ... | the floor of each level | `rm-f-floor_built` in a town, `rm-f-floor_field` on a field |
 | `context` | floor past the exits | the same |
 | `interiors` | room outlines, with `data-sub-area` | `rm-s-detail` |
 | `walls` | walls, ledges and edges | `rm-s-wall_built`; `rm-s-wall` for natural edges; `rm-s-water_edge` |
@@ -80,7 +80,8 @@ Each piece sits in its area group and names its layer:
 - You may move any line, traced ones too.
 - **Lines follow the floor.** Beside brick, tile or planks they run straight. Beside rock, sand, grass or snow they run uneven.
 - Walls reach their corners and join. No wall crosses a way people walk.
-- Outside rooms, every cliff edge and every drop people cannot walk up has a line. The brief gives the climb, about 1 yalm. Lower steps, kerbs, counters and posts get none. The traced lines leave out drops under 1.5 yalms at built walls and under 1 yalm on natural ground, so look for those yourself. A traced line with `data-kind="cliff"` is the top edge of a drop.
+- Outside rooms, every cliff edge and every drop people cannot walk up has a line. The brief gives the climb, about 1 yalm. Lower steps, kerbs, counters and posts get none. The traced lines leave out drops under 1.5 yalms at built walls and under 1 yalm on natural ground, so look for those yourself. A traced line with `data-kind="cliff"` is an edge of a drop, most often the top one.
+- An isle or a shore is outlined at its foot, at the water. Draw the islets the game's map has, also where the data shows open water.
 - `traced list` and `traced copy` name the lines that lie more than 1.5 yalm under the floor round them: a room or passage below, or a wall under a deck. Look at each before you keep it.
 - Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them. Never wall every free floor edge by script. `svgq rm` warns when it removes more than five ids no open finding names.
 - Simplify as the game's map does: long straight runs, no small nooks or jogs.
@@ -88,14 +89,13 @@ Each piece sits in its area group and names its layer:
 - A bridge is a plain piece on the upper level. Its own edges are solid lines in `walls`; the tracer may miss them. The street runs on below it, its walls in `walls-hidden`.
 - **Rooms**: one outline each, open at each door, as wide as the door, and nowhere else. Leave it empty.
 - Floor the brief lists behind a door goes in `interiors`, unless the game's map draws it as street.
-- Stacked rooms each get their own outline, even where they cross.
-- Remove the empty group of a room the brief does not list.
-- **Exits**: leave the wall open: a floor edge at an exit gets no wall. Draw the way beyond it in `context`. An exit to the residential area has no way beyond.
+- Stacked rooms each get their own outline, even where they cross. Remove the empty group of a room the brief does not list.
+- **Exits**: leave the wall open. At every gate the floor's end, at an exit or at the edge of the data, gets no wall. Draw the way beyond it in `context`. An exit to the residential area has no way beyond.
 - **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. If you like, set its three heights with `mg tone`: the lowest and darkest, the main floor (plain), the highest and lightest. The map has no stairs and no door symbols: compose leaves out a shape on a `stairs` or `doors` layer, a tread or a door symbol, and your next round names each.
 
 ## For the next roles
 
-The decorator and the reviewer see your drawing, not your reasons. Put in `handoff.json` what would look like a mistake: a line moved on purpose, an island nobody reaches, a place that needs a landmark to make sense.
+The decorator and the reviewer see your drawing, not your reasons. Put in `handoff.json` what would look like a mistake: a line moved on purpose, a known difference from the game's map, an island nobody reaches, a place that needs a landmark to make sense.
 `[{"id": "dock-edge", "for": ["decorator", "reviewer"], "text": "...", "applies_to": {"box": [880, 1010, 960, 1060]}}]`
 `applies_to` is a `box` in px, a `sub_area` or a `feature`. Without `for` it goes to every later role. If the surveyor's pictures hide something, write it `for` the `surveyor`; the reviewer reads it and decides. The file is the whole list: keep what still holds. In everything you write, cite a person's note by its id, not by who wrote it, and avoid the word "art": mg refuses or skips the text otherwise.
 
@@ -109,4 +109,4 @@ Answer each finding in `out/replies.json`, in the form the message shows. Use `r
 
 You have looked at the preview of every part of the map, each note and finding has its answer, and the map would guide a player.
 
-Before you finish, these look over the whole map for you, if you want them: `svgq.py lint` (loose ends), `measure.py drops 64 64 1984 1984 --layer L0 --drawing` (each layer), `svgq.py reach` (exits cut off) and `svgq.py doors` (doors shut since the last round). `./mgpy svgq.py finish` runs all of them, every layer's drops too, and prints their verdicts first.
+Before you finish, these look over the whole map for you, if you want them: `svgq.py lint` (loose ends), `svgq.py diff --traced` (traced lines nothing is drawn along), `svgq.py reach` (exits cut off) and `svgq.py doors` (doors shut since the last round). `./mgpy svgq.py finish` runs lint, reach, doors and the drops of every layer, and prints their verdicts first.

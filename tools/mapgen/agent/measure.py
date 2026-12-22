@@ -4,11 +4,14 @@
                       [--into out/drawing.svg --area A [--data-layer floor-L0] [--id auto] [--class rm-f-floor_built]]
     python measure.py room    SUB-AREA [--layer L] [--open-doors] [--box U0 V0 U1 V1] [--h LO HI] [--pad 0.5] [--json]
                       [--into out/drawing.svg --area A [--id auto]]
+    python measure.py contour <u0> <v0> <u1> <v1> --level H [--below] [--layer L] [--smooth 2] [--tol 0.5]
+                      [--min-area 20] [--at U V] [--json] [--into out/drawing.svg --area A [--as line|floor] [--id auto]]
     python measure.py line    <u0> <v0> <u1> <v1> [--layer L] [--climb C]
     python measure.py profile <u0> <v0> <u1> <v1> [--layer L[,L...]|all] [--n N] [--json]
     python measure.py at      U V [U V ...] [--layer L[,L...]|all] [--json]
     python measure.py grid    <u0> <v0> <u1> <v1> [--step 8] [--layer L[,L...]|all] [--json]
-    python measure.py drops   <u0> <v0> <u1> <v1> [--layer L] [--min 1] [--drawing [FILE]] [--near 2] [--json]
+    python measure.py drops   <u0> <v0> <u1> <v1> [--layer L[,L...]|all] [--tall 0] [--min 1] [--drawing [FILE]]
+                      [--near 2] [--top 0] [--json]
     python measure.py water   <u0> <v0> <u1> <v1> [--minus-floor] [--simplify 1] [--json]
                       [--into out/decor.svg --area A [--id ID]]
     python measure.py fit     arc|circle (--ids ID [ID ...] | --points "X,Y X,Y ...") [-f FILE] [--json]
@@ -26,7 +29,8 @@ outline  the floors in the box as straight runs. A floor is a stretch of the hei
          into the area group --area of an out/ SVG; --id auto (the default) takes the next free floor-<n>.
 room     one room's floor, from its layer's height map inside the room's box: the pixels at the room's height (its
          range in brief.md's Rooms table, ± --htol yalm) in the box (brief.md's, grown by --pad yalm) that touch the
-         room's sub-area boxes in features.geojson. Prints the layers that show it, its area, its outline as runs, its
+         room's sub-area boxes in features.geojson. The room's rows in "Floor nobody walks" widen the box, and an
+         outline that still lies on the box is said. Prints the layers that show it, its area, its outline as runs, its
          doors (those brief.md lists, else the door boxes within 1 yalm) and whether the outline meets each, the share
          of it under an upper floor (another layer higher by over the agent's height), and the rooms stacked over or
          under it. The floor is cut at the room's doors before it is traced, so floor that runs on through a doorway
@@ -37,6 +41,13 @@ room     one room's floor, from its layer's height map inside the room's box: th
          outline is open at its doors and nowhere else. --into writes it as one interiors piece (floor-<n>,
          rm-s-detail, data-sub-area="SUB-AREA"). Rooms stacked one above the other each get their own outline, even
          where the outlines cross: measure each on its own. --box and --h stand in for a room brief.md does not list.
+contour  where the ground passes the height --level (yalm): the foot of a shore at the water's height, the edge of a
+         terrace, a hill's foot. Prints each piece of ground over that height in the box (--below: under it) of at
+         least --min-area yalm² (or the one under --at), with its area and box, its closed shape as d, and the
+         contour alone as line: the shape's edge without the parts that lie on the box, open there. --smooth rounds
+         off spits and notches narrower than this many yalm (0 keeps every one), --tol simplifies in yalm. Where the
+         layer shows nothing counts as low. --into writes the lines as walls (rm-s-wall), or with --as floor the
+         shapes as floor pieces.
 line     the heights along a line, as stretches of floor (neighbouring samples within --climb) with where each starts
          and ends, its height range, and the steps between them.
 profile  the height of each layer at N + 1 points evenly along a line (default 20 steps; `--layer all` or several
@@ -46,9 +57,14 @@ at       the height of each layer (default all) at each point, or none.
 grid     a table of heights every --step px over the box (columns u, rows v), one per layer (default the first);
          - where the layer shows nothing. Over 48 columns or rows, the step grows to fit, and says so.
 drops    stretches where the floor drops by more than the climb (between two floors at least 1.5 yalm wide, so the
-         tops of walls do not count), each at least --min yalm long: where, how long, from and to what height. With
-         --drawing (default out/drawing.svg, else drawing.svg) only the parts with no drawn line (wall, ledge, room
-         outline; not a floor's fill) within --near yalm are listed.
+         tops of walls do not count), each at least --min yalm long and --tall yalm down. Those beside walked floor
+         (walkable.geojson, within 1 yalm) come first, then the rest, the tallest first in both: how far down, how
+         long, where. With --drawing (default out/drawing.svg, else drawing.svg) only the parts with no drawn line
+         (wall, ledge, room outline; not a floor's fill) within --near yalm are listed. A row names the traced line of
+         walls.svg that runs along it. A drop with a drawn line just past --near (a quarter of its height more) comes
+         after the others beside walked floor and says how far off the line is: often it is the same bank, drawn at
+         its other edge. Of several layers, what an earlier one shows is not listed again. --top N prints N of each
+         group and counts the rest.
 water    the water seen from above (water.webp) in the box as polygons on whole px, simplified at --simplify px, each
          over 1 yalm²; --minus-floor takes away the drawing's floor (floors, context, and rooms, an
          outline open at its doors taken as closed). --into writes them as
@@ -86,6 +102,10 @@ TRIGGER_FAR, TRIGGER_SIDE, TRIGGER_RISE = 8.0, 3.5, 3.0     # room: a sub-area b
                                                   # along, up) marks the door as an entrance and its side as outside
 CUT_WIDEN = 16                                    # room: yalm a cut may run along the wall past an entrance's box
 WIDE = 1.5                                        # drops: a floor narrower than this many yalm is a wall top
+BESIDE, BESIDE_SHARE = 1.0, 1 / 3                 # drops: beside walked floor when this share of it is within 1 yalm of it
+SLOPE = 0.25                                      # drops: a bank's foot lies up to this far out for each yalm of its height,
+                                                  # so a line drawn there may be the same bank's
+ON_TRACE, ON_SHARE = 0.75, 0.5                    # drops: a traced line within this many yalm of this share of a drop is on it
 
 
 class Wrong(Exception):
@@ -397,13 +417,78 @@ def outline(a):
     emit(a, data, lines)
 
 
+# ---- contour -------------------------------------------------------------------------------------------------------------
+
+def contour(a):
+    import shapely
+    from shapely.geometry import Point, Polygon, box as sbox
+    s = px_per_yalm()
+    r = a.smooth * s / 2
+    pad = 3 * r + 2                               # smoothed with what lies round the box, then cut to it
+    f, k, origin = heights(a.layer, a.box[0] - pad, a.box[1] - pad, a.box[2] + pad, a.box[3] + pad)
+    with np.errstate(invalid='ignore'):
+        m = f > a.level
+    if a.below:
+        m = ~m
+    g = mask_polygon(m, k, origin)
+    if r:
+        g = g.buffer(-r).buffer(2 * r).buffer(-r)
+    frame_, rows = sbox(*a.box), []
+    g = g.simplify(a.tol * s).intersection(frame_)
+    rim = frame_.exterior.buffer(0.25)
+    for p in sorted((p for p in getattr(g, 'geoms', [g]) if isinstance(p, Polygon)), key=lambda p: -p.area):
+        if a.at and not p.covers(Point(*a.at)):
+            continue
+        rings = [p.exterior] + [h for h in p.interiors if Polygon(h).area >= a.min_area * s * s]
+        if p.area < a.min_area * s * s and not a.at:
+            continue
+        line = shapely.union_all([shapely.LineString(q.coords) for q in rings]).difference(rim)
+        line = shapely.line_merge(line) if line.geom_type == 'MultiLineString' else line
+        parts = [q for q in getattr(line, 'geoms', [line]) if q.length > 1]
+        pts = lambda q: ' L'.join(f'{x:.0f},{y:.0f}' for x, y in _dedupe(list(q.coords)))
+        rows.append({'area_yalm2': round(p.area / (s * s), 1), 'box': [round(v) for v in p.bounds],
+                     'holes': len(rings) - 1, 'length_yalm': round(sum(q.length for q in parts) / s, 1),
+                     'd': ' '.join('M' + pts(shapely.LineString(q.coords[:-1])) + ' Z' for q in rings),
+                     'line': ' '.join('M' + pts(q) for q in parts)})
+    data = {'layer': a.layer, 'level': a.level, 'side': 'below' if a.below else 'above', 'box': list(a.box), 'pieces': rows}
+    side = 'under' if a.below else 'over'
+    lines = [f'layer {a.layer}: {len(rows)} pieces {side} {a.level:g} yalm, smoothed at {a.smooth:g} yalm, simplified at '
+             f'{a.tol:g} yalm']
+    for i, x in enumerate(rows, 1):
+        lines += [f'piece {i}: {x["area_yalm2"]:g} yalm², box {" ".join(map(str, x["box"]))}, contour {x["length_yalm"]:g} '
+                  f'yalm' + (f', {x["holes"]} holes' if x['holes'] else ''), f'  d="{x["d"]}"', f'  line="{x["line"]}"']
+    if a.into and rows:
+        floor = a.as_ == 'floor'
+        data['into'] = write_into(a, [('path', {
+            'data-layer': 'floor-L0' if floor else 'walls', 'class': a.cls or ('rm-f-floor_field' if floor else 'rm-s-wall'),
+            **({'fill-rule': 'evenodd'} if floor else {}), 'd': x['d'] if floor else x['line']}, 'floor' if floor else 'wall')
+            for x in rows if x['d' if floor else 'line']])
+        lines.append(into_text(data['into']))
+    emit(a, data, lines)
+
+
 # ---- rooms ---------------------------------------------------------------------------------------------------------------
 
 _BOX = re.compile(r'\(\s*(-?[\d.]+),\s*(-?[\d.]+)\)\s*to\s*\(\s*(-?[\d.]+),\s*(-?[\d.]+)\)')
 
 
+def unwalked_boxes(text):
+    """{sub-area: [box]} of the rows of brief.md's "Floor nobody walks" that lie in a room: its floor too."""
+    m = re.search(r'^## Floor nobody walks\s*$(.*?)(?=^## |\Z)', text, re.M | re.S)
+    rows = [[c.strip() for c in line.strip().strip('|').split('|')] for line in m.group(1).splitlines()
+            if line.strip().startswith('|')] if m else []
+    out = {}
+    for row in rows[1:]:
+        cells = dict(zip(rows[0], row))
+        b = _BOX.search(cells.get('box (px)', ''))
+        if b and cells.get('room', '').isdigit():
+            out.setdefault(int(cells['room']), []).append([float(x) for x in b.groups()])
+    return out
+
+
 def brief_rooms():
-    """brief.md's Rooms table: {sub-area: {box, h, layers, doors, stacked}}; {} without one."""
+    """brief.md's Rooms table: {sub-area: {box, h, layers, doors, stacked}}, the box with the room's floor that no
+    path reaches in it (`reached`: without); {} without a table."""
     p = os.path.join(HERE, 'brief.md')
     if not os.path.exists(p):
         return {}
@@ -424,7 +509,7 @@ def brief_rooms():
             if n in col and col[n] < len(row):
                 return row[col[n]]
         return ''
-    out = {}
+    out, free = {}, unwalked_boxes(text)
     for row in rows[1:]:
         if set(''.join(row)) <= set('-: '):
             continue
@@ -438,7 +523,9 @@ def brief_rooms():
             r['h'] = [float(hs[0]), float(hs[1])]
         b = _BOX.search(cell(row, 'box (px)'))
         if b:
-            r['box'] = [float(x) for x in b.groups()]
+            r['reached'] = [float(x) for x in b.groups()]
+            all_ = [r['reached']] + free.get(sa, [])
+            r['box'] = [f(b_[i] for b_ in all_) for i, f in enumerate((min, min, max, max))]
         lay = cell(row, 'layers', 'layer')
         r['layers'] = re.findall(r'`([^`]+)`', lay) or ([lay] if lay not in ('', '-') else [])
         r['doors'] = [d.strip() for d in cell(row, 'doors').split(',') if d.strip() not in ('', '-')]
@@ -663,7 +750,9 @@ def room(a):
     data = {'sub_area': sa, 'layer': layer, 'h': hr, 'box': [round(x, 1) for x in (u0, v0, u1, v1)],
             'layers_shown': {L: round(v, 1) for L, v in area.items()}, 'notes': notes}
     lines = [f'room {sa}: height {hr[0]:g} to {hr[1]:g} yalm (± {a.htol:g}), box {u0:.0f} {v0:.0f} {u1:.0f} {v1:.0f} '
-             f'({a.pad:g} yalm round brief.md\'s), sub-area boxes: {len(triggers) or "none in features.geojson"}']
+             f'({a.pad:g} yalm round ' + ("--box" if a.box else "brief.md\'s"
+             + (" with the room\'s floor that nobody walks" if rec.get("reached") != rec.get("box") else ""))
+             + f'), sub-area boxes: {len(triggers) or "none in features.geojson"}']
     lines += [f'  {x}' for x in notes]
     lines.append('  floor at that height per layer, before the doors are cut: ' + ', '.join(f'{L} {v:.1f} yalm²' for L, v in area.items())
                  + f'; measured in {layer}')
@@ -706,6 +795,14 @@ def room(a):
                                                              else f'{r["distance_px"]:g} px off the outline')
     lines.append('  doors' + (' (brief.md)' if listed else ' (within 1 yalm)') + ': '
                  + (', '.join(door_text(r) for r in door_rows) or 'none'))
+    cut_off = {}                                  # yalm of the outline on each side of the box it was measured in
+    for side, e in (('left', m[:, 0]), ('top', m[0]), ('right', m[:, -1]), ('bottom', m[-1])):
+        if e.sum() / k / s > 1.0:
+            cut_off[side] = round(float(e.sum() / k / s), 1)
+    if cut_off:
+        data['on_search_box'] = cut_off
+        lines.append('  the outline lies on the search box, so the floor runs on there: ' + ', '.join(
+            f'{v:g} yalm on the {side}' for side, v in cut_off.items()) + '. A wider --pad or --box takes in the rest')
     if leaks:
         data['runs_on_at'] = leaks
         lines.append(f'  the floor runs on round {", ".join(leaks)}: the outline takes in floor outside; cut it by hand')
@@ -896,16 +993,46 @@ def wide_parts(lab, r):
     return np.isin(lab, deep)
 
 
-def drops(a):
+def walked_floor(grow):
+    """The floor people walk on (walkable.geojson, px), grown by `grow` px; None without the file."""
     import shapely
-    from scipy import ndimage
-    s = px_per_yalm()
-    climb = climb_of(a)
-    u0, v0, u1, v1 = a.box
-    f, k, origin, _ = floor_heights(a.layer, u0, v0, u1, v1)
-    lab = floors(f, climb)
-    r = max(1, round(WIDE / 2 * s * k))
-    wide = wide_parts(lab, r)
+    from shapely.geometry import shape
+    p = os.path.join(HERE, 'walkable.geojson')
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding='utf-8') as fh:
+        fc = json.load(fh)
+    parts = [shape(f['geometry']) for f in fc.get('features', [])
+             if f.get('geometry') and (f.get('properties') or {}).get('kind') == 'walkable']
+    g = shapely.union_all(parts).buffer(grow)
+    shapely.prepare(g)
+    return g
+
+
+def trace_lines(drawing):
+    """[(id, layer, geometry, the ids of the pieces that carry its id)] of walls.svg; [] without it."""
+    Q = svgq()
+    p = Q.placed('walls.svg')
+    T = Q.helper('svgtraced')
+    if p is None or T is None:
+        return []
+    try:
+        _, lines = T.read_walls(p)
+        d = Q.find(drawing) if drawing else Q.placed('drawing.svg')
+        held = {}
+        for it in Q.Doc(d, Q.show_path(d)).items if d else []:
+            if T.key_of(it.id):
+                held.setdefault(T.key_of(it.id), []).append(it.id)
+    except Q.Wrong:
+        return []
+    return [(ln.id, ln.layer, ln.geom, held.get(ln.key, [])) for ln in lines]
+
+
+def drop_pixels(layer, box, climb, s):
+    """The pixels at the top of a drop in a layer: (x, y, height over it, height under it, row, column), the grid's
+    shape and its pixels per px. A drop is a step of more than `climb` between two floors at least WIDE yalm wide."""
+    f, k, origin, _ = floor_heights(layer, *box)
+    wide = wide_parts(floors(f, climb), max(1, round(WIDE / 2 * s * k)))
     edge = np.zeros(f.shape, bool)
     lo = np.full(f.shape, np.nan)
     for axis in (0, 1):
@@ -925,55 +1052,129 @@ def drops(a):
         edge[sl_q] |= dn
         lo[sl_q] = np.where(dn, np.fmin(lo[sl_q], p), lo[sl_q])
     rr, cc = np.nonzero(edge)
-    pu = origin[0] + (cc + 0.5) / k
-    pv = origin[1] + (rr + 0.5) / k
-    drawn_name, covered = None, np.zeros(len(rr), bool)
-    if a.drawing is not None:
-        geo, drawn_name = drawn_lines(a.drawing or None)
-        if geo is not None and len(rr):
-            covered = shapely.distance(shapely.points(pu, pv), geo) <= a.near * s
-    keep = np.zeros(f.shape, bool)
-    keep[rr[~covered], cc[~covered]] = True
-    lab2, n = ndimage.label(keep, structure=np.ones((3, 3)))
-    out, total = [], 0.0
-    of = lab2[rr, cc]                             # each drop's edge pixels, in one pass (235's map-wide run: 120 s)
+    return (np.column_stack([origin[0] + (cc + 0.5) / k, origin[1] + (rr + 0.5) / k]), f[rr, cc], lo[rr, cc], rr, cc,
+            f.shape, k)
+
+
+def layer_drops(px, off, a, s, floor, tree, traces, layer):
+    """The drops of one layer, from its drop pixels `px` that no drawn line covers: [row]. `off`: each pixel's distance
+    to the nearest drawn line (px)."""
+    import shapely
+    from scipy import ndimage
+    pts, hi, lo, rr, cc, shape, k = px
+    keep = np.zeros(shape, bool)
+    keep[rr, cc] = True
+    lab, n = ndimage.label(keep, structure=np.ones((3, 3)))
+    of = lab[rr, cc]                              # each drop's edge pixels, in one pass (235's map-wide run: 120 s)
     order = np.argsort(of, kind='stable')
     cuts = np.searchsorted(of[order], np.arange(1, n + 2))
+    beside = shapely.contains_xy(floor, pts[:, 0], pts[:, 1]) if floor is not None and len(pts) else None
+    on = {}                                       # {drop: {traced line: how many of the drop's pixels lie on it}}
+    if tree is not None and len(pts):
+        at, line = tree.query(shapely.points(pts), predicate='dwithin', distance=ON_TRACE * s)
+        for i, j in zip(of[at], line):
+            on.setdefault(int(i), {}).setdefault(int(j), 0)
+            on[int(i)][int(j)] += 1
+    out = []
     for i in range(1, n + 1):
         ii = order[cuts[i - 1]:cuts[i]]
-        if not len(ii):
-            continue
-        pts = np.column_stack([pu[ii], pv[ii]])
-        c = pts.mean(axis=0)
-        if len(pts) > 1:
-            _, _, vt = np.linalg.svd(pts - c, full_matrices=False)
-            t = (pts - c) @ vt[0]
-            ends = pts[int(np.argmin(t))], pts[int(np.argmax(t))]
+        p = pts[ii]
+        c = p.mean(axis=0)
+        if len(p) > 1:
+            _, _, vt = np.linalg.svd(p - c, full_matrices=False)
+            t = (p - c) @ vt[0]
+            ends = p[int(np.argmin(t))], p[int(np.argmax(t))]
             length = (t.max() - t.min() + 1 / k) / s
         else:
-            ends, length = (pts[0], pts[0]), 1 / k / s
+            ends, length = (p[0], p[0]), 1 / k / s
         if length < a.min:
             continue
-        hi_h = f[rr[ii], cc[ii]]
-        lo_h = lo[rr[ii], cc[ii]]
-        total += length
-        out.append({'from': [round(float(ends[0][0])), round(float(ends[0][1]))],
-                    'to': [round(float(ends[1][0])), round(float(ends[1][1]))], 'len_yalm': round(float(length), 1),
-                    'top': round(float(np.median(hi_h)), 1), 'bottom': round(float(np.nanmedian(lo_h)), 1),
-                    'drop': round(float(np.median(hi_h - lo_h)), 1),
-                    'box': [round(float(pts[:, 0].min())), round(float(pts[:, 1].min())),
-                            round(float(pts[:, 0].max())), round(float(pts[:, 1].max()))]})
-    out.sort(key=lambda x: -x['len_yalm'])
-    data = {'layer': a.layer, 'box': list(a.box), 'climb': climb, 'drawing': drawn_name, 'near_yalm': a.near,
-            'drops': out}
+        row = {'layer': layer, 'from': [round(float(v)) for v in ends[0]], 'to': [round(float(v)) for v in ends[1]],
+               'len_yalm': round(float(length), 1), 'top': round(float(np.median(hi[ii])), 1),
+               'bottom': round(float(np.nanmedian(lo[ii])), 1), 'drop': round(float(np.median(hi[ii] - lo[ii])), 1),
+               'box': [round(float(v)) for v in (*p.min(axis=0), *p.max(axis=0))]}
+        if row['drop'] < a.tall:
+            continue
+        if beside is not None:
+            row['beside_floor'] = bool(beside[ii].mean() >= BESIDE_SHARE)
+        if off is not None and np.median(off[ii]) <= (a.near + SLOPE * row['drop']) * s:
+            row['line_yalm'] = round(float(np.median(off[ii])) / s, 1)
+        # the traced lines on it, the one along most of it first and those of its own layer before another's
+        got = [(j, m) for j, m in on.get(i, {}).items() if m >= ON_SHARE * len(ii)]
+        got.sort(key=lambda t: (traces[t[0]][1] != layer, -t[1]))
+        if got:
+            ident, _, _, held = traces[got[0][0]]
+            row['traced'] = ident
+            if held:
+                row['id_on'] = held
+        out.append(row)
+    return out
+
+
+def drops(a):
+    import shapely
+    s = px_per_yalm()
+    climb = climb_of(a)
+    layers = layer_list(a.layer, default_all=False)
+    geo, drawn_name = drawn_lines(a.drawing or None) if a.drawing is not None else (None, None)
+    floor = walked_floor(BESIDE * s)
+    traces = trace_lines(a.drawing or None)
+    tree = shapely.STRtree([t[2] for t in traces]) if traces else None
+    rows, seen, again = [], [], 0
+    for layer in layers:
+        pts, hi, lo, rr, cc, shape, k = drop_pixels(layer, a.box, climb, s)
+        off = shapely.distance(shapely.points(pts), geo) if geo is not None and len(pts) else None
+        keep = off > a.near * s if off is not None else np.ones(len(pts), bool)
+        if seen and keep.any():                   # a drop an earlier layer shows too is listed once
+            from scipy.spatial import cKDTree
+            was = np.vstack(seen)
+            d, j = cKDTree(was[:, :2]).query(pts, distance_upper_bound=BESIDE * s)
+            hit = np.isfinite(d)
+            same = np.zeros(len(pts), bool)
+            same[hit] = (np.abs(was[j[hit], 2] - hi[hit]) <= climb) & (np.abs(was[j[hit], 3] - lo[hit]) <= climb)
+            again += int((same & keep).sum() / k / s)
+            keep &= ~same
+        px = (pts[keep], hi[keep], lo[keep], rr[keep], cc[keep], shape, k)
+        if len(layers) > 1:
+            seen.append(np.column_stack([pts, hi, lo]))
+        if keep.any():
+            rows += layer_drops(px, off[keep] if off is not None else None, a, s, floor, tree, traces, layer)
+    rank = lambda x: 2 if not x.get('beside_floor', True) else 1 if 'line_yalm' in x else 0
+    rows.sort(key=lambda x: (rank(x), -x['drop'], -x['len_yalm']))
+    near = [x for x in rows if x.get('beside_floor')]
+    bare = [x for x in near if rank(x) == 0]
+    data = {'layer': ','.join(layers), 'box': list(a.box), 'climb': climb, 'drawing': drawn_name, 'near_yalm': a.near,
+            'beside_floor': len(near) if floor is not None else None, 'drops': rows}
     what = (f'with no drawn line within {a.near:g} yalm in {drawn_name}' if drawn_name
             else 'not compared with a drawing (--drawing)')
-    lines = [f'layer {a.layer}, box {u0:g} {v0:g} {u1:g} {v1:g}: {len(out)} drops over {climb:g} yalm, '
-             f'{a.min:g} yalm or longer, {what}']
-    lines += [f'  ({x["from"][0]}, {x["from"][1]}) -> ({x["to"][0]}, {x["to"][1]})  {x["len_yalm"]:5.1f} yalm  '
-              f'{x["top"]:.1f} down to {x["bottom"]:.1f} yalm ({x["drop"]:.1f})' for x in out]
-    if out:
-        lines.append(f'  {total:.1f} yalm in all')
+    u0, v0, u1, v1 = a.box
+    lines = [f'layer{"s" if len(layers) > 1 else ""} {", ".join(layers)}, box {u0:g} {v0:g} {u1:g} {v1:g}: {len(rows)} '
+             f'drops over {max(climb, a.tall):g} yalm, {a.min:g} yalm or longer, {what}'
+             + (f'; beside walked floor {len(near)}, {len(near) - len(bare)} of them with a line just off, the tallest '
+                f'other {bare[0]["drop"] if bare else 0:g} yalm' if floor is not None else '')]
+
+    def text(x):
+        said = [x['layer']] if len(layers) > 1 else []
+        if 'traced' in x:
+            said.append(f'traced here, not drawn: {x["traced"]}'
+                        + (' (its id is on a line elsewhere)' if x.get('id_on') else ''))
+        if 'line_yalm' in x:
+            said.append(f'a drawn line {x["line_yalm"]:g} yalm off')
+        return (f'  {x["drop"]:5.1f} yalm down ({x["top"]:.1f} to {x["bottom"]:.1f}), {x["len_yalm"]:.1f} long  '
+                f'({x["from"][0]}, {x["from"][1]}) -> ({x["to"][0]}, {x["to"][1]})' + ''.join(f'  {t}' for t in said))
+    rest = [x for x in rows if not x.get('beside_floor')]
+    parts = (('beside walked floor', bare), ('beside walked floor, but a drawn line runs just off it (often the same '
+             'bank, drawn at its other edge)', [x for x in near if rank(x) == 1]), ('elsewhere', rest))
+    for title, group in ((None, rows),) if floor is None else parts:
+        if group and title:
+            lines.append(f'{title}, tallest first:')
+        lines += [text(x) for x in group[:a.top or None]]
+        if a.top and len(group) > a.top:
+            lines.append(f'  and {len(group) - a.top} more, {group[a.top]["drop"]:g} yalm down or less (--top 0: all)')
+    if again:
+        lines.append(f'  left out: {again} yalm of drops that an earlier layer shows too')
+    if rows:
+        lines.append(f'  {sum(x["len_yalm"] for x in rows):.1f} yalm in all')
     emit(a, data, lines)
 
 
@@ -1218,6 +1419,15 @@ def parser():
     s.add_argument('--tol', type=float, default=0.5, help='simplify the outline at this many yalm (0.5)')
     s.add_argument('--min-area', type=float, default=1.0, help='leave out bits under this many yalm² (1)')
     s.add_argument('--door-reach', type=float, default=1.5, help='yalm across the wall each side a door cuts (1.5)')
+    s = sub.add_parser('contour', parents=[boxed, layer, common, into], help='where the ground passes a height: a shore, '
+                       'a terrace')
+    s.add_argument('--level', type=float, required=True, help='the height in yalm')
+    s.add_argument('--below', action='store_true', help='the ground under it (default over it)')
+    s.add_argument('--smooth', type=float, default=2.0, help='round off what is narrower than this many yalm (2)')
+    s.add_argument('--tol', type=float, default=0.5, help='simplify at this many yalm (0.5)')
+    s.add_argument('--min-area', type=float, default=20.0, help='leave out pieces under this many yalm² (20)')
+    s.add_argument('--at', type=float, nargs=2, metavar=('U', 'V'), help='only the piece under this point')
+    s.add_argument('--as', dest='as_', choices=['line', 'floor'], default='line', help='--into: what to write (line)')
     s = sub.add_parser('line', parents=[boxed, layer, climb], help='heights along a line as stretches and steps')
     s = sub.add_parser('profile', parents=[boxed, common], help='each layer\'s height at points along a line')
     s.add_argument('--layer', help='several, comma-separated, or all (default all)')
@@ -1228,7 +1438,11 @@ def parser():
     s = sub.add_parser('grid', parents=[boxed, common], help='a table of heights over a box')
     s.add_argument('--step', type=float, default=8.0, help='px between samples (8)')
     s.add_argument('--layer', help='several, comma-separated, or all (default the first)')
-    s = sub.add_parser('drops', parents=[boxed, layer, climb, common], help='where the floor drops, with no drawn line')
+    s = sub.add_parser('drops', parents=[boxed, climb, common], help='where the floor drops, with no drawn line: beside '
+                       'walked floor first, the tallest first')
+    s.add_argument('--layer', help='several, comma-separated, or all (default the first)')
+    s.add_argument('--tall', type=float, default=0.0, help='list drops of this many yalm down or more (default all)')
+    s.add_argument('--top', type=int, default=0, help='print only this many of each group (default all)')
     s.add_argument('--min', type=float, default=1.0, help='list drops this many yalm long or longer (1)')
     s.add_argument('--drawing', nargs='?', const='', help='only where no drawn line is near (default the drawing)')
     s.add_argument('--near', type=float, default=2.0, help='yalm: a drawn line this near covers a drop (2)')
@@ -1244,16 +1458,16 @@ def parser():
     return p
 
 
-COMMANDS = {'outline': outline, 'room': room, 'line': line, 'profile': profile, 'at': at, 'grid': grid, 'drops': drops,
-            'water': water, 'fit': fit}
+COMMANDS = {'outline': outline, 'contour': contour, 'room': room, 'line': line, 'profile': profile, 'at': at,
+            'grid': grid, 'drops': drops, 'water': water, 'fit': fit}
 
 
 def main(argv=None):
     ximap.safe_output()                           # ° and ² on a Windows console that lacks them
     a = parser().parse_args(argv)
     try:
-        if a.what in ('outline', 'line', 'drops'):
-            a.layer = a.layer or all_layers()[0]
+        if a.what in ('outline', 'contour', 'line', 'drops'):
+            a.layer = a.layer or (None if a.what == 'drops' else all_layers()[0])
             if a.box[2] <= a.box[0] or a.box[3] <= a.box[1]:
                 if a.what != 'line':
                     raise Wrong(f'{a.what}: the box is u0 v0 u1 v1 with u1 > u0 and v1 > v0')

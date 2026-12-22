@@ -263,6 +263,12 @@ class BriefTests(Sandbox):
         home = feature('zone_line.zmru', 'zone_line', box(296, 300, 300, 310), rid='zmru', dest_zone=1, angle=0.0,
                        role='residential')
         self.b.write_features(feats + [home], 'geometry', 'features.geojson')
+        summary = self.b.read_json('geometry', 'summary.json')
+        summary['unreached'][0]['component'] = 0                              # as the walkable stage writes both
+        self.b.write_json(summary, 'geometry', 'summary.json')
+        walk = self.b.read_features('geometry', 'walkable.geojson')
+        self.b.write_features(walk + [feature('unreached.0.a', 'unreached', box(*summary['unreached'][0]['bbox']), level=0,
+                                              component=0, h=summary['unreached'][0]['h'])], 'geometry', 'walkable.geojson')
         text = brief.text(self.b, self.repo.root)
         self.assertIn('| zmru | the Mog House (residential) |', text)
         self.assertIn('Floor past the residential exit zmru', text)

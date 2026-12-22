@@ -781,8 +781,22 @@ class Loops(Base):
         waits = [x for x in SN.load(self.b)['steps'] if x['step'] == 'lock wait']
         self.assertEqual([x['role'] for x in waits], ['reviewer'])
         self.assertGreaterEqual(waits[0]['s'], U.LOCK_WAIT)
+        self.assertIn('python', waits[0]['behind'])                            # a holder that wrote no name: its command
         with open(os.path.join(self.b.root, 'log.txt')) as fh:
             self.assertIn('lock-wait', fh.read())
+
+
+    @unittest.skipUnless(os.path.exists('/proc/locks'), 'the system tells no lock holder')
+    def test_the_heavy_lock_names_its_holder(self):
+        lock = os.path.join(self.root, 'heavy.lock')
+        with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
+            json.dump({'heavyLock': lock}, fh)
+        self.assertIsNone(U.lock_holder(lock))                                 # no file yet
+        with U.heavy_lock(self.root, self.b)('surveyor'):
+            self.assertRegex(U.lock_holder(lock), rf'^mapgen {self.b.map} surveyor since \d\d:\d\d:\d\d$')
+        self.assertIsNone(U.lock_holder(lock))
+        with open(lock) as fh:
+            self.assertEqual(fh.read(), '')
 
 
 class Data(Base):

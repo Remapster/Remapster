@@ -120,6 +120,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 sys.dont_write_bytecode = True                    # no __pycache__ in the sandbox
 import shapely                                    # noqa: E402
@@ -169,12 +170,28 @@ TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door
               'water_name': 'water', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
               'floor_link': 'exit'}
 GLYPH_EM = 0.5
-TEXT_EM, TEXT_PAD = 0.6, 2.0    # the checks' text width (2026-12-21): about 0.6 em a glyph, and 2 px each side (compose
-                                # wraps at GLYPH_EM; real glyphs of a label class run wider than its average)
+TEXT_PAD = 2.0                  # px the checks add each side of the text
+# How wide each letter really is, in thousandths of the font size: Crimson Pro 600 and its italic 500, the faces of
+# docs/style/tokens.json, read from the font files (a word's sum is within 1% of the drawn width).
+GLYPHS = ''.join(map(chr, range(32, 127))) + '’‘“”–—éèêëàâäöüôîïçñÉÀ'
+_UPRIGHT = ('190 278 482 520 485 763 737 262 371 371 470 527 262 377 262 390 591 357 496 481 527 481 531 475 565 531 '
+            '262 262 527 527 527 364 927 582 571 600 681 559 512 639 673 322 322 613 522 854 671 682 533 682 588 485 '
+            '577 669 587 939 582 553 530 331 390 331 527 444 586 476 533 438 539 455 313 496 561 279 267 521 280 831 '
+            '561 512 541 524 384 399 351 554 477 774 490 477 447 368 265 368 527 271 271 485 485 488 977 455 455 455 '
+            '455 476 476 476 512 554 512 279 279 438 561 559 582')
+_ITALIC = ('188 267 438 517 476 761 711 241 358 358 445 527 241 369 241 370 577 344 485 478 519 477 519 468 551 519 '
+           '241 241 527 527 527 355 906 575 559 595 673 551 502 636 664 312 312 593 510 842 664 676 517 676 569 476 '
+           '560 658 579 929 575 540 525 322 370 322 527 414 586 486 460 363 486 388 269 454 499 281 259 455 254 762 '
+           '523 436 489 466 365 323 308 518 434 667 442 434 397 363 266 363 527 251 251 444 444 488 977 388 388 388 '
+           '388 486 486 486 436 518 436 281 281 363 523 551 575')
+UPRIGHT, ITALIC = (dict(zip(GLYPHS, map(int, t.split()))) for t in (_UPRIGHT, _ITALIC))
+ITALIC_CLASSES, UPPER_CLASSES = ('area', 'region', 'door', 'water'), ('zone_title', 'nation', 'sea')
+SEA_SPACING = 1.2                # em between the letters of a sea's name (docs/style/tokens.json)
 LABEL_CLEAR = 3.0               # px a label's text keeps from walls, room outlines and decoration, or it is NOT OK
 FRAME, FRAME_MARGIN = (64, 1984), 4.0    # the grid frame in px, and what a label keeps inside it
 CLEAR_LAYERS = ('walls', 'interiors', 'buildings', 'decorations', 'landmarks')
 WATER_TYPES = ('water_name', 'sea')     # labels that belong on water
+DROPS_TOP = 40                  # finish: the drops it prints beside walked floor, and elsewhere
 LEVEL_EM = 0.35                 # how far round the text's middle a leader may meet it, in font sizes
 KINK_PX = 5.0                   # a leader's step or slant under this reads as a mistake, not as a bend
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
@@ -1363,14 +1380,25 @@ def label_layout(lab):
     x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
     y0 = top - size * 0.8
     return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'size': size, 'lines': lines, 'rotate': lb.get('rotate'),
-            'box': (x0, y0, x0 + w, y0 + total * size * 1.05), 'align': anchor}
+            'box': (x0, y0, x0 + w, y0 + total * size * 1.05), 'align': anchor, 'cls': label_class(lab),
+            'sub': sub, 'sub_size': sub_size}
+
+
+def text_width(text, cls, size):
+    """The drawn width of one line of a label in px, letter by letter."""
+    if cls in UPPER_CLASSES:
+        text = text.upper()
+    t = ITALIC if cls in ITALIC_CLASSES else UPRIGHT
+    w = sum(t.get(c, 1000 * GLYPH_EM) for c in text) / 1000
+    return (w + (SEA_SPACING * len(text) if cls == 'sea' else 0)) * size
 
 
 def text_shape(lay):
-    """The label's text as the checks measure it (2026-12-21): compose's box widened to TEXT_EM a glyph and TEXT_PAD
+    """The label's text as the checks measure it: compose's box at the text's real width (text_width) with TEXT_PAD
     each side, from the same anchor."""
     x0, y0, x1, y1 = lay['box']
-    w = (x1 - x0) * TEXT_EM / GLYPH_EM + 2 * TEXT_PAD
+    w = max([text_width(t, lay['cls'], lay['size']) for t in lay['lines']]
+            + [text_width(lay['sub'], lay['cls'], lay['sub_size']) if lay['sub'] else 0]) + 2 * TEXT_PAD
     a = {'start': x0 - TEXT_PAD, 'end': x1 + TEXT_PAD - w}.get(lay.get('align'), (x0 + x1 - w) / 2)
     return label_shape({**lay, 'box': (a, y0, a + w, y1)})
 
@@ -1499,6 +1527,8 @@ def water_areas(ds):
 def label_rows(labels, ds, others=()):
     obs = obstacles(ds)
     water = water_areas(ds)
+    L = _labels_mod()
+    drawn = L.all_floor(ds)
     lo, hi = FRAME[0] + FRAME_MARGIN, FRAME[1] - FRAME_MARGIN
     shapes = {}
     for lab in list(labels) + list(others):
@@ -1531,12 +1561,13 @@ def label_rows(labels, ds, others=()):
         frame = [side for side, out in (('left', b[0] < lo), ('top', b[1] < lo), ('right', b[2] > hi),
                                         ('bottom', b[3] > hi)) if out]
         wet = (water is not None and lab.get('type') not in WATER_TYPES and r.intersects(water)
-               and r.intersection(water).area > 0.05 * r.area)
+               and r.intersection(water).area > 0.05 * r.area and not L.as_printed(lab, r))
         rows.append({'id': lid, 'text': ' / '.join(lay['lines']), 'box': [round(v, 1) for v in b],
                      'gridlines': [{'x' if up else 'y': y, 'where': w} for y, w in grid], 'walls': walls,
                      'outlines': outlines, 'lines': lines,
                      'labels': over, 'leader_walls': lead_walls, 'leader_kinks': kinks(lead) if lead is not None else [],
                      'close': [{'px': d_, 'to': n} for d_, n in close], 'off_frame': frame, 'over_water': wet,
+                     'look': L.placing(lab, lay, r, lead, drawn),
                      'ok': not grid and not walls and not outlines and not close and not frame and not wet})
     return rows
 
@@ -1573,7 +1604,7 @@ def cmd_labels(a):
             if r.get('off_frame') else []
         bad += ['over water'] if r.get('over_water') else []
         r['problems'] = bad
-        note = [f'touches {x}' for x in r['lines']] + [f'overlaps label {x}' for x in r['labels']]
+        note = r['look'] + [f'touches {x}' for x in r['lines']] + [f'overlaps label {x}' for x in r['labels']]
         note += [f'its leader crosses the wall {w}' for w in r['leader_walls']]
         note += [f'its leader {k}' for k in r['leader_kinks']]
         text.append(f'{r["id"]}  "{r["text"]}"  box {fmt_box(r["box"])}  ' + ('OK' if r['ok'] else 'NOT OK'))
@@ -1586,6 +1617,9 @@ def cmd_labels(a):
     text.insert(0, (f'labels: NOT OK, {len(bad)} of {len(rows)}: ' + '; '.join(
         f'{r["id"]} ' + (', '.join(r.get('problems') or []) or r.get('problem') or 'NOT OK') for r in bad))
         if bad else f'labels: OK: all {len(rows)} labels clear')
+    look = [f'{r["id"]} {x}' for r in rows for x in r.get('look') or []]
+    if look:                                         # a note, not a verdict: the role decides
+        text[0] += '. To look at: ' + '; '.join(look)
     emit(a, rows, text)
 
 
@@ -1729,29 +1763,41 @@ def floor_layers(path):
 
 
 def cmd_finish(a):
-    """lint, drops on every layer, reach and doors, one after another, as each runs alone; the verdicts first."""
+    """lint, reach, doors and the drops of every layer, as each runs alone; the verdicts first."""
     path = drawing(a).path                        # out/drawing.svg when there is one, as lint
     here = os.path.dirname(os.path.abspath(__file__))
     me, measure = os.path.join(here, 'svgq.py'), os.path.join(here, 'measure.py')
     runs = [('lint', [me, 'lint', '-f', path]), ('reach', [me, 'reach', '-f', path]),
             ('doors', [me, 'doors', '-f', path])]
     if os.path.exists(measure):
-        runs[1:1] = [(f'drops {n}', [measure, 'drops', '0', '0', str(SIZE), str(SIZE), '--layer', n, '--drawing', path])
-                     for n in floor_layers(path)]
+        if floor_layers(path):
+            runs.append(('drops', [measure, 'drops', '0', '0', str(SIZE), str(SIZE), '--layer', 'all', '--top',
+                                   str(DROPS_TOP), '--drawing', path]))
     verdicts, parts = [], []
-    for name, args in runs:
-        r = subprocess.run([sys.executable, *args], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    with ThreadPoolExecutor(len(runs)) as pool:   # side by side: 32 s one after another on 112
+        done = list(pool.map(lambda x: subprocess.run([sys.executable, *x[1]], capture_output=True, text=True,
+                                                      stdin=subprocess.DEVNULL), runs))
+    for (name, _), r in zip(runs, done):
         lines = r.stdout.rstrip().splitlines()
         if r.returncode:
             v = f'{name}: did not run: ' + ' '.join((r.stderr.strip().splitlines() or ['?'])[-1:])
         elif name == 'lint':
             last = lines[-1].split(': ', 1)[-1] if lines else ''
             v = 'lint: OK: nothing found' if last in ('', 'nothing found') else f'lint: NOT OK, {last}'
-        elif name.startswith('drops'):
+        elif name == 'drops':
             m = re.search(r': (\d+) drops', lines[0]) if lines else None
+            near = re.search(r'; beside walked floor (\d+), (\d+) of them .* other ([\d.]+) yalm$', lines[0]) \
+                if lines else None
             n = int(m.group(1)) if m else None
-            v = f'{name}: OK: no drop without a line' if n == 0 else \
-                f'{name}: NOT OK, {n} drops with no drawn line near' if n else f'{name}: {lines[0] if lines else "?"}'
+            if n is None:
+                v = f'drops: {lines[0] if lines else "?"}'
+            elif near is None:
+                v = f'drops: NOT OK, {n} with no drawn line near' if n else 'drops: OK: no drop without a line'
+            else:
+                by, off = int(near[1]), int(near[2])
+                v = (f'drops: NOT OK, {by - off} beside walked floor with no drawn line, the tallest {near[3]} yalm' if by > off
+                     else 'drops: OK: none beside walked floor without a line') + \
+                    f' ({off} more with a line just off, {n - by} elsewhere)'
         else:
             v = lines[0] if lines else f'{name}: no output'
         verdicts.append(v)
