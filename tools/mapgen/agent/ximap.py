@@ -2070,9 +2070,16 @@ def map_number(text):
 
 
 def split_key(argv):
-    """`crop 246/0 ...` as `crop 246 0 ...`."""
+    """`crop 246/0 ...` as `crop 246 0 ...`, and `crop 151/1 0 ...` as `crop 151 1 ...`: roles add the 0 of a zone with one
+    map. A 0 that is half of a corner stays (PowerShell hands over 0,0 as two words): then the numbers come in pairs."""
     m = re.fullmatch(r'(\d+)/(\d+)', argv[1].strip()) if argv[:1] in (['crop'], ['types']) and len(argv) > 1 else None
-    return [argv[0], *m.groups(), *argv[2:]] if m else argv
+    if not m:
+        return argv
+    rest = argv[2:]
+    numbers = next((i for i, w in enumerate(rest) if not re.fullmatch(NUMBER, w)), len(rest))
+    if numbers % 2 and rest[0].strip() == '0':
+        rest = rest[1:]
+    return [argv[0], *m.groups(), *rest]
 
 
 def place_of(a):

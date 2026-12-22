@@ -150,6 +150,7 @@ def _fill(z, maps, left, at, folder, repo):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         shutil.copyfile(src, p) if src else atomic_write(p, text)
         placed[rel] = pin
+    from .brief import doors_section
     from .extract import WALLS
     skills = lambda role: os.path.join(repo, S.SKILLS, f'remapster-{role}')
     for n in sorted(os.listdir(skills(ROLE))):
@@ -176,6 +177,10 @@ def _fill(z, maps, left, at, folder, repo):
             if os.path.exists(os.path.join(b.zone, n)):
                 with open(os.path.join(b.zone, n), encoding='utf-8') as fh:
                     put(f'{here}/{n}', text=S._px_text(n, fh.read(), css, repo))
+        if b.exists('geometry', 'features.geojson'):
+            doors = doors_section(b.read_features('geometry', 'features.geojson'))
+            if doors:                             # as in the brief of the map's roles
+                put(f'{here}/doors.md', text='\n'.join([f'# Map {b.map}', *doors]) + '\n')
         if os.path.exists(os.path.join(b.zone, S.WALKABLE)):
             with open(os.path.join(b.zone, S.WALKABLE), encoding='utf-8') as fh:
                 put(f'{here}/{S.WALKABLE}', text=json_text(S.walkable_doc(json.load(fh))))
@@ -205,7 +210,7 @@ def _fill(z, maps, left, at, folder, repo):
     if os.name != 'nt':                           # `xi crop 9 3 ...` with the ximap.py of map 3
         q = "'" + os.path.abspath(folder).replace("'", "'\\''") + "'"
         put('xi', text='#!/bin/sh\n# this sandbox\'s ximap, from any folder (mapgen)\n'
-            f'm="$3"; [ -f {q}/maps/"$m"/ximap.py ] || m={maps[0].map.split("/")[1]}\n'
+            f'case "$2" in */*) m="${{2#*/}}";; *) m="$3";; esac; [ -f {q}/maps/"$m"/ximap.py ] || m={maps[0].map.split("/")[1]}\n'
             f'exec {q}/mgpy {q}/maps/"$m"/ximap.py "$@"\n')
     return placed
 

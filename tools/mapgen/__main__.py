@@ -1,5 +1,7 @@
 import sys
 
+from .zonefile import lone_zero
+
 
 def main(argv):
     """The surveyor's commands, called by the hundred, go straight to their module: cli imports every stage."""
@@ -17,4 +19,4 @@ def main(argv):
     return run(argv)
 
 
-sys.exit(main(sys.argv[1:]))
+sys.exit(main(lone_zero(sys.argv[1:])))

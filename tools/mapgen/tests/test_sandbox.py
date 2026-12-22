@@ -52,7 +52,7 @@ def make_map(repo, ornaments=True):
     b.write_features([], 'geometry', 'edges.geojson')
     b.write_features([feature('zone_line.z1', 'zone_line', box(18, 60, 24, 80), rid='z1', dest_zone=2, angle=180.0,
                               role='departure'),
-                      feature('door._1', 'door', box(219, 68, 221, 72), rid='_1'),
+                      feature('door._1', 'door', box(219, 68, 221, 72), rid='_1', size=[2.0, 3.0, 4.0], world=[0.0, 0.0, 1.5]),
                       feature('marker.hand.homepoint_1.0', 'marker', Point(100, 70), marker='homepoint_1')],
                      'geometry', 'features.geojson')
     b.write_json({'levels': [{'level': 0, 'area_u2': 20000.0, 'pieces': 1, 'h': [0, 6]}], 'pieces': [],

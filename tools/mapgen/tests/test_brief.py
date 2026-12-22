@@ -30,6 +30,35 @@ class BehindDoorsTests(unittest.TestCase):
         self.assertEqual(B.behind_doors(self.FEATS[:1], self.DOORS, 1.0), [])
 
 
+class DoorsTests(unittest.TestCase):
+    def door(self, rid, size, h=0.0):
+        return feature(f'door.{rid}', 'door', box(0, 0, 1, 1), rid=rid, size=size, world=[0.0, 0.0, h])
+
+    def test_what_lies_in_the_floor(self):
+        for size in ([4.0, 0.25, 4.0], [6.0, 0.25, 4.0], [2.587, 0.153, 2.587]):               # 151's trap doors
+            self.assertTrue(B.lies_flat(self.door('_a', size)), size)
+        for size in ([5.0, 5.705, 0.45], [0.5, 8.822, 7.0],                                    # in a wall, turned
+                     [0.318, 0.329, 0.732], [0.687, 0.613, 0.687], [0.15, 0.578, 0.872],       # levers, lamps
+                     [8.925, 2.6, 0.85], [1.0, 2.0, 1.0], [13.0, 5.0, 81.0], [3.0, 0.9, 0.4]):
+            self.assertFalse(B.lies_flat(self.door('_a', size)), size)
+
+    def test_the_flat_ones_are_apart(self):
+        up, flat = self.door('_470', [0.45, 5.7, 5.0], 2.6), self.door('_47a', [4.0, 0.25, 4.0], -0.373)
+        text = '\n'.join(B.doors_section([flat, up, feature('lift.1', 'lift', box(0, 0, 1, 1), rid='@1')]))
+        first, second = text.split('1 lies in the floor: a trap door, a lid or a lift, not an opening in a wall.')
+        self.assertIn('1 door. Each needs an opening', first)
+        self.assertIn('| _470 | (2, 2) | 5.0 x 0.5 | 5.7 | -0.2 |', first)
+        self.assertNotIn('_47a', first)
+        self.assertIn('| _47a | (2, 2) | 4.0 x 4.0 | 0.2 | -0.5 |', second)
+
+    def test_only_flat_ones_or_none(self):
+        text = '\n'.join(B.doors_section([self.door('_a', [4.0, 0.25, 4.0]), self.door('_b', [4.0, 0.25, 4.0])]))
+        self.assertIn('2 lie in the floor', text)
+        self.assertIn('Sizes are', text)
+        self.assertNotIn('Each needs an opening', text)
+        self.assertEqual(B.doors_section([]), [])
+
+
 class OtherMapsTests(unittest.TestCase):
     DOC = {'format': 'remapster-connections/1', 'zone': 900, 'connections': [
         {'maps': [1, 2], 'kind': 'floor', 'at': [-39.9, 39.6, -0.5], 'px': {'1': [256, 1217], '2': [1792, 961]}, 'width': 23.5},

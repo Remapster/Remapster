@@ -16,6 +16,7 @@ from unittest import mock
 from tools.mapgen import advance as A
 from tools.mapgen import cli, findings as F, places as PL, review as R, run as U, sandbox as S, session as SN
 from tools.mapgen import view as V, zonereview as Z, zonerun as ZR
+from tools.mapgen.brief import doors_section
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.tests import test_review as TV
 from tools.mapgen.tests import test_run as TR
@@ -276,6 +277,11 @@ class Runs(Zone):
         for rel in ('skill/SKILL.md', 'rules/reviewer/SKILL.md', 'zone.webp', 'findings.json', 'maps/1/map.svg',
                     'maps/5/gamemap.webp', 'maps/3/walkable.geojson'):
             self.assertTrue(os.path.exists(os.path.join(box, rel)), rel)
+        with open(os.path.join(box, 'maps', '1', 'doors.md')) as fh:                # the Doors of the map's brief
+            self.assertEqual(fh.read().split('\n', 1)[1].rstrip('\n').split('\n'),
+                             doors_section(self.map(1).read_features('geometry', 'features.geojson')))
+        with open(os.path.join(box, 'xi')) as fh:
+            self.assertIn('*/*) m="${2#*/}"', fh.read())             # `xi crop 900/3 ...` takes map 3's too
         with open(os.path.join(box, 'round.json')) as fh:
             m = json.load(fh)['maps'][0]
         self.assertEqual((m['map'], m['name'], m['world_to_px']), ('900/1', 'Floor 1', {'x': [4.0, 0.0], 'y': [-4.0, 2048.0]}))

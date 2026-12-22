@@ -186,6 +186,18 @@ class Corners(unittest.TestCase):
         self.assertIn('1024 x 1024', str(e.exception))
 
 
+class Keys(unittest.TestCase):
+    def test_a_key_with_the_0_of_one_map(self):
+        for given, want in ((['151/1', '0', 'A-1', 'O-15'], ['151', '1', 'A-1', 'O-15']),
+                            (['151/1', 'A-1', 'O-15'], ['151', '1', 'A-1', 'O-15']),
+                            (['151/1', '0', '0', '0', '640', '640'], ['151', '1', '0', '0', '640', '640']),
+                            (['151/1', '0', '0', '640', '640'], ['151', '1', '0', '0', '640', '640']),    # 0,0 in PowerShell
+                            (['151/1', '--finding', 'F001'], ['151', '1', '--finding', 'F001']),
+                            (['246', '0', 'A-1', 'O-15'], ['246', '0', 'A-1', 'O-15'])):
+            self.assertEqual(X.split_key(['crop', *given]), ['crop', *want])
+        self.assertEqual(X.split_key(['types', '151/1', '0']), ['types', '151', '1'])
+
+
 class Kept(unittest.TestCase):
     """ximap.KEEP (cells.py's fill pass): the files a process keeps decoded give the pixels a fresh decode gives."""
 

@@ -95,8 +95,17 @@ class PixelTests(unittest.TestCase):
         self.assertEqual(view.map_key('151', 'map2'), '151_2')      # Remapster's map 2
         self.assertEqual(view.map_key('151', '2'), '151/2')
         self.assertEqual((view.map_key('151/2'), view.map_key('246')), ('151/2', '246'))
-        with self.assertRaises(ValueError):
-            view.map_key('246', 'mapx')
+        self.assertEqual((view.map_key('151/1', '0'), view.map_key('151/2', '2')), ('151/1', '151/2'))
+        for zone, number in (('246', 'mapx'), ('151/1', '2')):       # two maps: which one?
+            with self.assertRaises(ValueError):
+                view.map_key(zone, number)
+
+    def test_the_0_after_a_key(self):
+        from tools.mapgen.zonefile import lone_zero
+        self.assertEqual(lone_zero(['compose', '151/1', '0', '--preview']), ['compose', '151/1', '--preview'])
+        same = ['extract', 'probe', '151/1', '--at', '0', '0']
+        self.assertEqual(lone_zero(same), same)
+        self.assertEqual(lone_zero(['view', '246', '0']), ['view', '246', '0'])
 
     def test_inside(self):
         with tempfile.TemporaryDirectory() as d:

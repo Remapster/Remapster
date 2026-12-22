@@ -331,10 +331,14 @@ def cell_name(x, y):
 
 
 def map_key(zone, number=None):
-    """'9/3' of `9 3` or `9/3`; '246' of `246`; '151_2', Remapster's map 2, of `151 map2`."""
+    """'9/3' of `9 3` or `9/3`; '246' of `246`; '151_2', Remapster's map 2, of `151 map2`; '9/3' of `9/3 0` too."""
     m = re.fullmatch(r'(map)?(\d+)', str(number)) if number is not None else None
-    if number is None and zonefile.is_key(str(zone)):
-        return str(zone)
+    if zonefile.is_key(str(zone)):
+        if number is None:
+            return str(zone)
+        k = re.fullmatch(r'\d+/(\d+)', str(zone))        # `9/3 0`, the 0 of a zone with one map, or its number again
+        if k and str(number) in ('0', k[1]):
+            return str(zone)
     if not m or not re.fullmatch(r'\d+', str(zone)):
         raise ValueError(f'expected <zone> <game map id>, such as 246 0 (or 246/0), not {zone}'
                          + ('' if number is None else f' {number}'))

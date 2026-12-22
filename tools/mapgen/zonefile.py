@@ -135,6 +135,12 @@ def told(key, repo='.', say=None):
     return got
 
 
+def lone_zero(argv):
+    """The words of a command without the 0 after a map key: `151/1 0` is 151/1. Roles add the 0 of `246 0`, a zone with
+    one map. No zone has the number 0."""
+    return [w for i, w in enumerate(argv) if not (w == '0' and i and re.fullmatch(r'\d+/\d+', argv[i - 1]))]
+
+
 def is_key(text):
     return bool(KEY.fullmatch(text))
 
