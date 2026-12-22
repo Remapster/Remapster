@@ -326,14 +326,17 @@
 <g id="buildings.gen.blocks"/>
 <g id="buildings.gen.doors"/>
 <g id="buildings.gen.landmarks"><circle id="lift" class="rm-m-decoration" cx="256" cy="256" r="2.5" data-area="shaft"/>
-<path id="lift-down" class="rm-f-ink_deco" d="M255,256 L257,256 L256,257.5 Z" data-area="shaft"/>
 </g>
 </g>
 <g id="buildings.art" inkscape:groupmode="layer" inkscape:label="buildings.art"/>
 </g>
 <g id="decorations" inkscape:groupmode="layer" inkscape:label="decorations"><g id="decorations.gen">
 <g id="decorations.gen.stencils"/>
-<g id="decorations.gen.decor"/>
+<g id="decorations.gen.decor"><path id="drop-west" class="rm-m-decoration rm-c-one_way" d="M227.75,243.75 L229.5,245.5" data-area="west-rooms"/>
+<path id="drop-west-tip" class="rm-f-one_way" d="M230.75,246.75 L230,244.75 L228.75,246 Z" data-area="west-rooms"/>
+<path id="drop-east" class="rm-m-decoration rm-c-one_way" d="M275.75,259.75 L277.5,261.5" data-area="east-rooms"/>
+<path id="drop-east-tip" class="rm-f-one_way" d="M278.75,262.75 L278,260.75 L276.75,262 Z" data-area="east-rooms"/>
+</g>
 </g>
 <g id="decorations.art" inkscape:groupmode="layer" inkscape:label="decorations.art"/>
 </g>
@@ -341,7 +344,7 @@
 <path id="grid.lines" class="rm-m-grid" fill-rule="evenodd" d="M16.0,16.0 L16.0,496.0 M48.0,16.0 L48.0,496.0 M80.0,16.0 L80.0,496.0 M112.0,16.0 L112.0,496.0 M144.0,16.0 L144.0,496.0 M176.0,16.0 L176.0,496.0 M208.0,16.0 L208.0,496.0 M240.0,16.0 L240.0,496.0 M272.0,16.0 L272.0,496.0 M304.0,16.0 L304.0,496.0 M336.0,16.0 L336.0,496.0 M368.0,16.0 L368.0,496.0 M400.0,16.0 L400.0,496.0 M432.0,16.0 L432.0,496.0 M464.0,16.0 L464.0,496.0 M496.0,16.0 L496.0,496.0 M16.0,16.0 L496.0,16.0 M16.0,48.0 L496.0,48.0 M16.0,80.0 L496.0,80.0 M16.0,112.0 L496.0,112.0 M16.0,144.0 L496.0,144.0 M16.0,176.0 L496.0,176.0 M16.0,208.0 L496.0,208.0 M16.0,240.0 L496.0,240.0 M16.0,272.0 L496.0,272.0 M16.0,304.0 L496.0,304.0 M16.0,336.0 L496.0,336.0 M16.0,368.0 L496.0,368.0 M16.0,400.0 L496.0,400.0 M16.0,432.0 L496.0,432.0 M16.0,464.0 L496.0,464.0 M16.0,496.0 L496.0,496.0"/></g>
 </g>
 <g id="labels" inkscape:groupmode="layer" inkscape:label="labels"><g id="labels.gen">
-<text id="exit.zone_line:z092" class="rm-mt-exit" text-anchor="start"><tspan x="338.99" y="161.14">Beaucedine</tspan><tspan x="338.99" y="172.16">Glacier</tspan></text><g id="exit.zone_line:z092.arrow"><path class="rm-m-leader" d="M320.04,192.46 L320.04,167.46"/><path class="rm-f-label" d="M320.04,165.46 L321.24,167.46 L318.84,167.46 Z"/></g><g id="agent:shaft.lift.leader"><path class="rm-m-leader" d="M257.00,255.00 L274.50,237.50 L274.50,237.30"/></g><text id="agent:shaft.lift" class="rm-mt-building" text-anchor="middle"><tspan x="282.25" y="233.47">Lift</tspan></text></g>
+<text id="exit.zone_line:z092" class="rm-mt-exit" text-anchor="start"><tspan x="338.99" y="161.14">Beaucedine</tspan><tspan x="338.99" y="172.16">Glacier</tspan></text><g id="exit.zone_line:z092.arrow"><path class="rm-m-leader" d="M320.04,192.46 L320.04,167.46"/><path class="rm-f-label" d="M320.04,165.46 L321.24,167.46 L318.84,167.46 Z"/></g><g id="agent:shaft.lift.leader"><path class="rm-m-leader" d="M256.00,256.00 L274.75,237.25"/><circle class="rm-f-label" cx="256.00" cy="256.00" r="0.6"/></g><text id="agent:shaft.lift" class="rm-mt-door" text-anchor="middle"><tspan x="281.75" y="234.10">Lift</tspan></text></g>
 <g id="labels.art" inkscape:groupmode="layer" inkscape:label="labels.art"/>
 </g>
 <g id="ornaments" inkscape:groupmode="layer" inkscape:label="ornaments"><g id="ornaments.gen">
