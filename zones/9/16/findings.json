@@ -19,6 +19,24 @@
     "H-8": "Walkway, bridge, ring and the separate balcony match the data, and the deep floor is darker. The dashed arcs under the two corridor mouths are the hall's wall below, not a barrier. Door _i9i, flagged narrow, is fine: its 10 px opening is the 3 yalm way the brief measures, and the bridge leads straight to it. The dot of the Lift leader crowds the lift's circle. The game's west, east and south corridors are missing here (data)."
    },
    "summary": "The north rooms, the loop corridor and the round hall are drawn cleanly and agree with the heights and the texture: walls join, every doorway is open, and the two storeys of the hall can be told apart. The west, east and south groups of the game's map and its way to Beaucedine Glacier are missing, because this map's data has no geometry for them; that is for the owner. Otherwise only a blemish at the lift is left."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:28Z",
+   "reviewed": {
+    "decor.svg": "5fa28a0d0e7c76a4aa57cd8de0a34739ad2117fd",
+    "drawing.svg": "bfc34ac322135055fd3c417fefb49f2bc178db81",
+    "labels.json": "9cf5a6fa9b800a9717242d89beff88e44d1da225",
+    "map.svg": "a7ad5dbe9835378b18e9f6b9e6b5770b3a825434"
+   },
+   "coverage": {
+    "H-7": "Unchanged: rooms, passage, corridor and doorways are clean.",
+    "I-7": "Unchanged: the loop corridor is whole, its walls closed at the corners.",
+    "H-8": "The lift's circle is now empty and clear. The report says the Lift leader ends on the circle's stroke: that is what F002 asked for, and it reads as pointing at the lift. Door _i9i, flagged narrow, is fine: 10 px is the 3 yalm way the brief measures.",
+    "G-12": "Empty paper, as it should be: the name Beaucedine Glacier is gone with nothing left of it."
+   },
+   "summary": "The map shows the north rooms, the loop corridor and the two storeys of the round hall cleanly, with every way open. The three answers of the decorator hold. The other groups of the game's picture belong to other maps of the zone, so their absence here is right, and nothing is left to mend."
   }
  ],
  "findings": [
@@ -37,7 +55,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 1,
    "title": "Three of the four groups of rooms, and the way to Beaucedine Glacier, are not in this map's data",
@@ -49,6 +67,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The zone review (F003) found that the game prints one picture for 9/8, 9/9, 9/10, 9/11 and this map. That agrees with the zone view, where the other groups stand round other towers. This map rightly shows only its own north group and hall, and the name Beaucedine Glacier is gone."
     }
    ]
   },
@@ -67,7 +92,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The dot of the Lift leader makes a target of the lift's circle",
@@ -89,6 +114,13 @@
      "changed": [
       "lift"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The dot is gone, the leader stops at the west side of the circle, and the circle is empty and easy to make out."
     }
    ]
   },
@@ -118,6 +150,13 @@
      "changed": [
       "exit.beaucedine"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label exit.beaucedine is out; its place is plain paper and no other name points to a way that is not there."
     }
    ],
    "agent": "decorator",
@@ -135,7 +174,7 @@
    "category": "wrong",
    "title": "Beaucedine Glacier is named where no way leads out",
    "text": "The label stands alone at (925, 1537), 450 px from the nearest floor, with no passage and no arrow. This map has no exit: exits.json is empty, and its floor is the north rooms, the north-east loop and the round hall. The game prints one picture for 9/8, 9/9, 9/10, 9/11 and this map; the passage to the glacier stands on 9/8. A player here would look for a way out that is not there. Right: take the label exit.beaucedine out.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -163,6 +202,13 @@
      "changed": [
       "lift"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Lift is now in light italics, type door, at the same place, clear of walls and grid lines."
     }
    ],
    "agent": "decorator",
@@ -180,7 +226,7 @@
    "category": "design",
    "title": "Lift is lettered in another style than on the other maps",
    "text": "Bold and dark here (type callout); 9/4, 9/13 and 9/15 set it in light italics (type door). Use type door; the place and the leader are fine.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
