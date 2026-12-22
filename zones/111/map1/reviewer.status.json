@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -79,8 +79,82 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "a43f69d515e9b8364a40a81a7cc6a60bfcdb5324",
+      "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
+      "labels.json": "8ceb31e61fcb6bc263fdc9c4a748d69609ea3bf3",
+      "map.svg": "0c084de61ca78a2312f77143e44d68a8c933f158"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "agent": "compose",
+       "cell": "K-6/c3",
+       "severity": "med",
+       "category": "design",
+       "title": "The sea fades out before it reaches its coast line"
+      },
+      {
+       "id": "F005",
+       "agent": "data",
+       "cell": "H-6/a3",
+       "severity": "med",
+       "category": "correctness",
+       "title": "Seven exits say (Map #1) without a source"
+      },
+      {
+       "id": "F006",
+       "agent": "data",
+       "cell": "H-8",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The zone's name is spelled differently from the game's map"
+      },
+      {
+       "id": "F007",
+       "agent": "decorator",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Two leaders start in the middle of their tower and cover its drawing"
+      }
+     ],
+     "notes": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-21",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "72cf6f37ca676651ec9d66f7e0dee00a0c3741b9",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     },
+     "cartographer": {
+      "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "72cf6f37ca676651ec9d66f7e0dee00a0c3741b9",
+      "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     },
+     "decorator": {
+      "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
+      "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "72cf6f37ca676651ec9d66f7e0dee00a0c3741b9",
+      "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -93,6 +167,16 @@
    "by": "reviewer",
    "at": "2026-12-21",
    "what": "loop 1 review 1: open for the roles: 1 med, 2 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 2: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 completed: review 2: no open med+"
   }
  ]
 }

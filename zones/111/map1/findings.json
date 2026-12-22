@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "111",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -58,6 +58,62 @@
     "K-6": "basin edge closed at the south-east; the sea fades before the coast line"
    },
    "summary": "The floor, the six terraces, their ramps and the exits agree with the heights, the walkable floor and the game's map; no wall closes a way. What is left is in the labels and the sea: the long arrow of the middle Pso'Xja tower misleads, the sea stands off from its coast line, and the arrival map numbers are unchecked."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T01:27Z",
+   "reviewed": {
+    "decor.svg": "a43f69d515e9b8364a40a81a7cc6a60bfcdb5324",
+    "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
+    "labels.json": "8ceb31e61fcb6bc263fdc9c4a748d69609ea3bf3",
+    "map.svg": "0c084de61ca78a2312f77143e44d68a8c933f158"
+   },
+   "coverage": {
+    "H-8": "arrow now starts at the stairway of the middle tower; leader goes from the tower to its label, its dot sits on the tower",
+    "I-8": "unchanged and clean; ramp open, arrow of the east tower leaves from its stairway",
+    "H-9": "unchanged; pit, ramp and cliffs right",
+    "I-9": "unchanged; ramp and canyon mouth open",
+    "F-8": "unchanged; way to the west tower open",
+    "G-8": "unchanged; ramp at (880,1050) open",
+    "F-9": "leader of the southwest tower crosses the road without an arrow head, reads as a leader",
+    "G-9": "short arrow at the stairway right; the leader and its dot run over the tower",
+    "G-6": "road unchanged; label above it clear",
+    "H-6": "leader of the middle tower ends under its label, no arrow head any more",
+    "G-7": "unchanged; upper terrace and ramp mouth right",
+    "H-7": "leader crosses the terraces, reads as a leader; cliffs right",
+    "J-8": "unchanged; leader of the east tower easy to follow",
+    "K-8": "coast line now meets the cliff corner; sea still fades beside it",
+    "J-9": "unchanged; terrace and shore clean",
+    "K-9": "second coast line now starts on the cliff corner; sea still fades beside it",
+    "I-6": "unchanged; label of the north tower clear of the wall below it",
+    "J-6": "unchanged; ramp open between its two lines",
+    "I-7": "unchanged; north tower, stairway and arrow in line",
+    "J-7": "unchanged; pit and canyon right",
+    "I-4": "unchanged; closed basin behind the gate",
+    "J-4": "unchanged; gate tunnel open to the north",
+    "I-5": "unchanged; gate front meets the cliff",
+    "J-5": "unchanged; gate front and fang feet right",
+    "E-6": "unchanged; arrow to Xarcabard in line with the road",
+    "F-6": "unchanged; road to Xarcabard open",
+    "F-7": "unchanged; west tower and its stairway right",
+    "F-10": "unchanged; canyon basin open north and south",
+    "G-10": "unchanged; pit and closed ledge right",
+    "F-11": "unchanged; road bends right",
+    "G-11": "unchanged; label of the south tower clear",
+    "H-10": "unchanged; south tower and canyon right",
+    "I-10": "unchanged; canyon open",
+    "H-11": "unchanged; road to Batallia Downs clean",
+    "I-11": "unchanged; bend joined",
+    "D-10": "unchanged; tunnel open at its end",
+    "E-10": "unchanged; tunnel even in width",
+    "E-11": "unchanged; bend joined",
+    "J-10": "unchanged; south edge joined",
+    "K-10": "unchanged; sea still fades before the coast line",
+    "K-5": "unchanged; sea still fades before the coast line",
+    "K-6": "unchanged; basin edge closed, sea still fades before the coast line"
+   },
+   "summary": "The three open findings of the decorator are fixed: both tower arrows start at their stairways and the coast lines meet the cliff. Floor, cliffs and exits are as before and right. One new blemish is left for the decorator, two leaders that run over their towers; the fading sea and the arrival map numbers wait for the owner."
   }
  ],
  "findings": [
@@ -76,7 +132,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The arrow of the middle tower does not start at the tower and runs 226 px over other terraces",
@@ -98,6 +154,13 @@
      "changed": [
       "exit.zone_line:z33g"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow is 26 px long and starts at the stairway at x 1008; a leader without a head goes to the label. That it crosses the terraces cannot be avoided from there."
     }
    ]
   },
@@ -116,7 +179,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The arrow of the southwest tower crosses the road to Ranguemont Pass",
@@ -138,6 +201,13 @@
      "changed": [
       "exit.zone_line:z33e"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow is 26 px long and stays at the stairway; the line over the road is now a leader without a head."
     }
    ]
   },
@@ -157,7 +227,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The two coast lines stop 4 px short of the cliff",
@@ -180,6 +250,13 @@
       "coast-1",
       "coast-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "coast-1 ends at (1353,983) and coast-2 starts at (1386,1193), both on the cliff's corners; no gap shows."
     }
    ]
   },
@@ -210,6 +287,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose drew the sea as before: plain paper still lies between the coast lines and the sea."
     }
    ]
   },
@@ -246,6 +330,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "All seven labels still read (Map #1), and labels.json still calls the number not resolved."
     }
    ]
   },
@@ -270,6 +361,44 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "brief.md still has Beaucidine; the game's map prints BEAUCEDINE."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "decorator",
+   "cell": "H-8/b4",
+   "box": [
+    988,
+    1054,
+    1024,
+    1088
+   ],
+   "ids": [
+    "exit.zone_line:z33g",
+    "exit.zone_line:z33e"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "Two leaders start in the middle of their tower and cover its drawing",
+   "text": "The leader of the middle tower starts with its dot at (1008,1071), and that of the southwest tower at (880,1200): both dots and the first piece of line lie over the tower's own lines, and svgq.py leaders names tower-middle and tower-southwest as crossed. Right: the dot just beside the tower, as the east tower has it (18 px from the centre), at the side the leader leaves from, for example (990,1071) and (862,1183). Move the leader's start only; the arrow and the label are right where they are. Also in: G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
