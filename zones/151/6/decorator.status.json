@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f285627e804ea3d73371f0e7f824edd4845deb86",
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names-printed",
+   "text": "The game's map prints no name here except the zone title, so the only label is the exit to the Altar Room. The north-east and east ways lead to other maps of this zone; no file here gives them a name, so they have none.",
+   "applies_to": {
+    "box": [
+     820,
+     840,
+     1220,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "faint-gallery-line",
+   "text": "The thin brown lines along the middle of the gallery follow a faint line the game's map draws there. They are drawn as detail, not as a wall or a ledge: people walk across them.",
+   "applies_to": {
+    "box": [
+     970,
+     905,
+     1142,
+     1076
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "palms-added",
+   "text": "The eight brown stars in the garden are the palms of the gallery texture picture; the game's map does not draw them. The palm stencil is about twice the size of the largest palm here, so each is a small plain star.",
+   "applies_to": {
+    "box": [
+     966,
+     928,
+     1116,
+     1074
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gallery-drop",
+   "text": "The gallery's scalloped edge is an open drop of about 16 yalms to the garden along its whole length. It has no one-way mark: nothing here shows one place where people go down, and the game's map marks none.",
+   "applies_to": {
+    "box": [
+     964,
+     918,
+     1130,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "f285627e804ea3d73371f0e7f824edd4845deb86",
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   },
+   "outputs": {
+    "decor.svg": "70773deeb8eb59cf2b3c1316232128ec47710566",
+    "labels.json": "82742df0caba27b982780cbfc4b0c100ab1a4d75"
+   }
+  }
+ ]
+}
