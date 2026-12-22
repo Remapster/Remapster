@@ -1,0 +1,94 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/8",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:13Z",
+   "reviewed": {
+    "decor.svg": "a6f5aab01f829183eff0aef8cc39a2663af2c286",
+    "drawing.svg": "0f95b7d36c00d033f288557a74647a2db3798ff4",
+    "labels.json": "126393ba359f01f39017457097fcd634a9f6f980",
+    "map.svg": "841f617e7a3e3cb07505f4ebeebd0da5c0aaef6a"
+   },
+   "coverage": {
+    "G-7": "north-west loop: both legs open into the upper west room, inner block closed, as on the game's map; no data here, handoff judged fine",
+    "H-7": "two north rooms joined by an open way, hall runs open to the hub, long north-east room as on the game's map; corners join",
+    "G-8": "both west rooms open to each other, to the loop and to the hall; corners join",
+    "H-8": "round hub, four halls open; the thin arcs over their mouths complete the circle",
+    "I-7": "north-east loop: both legs open to the long room, inner block closed, as on the game's map; no data here, handoff judged fine",
+    "I-8": "east hall and both east rooms open to each other; corners join, long lower room as on the game's map",
+    "H-9": "south rooms open to each other, to the hall and to the way to the stairs; traced stub wall-tcb648 at the doorway is a jamb, rightly left out",
+    "I-9": "south-east loop: both legs open into the long east room, inner block closed, as on the game's map; no data here, handoff judged fine",
+    "G-9": "the way from the south room turns the corner into the stairs, open and clean; pillars left out as on the game's map",
+    "G-10": "straight staircase, both walls whole, though the traced lines had only pieces; the two short traced strokes across it (wall-te9d4e, wall-t82102) are rightly not drawn",
+    "G-11": "stairs stay open at the zone line, the way fades out and the arrow starts where it ends, as on the game's map; the landing past the zone line is left out, fine"
+   },
+   "summary": "The map follows the game's own map closely: round hub, four halls, eight rooms, three loops and the staircase, all open to each other, with walls that join. The loops and the long rooms are not in this map's data but are on the game's map, so they are right to draw. What is left is small and for the owner: a spelling in the exit data, and the empty ornaments layer (no banner, no compass)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "data",
+   "cell": "G-11/c1",
+   "box": [
+    883,
+    1344,
+    909,
+    1376
+   ],
+   "ids": [
+    "exit.zone_line:z098"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The exit data spells Beaucedine as Beaucidine",
+   "text": "exits.json and brief.md name exit z098 'Beaucidine Glacier'. The game's map prints 'Beaucedine Glacier', and the label on the drawn map already reads so. Right is 'Beaucedine Glacier' in the exit data too; nothing on the map has to change.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "compose",
+   "cell": "G-7",
+   "box": [
+    560,
+    190,
+    1500,
+    390
+   ],
+   "ids": [
+    "ornaments.gen"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "No title banner and no compass on the map",
+   "text": "The game's map has the banner PSO'XJA at the top (about 560-1490, 195-390) and a compass at the bottom right (about 1540-1925, 1480-1925). In map.svg the layer ornaments.gen is empty, though style-sheet.md lists banner and compass for it. If another step adds them later, withdraw this; otherwise compose should write both.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
