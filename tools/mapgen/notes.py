@@ -37,8 +37,8 @@ Other kinds (`draw`, `confirm`, `note`, ...) are read by the role and by the edi
 An editor's `text` is an instruction in their own words: it may give px of the 2048 px map, map units or only
 directions. Nothing converts it (layout.px_gloss adds the px of a position marked as map units in the sandboxes).
 
-Feedback is input to the roles, so it passes the same leak check as the agent's sandbox (sandbox.TRACES): no Spalose art
-and no description of his map of the zone.
+Feedback is input to the roles, so it passes the same leak check as the agent's sandbox (sandbox.TRACES): none of the
+hand-drawn maps and no description of one. An editor's name is no leak.
 
 The editor approves by merging the map's pull request (SPEC 21): a role's outputs that are the files on origin/master are
 approved, others are pending (`pending`). Nothing records that. `approve` is for the editor, to approve outputs no merge
@@ -419,7 +419,7 @@ def record_run(bundle, role, what, handoff=None, accepted=None):
 
 def leaks(doc, where=''):
     """[(where, match)] for each string in a notes or status document that draws on the art (sandbox.TRACES), keys
-    included. The `by` fields are skipped: whoever signs an entry, someone named Spalose included (SPEC 21)."""
+    included. The `by` fields are skipped: whoever signs an entry (SPEC 21)."""
     from .sandbox import TRACES
     out = []
     if isinstance(doc, dict):

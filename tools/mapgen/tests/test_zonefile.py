@@ -78,6 +78,21 @@ class Writing(unittest.TestCase):
                 fh.write(Z.text(doc))
             self.assertEqual(Z.write(client, [900], d), [])
             self.assertEqual(Z.load(900, d), doc)
+            self.assertIs(doc['wade'], True)                                 # written once, by the number of maps
+            Z.set_style('900', 'battlefield', 'city', False, repo=d)
+            Z.set_style('900/101', 'world', repo=d)
+            self.assertEqual(Z.write(client, [900], d), [])
+            self.assertEqual([Z.style_of(k, d)[:2] for k in ('900/1', '900/101')], [('battlefield', 'city'), ('world', 'world')])
+
+    def test_every_zone_has_a_type(self):
+        for p in glob.glob(os.path.join(REPO, 'zones', '*', 'zone.json')):
+            doc = Z.load(int(p.split(os.sep)[-2]), REPO)
+            for x in (doc, *doc['maps']):
+                if x is doc or 'type' in x:
+                    self.assertIn(x.get('type'), Z.TYPES, p)
+                    self.assertEqual(x.get('type') == Z.BATTLEFIELD, 'look' in x, p)
+                    self.assertIn(x.get('look', 'city'), Z.LOOKS, p)
+            self.assertIsInstance(doc.get('wade'), bool, p)
 
     def test_the_committed_ones(self):
         """Every zone.json is as it is written, each map once, and every mark names a map there is."""

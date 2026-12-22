@@ -371,6 +371,10 @@ def main(argv=None):
     p.add_argument('--agent-id', help='run note: the id of a session started by hand')
     p.add_argument('--sweep', action='store_true', help='archive: every run that has ended and whose map pull request has '
                    'merged (origin/master as last fetched), then the oldest archives while the work root is too full')
+    p.add_argument('--type', choices=zonefile.TYPES, help='zones: the type of a zone (85) or of one map (85/1), which the style '
+                   'guide goes by')
+    p.add_argument('--look', choices=tuple(zonefile.LOOKS), help='zones: the type whose look a battlefield takes')
+    p.add_argument('--wade', choices=['on', 'off'], help='zones: whether the water can be walked through')
     p.add_argument('--smoke', action='store_true', help='doctor: also ask claude for one short answer')
     p.add_argument('-v', action='store_true', help='log each step to stderr')
     a = p.parse_args(argv)
@@ -378,6 +382,14 @@ def main(argv=None):
         p.error(f'--role {a.role}: only for findings list')
     a.role = a.role or (None if a.stage == 'findings' else 'cartographer')
     logging.basicConfig(level=logging.INFO if a.v else logging.WARNING, format='%(message)s')
+    if a.stage != 'zones' and (a.type or a.look or a.wade):
+        p.error('--type, --look, --wade: only for zones')
+    if a.stage == 'zones' and (a.type or a.look or a.wade):
+        if not a.maps:
+            p.error('zones <zone or map> ... --type T [--look L] [--wade on|off]')
+        for m in a.maps:
+            print('\n'.join(zonefile.set_style(m, a.type, a.look, a.wade and a.wade == 'on')))
+        return 0
     if a.stage == 'zones':
         for path in zonefile.write(Client(a.client), [int(z) for z in a.maps]) or ['every zone.json is up to date']:
             print(path)
@@ -478,6 +490,8 @@ def main(argv=None):
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'up to date'))
             print(f'{m}: setup: {notes.stale_data(Bundle(m))}')
+            for line in zonefile.style_lines(Bundle(m)):
+                print(line)
             for line in pending_lines(Bundle(m)):
                 print(f'{m}: {line}')
             print(f'{m}: reviewer: {review.summary(Bundle(m)) or "never reviewed"}')
@@ -690,7 +704,7 @@ def main(argv=None):
         else:
             r = run_stage(a.stage, Bundle(m), client)
         if a.stage == 'setup':
-            print(f'{m}: setup is done, frame to brief')
+            print('\n'.join([f'{m}: setup is done, frame to brief', *zonefile.style_lines(Bundle(m))]))
         if a.stage == 'check':                    # a report for the editors: it fails nothing (plan A.4)
             print(f'{m}: report {os.path.join(Bundle(m).root, "check", "report.md")} (gates for the editors: '
                   + ', '.join(f'{k} {"ok" if r["gate"].get(k) else "missed"}' for k in r['gate_enforced']) + ')')

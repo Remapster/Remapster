@@ -5,6 +5,7 @@ import os
 
 import numpy as np
 
+from . import zonefile
 from .bundle import zone_dir
 
 SETTINGS = 'settings.json'          # in the map's folder of zones/
@@ -26,23 +27,18 @@ DEFAULTS = {
     'cell_height': 0.1,
     'agent_height': 2.0,
     'climb': 1.0,
-    'wade': None,          # water spans passable; None = on in fields, off in towns and dungeons
+    'wade': None,          # water spans passable; None = from zone.json (zonefile.wade_of)
     'max_drop': 0.0,       # one-way drops up to this height; 0 = off
     'min_piece': 4.0,      # m.u.^2: smaller level regions take their neighbour's level
     'min_unreached': 25.0,  # m.u.^2: smallest unreached floor component listed
     'min_wall': 0.5,       # m.u.^2: smallest wall-between-floors component cut from the fill
     'min_inner_edge': 1.0,  # map units: shorter inner-edge lines are dropped
     'cut_above': 3.0,      # yalms above the cut surface that the level renders keep
-    'theme_kind': None,    # town | field | dungeon; None = from ZONE_KIND
+    'theme_kind': None,    # town | field | dungeon; set from the map's type in zone.json (zonefile.LOOKS)
     'art_style': None,     # line | field | dark; None = from ART_STYLE
     'client_style': 'auto',  # mask style for the game map; auto = dark if the map's border is dark, else line
     'water_terrain': 9,
 }
-
-# Towns draw straight built walls and no hillshade (style sheet). Zones not listed are fields or dungeons by the
-# number of map records (one record: field; several: dungeon).
-TOWNS = {26, 48, 50, 53, 80, 87, 94, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245,
-         246, 247, 248, 249, 250, 252, 256, 257, 280, 281}
 
 # Art styles for the compare (POC compare.py): 'line' parchment line drawings, 'field' filled regions, 'dark'.
 ART_STYLE = {100: 'field', 101: 'field', 102: 'field', 103: 'field', 104: 'field', 114: 'dark', 132: 'field',
@@ -65,16 +61,19 @@ def load_settings(map_key, repo='.'):
         return json.load(fh)
 
 
-def effective(map_key, zone, n_records, repo='.'):
-    """DEFAULTS with zone-derived values filled in and the map's settings file merged on top."""
+def effective(map_key, zone, n_records, repo='.', drawn=None):
+    """DEFAULTS with the values the zone gives filled in and the map's settings file merged on top. `drawn`: the frame.json
+    of a map that has a drawing, which keeps the look and the wading it was drawn with."""
     params = copy.deepcopy(DEFAULTS)
-    params['theme_kind'] = 'town' if zone in TOWNS else ('dungeon' if n_records >= 3 else 'field')
     params['art_style'] = ART_STYLE.get(zone, 'line')
     params.update(load_settings(map_key, repo).get('params', {}))
+    look = zonefile.style_of(map_key, repo)[1]
+    params['theme_kind'] = drawn['params']['theme_kind'] if drawn else zonefile.LOOKS[look]
     if params['reach'] is None:
         params['reach'] = 'off' if n_records >= 3 else 'on'
     if params['wade'] is None:
-        params['wade'] = params['theme_kind'] == 'field'
+        wade = drawn['params']['wade'] if drawn else zonefile.wade_of(map_key, repo)
+        params['wade'] = zonefile.wades(look, n_records) if wade is None else wade
     return params
 
 

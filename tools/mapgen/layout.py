@@ -373,6 +373,14 @@ def _piece_from_px(piece, doc, wrong):
 
 # ---- writing ---------------------------------------------------------------------------------------------------------
 
+SHADES = ('edge_glow', 'mountain_wash')         # the shading of stencils: no role draws with them (style guide)
+
+
+def role_css(css, had=''):
+    """px_css for a role that draws: without SHADES, but for those its earlier file (`had`, the text) has."""
+    return re.sub(r'^\.rm-[fc]-(%s)\{[^}]*\}\n' % '|'.join(SHADES), lambda m: m[0] if m[1] in had else '', px_css(css), flags=re.M)
+
+
 def px_css(css, classes=None):
     """The rules of tokens.css an agent may use: the px strokes, the fills and the stroke colours (or only `classes`)."""
     rules = re.findall(r'^\.(rm-[sfc]-[A-Za-z0-9_-]+)(\{[^}]*\})', css, re.M)
@@ -380,7 +388,7 @@ def px_css(css, classes=None):
 
 
 CARTOGRAPHER_CLASSES = ('rm-f-floor_built', 'rm-f-floor_field', 'rm-s-wall_built', 'rm-s-wall', 'rm-s-water_edge',
-                        'rm-s-detail')
+                        'rm-s-detail', 'rm-f-paper')          # paper: a covered way through rock
 
 
 def _document(css, body):

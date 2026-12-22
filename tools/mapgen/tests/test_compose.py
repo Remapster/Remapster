@@ -14,6 +14,7 @@ import unittest
 from unittest import mock
 
 import numpy as np
+import shapely
 from PIL import Image
 from scipy import ndimage
 from shapely.geometry import box
@@ -591,6 +592,14 @@ class ComposeTests(unittest.TestCase):
                                'class="rm-m-detail" d="M220,60 L260,60 M220,80 L260,80"/></g></svg>')
         self.assertEqual((parent_id(root, 'passage'), by_id(root, 'passage').get('class')),
                          ('terrain.gen.walkable-L0', 'rm-f-paper'))
+        clip = shapely.Polygon(SR.element_rings(by_id(root, 'rm-clip-tone')[0])[0][0])       # no tone and no hillshade on it
+        whole = shapely.Polygon(SR.element_rings(by_id(root, 'rm-clip-floor')[0])[0][0])
+        self.assertTrue(whole.contains(shapely.Point(240, 70)))
+        self.assertFalse(clip.contains(shapely.Point(240, 70)))
+        shaded = [e for e in root.iter() if isinstance(e.tag, str) and e.get('id') in ('tone', 'tone.light', 'hillshade')]
+        self.assertTrue(shaded)
+        self.assertEqual({e.get('clip-path') for e in shaded}, {'url(#rm-clip-tone)'})
+        self.assertIsNone(by_id(self.fade_of(PLAIN)[0], 'rm-clip-tone'))
         self.assertEqual((parent_id(root, 'rim'), by_id(root, 'rim').get('class')), ('walls.gen.L0', 'rm-m-detail'))
 
     def test_hide_hook(self):

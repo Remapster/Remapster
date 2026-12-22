@@ -1,6 +1,6 @@
 # Map style sheet
 
-This is how a generated map should look so it sits next to Spalose's hand-drawn maps without standing out. The generator writes exact geometry (walkable area, walls, steps, water, height); this page says how to ink it.
+The measurements behind the look of a generated map: line widths, colours, fonts, shading values, layers and stencils, and how they become tokens. **The rules on how a map looks are in the style guide**, [`.claude/skills/remapster-style-guide/`](../../.claude/skills/remapster-style-guide/SKILL.md); no role reads this page.
 
 It is a first draft for Spalose to correct. Every value is in [`tokens.json`](../../assets/style/tokens.json), which is what the scripts read. Values marked **guess** are mine; the rest I measured off `addons/remapster/img/maps` with [`measure.py`](../../tools/style/measure.py) (output in [`measured.json`](../../assets/style/measured.json)) or took from the ornament theme. The sheet [`preview.png`](../../assets/style/preview.png) shows all of it next to crops of the real maps.
 
@@ -12,16 +12,16 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 
 | line | width | colour | cap, join | used for |
 |---|---|---|---|---|
-| wall | 4 px (3-5 with wobble) | ink `#432206` | round, round | edge of the walkable area in fields and dungeons, coasts |
-| wall_built | 3 px | ink | square, miter | edge of the walkable area in towns |
-| step | 2 px | ink | round, round | steps and ledges inside the walkable area, stair treads |
+| wall | 4 px (3-5 with wobble) | ink `#432206` | round, round | edges on natural ground, coasts |
+| wall_built | 3 px | ink | square, miter | edges on laid floor |
+| step | 2 px | ink | round, round | no longer used: the map draws no stairs |
 | building | 3 px | ink | square, miter | building outlines |
 | water_edge | 2 px at 60% | ink | round, round | water inside the walkable area (ponds, the Bastok river); open sea has no outline of its own, its coast is a wall (**guess**) |
 | decoration | 2 px | ink_deco `#7e522e` | round, round | tufts, hills, mountain outlines |
 | detail | 1.5 px | ink_deco | round, round | fine lines inside stencils |
 | grid | 2 px | grid `#ae8259` | butt | the lettered grid |
 | leader | 2 px | label `#6e4523` | butt | label leader lines |
-| trail | 2 px dashed 7/5, 60% | ink_deco | butt | dashed trails: two dashed lines 8 px apart over a paper band (Yuhtunga, Western Altepa) |
+| trail | 2 px dashed 7/5, 60% | ink_deco | butt | trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band) and every other dashed line |
 
 How I measured: dark runs across the lines in fixed boxes. Castle Oztroja's walls are 4 px in 70% of the runs; Southern San d'Oria's walls and building outlines are mostly 3 px; leaders and grid lines are 2 px in 97% of runs. Field coasts (Valkurm Dunes) spread from 2 to 6 px, most often 3-4 px, because they are drawn by hand.
 
@@ -78,30 +78,32 @@ What surprised me: the maps are nearly monochrome. Snowfields, deserts and grass
 
 ## Fills and hatching
 
-- **Walkable area, towns, dungeons, interiors.** Flat `floor_built`, no glow.
-- **Walkable area, fields.** `floor_field` with an ochre band inside the edge, about 20 px wide, fading inward (filter `rm-edge-glow`). This band is the strongest part of the field look; Beaucedine and Bibiki Bay show it best. The width is **by eye**.
+Which fill goes where is in the style guide. The values:
+
+- **Laid floor.** Flat `floor_built`, no glow.
+- **Natural ground.** `floor_field`. The hand-drawn maps have an ochre band inside the edge, about 20 px wide, fading inward (filter `rm-edge-glow`); Beaucedine and Bibiki Bay show it best. The width is **by eye**, and generated maps do not have the band yet.
 - **Sea and lakes.** Plain wash, no lines. Where the wash meets open paper (outside the map) its edge is blurred about 12 px (`rm-soft-edge`); where it meets a coast the coast line covers it.
-- **Ponds, farms.** Small green washes; ponds get a `water_edge` line.
-- **Cliffs.** The wall line on top, with `cliff-edge` ticks repeated every 32 px along it on the downhill side. The art itself marks cliffs only with the thick edge and the glow, so the ticks are optional.
-- **Mountains.** Single peaks and ranges use the `mountain` and `hill` stencils, which match the art (Mount Yuhtunga, Bibiki Bay, Buburimu). For large relief outside the walkable area there is a hachure pattern, `rm-hatch-mountain`.
-- **Forest.** Scatter `tree`, `conifer`, `canopy` or `palm` stencils at 30-60 px spacing with small random size (90-110%) and no rotation. `rm-hatch-forest` is a fallback.
+- **Ponds, farms.** Small green washes.
+- **Cliffs.** `cliff-edge` ticks repeat every 32 px. The art itself marks cliffs only with the thick edge and the glow.
+- **Mountains.** Single peaks and ranges use the `mountain` and `hill` stencils, which match the art (Mount Yuhtunga, Bibiki Bay, Buburimu). The hachure pattern `rm-hatch-mountain` is not used.
+- **Forest.** Measured spacing of trees: 30-60 px, sizes 90-110%. `rm-hatch-forest` is not used.
 - **Water lines.** `rm-hatch-water` exists for monochrome prints and is off by default.
 
 Patterns are in px; each has a `-m` twin for the finished map (`fill="url(#rm-hatch-water-m)"`).
 
 ## Shading
 
-The generator shades from its height maps. Everything here sits in the `shading` layer, multiplied (`mix-blend-mode: multiply`) over the walkable fill and clipped to the drawn floor. Every value is a **guess** (map generator spec v2, section 10); set an opacity to 0 to turn a part off.
+The generator shades from its height maps. What the shading must show is in the style guide; these are its values. Everything here sits in the `shading` layer, multiplied (`mix-blend-mode: multiply`) over the walkable fill and clipped to the drawn floor. Every value is a **guess** (map generator spec v2, section 10); set an opacity to 0 to turn a part off.
 
 **Height tone**, every map. The main floor (the street most of the map stands on) keeps the plain floor colour. Floors below it are tinted toward `shading.height.low` (`#5a3a1a`) at 35% opacity, down to the scale's low end; floors above it are lightened toward `shading.height.light` (white) at up to `light_opacity` (0.6), up to its high end. The scale runs over the map's own walkable heights, from the 5th to the 95th percentile, but over at least `min_range` (120 yalm, Beaucedine Glacier's), so a map with little height keeps nearly one colour. The same height step means the same change above and below, unless the cartographer set the scale's ends or its main floor.
-- Towns and dungeons: each area between the drawn walls gets one flat tone from its median height, in 5 bands. The tone edges are the drawn walls. Stairs get a ramp between the two tones they join. An area that still spans more than one band (a long ramp) is banded inside.
-- Fields: 12 bands, which read as a smooth gradient.
+- City and dungeon looks: each area between the drawn walls gets one flat tone from its median height, in 5 bands. The tone edges are the drawn walls. An area that still spans more than one band (a long ramp) is banded inside.
+- World look: 12 bands, which read as a smooth gradient.
 
 This replaces the earlier rule that towns are flat: the hand-drawn Lower Jeuno looks flat, the later hand-drawn maps do not.
 
 There is no drop shadow: the owner removed it on 2026-12-17.
 
-**Hillshade**, fields only:
+**Hillshade**, world look only:
 - Light from the north-west, azimuth 315°, altitude 45°, as on old maps.
 - 18% opacity: shadow `#5a3a1a`, lit slopes `#fff6dc`, flat ground white (no change).
 - Stencils use the same light: shadow facets face south-east (rock, mountain, hut, crystal, the compass's dark halves face clockwise).
@@ -116,7 +118,7 @@ Sizes are the ornament theme's, measured from OCR boxes on the art:
 |---|---|---|
 | zone title (banner) | serif, capitals | 38 px |
 | nation header | serif, capitals | 52 px |
-| exit | serif | 42 px; sublabel "(Map #2)" 28 px |
+| exit | serif | 42 px |
 | exit in a town, town side | serif | 48 px |
 | area, street, square | serif italic | 34 px |
 | building callout | serif | 34 px |
@@ -128,14 +130,11 @@ Sizes are the ornament theme's, measured from OCR boxes on the art:
 
 Write capitals into the text itself. rsvg and Inkscape ignore CSS `text-transform`.
 
-Placement rules, from the [ornament survey](../ornaments/survey.md):
+Where a label stands is in the style guide. Measured on the hand-drawn maps ([ornament survey](../ornaments/survey.md)):
 
-- Exit labels sit about 194 px out from the exit, along the exit direction, with a thin arrow between the corridor end and the text. Town exits to fields and dungeons are red (`label_exit_field`); Mog House exits say "Residential Area" in blue.
-- Building callouts stack in tidy columns beside the town, each with a leader that runs level and bends once into the building.
-- Streets and squares sit inside the geometry, rotated along the street when the street is not level.
-- Region names have no leader and sit inside or beside their area. Sea names spread over two or three lines and follow the coast.
-- Labels never cross a wall line; leaders may.
-- Labels have no halo. They share the ink shadow.
+- An exit's label sits about 194 px out from the exit, along its direction, with a thin arrow between.
+- The leader of a building's label runs level and bends once into the building.
+- Labels share the ink shadow.
 
 ## Layers
 
@@ -148,8 +147,8 @@ Order, bottom to top, with the ids the generator writes:
 | `terrain` | both | walkable fill with glow, snow, sand, lava, vegetation; the light part of the height tone |
 | `shading` | generated | height tone, hillshade (multiply, over the fill) |
 | `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
-| `steps` | both | thin step and ledge lines, stairs, ladders |
-| `buildings` | both | buildings, towers, huts, doors, bridges |
+| `steps` | both | empty: the map draws no stairs |
+| `buildings` | both | buildings, towers, huts |
 | `decorations` | both | trees, tufts, rocks, mountains, dunes, cliff ticks |
 | `grid` | generated | grid lines, over the art and under the text, as on the hand-drawn maps |
 | `labels` | both | text ornaments from the map's `ornaments.json` |

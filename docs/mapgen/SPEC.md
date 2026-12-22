@@ -1,5 +1,7 @@
 # mapgen: spec v2
 
+**How a map looks is in the style guide**, `.claude/skills/remapster-style-guide/`. This file is how mapgen works; where a sentence here says how something looks and the guide says otherwise, the guide counts (section 37).
+
 Status (2026-12-20): v2 is built, and maps are drawn with it: `mg run` takes a map from its data to its pull request (section 29). Later sections change earlier ones; each says what it changes, and what was removed is struck through. First drafted 2026-12-14, revised after review round 1. It replaces [SPEC-v1.md](SPEC-v1.md), which was built as steps 1-5 and produced Lower Jeuno attempt 1 (its report, `245-attempt-1.md`, left git with the other run reports in section 24; it is in the history).
 
 **Removed 2026-12-19** (tooling plan, P2): `drawcheck` and `decorcheck` with their rounds, previews and calibration (`tests/calibrate.py`, `tests/scripted.py`); `check` as a step of the review loop (it is a report now, and `all` ends at `brief`); the decorator's stairs and door symbols (compose skips a `stairs` or `doors` group and names it in `compose.json` `decor_skipped`; `steps.gen.stairs` and `buildings.gen.doors` stay in the layer contract, empty); compose's stair ramps; `measure treads`; and criteria L2, L3, L4, L6, L8 and `decor` (L5 and L12 are recomputed from `svgread.py`). The only role check left is the surveyor's `extract cover`. Rooms are separate outlines, open at their doors, even where stacked rooms cross. Text that describes what was removed is struck through (~~like this~~) and kept for the record.
@@ -284,7 +286,7 @@ The agent works in a sandbox folder, `agent-in/` in the map's run folder (`<work
 | `heightmap.*` | the floor height per level; where it has no value there is no floor on that level |
 | `features.geojson` | boxes and points: doors, exits, sub-areas, markers |
 | `gallery/` | the style examples of 9.5, from other zones |
-| `style/` (copies of `docs/style/style-sheet.md`, `assets/style/tokens.json` and `assets/style/tokens.css`, and of `assets/stencils/` from the repository root, but for the door, stairs and ladder stencils, which the map does not draw, here and in `stencils.svg`: 2026-12-20) | the drawing vocabulary |
+| `style/` (copies of ~~`docs/style/style-sheet.md`,~~ `assets/style/tokens.json` and `assets/style/tokens.css`, and of `assets/stencils/` from the repository root, but for the door, stairs and ladder stencils, which the map does not draw, here and in `stencils.svg`: 2026-12-20) | the drawing vocabulary |
 | `exits.json` | the generated exit and passage-stub ornaments only, taken from `zones/<zone>/<id>/ornaments.json`, plus `docs/ornaments/format.md` |
 | `drawing.svg`, `labels.json` | its previous work, if any |
 
@@ -316,12 +318,12 @@ The agent writes `drawing.svg` and `labels.json` into `agent-in/out/`. `agent-ou
 
 | group | contents |
 |---|---|
-| `floor-L0`, `floor-L1`, ... | the walkable floor per level, simplified: filled paths with `rm-f-floor_built` or `rm-f-floor_field` |
+| `floor-L0`, `floor-L1`, ... | the walkable floor per level, simplified: filled paths with `rm-f-floor_built` or `rm-f-floor_field`, by the ground, or `rm-f-paper` for a covered way (section 37) |
 | `water` | water the map shows (`rm-f-water`, `rm-f-water_city`) |
 | `context` | faint context outside the walkable area: neighbouring roads, the gate houses (`rm-f-*`; `compose` draws the group at `fills.context.opacity`, 0.45, 2026-12-20, and gives the ways past the exits their sides and an end that fades, section 11) |
 | `interiors` | shop interiors as faint outlines (v1 Q5 stands) |
 | `buildings` | empty since 2026-12-17 (section 18) |
-| `walls` | the edges of the floor: `rm-m-wall_built` in towns and dungeons; `rm-m-wall` (natural edges, wobbled later by `compose`) and `rm-m-water_edge` in fields |
+| `walls` | the edges of the floor: `rm-m-wall_built`; `rm-m-wall` (natural edges, wobbled later by `compose`); `rm-m-water_edge` |
 | `walls-hidden` | level-0 edges under upper floors, dashed |
 | `doors` | empty since 2026-12-17 (section 18): an opening in `walls` or in the room's outline stands for the door, and the decorator puts a symbol in it (section 29); exits are left open |
 | `decorations` | empty (section 18) |
@@ -342,11 +344,7 @@ Amended 2026-12-15 (section 20): there is no `stairs` group. Stairs are the deco
 Stairs left this list on 2026-12-15: the decorator draws them (section 20).
 
 **Simplification.** This is the point of v2. ~~It is also the reference `drawcheck` measures against (9.3).~~
-- Walls are drawn as a cartographer would rule them: straight runs, clean corners, one line where the data has a ragged band.
-- In towns and dungeons, runs within 10° of the street's main axes are drawn on those axes.
-- A nook or bump may be left out when it is under 1.5 yalm deep or under 2 yalm wide.
-- Holes in the floor under 9 yalm² (posts, planters, kerbs, railing bases) are not walls and are left out.
-- Fields keep the natural shape, with nooks under 1.5 yalm smoothed.
+The rules are in the style guide (`common.md`, "Walls"; `city.md` for the long straight walls of a street).
 
 **Labels.**
 - `labels.json` holds ornament entries in the existing format, without `source`, as in v1 8.2. `compose` writes them into the `generated` section of `zones/<zone>/<id>/ornaments.json` with the rule `mapgen.agent`.
@@ -365,11 +363,8 @@ Stairs left this list on 2026-12-15: the decorator draws them (section 20).
 - write anything other than its outputs and its scratch files.
 
 **Amended for attempt 3.**
-- **The game map is the composition to follow.** What it shows, stresses and leaves out, the agent follows. The result keeps its hand-drawn look. Height shading (by `compose`) and extra lines go on top where they make the place clearer: levels, hidden walls under bridges (and the decorator's stairs). It is not a technical drawing.
-- **Town walls are fitted straight lines.** A street wall is one long line fitted to its edge, not a simplified trace. At least half of the wall length should be in straight runs of 8 yalm or more ~~(`drawcheck` warning `long walls`)~~.
-- **Sunken channels have walls.** Where the floor drops into a channel or court, its walls are drawn as their own long lines.
-- **Hidden walls under bridges.** The street edge under every upper floor is drawn all the way across in `walls-hidden` ~~(`drawcheck` warning `crossings`, from the L7 measure)~~.
-- **Thin buildings are walls** (blocks in `buildings` until 2026-12-17). A building with less than 2 yalm of floor round it is one line in `walls`, not two walls with floor between.
+- The game map as the composition, the fitted walls of a street, sunken channels and thin buildings are in the style guide.
+- **Hidden walls under bridges** go in `walls-hidden`, drawn all the way across.
 
 **Amended for attempt 4** (the attempt-3 report's ranked fixes; the rules of attempt 3 stand).
 - **Crossbars and channels.** The brief marks each upper piece that crosses the street (`structure.overlaps`, kind `crossing`; since 2026-12-21 only where it spans at most 3 yalm of height, at least half the level-0 floor under it lies an agent height or more below it, and at least a fifth of the ground round it is lower too, so a ramp or a deck beside the street is not marked). Its rooms table says which room holds two storeys of its own (a room of one sub-area where at least 50 yalm² and a quarter of its reached floor have floor an agent height above other floor). The agent draws such a piece as a plain bar in `floor-L1`, square to the street. Each of a sunken channel's two long walls is one line end to end; under a bar it goes on in `walls-hidden` instead of breaking.
@@ -755,7 +750,7 @@ Stacked spaces (a shop under a shop, a secret room under a back room) get their 
 Added 2026-12-15 after the owner accepted the extraction (section 16). Step 3 of the owner's pipeline: an agent draws the walkable areas only. Landmarks (fountains, buildings, towers, arcs), labels and leader lines are step 5. Everything in section 9 holds, except:
 
 - **Inputs.** `agent-in` places the trims' maps (`texturemap.<trim>`, `heightmap.<trim>` from `zones/<zone>/<id>/extract/`) instead of the level maps and `texturemap.full` (from the work root's cache since section 24). A map with no extraction keeps the level maps. `view.py` takes `--layer`; its height colours span the layer's walkable floor (`range.floor`), with anything higher in white.
-- **Brief.** It gains "The pictures" (each trim's reason, floor range and coverage, and the trim's `keep` and `scenery` reasons, from `trim.json`), and a Rooms table: each room's reached floor, height, box, the layer that shows it and the doors within 1 yalm. Floor behind a door lists its doors. Unreached floor touching an exit's box (within 3 yalm) is named as the way on past that exit, to be drawn in `context` for its whole length, when it lies at the height of the exit's floor and is no hillside (`brief.ways_on`; 111 and 112 had plateaus of up to 66,750 yalm² called roads, 2026-12-21). Water lists all water surface of the data that shows from above (`water.webp`), also where no floor touches it, names the empty space that picture opens beside it in one line (111: 4.9 million yalm² at made-up heights), and says `unsure` where the game map shows water on a part only. A map without doors and rooms gets no word of them. Amended 2026-12-18 (the owner's review of 230): not past a `residential` exit. It leads to the Mog House, not a road; the brief's Exits table names it "the Mog House" and asks for nothing past it, and `floor.geojson` gives the floor there the reason "past a residential exit". Like all floor past an exit it stays allowed in `context`, never required.
+- **Brief.** It gains "The pictures" (each trim's reason, floor range and coverage, and the trim's `keep` and `scenery` reasons, from `trim.json`), and a Rooms table: each room's reached floor, height, box, the layer that shows it and the doors within 1 yalm. Floor behind a door lists its doors. Unreached floor touching an exit's box (within 3 yalm) is named as the way on past that exit, to be drawn in `context` as far as the game map draws it (since section 37), when it lies at the height of the exit's floor and is no hillside (`brief.ways_on`; 111 and 112 had plateaus of up to 66,750 yalm² called roads, 2026-12-21). Water lists all water surface of the data that shows from above (`water.webp`), also where no floor touches it, names the empty space that picture opens beside it in one line (111: 4.9 million yalm² at made-up heights), and says `unsure` where the game map shows water on a part only. A map without doors and rooms gets no word of them. Amended 2026-12-18 (the owner's review of 230): not past a `residential` exit. It leads to the Mog House, not a road; the brief's Exits table names it "the Mog House" and asks for nothing past it, and `floor.geojson` gives the floor there the reason "past a residential exit". Like all floor past an exit it stays allowed in `context`, never required.
 - **Rooms.** Each room is one ~~closed~~ outline of its real floor in `interiors`, not its trigger box. ~~`drawcheck` checks it (the `rooms` row of 9.3), and L6 now needs every room to pass.~~
   - ~~Amended 2026-12-18 (the owner's review of 230, whose Tanners' Guild, sub-areas 326 and 327, got two crossing outlines): rooms stacked one above the other get ONE outline, the union of their floors, unless their shapes differ a lot. The brief and the cartographer's skill say so. The `rooms` row already takes it, since it wants 85% of each sub-area's floor inside some closed `interiors` shape, and `empty rooms` finds nothing inside it.~~
   - Amended 2026-12-19 (the owner's decision G1, G2 of the tooling plan): each room is its own outline, open at its doors and nowhere else, also when stacked rooms cross. The brief says so.
@@ -772,7 +767,7 @@ Added 2026-12-15 after the owner's review of walkable drawing 1. mapgen's agents
 **Notes and status files**, in the map's folder, one pair per role (`tools/mapgen/notes.py`):
 - `<role>.feedback.json`: instructions and things to look at for that role on this map. Each remark says who wrote it, when, why, its `kind` and, when it helps, what it `applies_to` (a sub-area id, a box, a feature id). Amended 2026-12-17 (the owner): remarks are instructions the role follows with judgement, not a rigid system. A note may give exact px ranges, none, or a direction in words; `applies_to` is required only for the kinds the tools act on, and nothing checks that an element of the output is tagged with a remark's id. Amended 2026-12-18 (the owner): a note's words are never converted, so a place an editor gives in px is never multiplied again (on 230 the decorator's copy of "the bend at about (912,1668) px" read (3648,6672)). Only a place marked as map units (`map units`, `m.u.`, `u`, `v`) gets its px added beside it, in the drawing roles' sandboxes and the brief (`layout.px_gloss`); `applies_to.box` stays in map units in the file and is converted. Since section 21 only the editors write feedback; a role hands facts forward as findings in its status file. Kinds the tools act on: `exclude` (~~drawcheck and ~~the brief expect nothing there; drawing it is not an error), `floor` (the reason a piece of floor is not walkable) and `review` (a spot `drawsheet` and `extract sheet` show close up). The brief prints the cartographer's feedback and `agent-in` places `cartographer.feedback.json`.
 - `<role>.status.json`: the role's state, decisions, handoff and history, and the git blobs of its runs' inputs, so a rerun can tell whether they changed (`notes.stale`).
-- Notes are agent inputs, so the sandbox's leak check (`sandbox.TRACES`) covers them: no Spalose art and no description of his map of the zone. `python -m tools.mapgen notes <map>` checks the format and the leak.
+- Notes are agent inputs, so the sandbox's leak check (`sandbox.TRACES`) covers them: none of the hand-drawn maps and no description of the one of this zone. An editor's name is no leak (2026-12-22): Spalose gives remarks and runs mapgen from a folder of that name. `python -m tools.mapgen notes <map>` checks the format and the leak.
 
 `zones/<zone>/<id>/settings.json` keeps only `params` (and the hide hook's `hidden`); its findings and review spots move to these files. `brief.md` is generated and moves to `build/mapgen/<map>/` (the run folder since section 24). A map with an extraction keeps its level height maps (compose's tone source) in `build/mapgen/<map>/heights/`: only the layer maps are in `zones/`.
 
@@ -860,7 +855,7 @@ The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no ru
 
 **Approval.** Only an editor approves, and approving is merging the map's pull request. Nothing records it: outputs that are the files on `origin/master` are approved, outputs that differ or were deleted are pending, and so is `map.svg` (git blobs, no network: a stale `origin/master` only delays it). `stale` and `feedback` list the pending ones. `feedback approve` is for the editors, to approve outputs no merge has brought there yet: it writes `by`, `at`, `commit`, `inputs`, `outputs` and `what` or `pr` from the files as committed. Older status files hold such approvals; their `inputs` still count for `stale`.
 
-**The leak check skips `by`.** In notes and status files, and in the findings a role leaves, the leak check (`sandbox.TRACES`) reads every key and value except the `by` fields, so someone named Spalose can sign them. The brief prints no `by`.
+**The leak check skips `by`.** In notes and status files, and in the findings a role leaves, the leak check (`sandbox.TRACES`) reads every key and value except the `by` fields, so whoever wrote an entry can sign it. The brief prints no `by`.
 
 **The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, lossless WebP. mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note.
 
@@ -1335,6 +1330,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | field | what | from |
 |---|---|---|
 | `name` (zone) | the zone's name | the first line of `addons/remapster/metadata/zones/<zone>.json` |
+| `type`, `look`, `wade`, of the zone or of one map in `maps` | city, world, dungeon or battlefield; for a battlefield the type whose look it takes; whether its water can be walked through (section 37) | an editor: `mg zones 85 --type dungeon`. `wade` is written once for a new zone |
 | `maps[].id` | the game's number | the client's map records |
 | `maps[].name` | the map's name, or null | the zone's when it has one map, else people |
 | `maps[].remapster`, `image` | its place, from 1, in `maps` of `addons/remapster/metadata/zones/<zone>.json`, and its picture in `addons/remapster/img/maps`; null without one | `addons/remapster/metadata/zones` |
@@ -1508,6 +1504,26 @@ Added 2026-12-22 (Akaden). Every thing in Remapster and mapgen has one official 
 - Sections 0, 1, 9 to 15 and the review responses, and what is told with a date or struck through, keep the words of their time: there "the owner" is Akaden, "notes" are feedback or a role's report, and a surveyor's "layer" is a trim.
 - Names nobody but the code sees keep theirs, as do the game's own words in data (`sub_area`).
 - No output changed (`Mapgen-Output: unchanged`, section 35).
+
+## 37. The style guide and the type of a map
+
+Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on how a map looks: `common.md` for all maps, `city.md`, `world.md`, `dungeon.md` and `battlefield.md` for what a type adds or does otherwise. The role guides say how a role works, `docs/style/style-sheet.md` how the tokens came to be. A rule stands in one place.
+
+**Every zone has a `type` in zone.json**, and a map may have its own (section 32). A `battlefield` also has a `look`: city, world or dungeon. `zonefile.py` reads them:
+- Where a type is missing or unknown, the map is a dungeon, and mg says so in a line. Nothing stops.
+- In `frame.json` the look is `params.theme_kind` as before: city is `town`, world is `field`, dungeon is `dungeon`. The number of the zone's maps no longer decides it, and `settings.json` no longer overrides it. `reach` still goes by that number.
+- `wade`, whether water can be walked through, is a field of its own. Each zone got the value it had; `params.wade` in a map's `settings.json` still goes first. Where it is missing, it is on in a zone with one or two maps that is no city.
+
+**A map takes its type when it is drawn from the start.** Setup writes type, look and wading into `frame.json`, and everything else reads them there. A map that has a `drawing.svg` keeps what its `frame.json` says, also when setup runs again; `mg fresh` drops the drawing, so the next run takes what zone.json says. Where the two differ, `mg stale` and setup say so in a line. It makes nothing stale.
+
+**The sandboxes.** Each role gets `style-guide/common.md` and the file of the map's type, for a battlefield also that of its look; the zone reviewer gets the file of each type among its maps. They are pinned like the role guide, and run.json notes when the guide changed during a run. `style/style-sheet.md` is no longer placed. The reviewers judge by the guide, and raise nothing it leaves open or lists as not built.
+
+**What else follows from the guide:**
+- An exit's label has no second line. The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
+- A covered way (`rm-f-paper` on a floor layer) is floor to every tool, but compose puts no height tone and no hillshade on it.
+- The brief says city, world, dungeon or battlefield, and what most walls there are. Only a city has "streets".
+- The share of walls along the main directions (L12) is asked of a city only.
+- The decorator's classes leave out `edge_glow` and `mountain_wash`, which are the stencils', unless the map's decor has them from before.
 
 ## Review responses
 

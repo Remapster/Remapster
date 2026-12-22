@@ -77,7 +77,8 @@ Data and tools:
 | `./mg check 246` | the report against the game map and SPEC 13's checks; it fails nothing, and a run no longer makes it by itself |
 | `./mg regress` | setup and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |
 | `./mg extract -h`, `./mg trim -h` | the surveyor's tools (SPEC 16) |
-| `./mg zones [<zone> ...]` | writes `zones/<zone>/zone.json` again from the client and `metadata/`; keeps the names and marks the editors gave |
+| `./mg zones [<zone> ...]` | writes `zones/<zone>/zone.json` again from the client and `metadata/`; keeps the names, marks and types the editors gave |
+| `./mg zones 85 --type dungeon [--look L] [--wade on\|off]` | the type of a zone, or of one map (`85/1`), which the style guide goes by (SPEC 37). A map takes it when it is next drawn from the start |
 | `./mg cut <zone>` | gives each object of a zone to one of its maps, finds where the maps meet, and lists what an editor should look at (SPEC 32). A map's steps do it themselves when it is missing |
 | `./mg cut <zone> move <hash or id> ... --to 3 --by WHO --why ...` | gives objects to another map in `zones/<zone>/geometry_patch.json`; `unmove`, and `map` / `unmap` for a map the game does not have (from 101) |
 | `./mg move-names [--go]` | gives this computer's runs, caches and archives the map names of 2026-12-22 (below) |

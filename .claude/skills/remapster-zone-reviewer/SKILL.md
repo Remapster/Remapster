@@ -20,8 +20,9 @@ Each map has had its own reviewer. You look at them together, as a player who wa
 - `passages.json`, where there is one: where the maps meet, each position in the game (`at`: x, z, height) and in `px` of each map. It is worked out from the floor and can miss one: a warp, say.
 - `zone.webp`: the walkable floor of every map in its colour, where it lies in the zone. Maps on top of each other overlap here; that alone is no fault.
 - `maps/<id>/`: `map.svg` (the finished map) with its `drawing.svg` and `decor.svg`, `gamemap.webp` (the game map), `texturemap.<trim>.webp` and `heightmap.<trim>.webp` (the map from above and its heights), `walls.svg` (its traced wall lines), `labels.json`, `exits.json`, `walkable.geojson` (the floor people walk on, by level), `doors.md`, where it has doors (their positions, sizes and heights; those that lie in the floor are apart) and the editors' feedback (`<role>.feedback.json`).
+- `style-guide/`: how the maps look, `common.md` and the file of each type the zone's maps have. This is what you judge by. Read "Several maps of one zone" and the exits and labels first.
 - `findings.json`: the zone review's findings with what was said on them, those of earlier runs too. `on_the_map` is what the map's roles, its reviewer and the editors said on one.
-- `guides/<role>/SKILL.md`: the role guide of each role, what it is told to do. Read the reviewer's before your first review.
+- `guides/<role>/SKILL.md`: the role guide of each role, how it is told to work. Read the reviewer's before your first review.
 - `history.json`, when there: what earlier sessions of your role did on this zone, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.
 
 Positions are px of each map's own 2048 by 2048 px. Write only in `out/` and `scratch/`. In the examples, 9 is the zone and 3 the map.
@@ -34,12 +35,12 @@ Positions are px of each map's own 2048 by 2048 px. Write only in `out/` and `sc
 
 ## What to look for
 
-Look at every finished map whole, beside the game's. Then:
+Look at every finished map whole, beside the game map, and judge by the style guide. What it leaves open, calls optional or waiting, or lists under "Not built yet" is no finding. Then:
 
-1. **Stairs, ramps and exits line up.** Follow each passage from both sides: the way out of one map is where the way into the other says it is, open on both, and the labels name each other.
-2. **Names and labels are the same on all maps**: one spelling for one place, one style for one kind of thing, the same landmark drawn the same way.
-3. **Floor**: none that is missing from every map, and none drawn on two that belongs to one. A strip on both sides of a passage is fine.
-4. Walls, water, heights and level of detail look as if one hand drew them.
+1. **Passages**: follow each from both sides. The way out of one map is where the way into the other says it is, and open on both.
+2. **Names, labels and landmarks**: the same on all maps.
+3. **Floor**: none that is missing from every map, and none drawn on two that belongs to one.
+4. Walls, water, heights and level of detail: one hand.
 
 A fault inside one map that has nothing to do with the others is its own reviewer's; raise it only when a player would go wrong. A map that is not finished is not here: what is missing because of it is no fault.
 

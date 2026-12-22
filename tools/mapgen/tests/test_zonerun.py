@@ -276,7 +276,7 @@ class Runs(Zone):
                     fh.write('<svg xmlns="http://www.w3.org/2000/svg"/>' if n == 'walls.svg' else '{}')
         self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
         box = S.folder_of(self.z, Z.ROLE)
-        for rel in ('skill/SKILL.md', 'guides/reviewer/SKILL.md', 'zone.webp', 'findings.json', 'maps/1/map.svg',
+        for rel in ('skill/SKILL.md', 'guides/reviewer/SKILL.md', 'style-guide/common.md', 'zone.webp', 'findings.json', 'maps/1/map.svg',
                     'maps/5/gamemap.webp', 'maps/3/walkable.geojson'):
             self.assertTrue(os.path.exists(os.path.join(box, rel)), rel)
         with open(os.path.join(box, 'maps', '1', 'doors.md')) as fh:                # the Doors of the map's brief

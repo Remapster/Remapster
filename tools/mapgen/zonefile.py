@@ -8,7 +8,7 @@ root's runs/ and cache/. The id is the number the game itself gives the map and 
 - `9_3` is Remapster's map 3, the way the addon's img/maps names its pictures: the commands look its game map up here
   and say which it is.
 
-    {"format": "remapster-zone/1", "zone": 9, "name": "Pso'Xja",
+    {"format": "remapster-zone/1", "zone": 9, "name": "Pso'Xja", "type": "dungeon", "wade": false,
      "maps": [{"id": 1, "name": null, "remapster": 1, "image": "9_1.png", "linked_by": "zone file id"}, ...],
      "remapster_only": [{"remapster": 2, "image": "9_2.png"}, ...]}
 
@@ -23,7 +23,11 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what the
 - `name` of a map: the zone's when it has one map, else null until an editor gives one;
 - `same_as`, `part_of`, `empty`: an editor's marks. `"same_as": "275/3"`: identical, drawn once, there. `"part_of": "50/0"`:
   drawn as part of that map. `"empty": true`: the game has the map, but no geometry of it. A marked map is not one to draw,
-  so `50` is 50/0; naming it whole (`50/1`) still works.
+  so `50` is 50/0; naming it whole (`50/1`) still works;
+- `type`, `look`, `wade`: an editor's (`mapgen zones 85 --type dungeon`), for the zone, and on a map that differs from it.
+  `type` is one of TYPES, what the style guide goes by. A `battlefield` has a `look` too: the type whose look it takes.
+  `wade`: whether its water can be walked through; `mapgen zones` writes it once for a new zone (`wades`). Only setup reads
+  them, into frame.json, and a map that is drawn keeps what it was drawn as (frame.py): so nothing here makes a map stale.
 
 Old data keeps Remapster's numbers: the addon's metadata/ and img/, and names from before 2026-12 (`map1` in old archives, old_id).
 """
@@ -39,6 +43,14 @@ FILE = 'zone.json'
 FORMAT = 'remapster-zone/1'
 KEY = re.compile(r'(\d+)(?:([/_-])(\d+))?')
 MARKS = ('same_as', 'part_of', 'empty')
+# The types of a map (the style guide's), and the name of each look in frame.json (`params.theme_kind`), which the code asks
+LOOKS = {'city': 'town', 'world': 'field', 'dungeon': 'dungeon'}
+BATTLEFIELD = 'battlefield'
+TYPES = (*LOOKS, BATTLEFIELD)
+DEFAULT = 'dungeon'                         # a zone nobody gave a type: said, never a stop
+STYLE = ('type', 'look', 'wade')            # an editor's, of a zone or a map
+UNMAPPED_CITIES = (242, 280)                # cities the game has no map of, so with no zone.json: Heavens Tower, Mog Garden
+GUIDE = '.claude/skills/remapster-style-guide'
 
 
 class NoMap(ValueError):
@@ -152,6 +164,120 @@ def entry(key, repo='.'):
     return next((m for m in (load(zone, repo) or {'maps': []})['maps'] if m['id'] == mid), {})
 
 
+# ---- the type of a map --------------------------------------------------------------------------------------------------
+
+def style_of(key, repo='.'):
+    """(type, look, what is missing) of a map by zone.json: its own `type`, else its zone's; `look` is the type itself, for a
+    battlefield its `look`. A type or look that is missing or unknown is DEFAULT, and the third part says so in a line."""
+    zone, mid = resolve(key, repo)
+    doc = load(zone, repo) or {'maps': []}
+    own = next((m for m in doc['maps'] if m['id'] == mid), {})
+    by = own if own.get('type') else doc
+    kind, look = by.get('type'), own.get('look') or doc.get('look')
+    if kind not in TYPES:
+        why = f'has the unknown type {kind!r}' if kind else 'has no type'
+        return DEFAULT, DEFAULT, f'zone {zone} {why} in zone.json: drawn as a {DEFAULT} (`mapgen zones {zone} --type ...`)'
+    if kind != BATTLEFIELD:
+        return kind, kind, None
+    if look not in LOOKS:
+        return kind, DEFAULT, f'battlefield {zone}/{mid} has no known look in zone.json: drawn as a {DEFAULT}'
+    return kind, look, None
+
+
+def zone_look(zone, repo='.'):
+    """The look of a zone as a whole (where an exit leads); DEFAULT when nothing says it."""
+    doc = load(zone, repo) or {'type': 'city' if zone in UNMAPPED_CITIES else None}
+    look = doc.get('look') if doc.get('type') == BATTLEFIELD else doc.get('type')
+    return look if look in LOOKS else DEFAULT
+
+
+def wade_of(key, repo='.'):
+    """Whether the map's water can be walked through by zone.json (its own `wade`, else its zone's), None without either."""
+    zone, _ = resolve(key, repo)
+    return entry(key, repo).get('wade', (load(zone, repo) or {}).get('wade'))
+
+
+def wades(look, n_records):
+    """`wade` where zone.json has none: on where the game has one or two maps of the zone, and in no city."""
+    return look != 'city' and n_records < 3
+
+
+def frame_style(frame):
+    """(type, look) a map is drawn as, by its frame.json. One from before types has only its look."""
+    look = next((t for t, kind in LOOKS.items() if kind == frame['params'].get('theme_kind')), DEFAULT)
+    return frame.get('type') or look, look
+
+
+def guides(styles):
+    """[(name in a sandbox, repo path)] of the style guide's files for maps of these (type, look)s: the common one and that
+    of each type; a battlefield's names its look's."""
+    names = ['common', *(n for n in reversed(TYPES) if any(n in s for s in styles))]
+    return [(f'style-guide/{n}.md', f'{GUIDE}/{n}.md') for n in names]
+
+
+def style_text(kind, look):
+    """'dungeon', 'battlefield (look: dungeon)'."""
+    return kind if kind == look else f'{kind} (look: {look})'
+
+
+def style_lines(bundle):
+    """What to say of a map's type, [] mostly: nobody gave it one, or zone.json now has another than the map is drawn as.
+    Information only: nothing is stale for it."""
+    kind, look, missing = style_of(bundle.map, bundle.repo)
+    out = [missing] if missing else []
+    if bundle.exists('frame.json') and os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
+        frame = bundle.frame()
+        was, wade = frame_style(frame), wade_of(bundle.map, bundle.repo)
+        takes = f'`mapgen fresh {bundle.map}` takes it'
+        if was != (kind, look) and not missing:
+            out.append(f'{bundle.map} is drawn as {style_text(*was)}, zone.json now says {style_text(kind, look)}: {takes}')
+        from .params import load_settings
+        if wade is not None and 'wade' not in load_settings(bundle.map, bundle.repo).get('params', {}) \
+                and wade != frame['params'].get('wade'):
+            out.append(f'{bundle.map} is drawn with wading {"on" if frame["params"].get("wade") else "off"}, zone.json now '
+                       f'says {"on" if wade else "off"}: {takes}')
+    return out
+
+
+def set_style(key, kind=None, look=None, wade=None, repo='.'):
+    """An editor's type, look or wading for a zone (`85`) or one of its maps (`85/1`), written to zone.json. Returns lines."""
+    m = KEY.fullmatch(str(key).strip())
+    zone = int(m[1]) if m else None
+    doc = load(zone, repo) if m else None
+    if doc is None:
+        raise SystemExit(f'{key}: no zone with a zone.json')
+    if m[2]:
+        mid = resolve(key, repo)[1]
+        at, name = next((x for x in doc['maps'] if x['id'] == mid), None), f'{zone}/{mid}'
+        if at is None:
+            raise SystemExit(f'{key}: {_list(zone, doc["maps"])} are the maps there are')
+    else:
+        at, name = doc, f'zone {zone}'
+    if kind:
+        at['type'] = kind
+        if kind != BATTLEFIELD:
+            at.pop('look', None)
+        elif not look and at.get('look') not in LOOKS:
+            look = DEFAULT
+    if look:
+        if (at.get('type') or doc.get('type')) != BATTLEFIELD:
+            raise SystemExit(f'{name}: only a battlefield has a look (--type battlefield --look {look})')
+        at['look'] = look
+    if wade is not None:
+        at['wade'] = wade
+    if at is doc:
+        doc = _ordered(doc)
+    atomic_write(path(zone, repo), text(doc))
+    return [f'{name}: ' + ', '.join(f'{k} {json.dumps(at[k])}' for k in STYLE if k in at)
+            + '. A map takes it when it is next drawn from the start.']
+
+
+def _ordered(doc):
+    """zone.json's fields in their order: what the editors say of the zone before its maps."""
+    top = ('format', 'zone', 'name', *STYLE)
+    return {**{k: doc[k] for k in top if k in doc}, **{k: v for k, v in doc.items() if k not in top}}
+
+
 def data_name(key, repo='.'):
     """The stem of the map's picture in the addon's img/maps (`245`, `151_1`). `9-3` for a map Remapster has no picture of, or one it shares with another map."""
     zone, mid = resolve(key, repo)
@@ -204,18 +330,21 @@ def build(zone, client, repo='.', file_ids=None):
     p = os.path.join(repo, OLD, f'{zone}.json')
     entries = (load_lenient(p).get('maps') or []) if os.path.exists(p) else []
     by = links(records, entries, file_ids)
-    had = {m['id']: m for m in (load(zone, repo) or {'maps': []})['maps']}
+    old = load(zone, repo) or {'maps': []}
+    had = {m['id']: m for m in old['maps']}
     title, maps = zone_name(repo, zone) or None, []
     for r in records:
         n, how = by.get(r.map_id, (None, None))
         was = had.get(r.map_id, {})
         maps.append({'id': r.map_id, 'name': was.get('name') or (title if len(records) == 1 else None), 'remapster': n,
                      'image': entries[n - 1].get('bg') if n else None, 'linked_by': how,
-                     **{k: was[k] for k in MARKS if was.get(k)}})
+                     **{k: was[k] for k in MARKS if was.get(k)}, **{k: was[k] for k in STYLE if k in was}})
     maps += [m for i, m in sorted(had.items()) if i not in {r.map_id for r in records}]       # an editor's own (101, ...)
     used = {n for n, _ in by.values()}
     rest = [{'remapster': n, 'image': e.get('bg')} for n, e in enumerate(entries, 1) if n not in used]
-    return {'format': FORMAT, 'zone': zone, 'name': title, 'maps': maps, **({'remapster_only': rest} if rest else {})}
+    style = {k: old[k] for k in STYLE if k in old}
+    style.setdefault('wade', wades(old.get('look') or old.get('type'), len(records)))
+    return {'format': FORMAT, 'zone': zone, 'name': title, **style, 'maps': maps, **({'remapster_only': rest} if rest else {})}
 
 
 def text(doc):
