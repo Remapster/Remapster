@@ -1,0 +1,338 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "street",
+   "why": "the streets, squares and gates, the galleries and guild halls of Laborman's Way, and the ground floor of every building",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      156,
+      76,
+      210,
+      200
+     ],
+     "h": [
+      -4.1,
+      1
+     ]
+    },
+    {
+     "source": "main",
+     "level": 2,
+     "box": [
+      156,
+      76,
+      210,
+      200
+     ],
+     "h": [
+      -4.1,
+      1
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      359,
+      287,
+      369,
+      297
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      396,
+      198,
+      416,
+      218
+     ],
+     "h": [
+      -0.5,
+      1
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa349"
+    },
+    {
+     "source": "sa352"
+    },
+    {
+     "source": "sa360"
+    },
+    {
+     "source": "sa361"
+    },
+    {
+     "source": "main",
+     "box": [
+      201.4,
+      159,
+      208.5,
+      199
+     ],
+     "h": [
+      -13,
+      -1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      179.4,
+      150,
+      198.5,
+      157
+     ],
+     "h": [
+      -13,
+      -1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      156,
+      76,
+      182,
+      106
+     ],
+     "h": [
+      -21,
+      -4.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      143,
+      158,
+      170.5,
+      191
+     ],
+     "h": [
+      -21,
+      -4.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      378,
+      190,
+      420,
+      236
+     ],
+     "h": [
+      5,
+      24
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      394,
+      195,
+      420,
+      218
+     ],
+     "h": [
+      -7,
+      -3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      359,
+      287,
+      369,
+      297
+     ],
+     "h": [
+      -9,
+      -7
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, tree crowns, arches and upper storeys over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      359,
+      287,
+      369,
+      297
+     ],
+     "h": [
+      -8.3,
+      -7.6
+     ],
+     "why": "the moat's bed under the bridge to the Residential Area: water, nobody walks there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      156,
+      158,
+      174,
+      193
+     ],
+     "h": [
+      -20.3,
+      -19.6
+     ],
+     "why": "the bed of the channel under the blacksmiths' hall: water, 8 yalms below the court"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the lower court of Laborman's Way under its galleries, the two guild workshops at -12 and the cathedral's cellar",
+   "target": [
+    {
+     "source": "sa349"
+    },
+    {
+     "source": "sa352"
+    },
+    {
+     "source": "sa360"
+    },
+    {
+     "source": "main",
+     "box": [
+      143,
+      70,
+      216,
+      200
+     ],
+     "h": [
+      -13,
+      -4.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      394,
+      195,
+      420,
+      218
+     ],
+     "h": [
+      -7,
+      -3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the galleries, guild halls and cathedral floor over the lower floors"
+    },
+    {
+     "op": "cut",
+     "h": -3.5,
+     "why": "the lawns, halls and streets above the lower court, which the street layer shows"
+    }
+   ]
+  },
+  {
+   "name": "upper",
+   "why": "the cathedral's upper storeys, over its ground floor",
+   "target": [
+    {
+     "source": "sa361",
+     "h": [
+      10.5,
+      13
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      396,
+      195,
+      418,
+      233
+     ],
+     "h": [
+      6,
+      12
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      394,
+      200,
+      412,
+      218
+     ],
+     "h": [
+      15.9,
+      18
+     ],
+     "why": "the ceiling over the cathedral's upper room (361:8, 361:21 roof), 6 yalms over its floor"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cathedral's roof and vaults over the upper storeys"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      396,
+      199,
+      406.5,
+      212.2
+     ],
+     "h": [
+      6,
+      9.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      413,
+      210,
+      416,
+      212
+     ],
+     "h": [
+      6,
+      9.2
+     ]
+    }
+   ]
+  }
+ ]
+}

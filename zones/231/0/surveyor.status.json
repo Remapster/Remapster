@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (street 0.991, lower 0.987, upper 0.990; all floor 0.980); marked not floor, in none of these shares: 168.1 m.u.² of reached floor: street.ops[1] 31.4 (the moat's bed under the bridge to the Residential Area: water, nobody walks there); street.ops[2] 54.4 (the bed of the channel under the blacksmiths' hall: water, 8 yalms below the court); upper.ops[0] 82.3 (the ceiling over the cathedral's upper room (361:8, 361:21 roof), 6 yalms over its floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
+    "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "three-layers",
+   "text": "street is the map people know: streets, squares, the wooden galleries (h 0) and guild halls (h -4) of Laborman's Way, and the ground floors. lower shows what lies under it: the court at -12 with the walks at -6 to -8 beneath the galleries, the two guild workshops 349 and 352 at -12, and the cathedral's cellar 360. upper shows the cathedral's floors at 6.5 to 11 and room 361. In lower and upper only those places count: the lawns, roofs, tree crowns and moat round them are leftovers, and their lines there are not needed.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "laborman-stack",
+   "text": "Three heights are stacked on the east side: the gallery at 0, a walk at -6 under it, and the court at -12 to the west. In street the gallery covers the walk; take the walls beneath from lower. White slits along the galleries and stairs in street are gaps in the picture where the cut runs between two heights, not holes in the floor.",
+   "applies_to": {
+    "box": [
+     179,
+     149,
+     209,
+     200
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "guild-roofs",
+   "text": "In street the dark squares at the workshops 349 (149-170, 85-100) and 352 (147-165, 179-194) are the workshops' own ceilings, not floor. Their floors are in lower.",
+   "applies_to": {
+    "box": [
+     143,
+     76,
+     171,
+     195
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rooms-350-351",
+   "text": "Rooms 350 and 351 show 94 to 95% in all: the hall's outer shell (uwa_r_gild01) and wall tops cover a thin rim of their floors. Their shape can be read in street. The pale rounded patch in each is one floor picture lying over another, not a wall.",
+   "applies_to": {
+    "box": [
+     143,
+     72,
+     171,
+     178
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "consulate-patches",
+   "text": "The grey wedge in room 357 (Consulate of Bastok) is two floor surfaces at the same height, 2.0. It is no edge: draw the room like 356 and 358.",
+   "applies_to": {
+    "box": [
+     327,
+     298,
+     349,
+     322
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "cathedral-ceiling",
+   "text": "The data gives room 361 a second storey at about 17. It is the ceiling over the room, so it is marked as no floor and cut away: room 361 has one floor, at 11.",
+   "applies_to": {
+    "box": [
+     394,
+     200,
+     412,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "channel-beds",
+   "text": "Two water beds are marked as no floor: the moat under the bridge to the Residential Area (-8) and the channel under the blacksmiths' hall (-20). The bridge and the hall over them are floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The game's map draws the cathedral as a filled building: street removes its roofs, because the nave, side rooms and entrance hall are walked. The gate arches (at 180,212 and 244,252) and gatehouse tops are cut to about 3 yalms, because the street runs under them. The fountain or monument in the Parade Ground, the drawbridge and the stairway to Port San d'Oria are kept.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
+    "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+   },
+   "outputs": {
+    "trim.json": "33acc6245e328b65c1104acaf15ca7616ef07e6c"
+   }
+  }
+ ]
+}
