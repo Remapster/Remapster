@@ -17,3 +17,7 @@ First run: no notes from people and no findings. The drawing is built by `scratc
 - The airship cabin (room 416) is drawn alone in the water. The game map leaves it out.
 - The west shore stops at y 1472, as on the game map; the data go on to y 1728.
 - `svgq finish` still lists drops (slopes inside land, ship holds, tile borders), islands (closed buildings, ships, rafts) and free ends at the cut river and shores.
+
+# Round 2
+
+- F002: fixed. The cliff line goes round behind the third warehouse, with the strip of ground drawn as floor. It is narrow: 4 to 13 px. Nothing else changed.
