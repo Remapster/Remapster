@@ -259,10 +259,21 @@ def all_floor(ds):
     return shapely.union_all(got) if got else None
 
 
+def printed_at(lab):
+    """Where the label's note says the game map prints it, as a box: a place "gamemap: printed at (x, y)", or the
+    text's own box "(x0-x1, y0-y1)". None when it gives neither: a note is plain text, and any of it is allowed."""
+    m = GAMEMAP_AT.search(str((lab or {}).get('note') or ''))
+    if not m:
+        return None
+    x0, x1, y0, y1 = (float(v) for v in (m[1], m[2] or m[1], m[3], m[4] or m[3]))
+    return min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)
+
+
 def as_printed(lab, bx):
-    """Does the label stand where its note says the game map prints it ("gamemap: printed at (x, y)")?"""
-    m = GAMEMAP_AT.search(str(lab.get('note') or ''))
-    return bool(m) and bx.distance(Point(float(m[1]), float(m[2]))) <= PRINTED_PX
+    """Does the label stand where its note says the game map prints it (printed_at)?"""
+    at = printed_at(lab)
+    return at is not None and bx.distance(box(*at) if at[0] < at[2] and at[1] < at[3] else
+                                          LineString([at[:2], at[2:]])) <= PRINTED_PX
 
 
 def placing(lab, lay, bx, leader, floor):
@@ -799,7 +810,8 @@ def rank(lab, anchor, target, scene, area, radius, step, clear, soft, avoid, kee
     return out
 
 
-GAMEMAP_AT = re.compile(r'gamemap:[^()]*\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)')    # note "gamemap: printed at (x, y)"
+_NUM = r'\s*(-?\d+(?:\.\d+)?)(?:\s*[-\u2013]\s*(\d+(?:\.\d+)?))?\s*'                     # 941 or 941-1319
+GAMEMAP_AT = re.compile(rf'gamemap:[^()]*\({_NUM},{_NUM}\)')                         # printed_at's two forms
 
 
 def _target_and_area(a, lab, ds):
@@ -816,11 +828,11 @@ def _target_and_area(a, lab, ds):
             break
         if area is None or area.is_empty:
             raise Q.Wrong(f'--within {a.within}: no element or area group with an inside of that id')
-    printed = GAMEMAP_AT.search(str((lab or {}).get('note') or ''))
+    printed = printed_at(lab)
     if a.at:
         target = tuple(a.at)
     elif printed:                                 # the game map's place wins over the anchor's pull (244's F003)
-        target = (float(printed.group(1)), float(printed.group(2)))
+        target = ((printed[0] + printed[2]) / 2, (printed[1] + printed[3]) / 2)
     elif lab is not None and (lab.get('anchor') or {}).get('map'):
         target = tuple(lab['anchor']['map'])
     elif area is not None:
