@@ -22,7 +22,9 @@ the next review copies those three instead of drawing them again.
 needs: views/blocks/<H-8_I-9>/, 2 by 2 cells each, with map at zoom 5 (1280 px) and, at zoom 3, height, texture and
 original, and the sheet of those. views/blocks/index.json lists them. One that fails leaves the others: it is named,
 here and by `pictures`. `cells.py blocks H-9` again, by hand, cuts what shows H-9 anew and leaves the rest of this
-review's pictures as they are.
+review's pictures as they are. With --cache, the height, texture and original pictures the cache lacks are cut into
+it first, one type and one stretch of the map per process, which keeps its last four decoded files (ximap.KEEP): each
+source picture is decoded about once, not once per larger picture.
 
 For the reviewer:
 
@@ -171,7 +173,8 @@ def key_of(label, kind, cell, zoom=ZOOM):
 def save(img, path, label):
     lossless = label.split(':')[0] in LOSSLESS
     tmp = path + '.tmp.webp'
-    img.save(tmp, lossless=lossless, quality=88, method=1 if lossless else 4)
+    # lossless at the least effort: the same pixels, 17 times faster, a fifth more bytes
+    img.save(tmp, lossless=lossless, quality=0 if lossless else 88, method=0 if lossless else 4)
     os.replace(tmp, path)
 
 
@@ -438,6 +441,55 @@ def block(job):
     return {'name': at, 'cells': block_cells(c, r), 'there': there, 'missing': missing, 'failed': failed, 'keys': keys}
 
 
+def fill(job):
+    """Cut one cached type of many larger pictures into the cache, box after box in one process, so its picture is
+    decoded once (ximap.KEEP) and not once per larger picture. job: (label, kind, root, cache, [(at, box)]). What
+    fails here is cut again by block()."""
+    label, kind, root, cache, places = job
+    X.KEEP = 4                                    # a box spans up to 2 by 2 tiles of a tiled picture
+    try:
+        for at, box in places:
+            tmp = os.path.join(root, f'.fill.{os.getpid()}.{at}')
+            os.makedirs(tmp, exist_ok=True)
+            try:
+                draw(tmp, at, box, [(label, kind)], cache, (), lambda _: SHEET_ZOOM, [])
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+    finally:
+        X.KEEP = 0
+        X._kept.clear()
+
+
+def fill_cache(jobs, n):
+    """Before the larger pictures are cut: the cached types they need that the cache lacks, a type at a time (fill)."""
+    _init()
+    order_ = [(label, kind) for label, kind in labels(_place) if kind in KEPT]
+    todo = {}
+    for c, r, _, cache, _, _ in jobs:
+        at = f'{name(c, r)}_{name(c + 1, r + 1)}'
+        x, y = X.ORIGIN + c * X.CELL, X.ORIGIN + r * X.CELL
+        for label, kind in order_:
+            k = key_of(label, kind, at, SHEET_ZOOM)
+            if not all(os.path.exists(os.path.join(cache, f'{k}.{ext}')) for ext in ('webp', 'json')):
+                todo.setdefault((label, kind), []).append((at, (x, y, x + 2 * X.CELL, y + 2 * X.CELL)))
+    k = max(1, -(-2 * n // max(len(todo), 1)))    # each type in parts along the map, for every process at work
+    work = [(label, kind, jobs[0][2], jobs[0][3], places[i * len(places) // k:(i + 1) * len(places) // k])
+            for (label, kind), places in todo.items() for i in range(min(k, len(places)))]
+    if not work:
+        return
+    try:                                          # what fails, block() cuts again
+        if n == 1 or len(work) == 1:
+            for w in work:
+                fill(w)
+            return
+        with ProcessPoolExecutor(min(n, len(work)), initializer=_init) as pool:
+            for f in [pool.submit(fill, w) for w in work]:
+                f.exception()
+    except Exception as e:
+        print(f'cells blocks: the cache was not filled ahead ({type(e).__name__}: {e}); each picture cuts its own',
+              file=sys.stderr)
+
+
 def block_cells(c, r):
     return [name(c + i, r + j) for j in (0, 1) for i in (0, 1)]
 
@@ -556,7 +608,10 @@ def cmd_blocks(a):
             places.append(parse_cell(b['name'].partition('_')[0])[:2])
     places += [w for w in windows([cr for cr in cells if name(*cr) not in shown]) if w not in places]
     jobs = [(c, r, root, a.cache, X.id_sets('all'), same) for c, r in places]
-    results = cut_blocks(jobs, workers_for(len(places), a.workers))
+    n = workers_for(len(places), a.workers)
+    if a.cache and jobs:
+        fill_cache(jobs, n)
+    results = cut_blocks(jobs, n)
     for b in results:
         for line in b['missing']:
             print(f'{b["name"]}: not available: {line}', file=sys.stderr)
