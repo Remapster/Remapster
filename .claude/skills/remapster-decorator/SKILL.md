@@ -62,7 +62,7 @@ Put each thing in the group of its area and name its layer: `water`, `landmarks`
 
 - Simple, flat shapes: lines, circles, rectangles, polygons. Classes only from `tokens.css`, for dashes too (`rm-s-trail`). No inline styles, shading or hatching. No floor or wall classes, and no id the drawing uses.
 - A stencil is `<use href="#rm-tower" x=".." y=".." width=".." height=".."/>`. Width and height are its `size_px`; x and y are the place minus its `anchor_px`.
-- **Water**: `brief.md` lists all that shows from above. Draw it where the game's map shows it, within `water.webp`, and stop at the floor. Draw open sea only a little way out from the shore; compose fades it.
+- **Water**: `brief.md` lists all that shows from above. Draw it where the game's map shows it, within `water.webp`, up to or under its shore line, and stop at the floor. Draw open sea only a little way out: compose fades the edges with no floor and no drawn line within 8 px. Put no paper-coloured shape over the fade.
 - **Landmarks**: every one the game's map has, drawn as it draws them: its outline and inner shapes where it draws an outline, gold fill only where it fills one. Never delete a landmark's shape to fit a label: move the label.
 - **Decorations**: what explains the place, such as trees, planters, plinths, or why floor is not walked. A room may stay empty; draw something in it where that helps.
 - **One-way drops and gates**: a line with `rm-s-decoration rm-c-one_way`, and a small triangle with `rm-f-one_way`.
