@@ -1,30 +1,24 @@
-# Lower Jeuno
+# Lower Jeuno, 245/0: round 1
 
-## Round 3
-- rolanberry-road, F024: the road past the south gate (`floor-14`) is cut off square at y 1525 to 1570. Nothing else changed.
+A fresh drawing. All of it comes from `scratch/build.py`, which works in street coordinates.
 
-## Round 2
-- The new pictures show the Upper Jeuno stairs whole. The way past that exit now runs on to (1032,488), where the model ends.
-- The way to Port Jeuno follows the uncovered stairs; its edges moved by 1 to 2 px.
-- Nothing else in the inputs changed, and nothing else in the drawing.
+## The notes
+- tenshodo-hall, aldos-room: drawn whole, from door _6tb through the inn, _6tc, the stairs, _6tf, the hall, _6tg and the second passage to _6th.
+- kshama-counter-strip: the strip is inside the outline of room 459. No counter is drawn.
+- merchants-house: left out. The wall is closed at _6t2.
+- rolanberry-road: the road ends at about y 1570.
 
-## Notes
-- tenshodo-hall: drawn. Inn, back door _6tc, passage and stairs, door _6tf, hall.
-- aldos-room: drawn. Door _6tg, second passage, door _6th, room.
-- kshama-counter-strip: the strip is inside the outline of room 459; no counter.
-- merchants-house: left out; the wall is closed at _6t2.
+## Findings of earlier runs
+- No finding is open. The points to keep hold: a clean ramp to the Mog House (F001), both sides of the north walkway stair (F002, F013), joined walls (F004), a straight west edge (F007), shared sides drawn on the same line (F009), nothing round unwalked bands (F011, F016), rooms open at their doors (F015), the road's end (F024 and the note, in place of F014).
+- F010 asked for P13 and P17 as plain bars. They are 2 to 3 px of the walkway's edge, so they are now part of the one walkway floor.
 
 ## Moved or left out on purpose
-- Everything is ruled on the street's own axis (60 degrees). Pillar notches, crates, posts and small jogs are gone. The east walkway's outer edge is one straight line.
-- Gate towers are plain boxes; the furnaces and the ragged edge in room 464 are squared off.
-- Sides shared by a room and a passage are drawn once.
-- Upper piece P5 at the Chamber of Commerce is not drawn: it is a thin strip along the front, read as an eave, not a walk.
-- P13 and P17 are walkway overhangs in front of the lower shops. The room fronts stand for the street wall below; no dashed copy.
-- The road to Rolanberry Fields stops just past the south gate, by note rolanberry-road; the model runs on past it.
-- The ramp to the Mog House ends at the exit, with nothing past it.
+- The east wall is one line, 1 to 2 yalm outside the traced edge in places.
+- Small jogs of the towers, the gate blocks and the rooms are ruled straight.
+- Left out: tower ring bands, the canopy of the Chamber, crates, plants, the fountain and the hedge, and the dead strip east of the south gate.
 
 ## Unsure
-- Whether the walkway edge should open in front of the lower shops' doors. It is solid, as the drop is real.
-- P5 was not confirmed in 3D: the one view taken there was blocked by a wall.
-- The inside of the two south gate blocks: simplified to a tower box and a strip of floor (`context`).
-- Guest room behind _6td is open at its door, though it is probably locked in play.
+- The recesses at the doors under the walkway (_6t8, _6t5, _6t3) are read from the height map; their width is approximate.
+- Under the walkway at (870-910, 1300-1350) the height map shows street floor. The dashed line there is its back wall.
+- Room 455 includes both guest rooms. Whether players can enter them is not known.
+- The heights differ by 6 yalm, less than one step of tone, so the sunken middle and the walkway get no shading: only the lines show them.
