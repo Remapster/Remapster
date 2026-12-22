@@ -178,13 +178,15 @@ The data stages make the files the agent reads and the checks use. Most are v1's
 | `frame` | as v1 6.1, plus `grids` (`G_d`, `G_t`) | `frame.json` |
 | `collision` | as v1 6.2 | (cache) |
 | `bake`, `reach` | as v1 6.3 | (cache) |
-| `walkable` | as v1 6.4, without line classes (the agent picks them) | `walkable.geojson`, `edges.geojson` |
+| `walkable` | as v1 6.4, without line classes (the agent picks them). With `reach: off`, floors over each other keep their levels (below) | `walkable.geojson`, `edges.geojson` |
 | `features` | as v1 6.6, including the exit ornaments in `metadata/ornaments/<map>.json` | `features.geojson` |
 | `heights` | v1 6.5, written as 8-bit WebP per level with min and max in the sidecar, only for levels that have floor in `walkable.geojson`. The float rasters stay in the cache. The hillshade is computed in `compose`, not stored. | `heightmap.L<k>.webp` |
 | `texture` | **new**, section 7 | `texturemap.L<k>.webp`, `texturemap.full.webp` |
 | `refs` | game map as WebP. Spalose's art goes to the cache only, for `check`. | `gamemap.webp` |
 | `brief` | generated facts for the agent (section 9.1), from the data stages only | `brief.md` |
 | `render` (R0) | as v1 6.9 R0, a debug view in the cache only | (cache) |
+
+**Levels with `reach: off`** (added 2026-12-22, after the run of zone 173). Zones with three or more maps count every floor of the bake, reached or not, because floors behind drops, lifts and doors are not reached from an entry (v1 Q10), and a cut map may hold no entry at all. v1 made one outline of all of it, on one level, so a bridge over a hall was in no level of its own: 173/2's was missed by the surveyor and the brief. The outline stays as it was, so no floor is lost, and each part of it has the lowest level that lies in it. The floors above that come on top of it, one outline per level, by the levels `reach` gives every span (the floors under it in its column). So a level-1 piece lies over level-0 floor, as with `reach: on`, and `heights`, `texture`, the brief and the surveyor's cover get every level there is. With `reach: on` nothing changed.
 
 `all` runs these stages in this order: frame, collision, bake, reach, features, walkable, heights, texture, refs, brief. The agent comes next, then ~~`drawcheck`,~~ `compose` and `check`.
 

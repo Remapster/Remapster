@@ -7,6 +7,8 @@
    majority piece.
 2. Per piece: the POC union (weld, closing, simplify, specks), intersected with the piece's cells grown by one cell,
    minus the wall-between-floors cells. Sub-area bakes give one `interior` per sub-area the same way.
+   With reach off (zones with three or more maps) there is one union of every floor triangle instead: each part has
+   the lowest level in it, and the floors over that come on top, one union per level.
    Floor the trim's `notfloor` ops or the owner's `exclude` notes mark (notfloor.py) counts as not reached
    throughout, and summary.json's `notfloor` lists it.
 3. Water triangles are kept if their water spans touch reached floor in 3D (within climb), or are reached (`wade`).
@@ -503,27 +505,42 @@ def level_of_piece(rc, sel):
     return out
 
 
-def piece_polygons(pairs, piece_of, pieces, tri2d, reach_off, params):
-    """Yields (piece, triangle mask, piece cells, polygon). With reach on, one union per piece. With reach off, one
-    union of every floor triangle, as the POC draws it (its closing bridges the seams between pieces and levels);
-    each part goes to the piece holding most of its triangles."""
+def piece_polygons(pairs, piece_of, pieces, levels, tri2d, reach_off, params):
+    """Yields (piece, level, triangle mask, piece cells, polygon). `levels`: each piece's level. With reach on, one
+    union per piece. With reach off, one union of every floor triangle, as the POC draws it (its closing bridges the
+    seams between pieces and levels): each part has the lowest level that lies in it, and goes to that level's piece
+    with most triangles there. The floors above it in the part (a bridge, a storey over it) come as well, one union per
+    level, on top of it: the part itself loses nothing to them."""
     if not reach_off:
         for p in sorted(set(pairs[:, 1].tolist())):
             sel = np.zeros(len(piece_of), bool)
             sel[pairs[pairs[:, 1] == p, 0]] = True
             poly = union_polygon(tri2d[sel], params)
             if not poly.is_empty:
-                yield p, sel, pieces == p, poly
+                yield p, int(levels[p]), sel, pieces == p, poly
         return
     on = piece_of >= 0
+    if not on.any():
+        return
+    level = np.where(on, levels[np.maximum(piece_of, 0)], -1)
     cent = shapely.points(tri2d.mean(axis=1))
     owner = {}
+
+    def give(part, among):
+        inside = among & shapely.contains(part, cent)
+        ps = piece_of[inside] if inside.any() else piece_of[among]
+        p = int(np.bincount(ps).argmax())
+        owner.setdefault((int(levels[p]), p), []).append(part)
     for part in union_polygon(tri2d[on], params).geoms:
         inside = on & shapely.contains(part, cent)
-        ps = piece_of[inside] if inside.any() else piece_of[on]
-        owner.setdefault(int(np.bincount(ps).argmax()), []).append(part)
-    for p, parts in sorted(owner.items()):
-        yield p, on & (piece_of == p), pieces == p, MultiPolygon(parts)
+        here = sorted(set(level[inside].tolist())) or [int(level[on].min())]
+        give(part, (inside if inside.any() else on) & (level == here[0]))
+        for lev in here[1:]:
+            mine = inside & (level == lev)
+            for upper in union_polygon(tri2d[mine], params).geoms:
+                give(upper, mine)
+    for (lev, p), parts in sorted(owner.items()):
+        yield p, lev, on & (piece_of == p), pieces == p, MultiPolygon(parts)
 
 
 class FloorNear:
@@ -622,13 +639,13 @@ def build(bundle):
     pieces = np.where(off_main, -1, rc['main_piece'])
     piece_levels = level_of_piece(rc, reached_dry)
     by_level = {}
-    for p, sel, cells, poly in piece_polygons(pairs, piece_of, pieces, tri2d[zsel], reach_off, params):
+    for p, lev, sel, cells, poly in piece_polygons(pairs, piece_of, pieces, piece_levels, tri2d[zsel], reach_off,
+                                                  params):
         if not reach_off:       # with reach off every floor triangle counts (the POC polygon, SPEC 6.4 tests)
             poly = poly.intersection(cf.mask_polygon(main['i'][cells], main['j'][cells], grow=1))
         poly = clean_polygons(poly.difference(walls), params['min_area'])
         if poly.is_empty:
             continue
-        lev = int(piece_levels[p])
         hs = [round(float(fh[cells].min()), 2), round(float(fh[cells].max()), 2)]
         for part in poly.geoms:
             fid = unique_id(seen, stable_id('walkable', lev, part))
