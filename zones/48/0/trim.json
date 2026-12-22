@@ -3,7 +3,7 @@
  "layers": [
   {
    "name": "street",
-   "why": "the squares, the halls and the gate tunnels between them, under the bridges",
+   "why": "the squares, the gate tunnels and the walkways round them, with the decks over the tunnel mouths taken off",
    "target": [
     {
      "source": "main",
@@ -14,29 +14,53 @@
     {
      "op": "cut",
      "above": 3,
-     "why": "roofs over the squares and passages, and the bridge decks and gate tops over the tunnels"
+     "why": "tunnel roofs, the decks over the tunnel mouths, gate arches, tower and house roofs, awnings"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "roof_f1_h"
+     ],
+     "why": "plank lean-to roofs over the crates along the square walls"
     },
     {
      "op": "drop",
      "ids": [
-      "0:1542",
-      "0:1608",
-      "0:1609",
-      "0:1630",
-      "0:1647",
-      "0:1649"
+      "0:587",
+      "0:588",
+      "0:589",
+      "0:590",
+      "0:591",
+      "0:592",
+      "0:593",
+      "0:594",
+      "0:595"
      ],
      "h": [
-      2.5,
-      5.0
+      1.5,
+      9.5
      ],
-     "why": "low roofs at 4 yalms over the steps of small nooks at the foot of the halls"
+     "why": "the three small footbridges from the house terraces to the walkways; people pass under them (shown in bridges)"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:706",
+      "0:707",
+      "0:714",
+      "0:715",
+      "0:710",
+      "0:711",
+      "0:716",
+      "0:717"
+     ],
+     "why": "the fountain pillars in the middle of Flameserpent and Springserpent Squares"
     }
    ]
   },
   {
    "name": "bridges",
-   "why": "the bridge decks and gate tops over the tunnels, and the bridge over the Bastion's moat",
+   "why": "the same place with the decks that carry the upper walkways over the tunnel mouths and stairs",
    "target": [
     {
      "source": "main",
@@ -47,7 +71,23 @@
     {
      "op": "cut",
      "above": 3,
-     "why": "roofs over the bridges"
+     "why": "roofs and gate arches over the decks and walkways"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "roof_f1_h"
+     ],
+     "why": "plank lean-to roofs over the crates along the square walls"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:154",
+      "0:155",
+      "0:624"
+     ],
+     "why": "roofs of the three houses inside Chocobo Alley and Galeserpent Square, which the game map draws; the street layer leaves them off because their corners stand over open recesses"
     }
    ]
   }

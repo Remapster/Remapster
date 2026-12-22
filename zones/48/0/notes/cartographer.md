@@ -1,27 +1,21 @@
-# Al Zahbi (48), map 1: round 1
+# Al Zahbi, 48/0, round 1
 
-No notes and no findings were open this round.
+No notes and no open findings. The drawing is made by `scratch/build.py`, on the traced lines.
 
-## What I did
-- I put the street layer's traced lines into one group per place: North Gate, West Gate, Bastion, North Square, Hall of Binding, Ulthalam Parade, Chocobo Alley, Galeserpent Square and Springserpent Square. The bridges layer traced the same walls again, so I left its copies out. Ends that nearly met are joined (snap).
-- Level 0 floor is the walkable floor, with gaps closed, the moat water cut out and small holes (posts, stalls, planters) filled. These are left as holes: the tower blocks, the Springserpent canopy, and the solid masses between the tunnels.
-- Level 1 is the gate-tunnel decks as plain bars (P7-P25), the diagonal bridge P6, and the three small tower-bridge boxes (P26-P28). The tunnel walls under the decks are in walls-hidden.
-- Exits: north, west and east have context roads with no walls past the zone line. The residential passage stops at the zone line.
+Kept from earlier runs
+- F001: the hall chamber's north wall is whole, x 1457 to 1572.
+- F003: the edge at y 883 is whole, x 1146 to 1453 (a deck edge is its own piece).
+- F004: the niche edges at x 871 and x 1049 are dashed; nothing solid stands in those walkways.
+- F005: the edge at x 1293 runs to y 1274 and meets the square's south edge.
 
-## Lines I moved or removed on purpose
-- I drew the moat edges myself, following the water's edge. The tracer had left only short bits (t167d0 and ta3106 now carry the whole runs; tb7a75, t669a2, t76caa and te0dd5 are gone).
-- I opened the plaza tongues that lead to the north and west Bastion tunnels. tfe5de, t2927a, t82e3c and t968e5 had crossed them.
-- Several traced lines lie under the ring walkway, the "lie under the floor" ones: t2ad5f and tb090b in North Square, and t07489 and tacb62 in Springserpent. They had walled the ring shut. Each now runs straight along the ring's edge.
-- These traced lines shut gate tunnels across their width: t0a200, t5770e, t1dcb5, ta64a5, t55c74, t6c6b0 and tb3962. I took those pieces out.
-- Removed: the centre lines of North Square's fountain (the decorator's), the stray stub t125e8 in the Hall, and tea94a, which now lies along the diagonal walkway edge.
+Left out or straightened on purpose
+- Bumps of 3 px on the outer walls, crates, stalls, the fountains' pits and pillars, and the shallow alcoves behind the channels.
+- Gate frames at the tunnel mouths: tunnel walls run straight.
+- The recess of 6 px where the hall drops to its chamber (x 1451) is drawn straight at x 1457.
+- The rock at the bottom of the hall's chamber.
 
-## Unsure
-- Hall of Binding: I filled it as floor because the game map shows a room, though the pit floor is about 14 yalm down and the data marks most of it as unreached.
-- The small side doors at the tunnel mouths sit right under deck edges, so `svgq doors` reports them as "wall through". I kept the deck edges whole.
-- The raised ring walkways reached through the gate-tower doors are drawn as street, not interiors, following the game map.
-- Some short drops are left without lines: the sides of stairs, and the stall roofs in Ulthalam Parade that show in the bridges layer.
-- The tunnel ends on the outer walls (west of Chocobo Alley, east of Galeserpent and Springserpent) are drawn as they were traced, as short niches. I could not tell whether they lead anywhere.
-
-## Round 2
-- F003, F005, F001 and F004 are fixed as replied in replies.json. The deck edges wall-148 and wall-151 are now hidden lines.
-- I refused F002: the street and bridges heights both put the West Gate plaza's edge at x 774, not 790.
+Unsure
+- The fountain basin at (941, 1453) to (979, 1491): the data flags water, the game map shows awnings. Drawn as floor.
+- Where the stairs meet the walkway the last px of their side lines follow the game map.
+- The passages the brief lists behind doors are drawn as street, as on the game map, not in `interiors`.
+- `doors` still names gate leaves: those crossed by a deck edge above, and the two posts beside the footbridge gate at (1066, 909). The ways themselves are open.
