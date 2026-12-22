@@ -4,179 +4,38 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 2,
+   "loop": 4,
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "why": "after the decorator",
    "new_notes": [
     "surveyor:airship-decks",
-    "cartographer:airship-decks"
+    "surveyor:terminal-rooms",
+    "cartographer:airship-decks",
+    "cartographer:terminal-rooms",
+    "decorator:terminal-counters"
    ],
    "rounds": [
     {
      "round": 1,
-     "at": "2026-12-20",
+     "at": "2026-12-22",
      "reviewed": {
-      "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
-      "drawing.svg": "c51a13e7987cddcc536b019cbaee139c9fa54176",
-      "labels.json": "59256d5c158720763ae17333c4ecaf89fede21a8",
-      "map.svg": "4314ccb9b1ec9b4fd3692a41c1a7adc253f1723e"
+      "decor.svg": "38169c699057d83389cd53bf6ab887ad812b20b4",
+      "drawing.svg": "8fa2e0160357879be2376a8b7718f6d6f959c21c",
+      "labels.json": "9f8e15229a7d4ab4621d9fe6f3fe1385fcc25c65",
+      "map.svg": "641a7c3309ca65d1a2f2be609031d858b76b3b61"
      },
-     "sent_back": true,
+     "sent_back": false,
      "findings": [
       {
-       "id": "F016",
+       "id": "F020",
        "agent": "decorator",
-       "cell": "I-5/d3",
-       "severity": "med",
-       "category": "readability",
-       "title": "A grid line runs through the whole length of 'Kazham'"
-      },
-      {
-       "id": "F017",
-       "agent": "cartographer",
-       "cell": "G-4/c3",
+       "cell": "F-8/d4",
        "severity": "low",
        "category": "correctness",
-       "title": "The arms of the dock walls stop about 6 px short"
-      },
-      {
-       "id": "F018",
-       "agent": "cartographer",
-       "cell": "H-7/b3",
-       "severity": "low",
-       "category": "design",
-       "title": "Shared room edges are drawn twice, one line on top of the other"
+       "title": "The inner ring arc stops just short of the bridge wall"
       }
      ],
-     "notes": {
-      "cartographer:airship-decks": "7447dc4a9e7b",
-      "surveyor:airship-decks": "7447dc4a9e7b"
-     },
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 2,
-     "at": "2026-12-20",
-     "reviewed": {
-      "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
-      "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459",
-      "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
-      "map.svg": "4edd0002636d794400c263fe9f717fb4d51a4707"
-     },
-     "sent_back": false,
-     "findings": [],
-     "notes": {
-      "cartographer:airship-decks": "7447dc4a9e7b",
-      "surveyor:airship-decks": "7447dc4a9e7b"
-     }
-    }
-   ],
-   "end": {
-    "at": "2026-12-20",
-    "how": "review 2: no open med+",
-    "seen": [
-     "surveyor:airship-decks",
-     "cartographer:airship-decks"
-    ],
-    "notes": {
-     "surveyor:airship-decks": "7447dc4a9e7b",
-     "cartographer:airship-decks": "7447dc4a9e7b"
-    },
-    "inputs": {
-     "surveyor": {
-      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "28e6edbca98b670ee23305c9c318de58eb4dbd22",
-      "surveyor.notes.json": "98995fd6753c02284c576119f93c6e5237d87d51",
-      "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
-     },
-     "cartographer": {
-      "cartographer.notes.json": "eb44986f1e21ce49432dc8771037f8dac7cdc7a0",
-      "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
-      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "28e6edbca98b670ee23305c9c318de58eb4dbd22",
-      "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
-      "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
-     },
-     "decorator": {
-      "decorator.notes.json": "f9d00eb9050f5ef8218ee84b4974185adb3920e9",
-      "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459",
-      "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
-      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "28e6edbca98b670ee23305c9c318de58eb4dbd22",
-      "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
-      "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
-     }
-    }
-   }
-  },
-  {
-   "loop": 3,
-   "by": "Akaden",
-   "at": "2026-12-20",
-   "why": "people added notes",
-   "new_notes": [
-    "surveyor:terminal-rooms",
-    "cartographer:terminal-rooms"
-   ],
-   "rounds": [
-    {
-     "round": 1,
-     "at": "2026-12-20",
-     "reviewed": {
-      "decor.svg": "c867612faca95831bfe9de93355c19ad8234cf9f",
-      "drawing.svg": "80832336edc96c3cc7fb6563ebdb01e29f17f459",
-      "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
-      "map.svg": "4edd0002636d794400c263fe9f717fb4d51a4707"
-     },
-     "sent_back": true,
-     "findings": [
-      {
-       "id": "F019",
-       "agent": "cartographer",
-       "cell": "H-7/b2",
-       "severity": "med",
-       "category": "wrong",
-       "title": "The eight terminal rooms are drawn as hidden rooms, not as walkable map"
-      }
-     ],
-     "notes": {
-      "cartographer:airship-decks": "7447dc4a9e7b",
-      "cartographer:terminal-rooms": "8f6389053ce1",
-      "surveyor:airship-decks": "7447dc4a9e7b",
-      "surveyor:terminal-rooms": "9ada59381711"
-     },
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 2,
-     "at": "2026-12-20",
-     "reviewed": {
-      "decor.svg": "307bdfb1c9b984abdc69377721036c91e7ce35a6",
-      "drawing.svg": "4e7bb23b038ca2e5cc07f82fd62a41ee3a43abaf",
-      "labels.json": "9d7a0fa4357ca17144b8616cc8dc69d8f6535e23",
-      "map.svg": "50d5280c87bda364a7b9993d115680c4836735f8"
-     },
-     "sent_back": false,
-     "findings": [],
      "notes": {
       "cartographer:airship-decks": "7447dc4a9e7b",
       "cartographer:terminal-rooms": "8f6389053ce1",
@@ -187,8 +46,8 @@
     }
    ],
    "end": {
-    "at": "2026-12-20",
-    "how": "review 2: no open med+",
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
     "seen": [
      "surveyor:airship-decks",
      "surveyor:terminal-rooms",
@@ -206,26 +65,26 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "28e6edbca98b670ee23305c9c318de58eb4dbd22",
+      "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
       "surveyor.notes.json": "12b6fda16cab33030ce6a9764fe7065c00d260d7",
-      "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+      "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
      },
      "cartographer": {
       "cartographer.notes.json": "37808a46f089f56f578de016bc2e3a58c9e68ab3",
-      "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
+      "edges.geojson": "b094761b8581f43dbe8ffee6bc614886b00e375c",
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "28e6edbca98b670ee23305c9c318de58eb4dbd22",
-      "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
-      "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+      "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
+      "trim.json": "a131b40139c31fabf556fb1a4498e52f71b41229",
+      "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
      },
      "decorator": {
       "decorator.notes.json": "1e89affa94857d45d0f765a83b9b790c25c0d5e6",
-      "drawing.svg": "4e7bb23b038ca2e5cc07f82fd62a41ee3a43abaf",
-      "edges.geojson": "c84304e73778c502ff3cf0eb708b1677f201b74d",
+      "drawing.svg": "8fa2e0160357879be2376a8b7718f6d6f959c21c",
+      "edges.geojson": "b094761b8581f43dbe8ffee6bc614886b00e375c",
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "28e6edbca98b670ee23305c9c318de58eb4dbd22",
-      "trim.json": "3cb78cd906d7ed734b6fe63c699705afb06cb586",
-      "walkable.geojson": "58237cf0d8759e89d7e3a3cba29463644fad80dd"
+      "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
+      "trim.json": "a131b40139c31fabf556fb1a4498e52f71b41229",
+      "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
      }
     }
    }
@@ -234,43 +93,18 @@
  "history": [
   {
    "by": "runner",
-   "at": "2026-12-20",
-   "what": "loop 2 started: after the decorator"
+   "at": "2026-12-22",
+   "what": "loop 4 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 2 review 1: open for the roles: 1 med, 2 low, sent back from the cartographer"
+   "at": "2026-12-22",
+   "what": "loop 4 review 1: open for the roles: 1 low"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 2 review 2: open for the roles: none"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 2 completed: review 2: no open med+"
-  },
-  {
-   "by": "Akaden",
-   "at": "2026-12-20",
-   "what": "loop 3 started: people added notes"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 3 review 1: open for the roles: 1 med, sent back from the cartographer"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 3 review 2: open for the roles: none"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-20",
-   "what": "loop 3 completed: review 2: no open med+"
+   "at": "2026-12-22",
+   "what": "loop 4 completed: review 1: no open med+"
   }
  ]
 }

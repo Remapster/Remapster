@@ -1,8 +1,7 @@
-# Review 2 (third loop), map 246
+# Review 1, map 246/0
 
-- terminal-counters: each of the eight rooms has its four counters, 32 in all, in the place and shape that texture L0 shows. The gap of 10 px between them leads from door to door.
-- The counters are 4 px wide, about 1 px more than measured, so that they can be read. That is fine.
-- With the rooms filled, the shading of the passages between rooms and docks is now a little lighter than the quays. That fits their heights (-8 to -11) and is no fault.
-- F018 and F019 share a place but not a point, so F018 was not opened again.
-- How the cells were looked at: the rooms and passages (rows 6, 7, 9 and 10) in crops at zoom 3 beside the texture, one at zoom 8, the cell picture of I-8, and the rest of the changed cells in the whole map at zoom 1 with the list of changes, which names only G-7 to J-7 and G-9 to J-9. The other cells' own sheets were not opened.
-- Still for the owner of the data: exits.json spells "Sauromogue", the game's map "Sauromugue".
+One low finding (ring.inner-south-e). Not raised, but unsure:
+
+- The leaders of Duty-Free Shop and Chocobo Stables each cross the room's outline and both lines of the street edge, one line more than the rule allows. The game's map draws them the same way (handoff shop-leaders), so I left them.
+- The road to Lower Jeuno between y 1160 and 1284 shows in no picture. It fits the box the brief lists; its exact curve cannot be checked.
+- Whether players can reach the bare ledges round the pits is not known. The map shows them as floor cut off from the quay.

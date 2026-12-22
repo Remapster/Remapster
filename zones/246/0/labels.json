@@ -1,342 +1,338 @@
 {
-  "units": "px",
-  "labels": [
-    {
-      "anchor": {
-        "map": [
-          1391.92,
-          1024.08
-        ]
-      },
-      "arrow": {
-        "angle": 0.0,
-        "gap": 92,
-        "length": 84
-      },
-      "id": "exit.zone_line:z6u0",
-      "label": {
-        "align": "left",
-        "offset": [
-          192,
-          0
-        ],
-        "text": "Sauromugue Champaign",
-        "valign": "middle",
-        "wrap": 320
-      },
-      "link": {
-        "zone": 120
-      },
-      "note": "gamemap: printed at (1555, 990) to (1850, 1075), spelled Sauromugue; exits.json has Sauromogue",
-      "style": "label.exit.field",
-      "type": "exit"
+ "units": "px",
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     1391.92,
+     1024.08
+    ]
+   },
+   "arrow": {
+    "angle": 0.0,
+    "gap": 143,
+    "length": 70
+   },
+   "id": "exit.zone_line:z6u0",
+   "label": {
+    "align": "left",
+    "offset": [
+     236,
+     0
+    ],
+    "text": "Sauromugue Champaign",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 120
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6u0>z3c5)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     713.24,
+     703.8
+    ]
+   },
+   "arrow": {
+    "angle": 270,
+    "gap": 32,
+    "length": 70
+   },
+   "id": "exit.zone_line:z6u4",
+   "label": {
+    "align": "center",
+    "offset": [
+     -41,
+     -156
+    ],
+    "text": "Qufim Island",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 126
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6u4>z3i1)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     661,
+     1281
+    ]
+   },
+   "arrow": {
+    "angle": 127,
+    "gap": 14,
+    "length": 56
+   },
+   "id": "exit.zone_line:z6u2",
+   "label": {
+    "align": "center",
+    "offset": [
+     -212,
+     107
+    ],
+    "text": "Lower Jeuno",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 245
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6u2>z6t5)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     583.8,
+     1023.96
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 14,
+    "length": 84
+   },
+   "id": "exit.residential:zmrs",
+   "label": {
+    "align": "right",
+    "offset": [
+     -122,
+     0
+    ],
+    "text": {
+     "key": "exit.residential"
     },
-    {
-      "anchor": {
-        "map": [
-          713.24,
-          703.8
-        ]
-      },
-      "arrow": {
-        "angle": 289.5,
-        "gap": 92,
-        "length": 84
-      },
-      "id": "exit.zone_line:z6u4",
-      "label": {
-        "align": "center",
-        "offset": [
-          16,
-          -180.8
-        ],
-        "text": "Qufim Island",
-        "valign": "bottom",
-        "wrap": 320
-      },
-      "link": {
-        "zone": 126
-      },
-      "note": "exits.json: the exit label compose generates (rid:z6u4>z3i1)",
-      "style": "label.exit.field",
-      "type": "exit"
-    },
-    {
-      "anchor": {
-        "map": [
-          732.84,
-          1097.04
-        ]
-      },
-      "arrow": {
-        "angle": 98.1,
-        "gap": 92,
-        "length": 84
-      },
-      "id": "exit.zone_line:z6u2",
-      "label": {
-        "align": "center",
-        "offset": [
-          -245,
-          260
-        ],
-        "text": "Lower Jeuno",
-        "valign": "top",
-        "wrap": 320
-      },
-      "link": {
-        "zone": 245
-      },
-      "note": "exits.json: the exit label compose generates (rid:z6u2>z6t5)",
-      "style": "label.exit.city",
-      "type": "exit"
-    },
-    {
-      "anchor": {
-        "map": [
-          583.8,
-          1023.96
-        ]
-      },
-      "arrow": {
-        "angle": 180.0,
-        "gap": 92,
-        "length": 84
-      },
-      "id": "exit.residential:zmrs",
-      "label": {
-        "align": "right",
-        "offset": [
-          -192,
-          0
-        ],
-        "text": {
-          "key": "exit.residential"
-        },
-        "valign": "middle",
-        "wrap": 320
-      },
-      "note": "exits.json: the exit label compose generates (rid:zmrs)",
-      "style": "label.exit.residential",
-      "type": "exit"
-    },
-    {
-      "id": "dock.sandoria",
-      "type": "door",
-      "anchor": {
-        "map": [
-          1008,
-          640
-        ]
-      },
-      "label": {
-        "text": "San d'Oria",
-        "offset": [
-          0,
-          0
-        ],
-        "align": "center",
-        "valign": "middle",
-        "rotate": -90
-      },
-      "note": "gamemap: printed up the pit at (992, 450) to (1010, 704)"
-    },
-    {
-      "id": "dock.kazham",
-      "type": "door",
-      "anchor": {
-        "map": [
-          1194,
-          640
-        ]
-      },
-      "label": {
-        "text": "Kazham",
-        "offset": [
-          0,
-          0
-        ],
-        "align": "center",
-        "valign": "middle",
-        "rotate": -90
-      },
-      "note": "gamemap: printed up the pit at (1196, 500) to (1215, 700)"
-    },
-    {
-      "id": "dock.bastok",
-      "type": "door",
-      "anchor": {
-        "map": [
-          982,
-          1408
-        ]
-      },
-      "label": {
-        "text": "Bastok",
-        "offset": [
-          0,
-          0
-        ],
-        "align": "center",
-        "valign": "middle",
-        "rotate": -90
-      },
-      "note": "gamemap: printed up the pit at (992, 1350) to (1010, 1515)"
-    },
-    {
-      "id": "dock.windurst",
-      "type": "door",
-      "anchor": {
-        "map": [
-          1187,
-          1408
-        ]
-      },
-      "label": {
-        "text": "Windurst",
-        "offset": [
-          0,
-          0
-        ],
-        "align": "center",
-        "valign": "middle",
-        "rotate": -90
-      },
-      "note": "gamemap: printed up the pit at (1196, 1350) to (1215, 1565)"
-    },
-    {
-      "id": "agency.north",
-      "type": "door",
-      "anchor": {
-        "map": [
-          1098,
-          896
-        ]
-      },
-      "label": {
-        "text": "Air Travel Agency",
-        "offset": [
-          0,
-          0
-        ],
-        "align": "center",
-        "valign": "middle",
-        "wrap": 90
-      },
-      "note": "gamemap: printed at (890, 864) to (1325, 864) across both north agencies"
-    },
-    {
-      "id": "agency.south",
-      "type": "door",
-      "anchor": {
-        "map": [
-          1098,
-          1152
-        ]
-      },
-      "label": {
-        "text": "Air Travel Agency",
-        "offset": [
-          0,
-          0
-        ],
-        "align": "center",
-        "valign": "middle",
-        "wrap": 90
-      },
-      "note": "gamemap: printed at (890, 1178) to (1325, 1178) across both south agencies"
-    },
-    {
-      "id": "bridge",
-      "type": "place",
-      "anchor": {
-        "map": [
-          1310,
-          1024
-        ]
-      },
-      "label": {
-        "text": "Harbor Bridge",
-        "offset": [
-          -46,
-          -92
-        ],
-        "align": "left",
-        "valign": "middle"
-      },
-      "note": "gamemap: printed in italics at (1262, 944) to (1560, 944)"
-    },
-    {
-      "id": "shop.chocobo",
-      "type": "building",
-      "anchor": {
-        "map": [
-          1228,
-          1030
-        ]
-      },
-      "label": {
-        "text": "Chocobo Stables",
-        "offset": [
-          110,
-          162.3
-        ],
-        "align": "left",
-        "valign": "middle"
-      },
-      "note": "gamemap: printed at (1446, 1194)",
-      "room": 468,
-      "leader": {
-        "points": [
-          [
-            76,
-            0
-          ],
-          [
-            76,
-            164
-          ]
-        ],
-        "shape": "straight",
-        "attach": "left",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "shop.dutyfree",
-      "type": "building",
-      "anchor": {
-        "map": [
-          1010,
-          1037
-        ]
-      },
-      "label": {
-        "text": "Duty-Free Shop",
-        "offset": [
-          -260,
-          407
-        ],
-        "align": "center",
-        "valign": "middle"
-      },
-      "note": "gamemap: printed at (712, 1635)",
-      "room": 469,
-      "leader": {
-        "points": [
-          [
-            -128,
-            0
-          ],
-          [
-            -128,
-            408.7
-          ]
-        ],
-        "shape": "straight",
-        "attach": "right",
-        "start": "dot"
-      }
-    }
-  ]
+    "valign": "middle",
+    "wrap": 320
+   },
+   "note": "exits.json: the exit label compose generates (rid:zmrs)",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "bridge.harbor",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1412,
+     938
+    ]
+   },
+   "label": {
+    "text": "Harbor Bridge",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1412, 942); 4 px up, clear of the grid line y 960"
+  },
+  {
+   "id": "dock.sandoria",
+   "type": "building",
+   "anchor": {
+    "map": [
+     992,
+     578
+    ]
+   },
+   "label": {
+    "text": "San d'Oria",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle",
+    "rotate": -90
+   },
+   "note": "gamemap: printed at (992, 578)"
+  },
+  {
+   "id": "dock.kazham",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1194,
+     600
+    ]
+   },
+   "label": {
+    "text": "Kazham",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle",
+    "rotate": -90
+   },
+   "note": "gamemap: printed at (1194, 600); 3 px west, clear of the grid line x 1216 (F016)"
+  },
+  {
+   "id": "dock.bastok",
+   "type": "building",
+   "anchor": {
+    "map": [
+     992,
+     1432
+    ]
+   },
+   "label": {
+    "text": "Bastok",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle",
+    "rotate": -90
+   },
+   "note": "gamemap: printed at (992, 1432)"
+  },
+  {
+   "id": "dock.windurst",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1194,
+     1456
+    ]
+   },
+   "label": {
+    "text": "Windurst",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle",
+    "rotate": -90
+   },
+   "note": "gamemap: printed at (1194, 1456)"
+  },
+  {
+   "id": "ata.north",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1097.5,
+     896
+    ]
+   },
+   "label": {
+    "text": "Air Travel Agency",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle",
+    "wrap": 100
+   },
+   "note": "gamemap: printed at (1097, 868); wrapped and two sizes smaller, between the two agencies, so that no letter lies on a room wall (F004)"
+  },
+  {
+   "id": "ata.south",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1097.5,
+     1152
+    ]
+   },
+   "label": {
+    "text": "Air Travel Agency",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle",
+    "wrap": 100
+   },
+   "note": "gamemap: printed at (1097, 1178); wrapped and two sizes smaller, between the two agencies, so that no letter lies on a room wall (F004)"
+  },
+  {
+   "id": "shop.duty-free",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1010,
+     1037
+    ]
+   },
+   "label": {
+    "text": "Duty-Free Shop",
+    "offset": [
+     -126,
+     588
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (884, 1625); the leader keeps west of the agency block and east of the ring",
+   "leader": {
+    "points": [
+     [
+      -60,
+      0
+     ],
+     [
+      -144,
+      84
+     ]
+    ],
+    "shape": "straight",
+    "attach": "top",
+    "start": "dot"
+   },
+   "room": 469
+  },
+  {
+   "id": "shop.chocobo",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1230,
+     1026
+    ]
+   },
+   "label": {
+    "text": "Chocobo Stables",
+    "offset": [
+     216,
+     166
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1627, 1192)",
+   "leader": {
+    "points": [
+     [
+      166,
+      166
+     ]
+    ],
+    "shape": "straight",
+    "attach": "left",
+    "start": "dot"
+   },
+   "room": 468
+  }
+ ]
 }

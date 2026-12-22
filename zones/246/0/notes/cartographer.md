@@ -1,25 +1,23 @@
-# Port Jeuno, map 1: cartographer, round 1
+# Port Jeuno, map 246/0: cartographer, round 1
+
+The whole map is drawn new from the traced lines and the pictures.
 
 ## Notes
-- `airship-decks`: followed. No cabins or decks; the four pits are open and empty.
+- airship-decks: followed. No cabins or decks; the pits are open, and each gangway platform is open towards its pit.
+- terminal-rooms: followed. All eight rooms (470 to 473, 495 to 498) are filled floor on level 0 with solid walls, open 8 px at each of their 16 doors.
+
+## Earlier findings
+- F001, F002, F003, F006, F008, F009, F010, F012, F017, F018 and F019 are kept.
+- F013: not repeated. It took the ring wall for the road. The road now ends where the brief ends it (y 1284).
 
 ## Moved or left out on purpose
-- Straight, matching plan for the four agencies and the four docks, as on the game map. Small pillars, kerbs and notches are gone.
-- The wide brown block south of the street (938-1258 x 1072-1126) and the strip at y 1064-1072 are roofs and wall tops: not drawn. The game map has a second line along both sides of the bridge there; it is not drawn either.
-- The Jeuno towers' arcs and the roads south-west of the street are not floor of this zone: not drawn.
-- The stable's partition wall, counters and stalls are left out; its north edge is moved 4 px south.
-- The recesses at the `_ou5` markers in the Qufim gate room are blocked archways in a straight wall, so the wall has no openings there.
-- The quays are drawn as street with walls, since the game map draws them so. Since round 3 the terminal rooms join them to the agency halls.
+- The four docks share one shape, and so do the four halls. Traced lines were moved 1 to 4 px for that.
+- The gap of 4 px between the corner stairs and the bridge is one wall now, at y 986 and y 1062.
+- The niches of the dock walls, the pillars of the tower and the gatehouse, and the counters are left out.
+- The rectangles round the docks and the ring walls of the game's map are not floor and are left out.
+- At the bridge to the Residential Area the full width is drawn. The game's map shows the narrower strip between the kerbs.
 
-## Unsure of
-- Whether the narrow strip round each pit should count as floor. It is drawn, closed off by a line.
-- How far the bridge should run on past the Sauromogue exit: drawn to x 1521.
-- The boarding doors: the opening is 15 px of their 32.
-
-## Round 2
-- F017: the dock walls' arms, end lines and foot strips run out to y 524 and y 1523.
-- F018: shared room edges are drawn once, by the room outline (since round 3 only at the two shops); the wall pieces on top of them are gone. Door openings are unchanged.
-- The brief's only change is my own handed-on notes; nothing to redraw for it.
-
-## Round 3
-- Note `terminal-rooms` and F019: the eight terminal rooms are filled floor with solid walls, open at their 16 doors, each shared wall drawn once. Counters inside them are left out; the floor runs on under them.
+## Unsure
+- The Lower Jeuno road south of y 1160: no picture shows it. Its shape is the Qufim way turned over.
+- The Qufim passage past y 697: the last 11 px follow the game's map only.
+- Whether players can step on the ledge round the pits.
