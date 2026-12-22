@@ -91,6 +91,7 @@ class Line:
         self.id, self.el = it.id, it.el
         self.key = key_of(it.id)
         self.layer = it.el.get('data-trace') or (it.area_id or '').removeprefix('walls-') or None
+        self.layers = {self.layer, *it.el.get('data-also', '').split()}     # ... and those that have the same line
         self.h = it.el.get('data-h')
         self.height = float(self.h) if self.h else None
         self.geom = _line(it)
@@ -282,7 +283,7 @@ def layers_wanted(a):
 def select(lines, a):
     want = layers_wanted(a)
     q = box(*a.box) if a.box else None
-    return [ln for ln in lines if (not want or ln.layer in want) and (q is None or ln.geom.intersects(q))]
+    return [ln for ln in lines if (not want or ln.layers & want) and (q is None or ln.geom.intersects(q))]
 
 
 def cmd_list(a):
@@ -368,7 +369,7 @@ def cmd_copy(a):
             raise Q.Wrong(f'no traced line {", ".join(missing)} in {wd.label}: nothing copied')
         picked = [by[i] for i in dict.fromkeys(a.ids)]
         want = layers_wanted(a)
-        other = [ln for ln in picked if want and ln.layer not in want]
+        other = [ln for ln in picked if want and not ln.layers & want]
         picked = [ln for ln in picked if ln not in other]
     else:
         picked, other = select(lines, a), []

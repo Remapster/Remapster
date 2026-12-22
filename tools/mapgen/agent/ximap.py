@@ -915,6 +915,7 @@ class Item:
     status: str = 'hand'
     joined: str = ''              # a drawn piece's data-joined: the traced lines it took in
     gone: bool = False            # ... and its data-trace-gone: a retrace changed its traced line
+    also: tuple = ()              # a traced line's data-also: the other layers that have the same line
 
 
 def items_of(svg_or_root, kind):
@@ -927,7 +928,8 @@ def items_of(svg_or_root, kind):
             layer = g.get('id', '')[6:] if g.get('id', '').startswith('walls-') else None
             for el in g:
                 if isinstance(el.tag, str) and el.get('id'):
-                    out.append(Item('traced', el.get('id'), layer, element_lines(el, (u, 0, 0, u, 0, 0)), 'unused'))
+                    out.append(Item('traced', el.get('id'), layer, element_lines(el, (u, 0, 0, u, 0, 0)), 'unused',
+                                    also=tuple(el.get('data-also', '').split())))
         return out
     svg, u = svg_or_root, SIZE / svg_or_root.units
     return [Item(kind, el.get('id'), layer, element_lines(el, (u, 0, 0, u, 0, 0)),
@@ -1210,7 +1212,7 @@ class View:
         for it in items:
             if only is not None and it.id not in only:
                 continue
-            if it.set == 'traced' and layer in layers and it.layer != layer:
+            if it.set == 'traced' and layer in layers and layer not in (it.layer, *it.also):
                 continue                          # a layer's picture: its own traced lines only
             mid = middle(it.lines, self.box)
             if mid is None:
@@ -1423,13 +1425,15 @@ def draw_walls(v, layer):
     """The layer's texture map with its group of walls.svg, the lines traced from its geometry, on top."""
     path = v.use(v.place.svg('walls.svg'))
     v.used['walls.svg'] = path
-    g = ET.parse(path).getroot().find(f'{{{SVG}}}g[@id="walls-{layer}"]')
+    root = ET.parse(path).getroot()
+    g = root.find(f'{{{SVG}}}g[@id="walls-{layer}"]')
     if g is None:
         raise Missing(f'{v.place.show(path)} has no lines for layer {layer}', v.place.step('walls.svg'))
     ET.register_namespace('', SVG)
     lines = ET.Element(f'{{{SVG}}}g', {'fill': 'none', 'stroke': MAGENTA, 'stroke-width': f'{v.width:g}',
                                         'stroke-linejoin': 'round'})
-    lines.extend(bare(el) for el in g)
+    shared = [el for el in root.iter(f'{{{SVG}}}path') if layer in el.get('data-also', '').split()]
+    lines.extend(bare(el) for el in [*g, *shared])               # a wall of several layers is in one group
     text = f'<svg xmlns="{SVG}" viewBox="0 0 {SIZE} {SIZE}">{ET.tostring(lines, encoding="unicode")}</svg>'
     top = rsvg(viewport(text, v.box, v.size), v.size)
     img = v.texture(layer).copy()

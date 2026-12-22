@@ -4,9 +4,11 @@ walls.svg is on the 2048 px frame, one group `walls-<layer>` per trim layer, eac
 in yalm as data-h, its layer as data-trace and data-kind="cliff" where the ground falls away past it, "shore" where it
 meets the zone's water. A layer's lines come from two tracers: city-wall-tracer (built walls, from exact meetings of
 floor and wall) and ray-tracer (natural walls and cliffs, from ray hits; the shores, shore.py), put together by
-combine.py and cleaned by clean.py's rounds. A layer's `tracing` in the
-trim changes how (settings.py). The lines are where the geometry puts them (straightened and rounded to whole pixels
-by geolines.clean; a natural line smoothed along its curve); the cartographer copies, moves, cuts or adds them.
+combine.py and cleaned by clean.py's rounds. A wall that several layers show is there once, on the layer whose floor it
+bounds, and data-also names the others (combine.once): a layer's lines are its group and those that name it. A layer's
+`tracing` in the trim changes how (settings.py). The lines are where the geometry puts them (straightened and rounded
+to whole pixels by geolines.clean; a natural line smoothed along its curve); the cartographer copies, moves, cuts or
+adds them.
 
 Ids are made from each line's content, not its place in the file: `wall-t<h>`, where <h> is 5 hex digits of a hash of
 the layer, the line's two ends (in either order; a closed line: its bounds) and its length to the pixel. The same trim
@@ -224,6 +226,7 @@ def svg(groups):
         for ln, ident in zip(lines, names):
             d = 'M' + ' L'.join(f'{num(x)},{num(y)}' for x, y in ln.pts[:, :2]) + (' Z' if ln.closed else '')
             out.append(f'<path id="{ident}" class="rm-s-wall_built" data-layer="walls" data-trace="{name}" '
+                       + (f'data-also="{" ".join(ln.also)}" ' if ln.also else '') +
                        f'data-h="{round(ln.height(), 2) + 0.0:.2f}"' + (f' data-kind="{ln.kind}"' if ln.kind else '')
                        + f' d="{d}"/>')
         out.append('</g>')
@@ -232,6 +235,13 @@ def svg(groups):
     sha = hashlib.sha256(body.encode()).hexdigest()[:12]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" '
             f'data-trace-sha="{sha}">\n' + body)
+
+
+def once(groups, layers, frame):
+    """The layers' lines, each wall that several of them have only once (combine.once)."""
+    groups, n = K.once(groups, [lay.walk for lay in layers], frame['s'] * 4)
+    log.info('walls: %d lines another layer has too are left out', n)
+    return groups
 
 
 _LAYERS = None          # the layers a forked worker traces (set in the parent before the fork; never pickled)
@@ -335,5 +345,8 @@ def write(path, sc, sp, trim, frame, workers=None, cache=None, water=None):
         log.info('walls %s: %d lines, %.0f px, check %s', lay.name, st['lines'], st['length_px'], st['check'])
         groups.append((lay.name, lines))
         stats[lay.name] = st
+    groups = once(groups, layers, frame)
+    for name, lines in groups:
+        stats[name] = {**stats[name], 'copies': stats[name]['lines'] - len(lines)}
     atomic_write(path, svg(groups))
     return stats

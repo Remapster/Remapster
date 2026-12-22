@@ -237,5 +237,34 @@ class Joins(unittest.TestCase):
         self.assertEqual((got, city), ([], [parapet]))
 
 
+class Once(unittest.TestCase):
+    """A wall two layers have is in walls.svg once, and each layer has it still."""
+
+    def once(self, *groups, walks=None):
+        out, n = K.once([(f'L{k}', g) for k, g in enumerate(groups)], walks or [None] * len(groups), PPY)
+        return [[(ln.pts[:, :2].tolist(), ln.also) for ln in lines] for _, lines in out], n
+
+    def test_a_copy_goes_and_its_layer_is_named(self):
+        got, n = self.once([line((0, 0), (100, 0))], [line((0, 1), (100, 1)), line((0, 50), (100, 50))])
+        self.assertEqual((n, got), (1, [[([[0, 0], [100, 0]], ('L1',))], [([[0, 50], [100, 50]], ())]]))
+
+    def test_another_height_a_part_or_the_same_layer_is_no_copy(self):
+        self.assertEqual(self.once([line((0, 0), (100, 0))], [line((0, 0), (100, 0), h=5.0)])[1], 0)
+        self.assertEqual(self.once([line((0, 0), (100, 0))], [line((50, 0), (200, 0))])[1], 0)
+        self.assertEqual(self.once([line((0, 0), (100, 0)), line((0, 1), (100, 1))], [])[1], 0)
+
+    def test_it_stays_with_the_layer_whose_floor_it_bounds(self):
+        floor, none = np.full((2048, 2048), np.nan, np.float32), np.full((2048, 2048), np.nan, np.float32)
+        floor[2:20, 0:120] = 0.0
+        got, n = self.once([line((0, 0), (100, 0))], [line((0, 1), (100, 1))], walks=[none, floor])
+        self.assertEqual((n, got[0], got[1][0][1]), (1, [], ('L0',)))
+
+    def test_every_layer_keeps_every_wall(self):
+        a = [line((0, 0), (60, 0)), line((60, 0), (160, 0))]
+        got, n = self.once(a, [line((0, 1), (160, 1))], [line((10, 0), (50, 0))])
+        self.assertEqual(n, 3)
+        self.assertEqual(got[1], [([[0, 1], [160, 1]], ('L0', 'L2'))])
+
+
 if __name__ == '__main__':
     unittest.main()

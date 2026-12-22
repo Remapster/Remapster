@@ -12,6 +12,8 @@
    edge of the walkable floor (none near it, or floor on both sides) is a rock or a crate: it goes, before take and
    again after the clean-up. The walls of a house (houses) are none, though one walks on both sides of them.
 3. close: free ends that lead into each other join, one of the two natural, never across the walkable floor.
+4. once: where two layers show the same wall both trace it. walls.svg has it once, on the layer whose own floor it
+   bounds, and that line names the other layers (Line.also): theirs have it still.
 """
 import numpy as np
 import shapely
@@ -36,6 +38,10 @@ CROSS = 0.7          # ... along this share of it is no edge: one walks across i
 CLOSE = 12.0         # yalm: free ends this near that lead into each other join, one of them natural ...
 NEAR_END = 3.0       # yalm: ... ends nearer than this whichever way they head
 LEAD = 0.3           # cosine between an end's heading and the way to the other end: at most about 70 degrees off
+SAME = 1.5           # px: a line this near another layer's line ...
+SAME_H = 2.0         # yalm: ... and this near its height ...
+SAME_SHARE = 0.9     # ... along this share of it is a copy of it
+OWN = 2.0            # yalm: a layer's walkable floor this near a line, across and up, is floor the line bounds
 CROSS_IN = 2.0       # yalm inside the walkable floor: a join never crosses it
 
 
@@ -321,3 +327,47 @@ def close(lines, natural, walk, ppy):
         lines[ri] = one
         owner[rj] = ri
     return [ln for i, ln in enumerate(lines) if owner[i] == i], n
+
+
+def _bounds_floor(ln, walk, ppy):
+    """The share of a line with walkable floor of `walk` within OWN yalm of it, at its own height (give or take OWN)."""
+    P = C._samples(ln)[0]
+    r = int(np.ceil(OWN * ppy))
+    y, x = np.mgrid[-r:r + 1, -r:r + 1]
+    near = x ** 2 + y ** 2 <= r ** 2
+    q = P[:, None, :2] + np.stack([x[near], y[near]], 1)[None]
+    h = _at(walk, q.reshape(-1, 2)).reshape(len(P), -1)
+    return float((np.abs(h - P[:, 2:]) <= OWN).any(1).mean())            # NaN, off the floor, compares False
+
+
+def once(groups, walks, ppy):
+    """(groups, copies left out) of [(layer, [Line])]: a line that runs along lines of other layers for SAME_SHARE of
+    its length is a copy and goes, and the lines it copies name its layer in `also`. Lines that bound their own layer's
+    walkable floor (walks: one raster per layer, or None) are placed first, then the longer, then the earlier layer's.
+    Only a whole line goes, and only for lines that stay: every layer still has each of its walls, its own or named."""
+    rows = [(g, k, ln, _bounds_floor(ln, walks[g], ppy) >= 0.5 if walks[g] is not None else False)
+            for g, (_, lines) in enumerate(groups) for k, ln in enumerate(lines)]
+    if len(groups) < 2 or not rows:
+        return groups, 0
+    rows.sort(key=lambda r: (not r[3], -round(r[2].length() / 8), r[0], r[1]))
+    geoms = [shapely.LineString(r[2].ring()[:, :2]) for r in rows]
+    tree = shapely.STRtree(geoms)
+    stays, also = np.ones(len(rows), bool), {}
+    for i, (g, _, ln, _) in enumerate(rows):
+        P = C._samples(ln)[0]
+        si, sj = tree.query(shapely.points(P[:, :2]), predicate='dwithin', distance=SAME)
+        ok = (sj < i) & stays[sj]
+        si, sj = si[ok], sj[ok]
+        ok = np.array([rows[j][0] != g and abs(rows[j][2].height() - ln.height()) <= SAME_H for j in sj], bool)
+        si, sj = si[ok], sj[ok]
+        if len(np.unique(si)) < SAME_SHARE * len(P):
+            continue
+        stays[i] = False
+        for j in np.unique(sj):
+            also.setdefault(int(j), set()).add(g)
+    out = [[] for _ in groups]
+    for i in sorted(np.flatnonzero(stays), key=lambda i: rows[i][:2]):
+        ln = rows[i][2]
+        ln.also = tuple(groups[g][0] for g in sorted(also.get(int(i), ())))
+        out[rows[i][0]].append(ln)
+    return [(name, lines) for (name, _), lines in zip(groups, out)], int((~stays).sum())

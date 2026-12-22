@@ -543,6 +543,17 @@ class TracedTests(Folder):
         self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--box', 650, 650, 720, 720)['lines']],
                          [self.c])
 
+    def test_a_line_two_layers_have_is_on_both(self):
+        path = self.path('walls.svg')
+        with open(path) as fh:
+            text = fh.read()
+        with open(path, 'w') as fh:
+            fh.write(text.replace('data-trace="L1" ', 'data-trace="L1" data-also="L0 L2" '))
+        self.assertIn(self.d, [r['id'] for r in self.json_q('traced', 'list', '--layer', 'L0')['lines']])
+        self.assertEqual([r['id'] for r in self.json_q('traced', 'list', '--layer', 'L2')['lines']], [self.d])
+        out = self.json_q('traced', 'copy', self.d, '--area', 'market', '--layer', 'L0')
+        self.assertEqual((out['added'], out['other_layer']), ([self.d], []))
+
     def test_lines_under_the_floor_round_them(self):
         """2026-12-21 (243's F005, F006): list and copy name the lines more than 1.5 yalm under the floor round them,
         read in the layer's height map beside walls.svg."""

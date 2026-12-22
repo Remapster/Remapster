@@ -1358,6 +1358,10 @@ def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=No
                      f'{st.get("seconds")} s')
         if changed:
             lines.append(tracing_diff(lay.name, was, ln, changed, frame['s'] * 4))
+    if len(layers) > 1:
+        was = sum(len(ls) for _, ls in groups)
+        groups = W.once(groups, layers, frame)
+        lines.append(f'{was - sum(len(ls) for _, ls in groups)} lines another layer has too are there once (data-also)')
     if tries:
         lines.append(f'--try saves nothing: mg trim set <layer>.{TS.KEY}.<name> <value> does')
     tag = '-'.join([layer_name or 'all'] + ([f'{x:g}' for x in box] if box else []))

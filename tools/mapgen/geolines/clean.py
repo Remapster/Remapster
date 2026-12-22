@@ -70,11 +70,12 @@ TIDY_MOVE = max(STUB, JOG, STEP) + float(np.hypot(AXIS / 2 + 0.5, 0.5))   # px: 
 
 
 class Line:
-    __slots__ = ('pts', 'closed', 'h', 'kind')
+    __slots__ = ('pts', 'closed', 'h', 'kind', 'also')
 
     def __init__(self, pts, closed=False, h=None, kind=None):
         self.pts, self.closed = np.asarray(pts, float), closed
-        self.kind = kind      # 'cliff' for walls.svg's data-kind, set once the line is final; None: a wall
+        self.kind = kind      # 'cliff', 'shore' for walls.svg's data-kind, set once the line is final; None: a wall
+        self.also = ()        # the other layers that have this very line (combine.once)
         self.h = h            # the line's height in yalm for walls.svg when set (tidy keeps the traced one)
 
     def height(self):
