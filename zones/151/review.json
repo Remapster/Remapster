@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "151",
- "next_id": 13,
+ "next_id": 14,
  "rounds": [
   {
    "loop": 1,
@@ -41,6 +41,22 @@
    "sent": {
     "151/6": 3
    }
+  },
+  {
+   "loop": 1,
+   "round": 3,
+   "at": "2026-12-22T11:09Z",
+   "reviewed": {
+    "151/1": "7de32015e65d327acb5cb2446c9a5ad70550e8f4",
+    "151/15": "9f531ed6eb90393a7e1786b7812152e40d56a812",
+    "151/2": "fe7eb011fad18d00a9a45d08423d2aa01a840846",
+    "151/3": "8674934a9691d7fc7c62ff39f8475713bfa6ae79",
+    "151/4": "27cca03b419230f41d8e83577b0fe216bb02f612",
+    "151/5": "33b60a306e5b9fcc5fdf0e5751fe8f470dfa2e25",
+    "151/6": "e78551f4504ec6149e637f22dabc540ac5ae7f65"
+   },
+   "summary": "Map 6 now matches its twin, map 5: a straight outer wall with the bays in front of it, a filled tower, and a way to the Altar Room that reads as running on under the gallery. All connections between the seven maps fit. Only small differences of style are left, on maps 1, 3, 6 and 15.",
+   "taken": 3
   }
  ],
  "findings": [
@@ -239,6 +255,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 1 has not changed: its three small rooms still have uneven outlines."
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Map 1 has not changed: its three small rooms still have uneven outlines."
     }
    ]
   },
@@ -275,6 +298,13 @@
     {
      "loop": 1,
      "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Map 1 has not changed: the three ways to other maps still end flat."
+    },
+    {
+     "loop": 1,
+     "round": 3,
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 1 has not changed: the three ways to other maps still end flat."
@@ -317,6 +347,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 1 has not changed: the statue still stands on a round plinth."
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Map 1 has not changed: the statue still stands on a round plinth."
     }
    ]
   },
@@ -355,6 +392,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 15 has not changed: its pool still has the other water colour."
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Map 15 has not changed: its pool still has the other water colour."
     }
    ]
   },
@@ -390,6 +434,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "Map 3 has not changed: the four posts round the pool are still missing."
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Map 3 has not changed: the four posts round the pool are still missing."
     }
    ]
   },
@@ -412,7 +463,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 2,
    "title": "The way to the Altar Room looks shut by the first west bay",
@@ -424,6 +475,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The dashed walls now run on past the bay to the gallery's edge at (1005,929) and (992,943), as on map 5, so the way reads as open below. This was not a duplicate of F003: that one was about bays that were missing, this one about a passage that looked shut once they were drawn."
     }
    ]
   },
@@ -445,7 +503,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 2,
    "title": "The bays have no straight wall behind them, on map 5 they do",
@@ -457,6 +515,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outer wall is straight on all sides with the bays in front of it, as on map 5, and it is open at all three ways out. This was not a duplicate of F003: the bays asked for there were drawn, and this was about the wall behind them."
     }
    ]
   },
@@ -473,7 +538,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 2,
    "title": "The tower on the island has no fill, on map 5 it has",
@@ -482,6 +547,45 @@
     {
      "loop": 1,
      "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The tower has the same rock colour inside its outline as on map 5."
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "151/6",
+   "agent": "cartographer",
+   "cell": "I-8/b3",
+   "box": [
+    1108,
+    1034,
+    1150,
+    1066
+   ],
+   "ids": [
+    "wall-t28436",
+    "wall-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 3,
+   "title": "The dashed walls of the passage from map 1 stop halfway",
+   "text": "The passage from map 1 comes in at (1146,1056) under the gallery and leads to the garden. Its dashed walls end in the middle of the gallery, at (1132,1043) and (1126,1058). The passage from the Altar Room on this map, and the one from map 1 on map 5, have dashed walls that run on to the gallery's edge over the garden. Right: the same here, up to the ledge between about (1120,1041) and (1105,1057).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 3,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
