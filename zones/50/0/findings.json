@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "50/0",
- "next_id": 2,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -71,6 +71,83 @@
     "K-12": "The east half of room 565 (floor-15): a closed rectangle, because the data gives the room no door (handoff open-air-rooms), so reach reports it as an island. The gate top P12 is the small closed square, an island as handoff gate-house-tops says. The teahouse label is printed below the building, as on the game map. Clean."
    },
    "summary": "Aht Urhgan Whitegate reads well: the four walled blocks, the three squares, the two ports and the gates match the game map, the terraces and sunken streets follow the heights, and every stair I checked against the heights is open at both ends. All 22 doors are open and both exits can be reached. The only fault is a low one: the Serpentking Square label is struck through by the square's inner walls."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:28Z",
+   "reviewed": {
+    "decor.svg": "1c0d5c6120bac6198844ab0447960f26197a7818",
+    "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213",
+    "labels.json": "07674fccf404807532f55cd03187d22f8f9c7789",
+    "map.svg": "202303aafaa493de67b55f5c988ae5e2d539b479"
+   },
+   "coverage": {
+    "I-4": "Port Ephramad's name over the sea, clear of lines; the ferry cabin's top edge is clean",
+    "H-5": "quay corner and west walk end join; sea stops at the walls",
+    "I-5": "pier open to the ferry gangway at doors _1ei, _1ej, _1et; ferry outline follows the data, walls join",
+    "F-5": "Alchemists' Guild hall has its true shape and is open to the south porch; counter drawn, nothing crosses the way",
+    "G-5": "east half of the guild hall and the sea wall's stepped end join; free end at (896,621) is where the game's map ends it",
+    "F-6": "stairs from the walk open at the top (768,755) and at the foot; the blind niche is dashed; walls follow the 6 yalm edge",
+    "G-6": "bar over the inner passage at (883,765) and stairs beside the gold shop agree with the heights; corners join",
+    "J-5": "sea wall wall-61 ends at the game map's place; the Nashmau arrow runs over water clear of the wall",
+    "E-6": "Auction House hall's stepped outline joins, wide opening to the porch kept",
+    "E-7": "south half of the hall mirrors the north, corners join; the counter line is rightly left out",
+    "H-6": "sunken quay, its two ledges and the stairs open at (1052,787) match the heights; stall in place",
+    "I-6": "port office, its inner square and the two rails follow the game's map; blind niche in the east walk dashed",
+    "H-7": "low passage under the walk ends at a pair of big gates with a zone marker: no exit sign and a closed wall there",
+    "I-7": "gold corner house is open at door _1e2; the walk's stepped wall joins; terrace edge follows the heights",
+    "F-7": "walk, inner terrace and the bar over the lane at (795,896) match the heights; stairs beside the shop open at both ends",
+    "G-7": "stairs at (880,900) and the bridge south open; the low passage's closed west end belongs to the exit finding at H-7",
+    "F-8": "terrace wall straight, two stalls in place, the street name is clear of them",
+    "G-8": "stairs at (880,1020) open at both ends, covered street dashed under the walk",
+    "J-7": "round temple room's west half follows the floor; Serpentking leader passes in empty ground",
+    "K-7": "temple apse and leader's dot on the room's floor; the Chamber's west wall is true to the data; its islands are only strips inside the room outline",
+    "J-8": "walk's corner and the temple gate front join; temple door _1e3 open in both lines",
+    "K-8": "Chamber gate gold as in the game's map, door _1e4 open; wall-top strip between the gates is the known island",
+    "L-7": "Chamber of Passage outline follows the measured room, dais drawn, leader's dot on its floor",
+    "L-8": "terrace edge ledge-95 and the gate pier match the heights; the room outline under the wall walk is the known crossing",
+    "D-8": "Victory Gate's name stands clear beside the fading way out; the gate wall ends as on the game's map",
+    "E-8": "exit to Al Zahbi open through door _1e0; doors _1ee and _1ef stand inside that opening and need no line of their own; terrace ledge right",
+    "D-9": "south half of the gate name and wall end clean; the Al Zahbi sign west of here lies on a grid line",
+    "E-9": "south gate pier and ledge mirror the north, stairs between the ledges open",
+    "H-8": "stairs at (1020,1020) open at both ends, bridge north joins, fountain drawn with its inner shapes",
+    "I-8": "walls join; the Serpentking leader slips through both walls right at their corners",
+    "H-9": "square's inner wall and the covered street west match the heights; bridge south open",
+    "I-9": "stairs at (1155,1135) open at both ends; dashed street under the east walk right",
+    "F-9": "terrace wall straight, two stalls in place, upper bridge and covered street south both open",
+    "G-9": "stairs at (880,1155) open at both ends, covered street dashed under the walk",
+    "F-10": "stairs at (795,1276) open at both ends; way to the residential exit starts under the walk's dashed bar",
+    "G-10": "shop block, inner bar and stairs match the heights; the south low passage's closed gate belongs to the finding at H-7",
+    "J-9": "stairs at (1296,1155) open at both ends, bridge and covered street south open; paler street name fits the open floor",
+    "K-9": "Commissions gate gold, door _1e5 open in wall and outline, wall joins round the piers",
+    "J-10": "inner bar over the lane at (1280,1305) and stairs beside the gold shop match the heights",
+    "K-10": "stairs at (1412,1285) open at both ends; porch block and the start of the dashed east way right",
+    "L-9": "terrace edge ledge-99, south gate pier and wall match the heights; the agency's outline under the walk is the known crossing",
+    "L-10": "agency outline and counter fine, its leader clear; the east hall's outline follows the floor",
+    "H-10": "low passage's stairs lead to closed gates with a zone marker (finding at H-7); stairs at (1040,1276) open",
+    "I-10": "gold corner house open at door _1e1, stall in place, stepped walk wall joins",
+    "H-11": "office drawn as on the game's map, but the fence line closes the open arch at (1024,1424)",
+    "I-11": "sunken quay, its ledges and stairs match the heights; fence line closes the arch at (1088,1392)",
+    "F-11": "walk's stepped walls join, blind niche dashed, residential exit open to the west",
+    "G-11": "walk's south-east step and the covered street east match the heights",
+    "G-12": "sea wall wall-72 follows the game's map; the Mhaura arrow runs over water clear of it",
+    "J-11": "stairs at (1276,1392) open at both ends, bridge west joins, south way starts under the walk",
+    "K-11": "stairs beside the gold shop and the inner bar match the heights; The Pit's dot sits at door _1e9, The Colosseum's at door _1e7, as on the game's map",
+    "J-12": "teahouse hall's west half true to the floor, covered way dashed under it, sea wall end right",
+    "K-12": "teahouse hall's east half and porch opening right; The Pit's leader only crosses empty ground here",
+    "L-11": "east hall's south-east corner joins, covered way dashed under it; The Colosseum's leader ends clear of the street name",
+    "H-12": "pier open to the ferry gangway at doors _1eg, _1eh, _1es; ferry outline follows the data",
+    "I-12": "both walk ends and the quay corner join, sea stops at the walls",
+    "H-13": "Port Al Zahbi's name stands clear below the faded sea"
+   },
+   "notes": {
+    "cartographer:arch-tops": "not followed in full: the game's map does draw them at the gates, and the walls run straight there; see the finding on the arch tops",
+    "cartographer:colosseum-own-map": "followed",
+    "decorator:ferry-labels": "followed",
+    "decorator:colosseum-own-map": "followed: the Colosseum is not drawn, only its name points at the way there"
+   },
+   "summary": "The floorplan is sound: the walled blocks, stairs, bars, bridges, halls and rooms agree with the heights and the game's map, and every place and door is open. Two things would mislead a player: fence lines are drawn across the open ways to both ferries, and the two low passages with gates to zones 52 and 51 have no exit sign. The rest is small."
   }
  ],
  "findings": [
@@ -108,6 +185,186 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "decorator",
+   "cell": "H-7/a3",
+   "box": [
+    949,
+    896,
+    1011,
+    920
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "No exit signs at the two gates of the low passages (zones 52 and 51)",
+   "text": "The low passages under the west walk of both ports go down a few steps to a pair of big closed gates: mg view --of zone at (1000,909) and (1000,1268), yaw 270, shows them. Hand-placed zone markers stand right there, zone 52 at (971,913) and zone 51 at (969,1265) in features.geojson. A gate with a zone marker is a way out, so the map should name it; today these read as dead ends. Right: an exit label for each, with a short arrow west from the gate at (949,908) and (949,1268), linked to zone 52 (Bhaflau Thickets) and zone 51 (Wajaom Woodlands). The names here are from the reviewer's knowledge of the zone ids: no file in the review folder gives them, so take them from your zone list. If neither fits between the blocks, put the name in the empty ground nearby with a leader. The brief lists no zone line there and the game's map names none, so if you find proof that they are not exits, refuse with it. Also in: G-7, G-10, H-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "decorator",
+   "cell": "I-6/a3",
+   "box": [
+    1075,
+    750,
+    1165,
+    786
+   ],
+   "ids": [
+    "fence.ephramad",
+    "fence.al-zahbi"
+   ],
+   "severity": "med",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "Fence lines close the open ways past both port offices",
+   "text": "fence.ephramad and fence.al-zahbi run solid across the lanes beside the offices at (1075-1101, 784), (1139-1165, 752), (1011-1037, 1424) and (1075-1101, 1392). Nothing stands on the floor there: mg view at (1088,850), yaw 0, shows a tall open sign arch people walk under. The real low rails are at the other end of each lane and have a gate in the middle, as texture:street and the doors _1ec, _1ed, _1ea, _1eb show. With both lanes barred, the way to the two ferries looks shut. Right: draw the rails where they stand, each as two short pieces with the gate open between them. North port: y 752.5, x 1077-1084 and 1093-1100; and y 783, x 1140-1147 and 1156-1163. South port: y 1392.5, x 1013-1020 and 1029-1036; and y 1423, x 1076-1083 and 1092-1099. The game's map shows such a gap at the gates too. At the arches leave the lane open; two small posts at its sides are enough. Also in: H-6, H-11, I-11.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "decorator",
+   "cell": "B-8/d4",
+   "box": [
+    223,
+    1066,
+    392,
+    1117
+   ],
+   "ids": [
+    "exit.zone_line:z1e0",
+    "exit.residential:zmry"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "Grid lines run through the Al Zahbi and Residential Area signs",
+   "text": "svgq labels: the grid line y=1088 runs through 'Al Zahbi' and y=1344 lies between the two lines of 'Residential Area', touching their descenders and capitals. The label rule wants a sign between two grid lines. Right: move 'Al Zahbi' up or down until its box clears y=1088, and put both lines of 'Residential Area' on one side of y=1344, keeping clear of 'Stoneserpent Square'. The arrows stay where the roads end. Also in: C-8, C-10, C-11, D-10, D-11.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "decorator",
+   "cell": "I-8/c2",
+   "box": [
+    1140,
+    990,
+    1190,
+    1036
+   ],
+   "ids": [
+    "square.serpentking"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "Serpentking Square's leader runs through two wall corners",
+   "text": "The leader crosses wall-89 at (1184,997) and wall-t18f6d at (1165,1013), each within 5 px of the wall's corner, so it reads as a stroke joining the two corners. The label's place outside the square is fine (handoff serpentking-label-outside). Right: let the leader cross both walls well away from the corners, for example by ending it lower on the open floor near (1145,1050) with its bend moved to match, or by coming down through the north walls.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "cartographer",
+   "cell": "G-7/d3",
+   "box": [
+    947,
+    896,
+    985,
+    920
+   ],
+   "ids": [
+    "wall-t81d2b",
+    "wall-ta3e0a"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The low passages are walled shut at their gates",
+   "text": "wall-t81d2b closes the west end of the north low passage at (949,908), and wall-ta3e0a that of the south one at (949,1268). At both ends stands a pair of big gates (mg view --of zone at (1000,909) and (1000,1268), yaw 270), with hand-placed zone markers for zones 52 and 51 beside them. The rule leaves the wall open at an exit. Right: open each west end between its two side walls, y 899-917 and y 1259-1277, and keep the side walls. This goes with the decorator's finding on the missing exit signs; if that one is refused with proof, leave the walls. Also in: G-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "cartographer",
+   "cell": "I-8/a2",
+   "box": [
+    1072,
+    988,
+    1104,
+    998
+   ],
+   "ids": [
+    "wall-89"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The game's map draws the arch tops at the gates; the walls run straight",
+   "text": "Note cartographer:arch-tops leaves short arch tops off unless the game map draws them. It does: the block walls bow about 4 px inward over some 24 px there. xi crop with --maps original --filter detail shows it clearly on Serpentking Square at (1088,992), (1088,1184), (992,1088) and (1184,1088), and on the north-west block at (832,736), (736,832), (928,832) and (832,928). The handoff arch-tops-left-off reads the note as leaving them all off. Right: draw the small bow where the game's map has one, at these places and at the same spots of the other blocks, and keep the rest straight. If a bow reads badly over a covered street, say so in the reply. Also in: F-6, F-7, G-7, H-8, I-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

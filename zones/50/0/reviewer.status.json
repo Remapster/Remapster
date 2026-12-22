@@ -1,0 +1,106 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [
+    "cartographer:arch-tops",
+    "cartographer:colosseum-own-map",
+    "decorator:ferry-labels",
+    "decorator:colosseum-own-map"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "1c0d5c6120bac6198844ab0447960f26197a7818",
+      "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213",
+      "labels.json": "07674fccf404807532f55cd03187d22f8f9c7789",
+      "map.svg": "202303aafaa493de67b55f5c988ae5e2d539b479"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "agent": "decorator",
+       "cell": "H-7/a3",
+       "severity": "med",
+       "category": "missing",
+       "title": "No exit signs at the two gates of the low passages (zones 52 and 51)"
+      },
+      {
+       "id": "F003",
+       "agent": "decorator",
+       "cell": "I-6/a3",
+       "severity": "med",
+       "category": "correctness",
+       "title": "Fence lines close the open ways past both port offices"
+      },
+      {
+       "id": "F004",
+       "agent": "decorator",
+       "cell": "B-8/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Grid lines run through the Al Zahbi and Residential Area signs"
+      },
+      {
+       "id": "F005",
+       "agent": "decorator",
+       "cell": "I-8/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Serpentking Square's leader runs through two wall corners"
+      },
+      {
+       "id": "F006",
+       "agent": "cartographer",
+       "cell": "G-7/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The low passages are walled shut at their gates"
+      },
+      {
+       "id": "F007",
+       "agent": "cartographer",
+       "cell": "I-8/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The game's map draws the arch tops at the gates; the walls run straight"
+      }
+     ],
+     "notes": {
+      "cartographer:arch-tops": "0e34b9e71184",
+      "cartographer:colosseum-own-map": "864184a04f27",
+      "decorator:colosseum-own-map": "864184a04f27",
+      "decorator:ferry-labels": "6917d0d5b7f4"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 2 med, 4 low, sent back from the cartographer"
+  }
+ ]
+}
