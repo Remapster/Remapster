@@ -1,0 +1,205 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
+    "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
+    "trim.json": "f80e5ac6758e502eb152904440de53c9860478e8",
+    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arcade-decks",
+   "text": "Westgate and Eastgate arcades: a raised passage runs along the top; the street passes under it at three arches on each side, level with the square. The long sides are solid only along the blocks. At the arches they are left open, and the block sides under the deck are dashed, so that the way from street to square reads as open. The deck does have a drop at each arch.",
+   "applies_to": {
+    "box": [
+     840,
+     1100,
+     960,
+     1215
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "arcade-decks-east",
+   "text": "The same arcade mirrored on the Eastgate side.",
+   "applies_to": {
+    "box": [
+     1344,
+     1100,
+     1464,
+     1215
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "tanners-walkway",
+   "text": "Note tanners-one-room: rooms 326 and 327 are one outline, open where the upper and the lower door meet at its north corner. The walkway is one shape with one edge line, from (509,969) to (594,1054). It includes the wooden ends the upper texture shows. The street front under it is left out: on the street level the guild is entered only through the gap at about (568,992).",
+   "applies_to": {
+    "box": [
+     498,
+     952,
+     608,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gate-chambers",
+   "text": "The two chambers beside the north gate of Victory Square are floor nobody reaches, about 2 yalm above the square. They are closed on purpose, as on the game's map.",
+   "applies_to": {
+    "box": [
+     1074,
+     930,
+     1230,
+     962
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lion-west-walkway",
+   "text": "The walkway on the west face of the octagonal block is a raised ledge nobody reaches. It is drawn as an upper floor with its edge, as on the game's map.",
+   "applies_to": {
+    "box": [
+     1470,
+     898,
+     1500,
+     1015
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "auction-block",
+   "text": "The auction house has no floor in the data. It is left as a hole in the floor between the two curved passages; the front and the terrace edge north of it are drawn.",
+   "applies_to": {
+    "box": [
+     1030,
+     1172,
+     1274,
+     1300
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "alley-low-walls",
+   "text": "The alley to the residential area has low garden walls 6 to 9 px inside its outer walls, about 2 yalm high. As on the game's map only the outer line is drawn.",
+   "applies_to": {
+    "box": [
+     1610,
+     585,
+     1718,
+     706
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "manor-planters",
+   "text": "The two small closed boxes beside the manor's door are raised planters.",
+   "applies_to": {
+    "box": [
+     268,
+     744,
+     293,
+     806
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stair-ends",
+   "text": "Free wall ends that are meant: the balcony stairs at (551,870) and (1600,845), the divider of the double stair at (666,965), the sides of the Victory Square ramp, and the terrace edge at (1082,1196) and (1222,1196) where its side stairs start.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
+    "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
+    "trim.json": "f80e5ac6758e502eb152904440de53c9860478e8",
+    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+   },
+   "outputs": {
+    "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f"
+   }
+  }
+ ]
+}
