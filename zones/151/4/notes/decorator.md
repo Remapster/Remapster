@@ -1,4 +1,4 @@
-# Decor notes, 151/4, round 1
+# Decor notes, 151/4
 
 No notes or findings to answer.
 
@@ -7,3 +7,7 @@ No notes or findings to answer.
 - Trap room: the shrine, and the trap floor as a one-way drop.
 - Label: "Trap Floor", from the brief. The game map prints no names. Unsure whether people want this label.
 - No exit labels: the brief lists no exits. Both corridor ends stay open and unnamed.
+
+## Round 2
+
+The floorplan now has the buttresses under the long ramps and a closed terrace edge. Neither touches the decor, so the decor, the label and the handoff are unchanged.
