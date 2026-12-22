@@ -710,11 +710,16 @@ def depth_picture(h, lo=None, hi=None):
     ok = np.isfinite(h)
     lo = float(np.nanmin(h)) if lo is None and ok.any() else (lo or 0.0)
     hi = float(np.nanmax(h)) if hi is None and ok.any() else (hi or 1.0)
-    t = np.clip((np.nan_to_num(h, nan=lo) - lo) / max(hi - lo, 1e-6), 0, 1)[..., None]
     a, b = np.array([20, 30, 90]), np.array([255, 240, 170])
-    rgb = (a + (b - a) * t).astype(np.uint8)
-    yy, xx = np.indices(h.shape)
-    rgb[~ok] = np.where((((yy // 8) + (xx // 8)) % 2 == 0)[~ok, None], 205, 230)
+    rgb = np.empty(h.shape + (3,), np.uint8)
+    cols = np.arange(h.shape[1]) // 8
+    for y in range(0, h.shape[0], 512):              # in rows: whole, its float64 colours took 3.4 GB at 8192 px
+        hs, oks = h[y:y + 512], ok[y:y + 512]
+        t = np.clip((np.nan_to_num(hs, nan=lo) - lo) / max(hi - lo, 1e-6), 0, 1)[..., None]
+        part = (a + (b - a) * t).astype(np.uint8)
+        check = (np.arange(y, y + len(hs))[:, None] // 8 + cols) % 2 == 0
+        part[~oks] = np.where(check[~oks, None], 205, 230)
+        rgb[y:y + 512] = part
     return rgb, lo, hi
 
 
@@ -991,45 +996,49 @@ def build(bundle, client=None, measured=None):
         text, report, per = [measured[k] for k in ('text', 'report', 'per')] if measured else \
             cover_all(bundle, sc=sc, sp=sp, ctx=ctx)
         by_name = {s['layer']: s for s in report['layers']}
-        for lay in trim['layers']:
-            name = lay['name']
-            placed, meta = trimmed(sc, lay)
-            cut = cut_raster(lay, sp, frame)
-            cov = {k: v for k, v in by_name[name].items() if k.endswith('_share') or k == 'target_u2'}
-            src = {'tiers': frame['tiers'], 'tool': 'tools/mapgen extract', 'trim': TRIM}
-            g = gr['texture']
+        with imgio.Encoders() as encoders:                       # one layer's maps encode while the next is drawn
+            finish = []
+            for lay in trim['layers']:
+                name = lay['name']
+                placed, meta = trimmed(sc, lay)
+                cut = cut_raster(lay, sp, frame)
+                cov = {k: v for k, v in by_name[name].items() if k.endswith('_share') or k == 'target_u2'}
+                src = {'tiers': frame['tiers'], 'tool': 'tools/mapgen extract', 'trim': TRIM}
+                g = gr['texture']
 
-            drawing = Drawing(placed, sc.lookup, frame, ctx, meta=meta)      # once for all the tiles
+                drawing = Drawing(placed, sc.lookup, frame, ctx, meta=meta)      # once for all the tiles
 
-            def part(x, y, w, h, cut=cut, g=g, drawing=drawing):
-                v = (512 * x / g, 512 * y / g, 512 * w / g)
-                if drawing.empty(v, w):
-                    return None
-                rgb, covered = drawing.picture(w, v, window_cut(cut, v))
-                return rgb if covered.any() else None
+                def part(x, y, w, h, cut=cut, g=g, drawing=drawing):
+                    v = (512 * x / g, 512 * y / g, 512 * w / g)
+                    if drawing.empty(v, w):
+                        return None
+                    rgb, covered = drawing.picture(w, v, window_cut(cut, v))
+                    return rgb if covered.any() else None
 
-            imgio.write_parts(folder, f'texturemap.{name}', (g, g), 3, part, {
-                'frame': '../frame.json', 'grid': g, 'px_per_yalm': round(frame['s'] * g / 512, 4), 'level': None,
-                'layer': name, 'coverage': cov, 'source': src}, BACKGROUND)
-            gd = gr['height']
-            h = drawing.window(gd, cut=window_cut(cut, (0.0, 0.0, 512.0)))[1]
-            drawing.release()
-            tops[name] = h
-            floor, rng = height_range(lay, sp)
-            ok = np.isfinite(h)
-            n = max(int(ok.sum()), 1)
-            imgio.write_height(folder, f'heightmap.{name}', h, {
-                'frame': '../frame.json', 'grid': gd, 'px_per_yalm': round(frame['s'] * gd / 512, 4), 'level': None,
-                'layer': name, 'coverage': cov, 'source': src, 'scenery': scenery(named[name]),
-                **({'notfloor': notfloor} if notfloor else {}),
-                'range': {'floor': list(floor), 'pad_below': PAD_BELOW, 'pad_above': PAD_ABOVE,
-                          'yalm_per_step': round((rng[1] - rng[0]) / 255, 4),
-                          'clamped_below_share': round(float((h[ok] < rng[0]).sum() / n), 4),
-                          'clamped_above_share': round(float((h[ok] > rng[1]).sum() / n), 4)}}, rng)
-            st, hd, vis, (rgb, _, _) = per[name]
-            img = cover_picture(rgb, (0.0, 0.0, 512.0), sp, st, hd, sc, vis)
-            img.resize((2048, 2048), Image.LANCZOS).save(bundle.path(OUT_DIR, f'{name}.cover.png'))
-            Image.fromarray(depth_picture(h, *rng)[0]).save(bundle.path(OUT_DIR, f'{name}.height.png'))
+                finish.append(imgio.start_parts(folder, f'texturemap.{name}', (g, g), 3, part, {
+                    'frame': '../frame.json', 'grid': g, 'px_per_yalm': round(frame['s'] * g / 512, 4), 'level': None,
+                    'layer': name, 'coverage': cov, 'source': src}, encoders, BACKGROUND, imgio.TEXTURE, imgio.SMALL))
+                gd = gr['height']
+                h = drawing.heights(gd, cut=window_cut(cut, (0.0, 0.0, 512.0)))
+                drawing.release()
+                tops[name] = h
+                floor, rng = height_range(lay, sp)
+                ok = np.isfinite(h)
+                n = max(int(ok.sum()), 1)
+                imgio.write_height(folder, f'heightmap.{name}', h, {
+                    'frame': '../frame.json', 'grid': gd, 'px_per_yalm': round(frame['s'] * gd / 512, 4), 'level': None,
+                    'layer': name, 'coverage': cov, 'source': src, 'scenery': scenery(named[name]),
+                    **({'notfloor': notfloor} if notfloor else {}),
+                    'range': {'floor': list(floor), 'pad_below': PAD_BELOW, 'pad_above': PAD_ABOVE,
+                              'yalm_per_step': round((rng[1] - rng[0]) / 255, 4),
+                              'clamped_below_share': round(float((h[ok] < rng[0]).sum() / n), 4),
+                              'clamped_above_share': round(float((h[ok] > rng[1]).sum() / n), 4)}}, rng)
+                st, hd, vis, (rgb, _, _) = per[name]
+                img = cover_picture(rgb, (0.0, 0.0, 512.0), sp, st, hd, sc, vis)
+                img.resize((2048, 2048), Image.LANCZOS).save(bundle.path(OUT_DIR, f'{name}.cover.png'))
+                Image.fromarray(depth_picture(h, *rng)[0]).save(bundle.path(OUT_DIR, f'{name}.height.png'))
+            for f in finish:
+                f()
     finally:
         ctx.release()
     report['water_share'] = write_water(bundle, tops)

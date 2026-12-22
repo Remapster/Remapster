@@ -20,7 +20,7 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 - `surveyor.notes.json`, if there are notes: what people want on this map. It overrides the rules here. `box_mu` is the place in map units.
 - `trim.json`, if there is one: the last trim. Work in its copy in `out/`.
 - `gamemap.webp`: the game's own map, 1 px per map unit. Its `.json` has the `shift` to line it up.
-- `brief.md`: levels, exits, rooms, water and floor nobody walks, from the data. Its positions are px: divide by 4.
+- `brief.md`: levels, exits, the ways to the other maps of the zone, rooms, water and floor nobody walks, from the data. Its positions are px: divide by 4.
 - `walkable.geojson` (map units) and `walkable.floor-L<k>.png` (4 px per map unit): the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery.
 - `findings.json`: the history of every finding. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 

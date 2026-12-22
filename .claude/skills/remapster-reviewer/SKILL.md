@@ -18,7 +18,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `round.json`: the review's number, the notes to answer (`new_notes`) and what the roles tell you (`handoffs`).
 - `findings.json`: every finding with its history: the roles' replies and people's words. One marked `earlier_run` is about an older drawing of this map: look whether it is still so, and open it again if it is.
 - `<role>.notes.json`, where there are notes: what people want on this map.
-- `brief.md`: exits, levels, water, the doors and rooms of a town.
+- `brief.md`: exits, the ways to the other maps of the zone, levels, water, the doors and rooms of a town.
 - `map.svg`: the finished map. `drawing.svg`, `decor.svg` and `labels.json` are what it is made of.
 - `walls.svg`, `texturemap.<layer>.webp`, `heightmap.<layer>.webp`, `rooms.geojson`: the data. A wall that several layers have is in `walls.svg` once: `data-also` names the other layers, and `--layer` finds it on each.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.

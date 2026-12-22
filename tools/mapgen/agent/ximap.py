@@ -378,13 +378,7 @@ class Sandbox(Place):
             return {line.split()[2] for line in fh if line.strip() and not line.startswith('#')}
 
     def role(self):
-        p = os.path.join(self.base, 'MANIFEST.txt')
-        if os.path.exists(p):
-            with open(p, encoding='utf-8') as fh:
-                for line in fh:
-                    if line.startswith('# role: '):
-                        return line.split()[2]
-        return None
+        return role_of(self.base)
 
     def make_preview(self):
         """Run `mapgen compose --preview` for this sandbox's role when `map` is asked for and there is no preview
@@ -709,15 +703,27 @@ def local_contrast(a, tiles, ys, xs):
     return a * ((new + 4) / (tone + 4))[..., None]          # + 4: near black, noise stays dark
 
 
+def role_of(sandbox):
+    """The role a sandbox folder was made for, by its MANIFEST.txt; None without one. The zone reviewer's folder has one
+    too, though it is no Sandbox: it holds no single map's frame.json."""
+    p = os.path.join(sandbox, 'MANIFEST.txt')
+    if os.path.exists(p):
+        with open(p, encoding='utf-8') as fh:
+            for line in fh:
+                if line.startswith('# role: '):
+                    return line.split()[2]
+    return None
+
+
 def log_use(run, sandbox, tool, zone_map, filt, **fields):
     """A line in the run's USES for one command that used a filter: who (the sandbox's role and its round, None for a
     person), what and when. A run folder that is not there is not made, a sandbox outside a run (no run.json beside it)
     logs nothing, and nothing that fails here stops a picture."""
     if not os.path.exists(os.path.join(run, 'run.json') if sandbox else run):
         return
+    role = rnd = None
     try:
-        role = Sandbox(sandbox).role() if sandbox else None
-        rnd = None
+        role = role_of(sandbox) if sandbox else None
         if role:
             with open(os.path.join(run, 'run.json'), encoding='utf-8') as fh:
                 rnd = json.load(fh)['roles'][role]['runs'][-1]['round']
