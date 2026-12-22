@@ -1,19 +1,25 @@
-"""What `mg install` puts on a computer, each piece pinned and checked by SHA-256, none of it committed (THIRD_PARTY.md).
-Our own code.
+"""What `mg install` puts on a computer, none of it committed (THIRD_PARTY.md). Every file is pinned by its SHA-256 and
+checked: in librsvg.lock.json, in pins/<package>.txt, or here. Our own code.
 
-- `zig c++`, from the PyPI package ziglang, run through uv: the compiler `build-recast` uses where $CXX is not set, so
-  no compiler has to be installed.
+- zig, from the PyPI package ziglang: the C++ compiler `build-recast` uses where $CXX is not set, so no compiler has to
+  be installed. uv installs it, with every file checked against pins/ziglang.txt, into build/third_party/pypi/; so
+  zstandard, which unpacks the conda packages where Python has no compression.zstd (before 3.14), and py-rattler,
+  which `lock` solves librsvg's packages with.
 - rsvg-convert: librsvg from conda-forge with the libraries it needs, unpacked into build/third_party/librsvg/.
-  librsvg.lock.json names the packages for each system; `./mgpy -m tools.mapgen.downloads lock` solves them again. mg
-  puts it first on PATH when it is there (`use`), for itself and the sessions it starts; without it the system's
-  rsvg-convert draws, as before. On Windows rsvg-convert must lay out text with fontconfig (PANGOCAIRO_BACKEND=fc), as
-  on Linux; with Windows' own fonts backend every label moves.
+  librsvg.lock.json names the packages for each system; `./mgpy -m tools.mapgen.downloads lock` solves them and pins the
+  PyPI packages again. mg puts it first on PATH when it is there (`use`), for itself and the sessions it starts;
+  without it the system's rsvg-convert draws, as before. On Windows rsvg-convert must lay out text with fontconfig
+  (PANGOCAIRO_BACKEND=fc), as on Linux; with Windows' own backend every label moves.
 - The fonts of the maps, Crimson Pro and Uncial Antiqua from Google Fonts, installed for the current user, with no
   administrator rights.
 
-Bev tried the Windows parts on a Windows 11 VM on 2026-12-22: bake.exe from zig gives the same bytes as on Linux, the
-downloaded rsvg-convert the same pictures, and the fonts install without an administrator (docs/mapgen/INSTALL.md).
+What Bev tried on a Windows 11 VM (2026-12-22) was not this code but the same things by hand: librsvg 2.62.4 from
+conda-forge (through pixi) with PANGOCAIRO_BACKEND=fc drew the same pictures as on Linux, the fonts copied into the
+user's font folder and named under HKCU worked without an administrator, and a bake.exe from zig (without
+-mcpu=baseline and -ffp-contract=off) baked the same spans as Linux on one made-up terrain. `mg install` itself has not
+run on Windows (docs/mapgen/INSTALL.md).
 """
+import contextlib
 import fnmatch
 import hashlib
 import io
@@ -32,15 +38,15 @@ from . import osys
 from .config import CODE
 
 THIRD_PARTY = os.path.join('build', 'third_party')     # build tools, in the repository's gitignored build/
-ZIG = 'ziglang==0.17.1'
-ZSTD = 'zstandard==0.26.0'                              # unpacks conda packages where Python has no compression.zstd
-RATTLER = 'py-rattler==0.30.2'                          # solves librsvg's packages for `lock`
+TIMEOUT = 60                                            # seconds a server may stay silent before a download fails
+TOOLS = {'ziglang': '0.17.1', 'zstandard': '0.26.0', 'py-rattler': '0.30.2'}       # PyPI packages, in pins/<name>.txt
+PINS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pins')
 
 RSVG = '2.62.4'
 LOCK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'librsvg.lock.json')
 RSVG_DIR = os.path.join(CODE, THIRD_PARTY, 'librsvg')
 CACHE = os.path.join(CODE, THIRD_PARTY, 'downloads')
-MARK = 'remapster-lock.sha256'                          # in RSVG_DIR: the packages it was unpacked from
+MARK = 'remapster-lock.sha256'                          # in an unpacked folder: what it was unpacked from
 PLATFORMS = {'linux-64': [('__glibc', '2.17'), ('__unix', '0'), ('__linux', '4.18')], 'win-64': [('__win', '0')]}
 # Packages rsvg-convert does not load: headers, conda's own fonts (the system's fonts stay the fallback, as with the
 # system's rsvg-convert), and the Python that glib's build scripts bring on Windows.
@@ -65,7 +71,45 @@ class Failed(RuntimeError):
     """A download or an install that did not work; the message says what to do."""
 
 
-# ---- uv, and what it runs -----------------------------------------------------------------------------------------
+# ---- downloads ----------------------------------------------------------------------------------------------------
+
+def sha256(path):
+    with open(path, 'rb') as fh:
+        return hashlib.file_digest(fh, 'sha256').hexdigest()
+
+
+def _download(url, path):
+    import urllib.error
+    import urllib.request                       # here: `extract view`, which loads bake, starts without it
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    part = path + '.part'
+    try:
+        with urllib.request.urlopen(url, timeout=TIMEOUT) as r, open(part, 'wb') as fh:
+            shutil.copyfileobj(r, fh, 1 << 20)
+    except (OSError, urllib.error.URLError) as e:
+        with contextlib.suppress(OSError):
+            os.remove(part)
+        raise Failed(f'cannot download {url}: {getattr(e, "reason", None) or e}. Check the connection, then run it '
+                     'again') from None
+    os.replace(part, path)
+
+
+def get(url, digest, path, force=False):
+    """The file `path`, downloaded from `url` unless it is there with this SHA-256 (`force`: downloaded again). One that
+    comes with another SHA-256 is removed."""
+    if os.path.exists(path) and (force or sha256(path) != digest):
+        os.remove(path)
+    if not os.path.exists(path):
+        _download(url, path)
+    got = sha256(path)
+    if got != digest:
+        os.remove(path)
+        raise Failed(f'{url} sent a file with SHA-256 {got}, not the pinned {digest}. It is removed: run it again, and '
+                     'if it says the same, the file there has changed and the pin no longer holds')
+    return path
+
+
+# ---- PyPI packages, pinned by hash --------------------------------------------------------------------------------
 
 def uv():
     """uv's path: uv names itself in $UV for what it runs."""
@@ -75,35 +119,44 @@ def uv():
     return exe
 
 
-def pinned(spec, *args):
-    """A command that runs Python with one pinned PyPI package, through uv, outside any project."""
-    return [uv(), 'run', '--quiet', '--no-project', '--with', spec, 'python', '-I', *args]
+def tool(name, force=False):
+    """The folder that the pinned PyPI package `name` is installed in, for this Python. uv installs it there once,
+    every file checked against the hashes in pins/<name>.txt (`uv run --with` would not check them)."""
+    py = f'py{sys.version_info[0]}{sys.version_info[1]}'
+    target = os.path.join(CODE, THIRD_PARTY, 'pypi', f'{name}-{TOOLS[name]}-{py}')
+    if os.path.exists(os.path.join(target, MARK)) and not force:
+        return target
+    new = target + '.new'
+    shutil.rmtree(new, ignore_errors=True)
+    try:
+        subprocess.run([uv(), 'pip', 'install', '--quiet', '--require-hashes', '--no-deps', '--python', sys.executable,
+                        '--target', new, '-r', os.path.join(PINS, f'{name}.txt')], check=True)
+    except subprocess.CalledProcessError:
+        raise Failed(f'uv could not install {name} {TOOLS[name]} as pins/{name}.txt pins it (it says why above): check '
+                     'the connection, then run it again') from None
+    with open(os.path.join(new, MARK), 'w', encoding='ascii') as fh:
+        fh.write(sha256(os.path.join(PINS, f'{name}.txt')) + '\n')
+    shutil.rmtree(target, ignore_errors=True)
+    os.replace(new, target)
+    return target
 
 
-def zig_cxx():
-    return pinned(ZIG, '-m', 'ziglang', 'c++')
+def zig_cxx(force=False):
+    """The command of zig's C++ compiler."""
+    return [os.path.join(tool('ziglang', force), 'ziglang', 'zig.exe' if osys.WINDOWS else 'zig'), 'c++']
 
 
-# ---- downloads ----------------------------------------------------------------------------------------------------
-
-def sha256(path):
-    with open(path, 'rb') as fh:
-        return hashlib.file_digest(fh, 'sha256').hexdigest()
-
-
-def get(url, digest, path):
-    """The file `path`, downloaded once from `url`. One with another SHA-256 is removed, so the next try downloads it
-    again."""
-    if not os.path.exists(path):
-        import urllib.request                   # here: `extract view`, which loads bake, starts without it
-        os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
-        part = path + '.part'
-        urllib.request.urlretrieve(url, part)
-        os.replace(part, path)
-    got = sha256(path)
-    if got != digest:
-        os.remove(path)
-        raise Failed(f'{os.path.basename(path)} from {url} has SHA-256 {got}, not {digest}: removed, try again')
+def pin(name, version):
+    """pins/<name>.txt: every file of the package's release on PyPI, by its SHA-256 as PyPI gives it."""
+    import urllib.request
+    with urllib.request.urlopen(f'https://pypi.org/pypi/{name}/{version}/json', timeout=TIMEOUT) as r:
+        files = json.load(r)['urls']
+    lines = [f'# {name} {version}: every file of it on PyPI, by its SHA-256. Made by `./mgpy -m tools.mapgen.downloads lock`.',
+             f'{name}=={version} \\'] + [f'    --hash=sha256:{d} \\' for d in sorted(f['digests']['sha256'] for f in files)]
+    lines[-1] = lines[-1].removesuffix(' \\')
+    path = os.path.join(PINS, f'{name}.txt')
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write('\n'.join(lines) + '\n')
     return path
 
 
@@ -157,19 +210,20 @@ def use():
 
 
 def _unzstd(pairs):
-    """Decompress each (zst file, out file): with Python's compression.zstd (3.14), else with a pinned zstandard."""
+    """Decompress each (zst file, out file): with Python's compression.zstd (3.14), else with the pinned zstandard."""
     try:
         from compression import zstd
+        decompress = zstd.decompress
     except ImportError:
-        code = ('import json, sys, zstandard\n'
-                'for a, b in json.load(sys.stdin):\n'
-                '    with open(a, "rb") as i, open(b, "wb") as o:\n'
-                '        zstandard.ZstdDecompressor().copy_stream(i, o)\n')
-        subprocess.run(pinned(ZSTD, '-c', code), input=json.dumps(pairs), text=True, check=True)
-        return
+        if tool('zstandard') not in sys.path:
+            sys.path.insert(0, tool('zstandard'))
+        import zstandard
+
+        def decompress(data):                      # a frame may not say its size: decompressobj takes it anyway
+            return zstandard.ZstdDecompressor().decompressobj().decompress(data)
     for a, b in pairs:
         with open(a, 'rb') as i, open(b, 'wb') as o:
-            o.write(zstd.decompress(i.read()))
+            o.write(decompress(i.read()))
 
 
 def _wanted(name):
@@ -227,7 +281,8 @@ def unpack(conda, into, prefix, work):
 
 def install_rsvg(force=False):
     """Download librsvg's packages for this computer (each checked) and unpack them into build/third_party/librsvg.
-    Returns the path of its rsvg-convert. Nothing is done when the same packages are there already."""
+    Returns the path of its rsvg-convert. Nothing is done when the same packages are there already, unless `force`:
+    then they are downloaded and unpacked again."""
     plat = conda_platform()
     if not plat:
         raise Failed(f'librsvg.lock.json has no librsvg for {sys.platform} on {platform.machine()}: install rsvg-convert '
@@ -235,7 +290,7 @@ def install_rsvg(force=False):
     packages = _lock()['platforms'][plat]
     if rsvg_current() and rsvg_convert() and not force:
         return rsvg_convert()
-    files = [get(p['url'], p['sha256'], os.path.join(CACHE, p['url'].rsplit('/', 1)[1])) for p in packages]
+    files = [get(p['url'], p['sha256'], os.path.join(CACHE, p['url'].rsplit('/', 1)[1]), force) for p in packages]
     new = RSVG_DIR + '.new'
     shutil.rmtree(new, ignore_errors=True)
     with tempfile.TemporaryDirectory(dir=CACHE) as work:
@@ -248,35 +303,32 @@ def install_rsvg(force=False):
     return rsvg_convert()
 
 
-SOLVE = '''
-import asyncio, json, sys
-from rattler import BuildString, GenericVirtualPackage, PackageName, Version, solve
-
-async def main(spec, plats):
+async def _solve(spec):
+    """{platform: [package]} of conda-forge's packages for `spec`, by py-rattler."""
+    from rattler import BuildString, GenericVirtualPackage, PackageName, Version, solve
     out = {}
-    for plat, virtual in plats.items():
+    for plat, virtual in PLATFORMS.items():
         vps = [GenericVirtualPackage(PackageName(n), Version(v), BuildString('0')) for n, v in virtual]
         recs = await solve(sources=['conda-forge'], specs=[spec], platforms=[plat, 'noarch'], virtual_packages=vps)
         out[plat] = sorted(({'name': r.name.normalized, 'version': str(r.version), 'build': str(r.build), 'url': r.url,
                              'sha256': r.sha256.hex(), 'size': r.size} for r in recs), key=lambda x: x['name'])
-    print(json.dumps(out))
-
-asyncio.run(main(sys.argv[1], json.loads(sys.argv[2])))
-'''
+    return out
 
 
 def lock():
-    """Solve librsvg's packages for each platform again, from conda-forge, and write librsvg.lock.json."""
-    said = subprocess.run(pinned(RATTLER, '-c', SOLVE, f'librsvg =={RSVG}', json.dumps(PLATFORMS)),
-                          capture_output=True, text=True, check=True).stdout
-    solved = json.loads(said)
-    doc = {'librsvg': RSVG, 'channel': 'conda-forge', 'solver': RATTLER, 'skip': list(SKIP),
+    """Pin the PyPI packages of TOOLS again (pins/), then solve librsvg's packages for each platform again, from
+    conda-forge, and write librsvg.lock.json. Returns the files written."""
+    import asyncio
+    written = [pin(name, version) for name, version in TOOLS.items()]
+    sys.path.insert(0, tool('py-rattler', force=True))
+    solved = asyncio.run(_solve(f'librsvg =={RSVG}'))
+    doc = {'librsvg': RSVG, 'channel': 'conda-forge', 'solver': f'py-rattler=={TOOLS["py-rattler"]}', 'skip': list(SKIP),
            'platforms': {p: [x for x in got if not any(fnmatch.fnmatch(x['name'], s) for s in SKIP)]
                          for p, got in solved.items()}}
     with open(LOCK, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(doc, fh, indent=1)
         fh.write('\n')
-    return LOCK
+    return [*written, LOCK]
 
 
 # ---- fonts --------------------------------------------------------------------------------------------------------
@@ -327,14 +379,21 @@ def fonts_missing():
     return sorted({fam for name, (fam, *_) in FONTS.items() if not os.path.exists(os.path.join(fonts_dir(), name))})
 
 
-def install_fonts():
-    """Download the fonts of the maps (each checked) into the user's own fonts. Returns their folder."""
+def install_fonts(force=False):
+    """Download the fonts of the maps (each checked) into the download cache, then put them into the user's own fonts,
+    in place of a file of the same name. Returns their folder. `force`: downloaded again."""
     import urllib.parse
     folder = fonts_dir()
+    os.makedirs(folder, exist_ok=True)
     files = []
     for name, (_, _, path, digest) in FONTS.items():
         url = f'https://raw.githubusercontent.com/google/fonts/{FONTS_COMMIT}/{urllib.parse.quote(path)}'
-        files.append((name, get(url, digest, os.path.join(folder, name))))
+        got = get(url, digest, os.path.join(CACHE, 'fonts', f'{digest[:12]}-{name}'), force)
+        there = os.path.join(folder, name)
+        if force or not os.path.isfile(there) or sha256(there) != digest:
+            shutil.copyfile(got, there + '.new')
+            os.replace(there + '.new', there)
+        files.append((name, there))
     if osys.WINDOWS:
         _register(files)
     elif not osys.MACOS and shutil.which('fc-cache'):
@@ -353,7 +412,7 @@ def main(argv=None):
                                 'needs no administrator for: the fonts of the maps for this user, rsvg-convert and the '
                                 'compiler for Recast into build/third_party/. Without a name, all three.')
     p.add_argument('parts', nargs='*', metavar='part', help=f'one or more of {", ".join(PARTS)}')
-    p.add_argument('--force', action='store_true', help='download and build again what is there already')
+    p.add_argument('--force', action='store_true', help='download, unpack, install and build again what is there already')
     a = p.parse_args(argv)
     if set(a.parts) - set(PARTS):
         p.error(f'a part is one of {", ".join(PARTS)}')
@@ -361,12 +420,12 @@ def main(argv=None):
     for part in a.parts or PARTS:
         try:
             if part == 'fonts':
-                print(f'fonts: {", ".join(FAMILIES)} in {install_fonts()}')
+                print(f'fonts: {", ".join(FAMILIES)} in {install_fonts(force=a.force)}')
             elif part == 'rsvg':
                 print(f'rsvg-convert: {install_rsvg(force=a.force)}')
             else:
                 from . import bake
-                print(f'Recast: {bake.build_recast(force=a.force)}')
+                print(f'Recast: {bake.build_recast(force=a.force, fetch=a.force)}')
         except (Failed, OSError, subprocess.CalledProcessError) as e:
             print(f'{part}: {e}', file=sys.stderr)
             bad = 1
@@ -375,6 +434,6 @@ def main(argv=None):
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['lock']:
-        print(lock())
+        print('\n'.join(lock()))
     else:
         sys.exit(main())

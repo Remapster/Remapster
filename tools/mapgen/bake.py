@@ -6,6 +6,7 @@ compact spans with their neighbour links, plus the obstacle spans. Python writes
 flood, levels and pieces are in reach.py.
 """
 import os
+import shutil
 import struct
 import subprocess
 import tarfile
@@ -32,14 +33,16 @@ MAX_SPAN_HEIGHT = 8191   # Recast's 13-bit span heights
 
 # ---- Recast fetch and build -------------------------------------------------------------------------------------
 
-def build_recast(force=False):
+def build_recast(force=False, fetch=False):
     """Fetch the pinned Recast release (checksum checked) and compile bake.cpp against it with $CXX, else with zig c++
-    (the pinned PyPI package ziglang, through uv), so that no compiler needs installing. zig builds for any x86-64
+    (the PyPI package ziglang, pinned by hash), so that no compiler needs installing. zig builds for any x86-64
     (`-mcpu=baseline`), and neither compiler fuses multiplies and adds, so every computer bakes the same spans.
-    Idempotent."""
+    Idempotent; `force` builds again, `fetch` also downloads Recast and zig again."""
     src = os.path.join(RECAST_DIR, 'Recast')
+    if fetch:
+        shutil.rmtree(RECAST_DIR, ignore_errors=True)
     if not os.path.isdir(src):
-        tgz = get(RECAST_URL, RECAST_SHA256, os.path.join(THIRD_PARTY, f'recastnavigation-{RECAST_TAG}.tar.gz'))
+        tgz = get(RECAST_URL, RECAST_SHA256, os.path.join(THIRD_PARTY, f'recastnavigation-{RECAST_TAG}.tar.gz'), fetch)
         with tarfile.open(tgz) as tar:
             top = tar.getnames()[0].split('/')[0]
             members = [m for m in tar.getmembers() if m.name.startswith(f'{top}/Recast/') or m.name == f'{top}/License.txt']
@@ -50,7 +53,7 @@ def build_recast(force=False):
         os.makedirs(os.path.dirname(BAKE_BIN), exist_ok=True)
         sources = sorted(os.path.join(src, 'Source', f) for f in os.listdir(os.path.join(src, 'Source'))
                          if f.endswith('.cpp'))
-        cxx = [os.environ['CXX']] if os.environ.get('CXX') else [*zig_cxx(), '-mcpu=baseline']
+        cxx = [os.environ['CXX']] if os.environ.get('CXX') else [*zig_cxx(fetch), '-mcpu=baseline']
         subprocess.run([*cxx, '-O2', '-std=c++14', '-DNDEBUG', '-ffp-contract=off', '-I', os.path.join(src, 'Include'),
                         BAKE_SRC, *sources, '-o', BAKE_BIN], check=True)
     return BAKE_BIN

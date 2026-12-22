@@ -149,7 +149,7 @@ def _system():
 
 
 def _mg():
-    return 'mg.cmd' if osys.WINDOWS else './mg'
+    return '.\\mg.cmd' if osys.WINDOWS else './mg'
 
 
 # How to mend what a check finds, on each system (docs/mapgen/INSTALL.md has the rest).
@@ -319,11 +319,22 @@ def _existing(path):
 
 
 def _disk(root):
-    gb = shutil.disk_usage(_existing(root)).free / 1000 ** 3
+    try:
+        gb = shutil.disk_usage(_existing(root)).free / 1000 ** 3
+    except OSError as e:                       # a drive that is not there (Z:\work)
+        return WARN, f'the disk of the work root cannot be read ({e}): a "{WORK_KEY}" on a disk this computer has'
     if gb >= NEED_DISK_GB:
         return OK, f'{gb:.0f} GB free for the work root'
     return WARN, f'{gb:.1f} GB free for the work root, under the {NEED_DISK_GB} GB the caches and runs of a few zones ' \
                  f'take: free some (`{_mg()} archive --sweep`), or move "{WORK_KEY}" to a larger disk'
+
+
+def within(top, path, pathmod=os.path):
+    """Whether `path` is `top` or in it. A path on another drive or share is not (commonpath raises for it)."""
+    try:
+        return pathmod.commonpath([top, path]) == top
+    except ValueError:
+        return False
 
 
 def _work_place(repo, root, windows=None):
@@ -335,26 +346,31 @@ def _work_place(repo, root, windows=None):
         bad.append('in a temporary folder, which the system empties: a lasting one')
     if windows and low.startswith('//'):
         bad.append('on a network share, slow for the caches: a local disk')
-    top = os.path.abspath(repo)
-    if os.path.commonpath([top, os.path.abspath(root)]) == top and \
+    if within(os.path.abspath(repo), os.path.abspath(root)) and \
             A._git(repo, 'check-ignore', '-q', os.path.join(os.path.abspath(root), ''), check=False).returncode == 1:
         bad.append('in the repository, and git does not ignore it: under build/, or outside the repository')
     return (WARN, f'{root}: ' + '; '.join(bad)) if bad else (OK, root)
 
 
+SYSTEM_GB = {True: 4, False: 2}             # memory the system itself takes, on Windows and elsewhere
+
+
 def suggest(total_gb, cpus):
-    """maxAgents, maxHeavyJobs and maxLightJobs for a computer with this memory (GB) and these processors. Memory first:
-    6 GB for the system and the editor's own programs, NEED_GB for a heavy step, about 3 for a light one and about 4
-    for a session with the tools it runs; then no more than the processors carry. 64 GB and 16 processors give the
-    defaults of mapgen.settings.json."""
-    usable = max(0.0, total_gb - 6)
-    heavy = max(1, min(cpus // 8, int(usable // 32)))
-    light = max(1, min(cpus // 6, int((usable - NEED_GB * heavy) // 8)))
-    agents = max(1, min(cpus // 4, int((usable - NEED_GB * heavy - 3 * light) // 4)))
+    """maxAgents, maxHeavyJobs and maxLightJobs for a computer with this memory (GB) and these processors.
+
+    A session mostly waits for its answers: about 3 GB with what it runs, and little of the processors. Four of them ran
+    well on Bev's 6 processors and 20 GB (2026-12-22), beside a heavy step and two light ones: at least four where the
+    memory holds them, and one more for every 4 processors from 20 on. Light steps (compose, cells, pictures) take a
+    processor and about 2 GB each: two, and more from 18 processors on. A heavy step may take NEED_GB: a second one
+    only from 70 GB and 16 processors. 20 GB and 6 processors give 4, 1 and 2; 64 GB and 16 processors the defaults of mapgen.settings.json."""
+    heavy = max(1, min(cpus // 8, int((total_gb - 6) // 32)))
+    light = max(1, min(max(2, cpus // 6), int((total_gb - 8) // 2)))
+    agents = max(1, min(max(4, cpus // 4), int((total_gb - 6) // 3)))
     return {'maxAgents': agents, 'maxHeavyJobs': heavy, 'maxLightJobs': light}
 
 
-def _suggested(repo, total):
+def _suggested(repo, total, windows=None):
+    windows = osys.WINDOWS if windows is None else windows
     cpus = os.cpu_count() or 1
     if not total:
         return WARN, 'memory not known on this system: no values to suggest'
@@ -363,29 +379,49 @@ def _suggested(repo, total):
     try:
         now = {k: C.value(repo, k) for k in want}
     except C.Bad:
-        return OK, text
-    if now == want:
-        return OK, text + ', as set'
-    return OK, text + f' (set: {", ".join(f"{k} {v}" for k, v in now.items())}; change them in {SETTINGS} if you like)'
+        now = None
+    if now and now != want:
+        text += f' (set: {", ".join(f"{k} {v}" for k, v in now.items())}; change them in {SETTINGS} if you like)'
+    elif now:
+        text += ', as set'
+    if total - SYSTEM_GB[windows] < NEED_GB + 2:
+        return WARN, text + f'. A heavy step may take {NEED_GB} GB, which hardly fits beside ' + \
+            ('Windows' if windows else 'the system') + ': close other programs while one runs (setup, cut, texture)'
+    return OK, text
+
+
+def _check(f, *args):
+    """(state, text) of one check; one that fails says so, so that the other lines still show."""
+    try:
+        return f(*args)
+    except Exception as e:                      # noqa: BLE001 - the doctor reports, whatever a check meets
+        return WARN, f'the check itself failed: {type(e).__name__}: {e}'
 
 
 def doctor(repo='.', smoke=False):
     """[(name, state, text)] of what a run needs on this machine; state is ok, warning or missing. `smoke` also asks
     claude for one answer. It writes nothing."""
-    rows = [('settings', *_settings(repo))]
+    rows = [('settings', *_check(_settings, repo))]
     readable = rows[0][1] != MISSING or not os.path.exists(os.path.join(repo, SETTINGS))   # broken: the rest reads it too
     if readable:
-        rows += [('config', *_config(repo)), ('FFXI', *_ffxi(repo)), ('commits', *_owner(repo)), ('history', *_history(repo)),
-                 ('git', *_git_user(repo))]
-    rows += [('git program', *_git_program()), ('gh', *_gh()), ('claude', *_claude(smoke)), ('uv', *_uv()),
-             ('Python', *_python()), ('fonts', *_fonts()), ('rsvg-convert', *_rsvg()), ('Recast', *_recast(repo)),
-             ('OpenGL', *_opengl())]
-    total, free = osys.memory_gb()
+        rows += [('config', *_check(_config, repo)), ('FFXI', *_check(_ffxi, repo)), ('commits', *_check(_owner, repo)),
+                 ('history', *_check(_history, repo)), ('git', *_check(_git_user, repo))]
+    rows += [('git program', *_check(_git_program)), ('gh', *_check(_gh)), ('claude', *_check(_claude, smoke)),
+             ('uv', *_check(_uv)), ('Python', *_check(_python)), ('fonts', *_check(_fonts)), ('rsvg-convert', *_check(_rsvg)),
+             ('Recast', *_check(_recast, repo)), ('OpenGL', *_check(_opengl))]
+    try:
+        total, free = osys.memory_gb()
+    except Exception:                           # noqa: BLE001
+        total = free = None
     rows.append(('memory', *_memory(total, free)))
     if readable:
-        root = os.path.abspath(work_root(repo))
-        rows += [('disk', *_disk(root)), ('work root', *_work_place(repo, root))]
-    return rows + [('suggested', *_suggested(repo, total))]
+        try:
+            root = os.path.abspath(work_root(repo))
+        except Exception as e:                  # noqa: BLE001
+            rows.append(('work root', WARN, f'the check itself failed: {type(e).__name__}: {e}'))
+        else:
+            rows += [('disk', *_check(_disk, root)), ('work root', *_check(_work_place, repo, root))]
+    return rows + [('suggested', *_check(_suggested, repo, total))]
 
 
 # ---- fresh ----------------------------------------------------------------------------------------------------------

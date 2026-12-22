@@ -57,14 +57,60 @@ class Pins(unittest.TestCase):
             self.assertEqual(os.path.basename(path), name)
             self.assertTrue(win_name.startswith(family) and win_name.endswith('(TrueType)'))
 
-    def test_tools_run_pinned_through_uv(self):
-        with mock.patch.dict(os.environ, {'UV': '/opt/uv'}):
-            self.assertEqual(D.zig_cxx(), ['/opt/uv', 'run', '--quiet', '--no-project', '--with', D.ZIG, 'python', '-I',
-                                           '-m', 'ziglang', 'c++'])
-        self.assertRegex(D.ZIG, r'^ziglang==\d+\.\d+\.\d+$')
+    def test_each_tool_is_pinned_by_hash(self):
+        for name, version in D.TOOLS.items():
+            with self.subTest(name), open(os.path.join(D.PINS, f'{name}.txt'), encoding='utf-8') as fh:
+                lines = [ln.strip() for ln in fh if not ln.startswith('#')]
+            self.assertEqual(lines[0], f'{name}=={version} \\')
+            self.assertTrue(lines[1:])
+            for ln in lines[1:]:
+                self.assertRegex(ln, r'^--hash=sha256:[0-9a-f]{64}( \\)?$')
+            self.assertFalse(lines[-1].endswith('\\'))
+
+
+class Tool(Folder):
+    """A PyPI tool goes into its own folder once, with uv checking every file against pins/<name>.txt."""
+
+    def install(self, fail=False, **kw):
+        def run(cmd, check):
+            if fail:
+                raise D.subprocess.CalledProcessError(1, cmd)
+            target = cmd[cmd.index('--target') + 1]
+            os.makedirs(os.path.join(target, 'ziglang'))
+            return mock.Mock(returncode=0)
+        with mock.patch.object(D, 'CODE', self.dir), mock.patch.dict(os.environ, {'UV': '/opt/uv'}), \
+                mock.patch.object(D.subprocess, 'run', side_effect=run) as ran:
+            return D.tool('ziglang', **kw), ran
+
+    def test_installed_once_and_checked(self):
+        got, ran = self.install()
+        cmd = ran.call_args[0][0]
+        self.assertEqual(cmd[:4], ['/opt/uv', 'pip', 'install', '--quiet'])
+        self.assertIn('--require-hashes', cmd)
+        self.assertIn('--no-deps', cmd)
+        self.assertEqual(cmd[cmd.index('-r') + 1], os.path.join(D.PINS, 'ziglang.txt'))
+        self.assertEqual(os.path.basename(got), f'ziglang-{D.TOOLS["ziglang"]}-py{D.sys.version_info[0]}{D.sys.version_info[1]}')
+        self.assertTrue(os.path.isfile(os.path.join(got, D.MARK)))
+        self.assertFalse(os.path.exists(got + '.new'))
+        self.assertEqual(self.install()[1].call_count, 0)           # there already
+        self.assertEqual(self.install(force=True)[1].call_count, 1)
+
+    def test_a_failure_leaves_nothing_half_there(self):
+        with self.assertRaisesRegex(D.Failed, 'pins/ziglang.txt'):
+            self.install(fail=True)
+        self.assertFalse(os.path.exists(os.path.join(self.dir, D.THIRD_PARTY, 'pypi', f'ziglang-{D.TOOLS["ziglang"]}')))
+
+    def test_zig_is_in_the_package(self):
+        with mock.patch.object(D, 'tool', return_value='/t/zig-pkg') as tool, mock.patch.object(D.osys, 'WINDOWS', False):
+            self.assertEqual(D.zig_cxx(), ['/t/zig-pkg/ziglang/zig', 'c++'])
+        tool.assert_called_once_with('ziglang', False)
+        with mock.patch.object(D, 'tool', return_value='/t/zig-pkg'), mock.patch.object(D.osys, 'WINDOWS', True):
+            self.assertTrue(D.zig_cxx()[0].endswith('zig.exe'))
+
+    def test_no_uv(self):
         with mock.patch.dict(os.environ, {'UV': ''}), mock.patch.object(D.shutil, 'which', return_value=None), \
                 self.assertRaisesRegex(D.Failed, 'no uv'):
-            D.zig_cxx()
+            D.uv()
 
 
 class Get(Folder):
@@ -75,9 +121,40 @@ class Get(Folder):
         self.assertEqual(D.get(url, good, out), out)
         os.remove(src)
         self.assertEqual(D.get(url, good, out), out)                # downloaded once
-        with self.assertRaisesRegex(D.Failed, 'removed, try again'):
+        self.file('src/a.bin', b'changed')
+        with self.assertRaisesRegex(D.Failed, 'removed: run it again'):
             D.get(url, '0' * 64, out)
         self.assertFalse(os.path.exists(out))
+
+    def test_a_wrong_file_is_downloaded_again(self):
+        src = self.file('src/a.bin', b'remapster')
+        out = self.file('cache/a.bin', b'half')
+        self.assertEqual(D.get(pathlib.Path(src).as_uri(), D.sha256(src), out), out)
+        with open(out, 'rb') as fh:
+            self.assertEqual(fh.read(), b'remapster')
+
+    def test_force_downloads_again(self):
+        src = self.file('src/a.bin', b'remapster')
+        url, good = pathlib.Path(src).as_uri(), D.sha256(src)
+        out = D.get(url, good, os.path.join(self.dir, 'cache', 'a.bin'))
+        os.remove(src)
+        with self.assertRaises(D.Failed):
+            D.get(url, good, out, force=True)
+
+    def test_offline_it_names_the_address_and_says_to_try_again(self):
+        url = pathlib.Path(self.dir, 'not-there.bin').as_uri()
+        with self.assertRaises(D.Failed) as e:
+            D.get(url, '0' * 64, os.path.join(self.dir, 'cache', 'x.bin'))
+        self.assertIn(f'cannot download {url}', str(e.exception))
+        self.assertIn('Check the connection, then run it again', str(e.exception))
+        self.assertEqual(os.listdir(os.path.join(self.dir, 'cache')), [])       # no .part left
+
+    def test_a_silent_server_times_out(self):
+        import urllib.request
+        with mock.patch.object(urllib.request, 'urlopen', side_effect=TimeoutError('timed out')) as op, \
+                self.assertRaisesRegex(D.Failed, 'timed out'):
+            D.get('https://example.org/a', '0' * 64, os.path.join(self.dir, 'a'))
+        self.assertEqual(op.call_args.kwargs['timeout'], D.TIMEOUT)
 
 
 class Prefix(Folder):
@@ -207,16 +284,40 @@ class Fonts(Folder):
                 mock.patch.object(D.subprocess, 'run', return_value=mock.Mock(stdout=said)):
             self.assertEqual(D.fonts_missing(), ['Uncial Antiqua'])
 
-    def test_installed_into_the_user_s_folder(self):
-        def get(url, digest, path):
+    def install(self, get=None, force=False):
+        """install_fonts into fonts/, `get` standing in for the download (by default: the right file, into the cache)."""
+        def good(url, digest, path, force):
             self.assertIn(D.FONTS_COMMIT, url)
             self.assertNotIn('[', url)                              # quoted
-            return self.file(os.path.relpath(path, self.dir))
+            self.assertEqual(os.path.dirname(path), os.path.join(self.dir, 'cache', 'fonts'))
+            self.file(os.path.relpath(path, self.dir), digest.encode())
+            return path
         with mock.patch.object(D, 'fonts_dir', return_value=os.path.join(self.dir, 'fonts')), \
-                mock.patch.object(D, 'get', side_effect=get), mock.patch.object(D.osys, 'WINDOWS', False), \
+                mock.patch.object(D, 'CACHE', os.path.join(self.dir, 'cache')), \
+                mock.patch.object(D, 'sha256', side_effect=lambda p: pathlib.Path(p).read_text()), \
+                mock.patch.object(D, 'get', side_effect=get or good) as got, mock.patch.object(D.osys, 'WINDOWS', False), \
                 mock.patch.object(D.osys, 'MACOS', False), mock.patch.object(D.shutil, 'which', return_value=None):
-            self.assertEqual(D.install_fonts(), os.path.join(self.dir, 'fonts'))
+            return D.install_fonts(force=force), got
+
+    def test_installed_into_the_user_s_folder(self):
+        self.assertEqual(self.install()[0], os.path.join(self.dir, 'fonts'))
         self.assertEqual(sorted(os.listdir(os.path.join(self.dir, 'fonts'))), sorted(D.FONTS))
+        for name, (_, _, _, digest) in D.FONTS.items():
+            with open(os.path.join(self.dir, 'fonts', name)) as fh:
+                self.assertEqual(fh.read(), digest)
+        self.assertFalse(self.install()[1].call_args.args[3])
+        self.assertTrue(self.install(force=True)[1].call_args.args[3])
+
+    def test_a_user_s_file_stays_until_the_download_is_good(self):
+        name = next(iter(D.FONTS))
+        mine = self.file(f'fonts/{name}', b'my own')
+        with self.assertRaisesRegex(D.Failed, 'offline'):
+            self.install(get=mock.Mock(side_effect=D.Failed('offline')))
+        with open(mine, 'rb') as fh:
+            self.assertEqual(fh.read(), b'my own')
+        self.install()
+        with open(mine) as fh:
+            self.assertEqual(fh.read(), D.FONTS[name][3])
 
 
 class Command(unittest.TestCase):
@@ -231,6 +332,16 @@ class Command(unittest.TestCase):
             self.assertEqual(D.main(['fonts', 'rsvg']), 1)
         self.assertIn('fonts: Crimson Pro, Uncial Antiqua in /f', out.getvalue())
         self.assertIn('rsvg: no network', err.getvalue())
+
+    def test_force_does_each_part_again(self):
+        with mock.patch.object(D, 'install_fonts', return_value='/f') as fonts, \
+                mock.patch.object(D, 'install_rsvg', return_value='/r') as rsvg, \
+                mock.patch.object(bake, 'build_recast', return_value='/b') as recast, \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(D.main(['--force']), 0)
+        fonts.assert_called_once_with(force=True)
+        rsvg.assert_called_once_with(force=True)
+        recast.assert_called_once_with(force=True, fetch=True)
 
 
 class RecastCompiler(Folder):
@@ -247,10 +358,10 @@ class RecastCompiler(Folder):
         return run.call_args[0][0]
 
     def test_zig_without_cxx(self):
-        with mock.patch.dict(os.environ, {'UV': '/opt/uv'}):
+        with mock.patch.object(bake, 'zig_cxx', return_value=['/t/zig', 'c++']):
             os.environ.pop('CXX', None)
-            cmd, zig = self.build({}), D.zig_cxx()
-        self.assertEqual(cmd[:len(zig) + 1], [*zig, '-mcpu=baseline'])
+            cmd = self.build({})
+        self.assertEqual(cmd[:3], ['/t/zig', 'c++', '-mcpu=baseline'])
         self.assertIn('-ffp-contract=off', cmd)
 
     def test_cxx_wins(self):

@@ -69,7 +69,7 @@ Data and tools:
 
 | command | what it does |
 |---|---|
-| `./mg install [fonts] [rsvg] [recast]` | download and install what needs no administrator: the fonts for this user, rsvg-convert and Recast into `build/third_party/`, each checked against a pinned SHA-256 (docs/mapgen/INSTALL.md). Without a name, all three |
+| `./mg install [fonts] [rsvg] [recast]` | download and install what needs no administrator: the fonts for this user, rsvg-convert and Recast into `build/third_party/`, every file checked against a SHA-256 pinned in the repository (`librsvg.lock.json`, `pins/`, `downloads.py`; docs/mapgen/INSTALL.md). Without a name, all three. `--force` downloads, unpacks and builds again what is there |
 | `./mg build-recast` | fetch and build Recast into `build/third_party/` (checked against a pinned SHA-256), with zig c++ or `$CXX` |
 | `./mg setup 246` | setup: the steps `frame` to `brief` |
 | `./mg debrief 246` | ask the roles of a run that stopped and will not go on what got in their way, and close it (SPEC 34) |

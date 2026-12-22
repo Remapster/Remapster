@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import ntpath
 import os
 import shutil
 import subprocess
@@ -54,7 +55,7 @@ class Doctor(unittest.TestCase):
                           'git': 'warning', 'git program': 'warning', 'gh': 'warning', 'claude': 'warning', 'uv': 'warning',
                           'Python': 'ok', 'fonts': 'warning', 'rsvg-convert': 'missing', 'Recast': 'missing',
                           'OpenGL': 'warning', 'memory': 'warning', 'disk': 'warning', 'work root': 'warning',
-                          'suggested': 'ok'})
+                          'suggested': 'warning'})
         self.assertIn('install recast', rows['Recast'][1])
         self.assertIn('install rsvg', rows['rsvg-convert'][1])
         self.assertIn('install fonts', rows['fonts'][1])
@@ -62,6 +63,7 @@ class Doctor(unittest.TestCase):
         self.assertIn('archive --sweep', rows['disk'][1])
         self.assertIn('git does not ignore it', rows['work root'][1])          # build/ of a repository without .gitignore
         self.assertIn('no display', rows['OpenGL'][1])
+        self.assertIn('hardly fits', rows['suggested'][1])                      # 8 GB
         for name in ('git program', 'gh', 'claude', 'uv'):
             self.assertIn('install', rows[name][1], name)
 
@@ -248,6 +250,33 @@ class Doctor(unittest.TestCase):
                 self.assertEqual(got[0], state, got)
                 self.assertIn(said, got[1])
 
+    def test_work_root_on_another_drive_or_share(self):
+        """On Windows commonpath raises for paths on two drives, or a drive and a share: neither is in the repository."""
+        repo = 'C:\\code\\Remapster'
+        cases = [('D:\\remapster-work', False), ('\\\\srv\\share\\w', False), ('C:\\code\\Remapster\\build', True),
+                 ('C:\\code\\Remapster', True), ('C:\\code\\Remapster2', False)]
+        for root, inside in cases:
+            with self.subTest(root):
+                self.assertIs(ops.within(repo, root, ntpath), inside)
+
+    def test_disk_of_a_drive_that_is_not_there(self):
+        with mock.patch.object(ops.shutil, 'disk_usage', side_effect=FileNotFoundError(2, 'not found')):
+            state, text = ops._disk(os.path.join(self.repo, 'work'))
+        self.assertEqual(state, 'warning')
+        self.assertIn('cannot be read', text)
+
+    def test_a_check_that_fails_does_not_stop_the_others(self):
+        with mock.patch.object(ops, '_opengl', side_effect=RuntimeError('broken')):
+            rows = self.rows()
+        self.assertEqual(rows['OpenGL'], ('warning', 'the check itself failed: RuntimeError: broken'))
+        self.assertIn('suggested', rows)
+
+    def test_mend_says_how_to_start_mg(self):
+        with mock.patch.object(ops.osys, 'WINDOWS', True):
+            self.assertEqual(ops._mg(), '.\\mg.cmd')
+        with mock.patch.object(ops.osys, 'WINDOWS', False):
+            self.assertEqual(ops._mg(), './mg')
+
     def test_disk(self):
         with mock.patch.object(ops.shutil, 'disk_usage', return_value=shutil._ntuple_diskusage(0, 0, 400e9)) as du:
             self.assertEqual(ops._disk(os.path.join(self.repo, 'not', 'there')), ('ok', '400 GB free for the work root'))
@@ -258,10 +287,22 @@ class Doctor(unittest.TestCase):
         with open(os.path.join(os.path.dirname(ops.__file__), '..', '..', 'mapgen.settings.json')) as fh:
             defaults = json.load(fh)
         self.assertEqual(ops.suggest(64, 16), {k: defaults[k] for k in ('maxAgents', 'maxHeavyJobs', 'maxLightJobs')})
-        self.assertEqual(ops.suggest(16, 4), {'maxAgents': 1, 'maxHeavyJobs': 1, 'maxLightJobs': 1})
-        self.assertEqual(ops.suggest(32, 8), {'maxAgents': 2, 'maxHeavyJobs': 1, 'maxLightJobs': 1})
-        self.assertEqual(ops.suggest(128, 32), {'maxAgents': 8, 'maxHeavyJobs': 3, 'maxLightJobs': 5})
-        self.assertEqual(ops.suggest(8, 64), {'maxAgents': 1, 'maxHeavyJobs': 1, 'maxLightJobs': 1})
+        cases = {(20, 6): (4, 1, 2),          # Bev's computer, which ran these well (2026-12-22)
+                 (12, 4): (2, 1, 2), (16, 4): (3, 1, 2), (32, 8): (4, 1, 2), (64, 24): (6, 1, 4),
+                 (128, 32): (8, 3, 5), (8, 4): (1, 1, 1), (8, 64): (1, 1, 1)}
+        for (gb, cpus), want in cases.items():
+            with self.subTest(gb=gb, cpus=cpus):
+                self.assertEqual(ops.suggest(gb, cpus), dict(zip(('maxAgents', 'maxHeavyJobs', 'maxLightJobs'), want)))
+
+    def test_a_heavy_step_that_hardly_fits(self):
+        with mock.patch.object(ops.os, 'cpu_count', return_value=4):
+            for gb, windows, state in ((12, True, 'warning'), (12, False, 'warning'), (14, False, 'ok'),
+                                       (14, True, 'warning'), (16, True, 'ok'), (20, True, 'ok')):
+                with self.subTest(gb=gb, windows=windows):
+                    got = ops._suggested(self.repo, float(gb), windows=windows)
+                    self.assertEqual(got[0], state, got)
+                    if state == 'warning':
+                        self.assertIn('10 GB, which hardly fits beside ' + ('Windows' if windows else 'the system'), got[1])
 
     def test_suggested_says_what_is_set(self):
         self.settings(maxAgents=2)
