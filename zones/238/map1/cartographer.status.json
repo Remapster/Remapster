@@ -1,0 +1,274 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+    "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+    "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+    "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "grass-is-floor",
+   "text": "All the grass round the ponds is walkable floor in the data, so floor-L0 covers it; the game map leaves it as paper and draws only the paths. The paths on the grass (Odin's Gate road, the ways to Windurst Walls, the residential gate and the Aurastery) have no line of their own: they are not drops. They could be shown as decor if the map needs them to guide a player.",
+   "applies_to": {
+    "box": [
+     448,
+     416,
+     1728,
+     1568
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "bake-edges",
+   "text": "The straight outer edges of the floor are where the data's floor stops (map bounds), not walls; they carry no line on purpose. The south edge near x 840 leads on to the other map of this zone (map_a marker).",
+   "applies_to": {
+    "box": [
+     448,
+     416,
+     1728,
+     1568
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "aurastery-inner-pool",
+   "text": "The L-shaped pool inside the Aurastery square (west and south of the buildings) is cut out of the floor and walled, as the game map shows it as water, though the height data has it at 0 yalm (floor nobody walks 1dba2875). The thin kerb between it and the outer pond is left out.",
+   "applies_to": {
+    "box": [
+     1270,
+     776,
+     1421,
+     900
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "dip-east",
+   "text": "The closed outline east of the Windurst Walls path is a dip about 6 yalm deep (floor nobody walks 909dce35); its floor is drawn, so reach reports it as an island.",
+   "applies_to": {
+    "box": [
+     1566,
+     1153,
+     1611,
+     1236
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "residential-gate",
+   "text": "The gate wall south of the sunken plaza is ruled straight at y 1437; the three arch alcoves are drawn as plain floor (the game map's ovals there are the arches, for decor). The floor past the residential exit is left out.",
+   "applies_to": {
+    "box": [
+     1366,
+     1395,
+     1600,
+     1520
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "stacked-doors",
+   "text": "Tavern (384 under 386) and hostelry (385 under 387) are hand-fitted ovals. The upper outlines cross the ground rooms' doors _6m2 and _6m4, so doors reports them shut or narrow; each ground outline is open there. 387 is open at the stair notch for _6m5, which lies about 3 px inside it; _6m6 lies just inside 386's opening.",
+   "applies_to": {
+    "box": [
+     668,
+     1190,
+     815,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "optistery",
+   "text": "The Optistery's twin buildings are whole ovals of floor; the room outlines take their lower parts (the round tops are walls and stairs to the roof). The level-1 pieces P10, P15 (upper storeys) are drawn only as the room outlines 386 and 387; P28, P32 and P14 are small slices (a bridge end, a stoop, hut ceilings) left out.",
+   "applies_to": {
+    "box": [
+     720,
+     895,
+     920,
+     1022
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "bank-islands",
+   "text": "The steep pond banks north of the Optistery (floor-901, floor-902) lie between the Odin's road walls and the new shore lines. Nobody walks them, so reach lists them as small islands.",
+   "applies_to": {
+    "box": [
+     720,
+     735,
+     965,
+     812
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "hostel-ridge",
+   "text": "The rock ridge round the Acolyte Hostel court is one line on the court side (wall-1112..1114, wall-1904, wall-1903), as on the game map. The rock beyond it is left as part of the grass floor. A rock decoration could show it.",
+   "applies_to": {
+    "box": [
+     1365,
+     465,
+     1558,
+     600
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+    "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+   },
+   "outputs": {
+    "drawing.svg": "67b4059a2d1279ed886e012d7fd405d7fe5e5d1f"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+    "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+   },
+   "outputs": {
+    "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "6bf40641cf36d0c1fb91ecbe429a8b1ffc71cf9b",
+    "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+   },
+   "outputs": {
+    "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f"
+   }
+  }
+ ]
+}
