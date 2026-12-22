@@ -168,6 +168,37 @@
     "E-11": "both ring circles; the San d'Oria leader crosses them as on the game's map"
    },
    "summary": "The map shows the whole of Ru'Lude Gardens in the game map's composition, and a player finds the way from Upper Jeuno over the plaza to the Quadrangle, the embassies, the lifts, the auction house and the palace. All doors and both exits are open, and the stacked floors are told apart. One thing needs work: the arc's wall lines run through the Residential Area label."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-22T11:53Z",
+   "reviewed": {
+    "decor.svg": "aadb989fca4529c1fb78e3fb09fbc78c5778af0f",
+    "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+    "labels.json": "b5f277ae3a85fc4945d40f4bdf61e9689c117c44",
+    "map.svg": "6e4b61f1e99f84837c213efb3237611aa3779f04"
+   },
+   "coverage": {
+    "H-9": "unchanged and clean: the lower court, the basin and all ways out",
+    "I-9": "unchanged and clean: the underpass, room 435 and its doors, the head of the east stair",
+    "H-10": "unchanged and clean: south way out of the plaza, room 431 open at its doors",
+    "I-10": "the new leader starts on the gold front of the lifts; the old arrow is gone and nothing touches the arc",
+    "J-9": "unchanged and clean: platform, arc, the Windurst leader",
+    "K-9": "unchanged and clean: the arc's two lines",
+    "J-10": "the lifts' leader crosses the arc cleanly, far from the Windurst one",
+    "K-10": "inner ring circle; the Windurst leader crosses it, clean",
+    "L-9": "unchanged and clean: both ring circles",
+    "L-10": "outer ring circle and the Embassy of Windurst label, still clear of the new label below it",
+    "H-11": "the way to Upper Jeuno is open, its name now stands alone and reads well; the grid line behind its foot is light",
+    "I-11": "the arc's two lines run free, the label that lay on them is gone",
+    "H-12": "both ring circles, smooth; the feet of Upper Jeuno's p and J just cross the grid line, still easy to read",
+    "I-12": "unchanged and clean: both ring circles",
+    "J-11": "inner ring circle, clean; the old label is gone",
+    "K-11": "the lifts' leader crosses both ring circles once each, as on the game's map",
+    "J-12": "unchanged and clean: both ring circles"
+   },
+   "summary": "The Residential Area label now stands in clear ground east of the outer ring, with a leader to the lifts as on the game's map. Nothing else changed. The whole map reads well: all ways, doors and exits are open, and a player finds every named place."
   }
  ],
  "findings": [
@@ -727,7 +758,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The arc's two wall lines run through the Residential Area label",
@@ -749,6 +780,13 @@
      "changed": [
       "exit.residential:zmrm"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label stands in clear ground at (1525-1725, 1368-1456), between two grid lines and off every wall, where the game's map prints it. Its leader ends on the lifts at (1181, 1273), and the arrow that touched the arc is gone."
     }
    ]
   }
