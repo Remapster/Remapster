@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (tunnel 0.998; all floor 0.996); marked not floor, in none of these shares: 174.7 m.u.² of reached floor: tunnel.ops[1] 38.6 (giant clam shells fixed to the walls, 3 to 7 yalm over the floor); tunnel.ops[3] 83.9 (burrows in the walls of the west chamber, their mouths 4 yalm and more over the floor: nobody gets in); tunnel.ops[4] 12.8 (the two burrows in the north wall of the middle chamber, as in the west chamber); tunnel.ops[5] 39.4 (burrows in the walls of the north-east chamber, as in the west chamber); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "458efd0fba235411b210d1f2de91f7e20ee2a2d3",
+    "walkable.geojson": "47496cc1ce509c34315064bbb0246c3f0e0b8c44"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "open-ends",
+   "text": "The tunnel goes on into other maps of the zone at four cut ends: south at (192,304) and (256,272) and (288,272), east at (368,256), in map units. The straight edges there are where this map's data stops, not walls: leave them open. The game's map draws these ends somewhat longer; there is no geometry for that part here.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pits",
+   "text": "Four deep pits, about 6 yalm below the floor, pinch the two tunnels near u 320; the way runs between each pair. The game's map draws them as grey shapes. The dark stubs beyond the wall line (v 209-215, 232-238, 242-248, 265-271) are the pits going on under the rock: no floor.",
+   "applies_to": {
+    "box": [
+     313,
+     209,
+     327,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pools",
+   "text": "The dark patches in the three chambers are shallow pools (surface at 4.5), some against the wall. The data counts them as water, not floor. The game's map draws only the one on the north side of the north-east chamber.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "north-east-wall",
+   "text": "The wall preview has no line on the north and east side of this chamber, where pools lie at the foot of the wall. The wall is real: take it from the edge of the picture, behind the pools.",
+   "applies_to": {
+    "box": [
+     340,
+     178,
+     366,
+     193
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "burrows",
+   "text": "Narrow burrows lead off the chamber walls, their mouths about 4 yalm and more over the floor. The trim takes them away as no floor. The game's map does not draw them. Small notches left in the wall at their mouths are no ways out.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "clam-door",
+   "text": "The small blue domed thing at (348,187) stands where the data has door _4t1. It stands free on the floor by the pool: no wall and no opening there.",
+   "applies_to": {
+    "box": [
+     346,
+     185,
+     350,
+     189
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shells",
+   "text": "Eight giant clam shells on the walls of the south-east tunnel are removed: they hung over the floor's edge. The game's map does not draw them. The trim removes no shape that the game's map draws.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "458efd0fba235411b210d1f2de91f7e20ee2a2d3",
+    "walkable.geojson": "47496cc1ce509c34315064bbb0246c3f0e0b8c44"
+   },
+   "outputs": {
+    "trim.json": "1b24953c293e9713204b0f4fa77e7babb9b3b9de"
+   }
+  }
+ ]
+}

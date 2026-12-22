@@ -1,0 +1,106 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "tunnel",
+   "why": "the cave floor of the two tunnels, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceiling over the tunnel floor"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1480",
+      "0:1499",
+      "0:1500",
+      "0:1505",
+      "0:1515",
+      "0:1516",
+      "0:1538",
+      "0:1539"
+     ],
+     "why": "giant clam shells fixed to the walls, 3 to 7 yalm over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1480",
+      "0:1499",
+      "0:1500",
+      "0:1505",
+      "0:1515",
+      "0:1516",
+      "0:1538",
+      "0:1539"
+     ],
+     "why": "the same clam shells: they cover the edge of the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      155,
+      250,
+      224,
+      293
+     ],
+     "h": [
+      8.9,
+      18.5
+     ],
+     "why": "burrows in the walls of the west chamber, their mouths 4 yalm and more over the floor: nobody gets in"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      219,
+      241,
+      231
+     ],
+     "h": [
+      8.9,
+      18.5
+     ],
+     "why": "the two burrows in the north wall of the middle chamber, as in the west chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      332,
+      170,
+      372,
+      191
+     ],
+     "h": [
+      8,
+      18.5
+     ],
+     "why": "burrows in the walls of the north-east chamber, as in the west chamber"
+    },
+    {
+     "op": "drop",
+     "box": [
+      355.5,
+      174,
+      362,
+      180.8
+     ],
+     "h": [
+      7,
+      18.5
+     ],
+     "why": "the last burrow of the north-east chamber: low enough to escape the cut, its mouth 4 yalm over the pool"
+    }
+   ]
+  }
+ ]
+}
