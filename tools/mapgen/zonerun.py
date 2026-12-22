@@ -15,7 +15,7 @@ reviewer's, as a map's are its roles'. `zone-run.json` is the zone run's own rec
 
 `state` of the zone: cut, maps, review, debrief (debrief.py), then ended (with or without failed maps), stopped or failed (`why`). `state` of a map: waiting (its
 setup comes later), running, finished, failed, stopped, or `no run` (zone.json's marks), with `why`. `review`: the
-round at work or the last one, and `end`, why no other follows. `ends`: when it had ended, each time. What a running map waits for is where it is for every map:
+round at work or the last one, and `end`, why no other follows. What a running map waits for is where it is for every map:
 its ticket and its run.json.
 """
 import collections
@@ -268,7 +268,7 @@ class ZoneRun:
                   for m in z.doc['maps'] if not any(b.map == f'{z.map}/{m["id"]}' for b in self.maps)}
         self.put(repo=os.path.abspath(self.repo), pid=os.getpid(), state='maps', ended=None, why=None,
                  maps={**{b.map: self.doc['maps'].get(b.map, {'state': WAITING}) for b in self.maps}, **marked},
-                 **({} if going else {'started': SN.now(), 'cut': None, 'review': None, 'ends': []}))
+                 **({} if going else {'started': SN.now(), 'cut': None, 'review': None}))
         with DB.Early([*self.maps, z], say=lambda text: self.say(f'zone {z.map}: {text}')):
             why = self.reviews()
         left = [b.map for b in self.maps if self.doc['maps'].get(b.map, {}).get('state') != FINISHED]
@@ -278,8 +278,7 @@ class ZoneRun:
                 self.debrief(why, left)
             except A.Stop as e:                   # `mapgen stop` while it waited for a place: the next run goes on with it
                 state, why = STOPPED, str(e)
-        at = SN.now()
-        self.put(state=state, why=why, pid=None, ended=at, **({'ends': [*self.doc.get('ends', []), at]} if state == 'ended' else {}))
+        self.put(state=state, why=why, pid=None, ended=SN.now())
         if state != STOPPED:
             self.say(f'zone {z.map}: the PR\'s text: {write_pr(z, self.maps, self.doc)}')
         if why:
@@ -384,6 +383,7 @@ def close(zone, repo='.'):
                 DB.end_unit(b, z, had[b.map], out)
             DB.end_of(z)
             r.put(state='ended', ended=SN.now(), closed=True)
+            out.append(f'zone {zone}: the PR\'s text: {write_pr(z, r.maps, r.doc)}')
     except A.Stop as e:
         raise SystemExit(str(e)) from None
     return out + [f'zone {zone}: its run is closed; `mapgen run {zone}` begins a new one']

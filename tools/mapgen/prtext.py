@@ -38,8 +38,9 @@ PHASES = {SETUP: 'Setup', 'surveyor': 'Surveyor', 'cartographer': 'Cartographer'
           'reviewer': 'Reviewer', SN.ZONE_REVIEWER: 'Zone reviewer',
           DEBRIEF: 'Debrief', REST: 'Compose, commits, notes'}
 STEPS = {'data': SETUP, 'setup': SETUP}     # mg's steps that are a phase; those for a role count as the role's
-WAIT = 'lock wait'
+WAITS = ('lock wait', 'agent wait', 'limit wait')          # mg's steps that are no work
 SEVERITIES = ('critical', 'high', 'medium', 'low')
+STILL = 60                                  # seconds without work: less is a moment between two steps
 MOST_OF_MAP, MOST_OF_ZONE = 8, 15           # lines of Failures; a critical one always has its line
 
 
@@ -126,7 +127,7 @@ def _epoch(stamp):
 
 
 def works(bundle):
-    """([Work], [(start, end) of a wait for a lock]) of a run."""
+    """([Work], [(start, end) of a wait for a lock, a place or a usage limit]) of a run."""
     from .run import timing_rows
     out, waits = [], []
     for start, what, round_, _, wall, _, _, _, cost in timing_rows(bundle):
@@ -139,7 +140,7 @@ def works(bundle):
             continue
         if not what.startswith('mg '):
             out.append(Work(step, *span, cost or 0, int(not role and 'sent back' not in str(round_))))
-        elif step == WAIT:
+        elif step in WAITS:
             waits.append(span)
         else:
             out.append(Work(role.rstrip(')') or STEPS.get(step, REST), *span, 0, 0))
@@ -178,19 +179,20 @@ def less(span, holes):
 class Times(NamedTuple):
     phases: dict                            # phase: [sessions, seconds, dollars]
     total: float                            # seconds from the first start to the last end
-    idle: float                             # of them, after the run had ended and before it was taken up again
-    waiting: float                          # of the rest, when nothing worked
+    waiting: float                          # of them, waiting for a lock, a place or a usage limit while nothing worked
+    still: float                            # of them, when nothing worked and nothing was waited for: nobody went on with it
     cost: float
     notes: list                             # what to know of the cost
 
 
-def times(bundles, more=(), ends=(), alone=True):
-    """The Times of runs together, or None. `more`: Work besides theirs; `ends`: when the whole had ended. `alone`: not one map
-    of a zone run, whose debrief comes hours later with the zone's: that costs, but takes none of the map's time."""
-    phases, busy, asked = {}, [], []
+def times(bundles, more=(), alone=True):
+    """The Times of runs together, or None. `more`: Work besides theirs. `alone`: not one map of a zone
+    run, whose debrief comes hours later with the zone's: that costs, but takes none of the map's time."""
+    phases, busy, asked, waited = {}, [], [], []
     runs = [works(b) for b in bundles] + [(list(more), [])]
     for b, (work, waits) in zip([*bundles, None], runs):
         holes = union(waits)
+        waited += waits
         for w in work:
             spans = less((w.start, w.end), holes) if alone or w.phase != DEBRIEF else []
             busy += spans or [(w.start, w.start)] * (alone or w.phase != DEBRIEF)
@@ -205,10 +207,10 @@ def times(bundles, more=(), ends=(), alone=True):
     if DEBRIEF in phases:                         # one for all maps of a zone: each map's step lies within the zone's
         phases[DEBRIEF][1] = length(union(asked))
     busy = union(busy)
-    gaps = [(a[1], b[0]) for a, b in zip(busy, busy[1:])]
-    idle = length({g for g in gaps for t in ends if t is not None and g[0] - 1 <= t <= g[1]})
-    total = busy[-1][1] - busy[0][0]
-    return Times(phases, total, idle, max(0, total - idle - length(busy)), sum(p[2] for p in phases.values()),
+    waiting = sum(length(less(w, busy)) for w in union(waited))
+    known = union([*map(tuple, busy), *waited])
+    still = sum(b[0] - a[1] for a, b in zip(known, known[1:]) if b[0] - a[1] >= STILL)
+    return Times(phases, known[-1][1] - known[0][0], waiting, still, sum(p[2] for p in phases.values()),
                  cost_notes(bundles))
 
 
@@ -219,11 +221,6 @@ def cost_notes(bundles):
     unknown = sum(sum(f['usage'].values()) for f in dead if f.get('cost_usd') is None)
     return ([f'${known:.2f} of the cost is an estimate, for sessions that were cut off.'] if known else []) + \
         ([f'Not in the cost: {unknown:,} tokens of sessions that were cut off, at a price mg does not know.'] if unknown else [])
-
-
-def ended(doc):
-    """When a run had ended, each time (run.json or zone-run.json)."""
-    return [_epoch(x) for x in doc.get('ends', [])]
 
 
 def span_text(s):
@@ -238,12 +235,13 @@ def times_md(t, side_by_side=False):
         if key in t.phases:
             n, s, usd = t.phases[key]
             out.append(f'| {title} | {n or ""} | {s / 60:.1f} | {f"{usd:.2f}" if usd else ""} |')
-    out += ['', f'Total from start to end: **{span_text(t.total)}**, of it waiting {span_text(t.waiting)}' + (
-        f' and {span_text(t.idle)} after it had ended, before it went on' if t.idle else '') +
-        f'. Total cost: **${t.cost:.2f}**.']
-    if side_by_side:
-        out[-1] += ' The minutes are those of all maps added up; the maps run side by side.'
-    return '\n'.join(out + t.notes)
+    out += ['', f'Total from start to end: **{span_text(t.total)}**. Total cost: **${t.cost:.2f}**.' + (
+        ' The minutes in the table are those of all maps added up; the maps run side by side.' if side_by_side else '')]
+    out += ['', f'- Waiting for a lock, a place or a usage limit: {span_text(t.waiting)}.']
+    if t.still:
+        out.append(f'- Standing still: {span_text(t.still)}. The run had ended or stopped, and nothing was done until somebody went '
+                   'on with it, for example after asking for changes.')
+    return '\n'.join(out + [''] * bool(t.notes) + t.notes)
 
 
 def times_line(t):
@@ -251,7 +249,7 @@ def times_line(t):
     phases = ', '.join(f'{PHASES[k].lower()} {t.phases[k][1] / 60:.0f}' for k in PHASES
                        if k in t.phases and k not in (DEBRIEF, REST))
     return (f'Minutes: {phases}. From start to end {span_text(t.total)}, waiting {span_text(t.waiting)}' + (
-        f', ended in between {span_text(t.idle)}' if t.idle else '') + f'. ${t.cost:.2f}.')
+        f', standing still between its rounds {span_text(t.still)}' if t.still else '') + f'. ${t.cost:.2f}.')
 
 
 # ---- what it says of a run ----------------------------------------------------------------------------------------------
@@ -297,7 +295,7 @@ def failures(bundle, maps=(), run=None):
         return [f'- `{name}` cannot be read ({type(e).__name__}).']
     out = [bad] * bool(bad) + lines[:most]
     broke = {(SN.load(b).get('debrief') or {}).get('error') for b in [bundle, *maps] if os.path.exists(SN.path(b))} - {None}
-    out += [f'- The debrief itself failed: {quoted(H.clean(e, (bundle.repo,)), 260)}' for e in sorted(broke)]
+    out += [f'- The debrief itself failed: {_stop(quoted(H.clean(e, (bundle.repo,)), 260))} `mapgen debrief {bundle.map}` tries again.' for e in sorted(broke)]
     if rest:
         out += ['', f'Left out, the least severe: {", ".join(f"{rest.count(s)} {s}" for s in SEVERITIES if s in rest)}. '
                     f'`{name}` has them all.']
@@ -381,7 +379,7 @@ def write_map(bundle):
     parts = [Part(KEEP, f'The run ended: {flat((doc.get("end") or {}).get("how", "not yet"), 1000)}.'),
              Part(KEEP, picture_md(bundle, name) if changed(bundle) else 'The map did not change.')]
     parts += sections(bundle, lambda title: f'### {title}')
-    t = times([bundle], ends=ended(doc))
+    t = times([bundle])
     return _write(bundle, parts + ([Part(KEEP, times_md(t))] if t else []))
 
 
@@ -395,6 +393,7 @@ def write_zone(z, maps, state):
     names = {f'{z.map}/{m["id"]}': m.get('name') for m in z.doc['maps']}
     told = lambda m: m + (f' ({names[m]})' if names.get(m) else '')
     of = lambda b: state['maps'].get(b.map, {})
+    undecided = lambda b: os.path.exists(SN.path(b)) and SN.load(b).get('decision')           # no stage failed
     bad = [b for b in maps if of(b).get('state') != FINISHED]
     title = zone_title(z.frame(), z.repo)
     parts = [Part(KEEP, f'{title}{"" if title == f"Zone {z.map}" else f" (zone {z.map})"}: {len(maps) - len(bad)} of '
@@ -402,7 +401,7 @@ def write_zone(z, maps, state):
     if bad:
         parts.append(Part(KEEP, '\n'.join(
             ['### Not finished', '', 'What is there of these maps is a draft; `mapgen run` goes on with them.', ''] +
-            [f'- **{told(b.map)}**: {of(b).get("state", "not started")}' +
+            [f'- **{told(b.map)}**: {"waits for the coordinator to decide" if undecided(b) else of(b).get("state", "not started")}' +
              (f': {flat(of(b)["why"], 500)}' if of(b).get('why') else '') for b in bad])))
     found = F.load(z)
     if found['rounds']:
@@ -432,7 +431,7 @@ def write_zone(z, maps, state):
         parts += [Part(KEEP, f'### {told(b.map)}'),
                   Part(KEEP, picture_md(b, f'{title}, {told(b.map)}') if new else 'It did not change.'),
                   Part(KEEP, f'State: {of(b).get("state", "not started")}, {reviews(b)}.'), *body]
-        t = times(its, ends=ended(SN.load(b)), alone=False)
+        t = times(its, alone=False)
         parts += [Part('time', times_line(t))] if t else []
     if same:
         parts.append(Part(KEEP, '### Not changed\n\n' + '; '.join(same) + '.'))
@@ -444,5 +443,5 @@ def write_zone(z, maps, state):
     ran += [z] if os.path.exists(SN.path(z)) else []
     cut = state.get('cut') or {}
     t0 = _epoch(cut.get('at'))
-    t = times(ran, [Work(SETUP, t0, t0 + cut['s'], 0, 0)] if t0 is not None and cut.get('s') else [], ended(state))
+    t = times(ran, [Work(SETUP, t0, t0 + cut['s'], 0, 0)] if t0 is not None and cut.get('s') else [])
     return _write(z, parts + ([Part(KEEP, times_md(t, True))] if t else []))

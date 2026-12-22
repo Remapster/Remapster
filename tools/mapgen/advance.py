@@ -630,8 +630,7 @@ def report(bundle, name, repo='.'):
 
 def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
     """The end of a run (B.4): the map's picture, whose failure stops nothing, the debrief (debrief.py), run.json's end
-    (`ends`: when, each time), and the PR's text in <run>/pr/, which quotes the debrief. Opening the pull request is the
-    coordinator's."""
+    and the PR's text in <run>/pr/, which quotes the debrief. Opening the pull request is the coordinator's."""
     from . import debrief
     from . import session as SN
     from .run import write_pr
@@ -645,7 +644,6 @@ def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
     if h:
         out.append(f'committed {h} as the owner: picture')
     SN.put(bundle, failed=None)
-    more, at = debrief.of_map(bundle, out, repo), SN.now()
-    SN.set_state(bundle, 'ended', **more, end={'at': at, 'how': R.record(bundle)['loops'][-1]['end']['how']},
-                 ends=[*SN.load(bundle).get('ends', []), at])
+    more = debrief.of_map(bundle, out, repo)
+    SN.set_state(bundle, 'ended', **more, end={'at': SN.now(), 'how': R.record(bundle)['loops'][-1]['end']['how']})
     out.append(f'the PR\'s text: {write_pr(bundle)}')

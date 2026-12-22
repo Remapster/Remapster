@@ -136,23 +136,37 @@ class Pictures(Repo):
 
 
 class Times(Repo):
-    def test_waiting_and_what_the_locks_took(self):
-        """Work 0 to 1, 3 to 13 with a lock's 2 minutes in it, 20 to 25; the run had ended at 13."""
-        self.ran(1, roles={'surveyor': {'runs': [session(3, 5, 1.5), session(20, 5, 0.5, k=2)]}},
-                 steps=[step('data', 0, 1), step('agent-out', 8, 5, role='surveyor'), step('lock wait', 9, 2)], ends=[at(13), at(25)])
-        t = T.times([self.b(1)], ends=T.ended(SN.load(self.b(1))))
-        self.assertEqual((t.total / 60, t.idle / 60, t.waiting / 60, t.cost), (25, 7, 4, 2))
-        self.assertEqual({k: (n, s / 60, usd) for k, (n, s, usd) in t.phases.items()}, {'setup': (0, 1, 0), 'surveyor': (2, 13, 2)})
+    def test_waiting_and_standing_still_are_apart(self):
+        """Work 0 to 1 and 3 to 13 with a lock's 2 minutes in it; then hours of nothing; a place's 3 and a limit's 4 minutes, work
+        to 325, and half a minute between two steps."""
+        self.ran(1, roles={'surveyor': {'runs': [session(3, 5, 1.5), session(320, 5, 0.5, k=2)]}},
+                 steps=[step('setup', 0, 1), step('agent wait', 1, 2, role='surveyor'), step('agent-out', 8, 5, role='surveyor'),
+                        step('lock wait', 9, 2), step('agent wait', 313, 3, role='surveyor'), step('limit wait', 316, 4, role='surveyor'),
+                        {**step('commit', 325, 0.5), 'start': at(325)[:-2] + '30'}])
+        t = T.times([self.b(1)])
+        self.assertEqual((t.total / 60, t.still / 60, t.waiting / 60, t.cost), (326, 300, 11, 2))
+        self.assertEqual({k: (n, s / 60, usd) for k, (n, s, usd) in t.phases.items()},
+                         {'setup': (0, 1, 0), 'surveyor': (2, 13, 2), 'rest': (0, 0.5, 0)})
         body = self.body()
         self.assertIn('| Surveyor | 2 | 13.0 | 2.00 |', body)
-        self.assertIn('**25 min**, of it waiting 4 min and 7 min after it had ended, before it went on. Total cost: **$2.00**.', body)
+        self.assertIn('**5 h 26 min**. Total cost: **$2.00**.\n\n- Waiting for a lock, a place or a usage limit: 11 min.\n'
+                      '- Standing still: 5 h 00 min. The run had ended or stopped', body)
+        self.assertIn('waiting 11 min, standing still between its rounds 5 h 00 min. $2.00.', T.times_line(t))
+
+    def test_one_map_waits_while_another_works(self):
+        """That is no waiting of the zone."""
+        self.ran(1, steps=[step('setup', 0, 1), step('lock wait', 6, 6)])
+        self.ran(2, roles={'surveyor': {'runs': [session(1, 9, 1)]}})
+        t = T.times([self.b(1), self.b(2)])
+        self.assertEqual((t.total / 60, t.waiting / 60, t.still), (12, 2, 0))
 
     def test_the_maps_of_a_zone_work_side_by_side(self):
         for i in self.IDS:
             self.ran(i)
         body = self.zone(cut={'at': at(0), 's': 60.0, 'ok': True})
         self.assertIn('| Setup |  | 4.0 |  |', body)
-        self.assertIn('Total from start to end: **6 min**, of it waiting 0 min. Total cost: **$4.50**.', body)
+        self.assertIn('Total from start to end: **6 min**. Total cost: **$4.50**. The minutes in the table', body)
+        self.assertNotIn('Standing still', body)
 
     def test_a_run_that_did_nothing(self):
         self.assertIsNone(T.times([self.b(1)]))
@@ -258,7 +272,7 @@ class Debrief(Repo):
             self.ran(i, steps=late(0.2, 9, 4), decisions=[{'at': at(3), 'by': 'B', 'what': 'x', 'why': 'y'}])
         z = ZR.ZoneBundle('900', self.root)
         SN.save(z, {**SN.load(z), 'steps': late(0.1, 60, 1)[1:]})
-        body = self.zone(ends=[at(101)])
+        body = self.zone()
         self.assertIn('| Debrief | 13 | 1.0 | 0.70 |', body)
         self.assertIn('Total cost: **$5.20**.', body)
         self.assertIn('From start to end 6 min, waiting 0 min. $1.70.', body)
@@ -271,10 +285,33 @@ class Debrief(Repo):
         self.ran(1, started=self.RUN, debrief={'state': 'done', 'error': 'OSError: disk full'})
         for name in ('debrief.json', '1/surveyor.history.json'):
             with open(os.path.join(self.root, 'zones', '900', name), 'w') as fh:
-                fh.write('{"entries": [')
+                fh.write('{"entries": [{')
         body = self.body()
-        self.assertIn('- `zones/900/debrief.json` cannot be read (JSONDecodeError).\n- The debrief itself failed: OSError: disk full', body)
+        self.assertIn('- `zones/900/debrief.json` cannot be read (JSONDecodeError).\n- The debrief itself failed: OSError: disk full. `mapgen debrief 900/1` tries again.', body)
         self.assertIn('- `surveyor.history.json` cannot be read', body)
+
+
+class Parts(Repo):
+    def test_a_file_merged_by_hand_is_read(self):
+        """Both branches made the file: the comma between their entries is missing."""
+        self.ran(1, started=at(0))
+        for i in (0, 1):
+            H.add_issues(900, {'run': at(0), 'part': i + 1, 'maps': ['900/1'], 'issues': [
+                {'severity': 'low', 'map': '900/1', 'by': 'mg', 'what': f'part {i}', 'where': None, 'cost': None}]}, self.root)
+        path = H.issues_path(900, self.root)
+        with open(path) as fh:
+            text = fh.read()
+        self.assertIn('\n,{', text)
+        with open(path, 'w') as fh:
+            fh.write(text.replace('\n,{', '\n{'))
+        self.assertIn('- **low** (mg): part 0.\n- **low** (mg): part 1.', self.body())
+
+    def test_a_map_that_waits_for_a_decision(self):
+        self.ran(1, state='review', failed='too few cells', decision='too few cells')
+        body = self.zone(maps={'900/1': {'state': 'failed', 'why': 'too few cells'}, '900/2': {'state': 'failed', 'why': 'a trim'},
+                               '900/3': {'state': 'finished', 'why': None}})
+        self.assertIn('- **900/1 (Floor 1)**: waits for the coordinator to decide: too few cells\n'
+                      '- **900/2 (Floor 2)**: failed: a trim', body)
 
 
 class Length(Repo):

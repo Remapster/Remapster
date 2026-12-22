@@ -537,11 +537,14 @@ def main(argv=None):
         run.note_agent(Bundle(a.maps[1]), a.role, a.agent_id)
         return 0
     if a.stage == 'debrief':
-        from . import debrief
+        from . import debrief, run, session
         if len(a.maps) != 1:
             p.error('debrief <map>: ask the roles of a run that stopped and will not go on, and close it')
         out = []
-        debrief.close(Bundle(a.maps[0]), out)
+        b = Bundle(a.maps[0])
+        debrief.close(b, out)
+        if session.load(b).get('state') == 'ended':          # it quotes the debrief
+            out.append(f'the PR\'s text: {run.write_pr(b)}')
         print('\n'.join(out))
         return 0
     if a.stage == 'stop':
