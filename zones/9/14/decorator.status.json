@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game's map prints no place names and draws no water, landmark or exit inside this map, and exits.json is empty. So labels.json has no labels on purpose.",
+   "applies_to": {
+    "box": [
+     764,
+     700,
+     1304,
+     1194
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-middle-empty",
+   "text": "The middle of the great hall is left plain, as on the game's map. The lower deck, pit and stairs seen there in 3D belong to map 9/15.",
+   "applies_to": {
+    "box": [
+     902,
+     838,
+     1146,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "drop-marks",
+   "text": "The eight floor openings are filled dark, each with a small red one-way mark south of it: people drop through them. The game's map leaves them out; they are added to help the player. The mark means down, not south.",
+   "applies_to": {
+    "box": [
+     774,
+     710,
+     1274,
+     826
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "platform-and-rubble",
+   "text": "The kerb of the raised platform in the southwest room, and the fallen blocks across the southeast corridor, are in the 3D view but not on the game's map. The blocks lie on floor that goes on past them; they do not mark a closed wall.",
+   "applies_to": {
+    "box": [
+     800,
+     1120,
+     1236,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "57da6f739d9d52c472cdbf318bf432a760378dd1",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "4fc27ceded7375e96bb5da389d739132531c4b99",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "decor.svg": "bbf11e87372d321dc1f24297f58fc35c7bba6fe1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
