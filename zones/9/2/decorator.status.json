@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1e6f0101e5ec14689282941fac94744e6585ca07",
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "456c9b7c2c7f945b88c476b18d471c30a97b9417",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "0c8e35cd3fa447b8b89b3fa724c93907210e760f",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -44,7 +62,7 @@
   },
   {
    "id": "lift-added",
-   "text": "The game's map draws the shaft as an empty circle and names nothing in it. The small disc with a triangle pointing down, and the label Lift, are added on purpose: they mark lift @091 down to map 9/0. The label's leader crosses the shaft's own rings and passes out at their north-east corner, (1065, 983); the shaft has no room for the word.",
+   "text": "The game's map draws the shaft as an empty circle and names nothing in it. The small circle and the label Lift are added on purpose: they mark lift @091 down to map 9/0. The leader starts with a dot on the lift, crosses the shaft's own rings and passes out at their north-east corner, (1065, 983); the shaft has no room for the word.",
    "applies_to": {
     "box": [
      1008,
@@ -95,6 +113,23 @@
    "outputs": {
     "decor.svg": "855e1797896cde843568b8af4b9ac079c3530fda",
     "labels.json": "6b480e28a09dcf3b19942622ba4965bfcd9d0c2d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "1e6f0101e5ec14689282941fac94744e6585ca07",
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "456c9b7c2c7f945b88c476b18d471c30a97b9417",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "0c8e35cd3fa447b8b89b3fa724c93907210e760f",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   },
+   "outputs": {
+    "decor.svg": "076cd3a189416273c7b00a30d5667db6b06e5702",
+    "labels.json": "3989d3147c4f324cd465034a45aeed5e77c85c21"
    }
   }
  ]

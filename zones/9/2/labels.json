@@ -32,33 +32,29 @@
     },
     {
       "id": "shaft.lift",
-      "type": "callout",
+      "type": "door",
       "anchor": {
         "map": [
-          1028,
-          1020
+          1024,
+          1024
         ]
       },
       "label": {
         "text": "Lift",
         "offset": [
-          101,
-          -98
+          103,
+          -97.4
         ],
         "align": "center",
         "valign": "middle"
       },
       "leader": {
-        "points": [
-          [
-            70,
-            -70
-          ]
-        ],
+        "points": [],
         "shape": "straight",
-        "start": "none"
+        "start": "dot",
+        "attach": "bottom"
       },
-      "note": "brief: lift @091, down to map 9/0. Not on the game's map; added because it is the only way on from here. Placed in the empty square north-east of the shaft with a leader: no room in the shaft"
+      "note": "brief: lift @091, down to map 9/0. Not on the game's map; added because it is the only way on from here. Placed in the empty square north-east of the shaft with a leader: no room in the shaft. Type door, as on the zone's other maps (F003)"
     }
   ],
   "units": "px"

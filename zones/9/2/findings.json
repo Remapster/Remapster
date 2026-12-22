@@ -58,6 +58,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "The leader now starts with a dot in the middle of the lift, and the label's lighter type sets it apart from the walls. It still passes the north-east stairhead. A steeper line that leaves it free was tried: it cut through the north-east balcony's walls and the room north of it, which read worse.",
+     "changed": [
+      "shaft.lift"
+     ]
     }
    ]
   },
@@ -76,6 +86,19 @@
      "zone": [
       1,
       1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "A red one-way arrow (line and tip) now points into each hole from the north-west, inside the dashed square of the lower room.",
+     "changed": [
+      "drop-west",
+      "drop-west-tip",
+      "drop-east",
+      "drop-east-tip"
      ]
     }
    ],
@@ -108,6 +131,17 @@
      "zone": [
       1,
       1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Lift is now type door. The triangle lift-down is taken out; the circle stays as it was.",
+     "changed": [
+      "shaft.lift",
+      "lift-down"
      ]
     }
    ],
