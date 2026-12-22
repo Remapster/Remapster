@@ -37,6 +37,8 @@ from . import clean as C, combine as K, detect as D
 from .settings import Tracing
 from .smooth import link, smooth
 
+STEEP = 2.0          # yalm up per yalm across: steeper than any walkable ground (63 degrees; the bake walks up to 50) ...
+STEP_UP = 2.0        # yalm: ... and at least this high: a bank between two floors
 BACK = 0.5           # yalm: rays start this far inside the floor (the bake's floor stops short of a wall)
 OUTLINE_PX = 3       # outline points (px edges) averaged before resampling: the raster's staircase out (a px setting:
                      # the floor raster's own grain, not a distance in the world)
@@ -76,6 +78,23 @@ def height_map(tri, mask, frame, grid=2048):
         return np.full((grid, grid), np.nan, np.float32)
     t2 = D.to_px(frame, T.reshape(-1, 3), 512).reshape(-1, 3, 2)
     return level_raster(t2, T[:, :, 2], grid)
+
+
+def slit(walk, ppy):
+    """walk without the px at the foot of a step: the lower of two neighbours whose heights are further apart than any
+    ground one walks up (STEEP a yalm across, and STEP_UP yalm). On a map of more than a yalm a px the floor over a bank
+    and the floor under it touch, and without this gap the bank would be no edge of the floor. A finer map shows the
+    bank itself: there walk stays as it is."""
+    if ppy >= 1:
+        return walk
+    out = walk.copy()
+    least = max(STEEP / ppy, STEP_UP)
+    for ax in (0, 1):
+        d = np.diff(walk, axis=ax)                           # NaN beside no floor: compares False
+        a, b = (out[:-1], out[1:]) if ax == 0 else (out[:, :-1], out[:, 1:])
+        a[d > least] = np.nan
+        b[d < -least] = np.nan
+    return out
 
 
 _OUT = ((1, 0), (-1, 0), (0, 1), (0, -1))
@@ -241,7 +260,7 @@ def lines(layer, frame, walk, want=Tracing()):
     reach = ~layer.alpha & ~layer.scenery & (area > 1e-6) & (tri[:, :, 2].min(1) <= D.cut_at(layer, frame, tri.mean(1)))
     solid = tri[reach]
     ground = D.Surfaces(tri, reach)
-    loops = [resample(*lp, ppy, want.ray_spacing_yalm) for lp in outline(walk)
+    loops = [resample(*lp, ppy, want.ray_spacing_yalm) for lp in outline(slit(walk, ppy))
              if len(lp[0]) >= 3 and _length(lp[0]) >= (want.min_hole if _hole(lp[0]) else want.min_loop) * ppy]
     st['loops'] = len(loops)
     if not loops:

@@ -261,6 +261,25 @@ class BlockEdges(unittest.TestCase):
         self.assertEqual(self.both(np.concatenate([ground, face, below]), 40)[0], 2)       # its edge and its foot
 
 
+class Slit(unittest.TestCase):
+    def test_a_bank_narrower_than_a_px_is_an_edge(self):
+        w = np.full((2048, 2048), np.nan, np.float32)
+        w[100:140, 100:120], w[100:140, 120:140] = 16.0, 0.0
+        got = RT.slit(w, 0.8)
+        self.assertTrue(np.isnan(got[100:140, 120]).all())                                 # the px at its foot
+        self.assertEqual((int(np.isnan(got[100:140, 100:140]).sum()), float(got[120, 119])), (40, 16.0))
+        self.assertEqual(len(RT.outline(got)), 2)
+
+    def test_a_map_that_shows_the_bank_stays_as_it_is(self):
+        w = np.zeros((2048, 2048), np.float32)
+        w[:, 100:] = 16.0
+        self.assertTrue(np.isfinite(RT.slit(w, 3.2)).all())
+
+    def test_ground_one_walks_up_is_whole(self):
+        hill = np.tile(np.tan(np.radians(50)) / 0.8 * np.arange(2048, dtype=np.float32), (2048, 1))
+        self.assertTrue(np.isfinite(RT.slit(hill, 0.8)).all())
+
+
 class Outline(unittest.TestCase):
     def test_loops_go_round_the_floor_with_it_on_the_left(self):
         w = np.full((2048, 2048), np.nan, np.float32)
