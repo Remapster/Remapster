@@ -139,7 +139,7 @@ def _collision_objects(d, src, pieces, objs, own):
         objs[i]['hash'] = _sha(bytes(d[tf:tf + 64]), *(s.encode() for s in sorted(shapes[tf])))
 
 
-def read(client, zone, ids, subs, own=()):
+def read(client, zone, ids, subs, ours=()):
     """(Zone, placed, lookup, sub-area DATs with collision), all from the game's files. The order of the triangles and of the
     placed meshes is that of collision.load_zone and texture.gather."""
     t1, t2 = C.key_table1(client.root), M.key_table2(client.root)
@@ -183,7 +183,7 @@ def read(client, zone, ids, subs, own=()):
                                       shape[id(templates.resolve(pl.mesh))].encode())})
     cat = lambda x, empty: np.concatenate(x) if x else empty
     z = Zone(sorted(ids), C.concat(parts) if len(parts) > 1 else parts[0], cat(own, np.zeros(0, int)).astype(int), cobj, vobj,
-             cat(vt, np.zeros((0, 3, 3), np.float32)), cat(vo, np.zeros(0, int)).astype(int), sorted(own))
+             cat(vt, np.zeros((0, 3, 3), np.float32)), cat(vo, np.zeros(0, int)).astype(int), sorted(ours))
     return z, placed, lookup
 
 

@@ -16,7 +16,8 @@ from tools.mapgen.tests.soup import HAVE_RECAST
 
 
 def quad(x, n, h, w=2.0, d=None, down=False):
-    """Two triangles of a flat square, w by d yalms round (x, n) at height h."""
+    """Two triangles of a flat square, w by d yalms round (x, n) at height h. The game's visible meshes wind the other way
+    round than its collision does, so there a floor is `down`."""
     a, b = w / 2, (d or w) / 2
     p = np.array([(x - a, n - b, h), (x + a, n - b, h), (x + a, n + b, h), (x - a, n + b, h)], float)
     t = p[[[0, 1, 2], [0, 2, 3]]]
@@ -35,7 +36,7 @@ class Made:
         return len(self.c) - 1
 
     def mesh(self, x, n, h=0.0, w=2.0, room=0, down=False, as_=None):
-        self.v.append((quad(x, n, h, w, down=down), {'src': 0, 'index': len(self.v), 'name': f'mesh{len(self.v)}', 'room': room,
+        self.v.append((quad(x, n, h, w, down=not down), {'src': 0, 'index': len(self.v), 'name': f'mesh{len(self.v)}', 'room': room,
                                                      'm': self.at(x, n, h) if as_ is None else self.c[as_][1]['m'],
                                                      'hash': f'v{len(self.v)}'}))
         return len(self.v) - 1
@@ -46,7 +47,7 @@ class Made:
         m[3, :3] = x, -h, n
         return m
 
-    def zone(self):
+    def zone(self, ours=()):
         t = np.concatenate([c[0] for c in self.c])
         k = len(t)
         own = np.repeat(np.arange(len(self.c)), 2)
@@ -55,7 +56,7 @@ class Made:
                 'roofed': np.zeros(k, bool), 'source': np.zeros(k, np.int32), 'pairs': len(self.c)}
         return Z.Zone(self.ids, tris, own, [c[1] for c in self.c], [v[1] for v in self.v],
                       np.concatenate([v[0] for v in self.v]).astype(np.float32) if self.v else np.zeros((0, 3, 3), np.float32),
-                      np.repeat(np.arange(len(self.v)), 2))
+                      np.repeat(np.arange(len(self.v)), 2), ours)
 
 
 def grid(z):
@@ -90,7 +91,7 @@ class Rules(unittest.TestCase):
         m = Made([1, 2])
         m.floor(1, 0, 0, room=7)
         two = m.floor(2, 50, 0, room=8)
-        placed, roomed = m.mesh(0, 0, room=7, as_=two), m.mesh(50, 0, room=7)
+        placed, roomed = m.mesh(0, 0, room=7, as_=two), m.mesh(54, 0, room=7)
         _, c = cut(m)
         self.assertEqual((c.vmap[placed], c.vstep[placed]), (2, 2))          # its room says 1, its place 2
         self.assertEqual((c.vmap[roomed], c.vstep[roomed]), (1, 3))
@@ -210,9 +211,9 @@ class Files(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
-    def read(self, *a):
+    def read(self, client, zone, ids, subs, ours):
         self.reads += 1
-        z = self.m.zone()
+        z = self.m.zone(sorted(ours))
         placed = [Placed(z.vtri[z.vown == i].reshape(-1, 3), None, None, np.arange(6).reshape(2, 3), 't', False, 'm', 0, False, i)
                   for i in range(z.N)]
         return z, placed, {'t': None}
@@ -255,11 +256,11 @@ class Files(unittest.TestCase):
         shutil.rmtree(Z.folder(9, self.repo))
         self.assertEqual(notes.stale_data(b, self.client), 'up to date')
         self.client.tables_date = '2026-02-02'
-        self.assertIn('its geometry is the same', notes.stale_data(b, self.client))
+        self.assertIn('its geometry did not', notes.stale_data(b, self.client))
         shutil.rmtree(Z.folder(9, self.repo))
         self.m.v[0][1]['hash'] = 'moved'
         self.assertTrue(notes.stale_data(b, self.client).startswith('stale'))
-        self.assertIn('its geometry is the same', notes.stale_data(self.bundle('9/2'), self.client))
+        self.assertIn('its geometry did not', notes.stale_data(self.bundle('9/2'), self.client))
 
     def test_the_cut_in_frame_json_is_no_change_for_a_role(self):
         b = self.bundle()
