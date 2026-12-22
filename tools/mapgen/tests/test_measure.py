@@ -162,7 +162,38 @@ def fixture_canal(d):
     return {'drawing.svg': drawing, 'decor.svg': decor}
 
 
-FIXTURES = {'street': fixture_street, 'stacked_245': fixture_stacked_245, 'doorways': fixture_doorways,
+def fixture_terraces(d):
+    steps = [((100, 100, 200, 300), 20.0), ((200, 100, 300, 300), 3.0), ((300, 100, 700, 300), 0.0),
+             ((700, 600, 720, 900), 0.0), ((720, 600, 900, 900), -30.0)]
+    write_layer(d, 'L0', steps)
+    write_layer(d, 'L1', steps[:2])
+    walk = [{'type': 'Feature', 'properties': {'kind': 'walkable'}, 'geometry': shapely.geometry.mapping(box(*g))}
+            for g in ((202, 102, 298, 298), (302, 102, 698, 298))]
+    return {'walkable.geojson': json.dumps({'type': 'FeatureCollection', 'units': 'px', 'features': walk}),
+            'walls.svg': svg('<g id="walls-L0"><path id="wall-t1a11e" class="rm-s-wall" data-layer="walls" data-trace="L0" '
+                             'data-h="20" d="M200,100 L200,300"/></g>'),
+            'drawing.svg': svg('<g id="g"/>')}
+
+
+def fixture_island(d):
+    write_layer(d, 'L0', [((0, 0, 1000, 1000), -3.0), (shapely.Point(400, 400).buffer(100), 5.0),
+                          ((490, 398, 600, 402), 5.0)])
+    return {'drawing.svg': svg('<g id="g"/>')}
+
+
+def fixture_corner_room(d):
+    write_layer(d, 'L0', [((400, 400, 600, 560), 0.0), ((800, 400, 1200, 560), 0.0)], grid=SIZE)
+    return {'features.geojson': json.dumps({'type': 'FeatureCollection', 'units': 'px', 'features': []}),
+            'brief.md': '\n'.join([
+                '## Rooms', '', '| sub-area | floor (yalm²) | height (yalm) | box (px) | layer | doors |',
+                '|---|---|---|---|---|---|', '| 7 | 3000 | [0, 1] | (420, 420) to (600, 560) | L0 | - |',
+                '| 8 | 3000 | [0, 1] | (800, 400) to (1000, 560) | L0 | - |', '', '## Floor nobody walks', '',
+                '| piece | level | room | yalm² | box (px) | reason |', '|---|---|---|---|---|---|',
+                '| floor.0.a | 0 | 7 | 12 | (400, 400) to (440, 440) | closed off |',
+                '| floor.0.b | 0 |  | 12 | (0, 0) to (40, 40) | closed off |'])}
+
+
+FIXTURES = {'terraces': fixture_terraces, 'island': fixture_island, 'corner_room': fixture_corner_room, 'street': fixture_street, 'stacked_245': fixture_stacked_245, 'doorways': fixture_doorways,
             'canal': fixture_canal}
 
 
@@ -173,7 +204,7 @@ class Folder(unittest.TestCase):
 
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix='measure-')
-        for name in ('measure.py', 'ximap.py', 'svgq.py'):
+        for name in ('measure.py', 'ximap.py', 'svgq.py', 'svgtraced.py'):
             shutil.copy(os.path.join(AGENT, name), self.dir)
         with open(os.path.join(self.dir, 'frame.json'), 'w') as fh:
             json.dump({'map': '900', 'px_per_yalm': PPY, 'size': SIZE, 'units': 'px',
@@ -320,6 +351,80 @@ class DropTests(Folder):
         self.assertAlmostEqual(b[1], 300 + 2 * PPY, delta=3)
         self.assertAlmostEqual(b[3], 480, delta=2)
         self.assertEqual(self.json('drops', 0, 0, 1024, 1024, '--min', 200)['drops'], [])
+
+
+class DropOrderTests(Folder):
+    """2026-12-21: every one of eleven maps missed drops, for the list came by length. Terraces at 20, 3 and 0 yalm,
+    u 100..200, 200..300 and on to 900; people walk on the two low ones; the step at u 200 is short, that at u 700 (over a
+    pit nobody walks) long."""
+    FIXTURE = 'terraces'
+
+    def test_beside_walked_floor_first_then_the_tallest(self):
+        data = self.json('drops', 0, 0, 1024, 1024, '--drawing', '--layer', 'all')
+        rows = data['drops']
+        self.assertEqual([(round(r['drop']), r['beside_floor']) for r in rows], [(17, True), (3, True), (30, False)])
+        self.assertEqual(data['beside_floor'], 2)
+        self.assertEqual([r.get('traced') or '' for r in rows], ['wall-t1a11e', '', ''])
+        self.assertEqual({r['layer'] for r in rows}, {'L0'})                 # L1 shows the first step again
+        text = self.measure('drops', 0, 0, 1024, 1024, '--drawing', '--layer', 'all')
+        first = text.splitlines()[0]
+        self.assertIn('3 drops', first)
+        self.assertIn('beside walked floor 2', first)
+        self.assertIn('traced here, not drawn: wall-t1a11e', text)
+
+    def test_tall_and_top(self):
+        tall = self.json('drops', 0, 0, 1024, 1024, '--tall', 10)['drops']
+        self.assertEqual([round(r['drop']) for r in tall], [17, 30])
+        text = self.measure('drops', 0, 0, 1024, 1024, '--top', 1)
+        self.assertIn('17.1 yalm down', text)
+        self.assertNotIn(' 2.9 yalm down (', text)
+
+    def test_a_line_just_off_comes_after(self):
+        """A line 3 yalm off a 17-yalm drop is likely its other edge: named, after the drops with no line at all."""
+        with open(os.path.join(self.dir, 'out', 'drawing.svg'), 'w') as fh:
+            fh.write(svg('<g id="g"><path id="wall-1" data-layer="walls" class="rm-s-wall" '
+                         'd="M210,90 L210,310"/></g>'))
+        rows = self.json('drops', 0, 0, 1024, 1024, '--drawing')['drops']
+        self.assertEqual([round(r['drop']) for r in rows], [3, 17, 30])
+        self.assertAlmostEqual(rows[1]['line_yalm'], 10 / PPY, delta=0.4)
+
+
+class ContourTests(Folder):
+    """The foot of a round island of 5 yalm in a sea at -3, with a spit 1 yalm wide."""
+    FIXTURE = 'island'
+
+    def test_shape_and_line(self):
+        data = self.json('contour', 100, 100, 700, 700, '--level', 0)
+        self.assertEqual(len(data['pieces']), 1)
+        p = data['pieces'][0]
+        ring = shapely.Polygon(d_lines(p['d'])[0])
+        want = shapely.Point(400, 400).buffer(100)
+        self.assertGreater(ring.intersection(want).area / ring.union(want).area, 0.97)       # the spit is smoothed off
+        spit = self.json('contour', 100, 100, 700, 700, '--level', 0, '--smooth', 0)['pieces'][0]
+        self.assertGreater(spit['box'][2], 590)
+
+    def test_open_at_the_box_below_and_into(self):
+        half = self.json('contour', 400, 100, 700, 700, '--level', 0)['pieces'][0]
+        line = d_lines(half['line'])
+        self.assertEqual(len(line), 1)
+        self.assertFalse(line[0].is_closed)                                   # the part on the box is no shore
+        self.assertAlmostEqual(line[0].length, math.pi * 100, delta=8)
+        sea = self.json('contour', 100, 100, 700, 700, '--level', 0, '--below')['pieces']
+        self.assertEqual([p['holes'] for p in sea], [1])
+        self.measure('contour', 100, 100, 700, 700, '--level', 0, '--into', 'out/drawing.svg', '--area', 'g')
+        self.assertRegex(self.out_svg(), r'<path id="wall-1" data-layer="walls" class="rm-s-wall"')
+
+
+class RoomBoxTests(Folder):
+    """239's F002: brief.md's room box holds the reached floor only; the rest is in "Floor nobody walks"."""
+    FIXTURE = 'corner_room'
+
+    def test_unwalked_rows_widen_the_box(self):
+        data = self.json('room', 7)
+        self.assertEqual(data['outline_box'], [400, 400, 600, 560])
+        self.assertNotIn('on_search_box', data)
+        text = self.measure('room', 8)
+        self.assertIn('the outline lies on the search box, so the floor runs on there: 50 yalm on the right', text)
 
 
 class WideTests(unittest.TestCase):

@@ -83,20 +83,59 @@ def _flock(path, wait=True):
 LOCK_WAIT = 1.0                             # seconds: a shorter wait for the heavy lock is not logged
 
 
+def lock_holder(path):
+    """Who holds the flock on a file, in words: what the holder wrote in it (heavy_lock), else its process's command
+    line (`flock <path> <command>`); None when nobody holds it or the system does not say."""
+    try:
+        st = os.stat(path)
+        with open('/proc/locks', encoding='utf-8') as fh:
+            rows = [x.split() for x in fh]
+        # "1: FLOCK ADVISORY WRITE <pid> <major>:<minor>:<inode> 0 EOF"; a waiter's row has "->" after its number
+        pid = next((int(x[4]) for x in rows if len(x) > 5 and x[1] == 'FLOCK'
+                    and x[5] == f'{os.major(st.st_dev):02x}:{os.minor(st.st_dev):02x}:{st.st_ino}'), None)
+        if pid is None:
+            return None
+        with open(path, encoding='utf-8', errors='replace') as fh:
+            said = ' '.join(fh.read(400).split())
+        if said.startswith(f'{pid} '):
+            return said[len(str(pid)) + 1:]
+        with open(f'/proc/{pid}/cmdline', encoding='utf-8', errors='replace') as fh:
+            argv = [x for x in fh.read().split('\0') if x]
+        return ' '.join(argv)[:160] or f'process {pid}'
+    except (OSError, ValueError, IndexError):
+        return None
+
+
 def heavy_lock(repo='.', bundle=None):
-    """The heavy lock as a context factory, `heavy(role)`: a wait for it of LOCK_WAIT or more goes into the bundle's run
-    log and run.json's steps as `lock wait`, with the role it was for, if any."""
+    """The heavy lock as a context factory, `heavy(role)`. While it is held, its file names the holder: pid, map, role
+    and since when. A wait for it of LOCK_WAIT or more goes into the bundle's run log and run.json's steps as `lock
+    wait`, with the role it was for, if any, and who held the lock when the wait began (`behind`)."""
     path = os.path.expanduser(local_settings(repo).get('heavyLock') or HEAVY_LOCK)
 
     @contextlib.contextmanager
     def heavy(role=None):
-        t0 = time.time()
+        t0, behind = time.time(), lock_holder(path)
         with _flock(path):
             if bundle is not None and time.time() - t0 >= LOCK_WAIT:
-                bundle.log('lock-wait', t0, **({'role': role} if role else {}))
-                SN.step(bundle, 'lock wait', t0, role=role)
-            yield
+                about = {**({'role': role} if role else {}), **({'behind': behind} if behind else {})}
+                bundle.log('lock-wait', t0, **about)
+                SN.step(bundle, 'lock wait', t0, **about)
+            name = f'{os.getpid()} mapgen {bundle.map if bundle else ""} {role or ""}'.rstrip()
+            _name_lock(path, f'{name} since {time.strftime("%H:%M:%S")}')
+            try:
+                yield
+            finally:
+                _name_lock(path, '')
     return heavy
+
+
+def _name_lock(path, text):
+    """Write who holds the lock into its file, in place: the lock is on the file itself. Never a reason to stop."""
+    with contextlib.suppress(OSError):
+        if os.path.exists(path):
+            with open(path, 'r+', encoding='utf-8') as fh:
+                fh.truncate(0)
+                fh.write(text + '\n' if text else '')
 
 
 # ---- claude -p ----------------------------------------------------------------------------------------------------------

@@ -117,6 +117,32 @@ def behind_doors(feats, doors, Y, min_area=20.0):
     return out
 
 
+ROAD_RISE, ROAD_DROP = 2.5, 2.0     # yalm its lowest floor may lie over, or its highest under, the exit's own floor
+ROAD_SPAN, ROAD_AREA = 10.0, 2000.0       # a piece that spans more height than this and is larger than this is a hillside
+
+
+def ways_on(feats, exits, Y):
+    """{component of the unreached floor: [exit features it is the way on from]}: the floor lies within 3 yalm of the
+    exit and at the height of its floor, and is no hillside. The plateaus beside an exit lie higher (111 had ten of up to
+    65,897 yalm² called roads, 112 five)."""
+    import shapely
+    parts, out = {}, {}
+    for f in feats:
+        if f['properties']['kind'] == 'unreached':
+            parts.setdefault(f['properties'].get('component'), []).append(f)
+    for c, fs in parts.items():
+        lo, hi = min(f['properties']['h'][0] for f in fs), max(f['properties']['h'][1] for f in fs)
+        g = shapely.union_all([f['geometry'] for f in fs])
+        if hi - lo > ROAD_SPAN and g.area > ROAD_AREA * Y * Y:
+            continue
+        for e in exits:
+            pr = e['properties']
+            floor = pr['world'][2] - pr['size'][1] / 2 if pr.get('world') and pr.get('size') else None
+            if (floor is None or lo - ROAD_RISE <= floor <= hi + ROAD_DROP) and g.distance(e['geometry']) <= 3 * Y:
+                out.setdefault(c, []).append(e)
+    return out
+
+
 def near_ids(geom, feats, Y):
     """Ids (rid) of the features whose box lies within 1 yalm of `geom`, sorted."""
     g = geom.buffer(Y)
@@ -307,9 +333,10 @@ def game_map(bundle):
 
 
 def game_water(gm, geom):
-    """What the game map shows over a piece (map units): `water` where its median colour there is the maps' water
-    (green-grey: green as strong as red, or blue stronger than green; 231's moat), else what it shows instead, or
-    `too small to tell`. A check of the data's water flag (234's Depot is filled gold on the game map, 236's south
+    """What the game map shows over a piece (map units, a geometry or the (x, y) arrays of its points): `water` where
+    most of it has the maps' water colour (green-grey: green as strong as red, or blue stronger than green; 231's
+    moat), `unsure` where only a part has (241's canal: 6 of 14 px), else what it shows instead, or `too small to
+    tell`. A check of the data's water flag (234's Depot is filled gold on the game map, 236's south
     strip plain ground), never a rule."""
     if gm is None:
         return '-'
@@ -318,6 +345,11 @@ def game_water(gm, geom):
     img, (dx, dy) = gm
     n = img.shape[0]
     k = n / 2048
+    if isinstance(geom, tuple):
+        c, r = (((v * PX + d) * k).astype(int) for v, d in zip(geom, (dx, dy)))
+        ok = (c >= 0) & (c < n) & (r >= 0) & (r < n)
+        at = np.unique(r[ok] * n + c[ok])
+        return _game_colour(img.reshape(-1, 3)[at])
     x0, y0, x1, y1 = geom.bounds
     c0, r0 = max(int((x0 * PX + dx) * k), 0), max(int((y0 * PX + dy) * k), 0)
     c1, r1 = min(int((x1 * PX + dx) * k) + 1, n), min(int((y1 * PX + dy) * k) + 1, n)
@@ -325,17 +357,73 @@ def game_water(gm, geom):
         return 'too small to tell'
     ys, xs = np.mgrid[r0:r1, c0:c1]
     inside = shapely.contains_xy(geom, ((xs + 0.5) / k - dx) / PX, ((ys + 0.5) / k - dy) / PX)
-    if inside.sum() < GAME_PX:
+    return _game_colour(img[r0:r1, c0:c1][inside])
+
+
+def _game_colour(px):
+    """`game_water`'s word for the game map's pixels of a piece."""
+    import numpy as np
+    if len(px) < GAME_PX:
         return 'too small to tell'
-    r, g, b = np.median(img[r0:r1, c0:c1][inside], axis=0)
-    if g >= 0.95 * r or b >= g:
+    blue = lambda r, g, b: (g >= 0.95 * r) | (b >= g)
+    r, g, b = np.median(px, axis=0)
+    if blue(r, g, b):
         return 'water'
+    share = float(blue(*px.T).mean())
+    if share >= PART_WATER:
+        return f'unsure: water on {100 * share:.0f}% of it'
     return 'no water: a filled shape' if g < 0.86 * r else 'no water: plain ground'
 
 
+PART_WATER = 0.2      # of a piece in the water colour: the game map is unsure there, not dry
+SEEN_YALM2 = 4.0      # the smallest patch of visible water the brief lists
+SEEN_GAP = 2.0        # yalm: patches of visible water this near (a bridge between them) are one
+SEEN_STEP = 2.0       # yalm: water that lies this much higher than the rest is a water of its own (240's river)
+SEEN_FRAME = (16, 496)          # map units: the grid frame; water past it is not listed
+
+
+def visible_water(bundle):
+    """The water that shows from above (extract/water.webp), as patches [{area (yalm²), h, box (map units), xy}], the
+    largest first; None when the map has no such picture."""
+    import numpy as np
+    from scipy import ndimage
+    try:
+        h = imgio.read_height(bundle.extract, 'water')[0]
+    except FileNotFoundError:
+        return None
+    step = max(h.shape[0] // 1024, 1)
+    h = h[step // 2::step, step // 2::step]
+    u, wet = 512 / h.shape[0], np.isfinite(h)                         # map units a cell
+    s = bundle.frame()['s']
+    near = max(round(SEEN_GAP * s / u / 2), 1)
+    at = (np.arange(h.shape[0]) + 0.5) * u
+    out_ = (at < SEEN_FRAME[0]) | (at > SEEN_FRAME[1])
+    wet[out_], wet[:, out_] = False, False
+    k = np.unique(np.round(h[wet], 1), return_counts=True)
+    v = k[0][k[1] >= 0.0005 * wet.sum()]                              # not the few cells of a fall between two waters
+    cuts = (v[1:] + v[:-1])[np.diff(v) > SEEN_STEP] / 2               # between two heights of water
+    band = np.where(wet, np.digitize(np.nan_to_num(h), cuts), -1)
+    out = []
+    for k in range(len(cuts) + 1):
+        lab, n = ndimage.label(ndimage.binary_dilation(band == k, iterations=near))
+        lab[band != k] = 0
+        for i, sl in enumerate(ndimage.find_objects(lab, max_label=n), 1):
+            r, c = np.nonzero(lab[sl] == i) if sl is not None else ((), ())
+            if len(r) * u * u / (s * s) < SEEN_YALM2:
+                continue
+            r, c = r + sl[0].start, c + sl[1].start
+            v = h[r, c]
+            b = (c.min() * u, r.min() * u, (c.max() + 1) * u, (r.max() + 1) * u)
+            out.append({'area': len(r) * u * u / (s * s), 'h': [round(float(v.min()), 2), round(float(v.max()), 2)],
+                        'box': b, 'xy': ((c + 0.5) * u, (r + 0.5) * u),
+                        'edge': min(b) <= SEEN_FRAME[0] + 1 or max(b) >= SEEN_FRAME[1] - 1})
+    return sorted(out, key=lambda w: -w['area'])
+
+
 def water_section(bundle, feats, summary, free):
-    """The water the data shows (the walkable stage's water that floor touches, and the surveyor's visible water
-    not in it), each with what the game map shows there. [] when there is none."""
+    """All the water the data shows: the walkable stage's water that floor touches, the other water that shows from above
+    (240's sea and river: no floor touches them), and the surveyor's unwalked water in neither, each with what the game
+    map shows there. [] when there is none."""
     import shapely
     s = bundle.frame()['s']
     rows, seen = [], []
@@ -346,20 +434,29 @@ def water_section(bundle, feats, summary, free):
     comps = {c: shapely.union_all(gs) for c, gs in parts.items()}
     gm = game_map(bundle)
     for w in summary.get('water', []):
-        if not w.get('touches'):    # water no floor touches is hidden under the town (drains, a cistern): not listed
+        if not w.get('touches'):    # listed below where it shows; the rest is under the town (drains, a cistern)
             continue
         g = comps.get(w.get('component'))
         if g is not None:
             seen.append(g)
         rows.append((w['area_u2'] / (s * s), w['h'], _bbox(w['bbox']), game_water(gm, g) if g is not None else '-'))
-    near = shapely.union_all(seen) if seen else None
+    near = shapely.union_all(seen) if seen else shapely.Polygon()
+    shapely.prepare(near)
+    shown = visible_water(bundle)
+    for w in shown or []:
+        if shapely.contains_xy(near, *w['xy']).mean() <= 0.5:
+            word = game_water(gm, w['xy'])
+            if w['edge'] and word.startswith('no water'):         # the game's maps leave a sea as paper
+                word = 'bare paper, as it often leaves a sea'
+            rows.append((w['area'], w['h'], _bbox(w['box']), word))
     for x in free:
-        if near is not None and x['geom'].intersection(near).area > 0.5 * x['geom'].area:
+        if x['geom'].intersection(near).area > 0.5 * x['geom'].area or any(
+                shapely.contains_xy(x['geom'], *w['xy']).any() for w in shown or []):
             continue
         rows.append((x['area'], x['h'], _bbox(x['geom'].bounds), game_water(gm, x['geom'])))
     if not rows:
         return []
-    return ['', '## Water', '', 'Water the data shows. Water is cut out of the floor: draw the floor and walls round '
+    return ['', '## Water', '', 'All the water that shows from above, the largest first. Water is cut out of the floor: draw the floor and walls round '
             'it, no floor over it. Compose draws the decorator\'s water under the floor, so floor drawn over water '
             'hides it. The data\'s water flag can be wrong (a building filled on the game map, a dry strip): the last '
             'column says what the game map shows there. Where it shows no water, the flag is unsure: look at both.',
@@ -412,13 +509,17 @@ def text(bundle, repo='.'):
         lines.append(f'| {k} | {yalm2(lv["area_u2"])} | {lv["pieces"]} | '
                      + (f'{h["min"]} to {h["max"]}' if h else f'{lv["h"][0]} to {lv["h"][1]}') + ' |')
     big = [pc for pc in summary.get('pieces', []) if pc['level'] > 0 and pc['area_u2'] >= 2]
+    field = p['theme_kind'] not in ('town', 'dungeon')
     if big:
+        what = ('a bridge, an arch, a ledge over other floor; the edge of the floor' if field else
+                'walkways, bridges, crossbars; the street edge')
+        way = 'floor' if field else 'street'
         edges = bundle.read_features('geometry', 'edges.geojson') if bundle.exists('geometry', 'edges.geojson') else []
         cross = crossing_pieces(feats, edges, bundle)
-        lines += ['', 'Upper-level pieces (walkways, bridges, crossbars; the street edge under '
-                  'each goes in `walls-hidden`). A piece that **crosses** the street is a bar over it: draw it in '
-                  '`floor-L1` as a plain bar from wall to wall, and the street\'s walls under it in `walls-hidden` '
-                  'all the way across.', '', '| piece | level | area (yalm²) | height | box (px) | crosses the street |',
+        lines += ['', f'Upper-level pieces ({what} under '
+                  f'each goes in `walls-hidden`). A piece that **crosses** the {way} is a bar over it: draw it in '
+                  f'`floor-L1` as a plain bar from wall to wall, and the {way}\'s walls under it in `walls-hidden` '
+                  'all the way across.', '', f'| piece | level | area (yalm²) | height | box (px) | crosses the {way} |',
                   '|---|---|---|---|---|---|']
         lines += [f'| P{pc["piece"]} | {pc["level"]} | {yalm2(pc["area_u2"])} | {pc["h"]} | {_bbox(pc["bbox"])} | '
                   f'{"yes" if cross.get(pc["piece"]) else ""} |' for pc in sorted(big, key=lambda pc: -pc['area_u2'])]
@@ -426,8 +527,9 @@ def text(bundle, repo='.'):
     exits = sorted((f for f in ff if f['properties']['kind'] == 'zone_line'), key=lambda f: f['id'])
     lines += ['', '## Exits', '', 'Zone lines. Leave the wall open across each exit that leads out. Their labels '
               'are in `exits.json`; the decorator places them (they start in its `labels.json` as labels of type '
-              '`exit`, with the exit\'s id). A residential exit leads to the Mog House, not a road: draw nothing in '
-              '`context` past it.', '',
+              '`exit`, with the exit\'s id).'
+              + (' A residential exit leads to the Mog House, not a road: draw nothing in `context` past it.'
+                 if any(f['properties'].get('role') == 'residential' for f in exits) else ''), '',
               '| id | leads to | direction (map °, 0 east, clockwise) | at (px) |', '|---|---|---|---|']
     for f in exits:
         pr = f['properties']
@@ -436,15 +538,18 @@ def text(bundle, repo='.'):
             dest = 'the Mog House (residential)'
         lines.append(f'| {pr["rid"]} | {dest} | {pr.get("angle", "-")} | {_at(f["geometry"])} |')
     doors = sorted((f for f in ff if f['properties']['kind'] == 'door'), key=lambda f: f['id'])
-    lines += ['', '## Doors', '', f'{len(doors)} doors. Each needs an opening in the wall or the room\'s outline, as wide '
+    if doors:                                     # a field has none: no word of them
+        lines += ['', '## Doors', '', f'{len(doors)} doors. Each needs an opening in the wall or the room\'s outline, as wide '
               'as the door (the cartographer\'s; a room outline is open at its doors and nowhere else). The map draws '
               'no door symbols.', '', '| id | at (px) |', '|---|---|']
-    lines += [f'| {f["properties"]["rid"]} | {_at(f["geometry"])} |' for f in doors]
+        lines += [f'| {f["properties"]["rid"]} | {_at(f["geometry"])} |' for f in doors]
+    has_rooms = any(f['properties']['kind'] == 'interior' for f in feats)
     markers = sorted((f for f in ff if f['properties']['kind'] == 'marker'), key=lambda f: f['id'])
     if markers:
         lines += ['', '## Markers', '', 'Points the drawn floor must hold (home points, waypoints, survival guides) '
-                  'and other placed icons. A shop marker stands where the shopkeeper is, often inside or behind the '
-                  'shop: anchor a shop\'s label on the shop as drawn (its outline in `interiors`), not on the marker.', '',
+                  'and other placed icons.'
+                  + (' A shop marker stands where the shopkeeper is, often inside or behind the shop: anchor a shop\'s '
+                     'label on the shop as drawn (its outline in `interiors`), not on the marker.' if has_rooms else ''), '',
                   '| marker | at (px) |', '|---|---|']
         lines += [f'| {f["properties"].get("marker")} | {_at(f["geometry"])} |' for f in markers]
 
@@ -505,10 +610,11 @@ def text(bundle, repo='.'):
     wet = [x for x in free if x['water']]
     free = [x for x in free if not x['water']]
     if free:
-        lines += ['', '## Floor nobody walks', '', 'Floor the pictures show that no path reaches: a fountain\'s basin, '
-                  'the strip behind a counter, a planter, a raised plinth. It is still floor: draw it as floor (in '
-                  'its room\'s outline when it is in a room). Water is not floor, and not in this table. Someone '
-                  'else draws later why nobody walks there (a tree, a basin).', '',
+        lines += ['', '## Floor nobody walks', '', 'Floor the pictures show that no path reaches: '
+                  + ('a fountain\'s basin, the strip behind a counter, a planter, a raised plinth. It is still floor: '
+                     'draw it as floor (in its room\'s outline when it is in a room).' if has_rooms else
+                     'the top of a low rock, a ledge, a strip behind a tree. It is still floor: draw it as floor.')
+                  + ' Water is not floor, and not in this table. Someone else draws later why nobody walks there.', '',
                   '| piece | level | room | yalm² | box (px) | reason |', '|---|---|---|---|---|---|']
         lines += [f'| {x["id"]} | {x["level"]} | {x["sub_area"] or ""} | {x["area"]} | {_bbox(x["geom"].bounds)} | '
                   f'{px_text(x["reason"])} |' for x in sorted(free, key=lambda x: -x['area'])]
@@ -517,17 +623,18 @@ def text(bundle, repo='.'):
     lines += not_floor(summary, [n['id'] for n in N.notes(bundle, 'cartographer')])
 
     warn, unreached = [], []
+    roads = ways_on(feats, exit_feats + homes, s)
     for u in summary.get('unreached', []):
         if u['area_u2'] >= 20:
-            from shapely.geometry import box as _box
-            beyond = [f for f in exit_feats if f['geometry'].intersects(_box(*u['bbox']).buffer(3 * s))]
+            on = roads.get(u.get('component'), [])
+            beyond = [f for f in on if f not in homes]
             if beyond:
                 to = ', '.join(f'{f["properties"]["rid"]} to {zname(f["properties"]["dest_zone"])}' for f in beyond)
                 warn.append(f'Floor past exit {to}: {yalm2(u["area_u2"])} yalm² at {_bbox(u["bbox"])}, height '
                             f'{u["h"]}. The way on beyond the zone line (a road, a bridge, a stairway). Not walkable '
                             'here: draw it faintly in `context` for its whole length as the texture map shows it.')
                 continue
-            home = [f for f in homes if f['geometry'].intersects(_box(*u['bbox']).buffer(3 * s))]
+            home = [f for f in on if f in homes]
             if home:
                 warn.append(f'Floor past the residential exit {", ".join(f["properties"]["rid"] for f in home)}: '
                             f'{yalm2(u["area_u2"])} yalm² at {_bbox(u["bbox"])}, height {u["h"]}. It leads to the '
@@ -537,10 +644,14 @@ def text(bundle, repo='.'):
     if unreached:                                 # one line: 230 had 13 of the same words
         warn.append(f'Floor no path reaches ({len(unreached)}): {"; ".join(unreached)}. Where the pictures show it at '
                     'floor height it is in "Floor nobody walks": draw it as floor. The rest (a roof, the top of a '
-                    'wall) stays out.')
+                    'wall, high ground beside an exit) stays out.')
     if rooms and not trim:
         warn.append(f'{len(rooms)} rooms (see Rooms): not street. Draw each as an outline in `interiors`, open at its doors.')
+    import shapely as _s
+    in_rooms = _s.union_all([f['geometry'] for f in feats if f['properties']['kind'] == 'interior'])
     for k, area, b, g in behind_doors(feats, door_feats, s):
+        if g.intersection(in_rooms).area > 0.5 * g.area:          # a room of its own: in Rooms already (241 had five)
+            continue
         warn.append(f'Floor behind a door: {yalm2(area)} yalm² at {_bbox(b)}, a separate piece of level 0 that doors '
                     f'{", ".join(near_ids(g, door_feats, s))} open onto (a back passage, yard or stair down). Draw it '
                     'as one outline in `interiors`, open at those doors, not as street, unless the game map draws '
@@ -552,8 +663,8 @@ def text(bundle, repo='.'):
     lines += ['', '## The game map', '']
     if side:
         sh = side.get('shift')
-        lines.append(f'`gamemap.webp` is the client\'s own map of this place, {side["size"][0]} px square. Town '
-                     'maps often print the names of shops, squares and bridges.')
+        lines.append(f'`gamemap.webp` is the client\'s own map of this place, {side["size"][0]} px square.'
+                     + ('' if field else ' Town maps often print the names of shops, squares and bridges.'))
         if sh:
             dx, dy = sh['px_2048']
             lines.append(f'Measured against the data it is off by ({dx}, {dy}) px: a feature at (u, v) in the data shows at '
