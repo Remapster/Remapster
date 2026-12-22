@@ -1,0 +1,127 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (halls 0.981, shaft-floor 1.000; all floor 0.985); marked not floor, in none of these shares: 491.5 m.u.² of reached floor: halls.ops[1] 236.4 (tops of the wall mouldings (4 to 6), ceiling ledges (14) and the ledge under the dome of the round hall (18): no stair or ramp leads up to any of them); halls.ops[3] 175 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[4] 23.3 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[5] 23.3 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[6] 22.4 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[7] 5.6 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[8] 5.6 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+    "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+    "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "round-hall-storeys",
+   "text": "The round hall has two storeys, 16 yalms apart. Layer halls (height 0): a walkway from the north-west corridor along the west wall, a bridge east to a ring platform, and a separate balcony at the north-east corridor. Layer shaft-floor (height -16): the full round floor below. The deep floor is removed from halls because its paving is the same as the walkway's; white inside the circle there is open air, not missing data.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "round-hall-wall-line",
+   "text": "In halls the round wall stays as a thin outline in the picture, but the wall preview has no line for it where no walkway touches it (east, south, and north between the two corridors). The preview of shaft-floor has the full circle. The south edge of the north-east balcony, about (259..266, 245..248), and the north edge of the bridge, about (245..251, 254), also have no preview line; both are real drop edges.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-hole",
+   "text": "The round hole in the middle of both layers, about 6.7 map units wide, is the shaft of lift @094. The data has no mesh for the lift, so nothing is drawn there. The four short arcs around it in shaft-floor are the frame of the lift.",
+   "applies_to": {
+    "box": [
+     252,
+     252,
+     260,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "invisible-collision",
+   "text": "The walkable data has flat sheets at heights -0.8 and 0.1 in the open air beside the walkway and ring platform. No mesh of any map of the zone was found at those places and heights. They are marked notfloor in halls. Four small corners of the 0.1 sheet around the ring platform are not covered by the boxes and show as empty in the cover. Whether a player can stand on the sheets in the game was not tested.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "other-arms",
+   "text": "The game's map draws three more groups of corridors and rooms, west, east and south of the round hall, and a way south to Beaucedine Glacier. This map's data has no floor or geometry for them: the trim did not remove them. Only the north group and the round hall can be drawn from the pictures.",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     304,
+     350
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+    "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+    "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+   },
+   "outputs": {
+    "trim.json": "322add761be49a84236e444b99dab2930955dc5e"
+   }
+  }
+ ]
+}
