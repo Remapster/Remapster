@@ -26,6 +26,7 @@ What a person tunes for a PC has its defaults in `pipeline.settings.json`, which
 | key | default | what |
 |---|---|---|
 | `maxAgents` | 4 | the most role agents at once on this PC, over all runs in all workspaces. A run over it waits its turn (SPEC 29) |
+| `agentRetries` | 3 | how often a role agent that crashed is started again before its run stops; `0`: never (SPEC 29) |
 | `maxHeavyJobs` | 1 | the most heavy steps of `mg run` and `wait` at once. What an agent runs itself is not counted |
 | `progressEvery` | 60 | the progress notes (SPEC 29): seconds between two looks at the role's sandbox; `0`: none |
 | `progressModel` | `claude-haiku-5-5` | the model that writes them; `false`: no model calls, notes counted from the diff |
@@ -56,6 +57,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg sheets 246` | the PR's review sheets, in `docs/mapgen/sheets/` |
 | `./mg fresh 246 --by WHO` | start the map over, keeping people's notes and the findings (`--force`, here and for `archive`: its agent is dead) |
 | `./mg archive 246`, `./mg archive --sweep` | archive a run; every ended run whose map PR has merged, then prune old archives |
+| `./mg stop 246` | stop a run on purpose: its agent is ended and not retried. `./mg run 246` goes on |
 | `./mg config` | the settings in use on this PC, where each comes from, and who has the places for agents now |
 | `./mg doctor [--smoke]` | what this machine lacks; `--smoke` also asks claude for an answer |
 | `./mg agent-in\|agent-out 246 --role R` | one role's sandbox by hand (`run` does this) |

@@ -255,6 +255,7 @@ def summary(w, b, doc):
     if doc is None:
         return {**out, 'state': 'no run.json'}
     role, k, since = current(b, doc)
+    out['retry'] = U.retry_text(SN.last_run(b, role)) if role in S.ORDER else None
     out['waiting'] = waiting_for(b) if out['working'] and role in S.ORDER else None
     return {**out, 'state': doc.get('state'), 'role': role, 'rev': _rev(k), 'since': since,
             'checkout': os.path.basename(doc.get('repo') or '') or None, 'end': doc.get('end')}

@@ -23,6 +23,10 @@ def _whole(v):
     return isinstance(v, int) and not isinstance(v, bool) and v >= 1
 
 
+def _count(v):
+    return _whole(v) or v == 0 and not isinstance(v, (bool, float))
+
+
 def _seconds(v):
     return not isinstance(v, bool) and isinstance(v, (int, float)) and 0 <= v < float('inf') or v in (None, False)
 
@@ -34,6 +38,7 @@ def _model(v):
 # {key: (whether a value is one, what it must be, what it sets)}
 SETTINGS = {
     'maxAgents': (_whole, 'a whole number, 1 or more', 'role agents at once on this PC'),
+    'agentRetries': (_count, 'a whole number, 0 for none', 'retries of a role agent that crashed'),
     'maxHeavyJobs': (_whole, 'a whole number, 1 or more', 'heavy steps of mg at once on this PC'),
     'progressEvery': (_seconds, 'a number of seconds, 0 for no notes', 'seconds between two progress notes'),
     'progressModel': (_model, 'the name of a model, or false for none', 'the model that writes them'),
@@ -114,7 +119,7 @@ def _ago(s):
 def _who(x):
     return (f'  {x.get("map", "?")}, the {x.get("role", "agent")}, round {x.get("round", "?")}: '
             f'{_ago(max(0, time.time() - x.get("since", time.time())))}, process {x.get("pid", "?")}, '
-            f'from {x.get("repo", "?")}')
+            f'from {x.get("repo", "?")}' + (f', {x["retry"]}' if x.get('retry') else ''))
 
 
 def show(repo='.'):

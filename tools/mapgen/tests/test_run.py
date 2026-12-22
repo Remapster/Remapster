@@ -849,6 +849,11 @@ class Claude(Base):
         p.start()
         self.addCleanup(p.stop)
         self.said, self.how = [], U.ClaudeP()
+        path = os.path.join(self.root, 'local.settings.json')
+        with open(path) as fh:
+            st = json.load(fh)
+        with open(path, 'w') as fh:
+            json.dump({**st, 'agentRetries': 0}, fh)                           # test_places has the retries
 
     def flag(self, name):
         d = os.path.join(self.home.name, 'projects', 'x')

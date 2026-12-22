@@ -186,8 +186,8 @@ async function api(path, body) {
 }
 
 function where(r) {
-  if (r.waiting) return `${r.role} r${r.rev ?? ''} waits for a place (at work: ${r.waiting.working} of ${r.waiting.limit})`;
-  if (r.role && r.role !== 'data') return `${r.role} r${r.rev ?? ''}`;
+  if (r.waiting) return `${r.role} r${r.rev ?? ''} waits for a place${r.retry ? ` for ${r.retry}` : ''} (at work: ${r.waiting.working} of ${r.waiting.limit})`;
+  if (r.role && r.role !== 'data') return `${r.role} r${r.rev ?? ''}${r.retry ? ', ' + r.retry : ''}`;
   if (r.role === 'data') return 'data stages';
   return r.end ? `ended: ${r.end.how}` : (r.state || '');
 }

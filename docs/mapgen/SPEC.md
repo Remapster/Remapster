@@ -1212,7 +1212,14 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 - What counts: each role session that mg started with `claude -p`, one place each, new or resumed; a resumed one takes a new place. A subagent would work inside its role's session and share its place (the roles have no tool to start one). Not counted: an agent started by hand (`agent-tool`), since mg cannot see it end, the progress notes' model calls, and the coordinator.
 - A waiting run prints it, has `agent-queue` in the run log, a progress note, and its wait on the watch page. The wait is `agent-wait` in the log and `agent wait` in `run.json`'s steps; the role's time does not hold it.
+- A place whose session crashed is kept for that run's retry for 30 s, longer than `wait` takes to start it, then it is free for all.
 - A new `maxAgents` holds from the next look, a second later. When workspaces have different limits, each counts all sessions and keeps to its own.
+
+**A crashed agent is retried** (Akaden, 2026-12-21; `run.Session._failed`). A crash is a session whose process died or was killed (out of memory, a reboot), or that ended with an error. The step that finds it starts the session again, up to `agentRetries` times (3), ahead of every run that waits; crashed ones keep the order they crashed in. It is the same session and sandbox, or a new session on the same sandbox when the transcript is gone, and its message says that it was cut off and to look at what is already there. The count is in `run.json` (`retry`), so it holds when `mg` is started again, and is cleared when the session completes. After the last retry the run stops, names the role and the last error, and leaves its place; `mg run` goes on and counts from the start.
+
+- Not retried: a run stopped with `mg stop <map>` (a kill by hand counts as a crash), an attempt `agent-out` or the cell count sends back, and what only a person can put right: a usage limit, a login, a model's name, no `claude` command. Those stop the run at once, as before. `mg` does not wait for a usage limit to end: run `mg run` or `mg wait` after it.
+- An agent goes on when `mg run` or `mg wait` dies. The next `run` or `wait` takes it up, and counts a crash that happened in between. Nothing starts `mg` itself again: after a reboot, or when `wait` was killed, a person or the coordinator has to.
+- Shown in the run log (`agent-crash`, `agent-retry`), the progress notes, the watch page and `mg config` ("retry 2 of 3"). Each failed try has its time in `failed_launches` and its own row in the timings (`cartographer (cut off)`), with its cost when claude reported one; a killed session reports none.
 
 **Heavy jobs.** `maxHeavyJobs` is how many holders the heavy lock has: 1, or more with `<heavyLock>.2` and so on beside it. It covers mg's own steps. What agents run in their sandboxes (`extract build`, previews) takes no lock, so only `maxAgents` limits it. There is no setting for the memory of a heavy job: `compose` and the trim's cover and replay run inside mg's own process, so a cap would stop mg itself.
 
@@ -1228,6 +1235,7 @@ Added 2026-12-20: `check` no longer runs at the end of a run: no role read its r
 | `reruns <map> --cap N --by WHO` | more extra runs: N in all per stage and loop |
 | `decide <map> --what W --why Y --by WHO` | log a decision for the owner; it goes in the PR and reaches no role |
 | `timings <map>` | the run's times and costs |
+| `stop <map>` | stop the run on purpose; its agent is not retried |
 | `config` | the settings in use, the file each comes from, and who has the places now |
 | `doctor [--smoke]` | what this machine lacks for a run |
 | `fresh <map> --by WHO` | start the map over: archive the run, remove what its runs made and commit that. People's notes, hand work in `map.svg` and `findings.json` stay, its open findings withdrawn. `--force`: its agent is dead |

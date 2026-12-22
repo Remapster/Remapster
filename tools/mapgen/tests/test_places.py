@@ -11,6 +11,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 
 from tools.mapgen import config as C, places as PL, progress as P, run as U, session as SN, ui
 from tools.mapgen.tests import test_run as TR
@@ -156,7 +157,7 @@ class Config(unittest.TestCase):
         self.assertIn('role agents at work: 0 of 2', text)
 
     def test_a_bad_value_is_named(self):
-        for key, bad in (('maxAgents', 0), ('maxAgents', '4'), ('maxAgents', True), ('maxAgents', 2.5), ('maxHeavyJobs', None),
+        for key, bad in (('maxAgents', 0), ('maxAgents', '4'), ('maxAgents', True), ('maxAgents', 2.5), ('maxHeavyJobs', None), ('agentRetries', -1),
                          ('progressEvery', -1), ('progressModel', 5)):
             with self.subTest(key=key, bad=bad):
                 put(self.repo, **{k: v for k, (v, _) in C.values(tempfile.gettempdir()).items()})
@@ -201,7 +202,7 @@ class Runs(TR.Claude):
         os.killpg(e['pid'], signal.SIGKILL)
         until(lambda: self.at() == ([], []))
         os.remove(slow)
-        self.step(launcher=self.how)                        # says it failed
+        self.step(launcher=self.how)                        # says it failed: no retries here
         self.step(launcher=self.how)
         self.finished()
         self.assertEqual(self.at(), ([], []))               # given back before the done file is there
@@ -286,6 +287,8 @@ class Runs(TR.Claude):
         third, first = self.at()[1][0], PL.look(self.root)['working'][0]
         os.remove(slow)
         os.killpg(first['pid'], signal.SIGKILL)
+        until(lambda: U._process(first['pid']) is None)
+        PL.let_go(self.root, first['root'])                 # no `mapgen wait` there that would retry it
         self.assertEqual([p.wait(20) for p in ps], [0, 0, 0])
         said = [p.communicate()[0] for p in ps]
         self.assertEqual(sum('waits for a place: 2 role agents are at work' in s for s in said), 1)
@@ -293,6 +296,203 @@ class Runs(TR.Claude):
         until(lambda: os.path.exists(done))
 
 
+class Retries(Runs):
+    """A session that crashes is started again, before every run that waits."""
+    def setUp(self):
+        super().setUp()
+        put(self.root, agentRetries=3)
+
+    def e(self):
+        return SN.last_run(self.b, 'surveyor')
+
+    def crash(self):
+        """The session at work is killed, once it has its transcript."""
+        until(lambda: U.transcript(SN.load(self.b)['roles']['surveyor']['session']))
+        pid = self.e()['pid']
+        os.killpg(pid, signal.SIGKILL)
+        until(lambda: U._process(pid) is None)
+
+    def go_wait(self, repo=None):
+        """`mapgen wait` in a thread: [its exit code] once it ended, and the thread."""
+        got = []
+        t = threading.Thread(target=lambda: got.append(U.wait(self.b, lambda: self.step(launcher=self.how), poll=0.05,
+                                                              say=lambda x, **k: self.said.append(x))), daemon=True)
+        t.start()
+        return got, t
+
+    def waiter(self, name='other'):
+        p = subprocess.Popen([sys.executable, '-c', HOLD, self.root, name], cwd=TR.REPO, stdin=subprocess.PIPE,
+                             stdout=subprocess.PIPE, text=True)
+        self.addCleanup(lambda: (p.kill(), p.communicate()))
+        until(lambda: name in [x.get('map') for x in PL.look(self.root)['waiting']])
+        return p
+
+    def test_a_retry_goes_before_the_runs_that_wait(self):
+        slow = self.flag('slow')
+        self.step(launcher=self.how)
+        other = self.waiter()
+        self.crash()
+        time.sleep(1.5)                                     # the other looks: the place is kept
+        self.assertEqual([x['map'] for x in PL.look(self.root)['waiting']], ['other'])
+        self.assertEqual(self.step(launcher=self.how), 0, self.said)
+        now = PL.look(self.root)['working']
+        self.assertEqual([(x['map'], x['retry']) for x in now], [(self.b.map, 'retry 1 of 3')])
+        self.assertIn('retry 1 of 3', '\n'.join(C.show(self.root)))
+        self.assertEqual(ui.summary('w', self.b, SN.load(self.b))['retry'], 'retry 1 of 3')
+        told = self.message('surveyor', 1)
+        self.assertIn('You were cut off before you had finished', told)
+        self.assertIn('this is retry 1 of 3', told)
+        self.assertIn('Same session', told)
+        until(lambda: len(self.calls()) == 2)
+        self.assertEqual(self.calls()[1]['args'][1], '--resume')
+        self.assertIn('retry 1 of 3', self.calls()[1]['args'][-1])
+        os.remove(slow)
+        self.crash()
+        self.step(launcher=self.how)
+        self.finished()
+        self.assertEqual(other.stdout.readline()[:5], 'waits')
+        self.assertEqual(other.stdout.readline(), 'has\n')     # it ended well: nothing is kept, the other goes
+        self.assertEqual(len(self.e()['failed_launches']), 2)
+        with open(os.path.join(self.b.root, 'log.txt')) as fh:
+            log = fh.read()
+        self.assertRegex(log, r'agent-crash .*retry=2 of=3')
+        self.assertRegex(log, r'agent-retry .*retry=2 of=3')
+        texts = [x['text'] for x in P.notes(self.b.root)]
+        self.assertTrue(any(x.startswith('Waiting for retry 1 of 3') for x in texts), texts)
+        self.assertIn('Starting retry 2 of 3', texts)
+
+    def test_crashed_ones_keep_their_order(self):
+        busy = PL.take(self.root, {'map': 'busy'})
+        got = []
+        for name, first in (('late', None), ('second', 200), ('first', 100)):
+            def go(name=name, first=first):
+                p = PL.take(self.root, {'map': name, 'root': name}, first=first)
+                got.append(name)
+                p.close()
+            threading.Thread(target=go, daemon=True).start()
+            until(lambda n=name: n in [x['map'] for x in PL.look(self.root)['waiting']])
+        self.assertEqual([x['map'] for x in PL.look(self.root)['waiting']], ['first', 'second', 'late'])
+        busy.close()
+        until(lambda: len(got) == 3)
+        self.assertEqual(got, ['first', 'second', 'late'])
+
+    def test_a_place_is_not_kept_for_ever(self):
+        self.flag('slow')
+        self.step(launcher=self.how)
+        self.crash()
+        with mock.patch.object(PL, 'GRACE', 0.5):
+            PL.look(self.root)
+            time.sleep(0.6)
+            PL.take(self.root, {'map': 'other'}, lambda *a: self.fail('it waits')).close()
+
+    def test_three_retries_then_it_stops(self):
+        fail = self.flag('fail')
+        got, t = self.go_wait()
+        t.join(40)
+        self.assertEqual(got, [1], self.said)
+        self.assertEqual(len(self.calls()), 4)
+        self.assertIn("the surveyor's session failed: exit 0: done (3 of 3 retries used)", self.said[-1])
+        PL.take(self.root, {'map': 'other'}, lambda *a: self.fail('it waits')).close()      # its place is free at once
+        e = self.e()
+        self.assertEqual((e['retry'], len(e['failed_launches'])), (None, 4))
+        # claude gives the session's total each time, 0.25 USD here: the first try has it, the later ones added nothing
+        self.assertEqual([x['cost_usd'] for x in e['failed_launches']], [0.25, 0, 0, 0])
+        os.remove(fail)
+        self.assertEqual(self.step(launcher=self.how), 0)   # a person's `run`: the same round
+        self.finished()
+        self.step(launcher=self.how)
+        self.assertEqual(SN.runs(self.b, 'surveyor')[0]['cost_usd'], 0)
+        rows = [r for r in U.timing_rows(self.b) if r[1] == 'surveyor (cut off)']
+        self.assertEqual(len(rows), 4)
+        self.assertRegex(U.timings_md(self.b), r'\| surveyor \(cut off\) \| 4 \| .* 0\.25 \|')
+        self.finished()
+
+    def test_the_count_is_cleared_on_completion(self):
+        fail = self.flag('fail')
+        self.step(launcher=self.how)
+        self.finished()
+        for k in (1, 2):
+            if k == 2:
+                os.remove(fail)
+            self.step(launcher=self.how)
+            self.finished()
+            self.assertEqual(self.e()['retry']['n'], k)
+        self.step(launcher=self.how)                        # it completed; no trim: a normal send-back
+        self.finished()
+        self.assertEqual(len(SN.runs(self.b, 'surveyor')), 2)
+        self.assertEqual([x.get('retry') for x in SN.runs(self.b, 'surveyor')], [None, None])
+        self.assertNotIn('cut off', self.message('surveyor', 2))
+
+    def test_a_stop_on_purpose_is_not_retried(self):
+        slow = self.flag('slow')
+        got, t = self.go_wait()
+        until(lambda: U.transcript(SN.load(self.b)['roles'].get('surveyor', {}).get('session')))
+        self.assertIn('stopped the surveyor', U.stop(self.b))
+        t.join(20)
+        self.assertEqual(got, [1])
+        self.assertIn('stopped on purpose', self.said[-1])
+        self.assertEqual(len(self.calls()), 1)
+        PL.take(self.root, {'map': 'other'}, lambda *a: self.fail('it waits')).close()
+        os.remove(slow)
+        self.assertEqual(self.step(launcher=self.how), 0)
+        self.finished()
+        self.assertIsNone(self.e()['retry'])
+        self.assertEqual(self.calls()[-1]['args'][1], '--resume')
+
+    def test_a_waiting_run_is_stopped_on_purpose(self):
+        busy = PL.take(self.root, {'map': '1'})
+        got, t = self.go_wait()
+        until(lambda: self.at()[1])
+        U.stop(self.b)
+        t.join(20)
+        self.assertEqual(got, [1])
+        self.assertEqual(self.at()[1], [])
+        busy.close()
+
+    def test_what_a_person_must_put_right_is_not_retried(self):
+        for said in ("You've hit your session limit \u00b7 resets 3pm", 'Not logged in \u00b7 Please run /login',
+                     "There's an issue with the selected model (x). It may not exist or you may not have access to it."):
+            self.assertRegex(said, U.PERSON)
+        self.assertNotRegex('API Error: 529 overloaded_error', U.PERSON)
+        for script, says in (("echo 'Not logged in' >&2; exit 1", 'exit 1: Not logged in'), ('exit 127', 'exit 127')):
+            with open(os.path.join(self.home.name, 'bin', 'claude'), 'w') as fh:
+                fh.write(f'#!/bin/sh\n{script}\n')
+            self.step(launcher=self.how)
+            self.finished()
+            self.assertEqual(self.step(launcher=self.how), 1)
+            self.assertIn(says, self.said[-1])
+
+    def test_a_retry_after_mg_was_restarted(self):
+        """mg dies while the retry waits; the next `mapgen run` has the count and its place in the line."""
+        slow = self.flag('slow')
+        self.step(launcher=self.how)
+        self.crash()
+        PL.let_go(self.root, os.path.abspath(self.b.root))
+        busy = PL.take(self.root, {'map': 'busy'})
+        p = subprocess.Popen([sys.executable, '-c', STEP, self.root], cwd=TR.REPO, stdout=subprocess.PIPE, text=True)
+        until(lambda: self.at()[1])
+        p.kill()
+        p.communicate()
+        self.assertEqual(self.e()['retry']['n'], 1)
+        other = self.waiter()
+        got = []
+        t = threading.Thread(target=lambda: got.append(self.step(launcher=self.how)))
+        t.start()
+        until(lambda: len(self.at()[1]) == 2)
+        busy.close()
+        t.join(20)
+        self.assertEqual((got, self.e()['retry']['n']), ([0], 1))
+        self.assertEqual([x['map'] for x in PL.look(self.root)['waiting']], ['other'])
+        self.crash()                                        # and nobody looked while it crashed: it still counts
+        os.remove(slow)
+        self.step(launcher=self.how)
+        self.assertEqual(self.e()['retry']['n'], 2)
+        self.finished()
+        other.kill()
+
+
+for _name in [n for n in vars(Runs) if n.startswith('test_')]:
+    setattr(Retries, _name, None)
 for _name in [n for n in dir(TR.Claude) if n.startswith('test_')]:       # test_run has run those
     setattr(Runs, _name, None)
 
