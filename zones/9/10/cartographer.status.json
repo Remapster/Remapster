@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rooms-from-game-map",
+   "text": "The west rooms and loop, the east and south-east rooms and loop, and the west room of the south wing with its long passage are drawn on purpose although no geometry lies there. The game's map draws them. Their shape is the measured north wing turned by quarter turns about the round hall's centre (1024, 1024), which fits the game's map within a few px. The south passage takes its line from the game's map alone. Checks against the texture or walkable floor will find nothing under them.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1212,
+     1376
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-ends-joined",
+   "text": "The data stops at open arches at (896, 1056), (1152, 992) and (1024, 1184). The floor runs on through each into the room the game's map has there; the traced closing lines wall-td4a68, wall-t31cf9 and wall-t3cce4 are left out on purpose.",
+   "applies_to": {
+    "box": [
+     892,
+     976,
+     1156,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "doorways-full-width",
+   "text": "The passages into the north rooms (at 992,891, 1083,864 and 1083,928) go through framed doorways about 3 yalm wide in an 8 yalm passage. They are drawn as wide as the passage, as the game's map does; the wall stubs beside the frames are left out.",
+   "applies_to": {
+    "box": [
+     976,
+     848,
+     1090,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "glacier-exit",
+   "text": "The game's map has an arrow and the label Beaucedine Glacier at the south end of this passage, pointing south from about (896, 1374). exits.json is empty and the brief lists no such zone line, so the label must be added by hand.",
+   "applies_to": {
+    "box": [
+     880,
+     1336,
+     912,
+     1376
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "zone-lines-inside",
+   "text": "The zone lines z09e, z09g and zi9e lie inside the north loop and the north passage. The floor runs on past them and no wall or gap marks them.",
+   "applies_to": {
+    "box": [
+     976,
+     848,
+     1200,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "drawing.svg": "9e487598215af6903c9564f81581c5a75531da21"
+   }
+  }
+ ]
+}
