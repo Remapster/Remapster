@@ -751,7 +751,7 @@ def level_low_raises(bands, h, mask, small=0, apart=None):
         part, k = ndimage.label(solid & (bands == b))
         lab[part > 0] = part[part > 0] + n
         n += k
-    med = np.concatenate([[0.0], ndimage.median(h, lab, np.arange(1, n + 1))])
+    med = np.concatenate([[0.0], ndimage.median(h[solid], lab[solid], np.arange(1, n + 1))])   # not the rest's 0s too
     area = np.bincount(lab.ravel(), minlength=n + 1)
     seen = mask if apart is None else mask & ~apart
     near = np.where(seen, nearest(lab, solid, seen), 0)
@@ -918,6 +918,7 @@ def grow(mask, r):
 
 RIM = 8                                      # px an image reaches past what shows of it, so no edge of it shows
 SIDE_PX = 2                                  # px from its middle to its edge: a side of a wall, not a sliver beside it
+SIDE_DISC = np.hypot(*np.mgrid[1 - SIDE_PX:SIDE_PX, 1 - SIDE_PX:SIDE_PX]) < SIDE_PX   # the pixels nearer than that
 
 
 def nearest_side(a, known, within, apart):
@@ -950,9 +951,8 @@ def nearest_side(a, known, within, apart):
         if not todo.any():
             break
         left = todo.reshape(shape)
-        pocket, n = ndimage.label(left)
-        wide = np.flatnonzero(ndimage.maximum(ndimage.distance_transform_edt(left), pocket,
-                                              np.arange(1, n + 1)) >= SIDE_PX) + 1
+        pocket = ndimage.label(left)[0]
+        wide = np.unique(pocket[ndimage.binary_erosion(left, SIDE_DISC)])      # a pixel SIDE_PX from its edge
         from_ = np.flatnonzero(np.isin(pocket, wide).ravel() & np.isfinite(own) & ~tried)
         if not from_.size:
             break

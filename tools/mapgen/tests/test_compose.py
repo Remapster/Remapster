@@ -922,6 +922,12 @@ class SpeedTests(unittest.TestCase):
         want = np.clip(ndimage.distance_transform_edt(~edge) / 90, 0, 1)
         self.assertTrue(np.array_equal(compose.distance_to(edge, 90), want))
 
+    def test_side_disc_finds_what_the_distance_finds(self):
+        """nearest_side's wide pockets: a pixel eroded by SIDE_DISC is one SIDE_PX or more from the pocket's edge."""
+        left = np.pad(self.known, 1)                                             # nearest_side pads with a rim
+        want = ndimage.distance_transform_edt(left) >= compose.SIDE_PX
+        self.assertTrue(np.array_equal(ndimage.binary_erosion(left, compose.SIDE_DISC), want))
+
     def test_grow(self):
         for r in (1, 2.4, 6):
             want = ndimage.distance_transform_edt(~self.known) <= r
