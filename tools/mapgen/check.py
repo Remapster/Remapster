@@ -18,15 +18,13 @@ from PIL import Image
 from scipy import ndimage
 from shapely.geometry import Point, Polygon
 
-from tools.gatherers.maps import load_lenient
-
 from . import collision, imgio, refs
 from . import made as MADE
 from . import criteria as CR
 from . import svgread as SR
 from .compose import gen_ids
 from .bundle import polygons, union
-from .frame import project
+from .frame import project, remapster_entry
 from . import structure as ST
 from .walkable import floor_mask, poc_polygon
 
@@ -265,8 +263,7 @@ def containment(frame, client, area, tris, floor, repo='.'):
         zone_lines.append({'id': b.id, 'link': b.link, 'at': [round(c.x, 1), round(c.y, 1)], 'distance': round(d, 2),
                            'floor_map_id': mid, 'tested': mid == frame['map_id'],
                            'ok': d <= ZONE_SLACK or mid != frame['map_id']})
-    doc = load_lenient(os.path.join(repo, 'metadata', 'zones', f'{frame["zone"]}.json'))
-    entry = doc['maps'][frame['remapster_map'] - 1]
+    entry = remapster_entry(frame, repo)
     markers = []
     for m in entry.get('markers') or ():
         if not m.get('marker', '').startswith(MARKER_KINDS):

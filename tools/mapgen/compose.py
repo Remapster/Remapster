@@ -1,6 +1,6 @@
 """The `compose` stage (SPEC.md 10, 11): the agent's drawing.svg, the height maps and the labels into map.svg.
 
-`python -m tools.mapgen compose <map>` reads zones/<zone>/map<N>/drawing.svg (the cartographer's), decor.svg and
+`python -m tools.mapgen compose <map>` reads zones/<zone>/<id>/drawing.svg (the cartographer's), decor.svg and
 labels.json (the decorator's, SPEC 19) and writes map.svg and map.png beside them. decor.svg's `landmarks` and
 `decorations` go to buildings.gen.landmarks and decorations.gen.decor, above the drawing's. The map draws no door
 symbols and no stairs (2026-12-19): a `stairs` or `doors` group in decor.svg (or a door symbol or tread inside a group it draws), or a `doors` or `stairs` group,
@@ -278,7 +278,7 @@ def ornaments(bundle, labels, repo='.', write=False):
     committed file for maps with one). The file keeps the generated exit and not the label that replaces it: exits.json
     and the seeding (`exit_labels`) read the exits from it, and its ids must be unique."""
     from . import features
-    committed = os.path.join(repo, features.ORNAMENTS_DIR, f'{bundle.map}.json')
+    committed = features.ornaments_path(bundle, repo)
     if os.path.exists(committed):
         with open(committed, encoding='utf-8') as fh:
             doc = json.load(fh)

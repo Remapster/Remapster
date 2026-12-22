@@ -266,7 +266,7 @@ def _have_245():
     import os
     from tools.gatherers.dat import DEFAULT_ROOT
     from tools.mapgen.bundle import Bundle
-    return (os.path.exists('zones/245/map1/walkable.geojson') and Bundle('245').exists('render', 'cut_L0.npy')
+    return (os.path.exists('zones/245/0/walkable.geojson') and Bundle('245').exists('render', 'cut_L0.npy')
             and os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll')))
 
 

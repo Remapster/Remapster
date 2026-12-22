@@ -1,26 +1,26 @@
-"""The per-map bundle: named outputs in zones/<zone>/map<N>/ (SPEC.md section 4), everything else under the work root
+"""The per-map bundle: named outputs in zones/<zone>/<id>/ (SPEC.md section 4; the names: zonefile.py), everything else under the work root
 (`work_root`), plus file IO, stable ids and the stage log.
 
 Stages name files by their bundle path (`frame.json`, `geometry/walkable.geojson`, ...). The names in PUBLISHED live in
 the map's zones/ folder, written with sorted keys and through a temporary file. The names in CACHED (rebuilt from the
-DATs, reusable across runs and worktrees) live in <work root>/cache/<zone>/map<N>/, and the rest (the agents'
-sandboxes, check output, logs, review images) in the run's folder, <work root>/runs/<zone>/map<N>/.
+DATs, reusable across runs and worktrees) live in <work root>/cache/<zone>/<id>/, and the rest (the agents'
+sandboxes, check output, logs, review images) in the run's folder, <work root>/runs/<zone>/<id>/.
 """
 import hashlib
 import json
 import logging
 import os
-import re
 import time
 
 import shapely
 from shapely.geometry import mapping, shape
 
+from . import zonefile
 from .imgio import atomic_write, json_text
 
 log = logging.getLogger('mapgen')
 
-ZONES_DIR = 'zones'
+ZONES_DIR = zonefile.ZONES_DIR
 SETTINGS = 'local.settings.json'           # machine settings at the repository root, never committed
 WORK_KEY = 'workDir'                       # its key for the work root
 WORK_DEFAULT = 'build'                     # the work root when the key is absent, relative to the repository
@@ -29,13 +29,13 @@ README = """# Remapster map pipeline work root
 
 Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). Nothing here is committed.
 
-- runs/<zone>/map<N>/: one pipeline run per map: the agents' sandboxes (survey-in/, agent-in/, decor-in/), check/,
+- runs/<zone>/<id>/ (<id>: the game's number of the map): one pipeline run per map: the agents' sandboxes (survey-in/, agent-in/, decor-in/), check/,
   compose/, log.txt, the run's notes and reports, and review/ (sheets and reports before the map's pull request picks
   them). Once the map's pull request has merged, `mapgen archive --sweep` archives the run into archive/ (`mapgen
   archive <map>` does one by hand).
-- archive/<date>-<zone>-map<N>.tar.xz: archived runs. When the work root reaches 90% of `workDirCapacity` (GB, in
+- archive/<date>-<zone>-<id>.tar.xz: archived runs. When the work root reaches 90% of `workDirCapacity` (GB, in
   local.settings.json), or without it when its disk is 90% full, the oldest go until it is at 50%.
-- cache/<zone>/map<N>/: rebuilt from the game's DATs (texture and game map renders, the extraction, geometry,
+- cache/<zone>/<id>/: rebuilt from the game's DATs (texture and game map renders, the extraction, geometry,
   collision, nav, heights, and made/: the blobs each stage last ran from), and shading/, the shading of the drawings
   composed last (compose.py). Delete it whenever you like; `mapgen all <map>` and `mapgen extract build <map>` rebuild
   it, and compose works the shading out again.
@@ -47,18 +47,15 @@ PUBLISHED = {('frame.json',): 'frame.json',
              ('geometry', 'features.geojson'): 'features.geojson'}
 
 
-def map_parts(map_key):
-    """('245', 'map1') for '245', ('151', 'map2') for '151_2'."""
-    m = re.fullmatch(r'(\d+)(?:_(\d+))?', map_key)
-    if not m:
-        raise ValueError(f'map key {map_key!r} is not <zone> or <zone>_<n>')
-    return m.group(1), f'map{int(m.group(2) or 1)}'
+def map_parts(map_key, repo='.'):
+    """('9', '3') for '9/3', and for any other key of that map (zonefile.resolve). ValueError when it names none."""
+    zone, mid = zonefile.resolve(map_key, repo)
+    return str(zone), str(mid)
 
 
 def zone_dir(map_key, repo='.'):
-    """The map's folder in zones/: '245' -> zones/245/map1, '151_2' -> zones/151/map2. Every path into zones/ goes
-    through here, so the one-map layout (SPEC Q7) can change in one place."""
-    return os.path.join(repo, ZONES_DIR, *map_parts(map_key))
+    """The map's folder in zones/: '9/3' -> zones/9/3. Every path into zones/ goes through here."""
+    return os.path.join(repo, ZONES_DIR, *map_parts(map_key, repo))
 
 
 def local_settings(repo='.'):
@@ -86,12 +83,13 @@ def write_readme(repo='.'):
 
 class Bundle:
     def __init__(self, map_key, repo='.'):
-        self.map = map_key
+        parts = map_parts(map_key, repo)
+        self.map = '/'.join(parts)                # '9/3', whatever key it was named by
         self.repo = repo
-        self.zone = zone_dir(map_key, repo)
+        self.zone = zone_dir(self.map, repo)
         work = work_root(repo)
-        self.root = os.path.join(work, 'runs', *map_parts(map_key))      # this map's run
-        self.cache = os.path.join(work, 'cache', *map_parts(map_key))    # rebuilt from the DATs: renders, caches
+        self.root = os.path.join(work, 'runs', *parts)               # this map's run
+        self.cache = os.path.join(work, 'cache', *parts)             # rebuilt from the DATs: renders, caches
         self.extract = os.path.join(self.cache, 'extract')               # the trim.json replay (SPEC 16)
         self.review = os.path.join(self.root, 'review')                  # sheets and reports before the PR picks them
 

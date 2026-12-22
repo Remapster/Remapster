@@ -24,6 +24,7 @@ from scipy import ndimage
 
 from . import imgio
 from . import made as MADE
+from . import zonefile
 
 ART_DIR = 'img/maps'
 SHIFT_MAX = 4.0       # map units searched each way for the client map's shift
@@ -53,7 +54,7 @@ def decode_map_dat(data):
 
 
 def art_path(map_key, repo='.'):
-    return os.path.join(repo, ART_DIR, f'{map_key}.png')
+    return os.path.join(repo, ART_DIR, zonefile.entry(map_key, repo).get('image') or f'{zonefile.data_name(map_key, repo)}.png')
 
 
 def game_map_shift(game, walk):

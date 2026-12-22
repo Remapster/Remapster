@@ -1121,18 +1121,18 @@ class RetraceTests(Folder):
                  '<path id="wall-t00003" data-trace="L1" d="M300,100 L300,300"/>',
                  '<path id="wall-t00004" data-trace="L1" d="M400,100 L400,300"/>']
         self.put('walls.svg', svg_of(walls))
-        self.put('zones/900/map1/drawing.svg', svg_of([
+        self.put('zones/900/0/drawing.svg', svg_of([
             '<path id="wall-1" d="M101,101 L101,299"/>',                                # all of t1, a px off
             '<path id="wall-2" d="M200,220 L200,300"/>', '<path id="ledge-3" d="M200,100 L200,180"/>',    # t2, cut
             '<path id="wall-5" d="M300,100 L300,300 L350,300"/>',                       # runs on past t3: by hand
             '<path id="wall-6" d="M399,200 L402,200"/>',                                # stands across t4
             '<path id="wall-t00004" d="M400,100 L400,300"/>', '<path id="floor-1" d="M100,100 L100,300"/>']))
-        out = self.json_q('traced', 'adopt', '-f', 'zones/900/map1/drawing.svg', '--dry-run')
+        out = self.json_q('traced', 'adopt', '-f', 'zones/900/0/drawing.svg', '--dry-run')
         want = {'wall-1': 'wall-t00001', 'wall-2': 'wall-t00002.2', 'ledge-3': 'ledge-t00002.1'}
         self.assertEqual((out['renamed'], out['left']), (want, ['wall-5', 'wall-6']))
-        self.assertIn('wall-1', self.ds('zones/900/map1/drawing.svg'))
-        self.run_q('traced', 'adopt', '-f', 'zones/900/map1/drawing.svg')
-        now = self.ds('zones/900/map1/drawing.svg')
+        self.assertIn('wall-1', self.ds('zones/900/0/drawing.svg'))
+        self.run_q('traced', 'adopt', '-f', 'zones/900/0/drawing.svg')
+        now = self.ds('zones/900/0/drawing.svg')
         self.assertEqual(set(now), {*want.values(), 'wall-5', 'wall-6', 'wall-t00004', 'floor-1'})
         self.assertEqual(now['ledge-t00002.1'].get('data-trace'), 'L0')
         self.put('placed/drawing.svg', svg_of(walls))

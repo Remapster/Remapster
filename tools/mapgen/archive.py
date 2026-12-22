@@ -1,6 +1,6 @@
 """Archiving finished runs and pruning old archives in the work root (bundle.work_root). Our own code.
 
-A run, <work root>/runs/<zone>/map<N>/, becomes one file, <work root>/archive/<YYYY-MM-DD>-<zone>-map<N>.tar.xz (the
+A run, <work root>/runs/<zone>/<id>/, becomes one file, <work root>/archive/<YYYY-MM-DD>-<zone>-<id>.tar.xz (the
 archive date; `-2`, `-3`, ... when that name is taken), and is deleted once the archive reads back to its end and holds
 the same files, byte for byte. `archive` does one run (`mapgen archive <map>`); `sweep` (`mapgen archive --sweep`)
 archives every run that has ended and whose map pull request has merged: the decorator's outputs in the run's decor-in/out/ are the files on origin/master in the
@@ -12,9 +12,9 @@ run with a role session at work, or with an agent that got its sandbox and has n
 an agent that is dead; a session mg started that still runs is refused all the same. The sweep also leaves every run
 whose run.json does not say `ended` (a new review loop on a finished map sets it back, SPEC 27).
 
-The folder is first renamed to .map<N>.archiving beside it, so nothing is written into it by its path any more; once the
-archive is on the disk it becomes .map<N>.deleting and goes. Whatever stops in between, `recover` settles it, at the next
-archiving or the next command on the map: the first is put back (unless .map<N>.archive names its finished archive), the
+The folder is first renamed to .<id>.archiving beside it, so nothing is written into it by its path any more; once the
+archive is on the disk it becomes .<id>.deleting and goes. Whatever stops in between, `recover` settles it, at the next
+archiving or the next command on the map: the first is put back (unless .<id>.archive names its finished archive), the
 second goes.
 
 `prune` then deletes the oldest archives while the work root is too full: with `workDirCapacity` (GB) in
@@ -37,7 +37,7 @@ import shutil
 import subprocess
 import tarfile
 
-from . import filteruse
+from . import filteruse, zonefile
 from .bundle import Bundle, local_settings, map_parts, work_root
 from .imgio import atomic_write
 
@@ -49,6 +49,19 @@ GB = 1000 ** 3
 PRUNE_AT = 0.9
 PRUNE_TO = 0.5
 DATED = re.compile(r'\d{4}-\d{2}-\d{2}')     # an archive name's leading date; names without one count as oldest
+# (date, zone, `map` before 2026-12-22, number, suffix) of an archived run's name. The number is the game's; after `map` it is
+# Remapster's, and so is the one in TOP, the folder at the top of the tar: a renamed archive (movenames.py) keeps its inside.
+ARCHIVED = re.compile(r'(\d{4}-\d{2}-\d{2})-(\d+)-(map)?(\d+)(?:-([\w.-]+))?\.tar\.xz')
+TOP = r'\d+/(?:map)?\d+/'
+
+
+def map_of(name, repo='.'):
+    """The map ('239/0') of an archived run by the archive's name, or None."""
+    m = ARCHIVED.fullmatch(name)
+    if not m:
+        return None
+    mid = zonefile.old_id(int(m[2]), int(m[4]), repo) if m[3] else int(m[4])
+    return None if mid is None else f'{int(m[2])}/{mid}'
 
 
 def archive_dir(repo='.'):
@@ -360,12 +373,11 @@ SEED_MAX = 5_000_000                        # bytes: a bigger scratch file is a 
 
 def last_archive(bundle):
     """The map's newest archived run, or None."""
-    zone, n = map_parts(bundle.map)
     folder, best = archive_dir(bundle.repo), []
     for name in os.listdir(folder) if os.path.isdir(folder) else []:
-        m = re.fullmatch(rf'(\d{{4}}-\d{{2}}-\d{{2}})-{zone}-{n}(?:-(\d+))?\.tar\.xz', name)
-        if m:
-            best.append((m.group(1), int(m.group(2) or 1), name))
+        m = ARCHIVED.fullmatch(name)
+        if m and map_of(name, bundle.repo) == bundle.map and (m[5] or '2').isdigit():       # else a copy set aside by hand
+            best.append((m[1], int(m[5] or 1), name))
     return os.path.join(folder, max(best)[2]) if best else None
 
 
@@ -380,11 +392,11 @@ def seed_scratch(bundle, sandbox, dst):
         src, tmp = last_archive(bundle), seeds + '.tmp'
         shutil.rmtree(tmp, ignore_errors=True)
         os.makedirs(tmp)
-        top, p = '/'.join(map_parts(bundle.map)), None
+        p = None
         try:
             with _reading(src) if src else contextlib.nullcontext(()) as tf:
                 for m in tf:
-                    got = re.fullmatch(rf'{top}/([\w-]+)/scratch/(.+)', m.name)
+                    got = re.fullmatch(TOP + r'([\w-]+)/scratch/(.+)', m.name)
                     name = os.path.basename(m.name)
                     if not got or not m.isfile() or m.size > SEED_MAX or '..' in m.name.split('/') \
                             or name.startswith('art.') or name in WITHHELD or 'img/maps' in m.name \
@@ -425,9 +437,9 @@ def runs(repo='.', asides=False):
         if not zone.isdigit() or not os.path.isdir(os.path.join(root, zone)):
             continue
         names = [n for n in os.listdir(os.path.join(root, zone)) if os.path.isdir(os.path.join(root, zone, n))]
-        found = [re.fullmatch(r'\.map(\d+)\.(?:archiving|deleting)' if n[0] == '.' and asides else r'map(\d+)', n)
+        found = [re.fullmatch(r'\.(\d+)\.(?:archiving|deleting)' if n[0] == '.' and asides else r'(\d+)', n)
                  for n in names]
-        out += [Bundle(f'{zone}_{n}', repo) for n in sorted({int(m[1]) for m in found if m})]
+        out += [Bundle(f'{zone}/{n}', repo) for n in sorted({int(m[1]) for m in found if m})]
     return out
 
 

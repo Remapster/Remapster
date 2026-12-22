@@ -1,9 +1,12 @@
-"""Default parameters, per-zone kinds and art styles. metadata/mapgen/<map>.json overrides any of them per map."""
+"""Default parameters, per-zone kinds and art styles. metadata/mapgen/<map>.json overrides any of them per map
+(<map>: zonefile.data_name)."""
 import copy
 import json
 import os
 
 import numpy as np
+
+from . import zonefile
 
 SETTINGS_DIR = 'metadata/mapgen'
 
@@ -52,7 +55,7 @@ def floor_cos(params):
 
 
 def settings_path(map_key, repo='.'):
-    return os.path.join(repo, SETTINGS_DIR, f'{map_key}.json')
+    return os.path.join(repo, SETTINGS_DIR, f'{zonefile.data_name(map_key, repo)}.json')
 
 
 def load_settings(map_key, repo='.'):
