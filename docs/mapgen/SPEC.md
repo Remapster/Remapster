@@ -1334,7 +1334,7 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
 
 6. **The patch** (`zones/<zone>/geometry_patch.json`, below) comes last and wins.
 
-What belongs to no map is `0`, unless the zone has a map 0; then it is `null` in `geometry.json`, and only `--of zone` shows it. If all the collision of a zone is one map's, so is everything else, and no step is needed. In a zone with one map, what step 4 cannot place (far scenery) is that map's.
+What belongs to no map is `0`, unless the zone has a map 0; then it is `null` in `geometry.json`, and only `--of zone` shows it. If all the collision of a zone is one map's, so is everything else, and no step is needed. In a zone with one map (or one, and parts of it), what step 4 cannot place (far scenery) is that map's, and a stray's top is no floor, as before the cut (one object in Northern San d'Oria, 231).
 
 `mg cut <zone>` decodes the zone once and writes into the work root's `cache/<zone>/`:
 
@@ -1354,7 +1354,7 @@ A map's stages make it themselves when it is missing or the game's files, the ma
 
 - The object indexes are those of the game file, because `trim.json` names them.
 - `collision.npz` of a map holds the whole zone's collision: the other maps' pieces are no floor, but they block the way.
-- `scene.pkl` of a map holds its own objects. `mg view --of zone|<id>` and `mg extract view|meshes --of zone|<id>` show the whole zone's or another map's in the map's frame.
+- `scene.pkl` of a map holds its own objects, and those of a map marked `part_of` it in `zone.json` (50/1 in 50/0). Such a map's floor keeps its own number, so it is not walkable floor of the other, as before the cut. `mg view --of zone|<id>` and `mg extract view|meshes --of zone|<id>` show the whole zone's or another map's in the map's frame.
 - An object's hash covers its position, turn and size and every point and triangle, from the bytes in the game file.
 - `frame.json` has the date of the game's tables (`client.tables_date`) and `cut`: the version of the rules, a hash of what the patch does, a hash of the map's input (its own objects and all the zone's collision) and whether the map is the whole zone. `mg stale` compares it with the game on this computer, with or without a cache. `cut` does not count as a change of `frame.json` for the roles. A map from before the cut has none and keeps the whole zone's geometry until its data stages run again.
 

@@ -47,7 +47,7 @@ class Made:
         m[3, :3] = x, -h, n
         return m
 
-    def zone(self, ours=()):
+    def zone(self, ours=(), partial=()):
         t = np.concatenate([c[0] for c in self.c])
         k = len(t)
         own = np.repeat(np.arange(len(self.c)), 2)
@@ -56,7 +56,7 @@ class Made:
                 'roofed': np.zeros(k, bool), 'source': np.zeros(k, np.int32), 'pairs': len(self.c)}
         return Z.Zone(self.ids, tris, own, [c[1] for c in self.c], [v[1] for v in self.v],
                       np.concatenate([v[0] for v in self.v]).astype(np.float32) if self.v else np.zeros((0, 3, 3), np.float32),
-                      np.repeat(np.arange(len(self.v)), 2), ours)
+                      np.repeat(np.arange(len(self.v)), 2), ours, partial)
 
 
 def grid(z):
@@ -211,9 +211,9 @@ class Files(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
-    def read(self, client, zone, ids, subs, ours):
+    def read(self, client, zone, ids, subs, ours, partial):
         self.reads += 1
-        z = self.m.zone(sorted(ours))
+        z = self.m.zone(sorted(ours), partial)
         placed = [Placed(z.vtri[z.vown == i].reshape(-1, 3), None, None, np.arange(6).reshape(2, 3), 't', False, 'm', 0, False, i)
                   for i in range(z.N)]
         return z, placed, {'t': None}
@@ -238,6 +238,24 @@ class Files(unittest.TestCase):
         Z.ensure(9, self.client, self.repo)
         self.assertEqual(self.reads, 3)
         self.assertFalse([n for n in os.listdir(Z.folder(9, self.repo)) if 'tmp' in n])
+
+    def test_a_stray_in_a_zone_with_one_map_stays_no_floor(self):
+        self.m, self.client = Made([0]), Client(self.repo, (0,))
+        self.m.floor(0, 0, 0, room=7)
+        self.m.floor(1, 5, 0, room=7)
+        self.m.mesh(0, 0, room=7)
+        doc = Z.ensure(9, self.client, self.repo)
+        self.assertTrue(doc['maps']['0']['whole'])
+        b = Bundle('9/0', self.repo)
+        self.assertEqual(Z.collision(b, self.client)['map_id'].tolist(), [0, 0, 1, 1])
+
+    def test_a_map_that_is_part_of_another_shows_there_too(self):
+        with open(os.path.join(self.repo, 'zones', '9', 'zone.json'), 'w') as fh:
+            json.dump({'zone': 9, 'maps': [{'id': 1}, {'id': 2, 'part_of': '9/1'}]}, fh)
+        self.m.mesh(900, 0)                                                  # far scenery: the zone has one map to draw
+        one, two = (Z.part(Bundle(m, self.repo), self.client) for m in ('9/1', '9/2'))
+        self.assertEqual([one['visible'], one['whole'], two['visible'], two['whole']], [['0:0', '0:1', '0:2'], True, ['0:1'], False])
+        self.assertEqual(sorted(set(Z.collision(self.bundle(), self.client)['map_id'].tolist())), [1, 2])
 
     def test_each_map_gets_its_own_and_can_ask_for_the_others(self):
         b = self.bundle()

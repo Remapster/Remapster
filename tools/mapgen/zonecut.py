@@ -24,7 +24,8 @@ The rules. An object is one transform record of the collision, or one placement 
 6. The patch, zones/<zone>/geometry_patch.json (geopatch.py), comes last and wins.
 
 Floor of no map is `0`, as in the game, unless the zone has a map record 0: then 0 is that map, and "no map" is NONE. In a
-zone whose collision is all one map's, everything is that map's, and the steps are not needed.
+zone whose collision is all one map's, everything is that map's, and the steps are not needed. A stray in a zone with one
+map is that map's too, but blocks the way only: it keeps its number, as before the cut, so the finished maps stay as they are.
 """
 import argparse
 import collections
@@ -47,6 +48,7 @@ from . import collision as C
 from . import geopatch as G
 from . import mmb as M
 from . import reach as R
+from . import zonefile
 from .bundle import work_root
 from .frame import project
 from .imgio import atomic_write
@@ -77,9 +79,12 @@ class Zone:
     vtri: np.ndarray         # (T, 3, 3)
     vown: np.ndarray
     own: list = ()           # maps of the patch, which the game does not have
+    partial: tuple = ()      # maps that are drawn as part of another
 
     def __post_init__(self):
         self.none = NONE if 0 in self.ids else 0
+        drawn = [m for m in self.ids if m not in self.partial]
+        self.only = drawn[0] if len(drawn) == 1 else None      # the zone's one map
         self.floors = self.ids + [self.none] + list(self.own)
         self.N, self.M = len(self.vobj), len(self.cobj)
         self.ctri = np.stack([self.tris[k] for k in 'abc'], 1).astype(np.float32)
@@ -139,7 +144,7 @@ def _collision_objects(d, src, pieces, objs, own):
         objs[i]['hash'] = _sha(bytes(d[tf:tf + 64]), *(s.encode() for s in sorted(shapes[tf])))
 
 
-def read(client, zone, ids, subs, ours=()):
+def read(client, zone, ids, subs, ours=(), partial=()):
     """(Zone, placed, lookup, sub-area DATs with collision), all from the game's files. The order of the triangles and of the
     placed meshes is that of collision.load_zone and texture.gather."""
     t1, t2 = C.key_table1(client.root), M.key_table2(client.root)
@@ -183,7 +188,7 @@ def read(client, zone, ids, subs, ours=()):
                                       shape[id(templates.resolve(pl.mesh))].encode())})
     cat = lambda x, empty: np.concatenate(x) if x else empty
     z = Zone(sorted(ids), C.concat(parts) if len(parts) > 1 else parts[0], cat(own, np.zeros(0, int)).astype(int), cobj, vobj,
-             cat(vt, np.zeros((0, 3, 3), np.float32)), cat(vo, np.zeros(0, int)).astype(int), sorted(ours))
+             cat(vt, np.zeros((0, 3, 3), np.float32)), cat(vo, np.zeros(0, int)).astype(int), sorted(ours), tuple(partial))
     return z, placed, lookup
 
 
@@ -377,8 +382,8 @@ def cut(z, bake):
                 + (' (the maps of its room)' if i in limit else '')
         else:
             why[i] = f'no walkable floor within {MARGIN:g} yalms'
-            if len(z.ids) == 1:                            # the zone's far scenery: there is no other map to have it
-                vmap[i], vstep[i], why[i] = z.ids[0], 5, why[i] + '; the zone has one map'
+            if z.only is not None:                         # the zone's far scenery: there is no other map to have it
+                vmap[i], vstep[i], why[i] = z.only, 5, why[i] + '; the zone has one map'
     return Cut(cmap, cstep, vmap, vstep, why, size)
 
 
@@ -530,7 +535,16 @@ def _lines(head, name, rows):
         '\n  ' + d(r) for r in rows) + ']}\n'
 
 
-def _key(client, zone, records, subs, patch):
+def parts(zone, repo='.'):
+    """{map: the maps a person marked as part of it} (`part_of` in zone.json): its drawing shows them too."""
+    out = collections.defaultdict(list)
+    for m in (zonefile.load(zone, repo) or {'maps': []})['maps']:
+        if m.get('part_of'):
+            out[zonefile.resolve(m['part_of'], repo)[1]].append(m['id'])
+    return {k: sorted(v) for k, v in sorted(out.items())}
+
+
+def _key(client, zone, records, subs, patch, shown):
     """What the zone's cut was made from, cheap to look at: the version, the maps, and the game's files by size and date."""
     files = {}
     for fid in [zone_model_file(zone)] + [C.interior_file_id(s) for s in subs]:
@@ -538,7 +552,7 @@ def _key(client, zone, records, subs, patch):
         if p and os.path.exists(p):
             st = os.stat(p)
             files[os.path.relpath(p, client.root).replace(os.sep, '/')] = [st.st_size, st.st_mtime_ns]
-    return {'version': VERSION, 'files': files, 'patch': patch_hash(patch),
+    return {'version': VERSION, 'files': files, 'patch': patch_hash(patch), 'parts': [[k, v] for k, v in shown.items()],
             'records': [[r.map_id, r.scale, r.off_x, r.off_y] for r in sorted(records.values(), key=lambda r: r.map_id)]}
 
 
@@ -570,19 +584,20 @@ def ensure(zone, client=None, repo='.', force=False):
         raise SystemExit(f'zone {zone}: the game has no map records of it, so there is nothing to cut')
     subs = sorted({b.param for b in client.rid_boxes(zone) if b.id[:1] == 'm' and b.param > 0})
     patch = G.load(zone, repo)
-    key = _key(client, zone, records, subs, patch)
+    shown = parts(zone, repo)
+    key = _key(client, zone, records, subs, patch, shown)
     doc = None if force else _fresh(at, key)
     if doc:
         return doc
     os.makedirs(at, exist_ok=True)
     with _flock(os.path.join(at, 'cut.lock')):
-        return (None if force else _fresh(at, key)) or _make(zone, client, records, subs, patch, key, at)
+        return (None if force else _fresh(at, key)) or _make(zone, client, records, subs, patch, shown, key, at)
 
 
-def _make(zone, client, records, subs, patch, key, at):
+def _make(zone, client, records, subs, patch, shown, key, at):
     t0, warnings = time.time(), []
     own = G.records(patch)
-    z, placed, lookup = read(client, zone, sorted(records), subs, own)
+    z, placed, lookup = read(client, zone, sorted(records), subs, own, [m for ms in shown.values() for m in ms])
     bake = lambda: walk(z, at, warn=warnings.append)
     c = cut(z, bake)
     left = patched(z, c, patch, bake)
@@ -601,18 +616,22 @@ def _make(zone, client, records, subs, patch, key, at):
     everything = sorted(o['hash'] for o in z.cobj)
     maps = {}
     for m in sorted(set(records) | ({0} if z.none == 0 else set())):
-        mine = {'visible': [i for i, k in zip(ids, c.vmap) if k == m],
-                'sub_areas': sorted({int(s) for s, k in zip(z.csrc, c.cmap) if k == m and s})}
-        own = [sorted(o['hash'] for o, k in zip(objs, of) if k == m) for objs, of in ((z.cobj, c.cmap), (z.vobj, c.vmap))]
-        mine = {'input': _sha(repr([own, everything]).encode()), 'whole': whole == m, 'collision': len(own[0]), **mine}
+        has = {m, *shown.get(m, [])}                       # its own objects, and those of the maps that are part of it
+        mine = {'visible': [i for i, k in zip(ids, c.vmap) if k in has],
+                'sub_areas': sorted({int(s) for s, k in zip(z.csrc, c.cmap) if k in has and s})}
+        own = [sorted(o['hash'] for o, k in zip(objs, of) if k in has) for objs, of in ((z.cobj, c.cmap), (z.vobj, c.vmap))]
+        mine = {'input': _sha(repr([own, everything]).encode()), 'whole': whole == m or len(has) > 1 and {
+            *c.cmap.tolist(), *c.vmap.tolist()} <= has, 'collision': len(own[0]), **mine}
         os.makedirs(os.path.join(at, str(m)), exist_ok=True)
         atomic_write(os.path.join(at, str(m), 'cut.json'), _lines({'map': f'{zone}/{m}', 'version': VERSION, 'patch': key['patch'], **{
             k: v for k, v in mine.items() if k != 'visible'}}, 'visible', mine['visible']))
         maps[str(m)] = {**{k: mine[k] for k in ('input', 'whole', 'collision')}, 'visible': len(mine['visible']),
                         'triangles': int(z.vtris[c.vmap == m].sum())}
     z.tris['map_id'] = c.cmap[z.cown].astype(np.int8)
-    if z.none == NONE:                                     # of no map: the game's own number stays on it, which is no map's
-        away = c.cmap[z.cown] == NONE
+    away = c.cmap[z.cown] == NONE                          # of no map: the game's own number stays on it, which is no map's
+    if z.only is not None:                                 # nor is a stray's top floor in a zone with one map: it never was
+        away |= c.cstep[z.cown] == 11
+    if away.any():
         z.tris['map_id'][away] = np.array([o['number'] for o in z.cobj])[z.cown][away]
     _replace(os.path.join(at, 'collision.npz'), lambda tmp: C.save(tmp, z.tris))
     _replace(os.path.join(at, 'scene.pkl'), lambda tmp: _dump(tmp, (placed, lookup)))
