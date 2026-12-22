@@ -585,9 +585,9 @@ class Filter:
 LUMA = np.array([0.299, 0.587, 0.114], np.float32)
 
 
-def add_filters(parser):
-    """--filter and the single values, on a command's parser."""
-    g = parser.add_argument_group('filters', 'Other tones for the picture, to see more in it. A filtered picture says so '
+def add_filters(parser, where=''):
+    """--filter and the single values, on a command's parser. `where`: what they work on, before the help."""
+    g = parser.add_argument_group('filters', where + 'Other tones for the picture, to see more in it. A filtered picture says so '
                                   'and does not show the real colours. A preset and single values go together; the '
                                   'single values win.')
     g.add_argument('--filter', metavar='|'.join(PRESETS), help='a preset: ' + '; '.join(
@@ -680,6 +680,12 @@ def log_use(run, sandbox, tool, zone_map, filt, **fields):
             fh.write(json.dumps(line) + '\n')
     except OSError:
         pass
+
+
+def log_use_of(bundle, tool, filt, **fields):
+    """log_use for a command of mg: in the run of the sandbox it was started through, else in the map's."""
+    sandbox = os.environ.get('REMAPSTER_SANDBOX') or None
+    log_use(os.path.dirname(os.path.abspath(sandbox)) if sandbox else bundle.root, sandbox, tool, bundle.map, filt, **fields)
 
 
 def height_rgb(h, lo, hi):

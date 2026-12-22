@@ -439,9 +439,7 @@ def run(bundle, at, yaw, pitch, fov=90.0, size=(1024, 768), level=None, height=N
     with open(os.path.splitext(path)[0] + '.json', 'w', encoding='utf-8') as fh:
         json.dump(side, fh, indent=1)
     if filt:
-        sandbox = os.environ.get(SANDBOX_ENV) or None
-        X.log_use(os.path.dirname(os.path.abspath(sandbox)) if sandbox else bundle.root, sandbox, 'view', bundle.map, filt,
-                  types=['view'], at_px=[x, y], yaw=yaw, pitch=pitch)
+        X.log_use_of(bundle, 'view', filt, types=['view'], at_px=[x, y], yaw=yaw, pitch=pitch)
     return side
 
 

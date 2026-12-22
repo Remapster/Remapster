@@ -706,7 +706,7 @@ Q1 changes (Q3 above). Q2 and Q9 fall away with the drawing path.
 Added 2026-12-15 after the owner's review of attempt 4. Missing shops, the broken Tenshodo chain, the missing fountain, the missing tower and residential arcs and the cut-short stairs come from the pictures, not the drawing agent. Part of the walkable floor is hidden from above (roofs, ceilings, box rooms, upper shops over lower shops, bridges), or cut away by the fixed cut of section 7. The pipeline becomes, in the owner's order: (1) an agent extracts the texture and height maps, (2) human review, (3) an agent draws the walkable areas, (4) review, (5) an agent adds landmarks, labels and lines, (6) review. This section is step 1 only. The drawing step is unchanged for now.
 
 **The agent trims; tools measure.** An agent starts from a top-down view of all the visual geometry (zone and sub-area meshes, as section 7 renders them) and removes geometry until every walkable floor is visible from above. It gets tools, not an algorithm:
-- `extract view <map> --layer L --kind tex|depth|cover [--box u0 v0 u1 v1]`: a render of the whole map or a crop with the current trim, with a map-unit ruler. `cover` marks the layer's target floor visible (green), hidden (red, with the hiding mesh's id) or empty (orange), bare (grey: nothing drawn over it even untrimmed, left out of every share and reported as `bare_u2`), other reached floor blue, unreached floor left visible cyan.
+- `extract view <map> --layer L --kind tex|depth|cover [--box u0 v0 u1 v1]`: a render of the whole map or a crop with the current trim, with a map-unit ruler. `cover` marks the layer's target floor visible (green), hidden (red, with the hiding mesh's id) or empty (orange), bare (grey: nothing drawn over it even untrimmed, left out of every share and reported as `bare_u2`), other reached floor blue, unreached floor left visible cyan. The filters of section 26 work on the texture (`tex`, under the marks of `cover`, both halves of `compare`) and, as in `xi crop`, on the game map (`compare`, `gamemap`), never on `depth`; the name and a line at the bottom say so, and each use is logged with its box in px.
 - `extract meshes <map> [--layer L] (--box ... | --at u v)`: the meshes over a spot, highest first, with ids, names, heights, and what the trim does to them.
 - `extract cover <map>`: coverage per layer and overall, and the largest hiders.
 
@@ -1063,7 +1063,7 @@ Amended 2026-12-18: **content, not times.** Committing a file changed its time, 
 
 **Output.** One PNG per type, all of one box and size, so a pixel is the same place in each; `--gridlines` draws the cells (heavy) and the 4 x 4 sub-cells (thin) with their names, `--ruler` a ruler in px round each picture. With several types a sheet sets them side by side, each panel ruled and titled with what its colours mean, a hatched NOT AVAILABLE panel for a missing one, at most 4096 px a side. stdout has one line per picture, its path, size and type.
 
-**Filters** (Akaden, 2026-12-21: agents should be able to look at things with a different filter, and we watch how they use it and build presets from that). `xi crop` and `mg view` (section 31) take optional values, applied in this order:
+**Filters** (Akaden, 2026-12-21: agents should be able to look at things with a different filter, and we watch how they use it and build presets from that). `xi crop`, `mg view` (section 31) and the surveyor's `mg extract view` (section 16) take optional values, applied in this order:
 
 | option | from, to | neutral | does |
 |---|---|---|---|

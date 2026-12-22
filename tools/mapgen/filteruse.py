@@ -2,7 +2,7 @@
 
     python -m tools.mapgen filters [<map> ...] [--json]
 
-`xi crop` and `mg view` add a line per command with a filter to <run>/filters.jsonl (ximap.log_use). It lies beside the
+`xi crop`, `mg view` and `mg extract view` add a line per command with a filter to <run>/filters.jsonl (ximap.log_use). It lies beside the
 sandboxes, so no refresh and no `--force` touches it. When a run is archived its lines are also added to
 <work root>/archive/filters.jsonl, so they are read without unpacking anything and stay when old archives are pruned."""
 import argparse
@@ -66,8 +66,8 @@ def table(found):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog='python -m tools.mapgen filters', description='The picture filters used in xi crop '
-                                'and mg view, over the runs in the work root and the archived ones: when, map, role and '
+    p = argparse.ArgumentParser(prog='python -m tools.mapgen filters', description='The picture filters used in xi crop, '
+                                'mg view and mg extract view, over the runs in the work root and the archived ones: when, map, role and '
                                 'round, picture, place, preset and values; then a count per role and preset.')
     p.add_argument('maps', nargs='*', help='only these map keys, such as 239 or 151_2 (default all)')
     p.add_argument('--json', action='store_true', help='one JSON record a line instead')

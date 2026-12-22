@@ -64,7 +64,7 @@ Data and tools:
 | `./mg drawsheet 246 NAME`, `./mg gallery`, `./mg texprobe 246` | a local side-by-side sheet; the gallery of SPEC 9.5; the texture probe of SPEC 7 |
 | `./mg workdir` | print the work root |
 | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps texture,original-overlay` | pictures of any part (SPEC 26) |
-| `./xi crop ... --filter dark`, `--filter detail`, `--gamma 2` | the texture and game map in other tones, to see into dark water and banks, or ledges and paving; also on `./mg view` (SPEC 26) |
+| `./xi crop ... --filter dark`, `--filter detail`, `--gamma 2` | the texture and game map in other tones, to see into dark water and banks, or ledges and paving; also on `./mg view` and `./mg extract view` (SPEC 26) |
 | `./mg filters [246 ...] [--json]` | which filters the agents used, on what and how often, over all runs and archived ones |
 | `./mgpy tools/mapgen/agent/svgq.py list -f FILE --box 800 900 900 1000` | the SVGs by element (SPEC 28) |
 | `./mgpy -m unittest discover -s tools/mapgen/tests -t .` | the tests |

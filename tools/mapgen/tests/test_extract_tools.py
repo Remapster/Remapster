@@ -497,6 +497,101 @@ class GameMapTests(unittest.TestCase):
             path, _ = XT.compare_view(b, None, 'gamemap', [80, 45, 120, 55], 400, views=d)
             self.assertTrue(os.path.exists(path))
 
+    def test_gamemap_filtered(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = rooms_bundle(d)
+            game = np.random.default_rng(1).integers(40, 90, (512, 512, 4), np.uint8)
+            game[..., 3] = 255
+            imgio.write_image(b.cache, 'gamemap', game, {'shift': {'px_2048': [8, 16], 'map_units': [2.0, 4.0]}})
+            f = X.parse(['view', '230', '--filter', 'detail', '--gamma', '2']).filt
+            a, c = (np.asarray(XT.gamemap_box(b, bx, n, f)[0]).astype(int)
+                    for bx, n in (([80, 40, 144, 104], 256), ([96, 40, 128, 72], 128)))
+            self.assertLessEqual(np.abs(a[16:112, 80:176] - c[16:112, 16:112]).max(), 1)     # the same in another box
+            self.assertGreater(a.mean(), np.asarray(XT.gamemap_box(b, [80, 40, 144, 104], 256)[0]).mean() + 20)
+            plain, _ = XT.compare_view(b, None, 'gamemap', [80, 45, 120, 55], 400, views=d)
+            path, _ = XT.compare_view(b, None, 'gamemap', [80, 45, 120, 55], 400, views=d, filt=f)
+            self.assertEqual(path, plain[:-4] + '-filter-detail-gamma2.png')
+
+
+class FilterTests(unittest.TestCase):
+    """--filter on `extract view`: the texture only, under the marks; the names; the use log."""
+
+    def test_arguments(self):
+        self.assertIsNone(X.parse(['view', '230']).filt)
+        for args, said in ((['view', '230', '--gamma', '9'], '--gamma 9: give a number from 0.25 to 4'),
+                           (['view', '230', '--filter', 'x'], 'no such preset'),
+                           (['cover', '230', '--filter', 'dark'], 'for `extract view`')):
+            with redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit):
+                X.parse(args)
+            self.assertIn(said, err.getvalue())
+
+    def run_view(self, d, *args):
+        """The picture of `extract view` on a made-up scene: textured left of u = 256, paper right of it."""
+        from tools.mapgen import texture
+        from PIL import Image
+        rgb = np.random.default_rng(2).integers(20, 60, (2048, 2048, 3), np.uint8)
+        rgb[:, 1024:] = X.XI.EMPTY
+
+        def render(sc, layer, sp, frame, size, view=(0.0, 0.0, 512.0), ctx=None, cut=None):
+            k = 2048 // size if view[2] == 512 else 1
+            y, x = int(view[1] * 4), int(view[0] * 4)
+            out = rgb[y:y + size * k:k, x:x + size * k:k]
+            return out, np.arange(size * size, dtype=np.float32).reshape(size, size), None
+        sp = grid(40, 40, 60, 60, 0.0)
+        n = len(sp['u'])
+        b = SimpleNamespace(map='230', frame=lambda: FRAME, root=d, path=lambda *a: os.path.join(d, a[-1]))
+        status, vis = np.full(n, 'hidden'), np.zeros(n, bool)
+        with mock.patch.object(X, 'render_layer', render), mock.patch.object(X, 'Bundle', lambda m: b), \
+                mock.patch.object(X, 'scene', lambda *a: SimpleNamespace(ids=['0:1'])), \
+                mock.patch.object(X, 'read_trim', lambda *a: TRIM), mock.patch.object(X, 'trim_arg', lambda *a: None), \
+                mock.patch.object(X, 'floor_spans', lambda *a: sp), mock.patch.object(X, 'views_folder', lambda b: d), \
+                mock.patch.object(X, 'coverage', lambda *a: ({}, status, np.zeros(n, int), vis, None)), \
+                mock.patch.object(X, 'summary_text', lambda s: ''), \
+                mock.patch.object(texture, 'context', lambda: SimpleNamespace(release=lambda: None)), \
+                mock.patch.dict(os.environ), redirect_stdout(io.StringIO()) as out:
+            os.environ.pop('REMAPSTER_SANDBOX', None)
+            self.assertFalse(X.main(['view', '230', '--layer', 'L0', '--px', '512', *args]))
+        self.out = out.getvalue()
+        path = self.out.splitlines()[0]
+        with Image.open(path) as im:
+            return path, np.asarray(im.convert('RGB')).astype(int)[34:-34, 34:-34]
+
+    def test_texture_filtered_marks_and_paper_not(self):
+        box = ['--box', '32', '32', '160', '160']
+        with tempfile.TemporaryDirectory() as d:
+            for kind in ('tex', 'cover'):
+                plain, a = self.run_view(d, '--kind', kind, *box)
+                path, b = self.run_view(d, '--kind', kind, *box, '--filter', 'dark')
+                self.assertEqual(path, plain[:-4] + '-filter-dark.png')
+                self.assertGreater(b.mean(), a.mean() + 10)
+                if kind == 'cover':
+                    red = [(p[:-20] == X.STATUS_RGB['hidden']).all(-1) for p in (a, b)]
+                    self.assertTrue(red[0].any() and (red[0] == red[1]).all())
+            _, whole = self.run_view(d, '--filter', 'dark')
+            right = whole[:-20, 257:]
+            self.assertTrue((right[1:9, 1:9] == X.XI.EMPTY).all())
+            with open(os.path.join(d, 'filters.jsonl')) as fh:
+                uses = [json.loads(x) for x in fh]
+            self.assertEqual([u['types'] for u in uses], [['tex:L0'], ['cover:L0'], ['tex:L0']])
+            self.assertEqual((uses[0]['tool'], uses[0]['box'], uses[0]['zoom'], uses[0]['preset']),
+                             ('extract view', [128, 128, 640, 640], 1.0, 'dark'))
+
+    def test_a_place_looks_the_same_in_any_box(self):
+        with tempfile.TemporaryDirectory() as d:
+            _, a = self.run_view(d, '--box', '32', '32', '160', '160', '--filter', 'detail')
+            _, b = self.run_view(d, '--box', '64', '32', '192', '160', '--filter', 'detail')
+            keep = lambda p, x0: p[40:60, x0 + 10:x0 + 60]
+            self.assertLessEqual(np.median(np.abs(keep(a, 128) - keep(b, 0))), 1)
+
+    def test_depth_takes_none(self):
+        with tempfile.TemporaryDirectory() as d:
+            plain, a = self.run_view(d, '--kind', 'depth')
+            path, b = self.run_view(d, '--kind', 'depth', '--filter', 'dark')
+            self.assertEqual(path, plain)
+            self.assertTrue((a == b).all())
+            self.assertIn('no filter on the height picture', self.out)
+            self.assertFalse(os.path.exists(os.path.join(d, 'filters.jsonl')))
+
 
 def cache_230():
     """A bundle of the 230 map whose cache is the work machine's real one (read only; the run folder stays the test
