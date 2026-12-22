@@ -2,8 +2,10 @@
 exits that do not line up, names and label styles that differ, floor missing from every map or drawn on two. Our own code.
 
 Its findings go to zones/<zone>/review.json, a findings file (findings.py) with a `map` on each finding. While one of medium
-severity or worse is open for a role, its map goes back with all that is open for it: a loop of one round of fixes and one
-review (review.open_for_zone), the findings copied into the map's findings.json (`zone_finding`: the id in review.json).
+severity or worse is open for a role, a round of fixes runs: every map with an open one goes back, for a loop of one round of
+fixes and one review (review.open_for_zone), the findings copied into the map's findings.json (`zone_finding`: the id in
+review.json). A low one starts no round. It goes along with one that runs, also to a map that has nothing worse, and only
+once (Akaden, 2026-12-22): the `zone` in the history of the map's copy says when it went. Still open, it is for the report.
 Then the zone reviewer looks again, at most ROUNDS times. Nothing here holds up the zone's pull request.
 
 A round in review.json also has `reviewed` ({map: blob of its map.svg}), and once it is decided on either `sent`
@@ -44,11 +46,18 @@ def blobs(maps):
 
 
 def to_send(doc, maps):
-    """{map: its open findings for a role} of the maps with one of medium severity or worse."""
-    out = {}
+    """{map: its findings to fix} for the round of fixes after the last review: what is open for a role, a low one only the
+    first time. Nothing when none is of medium severity or worse."""
+    ours = {b.map: [f for f in doc['findings'] if f['map'] == b.map and f['status'] == 'open' and f['agent'] in R.AGENTS]
+            for b in maps}
+    if not any(f['severity'] in F.MEDPLUS for found in ours.values() for f in found):
+        return {}
+    at, out = [doc['rounds'][-1][k] for k in ('loop', 'round')], {}
     for b in maps:
-        found = [f for f in doc['findings'] if f['map'] == b.map and f['status'] == 'open' and f['agent'] in R.AGENTS]
-        if any(f['severity'] in F.MEDPLUS for f in found):
+        copies = {g['zone_finding']: g for g in F.load(b)['findings'] if 'zone_finding' in g}
+        found = [f for f in ours[b.map] if f['severity'] in F.MEDPLUS or f['id'] not in copies
+                 or not F.had_its_turn({**copies[f['id']], 'severity': f['severity']}, at)]
+        if found:
             out[b.map] = found
     return out
 
@@ -402,9 +411,14 @@ def commit(z, what, repo='.'):
 
 # ---- sending maps back ------------------------------------------------------------------------------------------------------
 
-def _give(b, found, at):
-    """The zone's open findings into the map's findings.json, each once: a new one, or its copy opened again."""
+def _give(b, found, at, zone):
+    """The zone's findings to fix (`found`) into the map's findings.json, each once: a new one, or its copy opened again. The
+    copies of the others get the severity that `zone`, review.json, has: one lowered since is not sent as it was."""
     doc = F.load(b)
+    for g in doc['findings']:
+        f = F.find(zone, g.get('zone_finding'))
+        if f and f['status'] == 'open':
+            g['severity'] = f['severity']
     for f in found:
         g = next((x for x in doc['findings'] if x.get('zone_finding') == f['id']), None)
         if g and (F._settled(g) or any(h.get('zone') == at for h in g['history'])):
@@ -420,13 +434,13 @@ def _give(b, found, at):
 
 
 def send_back(z, maps, repo='.'):
-    """Open a loop on every map with a medium or worse finding. Done again after a stop it changes nothing. Returns the keys."""
+    """Open a loop on every map with something to fix (`to_send`). Done again after a stop it changes nothing. Returns the keys."""
     doc, by = F.load(z), {b.map: b for b in maps}
     last = doc['rounds'][-1]
     at, sent = [last['loop'], last['round']], {}
     for m, found in to_send(doc, maps).items():
         b = by[m]
-        _give(b, found, at)
+        _give(b, found, at, doc)
         first = min((f['agent'] for f in found), key=R.AGENTS.index)
         with U._flock(os.path.join(b.root, 'run.lock'), wait=False):      # not while the sweep packs its run
             sent[m] = R.open_for_zone(b, first, at)['loop']

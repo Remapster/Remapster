@@ -47,7 +47,7 @@ Write `out/review-delta.json` as "Findings" in `rules/reviewer/SKILL.md` says, w
 
 - Every new finding has a `map`, `"map": "9/3"`, and `cell`, `box` and `ids` are that map's. One finding is for one map and one role. Where two maps disagree, pick the one that is wrong and name the other in the text; when both must change, write two findings.
 - There are no `coverage` and no `notes`: `{"format": "remapster-review-delta/1", "summary": "...", "new": [...], "changes": [...]}`.
-- One `med` or worse for a role sends its map back, for one round of fixes and one review, with everything open for that map. Then you look again.
+- One `med` or worse for a role starts a round of fixes: every map with an open finding goes back, for the fixes and one review. Then you look again. A `low` one alone starts no round. It goes along with one, a single time, and stays for the pull request if it is still open. Do not raise a severity to get a thing fixed.
 
 ## Later rounds
 

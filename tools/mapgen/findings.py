@@ -604,11 +604,11 @@ def latest(doc):
     return last.get('loop', 0), last.get('round', 0)
 
 
-def add_replies(doc, role, replies, loop, rnd, comments=False):
+def add_replies(doc, role, replies, loop, rnd, comments=False, zone=None):
     """Append a role's replies, [{id, reply, text, changed}], verbatim as history entries (doc changes only once all
     are in; a reply the round already has is not doubled). Status never changes. `comments`: an entry may lack `reply`
     (a role's out/findings.json of before 2026-12-19, which only says what was done). Returns the report: what was
-    skipped or blanked, and the role's open findings it did not answer."""
+    skipped or blanked, and the role's open findings it did not answer (`zone`: open_for's)."""
     target, doc = doc, copy.deepcopy(doc)
     report = []
     answered = set()
@@ -642,7 +642,7 @@ def add_replies(doc, role, replies, loop, rnd, comments=False):
         if entry not in f['history']:
             f['history'].append(entry)
         answered.add(f['id'])
-    missing = [f['id'] for f in open_for(doc, role) if f['id'] not in answered]
+    missing = [f['id'] for f in open_for(doc, role, zone) if f['id'] not in answered]
     if missing:
         report.append(f'no reply from the {role} to {", ".join(missing)}')
     _commit(target, doc)
@@ -760,9 +760,17 @@ def loop_done(doc):
     return not open_medplus(doc) and not skipped_medplus(doc)
 
 
-def open_for(doc, role):
-    """Every open finding for one role, lows included, worst first."""
-    return sorted((f for f in doc['findings'] if f['agent'] == role and f['status'] == 'open'), key=_order)
+def had_its_turn(f, zone=None):
+    """Whether this finding, a map's copy of a low one of the zone review, was sent to its role before: it goes once, then
+    stays open for the report. `zone`: the zone review ([loop, round]) whose fixes run now; what it sent goes."""
+    at = [h['zone'] for h in f['history'] if 'zone' in h]
+    return f['severity'] not in MEDPLUS and bool(at) and zone not in at
+
+
+def open_for(doc, role, zone=None):
+    """Every open finding for one role, lows included, worst first; without those that `had_its_turn`."""
+    return sorted((f for f in doc['findings'] if f['agent'] == role and f['status'] == 'open'
+                   and not had_its_turn(f, zone)), key=_order)
 
 
 def route(doc):
@@ -770,7 +778,8 @@ def route(doc):
     [] when no med+ finding is open (see loop_done: that alone does not end the loop)."""
     if not open_medplus(doc):
         return []
-    first = min(ROLES.index(f['agent']) for f in doc['findings'] if f['agent'] in ROLES and f['status'] == 'open')
+    first = min(ROLES.index(f['agent']) for f in doc['findings'] if f['agent'] in ROLES and f['status'] == 'open'
+                and not had_its_turn(f))
     return list(ROLES[first:])
 
 

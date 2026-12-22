@@ -137,6 +137,7 @@ class Runs(Zone):
         self.can('decorator', 1, 4, exit='1')                           # crashes each time
         self.zone_says(1, [on('900/1', MED), on('900/3', LOW)])
         self.can('reviewer', 2, 1, **{'review-delta.json': json.dumps(TV.delta(changes=TR.FIXED))})
+        self.can('reviewer', 3, 3, **{'review-delta.json': json.dumps(TV.delta())})
         self.zone_says(2, changes=[{'id': 'F001', 'status': 'fixed', 'why': 'they meet'}])
         text = lambda: '\n'.join(self.lines)
         self.assertEqual(self.zone(), 1, text())
@@ -144,11 +145,11 @@ class Runs(Zone):
                                          '6': 'no run'})
         self.assertEqual(self.of(1), AGAIN)                             # one round of fixes and one review
         self.assertEqual(self.of(2), ['surveyor1', *BUILD])
-        self.assertEqual((self.of(3), self.of(5)), (AGAIN, BUILD))      # a low one alone sends nothing back
+        self.assertEqual((self.of(3), self.of(5)), (AGAIN + ['decorator3', 'reviewer3'], BUILD))     # its low one goes along
         self.assertEqual(self.of(4), BUILD[:2] + ['decorator1'] * 4)    # not again after each zone review
         doc = F.load(self.z)
         self.assertEqual([(r['loop'], r['round'], r.get('sent'), r.get('end')) for r in doc['rounds']],
-                         [(1, 1, {'900/1': 2}, None), (1, 2, None, Z.NOTHING)])
+                         [(1, 1, {'900/1': 2, '900/3': 2}, None), (1, 2, None, Z.NOTHING)])
         self.assertEqual(sorted(doc['rounds'][0]['reviewed']), ['900/1', '900/2', '900/3', '900/5'])
         loop = R.record(self.map(1))['loops'][-1]
         self.assertEqual((loop['zone'], len(loop['rounds']), loop['end']['how']), ([1, 1], 1, 'review 1: no open med+'))
@@ -161,7 +162,7 @@ class Runs(Zone):
         with open(os.path.join(self.z.root, 'sessions', 'zone-reviewer-r2.msg')) as fh:
             said = fh.read()
         self.assertIn('Zone: 900 (', said)
-        self.assertIn('Changed since your last review: 900/1. New: none.', said)
+        self.assertIn('Changed since your last review: 900/1, 900/3. New: none.', said)
         self.assertIn('Not finished, so not here: 900/4.', said)
         body = self.body()
         self.assertLess(body.index('**900/4 (Floor 4)**: failed: '), body.index('### Maps'))
@@ -297,6 +298,66 @@ class Runs(Zone):
             V.sandbox_out(self.map(3), 'v.png', 'out/a.png', folder=box)
         with self.assertRaises(ValueError):
             V.sandbox_out(Bundle('901/3', self.root), 'v.png', folder=box)
+
+
+class LowFindings(Zone):
+    """A low finding of the zone review goes to its role once, when a round of fixes runs anyway (Akaden, 2026-12-22)."""
+    IDS = (1, 2, 3)
+
+    def message(self, i, role, k):
+        with open(os.path.join(self.map(i).root, 'sessions', f'{role}-r{k}.msg')) as fh:
+            return fh.read()
+
+    def test_they_go_along_once_and_stay_for_the_report(self):
+        self.zone_says(1, [on('900/1', MED), on('900/1', LOW), on('900/2', LOW)])
+        self.zone_says(2, [on('900/2', {**MED, 'cell': 'K-9'})], [{'id': 'F001', 'status': 'fixed', 'why': 'they meet'},
+                                                *({'id': f, 'why': 'still there'} for f in ('F002', 'F003'))])
+        self.zone_says(3, changes=[{'id': 'F004', 'status': 'fixed', 'why': 'they meet'}])
+        for i, k in ((1, 2), (2, 2), (2, 3)):
+            self.can('reviewer', k, i, **{'review-delta.json': json.dumps(TV.delta())})
+        self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
+        self.assertEqual([r.get('sent') for r in F.load(self.z)['rounds']], [{'900/1': 2, '900/2': 2}, {'900/2': 3}, None])
+        self.assertEqual(self.of(1), AGAIN)
+        self.assertEqual(self.of(2), BUILD + ['decorator2', 'reviewer2', 'cartographer2', 'decorator3', 'reviewer3'])
+        self.assertEqual(self.of(3), BUILD)
+        self.assertIn('"zone_finding": "F002"', self.message(1, 'decorator', 2))
+        self.assertIn('"zone_finding": "F003"', self.message(2, 'decorator', 2))
+        self.assertIn('"zone_finding": "F004"', self.message(2, 'cartographer', 2))
+        self.assertNotIn('"zone_finding": "F003"', self.message(2, 'decorator', 3))         # it had its turn
+        self.assertNotIn('no reply from', ' '.join(SN.last_run(self.map(2), 'decorator').get('report') or []))
+        for fid, i in (('F002', 1), ('F003', 2)):
+            self.assertIn(f'| {fid} | low | 900/{i} | decorator |', self.body())
+        its = F.load(self.map(2))
+        self.assertEqual((F.open_for(its, 'decorator'), F.select(its, open_only=True)[-1]['zone_finding']), ([], 'F003'))
+
+    def test_alone_they_start_no_round(self):
+        self.zone_says(1, [on('900/1', LOW), on('900/2', {**MED, 'agent': 'data'})])
+        self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
+        self.assertEqual([(r.get('sent'), r.get('end')) for r in F.load(self.z)['rounds']], [(None, Z.NOTHING)])
+        self.assertEqual([self.of(i) for i in self.IDS], [BUILD] * 3)
+
+    def test_a_send_back_that_was_stopped_sends_the_same(self):
+        doc = {**F.new('900'), 'rounds': [{'loop': 1, 'round': 1}]}
+        maps = [self.map(1), self.map(2)]
+        for n, (m, f) in enumerate((('900/1', MED), ('900/1', LOW), ('900/2', LOW)), 1):
+            doc['findings'].append({'id': f'F00{n}', 'map': m, **{('text' if k == 'description' else k): v for k, v in f.items()},
+                                    'title': f['description'],
+                                    'status': 'open', 'loop': 1, 'raised': 1, 'history': []})
+        ids = lambda: {m: [f['id'] for f in found] for m, found in Z.to_send(doc, maps).items()}
+        both = {'900/1': ['F001', 'F002'], '900/2': ['F003']}
+        self.assertEqual(ids(), both)
+        Z._give(maps[0], Z.to_send(doc, maps)['900/1'], [1, 1], doc)                       # and stopped here
+        self.assertEqual(ids(), both)
+        doc['rounds'].append({'loop': 1, 'round': 2})
+        self.assertEqual(ids(), {'900/1': ['F001'], '900/2': ['F003']})
+        # a worse one that was sent and is low now had its turn; one that is worse now goes again
+        doc['findings'][0]['severity'], doc['findings'][1]['severity'] = 'low', 'med'
+        self.assertEqual(ids(), {'900/1': ['F002'], '900/2': ['F003']})
+        Z._give(maps[0], Z.to_send(doc, maps)['900/1'], [1, 2], doc)
+        its = F.load(maps[0])
+        self.assertEqual([f['severity'] for f in its['findings']], ['low', 'med'])
+        self.assertEqual((F.open_for(its, 'cartographer', [1, 2]), [f['id'] for f in F.open_for(its, 'decorator', [1, 2])]),
+                         ([], ['F002']))
 
 
 class PeopleAndStops(Zone):

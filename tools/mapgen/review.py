@@ -100,6 +100,11 @@ def most(loop):
     return (loop or {}).get('reviews', REVIEWS)
 
 
+def zone_round(bundle):
+    """The zone review ([loop, round]) whose fixes run on the map now, or None."""
+    return (active(record(bundle)) or {}).get('zone')
+
+
 def note_ids(bundle):
     """['<role>:<id>'] of every note of the three roles and the reviewer, in file order."""
     return [f'{n["role"]}:{n["id"]}' for r in N.NOTE_ROLES for n in N.notes(bundle, r)]
