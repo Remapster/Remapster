@@ -1,6 +1,8 @@
-# Review 2, map 9/6
+# Review 1 after the zone review, map 9/6
 
-- F001, the east hall staircase: accepted. The lighter tone shows, but softly. A person may want it stronger; that would need a finer tone step from compose, not another drawing.
-- The top of the flight, (1132,972), goes on as a gallery of map 9/5 over the hall. It is left open at the edge of the data.
-- F002, the spelling Beaucidine in exits.json, is still there. It is for the owner of the data.
-- Reach still names four ways to 9/7 without floor: far sides of pits and a closed wall. No finding.
+- F003, the lift shaft: fixed. My first two reviews passed the round floor, on the word of the surveyor's note lift-disc; that was wrong.
+- The sources still differ there. walkable.geojson has a floor at -16.8 over the whole shaft, 0.8 yalm under the balcony, but no picture or 3D view shows one. It may be the lift's own platform. The parapet has short gaps, two of them near (1045,1060) and (1059,1060). If the lift stops at this level, or people jump down there, an opening or a drop arrow would be needed; the data here does not say.
+- The surveyor's note lift-disc still asks for a full round floor. It should be changed, or a later run may draw the floor again.
+- F004, the drop arrow: right by the finding's words. Not compared with 9/5, 9/12 and 9/14, which are not in this folder.
+- The label Lift is not on the game's map. The word comes from the brief, and it explains the empty circle.
+- F002, the spelling Beaucidine in exits.json, is still there, for the owner of the data.

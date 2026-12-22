@@ -52,6 +52,31 @@
     "K-9": "the way out fades into the arrow as before"
    },
    "summary": "The map is clean and close to the game's own: halls, doorways, pits, passages and the exit are right. The staircase of the east hall is now a tone lighter than the hall under it; the step is soft, but its ends show. Only the misspelled exit name in the zone's data is still open."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:29Z",
+   "reviewed": {
+    "decor.svg": "5cd6f5bc6ddb223c05687a8305f89b634c0a34eb",
+    "drawing.svg": "2307dfe4dbed57b4cb96b022cd1ead1a8405213f",
+    "labels.json": "b4305d17331504827fcd7e4b21ca1d9994964387",
+    "map.svg": "35fbd41eb3756d47f5374cee77c875bc575b4cad"
+   },
+   "coverage": {
+    "G-7": "unchanged: both passages whole, the north-west one fades towards 9/5",
+    "H-7": "unchanged: halls, doorways and pits right; reach names a closed wall and the far side of a pit",
+    "I-7": "unchanged: passage joins both halls",
+    "G-8": "unchanged: rooms, doorways and pits right; reach names the far side of a pit",
+    "H-8": "shaft open, floor only on the balcony, its edge drawn and joined to the circle at both ends; label Lift clear of all lines. The ways reach names inside the circle are the lift and other maps' floor",
+    "I-8": "unchanged: the staircase is a tone lighter than the hall, doors open",
+    "G-9": "unchanged: both passages open into the south rooms",
+    "H-9": "the way to the balcony is open; the red arrow points into the drop hole and touches no wall",
+    "I-9": "unchanged: passage to the glacier whole",
+    "J-9": "unchanged: straight passage, even tone",
+    "K-9": "unchanged: the way out fades into the arrow"
+   },
+   "summary": "The map is clean and reads well. The lift shaft is now open, with floor only on the balcony along its south wall and a line at the balcony's edge, and the drop hole has its red arrow. Only the misspelled exit name in the zone's data is still open."
   }
  ],
  "findings": [
@@ -138,6 +163,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "exits.json still says Beaucidine Glacier; the label on the map is right. For the owner of the data."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json still says Beaucidine Glacier; the label on the map is right. For the owner of the data."
     }
    ]
   },
@@ -168,6 +200,13 @@
       "floor-7",
       "wall-t9813d"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Floor-7 is now only the balcony and its passage to the south room, and wall-t9813d follows the balcony's edge as texture, heights and 3D show it. The circle's wall is kept and the shaft has no floor. In 3D the parapet has short gaps, but the edge there is still a drop into the shaft, so the unbroken line is right."
     }
    ],
    "agent": "cartographer",
@@ -186,7 +225,7 @@
    "category": "wrong",
    "title": "The lift shaft is drawn as a round floor",
    "text": "This is the shaft of lift @093, which passes between 9/5 and 9/7. At this level (-16) only a balcony stands in it: a strip along the south wall from about (984, 1064) to (1064, 1066), reached from the south rooms, with a parapet on its north side. The rest is open shaft, 16 yalms deep. The map fills the whole circle with floor and draws no edge, so it reads as a hall one can cross, while 9/5 draws the same shaft open with the ledge's edge. Right: floor only on the balcony, a line along its north edge as the height map shows it, the circle's wall kept, and the shaft left without floor as on 9/5.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -216,6 +255,13 @@
       "drop-hole-line",
       "drop-hole-mark"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The square and the loose triangle are gone. A short red line with a tip points west and ends at the hole's edge, clear of the walls and the doors, as the finding asks. The other maps are not in this folder, so size and side were not compared with theirs."
     }
    ],
    "agent": "decorator",
@@ -234,7 +280,7 @@
    "category": "design",
    "title": "The drop is marked in another way than on 9/5",
    "text": "9/5 above it, 9/12 and 9/14 mark a drop hole with a red arrow that points into the hole. Here it is a red square round the hole and a loose triangle. Use the arrow: a short line and a tip that ends at the hole's edge.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

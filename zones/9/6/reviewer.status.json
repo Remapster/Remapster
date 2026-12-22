@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -108,7 +108,30 @@
    "at": "2026-12-22",
    "why": "zone review 1.1",
    "new_notes": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "5cd6f5bc6ddb223c05687a8305f89b634c0a34eb",
+      "drawing.svg": "2307dfe4dbed57b4cb96b022cd1ead1a8405213f",
+      "labels.json": "b4305d17331504827fcd7e4b21ca1d9994964387",
+      "map.svg": "35fbd41eb3756d47f5374cee77c875bc575b4cad"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "agent": "data",
+       "cell": "K-9/a2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "exit z096 is spelled Beaucidine in the zone's name data"
+      }
+     ],
+     "notes": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -123,7 +146,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+      "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+      "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+     },
+     "cartographer": {
+      "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
+      "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+      "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+      "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+      "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+     },
+     "decorator": {
+      "drawing.svg": "2307dfe4dbed57b4cb96b022cd1ead1a8405213f",
+      "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
+      "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+      "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+      "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+      "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -151,6 +202,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-22",
    "what": "loop 2 started: zone review 1.1; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }
