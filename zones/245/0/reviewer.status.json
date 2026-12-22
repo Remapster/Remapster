@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 4,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [
+    "surveyor:review-shops",
+    "surveyor:review-stables",
+    "surveyor:review-tenshodo",
+    "surveyor:review-fountain",
+    "surveyor:review-arcs",
+    "surveyor:review-stairs",
+    "surveyor:review-kshama",
+    "surveyor:inn-room-6td",
+    "surveyor:keep-context",
+    "surveyor:five-problems",
+    "cartographer:tenshodo-hall",
+    "cartographer:aldos-room",
+    "cartographer:kshama-counter-strip",
+    "cartographer:merchants-house",
+    "cartographer:rolanberry-road",
+    "decorator:kshama-counter",
+    "decorator:fountain-basin",
+    "decorator:lower-auction-house",
+    "decorator:rolanberry-label",
+    "decorator:stable-stalls",
+    "reviewer:every-cell"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "c1067edd4cc3368afc3cc2620c63b6fc8a1990ff",
+      "drawing.svg": "459e9ded6837ff05b202777cb2169e2f4295897b",
+      "labels.json": "f31c3c0d148b87db9b3c0684cba510343c36b6d8",
+      "map.svg": "6d4446125f89b3e0ee21bdf7e90734a745d575c6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F029",
+       "agent": "cartographer",
+       "cell": "G-11/a4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Room outlines lie on top of the street's wall and make it look hollow"
+      }
+     ],
+     "notes": {
+      "cartographer:aldos-room": "7c86063cad2c",
+      "cartographer:kshama-counter-strip": "9d93815d505c",
+      "cartographer:merchants-house": "4737507282a8",
+      "cartographer:rolanberry-road": "f2ed5550c3cf",
+      "cartographer:tenshodo-hall": "99efef18e836",
+      "decorator:fountain-basin": "c98db1a6ecf4",
+      "decorator:kshama-counter": "ccc920ff66d7",
+      "decorator:lower-auction-house": "7af0b9be7feb",
+      "decorator:rolanberry-label": "7aec4cb7b8f0",
+      "decorator:stable-stalls": "795559fbf3c2",
+      "reviewer:every-cell": "de72704e5deb",
+      "surveyor:five-problems": "4b7867737824",
+      "surveyor:inn-room-6td": "dc325aa6d7d6",
+      "surveyor:keep-context": "ff168ae38915",
+      "surveyor:review-arcs": "b0699feeb225",
+      "surveyor:review-fountain": "3dc43791b249",
+      "surveyor:review-kshama": "3a23477d5f8b",
+      "surveyor:review-shops": "ecf8d1b16296",
+      "surveyor:review-stables": "7a9d1f561cef",
+      "surveyor:review-stairs": "be75ac2f4703",
+      "surveyor:review-tenshodo": "2d410798cf94"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [
+     "surveyor:review-shops",
+     "surveyor:review-stables",
+     "surveyor:review-tenshodo",
+     "surveyor:review-fountain",
+     "surveyor:review-arcs",
+     "surveyor:review-stairs",
+     "surveyor:review-kshama",
+     "surveyor:inn-room-6td",
+     "surveyor:keep-context",
+     "surveyor:five-problems",
+     "cartographer:tenshodo-hall",
+     "cartographer:aldos-room",
+     "cartographer:kshama-counter-strip",
+     "cartographer:merchants-house",
+     "cartographer:rolanberry-road",
+     "decorator:kshama-counter",
+     "decorator:fountain-basin",
+     "decorator:lower-auction-house",
+     "decorator:rolanberry-label",
+     "decorator:stable-stalls",
+     "reviewer:every-cell"
+    ],
+    "notes": {
+     "surveyor:review-shops": "ecf8d1b16296",
+     "surveyor:review-stables": "7a9d1f561cef",
+     "surveyor:review-tenshodo": "2d410798cf94",
+     "surveyor:review-fountain": "3dc43791b249",
+     "surveyor:review-arcs": "b0699feeb225",
+     "surveyor:review-stairs": "be75ac2f4703",
+     "surveyor:review-kshama": "3a23477d5f8b",
+     "surveyor:inn-room-6td": "dc325aa6d7d6",
+     "surveyor:keep-context": "ff168ae38915",
+     "surveyor:five-problems": "4b7867737824",
+     "cartographer:tenshodo-hall": "99efef18e836",
+     "cartographer:aldos-room": "7c86063cad2c",
+     "cartographer:kshama-counter-strip": "9d93815d505c",
+     "cartographer:merchants-house": "4737507282a8",
+     "cartographer:rolanberry-road": "f2ed5550c3cf",
+     "decorator:kshama-counter": "ccc920ff66d7",
+     "decorator:fountain-basin": "c98db1a6ecf4",
+     "decorator:lower-auction-house": "7af0b9be7feb",
+     "decorator:rolanberry-label": "7aec4cb7b8f0",
+     "decorator:stable-stalls": "795559fbf3c2",
+     "reviewer:every-cell": "de72704e5deb"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+      "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
+      "surveyor.notes.json": "ed86cedc96d7431724fb1cb033eb6d976ae8cc77",
+      "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "03d8e1bc9d3c864c7dee303e1b8b2fca01105b63",
+      "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+      "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+      "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
+      "trim.json": "9524bc86faac8b8fe7d376b024616d80409a8e39",
+      "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+     },
+     "decorator": {
+      "decorator.notes.json": "0cbb6d85acbd58409cfc7ee8555261fbff9a9148",
+      "drawing.svg": "459e9ded6837ff05b202777cb2169e2f4295897b",
+      "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+      "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+      "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
+      "trim.json": "9524bc86faac8b8fe7d376b024616d80409a8e39",
+      "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 4 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 4 review 1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 4 completed: review 1: no open med+"
+  }
+ ]
+}
