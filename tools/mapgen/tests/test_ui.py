@@ -298,6 +298,11 @@ class Board(Base):
         self.assertEqual({r: x['s'] for r, x in got.items()},
                          {'surveyor': 600, 'cartographer': 1500, 'decorator': 360, 'reviewer': 400})
 
+    def test_two_runs_begun_in_one_second(self):
+        doc = self.doc()
+        doc['roles']['cartographer']['runs'][1]['start'] = doc['roles']['cartographer']['runs'][0]['start']
+        self.assertEqual(ui.role_runs(doc, None)['cartographer']['s'], 1500)
+
     def test_only_the_session_at_work_is_live(self):
         doc = self.doc()
         doc['roles']['reviewer']['runs'].append(run('reviewer', 2, '2026-12-20T09:57:00', why='review'))
@@ -348,7 +353,7 @@ class Board(Base):
                          ('decorator', None, None, None, None))
         self.assertTrue(got['order'].startswith('2-'))                   # after every ticket: it has none yet
         self.assertEqual(ui.queued(self.b, self.doc(), None, None, self.b.zone)['role'], 'decorator')
-        self.assertEqual(ui.queued(self.b, {'state': 'data', 'roles': {}}, 'data', None, self.b.zone)['role'], 'surveyor')
+        self.assertEqual(ui.queued(self.b, {'state': 'setup', 'roles': {}}, 'setup', None, self.b.zone)['role'], 'setup')
         put(SN.done_path(self.b, 'decorator'), '0')                       # its session ended: the next
         self.assertEqual(ui.queued(self.b, self.doc(), 'decorator', None, self.b.zone)['role'], 'reviewer')
 
@@ -379,6 +384,7 @@ class Board(Base):
                           got['reviews']), ('done', None, None, None, None, None, None, 0))
         self.assertEqual(got['roles'], {r: {'runs': [], 's': 0.0} for r in ('surveyor', 'cartographer', 'decorator',
                                                                             'reviewer')})
+        self.assertEqual(got['phases'], {'setup': None, 'debrief': None})
         page = ui.run_json(self.listed, self.w, '900')
         self.assertEqual((page['notes'], page['view'], page['lock_waits']), ({'status': None, 'earlier': []}, ('map',), []))
 
@@ -395,6 +401,114 @@ class Board(Base):
         self.addCleanup(place.close)
         place.turn(4)                                                     # it takes the place
         self.assertEqual(ui.runs_json(self.listed)['places'], {'working': 1, 'limit': 4})
+
+
+def ago(s):
+    return SN.stamp(time.time() - s)
+
+
+class Phases(Base):
+    """The setup and the debrief on a map's row: the step the setup is at, the sessions that answered the debrief, and
+    their times once over; an old run's 'data' setup; a zone's map, debriefed with its zone."""
+    def summary(self, working=False, **kw):
+        """The map's entry with run.json updated by `kw`; `working`: mg holds the map's run."""
+        doc = {**SN.load(self.b), **kw}
+        SN.save(self.b, doc)
+        os.utime(SN.path(self.b), (1, 1))                 # not a moment ago
+        with unittest.mock.patch.object(ui, 'lock_held', lambda path: working):
+            return ui.summary(self.w, self.b, SN.load(self.b))
+
+    def test_the_setup_at_work(self):
+        got = self.summary(True, state='setup', steps=[], roles={},
+                           setup={'at': 'geometry', 'since': ago(3), 'start': ago(30)})
+        x = got['phases']['setup']
+        self.assertEqual((got['lane'], got['role'], x['live'], x['at']), ('work', 'setup', True, 'geometry'))
+        self.assertAlmostEqual(x['s'], 30, delta=2)
+
+    def test_a_setup_left_behind_is_not_at_work(self):
+        got = self.summary(False, state='setup', steps=[], roles={}, setup={'at': 'floor', 'since': ago(3), 'start': ago(9)})
+        self.assertEqual((got['lane'], got['phases']['setup']), ('idle', None))
+
+    def test_the_setup_over(self):
+        got = self.summary(steps=[{'step': 'setup', 'start': ago(99), 's': 54.6, 'ok': True, 'parts': {
+            'geometry': 20.1, 'floor': 9.8, 'texture': 21.0, 'brief': 3.7}}])
+        self.assertEqual(got['phases']['setup'], {'live': False, 's': 54.6, 'at': None, 'ok': True, 'parts': {
+            'geometry': 20.1, 'floor': 9.8, 'texture': 21.0, 'brief': 3.7}})
+
+    def test_an_old_run_calls_it_data(self):
+        got = self.summary()                                  # the fixture: state build, a 'data' step of 60 s
+        self.assertEqual((got['phases']['setup']['s'], got['phases']['debrief']), (60.0, None))
+        got = self.summary(True, state='data')
+        self.assertEqual((got['role'], got['phases']['setup']['live'], got['lane']), ('setup', False, 'queue'))
+
+    def test_the_debrief_at_work(self):
+        got = self.summary(True, state='debrief', debrief={'state': 'running', 'part': 1, 'how': 'ended', 'start': ago(12),
+                                                          'asked': 4, 'answered': 2})
+        x = got['phases']['debrief']
+        self.assertEqual((got['lane'], x['live'], x['asked'], x['answered']), ('work', True, 4, 2))
+        self.assertAlmostEqual(x['s'], 12, delta=2)
+        got = self.summary(True, state='debrief', debrief={'state': 'running', 'part': 1, 'how': 'ended', 'start': ago(12)})
+        self.assertEqual(got['phases']['debrief']['asked'], None)            # as #166 writes it: no count until the end
+
+    def test_the_debrief_over_in_two_parts(self):
+        steps = [{'step': 'debrief', 's': 11.2, 'ok': True, 'cost_usd': 0.21, 'sessions': 4, 'from_notes': 0, 'part': 1},
+                 {'step': 'debrief', 's': 5.0, 'ok': True, 'cost_usd': 0.09, 'sessions': 2, 'from_notes': 0, 'part': 2}]
+        got = self.summary(state='ended', steps=SN.load(self.b)['steps'] + steps,
+                           debrief={'state': 'done', 'part': 2, 'how': 'ended', 'start': ago(9), 'end': ago(4)})
+        x = got['phases']['debrief']
+        self.assertEqual((got['lane'], x['live'], x['state'], x['s'], x['part'], x['sessions'], x['from_notes'], x['error']),
+                         ('done', False, 'done', 16.2, 2, 6, 0, None))
+        self.assertAlmostEqual(x['cost'], 0.30)
+
+    def test_a_debrief_that_broke(self):
+        got = self.summary(state='ended', debrief={'state': 'done', 'part': 1, 'start': ago(9), 'end': ago(4),
+                                                   'error': 'OSError: no room'})
+        self.assertEqual((got['phases']['debrief']['state'], got['phases']['debrief']['error']), ('done', 'OSError: no room'))
+
+    def test_waits_for_the_debrief(self):
+        got = self.summary(True, state='debrief', debrief={'state': 'due', 'part': 1})
+        self.assertEqual((got['lane'], got['queue']['role'], got['phases']['debrief']['live']), ('queue', 'debrief', False))
+
+    def test_a_zones_map_is_completed_while_its_debrief_is_the_zones(self):
+        for state in ('due', 'running'):                  # the zone run holds the zone's run, not the map's
+            got = self.summary(state='ended', debrief={'state': state, 'part': 1, 'asked': 4, 'answered': 1})
+            x = got['phases']['debrief']
+            self.assertEqual((got['lane'], x['live'], x['state'], x['s']), ('done', False, state, None), state)
+        got = self.summary(True, state='ended', debrief={'state': 'running', 'part': 1, 'start': ago(3)})
+        self.assertEqual((got['lane'], got['phases']['debrief']['live']), ('work', True))   # `mapgen debrief <map>`
+        got = self.summary(state='ended', debrief={'state': 'done', 'part': 1, 'start': ago(40), 'end': ago(2)})
+        self.assertAlmostEqual(got['phases']['debrief']['s'], 38, delta=1)    # no step of its own: from start to end
+
+    def test_a_finished_map_of_a_failed_zone_run_is_due_again(self):
+        """Its sessions stay open for the zone run's next debrief: its part is over, with its time, and it is completed."""
+        got = self.summary(state='ended', steps=[{'step': 'debrief', 's': 9.0, 'ok': True, 'cost_usd': 0.1, 'sessions': 4,
+                                                  'from_notes': 1, 'part': 1}],
+                           debrief={'state': 'due', 'part': 1, 'how': 'ended', 'start': ago(30), 'end': ago(20), 'asked': 4,
+                                    'answered': 3})
+        x = got['phases']['debrief']
+        self.assertEqual((got['lane'], x['live'], x['state'], x['s'], x['part']), ('done', False, 'due', 9.0, 1))
+
+    def test_the_debriefs_copies_wait_for_places(self):
+        """They take places as role agents do, in the same line: tickets with `debrief`, their root <run>/debrief."""
+        about = {'map': '900/0', 'role': 'cartographer', 'debrief': True, 'root': os.path.join(self.b.root, 'debrief')}
+        for _ in range(2):
+            place = PL.Place(PL.folder(self.repo), dict(about))
+            self.addCleanup(place.close)
+        got = self.summary(True, state='debrief', debrief={'state': 'running', 'part': 1, 'start': ago(5), 'asked': 4,
+                                                          'answered': 1})
+        self.assertEqual((got['phases']['debrief']['waiting'], got['queue'], got['waiting']), (2, None, None))
+        place.turn(4)                                     # one has its place: it counts as at work
+        self.assertEqual(ui.runs_json(self.listed)['places']['working'], 1)
+
+    def test_a_map_waits_for_its_setup(self):
+        for role in ('agent-in', 'survey-in'):
+            shutil.rmtree(os.path.join(self.b.root, role))
+        got = self.summary(True, state=None, steps=[], roles={}, queued=5)
+        self.assertEqual((got['queue']['role'], got['queue']['order']), ('setup', f'1-{5:020d}'))
+
+    def test_neither_phase_takes_a_place(self):
+        got = self.summary(True, state='setup', steps=[], roles={}, setup={'at': 'brief', 'since': ago(1), 'start': ago(5)})
+        self.assertEqual((got['waiting'], got['roles']['surveyor']['runs']), (None, []))
 
 
 class ZoneReview(Base):
@@ -493,6 +607,37 @@ class ZoneReview(Base):
             t.start()
             t.join(0.3)
         self.assertFalse(server.shutdown.called)
+
+    def test_the_cut_at_work_and_over(self):
+        self.held()
+        self.zone_run(state='cut')
+        got = self.entry()
+        self.assertEqual((got['lane'], got['phases']['setup']['live'], got['phases']['setup']['at']), ('work', True, 'cut'))
+        self.zone_run(state='maps', cut={'at': '2026-12-22T09:00:00', 's': 61.0, 'ok': True})
+        got = self.entry()
+        self.assertEqual((got['lane'], got['phases']['setup']['s'], got['phases']['setup']['live']), ('queue', 61.0, False))
+
+    def test_the_zones_debrief_at_work(self):
+        self.held()                                       # a zone run, or `mapgen debrief <zone>`: both say debrief
+        self.zone_run(state='debrief', review={'loop': 1, 'round': 2, 'of': 8, 'end': 'no open med+'},
+                      debrief={'start': ago(20), 'asked': 29, 'answered': 11})
+        got = self.entry()
+        x = got['phases']['debrief']
+        self.assertEqual((got['lane'], x['live'], x['asked'], x['answered']), ('work', True, 29, 11))
+        self.assertAlmostEqual(x['s'], 20, delta=2)
+        self.zone_run(state='stopped', debrief={'start': ago(20), 'asked': 29, 'answered': 11})
+        self.assertEqual(self.entry()['phases']['debrief']['live'], False)
+
+    def test_the_zones_debrief_over(self):
+        self.zone_run(state='ended', ended='2026-12-22T10:00:00', review={'loop': 1, 'round': 2, 'of': 8, 'end': 'no open med+'},
+                      debrief={'part': 1, 'start': '2026-12-22T09:59:00', 's': 38.0, 'cost_usd': 1.48, 'sessions': 29,
+                               'from_notes': 0, 'asked': 29, 'answered': 29})
+        z = ui.ZR.ZoneBundle('900', self.repo)            # the zone reviewer's own step: a part of the whole
+        SN.save(z, {'roles': {}, 'steps': [{'step': 'debrief', 's': 38.0, 'cost_usd': 0.06, 'sessions': 1, 'part': 1}],
+                    'debrief': {'state': 'done', 'part': 1, 'how': 'ended', 'asked': 1, 'answered': 1}})
+        x = self.entry()['phases']['debrief']
+        self.assertEqual((x['live'], x['state'], x['s'], x['cost'], x['sessions'], x['from_notes']),
+                         (False, 'done', 38.0, 1.48, 29, 0))
 
     def test_its_page(self):
         server = ui.Server(('127.0.0.1', 0), self.listed)

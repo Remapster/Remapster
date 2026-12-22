@@ -1,7 +1,8 @@
 """`mapgen ui`: a page that shows what the map pipeline's runs are doing (run.py), as a board: the completed maps, the
-maps at work, one row each with the four roles' times and revisions and the status of the one at work, and the queue for
-places (places.py), in its order; a zone run's zone review (zonerun.py) is one more entry, with the zone reviewer alone,
-behind the zone's maps in the queue until they are done. Below it the map picked: the SVG its role is editing, live, with each change marked,
+maps at work, one row each with its setup, the four roles and its debrief (their times and revisions, the step the setup
+is at, the sessions that answered the debrief, the status of the role at work), and the queue for places (places.py), in
+its order; a zone run's zone review (zonerun.py) is one more entry, with the zone's cut, the zone reviewer alone and the
+zone's debrief, behind the zone's maps in the queue until they are done. Below it the map picked: the SVG its role is editing, live, with each change marked,
 every version of it to replay, the pictures the roles made, the findings; and the archived runs. View only. Our own
 code.
 
@@ -69,6 +70,7 @@ LOCK, BIND, PORT = '/tmp/remapster-ui.lock', '127.0.0.1', 8790
 IDLE = 15 * 60                              # seconds with no run at work before the server stops
 WAITS = ('lock wait', 'agent wait', 'limit wait')         # the steps of run.json that are waits
 WATCH = 30                                  # seconds between two looks for a run at work
+DEBRIEF = 'debrief'                         # the phase after the reviews: run.json's state, step and `debrief`
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ui.html')
 TYPES = {'.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json',
          '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8'}
@@ -257,6 +259,55 @@ def current(b, doc):
     return None, None, None
 
 
+def setup_phase(doc, live_at=None, now=None):
+    """The setup's card on the board: {live, s, at, parts, ok}, or None before it. `live_at`: run.json's `setup` while
+    it runs (`at` the step); once over, its steps' time (an older run's 'data')."""
+    now = now or time.time()
+    if live_at:
+        return {'live': True, 's': now - (_t(live_at.get('start')) or now), 'at': live_at.get('at'), 'parts': None,
+                'ok': None}
+    done = [x for x in doc.get('steps', []) if x.get('step') in SN.SETUP]
+    if not done:
+        return None
+    return {'live': False, 's': sum(x.get('s') or 0 for x in done), 'at': None, 'parts': done[-1].get('parts'),
+            'ok': done[-1].get('ok')}
+
+
+def debrief_phase(d, steps, live, waiting=0, now=None):
+    """The debrief's card on the board: {live, state, s, asked, answered, waiting, part, sessions, from_notes, cost,
+    error}, or None when there is none. `d`: run.json's `debrief` (`asked` and `answered` as the answers come, `error`
+    when it broke); `steps`: its debrief steps, one per part; `live`: whether it runs now; `waiting`: its copies that wait
+    for a place. Its time is the steps', else from its start to its end (or to now while live). A finished map of a zone
+    run that failed is `due` again after its debrief, with its part's time: the zone run's next debrief is the next part."""
+    d = d or {}
+    if not d and not steps:
+        return None
+    now = now or time.time()
+    s = (now - (_t(d.get('start')) or now) if live else sum(x.get('s') or 0 for x in steps) if steps else
+         _t(d.get('end')) - _t(d.get('start')) if _t(d.get('end')) and _t(d.get('start')) else None)
+    add = lambda k: sum(x[k] for x in steps if x.get(k) is not None) if any(x.get(k) is not None for x in steps) else None
+    return {'live': live, 'state': d.get('state') or 'done', 's': s, 'asked': d.get('asked'), 'answered': d.get('answered'),
+            'waiting': waiting, 'part': d.get('part') or (steps[-1].get('part') if steps else None), 'sessions': add('sessions'),
+            'from_notes': add('from_notes'), 'cost': add('cost_usd'), 'error': d.get('error')}
+
+
+def phases(doc, working, waiting=0):
+    """The setup's and the debrief's cards of a map's run. They run only while mg holds the run (`working`): a zone run's
+    debrief holds the zone's run and a map's only for moments, so on the map's own row its card fills once it is over,
+    and the zone's row shows it at work. `waiting`: the debrief's copies of it that wait for a place."""
+    d = doc.get('debrief') or {}
+    return {'setup': setup_phase(doc, working and doc.get('state') in SN.SETUP and doc.get('setup')),
+            'debrief': debrief_phase(d, [x for x in doc.get('steps', []) if x.get('step') == DEBRIEF],
+                                     working and d.get('state') == 'running', waiting)}
+
+
+def copies_waiting(at, root):
+    """How many of the debrief's copies of the run folders in `root` (a run, or a zone's runs/<zone>/) wait for a place:
+    their tickets have `debrief` and the root <run>/debrief."""
+    top = os.path.abspath(root) + os.sep
+    return sum(1 for x in at['waiting'] if x.get('debrief') and (x.get('root') or '').startswith(top))
+
+
 def places(repo, seen=None):
     """PL.look of the checkout's places folder; `seen` keeps them for one look at every run, one per folder."""
     seen = {} if seen is None else seen
@@ -302,7 +353,8 @@ def changed(b):
 def queued(b, doc, role, ticket, zone):
     """Where a run that is between two sessions is in the machine's queue: {role, order, rev, retry, until, usage}.
     `role`: the one it waits for; the ticket's, else the role in flight that has not finished (a retry, a usage limit),
-    else the one mg gets ready next. `order` sorts the queue as places.py does: the tickets' names, a retry or a run cut
+    else the phase the run is in ('setup', 'debrief'), else 'setup' when it has not run yet, else the one mg gets ready
+    next. Neither phase takes a place. `order` sorts the queue as places.py does: the tickets' names, a retry or a run cut
     off by a usage limit first (0-), then first come, first served (1-); a run with no ticket yet (mg composing, cutting
     cells, or setup) comes after them all (2-), as its ticket will. `rev`, `retry` ({n, of}), `until` (when a
     usage limit ends) and `usage` (it in words) are None where nothing says. A zone's map not in line yet has its place
@@ -310,10 +362,12 @@ def queued(b, doc, role, ticket, zone):
     pending = role in S.ORDER and not SN.is_done(b, role)
     if ticket and ticket.get('role') in S.ORDER:
         waits = ticket['role']
-    elif pending:
+    elif pending or role == SN.SETUP[0]:
         waits = role
-    elif role in SN.SETUP:
-        waits = S.ORDER[0]
+    elif doc.get('state') == DEBRIEF:
+        waits = DEBRIEF
+    elif U.data_due(b):
+        waits = 'setup'
     else:                                         # after the role in flight, which has finished, or the last to start
         last = role if role in S.ORDER else max(((SN.began(e), r) for r in S.ORDER for e in _runs(doc, r)
                                                  if e.get('start')), default=(0, None))[1]
@@ -338,15 +392,16 @@ GRACE = 20                                  # seconds a run that is neither at w
                                             # last change: `mg wait` takes a second to see that a session ended
 
 
-def lane(doc, session, working, since_change, lined=False):
-    """Where the board shows a run: 'work' (a role session runs), 'queue' (mg is at it between two sessions, or was a
-    moment ago, or the zone run at work has it in line: `lined`), 'done' (it ended) or 'idle' (stopped, or no run.json)."""
+def lane(doc, session, working, since_change, lined=False, phase=False):
+    """Where the board shows a run: 'work' (a role session runs, or its setup or debrief: `phase`), 'queue' (mg is at it
+    between two sessions, or was a moment ago, or the zone run at work has it in line: `lined`), 'done' (it ended; a
+    zone's map once its reviews are over, its debrief the zone's) or 'idle' (stopped, or no run.json)."""
     if doc is None:
         return 'idle'
+    if session or phase:
+        return 'work'
     if doc.get('state') == 'ended':
         return 'done'
-    if session:
-        return 'work'
     return 'queue' if working or lined or since_change < GRACE else 'idle'
 
 
@@ -390,10 +445,12 @@ def summary(w, b, doc, seen=None):
            'zone': zone, 'zone_name': names.get('name'),
            'name': next((x.get('name') for x in names.get('maps', []) if str(x.get('id')) == mid), None)}
     out['session'] = session
-    out['lane'] = lane(doc, session, out['working'], time.time() - out['changed'], doc is not None and lined(b, seen['lined']))
     if doc is None:
-        return {**out, 'state': 'no run.json'}
+        return {**out, 'lane': lane(None, session, out['working'], 0), 'state': 'no run.json'}
     at = places(b.repo, seen['places'])
+    out['phases'] = phases(doc, out['working'], copies_waiting(at, b.root))
+    out['lane'] = lane(doc, session, out['working'], time.time() - out['changed'], lined(b, seen['lined']),
+                       any(x and x['live'] for x in out['phases'].values()))
     ticket = ticket_of(b, at)
     role, k, since = current(b, doc)
     out['retry'] = U.retry_text((_runs(doc, role) or [None])[-1]) if role in S.ORDER else None
@@ -446,7 +503,7 @@ def role_runs(doc, session, waiting=None, roles=S.ORDER):
     a usage limit (`waiting`, waiting_for's). `roles`: a map's four, or a zone run's zone reviewer."""
     now = time.time()
     out = {r: {'runs': [], 's': 0.0} for r in roles}
-    for t, r, e in sorted((SN.began(e), r, e) for r in roles for e in _runs(doc, r) if e.get('start')):
+    for t, r, e in sorted(((SN.began(e), r, e) for r in roles for e in _runs(doc, r) if e.get('start')), key=lambda x: x[:2]):
         live = not e.get('end') and r == session and not waiting
         s = e['wall_s'] if e.get('wall_s') is not None else now - (_t(e.get('launched_at')) or t) if live else 0.0
         out[r]['runs'].append({'r': _rev(e.get('round')), 'why': e.get('why'), 's': s, 'live': live,
@@ -664,15 +721,32 @@ def zone_runs(repo):
     return out
 
 
-def zone_lane(zr, session, running):
-    """Where the board shows the zone review: 'work' (its session runs), 'queue' (the zone run is at work: behind its maps,
-    or waiting for a place, or between two reviews), 'done' (the zone run ended, or the zone review did) or 'idle'
-    (stopped, failed, or killed)."""
-    if session:
+def zone_lane(zr, session, running, phase=False):
+    """Where the board shows the zone review: 'work' (its session runs, or the zone's cut or debrief: `phase`), 'queue'
+    (the zone run is at work: behind its maps, or waiting for a place, or between two reviews), 'done' (the zone run
+    ended, or the zone review did) or 'idle' (stopped, failed, or killed)."""
+    if session or phase:
         return 'work'
     if running and zr.get('state') in AT_WORK:
         return 'queue'
     return 'done' if zr.get('state') == 'ended' or (zr.get('review') or {}).get('end') else 'idle'
+
+
+def zone_phases(z, zr, running, waiting=0):
+    """The cut's and the debrief's cards of a zone run, on its row: the cut is the zone's setup (zone-run.json's `cut`;
+    while it runs, its time from when zone-run.json said so); the debrief is the zone's and its maps' together, all of it
+    in zone-run.json (the maps' own steps are parts of it), at work while the zone run (or `mapgen debrief <zone>`) holds
+    the zone in state debrief. `waiting`: its copies that wait for a place."""
+    cut = zr.get('cut') or {}
+    if running and zr.get('state') == 'cut':
+        since = SN.stamp(os.path.getmtime(os.path.join(z.root, ZR.FILE)))
+        setup = setup_phase({}, {'at': 'cut', 'start': since})
+    else:
+        setup = {'live': False, 's': cut.get('s'), 'at': None, 'parts': None, 'ok': cut.get('ok')} \
+            if cut.get('s') is not None else None
+    zd, live = zr.get('debrief') or {}, running and zr.get('state') == DEBRIEF
+    d = {**zd, 'state': 'running' if live else 'done'} if zd or live else {}
+    return {'setup': setup, 'debrief': debrief_phase(d, [zd] if zd.get('s') is not None else [], live, waiting)}
 
 
 def zone_summary(w, z, zr, seen=None):
@@ -692,8 +766,9 @@ def zone_summary(w, z, zr, seen=None):
            'state': zr.get('state'), 'review': review, 'reviews': len(found['rounds']),
            'left': review.get('end') or last.get('end') or (f'sent back {", ".join(last["sent"])}' if last.get('sent')
                                                             else None)}
-    out['lane'] = zone_lane(zr, session, running)
     at = places(z.repo, seen['places'])
+    out['phases'] = zone_phases(z, zr, running, copies_waiting(at, os.path.dirname(z.root)))
+    out['lane'] = zone_lane(zr, session, running, any(x and x['live'] for x in out['phases'].values()))
     ticket = ticket_of(z, at)
     flight = A.in_flight(z)
     e = (_runs(doc, ZV.ROLE) or [{}])[-1] if flight else {}

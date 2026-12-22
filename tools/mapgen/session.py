@@ -31,6 +31,7 @@ SESSIONS = 'sessions'
 START = 'START.md'
 MAX_REVIEWS = 8
 ZONE_REVIEWER = 'zone-reviewer'             # sees all maps of a zone (zonereview.py); its run folder is the zone's
+SETUP = ('setup', 'data')                  # the state and step of what runs before any role; `data` until 2026-12-22
 AGENT_DEFS = '.claude/agents'
 SETUP = ('setup', 'data')                  # the state and step of what runs before any role; `data` until 2026-12-22
 
