@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "151/6",
- "next_id": 5,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -241,6 +241,113 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 2,
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      2
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "H-7/a4",
+   "box": [
+    964,
+    918,
+    1008,
+    946
+   ],
+   "ids": [
+    "wall-3",
+    "wall-4",
+    "floor-7",
+    "wall-te0e94"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "title": "The way to the Altar Room looks shut by the first west bay",
+   "text": "The passage from the Altar Room runs under the gallery and comes out in the garden: the garden's height map and the 3D view from (1000,935) show it open. On the map its floor ends inside the solid line of the bay at (979,932), like a closed pocket, and only two scraps of dashed line show past it. A player would take it for a dead end. The bay itself is right, it stands on the gallery above. Right: let the passage's dashed walls run on under the gallery to its edge over the garden, wall-3 to about (1005,929) and wall-4 to about (991,943). Map 5 does this with its passage from map 1, at (991,1041) and (1008,1058).",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 2,
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      2
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "H-7/b3",
+   "box": [
+    964,
+    900,
+    1148,
+    1084
+   ],
+   "ids": [
+    "wall-te0e94",
+    "wall-t22b13",
+    "wall-td19f1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The bays have no straight wall behind them, on map 5 they do",
+   "text": "Map 5 draws the gallery's outer wall as one straight line with the bays standing in front of it, so its garden reads as a square building. Map 6 leaves out the straight pieces behind the bays, and its outline is scalloped. The two are twins, and this map's walls.svg has the straight line too, for example along y 902. Right: the straight wall behind each bay, as on map 5, with the bays kept as they are and the passage to the Altar Room left open at (966,928). Also in: G-7, G-8, H-8, I-7, I-8, I-9.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 2,
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      2
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-8/d2",
+   "box": [
+    1048,
+    984,
+    1064,
+    1000
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The tower on the island has no fill, on map 5 it has",
+   "text": "The same tower stands in the middle of the island on maps 5 and 6. Map 5 fills it with the rock colour (its island-tower, rm-f-rock); here only its outline is drawn, with bare paper inside. Right: the same fill here, inside wall-td199f.",
+   "status": "open"
   }
  ]
 }
