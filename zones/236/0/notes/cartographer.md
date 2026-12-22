@@ -11,7 +11,7 @@ First run: no notes and no open findings.
 - Low steps have no line: the rim and the lower south strip of Beligen Square, the stairs on Harbor Way.
 - The town wall behind the restaurant is one diagonal; the data has a gap in the floor there.
 - Rooms are drawn by hand from the texture. The measured outlines were ragged from furniture and roofs. The warehouses and the agency hold two storeys and get one outline each.
-- Rye Bridge is floor past the exit line down to y 1368, as the game map draws it.
+- Rye Bridge is floor past the exit line down to y 1395 with its bridgehead, as the game map draws it.
 - The stone slab past the bridge's end is not drawn; the game map fades out there.
 - The airship's deck and the canopy over the restaurant's steps are not drawn.
 

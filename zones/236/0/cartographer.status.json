@@ -19,6 +19,23 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+    "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+    "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -138,7 +155,7 @@
   },
   {
    "id": "rye-bridge-exit",
-   "text": "The exit line to Bastok Markets lies at y 1101, but the game map draws all of Rye Bridge as floor. The floor is therefore floor-L0 down to y 1368 and context from there, and the walls run on along the bridge. The arrow and label belong below the bridge's south end, near y 1450 and further down.",
+   "text": "The exit line to Bastok Markets lies at y 1101, but the game map draws all of Rye Bridge as floor. The floor is therefore floor-L0 down to y 1395, the bridgehead included, and context from there, and the walls run on along the bridge. The arrow and label belong below the bridge's south end, near y 1450 and further down.",
    "applies_to": {
     "box": [
      430,
@@ -224,6 +241,21 @@
    },
    "outputs": {
     "drawing.svg": "39c8868ef0b0bd8321e9de87e221b6969da5b986"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+    "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+    "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
+   },
+   "outputs": {
+    "drawing.svg": "25785e5be052f554a605a37f3db2c1454771f66c"
    }
   }
  ]
