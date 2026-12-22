@@ -19,6 +19,23 @@
    "by": "runner",
    "at": "2026-12-21",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -172,6 +189,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-21"
+  },
+  {
+   "id": "ledge-step",
+   "text": "The short line from (1019, 919) to (1002, 911) is a step of 2 to 3 yalms on the north ledge. Its north-west end is free on purpose: people walk round it.",
+   "applies_to": {
+    "box": [
+     998,
+     906,
+     1022,
+     922
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
   }
  ],
  "pending": [
@@ -188,6 +224,21 @@
    },
    "outputs": {
     "drawing.svg": "a7163833d115a627cee2709a06fe941f30689115"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "drawing.svg": "45f9491aa004de6b869a3a1e2f41b1aeb4923208"
    }
   }
  ]

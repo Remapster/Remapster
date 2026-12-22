@@ -20,3 +20,11 @@ There were no notes and no findings to answer.
 
 ## Tool trouble
 - `xi crop` stops with FileNotFoundError on every `texture`, `walls` and `walkable` picture here: the texture map is in tiles, and `ximap.when()` asks for the date of `texturemap.field.webp`, which does not exist. I used `scratch/xi2.py`, which runs the same tool and only skips that date. The tool itself is unchanged.
+
+# Round 2
+
+- F001: the upper cliff south-west of the main field is one line again, with its bend at (848, 1100). wall-34 is joined into wall-33.
+- F003: a short line for the step on the north ledge (wall-45). I had missed it in round 1.
+- F004: the cliff goes on past the east tunnel's end (wall-46). I had left it out in round 1 because it looked like a spur of the tunnel.
+- Nothing else in the drawing changed. brief.md only gained my own handoff notes.
+- `scratch/draw.py` built round 1 only. The drawing has been edited by hand since.
