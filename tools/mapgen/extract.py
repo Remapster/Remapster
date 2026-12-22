@@ -49,12 +49,15 @@ The scene cache goes to the map's cache folder, views and overlays to the run's 
 and the review sheet to the run's review/extract/.
 """
 import argparse
+import contextlib
 import dataclasses
 import glob
+import hashlib
 import json
 import logging
 import os
 import pickle
+import tempfile
 import time
 
 import numpy as np
@@ -81,6 +84,7 @@ NO_CUT = 1e6
 PAD_BELOW, PAD_ABOVE = 8.0, 16.0
 SMOOTH_YALM = 2.0
 VIEW_PX = 1200
+CUTS = 4                    # layer cuts kept for the next picture (kept_cut)
 TRIM = 'trim.json'
 OUT_DIR = 'extract'
 FLOOR = 'floor.geojson'     # the surveyor's floor that is not walkable (SPEC 18), next to the layer maps
@@ -271,6 +275,65 @@ def cut_raster(layer, sp, frame, g=2048, surf=None):
     return out
 
 
+def stamp(paths):
+    """What says a file is the same one as before: its size and date, None where there is none."""
+    return [[s.st_size, s.st_mtime_ns] if s else None for s in (os.stat(p) if os.path.exists(p) else None for p in paths)]
+
+
+def kept_cut(bundle, trim, layer):
+    """cut_raster of a layer for a picture, without the floor spans when it was worked out before: a round of views
+    between two edits, or after a new drop or keep, has the same cut. Kept in the cache's geometry/cuts/ (16 MB each, the
+    CUTS newest) by all it is made from: the layer's floor and cuts, what is not floor, the bakes, the scene, this code."""
+    if not any(op['op'] == 'cut' for op in layer.get('ops', [])):
+        return None
+    nav = sorted(glob.glob(os.path.join(glob.escape(os.path.dirname(bundle.path('nav', '-'))), '*.npz')))
+    if not nav:                                       # nothing to tell a changed bake by
+        return cut_raster(layer, floor_spans(bundle, trim), bundle.frame())
+    # any module of the pipeline: which ones the floor goes through is easy to get wrong, and a new cut takes a second
+    code = sorted(glob.glob(os.path.join(glob.escape(os.path.dirname(os.path.abspath(__file__))), '*.py')))
+    of = [layer.get('target'), layer.get('exclude'), [op for op in layer['ops'] if op['op'] == 'cut'], vehicles(trim),
+          [{k: v for k, v in op.items() if k not in ('by', 'why')} for op in NF.ops(bundle, trim)], bundle.frame(),
+          [os.path.basename(p) for p in nav], stamp(nav + [bundle.path('scene.pkl')] + code)]
+    name = hashlib.sha256(json.dumps(of, sort_keys=True).encode()).hexdigest()[:20]
+    path = os.path.join(os.path.dirname(bundle.path('geometry', '-')), 'cuts', f'{name}.npz')
+    try:
+        with open(path, 'rb') as fh, np.load(fh) as z:        # a zip: its checksum finds a damaged file
+            cut = z['cut']
+        with contextlib.suppress(OSError):
+            os.utime(path)
+        return cut
+    except Exception:                                 # none yet, or damaged in whatever way: made again
+        pass
+    cut = cut_raster(layer, floor_spans(bundle, trim), bundle.frame())
+    with contextlib.suppress(OSError):                # a cut that cannot be kept is made again
+        keep_cut(path, cut)
+    return cut
+
+
+def keep_cut(path, cut):
+    """Writes a cut under a name of its own, then renames it, so views at once never read or leave half a file; removes
+    all but the CUTS newest, and what a stopped view left."""
+    folder = os.path.dirname(path)
+    os.makedirs(folder, exist_ok=True)
+    fd, tmp = tempfile.mkstemp('.tmp', dir=folder)
+    try:
+        with os.fdopen(fd, 'wb') as fh:
+            np.savez(fh, cut=cut)
+        os.replace(tmp, path)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.remove(tmp)
+        raise
+    kept = []
+    for p in os.scandir(folder):
+        with contextlib.suppress(OSError):            # another view may have removed it
+            kept.append((p.stat().st_mtime, p.path))
+    cuts = sorted((x for x in kept if x[1].endswith('.npz')), reverse=True)
+    for _, p in cuts[CUTS:] + [x for x in kept if x[1].endswith('.tmp') and x[0] < time.time() - 3600]:
+        with contextlib.suppress(OSError):
+            os.remove(p)
+
+
 def tri_match(op, sc, k):
     """Triangles of placed k an op's ids or names, box and h select."""
     if 'ids' in op or 'names' in op:
@@ -332,7 +395,7 @@ def render_layer(sc, layer, sp, frame, size, view=(0.0, 0.0, 512.0), ctx=None, c
     """(rgb, height, top instance index) of a layer over a square view; layer None renders everything."""
     from .texture import render
     placed, meta = trimmed(sc, layer)
-    if cut is None and layer is not None:
+    if cut is None and layer is not None and sp is not None:       # no spans: the caller knows there is no cut
         cut = cut_raster(layer, sp, frame)
     rgb, h, _, top = render(placed, sc.lookup, frame, size, view, window_cut(cut, view), ctx, meta=meta)
     return rgb, h, top
@@ -711,11 +774,11 @@ def filtered(filt, rgb, at, whole, paper=True):
     return np.where(nothing(rgb)[..., None], rgb, out) if paper else out
 
 
-def filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx):
+def filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx, cut=None):
     """`filtered` for a render_layer picture of the square view v."""
     n = len(rgb)
     return filtered(filt, rgb, (tiles_at(v[1], v[2], n), tiles_at(v[0], v[2], n)),
-                    lambda: render_layer(sc, layer, sp, frame, XI.SIZE, ctx=ctx)[0])
+                    lambda: render_layer(sc, layer, sp, frame, XI.SIZE, ctx=ctx, cut=cut)[0])
 
 
 def filter_line(img, filt):
@@ -730,8 +793,9 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
     frame = bundle.frame()
     sc = scene(bundle, client)
     trim = read_trim(bundle, trim_path)
-    sp = floor_spans(bundle, trim)
     layer = None if layer_name in (None, 'none') else layer_named(trim, layer_name)
+    sp = floor_spans(bundle, trim) if kind == 'cover' else None
+    cut = kept_cut(bundle, trim, layer) if sp is None and layer else None
     v = parse_view(box)
     ctx = context()
     text = ''
@@ -745,13 +809,13 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
             img = cover_picture(rgb, v, sp, status, hider, sc, vis)
             text = summary_text([summ])
         else:
-            rgb, h, _ = render_layer(sc, layer, sp, frame, px, v, ctx)
+            rgb, h, _ = render_layer(sc, layer, sp, frame, px, v, ctx, cut)
             if kind == 'depth':
                 d, lo, hi = depth_picture(h)
                 img = Image.fromarray(d)
                 text = f'height {lo:.1f} (dark) to {hi:.1f} (pale) yalm'
             else:
-                img = Image.fromarray(filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx))
+                img = Image.fromarray(filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx, cut))
     finally:
         ctx.release()
     tag = '-'.join(f'{x:g}' for x in v)
@@ -760,7 +824,7 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
                 '--kind compare and gamemap keep its aspect)\n' + text).rstrip()
     name = f'{layer_name or "none"}-{kind}-{tag}{"-" + filt.tag if filt else ""}.png'
     path = os.path.join(views, name) if views else bundle.path(OUT_DIR, 'views', name)
-    ruled(filter_line(img, filt), v).save(path)
+    ruled(filter_line(img, filt), v).save(path, compress_level=1)
     return path, text
 
 
@@ -775,8 +839,7 @@ def meshes(bundle, layer_name=None, box=None, at=None, client=None, trim_path=No
     box = box or [0, 0, 512, 512]
     cut = None
     if layer is not None:
-        sp = floor_spans(bundle, trim)
-        cut = cut_raster(layer, sp, frame)
+        cut = kept_cut(bundle, trim, layer)
     _, meta = trimmed(sc, layer)
     alive = {}
     for m in meta:

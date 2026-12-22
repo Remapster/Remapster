@@ -1253,12 +1253,12 @@ def box_px(box, px):
     return max(int(round(w * s)), 1), max(int(round(h * s)), 1)
 
 
-def render_box(sc, layer, sp, frame, box, px, ctx, filt=None):
+def render_box(sc, layer, sp, frame, box, px, ctx, filt=None, cut=None):
     """The texture of a layer (None: untrimmed) over a box of any aspect, its longer side px, with `filt` on it."""
     from PIL import Image
     v = X.parse_view(box)
-    rgb, _, _ = X.render_layer(sc, layer, sp, frame, px, v, ctx)
-    rgb = X.filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx)
+    rgb, _, _ = X.render_layer(sc, layer, sp, frame, px, v, ctx, cut)
+    rgb = X.filtered_layer(filt, rgb, v, sc, layer, sp, frame, ctx, cut)
     k = px / v[2]
     x0, y0 = int(round((box[0] - v[0]) * k)), int(round((box[1] - v[1]) * k))
     w, h = box_px(box, px)
@@ -1302,12 +1302,12 @@ def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_p
     if kind == 'compare':
         sc = X.scene(bundle, client)
         trim = X.read_trim(bundle, trim_path)
-        sp = X.floor_spans(bundle, trim)
         layer = X.layer_named(trim, layer_name or (trim['layers'][0]['name'] if trim['layers'] else 'none'))
+        cut = X.kept_cut(bundle, trim, layer)
         ctx = context()
         try:
             for lay, said in ((None, 'untrimmed'), (layer, f'trimmed: {layer["name"]}')):
-                img = X.filter_line(render_box(sc, lay, sp, frame, box, px, ctx, filt), filt)
+                img = X.filter_line(render_box(sc, lay, None, frame, box, px, ctx, filt, cut if lay else None), filt)
                 tiles.append(X.captioned(ruled_box(img, box), said))
         finally:
             ctx.release()
@@ -1318,7 +1318,7 @@ def compare_view(bundle, layer_name, kind, box=None, px=600, client=None, trim_p
     name = f'{layer_name or "none"}-{kind}-{tag}{"-" + filt.tag if filt else ""}.png'
     path = os.path.join(views, name) if views else bundle.path(X.OUT_DIR, 'views', name)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    img.save(path)
+    img.save(path, compress_level=1)
     return path, note
 
 
