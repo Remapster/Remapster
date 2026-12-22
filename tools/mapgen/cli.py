@@ -98,10 +98,13 @@ def run_stage(stage, bundle, client):
 
 def run_all(map_key, client):
     """`mapgen all`: the data stages, frame to brief. Returns the brief's result."""
+    from . import made
     bundle = Bundle(map_key)
     result = None
+    made.forget(bundle, 'data')
     for stage in DATA_STAGES:
         result = run_stage(stage, bundle, client)
+    made.record(bundle, 'data', made.data_files(bundle))
     return result
 
 

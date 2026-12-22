@@ -9,6 +9,7 @@ import tempfile
 import time
 import types
 import unittest
+from unittest import mock
 
 from tools.mapgen import made as MADE, review as R, ximap_repo as XR
 from tools.mapgen.bundle import Bundle, file_hash
@@ -50,6 +51,32 @@ class Base(unittest.TestCase):
         self.git('add', '--', *(os.path.relpath(os.path.join(self.b.zone, n), self.root) for n in names))
         self.git('commit', '-q', '-m', 'x', later=later)
         XR._GIT.clear()
+
+
+class Data(Base):
+    """The data stages: made again when their code changes, which `mapgen stale` says."""
+    def test_changed_code_makes_the_data_late(self):
+        code = os.path.join(self.root, 'code')
+        for n in MADE.CODE:
+            self.write(n, 'old\n', code)
+        self.write('walkable.geojson', '{}\n')
+        self.git('add', '-A')
+        self.git('commit', '-q', '-m', 'x')
+        with mock.patch.object(MADE, '__file__', os.path.join(code, 'made.py')):
+            self.assertEqual(MADE.data_late(self.b), [])                   # no record: by the commit of the data
+            self.write('walkable.py', 'new\n', code)
+            self.write('ui.py', 'new\n', code)
+            self.git('add', '-A')
+            self.git('commit', '-q', '-m', 'y')
+            self.assertEqual(MADE.data_late(self.b), ['changed walkable.py'])
+            MADE.record(self.b, 'data', MADE.data_files(self.b))           # made again, the same files: no commit
+            self.assertEqual(MADE.data_late(self.b), [])
+            self.write('walkable.py', 'newer\n', code)
+            self.assertEqual(MADE.data_late(self.b), ['changed walkable.py'])
+
+    def test_no_git_says_nothing(self):
+        self.write('walkable.geojson', '{}\n')
+        self.assertEqual(MADE.data_late(self.b), [])
 
 
 class Checked(Base):

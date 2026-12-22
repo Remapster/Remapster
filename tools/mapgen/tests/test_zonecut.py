@@ -273,6 +273,8 @@ class Files(unittest.TestCase):
         self.assertEqual(notes.stale_data(b, self.client), 'up to date')
         shutil.rmtree(Z.folder(9, self.repo))
         self.assertEqual(notes.stale_data(b, self.client), 'up to date')
+        with mock.patch.object(made, 'data_late', return_value=['changed walkable.py']):
+            self.assertEqual(notes.stale_data(b, self.client), 'stale (the code that makes it changed since: walkable.py)')
         self.client.tables_date = '2026-02-02'
         self.assertIn('its geometry did not', notes.stale_data(b, self.client))
         shutil.rmtree(Z.folder(9, self.repo))
