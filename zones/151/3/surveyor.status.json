@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (passage 0.990; all floor 0.987); marked not floor, in none of these shares: 17.5 m.u.² of reached floor: passage.ops[1] 17.5 (tops of the two brick heads on thin posts in the hall, over 10 yalm above its floor: nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f5adee06cca52b915cf074393b39242aa8cd144e",
+    "frame.json": "c7dda72c8ca7281d23c75cb93755887719802ba5",
+    "walkable.geojson": "e84c755de0615ef1480342fd2f27ad6333d93907"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wavy-hall-wall",
+   "text": "The hall's wall is wavy: the dark stone band in the picture, as the game's map draws it. The wall lines trace the straight square behind it instead, because the floor data runs on under the wall. Follow the wavy band; the strip between it and the square is behind the wall.",
+   "applies_to": {
+    "box": [
+     243,
+     275,
+     269,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pool",
+   "text": "The round basin in the middle of the hall is a pool with a stone rim, water at 40.2 yalm. It looks nearly black in the picture; the game's map draws it green. The wall lines do not trace the rim.",
+   "applies_to": {
+    "box": [
+     251,
+     283,
+     261,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-posts",
+   "text": "Single objects on the hall floor, not walls: four stone lamp stands round the pool, at (251.4, 283.3), (260.6, 283.4), (251.5, 292.6), (260.6, 292.6), and two thin posts with a wide brick head high up, at (248, 296.4) and (263.9, 280). The trim cuts the brick heads, so each post shows as a faint ring. The game's map draws none of the six.",
+   "applies_to": {
+    "box": [
+     243,
+     275,
+     269,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "wall-line-gaps",
+   "text": "The wall lines of both passages are broken by the ribs along the walls, and long stretches are missing beside the west stairs, (212 to 222, 278 to 282), and the south passage, (262 to 266, 330 to 348). The walls are whole there: close the lines along the edge of the floor. The small notches are ribs; the game's map draws straight walls.",
+   "applies_to": {
+    "box": [
+     208,
+     260,
+     284,
+     347
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-ends",
+   "text": "The passage is open at two ends, west at (208, 280) and south at (256, 344). The floor data of this map stops there; the game's map draws both a few units further, fading out, and the markers map_g and map_h stand just past them. Leave both ends open. The brief lists no zone line for either.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "f5adee06cca52b915cf074393b39242aa8cd144e",
+    "frame.json": "c7dda72c8ca7281d23c75cb93755887719802ba5",
+    "walkable.geojson": "e84c755de0615ef1480342fd2f27ad6333d93907"
+   },
+   "outputs": {
+    "trim.json": "ad723de0a6af404c03fba4d4d9493f46a5890475"
+   }
+  }
+ ]
+}
