@@ -229,7 +229,8 @@ class RenderTests(unittest.TestCase):
 
     def test_windows_of_one_drawing_are_what_render_gives(self):
         """A Drawing draws many windows from buffers it uploads once: each is render's, with and without a cut, also
-        where only a blended surface lies (nothing, to a texture map)."""
+        where only a blended surface lies (nothing, to a texture map), and also when picture (no float target) and
+        heights take turns."""
         placed = [quad(0, 0, 200, 512, 0.0, tex='g'), quad(100, 300, 200, 400, 10.0, tex='r'),
                   quad(150, 100, 300, 200, 0.5, tex='d', blend=True, rgba=(128, 128, 128, 64))]
         tx = {'g': solid((0, 0, 200)), 'r': solid((200, 0, 0)), 'd': solid((0, 200, 0), a=128)}
@@ -245,6 +246,7 @@ class RenderTests(unittest.TestCase):
                 np.testing.assert_array_equal(rgb, want)
                 np.testing.assert_array_equal(covered, np.isfinite(h))
                 np.testing.assert_array_equal(d.window(256, view, c)[1], h)
+                np.testing.assert_array_equal(d.heights(256, view, c), h)
 
     def test_empty_windows(self):
         """`empty` is true only where render draws nothing."""
@@ -344,7 +346,7 @@ class StandsTests(unittest.TestCase):
         self.assertTrue(self.builds())
         with open(self.dat, 'wb') as fh:
             fh.write(b'other')
-        with mock.patch.object(texture.imgio, 'write_parts', side_effect=OSError('disk full')), self.assertRaises(OSError):
+        with mock.patch.object(texture.imgio, 'start_parts', side_effect=OSError('disk full')), self.assertRaises(OSError):
             self.builds()
         self.assertTrue(self.builds())
 
