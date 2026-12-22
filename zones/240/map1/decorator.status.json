@@ -1,0 +1,144 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "df7e0e66f79b83f1af994f51285e10219533fe3f",
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "land-is-paper-fill",
+   "text": "Compose fades water wherever its edge does not meet floor, so the bay went pale along every shore. The bay and the river therefore run on under the land, and paper-coloured shapes on the water layer (land.bay, land.river) cover the land up to the shore lines. No water shows on land. If the finished paper has a texture, look whether these flat shapes stand out.",
+   "applies_to": {
+    "box": [
+     64,
+     260,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "labels-off-the-print",
+   "text": "The game map prints Orastery, Kususu's Hoodoos, Hohbiba-Mubiba's Wands of Wonder, both warehouses and Blacktea River across shore lines. They were moved clear of those lines, so Hohbiba-Mubiba's stands near the printed place of Guruna-Maguruna Tailoring, which moved one row south. The leader of each ends on its own ship.",
+   "applies_to": {
+    "box": [
+     820,
+     450,
+     1530,
+     1590
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "leaders-cross-more-than-one-line",
+   "text": "Leaders to the consulate, the Orastery, the warehouses and the ships cross more than one line: each building or hull has an outline of its own besides the street edge or quay, as in the game map.",
+   "applies_to": {
+    "box": [
+     590,
+     390,
+     1200,
+     1530
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "fishmonger-box",
+   "text": "The labels report says Fishmonger Landing touches a wall and the consulate. It counts wider letters than are drawn: in the preview the text clears both.",
+   "applies_to": {
+    "box": [
+     496,
+     704,
+     704,
+     792
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "waters-map-number",
+   "text": "The (Map #1) line under Windurst Waters is generated and marked as not resolved. The game map prints no number.",
+   "applies_to": {
+    "feature": "z6o2"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "cabin-not-on-game-map",
+   "text": "The airship cabin (room 416) stands in the water without a label: the game map leaves it out.",
+   "applies_to": {
+    "sub_area": "416"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "df7e0e66f79b83f1af994f51285e10219533fe3f",
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
+   },
+   "outputs": {
+    "decor.svg": "7510672a55d121f9ac95c80d4b26730a2a78abb3",
+    "labels.json": "76e6994f367b1c4775c274cf1b7c8fa460d55454"
+   }
+  }
+ ]
+}

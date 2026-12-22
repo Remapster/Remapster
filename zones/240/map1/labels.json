@@ -1,0 +1,492 @@
+{
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     162.96,
+     576.08
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 8,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6o0",
+   "label": {
+    "align": "left",
+    "offset": [
+     -73.0,
+     -192.1
+    ],
+    "text": "West Sarutabaruta",
+    "valign": "middle",
+    "wrap": 300
+   },
+   "link": {
+    "zone": 115
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6o0>z373); gamemap: printed at (240, 391)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     593.32,
+     525.48
+    ]
+   },
+   "arrow": {
+    "angle": 290.0,
+    "gap": 92,
+    "length": 84
+   },
+   "comment": "Arrival map number not resolved yet: check sub.args.n.",
+   "id": "exit.zone_line:z6o2",
+   "label": {
+    "align": "center",
+    "offset": [
+     71.7,
+     -269.5
+    ],
+    "sub": {
+     "args": {
+      "n": 1
+     },
+     "key": "map.link.sub"
+    },
+    "text": "Windurst Waters",
+    "valign": "middle",
+    "wrap": 460
+   },
+   "link": {
+    "zone": 238
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6o2>z6m3); gamemap: printed at (665, 228), moved between two grid lines",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1697.8,
+     640.24
+    ]
+   },
+   "arrow": {
+    "angle": 0.0,
+    "gap": 92,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6o4",
+   "label": {
+    "align": "left",
+    "offset": [
+     29.2,
+     -128.2
+    ],
+    "text": "Windurst Woods",
+    "valign": "middle",
+    "wrap": 250
+   },
+   "link": {
+    "zone": 241
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6o4>z6p3); gamemap: printed at (1850, 517)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1593,
+     369.6
+    ]
+   },
+   "arrow": {
+    "angle": 270.0,
+    "gap": 22,
+    "length": 80
+   },
+   "id": "exit.residential:zmre",
+   "label": {
+    "align": "left",
+    "offset": [
+     -331,
+     -1.6
+    ],
+    "text": {
+     "key": "exit.residential"
+    },
+    "valign": "middle",
+    "wrap": 260
+   },
+   "note": "exits.json: the exit label compose generates (rid:zmre); gamemap: printed at (1430, 330), moved down between two grid lines, clear of the banner",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "place.shivas-gate",
+   "type": "place",
+   "anchor": {
+    "map": [
+     230,
+     728
+    ]
+   },
+   "label": {
+    "text": "Shiva's Gate",
+    "offset": [
+     0,
+     8
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (230, 728)"
+  },
+  {
+   "id": "place.fishmonger",
+   "type": "place",
+   "anchor": {
+    "map": [
+     600,
+     745
+    ]
+   },
+   "label": {
+    "text": "Fishmonger\nLanding",
+    "offset": [
+     -3,
+     1
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (565, 745)"
+  },
+  {
+   "id": "building.consulate",
+   "type": "building",
+   "anchor": {
+    "map": [
+     684,
+     687
+    ]
+   },
+   "label": {
+    "text": "Consulate\nof Bastok",
+    "offset": [
+     156,
+     -297
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (945, 390)",
+   "room": 410,
+   "leader": {
+    "points": [
+     [
+      116,
+      -275
+     ],
+     [
+      142,
+      -275
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "left"
+   }
+  },
+  {
+   "id": "building.warehouse1",
+   "type": "building",
+   "anchor": {
+    "map": [
+     866,
+     650
+    ]
+   },
+   "label": {
+    "text": "Warehouse 1",
+    "offset": [
+     24,
+     -167
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1129, 483), moved west: the river walls cross the printed place",
+   "leader": {
+    "points": [
+     [
+      0,
+      -167
+     ],
+     [
+      6,
+      -167
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "left"
+   }
+  },
+  {
+   "id": "building.warehouse2",
+   "type": "building",
+   "anchor": {
+    "map": [
+     921,
+     650
+    ]
+   },
+   "label": {
+    "text": "Warehouse 2",
+    "offset": [
+     -33,
+     -103
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1133, 547), moved west: the river walls cross the printed place",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "bottom"
+   }
+  },
+  {
+   "id": "water.blacktea",
+   "type": "water_name",
+   "anchor": {
+    "map": [
+     1156,
+     636
+    ]
+   },
+   "label": {
+    "text": "Blacktea River",
+    "offset": [
+     49,
+     -26
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1156, 636), moved beside the river: the banks cross the printed place"
+  },
+  {
+   "id": "building.orastery",
+   "type": "building",
+   "anchor": {
+    "map": [
+     602,
+     925
+    ]
+   },
+   "label": {
+    "text": "Orastery",
+    "offset": [
+     0,
+     139
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (769, 1068), moved west: the shore crosses the printed place",
+   "room": 411,
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "top"
+   }
+  },
+  {
+   "id": "shop.guild",
+   "type": "building",
+   "anchor": {
+    "map": [
+     417,
+     1000
+    ]
+   },
+   "label": {
+    "text": "Fishermen's\nGuild",
+    "offset": [
+     -113,
+     146
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (430, 1146)",
+   "room": 412
+  },
+  {
+   "id": "shop.kususu",
+   "type": "region",
+   "anchor": {
+    "map": [
+     1020,
+     964
+    ]
+   },
+   "label": {
+    "text": "Kususu's\nHoodoos",
+    "offset": [
+     68,
+     -79
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1259, 918), moved west and a size smaller: the shore crosses the printed place",
+   "room": 413,
+   "leader": {
+    "points": [
+     [
+      40,
+      -79
+     ],
+     [
+      56,
+      -79
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "left"
+   }
+  },
+  {
+   "id": "shop.hohbiba",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1024.5,
+     1087
+    ]
+   },
+   "label": {
+    "text": "Hohbiba-Mubiba's\nWands of Wonder",
+    "offset": [
+     168.5,
+     321
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1359, 1163), moved south: the shore crosses the printed place",
+   "room": 413,
+   "leader": {
+    "points": [
+     [
+      87.5,
+      7
+     ],
+     [
+      87.5,
+      306
+     ],
+     [
+      155.5,
+      306
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "left"
+   }
+  },
+  {
+   "id": "shop.guruna",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1026.5,
+     1217
+    ]
+   },
+   "label": {
+    "text": "Guruna-Maguruna\nTailoring",
+    "offset": [
+     166.5,
+     319
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1387, 1420), moved south to make room for the label above it",
+   "room": 413,
+   "leader": {
+    "points": [
+     [
+      58.5,
+      73
+     ],
+     [
+      58.5,
+      304
+     ],
+     [
+      153.5,
+      304
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "left"
+   }
+  },
+  {
+   "id": "building.agency",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1624,
+     854
+    ]
+   },
+   "label": {
+    "text": "Air Travel Agency",
+    "offset": [
+     82,
+     182
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1706, 1012), moved down clear of the airship cabin"
+  },
+  {
+   "id": "building.lighthouse",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1456,
+     1882
+    ]
+   },
+   "label": {
+    "text": "Lighthouse",
+    "offset": [
+     148,
+     -94
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1604, 1788)"
+  }
+ ],
+ "units": "px"
+}
