@@ -568,7 +568,7 @@ def duplicates(lines, is_floor, probe, min_win, beside=BESIDE, reach=None):
         if (j, i) not in face:    # j does not run beside i where i runs beside j: only i can give way
             return True
         return (i == short) != flip
-    out, cut = [], 0
+    out, cut, gone = [], 0, []
     for i, ln in enumerate(lines):
         if i not in near:
             out.append(ln)
@@ -595,7 +595,31 @@ def duplicates(lines, is_floor, probe, min_win, beside=BESIDE, reach=None):
         # a gap no wider than JOIN would be closed again by joins, bringing the piece back
         runs = [(max(0.0, min(a, (a + b - GAP) / 2)), min(s[-1], max(b, (a + b + GAP) / 2))) for a, b in _runs(shadow, s)]
         out += _pieces(ln, runs, s[-1])
-    return out, cut
+        gone += [(ln, a, b) for a, b in runs]
+    return out + _orphans(out, gone, beside), cut
+
+
+def _orphans(kept, gone, beside):
+    """The cut stretches, (line, from, to), that no line kept runs near (2 * beside px): of three lines or more side by
+    side each can give way to the next, all round, and the wall would be gone. The longest of them comes back."""
+    back = []
+    tree = shapely.STRtree([shapely.LineString(x.ring()[:, :2]) for x in kept])
+    for ln, a, b in sorted(gone, key=lambda g: g[1] - g[2]):
+        P, s, _ = _samples(ln)
+        k = np.flatnonzero((s >= a) & (s <= b))
+        if b - a < 4 * beside or not len(k):
+            continue
+        q = shapely.points(P[k, :2])
+        bare = np.ones(len(k), bool)
+        bare[tree.query(q, predicate='dwithin', distance=2 * beside)[0]] = False
+        for x in back:
+            bare &= ~shapely.dwithin(q, shapely.LineString(x.ring()[:, :2]), 2 * beside)
+        mask = np.zeros(len(P), bool)
+        mask[k[bare]] = True
+        for u, v in _runs(mask, s) if bare.any() else ():
+            if v - u >= 4 * beside:
+                back += _pieces(ln, [(0.0, u), (v, s[-1])], s[-1])
+    return back
 
 
 # ---- 4. crossings ----------------------------------------------------------------------------------------------------

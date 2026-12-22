@@ -75,6 +75,17 @@ class SideBySide(unittest.TestCase):
             if ln is not short:
                 self.assertTrue(ln.pts[:, 0].max() <= 10 - C.GAP / 2 + 1e-9 or ln.pts[:, 0].min() >= 90 + C.GAP / 2 - 1e-9)
 
+    def test_of_lines_that_each_give_way_to_the_next_one_stays(self):
+        # 238's bridge: several rims side by side, and no line of them left
+        long_, mid, short = line((0, 0), (100, 0)), line((0, 3), (95, 3)), line((0, -3), (90, -3))
+        cut = lambda ln: (ln, 0.0, ln.length())
+        got = C._orphans([], [cut(short), cut(long_), cut(mid)], C.BESIDE)
+        self.assertEqual([ln.pts[:, :2].tolist() for ln in got], [[[0, 0], [100, 0]]])
+        self.assertEqual(C._orphans([long_], [cut(short), cut(mid)], C.BESIDE), [])
+        half = C._orphans([line((0, 3), (50, 3))], [cut(long_)], C.BESIDE)
+        self.assertEqual(len(half), 1)
+        self.assertGreater(half[0].pts[:, 0].min(), 50)
+
     def test_lines_further_apart_stay(self):
         lines = [line((0, 0), (100, 0)), line((0, C.BESIDE + 1), (100, C.BESIDE + 1))]
         self.assertEqual(C.duplicates(lines, no_floor, 3.0, 10.0)[1], 0)
