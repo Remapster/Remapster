@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "173/2",
- "next_id": 5,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -177,6 +177,149 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "M-7",
+   "box": [
+    1695,
+    898,
+    1747,
+    1008
+   ],
+   "ids": [
+    "water.stream-north",
+    "water.stream-south",
+    "ripple.stream-north",
+    "ripple.stream-south"
+   ],
+   "severity": "med",
+   "category": "wrong",
+   "title": "The two pits at the east end are drawn as water",
+   "text": "The two holes on either side of the path are filled as water with ripples. They are dry pits: seen from above in 3D with the dark filter, the bottom is bare rock some 7 yalm below the floor. Map 173/1 shows the same two holes, at its (182, 1180) and (196, 1238), as brown pits, and maps 173/3 and 173/4 draw their like as pits too. Draw them as map 173/1 does: the hole filled with rm-f-edge_glow on the landmarks layer, no ripples. The lines wall-5 and wall-t3089e around them are right.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "H-8",
+   "box": [
+    940,
+    820,
+    1800,
+    1230
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "No way on is drawn at the six openings to the other maps",
+   "text": "At the six places where this map goes on into another one, the floor and both walls stop dead: at (960, 960) to map 173/5, at (1215, 960), (1472, 832) and (1599, 832) to 173/3, at (1343, 1215) to 173/4 and at (1792, 961) to 173/1. The other side of each, on maps 173/1, 173/3 and 173/4, fades out with thin sides, and so do the exits to other zones. Here a player cannot tell a way on from a drawing that was cut off. Draw a short piece of the floor beyond each opening on the context layer, about 32 px long, as wide as the opening, its sides starting at the wall ends and its far end open. Only floor-2, the way to Eastern Altepa Desert, has one now. Also in: J-8, L-7, K-9, N-7.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "B-8",
+   "box": [
+    226,
+    1003,
+    340,
+    1080
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way to Eastern Altepa Desert curls west under a north arrow",
+   "text": "The faded way beyond this exit bends round to the west and ends at (230, 1026), while the arrow stands apart at (310, 1012) and points north. The exits on maps 173/1 and 173/5 have a short straight way with the arrow going on from its end, and the game's map has it so here too, open to the north. Cut floor-2 to a short piece going straight north from the wall ends at (302, 1076) and (337, 1076), to about y 1040.",
+   "status": "open"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "C-6",
+   "box": [
+    210,
+    730,
+    460,
+    815
+   ],
+   "ids": [
+    "exit.zone_line:z4t2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Eastern Altepa Desert is centred, Western Altepa Desert is not",
+   "text": "The two lines of this label are centred. Its twin on map 173/5, Western Altepa Desert, is set flush left, and the game's maps print both flush left. Set this one flush left too, at the place the game's map prints it.",
+   "status": "open"
   }
  ]
 }
