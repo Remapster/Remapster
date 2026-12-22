@@ -1,7 +1,7 @@
 """Agentic extraction of the texture and height maps (SPEC.md section 16).
 
 An agent trims the zone's visual geometry (zone and sub-area meshes, as `texture` renders them) until every walkable
-floor is visible from above, one layer at a time. Its decisions live in zones/<zone>/map<N>/trim.json; `build` replays
+floor is visible from above, one layer at a time. Its decisions live in zones/<zone>/<id>/trim.json; `build` replays
 them without the agent. The visibility target is our own Recast bake: every reached floor span of the main bake and
 of the sub-area bakes. A span is visible in a layer when the top surface over it is at most TOL above the span's floor.
 
@@ -37,7 +37,7 @@ highest target floor per pixel, filled from the nearest floor and smoothed over 
 A mesh id is "<source>:<placement>": source 0 is the zone DAT, otherwise the sub-area; the placement indexes the DAT's
 object list. Box is (u0, v0, u1, v1) in map units, h in yalm, up positive.
 
-Outputs (build), in the map's cache folder <work root>/cache/<zone>/map<N>/extract/ (Bundle.extract, not in git: they
+Outputs (build), in the map's cache folder <work root>/cache/<zone>/<id>/extract/ (Bundle.extract, not in git: they
 are rebuilt from trim.json and the DATs): texturemap.<layer>.webp (texture grid) and
 heightmap.<layer>.webp (height grid, the trimmed visual mesh's height) with sidecars holding the layer's coverage.
 A height map's range is its layer's walkable floor range (the target spans) widened by PAD_BELOW and PAD_ABOVE, the
@@ -45,7 +45,7 @@ same for every zone; heights outside it are clamped to its ends, and the sidecar
 It also writes extract/floor.geojson, the surveyor's floor that nobody walks (SPEC 18, `survey`),
 extract/water.webp, the water seen from above with the floor over it (SPEC 23, `water`), and extract/walls.svg, the
 wall lines of each layer traced from the same trimmed geometry (SPEC 30, `walls`; tools/mapgen/geolines).
-The scene cache goes to the map's cache folder, views and overlays to the run's extract/ (<work root>/runs/<zone>/map<N>/),
+The scene cache goes to the map's cache folder, views and overlays to the run's extract/ (<work root>/runs/<zone>/<id>/),
 and the review sheet to the run's review/extract/.
 """
 import argparse
@@ -64,6 +64,7 @@ from scipy import ndimage
 from . import bake as B, imgio, reach as R
 from . import made as MADE
 from . import notfloor as NF
+from . import zonefile
 from .agent import ximap as XI
 from .bundle import Bundle
 from .frame import grids, project
@@ -110,6 +111,8 @@ def mesh_id(p):
 
 def scene(bundle, client=None):
     """Every placed submesh of the zone and its sub-areas, cached in the map's cache folder as scene.pkl."""
+    # A zone with several maps: the whole zone, for each of its maps. The cut (SPEC 32) goes in here (walkable.decode has
+    # the collision's).
     path = bundle.path('scene.pkl')
     frame = bundle.frame()
     key = (frame['client'].get('zone_dat'), sorted(frame['client'].get('sub_area_dats', {})))
@@ -180,7 +183,7 @@ def vehicles(trim):
 
 
 def read_trim(bundle, path=None):
-    """The trim at `path`, by default zones/<zone>/map<N>/trim.json; no layers when there is none."""
+    """The trim at `path`, by default zones/<zone>/<id>/trim.json; no layers when there is none."""
     p = path or os.path.join(bundle.zone, TRIM)
     if not os.path.exists(p):
         return {'format': 'remapster-trim/1', 'layers': []}
@@ -1186,7 +1189,7 @@ def main(argv=None):
         return 0
     from .geolines import settings as TS
     tries = TS.parse(a.tries)
-    b = Bundle(a.map)
+    b = Bundle(zonefile.told(a.map))
     work = trim_arg(b, a.trim) if a.action in ('view', 'meshes', 'cover', 'probe', 'rooms', 'hidden', 'bare') or \
         (a.action == 'walls' and a.preview) else None
     if work and not a.json:

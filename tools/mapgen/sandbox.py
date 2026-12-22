@@ -1,7 +1,7 @@
 """The agents' sandboxes (SPEC.md 9.1, 9.2, 19, 21): `agent-in` fills a role's folder with exactly the files the agent
 may see, `agent-out` takes its outputs into zones/ (the surveyor's once its cover check passes), and `verify` is criterion L11 (the agent never
 saw the art). Each role (ROLES, SPEC 18) has its folder in the map's run folder,
-<work root>/runs/<zone>/map<N>/ (bundle.work_root): the surveyor survey-in/, the
+<work root>/runs/<zone>/<id>/ (bundle.work_root): the surveyor survey-in/, the
 cartographer agent-in/, the decorator decor-in/.
 
 Every sandbox holds:
@@ -263,8 +263,8 @@ def _unlock(folder, skip=()):
 
 def exits_doc(bundle, repo='.'):
     """The exit ornaments only (rule `exit.*`) from the map's ornament file, or its bundle copy."""
-    from .features import ORNAMENTS_DIR
-    path = os.path.join(repo, ORNAMENTS_DIR, f'{bundle.map}.json')
+    from .features import ornaments_path
+    path = ornaments_path(bundle, repo)
     if os.path.exists(path):
         with open(path, encoding='utf-8') as fh:
             doc = json.load(fh)

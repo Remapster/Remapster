@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-21",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "50fec7b87ba4ddf0ffb66bb62a3eae70185be862",
+      "drawing.svg": "15c99b2314b7e98df7808645c51eaacae31416ef",
+      "labels.json": "07d49bd6cfd93d51dcb9d72664a0d16226164bce",
+      "map.svg": "9d9fef4a2e5d505cb27f0b693f4cf91e56d53b47"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "decorator",
+       "cell": "H-8/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Serpentking Square label is struck through by the square's walls"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-21",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+      "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
+      "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+     },
+     "cartographer": {
+      "edges.geojson": "b5ae91886a3989b3899d3769c10d58f56cf70f6d",
+      "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+      "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
+      "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d",
+      "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+     },
+     "decorator": {
+      "drawing.svg": "15c99b2314b7e98df7808645c51eaacae31416ef",
+      "edges.geojson": "b5ae91886a3989b3899d3769c10d58f56cf70f6d",
+      "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+      "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
+      "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d",
+      "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 completed: review 1: no open med+"
+  }
+ ]
+}

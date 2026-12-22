@@ -1,0 +1,213 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-21",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "7fccffda041f9869b09e6b0b28b38acee6c58a82",
+      "drawing.svg": "67b4059a2d1279ed886e012d7fd405d7fe5e5d1f",
+      "labels.json": "c52390919e74b0ff1a808cbe8b118011d6d67555",
+      "map.svg": "a4ef941be3735c000df048ec2b79fad335f96b13"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "decorator",
+       "cell": "F-3/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "West Sarutabaruta exit arrow runs across the context road edge"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "L-4/c2",
+       "severity": "med",
+       "category": "missing",
+       "title": "Acolyte Hostel ridge has gaps on its east and west sides"
+      },
+      {
+       "id": "F003",
+       "agent": "decorator",
+       "cell": "F-5/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Odin's Gate road cannot be told from the grass on its west side"
+      },
+      {
+       "id": "F004",
+       "agent": "decorator",
+       "cell": "H-5/b4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Floor edge line runs through the Ensasa's Catalyst Shop label"
+      },
+      {
+       "id": "F005",
+       "agent": "cartographer",
+       "cell": "J-5/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Pond shore wall-1147 stops 6 px short of wall-1148"
+      },
+      {
+       "id": "F006",
+       "agent": "decorator",
+       "cell": "G-12/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Road south to the other half of Windurst Waters is not shown"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "0daf4bc8b8180f5d9d0f8b7e943176cac882d8aa",
+      "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb",
+      "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
+      "map.svg": "0a7e71b52c31b4ba10f2ec6906882e9352b8bc99"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "agent": "cartographer",
+       "cell": "G-6/c2",
+       "severity": "med",
+       "category": "missing",
+       "title": "Pond banks with no shore line at the water's edge north of the Optistery"
+      },
+      {
+       "id": "F008",
+       "agent": "compose",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Pond fill fades almost to the floor's tone near its edges"
+      },
+      {
+       "id": "F009",
+       "agent": "cartographer",
+       "cell": "K-4/a2",
+       "severity": "med",
+       "category": "wrong",
+       "title": "Hostel ridge drawn as a floored band that reach reports as an island"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 3,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "e09ceda1ac43eb1fc1b4f1287a43b081acc989b3",
+      "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
+      "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
+      "map.svg": "9850cab58039e8970767940905861c3da255367c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "agent": "compose",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Pond fill fades almost to the floor's tone near its edges"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-21",
+    "how": "review 3: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+      "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
+      "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+     },
+     "cartographer": {
+      "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+      "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+      "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
+      "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+      "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+     },
+     "decorator": {
+      "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
+      "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+      "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+      "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
+      "trim.json": "3f60eb51e1654e7e739269e2c37254df25b30aa9",
+      "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 2: open for the roles: 2 med, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 3: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 completed: review 3: no open med+"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ same step for a coordinator that starts the agents by hand (the fallback, the on
    the coordinator says so with `--done <role>`. Its wall time goes into the run log and run.json, and agent-out takes
    its outputs (the reviewer's are merged into findings.json).
 2. The roles' outputs not yet recorded are recorded with their inputs (pending: the owner approves by merging the
-   PR), and the map's files (zones/<zone>/map<N>/ and its ornament file) are committed with the owner
+   PR), and the map's files (zones/<zone>/<id>/ and its ornament file) are committed with the owner
    as author and committer: `ownerName` and `ownerEmail` in local.settings.json, else the repository's git config
    user.name and user.email, never a name written here. `commitTrailer` in local.settings.json, if set, ends each
    message.
@@ -111,11 +111,11 @@ def owner(repo='.'):
 
 def stage_paths(bundle, repo='.'):
     """The map's files a stage changes: its zones/ folder and its ornament file."""
-    from .features import ORNAMENTS_DIR
+    from .features import ornaments_path
     paths = [os.path.relpath(bundle.zone, repo)]
-    orn = os.path.join(ORNAMENTS_DIR, f'{bundle.map}.json')
-    if os.path.exists(os.path.join(repo, orn)):
-        paths.append(orn)
+    orn = ornaments_path(bundle, repo)
+    if os.path.exists(orn):
+        paths.append(os.path.relpath(orn, repo))
     return [p.replace(os.sep, '/') for p in paths]
 
 

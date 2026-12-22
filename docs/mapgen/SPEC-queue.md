@@ -27,8 +27,8 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
 
 | Command or file | Phase 2 uses it to |
 |---|---|
-| `zones/<zone>/map<N>/<role>.notes.json` | know what people asked for. Only people edit notes. A change on `master` triggers the Action. |
-| `zones/<zone>/map<N>/<role>.status.json`, with the real input blobs of each run (notes and upstream files) | let `stale` decide what to run |
+| `zones/<zone>/<id>/<role>.notes.json` | know what people asked for. Only people edit notes. A change on `master` triggers the Action. |
+| `zones/<zone>/<id>/<role>.status.json`, with the real input blobs of each run (notes and upstream files) | let `stale` decide what to run |
 | `python -m tools.mapgen stale <map>` | list the roles to run on a map: every role with an input blob that differs from HEAD, and every role after it. Skill edits never count. A role with no status file counts as stale. |
 | `python -m tools.mapgen notes <map>` | check the format and leak rule of starter notes and of the status files; list the outputs that wait for the merge |
 | `.claude/skills/remapster-surveyor`, `-cartographer`, `-decorator`, `-reviewer` | give each role its instructions. `agent-in` pins a copy in the sandbox, and the role agent reads that copy. |
@@ -36,10 +36,10 @@ The default branch of this repo is `master`. The owner's decisions say "main"; t
 | `run <map>`, `wait <map>` (SPEC 29) | run the map: the data stages, the roles, the review loop, the commits, the review sheets and the PR's text. `wait` goes on until the run ends or stops |
 | `next <map>`, `accept`, `reruns`, `review`, `decide` (SPEC 27, 29) | say why a run stopped; let it go on; open a new review loop after a change request; log a decision |
 | the files on `origin/master` (SPEC 21) | know what the owner approved: outputs identical there are approved, others are pending |
-| the sheets command, writing `docs/mapgen/sheets/<zone>/map<N>/` | give the PR its review sheets |
+| the sheets command, writing `docs/mapgen/sheets/<zone>/<id>/` | give the PR its review sheets |
 | the surveyor's local settings (FFXI install path, Recast fetch) | let the surveyor run on each runner's machine (section 8) |
 | `metadata/zones/<zone>.json` | find a zone's name (the comment on its first line, `{ // Lower Jeuno`) and its number of maps |
-| `bundle.zone_dir` map keys (`245`, `151_2`) | name maps in issues, branches and PRs |
+| `bundle.zone_dir` map keys (`245/0`, `9/3`; `9-3` in branch names) | name maps in issues, branches and PRs |
 
 ## 2. Pieces and who does what
 
@@ -115,7 +115,7 @@ It uses `GITHUB_TOKEN` only. It sets no `concurrency` group, because GitHub keep
 
 1. **Changed notes.** `git diff --name-only BEFORE AFTER -- zones/*/map*/*.notes.json`, deleted files included. If `BEFORE` is all zeros or not in the checkout (`git cat-file -e` fails, as after a force push), it diffs against `AFTER`'s first parent.
 2. **Skip notes a run has seen.** It drops a changed notes file whose blob at `AFTER` (`git rev-parse AFTER:<path>`) is among the inputs of its role's last record at `AFTER`: the last `pending` entry of `<role>.status.json`, or the end of the last review loop in `reviewer.status.json` (as `stale`, SPEC 21). That change came in with the run that followed it, from a merged pipeline PR (6.5), so there is nothing to queue. A deleted notes file is never dropped. A zone with no files left gets no issue and no comment.
-3. **Group by zone.** Each path `zones/<z>/map<N>/<role>.notes.json` gives the zone, the map key (`<z>` when `metadata/zones/<z>.json` lists one map, else `<z>_<N>`) and the role.
+3. **Group by zone.** Each path `zones/<z>/<id>/<role>.notes.json` gives the zone, the map key (`<z>/<id>`; `<id>` is the game's number of the map, SPEC 32) and the role.
 4. **Labels.** If `gh label list` lacks `pipeline` or `needs-human`, it creates them:
    - `pipeline`: "Notes changed; the map pipeline queue picks this zone up".
    - `needs-human`: "The pipeline gave up; read the last comment".
@@ -142,7 +142,7 @@ Notes changed for Lower Jeuno (245). This issue puts the zone in the map pipelin
 remapster-pipeline skill picks it up and decides what to run from `python -m tools.mapgen stale <map>`,
 never from this text.
 
-Maps: `245` (zones/245/map1)
+Maps: `245/0` (zones/245/0)
 
 ### Changes
 - abc1234, pushed by Akaden: `245` cartographer, decorator. Diff: <compare link>
@@ -150,15 +150,15 @@ Maps: `245` (zones/245/map1)
 
 The marker is `<!-- pipeline-zone: <zone id> -->`, alone on the first line. Zone ids are plain integers.
 
-**Multi-map zones.** There is one issue per zone. "Maps" lists every `zones/<z>/map<N>/` folder at `AFTER`, by map key (`151_1` (zones/151/map1), `151_2` (zones/151/map2)). Each change line names the maps whose notes changed and the roles for each.
+**Multi-map zones.** There is one issue per zone. "Maps" lists every `zones/<z>/<id>/` folder at `AFTER`, by map key (`9/1` (zones/9/1), `9/3` (zones/9/3)). Each change line names the maps whose notes changed and the roles for each.
 
 ### 4.4 Comment
 
 ```
 Notes changed in abc1234, pushed by Akaden.
 
-- `151_1`: cartographer
-- `151_2`: surveyor, decorator
+- `9/1`: cartographer
+- `9/3`: surveyor, decorator
 
 Diff: https://github.com/<owner>/<repo>/compare/<BEFORE>...<AFTER>
 ```
@@ -177,7 +177,7 @@ If the request names neither, the orchestrator asks which one before doing anyth
 ### 5.1 Pipeline mode
 
 1. List open issues labelled `pipeline`, without `needs-human`, with no assignee, oldest first. If the person named zones, keep only those.
-2. Skip a zone if any of its maps has an open PR from a `pipeline/<map key>-` branch (6.1): `gh pr list --state open --json headRefName` and a `startswith` test in `--jq`. That map's earlier run is still under review.
+2. Skip a zone if any of its maps has an open PR from a `pipeline/<zone>-<id>-` branch (6.1): `gh pr list --state open --json headRefName` and a `startswith` test in `--jq`. That map's earlier run is still under review.
 3. **Claim**: `gh issue edit <n> --add-assignee @me`. Read the issue again. If anyone else is now assigned too, unassign yourself and skip it. Two runners racing for one issue both skip it, and the next pickup gets it. Two sessions on one GitHub account can't tell each other apart this way, so run one queue session per account at a time.
 4. Count the zone's maps toward N. Stop claiming when the count reaches N. The last zone may take the count past N, because a zone is claimed whole.
 5. Run each claimed issue in turn (section 6), one map at a time.
@@ -185,7 +185,7 @@ If the request names neither, the orchestrator asks which one before doing anyth
 ### 5.2 New-maps mode
 
 1. A zone is new when `metadata/zones/<z>.json` lists at least one map, and the repo has no `zones/<z>/map*/*.status.json` and no open `pipeline` issue for it. Take the new zones with the lowest ids, or the zones the person named, until their maps reach N. There is no skip list.
-2. **Starter notes.** For each map, write `zones/<z>/map<N>/surveyor.notes.json` with one note:
+2. **Starter notes.** For each map, write `zones/<z>/<id>/surveyor.notes.json` with one note:
    ```json
    {"id": "first-run", "by": "runner", "at": "<date>", "kind": "note",
     "applies_to": {"name": "map"}, "text": "First pipeline run of this map.", "why": "new maps pick"}
@@ -207,7 +207,7 @@ For each claimed issue, with zone `z`:
 3. `mg stale <map>` for each map.
    - **Nothing stale on every map**: comment "Nothing is stale at `<base>`; closing.", unassign, and close the issue.
    - A map with nothing stale gets no PR, and the zone's PRs say so.
-4. For each map with stale roles, on branch `pipeline/<map key>-<n>` from the base: `mg run <map>`, then `mg wait <map>`, until the run ends. mg decides what runs: the roles whose inputs changed and every later one, or, on a finished map where only notes changed, a review loop. It also makes the commits and the review sheets. Meanwhile the orchestrator:
+4. For each map with stale roles, on branch `pipeline/<zone>-<id>-<n>` from the base: `mg run <map>`, then `mg wait <map>`, until the run ends. mg decides what runs: the roles whose inputs changed and every later one, or, on a finished map where only notes changed, a review loop. It also makes the commits and the review sheets. Meanwhile the orchestrator:
    - reads the issue's state now and then, and stops if it was closed (6.3);
    - answers a stop (6.2).
 5. When every map has run, open the zone's PRs (6.4), one per map that finished.
@@ -215,7 +215,7 @@ For each claimed issue, with zone `z`:
 
 ### 6.1 Branches, commits and the notes rule
 
-- One branch and one PR per map: `pipeline/<map key>-<issue n>` (`pipeline/245-12`, `pipeline/151_2-31`). The issue number keeps the name new even when an old branch from a merged or abandoned run still exists.
+- One branch and one PR per map: `pipeline/<zone>-<id>-<issue n>` (`pipeline/245-0-12`, `pipeline/9-3-31`). The issue number keeps the name new even when an old branch from a merged or abandoned run still exists.
 - mg commits as the runner's `ownerName` and `ownerEmail`, with `commitTrailer`.
 - **No notes from roles.** Roles answer findings and hand facts on in their own files (SPEC 29), never as notes. The orchestrator writes a note on a pipeline branch only to record a person's change request (6.5). What it sees or decides itself goes to `mg decide`.
 
@@ -243,7 +243,7 @@ Pipeline run for <zone name> (<zone>), map `<map key>`, from master at <base>.
 Merging approves every role run here. To ask for changes, comment on this PR: <runner> goes on with this run
 (`<run>` on their machine), records your request as a note and pushes the fixes here.
 
-Review sheets: docs/mapgen/sheets/<zone>/map<N>/
+Review sheets: docs/mapgen/sheets/<zone>/<id>/
 ```
 
 **Multi-map zones.** The PRs open only after every map of the zone has run (step 5), so the orchestrator knows the outcome when it writes them. If every map finished, each PR says `Closes #<n>`. The first merge closes the issue; the other PRs stand on their own and still block pickup of their maps (5.1.2). If it gave up on any map, the PRs say `Refs #<n>`, the issue stays open with `needs-human`, and the resumed run's PR says `Closes #<n>`.

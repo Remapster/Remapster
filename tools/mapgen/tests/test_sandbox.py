@@ -1022,7 +1022,7 @@ class RefreshTests(Sandbox):
         kept = self.path('previous', 'r2', 'out', 'drawing.svg')
         with self.assertRaises(SystemExit) as e:
             sandbox.take_out(self.b, self.repo.root)
-        for want in (z, kept, 'mapgen agent-in 900 --role cartographer'):
+        for want in (z, kept, 'mapgen agent-in 900/0 --role cartographer'):
             self.assertIn(want, str(e.exception))
         with open(z) as fh:
             self.assertEqual(fh.read(), theirs)
@@ -1675,7 +1675,7 @@ class XimapTests(Sandbox):
     """agent-in ships ximap.py (SPEC 26), and it reads the sandbox it is placed in."""
 
     def ximap(self, *args, code=0):
-        r = subprocess.run([sys.executable, self.path('ximap.py'), 'crop', '900', '1', *map(str, args)],
+        r = subprocess.run([sys.executable, self.path('ximap.py'), 'crop', '900', '0', *map(str, args)],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, code, r.stderr)
         self.err = r.stderr
