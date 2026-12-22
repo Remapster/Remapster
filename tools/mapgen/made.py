@@ -7,6 +7,7 @@ there is no record (a stage run before records were kept, another checkout), or 
 those there now, `holds` says so (None) and the caller falls back to times."""
 import json
 import os
+import subprocess
 
 from .bundle import atomic_write, json_text
 
@@ -17,6 +18,10 @@ INPUTS = {'compose': ['drawing.svg', 'decor.svg', 'labels.json', 'heightmap.L*.w
           'refs': ['frame.json'],
           'extract': ['trim.json']}             # and the exclude notes (`_inputs`)
 EXCLUDES = 'exclude notes'
+DATA = ['frame.json', 'walkable.geojson', 'edges.geojson', 'features.geojson']     # what the data stages make in zones/
+# The code of the data stages (`data`) that decides what is in those files.
+CODE = ['frame.py', 'params.py', 'zonefile.py', 'geopatch.py', 'zonecut.py', 'collision.py', 'bake.py', 'recast/bake.cpp',
+        'raster.py', 'reach.py', 'features.py', 'notfloor.py', 'walkable.py']
 
 
 def path(bundle, stage):
@@ -27,6 +32,10 @@ def _inputs(bundle, stage):
     """{input: blob} as they are now. `extract` also reads the owner's exclude notes as notfloor ops: what they mark,
     as a digest, so another note, or other words, never makes the replay out of date."""
     from . import notes as N
+    if stage == 'data':                           # its other input, the geometry, is in frame.json (`notes.stale_data`)
+        from .sandbox import git_blob
+        here = os.path.dirname(os.path.abspath(__file__))
+        return {n: git_blob(os.path.join(here, n)) for n in CODE}
     out = N.blobs(bundle, INPUTS[stage])
     if stage == 'extract':
         from . import notfloor as NF
@@ -72,3 +81,23 @@ def holds(bundle, stage, made=()):
     if doc.get('made') != _blobs(made):
         return None
     return N._diff(doc.get('inputs', {}), _inputs(bundle, stage))
+
+
+def data_files(bundle):
+    return [os.path.join(bundle.zone, n) for n in DATA]
+
+
+def data_late(bundle):
+    """The code of the data stages that changed since they made the map's data (['changed walkable.py']). Without a record
+    that holds: since the commit that last changed walkable.geojson, by the code in it; [] when git cannot say."""
+    held = holds(bundle, 'data', data_files(bundle))
+    if held is not None:
+        return held
+
+    def git(cwd, *args):
+        p = subprocess.run(['git', '-C', cwd, *args], capture_output=True, text=True, encoding='utf-8',
+                           stdin=subprocess.DEVNULL)
+        return p.stdout.split() if not p.returncode else []
+    at = git(bundle.zone, 'log', '-1', '--follow', '--diff-filter=AM', '--format=%H', '--', 'walkable.geojson')
+    here = os.path.dirname(os.path.abspath(__file__))
+    return [f'changed {n}' for n in git(here, 'diff', '--name-only', '--relative', at[0], '--', *CODE)] if at else []

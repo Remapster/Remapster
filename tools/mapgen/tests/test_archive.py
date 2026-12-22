@@ -10,10 +10,11 @@ import subprocess
 import tarfile
 import tempfile
 import threading
+import time
 import unittest
 import unittest.mock
 
-from tools.mapgen import archive as A, cli, run as U, session as SN
+from tools.mapgen import advance as AD, archive as A, cli, run as U, session as SN
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.sandbox import _unlock
 
@@ -293,6 +294,34 @@ class SweepTests(Base):
         p.kill()
         p.wait()
         A.archive(b, force=True)
+
+    def test_a_stopped_session_has_ended(self):
+        """`mapgen stop` ends mg's session, and the run can go without --force; one still alive, or an agent started by
+        hand, keeps it."""
+        b = self.run_folder()
+        SN.start_run(b, 'decorator', None)
+        b.log('agent-in', 0, role='decorator')
+        p = subprocess.Popen(['sleep', '60'], start_new_session=True)
+        self.addCleanup(p.wait)
+        self.addCleanup(p.kill)
+        threading.Thread(target=p.wait, daemon=True).start()                       # no zombie: it is gone once killed
+        SN.update_run(b, 'decorator', launched='claude', pid=p.pid, pid_start=U._process(p.pid))
+        self.assertIn('at work', A.live(b, ended=False))
+        self.put(U._stopped(b), 'x')                                               # stopped, but it did not die
+        self.assertIn('the decorator is at work', A.live(b, ended=False))
+        self.assertIn('stopped the decorator', U.stop(b))
+        self.assertIsNone(A.live(b, ended=False, command='fresh'))
+        SN.update_run(b, 'decorator', launched=AD.ByHand.name)
+        self.assertIn('has not finished', A.live(b, ended=False))
+        SN.update_run(b, 'decorator', launched=None)                               # agent-in by hand, or waits for a place
+        self.assertIn('has not finished', A.live(b, ended=False))
+        SN.put(b, starting={'role': 'decorator', 'n': {}, 'new': False})
+        self.assertIsNone(A.live(b, ended=False))
+        SN.update_run(b, 'decorator', start_s=int(time.time()) + 5)                # begun after the stop
+        self.assertIn('has not finished', A.live(b, ended=False))
+        SN.update_run(b, 'decorator', start_s=int(time.time()) - 5)
+        A.archive(b)
+        self.assertFalse(os.path.exists(b.root))
 
     def test_a_folder_that_cannot_be_deleted_is_said_not_archived_again(self):
         b = self.run_folder()

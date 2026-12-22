@@ -352,6 +352,20 @@ def stop(bundle):
         f'; `mapgen run {bundle.map}` goes on'
 
 
+def ended_by_stop(bundle, role):
+    """Whether `stop` ended the role's last run: the stop file is there, the run began before it and mg started its agent,
+    or was about to, and no session of it is alive. Of an agent started by hand mg cannot tell."""
+    e = SN.last_run(bundle, role) or {}
+    try:
+        if not e or SN.began(e) > os.path.getmtime(_stopped(bundle)):
+            return False
+    except FileNotFoundError:
+        return False
+    ours = e['launched'] != A.ByHand.name if e.get('launched') else \
+        bool(e.get('failed_launches')) or (SN.load(bundle).get('starting') or {}).get('role') == role
+    return ours and working(bundle) is None
+
+
 def go_on(bundle):
     """A person's `run`, or the start of a `wait`, after `stop`: the session that was stopped is no crash, and starts again."""
     if not os.path.exists(_stopped(bundle)):

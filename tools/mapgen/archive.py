@@ -8,7 +8,8 @@ map's zones/ folder (git blobs; no network, so a stale origin/master only delays
 decorator, or whose outputs were edited by hand after agent-out, stays until archived by hand.
 
 One archiving at a time (archive/.lock), and never a run that is at work: the run's own lock is held meanwhile, and a
-run with a role session at work, or with an agent that got its sandbox and has not finished, is refused. `--force` is for
+run with a role session at work, or with an agent that got its sandbox and has not finished, is refused; one that
+`mapgen stop` ended has finished. `--force` is for
 an agent that is dead; a session mg started that still runs is refused all the same. The sweep also leaves every run
 whose run.json does not say `ended` (a new review loop on a finished map sets it back, SPEC 27).
 
@@ -153,6 +154,7 @@ def live(bundle, ended=True, force=False, command='archive'):
         # an attempt agent-out refused or crashed on has no `end`, but its agent has finished
         out = [r for r in sandbox.ORDER if flight and r == flight[0]
                or not {'end', 'refused'} & set(SN.last_run(bundle, r) or {'end': 0})]
+        out = [r for r in out if not run.ended_by_stop(bundle, r)]
         if out and not force:
             return f'the {" and the ".join(out)} {"have their sandboxes and have" if out[1:] else "has its sandbox and has"} ' \
                    f'not finished{hint}'
