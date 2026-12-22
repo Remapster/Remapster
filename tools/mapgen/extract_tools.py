@@ -1311,13 +1311,13 @@ def tracing_diff(name, before, after, changed, ppy):
 
 def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=None, px=1200, tries=None):
     """Traces the wall lines of the trim (one layer, or all) into views/: walls-<tag>.svg and a PNG of the lines over
-    the layer's texture; a whole trace also keeps its layers in the cache's geometry/traces/ for agent-out. With a box,
-    only geometry near it is traced (lines at the box's edge may be cut short). tries: tracing settings ({name: value})
+    the layer's texture; what it traced stays in the cache's geometry/traces/, for agent-out and the next preview. With a
+    box, only geometry near it is traced (lines at the box's edge may be cut short). tries: tracing settings ({name: value})
     over the trim's, for this preview only. Where a layer's settings are not the defaults the text says what they
     changed. Returns (text, svg path, png paths)."""
     from PIL import ImageDraw
     from . import watersurface as WS
-    from .geolines import city_wall_tracer as CW, detect as D, walls as W
+    from .geolines import detect as D, walls as W
     from .texture import context
     frame = bundle.frame()
     sc = X.scene(bundle, client)
@@ -1330,23 +1330,17 @@ def walls_preview(bundle, trim, layer_name=None, box=None, views=None, client=No
     groups, lines = [], []
     layers = D.load_layers(sc, sp, t, frame, layer_name, WS.raster(WS.surfaces(bundle, client), frame))
     t = {**t, 'layers': [lay for lay in t['layers'] if not layer_name or lay['name'] == layer_name]}
+    if box is not None:
+        layers = [near_box(lay, frame, box) for lay in layers]
     plain = [dataclasses.replace(lay, tracing=TS.Tracing()) for lay in layers if lay.tracing.changed()]
-    whole = base = None
-    if box is None:                                               # agent-out's replay finds them
-        got = W.trace(layers + plain, frame, cache=bundle.path(*X.TRACES))
-        whole, base = got[:len(layers)], {lay.name: g for lay, g in zip(plain, got[len(layers):])}
-    for k, lay in enumerate(layers):
+    cache = bundle.path(*X.TRACES)                                # agent-out's replay finds them
+    if box is not None:
+        cache = os.path.join(cache, 'box')                        # apart: a round of tries near boxes drops none of those
+    got = W.trace(layers + plain, frame, cache=cache)
+    base = {lay.name: g for lay, g in zip(plain, got[len(layers):])}
+    for lay, (ln, st) in zip(layers, got):
         changed = lay.tracing.changed()
-        if box is not None:
-            lay = near_box(lay, frame, box)
-            city = CW.lines(lay, frame, lay.tracing)
-            ln, st = W.layer_lines(lay, frame, city)
-            base_lay = dataclasses.replace(lay, tracing=TS.Tracing())
-            same = base_lay.tracing.city == lay.tracing.city
-            was = W.layer_lines(base_lay, frame, city if same else None)[0] if changed else None
-        else:
-            ln, st = whole[k]
-            was = base[lay.name][0] if changed else None
+        was = base[lay.name][0] if changed else None
         if box is not None:
             b = [x * 4 for x in box]
             ln, was = ([x for x in ls or [] if (x.pts[:, 0].max() >= b[0]) and (x.pts[:, 0].min() <= b[2]) and

@@ -79,6 +79,18 @@ def buried(layer, frame, solids, pts, want):
     return pts[:, 2] < solids.top(pts[:, :2], D.cut_at(layer, frame, pts)) - want.city_deepest_line_yalm
 
 
+def _faces(layer):
+    """(floor, wall) masks of the layer's triangles: what this tracer looks at."""
+    solid = ~layer.alpha & ~layer.scenery
+    floor, wall = D.classify(layer.tri)
+    return floor & solid, wall & solid
+
+
+def floors(layer):
+    """The floor's Surfaces, as lines returns them."""
+    return D.Surfaces(layer.tri, _faces(layer)[0])
+
+
 def lines(layer, frame, want=Tracing()):
     """(lines, stats, floors, solids, natural, lean) of one layer: the tracer's lines before the clean-up
     rounds, the detect.Surfaces of its floor and of all its surfaces, whether each line is natural, and the Lean of
@@ -89,9 +101,7 @@ def lines(layer, frame, want=Tracing()):
     def lap(name):
         st.setdefault('t', {})[name] = round(time.time() - t0, 1)
         log.info('  %s %s: %.1f s', layer.name, name, time.time() - t0)
-    floor, wall = D.classify(layer.tri)
-    floor &= ~layer.alpha & ~layer.scenery
-    wall &= ~layer.alpha & ~layer.scenery
+    floor, wall = _faces(layer)
     m = D.meetings(layer.tri, floor, wall)
     st['meetings'] = len(m.p0)
     lap('meetings')

@@ -19,7 +19,8 @@ data-trace-sha, the first 12 hex digits of the sha256 of the file after its firs
 
 The layers are traced in parallel, one process each (forked, where the platform forks); the file is the same as a
 serial trace's, byte for byte. A layer traced before from the very same triangles, cut, frame and code comes from the
-map's cache (`geometry/traces/`, trace_digest): the surveyor's last preview and agent-out's replay trace it once.
+map's cache (`geometry/traces/`, trace_digest): the surveyor's last preview and agent-out's replay trace it once. The
+city wall tracer's part is kept on its own too (city_lines), and previews near a box in a folder of their own.
 """
 import concurrent.futures
 import glob
@@ -247,12 +248,12 @@ def once(groups, layers, frame):
 _LAYERS = None          # the layers a forked worker traces (set in the parent before the fork; never pickled)
 
 
-def _trace_one(ks, frame):
+def _trace_one(ks, frame, cache=None):
     """The layers ks, which share one geometry and the city wall tracer's settings, and differ in the ray tracer's at
-    most: the city wall tracer, the slow part, runs once for them."""
-    if len(ks) == 1:
+    most: the city wall tracer, the slow part, runs once for them, or not at all when `cache` has its lines."""
+    if len(ks) == 1 and not cache:
         return [layer_lines(_LAYERS[ks[0]], frame)]
-    city = CW.lines(_LAYERS[ks[0]], frame, _want(_LAYERS[ks[0]]))
+    city = city_lines(_LAYERS[ks[0]], frame, cache)
     return [layer_lines(_LAYERS[k], frame, city) for k in ks]
 
 
@@ -264,15 +265,42 @@ def _alike(layers):
     return list(by.values())
 
 
+def city_lines(layer, frame, cache=None):
+    """CW.lines of a layer. With `cache` what it found is kept there and read back for the same triangles, cut, water,
+    frame, Tracing.city and code: a preview that only tries the ray tracer's settings does not repeat the slow part."""
+    want = _want(layer)
+    if not cache:
+        return CW.lines(layer, frame, want)
+    path = os.path.join(cache, f'{_digest(layer, frame, want.city, CITY_ARRAYS)}{CITY}')
+    try:
+        with open(path, 'rb') as fh:
+            lines, st, nat, pts, slope = pickle.load(fh)
+        os.utime(path)
+        return [C.Line(*x) for x in lines], {**st, 't': {}}, CW.floors(layer), None, nat, CW.Lean(pts, slope)
+    except (OSError, ValueError, TypeError, EOFError, pickle.UnpicklingError):
+        pass
+    got = lines, st, _, _, nat, lean = CW.lines(layer, frame, want)
+    atomic_write(path, pickle.dumps(([(ln.pts, ln.closed, ln.h, ln.kind) for ln in lines], st, nat, lean.pts,
+                                     lean.slope)))
+    return got
+
+
 KEPT = 12               # traces kept per map: two or three layers, a few trims back
+CITY = '.city'          # ... and as many of the city wall tracer's part alone, under this ending
+ARRAYS = ('tri', 'alpha', 'scenery', 'cut', 'walk', 'floor', 'water')
+CITY_ARRAYS = ('tri', 'alpha', 'scenery', 'cut', 'water')     # it never looks at the walkable floor
 
 
 def trace_digest(layer, frame):
     """What layer_lines' result depends on, as a digest: the layer's arrays (its walkable floor and every
     layer's among them), its settings, the frame's place and scale, the code."""
+    return _digest(layer, frame, layer.tracing, ARRAYS)
+
+
+def _digest(layer, frame, settings, arrays):
     r = frame['record']
-    h = hashlib.sha256(repr((frame['s'], r['off_x'], r['off_y'], layer.tracing)).encode())
-    for a in (layer.tri, layer.alpha, layer.scenery, layer.cut, layer.walk, layer.floor, getattr(layer, 'water', None)):
+    h = hashlib.sha256(repr((frame['s'], r['off_x'], r['off_y'], settings)).encode())
+    for a in (getattr(layer, k, None) for k in arrays):
         a = np.zeros(0) if a is None else np.ascontiguousarray(a)
         h.update(f'{a.dtype}{a.shape}'.encode() + a.tobytes())
     for p in (__file__, *(m.__file__ for m in (CW, C, K, D, RT, S, SH, smooth))):
@@ -299,7 +327,7 @@ def trace(layers, frame, workers=None, cache=None):
     paths = [os.path.join(cache, f'{trace_digest(lay, frame)}.pkl') for lay in layers]
     got = [_kept(p) for p in paths]
     todo = [k for k, g in enumerate(got) if g is None]
-    for k, (lines, st) in zip(todo, _trace([layers[k] for k in todo], frame, workers) if todo else ()):
+    for k, (lines, st) in zip(todo, _trace([layers[k] for k in todo], frame, workers, cache) if todo else ()):
         got[k] = (lines, st)
         atomic_write(paths[k], pickle.dumps(([(ln.pts, ln.closed, ln.h, ln.kind) for ln in lines], st)))
     def mtime(p):
@@ -307,16 +335,17 @@ def trace(layers, frame, workers=None, cache=None):
             return os.path.getmtime(p)
         except OSError:                           # another trace of the map removed it
             return 0.0
-    old = sorted(glob.glob(os.path.join(glob.escape(cache), '*.pkl')), key=mtime)[:-KEPT]
-    for p in set(old) - set(paths):
-        try:
-            os.remove(p)
-        except FileNotFoundError:
-            pass
+    for ending in ('.pkl', CITY):
+        old = sorted(glob.glob(os.path.join(glob.escape(cache), '*' + ending)), key=mtime)[:-KEPT]
+        for p in set(old) - set(paths):
+            try:
+                os.remove(p)
+            except FileNotFoundError:
+                pass
     return got
 
 
-def _trace(layers, frame, workers=None):
+def _trace(layers, frame, workers=None, cache=None):
     """[(lines, stats)] per layer, in order: one process a layer where the platform forks, else one after another."""
     global _LAYERS
     jobs = _alike(layers)
@@ -324,10 +353,10 @@ def _trace(layers, frame, workers=None):
     _LAYERS = layers
     try:
         if n < 2 or 'fork' not in multiprocessing.get_all_start_methods():
-            done = [_trace_one(ks, frame) for ks in jobs]
+            done = [_trace_one(ks, frame, cache) for ks in jobs]
         else:
             with concurrent.futures.ProcessPoolExecutor(n, mp_context=multiprocessing.get_context('fork')) as ex:
-                done = list(ex.map(_trace_one, jobs, [frame] * len(jobs)))
+                done = list(ex.map(_trace_one, jobs, [frame] * len(jobs), [cache] * len(jobs)))
     finally:
         _LAYERS = None
     got = {k: g for ks, res in zip(jobs, done) for k, g in zip(ks, res)}
