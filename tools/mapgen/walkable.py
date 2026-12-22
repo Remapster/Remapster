@@ -381,8 +381,9 @@ def classify_sides(ring, s, sel, cf, params, inside_h, obst=None, cols=None):
     step = cf.mu
     count = max(int(line.length / step), 4)
     dist = np.linspace(0, line.length, count, endpoint=False)
-    pts = shapely.get_coordinates(shapely.line_interpolate_point(line, dist))
-    nxt = shapely.get_coordinates(shapely.line_interpolate_point(line, np.minimum(dist + step / 2, line.length)))
+    coords = np.asarray(line.coords)
+    pts = along(coords, dist)
+    nxt = along(coords, np.minimum(dist + step / 2, line.length))
     tan = nxt - pts
     tan /= np.maximum(np.linalg.norm(tan, axis=1, keepdims=True), 1e-9)
     normal = np.stack([tan[:, 1], -tan[:, 0]], axis=1)
@@ -421,6 +422,24 @@ def classify_sides(ring, s, sel, cf, params, inside_h, obst=None, cols=None):
             if seg.geom_type == 'LineString' and seg.length > 0:
                 out.append((str(side[start]), seg))
             start = k
+    return out
+
+
+def along(coords, dist):
+    """The points at distances 0 <= dist <= length along a line: shapely.line_interpolate_point to the bit, but GEOS
+    walks the line from its start for every distance, which is quadratic on a long ring (111's glacier)."""
+    d = np.diff(coords, axis=0)
+    seg = np.sqrt(d[:, 0] * d[:, 0] + d[:, 1] * d[:, 1])
+    end = np.cumsum(seg)                            # summed in order, as GEOS sums them
+    k = np.searchsorted(end, dist, 'right')         # the first segment that ends past the distance
+    out = np.repeat(coords[-1:], len(dist), axis=0)  # past the last one: the line's end
+    on = (k < len(seg)) & (dist > 0)
+    k = k[on]
+    with np.errstate(divide='ignore', invalid='ignore'):
+        frac = (dist[on] - np.where(k > 0, end[k - 1], 0.0)) / seg[k]
+    p0, p1 = coords[k], coords[k + 1]
+    out[on] = np.where((frac <= 0)[:, None], p0, np.where((frac >= 1)[:, None], p1, (p1 - p0) * frac[:, None] + p0))
+    out[dist <= 0] = coords[0]
     return out
 
 

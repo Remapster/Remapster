@@ -299,5 +299,16 @@ class PureTests(unittest.TestCase):
         self.assertTrue(Point(1.1, 510.9).within(cf.mask_polygon(i, j)))
 
 
+    def test_along_is_line_interpolate_point_to_the_bit(self):
+        rng = np.random.default_rng(3)
+        ring = np.cumsum(rng.normal(0, 3, (400, 2)), axis=0)
+        ring = np.vstack([ring, ring[5:6], ring[:1]])          # a repeated vertex (a zero-length segment) and closed
+        line = LineString(ring)
+        dist = np.r_[0.0, rng.uniform(0, line.length, 3000), line.length, line.length + 1,
+                     np.linspace(0, line.length, 500)]
+        want = shapely.get_coordinates(shapely.line_interpolate_point(line, dist))
+        self.assertTrue(np.array_equal(walkable.along(np.asarray(line.coords), dist), want))
+
+
 if __name__ == '__main__':
     unittest.main()
