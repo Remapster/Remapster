@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "eb667a0546c146238af451e5621c20feff96ca6e",
+    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
+    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
+    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d46bede366306cb97231702fd1fc1dae434edb1e",
+    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
+    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
+    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shoals-not-floor",
+   "text": "The two pale strips in the harbour (G-7 to G-11 and J-7 to K-11) and the south-east shore (N-13 to O-15) are holes in the water with a water-edge line, not floor. The game map shows them as pale shallows; the data has sea floor there, with a thin ridge round each that I traced the lines from. Same for the four small islets (B-10, F-9, G-11, N-14).",
+   "applies_to": {
+    "box": [
+     720,
+     780,
+     1430,
+     1350
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "sea-southwest-cut",
+   "text": "South of y 1721 west of the coast the data ends. I stopped the sea at a line that carries the coast on to the map's south edge (about x 230 to 150), so the corner reads as land, as on the game map. It is a guess.",
+   "applies_to": {
+    "box": [
+     64,
+     1721,
+     240,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "gold-over-rooms",
+   "text": "Gold fills (rm-f-building) follow the game map: the warehouses, the Fishmonger Landing warehouse, the Consulate, the Orastery hall and terrace, the Fishermen's Guild ship deck, the three shop ships and the Air Travel Agency. Each fill is cut back off the walls and off the room outlines, so the outlines still show as thin lines through the gold.",
+   "applies_to": {
+    "box": [
+     380,
+     620,
+     1700,
+     1250
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "labels-on-sea",
+   "text": "Orastery, Fishermen's Guild, the three shop names, Air Travel Agency and Lighthouse sit on the sea, where the game map prints them. The shop leaders cross the cabin outline and the ship's hull wall: each cabin lies inside its ship, so no leader can reach it across only one line. The Consulate, Warehouse and Orastery leaders also cross the yard or square edge plus the building's own wall.",
+   "applies_to": {
+    "box": [
+     300,
+     380,
+     1850,
+     1460
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "lighthouse-tower",
+   "text": "The lighthouse tower is missing from the data. I drew it as a landmark from the game map (the octagonal terrace, an inner octagon and a round tower) at the middle of the octagon in the texture map, about (1460, 1880).",
+   "applies_to": {
+    "box": [
+     1400,
+     1820,
+     1520,
+     1940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "eb667a0546c146238af451e5621c20feff96ca6e",
+    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
+    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
+    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+   },
+   "outputs": {
+    "decor.svg": "e818e62cef336c950b354a923c44b519cdcfb7d6",
+    "labels.json": "5d2f1f36c70257078445d02e65bd99f1becd95fb"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "d46bede366306cb97231702fd1fc1dae434edb1e",
+    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
+    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
+    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+   },
+   "outputs": {
+    "decor.svg": "adaff2491032c23a4c7816522045d3226088e936",
+    "labels.json": "72299a7fe372f1b7906212f83c8e5525f9d93fa1"
+   }
+  }
+ ]
+}

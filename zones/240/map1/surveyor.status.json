@@ -1,0 +1,143 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-21",
+   "what": "extract cover passed (street 0.993, upper 0.996, rooms 0.995, holds 1.000; all floor 0.993); marked not floor, in none of these shares: 353.1 m.u.² of reached floor: upper.ops[1] 324 (the warehouse roof at Fishmonger Landing: a thatched roof level with the cliff top, not a floor); upper.ops[2] 16.3 (the crown of the palm by the Fishermen Guild pier); upper.ops[3] 4.7 (ornaments on the Consulate of Bastok roof); upper.ops[4] 8 (lamp posts at the top of the Orastery stairs); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
+    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "layers",
+   "text": "Four layers. street: all level-0 floor of the zone, with the tree canopy, roofs and arches cut 3 yalm over the floor; the Orastery and the Air Travel Agency stand whole there, with their terrace and roof. upper: the same cut, shows the level-1 floors (the Orastery terrace, the Air Travel Agency roof terrace and its stair, the ships' decks). rooms: every room (sub-area), with the shells of the Orastery and of the Air Travel Agency dropped, so their inner floors show. holds: the lower storeys of the ships' cabins (sa412, sa413) and of the lighthouse room (sa416), under their own upper floors, cut at 4.9 yalm.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "orastery-rooms",
+   "text": "The Orastery's walkable round terrace (level 1, 4.6 to 11 yalm) lies over its interior sa411. Draw the terrace from upper and the interior from rooms.",
+   "applies_to": {
+    "box": [
+     136,
+     204,
+     165,
+     241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "agency-roof",
+   "text": "The Air Travel Agency (sa408, sa409) has a flat roof terrace at 12 to 13 yalm, reached by a stone stair along its east side; it lies over both rooms. Draw the roof from upper, the rooms from rooms.",
+   "applies_to": {
+    "box": [
+     390,
+     197,
+     424,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "warehouse-roof",
+   "text": "The thatched roof of the warehouse at Fishmonger Landing (20.55 yalm) is marked notfloor: the walk data reaches it only because it is level with the cliff top behind it. The warehouse floor under it (about 4 yalm) is street floor and shows in street.",
+   "applies_to": {
+    "box": [
+     100,
+     186,
+     115,
+     210
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "ship-cabins",
+   "text": "The Fishermen's Guild ship (sa412) and the three shop ships at the long pier (sa413) each hold a cabin with a lower storey near 3 yalm under a deck near 5.5 yalm. The lower storey is in holds, the deck in rooms and upper. sa413 shows 97%: a few cells under the cabin walls stay hidden.",
+   "applies_to": {
+    "box": [
+     92,
+     238,
+     258,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "lighthouse-room",
+   "text": "The lighthouse room sa416 has two storeys of its own, at 2.5 and 6.4 yalm. The upper one shows in rooms, the lower one in holds.",
+   "applies_to": {
+    "sub_area": 416
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "removed-from-gamemap",
+   "text": "The trim removes nothing the game map draws, except in the rooms and holds layers: the shells of the Orastery and the Air Travel Agency (their floors are under them), and the cabin decks of the ships and the lighthouse room's upper storey (lower storeys under them). The street and upper layers keep these buildings whole.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
+    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+   },
+   "outputs": {
+    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e"
+   }
+  }
+ ]
+}
