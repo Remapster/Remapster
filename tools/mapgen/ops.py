@@ -25,6 +25,7 @@ from . import notes as N
 from . import picture
 from . import sandbox as S
 from .bundle import SETTINGS, WORK_KEY, local_settings, work_root
+from .osys import free_gb
 
 NEED_GB = 10                                # free memory a heavy step may take (its cap on the shared machine)
 OLD_KEYS = {'owner': 'editor', 'ownerName': 'editorName', 'ownerEmail': 'editorEmail'}     # of before 2026-12-22
@@ -165,18 +166,6 @@ def _recast(repo):
     if os.path.getmtime(path) < os.path.getmtime(bake.BAKE_SRC):
         return WARN, f'{bake.BAKE_BIN} is older than its source: the next bake builds it again'
     return OK, bake.BAKE_BIN
-
-
-def free_gb(path='/proc/meminfo'):
-    """Memory a new process can have, in GB, or None where the system does not say."""
-    try:
-        with open(path, encoding='ascii') as fh:
-            for line in fh:
-                if line.startswith('MemAvailable:'):
-                    return int(line.split()[1]) * 1024 / 1000 ** 3
-    except OSError:
-        pass
-    return None
 
 
 def _memory():

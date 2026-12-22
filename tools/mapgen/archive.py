@@ -38,7 +38,7 @@ import shutil
 import subprocess
 import tarfile
 
-from . import filteruse, zonefile
+from . import filteruse, osys, zonefile
 from .bundle import Bundle, local_settings, work_root
 from .imgio import atomic_write
 
@@ -238,11 +238,10 @@ def put_back(bundle):
 
 def _clear_torn(repo):
     """Remove what an archiving that was stopped left in archive/ (<name>.tar.xz.tmp<pid>), with the lock held."""
-    from .run import _process
     folder = archive_dir(repo)
     for n in os.listdir(folder) if os.path.isdir(folder) else []:
         m = re.search(r'\.tar\.xz\.tmp(\d+)$', n)
-        if m and (int(m[1]) == os.getpid() or _process(int(m[1])) is None):
+        if m and (int(m[1]) == os.getpid() or osys.started(int(m[1])) is None):
             os.remove(os.path.join(folder, n))
 
 
@@ -348,7 +347,7 @@ def _finish(bundle, src, today=None):
             raise tarfile.TarError('something was written there meanwhile')
         filteruse.keep(src, folder)
         atomic_write(mark, os.path.basename(path))    # if it has that name, it is whole: `recover` makes no second one
-        os.replace(tmp, path)
+        osys.replace(tmp, path)
         _sync(folder)
         done = True
     except (tarfile.TarError, lzma.LZMAError, OSError, EOFError) as e:

@@ -24,8 +24,9 @@ import time
 
 from . import config as C
 from . import limits as L
+from . import osys
 
-FOLDER = '/tmp/remapster-agents'
+FOLDER = os.path.join(osys.machine_dir(), 'remapster-agents')
 POLL = 1.0                                  # seconds between two looks for a place
 GRACE = 30.0                                # seconds a crashed session's place is kept for its retry
 WORKING, WAITING, KEPT = 'working', 'waiting', 'kept'
@@ -35,18 +36,17 @@ def folder(repo='.'):
     return os.path.expanduser(C.local(repo, 'agentPlaces', FOLDER))
 
 
-@contextlib.contextmanager
+def _guard(top):
+    """The folder's own lock: whoever reads, takes or gives up a ticket holds it."""
+    return os.path.join(top, 'lock')
+
+
 def _mutex(top):
-    import fcntl
-    os.makedirs(top, exist_ok=True)
-    with open(os.path.join(top, 'lock'), 'a') as fh:
-        fcntl.flock(fh, fcntl.LOCK_EX)
-        yield
+    return osys.lock(_guard(top))
 
 
 def _scan(top):
     """The live tickets in their order, those of dead owners removed. Under _mutex."""
-    import fcntl
     out = []
     for name in sorted(os.listdir(top)):
         if not name.endswith('.json'):
@@ -57,9 +57,7 @@ def _scan(top):
                 x = json.load(fh)
             except ValueError:
                 x = {}
-            try:
-                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
+            if not osys.grab(fh, wait=False):
                 out.append({'state': WORKING, **x, 'name': name})       # one that does not read still has its owner
                 continue
             x.setdefault('ended', time.time_ns())
@@ -118,10 +116,6 @@ def limited(repo='.', who=None, model=None):
 
 def look(repo='.'):
     """{working: [ticket], waiting: [ticket, the next first]} of the machine now."""
-    try:
-        import fcntl                              # noqa: F401
-    except ImportError:                           # Windows: mg starts no session there
-        return {WORKING: [], WAITING: []}
     top = folder(repo)
     found = []
     if os.path.isdir(top):
@@ -131,15 +125,15 @@ def look(repo='.'):
 
 
 class Place:
-    """A ticket of this process. `fh` is its open file: whoever has a copy of it holds the ticket."""
+    """A ticket of this process. `fh` is its open file: whoever has a copy of it holds the ticket. `guard`: _guard's path, for
+    the session that takes it over (osys.launch_session)."""
     def __init__(self, top, about, first=None, queued=None):
-        import fcntl
-        self.top, self.about = top, about
+        self.top, self.about, self.guard = top, about, _guard(top)
         with _mutex(top):
             ended = _drop(top, about.get('root')) if first else None
             self.name = f'{_name(ended or first or queued or time.time_ns(), bool(first))}-{os.getpid()}.json'
             self.fh = open(os.path.join(top, self.name), 'w+', encoding='utf-8')
-            fcntl.flock(self.fh, fcntl.LOCK_EX)
+            osys.grab(self.fh)
             self._put(state=WAITING, since=time.time(), pid=os.getpid())
 
     def _put(self, **now):
@@ -183,16 +177,12 @@ class Place:
 
 def take(repo, about, waits=lambda n, limit, ahead: None, first=None, look=lambda: None, usage=lambda x: None,
          hurry=lambda: False, queued=None):
-    """A Place for a session, once it is its turn; None where there are no locks (Windows). `about`: what the ticket says
+    """A Place for a session, once it is its turn. `about`: what the ticket says
     ({map, role, round, root, repo}, and account and model where a usage limit counts). `first`: for a retry, when its session crashed (time_ns); it goes before all who wait.
     `queued`: its place in the line (time_ns) when that is not now: a zone's maps are in line since their run began.
     `waits` is called when it begins to wait for a place, `usage` with the entry when it begins to wait for a usage limit,
     and `look` before every look: what it raises ends the wait. `hurry()`: try in spite of a usage limit. `maxAgents` is
     read again at every look: a change of it holds at once."""
-    try:
-        import fcntl                              # noqa: F401
-    except ImportError:
-        return None
     limit, told = C.value(repo, 'maxAgents'), None
     look()
     place = Place(folder(repo), dict(about), first, queued)

@@ -69,6 +69,7 @@ from . import draw as D
 from . import imgio
 from . import layout as LY
 from . import made as MADE
+from . import osys
 from . import svgread as SR
 from . import tone as TN
 from .bundle import file_hash, polygons
@@ -1629,7 +1630,7 @@ def keep_shading(folder, path, got):
         fd, tmp = tempfile.mkstemp(dir=folder, prefix=os.path.basename(path) + '.', suffix='.tmp')
         with os.fdopen(fd, 'wb') as fh:
             pickle.dump(got, fh, protocol=pickle.HIGHEST_PROTOCOL)
-        os.replace(tmp, path)
+        osys.replace(tmp, path)
     except Exception as e:
         log.warning(f'compose: the shading was not kept ({type(e).__name__}: {e})')
         return
@@ -1775,14 +1776,14 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         svg_path = os.path.join(sandbox, 'preview', 'map.svg')     # for `ximap ... --maps map` at any zoom
         tmp = svg_path + '.tmp'
         etree.ElementTree(root).write(tmp, xml_declaration=True, encoding='UTF-8')
-        os.replace(tmp, svg_path)
+        osys.replace(tmp, svg_path)
         render_png(svg_path, png_path, size)
         out = png_path
     else:
         svg_path = zone_svg
         tmp = svg_path + '.tmp'
         etree.ElementTree(root).write(tmp, xml_declaration=True, encoding='UTF-8')
-        os.replace(tmp, svg_path)
+        osys.replace(tmp, svg_path)
         render_png(svg_path, os.path.join(bundle.zone, 'map.png'), size)
         out = svg_path
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()),

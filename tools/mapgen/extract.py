@@ -67,6 +67,7 @@ from . import bake as B, imgio, reach as R
 from . import leftout as LO
 from . import made as MADE
 from . import notfloor as NF
+from . import osys
 from . import zonefile
 from .agent import ximap as XI
 from .bundle import Bundle
@@ -331,7 +332,7 @@ def keep_cut(path, cut):
     try:
         with os.fdopen(fd, 'wb') as fh:
             np.savez(fh, cut=cut)
-        os.replace(tmp, path)
+        osys.replace(tmp, path)
     except BaseException:
         with contextlib.suppress(OSError):
             os.remove(tmp)

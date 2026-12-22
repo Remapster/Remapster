@@ -93,6 +93,7 @@ from dataclasses import dataclass, field
 
 from . import history as H
 from . import layout as LY
+from . import osys
 from . import sandgit as SG
 from . import zonefile
 from .imgio import atomic_write, json_text
@@ -885,7 +886,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
                 if old_walls != prev:             # the ids in out/ are of this trace, not the last run's
                     shutil.copyfile(cur, old_walls)
             os.makedirs(os.path.dirname(cur), exist_ok=True)
-            os.replace(new, cur)
+            osys.replace(new, cur)
     edits = {}
     applied, kept, deleted = (st.setdefault(x, v) for x, v in (('applied', {}), ('kept', {}), ('deleted', [])))
 
@@ -982,7 +983,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
             with open(tmp, 'wb') as fh:
                 fh.write(text)
             os.chmod(tmp, 0o644)
-            os.replace(tmp, p)
+            osys.replace(tmp, p)
         mine = f', yours is {kept[name]}' if name in kept else ''
         if known:
             edits[name] = (f'{name} (an editor changed it in zones/ since your last run; out/{name} is now that '
@@ -1898,7 +1899,7 @@ def _copy_out(bundle, folder, R, handed, what, accepted=None, repo='.', measured
             with open(tmp, 'wb') as fh:
                 fh.write(data)
             os.chmod(tmp, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
-            os.replace(tmp, dst)
+            osys.replace(tmp, dst)
             copied.append(name)
     from . import session as SN
     took = {n: git_blob(os.path.join(bundle.zone, n)) for n in copied}

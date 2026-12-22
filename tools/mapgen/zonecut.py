@@ -55,6 +55,7 @@ from . import bake as B
 from . import collision as C
 from . import geopatch as G
 from . import mmb as M
+from . import osys
 from . import reach as R
 from . import zonefile
 from .bundle import work_root
@@ -818,7 +819,7 @@ def _replace(path, write):
     tmp = f'{root}.{os.getpid()}.tmp{ext}'
     try:
         write(tmp)
-        os.replace(tmp, path)
+        osys.replace(tmp, path)
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
