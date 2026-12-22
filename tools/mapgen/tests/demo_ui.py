@@ -1,4 +1,4 @@
-"""python -m tools.mapgen.tests.demo_ui [SECONDS] [--maps N] [--crash K] [--limit S]: rehearsal runs for `mapgen ui` to
+"""python -m tools.mapgen.tests.demo_ui [SECONDS] [--maps N | --zone N] [--crash K] [--limit S]: rehearsal runs for `mapgen ui` to
 show. The synthetic map of test_run in a temporary checkout, the fake launcher holding each role session SECONDS (default
 20) while it edits its SVG a step at a time (the surveyor the traced walls.svg, the cartographer drawing.svg, the
 decorator decor.svg) and leaves pictures in its views/ and preview/; compose held COMPOSE seconds; four reviews (one
@@ -11,12 +11,17 @@ has a model write them.
 second apart. Their sessions take places as claude -p's do, at most 4 at once, from one places folder of their own (not
 the machine's), so the rest wait in the queue. `--crash K`: the first session of map K's cartographer crashes two
 thirds of the way in, and is retried. `--limit S`: after a session and a half, a usage limit of the account for S
-seconds holds up every session that has not started, a retry too."""
+seconds holds up every session that has not started, a retry too.
+
+`--zone N`: a zone of N maps (2 or more), 900/1 to 900/N, in one checkout, run as `mapgen run 900` runs it (zonerun.py),
+with PLACES places of their own; then its zone review, which sends 900/1 back with a med finding (900/2 gets a low one),
+900/1's loop of fixes and its review, and a second zone review that finds it fixed."""
 import argparse
 import json
 import logging
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -36,6 +41,7 @@ from tools.mapgen.tests import test_sandbox as TS
 ARGS = argparse.ArgumentParser(description=__doc__)
 ARGS.add_argument('hold', nargs='?', type=float, default=20.0, help='seconds each role session works')
 ARGS.add_argument('--maps', type=int, help='maps of one zone, run at once')
+ARGS.add_argument('--zone', type=int, help='maps of one zone, run as a zone run with its zone review')
 ARGS.add_argument('--crash', type=int, help='the map whose first cartographer session crashes')
 ARGS.add_argument('--limit', type=float, help='seconds of a usage limit that begins after a session and a half')
 ARGS.add_argument('--one', type=int, help=argparse.SUPPRESS)          # a child: this map only
@@ -219,6 +225,43 @@ def one(k=None):
     print(f'ended with {code}; the checkout stays: {t.root}', flush=True)
 
 
+def zone(n):
+    """A zone run of n maps and its zone review (--zone)."""
+    from tools.mapgen import zonereview as Z, zonerun as ZR
+    from tools.mapgen.tests import test_review as TV, test_zonerun as TZ
+    U.LAUNCHERS[U.Fake.name] = Slow
+    A.places = tempfile.mkdtemp(prefix='demo-places-')
+    TZ.Zone.IDS = tuple(range(1, n + 1))
+    t = TZ.Zone('setUp')
+    t.compose = lambda bundle: (time.sleep(COMPOSE), T.Base.compose(t, bundle))[1]      # the stand-in, held a while
+    t.setUp()
+    shutil.rmtree(t.b.root)                       # the fixture's map 900/0, not of this zone
+    with open(os.path.join(t.root, 'local.settings.json'), encoding='utf-8') as fh:
+        st = json.load(fh)
+    atomic_write(os.path.join(t.root, 'local.settings.json'), json.dumps(
+        {**st, 'agentPlaces': A.places, 'maxAgents': PLACES, 'progressEvery': HOLD / 6,
+         'progressModel': local_settings(T.REPO).get('progressModel', False)}))
+    t.zone_says(1, [TZ.on('900/1', TZ.MED), TZ.on('900/2', TZ.LOW)])
+    t.can('reviewer', 2, 1, **{'review-delta.json': json.dumps(TV.delta(changes=T.FIXED))})
+    t.zone_says(2, changes=[{'id': 'F001', 'status': 'fixed', 'why': 'the stairs meet now'}])
+    z = ZR.ZoneBundle('900', t.root)
+    for b in [*ZR.maps_of('900', t.root), z]:
+        U.launcher_of(b, 'fake', os.path.join(t.canned.name, os.path.basename(b.root)), t.root)
+
+    def step(b, say):
+        code, lines = U.run(b, t.root, launcher=Slow(), pin=False, lean=True)
+        for x in lines:
+            say(x)
+        return code
+    ui.register(t.root, ui.paths(T.REPO)[1])
+    got, _ = ui.ensure(T.REPO)
+    print(f'ui: {got}\ncheckout: {t.root}\nplaces: {A.places}\nzone run: {z.root}', flush=True)
+    code = ZR.run('900', t.root, step=step, launcher=Slow(), pin=False, poll=0.5,
+                  say=lambda text, **kw: print(text, flush=True))
+    print(f'ended with {code}; the zone review: {[r.get("sent") or r.get("end") for r in TZ.F.load(z)["rounds"]]} '
+          f'(at most {Z.ROUNDS}); the checkout stays: {t.root}', flush=True)
+
+
 def many():
     """A.maps maps at once, a process each, with places of their own; the usage limit of --limit."""
     places = tempfile.mkdtemp(prefix='demo-places-')
@@ -242,6 +285,8 @@ if __name__ == '__main__':
     logging.basicConfig()
     if A.one is not None:
         one(A.one)
+    elif A.zone:
+        zone(A.zone)
     elif A.maps:
         many()
     else:
