@@ -47,7 +47,7 @@ Both commands can be stopped and run again at any time. Never wrap them in the m
 2. `./mg run 9`, in the background. It cuts the zone, runs every map that needs drawing side by side, then the zone review, and returns when all is done (exit 0) or something needs you (exit 1). Finished maps are not drawn again.
 3. `./mg next 9` says how each map stands and why one failed. A failed map holds up no other. Put it right as below, with its own key (`9/3`), then `./mg run 9/3` while the zone runs, or `./mg run 9` after it has ended: it goes on with what is left.
 4. `./mg stop 9` stops the zone, `./mg stop 9/3` one map. `./mg run 9` goes on.
-5. One pull request for the zone, below. The text is `$(./mg workdir)/runs/9/zone/pr/body.md`, the title `Map generation: <zone name> (9)`. It names the maps that are not finished; their files on the branch are drafts. Ask the owner whether to open it with a map missing.
+5. One pull request for the zone, below. The text is `$(./mg workdir)/runs/9/zone/pr/body.md`, the title `Map generation: <zone name> (9)`. It shows the maps that changed and names those that are not finished; their files on the branch are drafts. Ask the owner whether to open it with a map missing.
 
 The zone reviewer looks at all finished maps together and can send some back, for one round of fixes and one review each, at most 8 times. A low finding goes back once, and only when a worse one sends maps back anyway. Its findings are in `zones/9/review.json`: `./mg findings list 9 --open`, and `./mg findings reply 9 F003 --by WHO --text T` for a person's word. What stays open is in the pull request and does not hold it up.
 
@@ -79,13 +79,13 @@ The owner's: findings for `data` and `compose`, findings still open at the end (
 
 ## Commits
 
-mg commits the map's files after every role, compose and review, and the review sheets at the end. It takes your changes in the map's folder with the next step. Commit by hand only notes or replies added after the run ended, when you do not run it again; the `git` line of `./mg doctor` says who such a commit is by.
+mg commits the map's files after every role, compose and review, and the map's picture at the end. It takes your changes in the map's folder with the next step. Commit by hand only notes or replies added after the run ended, when you do not run it again; the `git` line of `./mg doctor` says who such a commit is by.
 
 Never commit anything from the work root: renders are Square Enix data. Tool fixes never go on a map's branch.
 
 ## The pull request
 
-1. Push the branch. `gh pr create --title "Map generation: <zone name> (<map key>)" --body-file <run>/pr/body.md`, with your signature added to the body. `<run>` is `$(./mg workdir)/runs/<zone>/<id>`.
+1. Push the branch first: the text shows the picture of each changed map from the pushed commit. `gh pr create --title "Map generation: <zone name> (<map key>)" --body-file <run>/pr/body.md`, with your signature added to the body. `<run>` is `$(./mg workdir)/runs/<zone>/<id>`.
 2. `./mg notes <map>` must be clean. It lists the outputs that are not on `origin/master` as pending.
 3. Leave the run folder: changes asked for in the review go on in the same sessions.
 
@@ -115,6 +115,6 @@ Ask the owner first when the map is already on `master`.
 | `./mg stale <map>` | roles whose inputs changed since they ran, and what waits for the owner's merge |
 | `./mg archive <map>` | archive one run by hand |
 | `./mg check <map>` | the report against the game's map and the criteria, only when someone asks for it |
-| `./mg sheets <map>` | the review sheets again |
+| `./mg picture <map>` | the map's picture again, `zones/<zone>/<id>/renders/map.webp` |
 
 How a run works inside: `docs/mapgen/SPEC.md`, sections 27 and 29.

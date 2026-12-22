@@ -33,7 +33,7 @@ goes on at once.
 one lock shared by the machine: `heavyLock` in local.settings.json, default /tmp/remapster-heavy.lock. Do not wrap
 `mapgen run` or `wait` in that lock yourself: they would wait for each other.
 `maxHeavyJobs` (config.py) lets more than one run at once: the second takes <heavyLock>.2, and so on.
-The light steps (compose, a zone's review sheets, the reviewer's cells: seconds) do not wait for it. They have a limit of
+The light steps (compose, the pictures of a zone's maps, the reviewer's cells: seconds) do not wait for it. They have a limit of
 their own, `maxLightJobs` at once, <heavyLock>.light and <heavyLock>.light.2 (advance.light). The cells of the largest maps
 take as much as a heavy step, 4.9 GB on 111, so only one of the light steps at work cuts cells (<heavyLock>.cells).
 
@@ -57,10 +57,8 @@ from . import advance as A
 from . import config as C
 from . import cost
 from . import limits as L
-from . import notes as N
 from . import places as PL
 from . import progress as P
-from . import review as R
 from . import sandbox as S
 from . import session as SN
 from .bundle import local_settings
@@ -956,41 +954,7 @@ def write_timings(bundle):
     return tsv, md
 
 
-def tracing_md(bundle):
-    """The pull request's section on the trim's wall-tracing settings: nothing when every layer has the defaults."""
-    from .extract import TRIM
-    from .geolines import settings as TS
-    path = os.path.join(bundle.zone, TRIM)
-    if not os.path.exists(path):
-        return []
-    with open(path, encoding='utf-8') as fh:
-        got = TS.trim_changes(json.load(fh))
-    return ['', '### Wall tracing settings', '', *(f'- {k}: {TS.text(v)} (the rest as the defaults)'
-                                                  for k, v in got.items())] if got else []
-
-
 def write_pr(bundle):
-    """pr/body.md: what the map's pull request says of the run (B.4): how it ended, the findings, what the coordinator
-    let through or decided, the times and the session ids. Returns its path."""
-    from . import findings as F
-    doc = SN.load(bundle)
-    write_timings(bundle)
-    out = [f'The run ended: {(doc.get("end") or {}).get("how", "not yet")}.', '', F.render_pr(F.load(bundle)).rstrip()]
-    acc = R.accepted_md(bundle)
-    if acc:
-        out += ['', '### Failures let through', '', *acc]
-    if R.raised_md(bundle):
-        out += ['', '### More extra runs', '', *R.raised_md(bundle)]
-    told = [(r, e) for r in N.ROLES for e in N.handoff(bundle, r) if N.OWNER in e.get('for', [])]
-    if told:
-        out += ['', '### From the roles, for the owner', ''] + [f'- {r}, {e["id"]}: {e["text"]}' for r, e in told]
-    if doc.get('decisions'):
-        out += ['', '### Decisions', ''] + [f'- {d["by"]}, {d["at"]}: {d["what"]} ({d["why"]})' for d in doc['decisions']]
-    out += tracing_md(bundle)
-    out += ['', '### Time', '', timings_md(bundle).rstrip(), '', '### Sessions', '']
-    out += [f'- {role}: {x.get("session") or x.get("agent_id") or "not recorded"}, {len(x["runs"])} runs'
-            for role, x in sorted(doc.get('roles', {}).items(), key=lambda kv: S.ORDER.index(kv[0]))]
-    out += [f'- {w["at"]}: {w["what"]}' for w in doc.get('warnings', [])]
-    path = os.path.join(bundle.root, 'pr', 'body.md')
-    atomic_write(path, '\n'.join(out) + '\n')
-    return path
+    """pr/body.md: the text of the map's pull request (prtext.py). Returns its path."""
+    from . import prtext
+    return prtext.write_map(bundle)

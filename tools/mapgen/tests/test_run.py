@@ -39,7 +39,7 @@ FIXED = [{'id': 'F001', 'status': 'fixed', 'why': 'drawn'}]
 
 
 class Base(unittest.TestCase):
-    """A map with its data and no role's work, in a git repository; check, sheets, the cell pictures, the trim's replay
+    """A map with its data and no role's work, in a git repository; check, the map's picture, the cell pictures, the trim's replay
     and the composing itself are stand-ins."""
     def setUp(self):
         self.repo = TC.TempRepo().__enter__()
@@ -174,12 +174,11 @@ class Loops(Base):
         self.assertNotIn('compose_s_next', SN.load(self.b))
         with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:
             body = fh.read()
-        for word in ('The run ended: review 2: no open med+.', 'Open lows, for the owner', 'Data and compose findings',
-                     'fake-cartographer, 2 runs', '| cartographer | 2 |'):
+        for word in ('The run ended: review 2: no open med+.', '(low, cartographer, ', '(high, data, A-1)', '| Cartographer | 2 |'):
             self.assertIn(word, body)
         self.assertEqual(self.step(), 0)                                   # nothing more to do, and nothing done twice
         self.assertFalse([x for x in self.said if x.startswith('check')])          # a report only on request
-        self.assertEqual(sum(x.startswith('sheets') for x in self.said), 1)
+        self.assertEqual(sum(x.startswith('picture') for x in self.said), 1)
 
     def test_answers_and_handoffs_reach_those_they_are_for(self):
         """Tooling plan C.3, G16: a role's replies land in findings.json and the reviewer's message names them; what
@@ -806,7 +805,7 @@ class Loops(Base):
 
 
 class LightSteps(Base):
-    """compose, the reviewer's cells and a zone's sheets do not wait for the heavy lock (232 and 173, 2026-12-22:
+    """compose, the reviewer's cells and the pictures of a zone's maps do not wait for the heavy lock (232 and 173, 2026-12-22:
     294 s of waiting for 3.6 s of work). They have a small limit of their own."""
 
     def settings(self, **more):
@@ -840,7 +839,7 @@ class LightSteps(Base):
                                                                                # cells
         self.assertEqual(len(took), 3)
         took.clear()
-        for several in (False, True):                                          # the sheets
+        for several in (False, True):                                          # the picture
             with mock.patch('tools.mapgen.advance._several', return_value=several), \
                     mock.patch('tools.mapgen.advance.commit', return_value=None):
                 A.wrap_up(self.b, {}, out, self.root, U.unless_stopped(self.b, heavy))

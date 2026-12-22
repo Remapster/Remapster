@@ -20,6 +20,7 @@ import tempfile
 from . import advance as A
 from . import config as C
 from . import notes as N
+from . import picture
 from . import sandbox as S
 from .bundle import SETTINGS, WORK_KEY, local_settings, work_root
 
@@ -161,10 +162,10 @@ def doctor(repo='.', smoke=False):
 # ---- fresh ----------------------------------------------------------------------------------------------------------
 
 def made(bundle, hand=()):
-    """Patterns in the map's folder of the files its runs make, not people: the roles' outputs, the composed map (unless
+    """Patterns in the map's folder of the files its runs make, not people: the roles' outputs, the composed map and its picture (unless
     people drew in it: `hand`), notes/<role>.md and the status files."""
     files = [S.checked_in(bundle, r) for r in N.NOTE_ROLES] + [N.status_path(bundle, r) for r in N.NOTE_ROLES]
-    return [n for r in N.ROLES for n in S.ROLES[r].made] + ([] if hand else ['map.svg']) + \
+    return [n for r in N.ROLES for n in S.ROLES[r].made] + ([] if hand else ['map.svg', picture.FILE]) + \
         [os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in files]
 
 

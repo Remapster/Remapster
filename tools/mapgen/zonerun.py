@@ -14,7 +14,7 @@ reviewer's, as a map's are its roles'. `zone-run.json` is the zone run's own rec
 
 `state` of the zone: cut, maps, review, then ended (with or without failed maps), stopped or failed (`why`). `state` of a map: waiting (its
 data stages come later), running, finished, failed, stopped, or `no run` (zone.json's marks), with `why`. `review`: the
-round at work or the last one, and `end`, why no other follows. What a running map waits for is where it is for every map:
+round at work or the last one, and `end`, why no other follows. `ends`: when it had ended, each time. What a running map waits for is where it is for every map:
 its ticket and its run.json.
 """
 import collections
@@ -31,12 +31,10 @@ from . import advance as A
 from . import config as C
 from . import findings as F
 from . import places as PL
-from . import review as R
 from . import run as U
 from . import session as SN
 from . import zonefile
 from . import zonereview as Z
-from .brief import zone_title
 from .bundle import ZONES_DIR, Bundle, work_root
 from .imgio import atomic_write, json_text
 
@@ -44,7 +42,6 @@ FORMAT, FILE = 'remapster-zone-run/1', 'zone-run.json'
 FOLDER = 'zone'                             # runs/<zone>/zone/
 WAITING, RUNNING, FINISHED, FAILED, STOPPED, NONE = 'waiting', 'running', 'finished', 'failed', 'stopped', 'no run'
 BUSY = 'stop: another `mapgen run` is at work on this map'
-BODY = 60_000                               # characters of a pull request's text; GitHub takes 65,536
 
 
 class ZoneBundle(Bundle):
@@ -278,7 +275,8 @@ class ZoneRun:
             why = SN.crashed(z, e) if isinstance(e, Exception) else str(e)
         left = [b.map for b in self.maps if self.doc['maps'].get(b.map, {}).get('state') != FINISHED]
         state = STOPPED if self.stopped() else 'ended' if why is None else FAILED
-        self.put(state=state, why=why, pid=None, ended=SN.now())
+        at = SN.now()
+        self.put(state=state, why=why, pid=None, ended=at, **({'ends': [*self.doc.get('ends', []), at]} if state == 'ended' else {}))
         if state != STOPPED:
             self.say(f'zone {z.map}: the PR\'s text: {write_pr(z, self.maps, self.doc)}')
         if why:
@@ -339,52 +337,6 @@ def status(zone, repo='.'):
 # ---- the pull request -----------------------------------------------------------------------------------------------------
 
 def write_pr(z, maps, state):
-    """pr/body.md in the zone's run folder: the maps, those that failed first, the zone review and what it left open, then
-    each map's own section. Returns its path."""
-    names = {f'{z.map}/{m["id"]}': m.get('name') for m in z.doc['maps']}
-    told = lambda m: m + (f' ({names[m]})' if names.get(m) else '')
-    of = lambda b: state['maps'].get(b.map, {})
-    bad = [b for b in maps if of(b).get('state') != FINISHED]
-    title = zone_title(z.frame(), z.repo)
-    out = [f'{title}{"" if title == f"Zone {z.map}" else f" (zone {z.map})"}: {len(maps) - len(bad)} of {len(maps)} maps finished.']
-    if bad:
-        out += ['', '### Not finished', '', 'What is there of these maps is a draft; `mapgen run` goes on with them.', '']
-        out += [f'- **{told(b.map)}**: {of(b).get("state", "not started")}' + (
-            f': {" ".join(of(b)["why"].split())}' if of(b).get('why') else '') for b in bad]
-    out += ['', '### Maps', '', '| Map | State | Reviews | Open findings |', '|---|---|---|---|']
-    for b in maps:
-        loops = R.record(b).get('loops', [])
-        left = [f for f in F.load(b)['findings'] if f['status'] == 'open']
-        out.append(f'| {told(b.map)} | {of(b).get("state", "not started")} | {sum(len(x["rounds"]) for x in loops)} | '
-                   f'{F.counts_text(F._counts(left))} |')
-    out += [f'| {told(m)} | not drawn: {x["why"]} | | |' for m, x in state['maps'].items() if x['state'] == NONE]
-    found = F.load(z)
-    out += ['', '### Zone review', '']
-    if found['rounds']:
-        last = found['rounds'][-1]
-        out.append(f'Review {last["loop"]}.{last["round"]} of at most {Z.ROUNDS}: {last.get("summary", "")} It ended: '
-                   f'{last.get("end") or state.get("why") or "not yet"}.')
-        left = Z.problems_left(z)
-        if left:
-            out += ['', 'Open:', '', '| Id | Severity | Map | For | Cell | Finding |', '|---|---|---|---|---|---|']
-            out += [f'| {f["id"]} | {f["severity"]} | {f["map"]} | {f["agent"]} | {f.get("cell", "")} | {F._cell(f["title"])} |'
-                    for f in left]
-    else:
-        out.append(f'None: {state.get("why") or (state.get("review") or {}).get("end") or "not yet"}.')
-    parts = []
-    for b in maps:
-        if os.path.exists(SN.path(b)) and SN.load(b).get('roles'):
-            with open(U.write_pr(b), encoding='utf-8') as fh:
-                parts.append(f'<details><summary>{told(b.map)}</summary>\n\n{fh.read().rstrip()}\n\n</details>')
-    if os.path.exists(SN.path(z)) and SN.runs(z, Z.ROLE):
-        parts.append(f'<details><summary>The zone review\'s time</summary>\n\n{U.timings_md(z).rstrip()}\n\n</details>')
-    text = '\n'.join(out)
-    for i, x in enumerate(parts):
-        if len(text) + len(x) > BODY:
-            text += f'\n\nLeft out for length: the sections of {len(parts) - i} more, in `pr/body.md` of each run folder.'
-            break
-        text += '\n\n' + x
-    path = os.path.join(z.root, 'pr', 'body.md')
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    atomic_write(path, text + '\n')
-    return path
+    """pr/body.md in the zone's run folder (prtext.py). Returns its path."""
+    from . import prtext
+    return prtext.write_zone(z, maps, state)

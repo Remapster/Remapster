@@ -165,9 +165,9 @@ class Runs(Zone):
         self.assertIn('Changed since your last review: 900/1, 900/3. New: none.', said)
         self.assertIn('Not finished, so not here: 900/4.', said)
         body = self.body()
-        self.assertLess(body.index('**900/4 (Floor 4)**: failed: '), body.index('### Maps'))
-        self.assertIn('| F002 | low | 900/3 | decorator | D-4 |', body)
-        self.assertIn('| 900/6 (Floor 6) | not drawn: no geometry of its own |', body)
+        self.assertLess(body.index('**900/4 (Floor 4)**: failed: '), body.index('### Zone review'))
+        self.assertIn('- **F002** (900/3, low, decorator, D-4): ', body)
+        self.assertIn('- 900/6 (Floor 6): no geometry of its own', body)
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
         # again: only the map that failed, then a new look at the zone
         with open(os.path.join(self.canned.name, '4', 'decorator-r1', 'exit'), 'w') as fh:
@@ -225,7 +225,7 @@ class Runs(Zone):
         self.assertEqual(F.load(self.z)['rounds'][-1]['end'], '3 zone reviews')
         self.assertEqual([h['text'] for h in F.load(self.map(1))['findings'][0]['history'] if h['by'] == Z.ROLE],
                          ['raised', 'still apart'])
-        self.assertIn('| F001 | med | 900/1 | cartographer |', self.body())
+        self.assertIn('- **F001** (900/1, med, cartographer, ', self.body())
 
     def test_a_zone_review_that_cannot_be_read_goes_back_and_holds_up_nothing(self):
         self.can(Z.ROLE, 1, 'zone', **{'review-delta.json': '{"new": ['})
@@ -326,7 +326,7 @@ class LowFindings(Zone):
         self.assertNotIn('"zone_finding": "F003"', self.message(2, 'decorator', 3))         # it had its turn
         self.assertNotIn('no reply from', ' '.join(SN.last_run(self.map(2), 'decorator').get('report') or []))
         for fid, i in (('F002', 1), ('F003', 2)):
-            self.assertIn(f'| {fid} | low | 900/{i} | decorator |', self.body())
+            self.assertIn(f'- **{fid}** (900/{i}, low, decorator, ', self.body())
         its = F.load(self.map(2))
         self.assertEqual((F.open_for(its, 'decorator'), F.select(its, open_only=True)[-1]['zone_finding']), ([], 'F003'))
 
@@ -398,12 +398,12 @@ class PeopleAndStops(Zone):
         self.can('reviewer', 2, 1, **{'review-delta.json': json.dumps(TV.delta())})
         with mock.patch.object(Z, 'ROUNDS', 2):
             self.assertEqual(self.zone(), 0)
-            self.assertIn('| F001 | med | 900/1 |', self.body())
+            self.assertIn('- **F001** (900/1, med, ', self.body())
             self.says(self.map(1), status='accepted')
             launched = list(self.launched)
             self.assertEqual(self.zone(), 0)
         self.assertEqual((self.launched, self.first()['status']), (launched, 'accepted'))
-        self.assertNotIn('| F001 | med | 900/1 |', self.body())
+        self.assertNotIn('- **F001** (900/1, med, ', self.body())
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones/900/review.json'), '')
 
     def test_a_map_drawn_again_while_the_zone_review_stood_still_is_reviewed_as_it_is_now(self):

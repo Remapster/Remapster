@@ -851,7 +851,7 @@ def render(doc):
             out += [f'## {s.capitalize()} ({counts_text(_counts(by_status[s]))})', '']
             out += _table(sorted(by_status[s], key=_order)) + ['']
     before = [f for f in doc['findings'] if not this_run(f)]
-    if before:                                    # as render_pr: their fixes are not this run's
+    if before:                                    # as pr_open: their fixes are not this run's
         c = {s: sum(1 for f in before if f['status'] == s) for s in STATUSES}
         out += [f'## Earlier runs, before the last `mg fresh` ({counts_text(c)})', '']
         out += _table(sorted(before, key=lambda f: (STATUSES.index(f['status']), _order(f)))) + ['']
@@ -881,29 +881,16 @@ def this_run(f):
     return since is None or any('status' in h for h in since)
 
 
-def render_pr(doc):
-    """The PR body's findings section: counts, the open lows left for the owner, the data and compose findings. The
-    counts are this run's: the findings raised since the last `mg fresh`, and an older one the reviewer or a person
-    ruled on again since (reopened, say). Those of the runs before it get one line of their own, so their fixes are not
-    read as this run's."""
-    out = ['### Findings', '']
+def pr_open(doc):
+    """(a line of counts, the open findings' lines, the low ones' lines) for a pull request (prtext.py). The counts are
+    this run's: the findings raised since the last `mg fresh`, and an older one the reviewer or a person ruled on again
+    since (reopened, say)."""
     now_ = [f for f in doc['findings'] if this_run(f)]
-    before = [f for f in doc['findings'] if not this_run(f)]
-    out.append(f'{len(now_)} findings, ' + ', '.join(f'{sum(1 for f in now_ if f["status"] == s)} {s}'
-                                                    for s in STATUSES) + '.')
-    if before:
-        c = {s: sum(1 for f in before if f['status'] == s) for s in STATUSES}
-        out.append(f'Before the last `mg fresh`, earlier runs: {len(before)} findings, {counts_text(c)}; not counted '
-                   'above.')
-    med = open_medplus(doc)
-    if med:
-        out += ['', 'Open med+ (the loop ended on its review limit):', ''] + _table(sorted(med, key=_order))
-    if skipped_medplus(doc):
-        out += ['', 'Skipped in the last review and possibly med+:', ''] + _skips(doc)
-    lows = [f for f in doc['findings'] if f['agent'] in ROLES and f['status'] == 'open' and f['severity'] == 'low']
-    if lows:
-        out += ['', 'Open lows, for the owner:', ''] + _table(sorted(lows, key=_order))
-    owner = [f for f in doc['findings'] if f['agent'] not in ROLES and f['status'] == 'open']
-    if owner:
-        out += ['', 'Data and compose findings, for the owner:', ''] + _table(sorted(owner, key=_order))
-    return '\n'.join(out) + '\n'
+    n = {s: sum(1 for f in now_ if f['status'] == s) for s in STATUSES}
+    said = ('' if n['open'] else 'None. ') + (f'Of {len(now_)} findings in this run: {counts_text(n)}.' if now_ else '')
+    lines = {True: [], False: []}
+    for f in sorted((f for f in doc['findings'] if f['status'] == 'open'), key=_order):
+        at = ', '.join(x for x in (f.get('map'), f['severity'], f['agent'], f.get('cell')) if x)
+        lines[f['severity'] == 'low'].append(f'- **{f["id"]}** ({at}): {_cell(f["title"])}')
+    lost = [f'- Skipped in the last review and possibly med+: {x[2:]}' for x in _skips(doc)]
+    return said.strip(), lines[False] + lost, lines[True]

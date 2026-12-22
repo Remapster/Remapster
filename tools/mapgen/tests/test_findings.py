@@ -425,28 +425,22 @@ class Reading(unittest.TestCase):
         self.assertIn('### F004: The wall is left out.', md)
         self.assertIn('- loop 1 review 2, reviewer (fixed): ok', md)
         self.assertIn('Open med+ for the roles: 2.', md)
-        pr = F.render_pr(self.doc)
-        self.assertIn('4 findings, 3 open, 1 fixed, 0 withdrawn, 0 accepted.', pr)
-        self.assertIn('Open lows, for the owner:', pr)
-        self.assertIn('| F001 | low | cartographer | H-9/b3 |', pr)
+        said, worse, low = F.pr_open(self.doc)
+        self.assertEqual(said, 'Of 4 findings in this run: 3 open, 1 fixed.')
+        self.assertEqual((len(worse), len(low)), (2, 1))
+        self.assertTrue(low[0].startswith('- **F001** (low, cartographer, H-9/b3): '))
 
     def test_pr_counts_this_run_only(self):
-        """The PR's counts are the findings raised since the last mg fresh; the earlier runs' get a line apart."""
+        """The PR's counts are the findings raised since the last mg fresh; the earlier runs' are not in them."""
         doc = F.new('900')
         F.merge_delta(doc, delta([new(), new(), new()]), 1, 1)
         F.merge_delta(doc, delta(changes=[{'id': 'F001', 'status': 'fixed', 'why': 'ok'},
                                           {'id': 'F002', 'status': 'fixed', 'why': 'ok'}]), 1, 2)
         F.withdraw_open(doc, 'owner', 'fresh run')                                # mg fresh: F003 withdrawn
         F.merge_delta(doc, delta([new()]), 2, 1)                                  # this run's F004
-        pr = F.render_pr(doc)
-        self.assertIn('1 findings, 1 open, 0 fixed, 0 withdrawn, 0 accepted.', pr)
-        self.assertIn('Before the last `mg fresh`, earlier runs: 3 findings, 2 fixed, 1 withdrawn; not counted above.',
-                      pr)
+        self.assertEqual(F.pr_open(doc)[0], 'Of 1 findings in this run: 1 open.')
         F.merge_delta(doc, delta(changes=[{'id': 'F003', 'status': 'open', 'why': 'still there'}]), 2, 2)
-        pr = F.render_pr(doc)                                                     # reopened in this run: this run's
-        self.assertIn('2 findings, 2 open, 0 fixed, 0 withdrawn, 0 accepted.', pr)
-        self.assertIn('earlier runs: 2 findings, 2 fixed; not counted above.', pr)
-        self.assertNotIn('Before the last', F.render_pr(self.doc))               # no fresh: no such line
+        self.assertEqual(F.pr_open(doc)[0], 'Of 2 findings in this run: 2 open.')  # reopened in this run: this run's
         md = F.render(doc)                                                        # review.md splits them the same
         self.assertIn('## Open (2 med)', md)
         self.assertNotIn('## Fixed', md)
@@ -521,7 +515,7 @@ class OddOutput(unittest.TestCase):
         F.save(self.b, doc)
         self.assertEqual(F.load(self.b), doc)
         with open(F.path(self.b), encoding='utf-8') as fh:
-            for out in [*fh, *report, *F.render(doc).splitlines(), F.render_pr(doc)]:
+            for out in [*fh, *report, *F.render(doc).splitlines(), str(F.pr_open(doc))]:
                 self.assertIsNone(TRACES.search(out), out)
         if word:
             self.assertTrue(any(word in x for x in report), report)
@@ -593,7 +587,7 @@ class OddOutput(unittest.TestCase):
                 self.assertEqual((got.medplus, F.loop_done(F.load(self.b))), (held, not held))
                 self.assertEqual(F.route(doc), [])                                # no role has anything to do
                 self.assertEqual('so the loop is not done' in F.render(doc), held)
-                self.assertEqual('possibly med+' in F.render_pr(doc), held)
+                self.assertEqual('possibly med+' in ''.join(F.pr_open(doc)[1]), held)
                 F.merge_delta(doc, delta(), 1, 4)                                 # the reviewer went again
                 self.assertTrue(F.loop_done(doc))
 

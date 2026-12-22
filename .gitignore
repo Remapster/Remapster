@@ -88,3 +88,7 @@ zones/**/decor-in/
 zones/**/review-in/
 # the composed map's PNG, rebuilt from map.svg by compose, and every other PNG: committed images are WebP
 zones/**/*.png
+# but the picture of our own composed map, which the pull requests show: the one file of a map's renders/
+!zones/*/*/renders/
+zones/*/*/renders/*
+!zones/*/*/renders/map.webp
