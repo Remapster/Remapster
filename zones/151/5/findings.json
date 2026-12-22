@@ -1,0 +1,61 @@
+{
+ "format": "remapster-findings/1",
+ "map": "151/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T10:50Z",
+   "reviewed": {
+    "decor.svg": "4db05edd6e45fe246b830357255527b8d88ff1a7",
+    "drawing.svg": "c31eec17bfbdbd8f838c79923204682a2bdf1af0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "33b60a306e5b9fcc5fdf0e5751fe8f470dfa2e25"
+   },
+   "coverage": {
+    "G-7": "passage west at gallery height, open and faded, as on the game's map",
+    "H-7": "north-west chamber, towers and scalloped gallery edge follow the data; the 3D view shows the towers solid; the stream stops at the gallery edge",
+    "I-7": "north-east chamber open to the gallery, two towers and the gallery edge match the data; clean",
+    "G-8": "passage west out of the garden, open at its far end, and the south-west chamber; clean",
+    "H-8": "pool, island, tower trunk and palms are right; dashed wall-tba5cb stops short of the west passage",
+    "I-8": "island bridge, pond neck, gallery end and garden wall match; the bridge east is open at door _476. The islands reach names are the two storeys, with no stair between them here",
+    "J-8": "closed room at the end of the bridge, right place and size, with two braziers",
+    "H-9": "south gate of the garden, open and faded; clean"
+   },
+   "summary": "The map reads well: a light gallery round a darker garden with its pool, island and tower, and the shapes follow the data and the game's map. The ways out west and south and the bridge to the east room are open. One dashed wall under the gallery stops short, a blemish."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "H-8/a3",
+   "box": [
+    964,
+    1040,
+    992,
+    1062
+   ],
+   "ids": [
+    "wall-tba5cb"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "dashed north wall of the west passage stops short",
+   "text": "wall-tba5cb, the north wall of the garden's west passage under the gallery, ends loose at (980, 1050), 14 px short of wall-5 at (966, 1050). Texture garden shows the passage's north edge running on west at about y 1049 from x 980 to the mouth at x 960. Right would be: wall-tba5cb goes on from (980, 1050) to (966, 1050) in walls-hidden and meets the end of wall-5, as wall-t3942e does on the south side.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
