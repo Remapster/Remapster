@@ -1,0 +1,19 @@
+# The packages of mapgen, each with its version, so that every computer runs and draws the same. mg, mgpy (and through
+# them the sandboxes and xi) and the tests read this file; the version of Python is in python-version beside it.
+# A new version of one can change a drawing: compose the finished maps before and after. All of them anew, from the
+# eight that the code imports:
+#   echo numpy shapely scipy pillow pyyaml jsonschema lxml moderngl | tr ' ' '\n' |
+#     uv pip compile --universal --no-annotate --no-header --python-version "$(cat tools/mapgen/python-version)" -
+attrs==26.1.0
+glcontext==3.3.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lxml==6.2.1
+moderngl==5.13.0
+numpy==2.5.5
+pillow==13.0.0
+pyyaml==6.0.5
+referencing==0.37.0
+rpds-py==2026.9.1
+scipy==1.18.1
+shapely==2.2.0

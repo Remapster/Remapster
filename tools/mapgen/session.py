@@ -85,7 +85,7 @@ def save(bundle, doc):
 def _head(repo):
     try:
         return subprocess.run(['git', '-C', repo, 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True,
-                              stdin=subprocess.DEVNULL).stdout.strip() or None
+                              encoding='utf-8', stdin=subprocess.DEVNULL).stdout.strip() or None
     except (subprocess.CalledProcessError, FileNotFoundError):
         return None
 
@@ -436,7 +436,7 @@ def _list(xs):
 
 def header(bundle, role, folder, repo='.'):
     from .brief import zone_title
-    return (f"{'Zone' if role == ZONE_REVIEWER else 'Map key'}: {bundle.map} ({zone_title(bundle.frame(), repo)}). Your sandbox: {folder}{os.sep}. Run every "
+    return (f"{'Zone' if role == ZONE_REVIEWER else 'Map key'}: {bundle.map} ({zone_title(bundle.frame(), repo)}). Your sandbox: {folder.replace(os.sep, '/')}/. Run every "
             'command through the wrappers in it (mg, xi, mgpy; .cmd on Windows), from any folder.')
 
 

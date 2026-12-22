@@ -62,6 +62,21 @@ class Doctor(unittest.TestCase):
             os.utime(path, (1, 1))
             self.assertEqual(self.rows()['Recast'][0], 'warning')           # built again by the next bake
 
+    def test_a_work_root_that_gets_in_the_way(self):
+        for root, said in (('C:\\Users\\X\\OneDrive - Home\\rw', 'OneDrive'), ('/home/x/Dropbox/rw', 'Dropbox'),
+                           ('/home/x/Google Drive/rw', 'Google Drive')):
+            self.assertRegex(' '.join(ops._root_troubles(root, True)), f'^{said} syncs that folder')
+        long = 'C:\\' + 'x' * 60
+        self.assertIn('63 characters', ops._root_troubles(long, True)[0])
+        self.assertEqual(ops._root_troubles(long, False), [])                 # only Windows stops at 260
+        self.assertEqual(ops._root_troubles('/home/x/onedriver/dropboxes/rw', True), [])
+        self.settings(workDir='work')
+        self.assertEqual(self.rows()['settings'][0], 'ok')
+        os.makedirs(os.path.join(self.repo, '.stfolder'))
+        state, text = self.rows()['settings']
+        self.assertEqual(state, 'warning')
+        self.assertIn('Syncthing syncs that folder', text)
+
     def test_settings_that_do_not_parse(self):
         with open(os.path.join(self.repo, 'local.settings.json'), 'w') as fh:
             fh.write('{"workDir": ')

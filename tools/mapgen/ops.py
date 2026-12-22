@@ -28,6 +28,10 @@ from .bundle import SETTINGS, WORK_KEY, local_settings, work_root
 
 NEED_GB = 10                                # free memory a heavy step may take (its cap on the shared machine)
 OLD_KEYS = {'owner': 'editor', 'ownerName': 'editorName', 'ownerEmail': 'editorEmail'}     # of before 2026-12-22
+LONG_ROOT = 60                              # characters: the longest path in a run is some 140 more
+# programs that sync a folder with a server: the folder's name, and a file they keep in it
+SYNCED = {'OneDrive': ('onedrive', None), 'Dropbox': ('dropbox', '.dropbox.cache'), 'Google Drive': ('google drive', None),
+          'iCloud': ('iclouddrive', None), 'Nextcloud': ('nextcloud', None), 'Syncthing': ('syncthing', '.stfolder')}
 OK, WARN, MISSING = 'ok', 'warning', 'missing'
 SMOKE = ['claude', '-p', '--model', 'haiku', '--output-format', 'json', 'Reply with the word ok.']
 
@@ -53,9 +57,25 @@ def _settings(repo):
         return MISSING, f'{SETTINGS}: {", ".join(bad)} must be text'
     root = os.path.abspath(work_root(repo))
     old = [f'"{k}" is "{v}" now' for k, v in OLD_KEYS.items() if k in st]
-    if old:
-        return WARN, f'work root {root}; {SETTINGS} has keys mg no longer reads: {", ".join(old)}'
+    warn = ([f'{SETTINGS} has keys mg no longer reads: {", ".join(old)}'] if old else []) + _root_troubles(root)
+    if warn:
+        return WARN, f'work root {root}; ' + '; '.join(warn)
     return (OK, f'work root {root}') if st.get(WORK_KEY) else (WARN, f'no "{WORK_KEY}": runs go to {root}')
+
+
+def _root_troubles(root, nt=os.name == 'nt'):
+    """What may go wrong with a work root there: another program that syncs the folder, and on Windows a long path."""
+    path, out = root.replace('\\', '/'), []
+    parts = path.lower().split('/')
+    above = ['/'.join(path.split('/')[:i]) for i in range(2, len(parts) + 1)]
+    by = next((who for who, (name, mark) in SYNCED.items() if any(x == name or x.startswith((f'{name} -', f'{name} (')) for x in parts)
+               or mark and any(os.path.exists(f'{d}/{mark}') for d in above)), None)
+    if by:
+        out.append(f'{by} syncs that folder, which gets in the way of a run: put "{WORK_KEY}" outside it')
+    if nt and len(root) > LONG_ROOT:
+        out.append(f'its path has {len(root)} characters, and Windows stops at 260 for a file: a short one, C:\\rw say, leaves '
+                   f'room (at most {LONG_ROOT})')
+    return out
 
 
 def _config(repo):
@@ -110,7 +130,8 @@ def _git_user(repo):
 def _said(cmd, timeout):
     """(it worked, its output or error) of a command."""
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=timeout)
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace',
+                           stdin=subprocess.DEVNULL, timeout=timeout)
     except (OSError, subprocess.TimeoutExpired) as e:
         return False, str(e)
     return p.returncode == 0, (p.stdout.strip() if not p.returncode else p.stderr.strip() or p.stdout.strip())

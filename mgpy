@@ -4,5 +4,9 @@
 # one OpenBLAS thread: a thread per CPU costs each start about a CPU second, and thin products (N x 3 by 3 x 3)
 # lose by them
 OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1}; export OPENBLAS_NUM_THREADS
-DEPS=numpy,shapely,scipy,pillow,pyyaml,jsonschema,lxml,moderngl
-exec uv run -q --with "$DEPS" python "$@"
+# text is UTF-8, whatever the system's own encoding is (Windows)
+PYTHONUTF8=1; export PYTHONUTF8
+# the versions of Python and the packages: tools/mapgen/python-version and requirements.txt
+PINS="$(cd "$(dirname "$0")" && pwd)/tools/mapgen"
+read -r PY < "$PINS/python-version"
+exec uv run -q --python "$PY" --with-requirements "$PINS/requirements.txt" python "$@"

@@ -1,6 +1,7 @@
 import math
 import os
 import shutil
+import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
@@ -386,10 +387,8 @@ class LowerJeunoBakeTests(unittest.TestCase):
 
 class OrnamentFileTests(unittest.TestCase):
     def test_committed_245_ornaments_validate(self):
-        if shutil.which('uv') is None:
-            self.skipTest('needs uv for jsonschema')
         import subprocess
-        r = subprocess.run(['uv', 'run', '-q', '--with', 'jsonschema', 'python3', '-I', 'tools/ornaments/validate.py',
+        r = subprocess.run([sys.executable, '-I', 'tools/ornaments/validate.py',
                             'zones/245/0/ornaments.json', 'docs/ornaments/examples/theme-default.json'],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

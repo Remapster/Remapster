@@ -93,7 +93,7 @@ def in_flight(bundle):
 
 def _git(repo, *args, env=None, check=True):
     return subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True, check=check,
-                          env=env, stdin=subprocess.DEVNULL)
+                          encoding='utf-8', env=env, stdin=subprocess.DEVNULL)
 
 
 def owner(repo='.'):
@@ -620,7 +620,7 @@ def settle(bundle, what, out, repo='.', by='coordinator'):
 def report(bundle, name, repo='.'):
     """`mapgen check` or `picture` on the map, in a process of its own."""
     return subprocess.run([sys.executable, '-m', 'tools.mapgen', name, bundle.map], cwd=repo, capture_output=True,
-                          text=True, stdin=subprocess.DEVNULL)
+                          text=True, encoding='utf-8', errors='replace', stdin=subprocess.DEVNULL)
 
 
 def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):

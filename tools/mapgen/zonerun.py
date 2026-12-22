@@ -115,7 +115,7 @@ def cut(zone, repo='.', heavy=contextlib.nullcontext):
     with heavy():
         t0 = time.time()
         r = subprocess.run([sys.executable, '-m', 'tools.mapgen', 'cut', str(zone)], cwd=repo, capture_output=True, text=True,
-                           stdin=subprocess.DEVNULL)
+                           encoding='utf-8', errors='replace', stdin=subprocess.DEVNULL)
     if r.returncode:
         raise A.Stop(f'the cut of zone {zone} failed:\n  ' + '\n  '.join((r.stderr or r.stdout).strip().splitlines()[-12:]))
     look = re.search(r'^for an editor to look at \((\d+)\)', r.stdout, re.M)
@@ -156,7 +156,7 @@ class ZoneRun:
         """One step of the map as `mapgen wait` takes it; `--lean`: what waits for a place is a small process."""
         cmd = [sys.executable, '-m', 'tools.mapgen', 'run', b.map, '--step', '--lean', *(['--by', self.by] if self.by else [])]
         with subprocess.Popen(cmd, cwd=self.repo, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                              text=True, errors='replace') as p:
+                              text=True, encoding='utf-8', errors='replace') as p:
             for line in p.stdout:
                 say(line.rstrip())
         return p.returncode

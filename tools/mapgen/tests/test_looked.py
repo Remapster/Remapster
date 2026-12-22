@@ -76,6 +76,17 @@ class TestTranscript(unittest.TestCase):
             {'type': 'tool_result', 'tool_use_id': 't4', 'content': [{'type': 'image'}]}]}})
         self.assertEqual(self.opened(), ['A-1', 'B-1'])
 
+    def test_a_path_as_git_bash_spells_it(self):
+        """On Windows /c/rw, C:/rw, C:\\rw and c:\\RW are one folder; elsewhere /c/rw is what it says."""
+        import ntpath
+        for path in ('/c/rw/review-in/views/A-1.webp', '/cygdrive/c/rw/review-in/views/A-1.webp', 'C:/rw/review-in/views/A-1.webp',
+                     'C:\\rw\\review-in\\views\\A-1.webp', 'c:\\RW\\Review-in\\views\\A-1.webp'):
+            self.assertTrue(L.inside(L.native(path, True), 'C:\\rw\\review-in', ntpath), path)
+        for path in ('/c/rw/review-in-2/A-1.webp', '/d/rw/review-in/A-1.webp', '/tmp/c/rw/review-in/A-1.webp'):
+            self.assertFalse(L.inside(L.native(path, True), 'C:\\rw\\review-in', ntpath), path)
+        self.assertEqual([L.native(x, True) for x in ('/c', '/etc/x', 'views/A-1.webp')], ['C:/', '/etc/x', 'views/A-1.webp'])
+        self.assertEqual(L.native('/c/rw/review-in', False), '/c/rw/review-in')
+
     def test_not_what_an_earlier_review_read(self):
         self.read(self.pic('A-1'), at='2026-12-20T16:00:00Z')
         self.read(self.pic('B-1'))

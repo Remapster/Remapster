@@ -162,6 +162,17 @@ def compaction(d):
     return d.get('type') == 'system' and d.get('subtype') == 'compact_boundary'
 
 
+def native(path, nt=os.name == 'nt'):
+    """A path as a session wrote it, in the system's own spelling: Git Bash on Windows says /c/rw for C:/rw."""
+    m = re.match(r'/(?:cygdrive/)?([A-Za-z])(?=/|$)', path) if nt else None
+    return f'{m[1].upper()}:{path[m.end():] or "/"}' if m else path
+
+
+def inside(path, folder, at=os.path):
+    """Whether the path is of something in the folder, however both are spelled."""
+    return at.normcase(at.realpath(path)).startswith(at.normcase(at.realpath(folder)) + at.sep)
+
+
 def read_pictures(transcript, since):
     """([(path, how much smaller it was shown)] of the pictures a session opened with Read from `since` (seconds) on and
     still had after its last compaction, whether there was a compaction from `since` on); None when the transcript is
@@ -195,7 +206,7 @@ def read_pictures(transcript, since):
                 if b.get('type') == 'tool_use' and b.get('name') == 'Read':
                     path = (b.get('input') or {}).get('file_path')
                     if path:
-                        reads[b.get('id')] = os.path.join(d.get('cwd') or '', path)
+                        reads[b.get('id')] = os.path.join(native(d.get('cwd') or ''), native(path))
                 elif b.get('type') == 'tool_result' and not b.get('is_error') and b.get('tool_use_id') in reads and any(
                         isinstance(x, dict) and x.get('type') == 'image' for x in b.get('content') or []):
                     got = d.get('toolUseResult')
@@ -220,10 +231,10 @@ def opened(transcript, since, folder, compacted=None):
     pics, squeezed = got
     if compacted is not None and squeezed:
         compacted.append(True)
-    root, out = os.path.realpath(folder) + os.sep, set()
+    out = set()
     for path, shrunk in pics:
         path = os.path.realpath(path)
-        side = _json(os.path.splitext(path)[0] + '.json') if path.startswith(root) else None
+        side = _json(os.path.splitext(path)[0] + '.json') if inside(path, folder) else None
         if isinstance(side, dict):
             out |= set(cells_in(side, shrunk))
     return sorted(out, key=order)

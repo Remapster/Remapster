@@ -1776,7 +1776,7 @@ def cmd_finish(a):
     verdicts, parts = [], []
     with ThreadPoolExecutor(len(runs)) as pool:   # side by side: 32 s one after another on 112
         done = list(pool.map(lambda x: subprocess.run([sys.executable, *x[1]], capture_output=True, text=True,
-                                                      stdin=subprocess.DEVNULL), runs))
+                                                      encoding='utf-8', errors='replace', stdin=subprocess.DEVNULL), runs))
     for (name, _), r in zip(runs, done):
         lines = r.stdout.rstrip().splitlines()
         if r.returncode:

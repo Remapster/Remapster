@@ -237,10 +237,10 @@ def committed_blob(path):
     real = os.path.realpath(path)
     try:
         top = subprocess.run(['git', '-C', os.path.dirname(real), 'rev-parse', '--show-toplevel'],
-                             capture_output=True, text=True, check=True).stdout.strip()
+                             capture_output=True, text=True, encoding='utf-8', check=True).stdout.strip()
         rel = os.path.relpath(real, top).replace(os.sep, '/')
         return subprocess.run(['git', '-C', top, 'rev-parse', f'HEAD:{rel}'], capture_output=True, text=True,
-                              check=True).stdout.strip()
+                              encoding='utf-8', check=True).stdout.strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         return None
 
@@ -1129,7 +1129,7 @@ def _cells_py(bundle, folder, workers, *args):
             os.path.join(bundle.cache, CELLS_CACHE)]
     if workers:
         args += ['--workers', str(workers)]
-    r = subprocess.run(args, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    r = subprocess.run(args, capture_output=True, text=True, encoding='utf-8', errors='replace', stdin=subprocess.DEVNULL)
     lines = (r.stdout.strip().splitlines() or [''])[-1:] + (r.stderr.strip().splitlines()[-5:] if r.returncode else [])
     return r.returncode == 0, ' | '.join(lines)
 

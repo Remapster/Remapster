@@ -657,7 +657,7 @@ class ClaudeP(Session):
               f'c=$?; {ticket}echo $c > {shlex.quote(done + ".tmp")}; exec < /dev/null; mv {shlex.quote(done + ".tmp")} {shlex.quote(done)}')
         p = subprocess.Popen(['sh', '-c', sh], cwd=os.path.abspath(S.folder_of(bundle, role)), start_new_session=True,
                              stdin=self.place.fh if self.place else subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                             stderr=subprocess.DEVNULL)
+                             stderr=subprocess.DEVNULL, env=C.child_env())
         if self.place:
             self.place.owner(p.pid)
         self.leave_place()
@@ -784,7 +784,7 @@ def run_setup(bundle, out, repo='.', heavy=contextlib.nullcontext):
             t0 = time.time()
             r = subprocess.run([sys.executable, '-c', 'import sys; from tools.gatherers.dat import Client; from tools.mapgen.cli '
                                 'import run_all; run_all(sys.argv[1], Client(None), told=True)', bundle.map], cwd=repo,
-                               capture_output=True, text=True, stdin=subprocess.DEVNULL)
+                               capture_output=True, text=True, encoding='utf-8', errors='replace', stdin=subprocess.DEVNULL)
         parts = (SN.load(bundle).get('setup') or {}).get('parts')
         SN.step(bundle, 'setup', t0, ok=r.returncode == 0, **({'parts': parts} if parts else {}))
         if r.returncode:
