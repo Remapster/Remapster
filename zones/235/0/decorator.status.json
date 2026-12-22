@@ -5,53 +5,53 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
-    "drawing.svg": "ff829facc1c4d9279dc714cd2967548fffc19794",
-    "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
+    "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5",
+    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
     "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-    "frame.json": "fb48dd894b4ad4a265bd8150b874ec369b4eda31",
-    "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
-    "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
+    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+    "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   },
   {
    "by": "decorator",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
-    "drawing.svg": "31b7f6a56aa8241a979e5aba42d6ac499e8c9181",
-    "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
+    "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b",
+    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
     "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-    "frame.json": "fb48dd894b4ad4a265bd8150b874ec369b4eda31",
-    "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
-    "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
+    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+    "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "metalworks-label-on-tower",
-   "text": "The Metalworks exit (z6j6) points west into the main tower, so its label sits on the tower's fill, past the arrow's tip. No free place of that size lies near the arrow; the game map prints Metalworks far to the north-east with a leader. The tower is still drawn whole under the text.",
+   "id": "firewater-label",
+   "text": "Firewater Circle is printed over the fountain and grid line y=960 on the game's map. No strip of the plaza holds the name with clear floor round it, so it stands on the wide floor just east, with a leader into the plaza.",
    "applies_to": {
     "box": [
-     572,
-     767,
-     988,
-     878
+     866,
+     908,
+     1180,
+     948
     ]
    },
    "for": [
@@ -59,135 +59,134 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "water-in-gold-channels",
-   "text": "water.webp shows water in the channels across Gold Street and the game map shades them like the river, so the river fill runs into them. The cartographer's gold-channels note calls them dry channels. If they are dry, the fill there should come out.",
+   "id": "auction-hall-not-gold",
+   "text": "The game's map fills the auction house gold up to about x 662. Notes auction-hall and auction-counter ask for the hall behind the counter as floor and for the counter, so gold covers only the closed body and its two wings, and the counter is the curved gold bar at x 637 to 655.",
    "applies_to": {
     "box": [
-     955,
-     1080,
-     1640,
-     1200
+     556,
+     954,
+     668,
+     1144
     ]
    },
    "for": [
-    "reviewer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "two-residential-labels",
+   "text": "The game's map prints Residential Area once, at (1772, 838), for both streets. The two exits each keep a label here, by their arrows.",
+   "applies_to": {
+    "box": [
+     1240,
+     700,
+     1640,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "brunhilde-leader",
+   "text": "Brunhilde's leader drops from ground floor room 276 across the round upper room 286 of the same shop, because that room lies between the front room and the river; the game's map takes the same line down.",
+   "applies_to": {
+    "box": [
+     700,
+     1290,
+     730,
+     1370
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "port-bastok-road-long",
+   "text": "The context road to Port Bastok (floor-2) is drawn north to y 128 and does not fade in the preview. The data's floor ends at y 499 and the game's map fades the road out at about y 440. It should be cut there. The Port Bastok arrow stands at the game map's place, on this road.",
+   "applies_to": {
+    "box": [
+     915,
+     128,
+     980,
+     492
+    ]
+   },
+   "for": [
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "auction-counter",
-   "text": "Per note auction-counter: the counter is a thin bar at x 632-638, y 994-1106, between the staff hall (x 607-632) and the arcade the players walk. The gold fill west of the hall is the closed body of the West Auction House, inside the cartographer's cut-out.",
+   "id": "chimney-feet-floor",
+   "text": "The floor fill runs into the feet of the two south chimneys of the Metalworks, below y 922. They are solid; the decor covers them with the building's colour.",
    "applies_to": {
     "box": [
-     570,
-     960,
-     648,
-     1140
+     672,
+     918,
+     788,
+     946
     ]
    },
    "for": [
-    "reviewer"
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "firewater-label-north",
-   "text": "Firewater Circle does not fit in the square without crossing the circle's wall, so the label sits just north of the square's north wall, with a short leader into the square.",
-   "applies_to": {
-    "box": [
-     680,
-     880,
-     925,
-     975
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "gold-street-leaders",
-   "text": "Gold Street has no free room for the Goldsmiths' Guild and Carmelide's Jewelry labels. As on the game map, they sit over the river to the south. Goldsmiths' leader runs down the Galkan Bridge road and crosses its own room outline and the road's edge. Carmelide's leaves through its door and crosses only the shore line.",
-   "applies_to": {
-    "box": [
-     1040,
-     1030,
-     1660,
-     1470
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "gate-towers-on-wall",
-   "text": "Per F007, the two gate towers beside the Port Bastok road stand across the block's north wall at y 548. Their fill covers 20 px of wall-t5d35e and wall-t150e8 on purpose; it is not a misplaced fill.",
-   "applies_to": {
-    "box": [
-     900,
-     490,
-     995,
-     570
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
     "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
-    "drawing.svg": "ff829facc1c4d9279dc714cd2967548fffc19794",
-    "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
+    "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5",
+    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
     "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-    "frame.json": "fb48dd894b4ad4a265bd8150b874ec369b4eda31",
-    "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
-    "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
+    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+    "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
    },
    "outputs": {
-    "decor.svg": "c3bd36e421c604795994de498a4552ff454358ed",
-    "labels.json": "9ccdd5a054237167ff65bab55dcaf52e20fefdd8"
+    "decor.svg": "379428c9077e573f97cb37c29c8584ac2f7dd615",
+    "labels.json": "34bf029246601989f1980ec98ef7cdba92dbd0b9"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
     "decorator.notes.json": "bff1ae877210a7ee4353d1ed2995faaae0c7160c",
-    "drawing.svg": "31b7f6a56aa8241a979e5aba42d6ac499e8c9181",
-    "edges.geojson": "554fe8206820fe3dc8cf83825eb185301aeaba5e",
+    "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b",
+    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
     "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-    "frame.json": "fb48dd894b4ad4a265bd8150b874ec369b4eda31",
-    "trim.json": "348ca81f1820a1489f4a2d6f4deaffa4873cc5a5",
-    "walkable.geojson": "90b8e3ef45b4f422f16907f3f5c6f6dc24bd7b89"
+    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+    "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
    },
    "outputs": {
-    "decor.svg": "8987d9abbc78e4dbd05d715786c97a2ff323c1c1",
-    "labels.json": "85caea11ccbaf4546afee82a67ec047c8878f8bd"
+    "decor.svg": "a64be78ac5118d66acae7071b313fe76b55b8dc1",
+    "labels.json": "61ab228dd3368c9d0adea686adbf4064af915403"
    }
   }
  ]

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "235/0",
- "next_id": 43,
+ "next_id": 50,
  "rounds": [
   {
    "loop": 1,
@@ -192,6 +192,223 @@
     "I-12": "bridge end and Bastok Mines exit clean"
    },
    "summary": "The cartographer closed the river edge, the stair-head sides, shop 282's wing and shop 277, and cleaned the Firewater plaza. The decorator drew the gate towers and fixed the label points. Only the shading of the Galkan Bridge road (F042, compose) is still open."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-22T12:02Z",
+   "reviewed": {
+    "decor.svg": "379428c9077e573f97cb37c29c8584ac2f7dd615",
+    "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5",
+    "labels.json": "34bf029246601989f1980ec98ef7cdba92dbd0b9",
+    "map.svg": "5bc5556b9976818aacd3f9a579dc702d35aecb2d"
+   },
+   "coverage": {
+    "G-1": "only the far end of the Port Bastok road, drawn for its length as the texture shows it and faded at its end; right",
+    "H-1": "east edge of the same road; the square and bend further on belong to the Port side and are rightly left out",
+    "G-2": "Port Bastok road, straight and clear",
+    "H-2": "road's east edge; the game map's shape here is the title scroll, not a place",
+    "I-1": "empty is right: the game map's shape is the title scroll; the traced lines are the Port side of the harbour, far from this map's floor",
+    "I-2": "empty is right: only the title scroll of the game's map is here",
+    "B-2": "empty is right: the game's map has only its compass rose here",
+    "C-2": "empty is right: compass rose only",
+    "B-3": "empty is right: compass rose only",
+    "C-3": "empty is right: compass rose only",
+    "E-3": "cliff line follows the bank a little past where the game's map ends it; Port Bastok label clear of it",
+    "F-3": "cliff line runs on to x 800 and stops free under the label, where the bank leaves the map; harmless",
+    "E-4": "harbour bank and water agree with the texture, water fades softly north",
+    "G-3": "Port Bastok label and arrow stand where the game's map has them, clear of the road's edge",
+    "H-3": "road's east edge only, clean",
+    "G-4": "west gate tower, bridge neck and plaza corner agree with the texture; the way between the towers is open",
+    "H-4": "east gate tower and plaza edge right; the wall's outer line on the game's map is left out, a fair simplification; Sororo's leader passes clear",
+    "D-4": "bank right; the north truss line truss-n.1 stops about 12 px short of it (finding)",
+    "D-5": "both truss lines run as on the game's map; truss-n.2 meets the bank",
+    "E-5": "tower, its pipe and the trusses in place and in the game map's outline style",
+    "I-4": "shop 283 and the plaza's north-east corner right; the water fades out east where the data ends",
+    "H-5": "terraces, stair sides and shop 277 agree with the heights; both stairs open, door _6j1 open; loose ends are stair sides",
+    "I-5": "shop 283, its door _6j0 and the terrace edge right; wall-1 is the stair's side",
+    "C-5": "cliff line and water follow the bank as in the data",
+    "C-6": "bank right; the West Auction House leader crosses only the bank line",
+    "G-5": "plaza's west wall, the round terrace corner and both stair openings right",
+    "G-6": "winding stair up to the Metalworks street is open and bounded right; Metalworks wall outline as the game's map has it",
+    "H-6": "street edge, stair-side end wall-t9b4a1 and the passage into the square are open; the round wall corner drawn square is a fair simplification",
+    "I-6": "street to the north Residential exit open and right; chimney ring in the game map's place",
+    "J-6": "Residential exit mouth open, arrow starts just past it; ring right",
+    "I-7": "south Residential street and pit edge right, exit open; ring right",
+    "J-7": "Residential exit mouth open, arrow just past it; ring right",
+    "C-7": "bank and leader fine",
+    "C-8": "bank right; truss-s.1 ends a few px before its foot, and the bank line runs through the foot (finding)",
+    "D-7": "south trusses cross the Metalworks wall as on the game's map",
+    "D-8": "auction house terrace edge and body right; the leader enters it on the west side",
+    "E-7": "Metalworks hall, wall and chimney right; the way round the back of the auction house is open",
+    "F-7": "both chimneys right; the Firewater Circle label starts close under the wall line",
+    "E-8": "hall is floor, the counter stands between hall and walked floor, all three stairs to the plaza open",
+    "F-8": "fountain basin, ring and statue agree with texture and the game's map",
+    "G-7": "Firewater Circle is squeezed between the wall line and the raised block (finding); the walls themselves are right",
+    "H-7": "Metalworks doorway open, square's edges right; the label's last letters stand on the raised block's line (finding)",
+    "G-8": "stair down beside the pit is open at its head and foot; fountain ring and pit edges right",
+    "H-8": "Goldsmiths' shop, its door _6j2 and the platform edge along the pit right",
+    "I-8": "terrace step, stair opening, Carmelide's shop and door _6j3 right",
+    "J-8": "pit bank and street edge right",
+    "I-9": "canal, terrace step, stair opening, tent and shop 281's west end right",
+    "J-9": "canal end, door _6j7 and the parapet hook right; Carmelide's leader crosses the canal end only",
+    "K-8": "pit bank and Gold Street's north edge right, shop 284 clear of it",
+    "L-8": "terrace step, pit edge and shop 282 right, door _6j5 open",
+    "K-9": "shop 284 with door _6j4, parapet hook and the canal basins right; Gold Street label clear",
+    "L-9": "stair to the upper terrace open between its two sides; basins right",
+    "M-8": "back wall of shop 282 on the terrace edge, right",
+    "M-9": "shop 282's east end, the corner behind it and the canal's end right; Music Shop label clear",
+    "C-9": "bank right, but its line runs through the southern truss foot (finding); the lattice the game's map has between the feet is not in the data, right to leave out",
+    "D-9": "auction house terrace and Kulatz Bridge label right, label clear of the bank",
+    "C-10": "Mjoll's leader starts over the end of the word Goods (finding)",
+    "D-10": "bank meets the West Gate court; right",
+    "E-9": "auction house south side, counter's end and the stair to the plaza right; label clear",
+    "F-9": "stair from plaza to Kulatz Bridge open at x 780-820, bridge edges right",
+    "E-10": "bridge edge and shop fronts right; the slots beside the stair start too early (finding)",
+    "F-10": "two-storey shops as the handoff says, doors open; slots beside the stair reach over the stair's foot (finding)",
+    "G-9": "plaza corner, canal basin and the curved stair's inner edge right",
+    "H-9": "market square, tent and the narrow bridge over the canal right; the way south is open",
+    "G-10": "outer edge of the curved stair right, river beyond it",
+    "H-10": "long stair down to Galkan Bridge open, landing edges right",
+    "I-10": "low walk under shop 281, its stair and both banks right and open",
+    "J-10": "terrace edge above the low walk and the parapet hook right; way east to the stair open",
+    "K-10": "Harmodios's shop, door _6j6, parapet hook and the south bank right; the walk from the low stair is open",
+    "L-10": "east end of Gold Street and the river's edge right",
+    "M-10": "river's north edge follows the game's map; Harmodios's leader crosses it once",
+    "N-10": "harbour edge as the game's map draws it; leader clear",
+    "O-10": "harbour's corner right",
+    "O-11": "harbour's east edge straight, as on the game's map",
+    "C-11": "faded end of the South Gustaberg road and West Gate label right",
+    "D-11": "gate, both posts and the open way out right; the cliff outline behind the gate is missing (finding)",
+    "C-12": "South Gustaberg arrow starts by the road's end and points the right way",
+    "D-12": "the game map's cliff outline from (490, 1445) to (575, 1548) is not drawn (finding)",
+    "E-11": "shop 287 over 279, both doors, and the bank right",
+    "F-11": "river, only leaders cross it",
+    "E-12": "south-west bank follows the texture",
+    "F-12": "south bank follows the texture; the two leaders are well apart",
+    "H-11": "Galkan Bridge open to the exit line, sides right",
+    "H-12": "bridgehead past the exit drawn as context with thin sides, right shape",
+    "I-12": "south bank line and bridgehead's corner right",
+    "J-12": "south bank line as on the game's map",
+    "K-12": "south bank right, Goldsmiths' label and leader clear",
+    "L-12": "south bank straight and right; labels in the river clear of each other",
+    "M-12": "south bank straight and right; labels clear",
+    "N-12": "harbour's south edge right",
+    "O-12": "harbour's corner right; the faded tail of the south line on the game's map (to x 1960) bounds nothing, fine to leave out",
+    "E-13": "foot of the south bank right",
+    "F-13": "foot of the south bank right; two leaders cross it cleanly",
+    "G-12": "south bank and quay edge meet cleanly",
+    "G-13": "cliff line south follows the data",
+    "H-13": "Bastok Mines road fades before its arrow; the cliff line stops a little short of the game map's, harmless",
+    "C-15": "empty is right: the game's map has only a darker stain in its paper here"
+   },
+   "notes": {
+    "cartographer:auction-hall": "followed: the hall from x 606 to the counter is floor, joined to the platform, and the cartographer drew no counter",
+    "decorator:auction-counter": "followed: the curved counter stands between the walked floor and the hall, closed at both ends"
+   },
+   "summary": "The map is accurate and easy to use: every exit, stair and shop door is open, and floors, water and landmarks agree with the data and the game's map. The one clear lack is the cliff outline round the West Gate, which the game's map and the data both have. The rest are blemishes: tight labels, leaders that start over their words, and small ends at the trusses and shop stairs."
+  },
+  {
+   "loop": 3,
+   "round": 2,
+   "at": "2026-12-22T12:07Z",
+   "reviewed": {
+    "decor.svg": "a64be78ac5118d66acae7071b313fe76b55b8dc1",
+    "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b",
+    "labels.json": "61ab228dd3368c9d0adea686adbf4064af915403",
+    "map.svg": "6db58668a7d0bcdc4dd3b7cfa7e817f0e256ae82"
+   },
+   "coverage": {
+    "C-3": "empty is right: only the compass rose of the game's map is here",
+    "D-4": "bank right, and the north truss line now meets it",
+    "E-3": "cliff line right, Port Bastok label clear above it",
+    "F-3": "cliff line ends free under the label, where the bank leaves the map; harmless",
+    "E-4": "harbour bank and water right",
+    "G-3": "Port Bastok label, arrow and road unchanged and right",
+    "H-3": "road's east edge only, clean",
+    "G-4": "west gate tower and plaza corner right, bridge open",
+    "H-4": "east gate tower and plaza edge right; leader clear",
+    "D-5": "both north trusses reach the bank, bank right",
+    "E-5": "truss, tower and pipe right",
+    "I-4": "shop 283's north end and the plaza corner right",
+    "H-5": "terraces, stairs and shop 277 right, door open",
+    "I-5": "shop 283, its door and the terrace edge right",
+    "C-5": "bank and water right",
+    "C-6": "bank right; the auction house leader crosses it once, well below its label",
+    "G-5": "plaza west wall and terrace stairs open and right",
+    "G-6": "winding stair and Metalworks wall right",
+    "H-6": "street to the Metalworks and the passage open, leader clear",
+    "I-6": "north Residential street and ring right",
+    "J-6": "exit mouth open, arrow and ring right",
+    "I-7": "the Firewater Circle label now stands on this street, clear of its lines, but reads as the street's name (finding)",
+    "J-7": "exit mouth open, arrow and ring right",
+    "C-7": "bank right, leader clear",
+    "C-8": "truss-s.1 meets its foot, and the bank stops at the foot's sides",
+    "D-7": "south trusses and Metalworks wall right",
+    "D-8": "auction house terrace right, leader enters once",
+    "E-7": "Metalworks wall, chimney and the way behind the auction house right",
+    "F-7": "chimney feet and wall right, plaza clear of the old label",
+    "E-8": "hall, counter and plaza stairs as the notes ask",
+    "F-8": "fountain right",
+    "G-7": "plaza clear again; the Firewater leader's dot stops far from the fountain (finding)",
+    "H-7": "Metalworks doorway open; the Firewater Circle label starts here, clear of all lines",
+    "G-8": "stair beside the pit open at both ends, ring and pit right",
+    "H-8": "Goldsmiths' shop and door right",
+    "I-8": "terrace step, stair and Carmelide's shop right",
+    "J-8": "pit bank and street edge right",
+    "I-9": "canal, stair opening, tent and shop 281 right",
+    "J-9": "canal end, door and parapet right",
+    "K-8": "pit bank and street edge right",
+    "L-8": "upper terrace and shop 282 right, door open",
+    "K-9": "shop 284, basins and Gold Street label right",
+    "L-9": "stair to the upper terrace open, basins right",
+    "M-8": "shop 282's back on the terrace edge, right",
+    "M-9": "shop end, canal end and label right",
+    "C-9": "bank stops at the truss foot and goes on beyond it, right",
+    "D-9": "bank and label right, auction house terrace right",
+    "C-10": "Mjoll's leader starts clear past its words",
+    "D-10": "the bank now follows the cliff down past the gate court, with water up to it, as on the game's map",
+    "E-9": "auction house south side and stair right, label clear",
+    "F-9": "stair from plaza to bridge open, edges right",
+    "E-10": "bridge edge right; the second shop stair's slots now start at the drop",
+    "F-10": "shop stair open between its sides, slots right, doors open",
+    "G-9": "plaza corner, basin and curved stair right",
+    "H-9": "square, tent and canal bridge right",
+    "G-10": "curved stair's outer edge right",
+    "H-10": "long stair to Galkan Bridge open, landing right",
+    "I-10": "low walk and banks right and open",
+    "J-10": "terrace edge and parapet right, low walk open",
+    "K-10": "Harmodios's shop, door, parapet and south bank right",
+    "L-10": "Gold Street's east end and the river edge right",
+    "M-10": "river's north edge right",
+    "N-10": "harbour edge right, leader clear",
+    "O-10": "harbour corner right",
+    "O-11": "harbour's east edge right",
+    "C-11": "road's faded end and West Gate label right",
+    "D-11": "cliff behind the gate drawn as on the game's map, road through it open, water ends right",
+    "C-12": "South Gustaberg arrow and label right",
+    "D-12": "larger cliff outline right, the label clear of it",
+    "E-11": "shop 287 over 279, doors and gate court right",
+    "F-11": "river with two leaders, clear",
+    "E-12": "bank meets the new cliff outline, right",
+    "F-12": "south bank right",
+    "H-11": "Galkan Bridge open to the exit",
+    "H-12": "bridgehead past the exit right",
+    "I-12": "south bank right",
+    "J-12": "south bank right",
+    "K-12": "south bank right, label and leader clear",
+    "L-12": "south bank right, labels clear",
+    "M-12": "south bank right, labels clear",
+    "N-12": "harbour's south edge right",
+    "O-12": "harbour corner right",
+    "E-13": "foot of the south bank right",
+    "F-13": "foot of the south bank right, leaders clear",
+    "G-12": "bank and quay meet cleanly",
+    "G-13": "cliff line right",
+    "H-13": "Bastok Mines road fades before its arrow, right",
+    "C-15": "empty is right: the game's map has only a darker stain in its paper here"
+   },
+   "summary": "The map is accurate and easy to use, and all six findings of the first review are fixed: the cliff round the West Gate is there and open at the road, the shop stairs, trusses and leaders are right. One blemish is left: the Firewater Circle label now stands on the street to the Residential Area and its leader stops far from the fountain."
   }
  ],
  "findings": [
@@ -319,6 +536,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "it came back last review as F038 (shop 277's back wall open at 987-1017, y 688) and is closed now: wall-tbb9bc joins wall-t987ec"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -535,6 +758,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "both gate towers are now landmarks at x 907-925 and 969-987, y 496-564, matching the L1 heights; the 20 px on each wall is where the texture shows them standing"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1624,6 +1853,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "not F019's point: F019 is the short I-9 edge at y 1202 from x 1118 to 1163, and it is still lined. F032 is the river edge (x 1250-1540) and the stair-head sides at x 1005-1118. The river edge is now lined (wall-t1d90b, wall-20, wall-21, wall-t7593a), wall-22 and wall-23 close the stair head, and drops over 1240-1600 finds only a 1.6 yalm point at (1456,1270) under the line"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1669,6 +1904,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-t78f8b runs to x 780 and wall-24 from 820; only the steps stay open"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1720,6 +1961,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the box and diamond are gone; the plaza's east edge is one line at x 915"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1768,6 +2015,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "not F009's point: F009 is shop 282's east end and the gap at (1632,1125-1140). F035 is the wing's SW side, and wall-t9a0e9 now runs round it from the outline's corner to wall-16; lint lists no free end there"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1815,6 +2068,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the strip north of the plaza wall is out of floor-100"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1874,6 +2133,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the zigzag and the notch are gone; the slivers through the north wall are removed"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1922,6 +2187,12 @@
      "by": "reviewer",
      "status": "withdrawn",
      "text": "same point as F003: shop 277's back wall at y 688, which is F003's south rim. It is withdrawn so the old id carries it. The other part, the plaza walls at y 538 and 666, now runs to wall-19 at x 1158"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -1969,6 +2240,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the Port Bastok label sits at y 262-313, inside the 192-320 band"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -2017,6 +2294,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "tower.core is removed; no line runs through 'Me' now"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -2066,6 +2349,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "not F016's point: F016 is the jewelry leader's end at shop 280, which is still right. Carmelide's leader now crosses only the shore line (wall-t7b9f5). Mjoll's ends on room 279 and crosses only its outline, which lies on wall-12"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -2081,7 +2370,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 2,
    "raised": 1,
    "title": "The Galkan Bridge road is shaded as dark as the river",
@@ -2100,6 +2389,351 @@
      "by": "reviewer",
      "status": "open",
      "text": "the finished map still shades the bridge road (x 1028-1070, y 1360-1465) darker than the river round it; compose did not run"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:35Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F043",
+   "agent": "decorator",
+   "cell": "D-4/b4",
+   "box": [
+    496,
+    540,
+    520,
+    580
+   ],
+   "ids": [
+    "truss-n.1",
+    "truss-s.1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "Two truss lines stop short of what they rest on",
+   "text": "truss-n.1 ends free in the water at about (506, 566), some 12 px before the bank line; truss-s.1 ends at (368, 1047), a few px before its foot truss-s.foot-1. On the game's map all four truss lines meet the cliff or a foot, and truss-n.2 and truss-s.2 do so here. Run both on along their own slant until they meet. Also in: C-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "truss-n.1 now runs on to the bank line and truss-s.1 to the edge of its foot, both along their own slant.",
+     "changed": [
+      "truss-n.1",
+      "truss-s.1"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "truss-n.1 meets the bank line at (503, 563) and truss-s.1 meets the edge of its foot"
+    }
+   ]
+  },
+  {
+   "id": "F044",
+   "agent": "decorator",
+   "cell": "G-7/d4",
+   "box": [
+    786,
+    918,
+    968,
+    950
+   ],
+   "ids": [
+    "place.firewater"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "The Firewater Circle label is squeezed between two walls",
+   "text": "The label sits in a strip barely as high as its letters: the feet of 'Circle' stand on the edge of the raised block (wall-tbad5f) and its capitals nearly touch the plaza's north wall (wall-tad8f8). The strip south of the fountain, between fountain.ring and the plaza's south wall at y 1152, is about 40 px high and free: try it there, or in two lines beside the fountain. Right looks like clear floor all round the letters.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved, but not to the south strip: that is only about 22 px high between fountain.ring (bottom at y 1129) and the wall at y 1152, less than the smallest type needs, and two lines beside the fountain meet the ring or a wall. The label now stands on the wide floor just east of the plaza, with clear floor round its letters and a level leader into the plaza.",
+     "changed": [
+      "place.firewater"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the label stands on clear floor east of the plaza, no line near its letters, and its leader ends on the plaza's floor; my south strip was indeed too low"
+    }
+   ]
+  },
+  {
+   "id": "F045",
+   "agent": "decorator",
+   "cell": "C-10/a3",
+   "box": [
+    300,
+    1270,
+    370,
+    1325
+   ],
+   "ids": [
+    "shop.mjoll",
+    "auction-house",
+    "shop.brunhilde"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "Three leaders start over their own label's words",
+   "text": "The drawn text is wider than the labels' measured boxes, so the leaders start too far in. Mjoll's starts at (333, 1281), over the last letters of 'Goods', which end at about x 357. The West Auction House leader starts at (300, 771) over 'House' and slants past its last letter, a hair clear. Brunhilde's starts at (548, 1795) and underlines 'the', which ends at about x 558. Start each leader a few px past the end of the longer line. Also in: B-6, C-6, D-14.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Mjoll's and Brunhilde's labels are now set flush right, so their lines end at one place in any font and the leader starts past it. The West Auction House leader now starts below the text.",
+     "changed": [
+      "shop.mjoll",
+      "shop.brunhilde",
+      "auction-house"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Mjoll's and Brunhilde's leaders start clear past their words, and the West Auction House leader starts below its text"
+    }
+   ]
+  },
+  {
+   "id": "F046",
+   "agent": "cartographer",
+   "cell": "F-10/b3",
+   "box": [
+    655,
+    1260,
+    756,
+    1356
+   ],
+   "ids": [
+    "wall-tfa195",
+    "wall-t12a57",
+    "wall-tf86d0",
+    "wall-t2c964"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "The slots beside the shop stairs reach over the stair's foot",
+   "text": "The two holes beside the stair up to the landing at (745, 1300) are drawn about 10 px too long at their north-west end. The north-east one runs from (733, 1265); in the height map and the walkable floor the hole starts only at about (741, 1273), and the south-west one at about (727, 1286) and not (717, 1281). Between is the walked court at the foot of the stair, at about 9 yalm. Pull the north-west edge of each slot back to where the drop begins and fill the floor there. The second stair, between shops 276 and 279, has the same fault: its slots start near (680, 1319) and (664, 1333), the holes only near (687, 1326) and (671, 1341). Also in: E-10, E-11.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The slots now start where the drop begins: at (738,1276) and (729,1285) for the first stair, (684,1330) and (675,1339) for the second. The floor of the court is filled in front of them. A short line goes on along each side of the stairs to near the foot, because the stair stands up to 1.4 yalm over the court there.",
+     "changed": [
+      "wall-tfa195",
+      "wall-t12a57",
+      "wall-tf86d0",
+      "wall-t2c964",
+      "wall-27",
+      "wall-28",
+      "wall-29",
+      "wall-30",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all four slots start where the height map drops, the floor before them is filled, and both stairs are open between their sides"
+    }
+   ]
+  },
+  {
+   "id": "F047",
+   "agent": "cartographer",
+   "cell": "D-12/b1",
+   "box": [
+    470,
+    1340,
+    612,
+    1556
+   ],
+   "ids": [
+    "wall-t14d1c",
+    "wall-tb6554",
+    "wall-t87214"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "The cliff round the West Gate has no line",
+   "text": "The game's map draws the ground behind the West Gate as two closed outlines: one from the north gate post by (484, 1424), (520, 1463) and (550, 1463) back to the south post, and a larger one down from (490, 1445) by (490, 1500) and (520, 1548) to the bank at (575, 1548). Our map has only the road there, so the land simply stops at the gate and the bank line wall-t87214 bends at (575, 1548) for no reason. The height map of upper-shops shows the same cliff as a thin line down from (478, 1344) to (525, 1545), and the 3D view shows a ring of high cliff behind the gate, which the road goes through as a tunnel. Draw these edges as natural lines (rm-s-wall), following the game's map, and leave them open where the road floor-6 passes. The South Gustaberg label ends at about x 552, y 1575 and will have to move left or down.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both outlines are drawn as natural lines after the game's map, open where the road floor-6 passes. The inner one goes from the north gate post by (490,1396), (484,1424), (520,1463) and (550,1463) to the south post; the larger one from the road's south side at (490,1473) by (490,1500) and (524,1548) to the bank at (575,1547). The west bank also changed: it ran straight from (477,1306) to the gate at (511,1341), which was only the edge of the water data. It now follows the cliff to (490,1365) and meets the gate court at (505,1366), as on the game's map. The South Gustaberg label is the decorator's; the handoff says so.",
+     "changed": [
+      "wall-21",
+      "wall-23",
+      "wall-24",
+      "wall-25",
+      "wall-26",
+      "wall-te09bb"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both cliff outlines and the bank west of the gate follow the game's map, open where the road passes, and the label is clear of them"
+    }
+   ]
+  },
+  {
+   "id": "F048",
+   "agent": "cartographer",
+   "cell": "C-8/b4",
+   "box": [
+    326,
+    1044,
+    404,
+    1118
+   ],
+   "ids": [
+    "wall-te09bb"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 1,
+   "title": "The bank line runs through the truss feet",
+   "text": "wall-te09bb is drawn across both feet of the southern trusses (truss-s.foot-1 and truss-s.foot-2), so each foot looks cut in two. The feet are solid blocks that lie over the bank, and on the game's map the bank line stops at their sides. Leave the line out where it passes under a foot: about (351, 1058) to (358, 1070), and (365, 1098) to (375, 1107). Also in: C-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The bank line stops at the sides of both truss feet. It is now three lines: wall-te09bb down to (351,1057), wall-22 between the feet, and wall-21 from (373,1108) on.",
+     "changed": [
+      "wall-te09bb",
+      "wall-22",
+      "wall-21"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the bank line stops at the sides of both truss feet"
+    }
+   ]
+  },
+  {
+   "id": "F049",
+   "agent": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    860,
+    910,
+    1182,
+    950
+   ],
+   "ids": [
+    "place.firewater"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 2,
+   "title": "Firewater Circle reads as the name of the street to the Residential Area",
+   "text": "The label is clear to read now, but it is written along the street from the Metalworks square to the south Residential exit, in the style of a name printed on its own place. Its leader ends with a dot on plain floor under the plaza's north wall at (870, 927), about 65 px from the fountain ring, so it does not show what is named. Keep the label where it is and take the leader on to the fountain, with its dot on the paving inside fountain.ring, at about (820, 980). Also in: G-7, I-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
