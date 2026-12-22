@@ -1,6 +1,9 @@
-# Castle Oztroja, map 151/2, round 1
+# Castle Oztroja, map 151/2, round 2
 
-No notes and no findings to answer.
+## Findings
+- F001: the north corridor is closed at y 782 by the stone wall seen in 3D.
+- F002: the two pieces of the secret wall stand at x 1085, clear of the grid line.
+- F003: not solved here. The floor stays in one tone with other tone heights and with the floor cut into pieces; it goes to compose.
 
 ## Drawn
 - One floor on level 0, with straight walls for halls and corridors and uneven lines for the rock ring and its two openings.
@@ -15,4 +18,4 @@ No notes and no findings to answer.
 
 ## Unsure
 - Whether the secret wall should be drawn at all, as it is a stone wall across the full width until it opens.
-- The five open ends: the short floor past each is a guess at the direction. The game's map closes the north one.
+- The four open ends: the short floor past each is a guess at the direction.
