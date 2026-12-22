@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
+<metadata><rm:mapgen map="9/11" zone="9" map_id="11" file_id="5704" off_x="-272" off_y="-176" scale="4" tool="tools/mapgen compose" drawing="b52ac8bdc385ccd3" tokens="dba1e94b36fe461a"/></metadata>
+<defs><style id="rm-tokens">/* Generated from docs/style/tokens.json by docs/style/build.py. Change the tokens, not this block. */
+/* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-grid{fill:none;stroke:#ae8259;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+/* The same strokes in map units (512 viewBox), for generated map geometry: rm-m-NAME */
+.rm-m-wall{fill:none;stroke:#432206;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-wall_built{fill:none;stroke:#432206;stroke-width:0.75;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-m-step{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-building{fill:none;stroke:#432206;stroke-width:0.75;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-m-water_edge{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-m-decoration{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-detail{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-grid{fill:none;stroke:#ae8259;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-m-leader{fill:none;stroke:#6e4523;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-m-trail{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:1.75 1.25}
+.rm-m-ripple{fill:none;stroke:#5f6a4c;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-highlight{fill:none;stroke:#edd08e;stroke-width:0.25;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+/* Fills: rm-f-NAME. Stroke colour only: rm-c-NAME (combine with an rm-s class). */
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#f0d396}
+.rm-f-edge_glow{fill:#926332;fill-opacity:0.8}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_city{fill:#8f8c62;fill-opacity:0.35}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-mountain_wash{fill:#856438;fill-opacity:0.5}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#f0d396}
+.rm-c-edge_glow{stroke:#926332}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_city{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-mountain_wash{stroke:#856438}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+/* Labels in px at 2048: rm-t-NAME */
+.rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-t-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:52px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-t-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-t-exit_city{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:48px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-t-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:34px;fill:#6e4523;font-weight:500;font-style:italic}
+.rm-t-building{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:34px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-t-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:30px;fill:#977a54;font-weight:500;font-style:italic}
+.rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#977a54;font-weight:500;font-style:italic}
+.rm-t-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:30px;fill:#977a54;font-weight:500;font-style:italic}
+.rm-t-sea{font-family:'Uncial Antiqua', serif;font-size:32px;fill:#977a54;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1.2em}
+.rm-t-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:24px;fill:#ae8259;font-weight:600;font-style:normal}
+/* The same labels in map units (512 viewBox), for generated maps: rm-mt-NAME */
+.rm-mt-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9.5px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-mt-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:13px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-mt-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:10.5px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-mt-exit_city{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:12px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-mt-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:8.5px;fill:#6e4523;font-weight:500;font-style:italic}
+.rm-mt-building{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:8.5px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-mt-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:7.5px;fill:#977a54;font-weight:500;font-style:italic}
+.rm-mt-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:7px;fill:#977a54;font-weight:500;font-style:italic}
+.rm-mt-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:7.5px;fill:#977a54;font-weight:500;font-style:italic}
+.rm-mt-sea{font-family:'Uncial Antiqua', serif;font-size:8px;fill:#977a54;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1.2em}
+.rm-mt-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:6px;fill:#ae8259;font-weight:600;font-style:normal}
+/* Layers */
+#shading{mix-blend-mode:multiply}
+</style><clipPath id="rm-clip-floor"><path d="M242.25,260.75 L224.00,260.75 L222.50,260.75 L222.50,257.75 L219.25,257.75 L219.25,254.50 L238.50,254.50 L238.50,241.50 L235.25,241.50 L235.25,212.75 L212.75,212.75 L212.75,241.50 L209.50,241.50 L209.50,254.50 L212.75,254.50 L212.75,257.75 L209.50,257.75 L209.50,270.50 L222.50,270.50 L222.50,267.25 L224.00,267.25 L241.50,267.25 L245.50,266.00 L247.58,267.82 L249.97,269.21 L252.57,270.12 L255.31,270.52 L258.06,270.40 L260.75,269.75 L260.75,289.50 L257.50,289.50 L257.50,292.75 L254.50,292.75 L254.50,273.50 L241.50,273.50 L241.50,276.75 L220.50,276.75 L220.50,325.00 L227.00,325.00 L227.00,283.25 L241.50,283.25 L241.50,302.50 L254.50,302.50 L254.50,299.25 L257.50,299.25 L257.50,302.50 L270.50,302.50 L270.50,289.50 L267.25,289.50 L267.25,270.50 L266.00,266.50 L267.82,264.42 L269.21,262.03 L270.12,259.43 L270.52,256.69 L270.40,253.94 L269.75,251.25 L288.00,251.25 L289.50,251.25 L289.50,254.25 L292.75,254.25 L292.75,257.50 L273.50,257.50 L273.50,270.50 L276.75,270.50 L276.75,299.25 L299.25,299.25 L299.25,270.50 L302.50,270.50 L302.50,257.50 L299.25,257.50 L299.25,254.25 L302.50,254.25 L302.50,241.50 L289.50,241.50 L289.50,244.75 L288.00,244.75 L270.50,244.75 L266.50,246.00 L264.42,244.18 L262.03,242.79 L259.43,241.88 L256.69,241.48 L253.94,241.60 L251.25,242.25 L251.25,222.50 L254.25,222.50 L254.25,219.25 L257.50,219.25 L257.50,238.50 L270.50,238.50 L270.50,235.25 L299.25,235.25 L299.25,212.75 L270.50,212.75 L270.50,209.50 L257.50,209.50 L257.50,212.75 L254.25,212.75 L254.25,209.50 L241.50,209.50 L241.50,222.50 L244.75,222.50 L244.75,241.50 L246.00,245.50 L244.18,247.58 L242.79,249.97 L241.88,252.57 L241.48,255.31 L241.60,258.06 Z M270.50,219.25 L292.75,219.25 L292.75,228.75 L270.50,228.75 Z M228.75,241.50 L219.25,241.50 L219.25,219.25 L228.75,219.25 Z M292.75,292.75 L283.25,292.75 L283.25,270.50 L292.75,270.50 Z"/></clipPath><mask id="rm-way-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect x="0" y="0" width="512" height="512" fill="#ffffff"/><image x="218.25" y="322.75" width="11" height="23" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAABcCAAAAAAwzQgcAAAAYElEQVR42u3XMQrAIBBE0Z3g/a+bNGFSCLbZhYgRvvVDPrgKypFfR4DBYDAYDP4et7gr+JqGz39k7NhMBoNExsoMuRXeXH5A2+P8EXpqs9MjV85wdpbVpVJjr7Gt3i/IA7sjKvQt92LEAAAAAElFTkSuQmCC"/></mask></defs>
+<g id="paper" inkscape:groupmode="layer" inkscape:label="paper"><g id="paper.gen">
+<g id="paper.gen.fill"><rect id="paper.fill" class="rm-f-paper" x="0" y="0" width="512" height="512"/></g>
+</g>
+</g>
+<g id="water" inkscape:groupmode="layer" inkscape:label="water"><g id="water.gen">
+<g id="water.gen.fill"/>
+<g id="water.gen.edge"/>
+</g>
+<g id="water.art" inkscape:groupmode="layer" inkscape:label="water.art"/>
+</g>
+<g id="terrain" inkscape:groupmode="layer" inkscape:label="terrain"><g id="terrain.gen">
+<g id="terrain.gen.walkable-L0"><path id="floor-1" class="rm-f-floor_built" d="M244.75,222.5 L251.25,222.5 L251.25,242.25 A14.5,14.5,0,0,1,266.5,246 L270.5,244.75 L288,244.75 L288,251.25 L269.75,251.25 A14.5,14.5,0,0,1,266,266.5 L267.25,270.5 L267.25,289.5 L260.75,289.5 L260.75,269.75 A14.5,14.5,0,0,1,245.5,266 L241.5,267.25 L224,267.25 L224,260.75 L242.25,260.75 A14.5,14.5,0,0,1,246,245.5 L244.75,241.5 Z" data-area="round-hall"/>
+<path id="floor-2" class="rm-f-floor_built" d="M241.5,209.5 L254.25,209.5 L254.25,212.75 L257.5,212.75 L257.5,209.5 L270.5,209.5 L270.5,238.5 L257.5,238.5 L257.5,219.25 L254.25,219.25 L254.25,222.5 L241.5,222.5 Z" data-area="north-rooms"/>
+<path id="floor-3" class="rm-f-floor_built" d="M270.5,212.75 L299.25,212.75 L299.25,235.25 L270.5,235.25 Z M270.5,219.25 L270.5,228.75 L292.75,228.75 L292.75,219.25 Z" data-area="north-loop"/>
+<path id="floor-4" class="rm-f-floor_built" d="M257.5,289.5 L270.5,289.5 L270.5,302.5 L257.5,302.5 L257.5,299.25 L254.5,299.25 L254.5,302.5 L241.5,302.5 L241.5,273.5 L254.5,273.5 L254.5,292.75 L257.5,292.75 Z" data-area="south-rooms"/>
+<path id="floor-5" class="rm-f-floor_built" d="M241.5,276.75 L220.5,276.75 L220.5,325 L227,325 L227,283.25 L241.5,283.25 Z" data-area="glacier-passage"/>
+<path id="floor-7" class="rm-f-floor_built" d="M224,260.75 L222.5,260.75 L222.5,257.75 L219.25,257.75 L219.25,254.5 L238.5,254.5 L238.5,241.5 L235.25,241.5 L235.25,212.75 L212.75,212.75 L212.75,241.5 L209.5,241.5 L209.5,254.5 L212.75,254.5 L212.75,257.75 L209.5,257.75 L209.5,270.5 L222.5,270.5 L222.5,267.25 L224,267.25 Z M219.25,241.5 L219.25,219.25 L228.75,219.25 L228.75,241.5 Z" data-area="west-wing"/>
+<path id="floor-8" class="rm-f-floor_built" d="M288,244.75 L289.5,244.75 L289.5,241.5 L302.5,241.5 L302.5,254.25 L299.25,254.25 L299.25,257.5 L302.5,257.5 L302.5,270.5 L299.25,270.5 L299.25,299.25 L276.75,299.25 L276.75,270.5 L273.5,270.5 L273.5,257.5 L292.75,257.5 L292.75,254.25 L289.5,254.25 L289.5,251.25 L288,251.25 Z M283.25,270.5 L283.25,292.75 L292.75,292.75 L292.75,270.5 Z" data-area="south-east-wing"/>
+</g>
+<g id="terrain.gen.tone"/>
+<g id="terrain.gen.context" mask="url(#rm-way-fade)"><g id="context.fills" opacity="0.45"><path id="floor-6" class="rm-f-floor_built" d="M220.5,325 L227,325 L227,343.5 L220.5,343.5 Z" data-area="glacier-passage"/>
+</g><path id="context.sides" class="rm-m-detail" fill-rule="evenodd" d="M220.50,325.00 L220.50,325.75 L220.50,343.50 L227.00,343.50 L227.00,325.75 L227.00,325.00"/></g>
+</g>
+<g id="terrain.art" inkscape:groupmode="layer" inkscape:label="terrain.art"/>
+</g>
+<g id="shading" inkscape:groupmode="layer" inkscape:label="shading"><g id="shading.gen">
+<g id="shading.gen.tone"><g id="tone" opacity="0.35" clip-path="url(#rm-clip-floor)"><path id="tone.L0.b0" fill="#ffffff" d="M209.60,241.51 L209.58,241.53 L209.57,241.54 L209.55,241.55 L209.54,241.57 L209.53,241.58 L209.51,241.60 L209.51,241.62 L209.50,241.64 L209.50,254.36 L209.51,254.38 L209.51,254.40 L209.53,254.42 L209.54,254.43 L209.55,254.45 L209.57,254.46 L209.58,254.47 L209.60,254.49 L209.62,254.49 L209.64,254.50 L212.75,254.50 L212.75,257.75 L209.64,257.75 L209.62,257.76 L209.60,257.76 L209.58,257.78 L209.57,257.79 L209.55,257.80 L209.54,257.82 L209.53,257.83 L209.51,257.85 L209.51,257.87 L209.50,257.89 L209.50,270.36 L209.51,270.38 L209.51,270.40 L209.53,270.42 L209.54,270.43 L209.55,270.45 L209.57,270.46 L209.58,270.47 L209.60,270.49 L209.62,270.49 L209.64,270.50 L222.36,270.50 L222.38,270.49 L222.40,270.49 L222.42,270.47 L222.43,270.46 L222.45,270.45 L222.46,270.43 L222.47,270.42 L222.49,270.40 L222.49,270.38 L222.50,270.36 L222.50,267.25 L224.00,267.25 L241.50,267.25 L245.50,266.00 L247.58,267.82 L249.97,269.21 L252.57,270.12 L255.31,270.52 L258.06,270.40 L260.75,269.75 L260.75,289.50 L257.64,289.50 L257.62,289.51 L257.60,289.51 L257.58,289.53 L257.57,289.54 L257.55,289.55 L257.54,289.57 L257.53,289.58 L257.51,289.60 L257.51,289.62 L257.50,289.64 L257.50,292.75 L254.50,292.75 L254.50,273.64 L254.49,273.62 L254.49,273.60 L254.47,273.58 L254.46,273.57 L254.45,273.55 L254.43,273.54 L254.42,273.53 L254.40,273.51 L254.38,273.51 L254.36,273.50 L241.64,273.50 L241.62,273.51 L241.60,273.51 L241.58,273.53 L241.57,273.54 L241.55,273.55 L241.54,273.57 L241.53,273.58 L241.51,273.60 L241.51,273.62 L241.50,273.64 L241.50,276.75 L220.64,276.75 L220.62,276.76 L220.60,276.76 L220.58,276.78 L220.57,276.79 L220.55,276.80 L220.54,276.82 L220.53,276.83 L220.51,276.85 L220.51,276.87 L220.50,276.89 L220.50,325.00 L227.00,325.00 L227.00,283.25 L241.50,283.25 L241.50,302.36 L241.51,302.38 L241.51,302.40 L241.53,302.42 L241.54,302.43 L241.55,302.45 L241.57,302.46 L241.58,302.47 L241.60,302.49 L241.62,302.49 L241.64,302.50 L254.36,302.50 L254.38,302.49 L254.40,302.49 L254.42,302.47 L254.43,302.46 L254.45,302.45 L254.46,302.43 L254.47,302.42 L254.49,302.40 L254.49,302.38 L254.50,302.36 L254.50,299.25 L257.50,299.25 L257.50,302.36 L257.51,302.38 L257.51,302.40 L257.53,302.42 L257.54,302.43 L257.55,302.45 L257.57,302.46 L257.58,302.47 L257.60,302.49 L257.62,302.49 L257.64,302.50 L270.36,302.50 L270.38,302.49 L270.40,302.49 L270.42,302.47 L270.43,302.46 L270.45,302.45 L270.46,302.43 L270.47,302.42 L270.49,302.40 L270.49,302.38 L270.50,302.36 L270.50,289.64 L270.49,289.62 L270.49,289.60 L270.47,289.58 L270.46,289.57 L270.45,289.55 L270.43,289.54 L270.42,289.53 L270.40,289.51 L270.38,289.51 L270.36,289.50 L267.25,289.50 L267.25,270.50 L266.00,266.50 L267.82,264.42 L269.21,262.03 L270.12,259.43 L270.52,256.69 L270.40,253.94 L269.75,251.25 L288.00,251.25 L289.50,251.25 L289.50,254.11 L289.51,254.13 L289.51,254.15 L289.53,254.17 L289.54,254.18 L289.55,254.20 L289.57,254.21 L289.58,254.22 L289.60,254.24 L289.62,254.24 L289.64,254.25 L292.75,254.25 L292.75,257.50 L273.64,257.50 L273.62,257.51 L273.60,257.51 L273.58,257.53 L273.57,257.54 L273.55,257.55 L273.54,257.57 L273.53,257.58 L273.51,257.60 L273.51,257.62 L273.50,257.64 L273.50,270.36 L273.51,270.38 L273.51,270.40 L273.53,270.42 L273.54,270.43 L273.55,270.45 L273.57,270.46 L273.58,270.47 L273.60,270.49 L273.62,270.49 L273.64,270.50 L276.75,270.50 L276.75,299.11 L276.76,299.13 L276.76,299.15 L276.78,299.17 L276.79,299.18 L276.80,299.20 L276.82,299.21 L276.83,299.22 L276.85,299.24 L276.87,299.24 L276.89,299.25 L299.11,299.25 L299.13,299.24 L299.15,299.24 L299.17,299.22 L299.18,299.21 L299.20,299.20 L299.21,299.18 L299.22,299.17 L299.24,299.15 L299.24,299.13 L299.25,299.11 L299.25,270.50 L302.36,270.50 L302.38,270.49 L302.40,270.49 L302.42,270.47 L302.43,270.46 L302.45,270.45 L302.46,270.43 L302.47,270.42 L302.49,270.40 L302.49,270.38 L302.50,270.36 L302.50,257.64 L302.49,257.62 L302.49,257.60 L302.47,257.58 L302.46,257.57 L302.45,257.55 L302.43,257.54 L302.42,257.53 L302.40,257.51 L302.38,257.51 L302.36,257.50 L299.25,257.50 L299.25,254.25 L302.36,254.25 L302.38,254.24 L302.40,254.24 L302.42,254.22 L302.43,254.21 L302.45,254.20 L302.46,254.18 L302.47,254.17 L302.49,254.15 L302.49,254.13 L302.50,254.11 L302.50,241.64 L302.49,241.62 L302.49,241.60 L302.47,241.58 L302.46,241.57 L302.45,241.55 L302.43,241.54 L302.42,241.53 L302.40,241.51 L302.38,241.51 L302.36,241.50 L289.64,241.50 L289.62,241.51 L289.60,241.51 L289.58,241.53 L289.57,241.54 L289.55,241.55 L289.54,241.57 L289.53,241.58 L289.51,241.60 L289.51,241.62 L289.50,241.64 L289.50,244.75 L288.00,244.75 L270.50,244.75 L266.50,246.00 L264.42,244.18 L262.03,242.79 L259.43,241.88 L256.69,241.48 L253.94,241.60 L251.25,242.25 L251.25,222.64 L251.24,222.62 L251.24,222.60 L251.22,222.58 L251.21,222.57 L251.20,222.55 L251.18,222.54 L251.17,222.53 L251.15,222.51 L251.14,222.51 L251.25,222.51 L251.25,222.50 L254.11,222.50 L254.13,222.49 L254.15,222.49 L254.17,222.47 L254.18,222.46 L254.20,222.45 L254.21,222.43 L254.22,222.42 L254.24,222.40 L254.24,222.38 L254.25,222.36 L254.25,219.25 L257.50,219.25 L257.50,238.36 L257.51,238.38 L257.51,238.40 L257.53,238.42 L257.54,238.43 L257.55,238.45 L257.57,238.46 L257.58,238.47 L257.60,238.49 L257.62,238.49 L257.64,238.50 L270.36,238.50 L270.38,238.49 L270.40,238.49 L270.42,238.47 L270.43,238.46 L270.45,238.45 L270.46,238.43 L270.47,238.42 L270.49,238.40 L270.49,238.38 L270.50,238.36 L270.50,235.25 L270.51,235.25 L270.51,235.14 L270.51,235.15 L270.53,235.17 L270.54,235.18 L270.55,235.20 L270.57,235.21 L270.58,235.22 L270.60,235.24 L270.62,235.24 L270.64,235.25 L299.11,235.25 L299.13,235.24 L299.15,235.24 L299.17,235.22 L299.18,235.21 L299.20,235.20 L299.21,235.18 L299.22,235.17 L299.24,235.15 L299.24,235.13 L299.25,235.11 L299.25,212.89 L299.24,212.87 L299.24,212.85 L299.22,212.83 L299.21,212.82 L299.20,212.80 L299.18,212.79 L299.17,212.78 L299.15,212.76 L299.13,212.76 L299.11,212.75 L270.64,212.75 L270.62,212.76 L270.60,212.76 L270.58,212.78 L270.57,212.79 L270.55,212.80 L270.54,212.82 L270.53,212.83 L270.51,212.85 L270.51,212.86 L270.51,212.75 L270.50,212.75 L270.50,209.64 L270.49,209.62 L270.49,209.60 L270.47,209.58 L270.46,209.57 L270.45,209.55 L270.43,209.54 L270.42,209.53 L270.40,209.51 L270.38,209.51 L270.36,209.50 L257.64,209.50 L257.62,209.51 L257.60,209.51 L257.58,209.53 L257.57,209.54 L257.55,209.55 L257.54,209.57 L257.53,209.58 L257.51,209.60 L257.51,209.62 L257.50,209.64 L257.50,212.75 L254.25,212.75 L254.25,209.64 L254.24,209.62 L254.24,209.60 L254.22,209.58 L254.21,209.57 L254.20,209.55 L254.18,209.54 L254.17,209.53 L254.15,209.51 L254.13,209.51 L254.11,209.50 L241.64,209.50 L241.62,209.51 L241.60,209.51 L241.58,209.53 L241.57,209.54 L241.55,209.55 L241.54,209.57 L241.53,209.58 L241.51,209.60 L241.51,209.62 L241.50,209.64 L241.50,222.36 L241.51,222.38 L241.51,222.40 L241.53,222.42 L241.54,222.43 L241.55,222.45 L241.57,222.46 L241.58,222.47 L241.60,222.49 L241.62,222.49 L241.64,222.50 L244.75,222.50 L244.75,222.51 L244.86,222.51 L244.85,222.51 L244.83,222.53 L244.82,222.54 L244.80,222.55 L244.79,222.57 L244.78,222.58 L244.76,222.60 L244.76,222.62 L244.75,222.64 L244.75,241.50 L246.00,245.50 L244.18,247.58 L242.79,249.97 L241.88,252.57 L241.48,255.31 L241.60,258.06 L242.25,260.75 L224.00,260.75 L222.50,260.75 L222.50,257.89 L222.49,257.87 L222.49,257.85 L222.47,257.83 L222.46,257.82 L222.45,257.80 L222.43,257.79 L222.42,257.78 L222.40,257.76 L222.38,257.76 L222.36,257.75 L219.25,257.75 L219.25,254.50 L238.36,254.50 L238.38,254.49 L238.40,254.49 L238.42,254.47 L238.43,254.46 L238.45,254.45 L238.46,254.43 L238.47,254.42 L238.49,254.40 L238.49,254.38 L238.50,254.36 L238.50,241.64 L238.49,241.62 L238.49,241.60 L238.47,241.58 L238.46,241.57 L238.45,241.55 L238.43,241.54 L238.42,241.53 L238.40,241.51 L238.38,241.51 L238.36,241.50 L235.25,241.50 L235.25,212.89 L235.24,212.87 L235.24,212.85 L235.22,212.83 L235.21,212.82 L235.20,212.80 L235.18,212.79 L235.17,212.78 L235.15,212.76 L235.13,212.76 L235.11,212.75 L212.89,212.75 L212.87,212.76 L212.85,212.76 L212.83,212.78 L212.82,212.79 L212.80,212.80 L212.79,212.82 L212.78,212.83 L212.76,212.85 L212.76,212.87 L212.75,212.89 L212.75,241.50 L209.64,241.50 L209.62,241.51 Z M270.53,219.17 L270.54,219.18 L270.55,219.20 L270.57,219.21 L270.58,219.22 L270.60,219.24 L270.62,219.24 L270.64,219.25 L292.75,219.25 L292.75,228.75 L270.64,228.75 L270.62,228.76 L270.60,228.76 L270.58,228.78 L270.57,228.79 L270.55,228.80 L270.54,228.82 L270.53,228.83 L270.51,228.85 L270.51,228.86 L270.51,228.75 L270.50,228.75 L270.50,219.25 L270.51,219.25 L270.51,219.14 L270.51,219.15 Z M219.25,219.25 L228.75,219.25 L228.75,241.50 L219.25,241.50 Z M283.25,270.50 L292.75,270.50 L292.75,292.75 L283.25,292.75 Z"/></g></g>
+<g id="shading.gen.hillshade"/>
+</g>
+</g>
+<g id="walls" inkscape:groupmode="layer" inkscape:label="walls"><g id="walls.gen" mask="url(#rm-way-fade)">
+<g id="walls.gen.L0"><path id="wall-t3c0ea" class="rm-m-wall_built" d="M244.75,222.5 L244.75,241.5 L246,245.5 A14.5,14.5,0,0,0,242.25,260.75 L224,260.75" data-area="round-hall"/>
+<path id="wall-t4c246" class="rm-m-wall_built" d="M251.25,222.5 L251.25,242.25 A14.5,14.5,0,0,1,266.5,246 L270.5,244.75 L288,244.75" data-area="round-hall"/>
+<path id="wall-t4324c" class="rm-m-wall_built" d="M246.75,222.5 L241.5,222.5 L241.5,209.5 L254.25,209.5 L254.25,212.75 L257.5,212.75" data-area="north-rooms"/>
+<path id="wall-tc66da" class="rm-m-wall_built" d="M257.5,212.75 L257.5,209.5 L270.5,209.5 L270.5,214.75" data-area="north-rooms"/>
+<path id="wall-t02f43" class="rm-m-wall_built" d="M249.25,222.5 L254.25,222.5 L254.25,219.25 L257.5,219.25" data-area="north-rooms"/>
+<path id="wall-t2234b" class="rm-m-wall_built" d="M257.5,219.25 L257.5,238.5 L270.5,238.5 L270.5,233.25" data-area="north-rooms"/>
+<path id="wall-t7049e" class="rm-m-wall_built" d="M270.5,217.25 L270.5,230.75" data-area="north-rooms"/>
+<path id="wall-td8909" class="rm-m-wall_built" d="M270.5,212.75 L299.25,212.75 L299.25,235.25 L270.5,235.25" data-area="north-loop"/>
+<path id="wall-t0f968" class="rm-m-wall_built" d="M270.5,219.25 L292.75,219.25 L292.75,228.75 L270.5,228.75" data-area="north-loop"/>
+<path id="wall-t2e212" class="rm-m-wall_built" d="M256,292.75 L257.5,292.75 L257.5,289.5 L260.75,289.5 L260.75,269.75 A14.5,14.5,0,0,1,245.5,266 L241.5,267.25 L224,267.25" data-area="south-rooms"/>
+<path id="wall-tddaa9" class="rm-m-wall_built" d="M256,299.25 L257.5,299.25 L257.5,302.5 L270.5,302.5 L270.5,289.5 L267.25,289.5 L267.25,270.5 L266,266.5 A14.5,14.5,0,0,0,269.75,251.25 L288,251.25" data-area="south-rooms"/>
+<path id="wall-1" class="rm-m-wall_built" d="M256,292.75 L254.5,292.75 L254.5,273.5 L241.5,273.5 L241.5,276.75" data-area="south-rooms"/>
+<path id="wall-2" class="rm-m-wall_built" d="M256,299.25 L254.5,299.25 L254.5,302.5 L241.5,302.5 L241.5,283.25" data-area="south-rooms"/>
+<path id="wall-3" class="rm-m-wall_built" d="M241.5,276.75 L220.5,276.75 L220.5,325" data-area="glacier-passage"/>
+<path id="wall-4" class="rm-m-wall_built" d="M241.5,283.25 L227,283.25 L227,325" data-area="glacier-passage"/>
+<path id="wall-5" class="rm-m-wall_built" d="M224,260.75 L222.5,260.75 L222.5,257.75 L219.25,257.75 L219.25,254.5 L238.5,254.5 L238.5,241.5 L235.25,241.5 L235.25,212.75 L212.75,212.75 L212.75,241.5 L209.5,241.5 L209.5,254.5 L212.75,254.5 L212.75,257.75 L209.5,257.75 L209.5,270.5 L222.5,270.5 L222.5,267.25 L224,267.25" data-area="west-wing"/>
+<path id="wall-6" class="rm-m-wall_built" d="M219.25,241.5 L219.25,219.25 L228.75,219.25 L228.75,241.5 Z" data-area="west-wing"/>
+<path id="wall-7" class="rm-m-wall_built" d="M288,244.75 L289.5,244.75 L289.5,241.5 L302.5,241.5 L302.5,254.25 L299.25,254.25 L299.25,257.5 L302.5,257.5 L302.5,270.5 L299.25,270.5 L299.25,299.25 L276.75,299.25 L276.75,270.5 L273.5,270.5 L273.5,257.5 L292.75,257.5 L292.75,254.25 L289.5,254.25 L289.5,251.25 L288,251.25" data-area="south-east-wing"/>
+<path id="wall-8" class="rm-m-wall_built" d="M283.25,270.5 L292.75,270.5 L292.75,292.75 L283.25,292.75 Z" data-area="south-east-wing"/>
+</g>
+<g id="walls.gen.hidden" stroke-dasharray="1 1.5" stroke-opacity="0.8"/>
+<g id="walls.gen.interiors"/>
+</g>
+<g id="walls.art" inkscape:groupmode="layer" inkscape:label="walls.art"/>
+</g>
+<g id="steps" inkscape:groupmode="layer" inkscape:label="steps"><g id="steps.gen">
+<g id="steps.gen.stairs"/>
+</g>
+<g id="steps.art" inkscape:groupmode="layer" inkscape:label="steps.art"/>
+</g>
+<g id="buildings" inkscape:groupmode="layer" inkscape:label="buildings"><g id="buildings.gen">
+<g id="buildings.gen.blocks"/>
+<g id="buildings.gen.doors"/>
+<g id="buildings.gen.landmarks"><path id="hall-ring" class="rm-m-decoration" d="M246,245.5 A14.5,14.5,0,0,1,251.25,242.25 M266.5,246 A14.5,14.5,0,0,1,269.75,251.25 M266,266.5 A14.5,14.5,0,0,1,260.75,269.75 M245.5,266 A14.5,14.5,0,0,1,242.25,260.75" data-area="round-hall"/>
+</g>
+</g>
+<g id="buildings.art" inkscape:groupmode="layer" inkscape:label="buildings.art"/>
+</g>
+<g id="decorations" inkscape:groupmode="layer" inkscape:label="decorations"><g id="decorations.gen">
+<g id="decorations.gen.stencils"/>
+<g id="decorations.gen.decor"/>
+</g>
+<g id="decorations.art" inkscape:groupmode="layer" inkscape:label="decorations.art"/>
+</g>
+<g id="grid" inkscape:groupmode="layer" inkscape:label="grid"><g id="grid.gen">
+<path id="grid.lines" class="rm-m-grid" fill-rule="evenodd" d="M16.0,16.0 L16.0,496.0 M48.0,16.0 L48.0,496.0 M80.0,16.0 L80.0,496.0 M112.0,16.0 L112.0,496.0 M144.0,16.0 L144.0,496.0 M176.0,16.0 L176.0,496.0 M208.0,16.0 L208.0,496.0 M240.0,16.0 L240.0,496.0 M272.0,16.0 L272.0,496.0 M304.0,16.0 L304.0,496.0 M336.0,16.0 L336.0,496.0 M368.0,16.0 L368.0,496.0 M400.0,16.0 L400.0,496.0 M432.0,16.0 L432.0,496.0 M464.0,16.0 L464.0,496.0 M496.0,16.0 L496.0,496.0 M16.0,16.0 L496.0,16.0 M16.0,48.0 L496.0,48.0 M16.0,80.0 L496.0,80.0 M16.0,112.0 L496.0,112.0 M16.0,144.0 L496.0,144.0 M16.0,176.0 L496.0,176.0 M16.0,208.0 L496.0,208.0 M16.0,240.0 L496.0,240.0 M16.0,272.0 L496.0,272.0 M16.0,304.0 L496.0,304.0 M16.0,336.0 L496.0,336.0 M16.0,368.0 L496.0,368.0 M16.0,400.0 L496.0,400.0 M16.0,432.0 L496.0,432.0 M16.0,464.0 L496.0,464.0 M16.0,496.0 L496.0,496.0"/></g>
+</g>
+<g id="labels" inkscape:groupmode="layer" inkscape:label="labels"><g id="labels.gen">
+<text id="agent:exit.beaucedine-glacier" class="rm-mt-exit" text-anchor="start"><tspan x="201.25" y="382.43">Beaucedine</tspan><tspan x="201.25" y="393.45">Glacier</tspan></text><g id="agent:exit.beaucedine-glacier.arrow"><path class="rm-m-leader" d="M223.75,344.50 L223.75,363.50"/><path class="rm-f-label" d="M223.75,365.50 L222.55,363.50 L224.95,363.50 Z"/></g></g>
+<g id="labels.art" inkscape:groupmode="layer" inkscape:label="labels.art"/>
+</g>
+<g id="ornaments" inkscape:groupmode="layer" inkscape:label="ornaments"><g id="ornaments.gen">
+</g>
+<g id="ornaments.art" inkscape:groupmode="layer" inkscape:label="ornaments.art"/>
+</g>
+</svg>
