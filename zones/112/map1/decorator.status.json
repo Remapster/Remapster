@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a7163833d115a627cee2709a06fe941f30689115",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "45f9491aa004de6b869a3a1e2f41b1aeb4923208",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beaucedine-spelling",
+   "text": "exits.json spells the exit Beaucidine Glacier. The game's map prints Beaucedine Glacier, and the label follows it. The source name should be corrected.",
+   "applies_to": {
+    "box": [
+     1552,
+     1122,
+     1816,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "exit-map-numbers",
+   "text": "The (Map #1) line is left out of the Uleguerand Range and Castle Zvahl Baileys labels: exits.json marks both numbers as not resolved, and the game's map prints none.",
+   "applies_to": {
+    "box": [
+     64,
+     596,
+     894,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "uleguerand-arrow",
+   "text": "The Uleguerand arrow points up (270) with a gap of 50, not 340 and 92 as in exits.json: the game's map draws it going up from (742, 800), and at 340 the label fell across the north ledge.",
+   "applies_to": {
+    "box": [
+     634,
+     596,
+     894,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "castle-zvahl",
+   "text": "The castle (keep, four towers, two bridges) is not on the game's map. It is drawn from the texture map so that the gate hall makes sense, on the cartographer's note castle-gate. The keep's outline is open where the hall runs into it.",
+   "applies_to": {
+    "box": [
+     420,
+     884,
+     516,
+     998
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "barricades-and-trees",
+   "text": "The nine marks of two rings, a bent line and a dot are the ice pillars with iron barricades, at their measured places. The conifers stand for the trees on the high ground: they are fewer than the real ones and placed for space. The one on the north ledge stands among real trees on walked floor.",
+   "applies_to": {
+    "box": [
+     760,
+     640,
+     1376,
+     1144
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "xi-tiled-texture",
+   "text": "In the decorator's sandbox xi stops with FileNotFoundError on every texture type (texture-overlay and walkable tried) because the texture map is split into tiles: its source line asks for texturemap.field.webp. The texture was read from the tiles with scratch/tex.py instead.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "beaucedine-anchor",
+   "text": "The Beaucedine label is anchored on the open end of the drawn road, not on the zone line at (1344, 1168) as in exits.json, so that its arrow leads on from the road. The words stand higher than the game's map prints them, to stay off the grid line y=1216.",
+   "applies_to": {
+    "box": [
+     1436,
+     1122,
+     1816,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "a7163833d115a627cee2709a06fe941f30689115",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
+    "labels.json": "5ef4567ec0299a8708c0453e7150c9f66febbb50"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "45f9491aa004de6b869a3a1e2f41b1aeb4923208",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+    "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
+    "labels.json": "081449fe06f4fbee3be62fbba91decf6ed55df0c"
+   }
+  }
+ ]
+}

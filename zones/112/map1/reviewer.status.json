@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-21",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
+      "drawing.svg": "a7163833d115a627cee2709a06fe941f30689115",
+      "labels.json": "5ef4567ec0299a8708c0453e7150c9f66febbb50",
+      "map.svg": "f37e28d668d3c7a901ca4e95af960c36fcfcdaff"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "G-8/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The upper cliff line loses its bend at (848, 1098)"
+      },
+      {
+       "id": "F002",
+       "agent": "compose",
+       "cell": "G-8/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Pale streaks lie on the open snow"
+      },
+      {
+       "id": "F003",
+       "agent": "cartographer",
+       "cell": "H-7/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "A short step on the north ledge has no line"
+      },
+      {
+       "id": "F004",
+       "agent": "cartographer",
+       "cell": "J-8/d1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The cliff line does not go on past the east tunnel's end"
+      },
+      {
+       "id": "F005",
+       "agent": "decorator",
+       "cell": "K-9/d3",
+       "severity": "med",
+       "category": "correctness",
+       "title": "The Beaucedine arrow does not lead on from its road"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "8408bb817544f1158f7da0ec5b083ac172dd381d",
+      "drawing.svg": "45f9491aa004de6b869a3a1e2f41b1aeb4923208",
+      "labels.json": "081449fe06f4fbee3be62fbba91decf6ed55df0c",
+      "map.svg": "6665cf6255f36ed748e6a0b9af13f15fb2d1f112"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "agent": "compose",
+       "cell": "G-8/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Pale streaks lie on the open snow"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-21",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+      "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+      "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+     },
+     "cartographer": {
+      "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+      "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+      "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+      "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+      "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+     },
+     "decorator": {
+      "drawing.svg": "45f9491aa004de6b869a3a1e2f41b1aeb4923208",
+      "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+      "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+      "frame.json": "af5678587d69ed0cf900de7ff97c3072a579eb0e",
+      "trim.json": "7526f51b5a9c0dd8ac596ad320910423fbbc1e1e",
+      "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 1: open for the roles: 1 med, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 completed: review 2: no open med+"
+  }
+ ]
+}
