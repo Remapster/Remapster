@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "653f9a05d496f9b64bcf22964c73af898e474b20",
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -42,27 +60,8 @@
    "at": "2026-12-22"
   },
   {
-   "id": "faint-gallery-line",
-   "text": "The thin brown lines along the middle of the gallery follow a faint line the game's map draws there. They are drawn as detail, not as a wall or a ledge: people walk across them.",
-   "applies_to": {
-    "box": [
-     970,
-     905,
-     1142,
-     1076
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
    "id": "palms-added",
-   "text": "The eight brown stars in the garden are the palms of the gallery texture picture; the game's map does not draw them. The palm stencil is about twice the size of the largest palm here, so each is a small plain star.",
+   "text": "The eight brown stars in the garden are the palms of the gallery texture picture; the game's map does not draw them. The palm stencil is over twice the size of the largest palm here, so each is a small plain star.",
    "applies_to": {
     "box": [
      966,
@@ -95,6 +94,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-22"
+  },
+  {
+   "id": "gallery-line-removed",
+   "text": "The game's map draws a faint line along the middle of the gallery. Round 1 had it as thin brown lines. It is left out now: it runs where the fronts of the solid bays are, the floorplan draws those as wall, and the faint line would cut through them.",
+   "applies_to": {
+    "box": [
+     966,
+     902,
+     1146,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
   }
  ],
  "pending": [
@@ -112,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "70773deeb8eb59cf2b3c1316232128ec47710566",
+    "labels.json": "82742df0caba27b982780cbfc4b0c100ab1a4d75"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "653f9a05d496f9b64bcf22964c73af898e474b20",
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   },
+   "outputs": {
+    "decor.svg": "f1de496bb317acbc719101975c4efbf354f8fda0",
     "labels.json": "82742df0caba27b982780cbfc4b0c100ab1a4d75"
    }
   }
