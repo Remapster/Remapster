@@ -51,7 +51,7 @@ def decode(bundle, client):
     collision.save(bundle.path('collision.npz'), tris)
     loaded = {k: os.path.relpath(client.path(collision.interior_file_id(k)), client.root) for k in mine['sub_areas']}
     frame['client']['sub_area_dats'] = {str(k): v for k, v in loaded.items()}
-    frame['cut'] = {k: mine[k] for k in ('version', 'input', 'whole')}
+    frame['cut'] = {k: mine[k] for k in ('version', 'patch', 'input', 'whole')}
     bundle.write_json(frame, 'frame.json')
     bundle.log('collision', t0, triangles=len(tris['a']), placements=tris['pairs'], sub_areas=len(loaded),
                map_ids=','.join(map(str, sorted(set(tris['map_id'].tolist())))))

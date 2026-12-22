@@ -75,6 +75,7 @@ Data and tools:
 | `./mg extract -h`, `./mg trim -h` | the surveyor's tools (SPEC 16) |
 | `./mg zones [<zone> ...]` | writes `zones/<zone>/zone.json` again from the client and `metadata/`; keeps the names and marks people gave |
 | `./mg cut <zone>` | gives each object of a zone to one of its maps, finds where the maps meet, and lists what a person should look at (SPEC 32). A map's stages do it themselves when it is missing |
+| `./mg cut <zone> move <hash or id> ... --to 3 --by WHO --why ...` | gives objects to another map in `zones/<zone>/geometry_patch.json`; `unmove`, and `map` / `unmap` for a map the game does not have (from 101) |
 | `./mg move-names [--go]` | gives this computer's runs, caches and archives the map names of 2026-12-22 (below) |
 | `./mg view -h` | a perspective picture (below) |
 | `./mg drawsheet 246 NAME`, `./mg gallery`, `./mg texprobe 246` | a local side-by-side sheet; the gallery of SPEC 9.5; the texture probe of SPEC 7 |

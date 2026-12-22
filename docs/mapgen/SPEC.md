@@ -1332,6 +1332,8 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
 4. **Nearest floor.** For the rest, first list the maps that can have it: if its room names several maps, those and no others; if it has no room, or its room names none, every map with walkable floor within 8 yalms of any part of the object, seen from above. Of these it goes to the one whose walkable floor is nearest, with height, averaged over points all over the object. If more than 70% of its surface faces down, it is a ceiling: count only floor below it, if one of these maps has any there.
 5. **For a person.** What no step placed belongs to no map. It is listed, with objects of a map more than 40 yalms from the rest of it (groups under 5% of its triangles), and objects that stand on another map's floor and touch none of their own.
 
+6. **The patch** (`zones/<zone>/geometry_patch.json`, below) comes last and wins.
+
 What belongs to no map is `0`, unless the zone has a map 0; then it is `null` in `geometry.json`, and only `--of zone` shows it. If all the collision of a zone is one map's, so is everything else, and no step is needed. In a zone with one map, what step 4 cannot place (far scenery) is that map's.
 
 `mg cut <zone>` decodes the zone once and writes into the work root's `cache/<zone>/`:
@@ -1345,11 +1347,16 @@ What belongs to no map is `0`, unless the zone has a map 0; then it is `null` in
 
 A map's stages make it themselves when it is missing or the game's files, the map records or the rules (`VERSION`) changed. Two maps that start at once make it once. Losing it only costs time.
 
+**The patch** (`geopatch.py`) is what people change. `mg cut <zone> move|unmove|map|unmap` writes it, sorted, with one map and one move per line, so that two people's changes merge.
+
+- A **move** gives the object with a hash to a map, with who and why. A move whose hash is no longer in the game is reported by `mg cut` and in `geometry.json` (`moves_left`); the rest applies.
+- A **map of our own** has a number from 101 to 127 (the game cannot go above 31, and the collision keeps the number in a byte), a name, a scale and origin as in the client's map records, and boxes in world yalms. Every object whose middle lies in a box goes to it. Moves come after the boxes and win.
+
 - The object indexes are those of the game file, because `trim.json` names them.
 - `collision.npz` of a map holds the whole zone's collision: the other maps' pieces are no floor, but they block the way.
 - `scene.pkl` of a map holds its own objects. `mg view --of zone|<id>` and `mg extract view|meshes --of zone|<id>` show the whole zone's or another map's in the map's frame.
 - An object's hash covers its position, turn and size and every point and triangle, from the bytes in the game file.
-- `frame.json` has the date of the game's tables (`client.tables_date`) and `cut`: the version of the rules, a hash of the map's input (its own objects and all the zone's collision) and whether the map is the whole zone. `mg stale` compares it with the game on this computer, with or without a cache. `cut` does not count as a change of `frame.json` for the roles. A map from before the cut has none and keeps the whole zone's geometry until its data stages run again.
+- `frame.json` has the date of the game's tables (`client.tables_date`) and `cut`: the version of the rules, a hash of what the patch does, a hash of the map's input (its own objects and all the zone's collision) and whether the map is the whole zone. `mg stale` compares it with the game on this computer, with or without a cache. `cut` does not count as a change of `frame.json` for the roles. A map from before the cut has none and keeps the whole zone's geometry until its data stages run again.
 
 ## Review responses
 

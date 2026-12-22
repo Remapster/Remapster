@@ -9,7 +9,7 @@ from unittest import mock
 
 import numpy as np
 
-from tools.mapgen import made, notes, zonecut as Z
+from tools.mapgen import frame as F, geopatch as G, made, notes, zonecut as Z, zonefile
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.mmb import Placed
 from tools.mapgen.tests.soup import HAVE_RECAST
@@ -220,8 +220,8 @@ class Files(unittest.TestCase):
     def bundle(self, m='9/1'):
         b = Bundle(m, self.repo)
         cut = Z.part(b, self.client)
-        b.write_json({'map': b.map, 'client': {'tables_date': '2026-01-01'},
-                      'cut': {k: cut[k] for k in ('version', 'input', 'whole')}}, 'frame.json')
+        b.write_json({'map': b.map, 'zone': 9, 'client': {'tables_date': '2026-01-01'},
+                      'cut': {k: cut[k] for k in ('version', 'patch', 'input', 'whole')}}, 'frame.json')
         return b
 
     def test_made_once_and_again_when_the_game_changes(self):
@@ -268,6 +268,52 @@ class Files(unittest.TestCase):
         self.assertEqual(made._inputs(b, 'extract')['cut'], frame.pop('cut')['input'])
         b.write_json(frame, 'frame.json')
         self.assertEqual(notes.blobs(b, ['frame.json']), with_cut)
+
+    def cut_cmd(self, *argv):
+        import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            G.main(9, list(argv), self.client, self.repo)
+        return out.getvalue()
+
+    def test_moves(self):
+        hashes = [f'{k:016x}' for k in range(4)]
+        for (_, o), h in zip(self.m.c + self.m.v, hashes):
+            o['hash'] = h
+        b = self.bundle()
+        self.cut_cmd('move', '0:1', '--to', '1', '--by', 'me', '--why', 'a test')            # the visible one of map 2
+        self.assertEqual(Z.part(b, self.client)['visible'], ['0:0', '0:1'])
+        self.assertTrue(notes.stale_data(b, self.client).startswith('stale'))
+        self.cut_cmd('move', hashes[1], '--to', '1', '--by', 'me', '--why', 'its floor')     # and its floor
+        self.assertEqual(set(Z.collision(b, self.client)['map_id'].tolist()), {1})
+        with open(G.path(9, self.repo)) as fh:
+            rows = [x for x in fh.read().splitlines() if '"hash"' in x]
+        self.assertEqual([h for x in rows for h in hashes if h in x], [hashes[1], hashes[3]])    # sorted, one a line
+        self.m.v[1][1]['hash'] = 'f' * 16                                    # the game changed it
+        doc = Z.ensure(9, self.client, self.repo, force=True)
+        self.assertEqual([(m['hash'], m['left']) for m in doc['moves_left']], [(hashes[3], 'the game has no such object any more')])
+        self.assertIn('not applied', Z.report(doc))
+        self.assertEqual(Z.part(b, self.client)['collision'], 2)             # the rest applies
+        self.cut_cmd('unmove', hashes[1], hashes[3])
+        self.assertFalse(os.path.exists(G.path(9, self.repo)))
+        self.assertEqual(Z.part(b, self.client)['collision'], 1)
+        with self.assertRaises(SystemExit):
+            self.cut_cmd('move', hashes[0], '--to', '7', '--by', 'me', '--why', 'no such map')
+
+    def test_a_map_of_our_own(self):
+        hashes = [f'{k:016x}' for k in range(4)]
+        for (_, o), h in zip(self.m.c + self.m.v, hashes):
+            o['hash'] = h
+        self.cut_cmd('map', '101', '--name', 'Lift', '--scale', '5', '--off', '-256', '-256', '--box', '45', '55', '-5', '5', '-5', '5')
+        self.assertEqual(Z.part(self.bundle('9/101'), self.client)['visible'], ['0:1'])
+        self.assertEqual(Z.part(self.bundle('9/2'), self.client)['visible'], [])
+        self.assertEqual(F.find_record(self.client, 9, 101, self.repo).off_x, -256)
+        self.assertEqual([m['name'] for m in zonefile.load(9, self.repo)['maps'] if m['id'] == 101], ['Lift'])
+        self.cut_cmd('move', hashes[3], '--to', '2', '--by', 'me', '--why', 'a move wins over a box')
+        self.assertEqual(Z.part(self.bundle('9/2'), self.client)['visible'], ['0:1'])
+        self.cut_cmd('unmap', '101')
+        self.assertEqual([m['id'] for m in zonefile.load(9, self.repo)['maps']], [1, 2])
+        with self.assertRaises(SystemExit):
+            self.cut_cmd('map', '40', '--scale', '5', '--off', '0', '0')
 
 
 if __name__ == '__main__':

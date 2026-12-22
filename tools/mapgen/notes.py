@@ -217,8 +217,8 @@ def _without_cut(path):
 def stale_data(bundle, client=None):
     """Whether the map's data is of the geometry the game and the rules of the cut give today (zonecut.py, SPEC 32), as a
     line. frame.json says what it was made from, so this needs no cache; it cuts the zone again only when the game or the
-    rules are others than then."""
-    from . import zonecut
+    rules or the patch are others than then."""
+    from . import geopatch, zonecut
     if not bundle.exists('frame.json'):
         return 'no data yet'
     frame = bundle.frame()
@@ -231,10 +231,11 @@ def stale_data(bundle, client=None):
             client = Client()
     except FileNotFoundError as e:
         return f'cannot tell: {e}'
-    if cut['version'] == zonecut.VERSION and frame['client']['tables_date'] == client.tables_date:
+    patch = zonecut.patch_hash(geopatch.load(frame['zone'], bundle.repo))
+    if (cut['version'], cut.get('patch'), frame['client']['tables_date']) == (zonecut.VERSION, patch, client.tables_date):
         return 'up to date'
     if zonecut.part(bundle, client)['input'] == cut['input']:
-        return 'up to date (the game or the rules of the cut are newer, its geometry is the same)'
+        return 'up to date (the game, the rules of the cut or its patch changed, its geometry did not)'
     return f'stale (its geometry changed since the game files of {frame["client"]["tables_date"]}, cut version {cut["version"]})'
 
 

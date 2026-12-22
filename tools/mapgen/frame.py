@@ -5,6 +5,7 @@ import time
 from tools.gatherers.dat import zone_model_file
 from tools.gatherers.maps import load_lenient
 
+from . import geopatch
 from . import params as P
 from . import zonefile
 
@@ -18,9 +19,9 @@ def zone_doc(zone, repo='.'):
     return load_lenient(p)
 
 
-def find_record(client, zone, map_id):
-    """The client map record of the game's map `map_id`."""
-    records = client.map_records().get(zone, [])
+def find_record(client, zone, map_id, repo='.'):
+    """The client map record of the game's map `map_id`, or what the zone's patch says of a map of our own (geopatch.py)."""
+    records = client.map_records().get(zone, []) + list(geopatch.records(geopatch.load(zone, repo)).values())
     for r in records:
         if r.map_id == map_id:
             return r
@@ -51,7 +52,7 @@ def grids(s):
 def build(bundle, client, repo='.'):
     t0 = time.time()
     zone, map_id = zonefile.resolve(bundle.map, repo)
-    rec, entry = find_record(client, zone, map_id), zonefile.entry(bundle.map, repo)
+    rec, entry = find_record(client, zone, map_id, repo), zonefile.entry(bundle.map, repo)
     n_records = len(client.map_records().get(zone, []))
     params = P.effective(bundle.map, zone, n_records, repo)
     bx, bn = world_bounds(rec.scale, rec.off_x, rec.off_y, params['bounds_margin_yalm'])

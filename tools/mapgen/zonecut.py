@@ -21,6 +21,7 @@ The rules. An object is one transform record of the collision, or one placement 
    down is a ceiling: only floor below it counts, if one of these maps has any there.
 5. What no step placed belongs to no map. It is listed for a person, with the objects far from the rest of their map and
    those that stand on another map's floor only.
+6. The patch, zones/<zone>/geometry_patch.json (geopatch.py), comes last and wins.
 
 Floor of no map is `0`, as in the game, unless the zone has a map record 0: then 0 is that map, and "no map" is NONE. In a
 zone whose collision is all one map's, everything is that map's, and the steps are not needed.
@@ -43,6 +44,7 @@ from tools.gatherers.dat import zone_model_file
 
 from . import bake as B
 from . import collision as C
+from . import geopatch as G
 from . import mmb as M
 from . import reach as R
 from .bundle import work_root
@@ -52,13 +54,14 @@ from .params import DEFAULTS, floor_cos
 
 VERSION = 1                  # of the rules and of what is written: raise it when a zone would be cut another way
 NONE = -1                    # of no map, in a zone that has a map 0
+LOST = -2                    # the floor and the room of a stray that no map gets
 MARGIN, FAR = 8.0, 40.0      # yalms
 FEW = 4
 DOWN = .7
 SMALL = .05                  # a group of a map's objects FAR from the rest is listed under this share of its triangles
 WIDTH = 1.0                  # yalms: a narrower seam between the floors of two maps is no connection
 STEPS = {1: 'number', 11: 'stray, by its room', 2: 'same place', 3: 'same room', 4: 'nearest floor', 5: 'the only map',
-         0: 'no step'}
+         6: 'patch', 0: 'no step'}
 
 
 # ---- reading ----------------------------------------------------------------------------------------------------------
@@ -73,10 +76,11 @@ class Zone:
     vobj: list               # dicts: src, index, name, room, m, hash
     vtri: np.ndarray         # (T, 3, 3)
     vown: np.ndarray
+    own: list = ()           # maps of the patch, which the game does not have
 
     def __post_init__(self):
         self.none = NONE if 0 in self.ids else 0
-        self.floors = self.ids + [self.none]
+        self.floors = self.ids + [self.none] + list(self.own)
         self.N, self.M = len(self.vobj), len(self.cobj)
         self.ctri = np.stack([self.tris[k] for k in 'abc'], 1).astype(np.float32)
         self.num = np.array([o['number'] if o['number'] in self.ids else self.none for o in self.cobj], int)
@@ -135,7 +139,7 @@ def _collision_objects(d, src, pieces, objs, own):
         objs[i]['hash'] = _sha(bytes(d[tf:tf + 64]), *(s.encode() for s in sorted(shapes[tf])))
 
 
-def read(client, zone, ids, subs):
+def read(client, zone, ids, subs, own=()):
     """(Zone, placed, lookup, sub-area DATs with collision), all from the game's files. The order of the triangles and of the
     placed meshes is that of collision.load_zone and texture.gather."""
     t1, t2 = C.key_table1(client.root), M.key_table2(client.root)
@@ -179,7 +183,7 @@ def read(client, zone, ids, subs):
                                       shape[id(templates.resolve(pl.mesh))].encode())})
     cat = lambda x, empty: np.concatenate(x) if x else empty
     z = Zone(sorted(ids), C.concat(parts) if len(parts) > 1 else parts[0], cat(own, np.zeros(0, int)).astype(int), cobj, vobj,
-             cat(vt, np.zeros((0, 3, 3), np.float32)), cat(vo, np.zeros(0, int)).astype(int))
+             cat(vt, np.zeros((0, 3, 3), np.float32)), cat(vo, np.zeros(0, int)).astype(int), sorted(own))
     return z, placed, lookup
 
 
@@ -250,7 +254,10 @@ def samples(tri, step=1.0):
 
 def points(z, sel, step=1.5):
     """(object, point) about every `step` yalms on the visible objects in `sel`."""
-    t = np.isin(z.vown, sel)
+    if len(sel) == 1:                                      # its triangles lie together
+        t = slice(*np.searchsorted(z.vown, [sel[0], sel[0] + 1]))
+    else:
+        t = np.isin(z.vown, sel)
     p, i = samples(z.vtri[t].astype(float), step)
     o = z.vown[t][i]
     q = np.round(p / step).astype(np.int64) + 8192
@@ -283,14 +290,17 @@ def distances(z, sel):
     return d2, d3
 
 
-def below(z, i):
-    """For a ceiling: yalms from its points to the floor of each map under it, on average (inf: none under it)."""
+def below(z, i, east):
+    """For a ceiling: yalms from its points to the floor of each map under it, on average (inf: none under it). `east`:
+    the floor's cells from west to east, as (their x, their order)."""
     p = points(z, [i])[1]
     p = p[np.linspace(0, len(p) - 1, min(len(p), 60)).astype(int)]
     d = np.full(len(z.floors), np.inf)
-    under = ((z.wx[:, :2] > z.vlo[i, :2] - 3) & (z.wx[:, :2] < z.vhi[i, :2] + 3)).all(1) & (z.wx[:, 2] < z.vlo[i, 2] - .5)
+    near = east[1][slice(*np.searchsorted(east[0], [z.vlo[i, 0] - 3, z.vhi[i, 0] + 3]))]
+    x = z.wx[near]
+    near = near[(x[:, 1] > z.vlo[i, 1] - 3) & (x[:, 1] < z.vhi[i, 1] + 3) & (x[:, 2] < z.vlo[i, 2] - .5)]
     for j, k in enumerate(z.floors):
-        w = z.wx[under & (z.wnum == k)]
+        w = z.wx[near[z.wnum[near] == k]]
         if len(w) and len(p):
             d[j] = cKDTree(w).query(p)[0].mean()
     return d
@@ -307,7 +317,7 @@ class Cut:
 
     def whole(self):
         """The map everything belongs to, or None."""
-        return int(self.cmap[0]) if len(self.cmap) and (self.vstep == 5).all() else None
+        return int(self.cmap[0]) if len(self.cmap) and (self.vstep == 5).all() and len(set(self.cmap.tolist())) == 1 else None
 
 
 def by_number(z):
@@ -321,18 +331,21 @@ def by_number(z):
     return cmap, step, size
 
 
+def lose_strays(z, cmap, size):
+    """The floor on top of a stray goes with it: to its map, or out of the count."""
+    for i in np.flatnonzero((size > 0) & (size <= FEW)):
+        w = (z.wnum == z.none) & ((z.wx >= z.clo[i] - .5) & (z.wx <= z.chi[i] + .5)).all(1)
+        z.wnum[w] = LOST if cmap[i] == z.none else cmap[i]
+
+
 def cut(z, bake):
     """The rules. `bake()` fills in the zone's walkable floor (walk), only when a step needs it."""
     cmap, cstep, size = by_number(z)
     if len(set(cmap.tolist())) == 1 and cmap[0] in z.ids:
         return Cut(cmap, cstep, np.full(z.N, cmap[0]), np.full(z.N, 5), {}, size)
     bake()
-    stray = (size > 0) & (size <= FEW)
-    out = -2                                               # the floor and the room of a stray that stays: no map at all
-    for i in np.flatnonzero(stray):                        # the floor on top of a stray moves with it
-        w = (z.wnum == z.none) & ((z.wx >= z.clo[i] - .5) & (z.wx <= z.chi[i] + .5)).all(1)
-        z.wnum[w] = out if cmap[i] == z.none else cmap[i]
-    rooms = z.rooms(np.where(stray & (cmap == z.none), out, cmap))
+    lose_strays(z, cmap, size)
+    rooms = z.rooms(np.where((size > 0) & (size <= FEW) & (cmap == z.none), LOST, cmap))
     vmap, vstep, limit, why = np.full(z.N, z.none), np.zeros(z.N, int), {}, {}
     near = cKDTree(z.cm[:, 3, :3]).query_ball_point(z.vm[:, 3, :3], .018) if z.N else []
     for i, js in enumerate(near):
@@ -341,30 +354,60 @@ def cut(z, bake):
         if len(same) == 1:
             vmap[i], vstep[i] = same.pop(), 2
             continue
-        ms = [m for m in rooms.get((int(z.vsrc[i]), int(z.vroom[i])), ()) if m != out]
+        ms = [m for m in rooms.get((int(z.vsrc[i]), int(z.vroom[i])), ()) if m != LOST]
         if len(ms) == 1:
             vmap[i], vstep[i] = ms[0], 3
         elif ms:
             limit[i] = ms
     left = np.flatnonzero(vstep == 0)
     d2, d3 = distances(z, left)
+    order = np.argsort(z.wx[:, 0], kind='stable')
+    east = z.wx[order, 0], order
     for n, i in enumerate(left.tolist()):
         ok = np.isin(z.floors, limit[i]) & np.isfinite(d3[n]) if i in limit else d2[n] <= MARGIN
         d, how = np.where(ok, d3[n], np.inf), 'floor'
         if z.down[i] > DOWN and ok.sum() > 1:
-            b = np.where(ok, below(z, i), np.inf)
+            b = np.where(ok, below(z, i, east), np.inf)
             if np.isfinite(b).any():
                 d, how = b, 'ceiling, floor below'
         if np.isfinite(d).any():
             vmap[i], vstep[i] = z.floors[int(d.argmin())], 4
-            order = [j for j in np.argsort(d) if np.isfinite(d[j])]
-            why[i] = f'{how} at ' + ', '.join(f'{d[j]:.1f} of {called(z, z.floors[j])}' for j in order[:4]) \
+            by = [j for j in np.argsort(d) if np.isfinite(d[j])]
+            why[i] = f'{how} at ' + ', '.join(f'{d[j]:.1f} of {called(z, z.floors[j])}' for j in by[:4]) \
                 + (' (the maps of its room)' if i in limit else '')
         else:
             why[i] = f'no walkable floor within {MARGIN:g} yalms'
             if len(z.ids) == 1:                            # the zone's far scenery: there is no other map to have it
                 vmap[i], vstep[i], why[i] = z.ids[0], 5, why[i] + '; the zone has one map'
     return Cut(cmap, cstep, vmap, vstep, why, size)
+
+
+def patched(z, c, patch, bake):
+    """Step 6: the boxes of the patch's maps, then its moves. Returns the moves that found no object or no map."""
+    before, left = c.cmap.copy(), []
+    parts = ((z.cobj, z.clo, z.chi, c.cmap, c.cstep), (z.vobj, z.vlo, z.vhi, c.vmap, c.vstep))
+    for m in sorted(patch['maps'], key=lambda m: m['id']):
+        for b in m['boxes']:
+            lo, hi = np.array([b['x'], b['n'], b['h']], float).T
+            for _, a, z_, to, step in parts:
+                inside = ((a + z_ >= 2 * lo) & (a + z_ <= 2 * hi)).all(1) & np.isfinite(a).all(1)
+                to[inside], step[inside] = m['id'], 6
+    for m in patch['moves']:
+        found = False
+        for objs, _, _, to, step in parts:
+            for i in (i for i, o in enumerate(objs) if o['hash'] == m['hash']):
+                found = True
+                if m['to'] in z.floors:
+                    to[i], step[i] = m['to'], 6
+        if not found:
+            left.append({**m, 'left': 'the game has no such object any more'})
+        elif m['to'] not in z.floors:
+            left.append({**m, 'left': f'the zone has no map {m["to"]}'})
+    if (c.cmap != before).any():                           # the floor changed hands: bake it again for what comes after
+        z.num = c.cmap.copy()
+        bake()
+        lose_strays(z, c.cmap, c.group)
+    return left
 
 
 def called(z, m):
@@ -388,7 +431,7 @@ def doubtful(z, c):
     for i in np.flatnonzero((own == 0) & (at.max(1) >= 5) & (c.vstep > 0) & (c.vstep < 5)):
         out.append((f'stands only on the floor of {called(z, z.floors[int(at[i].argmax())])}', int(i)))
     for m in z.ids:
-        i = np.flatnonzero(c.vmap == m)
+        i = np.flatnonzero((c.vmap == m) & (c.vstep < 6))
         todo, found = set(range(len(i))), []
         while todo:                                        # groups of its objects, each within FAR of the next
             g, front = [], [todo.pop()]
@@ -412,7 +455,7 @@ def connections(z, records, boxes):
     """Where the walkable floor of two maps meets: [{maps, kind, at (world x, n, h), px (per map), width}]. Links between
     neighbouring cells of the bake, the lifts (`@` boxes) that touch several maps, and the doors of sub-areas (`m` boxes)."""
     out = []
-    real = set(z.ids) | {z.none}
+    real = set(z.floors)
 
     def add(maps, kind, at, width, **more):
         px = {}
@@ -487,7 +530,7 @@ def _lines(head, name, rows):
         '\n  ' + d(r) for r in rows) + ']}\n'
 
 
-def _key(client, zone, records, subs):
+def _key(client, zone, records, subs, patch):
     """What the zone's cut was made from, cheap to look at: the version, the maps, and the game's files by size and date."""
     files = {}
     for fid in [zone_model_file(zone)] + [C.interior_file_id(s) for s in subs]:
@@ -495,8 +538,15 @@ def _key(client, zone, records, subs):
         if p and os.path.exists(p):
             st = os.stat(p)
             files[os.path.relpath(p, client.root).replace(os.sep, '/')] = [st.st_size, st.st_mtime_ns]
-    return {'version': VERSION, 'files': files,
+    return {'version': VERSION, 'files': files, 'patch': patch_hash(patch),
             'records': [[r.map_id, r.scale, r.off_x, r.off_y] for r in sorted(records.values(), key=lambda r: r.map_id)]}
+
+
+def patch_hash(patch):
+    """A short hash of what a patch does; None for one that does nothing. Who and why do not count."""
+    what = [sorted((m['hash'], m['to']) for m in patch['moves']),
+            sorted((m['id'], m['scale'], m['off_x'], m['off_y'], repr([sorted(b.items()) for b in m['boxes']])) for m in patch['maps'])]
+    return _sha(repr(what).encode()) if any(what) else None
 
 
 def _fresh(at, key):
@@ -519,19 +569,24 @@ def ensure(zone, client=None, repo='.', force=False):
     if not records:
         raise SystemExit(f'zone {zone}: the game has no map records of it, so there is nothing to cut')
     subs = sorted({b.param for b in client.rid_boxes(zone) if b.id[:1] == 'm' and b.param > 0})
-    key = _key(client, zone, records, subs)
+    patch = G.load(zone, repo)
+    key = _key(client, zone, records, subs, patch)
     doc = None if force else _fresh(at, key)
     if doc:
         return doc
     os.makedirs(at, exist_ok=True)
     with _flock(os.path.join(at, 'cut.lock')):
-        return (None if force else _fresh(at, key)) or _make(zone, client, records, subs, key, at)
+        return (None if force else _fresh(at, key)) or _make(zone, client, records, subs, patch, key, at)
 
 
-def _make(zone, client, records, subs, key, at):
+def _make(zone, client, records, subs, patch, key, at):
     t0, warnings = time.time(), []
-    z, placed, lookup = read(client, zone, sorted(records), subs)
-    c = cut(z, lambda: walk(z, at, warn=warnings.append))
+    own = G.records(patch)
+    z, placed, lookup = read(client, zone, sorted(records), subs, own)
+    bake = lambda: walk(z, at, warn=warnings.append)
+    c = cut(z, bake)
+    left = patched(z, c, patch, bake)
+    records = {**records, **own}
     whole, listed = c.whole(), doubtful(z, c)
     ids = [f'{o["src"]}:{o["index"]}' for o in z.vobj]
     name = lambda m: None if m == NONE else int(m)
@@ -551,7 +606,7 @@ def _make(zone, client, records, subs, key, at):
         own = [sorted(o['hash'] for o, k in zip(objs, of) if k == m) for objs, of in ((z.cobj, c.cmap), (z.vobj, c.vmap))]
         mine = {'input': _sha(repr([own, everything]).encode()), 'whole': whole == m, 'collision': len(own[0]), **mine}
         os.makedirs(os.path.join(at, str(m)), exist_ok=True)
-        atomic_write(os.path.join(at, str(m), 'cut.json'), _lines({'map': f'{zone}/{m}', 'version': VERSION, **{
+        atomic_write(os.path.join(at, str(m), 'cut.json'), _lines({'map': f'{zone}/{m}', 'version': VERSION, 'patch': key['patch'], **{
             k: v for k, v in mine.items() if k != 'visible'}}, 'visible', mine['visible']))
         maps[str(m)] = {**{k: mine[k] for k in ('input', 'whole', 'collision')}, 'visible': len(mine['visible']),
                         'triangles': int(z.vtris[c.vmap == m].sum())}
@@ -567,7 +622,7 @@ def _make(zone, client, records, subs, key, at):
     person = [{'why': why, 'id': ids[i], 'mesh': z.vobj[i]['name'], 'map': name(c.vmap[i]), 'step': STEPS[int(c.vstep[i])],
                'at': centre(z.vlo[i], z.vhi[i]), 'hash': z.vobj[i]['hash']} for why, i in listed]
     head = {'format': 'remapster-geometry/1', 'zone': zone, 'key': key, 'seconds': round(time.time() - t0, 1),
-            'warnings': warnings, 'maps': maps, 'for_a_person': person}
+            'warnings': warnings, 'maps': maps, 'moves_left': left, 'for_a_person': person}
     atomic_write(os.path.join(at, 'geometry.json'), _lines(head, 'objects', rows))
     return {**head, 'objects': rows}
 
@@ -639,6 +694,8 @@ def report(doc):
     if steps[None]:
         out.append(f'  of no map: {sum(steps[None].values())} objects')
     out += [f'  warning: {w}' for w in doc['warnings']]
+    out += [f'  not applied, {G.FILE}: {m["hash"]} to {m["to"]} ({m.get("mesh") or "collision"} at {m.get("at")}): {m["left"]}'
+            for m in doc['moves_left']]
     if doc['for_a_person']:
         out.append(f'for a person to look at ({len(doc["for_a_person"])}):')
         out += [f'  {x["hash"]} {x["id"]} {x["mesh"]} at {x["at"]}, '
@@ -652,8 +709,12 @@ def main(argv=None):
     p.add_argument('zone', type=int)
     p.add_argument('--force', action='store_true', help='again, even if it is up to date')
     p.add_argument('--client', help='FFXI install folder (default as mapgen)')
+    p.add_argument('change', nargs=argparse.REMAINDER, metavar='move|unmove|map|unmap ...', help='change the zone\'s '
+                   'geometry_patch.json and cut it again: `cut <zone> move -h`')
     a = p.parse_args(argv)
     from tools.gatherers.dat import Client
+    if a.change:
+        return G.main(a.zone, a.change, Client(a.client))
     doc = ensure(a.zone, Client(a.client), force=a.force)
     print(report(doc))
     print(folder(a.zone))
