@@ -75,6 +75,36 @@
         "align": "right"
       },
       "note": "brief: lift @099, a way to map 9/3. The game map prints no name here; the label stands on the paper beside the lift room"
+    },
+    {
+      "id": "lift.hall",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1024,
+          1024
+        ]
+      },
+      "label": {
+        "text": "Lift",
+        "offset": [
+          -82,
+          -84
+        ],
+        "align": "right"
+      },
+      "leader": {
+        "points": [
+          [
+            -44,
+            -52
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "right"
+      },
+      "note": "brief: lift @092, a way to map 9/0. The game map prints no name here; no room in the hall, so it stands on the paper north-west of it with a leader"
     }
   ],
   "units": "px"
