@@ -36,6 +36,23 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
+    "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+    "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+    "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+    "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -98,7 +115,7 @@
   },
   {
    "id": "lift-circle",
-   "text": "The lift shaft is drawn as a circle of radius 57 from its wall ring; the data has no mesh for its floor. It is open only to the south room. The curve across that opening on the game's map is left out, because people walk through there.",
+   "text": "The circle is the shaft of lift @093. At this level only a balcony stands in it, along the south wall, reached from the south room; its north edge is the parapet. The rest is open shaft and has no floor on purpose, though the game's map fills the circle and the reach check names ways to 9/0, 9/5 and 9/7 inside it: those are the lift and floor of the other maps. A landmark or label for the lift would help.",
    "applies_to": {
     "box": [
      964,
@@ -192,7 +209,7 @@
   },
   {
    "id": "tone-points",
-   "text": "The tone's main floor is set to -20, 4 yalm under the real one (-16), and the highest to 10. All floor on the lowest level keeps the plain colour, and only the staircase of the east hall gets a lighter tone. At -21 and lower a false light patch shows in the lift shaft, where the data has no floor.",
+   "text": "The tone's main floor is set to -20, 4 yalm under the real one (-16), and the highest to 10. All floor on the lowest level keeps the plain colour, and only the staircase of the east hall gets a lighter tone.",
    "applies_to": {
     "box": [
      836,
@@ -239,6 +256,21 @@
    },
    "outputs": {
     "drawing.svg": "d8c8b5fb4932b9f49ae37805199cab4dc2ca0e8a"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "6730500d4f8ae8cc17ca6f19d85a6fa2bccd6594",
+    "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+    "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+    "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b",
+    "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+   },
+   "outputs": {
+    "drawing.svg": "2307dfe4dbed57b4cb96b022cd1ead1a8405213f"
    }
   }
  ]
