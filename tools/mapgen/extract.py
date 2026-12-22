@@ -936,7 +936,7 @@ def build(bundle, client=None, measured=None):
                 'frame': '../frame.json', 'grid': g, 'px_per_yalm': round(frame['s'] * g / 512, 4), 'level': None,
                 'layer': name, 'coverage': cov, 'source': src}, BACKGROUND, imgio.TEXTURE)
             gd = gr['height']
-            h = drawing.window(gd, cut=window_cut(cut, (0.0, 0.0, 512.0)))[1]
+            h = drawing.heights(gd, cut=window_cut(cut, (0.0, 0.0, 512.0)))
             drawing.release()
             tops[name] = h
             floor, rng = height_range(lay, sp)

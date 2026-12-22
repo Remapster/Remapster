@@ -158,13 +158,16 @@ class Drawing:
         return not ((hi[:, 0] >= view[0] - pad) & (lo[:, 0] <= view[0] + view[2] + pad)
                     & (hi[:, 1] >= view[1] - pad) & (lo[:, 1] <= view[1] + view[2] + pad)).any()
 
-    def _draw(self, size, view, cut):
+    def _draw(self, size, view, cut, data=True):
+        """Draw a window; `data` False leaves out the float attachment (heights, mask, ids), which `picture` does not
+        read: 16 of the 24 bytes a pixel takes on the GPU (1 GB of an 8192 px target)."""
         ctx, prog = self.ctx, self.prog
-        if self.target is None or self.target[0].size != (size, size):
+        if self.target is None or self.target[0].size != (size, size) or (self.target[1] is not None) != data:
             self._drop_target()
-            colour, data = ctx.texture((size, size), 4), ctx.texture((size, size), 4, dtype='f4')
+            colour = ctx.texture((size, size), 4)
+            extra = ctx.texture((size, size), 4, dtype='f4') if data else None
             depth = ctx.depth_texture((size, size))
-            self.target = colour, data, depth, ctx.framebuffer([colour, data], depth)
+            self.target = colour, extra, depth, ctx.framebuffer([colour] + ([extra] if data else []), depth)
         colour, data, _, fbo = self.target
         prog['view'].value = (view[0], view[1], view[2], 0.0)
         fbo.use()
@@ -202,12 +205,19 @@ class Drawing:
     def picture(self, size, view=(0.0, 0.0, 512.0), cut=None):
         """(rgb, where an opaque surface is drawn) of a window: `window` without the heights, a fifth of the bytes to
         fetch from the GPU."""
-        colour, _ = self._draw(size, view, cut)
+        colour, _ = self._draw(size, view, cut, data=False)
         px = np.frombuffer(colour.read(), np.uint8).reshape(size, size, 4)[::-1]
         covered = px[..., 3] > 0
         rgb = px[..., :3].copy()
         rgb[~covered] = BACKGROUND
         return rgb, covered
+
+    def heights(self, size, view=(0.0, 0.0, 512.0), cut=None):
+        """The heights of `window` alone (float32, NaN where nothing is drawn): no colour, mask or ids fetched and
+        kept beside them, 1.3 GB of memory at 8192 px instead of 2.5."""
+        _, data = self._draw(size, view, cut)
+        d = np.frombuffer(data.read(), np.float32).reshape(size, size, 4)[::-1]
+        return np.where(d[..., 2] > 0.5, d[..., 0], np.float32(np.nan))
 
     def window(self, size, view=(0.0, 0.0, 512.0), cut=None):
         """What `render` returns, of a window."""
@@ -224,7 +234,8 @@ class Drawing:
 
     def _drop_target(self):
         for t in self.target or ():
-            t.release()                               # a tile's buffers are 1.6 GB at 8192 px
+            if t is not None:
+                t.release()                       # a tile's buffers are 0.5 GB at 8192 px, 1.6 GB with the data
         self.target = None
 
     def release(self):
