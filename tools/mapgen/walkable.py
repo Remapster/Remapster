@@ -40,6 +40,9 @@ from .raster import cover
 
 def decode(bundle, client):
     """`collision` stage: decode the zone DAT and the sub-area DATs its RID `m` records name."""
+    # A zone with several maps: this is the whole zone, every map's floors with their `map_id`. The cut (SPEC 32) goes in
+    # here for the collision and in extract.scene for the textured geometry. map_floor below and bake.area_ids choose the
+    # map's floors by `map_id`; the rest of the zone's collision stays, as what blocks the way.
     t0 = time.time()
     frame = bundle.frame()
     subs = sorted({b.param for b in client.rid_boxes(frame['zone']) if b.id[:1] == 'm' and b.param > 0})

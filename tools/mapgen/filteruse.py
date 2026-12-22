@@ -8,11 +8,13 @@ sandboxes, so no refresh and no `--force` touches it. When a run is archived its
 import argparse
 import collections
 import contextlib
+import functools
 import glob
 import json
 import os
 
 from .agent.ximap import USES
+from . import zonefile
 from .bundle import work_root
 
 
@@ -41,10 +43,23 @@ def uses(work, maps=()):
     """Every use in the work root's runs and archived runs, oldest first. A line that is there twice (an archived run
     that was unpacked again) counts once."""
     found = set(lines(os.path.join(work, 'archive', USES)))
-    for path in glob.glob(os.path.join(glob.escape(work), 'runs', '*', 'map*', USES)):
+    for path in glob.glob(os.path.join(glob.escape(work), 'runs', '*', '*', USES)):
         found |= set(lines(path))
     out = [json.loads(line) for line in found]
-    return sorted((u for u in out if not maps or str(u.get('map')) in maps), key=lambda u: str(u.get('at')))
+    for u in out:
+        u['map'] = _named(u.get('map'))
+    return sorted((u for u in out if not maps or u['map'] in maps), key=lambda u: str(u.get('at')))
+
+
+@functools.lru_cache(maxsize=None)
+def _named(key):
+    """The map as it is named now: a log keeps the name of its day (`239`, `151_2`)."""
+    try:
+        return zonefile.key_of(key)
+    except zonefile.NoMap:                        # `238`, when it stood for the first of two
+        zone, _, n = str(key).partition('_')
+        mid = zonefile.old_id(int(zone), int(n or 1)) if zone.isdigit() and (n or '1').isdigit() else None
+        return str(key) if mid is None else f'{zone}/{mid}'
 
 
 def values_of(u):
@@ -69,10 +84,10 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen filters', description='The picture filters used in xi crop, '
                                 'mg view and mg extract view, over the runs in the work root and the archived ones: when, map, role and '
                                 'round, picture, place, preset and values; then a count per role and preset.')
-    p.add_argument('maps', nargs='*', help='only these map keys, such as 239 or 151_2 (default all)')
+    p.add_argument('maps', nargs='*', help='only these map keys, such as 239 or 151/2 (default all)')
     p.add_argument('--json', action='store_true', help='one JSON record a line instead')
     a = p.parse_args(argv)
-    found = uses(work_root(), a.maps)
+    found = uses(work_root(), [zonefile.told(m) for m in a.maps])
     if a.json:
         print('\n'.join(json.dumps(u) for u in found))
     else:

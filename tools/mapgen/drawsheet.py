@@ -1,6 +1,6 @@
 """The owner's review sheet for a drawing (SPEC 17): python -m tools.mapgen drawsheet <map> <name> [--against P ...]
 
-Writes review/<name>/ in the map's run folder (<work root>/runs/<zone>/map<N>/): `full.png` and `street.png` set the composed map (zones/.../map.png) beside each
+Writes review/<name>/ in the map's run folder (<work root>/runs/<zone>/<id>/): `full.png` and `street.png` set the composed map (zones/.../map.png) beside each
 `--against` image (earlier attempts' map.png), Spalose's art and the game map; `spot-<spot>.png` does the same at
 full resolution for each review spot (the `review` notes, SPEC 18), with the extracted texture map and height map
 (grey, lighter is higher, stretched to the spot's own range) of each layer as the first tiles. The art is shifted by check's measured art offset (criteria L1) and the game map by its measured

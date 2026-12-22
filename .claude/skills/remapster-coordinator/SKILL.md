@@ -1,13 +1,13 @@
 ---
 name: remapster-coordinator
-description: How to take a map through the Remapster map pipeline, from its data to an open pull request, with `mg run` and `mg wait`. Use when asked to generate, run, rerun, review again or restart a map (a zone key such as 246 or 151_2), to answer a stopped run, or to open a map's pull request. Not for the agents that draw or review a map.
+description: How to take a map through the Remapster map pipeline, from its data to an open pull request, with `mg run` and `mg wait`. Use when asked to generate, run, rerun, review again or restart a map (a map key such as 246 or 9/3), to answer a stopped run, or to open a map's pull request. Not for the agents that draw or review a map.
 ---
 
 # Coordinator
 
 You run the pipeline on one map. mg starts the role sessions, checks what they leave, commits it and goes on by itself. You start it, answer its stops and open the pull request. You do not draw, review, or message a role.
 
-Run `./mg` from the repository root (`mg.cmd` on Windows). A map key is the zone, with `_<n>` on a zone of several maps: `246`, `151_2`.
+Run `./mg` from the repository root (`mg.cmd` on Windows). A map key is the zone where it has one map, `246`, and `<zone>/<game map id>` in any zone: `246/0`, `9/3` (`zones/<zone>/zone.json` lists them). `151_2` is Remapster's map 2: the commands say which map of the game that is.
 
 ## The roles
 
@@ -25,7 +25,7 @@ After a review with a medium or worse finding for a role, the earliest role with
 
 ## Run a map
 
-1. `git fetch`, then a branch of its own from `origin/master`: `pipeline/<map key>-<n>`. One map per branch. Notes people have for this run go in now (below).
+1. `git fetch`, then a branch of its own from `origin/master`: `pipeline/<zone>-<id>-<n>` (`pipeline/9-3-1`). One map per branch. Notes people have for this run go in now (below).
 2. `./mg doctor`. Put right every `missing` line. `warning` lines do not stop a run.
 3. `./mg run <map>`. It runs the data stages and starts the surveyor.
 4. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops and needs you (exit 1). A full run takes hours; you are free meanwhile.
@@ -75,7 +75,7 @@ Never commit anything from the work root: renders are Square Enix data. Tool fix
 
 ## The pull request
 
-1. Push the branch. `gh pr create --title "Map generation: <zone name> (<map key>)" --body-file <run>/pr/body.md`, with your signature added to the body. `<run>` is `$(./mg workdir)/runs/<zone>/map<N>`.
+1. Push the branch. `gh pr create --title "Map generation: <zone name> (<map key>)" --body-file <run>/pr/body.md`, with your signature added to the body. `<run>` is `$(./mg workdir)/runs/<zone>/<id>`.
 2. `./mg notes <map>` must be clean. It lists the outputs that are not on `origin/master` as pending.
 3. Leave the run folder: changes asked for in the review go on in the same sessions.
 
