@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "0cbb6d85acbd58409cfc7ee8555261fbff9a9148",
+    "drawing.svg": "459e9ded6837ff05b202777cb2169e2f4295897b",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
+    "trim.json": "9524bc86faac8b8fe7d376b024616d80409a8e39",
+    "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arches-overhead",
+   "text": "The thin brown pairs of lines from tower to tower across the street and the walkway (arch.north, arch.middle, arch.south) and the two lines across the south gate (gate.front) are overhead arches, as the game's map draws them. They are landmarks, not walls, and close no way.",
+   "applies_to": {
+    "box": [
+     742,
+     940,
+     1115,
+     1495
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rings-cross-stairways",
+   "text": "The two tower rings cross the stairways to Upper Jeuno and Port Jeuno. The floorplan draws those stairways for their full length, past the rings; the game's map ends them at the inner ring. The rings stop at the walls of the hall passage and the corridor, so no line crosses walked floor there.",
+   "applies_to": {
+    "box": [
+     1040,
+     480,
+     1480,
+     820
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ring-ends-at-inn",
+   "text": "The outer tower ring ends on the outline of Neptune's Spire Inn. On the game's map it runs on a few px to the street wall; here the guest rooms lie in its way.",
+   "applies_to": {
+    "box": [
+     1205,
+     800,
+     1275,
+     825
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "two-shops-one-building",
+   "text": "Othon's Garments and Waag-Deeg's Magic Shop share one leader on the game's map and lie one above the other (sub-areas 458 and 461). Here each has a leader to the same building. The files do not say which shop is on which floor.",
+   "applies_to": {
+    "box": [
+     1012,
+     1077,
+     1112,
+     1157
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "no-water",
+   "text": "No water is drawn. The game's map shows none here, and the brief marks the flagged area as plain ground.",
+   "applies_to": {
+    "box": [
+     612,
+     854,
+     1038,
+     1472
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "0cbb6d85acbd58409cfc7ee8555261fbff9a9148",
+    "drawing.svg": "459e9ded6837ff05b202777cb2169e2f4295897b",
+    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
+    "trim.json": "9524bc86faac8b8fe7d376b024616d80409a8e39",
+    "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+   },
+   "outputs": {
+    "decor.svg": "c1067edd4cc3368afc3cc2620c63b6fc8a1990ff",
+    "labels.json": "f31c3c0d148b87db9b3c0684cba510343c36b6d8"
+   }
+  }
+ ]
+}
