@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "236/0",
- "next_id": 13,
+ "next_id": 14,
  "rounds": [
   {
    "loop": 1,
@@ -245,6 +245,57 @@
     "M-14": "empty on purpose: the lower half of the compass rose, no floor in the data"
    },
    "summary": "The map reads well: walls, levels and water follow the data, all three exits can be reached, and every name of the game's map is there. The Air Travel Agency looks shut, because its four porches are drawn closed across its doors. Three small blemishes besides: the place of North Gate, the crane's gold fill and the tone of Rye Bridge's south end."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-22T10:40Z",
+   "reviewed": {
+    "decor.svg": "4269acdda6d02af0ce96ef2cd4fbd48cdffaa66a",
+    "drawing.svg": "25785e5be052f554a605a37f3db2c1454771f66c",
+    "labels.json": "547f76ed188b2ac33f159e37e5d3889d88b26fa7",
+    "map.svg": "56e62785161c84c3bc553b5228dec0b13e3c40ea"
+   },
+   "coverage": {
+    "F-5": "yard corner and the warehouses' north doors unchanged and right",
+    "E-6": "restaurant's east side and the yard wall unchanged and right",
+    "F-6": "warehouses open on Harbor Way; the agency's north porch is open now",
+    "G-5": "ore heaps and the warehouse's north door unchanged and right",
+    "H-5": "ore heap and platform unchanged and right",
+    "G-6": "the agency's north porch now opens to the building and to Harbor Way",
+    "H-6": "bastion with its dashed passage unchanged and right",
+    "I-5": "terrace steps still open, nothing changed for the worse",
+    "I-6": "crate stacks, yard corner and steps unchanged and right",
+    "J-6": "shop 321, its terrace and the steps unchanged and right",
+    "K-5": "land edge outside the town, unchanged",
+    "K-6": "shop 323 and the square's edge unchanged and right",
+    "L-6": "passage open; North Gate's short leader now ends on its floor",
+    "M-6": "land edge and passage unchanged and right",
+    "M-7": "North Gate clear of the high ground's line, its leader points at the gate",
+    "E-7": "Galvin's shop, terrace and steps unchanged and right",
+    "F-7": "the agency's west and south porches are open at the building and on the outer side",
+    "E-8": "steps to the lower quay unchanged and right",
+    "F-8": "lower quay and jetties unchanged and right",
+    "G-7": "the agency's east porch is open; stalls and quay edge right",
+    "H-7": "quay edge unchanged and right",
+    "G-8": "walkway unchanged and right",
+    "H-8": "walkway's end and the airship's cabin unchanged",
+    "I-7": "the crane is an outline in a pale tone now, as on the game's map",
+    "J-7": "stair under the rounded tip, stalls and water channel unchanged and right",
+    "I-8": "quay corner unchanged",
+    "J-8": "way to the drawbridge open between the pillar gaps, unchanged",
+    "K-7": "Beligen Square's name and the stair landing unchanged and right",
+    "L-7": "gate open; the leader of North Gate runs clear of the square",
+    "K-8": "carts and fountain unchanged and right",
+    "L-8": "square's east edge unchanged and right",
+    "C-9": "west shore unchanged and right",
+    "D-9": "Rye Bridge and its name unchanged and right",
+    "C-10": "shore and bridge wall unchanged and right",
+    "D-10": "bridge floor in one even tone, name clear of the walls",
+    "C-11": "bridgehead's west flare has the floor's tone now, bank right",
+    "D-11": "floor runs in one tone to the end of the bridgehead, then fades along the way out"
+   },
+   "summary": "All four findings of the first review are fixed: the Air Travel Agency is open at its doors, North Gate has a leader to its gate, the crane is an outline again and Rye Bridge's floor keeps one tone to its end. The map would guide a player. One blemish is left, a line outside the town that stops just short of the land edge."
   }
  ],
  "findings": [
@@ -705,7 +756,7 @@
    ],
    "severity": "med",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The four porches shut the Air Travel Agency's doors",
@@ -734,6 +785,13 @@
       "porch.agency-south",
       "porch.agency-south.outline"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all four porches keep their gold fill, have an open outline, and leave the doors _6k6, _6k7, _6k8 and _6k9 free, with a gap of the same width on the outer side; the fills cover part of the agency's line beside the doors, which only shows at zoom 8"
     }
    ]
   },
@@ -752,7 +810,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "North Gate stands on the high ground, not at the gate",
@@ -774,6 +832,13 @@
      "changed": [
       "place.north-gate"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the label stays on the high ground but has a short leader that ends on the gate's floor at (1566,824), so it names the gate; the two lines it crosses are the gate's wall and the start of the high ground's line, and it reads clearly"
     }
    ]
   },
@@ -792,7 +857,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The crane on the quay is gold, the game's map only outlines it",
@@ -814,6 +879,13 @@
      "changed": [
       "crane"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the crane's post has no gold any more: a pale fill inside the same outline, which hides the quay's edge and the water under it, with its arm as before"
     }
    ]
   },
@@ -833,7 +905,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Rye Bridge's floor changes tone before the bridge ends",
@@ -856,6 +928,43 @@
       "floor-1",
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-1 runs to y 1395 with the whole bridgehead, and floor-2 begins there at the narrow way; the change of tone now lies where the way out starts and fades"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "agent": "decorator",
+   "cell": "E-5/d1",
+   "box": [
+    670,
+    585,
+    700,
+    612
+   ],
+   "ids": [
+    "deco.ground-yard-west"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 2,
+   "title": "The line west of the yard stops just short of the land edge",
+   "text": "deco.ground-yard-west begins at (682,598), about 3 px inside deco.land-edge-north, which passes there from (675,600) to (700,578). The gap shows at a closer look; the game's map joins the two lines. Right: begin the line on the land edge, near (680,596). I missed it in the first review.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

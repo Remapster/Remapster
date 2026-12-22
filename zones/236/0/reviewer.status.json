@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -65,8 +65,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "4269acdda6d02af0ce96ef2cd4fbd48cdffaa66a",
+      "drawing.svg": "25785e5be052f554a605a37f3db2c1454771f66c",
+      "labels.json": "547f76ed188b2ac33f159e37e5d3889d88b26fa7",
+      "map.svg": "56e62785161c84c3bc553b5228dec0b13e3c40ea"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F013",
+       "agent": "decorator",
+       "cell": "E-5/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The line west of the yard stops just short of the land edge"
+      }
+     ],
+     "notes": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+      "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
+     },
+     "cartographer": {
+      "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+      "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+      "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
+     },
+     "decorator": {
+      "drawing.svg": "25785e5be052f554a605a37f3db2c1454771f66c",
+      "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+      "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+      "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -79,6 +129,16 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 2 review 1: open for the roles: 1 med, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 2: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 2: no open med+"
   }
  ]
 }
