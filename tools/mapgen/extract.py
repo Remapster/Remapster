@@ -154,19 +154,25 @@ def floor_spans(bundle, trim=None, sc=None):
     for nm in names:
         s = B.load_spans(bundle.path('nav', f'{nm}.spans.npz'), ('i', 'j', 'y', 'area'))
         dry = (s['area'] == B.AREA_FLOOR) | (s['area'] == B.AREA_WATER)
-        x, n = R.centres(s)
-        u, v = project(frame, x[dry], n[dry])
+        # a big map has 14 million spans: only the dry ones go on, and each array goes once it is used
+        s = {k: a[dry] if isinstance(a, np.ndarray) and a.shape == dry.shape else a for k, a in s.items()}
+        u, v = project(frame, *R.centres(s))
         parts['u'].append(u)
         parts['v'].append(v)
-        parts['h'].append(R.floor_h(s)[dry])
-        parts['source'].append(np.full(dry.sum(), nm))
-        parts['level'].append(rz[f'{nm}_level'][dry])
-        parts['reached'].append(rz[f'{nm}_reached'][dry] & (s['area'][dry] == B.AREA_FLOOR))
-        parts['water'].append(s['area'][dry] == B.AREA_WATER)
-        parts['i'].append(s['i'][dry])
-        parts['j'].append(s['j'][dry])
-    out = {k: np.concatenate(v) for k, v in parts.items()}
-    out['cell_u2'] = (float(s['cs']) * frame['s']) ** 2
+        parts['h'].append(R.floor_h(s))
+        parts['source'].append(np.full(len(u), nm))
+        parts['level'].append(rz.pop(f'{nm}_level')[dry])
+        parts['reached'].append(rz.pop(f'{nm}_reached')[dry] & (s['area'] == B.AREA_FLOOR))
+        parts['water'].append(s['area'] == B.AREA_WATER)
+        parts['i'].append(s['i'])
+        parts['j'].append(s['j'])
+        cs = s['cs']
+        del s, u, v, dry
+    out = {}
+    for k in list(parts):
+        a = parts.pop(k)
+        out[k] = a[0] if len(a) == 1 else np.concatenate(a)
+    out['cell_u2'] = (float(cs) * frame['s']) ** 2
     out['vehicle'] = np.zeros(len(out['u']), bool)
     for op in vehicles(trim or {'layers': []}):
         out['vehicle'] |= in_box(out['u'], out['v'], op['box']) & (
