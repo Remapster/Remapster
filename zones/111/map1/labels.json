@@ -119,21 +119,21 @@
     {
       "anchor": {
         "map": [
-          863.08,
+          880,
           1200
         ]
       },
       "arrow": {
         "angle": 180.0,
-        "gap": 22,
-        "length": 116
+        "gap": 39,
+        "length": 26
       },
       "comment": "Arrival map number not resolved yet: check sub.args.n.",
       "id": "exit.zone_line:z33e",
       "label": {
         "align": "center",
         "offset": [
-          -239.1,
+          -256,
           -34
         ],
         "sub": {
@@ -149,29 +149,39 @@
       "link": {
         "zone": 9
       },
-      "note": "exits.json: the exit label compose generates (rid:z33e>z097); not on the game map; on the nearest paper west of the tower; the arrow is longer, to reach it",
+      "note": "exits.json: the exit label compose generates (rid:z33e>z097); not on the game map; on the nearest paper, with a leader from the tower and a short arrow at the stairway",
       "style": "label.exit",
-      "type": "exit"
+      "type": "exit",
+      "leader": {
+        "points": [
+          [
+            -22,
+            -17
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
     },
     {
       "anchor": {
         "map": [
-          990,
-          1055
+          1008,
+          1071
         ]
       },
       "arrow": {
         "angle": 270.0,
-        "gap": 6,
-        "length": 226
+        "gap": 34,
+        "length": 26
       },
       "comment": "Arrival map number not resolved yet: check sub.args.n.",
       "id": "exit.zone_line:z33g",
       "label": {
         "align": "center",
         "offset": [
-          -10,
-          -303
+          -28,
+          -319
         ],
         "sub": {
           "args": {
@@ -186,9 +196,19 @@
       "link": {
         "zone": 9
       },
-      "note": "exits.json: the exit label compose generates (rid:z33g>z099); not on the game map; on the nearest paper north of the tower; the arrow is longer, to reach it; anchor 18 px west, so that the arrow does not run along a cliff line",
+      "note": "exits.json: the exit label compose generates (rid:z33g>z099); not on the game map; on the nearest paper, with a leader from the tower and a short arrow at the stairway",
       "style": "label.exit",
-      "type": "exit"
+      "type": "exit",
+      "leader": {
+        "points": [
+          [
+            -18,
+            0
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
     },
     {
       "anchor": {

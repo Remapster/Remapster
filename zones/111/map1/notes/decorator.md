@@ -17,3 +17,7 @@ No notes and no findings to answer.
 
 ## Tools
 - `xi` stops with an error for the picture types `texture`, `steps`, `walkable` and `texture-overlay` on this map: its texture map is in tiles, and the source line looks for one whole file. `scratch/xitex.py` works round it.
+
+## Round 2
+- F001, F002: short arrows at the stairways of the middle and southwest towers, with leaders to the labels.
+- F003: both coast lines now end on the cliff's corners.

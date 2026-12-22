@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-21",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "72cf6f37ca676651ec9d66f7e0dee00a0c3741b9",
+    "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -78,8 +96,8 @@
    "at": "2026-12-21"
   },
   {
-   "id": "psoxja-arrows",
-   "text": "The arrows of the middle and the southwest tower are long and cross walls on purpose: they lead from the tower to the label on the nearest free paper. They keep the exit's direction.",
+   "id": "psoxja-leaders",
+   "text": "The leaders of the middle and the southwest tower are long and cross terrace lines or the canyon road on purpose: they lead to the labels on the nearest free paper. The short arrow at each stairway gives the exit's direction.",
    "applies_to": {
     "box": [
      530,
@@ -166,6 +184,23 @@
    "outputs": {
     "decor.svg": "f635351a4f5cf2322e048746860382c813aab99a",
     "labels.json": "0a2d096622ae4d16d2d80ac6000daa7f8233014f"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "72cf6f37ca676651ec9d66f7e0dee00a0c3741b9",
+    "trim.json": "de0c31890538a1f5efde266324eec6ced3d73f0b",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   },
+   "outputs": {
+    "decor.svg": "a43f69d515e9b8364a40a81a7cc6a60bfcdb5324",
+    "labels.json": "8ceb31e61fcb6bc263fdc9c4a748d69609ea3bf3"
    }
   }
  ]
