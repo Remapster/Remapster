@@ -23,7 +23,7 @@ from PIL import Image
 FORMAT = 'remapster-raster/1'
 MAX_SIDE = 16383          # the WebP limit; larger images are tiled
 TILE = 8192               # tile side
-WRITERS = 3               # tiles encoded at once while the next is drawn (Pillow lets go of the GIL for it)
+WRITERS = 2               # tiles encoded at once while the next is drawn (Pillow lets go of the GIL for it)
 WEBP = {'format': 'WEBP', 'lossless': True, 'exact': True, 'method': 1}
 
 
