@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1efa7afc49554a15279dd199772b7924fa559dcc",
+    "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
+    "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
+    "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
+    "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-name-spelling",
+   "text": "The exit label reads Beaucedine Glacier, as the game's map prints it. brief.md and exits.json spell it Beaucidine: the zone's name in the data looks misspelled and should be put right at its source.",
+   "applies_to": {
+    "feature": "exit.zone_line:z09a"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "floor-drops",
+   "text": "The red arrows at the two square holes mark one-way drops to the room about 16 yalms below (markers drop_p and drop_q). The game's map shows neither hole. The drop was not tried in the game.",
+   "applies_to": {
+    "box": [
+     902,
+     1030,
+     1146,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "east-room-openings",
+   "text": "The openings at (1056, 965) and (1082, 992) are still unproved. Seen in 3D from (1060, 990) in the East Room, plain brick fills the north and the east side without a gap, while the real door _i98 of the West Room shows as a carved door. The game's map draws both places closed. For passing speaks the floor data, which runs through, and the West Room's west opening at (966, 992): the cartographer finds the same brick there, yet the game's map opens it. Nothing in the decor depends on it.",
+   "applies_to": {
+    "box": [
+     1028,
+     928,
+     1100,
+     1010
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "1efa7afc49554a15279dd199772b7924fa559dcc",
+    "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
+    "features.geojson": "9021cd70486a7cd11a95be1c20075e2ca9676e15",
+    "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
+    "trim.json": "369f3a285265d1c8001ad9c92358a0e79e0d0976",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   },
+   "outputs": {
+    "decor.svg": "860226cfe423257dc070fc8d01d023d68dd33906",
+    "labels.json": "dfe3b4a5ddfbbf2571b999f42fba8d427bf74431"
+   }
+  }
+ ]
+}
