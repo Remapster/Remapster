@@ -1,0 +1,144 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (halls 0.993, under-stairs 0.994; all floor 0.992); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+    "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+    "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-disc",
+   "text": "The round floor of the lift shaft is walked on (height -16.8) but the zone has no mesh for it: the pictures show it empty, with only the thin ring of the shaft wall. The game's map draws it as a full circle about (256,256), radius about 14 map units. Draw it from that ring, not from the picture. The stray wall line at (259..271, 258..266) comes from the edge of the partial floor data here and is no wall.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "east-stairs",
+   "text": "The staircase of the east hall climbs from the hall floor (-16) at (282,256) west to a landing (-12), then north and east along the walls to about (283,244), towards map 9/5. It stands over the hall floor: halls shows the staircase, under-stairs shows the same storey without it. The game's map draws the hall without a staircase.",
+   "applies_to": {
+    "box": [
+     273,
+     241,
+     287,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "under-stairs-layer",
+   "text": "under-stairs differs from halls only in the east hall. Everything else on it is the same floor and walls again.",
+   "applies_to": {
+    "box": [
+     273,
+     241,
+     287,
+     271
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-pits",
+   "text": "The white areas beside the floor of the north hall, the west hall, the room at (264,216) and the room at (216,264) are open drops with no floor of this map in them. The thin outlines and half circles beyond them are the far walls and pillars, cut low. The ceiling slabs that hung over them were removed: no floor is under them.",
+   "applies_to": {
+    "box": [
+     209,
+     209,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "floor-hole",
+   "text": "The small square hole in the floor of the south-east room at (264,296) is real; the marker drop_l stands on it.",
+   "applies_to": {
+    "box": [
+     262,
+     294,
+     266,
+     298
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stepped-passages",
+   "text": "The wall lines have gaps along the two stepped passages: the way to Beaucedine Glacier (x 307 to 349, y 285 and 291, then south at x 349 and 355 to y 304) and the west passage (x 213 and 219, y 226 to 238). The walls are there, straight along the edge of the floor on both sides. No tracing setting that was tried closed the gaps.",
+   "applies_to": {
+    "box": [
+     213,
+     213,
+     356,
+     305
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "c4c8b0c54e3da0be78de01afd70da20f01cd1e5b",
+    "frame.json": "2e360b9e680bb19f0f56eabdab773203fc7f4cce",
+    "walkable.geojson": "11f4c4e112da7f217ddeb3e05ba45cef47e4b87a"
+   },
+   "outputs": {
+    "trim.json": "ea2c24653e2da43ee07d1ee05135a6bb5e3b4a4b"
+   }
+  }
+ ]
+}
