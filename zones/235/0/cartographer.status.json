@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+    "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -44,7 +62,7 @@
   },
   {
    "id": "shop-stairs",
-   "text": "Between the West Gate shops a stair climbs from the street to a landing at 15.9 yalm at the upper doors. The two narrow slots beside each stair are open drops to the river, so they are holes in the floor.",
+   "text": "Between the West Gate shops a stair climbs from a small court (about 9 yalm) to a landing at 15.9 yalm at the upper doors. The two narrow slots beside each stair are open drops to the river, so they are holes in the floor. The short lines before the slots are the stair's sides.",
    "applies_to": {
     "box": [
      650,
@@ -176,13 +194,32 @@
   },
   {
    "id": "coast",
-   "text": "The cliff and bank lines are where the ground meets the Blackash River and the harbour; the water lies inside them. The west and south lines end where the game map's do or a little past.",
+   "text": "The cliff and bank lines are where the ground meets the Blackash River and the harbour; the water lies inside them. The west and south lines end where the game map's do or a little past. The bank is left open on purpose where the two feet of the southern trusses stand on it, near (357,1066) and (368,1102).",
    "applies_to": {
     "box": [
      320,
      380,
      1880,
      1695
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-gate-cliff",
+   "text": "The two rounded outlines behind the West Gate are high cliff, not floor and not water. The road to South Gustaberg goes through them as a tunnel, so they are open where it passes. The water ends at the line from (490,1365) to (505,1366). The South Gustaberg label has to keep clear of the larger outline, which reaches down to about y 1550.",
+   "applies_to": {
+    "box": [
+     470,
+     1340,
+     612,
+     1556
     ]
    },
    "for": [
@@ -209,6 +246,22 @@
    },
    "outputs": {
     "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "901044f113cdef3216d8aadb0f251b6bfa5c9c76",
+    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
+    "trim.json": "cad811e280e710f47fe82cac9115365fe150a222",
+    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+   },
+   "outputs": {
+    "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b"
    }
   }
  ]

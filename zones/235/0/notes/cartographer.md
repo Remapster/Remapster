@@ -1,4 +1,4 @@
-# Notes, round 1
+# Notes
 
 First drawing of this run, made anew from the traced lines (the script is scratch/build.py).
 
@@ -15,4 +15,9 @@ First drawing of this run, made anew from the traced lines (the script is scratc
 - The body of the Auction House west of x 606 has no floor in the data. It is filled as on the game map.
 - The two storeys of the West Gate shops give many lines in a small place.
 - The four parapet hooks in Gold Street are just at the 1 yalm climb. They are drawn because the game map has them.
-- The game map's rock outline round the way outside the West Gate, about (490-575, 1345-1547), is not drawn: it would cross the way to South Gustaberg, and the pictures have that cliff cut away (cliff-tops).
+
+## Round 2
+- F047: the cliff behind the West Gate is drawn. The west bank now follows the cliff to (490, 1365) and no longer the straight edge of the water data.
+- F046: the slots beside the two shop stairs are shorter, and the court before them is floor.
+- F048: the bank line stops at the truss feet.
+- Unsure: how the cliff joins the north gate post. The post itself is not drawn, so the line ends on the gate wall at (516, 1381).
