@@ -1,17 +1,22 @@
-# Decorator notes, map 50 (Aht Urhgan Whitegate), round 1
+# Decorator, map 50/0, rounds 1 and 2
 
-No notes and no findings this round.
+## Notes
+- decorator:ferry-labels: done. Nashmau stands at the north port, Mhaura at the south port, each with an arrow from its ferry. The ports come from the zone numbers of the ferry markers.
+- decorator:colosseum-own-map: done. Nothing of the Colosseum is drawn. The name stays, as on the game's map, and points at the gate that leads there.
 
-## What I drew
-- Water: the two port basins (Port Ephramad north, Port Al Zahbi south), traced from water.webp minus the floor, `rm-f-water_city`. The game map shows them as a light wash.
-- Landmarks: rooms 563 and 564 filled gold with their inner square, as the game map fills them; the Serpentking Square fountain (plinth, basin, ring); the small gold squares inside the NW, SW and SE blocks; the gold kiosks on the two port piers.
-- Decorations: the four stalls in Balrahn Way.
+## Drawn
+- Water of both ports, only a little way out.
+- The two gold corner buildings, five shop blocks, two port offices, six stalls, the fountain, the three gold gate fronts, and the big gates in the west and east.
+- Low rails with open gates and the posts of the sign arches beside the port offices, and the altar, dais and counters that explain floor nobody walks.
 
-## Labels
-All from the game map, where it prints them. Exits moved off the grid lines. Smaller types: Balrahn Way (region), Way of the Devout (door), Serpentking Square (region): each note says why. The Colosseum and The Pit sit beside their markers with no leader. The game map's own leaders for them cross several walls.
+## Labels moved from the game's place
+- Serpentking Square is outside its square, with a leader: it does not fit between the walls and the fountain.
+- Way of the Devout is on one line and a size smaller.
+- Balrahn Way, Auction House, Walahra Temple, Philosopher's Alley, Stoneserpent Square and Gladiator's Alley moved a little, off the grid lines.
+- The leaders of The Colosseum and The Pit cross several walls, as on the game's map.
+- Al Zahbi and Residential Area stand below their arrows, clear of the grid lines.
 
 ## Unsure
-- Serpentking Square crosses the ends of the inner square's walls. Nothing nearby fits it.
-- The game map is a little smaller in scale than the data (about 10%), so printed positions are approximate.
-- "Commissions Agency": the game map's text runs off its right edge. I read it as "Commissions".
-- The Colosseum building east of the gate house is not drawn (see handoff).
+- Which gate of Gladiator's Alley leads to the Pit: the brief says the east one, the game's map the south one. The labels follow the game's map.
+- Bhaflau Thickets and Wajaom Woodlands are signed at the low gates (F002). The only evidence for these exits is the hand-placed zone markers.
+- The dais in the Chamber of Passage and the altar in the temple are not on the game's map.

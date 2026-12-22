@@ -4,60 +4,159 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_notes": [
+    "cartographer:arch-tops",
+    "cartographer:colosseum-own-map",
+    "decorator:ferry-labels",
+    "decorator:colosseum-own-map"
+   ],
    "rounds": [
     {
      "round": 1,
-     "at": "2026-12-21",
+     "at": "2026-12-22",
      "reviewed": {
-      "decor.svg": "50fec7b87ba4ddf0ffb66bb62a3eae70185be862",
-      "drawing.svg": "15c99b2314b7e98df7808645c51eaacae31416ef",
-      "labels.json": "07d49bd6cfd93d51dcb9d72664a0d16226164bce",
-      "map.svg": "9d9fef4a2e5d505cb27f0b693f4cf91e56d53b47"
+      "decor.svg": "1c0d5c6120bac6198844ab0447960f26197a7818",
+      "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213",
+      "labels.json": "07674fccf404807532f55cd03187d22f8f9c7789",
+      "map.svg": "202303aafaa493de67b55f5c988ae5e2d539b479"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "agent": "decorator",
+       "cell": "H-7/a3",
+       "severity": "med",
+       "category": "missing",
+       "title": "No exit signs at the two gates of the low passages (zones 52 and 51)"
+      },
+      {
+       "id": "F003",
+       "agent": "decorator",
+       "cell": "I-6/a3",
+       "severity": "med",
+       "category": "correctness",
+       "title": "Fence lines close the open ways past both port offices"
+      },
+      {
+       "id": "F004",
+       "agent": "decorator",
+       "cell": "B-8/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Grid lines run through the Al Zahbi and Residential Area signs"
+      },
+      {
+       "id": "F005",
+       "agent": "decorator",
+       "cell": "I-8/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Serpentking Square's leader runs through two wall corners"
+      },
+      {
+       "id": "F006",
+       "agent": "cartographer",
+       "cell": "G-7/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The low passages are walled shut at their gates"
+      },
+      {
+       "id": "F007",
+       "agent": "cartographer",
+       "cell": "I-8/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The game's map draws the arch tops at the gates; the walls run straight"
+      }
+     ],
+     "notes": {
+      "cartographer:arch-tops": "0e34b9e71184",
+      "cartographer:colosseum-own-map": "864184a04f27",
+      "decorator:colosseum-own-map": "864184a04f27",
+      "decorator:ferry-labels": "6917d0d5b7f4"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "fd50db8a7a007e6fc85c75385e272795c947a584",
+      "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
+      "labels.json": "66b4fbcabb2aadb82a8f97ee04e073d903c155c1",
+      "map.svg": "9197dd70059a05db823b1daff3800a41b4ae1654"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F001",
+       "id": "F008",
        "agent": "decorator",
-       "cell": "H-8/c2",
+       "cell": "G-7/d3",
        "severity": "low",
-       "category": "readability",
-       "title": "Serpentking Square label is struck through by the square's walls"
+       "category": "design",
+       "title": "The arrows of the two gate signs run into the block wall"
       }
      ],
-     "notes": {}
+     "notes": {
+      "cartographer:arch-tops": "0e34b9e71184",
+      "cartographer:colosseum-own-map": "864184a04f27",
+      "decorator:colosseum-own-map": "864184a04f27",
+      "decorator:ferry-labels": "6917d0d5b7f4"
+     }
     }
    ],
    "end": {
-    "at": "2026-12-21",
-    "how": "review 1: no open med+",
-    "seen": [],
-    "notes": {},
+    "at": "2026-12-22",
+    "how": "review 2: no open med+",
+    "seen": [
+     "cartographer:arch-tops",
+     "cartographer:colosseum-own-map",
+     "decorator:ferry-labels",
+     "decorator:colosseum-own-map"
+    ],
+    "notes": {
+     "cartographer:arch-tops": "0e34b9e71184",
+     "cartographer:colosseum-own-map": "864184a04f27",
+     "decorator:ferry-labels": "6917d0d5b7f4",
+     "decorator:colosseum-own-map": "864184a04f27"
+    },
     "inputs": {
      "surveyor": {
       "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-      "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
-      "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+      "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+      "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
      },
      "cartographer": {
-      "edges.geojson": "b5ae91886a3989b3899d3769c10d58f56cf70f6d",
+      "cartographer.notes.json": "405c02b59b510303f6eddf5191772ebdb16f60be",
+      "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
       "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-      "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
-      "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d",
-      "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+      "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+      "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+      "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
      },
      "decorator": {
-      "drawing.svg": "15c99b2314b7e98df7808645c51eaacae31416ef",
-      "edges.geojson": "b5ae91886a3989b3899d3769c10d58f56cf70f6d",
+      "decorator.notes.json": "fd5edf0224431c4e679be296e9733f4247d5fe9b",
+      "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
+      "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
       "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-      "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
-      "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d",
-      "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+      "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+      "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+      "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
      }
     }
    }
@@ -66,18 +165,23 @@
  "history": [
   {
    "by": "runner",
-   "at": "2026-12-21",
-   "what": "loop 1 started: after the decorator"
+   "at": "2026-12-22",
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 review 1: open for the roles: 1 low"
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 2 med, 4 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 completed: review 1: no open med+"
+   "at": "2026-12-22",
+   "what": "loop 2 review 2: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 2: no open med+"
   }
  ]
 }

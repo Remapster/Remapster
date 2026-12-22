@@ -1,13 +1,157 @@
-{"format": "remapster-trim/1", "layers": [
-  {"name": "street", "why": "the streets, squares, shops and halls of the ground floor",
-   "target": [{"source": "main", "level": 0}, {"source": "sub"}],
-   "ops": [{"op": "cut", "above": 3, "why": "roofs, upper rooms and bridges over the streets and halls"},
-           {"op": "notfloor", "names": ["rm_tent01", "rm_tent02"], "why": "cloth tops of the market tents on the teahouse and guild terraces"},
-           {"op": "drop", "names": ["rm_tent01", "rm_tent02"], "why": "market tents hiding the terrace floor under them"}]},
-  {"name": "upper", "why": "the bridges and walkways over the streets",
-   "target": [{"source": "main", "level": 1}],
-   "ops": [{"op": "cut", "above": 3, "why": "roofs and gate tops over the walkways"}]},
-  {"name": "gatetops", "why": "the walks on top of the south and east gate houses, over the walkways",
-   "target": [{"source": "main", "level": 2}],
-   "ops": [{"op": "cut", "above": 3, "why": "nothing stands over the gate tops"}]}
-]}
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "street",
+   "why": "the streets, terraces, halls and shops of Whitegate, with the ways through the gates under the upper walk",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "scenery",
+     "box": [
+      403,
+      318,
+      432,
+      354
+     ],
+     "h": [
+      -5,
+      40
+     ],
+     "why": "the Colosseum's entrance hall: it becomes a map of its own (note colosseum-own-map)"
+    },
+    {
+     "op": "drop",
+     "box": [
+      400,
+      318,
+      432,
+      354
+     ],
+     "h": [
+      -5,
+      45
+     ],
+     "why": "the Colosseum's entrance hall, a second copy of the east hall: it becomes a map of its own (note colosseum-own-map)"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "rm_tent01",
+      "rm_tent02",
+      "rm_tent03"
+     ],
+     "why": "cloth awnings over the stalls in the halls"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "roof_f1_h"
+     ],
+     "why": "little roofs over crates by the walls"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "gate_f1_t_b_h"
+     ],
+     "h": [
+      7.05,
+      9
+     ],
+     "why": "the parapets on top of the gates"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "bus_bl_ent_wod",
+      "bus_bl_ent_cen"
+     ],
+     "h": [
+      10,
+      15
+     ],
+     "why": "roofs of the halls' porches"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "tmp_cen_md"
+     ],
+     "h": [
+      6,
+      9
+     ],
+     "why": "ledge over the temple's door"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "roofs, awnings, tower tops and the upper walk over the streets and rooms"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "fnt_bas_h",
+      "fnt_man_bas_h",
+      "fnt_man_snk_h",
+      "fnt_man_top_h",
+      "fnt_man_wtr_h"
+     ],
+     "why": "the fountain of Serpentking Square, on the game's map; no floor under it"
+    }
+   ]
+  },
+  {
+   "name": "upper",
+   "why": "the upper walk where it crosses the gates and passages, over the street",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      5.5,
+      7.1
+     ]
+    },
+    {
+     "source": "sa565"
+    },
+    {
+     "source": "sa567"
+    },
+    {
+     "source": "sa568"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "box": [
+      400,
+      318,
+      432,
+      354
+     ],
+     "h": [
+      -5,
+      45
+     ],
+     "why": "the Colosseum's entrance hall, a second copy of the east hall: it becomes a map of its own (note colosseum-own-map)"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "roofs, awnings and tower tops over the upper walk and the halls"
+    }
+   ]
+  }
+ ]
+}

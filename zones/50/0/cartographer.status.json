@@ -5,32 +5,51 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "b5ae91886a3989b3899d3769c10d58f56cf70f6d",
+    "cartographer.notes.json": "405c02b59b510303f6eddf5191772ebdb16f60be",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
     "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-    "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
-    "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d",
-    "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "405c02b59b510303f6eddf5191772ebdb16f60be",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "arch-top-bridges",
-   "text": "The small level-1 squares at every gate arch and over the stairs inside the four corner blocks (P18-P48, P38, P54 in the brief) are drawn as plain floor-L1 bars. They are the walks over the arches that join the raised terraces on either side of each gate passage. The passage walls under them are in walls-hidden, so the street walls look dashed for a short stretch at each gate. This is on purpose.",
+   "id": "gate-bars",
+   "text": "Where a covered street passes under the raised walk, the walk's two edges run solid across the way and the street's walls go on dashed below. That is a bar over an open street, not a shut gate. All these ways are open: `svgq reach` finds both exits and every block joined.",
    "applies_to": {
     "box": [
-     730,
-     740,
-     1445,
-     1445
+     909,
+     822,
+     1011,
+     842
     ]
    },
    "for": [
@@ -39,17 +58,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "gate-house-tops",
-   "text": "The two closed squares over the south and east gate houses (1328-1360 x 1454-1477 and 1454-1477 x 1328-1360) are the walks on top of the gate houses, level 2 at 12.7 yalm. They are islands nobody reaches from the street. The gate walks under them (level 1, toward the teahouse and toward the east terrace) run on under them. The street passages below those walks are in walls-hidden.",
+   "id": "arch-tops-drawn",
+   "text": "The small inward bow in each block's outer wall at the middle of a side is the arch top the game's map draws there (note cartographer:arch-tops, F007). At a street gate its flat part is the edge of the bar over the open street; the street's walls meet it. The arches themselves, and those over the inner bars, stay off, as on the game's map.",
    "applies_to": {
     "box": [
-     1328,
-     1328,
-     1516,
-     1516
+     736,
+     736,
+     928,
+     928
     ]
    },
    "for": [
@@ -58,35 +77,150 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "nw-gate-tops-left-out",
-   "text": "Pieces P10 and P11 (12.66 yalm, over the gate passages into the Alchemists' Guild and the Auction House) are left out. They are the roofs of the gate towers. Drawn with edges, they closed off the passages into both buildings.",
+   "id": "blind-gates",
+   "text": "The short dashed lines under the walk at (832,745), (745,832), (1172,832) and (832,1428) are the sides of blind gate niches, closed by the bow in the outer wall: they lead nowhere.",
    "applies_to": {
     "box": [
-     699,
-     699,
-     848,
-     848
+     822,
+     736,
+     842,
+     755
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "open-air-rooms",
-   "text": "Rooms 567 (Alchemists' Guild) and 568 (Auction House) have no door in the data. Each outline follows the building and is left open where its gate passage comes in from the block, at 816-848. Room 565 is the tented terrace in the Shararat Teahouse. It is a plain rectangle inside the terrace floor and has no door.",
+   "id": "ways-to-the-pit",
+   "text": "Two covered ways leave Gladiator's Alley under its east and south halls and are dashed there. The east one is the way to map 50/1; both dashed ends are open on purpose. Exit or landmark signs help here.",
    "applies_to": {
     "box": [
+     1421,
+     1334,
+     1510,
+     1354
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "low-passage-gates",
+   "text": "The low passages under the west walk of both ports go down a few steps to a pair of big closed gates at (949,908) and (949,1268). Their west ends are open on purpose (F006): the gates are taken as ways out, with zone markers beside them. The data has no zone line and no floor past them, so nothing is drawn beyond.",
+   "applies_to": {
+    "box": [
+     949,
+     862,
+     1011,
+     917
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "port-fences",
+   "text": "The game's map draws thin fence lines beside each port office. They are low rails with a gate in them (doors _1ec, _1ed, _1ea, _1eb), under the height that gets a line, so the floorplan leaves those ways open. The office blocks at (1120,768) and (1056,1408) need their building.",
+   "applies_to": {
+    "box": [
+     1075,
+     752,
+     1165,
+     784
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "building-holes",
+   "text": "The square holes in the inner blocks are shop buildings the game's map fills with gold. No floor is drawn in them: they need the building. Small shop-front nooks in their sides are squared off.",
+   "applies_to": {
+    "box": [
+     787,
+     808,
+     877,
+     858
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "chamber-under-walk",
+   "text": "The lobby of the Chamber of Passage (560) and the Commissions Agency (561) reach under the wall walk, so their outlines cross its lines. This is so in the data; the game's map leaves the crossing part off.",
+   "applies_to": {
+    "box": [
+     1433,
+     978,
+     1581,
+     1009
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "wall-top-islands",
+   "text": "The wall tops along Way of the Devout past its three gate fronts are drawn as the game's map has them, but nobody reaches them. `svgq reach` lists them as islands, with the corners outside the rooms' outlines.",
+   "applies_to": {
+    "box": [
+     1376,
+     992,
+     1581,
+     1011
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "halls-as-rooms",
+   "text": "The outlines of the halls 565, 567 and 568 are heavy wall lines on `interiors`, with floor, as the game's map draws the halls as streets. The east hall is the same shape and no sub-area of the brief.",
+   "applies_to": {
+    "box": [
+     781,
      630,
-     630,
-     1395,
-     1510
+     883,
+     700
     ]
    },
    "for": [
@@ -95,17 +229,35 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "ferry-gangways",
-   "text": "The two ferry houses (rooms 569 and 570) take in the short gangway from the pier end, where doors _1es and _1et are. Each outline is open across the pier end. The piers themselves are street floor.",
+   "id": "fountain-floor",
+   "text": "Floor runs on under the fountain and its plinth in Serpentking Square; nothing is drawn round it.",
    "applies_to": {
     "box": [
-     980,
-     560,
-     1200,
-     1610
+     1058,
+     1058,
+     1118,
+     1118
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ferries",
+   "text": "The ferry cabins (569, 570) and their gangways are drawn from the data. The game's map has no ships.",
+   "applies_to": {
+    "box": [
+     983,
+     1549,
+     1058,
+     1607
     ]
    },
    "for": [
@@ -114,59 +266,40 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "unreached-raised",
-   "text": "There is an island of raised floor at 1103-1137 x 753-783 in Port Ephramad, and another at the monument in the centre of Serpentking Square. Both are floor nobody walks: a raised plinth and a platform. They need a landmark from the decorator. The Serpentking monument has only corner brackets as walls.",
-   "applies_to": {
-    "box": [
-     1055,
-     750,
-     1140,
-     1120
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "colosseum-left-out",
-   "text": "The walls traced round the building east of Gladiator's Alley (1605-1712 x 1283-1405, the Colosseum) are left out. That building has no walkable floor, the game map does not draw it, and this includes the east-hall-edge strip from the surveyor's note.",
-   "applies_to": {
-    "box": [
-     1600,
-     1280,
-     1715,
-     1410
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "edges.geojson": "b5ae91886a3989b3899d3769c10d58f56cf70f6d",
+    "cartographer.notes.json": "405c02b59b510303f6eddf5191772ebdb16f60be",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
     "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-    "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
-    "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d",
-    "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
    },
    "outputs": {
-    "drawing.svg": "15c99b2314b7e98df7808645c51eaacae31416ef"
+    "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "405c02b59b510303f6eddf5191772ebdb16f60be",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+   },
+   "outputs": {
+    "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda"
    }
   }
  ]

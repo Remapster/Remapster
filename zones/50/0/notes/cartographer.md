@@ -1,21 +1,23 @@
-# Aht Urhgan Whitegate (50, map 1): cartographer, round 1
+# Aht Urhgan Whitegate, map 50/0: cartographer, round 2
 
-No notes and no findings this round.
+## Notes
+- cartographer:arch-tops: the game's map draws a small bow in the outer wall at the gates, so it is drawn, at all 27 places. At the west gates of both ports and some gates of the south blocks the game map shows it only faintly. The arches in the data that the game's map does not show stay off.
+- cartographer:colosseum-own-map: followed. The hall at (1600,1272) to (1728,1416) is not drawn. The hall at (1478,1293), which joins the streets, is.
 
-## What I did
-- Floor-L0 comes from the walkable floor of level 0, closed over posts and small holes. I filled the Serpentking monument and the raised plinth in Port Ephramad (both are floor nobody walks). The rooms are cut out of the floor. The floor is split into eight area groups along x 960/1220 and y 960/1220.
-- Walls are the street layer's traced lines. I removed these strays: tile and frame lines on the 64/128 grid (wall-td42ad, wall-t2874e, wall-t2d79d, wall-ta3e5e, wall-tef1d8, wall-t4b1da, wall-t8d240), lines on the islands and in the sea, and the Colosseum building. I also removed every traced line inside a room. Ends that nearly met are snapped together.
-- Each room has its own outline in interiors, open at its door. Rooms 563 and 564, the gold shops, are drawn by hand because the measurement found nothing. Rooms 560, 567, 568 and 570 are also drawn by hand.
-- Level 1 has walkway P8 and walkway P9, the gate walks P6 and P7, and the arch-top bars. Level 2 has the two gate-house tops. The street walls under these are in walls-hidden.
-- Context: the road past the Al Zahbi exit (z1e0), drawn without walls. Nothing is drawn past the residential exit, and its corridor walls are cut at the zone line.
-
-## Left out on purpose
-- P10 and P11, the gate-tower roofs at the guild and the auction house (see handoff).
-- The gate lintels P65-P73, as the surveyor says.
-- The Colosseum building east of Gladiator's Alley.
+## Moved or left out on purpose
+- Walls are ruled straight on the axes of the blocks, within about 3 px of the traced lines. Niches, gate posts, crates and the small lookouts on the outer walls (10 px deep) are left out.
+- Shop buildings and port offices are plain squares, as on the game's map.
+- The fence lines beside the port offices are left out: low rails with a gate.
+- The city wall lines the game's map runs on past the west and east gates are left out: no floor lies along them.
+- The approach past the west gate turns north in the data; only its straight part is drawn.
+- `scratch/build.py` writes the drawing. Its plain numbered ids are lines and pieces no traced line covers.
+- Height tones are left at the map's own: the smallest scale allowed is 120 yalm, too wide to show the 6 yalm between street and walk.
 
 ## Unsure
-- Whether the arch tops should be drawn at all. The game map does not show them, but they join the raised terraces.
-- Door _1ej crosses the pier's east wall where the pier meets the ferry gangway. Doors _1ee and _1ef are the gate leaves at Victory Gate, with no line.
-- Room 565: the outline crosses the terrace floor, because the room has no door.
-- There are small walled pockets (about 11 yalm²) at the foot of some stairs under the arches.
+- Whether the gates at the end of the ports' low passages are exits: a zone marker stands by each, but the data has no zone line there. They are open now (F006); close them again if F002 is refused with proof.
+- The outlines of rooms 560 and 561 cross the wall walk they lie under.
+- The wall tops past the gate fronts of Way of the Devout are drawn after the game's map; nobody reaches them.
+
+## Round 2
+- F006: the west ends of both low passages are open; their side walls stay.
+- F007: bows drawn, 4 px deep and 28 px wide with a flat middle of 20 px. The two at the ways under the halls of Gladiator's Alley are 3 px deep, to stay clear of the doors _1e7 and _1e9 just inside. Lines keep their ids from round 1.

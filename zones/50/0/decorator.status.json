@@ -5,33 +5,53 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "15c99b2314b7e98df7808645c51eaacae31416ef",
-    "edges.geojson": "b5ae91886a3989b3899d3769c10d58f56cf70f6d",
+    "decorator.notes.json": "fd5edf0224431c4e679be296e9733f4247d5fe9b",
+    "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
     "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-    "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
-    "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d",
-    "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.notes.json": "fd5edf0224431c4e679be296e9733f4247d5fe9b",
+    "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "serpentking-label-crosses-walls",
-   "text": "Serpentking Square is printed over the fountain as on the game map, at region size in two lines. No box within 450 px fits it clear: the inner square of walls is about 135 px wide and 'Serpentking' is wider at every size, and the blocks round it are walled. It crosses the ends of the inner square's walls on purpose.",
+   "id": "ferry-destinations",
+   "text": "Nashmau and Mhaura are not on the game's map: note ferry-labels asks for them. Which port gets which comes from the ferry markers in features.geojson: the north one (Port Ephramad) leads to zone 53, the south one (Port Al Zahbi) to zone 249. Their arrows start at the ferry, over water, not at a road.",
    "applies_to": {
     "box": [
-     987,
-     995,
-     1189,
-     1060
+     665,
+     540,
+     1545,
+     1636
     ]
    },
    "for": [
@@ -39,17 +59,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "gold-fills-under-walls",
-   "text": "The gold fills of rooms 563 and 564, the small gold squares in the NW, SW and SE blocks and the two port kiosks lie under the cartographer's lines on purpose: the game map fills those shapes gold. The SE block square is where the game map's leader for The Pit ends.",
+   "id": "colosseum-label",
+   "text": "The Colosseum is not drawn (note colosseum-own-map). Its name stays, as on the game's map, with a leader to the east gate of Gladiator's Alley where the way there starts. The leaders of The Colosseum and The Pit cross several walls because the game's map points at those same gates.",
    "applies_to": {
     "box": [
-     840,
-     750,
-     1370,
-     1385
+     1334,
+     1330,
+     1900,
+     1590
     ]
    },
    "for": [
@@ -57,43 +77,117 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "colosseum-not-drawn",
-   "text": "The texture map shows a building with floor east of the east gate house, round the colosseum marker (1642, 1400), about 1570-1690 x 1290-1410. The drawing leaves it out and the game map draws no building there either, so I only placed the label 'The Colosseum' beside the marker. Worth a look whether it is floor that should be drawn.",
+   "id": "pit-or-colosseum-way",
+   "text": "The brief and the handoff ways-to-the-pit make the east way (door _1e7) the way to map 50/1, and the group pit-hall is named for the Pit. The game's map points The Colosseum at that east gate and The Pit at the south gate (door _1e9). The labels follow the game's map. Please check which way leads where.",
    "applies_to": {
     "box": [
-     1560,
-     1280,
-     1700,
-     1420
+     1328,
+     1328,
+     1546,
+     1546
     ]
    },
    "for": [
-    "cartographer"
+    "cartographer",
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
+  },
+  {
+   "id": "serpentking-label-outside",
+   "text": "The game's map prints Serpentking Square across the walls and the fountain. The name is wider than the clear floor of the square, so it stands north-east of it with a leader that crosses the square's two walls.",
+   "applies_to": {
+    "box": [
+     1140,
+     745,
+     1360,
+     1040
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "low-gate-exits",
+   "text": "Bhaflau Thickets (zone 52) and Wajaom Woodlands (zone 51) are signed at the closed gates of the low passages because of the hand-placed zone markers there (F002). The data has no zone line at either gate and the game's map names neither. There is no room between the blocks, so each name stands in the empty ground to the west; its leader crosses the covered passages between the blocks. The names are filled in by compose from the zone number, so svgq cannot measure these two labels.",
+   "applies_to": {
+    "box": [
+     340,
+     892,
+     1011,
+     1284
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corner-buildings",
+   "text": "The two gold corner buildings are rooms 564 and 563. They are drawn on the rooms' measured outlines, a little smaller than the squares of the game's map.",
+   "applies_to": {
+    "box": [
+     1146,
+     892,
+     1217,
+     1286
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "drawing.svg": "15c99b2314b7e98df7808645c51eaacae31416ef",
-    "edges.geojson": "b5ae91886a3989b3899d3769c10d58f56cf70f6d",
+    "decorator.notes.json": "fd5edf0224431c4e679be296e9733f4247d5fe9b",
+    "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
     "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-    "frame.json": "2134cd0dcb3874e2f70ee4c509a02b1a0066cda9",
-    "trim.json": "fefdbe8f691880b822a8ed42659b4ff1fa7db08d",
-    "walkable.geojson": "fd8e24b456f54358e67a42fb971e41c90782c4ed"
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
    },
    "outputs": {
-    "decor.svg": "50fec7b87ba4ddf0ffb66bb62a3eae70185be862",
-    "labels.json": "07d49bd6cfd93d51dcb9d72664a0d16226164bce"
+    "decor.svg": "1c0d5c6120bac6198844ab0447960f26197a7818",
+    "labels.json": "07674fccf404807532f55cd03187d22f8f9c7789"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "decorator.notes.json": "fd5edf0224431c4e679be296e9733f4247d5fe9b",
+    "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
+    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
+    "trim.json": "d513072ab2cbcfb1552290a86bfab84a30a44df8",
+    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+   },
+   "outputs": {
+    "decor.svg": "fd50db8a7a007e6fc85c75385e272795c947a584",
+    "labels.json": "66b4fbcabb2aadb82a8f97ee04e073d903c155c1"
    }
   }
  ]
