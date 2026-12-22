@@ -936,7 +936,8 @@ def summary_text(summs, tot=None, rooms=None):
 
 def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=None, rooms=True):
     """Coverage of every layer of `trim` (default zones' trim.json) and overall: (text, report dict, per-layer
-    (status, hider, render)). `rooms`: with the room table. `keep`, a dict, gets all of it, for a `build` of the same trim."""
+    (status, hider, visible, (render colour, None, None))). `rooms`: with the room table. `keep`, a dict, gets all
+    of it, for a `build` of the same trim."""
     from .texture import context
     frame = bundle.frame()
     sc = sc or scene(bundle, client)
@@ -948,9 +949,9 @@ def cover_all(bundle, client=None, sc=None, sp=None, ctx=None, trim=None, keep=N
     try:
         h_all = bare_heights(sc, sp, frame, ctx) if trim['layers'] else None
         for lay in trim['layers']:
-            s, st, hd, vis, rend = coverage(sc, lay, sp, frame, ctx, h_all=h_all)
+            s, st, hd, vis, (rgb, _, _) = coverage(sc, lay, sp, frame, ctx, h_all=h_all)
             summs.append(s)
-            per[lay['name']] = (st, hd, vis, rend)
+            per[lay['name']] = (st, hd, vis, (rgb, None, None))      # build draws the colour; the rest is 134 MB
     finally:
         if own:
             ctx.release()
