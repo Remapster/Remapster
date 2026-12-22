@@ -59,7 +59,7 @@ At the end of a run, also one that failed, mg asks a copy of every role's sessio
 - Set `owner` (and `bot`, your own name) in `local.settings.json`, or the history says null for who ran it. No email address.
 - After its debrief a run that ended is over: nothing goes on in its sessions. `./mg run` on the map later, for a note, a review or changes asked for, archives its folder and begins a new run: setup, new sessions, a full first review.
 - A run that failed stays open, and your answers below go on in the same sessions. If it will not go on, `./mg debrief <map>` (or the zone) closes it.
-- When the output says that the debrief failed or was not committed, `./mg debrief <map>` (or the zone) does it again with the answers it has. Do it before you open the pull request.
+- When the output says that the debrief failed or was not committed, `./mg debrief <map>` (or the zone) does it again with the answers it has. Do it before you open the pull request. A new run tries a failed one again by itself.
 - A merge conflict in `debrief.json` or a `<role>.history.json`: keep both lines (SPEC 34).
 
 ## When it stops

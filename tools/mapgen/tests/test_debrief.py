@@ -28,6 +28,15 @@ def read(p):
         return json.load(fh)
 
 
+def until(ok, s=60):
+    """Wait for it, on a computer that is busy too."""
+    end = time.time() + s
+    while not ok():
+        if time.time() > end:
+            raise AssertionError('it did not come')
+        time.sleep(0.01)
+
+
 class Base(TR.Base):
     def setUp(self):
         super().setUp()
@@ -151,6 +160,54 @@ class Ended(Base):
         D.close(self.b, out)
         self.assertEqual(([len(self.history(x)) for x in S.ORDER], len(self.issues()), self.asked('surveyor')), ([1] * 4, 1, 1), out)
 
+    def test_a_broken_one_is_tried_again_before_the_next_run(self):
+        for again, want in ((True, 0), (False, 1)):
+            with self.subTest(again):
+                self.review(1)
+                n = len(self.issues())
+                with mock.patch.object(D, 'known', side_effect=ValueError('a bug')):
+                    self.assertEqual(self.go()[0], 0)
+                R.begin(self.b, 'Akaden', 'look again')
+                real, calls = D.known, []
+
+                def known(*a):
+                    calls.append(a)
+                    if not again and len(calls) == 1:
+                        raise ValueError('a bug')
+                    return real(*a)
+                run = SN.load(self.b)['started']
+                time.sleep(1.1)                                         # a run's name is the second it began
+                with mock.patch.object(D, 'known', known):
+                    code, text = self.go()
+                self.assertEqual((code, self.ran()), (0, ['reviewer1']), text)
+                self.assertIn('it is tried again before the new run', text)
+                self.assertEqual('the new run begins without it' in text, not again)
+                self.assertEqual([x['run'] == run for x in self.issues()[n:]], [True, False] if again else [False])
+                self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
+                ops.fresh(self.b, 'Akaden', self.root)
+                time.sleep(1.1)
+
+    def test_a_run_that_ended_well_is_no_failed_one(self):
+        """Its debrief broke when it had failed, and again at its end before it had begun."""
+        self.settings(agentRetries=0)
+        self.can('cartographer', 1, exit='1', **{'drawing.svg': TR.TS.PX_DRAWING})
+        with mock.patch.object(D, 'known', side_effect=ValueError('a bug')):
+            self.assertEqual(self.go()[0], 1)
+        os.remove(os.path.join(self.canned.name, 'cartographer-r1', 'exit'))
+        self.review(1)
+        with mock.patch.object(D, '_go_on', side_effect=ValueError('a bug')):
+            self.assertEqual(self.go()[0], 0)
+        D.close(self.b, [])
+        self.assertEqual([x['outcome'] for x in self.issues()], ['ended'])
+
+    def test_stopped_while_a_broken_one_is_tried_again(self):
+        self.review(1)
+        with mock.patch.object(D, 'known', side_effect=ValueError('a bug')):
+            self.assertEqual(self.go()[0], 0)
+        with mock.patch.object(D, '_answers', side_effect=A.Stop('on purpose')), self.assertRaises(SystemExit):
+            D.close(self.b, [])
+        self.assertTrue(D.broken(self.b))
+
     def test_a_commit_that_failed_is_made_up_for(self):
         for again in (self.go, lambda: D.close(self.b, [])):
             with self.subTest(again):
@@ -193,12 +250,12 @@ class Ended(Base):
         seen, real = [], U.Fake.fork
 
         def fork(how, b, role, *a):
+            until(lambda: SN.load(b)['debrief'].get('answered') == len(seen))         # it is told a moment after the answer
             seen.append({k: SN.load(b)['debrief'].get(k) for k in ('state', 'asked', 'answered')})
             return real(how, b, role, *a)
         with mock.patch.object(U.Fake, 'fork', fork):
             self.go()
-        self.assertEqual([(x['state'], x['asked']) for x in seen], [('running', 4)] * 4)
-        self.assertTrue(all(n - 1 <= x['answered'] <= n for n, x in enumerate(seen)), seen)       # it is told a moment later
+        self.assertEqual(seen, [{'state': 'running', 'asked': 4, 'answered': n} for n in range(4)])
 
     def test_what_only_mg_knows(self):
         self.can('surveyor', 1, exit='1 0', **{'trim.json': TR.TRIM})
@@ -595,19 +652,29 @@ class Zone(TZ.Zone):
         with mock.patch.object(D, 'debrief', return_value=None):
             self.assertEqual(self.zone(), 1)
         self.assertEqual(H.issues('900', self.root), [])
+        first = []
+
+        def free():                               # the debrief has the map's lock for moments only
+            try:
+                with U._flock(os.path.join(b.root, 'run.lock'), wait=False):
+                    if len(seen) == 1:
+                        SN.start_run(b, 'cartographer', None)
+                    return True
+            except A.Stop:
+                return False
 
         def fork(how, bundle, role, *a):
+            if not seen:
+                first.append(ZR.load(self.z)['debrief'])
+            until(lambda: ZR.load(self.z)['debrief']['answered'] == len(seen))        # it is told a moment after the answer
             doc = ZR.load(self.z)
             seen.append((doc['state'], doc['debrief']['asked'], doc['debrief']['answered']))
-            with U._flock(os.path.join(b.root, 'run.lock'), wait=False):
-                if len(seen) == 1:
-                    SN.start_run(b, 'cartographer', None)
+            until(free)
             return real(how, bundle, role, *a)
         with mock.patch.object(U.Fake, 'fork', fork):
             out = ZR.close('900', self.root)
-        self.assertEqual([x[0] for x in seen], ['debrief'] * len(seen))
-        self.assertEqual({x[1] for x in seen}, {len(seen)})
-        self.assertTrue(all(n - 1 <= x[2] <= n for n, x in enumerate(seen)), seen)
+        self.assertEqual(seen, [('debrief', len(seen), n) for n in range(len(seen))])
+        self.assertEqual((first[0]['asked'], first[0]['answered']), (len(seen), 0))   # there before the first copy starts
         doc = ZR.load(self.z)
         self.assertEqual((doc['state'], doc['debrief']['asked'], doc['debrief']['answered']), ('ended', len(seen), len(seen)))
         self.assertIn('900/2: its run went on meanwhile and stays open', out)
@@ -628,6 +695,29 @@ class Zone(TZ.Zone):
         self.assertEqual([(x['outcome'], x['maps'], x['sessions']) for x in H.issues('900', self.root)],
                          [('ended', ['900/1', '900/2'], 9)], out)
         self.assertEqual(max(U.Fake.asked.values()), 1)
+
+    def test_and_before_the_next_zone_run(self):
+        self.zone_says(1)
+        with mock.patch.object(D, 'known', side_effect=ValueError('a bug')):
+            self.assertEqual(self.zone(), 0)
+        run = ZR.load(self.z)['started']
+        N.add_note(self.map(2), 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x', 'text': 'Open.'})
+        self.can('reviewer', 1, 2, **{'review-delta.json': json.dumps(TV.delta(notes={'cartographer:gate': 'followed'}))})
+        time.sleep(1.1)
+        self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
+        got = H.issues('900', self.root)
+        self.assertEqual([(x['run'] == run, x['outcome'], x['maps']) for x in got],
+                         [(True, 'ended', ['900/1', '900/2']), (False, 'ended', ['900/2'])])
+
+    def test_what_was_ready_does_not_cover_a_maps_new_run(self):
+        self.zone_says(1)
+        with mock.patch.object(D, '_commit_ready', side_effect=ValueError('a bug')):
+            self.assertEqual(self.zone(), 0)
+        doc = SN.load(self.map(2))
+        SN.save(self.map(2), {**doc, 'started': 'a new run', 'state': 'review'})
+        ZR.close('900', self.root)
+        self.assertEqual([len(H.entries(self.map(i), 'cartographer')) for i in (1, 2)], [1, 2])
+        self.assertEqual(H.entries(self.map(2), 'cartographer')[1]['run'], 'a new run')
 
     def test_early_answers_hold_while_the_map_stands(self):
         b = self.map(1)
@@ -720,39 +810,40 @@ class Fork(Base):
         self.assertIn('exit 2', rules['hooks']['PreToolUse'][0]['hooks'][0]['command'])
         self.assertEqual(a['cwd'], os.path.realpath(S.folder_of(self.b, 'surveyor')))
 
-    def test_a_copy_waits_for_a_place_behind_every_role(self):
+    def test_a_copy_waits_for_a_place_in_its_turn(self):
         self.settings(maxAgents=1)
         busy, order, poll = PL.take(self.root, {'map': '1', 'role': 'reviewer'}), [], mock.patch.object(PL, 'POLL', 0.02)
         poll.start()
         self.addCleanup(poll.stop)
         copy = threading.Thread(target=lambda: order.append(D.ask(self.b, 'surveyor').get('answer') and 'copy'))
         copy.start()
-        until = lambda ok: [time.sleep(0.02) for _ in range(500) if not ok()] and None
         until(lambda: PL.look(self.root)['waiting'])
 
-        def role():                               # it comes later and goes first
+        def role():                               # it comes later, so it goes after the copy
             p = PL.take(self.root, {'map': '2', 'role': 'reviewer'})
-            order.append('role')
-            time.sleep(0.2)
             order.append(len(self.forks()))
             p.close()
         t = threading.Thread(target=role)
         t.start()
         until(lambda: len(PL.look(self.root)['waiting']) == 2)
-        self.assertEqual([x['map'] for x in PL.look(self.root)['waiting']], ['2', '900/0'])
+        self.assertEqual([x['map'] for x in PL.look(self.root)['waiting']], ['900/0', '2'])
         self.assertEqual(self.forks(), [])
         busy.close()
-        t.join(20), copy.join(20)
-        self.assertEqual(order, ['role', 0, 'copy'])
+        t.join(60), copy.join(60)
+        self.assertEqual(sorted(order, key=str), [1, 'copy'])
         # no place in time: the notes; stopped on purpose: the run stops in its debrief, and goes on in it
         busy = PL.take(self.root, {'map': '1', 'role': 'reviewer'})
         self.addCleanup(busy.close)
-        with mock.patch.object(D, 'PLACE_WAIT', 0.1):
-            self.assertEqual(D.ask(self.b, 'surveyor', D._looker(self.b, time.time()))['why'], 'no place for an agent was free for 0 min')
+        said = []
+        with mock.patch('builtins.print', side_effect=lambda *a, **kw: said.append(a[0])), mock.patch.object(D, 'SAY_WAIT', 0.1):
+            look = D._looker(self.b, time.time(), 0.8)
+            for _ in range(2):
+                self.assertEqual(D.ask(self.b, 'surveyor', look)['why'], 'no place for an agent was free for 0 min')
+        self.assertEqual([x.split(' among')[0] for x in said], ['900/0: the debrief waits for a place'])
         os.remove(D._saved_path(self.b, 'surveyor'))
-        stop = threading.Timer(0.3, U.stop, (self.b,))
+        stop = threading.Thread(target=lambda: (until(lambda: PL.look(self.root)['waiting']), U.stop(self.b)))
         stop.start()
-        with mock.patch.object(D, 'PLACE_WAIT', 10), self.assertRaises(A.Stop):
+        with mock.patch.object(D, 'PLACE_WAIT', 60), self.assertRaises(A.Stop):
             D.debrief(self.b, [(self.b, D.ENDED)], [])
         stop.join()
 
