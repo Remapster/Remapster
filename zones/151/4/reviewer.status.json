@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -116,7 +116,30 @@
    "at": "2026-12-22",
    "why": "zone review 1.1",
    "new_notes": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "492b01e7dc8c9e30f79b4e4647879dca298bef77",
+      "drawing.svg": "b21a9ee510028fa6c537561326a539575e2a5c8d",
+      "labels.json": "648646670c877fea49b5a8d24c234900fe8bf31d",
+      "map.svg": "27cca03b419230f41d8e83577b0fe216bb02f612"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "agent": "compose",
+       "cell": "H-5/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The north corridor's open end has no thin fading sides"
+      }
+     ],
+     "notes": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -131,7 +154,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+      "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+      "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+     },
+     "cartographer": {
+      "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+      "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+      "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+      "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+      "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+     },
+     "decorator": {
+      "drawing.svg": "b21a9ee510028fa6c537561326a539575e2a5c8d",
+      "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+      "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+      "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+      "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+      "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -159,6 +210,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-22",
    "what": "loop 2 started: zone review 1.1; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }
