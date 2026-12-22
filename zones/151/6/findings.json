@@ -1,0 +1,60 @@
+{
+ "format": "remapster-findings/1",
+ "map": "151/6",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T10:53Z",
+   "reviewed": {
+    "decor.svg": "70773deeb8eb59cf2b3c1316232128ec47710566",
+    "drawing.svg": "f285627e804ea3d73371f0e7f824edd4845deb86",
+    "labels.json": "82742df0caba27b982780cbfc4b0c100ab1a4d75",
+    "map.svg": "bf95edeb6e51867df3fd30b58b845f6165dec508"
+   },
+   "coverage": {
+    "G-7": "the west passage follows the traced walls, its far end fades, the Altar Room label and arrow are clear of it",
+    "H-7": "north gallery, scalloped edge and corner tower follow the heights. wall-te0e94 crosses the west passage on purpose: the gallery is at 16 yalms, the passage at 0 runs on below it, dashed. That is the island reach reports",
+    "I-7": "the north-east opening is open on both storeys, the tower room is right; the thin gallery line crosses the dashed walls but both stay readable",
+    "H-8": "pool, channel, island, tower foot, palms and the gallery's two ends follow the data. The drops listed here are palms, pillars, plants and urns, or lie under the gallery",
+    "I-8": "bridge and east opening are open; the free ends of wall-t34ce4 and wall-t6ae6a are the bridge's ends on the bank, as they should be. A sliver of land shows on the water side of wall-1 at the bridge",
+    "I-9": "the south-east tower room closes well, the east way fades out"
+   },
+   "summary": "The map reads well: gallery, garden, pool, island and all three ways out follow the data and the composition of the game's map. The two storeys are told apart by solid and dashed lines. One small blemish at the shore by the bridge."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "I-8/a1",
+   "box": [
+    1098,
+    982,
+    1108,
+    989
+   ],
+   "ids": [
+    "wall-1",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The shore line leaves the water's edge at the bridge",
+   "text": "North of the bridge the last piece of wall-1 runs from (1103,984) to (1106,988), but the hole in floor-1 and the water in it turn the other way, from (1103,984) to (1099,990). A small wedge of floor shows between the water and its shore line. The garden texture has the water meeting the bridge at about x 1102. Right is one edge for both: end wall-1 at about (1102,988) and take the hole in floor-1 through the same point. The decorator's water.pool has the same corner at (1099,990) and should follow.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
