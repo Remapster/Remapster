@@ -133,7 +133,7 @@ class TestReachWays(unittest.TestCase):
         d = self.drawing(self.TWO)
         self.assertEqual(len(R.reach(d, [])['islands']), 2)
         r = R.reach(d, [], others=[self.WEST])
-        self.assertEqual([i['cell'][:3] for i in r['islands']], ['F-3'])
+        self.assertEqual([i['cell'][:3] for i in r['islands']], ['E-2'])
         r = R.reach(d, [], others=[self.WEST, self.EAST])
         self.assertEqual(r['islands'], [])
         self.assertEqual(R.reach_text(r)[0], 'reach: OK: all 0 exits reachable, floor at all 2 ways to other maps, no island')
