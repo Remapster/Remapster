@@ -114,7 +114,7 @@ class Tool(Folder):
 
 
 class Get(Folder):
-    def test_a_good_download_stays_a_bad_one_goes(self):
+    def test_a_good_download_stays_a_bad_one_never_replaces_it(self):
         src = self.file('src/a.bin', b'remapster')
         url, good = pathlib.Path(src).as_uri(), D.sha256(src)
         out = os.path.join(self.dir, 'cache', 'a.bin')
@@ -124,7 +124,8 @@ class Get(Folder):
         self.file('src/a.bin', b'changed')
         with self.assertRaisesRegex(D.Failed, 'removed: run it again'):
             D.get(url, '0' * 64, out)
-        self.assertFalse(os.path.exists(out))
+        self.assertEqual(os.listdir(os.path.dirname(out)), ['a.bin'])     # the new one went
+        self.assertEqual(D.sha256(out), good)                              # the one there stayed
 
     def test_a_wrong_file_is_downloaded_again(self):
         src = self.file('src/a.bin', b'remapster')
@@ -140,6 +141,8 @@ class Get(Folder):
         os.remove(src)
         with self.assertRaises(D.Failed):
             D.get(url, good, out, force=True)
+        self.assertEqual(D.sha256(out), good)                              # offline, the good one stays
+        self.assertEqual(os.listdir(os.path.dirname(out)), ['a.bin'])
 
     def test_offline_it_names_the_address_and_says_to_try_again(self):
         url = pathlib.Path(self.dir, 'not-there.bin').as_uri()
@@ -155,6 +158,43 @@ class Get(Folder):
                 self.assertRaisesRegex(D.Failed, 'timed out'):
             D.get('https://example.org/a', '0' * 64, os.path.join(self.dir, 'a'))
         self.assertEqual(op.call_args.kwargs['timeout'], D.TIMEOUT)
+
+    def answer(self, response, url='https://example.org/a.bin'):
+        """get() with urlopen answering `response`, or raising it."""
+        import urllib.request
+        kw = {'side_effect': response} if isinstance(response, BaseException) else {'return_value': response}
+        with mock.patch.object(urllib.request, 'urlopen', **kw), self.assertRaises(D.Failed) as e:
+            D.get(url, '0' * 64, os.path.join(self.dir, 'cache', 'a.bin'))
+        self.assertEqual(os.listdir(os.path.join(self.dir, 'cache')), [])       # no .part, no .new
+        return str(e.exception)
+
+    def test_an_answer_that_is_not_http(self):
+        import http.client
+        said = self.answer(http.client.BadStatusLine('SSH-2.0-OpenSSH'))
+        self.assertIn('cannot download https://example.org/a.bin: ', said)
+        self.assertIn('run it again', said)
+
+    def test_a_chunked_answer_that_breaks_off(self):
+        import http.client
+
+        class Broken(Answer):
+            def read(self, n=-1):
+                raise http.client.IncompleteRead(b'rem', 6)
+        said = self.answer(Broken(b'', {}))
+        self.assertIn('the download of https://example.org/a.bin was cut short. Check the connection', said)
+
+    def test_an_answer_shorter_than_it_said(self):
+        said = self.answer(Answer(b'remapster', {'Content-Length': '100'}))
+        self.assertIn('was cut short, at 9 of 100 bytes', said)
+        self.assertNotIn('SHA-256', said)
+
+
+class Answer(io.BytesIO):
+    """What urlopen answers: a body and its headers."""
+
+    def __init__(self, data, headers):
+        super().__init__(data)
+        self.headers = headers
 
 
 class Prefix(Folder):
@@ -319,6 +359,22 @@ class Fonts(Folder):
         with open(mine) as fh:
             self.assertEqual(fh.read(), D.FONTS[name][3])
 
+    def test_a_font_another_program_holds(self):
+        """On Windows a font another program has open cannot be replaced: it stays as it was, and no .new is left."""
+        name = next(iter(D.FONTS))
+        mine = self.file(f'fonts/{name}', b'my own')
+        with mock.patch.object(D.osys, 'replace', side_effect=PermissionError(13, 'Access is denied')), \
+                self.assertRaisesRegex(D.Failed, r'cannot be replaced \(Access is denied\).*run it again'):
+            self.install(force=True)
+        with open(mine, 'rb') as fh:
+            self.assertEqual(fh.read(), b'my own')
+        self.assertEqual(os.listdir(os.path.join(self.dir, 'fonts')), [name])
+
+    def test_force_leaves_a_font_that_is_right(self):
+        self.install()
+        with mock.patch.object(D.osys, 'replace', side_effect=PermissionError(13, 'Access is denied')):
+            self.install(force=True)                                     # nothing to replace: nothing held
+
 
 class Command(unittest.TestCase):
     def test_a_part_it_does_not_know(self):
@@ -363,6 +419,40 @@ class RecastCompiler(Folder):
             cmd = self.build({})
         self.assertEqual(cmd[:3], ['/t/zig', 'c++', '-mcpu=baseline'])
         self.assertIn('-ffp-contract=off', cmd)
+
+    def recast(self, files):
+        """A Recast release with these files under its Recast/ folder, as get() leaves it."""
+        return self.file('recast.tar.gz', tar({f'recastnavigation-1.6.0/Recast/{k}': v for k, v in files.items()}))
+
+    def test_fetch_replaces_the_sources_once_the_new_ones_are_there(self):
+        self.file('recastnavigation/Recast/Source/Old.cpp')
+        self.file('recastnavigation/Recast/Include/Old.h')
+        tgz = self.recast({'Source/Recast.cpp': b'new', 'Include/Recast.h': b''})
+        with mock.patch.object(bake, 'RECAST_DIR', os.path.join(self.dir, 'recastnavigation')), \
+                mock.patch.object(bake, 'BAKE_BIN', os.path.join(self.dir, 'bin', 'bake')), \
+                mock.patch.object(bake, 'get', return_value=tgz) as get, \
+                mock.patch.object(bake, 'zig_cxx', return_value=['/t/zig', 'c++']), mock.patch.object(bake.subprocess, 'run'):
+            bake.build_recast(force=True, fetch=True)
+        self.assertTrue(get.call_args.args[3])
+        self.assertEqual(sorted(os.listdir(os.path.join(self.dir, 'recastnavigation', 'Recast', 'Source'))), ['Recast.cpp'])
+        self.assertFalse(os.path.exists(os.path.join(self.dir, 'recastnavigation.new')))
+
+    def test_force_offline_leaves_a_working_install(self):
+        """`mg install --force` without a connection fails, and every bake after it still builds nothing and works."""
+        self.file('recastnavigation/Recast/Source/Recast.cpp', b'old')
+        os.makedirs(os.path.join(self.dir, 'recastnavigation', 'Recast', 'Include'))
+        bake_bin = self.file('bin/bake', b'built')
+        offline = D.Failed('cannot download https://github.com/...v1.6.0.tar.gz')
+        with mock.patch.object(bake, 'RECAST_DIR', os.path.join(self.dir, 'recastnavigation')), \
+                mock.patch.object(bake, 'BAKE_BIN', bake_bin), mock.patch.object(bake, 'get', side_effect=offline) as get, \
+                mock.patch.object(bake, 'zig_cxx', side_effect=offline), mock.patch.object(bake.subprocess, 'run') as run:
+            with self.assertRaises(D.Failed):
+                bake.build_recast(force=True, fetch=True)
+            self.assertEqual(bake.build_recast(), bake_bin)                    # as every bake calls it
+        self.assertEqual(get.call_count, 1)
+        run.assert_not_called()
+        with open(os.path.join(self.dir, 'recastnavigation', 'Recast', 'Source', 'Recast.cpp'), 'rb') as fh:
+            self.assertEqual(fh.read(), b'old')
 
     def test_cxx_wins(self):
         cmd = self.build({'CXX': '/usr/bin/g++'})

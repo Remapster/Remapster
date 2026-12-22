@@ -10,14 +10,12 @@ checked: in librsvg.lock.json, in pins/<package>.txt, or here. Our own code.
   PyPI packages again. mg puts it first on PATH when it is there (`use`), for itself and the sessions it starts;
   without it the system's rsvg-convert draws, as before. On Windows rsvg-convert must lay out text with fontconfig
   (PANGOCAIRO_BACKEND=fc), as on Linux; with Windows' own backend every label moves.
-- The fonts of the maps, Crimson Pro and Uncial Antiqua from Google Fonts, installed for the current user, with no
-  administrator rights.
+- The fonts of the maps, Crimson Pro and Uncial Antiqua from Google Fonts, installed for the current user, needing no
+  administrator rights (a user without them is not tried on Windows).
 
-What Bev tried on a Windows 11 VM (2026-12-22) was not this code but the same things by hand: librsvg 2.62.4 from
-conda-forge (through pixi) with PANGOCAIRO_BACKEND=fc drew the same pictures as on Linux, the fonts copied into the
-user's font folder and named under HKCU worked without an administrator, and a bake.exe from zig (without
--mcpu=baseline and -ffp-contract=off) baked the same spans as Linux on one made-up terrain. `mg install` itself has not
-run on Windows (docs/mapgen/INSTALL.md).
+On Bev's Windows 11 VM (PowerShell 5.1, 2026-12-22) `mg install` works: 240 s the first time, 1.9 s the second, and
+--force too, but for a font another program held for a moment. Its bake.exe bakes the same bytes as Linux on four
+made-up terrains, and its rsvg-convert draws three maps into the same PNG files as Linux (docs/mapgen/INSTALL.md).
 """
 import contextlib
 import fnmatch
@@ -79,33 +77,60 @@ def sha256(path):
 
 
 def _download(url, path):
+    """`url` into `path`, through `path`.part: a download that fails leaves nothing."""
+    import http.client
     import urllib.error
     import urllib.request                       # here: `extract view`, which loads bake, starts without it
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     part = path + '.part'
+    short = f'the download of {url} was cut short{{}}. Check the connection, then run it again'
     try:
         with urllib.request.urlopen(url, timeout=TIMEOUT) as r, open(part, 'wb') as fh:
             shutil.copyfileobj(r, fh, 1 << 20)
-    except (OSError, urllib.error.URLError) as e:
+            want, got = r.headers.get('Content-Length'), fh.tell()
+        if want and want.isdigit() and got < int(want):        # http.client reads a body that breaks off as one that ends
+            raise Failed(short.format(f', at {got} of {want} bytes'))
+    except BaseException as e:
         with contextlib.suppress(OSError):
             os.remove(part)
-        raise Failed(f'cannot download {url}: {getattr(e, "reason", None) or e}. Check the connection, then run it '
-                     'again') from None
-    os.replace(part, path)
+        if isinstance(e, http.client.IncompleteRead):   # a chunked body that breaks off
+            raise Failed(short.format('')) from None
+        if isinstance(e, (OSError, urllib.error.URLError, http.client.HTTPException)):
+            raise Failed(f'cannot download {url}: {getattr(e, "reason", None) or str(e) or type(e).__name__}. Check '
+                         'the connection, then run it again') from None
+        raise
+    _swap(part, path)
+
+
+def _swap(new, path):
+    """`new` in place of `path`; when that fails (on Windows, while another program has `path` open), `new` goes."""
+    try:
+        osys.replace(new, path)
+    except OSError:
+        with contextlib.suppress(OSError):
+            os.remove(new)
+        raise
+
+
+def _put(src, path):
+    """A copy of `src` in place of `path`, whole or not at all."""
+    shutil.copyfile(src, path + '.new')
+    _swap(path + '.new', path)
 
 
 def get(url, digest, path, force=False):
-    """The file `path`, downloaded from `url` unless it is there with this SHA-256 (`force`: downloaded again). One that
-    comes with another SHA-256 is removed."""
-    if os.path.exists(path) and (force or sha256(path) != digest):
-        os.remove(path)
-    if not os.path.exists(path):
-        _download(url, path)
-    got = sha256(path)
+    """The file `path`, downloaded from `url` unless it is there with this SHA-256 (`force`: downloaded again). The file
+    there stays until a download with this SHA-256 replaces it; one with another is removed."""
+    if os.path.exists(path) and not force and sha256(path) == digest:
+        return path
+    new = path + '.new'
+    _download(url, new)
+    got = sha256(new)
     if got != digest:
-        os.remove(path)
+        os.remove(new)
         raise Failed(f'{url} sent a file with SHA-256 {got}, not the pinned {digest}. It is removed: run it again, and '
                      'if it says the same, the file there has changed and the pin no longer holds')
+    _swap(new, path)
     return path
 
 
@@ -137,7 +162,7 @@ def tool(name, force=False):
     with open(os.path.join(new, MARK), 'w', encoding='ascii') as fh:
         fh.write(sha256(os.path.join(PINS, f'{name}.txt')) + '\n')
     shutil.rmtree(target, ignore_errors=True)
-    os.replace(new, target)
+    osys.replace(new, target)
     return target
 
 
@@ -299,7 +324,7 @@ def install_rsvg(force=False):
     with open(os.path.join(new, MARK), 'w', encoding='ascii') as fh:
         fh.write(_stamp(packages) + '\n')
     shutil.rmtree(RSVG_DIR, ignore_errors=True)
-    os.replace(new, RSVG_DIR)
+    osys.replace(new, RSVG_DIR)
     return rsvg_convert()
 
 
@@ -381,7 +406,7 @@ def fonts_missing():
 
 def install_fonts(force=False):
     """Download the fonts of the maps (each checked) into the download cache, then put them into the user's own fonts,
-    in place of a file of the same name. Returns their folder. `force`: downloaded again."""
+    in place of a file of the same name and another content. Returns their folder. `force`: downloaded again."""
     import urllib.parse
     folder = fonts_dir()
     os.makedirs(folder, exist_ok=True)
@@ -390,9 +415,12 @@ def install_fonts(force=False):
         url = f'https://raw.githubusercontent.com/google/fonts/{FONTS_COMMIT}/{urllib.parse.quote(path)}'
         got = get(url, digest, os.path.join(CACHE, 'fonts', f'{digest[:12]}-{name}'), force)
         there = os.path.join(folder, name)
-        if force or not os.path.isfile(there) or sha256(there) != digest:
-            shutil.copyfile(got, there + '.new')
-            os.replace(there + '.new', there)
+        if not os.path.isfile(there) or sha256(there) != digest:   # the same file stays, even with force: a program
+            try:                                                      # that has it open keeps it on Windows
+                _put(got, there)
+            except PermissionError as e:
+                raise Failed(f'{there} cannot be replaced ({e.strerror}), most likely because another program has it '
+                             'open. The one there stays: run it again') from None
         files.append((name, there))
     if osys.WINDOWS:
         _register(files)

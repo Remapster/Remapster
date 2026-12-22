@@ -39,15 +39,17 @@ def build_recast(force=False, fetch=False):
     (`-mcpu=baseline`), and neither compiler fuses multiplies and adds, so every computer bakes the same spans.
     Idempotent; `force` builds again, `fetch` also downloads Recast and zig again."""
     src = os.path.join(RECAST_DIR, 'Recast')
-    if fetch:
-        shutil.rmtree(RECAST_DIR, ignore_errors=True)
-    if not os.path.isdir(src):
+    if fetch or not os.path.isdir(src):
         tgz = get(RECAST_URL, RECAST_SHA256, os.path.join(THIRD_PARTY, f'recastnavigation-{RECAST_TAG}.tar.gz'), fetch)
+        side = RECAST_DIR + '.new'                       # the sources there stay until these are unpacked
+        shutil.rmtree(side, ignore_errors=True)
         with tarfile.open(tgz) as tar:
             top = tar.getnames()[0].split('/')[0]
             members = [m for m in tar.getmembers() if m.name.startswith(f'{top}/Recast/') or m.name == f'{top}/License.txt']
-            tar.extractall(THIRD_PARTY, members=members, filter='data')
-        os.rename(os.path.join(THIRD_PARTY, top), RECAST_DIR)
+            tar.extractall(side, members=members, filter='data')
+        shutil.rmtree(RECAST_DIR, ignore_errors=True)
+        os.rename(os.path.join(side, top), RECAST_DIR)
+        os.rmdir(side)
     stale = not os.path.exists(BAKE_BIN) or os.path.getmtime(BAKE_BIN) < os.path.getmtime(BAKE_SRC)
     if stale or force:
         os.makedirs(os.path.dirname(BAKE_BIN), exist_ok=True)
