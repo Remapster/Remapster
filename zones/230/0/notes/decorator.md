@@ -14,3 +14,7 @@ Six stalls, the fountain, the stables and their garden, the porch of the Tanners
 - Westgate and Eastgate are turned along their squares, so a grid line runs through them.
 - "Victory Square" is one size smaller, to pass between the wall ends; it has 3 px of room.
 - The arrows to Ronfaure start at the end of the drawn curved roads, not at the gates as on the game map.
+
+# Round 2
+- F034: the planter on Pikeman's Way is drawn along its street edge.
+- F035: the edges of the two gate lawns reach the wall.
