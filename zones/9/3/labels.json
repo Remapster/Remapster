@@ -29,6 +29,86 @@
       "note": "gamemap: printed at (791, 1474), on two lines with the grid line y=1472 between them. Moved up into row 11 so that no grid line runs through it, centred under the arrow. Spelling is the game map's; exits.json has 'Beaucidine'.",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "id": "lift.north",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1056,
+          864
+        ]
+      },
+      "label": {
+        "text": "Lift",
+        "offset": [
+          36,
+          0
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "note": "zone: finding F001, the name 9/4, 9/13 and 9/15 give their lifts. The game's map prints no name here. Beside its room, as inside the room it would cover the lift."
+    },
+    {
+      "id": "lift.east",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1184,
+          1056
+        ]
+      },
+      "label": {
+        "text": "Lift",
+        "offset": [
+          36,
+          0
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "note": "zone: finding F001, the name 9/4, 9/13 and 9/15 give their lifts. The game's map prints no name here. Beside its room, as inside the room it would cover the lift."
+    },
+    {
+      "id": "lift.west",
+      "type": "door",
+      "anchor": {
+        "map": [
+          864,
+          1056
+        ]
+      },
+      "label": {
+        "text": "Lift",
+        "offset": [
+          0,
+          36
+        ],
+        "align": "center",
+        "valign": "top"
+      },
+      "note": "zone: finding F001, the name 9/4, 9/13 and 9/15 give their lifts. The game's map prints no name here. Beside its room, as inside the room it would cover the lift."
+    },
+    {
+      "id": "lift.south",
+      "type": "door",
+      "anchor": {
+        "map": [
+          992,
+          1184
+        ]
+      },
+      "label": {
+        "text": "Lift",
+        "offset": [
+          -38,
+          0
+        ],
+        "align": "right",
+        "valign": "middle"
+      },
+      "note": "zone: finding F001, the name 9/4, 9/13 and 9/15 give their lifts. The game's map prints no name here. Beside its room, as inside the room it would cover the lift."
     }
   ],
   "units": "px"
