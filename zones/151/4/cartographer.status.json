@@ -36,6 +36,23 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -193,13 +210,13 @@
   },
   {
    "id": "open-ends",
-   "text": "The corridor goes on past the data to the east (y 1178-1190), as on the game map, and to the north (y 576). The brief lists no exits; both ends are open and fade on purpose.",
+   "text": "The entrance corridor goes on past the data to the east (y 1178-1190), as on the game map; it is open and fades on purpose. The brief lists no exits.",
    "applies_to": {
     "box": [
-     984,
-     574,
+     1020,
+     1174,
      1062,
-     1192
+     1194
     ]
    },
    "for": [
@@ -219,6 +236,25 @@
      670,
      1054,
      708
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "north-ledge",
+   "text": "The line across the north corridor at y 588 is a ledge, no wall: the floor drops about 6 yalm there, from 61.8 to 55.8, and people can only drop north, down to map 2. The floor beyond it is meant.",
+   "applies_to": {
+    "box": [
+     984,
+     574,
+     1000,
+     596
     ]
    },
    "for": [
@@ -259,6 +295,21 @@
    },
    "outputs": {
     "drawing.svg": "73ad5766262c665fca1abde39446f950f561410e"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   },
+   "outputs": {
+    "drawing.svg": "b21a9ee510028fa6c537561326a539575e2a5c8d"
    }
   }
  ]
