@@ -15,3 +15,13 @@ There were no notes and no findings.
 - The two round chambers beside the residential gate: drawn as closed ovals like the game's map.
 - The grass mound in Yoran-Oran's garden (about 1.4 yalms) has no line.
 - Door _6n5 is inside Shantotto's house and touches no outline.
+
+# Round 2
+
+All five findings are fixed; `replies.json` has the details.
+
+- F002: rooms 401, 402 and 404 reach their back corners. The terrace lines behind them follow.
+- F006: the bank by Yoran-Oran's manor runs up to the house.
+- F011: the mound by the south-east bridge is an island of its own, with the way south of it open.
+- F009: the bank ends on the bay of Shantotto's house.
+- F012: the two south islets have the thin shore line.

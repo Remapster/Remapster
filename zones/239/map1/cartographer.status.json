@@ -19,6 +19,23 @@
    "by": "runner",
    "at": "2026-12-21",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "4fa2508acdd18e94dbd540fe0f1d101997bf7cbb",
+    "trim.json": "e50252a40a0d0ed58f6d3ec3891b5c74974293dc",
+    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -150,7 +167,7 @@
   },
   {
    "id": "islets",
-   "text": "The two islets in the south lake are real ground that nobody reaches. The game's map leaves them out.",
+   "text": "The two islets in the south lake are real ground that nobody reaches. The game's map leaves them out. They have the thin shore line, not a wall, so that they do not look like land to walk on.",
    "applies_to": {
     "box": [
      948,
@@ -182,6 +199,21 @@
    },
    "outputs": {
     "drawing.svg": "86b4a865198dc568f8ac0364ae2553325872d28b"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "4fa2508acdd18e94dbd540fe0f1d101997bf7cbb",
+    "trim.json": "e50252a40a0d0ed58f6d3ec3891b5c74974293dc",
+    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+   },
+   "outputs": {
+    "drawing.svg": "1865facd47199e8e4c1691c57cb0ebefc95c1c24"
    }
   }
  ]
