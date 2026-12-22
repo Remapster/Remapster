@@ -2,8 +2,8 @@
  "format": "remapster-trim/1",
  "layers": [
   {
-   "name": "L0",
-   "why": "the streets, squares and the ground floor of every house",
+   "name": "street",
+   "why": "the streets, squares and passages, and the ground storeys of the rooms",
    "target": [
     {
      "source": "main",
@@ -14,80 +14,569 @@
      "level": 0
     }
    ],
-   "ops": [
-    {
-     "op": "cut",
-     "above": 2,
-     "why": "roofs, upper storeys and arcade tops over the street and the ground floors"
-    }
-   ]
-  },
-  {
-   "name": "L1",
-   "why": "the upper storeys of the houses, and the ground floors that lie under other floor: the Lion Springs Tavern under the street-side ledge, the lower guild room under the upper one",
-   "target": [
+   "exclude": [
     {
      "source": "main",
-     "level": 1
+     "box": [
+      124,
+      191,
+      141,
+      224
+     ],
+     "h": [
+      8.5,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      124,
+      238,
+      152,
+      264
+     ],
+     "h": [
+      8.5,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      166,
+      236,
+      205,
+      266
+     ],
+     "h": [
+      8.5,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      189.6,
+      194,
+      222,
+      226
+     ],
+     "h": [
+      8.5,
+      20
+     ]
     },
     {
      "source": "sub",
-     "level": 1
+     "box": [
+      108,
+      180,
+      150,
+      285
+     ],
+     "h": [
+      8.5,
+      15
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      150,
+      232,
+      194,
+      285
+     ],
+     "h": [
+      8.5,
+      15
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      190,
+      180,
+      236,
+      224
+     ],
+     "h": [
+      12.5,
+      17
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      396,
+      214,
+      418,
+      262
+     ],
+     "h": [
+      5,
+      14
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      404,
+      210,
+      432,
+      271
+     ],
+     "h": [
+      6.4,
+      11
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      358,
+      214,
+      365,
+      249
+     ],
+     "h": [
+      2.5,
+      9
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      341,
+      217,
+      361,
+      247
+     ],
+     "h": [
+      2.5,
+      7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      354,
+      176,
+      372,
+      192
+     ],
+     "h": [
+      5,
+      8
+     ]
     },
     {
      "source": "sa329",
-     "level": 0,
-     "box": [
-      356,
-      177,
-      371,
-      192
-     ]
-    },
-    {
-     "source": "sa326",
-     "box": [
-      132,
-      254,
-      141,
-      264
+     "h": [
+      5,
+      10
      ]
     }
    ],
    "ops": [
     {
      "op": "cut",
-     "above": 2,
-     "why": "roofs, attics and porch roofs over the upper storeys and the raised walkways"
+     "above": 2.5,
+     "why": "roofs, balconies, tree crowns and upper storeys over the streets and rooms"
+    },
+    {
+     "op": "drop",
+     "box": [
+      230,
+      0,
+      345,
+      160
+     ],
+     "h": [
+      -30,
+      120
+     ],
+     "why": "the far view of the castle north of the gate: nobody walks there and the game's map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      131.5,
+      243.8,
+      138.4,
+      250.8
+     ],
+     "h": [
+      11.5,
+      15.5
+     ],
+     "why": "the top of the canopy west of the Tanners' Guild door, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      139.6,
+      252,
+      148,
+      260
+     ],
+     "h": [
+      11.5,
+      15.5
+     ],
+     "why": "the top of the canopy east of the Tanners' Guild door, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      126,
+      214,
+      130,
+      221
+     ],
+     "h": [
+      11.5,
+      15.5
+     ],
+     "why": "the top of the canopy over the door of house 341, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      168,
+      249,
+      180,
+      254.2
+     ],
+     "h": [
+      11.5,
+      16
+     ],
+     "why": "the top of the canopy over the door of house 333, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      170,
+      260,
+      175.2,
+      263.4
+     ],
+     "h": [
+      11.5,
+      15.5
+     ],
+     "why": "the top of the canopy over the door of house 330, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      260,
+      192,
+      263.4
+     ],
+     "h": [
+      11.5,
+      15.5
+     ],
+     "why": "the top of the canopy over the door of house 336, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      191.8,
+      196.4,
+      199,
+      200.4
+     ],
+     "h": [
+      15.5,
+      19.5
+     ],
+     "why": "the top of the canopy over the door of house 338, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207.5,
+      201.5,
+      214,
+      208.5
+     ],
+     "h": [
+      15.5,
+      19.5
+     ],
+     "why": "the top of the canopy over the door of house 342, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215.5,
+      215.8,
+      219.8,
+      222.6
+     ],
+     "h": [
+      15.5,
+      19.5
+     ],
+     "why": "the top of the canopy over the door of house 343, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      410.8,
+      235,
+      414.2,
+      242
+     ],
+     "h": [
+      9.7,
+      13.4
+     ],
+     "why": "the top of the canopy over the door of house 339, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      404.3,
+      223,
+      410.5,
+      229.3
+     ],
+     "h": [
+      9.7,
+      13.4
+     ],
+     "why": "the top of the canopy over the door of house 340, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      358.2,
+      219,
+      363.6,
+      229.8
+     ],
+     "h": [
+      5.7,
+      10.2
+     ],
+     "why": "the top of the canopy over the door of house 331, over the balcony"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      358.2,
+      238.2,
+      363.6,
+      245
+     ],
+     "h": [
+      5.7,
+      10.2
+     ],
+     "why": "the top of the canopy over the door of house 332, over the balcony"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1119",
+      "327:116"
+     ],
+     "box": [
+      130.5,
+      257,
+      138,
+      266
+     ],
+     "h": [
+      8,
+      14.5
+     ],
+     "why": "the last piece of the upper Tanners' Guild room's floor, over the stair of the lower room"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:56",
+      "329:59",
+      "0:245",
+      "0:1112"
+     ],
+     "box": [
+      363,
+      173.5,
+      371.5,
+      184
+     ],
+     "h": [
+      4.4,
+      14
+     ],
+     "why": "the last pieces of the tavern's upper floor, over its ground storey"
     }
    ]
   },
   {
-   "name": "L2",
-   "why": "the stairs and top storeys that lie over the upper storeys",
+   "name": "upper",
+   "why": "the balconies and bridges over the streets, and the upper storeys of the rooms",
    "target": [
     {
      "source": "main",
-     "level": 2
+     "level": 1
     },
     {
      "source": "sub",
-     "level": 2
+     "level": 1
     },
     {
      "source": "main",
-     "level": 3
+     "box": [
+      124,
+      191,
+      222,
+      266
+     ],
+     "h": [
+      8.5,
+      20
+     ]
     },
     {
      "source": "sub",
-     "level": 3
+     "box": [
+      108,
+      180,
+      150,
+      285
+     ],
+     "h": [
+      8.5,
+      15
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      150,
+      232,
+      194,
+      285
+     ],
+     "h": [
+      8.5,
+      15
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      190,
+      180,
+      236,
+      224
+     ],
+     "h": [
+      12.5,
+      17
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      396,
+      214,
+      418,
+      262
+     ],
+     "h": [
+      5,
+      14
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      404,
+      210,
+      432,
+      271
+     ],
+     "h": [
+      6.4,
+      11
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      358,
+      214,
+      365,
+      249
+     ],
+     "h": [
+      2.5,
+      9
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      341,
+      217,
+      361,
+      247
+     ],
+     "h": [
+      2.5,
+      7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      354,
+      176,
+      372,
+      192
+     ],
+     "h": [
+      5,
+      8
+     ]
+    },
+    {
+     "source": "sa329",
+     "h": [
+      5,
+      10
+     ]
     }
    ],
    "ops": [
     {
      "op": "cut",
-     "above": 3,
-     "why": "roofs over the top storeys"
+     "above": 2.5,
+     "why": "roofs and canopies over the balconies and upper storeys, and the tree crowns"
+    },
+    {
+     "op": "drop",
+     "box": [
+      230,
+      0,
+      345,
+      160
+     ],
+     "h": [
+      -30,
+      120
+     ],
+     "why": "the far view of the castle north of the gate: nobody walks there and the game's map does not draw it"
     }
    ]
   }

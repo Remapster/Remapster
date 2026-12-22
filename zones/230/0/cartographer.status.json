@@ -5,50 +5,70 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
     "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
-    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "47b1c4e3fb436bf2148b2746b44afa47562e7e9a",
-    "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
-    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
+    "trim.json": "f80e5ac6758e502eb152904440de53c9860478e8",
+    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-20",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-20",
-   "what": "sandbox clean; agent-out took drawing.svg into zones/",
-   "inputs": {
-    "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
-    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
-    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "47b1c4e3fb436bf2148b2746b44afa47562e7e9a",
-    "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
-    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "tanners-one-outline",
-   "text": "Per note tanners-one-room the Tanners' Guild (sub-areas 326 lower and 327 upper) is one outline, floor-21 in group tanners-guild (data-sub-area 326), the union of both floors. One 8 px opening on its north-east side serves both doors (_6e6 for the upper room, _6e7 for the lower one; the two doors are 4 px apart). Group room-327 was removed on purpose.",
+   "id": "arcade-decks",
+   "text": "Westgate and Eastgate arcades: a raised passage runs along the top; the street passes under it at three arches on each side, level with the square. The long sides are solid only along the blocks. At the arches they are left open, and the block sides under the deck are dashed, so that the way from street to square reads as open. The deck does have a drop at each arch.",
    "applies_to": {
     "box": [
-     504,
-     1016,
-     592,
+     840,
+     1100,
+     960,
+     1215
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "arcade-decks-east",
+   "text": "The same arcade mirrored on the Eastgate side.",
+   "applies_to": {
+    "box": [
+     1344,
+     1100,
+     1464,
+     1215
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "tanners-walkway",
+   "text": "Note tanners-one-room: rooms 326 and 327 are one outline, open where the upper and the lower door meet at its north corner. The walkway is one shape with one edge line, from (509,969) to (594,1054). It includes the wooden ends the upper texture shows. The street front under it is left out: on the street level the guild is entered only through the gap at about (568,992).",
+   "applies_to": {
+    "box": [
+     498,
+     952,
+     608,
      1112
     ]
    },
@@ -58,17 +78,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "tanners-walkway",
-   "text": "Per note tanners-one-room the raised walkway over the guild's entrance landing is one plain bar (floor-22, floor-L1) with one edge line (wall-1). It has a short tab down to the guild door _6e6. The small L1 end pieces P50 and P54 are left out: the bar stops halfway across each. Its south-west edge is open between the stair top and the tab. The traced L0 lines of the walkway were dropped. Street floor-1 is filled solid under the bar (round 2, F029).",
+   "id": "gate-chambers",
+   "text": "The two chambers beside the north gate of Victory Square are floor nobody reaches, about 2 yalm above the square. They are closed on purpose, as on the game's map.",
    "applies_to": {
     "box": [
-     512,
-     955,
-     605,
-     1045
+     1074,
+     930,
+     1230,
+     962
     ]
    },
    "for": [
@@ -77,17 +97,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "upper-galleries",
-   "text": "The raised galleries (P1, P2, P3, P4, P5, P6, P7, P13 in the brief) are plain floor-L1 pieces in group upper-walkways, trimmed off the house outlines. They run along the street edges and not across them, so I moved no street wall to walls-hidden.",
+   "id": "lion-west-walkway",
+   "text": "The walkway on the west face of the octagonal block is a raised ledge nobody reaches. It is drawn as an upper floor with its edge, as on the game's map.",
    "applies_to": {
     "box": [
-     494,
-     775,
-     1672,
-     1066
+     1470,
+     898,
+     1500,
+     1015
     ]
    },
    "for": [
@@ -96,35 +116,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "north-court-left-out",
-   "text": "The courtyard and passage north of the Northern San d'Oria exit (about x 960-1340, y 0-760) are not drawn, as the game map draws only an arrow there. The narrow passage beyond the zone line, x 1136-1168, y 774-903, is drawn in context (floor-4, wall-tb13c6).",
+   "id": "auction-block",
+   "text": "The auction house has no floor in the data. It is left as a hole in the floor between the two curved passages; the front and the terrace edge north of it are drawn.",
    "applies_to": {
     "box": [
-     960,
-     0,
-     1340,
-     905
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "tavern-ledge-as-street",
-   "text": "The floor behind the Lion Springs Tavern doors _6ek/_6el/_6en, the part under the street ledge, is drawn as street (floor-1) and not as a separate interiors outline, because the game map draws it as street. The tavern outline (floor-6, room-329) is open at all three doors.",
-   "applies_to": {
-    "box": [
-     1427,
-     700,
-     1495,
-     768
+     1030,
+     1172,
+     1274,
+     1300
     ]
    },
    "for": [
@@ -133,36 +135,35 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "stable-pens",
-   "text": "The Chocobo Stables outline (floor-5, room-328) takes in the pens to the south, down to y 1472, which nobody walks. Their floor is the room's, so the street floor stops at that outline.",
+   "id": "alley-low-walls",
+   "text": "The alley to the residential area has low garden walls 6 to 9 px inside its outer walls, about 2 yalm high. As on the game's map only the outer line is drawn.",
    "applies_to": {
     "box": [
-     1092,
-     1380,
-     1178,
-     1474
+     1610,
+     585,
+     1718,
+     706
     ]
    },
    "for": [
-    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "auction-hole",
-   "text": "The block south of Victory Square, x 1034-1270 and y 1204-1302, is left as a hole in the street floor. That is the South Auction House building, which the game map shades; it needs its landmark.",
+   "id": "manor-planters",
+   "text": "The two small closed boxes beside the manor's door are raised planters.",
    "applies_to": {
     "box": [
-     1034,
-     1204,
-     1270,
-     1302
+     268,
+     744,
+     293,
+     806
     ]
    },
    "for": [
@@ -170,77 +171,34 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   },
   {
-   "id": "manor-inner-doors",
-   "text": "Count Caffaule's manor (floor-11) is one outline, open only at its street door _6e1. Doors _6e0 and _6ez are between its own rooms, so the outline does not open at them.",
-   "applies_to": {
-    "box": [
-     170,
-     745,
-     273,
-     803
-    ]
-   },
+   "id": "stair-ends",
+   "text": "Free wall ends that are meant: the balcony stairs at (551,870) and (1600,845), the divider of the double stair at (666,965), the sides of the Victory Square ramp, and the terrace edge at (1082,1196) and (1222,1196) where its side stairs start.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-20"
-  },
-  {
-   "id": "residential-gate",
-   "text": "The residential exit zmr0 is open between two short gate posts (wall-t04e3a and wall-t31752, trimmed to the posts the texture shows). The street floor stops at the zone line (round 2, F028).",
-   "applies_to": {
-    "box": [
-     1650,
-     540,
-     1700,
-     590
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-20"
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-20",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
     "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
-    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
+    "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "47b1c4e3fb436bf2148b2746b44afa47562e7e9a",
-    "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
-    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
+    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
+    "trim.json": "f80e5ac6758e502eb152904440de53c9860478e8",
+    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
    },
    "outputs": {
-    "drawing.svg": "53edc8512de0e130fe9287f4a65189cfe0eef03f"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-20",
-   "what": "pipeline run",
-   "inputs": {
-    "cartographer.notes.json": "dce4acd62725f2852fe4b6a7c47528ba10d4205f",
-    "edges.geojson": "1402a65e8eec3d78ca33ee2f33d9e8f341eed834",
-    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "47b1c4e3fb436bf2148b2746b44afa47562e7e9a",
-    "trim.json": "569fc85e50b1896595b7f265d65a75c7eedb432f",
-    "walkable.geojson": "21e43646d7aa93ccf81e0e417dc566eef0a19df6"
-   },
-   "outputs": {
-    "drawing.svg": "ce8d562ff13f38ea2f4926a45832a827363412de"
+    "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f"
    }
   }
  ]
