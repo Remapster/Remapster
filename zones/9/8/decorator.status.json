@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0f95b7d36c00d033f288557a74647a2db3798ff4",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "ef920e12e95354422f87fd7303e95ff6b25fc986",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hub-circle-arcs",
+   "text": "The four thin arcs across the hall mouths of the hub are decoration, not walls or doors: the game's map draws the hub as a closed circle, and they complete it. The floor runs on under them.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "exit-name-spelling",
+   "text": "The exit label reads 'Beaucedine Glacier', as the game's map prints it. exits.json and brief.md have 'Beaucidine Glacier'; that spelling comes from the exit data and still needs a correction there.",
+   "applies_to": {
+    "box": [
+     796,
+     1376,
+     1012,
+     1590
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "no-other-decor",
+   "text": "There is no water, and the rooms and halls are left empty: the game's map draws nothing in them, and the 3D views looked at show bare paving. The ring in the hub floor and the frames in the rooms are 0.25 yalm steps the game's map does not draw, so they are left out.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "0f95b7d36c00d033f288557a74647a2db3798ff4",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "8575ce19dfefeee80f9ae32441fad11da15c3c51",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "ef920e12e95354422f87fd7303e95ff6b25fc986",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   },
+   "outputs": {
+    "decor.svg": "a6f5aab01f829183eff0aef8cc39a2663af2c286",
+    "labels.json": "126393ba359f01f39017457097fcd634a9f6f980"
+   }
+  }
+ ]
+}
