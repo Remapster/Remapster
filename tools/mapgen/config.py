@@ -103,7 +103,7 @@ def values(repo='.'):
     """{key: (value, the file it comes from)} of SETTINGS; Bad when one is none."""
     path = os.path.join(CODE, DEFAULTS)
     try:
-        with open(path, encoding='utf-8') as fh:
+        with open(path, encoding='utf-8-sig') as fh:
             files = [*_local(repo), (path, json.load(fh))]
     except Bad:
         raise

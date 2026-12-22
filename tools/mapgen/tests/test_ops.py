@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import ntpath
 import os
 import shutil
 import subprocess
@@ -24,29 +25,61 @@ class Doctor(unittest.TestCase):
         env = mock.patch.dict(os.environ, {'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_CONFIG_SYSTEM': os.devnull})
         env.start()
         self.addCleanup(env.stop)
-        os.environ.pop('FFXI_DIR', None)
+        for k in ('FFXI_DIR', 'UV', 'CLAUDE_CODE_GIT_BASH_PATH', 'OneDrive'):
+            os.environ.pop(k, None)
 
     def settings(self, **kw):
         with open(os.path.join(self.repo, 'local.settings.json'), 'w') as fh:
             json.dump(kw, fh)
 
-    def rows(self, which=lambda c: f'/bin/{c}', said=(True, '1.0'), gb=20.0, **kw):
-        with mock.patch.object(ops.shutil, 'which', which), mock.patch.object(ops, 'free_gb', return_value=gb), \
-                mock.patch.object(ops, '_said', side_effect=said if isinstance(said, list) else None, return_value=said):
+    def temp(self):
+        """The system's temporary folder somewhere else than this test's repository."""
+        return mock.patch.object(ops.tempfile, 'gettempdir', return_value='/the/temp')
+
+    def rows(self, which=lambda c: f'/bin/{c}', said=(True, '1.0'), gb=20.0, total=64.0, disk=100, fonts=(), **kw):
+        """The doctor's rows, with what it asks this computer answered: `said` is one answer for every command, or a
+        function of the command."""
+        answer = said if callable(said) else lambda cmd, timeout: said
+        with mock.patch.object(ops.shutil, 'which', which), mock.patch.object(ops.osys, 'memory_gb', return_value=(total, gb)), \
+                mock.patch.object(ops, '_said', side_effect=answer), \
+                mock.patch.object(ops.shutil, 'disk_usage', return_value=shutil._ntuple_diskusage(0, 0, disk * 1e9)), \
+                mock.patch.object(ops.D, 'fonts_missing', return_value=list(fonts)), \
+                mock.patch.object(ops.D, 'rsvg_convert', return_value=None), self.temp():
             return {name: (state, text) for name, state, text in ops.doctor(self.repo, **kw)}
 
     def test_nothing_set_up(self):
-        rows = self.rows(which=lambda c: None, gb=3.2)
+        rows = self.rows(which=lambda c: None, said=(False, 'no display'), gb=3.2, total=8.0, disk=5,
+                         fonts=['Crimson Pro', 'Uncial Antiqua'])
         self.assertEqual({k: v[0] for k, v in rows.items()},
                          {'settings': 'missing', 'config': 'ok', 'FFXI': 'missing', 'commits': 'missing', 'history': 'warning',
-                          'git': 'warning',
-                          'claude': 'warning', 'rsvg-convert': 'missing', 'Recast': 'missing', 'memory': 'warning'})
-        self.assertIn('build-recast', rows['Recast'][1])
+                          'git': 'warning', 'git program': 'warning', 'gh': 'warning', 'claude': 'warning', 'uv': 'warning',
+                          'Python': 'ok', 'fonts': 'warning', 'rsvg-convert': 'missing', 'Recast': 'missing',
+                          'OpenGL': 'warning', 'memory': 'warning', 'disk': 'warning', 'work root': 'warning',
+                          'suggested': 'warning'})
+        self.assertIn('install recast', rows['Recast'][1])
+        self.assertIn('install rsvg', rows['rsvg-convert'][1])
+        self.assertIn('install fonts', rows['fonts'][1])
         self.assertIn('3.2 GB free', rows['memory'][1])
+        self.assertIn('archive --sweep', rows['disk'][1])
+        self.assertIn('git does not ignore it', rows['work root'][1])          # build/ of a repository without .gitignore
+        self.assertIn('no display', rows['OpenGL'][1])
+        self.assertIn('hardly fits', rows['suggested'][1])                      # 8 GB
+        for name in ('git program', 'gh', 'claude', 'uv'):
+            self.assertIn('install', rows[name][1], name)
+
+    def test_what_is_new_only_warns(self):
+        """The checks of 2026-12-22 report; only what was missing before can stop a run (cli's exit code)."""
+        self.settings(workDir='work', ffxi_dir=self.repo, editor='Akaden')
+        rows = self.rows(which=lambda c: None if c in ('git', 'gh', 'claude', 'uv') else f'/bin/{c}', said=(False, 'x'),
+                         gb=1.0, disk=1, fonts=['Crimson Pro'])
+        new = ('git program', 'gh', 'claude', 'uv', 'Python', 'fonts', 'OpenGL', 'memory', 'disk', 'work root', 'suggested')
+        self.assertFalse({k for k in new if rows[k][0] == 'missing'}, rows)
 
     def test_all_there(self):
         self.settings(workDir='work', ffxi_dir=self.repo, editorName='The Owner', editorEmail='owner@example.org',
                       editor='Akaden')
+        with open(os.path.join(self.repo, '.gitignore'), 'w') as fh:
+            fh.write('work/\n')
         path = os.path.join(self.repo, 'build', 'third_party', 'bin', 'bake')
         os.makedirs(os.path.dirname(path))
         open(path, 'w').close()
@@ -56,7 +89,8 @@ class Doctor(unittest.TestCase):
                 subprocess.run(['git', '-C', self.repo, 'config', f'user.{key}', value], check=True)
             self.assertEqual(self.rows()['git'][0], 'warning')
             subprocess.run(['git', '-C', self.repo, 'config', 'user.email', 'owner@example.org'], check=True)
-            rows = self.rows()
+            rows = self.rows(said=lambda cmd, t: (True, 'uv 0.13.17' if cmd[-1] == '--version' and cmd[0].endswith('uv')
+                                                  else '1.0'))
             self.assertEqual({v[0] for v in rows.values()}, {'ok'}, rows)
             self.assertNotIn('example.org', str(rows))
             os.utime(path, (1, 1))
@@ -80,7 +114,9 @@ class Doctor(unittest.TestCase):
     def test_settings_that_do_not_parse(self):
         with open(os.path.join(self.repo, 'local.settings.json'), 'w') as fh:
             fh.write('{"workDir": ')
-        self.assertEqual(self.rows()['settings'][0], 'missing')
+        rows = self.rows()
+        self.assertEqual(rows['settings'][0], 'missing')
+        self.assertNotIn('work root', rows)                    # it reads the settings too
 
     def test_the_command_changes_nothing_and_survives_broken_settings(self):
         path, here = os.path.join(self.repo, 'local.settings.json'), os.getcwd()
@@ -92,13 +128,14 @@ class Doctor(unittest.TestCase):
                     with open(path, 'wb') as fh:
                         fh.write(text if isinstance(text, bytes) else text.encode())
                 before = sorted(os.listdir(self.repo))
-                with contextlib.redirect_stdout(io.StringIO()) as out, \
+                with contextlib.redirect_stdout(io.StringIO()) as out, self.temp(), \
                         mock.patch.object(ops, '_said', return_value=(True, '1.0')):
                     self.assertEqual(cli.main(['doctor']), 1)
                 self.assertEqual(sorted(os.listdir(self.repo)), before)
                 state = 'ok' if text == '{"workDir": "work"}' else 'missing'
                 self.assertRegex(out.getvalue(), rf'(?m)^{state} +settings: ')
                 self.assertIn('memory: ', out.getvalue())
+                self.assertIn('suggested: ', out.getvalue())
 
     def test_a_worktree_names_the_file_to_copy(self):
         self.settings(workDir='work')
@@ -111,18 +148,219 @@ class Doctor(unittest.TestCase):
     def test_smoke(self):
         self.settings()
         good, bad = json.dumps({'result': 'ok', 'is_error': False}), json.dumps({'result': 'Not logged in', 'is_error': True})
-        self.assertEqual(self.rows(said=[(True, '1.0'), (True, good)], smoke=True)['claude'], ('ok', 'a session answers'))
+
+        def said(answer):
+            return lambda cmd, timeout: answer if cmd == ops.SMOKE else (True, '1.0')
+        self.assertEqual(self.rows(said=said((True, good)), smoke=True)['claude'], ('ok', 'a session answers'))
         for answer in ((True, bad), (False, bad)):
-            state, text = self.rows(said=[(True, '1.0'), answer], smoke=True)['claude']
+            state, text = self.rows(said=said(answer), smoke=True)['claude']
             self.assertEqual(state, 'missing')
             self.assertIn('Not logged in', text)
 
-    def test_free_memory(self):
+    def test_memory(self):
         p = os.path.join(self.repo, 'meminfo')
         with open(p, 'w') as fh:
-            fh.write('MemTotal: 64 kB\nMemAvailable:   9765625 kB\n')
-        self.assertEqual(ops.free_gb(p), 10.0)
-        self.assertIsNone(ops.free_gb(p + 'x'))
+            fh.write('MemTotal:       62500000 kB\nMemFree: 1 kB\nMemAvailable:   9765625 kB\n')
+        self.assertEqual(ops.osys.memory_gb(p), (64.0, 10.0))
+        self.assertEqual(ops.osys.free_gb(p), 10.0)
+        with mock.patch.object(ops.osys, 'MACOS', False):
+            self.assertEqual(ops.osys.memory_gb(p + 'x'), (None, None))
+        self.assertEqual(ops._memory(64.0, 10.0), ('ok', '64 GB, 10.0 GB free'))
+        self.assertEqual(ops._memory(None, None)[0], 'warning')
+
+    def test_git_bash(self):
+        there = {'/c/Git/bin/bash.exe'}
+        self.assertEqual(ops.git_bash('/c/Git/cmd/git.exe', there.__contains__), '/c/Git/bin/bash.exe')
+        self.assertEqual(ops.git_bash('/c/Git/mingw64/bin/git.exe', there.__contains__), '/c/Git/bin/bash.exe')
+        self.assertIsNone(ops.git_bash('/d/Other/git.exe', there.__contains__))
+        with mock.patch.dict(os.environ, {'CLAUDE_CODE_GIT_BASH_PATH': '/e/bash.exe'}):
+            self.assertEqual(ops.git_bash('/c/Git/cmd/git.exe', {'/e/bash.exe', *there}.__contains__), '/e/bash.exe')
+
+    def test_git_on_windows_needs_git_bash(self):
+        with mock.patch.object(ops.shutil, 'which', lambda c: '/c/Git/cmd/git.exe'), \
+                mock.patch.object(ops, '_said', return_value=(True, 'git version 2.50.0.windows.1')):
+            with mock.patch.object(ops, 'git_bash', return_value=None):
+                state, text = ops._git_program(windows=True)
+            self.assertEqual(state, 'warning')
+            self.assertIn('Git for Windows', text)
+            with mock.patch.object(ops, 'git_bash', return_value='/c/Git/bin/bash.exe'):
+                self.assertEqual(ops._git_program(windows=True)[0], 'ok')
+
+    def test_a_git_bash_path_that_points_nowhere(self):
+        with mock.patch.object(ops.shutil, 'which', lambda c: '/c/Git/cmd/git.exe'), \
+                mock.patch.object(ops, '_said', return_value=(True, 'git version 2.50.0.windows.1')), \
+                mock.patch.object(ops, 'git_bash', return_value='/c/Git/bin/bash.exe'), \
+                mock.patch.dict(os.environ, {'CLAUDE_CODE_GIT_BASH_PATH': os.path.join(self.repo, 'no', 'bash.exe')}):
+            state, text = ops._git_program(windows=True)
+        self.assertEqual(state, 'warning')
+        self.assertIn('$CLAUDE_CODE_GIT_BASH_PATH names', text)
+        self.assertIn('which is not there', text)
+
+    def test_settings_with_a_bom(self):
+        """PowerShell 5.1's `Set-Content -Encoding utf8` starts the file with a BOM: every reader of the settings takes it."""
+        from tools.gatherers import dat
+        from tools.mapgen import bundle, config as C
+        with open(os.path.join(self.repo, 'local.settings.json'), 'w', encoding='utf-8-sig') as fh:
+            json.dump({'workDir': 'work', 'ffxi_dir': self.repo, 'editor': 'Akaden', 'maxAgents': 2}, fh)
+        code = os.path.join(self.repo, 'code')
+        os.makedirs(code)
+        with open(os.path.join(os.path.dirname(ops.__file__), '..', '..', 'mapgen.settings.json'), encoding='utf-8') as fh, \
+                open(os.path.join(code, 'mapgen.settings.json'), 'w', encoding='utf-8-sig') as out:
+            out.write(fh.read())
+        self.assertEqual(bundle.local_settings(self.repo)['workDir'], 'work')
+        self.assertEqual(ops._settings(self.repo)[0], 'ok')
+        with mock.patch.object(C, 'CODE', code):
+            self.assertEqual(C.value(self.repo, 'maxAgents'), 2)
+            self.assertEqual(C.value(self.repo, 'maxHeavyJobs'), 1)
+        with mock.patch.object(dat, 'LOCAL_SETTINGS', os.path.join(self.repo, 'local.settings.json')):
+            self.assertEqual(dat.install_root(), self.repo)
+
+    def test_claude_on_windows_is_an_exe(self):
+        with mock.patch.object(ops, '_said', return_value=(True, '2.1.0 (Claude Code)')):
+            for path, state in (('/n/npm/claude.cmd', 'warning'), ('/u/.local/bin/claude.exe', 'ok')):
+                with mock.patch.object(ops.shutil, 'which', lambda c: path):
+                    self.assertEqual(ops._claude(windows=True)[0], state, path)
+            with mock.patch.object(ops.shutil, 'which', lambda c: '/u/bin/claude'):
+                self.assertEqual(ops._claude(windows=False), ('ok', 'claude 2.1.0 (Claude Code)'))
+
+    def test_gh_signed_in_or_not(self):
+        with mock.patch.object(ops.shutil, 'which', lambda c: '/bin/gh'):
+            said = {('gh', '--version'): (True, 'gh version 2.80.0 (2026-10-01)\nhttps://github.com/cli/cli'),
+                    ('gh', 'auth', 'status', '--hostname', 'github.com'): (True, '  Logged in to github.com account Spal (keyring)')}
+            with mock.patch.object(ops, '_said', side_effect=lambda cmd, t: said[tuple(cmd)]):
+                self.assertEqual(ops._gh(), ('ok', 'gh version 2.80.0 (2026-10-01), signed in as Spal'))
+            said[('gh', 'auth', 'status', '--hostname', 'github.com')] = (False, 'You are not logged into any GitHub hosts.')
+            with mock.patch.object(ops, '_said', side_effect=lambda cmd, t: said[tuple(cmd)]):
+                state, text = ops._gh()
+            self.assertEqual(state, 'warning')
+            self.assertIn('gh auth login', text)
+
+    def test_claude_off_path_on_windows(self):
+        home = os.path.join(self.repo, 'home')
+        os.makedirs(os.path.join(home, '.local', 'bin'))
+        self.assertIsNone(ops.claude_off_path(home))
+        open(os.path.join(home, '.local', 'bin', 'claude.exe'), 'w').close()
+        self.assertEqual(ops.claude_off_path(home), os.path.join(home, '.local', 'bin', 'claude.exe'))
+        with mock.patch.object(ops.shutil, 'which', lambda c: None), \
+                mock.patch.object(ops, 'claude_off_path', return_value='C:/Users/s/.local/bin/claude.exe'):
+            state, text = ops._claude(windows=True)
+            self.assertEqual(state, 'warning')
+            self.assertIn('not on PATH', text)
+            self.assertIn('step 9', text)
+            self.assertIn('no claude on PATH', ops._claude(windows=False)[1])
+
+    def test_the_oldest_uv_that_works(self):
+        with mock.patch.dict(os.environ, {'UV': '/bin/uv'}):
+            for said, state in (('uv 0.13.17 (abc 2026-12-01)', 'ok'), ('uv 0.14.2', 'ok'), ('uv 1.0.0', 'ok'),
+                                ('uv 0.13.0', 'warning'), ('uv 0.9.17', 'warning'), ('nonsense', 'warning')):
+                with mock.patch.object(ops, '_said', return_value=(True, said)):
+                    got = ops._uv()
+                self.assertEqual(got[0], state, said)
+                if said == 'uv 0.13.0':
+                    self.assertIn('0.13.17', got[1])
+                    self.assertIn('uv self update', got[1])
+
+    def test_python(self):
+        self.assertEqual(ops._python((3, 13, 1)), ('ok', 'Python 3.13.1'))
+        self.assertEqual(ops._python((3, 11, 9))[0], 'warning')
+
+    def test_work_root_place(self):
+        with open(os.path.join(self.repo, '.gitignore'), 'w') as fh:
+            fh.write('build/\n')
+        cases = [('/data/work', {}, 'ok', ''),
+                 ('/the/temp/work', {}, 'warning', 'temporary'),
+                 ('//server/share/work', {'windows': True}, 'warning', 'network'),
+                 ('//server/share/work', {'windows': False}, 'ok', ''),
+                 (os.path.join(self.repo, 'build'), {}, 'ok', ''),
+                 (os.path.join(self.repo, 'work'), {}, 'warning', 'git does not ignore')]
+        for root, kw, state, said in cases:
+            with self.subTest(root), self.temp():
+                got = ops._work_place(self.repo, root, **{'windows': False, **kw})
+                self.assertEqual(got[0], state, got)
+                self.assertIn(said, got[1])
+
+    def test_work_root_on_another_drive_or_share(self):
+        """On Windows commonpath raises for paths on two drives, or a drive and a share: neither is in the repository."""
+        repo = 'C:\\code\\Remapster'
+        cases = [('D:\\remapster-work', False), ('\\\\srv\\share\\w', False), ('C:\\code\\Remapster\\build', True),
+                 ('C:\\code\\Remapster', True), ('C:\\code\\Remapster2', False)]
+        for root, inside in cases:
+            with self.subTest(root):
+                self.assertIs(ops.within(repo, root, ntpath), inside)
+
+    def test_disk_of_a_drive_that_is_not_there(self):
+        with mock.patch.object(ops.shutil, 'disk_usage', side_effect=FileNotFoundError(2, 'not found')):
+            state, text = ops._disk(os.path.join(self.repo, 'work'))
+        self.assertEqual(state, 'warning')
+        self.assertIn('cannot be read', text)
+
+    def test_a_check_that_fails_does_not_stop_the_others(self):
+        with mock.patch.object(ops, '_opengl', side_effect=RuntimeError('broken')):
+            rows = self.rows()
+        self.assertEqual(rows['OpenGL'], ('warning', 'the check itself failed: RuntimeError: broken'))
+        self.assertIn('suggested', rows)
+
+    def test_an_old_check_that_cannot_run_is_missing(self):
+        """A check of before 2026-12-22 that fails stops the doctor's exit code, as its traceback did."""
+        self.settings(workDir='work', ffxi_dir=self.repo, editor='Akaden')
+        for name, f in (('settings', '_settings'), ('FFXI', '_ffxi'), ('config', '_config'), ('commits', '_owner'),
+                        ('rsvg-convert', '_rsvg'), ('Recast', '_recast'), ('claude', '_claude')):
+            with self.subTest(name), mock.patch.object(ops, f, side_effect=PermissionError(13, 'Permission denied')):
+                rows = self.rows()
+                self.assertEqual(rows[name], ('missing', 'the check itself failed: PermissionError: [Errno 13] Permission denied'))
+
+    def test_no_git_on_path_is_missing_and_the_doctor_says_so_by_its_exit_code(self):
+        self.settings(workDir='work', ffxi_dir=self.repo, editor='Akaden')
+        with mock.patch.object(ops.A, '_git', side_effect=FileNotFoundError(2, 'No such file or directory', 'git')):
+            rows = self.rows(which=lambda c: None if c == 'git' else f'/bin/{c}')
+            with mock.patch.object(ops, 'doctor', return_value=[(k, *v) for k, v in rows.items()]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                code = cli.main(['doctor'])
+        self.assertEqual(rows['git'][0], 'missing')
+        self.assertIn('FileNotFoundError', rows['git'][1])
+        self.assertEqual(rows['git program'][0], 'warning')
+        self.assertEqual(code, 1)
+
+    def test_mend_says_how_to_start_mg(self):
+        with mock.patch.object(ops.osys, 'WINDOWS', True):
+            self.assertEqual(ops._mg(), '.\\mg.cmd')
+        with mock.patch.object(ops.osys, 'WINDOWS', False):
+            self.assertEqual(ops._mg(), './mg')
+
+    def test_disk(self):
+        with mock.patch.object(ops.shutil, 'disk_usage', return_value=shutil._ntuple_diskusage(0, 0, 400e9)) as du:
+            self.assertEqual(ops._disk(os.path.join(self.repo, 'not', 'there')), ('ok', '400 GB free for the work root'))
+        du.assert_called_once_with(self.repo)                  # the nearest folder that is there
+
+    def test_suggest(self):
+        self.assertEqual(ops.suggest(64, 16), {'maxAgents': 4, 'maxHeavyJobs': 1, 'maxLightJobs': 2})
+        with open(os.path.join(os.path.dirname(ops.__file__), '..', '..', 'mapgen.settings.json')) as fh:
+            defaults = json.load(fh)
+        self.assertEqual(ops.suggest(64, 16), {k: defaults[k] for k in ('maxAgents', 'maxHeavyJobs', 'maxLightJobs')})
+        cases = {(20, 6): (4, 1, 2),          # Bev's computer, which ran these well (2026-12-22)
+                 (12, 4): (1, 1, 1), (16, 4): (2, 1, 2), (32, 8): (4, 1, 2), (64, 24): (6, 1, 4),
+                 (128, 32): (8, 3, 5), (8, 4): (1, 1, 1), (8, 64): (1, 1, 1)}
+        for (gb, cpus), want in cases.items():
+            with self.subTest(gb=gb, cpus=cpus):
+                self.assertEqual(ops.suggest(gb, cpus), dict(zip(('maxAgents', 'maxHeavyJobs', 'maxLightJobs'), want)))
+
+    def test_a_heavy_step_that_hardly_fits(self):
+        with mock.patch.object(ops.os, 'cpu_count', return_value=4):
+            for gb, windows, state in ((12, True, 'warning'), (12, False, 'warning'), (14, False, 'ok'),
+                                       (14, True, 'warning'), (16, True, 'ok'), (20, True, 'ok')):
+                with self.subTest(gb=gb, windows=windows):
+                    got = ops._suggested(self.repo, float(gb), windows=windows)
+                    self.assertEqual(got[0], state, got)
+                    if state == 'warning':
+                        self.assertIn('10 GB, which hardly fits beside ' + ('Windows' if windows else 'the system'), got[1])
+
+    def test_suggested_says_what_is_set(self):
+        self.settings(maxAgents=2)
+        with mock.patch.object(ops.os, 'cpu_count', return_value=16):
+            state, text = ops._suggested(self.repo, 64.0)
+        self.assertEqual(state, 'ok')
+        self.assertIn('maxAgents 4, maxHeavyJobs 1, maxLightJobs 2 (set: maxAgents 2,', text)
+        self.assertEqual(ops._suggested(self.repo, None)[0], 'warning')
 
 
 class Fresh(Base):

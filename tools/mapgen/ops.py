@@ -1,7 +1,8 @@
 """Looking after a machine and a map: `mapgen doctor` and `mapgen fresh <map>` (tooling plan B.7). Our own code.
 
-`doctor` says whether this checkout can run mapgen: one line per thing a run needs, and how to put right what is
-missing. It changes nothing.
+`doctor` says whether this checkout and this computer can run mapgen: one line per thing a run needs, and how to mend
+what is wrong on this system. It suggests maxAgents, maxHeavyJobs and maxLightJobs for the computer's memory and
+processors. It writes nothing, and only what it checked before 2026-12-22 can be `missing`; the rest warns.
 
 `fresh` makes a map ready to be drawn from nothing: its run is archived, the roles' outputs, reports/<role>.md and status
 files go, and what the editors made stays: every <role>.feedback.json, findings.json, whose open findings are withdrawn
@@ -14,26 +15,31 @@ import fnmatch
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 from . import advance as A
 from . import config as C
+from . import downloads as D
 from . import history as H
 from . import notes as N
+from . import osys
 from . import picture
 from . import sandbox as S
 from .bundle import SETTINGS, WORK_KEY, local_settings, work_root
-from .osys import free_gb
 
 NEED_GB = 10                                # free memory a heavy step may take (its cap on the shared machine)
+NEED_DISK_GB = 20                           # free on the work root's disk: the caches and runs of a few zones
 OLD_KEYS = {'owner': 'editor', 'ownerName': 'editorName', 'ownerEmail': 'editorEmail'}     # of before 2026-12-22
 LONG_ROOT = 60                              # characters: the longest path in a run is some 140 more
 # programs that sync a folder with a server: the folder's name, and a file they keep in it
 SYNCED = {'OneDrive': ('onedrive', None), 'Dropbox': ('dropbox', '.dropbox.cache'), 'Google Drive': ('google drive', None),
           'iCloud': ('iclouddrive', None), 'Nextcloud': ('nextcloud', None), 'Syncthing': ('syncthing', '.stfolder')}
 OK, WARN, MISSING = 'ok', 'warning', 'missing'
+UV_OLDEST = (0, 13, 17)                     # 0.13.0 cannot fetch the pinned Python 3.13.18; 0.13.17 can (Bev, 2026-12-22)
 SMOKE = ['claude', '-p', '--model', 'haiku', '--output-format', 'json', 'Reply with the word ok.']
 
 
@@ -64,7 +70,7 @@ def _settings(repo):
     return (OK, f'work root {root}') if st.get(WORK_KEY) else (WARN, f'no "{WORK_KEY}": runs go to {root}')
 
 
-def _root_troubles(root, nt=os.name == 'nt'):
+def _root_troubles(root, nt=osys.WINDOWS):
     """What may go wrong with a work root there: another program that syncs the folder, and on Windows a long path."""
     path, out = root.replace('\\', '/'), []
     parts = path.lower().split('/')
@@ -138,12 +144,99 @@ def _said(cmd, timeout):
     return p.returncode == 0, (p.stdout.strip() if not p.returncode else p.stderr.strip() or p.stdout.strip())
 
 
-def _claude(smoke=False):
-    if not shutil.which('claude'):
-        return WARN, 'no claude on PATH: `mapgen run` cannot start the roles, `mapgen advance` has them started by hand'
+def _system():
+    return 'windows' if osys.WINDOWS else 'macos' if osys.MACOS else 'linux'
+
+
+def _mg():
+    return '.\\mg.cmd' if osys.WINDOWS else './mg'
+
+
+# How to mend what a check finds, on each system (docs/mapgen/INSTALL.md has the rest).
+MEND = {
+    'git': {'linux': 'install git with the package manager (Debian, Ubuntu: `sudo apt-get install git`)',
+            'windows': '`winget install --id Git.Git -e`, which brings Git Bash and asks for an administrator',
+            'macos': '`xcode-select --install`'},
+    'git bash': {'windows': 'install Git for Windows (`winget install --id Git.Git -e`), or name its bash.exe in '
+                            '$CLAUDE_CODE_GIT_BASH_PATH'},
+    'gh': {'linux': 'install gh (docs/mapgen/INSTALL.md, step 0), then `gh auth login`',
+           'windows': '`winget install --id GitHub.cli -e`, then `gh auth login`', 'macos': '`brew install gh`, then `gh auth login`'},
+    'claude': {'linux': '`curl -fsSL https://claude.ai/install.sh | bash`',
+               'windows': 'in PowerShell, `irm https://claude.ai/install.ps1 | iex`, then %USERPROFILE%\\.local\\bin on PATH '
+                          '(docs/mapgen/INSTALL.md, step 9)',
+               'macos': '`curl -fsSL https://claude.ai/install.sh | bash`'},
+    'uv': {'linux': '`curl -LsSf https://astral.sh/uv/install.sh | sh`', 'windows': '`winget install --id astral-sh.uv -e`',
+           'macos': '`brew install uv`'},
+    'opengl': {'linux': 'an EGL driver: `sudo apt-get install libegl1 libgl1` (Debian, Ubuntu), or the graphics card\'s',
+               'windows': 'the current driver of the graphics card, from its maker', 'macos': 'the system\'s OpenGL'},
+}
+
+
+def mend(what):
+    return MEND[what].get(_system()) or next(iter(MEND[what].values()))
+
+
+def git_bash(git=None, isfile=os.path.isfile):
+    """Git for Windows' bash.exe, which Claude Code needs on Windows: $CLAUDE_CODE_GIT_BASH_PATH, else the bin/bash.exe
+    of the Git that `git` (its git.exe) belongs to, else the default install's. None when there is none."""
+    tries = [os.environ.get('CLAUDE_CODE_GIT_BASH_PATH')]
+    if git:
+        up = os.path.dirname(git)
+        for _ in range(3):                    # Git\cmd\git.exe, Git\bin\git.exe, Git\mingw64\bin\git.exe
+            up = os.path.dirname(up)
+            tries.append(os.path.join(up, 'bin', 'bash.exe'))
+    tries.append(os.path.join(os.environ.get('ProgramFiles', r'C:\Program Files'), 'Git', 'bin', 'bash.exe'))
+    return next((t for t in tries if t and isfile(t)), None)
+
+
+def _git_program(windows=None):
+    windows = osys.WINDOWS if windows is None else windows
+    if not shutil.which('git'):
+        return WARN, f'no git on PATH: {mend("git")}'
+    ok, text = _said(['git', '--version'], 30)
+    if not ok or not windows:
+        return (OK if ok else WARN), text.splitlines()[0] if text else 'no answer'
+    named = os.environ.get('CLAUDE_CODE_GIT_BASH_PATH')
+    if named and not os.path.isfile(named):          # claude goes by it, not by the Git Bash mg would find
+        return WARN, f'{text}, but $CLAUDE_CODE_GIT_BASH_PATH names {named}, which is not there: name the bash.exe of ' \
+                     'Git for Windows in it, or remove it'
+    bash = git_bash(shutil.which('git'))
+    return (OK, f'{text}, Git Bash {bash}') if bash else (WARN, f'{text}, but no Git Bash for claude: {mend("git bash")}')
+
+
+def _gh():
+    if not shutil.which('gh'):
+        return WARN, f'no gh on PATH: no pull request can be opened: {mend("gh")}'
+    ok, text = _said(['gh', '--version'], 30)
+    version = (text.splitlines() or ['gh'])[0]
+    ok, text = _said(['gh', 'auth', 'status', '--hostname', 'github.com'], 30)
+    who = re.search(r'account (\S+)', text)
+    if not ok:
+        return WARN, f'{version}, not signed in to github.com: `gh auth login`'
+    return OK, f'{version}, signed in' + (f' as {who.group(1)}' if who else '')
+
+
+def claude_off_path(home=None):
+    """Windows: the claude.exe its installer puts in %USERPROFILE%\\.local\\bin, a folder it does not add to PATH."""
+    path = os.path.join(home or os.path.expanduser('~'), '.local', 'bin', 'claude.exe')
+    return path if os.path.isfile(path) else None
+
+
+def _claude(smoke=False, windows=None):
+    windows = osys.WINDOWS if windows is None else windows
+    exe = shutil.which('claude')
+    there = not exe and windows and claude_off_path()
+    if there:
+        return WARN, f'{there} is there, but its folder is not on PATH (claude\'s installer does not put it there): ' \
+                     'add %USERPROFILE%\\.local\\bin to the user\'s PATH (docs/mapgen/INSTALL.md, step 9)'
+    if not exe:
+        return WARN, f'no claude on PATH: `mapgen run` cannot start the roles, `mapgen advance` has them started by hand: ' \
+                     f'{mend("claude")}'
+    if windows and not exe.lower().endswith('.exe'):
+        return WARN, f'{exe} is no .exe (an npm install?), and mg starts sessions only with a real claude.exe: {mend("claude")}'
     ok, text = _said(['claude', '--version'], 60)
     if not ok or not smoke:
-        return (OK if ok else MISSING), (text.splitlines() or ['no answer'])[0]
+        return (OK if ok else MISSING), 'claude ' + (text.splitlines() or ['gives no version'])[0]
     ok, text = _said(SMOKE, 180)
     try:
         doc = json.loads(text)
@@ -153,38 +246,193 @@ def _claude(smoke=False):
     return (OK, 'a session answers') if ok else (MISSING, f'a session does not answer: {text[:300]}')
 
 
+def _uv():
+    exe = os.environ.get('UV') or shutil.which('uv')
+    if not exe:
+        return WARN, f'no uv on PATH: the wrappers and `mg install` run through it: {mend("uv")}'
+    ok, text = _said([exe, '--version'], 30)
+    said = (text.splitlines() or ['uv gives no version'])[0]
+    got = re.match(r'uv (\d+)\.(\d+)\.(\d+)', said)
+    if not ok or not got:
+        return WARN, said
+    if tuple(map(int, got.groups())) < UV_OLDEST:
+        return WARN, f'{said}: older than {".".join(map(str, UV_OLDEST))}, the oldest that can fetch the pinned Python: ' \
+                     '`uv self update` (or the package manager\'s update, where it installed uv)'
+    return OK, said
+
+
+def _python(version=sys.version_info):
+    text = f'Python {".".join(map(str, version[:3]))}'
+    return (OK, text) if version >= (3, 12) else (WARN, f'{text}: mapgen needs 3.12 or newer: `uv python install 3.13`')
+
+
+def _fonts():
+    missing = D.fonts_missing()
+    if missing:
+        return WARN, f'no {" and no ".join(missing)}: the labels fall back to another font and change size: ' \
+                     f'`{_mg()} install fonts`'
+    return OK, ', '.join(D.FAMILIES)
+
+
 def _rsvg():
-    return (OK, shutil.which('rsvg-convert')) if shutil.which('rsvg-convert') else \
-        (MISSING, 'no rsvg-convert on PATH (package librsvg2-bin): compose and check draw with it')
+    mine, theirs = D.rsvg_convert(), shutil.which('rsvg-convert')
+    if mine:
+        return (OK, mine) if D.rsvg_current() else \
+            (WARN, f'{mine} is not the librsvg that librsvg.lock.json names: `{_mg()} install rsvg`')
+    if theirs:
+        return OK, f'{theirs}, the system\'s'
+    how = '`brew install librsvg`' if _system() == 'macos' else f'`{_mg()} install rsvg`'
+    return MISSING, f'no rsvg-convert: compose and check draw with it: {how}'
 
 
 def _recast(repo):
     from . import bake
     path = os.path.join(repo, bake.BAKE_BIN)
     if not os.path.exists(path):
-        return MISSING, f'no {bake.BAKE_BIN}: `mapgen build-recast`'
+        return MISSING, f'no {bake.BAKE_BIN}: `{_mg()} install recast`'
     if os.path.getmtime(path) < os.path.getmtime(bake.BAKE_SRC):
         return WARN, f'{bake.BAKE_BIN} is older than its source: the next bake builds it again'
     return OK, bake.BAKE_BIN
 
 
-def _memory():
-    gb = free_gb()
-    if gb is None:
-        return WARN, 'free memory not known on this system'
-    return (OK if gb >= NEED_GB else WARN), f'{gb:.1f} GB free' + (
-        '' if gb >= NEED_GB else f', under the {NEED_GB} GB a heavy step may take')
+GL_PROBE = ("import sys, moderngl\n"
+            "kw = {'backend': 'egl'} if sys.platform.startswith('linux') else {}\n"
+            "print(moderngl.create_standalone_context(**kw).info['GL_RENDERER'])")
+
+
+def _opengl():
+    """The context texture.py asks for, in a process of its own: a driver that fails may take its process down."""
+    ok, text = _said([sys.executable, '-c', GL_PROBE], 60)
+    if ok:
+        return OK, (text.splitlines() or ['a context'])[-1]
+    return WARN, f'no OpenGL context ({(text.splitlines() or ["no answer"])[-1][:200]}): texture and extract cannot ' \
+                 f'draw: {mend("opengl")}'
+
+
+def _memory(total, free):
+    if free is None:
+        return WARN, (f'{total:.0f} GB, ' if total else '') + 'free memory not known on this system'
+    return (OK if free >= NEED_GB else WARN), (f'{total:.0f} GB, ' if total else '') + f'{free:.1f} GB free' + (
+        '' if free >= NEED_GB else f', under the {NEED_GB} GB a heavy step may take')
+
+
+def _existing(path):
+    while not os.path.exists(path) and os.path.dirname(path) != path:
+        path = os.path.dirname(path)
+    return path
+
+
+def _disk(root):
+    try:
+        gb = shutil.disk_usage(_existing(root)).free / 1000 ** 3
+    except OSError as e:                       # a drive that is not there (Z:\work)
+        return WARN, f'the disk of the work root cannot be read ({e}): a "{WORK_KEY}" on a disk this computer has'
+    if gb >= NEED_DISK_GB:
+        return OK, f'{gb:.0f} GB free for the work root'
+    return WARN, f'{gb:.1f} GB free for the work root, under the {NEED_DISK_GB} GB the caches and runs of a few zones ' \
+                 f'take: free some (`{_mg()} archive --sweep`), or move "{WORK_KEY}" to a larger disk'
+
+
+def within(top, path, pathmod=os.path):
+    """Whether `path` is `top` or in it. A path on another drive or share is not (commonpath raises for it)."""
+    try:
+        return pathmod.commonpath([top, path]) == top
+    except ValueError:
+        return False
+
+
+def _work_place(repo, root, windows=None):
+    """Whether the work root's folder is a good place for it. A sync program and a long path on Windows are the
+    settings line's (`_root_troubles`)."""
+    windows = osys.WINDOWS if windows is None else windows
+    bad, low = [], root.lower().replace('\\', '/')
+    if low.startswith(tempfile.gettempdir().lower().replace('\\', '/').rstrip('/') + '/'):
+        bad.append('in a temporary folder, which the system empties: a lasting one')
+    if windows and low.startswith('//'):
+        bad.append('on a network share, slow for the caches: a local disk')
+    if within(os.path.abspath(repo), os.path.abspath(root)) and \
+            A._git(repo, 'check-ignore', '-q', os.path.join(os.path.abspath(root), ''), check=False).returncode == 1:
+        bad.append('in the repository, and git does not ignore it: under build/, or outside the repository')
+    return (WARN, f'{root}: ' + '; '.join(bad)) if bad else (OK, root)
+
+
+SYSTEM_GB = {True: 4, False: 2}             # memory the system itself takes, on Windows and elsewhere
+
+
+def suggest(total_gb, cpus):
+    """maxAgents, maxHeavyJobs and maxLightJobs for a computer with this memory (GB) and these processors.
+
+    From what ran, not a sum of the worst cases: a session takes about 3 GB with what it runs, a light step (compose,
+    cells, pictures) about 2 and a heavy one up to NEED_GB, but they seldom all peak at once. Bev's 6 processors and 20 GB
+    ran 4 sessions, a heavy step and 2 light ones well (2026-12-22). So: 8 GB for the system and a heavy step's share,
+    then a session for every 3 GB more and a light step for every 4. Processors: a session mostly waits, so at least 4,
+    and one more for every 4 processors from 20 on; light steps 2, more from 18 processors on; a second heavy step only
+    from 70 GB and 16 processors. 20 GB and 6 processors give 4, 1 and 2; 12 GB and 4 processors 1, 1 and 1; 64 GB and
+    16 processors the defaults of mapgen.settings.json."""
+    heavy = max(1, min(cpus // 8, int((total_gb - 6) // 32)))
+    light = max(1, min(max(2, cpus // 6), int((total_gb - 8) // 4)))
+    agents = max(1, min(max(4, cpus // 4), int((total_gb - 8) // 3)))
+    return {'maxAgents': agents, 'maxHeavyJobs': heavy, 'maxLightJobs': light}
+
+
+def _suggested(repo, total, windows=None):
+    windows = osys.WINDOWS if windows is None else windows
+    cpus = os.cpu_count() or 1
+    if not total:
+        return WARN, 'memory not known on this system: no values to suggest'
+    want = suggest(total, cpus)
+    text = f'for {total:.0f} GB and {cpus} processors: ' + ', '.join(f'{k} {v}' for k, v in want.items())
+    try:
+        now = {k: C.value(repo, k) for k in want}
+    except C.Bad:
+        now = None
+    if now and now != want:
+        text += f' (set: {", ".join(f"{k} {v}" for k, v in now.items())}; change them in {SETTINGS} if you like)'
+    elif now:
+        text += ', as set'
+    if total - SYSTEM_GB[windows] < NEED_GB + 2:
+        return WARN, text + f'. A heavy step may take {NEED_GB} GB, which hardly fits beside ' + \
+            ('Windows' if windows else 'the system') + ': close other programs while one runs (setup, cut, texture)'
+    return OK, text
+
+
+# The checks of before 2026-12-22: one of them that cannot run is missing, as its traceback was, and stops the doctor's
+# exit code; one of the checks added since then only warns.
+OLD = {'settings', 'config', 'FFXI', 'commits', 'history', 'git', 'claude', 'rsvg-convert', 'Recast'}
+
+
+def _check(name, f, *args):
+    """(name, state, text) of one check. One that fails says so, so that the other lines still show."""
+    try:
+        return (name, *f(*args))
+    except Exception as e:                      # noqa: BLE001 - the doctor reports, whatever a check meets
+        return name, MISSING if name in OLD else WARN, f'the check itself failed: {type(e).__name__}: {e}'
 
 
 def doctor(repo='.', smoke=False):
     """[(name, state, text)] of what a run needs on this machine; state is ok, warning or missing. `smoke` also asks
-    claude for one answer."""
-    rows = [('settings', *_settings(repo))]
-    if rows[0][1] != MISSING or not os.path.exists(os.path.join(repo, SETTINGS)):      # broken: the rest reads it too
-        rows += [('config', *_config(repo)), ('FFXI', *_ffxi(repo)), ('commits', *_owner(repo)), ('history', *_history(repo)),
-                 ('git', *_git_user(repo))]
-    return rows + [('claude', *_claude(smoke)), ('rsvg-convert', *_rsvg()), ('Recast', *_recast(repo)),
-                   ('memory', *_memory())]
+    claude for one answer. It writes nothing."""
+    rows = [_check('settings', _settings, repo)]
+    readable = rows[0][1] != MISSING or not os.path.exists(os.path.join(repo, SETTINGS))   # broken: the rest reads it too
+    if readable:
+        rows += [_check('config', _config, repo), _check('FFXI', _ffxi, repo), _check('commits', _owner, repo),
+                 _check('history', _history, repo), _check('git', _git_user, repo)]
+    rows += [_check('git program', _git_program), _check('gh', _gh), _check('claude', _claude, smoke), _check('uv', _uv),
+             _check('Python', _python), _check('fonts', _fonts), _check('rsvg-convert', _rsvg),
+             _check('Recast', _recast, repo), _check('OpenGL', _opengl)]
+    try:
+        total, free = osys.memory_gb()
+    except Exception:                           # noqa: BLE001
+        total = free = None
+    rows.append(('memory', *_memory(total, free)))
+    if readable:
+        try:
+            root = os.path.abspath(work_root(repo))
+        except Exception as e:                  # noqa: BLE001
+            rows.append(('work root', WARN, f'the check itself failed: {type(e).__name__}: {e}'))
+        else:
+            rows += [_check('disk', _disk, root), _check('work root', _work_place, repo, root)]
+    return rows + [_check('suggested', _suggested, repo, total)]
 
 
 # ---- fresh ----------------------------------------------------------------------------------------------------------
