@@ -268,6 +268,18 @@ class OutlineTests(Folder):
         self.assertTrue(any(r['box_edge'] for r in part['floors'][0]['rings'][0]['runs']))
         self.assertEqual(len(self.json('outline', 0, 0, 1024, 1024, '--at', 600, 200)['floors']), 1)
 
+    def test_a_floor_in_another_ones_window(self):
+        """Each floor is traced in its own window of the box: one that lies in another's window stays out of it, and
+        the same floor comes out of a small box round it."""
+        write_layer(self.dir, 'L0', [((80, 80, 880, 480), 0.0), ((200, 160, 500, 400), 9.0), ((300, 240, 400, 300), 3.0)])
+        floors = self.json('outline', 40, 0, 1024, 1024)['floors']
+        self.assertEqual([f['box'] for f in floors], [[80, 80, 880, 480], [200, 160, 500, 400], [300, 240, 400, 300]])
+        for f, area, h, rings in zip(floors, (800 * 400 - 300 * 240, 300 * 240 - 6000, 6000), (0.0, 9.0, 3.0), (2, 2, 1)):
+            self.assertAlmostEqual(f['area_yalm2'], area / PPY ** 2, delta=10)
+            self.assertEqual((f['h_min'], f['h_max'], len(f['rings'])), (h, h, rings))
+        alone = self.json('outline', 280, 220, 420, 320, '--at', 350, 270)['floors']
+        self.assertEqual([(f['box'], f['d']) for f in alone], [(floors[2]['box'], floors[2]['d'])])
+
     def test_into(self):
         """--into writes the floor as a piece in the area group, with the next free floor id."""
         out = self.measure('outline', 0, 0, 1024, 1024, '--at', 600, 200, '--into', 'out/drawing.svg', '--area',

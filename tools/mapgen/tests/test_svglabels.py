@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from shapely.geometry import Point, box, shape
 
@@ -258,6 +259,38 @@ class LabelspotTests(Labels):
         b1, b2 = (box(*x['spots'][0]['box']) for x in out)
         self.assertFalse(b1.intersects(b2))
         self.run_q('labelspot', '--label', 'shop.b', '--label', 'shop.c', code=2)        # several need --all
+
+    def test_the_obstacles_are_grown_once(self):
+        """A search ranks each label and its variants against the same obstacles: they are grown and put in a tree
+        once for each --soft and --clear, and the spots are those of a scene that kept nothing."""
+        L = Q._labels_mod()
+        ds = [Q.Doc(self.path(n)) for n in ('drawing.svg', 'decor.svg')]
+        labs = [x for x in LABELS['labels'] if x['id'].startswith('shop.')]
+
+        def scene():
+            return L.Scene(ds, [], (), [])
+
+        def spots(sc, lab, soft, clear):
+            return L.rank(lab, lab['anchor']['map'], lab['anchor']['map'], sc, None, 60, 6, clear, soft,
+                          [('other', box(560, 480, 640, 520))], 200)
+        one, grown = scene(), []
+        real = L._grown
+        with mock.patch.object(L, '_grown', side_effect=lambda g, c: grown.append(len(g)) or real(g, c)):
+            for lab in labs * 2:
+                for soft, clear in ((['landmarks'], 4), ([], 4), ([], 0)):
+                    spots(one, lab, soft, clear)
+        self.assertEqual(sum(n > 1 for n in grown), 3)                 # the scene's; the rest: the label to avoid, softs
+        self.assertEqual(len(one.__dict__['_grown']), 3)
+        for lab in labs:
+            for soft, clear in ((['landmarks'], 4), ([], 0)):
+                got = spots(one, lab, soft, clear)
+                self.assertTrue(got)
+                self.assertEqual(got, spots(scene(), lab, soft, clear))
+                for _, s in got:                                       # the boxes' crossings, counted plainly
+                    bx = box(*s['box'])
+                    want = {n for lay, n, g in one.obs if lay not in soft
+                            and bx.intersects(g.buffer(clear) if clear else g)}
+                    self.assertEqual(want - set(s['crosses']), set(), s)
 
     def test_clear_zero_still_blocks_lines(self):
         """--clear 0 used to buffer the lines by 0, which empties them: every line stopped blocking."""
