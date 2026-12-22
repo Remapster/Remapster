@@ -57,6 +57,29 @@
     "J-8": "unchanged: corner joins, west end open and faded"
    },
    "summary": "The hall's side stairs now reach their landings and the rest of the map is unchanged and clean. The walk they lead to still breaks off over the pit on both sides, where in truth it runs on along the whole south wall and out to map 9/14."
+  },
+  {
+   "loop": 1,
+   "round": 3,
+   "at": "2026-12-22T11:21Z",
+   "reviewed": {
+    "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
+    "drawing.svg": "f3d575a6c7b39aef197a309cff4b50b24ac09c1a",
+    "labels.json": "5e892d6550e5e7942d2434077144745b4ab240c2",
+    "map.svg": "0a23d4ea9772a8fa0505faa141d105208e6e909f"
+   },
+   "coverage": {
+    "G-7": "unchanged and clean; the lift's way is open, Lift label tight but clear",
+    "H-7": "unchanged and clean; flagged small drops are pier bases and posts",
+    "G-8": "west stair, landing and south walk are one light floor; parapet joins at the corner",
+    "H-8": "walk runs unbroken along the south wall, parapet closed over the pit, both passages open",
+    "I-7": "unchanged and clean; way to the east lift open",
+    "J-7": "unchanged; both walls straight",
+    "I-8": "east stair, landing and south walk are one floor; parapet and hall corner join",
+    "J-8": "unchanged; corridor corner joins, west end fades",
+    "H-9": "the two short ways south start at the openings and fade out evenly; south wall stays whole beside them"
+   },
+   "summary": "The hall now reads as it is: both side stairs lead to one walk along the south wall, over the pit, with two ways out to map 9/14. Walls join, every way is open and nothing is left to fix."
   }
  ],
  "findings": [
@@ -78,7 +101,7 @@
    ],
    "severity": "med",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The side stairs up to map 9/14 read as ramps down into the pit",
@@ -130,6 +153,13 @@
       "wall-4",
       "wall-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The walk is one floor from stair to stair, the parapet closes off the pit from x 933 to 1115, and the south wall opens at both passages with a short way that fades out. Nothing ends bare over the pit any more, and the hall's walls did not fade."
     }
    ]
   }
