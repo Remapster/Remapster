@@ -298,6 +298,11 @@ class Board(Base):
         self.assertEqual({r: x['s'] for r, x in got.items()},
                          {'surveyor': 600, 'cartographer': 1500, 'decorator': 360, 'reviewer': 400})
 
+    def test_two_runs_begun_in_one_second(self):
+        doc = self.doc()
+        doc['roles']['cartographer']['runs'][1]['start'] = doc['roles']['cartographer']['runs'][0]['start']
+        self.assertEqual(ui.role_runs(doc, None)['cartographer']['s'], 1500)
+
     def test_only_the_session_at_work_is_live(self):
         doc = self.doc()
         doc['roles']['reviewer']['runs'].append(run('reviewer', 2, '2026-12-20T09:57:00', why='review'))

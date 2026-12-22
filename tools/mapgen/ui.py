@@ -502,7 +502,7 @@ def role_runs(doc, session, waiting=None, roles=S.ORDER):
     a usage limit (`waiting`, waiting_for's). `roles`: a map's four, or a zone run's zone reviewer."""
     now = time.time()
     out = {r: {'runs': [], 's': 0.0} for r in roles}
-    for t, r, e in sorted((SN.began(e), r, e) for r in roles for e in _runs(doc, r) if e.get('start')):
+    for t, r, e in sorted(((SN.began(e), r, e) for r in roles for e in _runs(doc, r) if e.get('start')), key=lambda x: x[:2]):
         live = not e.get('end') and r == session and not waiting
         s = e['wall_s'] if e.get('wall_s') is not None else now - (_t(e.get('launched_at')) or t) if live else 0.0
         out[r]['runs'].append({'r': _rev(e.get('round')), 'why': e.get('why'), 's': s, 'live': live,
