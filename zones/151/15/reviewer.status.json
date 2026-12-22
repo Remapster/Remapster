@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "cffa42a891cdce187517551e306878d0ba82bfc7",
+      "drawing.svg": "4a1f7034bde9075eee84ae9de11650dbc28d5cd4",
+      "labels.json": "97c8e2e39c816ab2c19062ec1af21673498724d5",
+      "map.svg": "9f531ed6eb90393a7e1786b7812152e40d56a812"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "decorator",
+       "cell": "H-9/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "shrine statue stands 3 px too far north on its dais"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+      "frame.json": "6b1ba90352d3da29cdf48ebaf68e2e45c21f7b19",
+      "walkable.geojson": "946c99a25fd53ee5728ca6944754674dacdae64c"
+     },
+     "cartographer": {
+      "edges.geojson": "4bb5f4a99dcd16a30f35c72af5712a0043ec3040",
+      "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+      "frame.json": "6b1ba90352d3da29cdf48ebaf68e2e45c21f7b19",
+      "trim.json": "d2240080384489763e5ce2ee595842875ca8a225",
+      "walkable.geojson": "946c99a25fd53ee5728ca6944754674dacdae64c"
+     },
+     "decorator": {
+      "drawing.svg": "4a1f7034bde9075eee84ae9de11650dbc28d5cd4",
+      "edges.geojson": "4bb5f4a99dcd16a30f35c72af5712a0043ec3040",
+      "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+      "frame.json": "6b1ba90352d3da29cdf48ebaf68e2e45c21f7b19",
+      "trim.json": "d2240080384489763e5ce2ee595842875ca8a225",
+      "walkable.geojson": "946c99a25fd53ee5728ca6944754674dacdae64c"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 completed: review 1: no open med+"
+  }
+ ]
+}
