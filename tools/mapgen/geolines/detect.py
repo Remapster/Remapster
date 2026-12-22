@@ -109,7 +109,8 @@ def load_layers(sc, sp, trim, frame, only=None, water=None):
     water: watersurface.raster, for the shores."""
     from .. import extract as X
     from .ray_tracer import walk_raster
-    walks = {lay['name']: walk_raster(sp, X.targets(lay, sp)) for lay in trim['layers']}
+    masks = {lay['name']: X.targets(lay, sp) for lay in trim['layers']}
+    walks = {name: walk_raster(sp, m) for name, m in masks.items()}
     every = np.fmax.reduce(list(walks.values())) if walks else None
     out = []
     for lay in trim['layers']:
@@ -118,8 +119,8 @@ def load_layers(sc, sp, trim, frame, only=None, water=None):
         placed, meta = X.trimmed(sc, lay)
         ids = [sc.ids[int(m[0, 0])] for m in meta]
         out.append(Layer(lay['name'], *_triangles(placed, frame, lay, ids),
-                         lifted(X.cut_raster(lay, sp, frame), placed, meta, frame), walks[lay['name']], every,
-                         settings_of(lay), water))
+                         lifted(X.cut_raster(lay, sp, frame, mask=masks[lay['name']]), placed, meta, frame),
+                         walks[lay['name']], every, settings_of(lay), water))
     return out
 
 

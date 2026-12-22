@@ -249,8 +249,9 @@ def floor_surface(sp, mask, frame, g):
     return ndimage.uniform_filter(fill_nearest(a), size).astype(np.float32)
 
 
-def cut_raster(layer, sp, frame, g=2048):
-    """The layer's cut on a g grid (NO_CUT where nothing is cut), or None when the layer has no cut."""
+def cut_raster(layer, sp, frame, g=2048, mask=None):
+    """The layer's cut on a g grid (NO_CUT where nothing is cut), or None when the layer has no cut. `mask`: the layer's
+    `targets`, when the caller has them."""
     cuts = [op for op in layer.get('ops', []) if op['op'] == 'cut']
     if not cuts:
         return None
@@ -260,7 +261,7 @@ def cut_raster(layer, sp, frame, g=2048):
     for op in cuts:
         if 'above' in op:
             if surf is None:
-                surf = floor_surface(sp, targets(layer, sp), frame, g)
+                surf = floor_surface(sp, targets(layer, sp) if mask is None else mask, frame, g)
             s = surf + op['above']
         else:
             s = np.full((g, g), op['h'], np.float32)
@@ -362,7 +363,7 @@ def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID, h_all=None):
     the shares leave out), 'outside' (off the frame). Returns (summary, status over all spans ('' off target), hider
     index per span, visible over all spans, render). `h_all`: bare_heights, when the caller has them."""
     tmask = targets(layer, sp)
-    rgb, h, top = render_layer(sc, layer, sp, frame, g, ctx=ctx)
+    rgb, h, top = render_layer(sc, layer, sp, frame, g, ctx=ctx, cut=cut_raster(layer, sp, frame, mask=tmask))
     h_all = bare_heights(sc, sp, frame, ctx, g) if h_all is None else h_all
     k = g / 512
     c, r = np.floor(sp['u'] * k).astype(int), np.floor(sp['v'] * k).astype(int)
