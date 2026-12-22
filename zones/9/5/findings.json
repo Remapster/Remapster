@@ -1,0 +1,66 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:12Z",
+   "reviewed": {
+    "decor.svg": "7cf8c4a240041b7b1fe9e33cd3ab4bafe6561667",
+    "drawing.svg": "2eb22327706bf6bb449ef3d22da9605b2d0f0dac",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7e12f9eb35249c7f407a05326e3dcab512bae578"
+   },
+   "coverage": {
+    "G-7": "corridor open to the west and faded, as on the game's map; walls true to the data",
+    "H-7": "corridor and its corner join and are clear",
+    "G-8": "both rooms, the stand and the pit fit the data; the door at 864,1083 is open. _i9y (864,972) is reported with no line: in 3D it is the door of the device on top of the stand, inside the room, so no wall is due there",
+    "H-8": "landing, bridge, ring and shaft fit the data; small spurs where lines join, see the finding",
+    "G-9": "corridor joins the room to the north and the one to the east, clear",
+    "H-9": "walkway, pit, both rooms and their doors are right; the hole and its arrow read well. The way to 9/6 at 1068,1095 is 16 yalm up, a wall top over the pit, so no floor is due there",
+    "I-8": "gallery, pit, both rooms and the east stand are right, all three doors open; the low patch in the height picture at 1146,1024 is solid wall in 3D",
+    "I-9": "corridor turns and joins the south walkway and the gallery, clear"
+   },
+   "summary": "The map is true to the data and follows the game's own map: every room, corridor and door is open where it should be, and the pits and the lift shaft read as drops. Only small spurs where lines join in the round hall are left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "H-8/b1",
+   "box": [
+    980,
+    964,
+    1040,
+    1012
+   ],
+   "ids": [
+    "wall-te3520",
+    "wall-1",
+    "wall-t3cbc9",
+    "wall-t4bb20",
+    "wall-t91b61",
+    "wall-tb4885"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Small spurs where the round hall's lines join",
+   "text": "Where two separate lines meet at an angle, their square ends stick out 1 to 2 px as little teeth: at (1005, 970) where wall-te3520 meets wall-1, at (1016, 1005) and (1032, 1005) where the bridge's sides wall-t4bb20 and wall-t91b61 meet the ring wall-tb4885, and faintly at (984, 983) where wall-1 meets the landing's edge. Seen at zoom 6. Right looks like one clean corner at each place: for example, draw the lines that meet as one path, so that the corner is mitred. The shapes and places of the lines are right; keep them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
