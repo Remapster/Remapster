@@ -34,7 +34,8 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
 - the cartographer: its previous drawing.svg, or the prepared file to start from (layout.prepared: the canvas, the
   styles and an empty group per room; nothing drawn), and walls.svg, the wall lines traced from each layer's trimmed
   geometry (extract/walls.svg, SPEC 30), when the replay has one;
-- the reviewer: walls.svg too, and the composed map (map.svg without hand work, and roles.svg);
+- the reviewer: walls.svg too, the composed map (map.svg without hand work, and roles.svg), and where origin/master
+  has a generated map of this map, what that one had and this one has nothing near (gone.md and two pictures, gone.py);
 - the decorator: the approved drawing.svg (its input, never its output), the water seen from
   above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, or prepared ones
   (the canvas with the drawing's areas, no labels).
@@ -662,7 +663,7 @@ def _fill(bundle, repo, R, folder, css, home):
         link(brief.path(bundle), 'brief.md')
     _walkable_files(bundle, R, folder, placed)
     if R.name == REVIEWER:
-        _review_maps(bundle, folder, placed)
+        _review_maps(bundle, folder, placed, repo)
     for name in sorted(os.listdir(bundle.cache)) if os.path.isdir(bundle.cache) else []:
         if name == 'gamemap.json' and R.in_px:
             with open(os.path.join(bundle.cache, name), encoding='utf-8') as fh:
@@ -1463,10 +1464,12 @@ def without_hand_work(path):
     return etree.tostring(root, encoding='unicode') + '\n', held
 
 
-def _review_maps(bundle, folder, placed):
-    """The reviewer's composed map (map.svg, no hand work) and the same tinted by each shape's maker (roles.svg, for
-    ximap's `roles`)."""
+def _review_maps(bundle, folder, placed, repo='.'):
+    """The reviewer's composed map (map.svg, no hand work), the same tinted by each shape's maker (roles.svg, for
+    ximap's `roles`), and what the last map on origin/master had that this one has not (gone.md and its pictures,
+    SPEC 27; information only, so a failure there only goes in the log)."""
     from . import compose
+    from . import gone
     from .ximap_repo import role_svg
     text, _ = without_hand_work(os.path.join(bundle.zone, 'map.svg'))
     atomic_write(os.path.join(folder, 'map.svg'), text)
@@ -1475,6 +1478,13 @@ def _review_maps(bundle, folder, placed):
     labels = compose.read_labels(lab) if os.path.exists(lab) else []
     atomic_write(os.path.join(folder, 'roles.svg'), role_svg(os.path.join(folder, 'map.svg'), labels) + '\n')
     placed['roles.svg'] = None
+    t0 = time.time()
+    try:
+        made = gone.place(bundle, folder, repo)
+    except Exception as e:                        # the list blocks nothing
+        bundle.log('gone-failed', t0, error=f'{type(e).__name__}:{e}'.replace(' ', '_')[:200])
+        made = []
+    placed.update(dict.fromkeys(made))
 
 
 def gallery_files(zone, repo='.'):
