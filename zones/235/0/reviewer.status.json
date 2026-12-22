@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 3,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [
+    "cartographer:auction-hall",
+    "decorator:auction-counter"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "379428c9077e573f97cb37c29c8584ac2f7dd615",
+      "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5",
+      "labels.json": "34bf029246601989f1980ec98ef7cdba92dbd0b9",
+      "map.svg": "5bc5556b9976818aacd3f9a579dc702d35aecb2d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F043",
+       "agent": "decorator",
+       "cell": "D-4/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two truss lines stop short of what they rest on"
+      },
+      {
+       "id": "F044",
+       "agent": "decorator",
+       "cell": "G-7/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The Firewater Circle label is squeezed between two walls"
+      },
+      {
+       "id": "F045",
+       "agent": "decorator",
+       "cell": "C-10/a3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Three leaders start over their own label's words"
+      },
+      {
+       "id": "F046",
+       "agent": "cartographer",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The slots beside the shop stairs reach over the stair's foot"
+      },
+      {
+       "id": "F047",
+       "agent": "cartographer",
+       "cell": "D-12/b1",
+       "severity": "med",
+       "category": "missing",
+       "title": "The cliff round the West Gate has no line"
+      },
+      {
+       "id": "F048",
+       "agent": "cartographer",
+       "cell": "C-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The bank line runs through the truss feet"
+      }
+     ],
+     "notes": {
+      "cartographer:auction-hall": "a26d63183df6",
+      "decorator:auction-counter": "6165a5dd6512"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 3 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
+  }
+ ]
+}
