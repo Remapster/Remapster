@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/5",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -61,6 +61,73 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1095,
+    964,
+    1146,
+    982
+   ],
+   "ids": [
+    "wall-te849f"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "title": "wall-te849f closes the head of the stairs from 9/6",
+   "text": "The stairs of 9/6's east room climb along its north wall to (1132, 972) and arrive on this gallery at height 0; 9/6 draws them and leaves their head open. Here wall-te849f runs up the gallery's edge from y 1005 to 966 with no gap, so the way between the two maps is shut. In 3D the parapet begins only at y 980; north of it the gallery is open to the stairs. Right: end the parapet line at y 980, leave y 966 to 980 open at x 1133, and draw a short piece of the stairs' floor west of it in context, about x 1108 to 1133, with its south edge.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "agent": "decorator",
+   "cell": "H-8",
+   "box": [
+    1003,
+    1003,
+    1045,
+    1045
+   ],
+   "severity": "med",
+   "category": "missing",
+   "title": "The lift is neither drawn nor named",
+   "text": "Lift @093 at (1024, 1024) goes down to 9/7, which draws its platform and names it Lift. Here the ring in the Lift Hall is empty and has no name, so the causeway seems to lead to nothing. Draw the platform as a circle of the same size and style as 9/7's lift-platform (radius 8, rm-s-decoration). Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
+   "status": "open"
   }
  ]
 }
