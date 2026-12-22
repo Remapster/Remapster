@@ -1,37 +1,23 @@
-# Port Windurst (240), map 1: cartographer, round 1
+# Port Windurst, cartographer, round 1
 
-There were no notes and no findings this round.
+First run: no notes from people and no findings. The drawing is built by `scratch/build.py`.
 
-## What I did
+## Done on purpose
+- Streets, quays and piers follow the traced lines, simplified: nooks, fences, crates and the inner bumps of the Orastery's quay are gone.
+- Cut: every traced tile border, the undersea feet of cliffs, and the low banks and rock mounds along the east street.
+- The shores come from the height map, as the traced lines miss them.
+- Land nobody walks (west cliff top, headlands, far shores, rocks, lighthouse island) has a shore line and no fill, like the game map.
+- The two passages through the rock (F-6 to G-7, J-5 to K-5) are drawn as plain street. The game map draws them fainter.
+- The four ships share one shape, turned and moved: they are the same model.
+- The upper river bridge is a bar on floor-L1 with the banks hidden under it.
 
-- **Floor (level 0).** I built it from the walkable floor, joined with the street floor next to it (warehouse floors, gate-tower bases, ship decks, the unreached parts in the brief). I left out the Blacktea River channel, which the data does not flag as water, and cut the floor at the four exits. Then I split it into area groups. The grassy heights over the western shore are field floor; everything else is built floor.
-- **Walls.** Walls run along the floor's edge (sea, river, cliffs). Each one keeps the id of the street traced line it lies on, or is `auto` where no traced line was close. I added:
-  - the cliff between the heights and the town;
-  - the warehouse blocks;
-  - the drop from the plaza to the Orastery ring pier;
-  - the edges of the upper floors.
-  
-  I looked at each area in the preview and removed the stray pieces: the tree tangle at the west gate, the jagged lines round the Consulate, and the inner lines of the Orastery terrace and the Fishermen's ship deck.
-- **Level 1.** The Orastery's round terrace, the Air Travel Agency roof with its stair, and the raised deck of the Fishermen's Guild ship.
-- **Rooms.** All seven rooms the brief lists have outlines. 408, 409 and 410 are turned blocks, drawn by hand so that each outline passes through its doors. 413 is three cabin rectangles. 416 is the square platform.
-- **Context.** The roads past the West Sarutabaruta, Windurst Waters and Windurst Woods exits. Nothing is drawn past the Residential exit.
-- **Left out on purpose.** The zigzag over open sea to room 416, and the bowsprits.
-- **Added that the game map shows but nobody walks.** The lighthouse island, and the four small offshore structures (two plank rafts, two round moorings).
+## Unsure
+- The west cliff top counts as walkable in the data (23 to 26 yalm), but no way up is known. It has no floor fill.
+- The agency's roof terrace is reached by a stair, but not drawn as an upper floor: it would cover both shops.
+- The airship cabin (room 416) is drawn alone in the water. The game map leaves it out.
+- The west shore stops at y 1472, as on the game map; the data go on to y 1728.
+- `svgq finish` still lists drops (slopes inside land, ship holds, tile borders), islands (closed buildings, ships, rafts) and free ends at the cut river and shores.
 
-## What I am unsure of
+# Round 2
 
-- I filled the square holes in the heights' data as land. The data's own edges there have no wall.
-- The Consulate's outline is estimated from the texture. Its inner door `_6o4` is not on the outline.
-- Rooms 412 and 413 have no doors in the data, so their closed outlines make reach report islands. This is most visible at the Fishermen's ship.
-- The game map shows a broad strip of land between the Orastery and the shop piers. The data has only sea floor there, so I did not draw it.
-- The game map seems shifted against the data by roughly 20 to 40 px, so I took the shapes from the data.
-
-## Round 2
-
-- **F004:** drew the Blacktea River banks from the traced bed line wall-t10d68, as natural edges.
-- **F001:** the town floor now ends on the Windurst Waters exit line, and the context road starts on the same line.
-- **F002:** outlined Shiva's Gate bastions from their traced lines, squared off.
-- **F006:** replaced the knot at the foot of the Fishermen's cliff with one cliff line and filled the strip of sea under it.
-- **F007:** both mooring rings now have an open well.
-- **Also fixed:** the Orastery building wall I added in round 1 ran across doors _6o0 and _6o1. They are now open, so the ring pier can be reached through the Orastery again.
-- **Expected islands in reach:** with the cliff knot gone, the western heights and the gate bastions now show as islands. They are raised floor separate from the town's walkable floor.
+- F002: fixed. The cliff line goes round behind the third warehouse, with the strip of ground drawn as floor. It is narrow: 4 to 13 px. Nothing else changed.

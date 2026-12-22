@@ -14,68 +14,44 @@
      "round": 1,
      "at": "2026-12-21",
      "reviewed": {
-      "decor.svg": "e818e62cef336c950b354a923c44b519cdcfb7d6",
-      "drawing.svg": "eb667a0546c146238af451e5621c20feff96ca6e",
-      "labels.json": "5d2f1f36c70257078445d02e65bd99f1becd95fb",
-      "map.svg": "b293a15b7c8f76377bee6ed5e2024afd0158d086"
+      "decor.svg": "7510672a55d121f9ac95c80d4b26730a2a78abb3",
+      "drawing.svg": "df7e0e66f79b83f1af994f51285e10219533fe3f",
+      "labels.json": "76e6994f367b1c4775c274cf1b7c8fa460d55454",
+      "map.svg": "663022a3cc99a93a1adbea683ed5de306b2f2d8e"
      },
      "sent_back": true,
      "findings": [
       {
        "id": "F001",
-       "agent": "cartographer",
-       "cell": "E-4/c3",
-       "severity": "low",
-       "category": "wrong",
-       "title": "floor-55 pokes a thin tongue past the Windurst Waters exit"
+       "agent": "decorator",
+       "cell": "D-7/d2",
+       "severity": "med",
+       "category": "readability",
+       "title": "the Orastery's fill hides the inner sides of both outside stairs"
       },
       {
        "id": "F002",
        "agent": "cartographer",
-       "cell": "B-4/a4",
+       "cell": "C-6/c2",
        "severity": "low",
-       "category": "design",
-       "title": "Shiva's Gate bastions not drawn"
+       "category": "missing",
+       "title": "the strip of ground behind the third warehouse is not drawn"
       },
       {
        "id": "F003",
        "agent": "decorator",
-       "cell": "D-5/a3",
+       "cell": "I-7/a2",
        "severity": "low",
-       "category": "correctness",
-       "title": "Palms at Fishmonger cliff stand off the data's palms, one over the cliff wall"
+       "category": "design",
+       "title": "Kususu's Hoodoos is lettered unlike the other shops"
       },
       {
        "id": "F004",
-       "agent": "cartographer",
-       "cell": "I-4",
-       "severity": "med",
-       "category": "missing",
-       "title": "Blacktea River has no banks, so it does not show"
-      },
-      {
-       "id": "F005",
-       "agent": "compose",
-       "cell": "B-6/c2",
-       "severity": "low",
-       "category": "readability",
-       "title": "Straight-edged pale patch on the western heights"
-      },
-      {
-       "id": "F006",
-       "agent": "cartographer",
-       "cell": "C-7/b2",
-       "severity": "low",
-       "category": "readability",
-       "title": "Tangle of short walls and a water sliver at the foot of the Fishermen's cliff"
-      },
-      {
-       "id": "F007",
-       "agent": "cartographer",
-       "cell": "E-11/a3",
+       "agent": "decorator",
+       "cell": "E-11/a2",
        "severity": "low",
        "category": "wrong",
-       "title": "East mooring ring drawn solid in its middle"
+       "title": "the ringed jetties show water where a stone pillar stands"
       }
      ],
      "notes": {},
@@ -94,10 +70,10 @@
      "round": 2,
      "at": "2026-12-21",
      "reviewed": {
-      "decor.svg": "adaff2491032c23a4c7816522045d3226088e936",
-      "drawing.svg": "d46bede366306cb97231702fd1fc1dae434edb1e",
-      "labels.json": "72299a7fe372f1b7906212f83c8e5525f9d93fa1",
-      "map.svg": "435ae3d4724b66375a55d51a0e5933ba0e411441"
+      "decor.svg": "8dc06feff0dacc94d4371bae43f8d74f3478565c",
+      "drawing.svg": "7b23a47051dc92e6a83192edeac5af0c23fe11a3",
+      "labels.json": "6fe04da4efdd8a49b73a38ddbe5f252788d0ec59",
+      "map.svg": "413315ca07eda34d90bef4ffb13ba53a0a5b2c5a"
      },
      "sent_back": false,
      "findings": [],
@@ -112,23 +88,23 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-      "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-      "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+      "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+      "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
      },
      "cartographer": {
-      "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+      "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-      "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-      "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
-      "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+      "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+      "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+      "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
      },
      "decorator": {
-      "drawing.svg": "d46bede366306cb97231702fd1fc1dae434edb1e",
-      "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+      "drawing.svg": "7b23a47051dc92e6a83192edeac5af0c23fe11a3",
+      "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-      "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-      "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
-      "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+      "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+      "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+      "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
      }
     }
    }
@@ -143,7 +119,7 @@
   {
    "by": "reviewer",
    "at": "2026-12-21",
-   "what": "loop 1 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
+   "what": "loop 1 review 1: open for the roles: 1 med, 3 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",

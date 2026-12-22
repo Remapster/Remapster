@@ -8,11 +8,11 @@
    "at": "2026-12-21",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
-    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
    }
   },
   {
@@ -25,11 +25,11 @@
    "at": "2026-12-21",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
-    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
    }
   },
   {
@@ -40,14 +40,14 @@
  ],
  "handoff": [
   {
-   "id": "blacktea-river",
-   "text": "The dark channel north of the east road (I-2 to I-7) is the Blacktea River. The data does not flag it as water, but it is: no floor is drawn over it. Its two banks are natural edges (wall-t10d68) from the top of the data at y 192 down to the road. Fill it with water. The bridge across it at about y 760 to 780 is drawn as floor.",
+   "id": "land-has-no-fill",
+   "text": "The west cliff top, the two headlands, the north-east and south-east shores, the rocks and the lighthouse island are land drawn by their shore line only, with no floor fill, as the game map shows them (plain land, not street). They are not water: keep the bay's water out of them.",
    "applies_to": {
     "box": [
-     1099,
-     190,
-     1345,
-     790
+     64,
+     700,
+     1984,
+     1984
     ]
    },
    "for": [
@@ -59,12 +59,12 @@
    "at": "2026-12-21"
   },
   {
-   "id": "sea",
-   "text": "Everything round the town that is not floor is sea: the harbour inside the Orastery's ring pier, round the piers and ships, and along the western cliffs. The game map also shades a wide shallow strip between the Orastery and the shop piers (F-8 to G-11); the data has only sea floor and a thin sandbar there, so it is not drawn as floor.",
+   "id": "water-bounds",
+   "text": "Water that the drawing bounds: the bay between the shores, the two basins inside the Orastery's quay (holes in the floor), the river from its cut north end down through both bridges, the inlet between the agency and the north-east shore. Paper left bare inside street walls elsewhere is rock, not water.",
    "applies_to": {
     "box": [
      64,
-     700,
+     260,
      1984,
      1984
     ]
@@ -77,27 +77,46 @@
    "at": "2026-12-21"
   },
   {
-   "id": "heights-data-edge",
-   "text": "The grassy heights over the western shore have three square holes in the data (A-6 to B-7, A-8, A-11 to A-13), where the ground mesh is missing but the texture and the game map show land. I filled them as field floor. The straight edges at x 64, at y 1727 and along y 704 west of x 192 are where the data ends: they have no wall on purpose. Only the coast cliff and the cliff down to the town are walled. The heights are walled by cliffs on every side, so reach lists them as an island: their walkable piece is separate from the town's.",
+   "id": "west-shore-end",
+   "text": "The west shore line stops at (240, 1472), as on the game map, where the bay fades out toward the compass. The land in the data runs on south to y 1728. The river is cut at y 269 for the same reason: the title banner.",
    "applies_to": {
     "box": [
-     64,
-     580,
-     520,
-     1730
+     190,
+     1300,
+     360,
+     1740
     ]
    },
    "for": [
-    "reviewer",
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-21"
   },
   {
-   "id": "warehouses-closed",
-   "text": "Warehouse 1, Warehouse 2 (G-5) and the Fishmonger Landing warehouse (C-6/D-6) are closed blocks: the data lists no door for them, and their floors are separate pieces nobody reaches. They show as islands in reach on purpose. Label them as buildings.",
+   "id": "ships",
+   "text": "Four shop ships with a smaller hull beside each. The big hulls are for a building fill. The small square in each is the shop floor behind the counter (rooms 412 and 413; 413 is one outline in three parts, one per ship). It has no door: customers are served over the ship's side from the smaller hull, so it is closed on purpose.",
+   "applies_to": {
+    "box": [
+     330,
+     930,
+     1110,
+     1250
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "closed-buildings",
+   "text": "The three warehouses are closed buildings nobody enters: outline plus floor, for a building fill.",
    "applies_to": {
     "box": [
      400,
@@ -107,25 +126,26 @@
     ]
    },
    "for": [
-    "reviewer",
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-21"
   },
   {
-   "id": "orastery-terrace",
-   "text": "The Orastery's round terrace (level 1) is drawn as one plain U from the building to the round end. The walkable data has a hole in it over the room below (sa411), which I did not copy. It is open only at the two side stairs where it meets the plaza (x 548 to 557 and 646 to 656, y 858). The plaza drops about 2 yalm to the ring pier along y 871. The ring pier is reached only through the Orastery (door _6o2). The Orastery building wall (wall-t287df) is open at the side doors _6o0 and _6o1, which lead into sa411.",
+   "id": "orastery-levels",
+   "text": "Room 411 and its passage south lie under a terrace (floor-L1). The outer solid curve is the terrace edge, the dashed one the building wall under it. The short lines beside the hall are the sides of two outside stairs, open at the north. The tower's oval base on the terrace is not drawn: it needs its landmark. The quay south is reached only through door _6o2.",
    "applies_to": {
     "box": [
      470,
      790,
-     735,
+     732,
      1040
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -133,69 +153,18 @@
    "at": "2026-12-21"
   },
   {
-   "id": "consulate",
-   "text": "The Consulate of Bastok (sa410) is a block turned 45 degrees, so I drew its outline by hand. It is open at its entrance door _6o3 on the south-west face. Door _6o4 is an inner door between its two halves; I drew no line across the room for it. Its roof ornaments are not floor.",
-   "applies_to": {
-    "sub_area": 410
-   },
-   "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "agency",
-   "text": "The Air Travel Agency is a block turned about 50 degrees. Its two rooms (sa408 north-east, sa409 south-west) share the middle line. Each is open at its two doors. Its flat roof (level 1, 12 to 13 yalm) is drawn over both rooms and is reached by the stair on its north-east side, which is open at its foot near (1655, 800). The small round platform east of it at (1725, 880) is a landmark, not a wall.",
+   "id": "agency-roof",
+   "text": "The agency's roof is a terrace people reach by the stair on its north-east side (floor-L1, open at its north-west end). The roof itself is not drawn as an upper floor, because it covers rooms 408 and 409 completely.",
    "applies_to": {
     "box": [
      1560,
-     785,
-     1745,
-     935
+     790,
+     1695,
+     918
     ]
    },
    "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "lighthouse-room",
-   "text": "Room sa416, the lighthouse room, is an interior model that stands in the sea south-east of the Agency, past the dock door _6os (the dock end is left open there). The walkable data runs a zigzag over open sea from the dock to it. Nothing shows there in any picture, so I left that zigzag out and drew only the room's square. The real lighthouse is on the island at K-15/L-15, which I drew as unreached field floor with its shore. The tower itself is missing from the data and needs a landmark.",
-   "applies_to": {
-    "box": [
-     1360,
-     940,
-     1810,
-     1970
-    ]
-   },
-   "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "fishermen-ship",
-   "text": "The Fishermen's Guild ships are reached over the gangway from the pier at y 990 to 1000. Room sa412's outline (lower storey, no door in the data) lies along the small ship's west side. Because of it, reach counts the ships as an island. The big ship's raised deck (level 1) is drawn as one oval, closed all round: the data shows no clear stair to it.",
-   "applies_to": {
-    "box": [
-     330,
-     930,
-     445,
-     1100
-    ]
-   },
-   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -203,27 +172,65 @@
    "at": "2026-12-21"
   },
   {
-   "id": "shop-ships",
-   "text": "The six ships moored at the shop piers (H-7 to H-10) are drawn as floor with hand-shaped hulls; bowsprits are left out. Room sa413 is three cabins, one in each big ship, drawn as closed rectangles (no doors in the data), so reach lists them as islands.",
+   "id": "agency-pier-open",
+   "text": "The pier's far end is open on purpose: door _6os, the airship gate, is there. The cabin (room 416) lies alone in the water, with no door in the data, so its outline is closed. The game map leaves it out. The round basket at (1725, 881) needs its landmark.",
    "applies_to": {
     "box": [
-     930,
-     925,
-     1105,
-     1245
+     1655,
+     935,
+     1810,
+     1010
     ]
    },
    "for": [
-    "reviewer",
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-21"
   },
   {
-   "id": "moorings",
-   "text": "The two plank rafts (C-10, C-11) and the two round moorings with stems (D-11, E-11) are small offshore structures the game map shows. I drew them as floor nobody reaches, with their traced outlines.",
+   "id": "residential-terrace",
+   "text": "The raised terrace is drawn as one plain strip from x 1504 to x 1683. Its outer 15 px on both sides lie behind roots and are not reached. The two half rounds are root fences people cannot cross: the game map has an oval there.",
+   "applies_to": {
+    "box": [
+     1500,
+     440,
+     1690,
+     480
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "gate-nooks",
+   "text": "Two closed floor pieces beside the west gate: raised paving nobody reaches.",
+   "applies_to": {
+    "box": [
+     188,
+     508,
+     234,
+     656
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "rafts-and-rings",
+   "text": "Two log rafts and two ringed jetties in the bay, as on the game map. Nobody reaches them. The thin booms beside the rafts (about (400,1255) and (400,1351)) are not drawn.",
    "applies_to": {
     "box": [
      335,
@@ -233,26 +240,45 @@
     ]
    },
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-21"
   },
   {
-   "id": "gate-bastions",
-   "text": "The two bastions of Shiva's Gate (192-230, 513-558 and 192-230, 594-637) are raised floor nobody reaches. They are outlined on purpose, so reach lists them as small islands. The road between them stays open to exit z6o0.",
+   "id": "consulate-garden",
+   "text": "Room 410 is one outline over both halves of the house; door _6o4 joins them inside. The part of the wall west of the room is a raised garden nobody reaches.",
    "applies_to": {
     "box": [
-     190,
-     510,
-     232,
-     640
+     620,
+     630,
+     738,
+     750
     ]
    },
    "for": [
-    "reviewer",
-    "decorator"
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "shared-lines",
+   "text": "Outlines of rooms 408 to 411 run exactly on their building's walls, up to 3 px outside the measured floor, so the two do not make a double line.",
+   "applies_to": {
+    "box": [
+     555,
+     630,
+     1690,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -265,14 +291,14 @@
    "at": "2026-12-21",
    "what": "pipeline run",
    "inputs": {
-    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
-    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
    },
    "outputs": {
-    "drawing.svg": "eb667a0546c146238af451e5621c20feff96ca6e"
+    "drawing.svg": "df7e0e66f79b83f1af994f51285e10219533fe3f"
    }
   },
   {
@@ -280,14 +306,14 @@
    "at": "2026-12-21",
    "what": "pipeline run",
    "inputs": {
-    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
-    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
    },
    "outputs": {
-    "drawing.svg": "d46bede366306cb97231702fd1fc1dae434edb1e"
+    "drawing.svg": "7b23a47051dc92e6a83192edeac5af0c23fe11a3"
    }
   }
  ]

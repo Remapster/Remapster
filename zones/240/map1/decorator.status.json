@@ -8,12 +8,12 @@
    "at": "2026-12-21",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "eb667a0546c146238af451e5621c20feff96ca6e",
-    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "drawing.svg": "df7e0e66f79b83f1af994f51285e10219533fe3f",
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
-    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
    }
   },
   {
@@ -26,12 +26,12 @@
    "at": "2026-12-21",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "d46bede366306cb97231702fd1fc1dae434edb1e",
-    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "drawing.svg": "7b23a47051dc92e6a83192edeac5af0c23fe11a3",
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
-    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
    }
   },
   {
@@ -42,31 +42,13 @@
  ],
  "handoff": [
   {
-   "id": "shoals-not-floor",
-   "text": "The two pale strips in the harbour (G-7 to G-11 and J-7 to K-11) and the south-east shore (N-13 to O-15) are holes in the water with a water-edge line, not floor. The game map shows them as pale shallows; the data has sea floor there, with a thin ridge round each that I traced the lines from. Same for the four small islets (B-10, F-9, G-11, N-14).",
-   "applies_to": {
-    "box": [
-     720,
-     780,
-     1430,
-     1350
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "sea-southwest-cut",
-   "text": "South of y 1721 west of the coast the data ends. I stopped the sea at a line that carries the coast on to the map's south edge (about x 230 to 150), so the corner reads as land, as on the game map. It is a guess.",
+   "id": "land-is-paper-fill",
+   "text": "Compose fades water wherever its edge does not meet floor, so the bay went pale along every shore. The bay and the river therefore run on under the land, and paper-coloured shapes on the water layer (land.bay, land.river) cover the land up to the shore lines. No water shows on land. If the finished paper has a texture, look whether these flat shapes stand out.",
    "applies_to": {
     "box": [
      64,
-     1721,
-     240,
+     260,
+     1984,
      1984
     ]
    },
@@ -78,14 +60,14 @@
    "at": "2026-12-21"
   },
   {
-   "id": "gold-over-rooms",
-   "text": "Gold fills (rm-f-building) follow the game map: the warehouses, the Fishmonger Landing warehouse, the Consulate, the Orastery hall and terrace, the Fishermen's Guild ship deck, the three shop ships and the Air Travel Agency. Each fill is cut back off the walls and off the room outlines, so the outlines still show as thin lines through the gold.",
+   "id": "labels-off-the-print",
+   "text": "The game map prints Orastery, Kususu's Hoodoos, Hohbiba-Mubiba's Wands of Wonder, both warehouses and Blacktea River across shore lines. They were moved clear of those lines, so Hohbiba-Mubiba's stands near the printed place of Guruna-Maguruna Tailoring, which moved one row south. The leader of each ends on its own ship.",
    "applies_to": {
     "box": [
-     380,
-     620,
-     1700,
-     1250
+     820,
+     450,
+     1530,
+     1590
     ]
    },
    "for": [
@@ -96,14 +78,14 @@
    "at": "2026-12-21"
   },
   {
-   "id": "labels-on-sea",
-   "text": "Orastery, Fishermen's Guild, the three shop names, Air Travel Agency and Lighthouse sit on the sea, where the game map prints them. The shop leaders cross the cabin outline and the ship's hull wall: each cabin lies inside its ship, so no leader can reach it across only one line. The Consulate, Warehouse and Orastery leaders also cross the yard or square edge plus the building's own wall.",
+   "id": "leaders-cross-more-than-one-line",
+   "text": "Leaders to the consulate, the Orastery, the warehouses and the ships cross more than one line: each building or hull has an outline of its own besides the street edge or quay, as in the game map.",
    "applies_to": {
     "box": [
-     300,
-     380,
-     1850,
-     1460
+     590,
+     390,
+     1200,
+     1530
     ]
    },
    "for": [
@@ -114,15 +96,41 @@
    "at": "2026-12-21"
   },
   {
-   "id": "lighthouse-tower",
-   "text": "The lighthouse tower is missing from the data. I drew it as a landmark from the game map (the octagonal terrace, an inner octagon and a round tower) at the middle of the octagon in the texture map, about (1460, 1880).",
+   "id": "fishmonger-box",
+   "text": "The labels report says Fishmonger Landing touches a wall and the consulate. It counts wider letters than are drawn: in the preview the text clears both.",
    "applies_to": {
     "box": [
-     1400,
-     1820,
-     1520,
-     1940
+     496,
+     704,
+     704,
+     792
     ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "waters-map-number",
+   "text": "The (Map #1) line under Windurst Waters is generated and marked as not resolved. The game map prints no number.",
+   "applies_to": {
+    "feature": "z6o2"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "cabin-not-on-game-map",
+   "text": "The airship cabin (room 416) stands in the water without a label: the game map leaves it out.",
+   "applies_to": {
+    "sub_area": "416"
    },
    "for": [
     "reviewer"
@@ -138,16 +146,16 @@
    "at": "2026-12-21",
    "what": "pipeline run",
    "inputs": {
-    "drawing.svg": "eb667a0546c146238af451e5621c20feff96ca6e",
-    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "drawing.svg": "df7e0e66f79b83f1af994f51285e10219533fe3f",
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
-    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
    },
    "outputs": {
-    "decor.svg": "e818e62cef336c950b354a923c44b519cdcfb7d6",
-    "labels.json": "5d2f1f36c70257078445d02e65bd99f1becd95fb"
+    "decor.svg": "7510672a55d121f9ac95c80d4b26730a2a78abb3",
+    "labels.json": "76e6994f367b1c4775c274cf1b7c8fa460d55454"
    }
   },
   {
@@ -155,16 +163,16 @@
    "at": "2026-12-21",
    "what": "pipeline run",
    "inputs": {
-    "drawing.svg": "d46bede366306cb97231702fd1fc1dae434edb1e",
-    "edges.geojson": "46a03177b64dcea67152b1cae53a82f2fa33a46a",
+    "drawing.svg": "7b23a47051dc92e6a83192edeac5af0c23fe11a3",
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "d31e6d623c76a89441a61736f93383abb49b4b71",
-    "trim.json": "c07ba7f026e3f7c12aa8fef5924ecaf37b587e6e",
-    "walkable.geojson": "9d6fcb3d134b33004fb2450661bb91c9c6aa7002"
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
    },
    "outputs": {
-    "decor.svg": "adaff2491032c23a4c7816522045d3226088e936",
-    "labels.json": "72299a7fe372f1b7906212f83c8e5525f9d93fa1"
+    "decor.svg": "8dc06feff0dacc94d4371bae43f8d74f3478565c",
+    "labels.json": "6fe04da4efdd8a49b73a38ddbe5f252788d0ec59"
    }
   }
  ]
