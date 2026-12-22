@@ -195,6 +195,11 @@ class Take(unittest.TestCase):
         self.assertEqual(len(K.take(ray, city, PPY, [True])[1]), 1)
         self.assertEqual(K.take(ray, city, PPY, [True])[2]['city_cut'], 0)
 
+    def test_beside_with_no_lines(self):
+        a = line((0, 0), (50, 0))
+        self.assertEqual(K.beside([], [a]).tolist(), [])
+        self.assertEqual(K.beside([a], []).tolist(), [False])
+
 
 class NaturalSizes(unittest.TestCase):
     def test_a_short_lone_natural_line_goes_a_built_one_stays(self):
