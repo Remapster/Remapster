@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "62d9588869161e46339a55549a339f0758e3ead4",
+    "edges.geojson": "53db6757baa0f7a7897fb34fde57abead53d9394",
+    "features.geojson": "921e79801acd0e8f71373449dbc9070560a2a338",
+    "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+    "trim.json": "e321c9752f7672c29ca51ffd2a2d22c3fdd27f18",
+    "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-circle",
+   "text": "The circle in the ring is the lift @090 to map 9/0. The game's map does not draw it. It is added because the bridge and ring lead to it. Its size is the round opening in the ring, about 8 yalms wide; the platform itself is not in the drawn geometry.",
+   "applies_to": {
+    "box": [
+     1004,
+     1004,
+     1044,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "beaucedine-spelling",
+   "text": "The exit label reads Beaucedine Glacier, as the game's map prints it. exits.json and the brief's exit table spell it Beaucidine, which looks like a typing error in the zone names. The link to zone 111 is unchanged.",
+   "applies_to": {
+    "box": [
+     1430,
+     850,
+     1750,
+     950
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "62d9588869161e46339a55549a339f0758e3ead4",
+    "edges.geojson": "53db6757baa0f7a7897fb34fde57abead53d9394",
+    "features.geojson": "921e79801acd0e8f71373449dbc9070560a2a338",
+    "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+    "trim.json": "e321c9752f7672c29ca51ffd2a2d22c3fdd27f18",
+    "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+   },
+   "outputs": {
+    "decor.svg": "91b68b6bd6bf3b1e8d04fc66f750e7c3098b2d98",
+    "labels.json": "fe311bfec7f81c1d425b8367d3fa5a657ab4b860"
+   }
+  }
+ ]
+}
