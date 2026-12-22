@@ -5,74 +5,46 @@
  "history": [
   {
    "by": "surveyor",
-   "at": "2026-12-21",
-   "what": "extract cover passed (street 0.997, terraces 1.000; all floor 0.997); marked not floor, in none of these shares: 557.2 m.u.² of reached floor: street.ops[4] 217 (the Fishermen's Guild ship's awning roof, chimney and mast: the same roofs on the three other ships are not reached either); street.ops[5] 324 (roof and front board of the warehouse at Fishmonger Landing: a flat collision lid, no way up); street.ops[6] 16.2 (palm trees: their fronds); agent-out took trim.json into zones/",
+   "at": "2026-12-22",
+   "what": "extract cover passed (street 0.999, orastery 0.998; all floor 0.998); marked not floor, in none of these shares: 7800.8 m.u.² of reached floor: street.ops[8] 7064.3 (the wooded hilltop and shore west of the harbour, 15 to 20 yalm over the street: no way up); street.ops[9] 324.6 (the roof and roof edges of the third warehouse: no way up); street.ops[10] 528.6 (the grass roof and wall tops of the air travel agency: no way up); street.ops[11] 188.5 (the cabin roof, mast and bowsprit of the guild's ship: no way up); street.ops[12] 16.2 (palm crown over the street); street.ops[13] 4.7 (ornaments on the consulate's front wall); street.ops[14] 11.8 (rim of the airship cabin's roof: not a storey); agent-out took trim.json into zones/",
    "inputs": {
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "c9eb40637980bb51b895769727831765b73ecba4",
-    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
+    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (street 0.999, orastery 0.998; all floor 0.998); marked not floor, in none of these shares: 7800.8 m.u.² of reached floor: street.ops[8] 7064.3 (the wooded hilltop and shore west of the harbour, 15 to 20 yalm over the street: no way up); street.ops[9] 324.6 (the roof and roof edges of the third warehouse: no way up); street.ops[10] 528.6 (the grass roof and wall tops of the air travel agency: no way up); street.ops[11] 188.5 (the cabin roof, mast and bowsprit of the guild's ship: no way up); street.ops[12] 16.2 (palm crown over the street); street.ops[13] 4.7 (ornaments on the consulate's front wall); street.ops[14] 11.8 (rim of the airship cabin's roof: not a storey); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+    "surveyor.notes.json": "752669cf5312c311129abf0089ab3859132b2313",
+    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "two-layers",
-   "text": "Two layers. `street`: all ground floor, quays, piers and rooms. `terraces`: only the terrace round the Orastery's tower (about 9 yalm, over room 411) and the roof terrace of the air travel agency (about 12 yalm, over rooms 408 and 409). Take nothing else from `terraces`; the rest of that picture is the town cut at another height.",
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "orastery-stairs",
-   "text": "The outside stairs on the Orastery's west and east sides climb from the street to the terrace. `street` shows only their lower steps; `terraces` shows the whole flights.",
+   "id": "orastery-two-floors",
+   "text": "The Orastery has two walkable floors. Layer street shows the upper one, the terrace (9 to 11 yalm), reached by the two outside stairs at x 137-140 and 161-164, y 212-222. Layer orastery shows the hall (sub-area 411) and the ground round it, under the terrace. The terrace's outer edge and the inner sides of both stairs have few or no wall lines in street: take them from the picture.",
    "applies_to": {
     "box": [
      136,
-     210,
-     165,
-     226
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "agency-stairs",
-   "text": "The stair on the agency's north-east side climbs to its roof terrace. `street` shows only its lower steps; `terraces` shows the whole flight.",
-   "applies_to": {
-    "box": [
-     410,
      198,
-     424,
-     212
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "orastery-ring",
-   "text": "The round quay south of the Orastery lies at street height, but the wall at y 218 shuts it off: the data join it to the street only through the Orastery (door _6o2). The game's map draws it as street, so draw it as street, not as a room.",
-   "applies_to": {
-    "box": [
-     118,
-     217,
-     183,
-     260
+     165,
+     241
     ]
    },
    "for": [
@@ -80,17 +52,17 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "ship-shops",
-   "text": "The black area in the four shop ships is the hold under their cut roofs, not a hole in the map: the inside of the hull, below the water line. The grey square is the shop's floor behind its counter. Customers stand on the smaller hull alongside. Rooms 412 (82%) and 413 (74%) are under 95%: what is hidden lies under their own counters, shelves and counter awnings at about 6 yalm.",
+   "id": "orastery-tower",
+   "text": "The round tower on the terrace, which the game's map draws, is cut to its base in street. The oval ring there is the tower's wall, not a room of its own. The two-coloured floor of the hall in orastery, split along a diagonal, is only how the game textures it: no edge there.",
    "applies_to": {
     "box": [
-     82,
-     232,
-     288,
-     315
+     143,
+     204,
+     158,
+     223
     ]
    },
    "for": [
@@ -98,17 +70,17 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "airship-cabin",
-   "text": "Room 416 stands alone in the water, off the agency's pier: no floor joins it to the pier. It shows at 92%; the rest is under the edge of its own roof. The second storey the brief gives at 6.4 is that roof, not a floor.",
+   "id": "ship-cabins",
+   "text": "The game's map draws the four ships as roofed shapes. Their cabin roofs are cut to show the shop rooms (412 in the guild's ship, 413 in the other three). Only the small plank room by the entrance has a floor; the black rest of each cabin is the empty hull: no floor, and no water either.",
    "applies_to": {
     "box": [
-     436,
-     237,
-     452,
-     252
+     92,
+     229,
+     285,
+     312
     ]
    },
    "for": [
@@ -116,32 +88,68 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "west-cliff-top",
-   "text": "The large green ground in the west (23 to 26 yalm) counts as walkable in the data, but it is a separate piece on top of the cliffs and I found no way up from the street. It is left in the count and shown. The game's map draws it as plain land, not street.",
+   "id": "ships-under-95",
+   "text": "Room 413 shows 94%: the rest lies under the door canopies on the ships' sides, which stay.",
+   "applies_to": {
+    "box": [
+     250,
+     238,
+     258,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "warehouses",
+   "text": "The three warehouses show their inside floor because the roofs, which the game's map draws, are cut. The two in the north are closed: nobody walks inside. The third, in the west, counts as street-level floor in the data. A strip of ground runs behind it to the cliff.",
+   "applies_to": {
+    "box": [
+     100,
+     140,
+     238,
+     210
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rock-passages",
+   "text": "The street runs through covered rock passages here and at box 304,165,336,190. The rock over them is cut, so the passage floor shows with nothing round it; the white or black beside it is land with its top removed, not water.",
+   "applies_to": {
+    "box": [
+     186,
+     176,
+     242,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "land-with-no-top",
+   "text": "The land pieces round the harbour are square tiles. Black squares with straight sides inside the land (x 16-80 y 176-240; x 16-48 y 336-432; x 176-208 y 176-208; x 336-368 y 176-208; x 496-512 y 176-208 and 400-432) are the sea bed showing where there is no land top, not water. The straight wall lines along them, and the one along y 495, are no edges.",
    "applies_to": {
     "box": [
      16,
-     146,
-     128,
-     432
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "tracer-ignores-keep",
-   "text": "The wall lines do not take account of the trim's `keep` operations; the pictures do. So the lines miss the two headlands, the north-east shore and the south-east cape as land, and the upper river bridge, and some run along cut edges that the picture no longer has: x 208 and x 336 between y 176 and 240, and y 240 across both headlands. Cut those, and take the shores and the bridge from the picture.",
-   "applies_to": {
-    "box": [
-     172,
      140,
      512,
      496
@@ -152,56 +160,106 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "seabed-edges",
-   "text": "The straight edges in the black and white areas are the borders of the seabed and terrain tiles, not walls.",
+   "id": "agency-roof",
+   "text": "The grass roof of the air travel agency is cut to show its two rooms, 408 and 409. Nobody can get on the roof. The dark patches in 409 are floor in another texture.",
+   "applies_to": {
+    "box": [
+     391,
+     198,
+     423,
+     229
+    ]
+   },
    "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "removed-roofs",
-   "text": "Shapes the game's map draws that the trim removes. In `street`: the gold roofs of the four shop ships, the Orastery's tower and terrace, the roofs of the agency, the consulate and the three warehouses; floor or a room lies under them, or, in the warehouses, the floor that the data give there. The ships' hulls and the warehouses' outlines still show. The Orastery's terrace and the agency's roof show in `terraces`.",
-   "for": [
+    "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "warehouse-inside",
-   "text": "The three warehouses show a dark plank floor, but no room in the data belongs to them. The game's map draws them as closed buildings: draw them as buildings, not as open rooms.",
+   "id": "airship-cabin",
+   "text": "The square room off the pier is the airship's cabin, 416: one storey at 2.5 yalm. The second storey the data gives, at 6.4, is the rim of its roof.",
    "applies_to": {
     "box": [
-     100,
-     156,
-     238,
-     211
+     436,
+     237,
+     451,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pillars-and-lighthouse",
+   "text": "The middle of each of the two ringed jetties is a solid stone pillar, about 20 yalm high, not water. The lighthouse keeps its tower.",
+   "applies_to": {
+    "box": [
+     105,
+     346,
+     162,
+     373
     ]
    },
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
+  },
+  {
+   "id": "upper-river-bridge",
+   "text": "Note upper-river-bridge: the upper bridge over the Blacktea River (mesh 0:177 wi_bri08h, deck at 12 yalm) is now kept in both layers and has wall lines along both sides. An earlier hand-on that the data has only water here is out of date: draw the bridge from bank to bank. It is no walkable floor, since nobody reaches it, so the floor data and the reach check do not have it. The game's map draws it about 1 map unit further south than the model. The land at both its ends is cut away in the pictures: white there is land, not water.",
+   "applies_to": {
+    "box": [
+     278,
+     144,
+     298,
+     151
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "c9eb40637980bb51b895769727831765b73ecba4",
-    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
+    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
    },
    "outputs": {
-    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6"
+    "trim.json": "0e90ef689f7ce5ae42ee89bcddd8f90336ab5732"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+    "surveyor.notes.json": "752669cf5312c311129abf0089ab3859132b2313",
+    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+   },
+   "outputs": {
+    "trim.json": "0373316674718a84a29a6e769affb0d27580ce57"
    }
   }
  ]

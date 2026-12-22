@@ -1,23 +1,27 @@
-# Port Windurst, cartographer, round 1
+# Port Windurst, map 240/0, round 1
 
-First run: no notes from people and no findings. The drawing is built by `scratch/build.py`.
+## Notes
+- **rock-passages**: done. Both passages have the land colour and thin side lines, as on the game's map. The game's map also has a very faint line at the mouths; left out, as no line should cross a way.
+- **islets**: done. The game's map has five, all five also in the data; no islet was found that only the game's map has. The one by the west cape is moved a little east to stand clear.
+- **F002 (keep)**: the ground behind the third warehouse is drawn, with the cliff line round it.
 
-## Done on purpose
-- Streets, quays and piers follow the traced lines, simplified: nooks, fences, crates and the inner bumps of the Orastery's quay are gone.
-- Cut: every traced tile border, the undersea feet of cliffs, and the low banks and rock mounds along the east street.
-- The shores come from the height map, as the traced lines miss them.
-- Land nobody walks (west cliff top, headlands, far shores, rocks, lighthouse island) has a shore line and no fill, like the game map.
-- The two passages through the rock (F-6 to G-7, J-5 to K-5) are drawn as plain street. The game map draws them fainter.
-- The four ships share one shape, turned and moved: they are the same model.
-- The upper river bridge is a bar on floor-L1 with the banks hidden under it.
+## Moved or left out on purpose
+- Shores follow the foot of the cliff at the water, so rock rims count as floor, as on the game's map.
+- The nooks in the Orastery's two pools are smoothed to plain arcs.
+- Left out: the straight ends of the terrain, crates, supports under the half ring, counters, and a scrap of the airship's gangway (1726 to 1740, 1013 to 1027).
+- The ground strips under the Orastery's terrace, beside the hall, have no outline of their own: they lie under the terrace.
+- Rafts, jetties and the lighthouse have no floor: the game's map draws them as land.
 
 ## Unsure
-- The west cliff top counts as walkable in the data (23 to 26 yalm), but no way up is known. It has no floor fill.
-- The agency's roof terrace is reached by a stair, but not drawn as an upper floor: it would cover both shops.
-- The airship cabin (room 416) is drawn alone in the water. The game map leaves it out.
-- The west shore stops at y 1472, as on the game map; the data go on to y 1728.
-- `svgq finish` still lists drops (slopes inside land, ship holds, tile borders), islands (closed buildings, ships, rafts) and free ends at the cut river and shores.
+- The end of the airship pier is open for door _6os; the game's map closes it.
+- The inner sides of the Orastery's stairs end at y 888, where the heights become level; the earlier drawing ran them to y 904.
+- `reach` reports the east exits as cut off. That comes from the passages having no floor.
 
-# Round 2
+## Round 2
+- F005: garden wall corner moved in, the way behind the consulate shows.
+- F006: quay sides above the river bridge are straight built lines.
+- F009: the east cape has a rounded tip below the grid line.
 
-- F002: fixed. The cliff line goes round behind the third warehouse, with the strip of ground drawn as floor. It is narrow: 4 to 13 px. Nothing else changed.
+## Round 3
+- **upper-river-bridge**: done. The bridge is a plain bar from bank to bank at the model's place, with a line on each side and open ends. The river's bank lines stop at its edges, as on the game's map, so nothing dashed runs under it.
+- The third warehouse's retraced line (now wall-tf77cc) is the same wall: the drawing keeps wall-taea34 as it was. The other new traced lines are already covered by the drawn cliff (wall-t1abaf) or by the drawn edges of the narrow decks beside the ships (wall-tb49bb, wall-ta5e4f).

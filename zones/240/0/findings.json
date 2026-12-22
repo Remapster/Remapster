@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "240/0",
- "next_id": 5,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -200,6 +200,353 @@
     "C-13": "compass only on the game map; nothing of the zone is missing"
    },
    "summary": "All four findings of the first review are fixed, and the changes brought no new fault. The four exits and ten doors are open, every place people walk to is whole, and every name of the game's map is there. Nothing is left open."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:28Z",
+   "reviewed": {
+    "decor.svg": "ebc94590832929c978036dce03485ebeb9897c65",
+    "drawing.svg": "832107223c3a2597c4bbfefc888b9199acd9ba7e",
+    "labels.json": "46a345a77bf3c1d99d28ecab4a8954edf2d9fbd3",
+    "map.svg": "fe7cf144e4aacc1837f622e98d28e542aa91ac58"
+   },
+   "coverage": {
+    "I-1": "the game's map has only the title scroll here, not a place; right to leave it out",
+    "H-2": "the game's map has only the title scroll here, not a place; right to leave it out",
+    "I-2": "west river bank and water follow the heights; the game's title scroll is left out",
+    "J-1": "empty paper; only the title scroll on the game's map",
+    "J-2": "both river banks run to the data's end and the water fades there; the two free ends are right",
+    "N-2": "the game's map has only the end of the title scroll here; right to leave it out",
+    "L-3": "residential corridor open at the exit, sides, towers and edge strokes as on the game's map; the arrow stands clear of the end",
+    "M-3": "residential corridor open at the exit, sides, towers and edge strokes as on the game's map; the arrow stands clear of the end",
+    "L-4": "court and terrace edge fit the heights, the middle is open at the steps; only a 1.6 yalm long rim beside the steps (1614,472) has no line, too short to matter",
+    "M-4": "court and terrace edge fit the heights, the middle is open at the steps; only a 1.6 yalm long rim beside the steps (1614,472) has no line, too short to matter",
+    "E-3": "the way to Windurst Waters follows the texture, joins the street and fades; the opening is clear",
+    "D-4": "west cliff of the way north fits the heights, the exit road joins it",
+    "E-4": "the way to Windurst Waters follows the texture, joins the street and fades; the opening is clear",
+    "I-3": "river banks fit the game's map and the water's edge; the turned name stands clear in midstream",
+    "J-3": "river banks fit the game's map and the water's edge; the turned name stands clear in midstream",
+    "I-4": "river and its name are clear, Warehouse 1 and 2 end short of the west bank",
+    "A-4": "the tunnel to West Sarutabaruta follows the texture and fades; the arrow lies on it as on the game's map, since the road runs to the frame",
+    "A-5": "the tunnel to West Sarutabaruta follows the texture and fades; the arrow lies on it as on the game's map, since the road runs to the frame",
+    "B-4": "gate walls and recesses as on the game's map, the way out is open; free ends at x 192 are where the data stops",
+    "B-5": "gate walls and recesses as on the game's map, the way out is open; free ends at x 192 are where the data stops",
+    "C-4": "the gorge street is whole and open, both cliff lines lie on the drop in the heights",
+    "C-5": "the gorge street is whole and open, both cliff lines lie on the drop in the heights",
+    "D-5": "the gorge street is whole and open, both cliff lines lie on the drop in the heights",
+    "E-5": "consulate, its door and inner shape are right; garden wall and cliff touch at c3 and look shut (finding)",
+    "F-5": "cliff behind the consulate fits the heights; the leader crosses only the cliff and the building's own lines, as on the game's map",
+    "E-6": "street and the Orastery's head are right; Fishmonger ends some 5 px short of the consulate wall, tight but readable, where the game's map prints over it",
+    "F-6": "street and the mouth of the west rock passage are open, land colour with thin lines beyond it",
+    "G-5": "warehouses 1 and 2 with porches as on the game's map, the ground round them is whole; the undrawn low lines there are crates; the passage's east mouth is open",
+    "G-6": "warehouses 1 and 2 with porches as on the game's map, the ground round them is whole; the undrawn low lines there are crates; the passage's east mouth is open",
+    "H-5": "cliff and quay follow the heights, the water stops at the quay edge",
+    "H-6": "cliff and quay follow the heights, the water stops at the quay edge",
+    "I-5": "river, brink line and two waterfalls sit on the drop in the heights; the game's narrow bar has only water in the data, right to leave out",
+    "I-6": "bridge open from quay to quay; the short quay sides above it are drawn uneven (finding)",
+    "J-5": "the east rock passage is in land colour with thin lines and open mouths, as the note asks; quay corner and cape meet",
+    "J-6": "the east rock passage is in land colour with thin lines and open mouths, as the note asks; quay corner and cape meet",
+    "K-5": "street and cliffs fit the heights, the ways to the passage and to the gate are open",
+    "L-5": "street and cliffs fit the heights, the ways to the passage and to the gate are open",
+    "K-6": "street is whole; the shore line follows the rock's foot; cape and shore lines meet at (1424,806) with only a speck between them",
+    "L-6": "street is whole; the shore line follows the rock's foot; cape and shore lines meet at (1424,806) with only a speck between them",
+    "M-5": "the way to Windurst Woods is open and fades like the texture's road; its arrow stands beyond the end",
+    "N-5": "the way to Windurst Woods is open and fades like the texture's road; its arrow stands beyond the end",
+    "M-6": "shore and inlet follow the rock; the agency's outside stair is open at the north-west; door _6o5 open",
+    "N-6": "far shore fits the heights, water up to it",
+    "C-6": "third warehouse with the ground and cliff round its back; Fishmonger Landing clear of the cliff, tight at the F but readable",
+    "D-6": "third warehouse with the ground and cliff round its back; Fishmonger Landing clear of the cliff, tight at the F but readable",
+    "C-7": "quay, corner and pier head fit the texture; the cliff meets the quay edge; porch as on the game's map",
+    "D-7": "the Orastery's west stair is open at the north and its inner side shows on the gold; the wall at y 872 is in texture and game map; basin's jag is rightly simplified",
+    "O-6": "far shore fits the rock and runs to the data's end; the sea fades at the frame",
+    "O-7": "far shore fits the rock and runs to the data's end; the sea fades at the frame",
+    "N-7": "terrace edge and the round kiosk are right, open water beyond",
+    "B-7": "the west shore follows the rock's foot, water up to it",
+    "B-8": "the west shore follows the rock's foot, water up to it",
+    "C-8": "pier, raft and guild ship are joined by their gangways, open into the ship; the undrawn low lines are hull and rail details",
+    "D-8": "the Orastery's half ring has both edges, the small grass jogs are rightly simplified; no icon from the game's map is missed",
+    "F-7": "the cape's shore fits the heights, the wall at y 872 meets it; Orastery's name ends clear of the shore line, over open water",
+    "F-8": "the cape's shore fits the heights, the wall at y 872 meets it; Orastery's name ends clear of the shore line, over open water",
+    "E-7": "tower, oval and both stairs read well; the gold hides the hall's dashed wall and south door, the only way to the half ring (finding)",
+    "E-8": "ring, crossbar and basins fit the texture; the leader runs down the crossbar and the name is clear",
+    "G-7": "quay corner, long pier and cape shore fit the texture, the pier is open from the quay",
+    "G-8": "quay corner, long pier and cape shore fit the texture, the pier is open from the quay",
+    "H-7": "Kususu's ship with cabin line as on the game's map; the leader ends on its shop floor",
+    "H-8": "side pier, raft and ship are joined and open; second ship drawn alike",
+    "I-7": "jetty heads and ship spars are right; Kususu's Hoodoos stands on open water, clear of ship and cape",
+    "I-8": "jetty heads and ship spars are right; Kususu's Hoodoos stands on open water, clear of ship and cape",
+    "J-7": "the east cape's west shore follows the rock's foot",
+    "J-8": "the east cape's west shore follows the rock's foot",
+    "K-7": "the east cape's east shore lies on the rock's foot",
+    "K-8": "the east cape's east shore lies on the rock's foot",
+    "L-7": "agency corner, door _6o8 and the terrace edge fit; the narrow way beside the building stays open",
+    "M-7": "agency with its three south and east doors open, kiosk filled, pier open to the terrace; the undrawn low lines are the bank's own rim and furniture",
+    "M-8": "pier end open at door _6os; Air Travel Agency stands nearly where the game's map prints it, no leader needed",
+    "N-8": "the airship's cabin explains the pier, its name beside it needs no leader and lies on open water, as the river's and ships' names do",
+    "A-8": "west shore follows the rock, the small spur left out is only a boulder at its foot",
+    "A-9": "shore and the west islet fit data and game map, the islet in land colour",
+    "A-10": "shore and the west islet fit data and game map, the islet in land colour",
+    "B-10": "shore fits the heights, open water beyond",
+    "E-9": "the islet beside the west cape is drawn as in data and game map, water between it and the cape",
+    "F-9": "the islet beside the west cape is drawn as in data and game map, water between it and the cape",
+    "E-10": "the west cape's tip follows the rock's foot",
+    "F-10": "the west cape's tip follows the rock's foot",
+    "G-9": "cape shore and pier end fit; the islet stands clear of the cape as in data and game map",
+    "G-10": "cape shore and pier end fit; the islet stands clear of the cape as in data and game map",
+    "H-9": "rafts, gangways and both ships are joined and open; Hohbiba's leader runs along the gangway edge (finding)",
+    "H-10": "Guruna's ship and spars are right, its leader ends on the shop floor",
+    "I-9": "cape shore fits the rock; Hohbiba's leader crosses the cape on a level line, long but easy to follow",
+    "J-9": "cape shore fits the rock; Hohbiba's leader crosses the cape on a level line, long but easy to follow",
+    "I-10": "shore fits; the tip's end line is hidden under the grid line at y 1344 (finding)",
+    "J-10": "the cape's lower part fits the heights on both sides",
+    "K-9": "cape shore fits; the shop's name is on open water, clear of the shore",
+    "K-10": "cape shore fits; the shop's name is on open water, clear of the shore",
+    "C-10": "both rafts with their floating poles as on the game's map; the poles' free ends are right; the ringed jetty begins with land colour inside",
+    "C-11": "both rafts with their floating poles as on the game's map; the poles' free ends are right; the ringed jetty begins with land colour inside",
+    "B-11": "west shore fits the heights",
+    "F-11": "the cape's very tip, right as in the heights",
+    "G-11": "the small islet is drawn in land colour, shape from the data",
+    "I-11": "Guruna's name and leader stand on open water as on the game's map",
+    "J-11": "Guruna's name and leader stand on open water as on the game's map",
+    "D-11": "both ringed jetties with their piers fit the texture; the stone pillars inside have land colour, no water",
+    "E-11": "both ringed jetties with their piers fit the texture; the stone pillars inside have land colour, no water",
+    "D-12": "both ringed jetties with their piers fit the texture; the stone pillars inside have land colour, no water",
+    "B-12": "shore fits the rock; the sea fades towards the south-west as on the game's map",
+    "C-12": "shore fits the rock; the sea fades towards the south-west as on the game's map",
+    "B-13": "the shore runs on past the fade, true to the data; the compass rose of the game's map is not a place and is rightly left out",
+    "C-13": "the shore runs on past the fade, true to the data; the compass rose of the game's map is not a place and is rightly left out",
+    "O-12": "the south-east shore lies on the rock's foot and runs to the frame, the sea fades there",
+    "O-13": "the south-east shore lies on the rock's foot and runs to the frame, the sea fades there",
+    "M-13": "the south-east islet is there in land colour, clear of the shore",
+    "N-13": "the south-east islet is there in land colour, clear of the shore",
+    "M-14": "shore fits the rock; Lighthouse is printed clear of islet and shore",
+    "N-14": "shore fits the rock; Lighthouse is printed clear of islet and shore",
+    "B-14": "the west shore's line ends at y 1728 where the land does; only the compass rose stands here on the game's map",
+    "C-14": "only the compass rose on the game's map, open sea bed in the data; right to leave empty with the sea fading in",
+    "C-15": "only the compass rose on the game's map, open sea bed in the data; right to leave empty with the sea fading in",
+    "K-14": "the lighthouse islet with terrace, inner ring and tower circle as on the game's map and in the heights; the name stands near it as printed there; the sea fades at the frame",
+    "L-14": "the lighthouse islet with terrace, inner ring and tower circle as on the game's map and in the heights; the name stands near it as printed there; the sea fades at the frame",
+    "K-15": "the lighthouse islet with terrace, inner ring and tower circle as on the game's map and in the heights; the name stands near it as printed there; the sea fades at the frame",
+    "L-15": "the lighthouse islet with terrace, inner ring and tower circle as on the game's map and in the heights; the name stands near it as printed there; the sea fades at the frame",
+    "M-15": "the shore follows the rock down to the frame, the sea fades beside it",
+    "N-15": "the shore follows the rock down to the frame, the sea fades beside it"
+   },
+   "notes": {
+    "cartographer:rock-passages": "followed: both passages are in land colour with thin side lines and open mouths; the reach check's cut-off exits and middle harbour come only from this",
+    "reviewer:rock-passages": "followed: both passages are in land colour with thin side lines and open mouths; the reach check's cut-off exits and middle harbour come only from this",
+    "cartographer:islets": "followed: all five islets of the game's map are drawn in land colour, clear of the shores",
+    "reviewer:islets": "followed: all five islets of the game's map are drawn in land colour, clear of the shores"
+   },
+   "summary": "The map reads well and matches the data: all four exits and ten doors are open, streets, piers and ships are whole, and every name and landmark of the game's map is there. One thing needs work: the Orastery's gold fill hides the hall's south door, the only way to the half ring behind it. Four blemishes are left besides: a pinched gap behind the consulate, wavy quay sides at the river bridge, one leader along a gangway, and a cape tip under a grid line."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-22T11:31Z",
+   "reviewed": {
+    "decor.svg": "c58447d18f02f133c137e12044d97e6a1175c332",
+    "drawing.svg": "1957cbf2568bc20a131cb058907774bab7cd2c8f",
+    "labels.json": "4dfc26ffaaf74e9697c69c91dab8e9d83dcd3871",
+    "map.svg": "7a69ab327f4a1f51899a933d54743a85acd34bd3"
+   },
+   "coverage": {
+    "D-4": "as before, cliffs and street are whole and open",
+    "D-5": "as before, cliffs and street are whole and open",
+    "E-4": "as before, the way north joins the street",
+    "E-5": "the garden wall now leaves an open strip along the cliff (F005), gold follows it",
+    "F-5": "as before; the leader crosses only the cliff and the building's own lines",
+    "I-4": "as before, river, name and waterfall are clear",
+    "I-5": "as before, river, name and waterfall are clear",
+    "J-5": "as before, the east rock passage is open and in land colour",
+    "G-5": "only the unevenness of the cliff line differs; warehouses, passage mouth and quay are as before",
+    "H-5": "only the unevenness of the cliff line differs; warehouses, passage mouth and quay are as before",
+    "G-6": "only the unevenness of the cliff line differs; warehouses, passage mouth and quay are as before",
+    "H-6": "only the unevenness of the cliff line differs; warehouses, passage mouth and quay are as before",
+    "K-5": "as before, streets open, shore on the rock's foot",
+    "L-5": "as before, streets open, shore on the rock's foot",
+    "L-6": "as before, streets open, shore on the rock's foot",
+    "K-6": "as before; the redrawn cape line still meets cliff and shore at (1424,806)",
+    "C-6": "as before, warehouse, landing and quay are clean",
+    "D-6": "as before, warehouse, landing and quay are clean",
+    "C-7": "as before, warehouse, landing and quay are clean",
+    "D-7": "the hall's dashed wall now shows on the gold beside the open west stair (F007)",
+    "E-6": "as before, no side effects of the consulate's new corner",
+    "F-6": "as before, no side effects of the consulate's new corner",
+    "F-7": "as before, no side effects of the consulate's new corner",
+    "E-7": "passage, gap and dashed wall read well on the gold (F007); the leader crosses them once, clear of the gap",
+    "I-6": "the quay sides are straight and meet the bridge and both cliffs (F006)",
+    "J-6": "as before, passage mouth, quay and cape shore join; the shop's name is clear",
+    "I-7": "as before, passage mouth, quay and cape shore join; the shop's name is clear",
+    "J-7": "as before, passage mouth, quay and cape shore join; the shop's name is clear",
+    "G-7": "as before, pier, quay and Kususu's ship are clean",
+    "H-7": "as before, pier, quay and Kususu's ship are clean",
+    "G-8": "as before, pier, quay and Kususu's ship are clean",
+    "H-8": "Hohbiba's leader now starts on the shop's floor (F008); piers and rafts as before",
+    "K-7": "as before, only the cape line's unevenness differs a little",
+    "L-7": "as before, only the cape line's unevenness differs a little",
+    "K-8": "as before, only the cape line's unevenness differs a little",
+    "C-8": "as before, guild ship, pier and half ring are clean",
+    "D-8": "as before, guild ship, pier and half ring are clean",
+    "E-8": "the Orastery's leader crosses the basin at a slant, some px beside its edge wall-tf1273 and not on it: readable, fine",
+    "F-8": "as before, name, islet and cape shore are clear of each other",
+    "E-9": "as before, name, islet and cape shore are clear of each other",
+    "F-9": "as before, name, islet and cape shore are clear of each other",
+    "I-8": "as before, spars and cape shore are right",
+    "J-8": "as before, spars and cape shore are right",
+    "I-9": "Hohbiba's leader bends on open water and crosses the cape level; it only crosses the shore, it does not follow it",
+    "J-9": "Hohbiba's leader bends on open water and crosses the cape level; it only crosses the shore, it does not follow it",
+    "G-9": "as before, cape, islet and Guruna's ship are clean",
+    "G-10": "as before, cape, islet and Guruna's ship are clean",
+    "H-10": "as before, cape, islet and Guruna's ship are clean",
+    "H-9": "the leader crosses hull and raft at a slant, clear of the gangway (F008); it only cuts the raft's tip",
+    "K-9": "leader and name stand as before, clear of the cape",
+    "K-10": "leader and name stand as before, clear of the cape",
+    "I-10": "the rounded tip shows below the grid line, water follows it (F009)",
+    "I-11": "the rounded tip shows below the grid line, water follows it (F009)",
+    "J-10": "as before, shore and Guruna's name are clear of each other",
+    "J-11": "as before, shore and Guruna's name are clear of each other"
+   },
+   "summary": "All five findings of the first review are fixed, and the changes brought no new fault. The way through the Orastery to the half ring now shows on the gold. The exits and ten doors are open, and every name and landmark of the game's map is there. Nothing is left open."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-22T14:20Z",
+   "reviewed": {
+    "decor.svg": "c58447d18f02f133c137e12044d97e6a1175c332",
+    "drawing.svg": "880fdb25ff618377fbef01e7a33551baeb4bb409",
+    "labels.json": "4dfc26ffaaf74e9697c69c91dab8e9d83dcd3871",
+    "map.svg": "090f1d1342ec139c793cdaa8a2c778461e01b3b4"
+   },
+   "coverage": {
+    "I-1": "nothing of the place here; the game's map has only its title scroll, right to leave out",
+    "H-2": "nothing of the place here; the game's map has only its title scroll, right to leave out",
+    "I-2": "west river bank with the water up to it, clean; the title scroll of the game's map is left out",
+    "J-1": "empty paper; the game's map has only its title scroll",
+    "J-2": "both river banks run to the data's end at y 192 and the water fades there; the two free ends are right",
+    "N-2": "empty; the game's map has only the end of its title scroll here, right to leave out",
+    "M-3": "east side of the residential corridor, tower and edge stroke are there and join the terrace",
+    "E-3": "the way to Windurst Waters runs on past the exit and fades northwards",
+    "D-4": "west cliff of the way north, meets the exit road's side at its end",
+    "E-4": "the opening to Windurst Waters is clear, both cliff ends join the faint road",
+    "I-3": "river banks and water are whole; the river's name starts clear in midstream",
+    "J-3": "east river bank closes the water cleanly",
+    "I-4": "the changed bank lines still hold the water; the river's name is clear, Warehouse 1 and 2 end short of the west bank",
+    "L-3": "residential corridor is open at the exit, tower and edge stroke are there, the arrow stands clear of the end",
+    "L-4": "court and terrace edge join, the middle is open at the steps, so the wall's free end there is right",
+    "M-4": "court and terrace edge mirror the west side, the middle is open at the steps; cliff runs on to the street",
+    "A-4": "the tunnel to West Sarutabaruta fades west; its arrow lies along the road's edge as on the game's map",
+    "A-5": "the tunnel is open at the exit and fades to the frame",
+    "B-4": "gate wall and north recess are whole, the way out is open; the free ends at x 192 are where the data stops",
+    "B-5": "south recess mirrors the north one, the way out is open; the free ends at x 192 are where the data stops",
+    "C-4": "gorge street's north cliff, whole",
+    "C-5": "gorge street is open all the way between its two cliff lines",
+    "D-5": "gorge street and the way north join the square; cliffs are whole and nothing crosses them",
+    "E-5": "consulate has its wall, inner shape and open door _6o3; a strip of floor shows between it and the cliff at c3; leader ends on room 410 and crosses only cliff and its own building",
+    "F-5": "cliff round the back of the consulate is whole, floor between; Consulate's leader crosses it once",
+    "E-6": "door _6o4 open; Fishmonger Landing ends some 5 px short of the consulate, tight but easy to read; Orastery's head is right",
+    "F-6": "cliff and the west rock passage's mouth are open, thin lines in land colour beyond as note rock-passages asks; the pinch at a1 is shut in the walkable floor too",
+    "G-5": "warehouses 1 and 2 stand clear in the walled ground; both leaders end on their own building; the low undrawn lines are crates",
+    "G-6": "both porches are there, the way south of the warehouses is open; the passage's east mouth is open, thin lines as note rock-passages asks",
+    "H-5": "cliff east of the warehouses is whole",
+    "H-6": "street runs open from the warehouses to the quay, water stops at the quay edge",
+    "I-5": "the upper bridge is there from bank to bank, two side lines, open ends, on the deck in heights and texture; banks stop at its edges and the river shows above and below; brink and waterfalls sit on the drop",
+    "I-6": "street bridge is open from quay to quay, straight quay sides meet its corners",
+    "J-5": "the east rock passage in land colour with thin lines and an open mouth, as note rock-passages asks",
+    "J-6": "street runs open to the passage's mouth; quay corner and cape shore meet",
+    "K-5": "street east of the rock passage is open between whole cliffs",
+    "K-6": "street is open; cape cliff and shore line meet at d4, with only a speck between them",
+    "L-5": "the ways to the residential gate and to Windurst Woods are open, cliffs whole",
+    "L-6": "street to the agency is open; shore follows the bank and turns south round the inlet",
+    "M-5": "the way to Windurst Woods is open at the exit, both cliff ends join the faint road",
+    "N-5": "the road to Windurst Woods fades east as it should",
+    "M-6": "water between cliff and terrace is whole; door _6o5 open; the outside stair beside the agency is open at the north-west, so its free wall end is right",
+    "N-6": "far shore is whole with the water up to it",
+    "C-6": "third warehouse with a strip of ground behind it and the cliff round its back; its outline no longer has a traced line but still fits the building",
+    "D-6": "Fishmonger Landing stands clear of the cliff, tight at the F but readable; warehouse corner is close to the cliff as in the data",
+    "C-7": "quay, rounded corner and pier head join; cliff meets the quay edge; porch is there",
+    "D-7": "door _6o0 and the west stair are open at the north, the stair's inner side shows on the gold; the hall's dashed wall shows; quay line at y 872 meets the terrace",
+    "O-6": "far shore runs on whole, water up to it",
+    "O-7": "far shore runs to the data's end at the frame, where the sea fades; its free end is right",
+    "N-7": "east end of the agency's terrace and the round kiosk are clean; open water beyond",
+    "B-7": "west shore meets the quay's cliff, water up to it",
+    "B-8": "west shore is whole, open water beside it",
+    "C-8": "pier, raft and the guild's ship are joined by gangways open into the cabin; ship outline, cabin and spars are clean",
+    "D-8": "the half ring's west arm has both edges and nothing crosses it; the bay is open water outside",
+    "E-7": "tower, oval and both stairs read well; door _6o1 is open, the hall's passage and the gap at door _6o2 show on the gold",
+    "F-7": "cape shore and quay line at y 872 meet; ring's east arm is whole",
+    "E-8": "ring, crossbar and basins are whole; the Orastery's leader passes beside the crossbar's edge without hiding it, though the leaders report names it",
+    "F-8": "cape shore is whole; Orastery ends clear of it on open water",
+    "G-7": "quay is open to the long pier; cape shore meets the quay's corner",
+    "G-8": "long pier has both sides, cape shore is whole",
+    "H-7": "quay corner is clean; Kususu's ship with cabin and spars, the leader ends on its shop floor",
+    "H-8": "side pier, raft and ship are joined and open; the second ship is drawn alike",
+    "I-7": "jetty heads are round and clean; Kususu's Hoodoos stands on open water, clear of ship, quay and cape",
+    "I-8": "open water and a ship's spar, nothing missing",
+    "J-7": "east cape's west shore is whole; the shop's name ends clear of it",
+    "J-8": "east cape's west shore is whole",
+    "K-7": "east cape's east shore is whole",
+    "K-8": "east cape's east shore is whole to its widest point and back",
+    "L-7": "door _6o8 is open and the narrow way between the agency and the shore stays clear",
+    "M-7": "doors _6o6 and _6o7 are open, kiosk filled, terrace open to the pier",
+    "M-8": "pier's end is open at door _6os where the airship docks; Air Travel Agency stands on open water near its place on the game's map",
+    "N-8": "airship's cabin has its outline, Airship beside it is plain without a leader; no wall or shore near either name",
+    "A-8": "west shore is whole; only a small boulder at its foot is left out",
+    "A-9": "west shore is whole; the west islet is in land colour with water round it",
+    "A-10": "shore is whole, the islet closes clear of it",
+    "B-10": "shore is whole, open water beyond",
+    "E-9": "islet beside the west cape is whole, water runs between it and the cape",
+    "F-9": "west cape's shore is whole",
+    "E-10": "west cape's shore is whole, open water beside it",
+    "F-10": "west cape narrows to its tip, shore whole",
+    "G-9": "long pier's end and the way to the side pier are clean; cape shore is whole",
+    "G-10": "islet stands clear of the cape; Guruna's ship's bow and spar are there",
+    "H-9": "side pier, rafts and both ships are joined and open; Hohbiba's leader crosses the raft at a slant and stays off the gangway",
+    "H-10": "Guruna's ship is whole, the leader ends on its shop floor",
+    "I-9": "cape shore is whole; Hohbiba's leader crosses it on a level line, only passing the shore",
+    "J-9": "the leader crosses the cape level, long but easy to follow",
+    "I-10": "cape shore is whole down to the tip",
+    "J-10": "cape's south-east shore is whole",
+    "K-9": "cape's east shore is whole; Hohbiba-Mubiba's name starts clear of it on open water",
+    "K-10": "cape's shore touches the edge; the rest is open water",
+    "C-10": "both rafts lie clear with their floating poles; the poles' free ends are right",
+    "B-11": "west shore is whole",
+    "C-11": "second raft and pole are clean; the ringed jetty begins with land colour inside",
+    "F-11": "the west cape's tip shows just below the grid line, the rest is open water",
+    "G-11": "small islet is whole, in land colour",
+    "I-11": "east cape's tip shows below the grid line; Guruna's leader meets its name on open water",
+    "J-11": "Guruna-Maguruna Tailoring stands on open water, clear of the cape",
+    "D-11": "the west ringed jetty's pier is whole",
+    "E-11": "east ringed jetty is whole, its stone pillar in land colour, no water inside",
+    "D-12": "south-east edge of the west jetty closes; open water beyond",
+    "B-12": "west shore is whole, water up to it",
+    "C-12": "the sea fades softly south-west from the shore; the jetty's lower edge is clean",
+    "B-13": "the shore line runs on past the fade, true to the land",
+    "C-13": "the sea fades out here; the compass rose of the game's map is no place and is left out",
+    "O-12": "south-east shore runs to the frame, where the sea fades; its free end is right",
+    "N-13": "shore is whole, water between it and the islet's point",
+    "O-13": "south-east shore is whole",
+    "M-13": "south-east islet is there in land colour, clear of the shore",
+    "M-14": "Lighthouse stands clear of islet and shore; shore is whole",
+    "N-14": "south-east shore is whole",
+    "B-14": "empty; the shore line ends just above at y 1728 where the land does; the game's map has only its compass rose here",
+    "C-14": "nothing missing: the game's map has only its compass rose here, the sea fades in",
+    "C-15": "nothing missing: only the compass rose on the game's map, the sea fades in",
+    "K-14": "lighthouse islet with terrace and inner ring is whole",
+    "L-14": "islet's north-east shore is whole; Lighthouse stands near it, clear of the line",
+    "K-15": "tower circle, ring, terrace and shore are clean, the sea fades to the south",
+    "L-15": "the terrace's arm stands clear of the shore, islet closes",
+    "M-15": "shore is whole, the sea fades to the south",
+    "N-15": "shore runs down to the frame; its free end there is right"
+   },
+   "notes": {
+    "surveyor:upper-river-bridge": "followed: the upper bridge is drawn at x 1114 to 1190, y 579 to 598, a plain bar with two side lines and open ends, as on the game's map and where texture and heights show the deck; the river runs on above and below it",
+    "cartographer:upper-river-bridge": "followed: the upper bridge is drawn at x 1114 to 1190, y 579 to 598, a plain bar with two side lines and open ends, as on the game's map and where texture and heights show the deck; the river runs on above and below it",
+    "reviewer:upper-river-bridge": "followed: the upper bridge is drawn at x 1114 to 1190, y 579 to 598, a plain bar with two side lines and open ends, as on the game's map and where texture and heights show the deck; the river runs on above and below it",
+    "decorator:upper-river-bridge": "followed: the upper bridge is drawn at x 1114 to 1190, y 579 to 598, a plain bar with two side lines and open ends, as on the game's map and where texture and heights show the deck; the river runs on above and below it"
+   },
+   "summary": "The upper bridge over the Blacktea River is back, drawn at its place as on the game's map, and nothing else on the map has suffered from the change. All four exits and ten doors are open, every place people walk to is whole, and every name and landmark of the game's map is there. No findings."
   }
  ],
  "findings": [
@@ -249,6 +596,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "both inner sides of the outside stairs show down to y 904, the strips are open at the north, and the terrace stays open at the top; leaving out the short cross line is right"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:06Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -301,6 +654,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the cliff line runs round behind the warehouse as in the heights, with floor between it and the building"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:06Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -348,6 +707,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the name is in the same dark upright letters as the other shops, clear of the shore, the quay and the ship; its leader still ends on its own ship"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:06Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -397,6 +762,255 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the inside of both rings has the paper tone of the rocks, the outlines are unchanged"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-22T11:06Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "cartographer",
+   "cell": "E-5/c3",
+   "box": [
+    640,
+    630,
+    662,
+    652
+   ],
+   "ids": [
+    "wall-t383f3",
+    "wall-t2a616"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "the way behind the consulate looks shut at its north-west corner",
+   "text": "The garden wall wall-t383f3 and the cliff wall-t2a616 run into one thick line near (650,644). The walkable floor passes there, a gap of about 2 px between wall and cliff, and the game's map shows a clear gap. Drawn like this the ground behind the consulate reads as closed off. Right: a visible strip of floor between the two lines, for example by moving the corner of wall-t383f3 at about (651,641) a few px south-east; the cliff stays. The south-east pinch near (731,716) is shut in the walkable floor too and may stay as it is.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The garden wall's north-west corner is moved up to about 9 px south-east, so a strip of floor shows between it and the cliff all the way round. The cliff is unchanged, and so is the pinch near (731,716).",
+     "changed": [
+      "wall-t383f3"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a clear strip of floor now runs between the garden wall and the cliff at the north-west corner"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "agent": "cartographer",
+   "cell": "I-6/b2",
+   "box": [
+    1106,
+    728,
+    1198,
+    762
+   ],
+   "ids": [
+    "wall-tea925",
+    "wall-t67679"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "the quay sides above the river bridge are drawn as wavy rock",
+   "text": "From y 730 to y 758 both bank lines (x 1114 and x 1190) run beside the quay, whose edge is a straight stone kerb in the texture and a straight line on the game's map. They still have the uneven natural line of the cliffs above, so they wobble against the straight bridge and end ragged at its corners. Right: from (1114,730) and (1190,730) down to the bridge at y 758 a straight wall line in the built class, meeting wall-tb2575 at both corners; the cliffs above y 730 stay uneven.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both quay sides from y 730 to y 758 are now straight built lines, drawn in one piece with the bridge's north edge, so the corners meet. The natural lines wall-t0a018 and wall-17, which held these two pieces, now end at y 730. The river's bank lines already ended there and are unchanged.",
+     "changed": [
+      "wall-tb2575",
+      "wall-t0a018",
+      "wall-17"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both quay sides are straight from y 730 and meet the bridge edge in clean corners"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "agent": "decorator",
+   "cell": "E-7/a4",
+   "box": [
+    546,
+    816,
+    658,
+    964
+   ],
+   "ids": [
+    "orastery.fill",
+    "wall-t3dbee",
+    "floor-2"
+   ],
+   "severity": "med",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "the Orastery's fill hides the only way to the half ring in the south",
+   "text": "The half ring south of the Orastery is reached only through the hall and its south door _6o2 at (602,949), under the terrace; the 3D view from (602,975) looking north shows the door. The cartographer drew this: the hall floor-2 open at the door, and the hall's outer wall wall-t3dbee dashed with a gap at x 598 to 605. orastery.fill lies over both, so the finished map shows an unbroken terrace edge and the ring looks walled off on every side. Only a scrap of floor-2 shows, at y 821 inside the oval. Right: keep the gold, but let the dashed wall with its gap and the hall's south passage show on it, for example as thin building or detail lines in the landmarks layer above the fill, as was done for the stairs' inner sides. The terrace edge wall-t1d7fe stays whole. The leader runs through x 602 from (602,928): start it beside the door, still on the hall's floor, so that it does not cover the gap. Also in: D-7, E-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The gold stays. Above it now show the hall's outer wall, dashed as in the drawing with its gap at x 598 to 605, and the hall's south passage down to door _6o2. Both are thin lines in the landmarks layer. The terrace edge is unchanged. The leader starts at (592,900) on the hall's floor and leaves to the south-west, clear of the gap and of the bridge between the basins.",
+     "changed": [
+      "orastery.hall-wall",
+      "orastery.hall-passage",
+      "building.orastery"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the dashed hall wall with its gap and the passage to the south door show on the gold; the terrace edge is whole and the leader is clear of the gap"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "agent": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    1012,
+    1080,
+    1052,
+    1160
+   ],
+   "ids": [
+    "shop.hohbiba"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "the leader of Hohbiba-Mubiba's runs along the gangway's edge",
+   "text": "From its dot at (1022,1091) the leader goes down so steeply that it runs on the gangway's side wall-19 at x 1025, then stays beside the raft's lines; its dot lies 2 px off room 413's floor, at the room's edge. It reads as part of the gangway. Right: start it on the room's floor, about (1015,1086), and leave the ship at a clear slant to the south-east, so that it crosses the hull and the raft instead of following them. The label may stay east of the cape: there is no room for it west of it.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader starts at (1021,1086) on room 413's floor; (1015,1086) measured 4 px off it. It leaves at a clear slant to the south-east to (1110,1153), across the hull and the raft, and no longer touches the gangway. The label stays east of the cape.",
+     "changed": [
+      "shop.hohbiba"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader leaves the ship at a clear slant and no longer touches the gangway"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "agent": "cartographer",
+   "cell": "I-10/d4",
+   "box": [
+    1184,
+    1336,
+    1222,
+    1350
+   ],
+   "ids": [
+    "wall-27"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 1,
+   "title": "the east cape's tip disappears under a grid line",
+   "text": "The southern end of wall-27, from about (1190,1344) to (1216,1344), is level and lies exactly on the map's grid line at y 1344, which is drawn over it. On the whole map the shore seems to stop at both corners and the cape looks cut off flat. The game's map ends the cape in a small rounded tip a few px south of the grid line. Right: let the tip bulge about 4 px south, for example through (1194,1346) and (1204,1348), so that the dark line shows below the grid. Also in: I-11.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The cape now ends in a rounded tip that reaches y 1350, about 6 px below the grid line, a little more than asked so that the uneven line stays clear of the grid.",
+     "changed": [
+      "wall-27"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the cape ends in a rounded tip whose dark line shows below the grid line"
     }
    ]
   }

@@ -3,11 +3,258 @@
  "layers": [
   {
    "name": "street",
-   "why": "the streets, quays and piers, with the Orastery, the consulate, the air travel agency and the shop ships open from above",
+   "why": "the harbour streets, piers and ships, the shops, and the Orastery's terrace with its two outside stairs",
    "target": [
     {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa411"
+    },
+    {
      "source": "main",
-     "level": 0
+     "box": [
+      136.4,
+      204,
+      164.4,
+      241
+     ],
+     "h": [
+      2.5,
+      5.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_win_w04l",
+      "_win_w05l",
+      "_win_m02"
+     ],
+     "why": "tree crowns and palms: they hide streets and land, the game's map draws none"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs and rock over the streets and rooms"
+    },
+    {
+     "op": "cut",
+     "h": 6.3,
+     "box": [
+      241,
+      232,
+      275,
+      244.9
+     ],
+     "why": "cabin roof and ceiling of Kususu's ship over its shop"
+    },
+    {
+     "op": "cut",
+     "h": 6.3,
+     "box": [
+      241,
+      264,
+      275,
+      276.9
+     ],
+     "why": "cabin roof and ceiling of the weapon shop's ship over its shop"
+    },
+    {
+     "op": "cut",
+     "h": 6.3,
+     "box": [
+      97.8,
+      243.8,
+      110,
+      258.2
+     ],
+     "why": "cabin roof and ceiling of the guild's ship over its room"
+    },
+    {
+     "op": "cut",
+     "h": 6.3,
+     "box": [
+      234,
+      298.8,
+      268,
+      312
+     ],
+     "why": "cabin roof and ceiling of the tailor's ship over its shop"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:0",
+      "0:1",
+      "0:2",
+      "0:3",
+      "0:4",
+      "0:5",
+      "0:6",
+      "0:7",
+      "0:8",
+      "0:9",
+      "0:10",
+      "0:11",
+      "0:14",
+      "0:24",
+      "0:26",
+      "0:29",
+      "0:30",
+      "0:32",
+      "0:33",
+      "0:40",
+      "0:41",
+      "0:42",
+      "0:47",
+      "0:53",
+      "0:54",
+      "0:55",
+      "0:58",
+      "0:61",
+      "0:62",
+      "0:63",
+      "0:64",
+      "0:65",
+      "0:66",
+      "0:67",
+      "0:68",
+      "0:69",
+      "0:70",
+      "0:71",
+      "0:75",
+      "0:76",
+      "0:78",
+      "0:79",
+      "0:87",
+      "0:95",
+      "0:104"
+     ],
+     "why": "the two wooded capes, the hill west of the harbour and the far shores: the game's map draws them as land and no floor lies under them"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:114",
+      "0:270",
+      "0:272"
+     ],
+     "why": "the lighthouse and the two stone pillars of the ringed jetties, drawn on the game's map, no floor under them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      16,
+      146,
+      128,
+      433
+     ],
+     "h": [
+      12.7,
+      30
+     ],
+     "why": "the wooded hilltop and shore west of the harbour, 15 to 20 yalm over the street: no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      100.4,
+      186.9,
+      114.8,
+      210
+     ],
+     "h": [
+      8.5,
+      21.5
+     ],
+     "why": "the roof and roof edges of the third warehouse: no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      391,
+      198.4,
+      423.2,
+      228.8
+     ],
+     "h": [
+      8.2,
+      14.4
+     ],
+     "why": "the grass roof and wall tops of the air travel agency: no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      97.4,
+      240,
+      110,
+      279
+     ],
+     "h": [
+      6.6,
+      18.5
+     ],
+     "why": "the cabin roof, mast and bowsprit of the guild's ship: no way up"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_win_m02"
+     ],
+     "why": "palm crown over the street"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      163.4,
+      172.4,
+      170,
+      178.8
+     ],
+     "h": [
+      10.3,
+      11.8
+     ],
+     "why": "ornaments on the consulate's front wall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      436,
+      237,
+      451.2,
+      252
+     ],
+     "h": [
+      5.9,
+      6.8
+     ],
+     "why": "rim of the airship cabin's roof: not a storey"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:177"
+     ],
+     "why": "the upper bridge over the Blacktea River: on the game's map, no walkable floor under it (note upper-river-bridge)"
+    }
+   ]
+  },
+  {
+   "name": "orastery",
+   "why": "the Orastery's hall and the ground beside it, which lie under its terrace; the rest is as in street",
+   "target": [
+    {
+     "source": "main"
     },
     {
      "source": "sub"
@@ -17,192 +264,75 @@
     {
      "source": "main",
      "box": [
-      136,
-      198,
-      165,
-      242
+      136.4,
+      197.8,
+      164.4,
+      241
      ],
      "h": [
-      7,
-      17
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      388,
-      194,
-      427,
-      232
-     ],
-     "h": [
-      9.5,
-      14
+      5.4,
+      16
      ]
     }
    ],
    "ops": [
     {
-     "op": "cut",
-     "above": 3,
-     "why": "tree canopy, roofs and the terraces over the streets and rooms"
-    },
-    {
-     "op": "cut",
-     "h": 6.6,
-     "box": [
-      82,
-      232,
-      118,
-      282
-     ],
-     "why": "awning roof, chimney and mast of the Fishermen's Guild ship, over its deck and shop"
-    },
-    {
-     "op": "cut",
-     "h": 6.6,
-     "box": [
-      222,
-      230,
-      288,
-      315
-     ],
-     "why": "awning roofs, chimneys and masts of the three shop ships, over their decks and shops"
-    },
-    {
      "op": "drop",
      "names": [
-      "_win_w04l"
-     ],
-     "why": "forest trees on the cliff tops: their trunks and roots stand on the ground there"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      97,
-      238,
-      111,
-      280
-     ],
-     "h": [
-      6.1,
-      20
-     ],
-     "why": "the Fishermen's Guild ship's awning roof, chimney and mast: the same roofs on the three other ships are not reached either"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      100,
-      186.5,
-      115,
-      210.2
-     ],
-     "h": [
-      10,
-      21
-     ],
-     "why": "roof and front board of the warehouse at Fishmonger Landing: a flat collision lid, no way up"
-    },
-    {
-     "op": "notfloor",
-     "names": [
+      "_win_w04l",
+      "_win_w05l",
       "_win_m02"
      ],
-     "why": "palm trees: their fronds"
+     "why": "tree crowns and palms: they hide streets and land, the game's map draws none"
     },
-    {
-     "op": "keep",
-     "ids": [
-      "0:0",
-      "0:1",
-      "0:2",
-      "0:3",
-      "0:4",
-      "0:5",
-      "0:6",
-      "0:7",
-      "0:8",
-      "0:9",
-      "0:10",
-      "0:11",
-      "0:14",
-      "0:40",
-      "0:41",
-      "0:42",
-      "0:58",
-      "0:61",
-      "0:95",
-      "0:67",
-      "0:68",
-      "0:69",
-      "0:70",
-      "0:75",
-      "0:76",
-      "0:78",
-      "0:79"
-     ],
-     "why": "the two wooded headlands in the bay, the north-east shore and the south-east cape, which the game's map draws as land; no walkable floor lies under them"
-    },
-    {
-     "op": "keep",
-     "ids": [
-      "0:114"
-     ],
-     "why": "the lighthouse, which the game's map draws; no walkable floor under it"
-    },
-    {
-     "op": "keep",
-     "ids": [
-      "0:177"
-     ],
-     "why": "the upper bridge over the Blacktea River, which the game's map draws; no walkable floor under it"
-    }
-   ]
-  },
-  {
-   "name": "terraces",
-   "why": "the terrace round the Orastery's tower and the roof terrace of the air travel agency, both reached by outside stairs, over the rooms",
-   "target": [
-    {
-     "source": "main",
-     "box": [
-      136,
-      198,
-      165,
-      242
-     ],
-     "h": [
-      4.5,
-      13
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      388,
-      194,
-      427,
-      232
-     ],
-     "h": [
-      7.7,
-      14
-     ]
-    }
-   ],
-   "ops": [
     {
      "op": "cut",
      "above": 3,
-     "why": "the Orastery's tower and pergolas over the terrace, and tree canopy"
+     "why": "roofs and rock over the streets and rooms"
     },
     {
-     "op": "drop",
-     "names": [
-      "_win_w04l"
+     "op": "cut",
+     "h": 6.3,
+     "box": [
+      241,
+      232,
+      275,
+      244.9
      ],
-     "why": "forest trees on the cliff tops"
+     "why": "cabin roof and ceiling of Kususu's ship over its shop"
+    },
+    {
+     "op": "cut",
+     "h": 6.3,
+     "box": [
+      241,
+      264,
+      275,
+      276.9
+     ],
+     "why": "cabin roof and ceiling of the weapon shop's ship over its shop"
+    },
+    {
+     "op": "cut",
+     "h": 6.3,
+     "box": [
+      97.8,
+      243.8,
+      110,
+      258.2
+     ],
+     "why": "cabin roof and ceiling of the guild's ship over its room"
+    },
+    {
+     "op": "cut",
+     "h": 6.3,
+     "box": [
+      234,
+      298.8,
+      268,
+      312
+     ],
+     "why": "cabin roof and ceiling of the tailor's ship over its shop"
     },
     {
      "op": "keep",
@@ -220,36 +350,56 @@
       "0:10",
       "0:11",
       "0:14",
+      "0:24",
+      "0:26",
+      "0:29",
+      "0:30",
+      "0:32",
+      "0:33",
       "0:40",
       "0:41",
       "0:42",
+      "0:47",
+      "0:53",
+      "0:54",
+      "0:55",
       "0:58",
       "0:61",
-      "0:95",
+      "0:62",
+      "0:63",
+      "0:64",
+      "0:65",
+      "0:66",
       "0:67",
       "0:68",
       "0:69",
       "0:70",
+      "0:71",
       "0:75",
       "0:76",
       "0:78",
-      "0:79"
+      "0:79",
+      "0:87",
+      "0:95",
+      "0:104"
      ],
-     "why": "the two wooded headlands in the bay, the north-east shore and the south-east cape, which the game's map draws as land; no walkable floor lies under them"
+     "why": "the two wooded capes, the hill west of the harbour and the far shores: the game's map draws them as land and no floor lies under them"
     },
     {
      "op": "keep",
      "ids": [
-      "0:114"
+      "0:114",
+      "0:270",
+      "0:272"
      ],
-     "why": "the lighthouse, which the game's map draws; no walkable floor under it"
+     "why": "the lighthouse and the two stone pillars of the ringed jetties, drawn on the game's map, no floor under them"
     },
     {
      "op": "keep",
      "ids": [
       "0:177"
      ],
-     "why": "the upper bridge over the Blacktea River, which the game's map draws; no walkable floor under it"
+     "why": "the upper bridge over the Blacktea River: on the game's map, no walkable floor under it (note upper-river-bridge)"
     }
    ]
   }

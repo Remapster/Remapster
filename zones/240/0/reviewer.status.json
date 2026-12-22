@@ -4,57 +4,75 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "why": "after the decorator",
-   "new_notes": [],
+   "new_notes": [
+    "cartographer:rock-passages",
+    "cartographer:islets",
+    "reviewer:rock-passages",
+    "reviewer:islets"
+   ],
    "rounds": [
     {
      "round": 1,
-     "at": "2026-12-21",
+     "at": "2026-12-22",
      "reviewed": {
-      "decor.svg": "7510672a55d121f9ac95c80d4b26730a2a78abb3",
-      "drawing.svg": "df7e0e66f79b83f1af994f51285e10219533fe3f",
-      "labels.json": "76e6994f367b1c4775c274cf1b7c8fa460d55454",
-      "map.svg": "663022a3cc99a93a1adbea683ed5de306b2f2d8e"
+      "decor.svg": "ebc94590832929c978036dce03485ebeb9897c65",
+      "drawing.svg": "832107223c3a2597c4bbfefc888b9199acd9ba7e",
+      "labels.json": "46a345a77bf3c1d99d28ecab4a8954edf2d9fbd3",
+      "map.svg": "fe7cf144e4aacc1837f622e98d28e542aa91ac58"
      },
      "sent_back": true,
      "findings": [
       {
-       "id": "F001",
-       "agent": "decorator",
-       "cell": "D-7/d2",
-       "severity": "med",
-       "category": "readability",
-       "title": "the Orastery's fill hides the inner sides of both outside stairs"
-      },
-      {
-       "id": "F002",
+       "id": "F005",
        "agent": "cartographer",
-       "cell": "C-6/c2",
+       "cell": "E-5/c3",
        "severity": "low",
-       "category": "missing",
-       "title": "the strip of ground behind the third warehouse is not drawn"
+       "category": "readability",
+       "title": "the way behind the consulate looks shut at its north-west corner"
       },
       {
-       "id": "F003",
-       "agent": "decorator",
-       "cell": "I-7/a2",
+       "id": "F006",
+       "agent": "cartographer",
+       "cell": "I-6/b2",
        "severity": "low",
        "category": "design",
-       "title": "Kususu's Hoodoos is lettered unlike the other shops"
+       "title": "the quay sides above the river bridge are drawn as wavy rock"
       },
       {
-       "id": "F004",
+       "id": "F007",
        "agent": "decorator",
-       "cell": "E-11/a2",
+       "cell": "E-7/a4",
+       "severity": "med",
+       "category": "readability",
+       "title": "the Orastery's fill hides the only way to the half ring in the south"
+      },
+      {
+       "id": "F008",
+       "agent": "decorator",
+       "cell": "H-9/c1",
        "severity": "low",
-       "category": "wrong",
-       "title": "the ringed jetties show water where a stone pillar stands"
+       "category": "readability",
+       "title": "the leader of Hohbiba-Mubiba's runs along the gangway's edge"
+      },
+      {
+       "id": "F009",
+       "agent": "cartographer",
+       "cell": "I-10/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "the east cape's tip disappears under a grid line"
       }
      ],
-     "notes": {},
+     "notes": {
+      "cartographer:islets": "58d4771d056c",
+      "cartographer:rock-passages": "b77d8dd66f24",
+      "reviewer:islets": "58d4771d056c",
+      "reviewer:rock-passages": "b77d8dd66f24"
+     },
      "redo": [
       "cartographer",
       "decorator",
@@ -68,43 +86,155 @@
     },
     {
      "round": 2,
-     "at": "2026-12-21",
+     "at": "2026-12-22",
      "reviewed": {
-      "decor.svg": "8dc06feff0dacc94d4371bae43f8d74f3478565c",
-      "drawing.svg": "7b23a47051dc92e6a83192edeac5af0c23fe11a3",
-      "labels.json": "6fe04da4efdd8a49b73a38ddbe5f252788d0ec59",
-      "map.svg": "58431c788876a8e85e12d101ef7a53235a8a5461"
+      "decor.svg": "c58447d18f02f133c137e12044d97e6a1175c332",
+      "drawing.svg": "1957cbf2568bc20a131cb058907774bab7cd2c8f",
+      "labels.json": "4dfc26ffaaf74e9697c69c91dab8e9d83dcd3871",
+      "map.svg": "7a69ab327f4a1f51899a933d54743a85acd34bd3"
      },
      "sent_back": false,
      "findings": [],
-     "notes": {}
+     "notes": {
+      "cartographer:islets": "58d4771d056c",
+      "cartographer:rock-passages": "b77d8dd66f24",
+      "reviewer:islets": "58d4771d056c",
+      "reviewer:rock-passages": "b77d8dd66f24"
+     }
     }
    ],
    "end": {
-    "at": "2026-12-21",
+    "at": "2026-12-22",
     "how": "review 2: no open med+",
-    "seen": [],
-    "notes": {},
+    "seen": [
+     "cartographer:rock-passages",
+     "cartographer:islets",
+     "reviewer:rock-passages",
+     "reviewer:islets"
+    ],
+    "notes": {
+     "cartographer:rock-passages": "b77d8dd66f24",
+     "cartographer:islets": "58d4771d056c",
+     "reviewer:rock-passages": "b77d8dd66f24",
+     "reviewer:islets": "58d4771d056c"
+    },
     "inputs": {
      "surveyor": {
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-      "frame.json": "c9eb40637980bb51b895769727831765b73ecba4",
-      "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
+      "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+      "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
      },
      "cartographer": {
-      "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
+      "cartographer.notes.json": "5ff92bbc30caa1423200c437bc7c3b2691e4f626",
+      "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-      "frame.json": "c9eb40637980bb51b895769727831765b73ecba4",
-      "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
-      "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
+      "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+      "trim.json": "0e90ef689f7ce5ae42ee89bcddd8f90336ab5732",
+      "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
      },
      "decorator": {
-      "drawing.svg": "7b23a47051dc92e6a83192edeac5af0c23fe11a3",
-      "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
+      "drawing.svg": "1957cbf2568bc20a131cb058907774bab7cd2c8f",
+      "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
       "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-      "frame.json": "c9eb40637980bb51b895769727831765b73ecba4",
-      "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
-      "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
+      "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+      "trim.json": "0e90ef689f7ce5ae42ee89bcddd8f90336ab5732",
+      "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "Akaden",
+   "at": "2026-12-22",
+   "why": "the upper bridge over the Blacktea River comes back (pull request #150)",
+   "new_notes": [
+    "surveyor:upper-river-bridge",
+    "cartographer:upper-river-bridge",
+    "reviewer:upper-river-bridge"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "c58447d18f02f133c137e12044d97e6a1175c332",
+      "drawing.svg": "880fdb25ff618377fbef01e7a33551baeb4bb409",
+      "labels.json": "4dfc26ffaaf74e9697c69c91dab8e9d83dcd3871",
+      "map.svg": "090f1d1342ec139c793cdaa8a2c778461e01b3b4"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {
+      "cartographer:islets": "58d4771d056c",
+      "cartographer:rock-passages": "b77d8dd66f24",
+      "cartographer:upper-river-bridge": "38407c95c69a",
+      "decorator:upper-river-bridge": "cbb02581f8ef",
+      "reviewer:islets": "58d4771d056c",
+      "reviewer:rock-passages": "b77d8dd66f24",
+      "reviewer:upper-river-bridge": "38407c95c69a",
+      "surveyor:upper-river-bridge": "656c92f02207"
+     }
+    }
+   ],
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [
+     "surveyor:upper-river-bridge",
+     "cartographer:rock-passages",
+     "cartographer:islets",
+     "cartographer:upper-river-bridge",
+     "decorator:upper-river-bridge",
+     "reviewer:rock-passages",
+     "reviewer:islets",
+     "reviewer:upper-river-bridge"
+    ],
+    "notes": {
+     "surveyor:upper-river-bridge": "656c92f02207",
+     "cartographer:rock-passages": "b77d8dd66f24",
+     "cartographer:islets": "58d4771d056c",
+     "cartographer:upper-river-bridge": "38407c95c69a",
+     "decorator:upper-river-bridge": "cbb02581f8ef",
+     "reviewer:rock-passages": "b77d8dd66f24",
+     "reviewer:islets": "58d4771d056c",
+     "reviewer:upper-river-bridge": "38407c95c69a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+      "surveyor.notes.json": "752669cf5312c311129abf0089ab3859132b2313",
+      "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "e9c40d07cf4ffc473bf19ae8aa8b1ce5a09cfd0f",
+      "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+      "trim.json": "0373316674718a84a29a6e769affb0d27580ce57",
+      "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+     },
+     "decorator": {
+      "decorator.notes.json": "5a3cb696b7cd1b58970de62213b3a0f84360ab9d",
+      "drawing.svg": "880fdb25ff618377fbef01e7a33551baeb4bb409",
+      "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+      "trim.json": "0373316674718a84a29a6e769affb0d27580ce57",
+      "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
      }
     }
    }
@@ -113,23 +243,38 @@
  "history": [
   {
    "by": "runner",
-   "at": "2026-12-21",
-   "what": "loop 1 started: after the decorator"
+   "at": "2026-12-22",
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 review 1: open for the roles: 1 med, 3 low, sent back from the cartographer"
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 1 med, 4 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 review 2: open for the roles: none"
+   "at": "2026-12-22",
+   "what": "loop 2 review 2: open for the roles: none"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 completed: review 2: no open med+"
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 2: no open med+"
+  },
+  {
+   "by": "Akaden",
+   "at": "2026-12-22",
+   "what": "loop 3 started: the upper bridge over the Blacktea River comes back (pull request #150); first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 completed: review 1: no open med+"
   }
  ]
 }
