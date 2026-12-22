@@ -898,6 +898,14 @@ class SpeedTests(unittest.TestCase):
         self.known = ndimage.gaussian_filter(r.random((700, 900)), 6) > 0.505
         self.a = r.random(self.known.shape)
 
+    def test_grow_by_distance_gives_what_a_disc_gives(self):
+        lines = ndimage.binary_dilation(self.known) & ~self.known & (np.arange(900) % 40 < 3)
+        for r in (1, 2.4, 5, 32):
+            y, x = np.ogrid[-int(r):int(r) + 1, -int(r):int(r) + 1]
+            disc = ndimage.binary_dilation(lines, y * y + x * x <= r * r)
+            self.assertTrue((compose.grow(lines, r) == disc).all(), r)
+        self.assertFalse(compose.grow(np.zeros((9, 9), bool), 3).any())
+
     def test_nearest_in_parts(self):
         need = ~self.known & (np.arange(900) % 7 > 2)
         got = compose.nearest(self.a, self.known, need)
