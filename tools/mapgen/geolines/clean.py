@@ -338,7 +338,7 @@ def _column_starts(P, closed, path_max, turn):
     i = np.arange(n) if closed else np.arange(1, n - 2)
     out = np.zeros(n, bool)
     for step in range(2, n - 1):
-        i = i[at[i + step] - at[i] <= path_max + 1e-6]
+        i = i[at[i + step] - at[i + 1] <= path_max + 1e-6]      # the detour's first side is not counted there either
         if not closed:
             i = i[i + step < n - 1]
         if not len(i):
@@ -581,8 +581,9 @@ def duplicates(lines, is_floor, probe, min_win, beside=BESIDE, reach=None):
     face = dict(zip(keys, (np.bincount(inv, f, len(pair)) / cnt).tolist()))
     solid = dict(zip(keys, (1 - np.bincount(inv, between, len(pair)) / cnt).tolist()))
     ends = np.searchsorted(i, np.arange(len(lines) + 1))
+    foot_s = s[si] - ds         # once, not per line: the slices below keep the whole array
     near = {int(k): (si[ends[k]:ends[k + 1]] - base[k], o[ends[k]:ends[k + 1]],
-                     (s[si] - ds)[ends[k]:ends[k + 1]]) for k in np.unique(i)}
+                     foot_s[ends[k]:ends[k + 1]]) for k in np.unique(i)}
 
     def loses(i, j):
         short, long_ = (i, j) if (lens[i], -i) < (lens[j], -j) else (j, i)

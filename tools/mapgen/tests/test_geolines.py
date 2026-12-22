@@ -8,6 +8,7 @@ import os
 import random
 import re
 import tempfile
+import tracemalloc
 import unittest
 import xml.etree.ElementTree as ET
 from types import SimpleNamespace
@@ -90,6 +91,18 @@ class SideBySide(unittest.TestCase):
     def test_lines_further_apart_stay(self):
         lines = [line((0, 0), (100, 0)), line((0, C.BESIDE + 1), (100, C.BESIDE + 1))]
         self.assertEqual(C.duplicates(lines, no_floor, 3.0, 10.0)[1], 0)
+
+    def test_memory_does_not_grow_with_lines_times_pairs(self):
+        # each line's part of the side-by-side pairs once held the pairs of all lines: 231 took 14.5 GB
+        lines = [line((0, 20 * k + y), (200, 20 * k + y)) for k in range(150) for y in (0, 3)]
+        tracemalloc.start()
+        try:
+            out, n = C.duplicates(lines, no_floor, 3, 10)
+            peak = tracemalloc.get_traced_memory()[1]
+        finally:
+            tracemalloc.stop()
+        self.assertEqual((len(out), n), (150, 150))
+        self.assertLess(peak, 50e6)
 
 
 class Joins(unittest.TestCase):
@@ -708,6 +721,33 @@ class SurfaceBlocks(unittest.TestCase):
         empty = D.Surfaces(np.zeros((3, 3, 3)), np.zeros(3, bool))
         self.assertTrue(np.isinf(empty.top(self.q, self.ceiling)).all())
         self.assertFalse(empty.near(self.q, self.h, 1, 1).any())
+
+
+class ColumnStarts(unittest.TestCase):
+    """columns asks _column_at only where _column_starts says a column may start: it must miss none."""
+
+    def lines(self):
+        """Made-up walls with columns, notches and corners of all sizes, open and closed."""
+        r = np.random.default_rng(11)
+        for k in range(400):
+            p, a, pts = np.zeros(2), 0.0, [np.zeros(2)]
+            for _ in range(r.integers(4, 30)):
+                a += r.choice([0, 90, -90, 90, -90, 45, r.uniform(-120, 120)]) + r.choice([0.0, r.uniform(-3, 3)])
+                p = p + r.choice([r.uniform(0.5, 6), r.uniform(6, 25)]) * np.array([np.cos(np.radians(a)), np.sin(np.radians(a))])
+                pts.append(p)
+            yield C.Line(np.c_[np.array(pts), np.zeros(len(pts))], bool(k % 2))
+        yield line((50, 2), (46, 0), (34, 0), (30, 2), (30 - 4, 2), (2, 0), (-2, 2))
+        for long in (12, 18, 24, 60):                             # a column whose first side is long (243's walls)
+            yield line((-40, 0), (0, 0), (long, 4), (long + 3, 4), (long + 3, 0), (long + 40, 0))
+
+    def test_no_column_is_missed(self):
+        lines = list(self.lines())
+        got = C.columns(lines, no_floor)
+        with mock.patch.object(C, '_column_starts', lambda P, *a: np.ones(len(P), bool)):
+            want = C.columns(lines, no_floor)
+        self.assertGreater(want[1] + want[2], 50)
+        self.assertEqual(got[1:], want[1:])
+        self.assertEqual([x.pts.tolist() for x in got[0]], [x.pts.tolist() for x in want[0]])
 
 
 class WallSamples(unittest.TestCase):
