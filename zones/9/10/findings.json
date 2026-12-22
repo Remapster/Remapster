@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "9/10",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -27,7 +27,63 @@
     "G-11": "passage fades out below the last walls, the arrow starts at its end and points south to the label, as on the game's map; clean"
    },
    "summary": "The map follows the game's map closely: four wings round the hall, every passage and room link open, corners joined, and the way south to Beaucedine Glacier marked. The rooms the data lacks are drawn from the game's map, and the three open arches they start from are really open in 3D. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T13:29Z",
+   "reviewed": {
+    "decor.svg": "8d30514b37e557b246221b4396e3979b86ff46e4",
+    "drawing.svg": "9c95025f88f68336e4c013b6fea254944ba2a8bd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c6faa2002a534aeba6619838478c9ef61f58bbda"
+   },
+   "coverage": {
+    "H-7": "two north rooms and the link between them open, corners joined, south corridor open to its warp at y 928; its floor ends in a hard cut (see the finding)",
+    "I-7": "both east corridors open to their warps at x 1136, side walls even; their floor ends in a hard cut (see the finding)"
+   },
+   "notes": {
+    "surveyor:north-rooms-only": "followed: the pictures show the two north rooms and their corridors, cut at the three warps",
+    "cartographer:north-rooms-only": "followed: walls and floor stop at y 928 and at x 1136, nothing past them is drawn",
+    "decorator:north-rooms-only": "followed: no label, arrow or mark is left, Beaucedine Glacier is gone",
+    "reviewer:north-rooms-only": "followed: the missing hall, wings and passage are not raised"
+   },
+   "summary": "The map now shows only the two north rooms and their three corridors up to the warps, as note north-rooms-only asks. Walls and floor fit the data, every link is open and nothing past the warps is left. One blemish: the floor is cut off hard at the three warps."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "H-7/a3",
+   "box": [
+    976,
+    912,
+    1008,
+    930
+   ],
+   "ids": [
+    "floor-2",
+    "wall-tdf0bf",
+    "wall-t60b46",
+    "wall-t72184"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The three corridors end in a hard cut at their warps",
+   "text": "At (992, 928), (1136, 864) and (1136, 928) the floor of floor-2 stops in a straight edge between two full-weight wall ends, so the corridors look like an unfinished drawing instead of ways that go on. Other open ends fade out. Right would be the same fade, kept inside the warps: draw about the last 14 px of each corridor before its warp as a piece on the context layer, and end floor-2 and the side walls where that piece starts. Nothing goes past y 928 or x 1136, and no label or mark is added, as note north-rooms-only asks. Also in: I-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

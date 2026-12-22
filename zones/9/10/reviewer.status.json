@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -64,7 +64,35 @@
     "decorator:north-rooms-only",
     "reviewer:north-rooms-only"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "8d30514b37e557b246221b4396e3979b86ff46e4",
+      "drawing.svg": "9c95025f88f68336e4c013b6fea254944ba2a8bd",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "c6faa2002a534aeba6619838478c9ef61f58bbda"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "H-7/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The three corridors end in a hard cut at their warps"
+      }
+     ],
+     "notes": {
+      "cartographer:north-rooms-only": "5ded786348d9",
+      "decorator:north-rooms-only": "9d3c93325d17",
+      "reviewer:north-rooms-only": "83ae27be3245",
+      "surveyor:north-rooms-only": "9c3b9f461476"
+     }
+    }
+   ],
    "redo": [
     "surveyor",
     "cartographer",
@@ -76,7 +104,48 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [
+     "surveyor:north-rooms-only",
+     "cartographer:north-rooms-only",
+     "decorator:north-rooms-only",
+     "reviewer:north-rooms-only"
+    ],
+    "notes": {
+     "surveyor:north-rooms-only": "9c3b9f461476",
+     "cartographer:north-rooms-only": "5ded786348d9",
+     "decorator:north-rooms-only": "9d3c93325d17",
+     "reviewer:north-rooms-only": "83ae27be3245"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+      "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+      "surveyor.notes.json": "e1d5664cfeaacbcc0e877e8cfd2a566387e9f6bc",
+      "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+     },
+     "cartographer": {
+      "cartographer.notes.json": "71266c5ef43c2f80c4bbcf02582d7f25ff4a73ab",
+      "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+      "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+      "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+      "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+      "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+     },
+     "decorator": {
+      "decorator.notes.json": "5333a0cae70313e8ec4897b037c9abe43e32ceab",
+      "drawing.svg": "9c95025f88f68336e4c013b6fea254944ba2a8bd",
+      "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+      "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+      "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+      "trim.json": "510c7c8bb28907ef73314d50ffd675043b3f4666",
+      "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -99,6 +168,16 @@
    "by": "Bev",
    "at": "2026-12-22",
    "what": "loop 2 started: Akaden's note: north rooms only (relayed by Bev); first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }

@@ -1,9 +1,8 @@
-# Review 1, map 9/10
+# Review 1 (after note north-rooms-only), map 9/10
 
-No findings. Unsure of:
+One low finding: the hard cut of the floor at the three warps. Unsure of:
 
-- About half the plan (west rooms and loop, east and south-east rooms and loop, west room of the south wing with the passage to the glacier) has no geometry in the data. It can only be checked against the game's map, which it fits within a few px. In 3D the three arches at (896, 1056), (1152, 992) and (1024, 1184) are open with nothing behind them.
-- `hall-ring` closes the round hall's circle across its four passages with thin brown lines, as the game's map does. A player might take them for thin walls; I accepted them because the lighter colour and width set them apart.
-- Where the passage walls meet the hall's circle, square line ends stick out 1 to 2 px. It shows only at high zoom, so I did not raise it.
-- The label Beaucedine Glacier has no link: `exits.json` is empty. If the zone id should be there, the exits data needs it.
+- Whether the fade is wanted. Note north-rooms-only neither asks for it nor rules it out. The finding keeps it inside the warps and adds no mark. If the plain cut is preferred, the finding can be accepted as it is.
+- That players never get past the warps to the hall. The note itself calls this a guess about the server; I did not check it.
+- The surveyor's handoff `past-the-warps-removed` and the brief give some warp positions four times too large ((3968, 3712), (4544, 3456)). The drawing uses the right ones, so nothing on the map is wrong.
 - The game's map has a title banner and a compass that `map.svg` does not. I took them for ornaments added outside this pipeline's roles.
