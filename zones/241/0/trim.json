@@ -3,15 +3,10 @@
  "layers": [
   {
    "name": "street",
-   "why": "the town from above: streets, the wooden decks of Mithra Groves, the Manustery's terrace, and the floors of the guilds, the shop, the consulate and the stables",
+   "why": "the town from above: streets, the decks of the Mithra Groves, the Manustery's upper terrace and the shops",
    "target": [
     {
-     "source": "main",
-     "level": 0
-    },
-    {
-     "source": "main",
-     "level": 1
+     "source": "main"
     },
     {
      "source": "sub"
@@ -19,23 +14,251 @@
    ],
    "exclude": [
     {
-     "source": "sa422"
-    },
-    {
-     "source": "sa423"
-    },
-    {
      "source": "main",
-     "level": 0,
      "box": [
-      253,
-      88,
-      360,
+      291,
+      188,
+      357,
       262
      ],
      "h": [
-      -1,
-      3.45
+      0.5,
+      3.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      284,
+      90,
+      357,
+      159
+     ],
+     "h": [
+      0.8,
+      3.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      253,
+      160,
+      289,
+      260
+     ],
+     "h": [
+      -0.8,
+      3.4
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      238,
+      300,
+      261,
+      313
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      238,
+      272,
+      253,
+      286
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "names": [
+      "wi_g_hisasi",
+      "wi_g_yane",
+      "wi_c_hisasi01",
+      "wi_c_yane00"
+     ],
+     "why": "eaves and thatch of the four guild shops and the Chocobo Stables: roofs, nobody walks there"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_win_m02"
+     ],
+     "why": "palm crowns"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257,
+      352,
+      276,
+      369
+     ],
+     "h": [
+      9,
+      15
+     ],
+     "why": "top of the rock arch over the road from Bomingo Round to the south"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      405,
+      230,
+      420
+     ],
+     "h": [
+      11,
+      18
+     ],
+     "why": "top of the rock arch over the road between the Weavers' and Boneworkers' yards"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237,
+      273,
+      240.5,
+      312.5
+     ],
+     "h": [
+      8.3,
+      9.6
+     ],
+     "ids": [
+      "0:414",
+      "0:415",
+      "0:416",
+      "0:417"
+     ],
+     "why": "heads of the four banner posts on the Manustery's west wall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208.5,
+      317.5,
+      215.5,
+      324.2
+     ],
+     "h": [
+      4.3,
+      7
+     ],
+     "why": "lintel over the Consulate's doors"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, tree canopy and upper walls over streets, decks and shops"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_win_w05l",
+      "_win_w04l",
+      "_win_w03l"
+     ],
+     "why": "trees on the hills: trunks and leaves over the ground; the game's map draws none"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_win_m02"
+     ],
+     "why": "palms: the crowns hide the street under them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "wi_g_hisasi",
+      "wi_g_yane",
+      "wi_c_hisasi01",
+      "wi_c_yane00",
+      "wi_c_yane01"
+     ],
+     "why": "eaves and thatch over the porches of the four guild shops and the stables"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "wi_ms_dai"
+     ],
+     "why": "the round platforms of the Mithra Groves: the cut follows the lower ground beside them and bites into the rim"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "wi_h_tent00",
+      "wi_h_tent01"
+     ],
+     "why": "the two round tents on Bomingo Round, which the game map draws; no walkable floor under them"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the floor under other floor: the ground under the Mithra Groves' decks and bridges, and the Manustery's two rooms under its terrace",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      291,
+      188,
+      357,
+      262
+     ],
+     "h": [
+      0.5,
+      3.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      284,
+      90,
+      357,
+      159
+     ],
+     "h": [
+      0.8,
+      3.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      253,
+      160,
+      289,
+      260
+     ],
+     "h": [
+      -0.8,
+      3.4
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      238,
+      300,
+      261,
+      313
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      238,
+      272,
+      253,
+      286
      ]
     }
    ],
@@ -43,125 +266,80 @@
     {
      "op": "cut",
      "above": 3,
-     "why": "tree crowns, roofs and upper walls over the streets and rooms"
-    },
-    {
-     "op": "keep",
-     "names": [
-      "wi_m_dai00",
-      "wi_m_dai00_1",
-      "wi_kirin00h"
-     ],
-     "why": "the decks of the Mithra houses and of the farm run on under the houses; without this the cut opens holes in them"
-    },
-    {
-     "op": "notfloor",
-     "names": [
-      "wi_g_yane",
-      "wi_g_hisasi",
-      "wi_g_mado"
-     ],
-     "why": "roofs and eaves of the four guild and shop houses, over their porches"
-    },
-    {
-     "op": "notfloor",
-     "names": [
-      "wi_c_hisasi01",
-      "wi_c_yane00"
-     ],
-     "why": "eave and roof of the Chocobo Stables, over the porch"
-    },
-    {
-     "op": "notfloor",
-     "ids": [
-      "0:688",
-      "0:691"
-     ],
-     "why": "the crowns of two palms beside the road"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      257,
-      354.5,
-      275.5,
-      368.5
-     ],
-     "h": [
-      10.9,
-      12.6
-     ],
-     "why": "the hilltop over the tunnel from Bomingo Round towards the auction house: the road runs under it"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      214.5,
-      406,
-      227,
-      419
-     ],
-     "h": [
-      12.5,
-      15
-     ],
-     "why": "the hilltop over the tunnel between the two guild yards: the road runs under it"
+     "why": "houses and the terrace over the lower floor"
     },
     {
      "op": "drop",
      "names": [
-      "_win_w04l",
-      "_win_w05l"
-     ],
-     "why": "the big trees on the hilltops: their crowns hang over the streets and their low leaves cover the hill edges"
-    },
-    {
-     "op": "keep",
-     "names": [
+      "wi_bri04a",
+      "wi_bri04h",
+      "wi_bri05a",
+      "wi_bri05h",
+      "wi_bri06a",
+      "wi_bri06h",
+      "wi_bri07a",
+      "wi_bri07h",
+      "wi_bri08a",
+      "wi_bri08h",
+      "wi_bri09a",
+      "wi_bri09h",
+      "wi_bri10a",
+      "wi_bri10h",
+      "wi_bri11a",
+      "wi_bri11h",
+      "wi_bri12a",
+      "wi_bri12h",
+      "wi_bri13a",
+      "wi_bri13h",
+      "wi_bri14a",
+      "wi_bri14h",
+      "wi_kirin00a",
+      "wi_kirin00h",
+      "wi_m_dai00",
+      "wi_m_dai00_1",
+      "wi_m_dai00a",
+      "wi_m_dai01",
+      "wi_m_dai01_1",
+      "wi_m_dai01a",
+      "wi_m_isu",
+      "wi_m_ita",
+      "wi_m_ita00",
+      "wi_m_ita01",
+      "wi_m_nuno",
+      "wi_m_tabel",
+      "wi_m_tubo",
+      "wi_ml_body",
+      "wi_ml_body_1",
+      "wi_ml_hasira",
+      "wi_ml_hasira1",
+      "wi_ml_mado",
       "wi_ml_yane",
+      "wi_ml_yane_1",
+      "wi_ms_body",
+      "wi_ms_body_1",
+      "wi_ms_dai",
+      "wi_ms_dai_1",
+      "wi_ms_hasira",
+      "wi_ms_hasira1",
       "wi_ms_yane"
      ],
-     "why": "the roofs of the Mithra houses, which nobody enters; the game map draws them"
+     "why": "the decks, bridges and houses of the Mithra Groves, less than 3 yalms over the ground they hide"
     },
     {
-     "op": "keep",
-     "ids": [
-      "0:73"
+     "op": "drop",
+     "names": [
+      "_win_w05l",
+      "_win_w04l",
+      "_win_w03l"
      ],
-     "why": "the dome on the north end of the Manustery, with no floor to walk on under it; the game map draws the building"
-    }
-   ]
-  },
-  {
-   "name": "under-decks",
-   "why": "what lies under the upper floors of the street layer: the ground under the decks of Mithra Groves and the farm, and the Manustery's two rooms under its terrace",
-   "target": [
-    {
-     "source": "sa422"
+     "why": "trees on the hills: trunks and leaves over the ground; the game's map draws none"
     },
     {
-     "source": "sa423"
-    },
-    {
-     "source": "main",
-     "level": 0,
-     "box": [
-      253,
-      88,
-      360,
-      262
+     "op": "drop",
+     "names": [
+      "_win_m02"
      ],
-     "h": [
-      -1,
-      3.45
-     ]
-    }
-   ],
-   "ops": [
-    {
-     "op": "cut",
-     "above": 1.6,
-     "why": "the decks, 2.4 yalms and more over the ground, and the Manustery's terrace over its rooms"
+     "why": "palms: the crowns hide the street under them"
     }
    ]
   }

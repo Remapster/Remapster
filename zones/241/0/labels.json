@@ -4,60 +4,60 @@
   {
    "anchor": {
     "map": [
-     1429.6,
-     1279.92
+     1560,
+     1249
     ]
    },
    "arrow": {
-    "angle": 0.0,
-    "gap": 138,
-    "length": 84
+    "angle": 0,
+    "gap": 10,
+    "length": 80
    },
    "id": "exit.zone_line:z6p0",
    "label": {
     "align": "left",
     "offset": [
-     232,
-     0
+     112,
+     33
     ],
     "text": "East Sarutabaruta",
     "valign": "middle",
-    "wrap": 320
+    "wrap": 300
    },
    "link": {
     "zone": 116
    },
-   "note": "exits: the generated exit label; gamemap: printed at (1816, 1280); moved out with its arrow, past the end of the road drawn beyond the gate",
+   "note": "exits.json: the exit label compose generates (rid:z6p0>z381)",
    "style": "label.exit.field",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     829.68,
-     857.68
+     832,
+     665
     ]
    },
    "arrow": {
-    "angle": 250.0,
-    "gap": 232,
+    "angle": 270,
+    "gap": 10,
     "length": 84
    },
    "id": "exit.zone_line:z6p4",
    "label": {
     "align": "center",
     "offset": [
-     -47.7,
-     -352
+     -48,
+     -185
     ],
     "text": "Windurst Walls",
-    "valign": "bottom",
-    "wrap": 480
+    "valign": "middle",
+    "wrap": 420
    },
    "link": {
     "zone": 239
    },
-   "note": "exits: the generated exit label; gamemap: printed at (782, 480); arrow moved out past the end of the road",
+   "note": "exits.json: the exit label compose generates (rid:z6p4>z6n3)",
    "style": "label.exit.city",
    "type": "exit"
   },
@@ -69,230 +69,220 @@
     ]
    },
    "arrow": {
-    "angle": 180.0,
-    "gap": 12,
-    "length": 84
+    "angle": 180,
+    "gap": 10,
+    "length": 74
    },
    "id": "exit.zone_line:z6p2",
    "label": {
     "align": "center",
     "offset": [
      -122,
-     78
+     77
     ],
     "text": "Port Windurst",
     "valign": "middle",
-    "wrap": 480
+    "wrap": 320
    },
    "link": {
     "zone": 240
    },
-   "note": "exits: the generated exit label; gamemap: printed at (390, 1545). The anchor is the end of the drawn road, so that the arrow runs level out of it",
+   "note": "exits.json: the exit label compose generates (rid:z6p2>z6o5)",
    "style": "label.exit.city",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     560.88,
-     1023.96
+     561,
+     1024
     ]
    },
    "arrow": {
-    "angle": 180.0,
-    "gap": 44,
+    "angle": 180,
+    "gap": 10,
     "length": 84
    },
    "id": "exit.residential:zmrk",
    "label": {
-    "align": "right",
+    "align": "left",
     "offset": [
-     -152,
+     -361,
      0
     ],
     "text": {
      "key": "exit.residential"
     },
     "valign": "middle",
-    "wrap": 320
+    "wrap": 300
    },
-   "note": "exits: the generated exit label; gamemap: printed at (330, 1022)",
+   "note": "exits.json: the exit label compose generates (rid:zmrk)",
    "style": "label.exit.residential",
    "type": "exit"
   },
   {
-   "id": "farm.dhalmel",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1000,
-     716
-    ]
-   },
-   "label": {
-    "text": "Dhalmel Farm",
-    "offset": [
-     -15,
-     -40
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (988, 835), over the river, its bank and a grid line; no spot inside the farm is clear, so on one line just above it"
-  },
-  {
-   "id": "area.mithra-groves",
-   "type": "region",
-   "anchor": {
-    "map": [
-     1460,
-     672
-    ]
-   },
-   "label": {
-    "text": "Mithra Groves",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1460, 672)"
-  },
-  {
-   "id": "house.vashai",
-   "type": "region",
-   "anchor": {
-    "map": [
-     1400,
-     852
-    ]
-   },
-   "label": {
-    "text": "Vashai's\nResidence",
-    "offset": [
-     128,
-     53
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "leader": {
-    "points": [
-     [
-      72,
-      72.5
-     ]
-    ],
-    "shape": "straight",
-    "start": "none"
-   },
-   "note": "gamemap: printed at (1628, 905)"
-  },
-  {
-   "id": "building.manustery",
+   "id": "shop.consulate",
    "type": "building",
    "anchor": {
     "map": [
-     1030,
-     1214
+     832,
+     1262
+    ]
+   },
+   "label": {
+    "text": "Consulate of San d'Oria",
+    "offset": [
+     -442,
+     -96
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 225
+   },
+   "note": "gamemap: printed at (530, 1166)",
+   "leader": {
+    "points": [
+     [
+      -68,
+      -73.90000000000009
+     ]
+    ],
+    "shape": "elbow",
+    "start": "none",
+    "attach": "right"
+   },
+   "room": 420
+  },
+  {
+   "id": "place.manustery",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1033,
+     1216
     ]
    },
    "label": {
     "text": "Manustery",
     "offset": [
-     145,
-     -68
+     141,
+     -70
     ],
     "align": "left",
     "valign": "middle"
    },
+   "note": "gamemap: printed at (1281, 1146)",
    "leader": {
     "points": [
      [
-      59.5,
-      -59.5
+      41,
+      -61.5
      ]
     ],
-    "shape": "straight",
-    "start": "none"
+    "shape": "elbow",
+    "start": "none",
+    "attach": "left"
    },
-   "note": "gamemap: printed at (1282, 1146)"
+   "room": 422
   },
   {
-   "id": "gate.leviathan",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1408,
-     1240
-    ]
-   },
-   "label": {
-    "text": "Leviathan's\nGate",
-    "offset": [
-     17,
-     -74
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1540, 1215), across a grid line and the road drawn beyond the gate; one size smaller and up, clear of both"
-  },
-  {
-   "id": "square.bomingo",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1040,
-     1390
-    ]
-   },
-   "label": {
-    "text": "Bomingo\nRound",
-    "offset": [
-     47,
-     -1
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1100, 1402), across the plaza wall; moved right of the wall"
-  },
-  {
-   "id": "stables.chocobo",
+   "id": "shop.weavers",
    "type": "building",
-   "room": 421,
    "anchor": {
     "map": [
-     1455,
-     1535
+     780,
+     1564
     ]
    },
    "label": {
-    "text": "Chocobo\nStables",
+    "text": "Weavers' Guild",
     "offset": [
-     229,
-     -115
+     -504,
+     137
     ],
     "align": "left",
     "valign": "middle"
    },
+   "note": "gamemap: printed at (433, 1701)",
    "leader": {
     "points": [
      [
-      130,
-      -130.29999999999995
+      -96,
+      145.5
      ]
     ],
-    "shape": "straight",
-    "start": "none"
+    "shape": "elbow",
+    "start": "none",
+    "attach": "right"
    },
-   "note": "gamemap: printed at (1782, 1420)"
+   "room": 417
   },
   {
-   "id": "house.auction",
+   "id": "shop.boneworkers",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1004,
+     1592
+    ]
+   },
+   "label": {
+    "text": "Boneworkers' Guild",
+    "offset": [
+     -611,
+     173
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (604, 1765)",
+   "leader": {
+    "points": [
+     [
+      -46,
+      181.5
+     ]
+    ],
+    "shape": "elbow",
+    "start": "none",
+    "attach": "right"
+   },
+   "room": 418
+  },
+  {
+   "id": "shop.nchaa",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1083,
+     1660
+    ]
+   },
+   "label": {
+    "text": "Nchaa's Good Goods",
+    "offset": [
+     -640,
+     173
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (671, 1833)",
+   "leader": {
+    "points": [
+     [
+      -95,
+      181.5
+     ]
+    ],
+    "shape": "elbow",
+    "start": "none",
+    "attach": "right"
+   },
+   "room": 419
+  },
+  {
+   "id": "place.auction",
    "type": "building",
    "anchor": {
     "map": [
@@ -301,139 +291,175 @@
     ]
    },
    "label": {
-    "text": "South\nAuction House",
+    "text": "South Auction House",
     "offset": [
-     -65,
-     87
+     -66,
+     105
     ],
     "align": "left",
-    "valign": "middle"
+    "valign": "middle",
+    "wrap": 340
    },
-   "note": "gamemap: printed at (1330, 1705), across a grid line; moved up into the cell"
+   "note": "gamemap: printed at (1333, 1705)"
   },
   {
-   "id": "consulate.sandoria",
+   "id": "shop.stables",
    "type": "building",
-   "room": 420,
    "anchor": {
     "map": [
-     826,
-     1262
+     1468,
+     1560
     ]
    },
    "label": {
-    "text": "Consulate\nof San d'Oria",
+    "text": "Chocobo Stables",
     "offset": [
-     -434,
-     -97
+     216,
+     -139
     ],
     "align": "left",
-    "valign": "middle"
+    "valign": "middle",
+    "wrap": 220
    },
+   "note": "gamemap: printed at (1784, 1421)",
    "leader": {
     "points": [
      [
-      -75,
-      -75
+      114,
+      -154.29999999999995
      ]
     ],
-    "shape": "straight",
-    "start": "none"
+    "shape": "elbow",
+    "start": "none",
+    "attach": "left"
    },
-   "note": "gamemap: printed at (535, 1165)"
+   "room": 421
   },
   {
-   "id": "guild.weavers",
-   "type": "building",
-   "room": 417,
+   "id": "place.leviathan",
+   "type": "place",
    "anchor": {
     "map": [
-     784,
-     1556
+     1385,
+     1280
     ]
    },
    "label": {
-    "text": "Weavers' Guild",
+    "text": "Leviathan's Gate",
     "offset": [
-     -192,
-     144
+     40,
+     -108
     ],
-    "align": "right",
-    "valign": "middle"
+    "align": "left",
+    "valign": "middle",
+    "wrap": 170
    },
-   "leader": {
-    "points": [
-     [
-      -94,
-      152.5
-     ]
-    ],
-    "shape": "straight",
-    "start": "none"
-   },
-   "note": "gamemap: printed at (435, 1700); its leader forks to both houses, as printed: the second branch is leader.weavers-east in decor.svg"
+   "note": "gamemap: printed at (1538, 1217); moved up between two grid lines"
   },
   {
-   "id": "guild.boneworkers",
-   "type": "building",
-   "room": 418,
+   "id": "place.vashai",
+   "type": "place",
    "anchor": {
     "map": [
-     1002,
-     1614
+     1403,
+     858
     ]
    },
    "label": {
-    "text": "Boneworkers' Guild",
+    "text": "Vashai's Residence",
     "offset": [
-     -187,
-     152
+     122,
+     51
     ],
-    "align": "right",
-    "valign": "middle"
+    "align": "left",
+    "valign": "middle",
+    "wrap": 180
    },
+   "note": "gamemap: printed at (1625, 909)",
    "leader": {
     "points": [
      [
-      -80,
-      152
+      73,
+      73.10000000000002
      ]
     ],
-    "shape": "straight",
-    "start": "none"
-   },
-   "note": "gamemap: printed at (605, 1766)"
+    "shape": "elbow",
+    "start": "none",
+    "attach": "left"
+   }
   },
   {
-   "id": "shop.nchaa",
-   "type": "building",
-   "room": 419,
+   "id": "region.groves",
+   "type": "region",
    "anchor": {
     "map": [
-     1088,
-     1668
+     1300,
+     720
     ]
    },
    "label": {
-    "text": "Nchaa's Good Goods",
+    "text": "Mithra Groves",
     "offset": [
-     -188,
-     162
+     160,
+     -43
     ],
-    "align": "right",
+    "align": "center",
     "valign": "middle"
    },
+   "note": "gamemap: printed at (1460, 677)"
+  },
+  {
+   "id": "place.farm",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1070,
+     900
+    ]
+   },
+   "label": {
+    "text": "Dhalmel Farm",
+    "offset": [
+     -57,
+     18
+    ],
+    "align": "center",
+    "valign": "middle",
+    "wrap": 150
+   },
+   "note": "gamemap: printed at (985, 838); moved into the farm, since the print crosses its west wall"
+  },
+  {
+   "id": "place.bomingo",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1042,
+     1387.7
+    ]
+   },
+   "label": {
+    "text": "Bomingo Round",
+    "offset": [
+     63,
+     15.299999999999955
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 140
+   },
+   "note": "gamemap: printed at (1100, 1403); moved right, off the wall",
    "leader": {
     "points": [
      [
-      -103,
-      162
+      28,
+      0.0
      ]
     ],
-    "shape": "straight",
-    "start": "none"
-   },
-   "note": "gamemap: printed at (672, 1835)"
+    "shape": "elbow",
+    "start": "none",
+    "attach": "left"
+   }
   }
  ]
 }

@@ -5,51 +5,33 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "98806bfb504b3475a6833dc6807321c6750e0168",
-    "edges.geojson": "29f61b00dd555390d7d4b5f490632c3bb647cf94",
+    "drawing.svg": "7318c78f14e92278b7ca68712bd6717e18fef34b",
+    "edges.geojson": "4554d1e23733aba6110a6ae4db72cc34cc77d1b6",
     "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-    "frame.json": "31107a97a991f0a9bf5442de1863c9b393bc83fb",
-    "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264",
-    "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+    "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
+    "trim.json": "5c744aa6a6261d2db47ff01067e7a33c082fc751",
+    "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
    }
   },
   {
    "by": "runner",
-   "at": "2026-12-21",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-21",
-   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
-   "inputs": {
-    "drawing.svg": "95ce2cd9fd7d4623723ef7df306d20b6150ea15b",
-    "edges.geojson": "29f61b00dd555390d7d4b5f490632c3bb647cf94",
-    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-    "frame.json": "31107a97a991f0a9bf5442de1863c9b393bc83fb",
-    "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264",
-    "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "what": "pending: pipeline run"
   }
  ],
  "handoff": [
   {
-   "id": "river-layer",
-   "text": "The farm's river is drawn as two shapes on the landmarks layer, not on the water layer. On the water layer compose faded its north and south ends, which the game map draws solid. It is split so that the bridge stays clear of it.",
+   "id": "farm-label-over-lake",
+   "text": "Dhalmel Farm lies over the two shore lines of the lake (water edges, not walls), as the game's map prints it over the water. Where the game prints it, it would cross the farm's west wall; inside the farm no spot is free of the lake.",
    "applies_to": {
     "box": [
-     950,
-     712,
-     1048,
-     1016
+     954,
+     885,
+     1072,
+     958
     ]
    },
    "for": [
@@ -57,17 +39,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "stables-whole-building",
-   "text": "The gold fill of the stables covers the whole building of the game map, to the cliff on the east, so the room's inner east wall (x 1491 and 1505) and the stall fence (x 1470) are hidden under it on purpose.",
+   "id": "weavers-two-leaders",
+   "text": "Weavers' Guild is one name with leaders to two buildings, as on the game's map. A label holds one leader, so the second (to room 424) is the shape weavers-e.leader in decor.svg; the level part of both is shared.",
    "applies_to": {
     "box": [
-     1430,
-     1450,
-     1530,
-     1612
+     684,
+     1535,
+     905,
+     1712
     ]
    },
    "for": [
@@ -75,17 +57,35 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
+  },
+  {
+   "id": "arches-dashed",
+   "text": "The dashed lines across two roads are the edges of the rock arches overhead, not walls: the roads run on under them.",
+   "applies_to": {
+    "box": [
+     856,
+     1408,
+     1104,
+     1680
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
   },
   {
    "id": "terrace-lines",
-   "text": "The thin double lines round Bomingo Round are the two edges of the slope down into the plaza (about 1 yalm), as the game map draws them. They are not treads.",
+   "text": "The thin double lines round Bomingo Round follow the game's map. In the data the ground slopes down there without an edge; nothing blocks the way.",
    "applies_to": {
     "box": [
-     836,
+     838,
      1278,
-     1066,
-     1415
+     1072,
+     1414
     ]
    },
    "for": [
@@ -93,16 +93,16 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "weavers-second-leader",
-   "text": "The game map forks the leader of Weavers' Guild to two houses. A label holds one leader, so the branch to the east house is leader.weavers-east in decor.svg.",
+   "id": "gold-over-floor",
+   "text": "The gold fills cover the walkable terrace of the Manustery, the rooms of the shops and the stables' yard, because the game's map fills the whole buildings there. The rooms' own thin outlines do not show under them.",
    "applies_to": {
     "box": [
-     690,
-     1550,
-     900,
+     745,
+     1085,
+     1526,
      1715
     ]
    },
@@ -111,17 +111,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   },
   {
-   "id": "port-windurst-anchor",
-   "text": "The anchor of the Port Windurst exit label is the end of the drawn road, (512, 1467), not the zone line at (723, 1385): an arrow starts on a line from its anchor, and this one has to run level out of the road's end.",
+   "id": "fountain-on-floor",
+   "text": "The fountain's green disc is a landmark over the floor: the brief lists no water there, but the game's map draws it.",
    "applies_to": {
     "box": [
-     400,
-     1440,
-     600,
-     1580
+     932,
+     1316,
+     1012,
+     1396
     ]
    },
    "for": [
@@ -129,42 +129,25 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-22"
   }
  ],
  "pending": [
   {
    "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "what": "pipeline run",
    "inputs": {
-    "drawing.svg": "98806bfb504b3475a6833dc6807321c6750e0168",
-    "edges.geojson": "29f61b00dd555390d7d4b5f490632c3bb647cf94",
+    "drawing.svg": "7318c78f14e92278b7ca68712bd6717e18fef34b",
+    "edges.geojson": "4554d1e23733aba6110a6ae4db72cc34cc77d1b6",
     "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-    "frame.json": "31107a97a991f0a9bf5442de1863c9b393bc83fb",
-    "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264",
-    "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+    "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
+    "trim.json": "5c744aa6a6261d2db47ff01067e7a33c082fc751",
+    "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
    },
    "outputs": {
-    "decor.svg": "b4a62b5b03516824c35cf48498433236aacc0b82",
-    "labels.json": "e2ec1684f7ef23204f8326234879adab5ea4de70"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pipeline run",
-   "inputs": {
-    "drawing.svg": "95ce2cd9fd7d4623723ef7df306d20b6150ea15b",
-    "edges.geojson": "29f61b00dd555390d7d4b5f490632c3bb647cf94",
-    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-    "frame.json": "31107a97a991f0a9bf5442de1863c9b393bc83fb",
-    "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264",
-    "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
-   },
-   "outputs": {
-    "decor.svg": "ff691ab3f920b301248906e470b817489633a11a",
-    "labels.json": "274e6fe101b51bd50fc0018ef3ac2b2811da0b33"
+    "decor.svg": "f06b3c2c551a06c5b579e279d54f2e5112be0737",
+    "labels.json": "7308cab705874881f383f1678c766d1e89d0ee3d"
    }
   }
  ]

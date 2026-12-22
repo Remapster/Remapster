@@ -1,10 +1,17 @@
-# Review 2, Windurst Woods
+# Review 1, map 241/0
 
-Everything asked of the cartographer and the decorator in review 1 is fixed. Two things are left, both for compose: the edge of the dark tone at Bomingo Round (F007), and the decks of the Mithra Groves having the same tone as the low ground round them.
+No fault that would send a player wrong. Five cells the game's map has shapes in and ours does not (J-2, M-13, N-13, M-14, N-14) hold only its title banner and compass rose.
 
 Unsure of:
 
-- **Decks and ground.** This came from the change of street colour I asked for (F002). The gain on the streets is worth it, but the groves lost the difference between the levels. If compose cannot darken the low ground there, a person may want the cartographer to give it a floor piece of its own colour.
-- **Compass.** The game map's compass rose is still not on our map. The style sheet lists one for every map, in the generated ornaments layer. It is no role's work, so there is no finding.
+- Dhalmel Farm: the game's map also prints the name over the lake, so the crossing shore lines may be seen as fine. I raised it as low because a free place exists beside the farm.
+- The low ground round the grove decks has the same tone as the decks, 2 to 4 yalm above it. The deck edges are drawn, so it reads well; I raised nothing.
+- Chocobo Stables: the gold also covers the closed yard east of the hall, as on the game's map, while the hall's real east wall is drawn inside it. I took that as right.
 
-Reports looked at and not raised: doors still calls `_6p9` shut, but the wall is open there on the finished map. The new island in H-10 is the bank nobody reaches.
+Reports looked at and found fine:
+
+- `reach`: all four exits can be reached. The 11 islands are ground nobody walks: yards and banks at the Manustery, the farm's mound, the space behind the Consulate, the stalls, the round ends of the Boneworkers' Guild, a strip under a grove deck.
+- `doors`: _opo is the foot of a hill, not a door. I read _6p5 as an inner door of the Consulate.
+- `lint`: the loose ends are the open deck stub, the Manustery's ramp, the auction terrace by its steps and slope, and the stables' fence.
+- `leaders`: the lines they cross are their own building's and one bank. The stables' leader ends 6 px off the data floor but well inside the building.
+- `drops`: the taller ones listed are the fountain, the tents, the cut rock arches, porches, furniture, or banks whose line runs at their other edge. I did not go through the 49 drops of 1.4 yalm or less one by one.

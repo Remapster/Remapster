@@ -4,164 +4,84 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "runner",
-   "at": "2026-12-21",
+   "at": "2026-12-22",
    "why": "after the decorator",
    "new_notes": [],
    "rounds": [
     {
      "round": 1,
-     "at": "2026-12-21",
+     "at": "2026-12-22",
      "reviewed": {
-      "decor.svg": "b4a62b5b03516824c35cf48498433236aacc0b82",
-      "drawing.svg": "98806bfb504b3475a6833dc6807321c6750e0168",
-      "labels.json": "e2ec1684f7ef23204f8326234879adab5ea4de70",
-      "map.svg": "9faa099cfe33371c348c1ef972a523a960ccffaa"
-     },
-     "sent_back": true,
-     "findings": [
-      {
-       "id": "F001",
-       "agent": "cartographer",
-       "cell": "K-4/a4",
-       "severity": "med",
-       "category": "missing",
-       "title": "two holes between deck and platform are drawn as floor"
-      },
-      {
-       "id": "F002",
-       "agent": "cartographer",
-       "cell": "G-7/b2",
-       "severity": "med",
-       "category": "readability",
-       "title": "street floor has nearly the colour of the paper"
-      },
-      {
-       "id": "F003",
-       "agent": "cartographer",
-       "cell": "E-8/c1",
-       "severity": "med",
-       "category": "wrong",
-       "title": "straight walls run through both gate towers"
-      },
-      {
-       "id": "F004",
-       "agent": "compose",
-       "cell": "E-8/c2",
-       "severity": "low",
-       "category": "wrong",
-       "title": "pale patches on level floor at the residential gate"
-      },
-      {
-       "id": "F005",
-       "agent": "cartographer",
-       "cell": "G-9/d4",
-       "severity": "low",
-       "category": "correctness",
-       "title": "outcrop's outline stops short of the bank"
-      },
-      {
-       "id": "F006",
-       "agent": "cartographer",
-       "cell": "H-10/c2",
-       "severity": "low",
-       "category": "missing",
-       "title": "inner edge of the bank south of the Manustery"
-      },
-      {
-       "id": "F007",
-       "agent": "compose",
-       "cell": "I-10/a2",
-       "severity": "med",
-       "category": "wrong",
-       "title": "dark tone of Bomingo Round ends in blocky patches"
-      },
-      {
-       "id": "F008",
-       "agent": "decorator",
-       "cell": "I-10/a2",
-       "severity": "low",
-       "category": "readability",
-       "title": "palm covers the mouth of the road east"
-      },
-      {
-       "id": "F009",
-       "agent": "decorator",
-       "cell": "D-12/d2",
-       "severity": "low",
-       "category": "correctness",
-       "title": "arrow to Port Windurst leaves the road's line"
-      }
-     ],
-     "notes": {},
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 2,
-     "at": "2026-12-21",
-     "reviewed": {
-      "decor.svg": "ff691ab3f920b301248906e470b817489633a11a",
-      "drawing.svg": "95ce2cd9fd7d4623723ef7df306d20b6150ea15b",
-      "labels.json": "274e6fe101b51bd50fc0018ef3ac2b2811da0b33",
-      "map.svg": "c5511179d0471788e04b8021c6c7b12fe65ab8b6"
+      "decor.svg": "f06b3c2c551a06c5b579e279d54f2e5112be0737",
+      "drawing.svg": "7318c78f14e92278b7ca68712bd6717e18fef34b",
+      "labels.json": "7308cab705874881f383f1678c766d1e89d0ee3d",
+      "map.svg": "be993ac035e6d61f0598752bca193b91f3a28996"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F007",
-       "agent": "compose",
-       "cell": "I-10/a2",
-       "severity": "med",
-       "category": "wrong",
-       "title": "dark tone of Bomingo Round ends in blocky patches"
-      },
-      {
-       "id": "F010",
-       "agent": "compose",
-       "cell": "K-4/d3",
+       "id": "F011",
+       "agent": "decorator",
+       "cell": "H-7/a3",
        "severity": "low",
        "category": "readability",
-       "title": "decks and the ground under them have the same tone"
+       "title": "the lake's shore lines run through the name Dhalmel Farm"
+      },
+      {
+       "id": "F012",
+       "agent": "compose",
+       "cell": "K-6/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "the inked bank wall-t156e1 breaks at a bend"
+      },
+      {
+       "id": "F013",
+       "agent": "cartographer",
+       "cell": "L-12/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the stables' outer wall is open between (1510,1502) and (1518,1515)"
+      },
+      {
+       "id": "F014",
+       "agent": "decorator",
+       "cell": "L-12/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "the stables' gold stops short of the outer wall"
       }
      ],
      "notes": {}
     }
    ],
    "end": {
-    "at": "2026-12-21",
-    "how": "review 2: no open med+",
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
     "seen": [],
     "notes": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-      "frame.json": "31107a97a991f0a9bf5442de1863c9b393bc83fb",
-      "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+      "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
+      "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
      },
      "cartographer": {
-      "edges.geojson": "29f61b00dd555390d7d4b5f490632c3bb647cf94",
+      "edges.geojson": "4554d1e23733aba6110a6ae4db72cc34cc77d1b6",
       "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-      "frame.json": "31107a97a991f0a9bf5442de1863c9b393bc83fb",
-      "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264",
-      "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+      "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
+      "trim.json": "5c744aa6a6261d2db47ff01067e7a33c082fc751",
+      "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
      },
      "decorator": {
-      "drawing.svg": "95ce2cd9fd7d4623723ef7df306d20b6150ea15b",
-      "edges.geojson": "29f61b00dd555390d7d4b5f490632c3bb647cf94",
+      "drawing.svg": "7318c78f14e92278b7ca68712bd6717e18fef34b",
+      "edges.geojson": "4554d1e23733aba6110a6ae4db72cc34cc77d1b6",
       "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-      "frame.json": "31107a97a991f0a9bf5442de1863c9b393bc83fb",
-      "trim.json": "b6d1dcd5a7833885656402c1c74dcde59eab6264",
-      "walkable.geojson": "6b5958189cc5e8e3827781a691abc5dbcb2e3fd7"
+      "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
+      "trim.json": "5c744aa6a6261d2db47ff01067e7a33c082fc751",
+      "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
      }
     }
    }
@@ -170,23 +90,18 @@
  "history": [
   {
    "by": "runner",
-   "at": "2026-12-21",
-   "what": "loop 1 started: after the decorator"
+   "at": "2026-12-22",
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 review 1: open for the roles: 3 med, 4 low, sent back from the cartographer"
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 3 low"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 review 2: open for the roles: none"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 completed: review 2: no open med+"
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }
