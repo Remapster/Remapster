@@ -489,15 +489,14 @@ class Phases(Base):
         self.assertEqual((got['lane'], x['live'], x['state'], x['s'], x['part']), ('done', False, 'due', 9.0, 1))
 
     def test_the_debriefs_copies_wait_for_places(self):
-        """They take places as role agents do: tickets with `debrief`, their root <run>/debrief, after every other."""
+        """They take places as role agents do, in the same line: tickets with `debrief`, their root <run>/debrief."""
         about = {'map': '900/0', 'role': 'cartographer', 'debrief': True, 'root': os.path.join(self.b.root, 'debrief')}
         for _ in range(2):
-            place = PL.Place(PL.folder(self.repo), dict(about), last=True)
+            place = PL.Place(PL.folder(self.repo), dict(about))
             self.addCleanup(place.close)
         got = self.summary(True, state='debrief', debrief={'state': 'running', 'part': 1, 'start': ago(5), 'asked': 4,
                                                           'answered': 1})
         self.assertEqual((got['phases']['debrief']['waiting'], got['queue'], got['waiting']), (2, None, None))
-        self.assertTrue(place.name.startswith('2-'))
         place.turn(4)                                     # one has its place: it counts as at work
         self.assertEqual(ui.runs_json(self.listed)['places']['working'], 1)
 
