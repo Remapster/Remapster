@@ -543,6 +543,21 @@ sys.exit(cells.picker(['blocks', *sys.argv[3:]]))
         self.assertIn('C-1_D-2: texture:L0: FileNotFoundError', r.stdout)
         self.assertEqual(self.there(), {'A-1_B-2': self.FULL, 'C-1_D-2': ['height.L0.webp', 'map.webp', 'sheet.webp']})
 
+    def test_the_map_pictures_keep_their_pixels(self):
+        """map and roles are WebP at the least effort, and lossless: the pixels they were cut with."""
+        code = """
+import cells, numpy as np
+from PIL import Image
+a = np.random.default_rng(2).integers(0, 255, (96, 128, 3), np.uint8)
+for label in ('map', 'roles'):
+    cells.save(Image.fromarray(a), label + '.webp', label)
+    with Image.open(label + '.webp') as im:
+        assert (np.asarray(im.convert('RGB')) == a).all(), label
+"""
+        r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True,
+                           cwd=os.path.join(self.box, 'skill'))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
     def test_windows(self):
         """Few 2 by 2 windows, each in the grid, that show every cell."""
         rnd = random.Random(5)

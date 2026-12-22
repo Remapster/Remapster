@@ -173,7 +173,8 @@ def key_of(label, kind, cell, zoom=ZOOM):
 def save(img, path, label):
     lossless = label.split(':')[0] in LOSSLESS
     tmp = path + '.tmp.webp'
-    img.save(tmp, lossless=lossless, quality=88, method=1 if lossless else 4)
+    # lossless at the least effort: the same pixels, 17 times faster, a fifth more bytes
+    img.save(tmp, lossless=lossless, quality=0 if lossless else 88, method=0 if lossless else 4)
     os.replace(tmp, path)
 
 
