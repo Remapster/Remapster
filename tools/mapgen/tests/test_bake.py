@@ -128,6 +128,46 @@ class FloodTests(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE_RECAST, 'Recast not fetched (python -m tools.mapgen build-recast)')
+class ReachOffTests(unittest.TestCase):
+    """Zones with three or more maps: no flood, every floor counts, and floors over each other keep their levels."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = self.tmp.name
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def floors(self, soup):
+        """{level: its floor} as walkable.geojson has it, and frame.json's levels."""
+        b = run(self.root, soup, reach='off')
+        out = {}
+        for f in kinds(b, 'walkable'):
+            out.setdefault(f['properties']['level'], []).append(f['geometry'])
+        return {k: shapely.union_all(v) for k, v in out.items()}, b.frame()['levels']
+
+    def test_bridge_is_a_level_of_its_own(self):
+        """A bridge from ledge to ledge over a hall: the ledges and the hall are the lowest floor, as without the bridge,
+        and nothing under it is lost."""
+        hall = Soup().floor(0, 0, 30, 30, 0).block(0, 30, 30, 36, 0, 5).block(0, -6, 30, 0, 0, 5)
+        without, _ = self.floors(hall)
+        got, levels = self.floors(hall.floor(12, 0, 17, 30, 5))
+        self.assertEqual([x['level'] for x in levels], [0, 1])
+        self.assertLess(got[0].symmetric_difference(without[0]).area, 0.5)
+        self.assertAlmostEqual(got[1].area, 150, delta=8)
+        self.assertAlmostEqual(levels[1]['h'][0], 5, delta=0.2)
+        self.assertLess(got[1].difference(got[0]).area, 0.5)
+
+    def test_floor_nobody_reaches_stays(self):
+        """Two rooms with no way between them and no entry: both are floor, on one level."""
+        got, levels = self.floors(Soup().floor(0, 0, 10, 10, 0).floor(20, 0, 30, 10, 8))
+        self.assertEqual([x['level'] for x in levels], [0])
+        self.assertAlmostEqual(got[0].area, 200, delta=2)
+
+    def test_three_storeys(self):
+        got, _ = self.floors(Soup().floor(0, 0, 20, 20, 0).floor(0, 0, 20, 20, 5).floor(0, 0, 12, 20, 10))
+        self.assertEqual({k: round(g.area, -1) for k, g in got.items()}, {0: 400, 1: 400, 2: 240})
+
+
 class EdgeTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

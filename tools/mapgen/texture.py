@@ -158,13 +158,16 @@ class Drawing:
         return not ((hi[:, 0] >= view[0] - pad) & (lo[:, 0] <= view[0] + view[2] + pad)
                     & (hi[:, 1] >= view[1] - pad) & (lo[:, 1] <= view[1] + view[2] + pad)).any()
 
-    def _draw(self, size, view, cut):
+    def _draw(self, size, view, cut, data=True):
+        """Draw a window; `data` False leaves out the float attachment (heights, mask, ids), which `picture` does not
+        read: 16 of the 24 bytes a pixel takes on the GPU (1 GB of an 8192 px target)."""
         ctx, prog = self.ctx, self.prog
-        if self.target is None or self.target[0].size != (size, size):
+        if self.target is None or self.target[0].size != (size, size) or (self.target[1] is not None) != data:
             self._drop_target()
-            colour, data = ctx.texture((size, size), 4), ctx.texture((size, size), 4, dtype='f4')
+            colour = ctx.texture((size, size), 4)
+            extra = ctx.texture((size, size), 4, dtype='f4') if data else None
             depth = ctx.depth_texture((size, size))
-            self.target = colour, data, depth, ctx.framebuffer([colour, data], depth)
+            self.target = colour, extra, depth, ctx.framebuffer([colour] + ([extra] if data else []), depth)
         colour, data, _, fbo = self.target
         prog['view'].value = (view[0], view[1], view[2], 0.0)
         fbo.use()
@@ -202,12 +205,19 @@ class Drawing:
     def picture(self, size, view=(0.0, 0.0, 512.0), cut=None):
         """(rgb, where an opaque surface is drawn) of a window: `window` without the heights, a fifth of the bytes to
         fetch from the GPU."""
-        colour, _ = self._draw(size, view, cut)
+        colour, _ = self._draw(size, view, cut, data=False)
         px = np.frombuffer(colour.read(), np.uint8).reshape(size, size, 4)[::-1]
         covered = px[..., 3] > 0
         rgb = px[..., :3].copy()
         rgb[~covered] = BACKGROUND
         return rgb, covered
+
+    def heights(self, size, view=(0.0, 0.0, 512.0), cut=None):
+        """The heights of `window` alone (float32, NaN where nothing is drawn): no colour, mask or ids fetched and
+        kept beside them, 1.3 GB of memory at 8192 px instead of 2.5."""
+        _, data = self._draw(size, view, cut)
+        d = np.frombuffer(data.read(), np.float32).reshape(size, size, 4)[::-1]
+        return np.where(d[..., 2] > 0.5, d[..., 0], np.float32(np.nan))
 
     def window(self, size, view=(0.0, 0.0, 512.0), cut=None):
         """What `render` returns, of a window."""
@@ -224,7 +234,8 @@ class Drawing:
 
     def _drop_target(self):
         for t in self.target or ():
-            t.release()                               # a tile's buffers are 1.6 GB at 8192 px
+            if t is not None:
+                t.release()                       # a tile's buffers are 0.5 GB at 8192 px, 1.6 GB with the data
         self.target = None
 
     def release(self):
@@ -405,36 +416,41 @@ def build(bundle, client):
     drawing = None
     try:
         drawing = Drawing(placed, lookup, frame, ctx)            # the same meshes for every level: only the cut differs
-        for lev in levels + [None]:
-            name = 'texturemap.full' if lev is None else f'texturemap.L{lev}'
-            cut = None if lev is None else np.load(bundle.path('render', f'cut_L{lev}.npy'))
-            fg = None if cut is None else cut.shape[0]
-            drawn = None if cut is None else np.zeros((fg, fg), bool)     # drawn at all, on the cut's grid
+        with imgio.Encoders() as encoders:                       # one level's maps encode while the next is drawn
+            finish = []
+            for lev in levels + [None]:
+                name = 'texturemap.full' if lev is None else f'texturemap.L{lev}'
+                cut = None if lev is None else np.load(bundle.path('render', f'cut_L{lev}.npy'))
+                fg = None if cut is None else cut.shape[0]
+                drawn = None if cut is None else np.zeros((fg, fg), bool)     # drawn at all, on the cut's grid
 
-            def part(x, y, w, h, cut=cut, drawn=drawn):
-                nonlocal t_render
-                t1 = time.time()
-                view = (512 * x / g, 512 * y / g, 512 * w / g)
-                if drawing.empty(view, w):
-                    return None
-                rgb, covered = drawing.picture(w, view, None if cut is None else tile_cut(cut, g, x, y, w, h))
-                t_render += time.time() - t1
-                if drawn is not None:
-                    step = g // fg
-                    oy, ox = -y % step, -x % step
-                    seen = covered[oy::step, ox::step]
-                    r0, c0 = (y + oy) // step, (x + ox) // step
-                    drawn[r0:r0 + seen.shape[0], c0:c0 + seen.shape[1]] = seen
-                return rgb if covered.any() else None
+                def part(x, y, w, h, cut=cut, drawn=drawn):
+                    nonlocal t_render
+                    t1 = time.time()
+                    view = (512 * x / g, 512 * y / g, 512 * w / g)
+                    if drawing.empty(view, w):
+                        return None
+                    rgb, covered = drawing.picture(w, view, None if cut is None else tile_cut(cut, g, x, y, w, h))
+                    t_render += time.time() - t1
+                    if drawn is not None:
+                        step = g // fg
+                        oy, ox = -y % step, -x % step
+                        seen = covered[oy::step, ox::step]
+                        r0, c0 = (y + oy) // step, (x + ox) // step
+                        drawn[r0:r0 + seen.shape[0], c0:c0 + seen.shape[1]] = seen
+                    return rgb if covered.any() else None
 
-            imgio.write_parts(bundle.cache, name, (g, g), 3, part, {
-                'frame': 'frame.json', 'grid': g, 'px_per_yalm': round(ppy, 4), 'level': lev,
-                'cut': None if lev is None else {'above': frame['params']['cut_above'], 'smooth_yalm': 2.0},
-                'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen texture'}}, BACKGROUND)
-            if drawn is None:
-                continue
-            floor = fill_mask(union([f for f in walk if f['properties']['level'] == lev], {'walkable'}), fg)
-            out[f'L{lev}_walkable_drawn'] = round(float((drawn & floor).sum() / max(floor.sum(), 1)), 4)
+                finish.append(imgio.start_parts(bundle.cache, name, (g, g), 3, part, {
+                    'frame': 'frame.json', 'grid': g, 'px_per_yalm': round(ppy, 4), 'level': lev,
+                    'cut': None if lev is None else {'above': frame['params']['cut_above'], 'smooth_yalm': 2.0},
+                    'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen texture'}},
+                    encoders, BACKGROUND, imgio.TEXTURE, imgio.SMALL))
+                if drawn is None:
+                    continue
+                floor = fill_mask(union([f for f in walk if f['properties']['level'] == lev], {'walkable'}), fg)
+                out[f'L{lev}_walkable_drawn'] = round(float((drawn & floor).sum() / max(floor.sum(), 1)), 4)
+            for f in finish:
+                f()
     finally:
         if drawing is not None:
             drawing.release()

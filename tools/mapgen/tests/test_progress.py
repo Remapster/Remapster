@@ -43,6 +43,8 @@ class Base(unittest.TestCase):
         self.top = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.top, ignore_errors=True)
         self.box, self.root = os.path.join(self.top, 'agent-in'), self.top
+        with open(os.path.join(self.top, 'local.settings.json'), 'w') as fh:
+            json.dump({'agentPlaces': os.path.join(self.top, 'agents')}, fh)      # not the machine's: it has the limits
         self.put('out/drawing.svg', drawing(1000))
         SG.init(self.box, 'the sandbox as the role gets it', ['/views/**/*.png'])
         self.bin = os.path.join(self.top, 'bin')
@@ -58,7 +60,7 @@ class Base(unittest.TestCase):
         self.timer = self.make()
 
     def make(self, model='small'):
-        return P.Timer({'root': self.root, 'folder': self.box, 'role': 'cartographer', 'round': 1, 'part': 1,
+        return P.Timer({'root': self.root, 'repo': self.top, 'folder': self.box, 'role': 'cartographer', 'round': 1, 'part': 1,
                         'stem': 'cartographer-r1', 'base': SG.head(self.box), 'model': model},
                        tempfile.mkdtemp(dir=self.top), lambda: self.alive)
 

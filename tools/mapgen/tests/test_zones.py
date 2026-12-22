@@ -90,6 +90,13 @@ class ImageTests(TempDir):
         a = rgba(64, 64)
         self.assertEqual(imgio.encode(a), imgio.encode(a.copy()))
 
+    def test_texture_setting_keeps_the_pixels(self):
+        """The texture maps' faster setting changes the bytes only."""
+        a = rgba(64, 64)[..., :3].copy()
+        imgio.write_parts(self.d, 'pic', a.shape[:2], 3, lambda x, y, w, h: a[y:y + h, x:x + w], META,
+                          webp=imgio.TEXTURE)
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'pic')[0], a)
+
     def test_sidecar_is_sorted_json(self):
         imgio.write_image(self.d, 'pic', rgba(4, 4), META)
         with open(os.path.join(self.d, 'pic.json')) as fh:
@@ -165,6 +172,49 @@ class TileTests(TempDir):
         side = imgio.write_parts(self.d, 'pic', a.shape[:2], 3, lambda x, y, w, h: a[y:y + h, x:x + w], META, (1, 2, 3))
         self.assertNotIn('empty', side)
         self.assertEqual(len(side['tiles']), 6)
+
+    def test_small_files(self):
+        """A picture written in small files (4 px stands for SMALL) reads, crops and shrinks as one written whole, also
+        one that would fit in one file (a town's texture map); a part known to be empty is listed once."""
+        paper = (250, 248, 240)
+        for shape in ((40, 33), (12, 10)):
+            a = rgba(*shape)[..., :3].copy()
+            a[:8, 4:8] = paper
+            side = imgio.write_parts(self.d, 'pic', shape, 3, lambda x, y, w, h: a[y:y + h, x:x + w], META, paper,
+                                     small=4)
+            self.assertLessEqual(max(max(t['w'], t['h']) for t in side['tiles']), 4)
+            self.assertEqual(side['empty']['tiles'], [[4, 0, 4, 4], [4, 4, 4, 4]])
+            np.testing.assert_array_equal(imgio.read_image(self.d, 'pic')[0], a)
+            np.testing.assert_array_equal(np.asarray(imgio.crop(self.d, 'pic', (3, 5, 9, 11))),
+                                          np.asarray(imgio.Image.fromarray(a).crop((3, 5, 9, 11))))
+            np.testing.assert_array_equal(np.asarray(imgio.reduced(self.d, 'pic', 2)),
+                                          np.asarray(imgio.Image.fromarray(a).reduce(4)))     # no more than a file
+            imgio.remove_image(self.d, 'pic')
+        side = imgio.write_parts(self.d, 'pic', (40, 33), 3, lambda x, y, w, h: None if (x, y) == (16, 0) else
+                                 np.zeros((h, w, 3), np.uint8), META, paper, small=4)
+        self.assertEqual(side['empty']['tiles'], [[16, 0, 16, 16]])
+
+    def test_images_sharing_encoders(self):
+        """Images started on one Encoders are drawn now and finished later: a sidecar comes with its finish, and each
+        image reads back as drawn."""
+        a = rgba(32, 48)[..., :3].copy()
+        b = a[::-1].copy()
+        with imgio.Encoders() as encoders:
+            done = [imgio.start_parts(self.d, n, p.shape[:2], 3, lambda x, y, w, h, p=p: p[y:y + h, x:x + w], META,
+                                      encoders, (1, 2, 3)) for n, p in (('a', a), ('b', b))]
+            self.assertNotIn('a.json', self.files())
+            for f in done:
+                f()
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'a')[0], a)
+        np.testing.assert_array_equal(imgio.read_image(self.d, 'b')[0], b)
+
+    def test_a_failed_encode_of_shared_encoders_is_told(self):
+        a = rgba(32, 48)[..., :3].copy()
+        with mock.patch.object(imgio, 'encode', side_effect=MemoryError), self.assertRaises(MemoryError):
+            with imgio.Encoders() as encoders:
+                imgio.start_parts(self.d, 'a', a.shape[:2], 3, lambda x, y, w, h: a[y:y + h, x:x + w], META,
+                                  encoders, (1, 2, 3))()
+        self.assertNotIn('a.json', self.files())
 
     def test_all_empty(self):
         side = imgio.write_parts(self.d, 'pic', (32, 48), 3, lambda *a: None, META, (9, 8, 7))

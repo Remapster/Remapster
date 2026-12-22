@@ -8,6 +8,7 @@ line each under Done, SPEC 29), never the art, check output or any earlier attem
 same data writes the same file. It is generated, so it is not committed. Every position is in px of the 2048 px map,
 the drawing roles' one space (SPEC 25), and every area in yalm²; the data is in map units, converted here.
 """
+import json
 import math
 import os
 import re
@@ -488,6 +489,33 @@ def zone_title(frame, repo):
     return zone_name(repo, frame['zone']) or f'Zone {frame["zone"]}'
 
 
+def other_maps(bundle, repo='.'):
+    """Where the map meets the others of its zone (the cut's connections.json): the section's lines. None for a zone that
+    is not cut and one whose collision is all one map's. svgq reach reads the table."""
+    p, me = os.path.join(os.path.dirname(bundle.cache), 'connections.json'), bundle.map.split('/')[-1]
+    if '/' not in bundle.map or not os.path.exists(p):
+        return []
+    with open(p, encoding='utf-8') as fh:
+        found = [c for c in json.load(fh)['connections'] if me in c['px']]
+    if not found:
+        return []
+    from . import zonefile
+    zone = bundle.map.split('/')[0]
+    names = {m['id']: m.get('name') for m in (zonefile.load(zone, repo) or {'maps': []})['maps']}
+
+    def beyond(m):
+        return 'a place on no map' if m is None else f'{zone}/{m}' + (f' ({names[m]})' if names.get(m) else '')
+    out = ['', '## Ways to the other maps', '', 'Where people walk from this map to another map of the zone, measured from '
+           'the floor of both. This map\'s data stops there: a straight edge of the floor at such a place is where the data '
+           'was cut, not a wall. `at` is the middle of the way at the cut. `mg view` with `--of zone` shows what lies beyond.',
+           '', '| leads to | kind | at (px) | width (yalm) | height (yalm) |', '|---|---|---|---|---|']
+    for c in found:
+        kind = c['kind'] + (f' {c["box"]}' if c.get('box') else '')
+        out.append(f'| {", ".join(beyond(m) for m in c["maps"] if str(m) != me)} | {kind} | '
+                   f'({c["px"][me][0]}, {c["px"][me][1]}) | {c["width"]} | {c["at"][2]} |')
+    return out
+
+
 def text(bundle, repo='.'):
     frame = bundle.frame()
     s = frame['s']
@@ -556,6 +584,7 @@ def text(bundle, repo='.'):
         if pr.get('role') == 'residential':
             dest = 'the Mog House (residential)'
         lines.append(f'| {pr["rid"]} | {dest} | {pr.get("angle", "-")} | {_at(f["geometry"])} |')
+    lines += other_maps(bundle, repo)
     doors = sorted((f for f in ff if f['properties']['kind'] == 'door'), key=lambda f: f['id'])
     if doors:                                     # a field has none: no word of them
         lines += ['', '## Doors', '', f'{len(doors)} doors. Each needs an opening in the wall or the room\'s outline, as wide '

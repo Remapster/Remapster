@@ -188,7 +188,29 @@ class Runs(TR.Claude):
     """`mapgen run` with a stand-in for claude, one place on the machine."""
     def setUp(self):
         super().setUp()
+        self.mgs = []
         put(self.root, maxAgents=1)
+
+    def tearDown(self):
+        """What the test left running ends here, while its folder is there. In a cleanup it is gone, and with it
+        `agentPlaces`: PL.look then has the machine's own folder, and the sessions there are real."""
+        for p in self.mgs:                                  # first: one that waits would start a session now
+            p.kill()
+            p.wait()
+            p.stdout.close()
+        top = PL.folder(self.root)
+        self.assertEqual(top, os.path.join(self.root, 'agents'))
+        for x in PL.look(self.root)['working']:
+            if x.get('session'):                            # the other tickets are of this process
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(x['pid'], signal.SIGKILL)
+        super().tearDown()
+
+    def mg(self, root=None):
+        """`mapgen run` as a process of its own; tearDown ends it."""
+        p = subprocess.Popen([sys.executable, '-c', STEP, root or self.root], cwd=TR.REPO, stdout=subprocess.PIPE, text=True)
+        self.mgs.append(p)
+        return p
 
     def at(self):
         got = PL.look(self.root)
@@ -253,7 +275,7 @@ class Runs(TR.Claude):
 
     def test_a_run_killed_while_it_waits_goes_on_later(self):
         busy = PL.take(self.root, {'map': '1'})
-        p = subprocess.Popen([sys.executable, '-c', STEP, self.root], cwd=TR.REPO, stdout=subprocess.PIPE, text=True)
+        p = self.mg()
         until(lambda: self.at()[1])
         p.kill()
         p.communicate()
@@ -266,7 +288,6 @@ class Runs(TR.Claude):
     def test_runs_of_other_workspaces_count(self):
         """Three `mapgen run`, each a process on a checkout of its own: two sessions at once, then the third."""
         slow = self.flag('slow')
-        self.addCleanup(lambda: [os.killpg(x['pid'], signal.SIGKILL) for x in PL.look(self.root)['working']])
         others = []
         for _ in range(2):
             o = TR.Base('setUp')
@@ -277,8 +298,7 @@ class Runs(TR.Claude):
         roots = [self.root] + [o.root for o in others]
         for r in roots:
             put(r, maxAgents=2, agentPlaces=PL.folder(self.root))
-        ps = [subprocess.Popen([sys.executable, '-c', STEP, r], cwd=TR.REPO, stdout=subprocess.PIPE, text=True)
-              for r in roots]
+        ps = [self.mg(r) for r in roots]
         until(lambda: [len(x) for x in self.at()] == [2, 1])
         until(lambda: sum(p.poll() is not None for p in ps) == 2)            # their mg is done, the sessions stay
         time.sleep(1.2)
@@ -471,7 +491,7 @@ class Retries(Runs):
         self.crash()
         PL.let_go(self.root, os.path.abspath(self.b.root))
         busy = PL.take(self.root, {'map': 'busy'})
-        p = subprocess.Popen([sys.executable, '-c', STEP, self.root], cwd=TR.REPO, stdout=subprocess.PIPE, text=True)
+        p = self.mg()
         until(lambda: self.at()[1])
         p.kill()
         p.communicate()
@@ -642,13 +662,12 @@ class Limits(Retries):
         self.limit(60)
         self.step(launcher=self.how)
         self.finished()
-        run = lambda: subprocess.Popen([sys.executable, '-c', STEP, self.root], cwd=TR.REPO, stdout=subprocess.PIPE, text=True)
-        p = run()
+        p = self.mg()
         until(lambda: self.at()[1])
         p.kill()
         p.communicate()
         self.assertEqual(self.at()[1], [])
-        p = run()                                           # a step of `mapgen wait`: it waits for the same reset
+        p = self.mg()                                       # a step of `mapgen wait`: it waits for the same reset
         until(lambda: self.at()[1])
         time.sleep(1.2)
         self.assertEqual((p.poll(), self.met(), len(self.e()['failed_launches'])), (None, 1, 1))

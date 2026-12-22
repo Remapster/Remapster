@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 
 import numpy as np
 from PIL import Image
@@ -533,6 +534,26 @@ class Filters(Base):
         self.assertEqual(line, {'map': '900/0', 'role': 'cartographer', 'round': 2, 'tool': 'crop',
                                 'types': ['texture:L0', 'original'], 'box': [940, 940, 1080, 1080], 'zoom': 2,
                                 'preset': 'dark', 'values': {**X.PRESETS['dark'][0], 'gamma': 3.0}})
+
+    def test_use_log_of_the_zone_reviewer(self):
+        """Its folder holds no single map's frame.json: the line names it all the same, and nothing is raised."""
+        run = os.path.join(self.dir, 'zone')
+        box = os.path.join(run, 'review-in')
+        os.makedirs(box)
+        with open(os.path.join(run, 'run.json'), 'w') as fh:
+            json.dump({'roles': {'zone-reviewer': {'runs': [{'round': 1}]}}}, fh)
+        filt = SimpleNamespace(record={'preset': 'dark', 'values': {}})
+        X.log_use(run, box, 'view', '900/2', filt)                        # no manifest: nobody's
+        with open(os.path.join(box, 'MANIFEST.txt'), 'w') as fh:
+            fh.write('# review-in\n# role: zone-reviewer\n')
+        X.log_use(run, box, 'view', '900/2', filt)
+        with open(os.path.join(run, 'run.json'), 'w') as fh:
+            fh.write('{')
+        X.log_use(run, box, 'view', '900/2', filt)                        # a torn run.json: the role without its round
+        with open(os.path.join(run, X.USES)) as fh:
+            got = [json.loads(x) for x in fh]
+        self.assertEqual([(x['role'], x['round'], x['map']) for x in got],
+                         [(None, None, '900/2'), ('zone-reviewer', 1, '900/2'), ('zone-reviewer', None, '900/2')])
 
 
 class MissingData(Base):
