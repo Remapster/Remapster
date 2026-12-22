@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "ededabe4ce4300b23b10398e93a11aa2996c0de9",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "35fa94308cbc55c753b0610798e7be9a125ffd58",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-shaft",
+   "text": "The middle of the round hall is left without floor on purpose: it is an open shaft down to map 9/4. The game's map draws a plain full circle. The walk is a ledge along the north and east wall from the northwest to the southeast passage. A second ledge joins the two southwest passages. The two ledges do not meet on this map: along the west and the south wall the shaft reaches the wall.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pits",
+   "text": "The square in the middle of three rooms is a pit with a low rim, open to map 9/4, so it has no floor. The game's map does not draw them. The doors _i9u, _i9v and _i9w lie flat at these pits (16 by 16 yalm slabs at floor height), not in a wall; svgq doors reports a wall through each, and no opening is needed.",
+   "applies_to": {
+    "box": [
+     964,
+     900,
+     1148,
+     1148
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "lift-rooms",
+   "text": "Four rooms are lift shafts (@097, @098, @099, @09a), centres (1056,864), (1184,1056), (864,1056), (992,1184). The pictures show no floor there. They are drawn as rooms with floor, as in the game's map, with their outline from the thin wall line. A lift landmark would help.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "room-walls",
+   "text": "The game's map draws each block as one open square with a small cross. The geometry has four rooms per block with narrow doorways, and that is drawn. The two west rooms north and south of y 1024 have solid wall between them. The two north rooms of that block join by a wide passage without a door.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-end",
+   "text": "Walls end at the zone line (y 1232). The way beyond is context, straight on to y 1293, and fades there, as the game's map fades it. The data's bend east past the line, to x 832, is left out on purpose: nobody walks there and it would point away from the exit. Small pillars along the corridor are left out.",
+   "applies_to": {
+    "box": [
+     752,
+     1216,
+     836,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "ededabe4ce4300b23b10398e93a11aa2996c0de9",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "35fa94308cbc55c753b0610798e7be9a125ffd58",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   },
+   "outputs": {
+    "drawing.svg": "e5f36d38647fccbe288fc9d1f5ba4426797c48c3"
+   }
+  }
+ ]
+}
