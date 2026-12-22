@@ -1,0 +1,203 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.notes.json": "5ff92bbc30caa1423200c437bc7c3b2691e4f626",
+    "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+    "trim.json": "0e90ef689f7ce5ae42ee89bcddd8f90336ab5732",
+    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-passages",
+   "text": "Note rock-passages: the two covered passages (box 784 763 904 836 and box 1255 663 1336 715) are drawn as the game's map draws them: land colour, no floor, thin side lines, no line across the mouths. The street runs through them, so the reach check calls the middle and east harbour cut off from the west; they are joined for a player. Do not fill them, and put no water there.",
+   "applies_to": {
+    "box": [
+     744,
+     650,
+     1345,
+     872
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "islets",
+   "text": "Note islets: the five islets of the game's map (near 160,1195; 685,1135; 890,1312; 907,1447; 1720,1710) are outlined with no floor: keep them in land colour, without water. All five are also in the data. The one near 890,1312 is moved 8 px east and 3 px south, clear of the cape, as the game's map has it.",
+   "applies_to": {
+    "box": [
+     131,
+     1110,
+     1754,
+     1734
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "land-no-floor",
+   "text": "The capes, the far shores, the two rafts, the two ringed jetties with their stone pillars and the lighthouse islet are outlined without floor, as the game's map gives them the land colour: nobody reaches them. No water inside their outlines. The thin line beside each raft is a floating pole.",
+   "applies_to": {
+    "box": [
+     339,
+     1223,
+     1561,
+     1964
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "river",
+   "text": "Blacktea River runs between the two bank lines down to the street bridge at y 758 to 778. The line at y 633 is the waterfall's brink, a drop of about 9 yalm. The game's map draws a narrow bar across the river near y 585 to 600; the data has only water there, so it is left out.",
+   "applies_to": {
+    "box": [
+     1114,
+     192,
+     1312,
+     758
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "orastery",
+   "text": "The terrace is floor-L1 with the two outside stairs, x 548 to 559 and x 644 to 656. The stairs are open at the north; their inner sides end at y 888, where the stairs reach the terrace, so the gap below that is the way on. The thin outline under it is the hall, room 411; the dashed line is the hall's ground wall under the terrace, open at door _6o2. The oval is the tower's base wall. The half ring in the south is street as on the game's map, reached only through door _6o2; the line at y 872 is a wall.",
+   "applies_to": {
+    "box": [
+     474,
+     790,
+     756,
+     1036
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ships",
+   "text": "The four ships are whole hulls of floor, also where the cabins are empty hull, so that no water shows inside. The thin outlines are the shop rooms 412 and 413, open to their gangways. No door is listed there: the entrances have none.",
+   "applies_to": {
+    "box": [
+     368,
+     935,
+     1100,
+     1242
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "airship",
+   "text": "The pier's end is open at door _6os, where the airship docks. The square past it is the airship's cabin, room 416, with floor and no way drawn to it: it needs its landmark or name to make sense. The game's map leaves it out.",
+   "applies_to": {
+    "box": [
+     1656,
+     930,
+     1806,
+     1022
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "agency-stair",
+   "text": "The strip on the north-east side of the air travel agency is an outside stair, open at the north-west and closed at the far end.",
+   "applies_to": {
+    "box": [
+     1638,
+     792,
+     1693,
+     842
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "consulate-garden",
+   "text": "The line round the consulate is its garden wall, the shape the game's map fills as the building. Nobody walks between it and room 410.",
+   "applies_to": {
+    "box": [
+     622,
+     633,
+     736,
+     748
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "closed-warehouses",
+   "text": "The three warehouses are closed blocks without doors: nobody goes in. The narrow ground between the third and the cliff is floor on purpose.",
+   "applies_to": {
+    "box": [
+     395,
+     625,
+     948,
+     839
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "cartographer.notes.json": "5ff92bbc30caa1423200c437bc7c3b2691e4f626",
+    "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+    "trim.json": "0e90ef689f7ce5ae42ee89bcddd8f90336ab5732",
+    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+   },
+   "outputs": {
+    "drawing.svg": "832107223c3a2597c4bbfefc888b9199acd9ba7e"
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# Port Windurst, map 240/0, round 1
+
+## Notes
+- **rock-passages**: done. Both passages have the land colour and thin side lines, as on the game's map. The game's map also has a very faint line at the mouths; left out, as no line should cross a way.
+- **islets**: done. The game's map has five, all five also in the data; no islet was found that only the game's map has. The one by the west cape is moved a little east to stand clear.
+- **F002 (keep)**: the ground behind the third warehouse is drawn, with the cliff line round it.
+
+## Moved or left out on purpose
+- Shores follow the foot of the cliff at the water, so rock rims count as floor, as on the game's map.
+- The nooks in the Orastery's two pools are smoothed to plain arcs.
+- Left out: the straight ends of the terrain, crates, supports under the half ring, counters, and a scrap of the airship's gangway (1726 to 1740, 1013 to 1027).
+- The ground strips under the Orastery's terrace, beside the hall, have no outline of their own: they lie under the terrace.
+- Rafts, jetties and the lighthouse have no floor: the game's map draws them as land.
+
+## Unsure
+- The bar across the river near y 590 on the game's map is not in the data and not drawn.
+- The end of the airship pier is open for door _6os; the game's map closes it.
+- The inner sides of the Orastery's stairs end at y 888, where the heights become level; the earlier drawing ran them to y 904.
+- `reach` reports the east exits as cut off. That comes from the passages having no floor.
