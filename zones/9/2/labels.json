@@ -1,0 +1,65 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1280.16,
+          815.84
+        ]
+      },
+      "arrow": {
+        "angle": 270.0,
+        "gap": 46,
+        "length": 100
+      },
+      "id": "exit.zone_line:z092",
+      "label": {
+        "align": "left",
+        "offset": [
+          75.8,
+          -165
+        ],
+        "text": "Beaucedine Glacier",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 111
+      },
+      "note": "gamemap: printed at (1490, 706), left edge 1356, spelled Beaucedine (exits.json has Beaucidine). Two lines there lie across the grid line at y 704, so it sits in the row above, beside the arrow as printed",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "id": "shaft.lift",
+      "type": "callout",
+      "anchor": {
+        "map": [
+          1028,
+          1020
+        ]
+      },
+      "label": {
+        "text": "Lift",
+        "offset": [
+          101,
+          -98
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            70,
+            -70
+          ]
+        ],
+        "shape": "straight",
+        "start": "none"
+      },
+      "note": "brief: lift @091, down to map 9/0. Not on the game's map; added because it is the only way on from here. Placed in the empty square north-east of the shaft with a leader: no room in the shaft"
+    }
+  ],
+  "units": "px"
+}
