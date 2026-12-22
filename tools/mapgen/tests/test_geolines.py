@@ -465,6 +465,19 @@ class Kept(unittest.TestCase):
         self.assertEqual(len(os.listdir(self.tmp.name)), W.KEPT)
 
 
+class CutOverKept(unittest.TestCase):
+    def test_what_keep_spares_stands_over_the_cut(self):
+        frame = {'s': 1.0, 'record': {'off_x': 0.0, 'off_y': -512.0}}
+        x = np.array([(100, 100, 5), (140, 100, 5), (100, 140, 5)], float)
+        cut = np.full((512, 512), 2.0, np.float32)
+        for spared, foot, want in ((1, -3, 5.0 + D.KEPT_OVER), (0, -3, 2.0), (1, 3, 2.0)):      # a roof, its foot over the cut
+            low = SimpleNamespace(xnh=np.r_[x, [(140, 140, foot)]], tri=np.array([[0, 1, 2], [1, 3, 2]]), blend=False)
+            got = D.lifted(cut, [low], [np.array([[0, spared]] * 2)], frame)
+            self.assertAlmostEqual(float(got[512 - 110, 110]), want, places=4)
+            self.assertEqual(float(got[10, 10]), 2.0)
+        self.assertIsNone(D.lifted(None, [], [], frame))
+
+
 class SurfaceBlocks(unittest.TestCase):
     """Candidate pairs are tested in blocks (all at once, 235 and 230 took over 10 GB); the block size changes no
     answer."""
