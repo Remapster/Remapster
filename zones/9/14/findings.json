@@ -59,6 +59,38 @@
     "J-9": "corridor and rubble unchanged; the context piece past x 1280 still has its hard edge (F002)"
    },
    "summary": "The map is sound and reads well: rooms, doors, corridors and the great hall follow the data and the game's map, and every place can be reached. The drop marks now lead into their floor openings. Only a low blemish for compose is left, the hard-edged end of the southeast corridor."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:28Z",
+   "reviewed": {
+    "decor.svg": "2f2970bf5a6ad70bfd4528a80e97ac88e417d3f9",
+    "drawing.svg": "ac3f79393ad19a19ce91e108513f12f998dd2cf7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4cc33c7a610bab087c962fa7421fce056d6ff426"
+   },
+   "coverage": {
+    "F-6": "room, narrow south door and drop mark clean",
+    "F-7": "end room and corridor mouth clean",
+    "G-6": "rooms, doors, bent corridor and both drop marks clean",
+    "G-7": "hall's middle now without floor; the way to 9/13 that reach names at (902, 928) is a door 16 yalm higher, the wall is solid here in 3D",
+    "H-6": "four rooms, their doors and both drop marks clean",
+    "H-7": "north terrace's floor fills its parapet exactly, both doorways open onto it, open middle without floor",
+    "I-6": "rooms, bent corridor and both drop marks clean",
+    "I-7": "end room clean; the hall's east side is empty behind its wall, as it should be",
+    "J-6": "both rooms, their doors and the drop mark clean",
+    "J-7": "corridor and end room clean",
+    "F-9": "warp room and its raised platform clean",
+    "G-9": "the two loose ends lint names run beside the platform's steps and are right; corridor clean",
+    "G-8": "landing has floor and stays open north to the stairs; the context piece there ends hard (F002)",
+    "H-8": "south terrace's floor fills its parapet, both corridors open onto it, the hall's middle has no floor",
+    "H-9": "both corridors turn and join cleanly",
+    "I-8": "mirror of G-8: landing open north to the stairs; its context piece ends hard too (F002)",
+    "I-9": "corridor clean; the two drops with no line are the rubble heap, shown by its landmark",
+    "J-9": "corridor open at its east end; the context piece still has its hard edge (F002)"
+   },
+   "summary": "The great hall now reads as it is: floor only on the north terrace and on the south terrace with its landings, and an open middle between them. Rooms, doors, corridors and drop marks are unchanged and sound. Only a low blemish for compose is left: the three context pieces end in hard edges."
   }
  ],
  "findings": [
@@ -173,6 +205,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "floor-9 is drawn as before: one even opacity, a straight edge at x 1296 and no thin sides"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "floor-9 is drawn as before, at one even opacity with a straight end and no thin sides. The new context pieces at the hall's stairs show the same: floor-11 (G-8) and floor-12 (I-8) end on a straight edge at y 1015, with no thin side towards the open middle"
     }
    ]
   },
@@ -205,6 +244,13 @@
       "floor-11",
       "floor-12"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-5 is now only the north terrace and floor-10 the south terrace with its stairs and landings; the middle has no floor. floor-11 and floor-12 lead north at the two stairs. Stopping them at the parapet (x 928 and 1120) is right: floor beyond that line would lie outside the drawn edge"
     }
    ],
    "agent": "cartographer",
@@ -224,7 +270,7 @@
    "category": "wrong",
    "title": "The open middle of the hall is drawn as floor of this level",
    "text": "On this level the hall has two terraces at -32: the north one, and the south one, whose two ends lead down stairs to -38 and on down to 9/15. Between them the hall is open, down to 9/15's floor at -48. floor-5 fills all of it in the terraces' tone, and the south ledge is open at both ends (x 902 to 928 and 1120 to 1146, y 1037), so a player reads one flat floor and walks from the south terrace to the middle. 9/15 shows the same hall with its levels apart. Right: floor in this level's tone only on the two terraces and the stairs, going on a short way north in context at the two stairs (x 902 to 934 and 1114 to 1146, from y 1037 to about 1015), and the middle left without floor, as 9/5 does with its open halls, or as a clearly lower level.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
