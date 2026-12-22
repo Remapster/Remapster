@@ -120,8 +120,9 @@ def picture(maps, size=2048):
     if not rings:
         return img
     xs, zs = zip(*(p for _, ext, _ in rings for p in ext))
-    k = (size - 80) / max(max(xs) - min(xs), max(zs) - min(zs), 1e-6)
-    at = lambda ring: [(40 + (x - min(xs)) * k, 40 + (max(zs) - z) * k) for x, z in ring]
+    west, north = min(xs), max(zs)
+    k = (size - 80) / max(max(xs) - west, north - min(zs), 1e-6)
+    at = lambda ring: [(40 + (x - west) * k, 40 + (north - z) * k) for x, z in ring]
     for i, b in enumerate(maps):
         mask = Image.new('L', (size, size), 0)
         dr = ImageDraw.Draw(mask)
