@@ -36,6 +36,29 @@
     "F-10": "way on south fades out, open"
    },
    "summary": "The map reads well: both tunnels, the three chambers, the pits and the four open ends agree with the heights, the texture and the game's map, and no wall crosses a way. Two rock columns that stand in the tunnels are drawn as open floor. Apart from that there are only pale slivers beside the pit fills."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-22T10:03Z",
+   "reviewed": {
+    "decor.svg": "4b26c10e941a9fb411403a2aa32ab0479eaa9e76",
+    "drawing.svg": "c23bcfe44d7736b017f96c726ba034782da0142f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "03664919860b861fe0d48dc48a36bf051f325d8c"
+   },
+   "coverage": {
+    "K-6": "as before: chamber, three pools and clam right, walls join",
+    "I-7": "walls as before, way open",
+    "J-7": "wall-15 marks the rock column, the way is open on both sides; pit-1 and pit-2 filled to their edges",
+    "K-7": "bend as before, way open",
+    "I-8": "bend as before, walls join",
+    "J-8": "wall-16 marks the thinner column and ledge-5 ends on it; pit-3 and pit-4 filled to their edges, way between them open",
+    "K-8": "shelf fronts ledge-5 and ledge-6 right; their free ends run out into sloping rock",
+    "L-8": "way on east open, fades out",
+    "I-9": "way on south-west open, fades out"
+   },
+   "summary": "Both findings are put right: the two rock columns stand in the tunnels as small closed outlines with the way open round them, and no floor shows between the pit fills and their edges. The changed cells hold nothing new, and the map reads well."
   }
  ],
  "findings": [
@@ -55,7 +78,7 @@
    ],
    "severity": "med",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Rock column in the upper tunnel is drawn as open floor",
@@ -81,6 +104,13 @@
       "floor-2",
       "ledge-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-15 at (1241,877) and wall-16 at (1318,1043) are closed uneven outlines, cut out of the floor and in the place the heights and texture show; the way stays open round both, and ledge-5 ends on wall-16"
     }
    ]
   },
@@ -102,7 +132,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Pale slivers between the pit fills and their edges",
@@ -127,6 +157,13 @@
       "pit-3",
       "pit-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "no pale strip shows beside any of the four fills at zoom 5 and closer; the outline in the wall's colour merges with the ledge and wall lines, so the overlap decor-check reports is fine"
     }
    ]
   }

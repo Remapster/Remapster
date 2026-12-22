@@ -1,14 +1,10 @@
-# Review 1, map 173/3
+# Review 2, map 173/3
+
+F001 and F002 are fixed, nothing new.
 
 What I am unsure of:
 
-- The second rock column, at (1318,1043) in the lower tunnel: the texture, heights and 3D show it, but the walkable data runs over it. The first one, at (1241,877), is a hole in the walkable data too.
-- The game's map draws neither column. They are raised because the floor is not open there.
+- The thinner column, wall-16 at (1318,1043): the texture, heights and 3D show it, but the walkable data runs over it.
 - Where the four open ends lead: no file here says, so the map has no exit labels.
 
-Reports looked at and found fine:
-
-- lint: the free ends of ledge-5 and ledge-6 are the ends of shelf fronts that run out into sloping rock.
-- reach: the upper and the lower tunnel do not meet on this map, and the brief lists no exits.
-- doors: _4t1 is a small clam that stands free on the floor.
-- drops: apart from the columns, the lines I looked at are coral strands, sloping rock at the walls and burrow mouths.
+Reports looked at and found fine: decor-check on the four pits (their outline lies on the ledge lines on purpose), the free ends of ledge-5 and ledge-6, the two islands in reach, door _4t1 (a free-standing clam), and the drops left over (coral strands, sloping rock, burrow mouths).
