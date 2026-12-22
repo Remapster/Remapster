@@ -57,6 +57,49 @@
     "C-11": "east side of the same way, fades out"
    },
    "summary": "The map reads well: walls and ledge edges follow the data, the ways are open and the exit and its label match the game's map. The main fault is that the two rock bridges are drawn in the dark tone of the low floor under them (compose). The rest are blemishes at the west end and two outcrops with no mark."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T10:11Z",
+   "reviewed": {
+    "decor.svg": "bbe1e504842b518a7654221482937320aad13a5e",
+    "drawing.svg": "fda4eea6ba5e3195bee866a6ca29bb74dce6ffe5",
+    "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43",
+    "map.svg": "b3ceed0e959d0349d8c20f1ccea71d6117fc3913"
+   },
+   "coverage": {
+    "C-8": "north-west way open and fading, walls unchanged and joined",
+    "D-8": "ledge and cavern now the same plain tone, the ledge edge still parts them",
+    "C-9": "ledge even; dashes of the hall's edge under the bridge start here and meet the ledge edge",
+    "D-9": "both tall outcrops have a rock at their place, rock-1 is gone, ways round them open",
+    "E-8": "rock-2 is gone, tone even, ledge edge unchanged",
+    "F-8": "bridge now plain like its ledges, the hall's edge runs on under it as dashes (wall-8)",
+    "E-9": "cavern wall and spring passage unchanged, tone even",
+    "F-9": "rock-3 is gone; bridge end open on the ledge, dashes (wall-9) under it",
+    "G-8": "rock-4 is gone; dashes under the bridge meet both of its edges; tone even",
+    "H-8": "rock-5 is gone, jagged north wall as before",
+    "G-9": "bridge's south end open, dashes in line with ledge-7",
+    "H-9": "ledge and wall unchanged, tone even",
+    "I-8": "the tone edge on the ramp is gone, hall opens east as one floor",
+    "J-8": "hall and branch to the loop open, unchanged",
+    "I-9": "south ledge still ends in a point at the wall, clean",
+    "J-9": "loop passage unchanged, clean",
+    "A-9": "way west fades from the plain floor with no hard tone edge; north pit unchanged",
+    "B-9": "hall wall joins the bridge edge, dashes (wall-6) under the bridge",
+    "A-10": "cavern wall comes in to the south pit's rim and joins it",
+    "B-10": "wall leaves the pit's rim and joins the old line, no strip left; passage and bridge open, wall-7 dashed under the bridge",
+    "D-10": "hall's south wall unchanged, tone even",
+    "E-10": "cave wall and pools unchanged, clean",
+    "F-10": "the clam now reads as a ribbed shell, clear of the pools; door _4t0 is that clam and needs no opening",
+    "H-10": "west wall of the loop, unchanged",
+    "I-10": "loop's south bend unchanged, floor plain and whole",
+    "J-10": "south-east corner of the loop unchanged and joined",
+    "C-10": "bridge end open to the passage south, dashes meet both corners, hall wall unchanged",
+    "B-11": "way south open and fading, unchanged",
+    "C-11": "east side of the same way, unchanged"
+   },
+   "summary": "All eight findings are settled: the hall has one plain tone, both bridges read as bridges with the hall's edges dashed under them, and the south pit opens into the wall. No new fault was found in the changed cells; the ways are open and the exit is reachable."
   }
  ],
  "findings": [
@@ -77,7 +120,7 @@
    ],
    "severity": "med",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The two rock bridges have the dark tone of the low floor under them",
@@ -89,6 +132,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both bridges have the same plain tone as the ledges at their ends, with no tone edge across the walkway."
     }
    ]
   },
@@ -108,7 +158,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "A strip of floor is left between the south pit and the cavern wall",
@@ -132,6 +182,13 @@
       "ledge-3",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tf4e81 comes in to the south pit's rim on both sides and follows it; no floor is left between pit and wall."
     }
    ]
   },
@@ -151,7 +208,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Hard tone edge across the cavern where the way west begins",
@@ -163,6 +220,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The floor no longer has a darker tone at x 150; the way west goes on in the plain floor colour and fades out."
     }
    ]
   },
@@ -181,7 +245,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Two tall stone outcrops on the cavern floor have no rock",
@@ -205,6 +269,13 @@
       "outcrop-2",
       "rock-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "outcrop-1 and outcrop-2 stand on the two tall outcrops. rock-1 is out because F008 asks for it, and that is right: it marked a low mound."
     }
    ]
   },
@@ -231,6 +302,13 @@
      "by": "cartographer",
      "reply": "fixed",
      "text": "The three tone heights are cleared, so the tones come from the map's own heights and the hall has the plain floor colour. The dark patches on the bridges and the tone edge near (1222, 1040) are gone in the preview."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hall has the plain floor colour from the west end to the ramp; the patches on the bridges and the edge near (1222, 1040) are gone. Map 173/2 is not in this folder, so the seam itself was not compared."
     }
    ],
    "agent": "cartographer",
@@ -249,7 +327,7 @@
    "category": "design",
    "title": "The main hall is darker here than where it goes on in map 2",
    "text": "The great hall has a dark floor on this map and the plain floor colour on map 173/2, though it is one level hall at height 0 across the seam at (256, 1217), 173/2 (1792, 961). Walking over, it looks like a change of level. This map is the odd one: its tone heights were set by hand, main floor 9.7, while the floor with most area is at 2.83, and maps 173/2 to 173/5 use the ones worked out from their heights. Right is the hall in the same plain tone as on 173/2: clear the points (mg tone 173/1 --clear). That also ends the dark patches that show on the rock bridges at (320, 1190) and (832, 1060), and the tone edge with no line at (1222, 1040).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -280,6 +358,13 @@
       "wall-8",
       "wall-9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-6 to wall-9 carry the hall's edges under both bridges as dashes and meet the solid lines at each side."
     }
    ],
    "agent": "cartographer",
@@ -298,7 +383,7 @@
    "category": "design",
    "title": "No dashed hall walls under the two rock bridges",
    "text": "Maps 173/2 (1088, 1090) and 173/5 (1055, 1215) carry the hall's walls on under the rock bridge as dashes, so the crossing reads as a bridge over the hall. On this map the hall's walls just stop at both sides of the two bridges, at (320, 1220) and (832, 1088), and the hall reads as closed off. Add the short missing pieces on the walls-hidden layer: between (306, 1183) and (334, 1183), (304, 1258) and (340, 1257), (818, 1054) and (848, 1053), (818, 1121) and (848, 1118). Also in: F-8, G-8, G-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -327,6 +412,13 @@
       "giant-clam",
       "giant-clam-ribs"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ring is now a ribbed shell at the same place and reads as one, clear of the pools. Whether shape and size match the shell of map 173/2 could not be compared: that map is not in this folder."
     }
    ],
    "agent": "decorator",
@@ -344,7 +436,7 @@
    "category": "readability",
    "title": "The clam is a bare ring; map 2 draws it as a shell",
    "text": "The giant clam in the pool cave is a plain small circle, which tells a player nothing. Map 173/2 draws the same thing at its (1107, 1261) as a small ribbed shell. Use that shape and size here.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F008",
@@ -376,6 +468,13 @@
       "rock-4",
       "rock-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "rock-1 to rock-5 are gone. The two rocks left stand on outcrops about 5 yalms high that one walks round (F004), not on low mounds."
     }
    ],
    "agent": "decorator",
@@ -397,7 +496,7 @@
    "category": "design",
    "title": "Only this map has boulders in its hall",
    "text": "Five boulder symbols stand in the great hall. The same low rock mounds lie on the other maps, as on 173/2 at (1510, 1015) and 173/4 at (1385, 985), and none of those draws them; nor does the game's map. Take these five out, so the hall looks the same on both sides of the seam. Also in: D-9, F-9, G-8, H-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
