@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "78eeac8610e853b2318c92bfdba236644887720e",
+      "drawing.svg": "5b4906f70577f7704b0688abc9d602dfded1e0f4",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "fd6991e61f6ab5dc4f890f41cafe66ca7270aa2c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "J-7/a2",
+       "severity": "med",
+       "category": "missing",
+       "title": "Rock column in the upper tunnel is drawn as open floor"
+      },
+      {
+       "id": "F002",
+       "agent": "decorator",
+       "cell": "J-7/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Pale slivers between the pit fills and their edges"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: 1 med, 1 low, sent back from the cartographer"
+  }
+ ]
+}

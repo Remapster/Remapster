@@ -1,0 +1,107 @@
+{
+ "format": "remapster-findings/1",
+ "map": "173/3",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T10:01Z",
+   "reviewed": {
+    "decor.svg": "78eeac8610e853b2318c92bfdba236644887720e",
+    "drawing.svg": "5b4906f70577f7704b0688abc9d602dfded1e0f4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fd6991e61f6ab5dc4f890f41cafe66ca7270aa2c"
+   },
+   "coverage": {
+    "K-6": "chamber, three pools and clam in place; walls join; door _4t1 is the free-standing clam, needs no opening",
+    "J-7": "two pits against the walls, way between them open; the rock column at a2 is not drawn; slivers of floor beside the pit fills",
+    "K-7": "bend and both walls follow the floor, way open",
+    "G-7": "north-west corner of the middle chamber and pool-m1 follow the data",
+    "H-7": "wall notch at a3 is real, the tunnel is open to the east",
+    "G-8": "three pools and the narrow way between the chambers right; burrow mouth at c4 rightly closed",
+    "H-8": "fork open to the south, both walls join",
+    "I-7": "both walls follow the rock, step in the south wall at c3 real",
+    "I-8": "bend open, walls join and follow the floor",
+    "J-8": "two pits, way between them open; slivers beside the fills; the rock column at d3 is not drawn; ledge-5 is a real shelf front, open ends fine",
+    "K-8": "shelf edges ledge-5 and ledge-6 are real 1.3-1.5 yalm fronts with sloping ends, open ends fine",
+    "L-8": "way on fades out as on the game map",
+    "E-8": "pool-w1 and the wall right; drop the report flags is a coral strand, no line needed",
+    "F-8": "pools w3 and w4 and the wall notch right; coral strands rightly left out",
+    "E-9": "pool-w2 and the west wall right",
+    "F-9": "pool-w5 and the south way right, way open",
+    "G-9": "pool-w6 and the south-east corner of the west chamber right",
+    "H-9": "way on south fades out along the game map course",
+    "I-9": "way on south-west fades out along the game map course",
+    "F-10": "way on south fades out, open"
+   },
+   "summary": "The map reads well: both tunnels, the three chambers, the pits and the four open ends agree with the heights, the texture and the game's map, and no wall crosses a way. Two rock columns that stand in the tunnels are drawn as open floor. Apart from that there are only pale slivers beside the pit fills."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "J-7/a2",
+   "box": [
+    1236,
+    871,
+    1248,
+    883
+   ],
+   "ids": [
+    "floor-1",
+    "wall-t67aab"
+   ],
+   "severity": "med",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Rock column in the upper tunnel is drawn as open floor",
+   "text": "A rock column stands free in the upper tunnel at about (1241,877) and the map shows plain floor there. The walkable floor has a hole round it, x 1237 to 1246 and y 872 to 882; the height rises from about 6 to over 10 yalm; the texture shows the hollow of the cut column, and in 3D (mg view from 1245,905, yaw 355) it goes up to the ceiling. Right: a small closed uneven outline (rm-s-wall) round that hole, about 9 by 10 px, with no floor inside, and the way open on both sides of it. A second, thinner column stands in the lower tunnel at the west end of ledge-5, about x 1315 to 1322, y 1039 to 1048 (texture hollow at (1318,1043), heights near 9 yalm round it over a footing at about 7). The walkable data runs over this one, but the texture, the heights and 3D (from 1322,1022, yaw 189) show it: give it a small closed outline too, clear of ledge-5 or with ledge-5 ending on it. The game's map draws neither. Also in: J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "decorator",
+   "cell": "J-7/c2",
+   "box": [
+    1254,
+    855,
+    1306,
+    1064
+   ],
+   "ids": [
+    "pit-1",
+    "pit-2",
+    "pit-3",
+    "pit-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Pale slivers between the pit fills and their edges",
+   "text": "The dark fills stop 1 to 2 px short of the ledge lines, and where the drawn line sways outward a thin pale strip of floor shows between the two: on the east side of pit-1 near (1291,884), of pit-2 near (1280,916) and of pit-4 near (1287,1048), and more faintly on the west side of pit-3 near (1280,1006) and the south side of pit-4 near (1276,1059). Right: bring each fill out to the middle of its line, using the points of ledge-1 to ledge-4 and of the tunnel wall, as the pools already do with their shore lines. Also in: J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
