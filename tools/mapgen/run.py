@@ -24,6 +24,10 @@ with the same message.
 **The heavy lock.** What loads a zone's geometry (the data stages, cover and the trim's replay, the cell pictures,
 compose, check) runs under one lock shared by the machine: `heavyLock` in local.settings.json, default
 /tmp/remapster-heavy.lock. Do not wrap `mapgen run` or `wait` in that lock yourself: they would wait for each other.
+`maxHeavyJobs` (config.py) lets more than one run at once: the second takes <heavyLock>.2, and so on.
+
+**Places for agents** (places.py). A claude -p session starts only when fewer than `maxAgents` of all runs on the machine
+are at work. `run` waits its turn before it starts one, and the session's shell holds the place until the session ends.
 """
 import contextlib
 import glob
@@ -37,7 +41,9 @@ import time
 import uuid
 
 from . import advance as A
+from . import config as C
 from . import notes as N
+from . import places as PL
 from . import progress as P
 from . import review as R
 from . import sandbox as S
@@ -83,15 +89,36 @@ def _flock(path, wait=True):
 LOCK_WAIT = 1.0                             # seconds: a shorter wait for the heavy lock is not logged
 
 
+def heavy_paths(repo='.'):
+    """The lock files of the heavy jobs, `maxHeavyJobs` of them. The first is the one `flock` by hand takes."""
+    path = os.path.expanduser(local_settings(repo).get('heavyLock') or HEAVY_LOCK)
+    return [path] + [f'{path}.{i}' for i in range(2, C.value(repo, 'maxHeavyJobs') + 1)]
+
+
+@contextlib.contextmanager
+def _any_lock(paths):
+    """The lock on one of the files, whichever is free first; yields its path."""
+    while len(paths) > 1:
+        for path in paths:
+            with contextlib.ExitStack() as held:
+                try:
+                    held.enter_context(_flock(path, wait=False))
+                except A.Stop:
+                    continue
+                yield path
+                return
+        time.sleep(0.2)
+    with _flock(paths[0]):
+        yield paths[0]
+
+
 def heavy_lock(repo='.', bundle=None):
     """The heavy lock as a context factory, `heavy(role)`: a wait for it of LOCK_WAIT or more goes into the bundle's run
     log and run.json's steps as `lock wait`, with the role it was for, if any."""
-    path = os.path.expanduser(local_settings(repo).get('heavyLock') or HEAVY_LOCK)
-
     @contextlib.contextmanager
     def heavy(role=None):
         t0 = time.time()
-        with _flock(path):
+        with _any_lock(heavy_paths(repo)):
             if bundle is not None and time.time() - t0 >= LOCK_WAIT:
                 bundle.log('lock-wait', t0, **({'role': role} if role else {}))
                 SN.step(bundle, 'lock wait', t0, role=role)
@@ -184,6 +211,9 @@ def left_pid(bundle, role, e):
 
 class Session:
     """What the launchers that run a session themselves share: its result, and when it failed."""
+    def take_place(self, bundle, role, out, repo='.'):
+        """Wait for a place for the session about to start, where the launcher's sessions count."""
+
     def adopt(self, bundle, role):
         """Take up a session that mg started but was stopped before it wrote that down: its shell left its pid. Returns
         whether there is one."""
@@ -267,6 +297,35 @@ class Session:
 class ClaudeP(Session):
     """`claude -p`, one session per role, detached."""
     name = 'claude-p'
+    place = None                                  # of the session about to start (places.Place)
+
+    def take_place(self, bundle, role, out, repo='.'):
+        """Wait until the session may start. A wait is in the run log (`agent-queue` when it begins, `agent-wait` when it
+        ends), run.json's steps (`agent wait`), the progress notes and what is printed."""
+        self.leave_place()
+        t0, e, waited = time.time(), SN.last_run(bundle, role) or {}, []
+
+        def waits(n, limit, ahead):
+            waited.append(n)
+            text = f'{n} role agent{"s are" if n != 1 else " is"} at work on this PC, {limit} may be' + (
+                f', and {ahead} waiting run{"s" * (ahead > 1)} go{"es" * (ahead == 1)} first' if ahead else '')
+            print(f'the {role} waits for a place: {text} (`mapgen config` shows them)', flush=True)
+            bundle.log('agent-queue', t0, role=role, working=n, limit=limit, ahead=ahead)
+            P.say(bundle, role, e, f'Waited for a place: {text}', f'Waiting for a place: {text}')
+        self.place = PL.take(repo, {'map': bundle.map, 'role': role, 'round': e.get('round', 1), 'root':
+                                    os.path.abspath(bundle.root), 'repo': os.path.abspath(repo)}, waits)
+        if waited:
+            mins = f'{(time.time() - t0) / 60:.1f} min'
+            bundle.log('agent-wait', t0, role=role)     # its time starts here (advance.in_flight)
+            SN.step(bundle, 'agent wait', t0, role=role)
+            P.say(bundle, role, e, f'Started after waiting {mins} for a place', f'Starting after waiting {mins} for a place')
+            out.append(f'the {role} waited {mins} for a place')
+
+    def leave_place(self):
+        """Let go of the place here; a session that was started with it has it still."""
+        if self.place:
+            self.place.close()
+        self.place = None
 
     def transcript(self, bundle, role):
         return transcript(SN.role_doc(SN.load(bundle), role)['session'])
@@ -316,10 +375,15 @@ class ClaudeP(Session):
             os.remove(pid)
         cmd = shlex.join(self.command(bundle, role, text, r['session'], new, repo))
         sh = (f'echo $$ $(cut -d" " -f22 /proc/$$/stat 2>/dev/null) > {shlex.quote(pid)}; '
+              # stdin is the place's ticket: the shell alone holds it, and lets go before it says the session is done
               f'{cmd} < /dev/null > {shlex.quote(base + ".json")} 2> {shlex.quote(base + ".err")}; '
-              f'echo $? > {shlex.quote(done + ".tmp")}; mv {shlex.quote(done + ".tmp")} {shlex.quote(done)}')
+              f'echo $? > {shlex.quote(done + ".tmp")}; exec < /dev/null; mv {shlex.quote(done + ".tmp")} {shlex.quote(done)}')
         p = subprocess.Popen(['sh', '-c', sh], cwd=os.path.abspath(S.folder_of(bundle, role)), start_new_session=True,
-                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                             stdin=self.place.fh if self.place else subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL)
+        if self.place:
+            self.place.owner(p.pid)
+        self.leave_place()
         SN.update_run(bundle, role, launched=self.name, pid=p.pid, pid_start=_process(p.pid))
         out.append(f'launched: the {role}, round {k}, {"new session" if new else "session"} {r["session"]}; '
                    f'`mapgen wait {bundle.map}` goes on when it has finished')

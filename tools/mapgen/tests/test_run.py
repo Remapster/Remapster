@@ -45,7 +45,8 @@ class Base(unittest.TestCase):
         self.git('add', '-A', '--', 'zones', 'metadata')
         self.git('commit', '-q', '-m', 'start', env={**os.environ, **ME})
         with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
-            json.dump({'ownerName': 'The Owner', 'ownerEmail': 'owner@example.org'}, fh)
+            json.dump({'ownerName': 'The Owner', 'ownerEmail': 'owner@example.org',
+                       'agentPlaces': os.path.join(self.root, 'agents')}, fh)       # not the machine's
         self.canned = tempfile.TemporaryDirectory()
         self.composed, self.cover = [], [PASSES]
         self.read_trim = extract.read_trim

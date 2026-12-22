@@ -71,12 +71,12 @@ def events(bundle):
 
 def in_flight(bundle):
     """(role, when its agent could start) of the agent in flight, or None: the last agent event in the run log is an
-    agent-in (the reviewer's starts once its cells are cut)."""
+    agent-in (the reviewer's starts once its cells are cut, and any once it has waited for its place)."""
     last = None
     for t, stage, kv in events(bundle):
         if stage == 'agent-in' and kv.get('role'):
             last = (kv['role'], t)
-        elif stage == 'cells' and last:
+        elif stage in ('cells', 'agent-wait') and last:
             last = (last[0], t)
         elif stage in DONE_EVENTS and kv.get('role'):
             last = None
@@ -195,6 +195,9 @@ class ByHand:
     says when it has finished (`mapgen advance <map> --done ROLE`). `mapgen run note` records the agent's id."""
     name = 'agent-tool'
 
+    def take_place(self, bundle, role, out, repo='.'):
+        """An agent started by hand has no place: mg cannot tell when it has gone."""
+
     def is_new(self, bundle, role):
         return False
 
@@ -268,6 +271,7 @@ def start_agent(bundle, role, n, launcher, out, repo='.', pin=True, heavy=contex
 
 def launch(bundle, role, launcher, out, repo='.'):
     from . import session as SN
+    launcher.take_place(bundle, role, out, repo)
     e = SN.last_run(bundle, role) or {}
     if SN.part_due(e) and not e.get('part_start'):
         SN.update_run(bundle, role, part_start=SN.now(), part_start_s=int(time.time()))

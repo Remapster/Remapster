@@ -186,6 +186,7 @@ async function api(path, body) {
 }
 
 function where(r) {
+  if (r.waiting) return `${r.role} r${r.rev ?? ''} waits for a place (at work: ${r.waiting.working} of ${r.waiting.limit})`;
   if (r.role && r.role !== 'data') return `${r.role} r${r.rev ?? ''}`;
   if (r.role === 'data') return 'data stages';
   return r.end ? `ended: ${r.end.how}` : (r.state || '');
@@ -195,7 +196,7 @@ function drawRuns() {
   if (!runs) return;
   $('runs').innerHTML = runs.runs.map((r) => {
     const on = sel && sel.w === r.w && sel.map === r.map;
-    const since = r.since && r.working ? `, ${dur(runs.now - r.since)}` : '';
+    const from = r.waiting ? r.waiting.since : r.since, since = from && r.working ? `, ${dur(runs.now - from)}` : '';
     return `<button class="run${on ? ' sel' : ''}" data-w="${esc(r.w)}" data-map="${esc(r.map)}" title="${esc(r.root)}">
       <div><span class="dot${r.working ? ' on' : ''}" title="${r.working ? 'at work' : 'idle'}"></span><span class="k">${esc(r.key)}</span>
       <span class="s">${esc(r.state || '')}</span></div>
@@ -215,7 +216,7 @@ function stagesHtml(st) {
   const arrow = (role, first) => {
     const a = st.arrows[role];
     const tip = `mg's time on the way into the ${role}${first ? ' (the data stages)' : ' (compose, commits, sandboxes)'}` +
-      (a.waits ? `, lock waits ${dur(a.waits)}` : '');
+      (a.waits ? `, of it waiting for the heavy lock or a place ${dur(a.waits)}` : '');
     return `<div class="arrow${a.live ? ' lit' : ''}" title="${esc(tip)}"><div class="line"></div>
       <div class="lbl num">${first ? 'data ' : ''}${a.s ? esc(dur(a.s)) : (first ? '' : '–')}${a.waits ? `, waits ${esc(dur(a.waits))}` : ''}</div></div>`;
   };
@@ -583,7 +584,7 @@ function drawRun() {
     : into ? `<span class="now-role">mg</span> on the way into the ${esc(into)}` : '';
   $('head').innerHTML = `<h1>${esc(s.key)}</h1><span class="state">${esc(s.state)}${s.working ? ', at work' : ''}</span>${at}
     ${s.end ? `<span class="muted">ended ${esc(s.end.at.replace('T', ' '))}: ${esc(s.end.how)}</span>` : ''}
-    <span class="muted">${waits.length ? `lock waits: ${waits.length}, ${esc(dur(waited))}` : 'no lock waits'}</span>
+    <span class="muted">${waits.length ? `waits for the lock or a place: ${waits.length}, ${esc(dur(waited))}` : 'no waits'}</span>
     ${status ? `<span class="muted">status: ${esc(status)}</span>` : ''}
     ${run.crash ? '<span class="err">mg crashed: sessions/crash.txt</span>' : ''}`;
   $('stages').innerHTML = stagesHtml(run.stages);

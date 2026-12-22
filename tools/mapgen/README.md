@@ -17,9 +17,18 @@ Machine settings go in `local.settings.json` at the repository root (git ignores
 | `workDirCapacity` | its size budget in GB, for pruning archives (default: the disk's) |
 | `ownerName`, `ownerEmail` | who a run commits as (default: git's user) |
 | `commitTrailer` | a line added to each of those commits |
-| `progressEvery`, `progressModel` | the progress notes (SPEC 29): seconds between two looks at the role's sandbox (default 60; `0`: none), and the model that writes them (default `claude-haiku-5-5`; `false`: no model calls, notes counted from the diff) |
 | `heavyLock` | the machine's lock for heavy stages (default `/tmp/remapster-heavy.lock`) |
+| `agentPlaces` | the machine's folder for the role agents' places (default `/tmp/remapster-agents`) |
 | `uiBind`, `uiPort`, `uiLock` | `mg ui`'s address (default `127.0.0.1`), port (default 8790) and lock (default `/tmp/remapster-ui.lock`) |
+
+What a person tunes for a PC has its defaults in `pipeline.settings.json`, which is committed. To change one on this PC, put the same key in `local.settings.json`; in a git worktree without that key, the main checkout's `local.settings.json` counts. `./mg config` shows the values in use, the file each comes from, and who has the places now.
+
+| key | default | what |
+|---|---|---|
+| `maxAgents` | 4 | the most role agents at once on this PC, over all runs in all workspaces. A run over it waits its turn (SPEC 29) |
+| `maxHeavyJobs` | 1 | the most heavy steps of `mg run` and `wait` at once. What an agent runs itself is not counted |
+| `progressEvery` | 60 | the progress notes (SPEC 29): seconds between two looks at the role's sandbox; `0`: none |
+| `progressModel` | `claude-haiku-5-5` | the model that writes them; `false`: no model calls, notes counted from the diff |
 
 Below, `<run>` is `<work root>/runs/<zone>/map<N>/` and `<cache>` is `<work root>/cache/<zone>/map<N>/`. A map key is the zone, with `_<n>` on a zone of several maps (`151_1`).
 
@@ -47,6 +56,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg sheets 246` | the PR's review sheets, in `docs/mapgen/sheets/` |
 | `./mg fresh 246 --by WHO` | start the map over, keeping people's notes and the findings (`--force`, here and for `archive`: its agent is dead) |
 | `./mg archive 246`, `./mg archive --sweep` | archive a run; every ended run whose map PR has merged, then prune old archives |
+| `./mg config` | the settings in use on this PC, where each comes from, and who has the places for agents now |
 | `./mg doctor [--smoke]` | what this machine lacks; `--smoke` also asks claude for an answer |
 | `./mg agent-in\|agent-out 246 --role R` | one role's sandbox by hand (`run` does this) |
 

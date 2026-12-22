@@ -44,7 +44,9 @@ import urllib.parse
 
 from . import advance as A
 from . import archive as AR
+from . import config as C
 from . import findings as F
+from . import places as PL
 from . import progress as P
 from . import review as RV
 from . import run as U
@@ -56,6 +58,7 @@ log = logging.getLogger('mapgen.ui')
 
 LOCK, BIND, PORT = '/tmp/remapster-ui.lock', '127.0.0.1', 8790
 IDLE = 15 * 60                              # seconds with no run at work before the server stops
+WAITS = ('lock wait', 'agent wait')         # the steps of run.json that are waits
 WATCH = 30                                  # seconds between two looks for a run at work
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ui.html')
 TYPES = {'.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json',
@@ -234,6 +237,16 @@ def current(b, doc):
     return None, None, None
 
 
+def waiting_for(b):
+    """{since, working, limit} of the run when it waits for a place for its next session, or None."""
+    try:
+        at = PL.look(b.repo)
+    except (OSError, ValueError):
+        return None
+    x = next((x for x in at['waiting'] if x.get('root') == os.path.abspath(b.root)), None)
+    return x and {'since': x.get('since'), 'working': len(at['working']), 'limit': x.get('limit')}
+
+
 def summary(w, b, doc):
     """One run, as the list shows it."""
     out = {'w': w, 'map': b.map, 'key': (doc or {}).get('map') or b.map, 'root': b.root, 'working': at_work(b),
@@ -242,6 +255,7 @@ def summary(w, b, doc):
     if doc is None:
         return {**out, 'state': 'no run.json'}
     role, k, since = current(b, doc)
+    out['waiting'] = waiting_for(b) if out['working'] and role in S.ORDER else None
     return {**out, 'state': doc.get('state'), 'role': role, 'rev': _rev(k), 'since': since,
             'checkout': os.path.basename(doc.get('repo') or '') or None, 'end': doc.get('end')}
 
@@ -270,19 +284,20 @@ def _rev(k):
     return k - 1 if isinstance(k, int) else None
 
 
-def stages(doc, role, since, working, findings=None):
+def stages(doc, role, since, working, findings=None, waiting=None):
     """The stage widget: {roles: {role: {runs: [{r, why, s, live, cost, turns}], s}}, arrows: {role: {s, waits, live}}}.
     A role's s is its sessions' wall time. An arrow is the way into a role: mg's time between the roles, its steps
     (lock waits, commits, compose, the sandboxes' agent-in, the reviewer's cells), each counted on the arrow into the
     role it led to; the data stages always on the arrow into the surveyor. `live` marks the role or arrow the run is
-    in now; between roles that is the arrow into the role mg is getting ready."""
+    in now; between roles that is the arrow into the role mg is getting ready, and while its session waits for a place
+    (`waiting`, waiting_for's) the arrow into it."""
     now = time.time()
     runs = sorted((SN.began(e), r, e) for r, x in doc.get('roles', {}).items() if r in S.ORDER
                   for e in x.get('runs', []) if e.get('start'))
     out = {r: {'runs': [], 's': 0.0} for r in S.ORDER}
     for t, r, e in runs:
-        live = not e.get('end') and r == role
-        s = e['wall_s'] if e.get('wall_s') is not None else now - t if live else 0.0
+        live = not e.get('end') and r == role and not waiting
+        s = e['wall_s'] if e.get('wall_s') is not None else now - (_t(e.get('launched_at')) or t) if live else 0.0
         out[r]['runs'].append({'r': _rev(e.get('round')), 'why': e.get('why'), 's': s, 'live': live,
                                'cost': e.get('cost_usd'), 'turns': e.get('num_turns')})
         out[r]['s'] += s
@@ -298,7 +313,7 @@ def stages(doc, role, since, working, findings=None):
         last = max(last, t + s)
         if x['step'] == 'data':
             to = 'surveyor'
-        elif x['step'] in ('agent-in', 'refresh', 'cells') and x.get('role') in arrows:
+        elif x['step'] in ('agent-in', 'refresh', 'cells', 'agent wait') and x.get('role') in arrows:
             to = x['role']
         else:
             to = next((r for st, r in starts if st >= t), None)
@@ -306,9 +321,12 @@ def stages(doc, role, since, working, findings=None):
             loose += s
             continue
         arrows[to]['s'] += s
-        if x['step'] == 'lock wait':
+        if x['step'] in WAITS:
             arrows[to]['waits'] += s
-    if role == 'data':
+    if waiting and role in arrows:
+        s = max(0.0, now - (waiting['since'] or now))
+        arrows[role].update(live=True, s=arrows[role]['s'] + s, waits=arrows[role]['waits'] + s)
+    elif role == 'data':
         arrows['surveyor'].update(live=True, s=arrows['surveyor']['s'] + max(0.0, now - (since or last or now)))
     elif role is None and working and doc.get('state') != 'ended':
         nxt = following(runs[-1][1] if runs else None, findings)
@@ -474,8 +492,8 @@ def run_json(listed, w, key, history=None):
     found = findings_json(zone)
     hist = history or History(b.root)
     hist.refresh()
-    return {'summary': head, 'now': time.time(), 'stages': stages(doc, role, since, head['working'], found),
-            'lock_waits': [x for x in doc.get('steps', []) if x['step'] == 'lock wait'],
+    return {'summary': head, 'now': time.time(), 'stages': stages(doc, role, since, head['working'], found, head['waiting']),
+            'lock_waits': [x for x in doc.get('steps', []) if x['step'] in WAITS],
             'notes': told, 'view': VIEW.get(role, ('map',)), 'history': hist.index(), 'under': under(w, b, zone),
             'gallery': gallery(w, b), 'findings': found, 'status': status, 'warnings': doc.get('warnings', []),
             'decisions': doc.get('decisions', []), 'crash': bool(SN.crash(b)), 'zone': zone}
