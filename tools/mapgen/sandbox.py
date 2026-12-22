@@ -111,6 +111,7 @@ SVGQ_PARTS = [('svglabels.py', 'tools/mapgen/agent/svglabels.py'),   # svgq's co
 COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), *SVGQ,
                *SVGQ_PARTS, SVGEDIT,
                ('style/style-sheet.md', 'docs/style/style-sheet.md')]
+TERMS = ('terms.md', '.claude/skills/remapster-terminology/roles.md')    # every role's: the words mapgen uses
 TOKENS, TOKENS_CSS = 'assets/style/tokens.json', 'assets/style/tokens.css'
 WITHHELD = ('edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
 WALKABLE = 'walkable.geojson'               # the walkable floor by level and the rooms: every role's input (Akaden)
@@ -167,8 +168,8 @@ class Role:
             rules = [(f'rules/{r}/{n}', f'{SKILLS}/remapster-{r}/{n}') for r in RULES
                      for n in sorted(os.listdir(os.path.join(repo, SKILLS, f'remapster-{r}')))
                      if n.endswith('.md')]
-            return skill + COMMON_DOCS + rules     # measure.py too: heights by command, not by hand (plan F.2 #18)
-        return skill + (COMMON_DOCS if self.draws else [*SVGQ, *SVGQ_PARTS])
+            return skill + [TERMS] + COMMON_DOCS + rules     # measure.py too: heights by command, not by hand (plan F.2 #18)
+        return skill + [TERMS] + (COMMON_DOCS if self.draws else [*SVGQ, *SVGQ_PARTS])
 
     @property
     def in_px(self):
@@ -1536,7 +1537,7 @@ def pinned_source(R, rel):
     m = re.match(r'rules/(\w+)/(.+)$', rel)
     if m:
         return f'{SKILLS}/remapster-{m.group(1)}/{m.group(2)}'
-    return dict(COMMON_DOCS).get(rel)
+    return dict([TERMS, *COMMON_DOCS]).get(rel)
 
 
 def top_of(rel):

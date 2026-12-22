@@ -167,6 +167,7 @@ def _fill(z, maps, left, at, folder, repo):
         put(f'skill/{n}', os.path.join(skills(ROLE), n), pin=f'{S.SKILLS}/remapster-{ROLE}/{n}')
     for r in S.ORDER:
         put(f'rules/{r}/SKILL.md', os.path.join(skills(r), 'SKILL.md'), pin=f'{S.SKILLS}/remapster-{r}/SKILL.md')
+    put(S.TERMS[0], os.path.join(repo, S.TERMS[1]), pin=S.TERMS[1])
     style = dict(S.COMMON_DOCS)['style/style-sheet.md']
     put('style/style-sheet.md', os.path.join(repo, style), pin=style)
     with open(os.path.join(repo, S.TOKENS_CSS), encoding='utf-8') as fh:
