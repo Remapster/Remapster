@@ -16,7 +16,7 @@
         "$schema": { "type": "string" },
         "format": { "const": "remapster-ornaments/1" },
         "zone": { "type": "integer", "minimum": 0, "description": "Game zone id." },
-        "map": { "type": "integer", "minimum": 1, "description": "Remapster floor number: 1-based index into metadata/zones/<zone>.json maps[], and the _<n> suffix of the image." },
+        "map": { "type": "integer", "minimum": 1, "description": "Remapster floor number: 1-based index into addons/remapster/metadata/zones/<zone>.json maps[], and the _<n> suffix of the image." },
         "map_id": { "type": "integer", "minimum": 0, "description": "Client map record map_id (0 in single-map zones). The record gives the projection." },
         "projection": {
           "description": "Copy of the client map record, written by the generator so readers can project world anchors without the DLL. map units: px = scale/5 * x - off_x, py = -scale/5 * y - off_y.",
@@ -87,7 +87,7 @@
       "properties": {
         "kind": { "const": "manual" },
         "author": { "type": "string" },
-        "from": { "type": "string", "description": "Where it was taken from, e.g. 'art:img/maps/151_1.png' for labels copied off the hand-drawn map." },
+        "from": { "type": "string", "description": "Where it was taken from, e.g. 'art:addons/remapster/img/maps/151_1.png' for labels copied off the hand-drawn map." },
         "note": { "type": "string" }
       }
     },

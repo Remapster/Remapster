@@ -32,7 +32,7 @@
 #
 # Axes: Windower (x, y, z) = (east, north, height). RID and LSB store [x, height, north].
 # Map units: px = scale/5 * x - off_x, py = -scale/5 * north - off_y, from the map record (0-512, x4 for 2048 art).
-# Survey counts below come from docs/ornaments/scan_art.py over 437 hand-drawn maps (2026-12-14). OCR counts are
+# Survey counts below come from tools/ornaments/scan_art.py over 437 hand-drawn maps (2026-12-14). OCR counts are
 # lower bounds.
 
 version: 1
@@ -83,7 +83,7 @@ sources:
     use: names of doors, gates, levers, statues, city doors (Door:"Lion Springs")
     tier: own
   live_capture:
-    file: 'Remapster''s debug auto-collect (settings debug.auto -> metadata/debug/auto_data.json, 68 zones so far), or a capture
+    file: 'Remapster''s debug auto-collect (settings debug.auto -> addons/remapster/metadata/debug/auto_data.json, 68 zones so far), or a capture
            addon logging packet 0x00E (entity id, index, x, height, north, model)'
     gives: positions of entities that spawn near the player, keyed by entity id, so they join the DAT names exactly
     tier: own
@@ -99,12 +99,12 @@ sources:
            entity index (Banishing Gate #1 = index 346 in zone 200) do not share a visible key.'
     tier: fallback_2
   remapster_zone:
-    file: metadata/zones/<zone>.json
+    file: addons/remapster/metadata/zones/<zone>.json
     gives: 'style (margin theme), maps[] order (Remapster map number), per-map bounds boxes, hand-placed transition markers
             (zone, map_*, drop_*, land_*)'
     tier: own
   art_scan:
-    file: output of docs/ornaments/scan_art.py
+    file: output of tools/ornaments/scan_art.py
     gives: OCR'd label text, box and ink colour on the hand-drawn map; compass and banner positions
     use: seed manual ornaments when migrating a hand-drawn map; check generated placement against the art
     tier: own
@@ -128,7 +128,7 @@ rules:
     scope: all
     anchor: {source: none, how: whole map}
     style: {by: theme, map: {default: furniture.parchment}}
-    notes: 'Theme = metadata/zones style (abyssea 9 zones, dynamis 14, shadowreign 25, escha 2, woe 2), else default.
+    notes: 'Theme = addons/remapster/metadata/zones style (abyssea 9 zones, dynamis 14, shadowreign 25, escha 2, woe 2), else default.
             The paper colour and stains come from the theme; `seed` keeps one map''s stains stable between renders.'
     evidence: 'Median parchment colour of 437 maps: 289 default (~#e4cc84), 45 shadowreign-grey, 26+ abyssea-purple; matches the zone style key.'
     id_key: map
@@ -158,7 +158,7 @@ rules:
     fallback: none
     scope: all
     anchor: {source: none, how: 'A-O x 1-15, 32-unit cells from 16 units; same as map.get_coords (66/2048 margin, 128/2048 cell)'}
-    double_up: 'Remapster draws the grid border strips again at runtime (metadata/margins, img/margins/*_<style>.png) when the map is
+    double_up: 'Remapster draws the grid border strips again at runtime (addons/remapster/metadata/margins, addons/remapster/img/margins/*_<style>.png) when the map is
                 panned past the screen edge. The SVG grid must use the same cell size, colours and style per theme, or the runtime
                 margins must be generated from the theme.'
     id_key: map
@@ -181,7 +181,7 @@ rules:
                409 at the top, 16 at the bottom. OCR read the title on 232 maps: 150 match the zone name; the rest are OCR
                fragments or the exceptions below.'
     pitfalls:
-    - "'Map #n' in the art is the Remapster map number (maps[] order), not the record's `number` column: Oztroja's map_id 15 is record number 1 and Remapster map 7, and Oztroja map_id 1 (record number 2) is drawn as 'Map #1'. Use the Remapster order, or define the order from map_id and pin it in metadata/zones."
+    - "'Map #n' in the art is the Remapster map number (maps[] order), not the record's `number` column: Oztroja's map_id 15 is record number 1 and Remapster map 7, and Oztroja map_id 1 (record number 2) is drawn as 'Map #1'. Use the Remapster order, or define the order from map_id and pin it in addons/remapster/metadata/zones."
     - "Shared titles: 157 Middle, 158 Upper and 184 Lower Delkfutt's Tower all say DELKFUTT'S TOWER; 192/194 say HORUTOTO RUINS with the tower name as subtitle."
     - "Content names instead of zone names: 279 Walk of Echoes [P2] is titled ODYSSEY SHEOL with subtitle 'Perdition A-3'."
     - "Sub-area suffixes: Temenos and Apollyon maps are titled 'TEMENOS - NORTH', 'APOLLYON - NORTHEAST'; subtitle 'Floor #1'."
@@ -253,7 +253,7 @@ rules:
     notes: 'Candidate: a map with 3 or more zone lines to the same destination (dat_rid links) gets an entrance glyph at each and a
             legend entry instead of repeated exit labels. Davoi -> Monastic Cavern, Wajaom -> Aydeewa Subterrane,
             Beaucedine -> Pso''Xja.'
-    double_up: 'Remapster''s runtime legend (mapping/legend.lua) lists marker types that carry a `legend` text (chest, coffer).
+    double_up: 'Remapster''s runtime legend (addons/remapster/mapping/legend.lua) lists marker types that carry a `legend` text (chest, coffer).
                 Keep the art legend for map-specific symbols only.'
     evidence: '"<zone> Entrances" legends on 6 maps: Beaucedine Glacier (111), Western Altepa (125), Davoi (149), Wajaom (51),
                Bhaflau Thickets (52_1), Mount Zhayolm (61).'
@@ -283,7 +283,7 @@ rules:
     sources: [dat_rid, dat_zone_name, dat_mzb, remapster_zone]
     fallback: {tier: fallback_1, for: 'multi-map zones only: which map a zone line is on, and the arrival map number (mapId under the box)'}
     to_remove: 'own MZB decoder. Without it, single-map zones need nothing, and multi-map zones can use the Remapster bounds boxes
-                in metadata/zones (own data, less exact) or the map_id from a live capture standing in the zone line.'
+                in addons/remapster/metadata/zones (own data, less exact) or the map_id from a live capture standing in the zone line.'
     scope: all
     anchor: {source: dat_rid, how: 'RID boxes with prefix z and a non-empty linked id; centre (x, north, height). Keep the boxes whose
                                     floor mapId (dat_mzb, triangle under the centre) is this map''s map_id.'}
@@ -355,7 +355,7 @@ rules:
     verdict: auto
     sources: [dat_mzb, dat_map_record, remapster_zone]
     fallback: {tier: fallback_1, for: the seams between mapIds}
-    to_remove: 'own MZB decoder. Meanwhile the hand-placed map_* markers in metadata/zones (own) give the positions.'
+    to_remove: 'own MZB decoder. Meanwhile the hand-placed map_* markers in addons/remapster/metadata/zones (own) give the positions.'
     scope: multi_map
     anchor: {source: dat_mzb, how: 'midpoint of each connected run of shared edges between floor triangles of this mapId and another
                                     mapId that has a map record'}
@@ -544,6 +544,6 @@ manual:
   relief_name: {style: label.relief, seed: art_scan, notes: 'Mountains and ridges (Mount Yuhtunga, Thousandfall Ridge).'}
   pictogram: {style: glyph.pictogram, seed: art_scan, notes: 'Watchtowers, signal tower, shrines, Spire of Holla tower drawn as icons.'}
   note: {style: note.handwritten, seed: none, notes: 'Handwritten notes (Oztroja Brass Statue passwords).'}
-  route: {style: route, seed: 'img/overlays/*_routes.png', notes: 'Dashed trails. Runtime overlays already draw named routes; the art also has dashed paths (Valkurm, Uleguerand).'}
+  route: {style: route, seed: 'addons/remapster/img/overlays/*_routes.png', notes: 'Dashed trails. Runtime overlays already draw named routes; the art also has dashed paths (Valkurm, Uleguerand).'}
   backdrop: {style: furniture.backdrop, seed: none, notes: 'Thematic painting under the map (Walk of Echoes, Odyssey).'}
   callout: {style: callout, seed: art_scan, notes: 'Any callout no rule finds.'}

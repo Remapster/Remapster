@@ -1,2 +1,44 @@
 # Remapster
- 
+
+Remapster shows better maps in Final Fantasy XI: a Windower 4 addon by Akaden with hand-drawn maps by Spalose. This repository also holds `mapgen`, the pipeline that draws new maps as SVG from the game's own data.
+
+| folder | what it is |
+|---|---|
+| [`addons/`](addons/) | Addons for Windower 4. `remapster/` is the map addon with its images and metadata; [`remapster_capture/`](addons/remapster_capture/README.md) records where NPCs stand. |
+| [`assets/`](assets/README.md) | Stencils, the style's data, and example pictures. |
+| [`docs/`](docs/README.md) | Texts: the pipeline's spec and installation, the style sheet, the rules for icons and ornaments. |
+| [`tools/`](tools/) | Scripts. [`mapgen/`](tools/mapgen/README.md) makes maps, [`gatherers/`](tools/gatherers/README.md) places markers; `style/`, `icons/` and `ornaments/` hold the small ones. |
+| [`zones/`](zones/README.md) | What mapgen made, one folder per zone and map: the data, the drawings and the finished `map.svg`. |
+| `.claude/` | Skills and agents for Claude Code. |
+
+At the root are `mg` (mapgen), `mgpy` (Python with its packages) and `xi` (the map viewer), each with a `.cmd` twin for Windows, and `mapgen.settings.json`, mapgen's defaults. Your own values go in `local.settings.json`, which git ignores.
+
+## Where to start
+
+- **Make a map:** [install](docs/mapgen/INSTALL.md), run `./mg doctor`, then read [`tools/mapgen/README.md`](tools/mapgen/README.md).
+- **Change how maps look:** [`docs/style/README.md`](docs/style/README.md).
+- **Use the addon:** below.
+
+## Load the addon in Windower
+
+Windower loads `addons/<name>/<name>.lua`, so it needs a folder `addons/remapster` of its own. Make that a link to this repository's `addons/remapster`; then a `git pull` updates the addon. Keep the repository itself outside Windower's `addons` folder.
+
+Windows, in cmd, from the repository (a junction needs no administrator rights). **Not tried on Windows yet.**
+
+```
+mklink /J "C:\Windower\addons\remapster" "%CD%\addons\remapster"
+```
+
+Linux, from the repository, with your own path to Windower:
+
+```sh
+ln -s "$PWD/addons/remapster" /path/to/Windower/addons/remapster
+```
+
+Then `//lua load remapster` in the game, and `//map help`.
+
+**If you had the addon before 2026-12-22,** when the repository itself was the addon's folder:
+
+1. Unload the addon and move the repository out of Windower's `addons` folder, if it is there. A folder `addons\Remapster` is in the link's way: Windows does not tell upper from lower case.
+2. Make the link.
+3. Take your settings along by hand: copy `data/settings.xml` from the old addon folder to `addons/remapster/data/settings.xml`. git ignores the file, so a pull does not move it. Without it the addon starts with its defaults and asks you to agree again.

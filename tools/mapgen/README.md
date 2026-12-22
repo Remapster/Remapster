@@ -21,7 +21,7 @@ Machine settings go in `local.settings.json` at the repository root (git ignores
 | `agentPlaces` | the machine's folder for the role agents' places (default `/tmp/remapster-agents`) |
 | `uiBind`, `uiPort`, `uiLock` | `mg ui`'s address (default `127.0.0.1`), port (default 8790) and lock (default `/tmp/remapster-ui.lock`) |
 
-What a person tunes for a PC has its defaults in `pipeline.settings.json`, which is committed. To change one on this PC, put the same key in `local.settings.json`; in a git worktree without that key, the main checkout's `local.settings.json` counts. `./mg config` shows the values in use, the file each comes from, and who has the places now.
+What a person tunes for a PC has its defaults in `mapgen.settings.json`, which is committed. To change one on this PC, put the same key in `local.settings.json`; in a git worktree without that key, the main checkout's `local.settings.json` counts. `./mg config` shows the values in use, the file each comes from, and who has the places now.
 
 | key | default | what |
 |---|---|---|
@@ -33,7 +33,7 @@ What a person tunes for a PC has its defaults in `pipeline.settings.json`, which
 | `progressEvery` | 60 | the progress notes (SPEC 29): seconds between two looks at the role's sandbox; `0`: none |
 | `progressModel` | `claude-haiku-5-5` | the model that writes them; `false`: no model calls, notes counted from the diff |
 
-Below, `<run>` is `<work root>/runs/<zone>/<id>/` and `<cache>` is `<work root>/cache/<zone>/<id>/`. A map key is `<zone>/<id>`, `<id>` the number the game gives the map (`9/3`; `9-3` in branch and file names), or only the zone where it has one map (`246` is `246/0`). `151_1`, the way `img/maps` names its pictures, is Remapster's map 1: the commands look up the game's map in `zones/<zone>/zone.json` and say which it is ([SPEC section 32](../../docs/mapgen/SPEC.md#32-map-names-and-zonejson)).
+Below, `<run>` is `<work root>/runs/<zone>/<id>/` and `<cache>` is `<work root>/cache/<zone>/<id>/`. A map key is `<zone>/<id>`, `<id>` the number the game gives the map (`9/3`; `9-3` in branch and file names), or only the zone where it has one map (`246` is `246/0`). `151_1`, the way `addons/remapster/img/maps` names its pictures, is Remapster's map 1: the commands look up the game's map in `zones/<zone>/zone.json` and say which it is ([SPEC section 32](../../docs/mapgen/SPEC.md#32-map-names-and-zonejson)).
 
 Three wrappers at the repository root work from any folder: `./mg` (mapgen), `./mgpy` (Python with the packages the tools need) and `./xi` (ximap).
 
@@ -107,7 +107,7 @@ Data and tools:
 
 It reads the run folders and writes only `<run>/history.jsonl`: every 2 s it looks at those SVGs of each run that has not ended and keeps each new version, LZMA-packed, mostly as line edits of the one before. The history goes with the run when it is archived. The page's one action extracts an archived run back into `runs/`, refused while the map has a run there.
 
-There is one server per machine. The first `mg run` or `mg wait` starts it in the background and prints the URL. It stops 15 minutes after no run is at work, and `mg ui` starts it again. Every checkout that starts it or finds it running adds itself to `/tmp/remapster-ui.repos`, so runs from all work roots show up. It binds to localhost; set `uiBind` to `0.0.0.0` to reach it from another machine. Its log is `/tmp/remapster-ui.log`. It never serves anything under `img/maps`, an `art.*` file, a `ref/` folder, or anything outside the run folder, the map's cache and its `zones/` folder. The SVGs it draws inline lose their scripts and event attributes first.
+There is one server per machine. The first `mg run` or `mg wait` starts it in the background and prints the URL. It stops 15 minutes after no run is at work, and `mg ui` starts it again. Every checkout that starts it or finds it running adds itself to `/tmp/remapster-ui.repos`, so runs from all work roots show up. It binds to localhost; set `uiBind` to `0.0.0.0` to reach it from another machine. Its log is `/tmp/remapster-ui.log`. It never serves anything under `addons/remapster/img/maps`, an `art.*` file, a `ref/` folder, or anything outside the run folder, the map's cache and its `zones/` folder. The SVGs it draws inline lose their scripts and event attributes first.
 
 To try the page without an agent, run `./mgpy -m tools.mapgen.tests.demo_ui 20`: a rehearsal run on a made-up map, where each fake session takes 20 s while it edits its SVG a step at a time and leaves pictures. It uses the server of this checkout's `uiLock`, so set `uiLock` and `uiPort` in `local.settings.json` to keep it off the machine's own server.
 
@@ -138,7 +138,7 @@ A layer of `trim.json` may change how, in its optional `tracing` object; the def
 
 ## Where things go
 
-- **Committed**, in `zones/<zone>/<id>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `renders/map.webp`, `<role>.notes.json` (people's), `<role>.status.json`, `findings.json`, `notes/<role>.md`. Also the `generated` section of `metadata/ornaments/<map>.json`, and per-map settings in `metadata/mapgen/<map>.json` (`params`, and `hidden`: ids `compose` hides).
+- **Committed**, in `zones/<zone>/<id>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `renders/map.webp`, `<role>.notes.json` (people's), `<role>.status.json`, `findings.json`, `notes/<role>.md`. Also the `generated` section of `zones/<zone>/<id>/ornaments.json`, and per-map settings in `zones/<zone>/<id>/settings.json` (`params`, and `hidden`: ids `compose` hides).
 - **`<cache>`**, rebuilt from the DATs: texture maps, game map, collision, bake, heights, renders and the replay of `trim.json` (`extract/`).
 - **`<run>`**: the sandboxes, `run.json`, `sessions/`, `brief.md`, `check/`, `review/`, `pr/`, `maps/`.
 

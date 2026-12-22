@@ -28,7 +28,7 @@ Height becomes part of the look. Higher floors are lighter and lower floors dark
 2. A drawing a reader would take for one of Spalose's maps: simplified ruled walls, clear crossings, stairs where there are stairs, and height read from light and dark.
 3. Every drawing is checked against measured data, so it stays true to the game.
 4. The build-time rules of v1 hold:
-   - What ships is the SVG. Today the addon loads PNGs from `img/maps`. Rasterising `map.svg` into those PNGs is a later, separate step, and so is any runtime change.
+   - What ships is the SVG. Today the addon loads PNGs from `addons/remapster/img/maps`. Rasterising `map.svg` into those PNGs is a later, separate step, and so is any runtime change.
    - Recast is fetched at build time, never vendored.
    - GordianXI-derived decoders (MIT) run only at build time inside `tools/`, marked with their origin.
    - Nothing from LandSandBoat is used.
@@ -40,7 +40,7 @@ Height becomes part of the look. Higher floors are lighter and lower floors dark
 - Rasters for DAT mods, ships, runtime changes to the addon, route finding: as in v1.
 - Doing every zone. Only 245 and the regression set must work in this phase.
 - Automating the agent. It is run by hand until the contract holds (Q7 of v1 stands).
-- Moving existing metadata (`metadata/zones`, `metadata/ornaments`, `img/maps`) into `zones/`. Files are added to `zones/` as stages are built.
+- Moving existing metadata (`metadata/zones`, `metadata/ornaments`, `img/maps`) into `zones/`. Files are added to `zones/` as stages are built. (The ornaments moved on 2026-12-22, section 35.)
 
 ### 1.1 Lower Jeuno facts
 
@@ -109,6 +109,8 @@ zones/
       features.geojson             doors, zone lines (exits), lifts, sub-area boxes, markers
       drawing.svg                  the agent's drawing
       labels.json                  the agent's labels (ornament entries)
+      ornaments.json               the map's ornament file (docs/ornaments/format.md), for the maps that have one
+      settings.json                people's settings for this map (parameters, the hide hook), for the maps that have one
       map.svg                      the composed map, committed after review
 
 <work root>/cache/245/0/           (section 24; not in git)
@@ -126,13 +128,7 @@ zones/
 - **Per-map files** go in `<id>/`, always, even for a one-map zone, so no tool needs a special case. **Zone-wide files** go in the zone root.
 - **Everything else goes to the work root** (section 24): caches rebuilt from the DATs (collision triangles, Recast spans, reach, R0 renders, the texture and game maps, the extraction) to `cache/<zone>/<id>/`, and a run's files (sandboxes, check outputs, brief, reports, review images) to `runs/<zone>/<id>/`. They are not part of `zones/`. A stage reads its inputs from `zones/` or the work root, and writes named outputs to `zones/` and the rest to the work root.
 - **No manifest.** The fixed names and the sidecars carry everything. A manifest is added only if a zone ever needs files outside the list.
-- **What stays outside `zones/` for now**:
-  - `metadata/zones/<zone>.json` (map numbers, hand-placed markers);
-  - `metadata/ornaments/<map>.json` (labels, the existing format);
-  - `metadata/mapgen/<map>.json` (settings and findings);
-  - `img/maps/<map>.png` (Spalose's art).
-
-  Moving them is a later, separate change.
+- **What the addon loads stays with the addon**: `addons/remapster/metadata/zones/<zone>.json` (map numbers, hand-placed markers) and `addons/remapster/img/maps/<map>.png` (Spalose's art). What only mapgen reads and writes is here since 2026-12-22 (section 35): `ornaments.json` (labels) and `settings.json` (settings and findings) in the map's folder.
 - **Not in `zones/`:** the texture and game maps (Q1). Both are renders of Square Enix data, both can be rebuilt from the DATs, and both live in the work root's `cache/` (section 24).
 - **The shipped SVG** is `zones/<zone>/<id>/map.svg` (Q3). `img/svg/` is not used; it holds nothing yet.
 - **Not in `zones/`**: anything that shows Spalose's art. `check` writes its comparisons to the work root only.
@@ -181,7 +177,7 @@ The data stages make the files the agent reads and the checks use. Most are v1's
 | `collision` | as v1 6.2 | (cache) |
 | `bake`, `reach` | as v1 6.3 | (cache) |
 | `walkable` | as v1 6.4, without line classes (the agent picks them). With `reach: off`, floors over each other keep their levels (below) | `walkable.geojson`, `edges.geojson` |
-| `features` | as v1 6.6, including the exit ornaments in `metadata/ornaments/<map>.json` | `features.geojson` |
+| `features` | as v1 6.6, including the exit ornaments in `zones/<zone>/<id>/ornaments.json` | `features.geojson` |
 | `heights` | v1 6.5, written as 8-bit WebP per level with min and max in the sidecar, only for levels that have floor in `walkable.geojson`. The float rasters stay in the cache. The hillshade is computed in `compose`, not stored. | `heightmap.L<k>.webp` |
 | `texture` | **new**, section 7 | `texturemap.L<k>.webp`, `texturemap.full.webp` |
 | `refs` | game map as WebP. Spalose's art goes to the cache only, for `check`. | `gamemap.webp` |
@@ -288,8 +284,8 @@ The agent works in a sandbox folder, `agent-in/` in the map's run folder (`<work
 | `heightmap.*` | the floor height per level; where it has no value there is no floor on that level |
 | `features.geojson` | boxes and points: doors, exits, sub-areas, markers |
 | `gallery/` | the style examples of 9.5, from other zones |
-| `style/` (copies of `docs/style/style-sheet.md`, `docs/style/tokens.json` and `docs/style/tokens.css`, and of `assets/stencils/` from the repository root, but for the door, stairs and ladder stencils, which the map does not draw, here and in `stencils.svg`: 2026-12-20) | the drawing vocabulary |
-| `exits.json` | the generated exit and passage-stub ornaments only, taken from `metadata/ornaments/<map>.json`, plus `docs/ornaments/format.md` |
+| `style/` (copies of `docs/style/style-sheet.md`, `assets/style/tokens.json` and `assets/style/tokens.css`, and of `assets/stencils/` from the repository root, but for the door, stairs and ladder stencils, which the map does not draw, here and in `stencils.svg`: 2026-12-20) | the drawing vocabulary |
+| `exits.json` | the generated exit and passage-stub ornaments only, taken from `zones/<zone>/<id>/ornaments.json`, plus `docs/ornaments/format.md` |
 | `drawing.svg`, `labels.json` | its previous work, if any |
 
 **Amended for attempt 3: no walkable vectors.** `walkable.geojson` and `edges.geojson` stay out of `agent-in`, and so does any line or polygon made from them (except the rooms' floors, `rooms.geojson`: 22.8, and since 2026-12-21 the walkable floor itself: 22.9). What stays, file by file:
@@ -300,15 +296,15 @@ The agent works in a sandbox folder, `agent-in/` in the map's run folder (`<work
 The height map still shows where floor is, as an image: no value means no floor. That is fine. It is a picture to draw from, like the texture map, not an outline to copy. ~~`drawcheck` is unchanged and still measures the drawing against the walkable area; its error crops show the reference near each error.~~
 
 **The agent never gets Spalose's art of the map it draws, or anything derived from it.**
-- No file from `img/maps/`, no `art.png`, and no `check` output (overlay, diff, report) goes into `agent-in`.
+- No file from `addons/remapster/img/maps/`, no `art.png`, and no `check` output (overlay, diff, report) goes into `agent-in`.
 - The one exception is the gallery (9.5): pinned crops of Spalose's art of other zones. `agent-in` leaves out every gallery spot from the target zone, and `verify` fails if one is there.
 - From the ornament file, `exits.json` takes only entries whose rule starts with `exit.`. It takes no `manual` entries, no `overrides` and no `mapgen.agent` labels.
   - The attempt-1 agent placed its 10 `mapgen.agent` labels in `metadata/ornaments/245.json` by looking at the art, so build step 1 removes them. Git history keeps them.
-- `brief.md` is written from the data stages only. It never includes the findings in `metadata/mapgen/<map>.json`, the Lower Jeuno facts of this spec or v1, or anything from attempt 1's report.
+- `brief.md` is written from the data stages only. It never includes the findings in `zones/<zone>/<id>/settings.json`, the Lower Jeuno facts of this spec or v1, or anything from attempt 1's report.
 - ~~`drawcheck` output never mentions the art.~~
 - `agent-in/MANIFEST.txt` lists every file with its hash. Criterion L11 checks two things:
   - **Copied documents** (`PROMPT.md`, `view.py`, `style/`, `format.md`, and the gallery's `gallery.json` and pairs) are pinned by their git blob hash, and must match the committed versions. These sanctioned inputs talk about the art by design, so they are not grepped, but nothing map-specific can slip into them.
-  - **Files generated for the map** (`brief.md`, `exits.json`, `frame.json` without its check settings, the geojsons, the sidecars~~, and `drawcheck.*` when present~~) are grepped for `mapgen.agent`, `img/maps`, `art.png`, `Spalose` and the word "art" (whole word, any case). Any hit fails. "Whole word" counts `_` as part of a word, so a key like `art_style` would not match; that is why `agent-in` drops `params.art_style` and the other check settings from its copy of `frame.json`.
+  - **Files generated for the map** (`brief.md`, `exits.json`, `frame.json` without its check settings, the geojsons, the sidecars~~, and `drawcheck.*` when present~~) are grepped for `mapgen.agent`, `addons/remapster/img/maps`, `art.png`, `Spalose` and the word "art" (whole word, any case). Any hit fails. "Whole word" counts `_` as part of a word, so a key like `art_style` would not match; that is why `agent-in` drops `params.art_style` and the other check settings from its copy of `frame.json`.
 
 **Helper scripts.** The agent may write and run its own throwaway scripts inside `agent-in/scratch/`, for example to measure where a step in the height map runs, or to write the SVG from coordinates it chose. It must not turn the height map into outlines wholesale (amended for attempt 3). It writes nothing anywhere else except its outputs in `agent-in/out/`.
 
@@ -353,9 +349,9 @@ Stairs left this list on 2026-12-15: the decorator draws them (section 20).
 - Fields keep the natural shape, with nooks under 1.5 yalm smoothed.
 
 **Labels.**
-- `labels.json` holds ornament entries in the existing format, without `source`, as in v1 8.2. `compose` writes them into the `generated` section of `metadata/ornaments/<map>.json` with the rule `mapgen.agent`.
+- `labels.json` holds ornament entries in the existing format, without `source`, as in v1 8.2. `compose` writes them into the `generated` section of `zones/<zone>/<id>/ornaments.json` with the rule `mapgen.agent`.
 - A label's text must come from a file in `agent-in`: a name printed on `gamemap.webp` (the client map names 245's shops, squares and bridges), a zone name, or a name in the brief. Each entry says where in a `note`: for example `"note": "gamemap: printed at (248, 330)"`.
-- `exits.json` has the generated exit labels. The decorator's `labels.json` starts with all of them, so it places one by moving it: the entry with the same id in `labels.json` is the one `compose` draws, and the generated one is left out. A placed exit label is therefore in `labels.json` and `map.svg` only. The `generated` section of `metadata/ornaments/<map>.json` keeps the generator's entry, so whoever reads that file replaces its entries with those of `labels.json` that have the same id. An entry may set a `leader`; one that is drawn ends on floor (section 19).
+- `exits.json` has the generated exit labels. The decorator's `labels.json` starts with all of them, so it places one by moving it: the entry with the same id in `labels.json` is the one `compose` draws, and the generated one is left out. A placed exit label is therefore in `labels.json` and `map.svg` only. The `generated` section of `zones/<zone>/<id>/ornaments.json` keeps the generator's entry, so whoever reads that file replaces its entries with those of `labels.json` that have the same id. An entry may set a `leader`; one that is drawn ends on floor (section 19).
 
 **What it must not do:**
 - read any file outside `agent-in/`;
@@ -453,7 +449,7 @@ It stops after 3 rounds or when a round changes nothing.
 - **`agent-in`** (`sandbox.py`) places the files of the table above. The copied documents and `style/stencils/` are pinned: `MANIFEST.txt` gives each one's git blob, and `agent-in` stops if a blob is not the committed version (commit first). The previous `drawing.svg` is copied read-only into the folder's root; the agent copies them into `out/` to revise them.
   - Files are read-only and `style/` is not writable. The root itself stays writable, ~~because `drawcheck` writes `drawcheck.json` and `drawcheck.md` there~~; `verify` flags any other file the agent leaves outside its four folders.
   - `agent-in` refuses to replace a sandbox whose `out/` holds work, unless `--force`.
-  - `verify` (criterion L11) rechecks every manifest hash and pin, looks for art files anywhere in the sandbox (`art.*`, anything under `img/maps`), and greps the generated text files ~~and `drawcheck.*`~~. On 245 it finds nothing.
+  - `verify` (criterion L11) rechecks every manifest hash and pin, looks for art files anywhere in the sandbox (`art.*`, anything under `addons/remapster/img/maps`), and greps the generated text files ~~and `drawcheck.*`~~. On 245 it finds nothing.
 - ~~**`agent-out`** runs `drawcheck` and `verify`; with no errors it copies `out/drawing.svg` to `zones/` by rename. With errors it copies nothing and records the failure for the coordinator (22.7).~~
 - **`view.py`** needs numpy and Pillow, and `rsvg-convert` for `--over drawing`. `--level full` shows `texturemap.full`. A crop is shown at its source resolution up to 1024 px, and enlarged to at least 512 px; the texture map of 245 (16 px per map unit) gives 1024 px for a 64-unit tile. `view.py zoom <u0> <v0> <size>` (or `<u0> <v0> <u1> <v1>`) puts every image of the sandbox for one box in one picture: the texture map of each layer, the drawing (and decor) over one of them, the height map of each layer and the shifted game map, each a panel in the same frame with its own ruler, at most 1024 px.
 - **PROMPT.md** asks the agent for `out/notes.md`: what it was unsure of and the scripts it wrote in `scratch/`.
@@ -461,7 +457,7 @@ It stops after 3 rounds or when a round changes nothing.
 
 ### 9.5 The gallery (attempt 3)
 
-`docs/mapgen/gallery/` holds 8 to 12 curated pairs. Each is a height map crop (lighter is higher, dark lines where the floor ends or steps by more than 1 yalm) beside Spalose's art at the same spot, with a one-line caption saying what the simplification is: straight street walls, a plaza, a stairwell, a bridge, a raised walkway, a building block, a natural edge, a water edge. The map draws no stairs and no door symbols (2026-12-19), so a caption of a spot with a flight says what is still wanted there (straight side walls, plain floor) and never describes treads (2026-12-20); a test holds every caption to it. `contact.webp` keeps the captions it was built with until the next `gallery` build. `gallery.json` lists the spots (map key, centre and size in map units, caption). `python -m tools.mapgen gallery` builds them from the zones that have both data and art. The art crop is taken at the art's measured offset, or at a spot's own `art_shift` where a map's art is drawn off the data.
+`assets/examples/gallery/` holds 8 to 12 curated pairs. Each is a height map crop (lighter is higher, dark lines where the floor ends or steps by more than 1 yalm) beside Spalose's art at the same spot, with a one-line caption saying what the simplification is: straight street walls, a plaza, a stairwell, a bridge, a raised walkway, a building block, a natural edge, a water edge. The map draws no stairs and no door symbols (2026-12-19), so a caption of a spot with a flight says what is still wanted there (straight side walls, plain floor) and never describes treads (2026-12-20); a test holds every caption to it. `contact.webp` keeps the captions it was built with until the next `gallery` build. `gallery.json` lists the spots (map key, centre and size in map units, caption). `python -m tools.mapgen gallery` builds them from the zones that have both data and art. The art crop is taken at the art's measured offset, or at a spot's own `art_shift` where a map's art is drawn off the data.
 
 - Committed: `gallery.json`, each pair as `<map>-<id>.webp`, and `contact.webp` with every pair and caption. The height map is our measurement (Q5), and the art is the project's.
 - Not committed: `<map>-<id>.texture.png`, the same pair with the texture map crop in front. It is a Square Enix render, so it stays in the work root's `cache/gallery/`. `agent-in` copies it when it exists.
@@ -506,7 +502,7 @@ Fields only, as the style sheet has it now.
 
 ### New tokens
 
-These go in `docs/style/tokens.json`. Their values are first guesses, to tune on 245, and Spalose is asked about them:
+These go in `assets/style/tokens.json`. Their values are first guesses, to tune on 245, and Spalose is asked about them:
 - `shading.height` {`low`, `high` (about `#ffffff`), `bands_town` 5, `bands_field` 12, `opacity` 0.35}.
 
 This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno predates his height details, so it looks flat, while his later maps do not. The change is flagged to Spalose in `docs/style/README.md`, as Q12 was in v1.
@@ -535,7 +531,7 @@ This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno p
 `python -m tools.mapgen compose <map>` builds `map.svg` and `map.png` from:
 - `drawing.svg`;
 - the height maps;
-- `labels.json` and `metadata/ornaments/<map>.json`;
+- `labels.json` and `zones/<zone>/<id>/ornaments.json`;
 - the previous `map.svg`.
 
 It writes the v1 layer contract (style sheet layers, each with `.gen` and, for owner `both`, `.art`). The agent's groups map onto it:
@@ -564,7 +560,7 @@ The `.art` copy-through and the hide hook are kept from v1 9.4, unchanged, and s
 - It reads `agent-in/out/` and the files in `agent-in`.
 - It writes only `agent-in/preview/map.png`, and the viewer's `preview` source reads it.
 - It skips the `.art` copy-through and the hide hook, since those are people's hand work.
-- It never writes to `zones/` or `metadata/`.
+- It never writes to `zones/` or the addon's `metadata/`.
 
 **As built (build step 5).**
 - The `.gen` groups are those of the table: `paper.gen.fill`; `terrain.gen.walkable-L<k>`, `.context`; `shading.gen.tone`, `.hillshade`; `water.gen.fill`, `.edge`; `walls.gen.L<k>`, `.hidden`, `.interiors`; `steps.gen.stairs`; `buildings.gen.blocks`, `.doors`; `decorations.gen.stencils`. v1's `paper.gen.edge`, `shading.gen.render`, `steps.gen.steps` and `buildings.gen.bridges` are gone; `check` reads the contract from `compose.GEN_GROUPS`.
@@ -748,7 +744,7 @@ Stacked spaces (a shop under a shop, a secret room under a back room) get their 
 
 **Floor no picture shows (added 2026-12-22, `tools/mapgen/leftout.py`).** The cover passed twice while a bridge was missing. Nobody reaches 240's upper river bridge, so no share counted it; 173/2's rock bridge was in no layer's target, 0.6% of the floor. And floor that was cut away counts as visible, since the test is only that nothing lies above it. So `extract cover` also lists, passed or not, the patches of 20 map units² or more that no layer shows (no top surface within 1.5 yalm of them) or that the trim marks as not floor: place and box in px, size, height, and what lies under them (water, other floor, nothing). Largest first, those the trim marks after the others (it gives a reason for each), at most ten, then a count. A patch is listed when somebody reaches it (before any mark), or when it lies over water or other floor and meets solid ground at two ends or more, as a bridge does. The other patches nobody reaches (roofs, hilltops, ledges) are one count. `cover.json` has the list as `left_out`, and the brief as "Floor no picture shows". It is a report: `passed` does not read it. Whole objects the trim takes away are not listed: on 240 that is 349 objects over 20 map units², mostly roofs and trees, with the bridge at place 284.
 
-**Replay.** `extract build <map>` replays `trim.json` without the agent. It writes, per layer, `texturemap.<layer>.webp` (texture grid, not committed) and `heightmap.<layer>.webp` (height grid, the trimmed visual mesh's height; committed) in `zones/<zone>/<id>/extract/`, with the layer's coverage in each sidecar. The `extract/` folder keeps them apart from the level maps the drawing step still reads. Coverage overlays and `cover.json` go to `build/mapgen/<map>/extract/`. (Section 24 moved the replay to the work root's `cache/<zone>/<id>/extract/`, out of git, and the overlays to the run folder.) `extract sheet <map>` writes the review sheet: per layer the texture map, height map and coverage, and before (the section 7 cut) and after crops of the review spots listed in `metadata/mapgen/<map>.json`.
+**Replay.** `extract build <map>` replays `trim.json` without the agent. It writes, per layer, `texturemap.<layer>.webp` (texture grid, not committed) and `heightmap.<layer>.webp` (height grid, the trimmed visual mesh's height; committed) in `zones/<zone>/<id>/extract/`, with the layer's coverage in each sidecar. The `extract/` folder keeps them apart from the level maps the drawing step still reads. Coverage overlays and `cover.json` go to `build/mapgen/<map>/extract/`. (Section 24 moved the replay to the work root's `cache/<zone>/<id>/extract/`, out of git, and the overlays to the run folder.) `extract sheet <map>` writes the review sheet: per layer the texture map, height map and coverage, and before (the section 7 cut) and after crops of the review spots listed in `zones/<zone>/<id>/settings.json`.
 
 **Height range (amended 2026-12-15, owner).** A layer's height map spans its walkable floor (the target spans), from 8 yalm below its lowest floor to 16 yalm above its highest, for every zone. 8 yalm below reaches a pit or channel bed a storey under the floor; 16 yalm above holds a two-storey building with its roof at the map's normal zoom. Heights outside the range take its end values. The sidecar's `range` records the floor range, the two paddings, yalm per step and the share of pixels clamped at each end. The range comes from floor, never from geometry, so scenery cannot stretch it. On 245 this goes from 0.67 to 0.14 yalm per step in `ground`.
 
@@ -764,7 +760,7 @@ Added 2026-12-15 after the owner accepted the extraction (section 16). Step 3 of
   - ~~Amended 2026-12-18 (the owner's review of 230, whose Tanners' Guild, sub-areas 326 and 327, got two crossing outlines): rooms stacked one above the other get ONE outline, the union of their floors, unless their shapes differ a lot. The brief and the cartographer's skill say so. The `rooms` row already takes it, since it wants 85% of each sub-area's floor inside some closed `interiors` shape, and `empty rooms` finds nothing inside it.~~
   - Amended 2026-12-19 (the owner's decision G1, G2 of the tooling plan): each room is its own outline, open at its doors and nowhere else, also when stacked rooms cross. The brief says so.
 - **Edge covered.** The outline of a closed `interiors` shape counts as covering the reference outline, as coverage already counted its area. Back yards need no `walls`.
-- **No labels.** The agent writes no `labels.json`. `compose --no-labels` draws no label, exits included, and leaves `metadata/ornaments/` alone. `buildings` and `decorations` stay empty.
+- **No labels.** The agent writes no `labels.json`. `compose --no-labels` draws no label, exits included, and leaves `ornaments.json` alone. `buildings` and `decorations` stay empty.
 - ~~**Process, enforced.** `drawcheck` logs each run to `agent-in/drawcheck.log` and refuses a run past 3 (`sandbox.ROUNDS`). agent-out and `check` run it without counting. `verify` (L11, and so `agent-out`) fails on more than 3 logged runs, on a `drawcheck.json` with no log, and, until section 22 lifted it, on any scratch file that called a contouring, tracing or vectorising routine (`sandbox.TRACING`).~~
 
 ## 18. Surveyor, cartographer, decorator; notes and status files
@@ -778,7 +774,7 @@ Added 2026-12-15 after the owner's review of walkable drawing 1. The pipeline's 
 - `<role>.status.json`: the role's state, decisions, handoff and history, and the git blobs of its runs' inputs, so a rerun can tell whether they changed (`notes.stale`).
 - Notes are agent inputs, so the sandbox's leak check (`sandbox.TRACES`) covers them: no Spalose art and no description of his map of the zone. `python -m tools.mapgen notes <map>` checks the format and the leak.
 
-`metadata/mapgen/<map>.json` keeps only `params` (and the hide hook's `hidden`); its findings and review spots move to these files. `brief.md` is generated and moves to `build/mapgen/<map>/` (the run folder since section 24). A map with an extraction keeps its level height maps (compose's tone source) in `build/mapgen/<map>/heights/`: only the layer maps are in `zones/`.
+`zones/<zone>/<id>/settings.json` keeps only `params` (and the hide hook's `hidden`); its findings and review spots move to these files. `brief.md` is generated and moves to `build/mapgen/<map>/` (the run folder since section 24). A map with an extraction keeps its level height maps (compose's tone source) in `build/mapgen/<map>/heights/`: only the layer maps are in `zones/`.
 
 **Two changes from drawing 1.** A wall on a ledge counts as on the edge: `walls on the edge` takes the smaller of the distance to the floor's edge and the distance to a height step over 0.5 yalm, outside rooms, in any extracted layer height map (over `climb`, rooms included, until 2026-12-17). ~~And `compose --preview` prints `drawcheck`'s geometry errors without counting a round.~~
 
@@ -800,7 +796,7 @@ Added 2026-12-15 after the owner approved cartographer pass 2 of 245 ("looks rig
 ~~**`decorcheck`** (`python -m tools.mapgen decorcheck <map>`), each run a round. Errors:~~
 - ~~*structure*: as above;~~
 - ~~*floorplan*: the sandbox's `drawing.svg` is the blob the owner approved in `cartographer.status.json`;~~
-- ~~*labels*: the labels pass `docs/ornaments/validate.py` (checked without their `note` and `room`, which `compose` keeps out of the ornament file), ids are unique, each has a source `note` starting with its source (`gamemap:`, `brief:`, `notes:`, `zone:`, `exits:`), and no label box crosses a `walls` line (until 2026-12-17 these were drawcheck's); a leader is optional, and one that is drawn ends on a floor region (drawn floor or a closed `interiors` shape, within 0.25 yalm); a label anchored in a room names it in `room`, and a label with `room` is anchored in that room as drawn; **grid lines** (2026-12-17): a label's text box sits between two horizontal lines of the map grid, so no grid line runs through the text. The grid is the one `compose` draws (`draw.grid_lines`) and `ximap --gridlines` shows: a line every 32 map units from 16 (128 px from 64 on the 2048 px map), the squares of `criteria.grid_ref`. A box that only touches a line, or lies beside the grid, passes. The rule is an error wherever decorcheck runs, the final check of a finished map included: every existing map is redrawn under it;~~
+- ~~*labels*: the labels pass `tools/ornaments/validate.py` (checked without their `note` and `room`, which `compose` keeps out of the ornament file), ids are unique, each has a source `note` starting with its source (`gamemap:`, `brief:`, `notes:`, `zone:`, `exits:`), and no label box crosses a `walls` line (until 2026-12-17 these were drawcheck's); a leader is optional, and one that is drawn ends on a floor region (drawn floor or a closed `interiors` shape, within 0.25 yalm); a label anchored in a room names it in `room`, and a label with `room` is anchored in that room as drawn; **grid lines** (2026-12-17): a label's text box sits between two horizontal lines of the map grid, so no grid line runs through the text. The grid is the one `compose` draws (`draw.grid_lines`) and `ximap --gridlines` shows: a line every 32 map units from 16 (128 px from 64 on the 2048 px map), the squares of `criteria.grid_ref`. A box that only touches a line, or lies beside the grid, passes. The rule is an error wherever decorcheck runs, the final check of a finished map included: every existing map is redrawn under it;~~
 - ~~*stairs* (section 20): each flight is a `<g id>` of `rm-m-step` treads; every tread lies on drawn floor; the level height map rises under it, square to the tread within 15°; no flight stands on flat floor;~~
 - ~~*leak*: no trace of the art in `decor.svg`, `labels.json` or the notes, and the sandbox's `verify` (its inputs, its process) is clean.~~
 ~~Overlapping label boxes are a warning. `agent-out --role decorator` runs it uncounted and copies `decor.svg` and `labels.json` to `zones/`; with errors it records the failure for the coordinator (22.7). `check` runs it on `zones/` as the row "decorator" of the criteria table.~~
@@ -1076,7 +1072,7 @@ Added 2026-12-17. `tools/mapgen/agent/ximap.py` replaces the agents' `view.py`, 
 | `original-decor`, `texture-decor` | the same, with the decor's outlines in blue |
 | `roles` | the composed map tinted by each shape's maker: outside a sandbox, and in the reviewer's from the `roles.svg` agent-in places (section 27) |
 
-No type reads the old hand-drawn maps (`img/maps/`, `ref/art.png`), and none reads `edges.geojson` or `floor.geojson` in a sandbox. The type `walkable` (2026-12-21) draws the sandbox's `walkable.geojson` (22.9) over the texture map: green level 0, orange level 1, purple level 2, the rooms blue.
+No type reads the old hand-drawn maps (`addons/remapster/img/maps/`, `ref/art.png`), and none reads `edges.geojson` or `floor.geojson` in a sandbox. The type `walkable` (2026-12-21) draws the sandbox's `walkable.geojson` (22.9) over the texture map: green level 0, orange level 1, purple level 2, the rooms blue.
 
 **Which file.** In a sandbox the agent's `out/` file comes first, then the file `agent-in` placed. Outside, `--from run` (the default) takes the run's newest work: the roles' `out/` files, then the files `agent-in` placed, the previews' `map.svg`, then `zones/`; `--from zones` takes only the committed files. A prepared file with nothing drawn in it is passed over. Every picture says where it came from: a line in its bottom-left corner and on stderr, with the file and its commit, or its time in the run or the cache, or in a sandbox "placed by agent-in" or "the agent's own".
 
@@ -1234,7 +1230,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 **The heavy lock.** What loads a zone's geometry (a zone's cut, setup, the surveyor's agent-out with its cover and replay) runs under one lock per machine, `heavyLock` in `local.settings.json` (default `/tmp/remapster-heavy.lock`). Do not wrap `run` or `wait` in it. A wait for it of a second or more is in the run log (`lock-wait`) and in `run.json`'s steps (`lock wait`, with the role it was for and who held the lock). While mg holds it, the lock file names the holder: pid, map, role and since when. The light steps (compose, the reviewer's cells, the pictures of a zone's maps) do not wait for it ("Light steps" below). A role's time in the timings starts at its launch, not at its `agent-in`: the reviewer's cells come between.
 
-**Settings of a PC** (Akaden, 2026-12-21; `config.py`). `pipeline.settings.json` at the repository root has the defaults. The same key in `local.settings.json` changes one for the PC: this checkout's file, else the main checkout's when this one is a git worktree. A value that is none stops `run`, `wait` and `advance` before they do anything, naming the file, the key and what it must be; `doctor` says so too. `mg config` shows the values, their files and the places. A benchmark can later write its limits as those keys in the main checkout's `local.settings.json`.
+**Settings of a PC** (Akaden, 2026-12-21; `config.py`). `mapgen.settings.json` at the repository root has the defaults. The same key in `local.settings.json` changes one for the PC: this checkout's file, else the main checkout's when this one is a git worktree. A value that is none stops `run`, `wait` and `advance` before they do anything, naming the file, the key and what it must be; `doctor` says so too. `mg config` shows the values, their files and the places. A benchmark can later write its limits as those keys in the main checkout's `local.settings.json`.
 
 **Places for agents** (Akaden, 2026-12-21; `places.py`). At most `maxAgents` role sessions work at once on the machine, over every `mg run` of every workspace. Just before it starts a session, `run` takes a place; with none free it waits its turn, first come first served, and nothing fails or is sent back. The place belongs to the session's process, not to mg, as a file lock: it is free again as soon as the session ends, or the session or the waiting `run` crashes or is killed. A run gives its place back between two roles, so `compose` and the reviewer's cells need none.
 
@@ -1331,17 +1327,17 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 **A map is `<zone>/<id>`**, `<id>` the number the game gives the map. It is on every collision piece of the zone (0 to 31) and in the client's map records. A map we make ourselves, such as a lift's, gets a number from 101 up. The same name is used everywhere: `9/3` in commands, `zones/9/3/`, `runs/9/3/`, `cache/9/3/`, and `9-3` in branch and file names (`pipeline/9-3-1`, `2026-12-22-9-3.tar.xz`).
 
 - `239` still works where a zone has one map to draw. Where it has more, the command lists them.
-- `151_1` still means Remapster's map 1, the way `img/maps` names its pictures. The command says which map of the game that is. Where Remapster has one picture for two of the game's maps, or a map the game does not have, it says that instead.
-- `metadata/` and `img/` keep Remapster's numbers.
+- `151_1` still means Remapster's map 1, the way `addons/remapster/img/maps` names its pictures. The command says which map of the game that is. Where Remapster has one picture for two of the game's maps, or a map the game does not have, it says that instead.
+- The addon's `metadata/` and `img/` keep Remapster's numbers.
 
-**`zones/<zone>/zone.json`** lists the zone's maps. `mg zones [<zone> ...]` writes it from the client and `metadata/zones`, and keeps what people wrote.
+**`zones/<zone>/zone.json`** lists the zone's maps. `mg zones [<zone> ...]` writes it from the client and `addons/remapster/metadata/zones`, and keeps what people wrote.
 
 | field | what | from |
 |---|---|---|
-| `name` (zone) | the zone's name | the first line of `metadata/zones/<zone>.json` |
+| `name` (zone) | the zone's name | the first line of `addons/remapster/metadata/zones/<zone>.json` |
 | `maps[].id` | the game's number | the client's map records |
 | `maps[].name` | the map's name, or null | the zone's when it has one map, else people |
-| `maps[].remapster`, `image` | its place, from 1, in `maps` of `metadata/zones/<zone>.json`, and its picture in `img/maps`; null without one | `metadata/zones` |
+| `maps[].remapster`, `image` | its place, from 1, in `maps` of `addons/remapster/metadata/zones/<zone>.json`, and its picture in `addons/remapster/img/maps`; null without one | `addons/remapster/metadata/zones` |
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
 | `remapster_only` | Remapster's maps the game has no map for | computed |
@@ -1466,6 +1462,29 @@ Each copy takes one of the `maxAgents` places (section 29), in line with the rol
 **What a role gets**: `history.json` in its sandbox, its own entries since the last `mapgen fresh` (which marks the files and removes nothing), for the zone reviewer those since every drawn map of the zone was made fresh (with only some fresh they stay), without owner, bot, model and cost. It ranks below people's notes and is no instruction; the skills and START.md say so.
 
 **Within the hour.** claude keeps a session's cache for an hour. While a zone runs, the sessions of its ended maps are asked once they have been idle for 50 minutes (`debrief.Early`). The answer holds unless the zone review sends the map back. For a zone like Castle Oztroja, 29 sessions, that is an estimated $1.50 against $27 for reading them all again without the cache.
+
+## 35. The repository's folders
+
+Added 2026-12-22 (Akaden). The repository was the addon's folder with everything else in it. Now each thing has its place: `addons/` (addons for Windower 4, the old one in `addons/remapster/` with its metadata and images), `assets/` (stencils, style data, examples), `docs/` (texts, rules and schemas, no map images), `tools/` (scripts), `zones/` (zone data) and `.claude/` (skills and agents). `mg`, `mgpy`, `xi` and `mapgen.settings.json` stay at the root.
+
+| until 2026-12-22 | now |
+|---|---|
+| `Remapster.lua`, `libs/`, `mapping/`, `img/`, `metadata/` | the same under `addons/remapster/` |
+| `metadata/ornaments/<map>.json` | `zones/<zone>/<id>/ornaments.json` |
+| `metadata/mapgen/<map>.json` | `zones/<zone>/<id>/settings.json` |
+| `docs/mapgen/gallery/` | `assets/examples/gallery/` |
+| `docs/style/ref/` | `assets/examples/style/` |
+| the crops (`.jpg`) in `docs/ornaments/examples/` | `assets/examples/ornaments/` |
+| `docs/style/tokens.json`, `tokens.css`, `preview.svg`, `preview.png`, `measured.json` | `assets/style/` |
+| `docs/style/build.py`, `measure.py` | `tools/style/` |
+| `docs/icons/inventory.py` | `tools/icons/` |
+| `docs/ornaments/validate.py`, `make_examples.py`, `scan_art.py` | `tools/ornaments/` |
+| `pipeline.settings.json` | `mapgen.settings.json` |
+
+- Sections 12 to 15 and the review responses keep the old names: they say what was done then.
+- **The hand-drawn maps stay hidden.** The guards (`sandbox.TRACES`, `sandbox.DRAWN`, `ui.NEVER`) match `img/maps` under any folder, and `assets/examples`, where the crops are. The tests take the folder from `refs.ART_DIR`, so another move that a guard does not follow fails them. The gallery stays the one exception, as in section 9.5.
+- **Nothing is out of date for the move.** A commit whose message has the line `Mapgen-Output: unchanged` (`made.SAME`) changed no output of the code it touches: `mapgen stale` and `ximap`'s OUT OF DATE leave it out. Write it only when the output was compared with the one before. The pull request must be merged with its commits, not squashed.
+- A composed map names the tokens' file in a comment of its style and has the tokens' hash in its `<metadata>`. Both change when a map is composed again; its drawing does not.
 
 ## Review responses
 

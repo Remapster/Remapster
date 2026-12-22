@@ -1,7 +1,7 @@
 # Remapster icon -> entity matching rules.
 #
-# One entry per marker key (metadata/markers/<key>.json, metadata/markers/transitions/<key>.json),
-# plus keys used in metadata/zones/*.json without metadata and images without metadata.
+# One entry per marker key (addons/remapster/metadata/markers/<key>.json, addons/remapster/metadata/markers/transitions/<key>.json),
+# plus keys used in addons/remapster/metadata/zones/*.json without metadata and images without metadata.
 # Human-readable summary, evidence and hit counts: docs/icons/coverage.md.
 #
 # Schema (every field an entry can have):
@@ -92,7 +92,7 @@ sources:
   live:
     api: 'windower.ffxi.get_mob_array(); packet 0x00E (id, index, x, height, y, model, name when mask bit 3)'
     npc_filter: 'spawn_type 2 or 34, is_npc'
-    file: 'metadata/captures/*.json, format remapster-capture/1 (tools/gatherers/README.md); joined to the DAT by entity id'
+    file: 'addons/remapster/metadata/captures/*.json, format remapster-capture/1 (tools/gatherers/README.md); joined to the DAT by entity id'
     has_position: true
 
 icons:
@@ -127,7 +127,7 @@ icons:
     instances: per_entity
     confidence: medium
     pitfalls:
-    - Unused in zone files; metadata names bivouac.png but only img/markers/big/bivouac.png exists.
+    - Unused in zone files; metadata names bivouac.png but only addons/remapster/img/markers/big/bivouac.png exists.
 
   climbing:
     kind: entity
@@ -2217,7 +2217,7 @@ icons:
     confidence: medium
     pitfalls:
     - LSB has no position for these ids. The obstacles look like `_xxx` door entities, so RID "_" boxes are the likely static source (unverified link).
-    - img/markers/big/ has per-obstacle art (root, bedrock, palm, ice, monolithicboulder, barrier); the entity name picks it.
+    - addons/remapster/img/markers/big/ has per-obstacle art (root, bedrock, palm, ice, monolithicboulder, barrier); the entity name picks it.
     - Many LSB copies are `_xxx` door-style NPCs with no DAT name.
 
   rieve_lair:

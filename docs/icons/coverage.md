@@ -4,11 +4,11 @@ This is a sweep of every marker icon in Remapster, with a category for each, and
 
 Data used (all read-only):
 
-- Remapster at this branch: `metadata/markers/` (104 files), `metadata/markers/transitions/` (350), `img/markers/` (92 + 350 in `transitions/` + 21 in `big/`), `metadata/zones/*.json` (4,122 placed markers), `metadata/debug/`.
+- Remapster at this branch: `addons/remapster/metadata/markers/` (104 files), `addons/remapster/metadata/markers/transitions/` (350), `addons/remapster/img/markers/` (92 + 350 in `transitions/` + 21 in `big/`), `addons/remapster/metadata/zones/*.json` (4,122 placed markers), `addons/remapster/metadata/debug/`.
 - Retail client DATs on the owner's install (tables dated 2026-11-27): 332 zone entity-name lists (133,219 records) and the RID chunks of 256 zone model DATs.
 - LandSandBoat `base` at `fafc134a` (2026-12-13): `data/zones/*/npcs.yaml` (37,770 NPCs, 19,048 with a position), `zone.yaml` zone lines, helm and treasure point tables, NPC scripts.
 
-`inventory.py` in this folder regenerates the Remapster half of the sweep: `python3 -I docs/icons/inventory.py > inventory.json` from the repo root.
+`tools/icons/inventory.py` regenerates the Remapster half of the sweep: `python3 -I tools/icons/inventory.py > inventory.json` from the repo root.
 
 ## Totals
 
@@ -46,7 +46,7 @@ LSB ids drift from retail. Of 33,773 LSB NPCs whose id exists in the DAT, 29,336
 
 ## How the hit counts were measured
 
-For every rule I listed the matching DAT entities, joined LSB positions by name (or took the helm, treasure or RID positions), projected them onto the Remapster map with `metadata/bounds.json`, and counted the hand-placed markers of that key with a candidate within 60 px (map space 2048 px; about 15-40 yalms depending on the map scale).
+For every rule I listed the matching DAT entities, joined LSB positions by name (or took the helm, treasure or RID positions), projected them onto the Remapster map with `addons/remapster/metadata/bounds.json`, and counted the hand-placed markers of that key with a candidate within 60 px (map space 2048 px; about 15-40 yalms depending on the map scale).
 
 - **DAT ents / zones**: matching records in the retail name lists, and in how many zones.
 - **LSB pos.**: candidate positions found (LSB `at`, pool spots or RID boxes).
@@ -56,7 +56,7 @@ Two caveats. A map's `id` in a zone file is the game's 1-based floor and `bounds
 
 ## Icons by category
 
-Columns: image file (from metadata), metadata present, label, layer, placed markers / zones in `metadata/zones`, kind, gather source, rule confidence, and the hit counts above.
+Columns: image file (from metadata), metadata present, label, layer, placed markers / zones in `addons/remapster/metadata/zones`, kind, gather source, rule confidence, and the hit counts above.
 
 ### Travel
 
@@ -298,9 +298,9 @@ Referenced in zone files, no metadata (the marker is silently skipped at runtime
 
 Images with no metadata: `moogle_magian_v2.png` (`Magian Moogle`, Ru'Lude Gardens) and `straneapparatus_v2.png` (`Strange Apparatus`, 10 dungeons).
 
-Metadata whose image is missing: `bivouac.json` points to `bivouac.png`, which exists only as `img/markers/big/bivouac.png`. The runtime looks in `img/markers/` and `img/markers/transitions/`, never in `big/`.
+Metadata whose image is missing: `bivouac.json` points to `bivouac.png`, which exists only as `addons/remapster/img/markers/big/bivouac.png`. The runtime looks in `addons/remapster/img/markers/` and `addons/remapster/img/markers/transitions/`, never in `big/`.
 
-`img/markers/big/` (21 files) is referenced by nothing. It holds larger versions of some icons and art that has no marker yet: six colonization obstacles (`barrier`, `bedrock`, `ice`, `monolithicboulder`, `palm`, `root`) and `lair_rieve`. The colonization art lines up with retail names: Knotted Root, Bedrock Crag, Broadleaf Palm, Icy Palisade, Monolithic Boulder, Grimy Boulders.
+`addons/remapster/img/markers/big/` (21 files) is referenced by nothing. It holds larger versions of some icons and art that has no marker yet: six colonization obstacles (`barrier`, `bedrock`, `ice`, `monolithicboulder`, `palm`, `root`) and `lair_rieve`. The colonization art lines up with retail names: Knotted Root, Bedrock Crag, Broadleaf Palm, Icy Palisade, Monolithic Boulder, Grimy Boulders.
 
 Labels that look wrong:
 
@@ -346,5 +346,5 @@ Retail entities with an obvious icon that Remapster places in fewer zones than e
 5. `verdical_conflux_a`..`_f`: no retail conflux has a letter. Keep for future use or delete.
 6. `left`/`right` maw variants: the gatherer cannot choose; default to `left` and let the artist flip.
 7. New icons wanted? Porter Moogle, Ergon Locus, Runic Portal, Clamming Point, RoE/Unity/Trust NPCs.
-8. Whether to place `zone_*` markers from RID boxes automatically. The positions are exact; the numbering is not derivable. `tools/gatherers` now writes `zone` markers from the RID into `metadata/generated/`. Owner, 2026-12-14: one-way direction (`zone_to`, `zone_from`) and the `zone_N` numbers stay editorial and hand-picked, and at merge the hand-placed position wins.
+8. Whether to place `zone_*` markers from RID boxes automatically. The positions are exact; the numbering is not derivable. `tools/gatherers` now writes `zone` markers from the RID into `addons/remapster/metadata/generated/`. Owner, 2026-12-14: one-way direction (`zone_to`, `zone_from`) and the `zone_N` numbers stay editorial and hand-picked, and at merge the hand-placed position wins.
 9. Fix the labels listed under Mismatches.

@@ -1,17 +1,17 @@
 # Map style: stencils and style sheet
 
-Remapster is moving to SVG maps generated from the game's own data. Scripts produce the exact shapes; this folder says how to ink them so they look like Spalose's parchment maps. It is a draft for Spalose to edit. Nothing here is read by the addon yet.
+Remapster is moving to SVG maps generated from the game's own data. Scripts produce the exact shapes; this folder and `assets/style/` say how to ink them so they look like Spalose's parchment maps. It is a draft for Spalose to edit. Nothing here is read by the addon yet.
 
 | file | what it is |
 |---|---|
-| [`preview.png`](preview.png) | **Look at this first.** Every colour, line weight, fill, pattern, label size and stencil on one sheet, next to crops of the hand-drawn maps. |
+| [`preview.png`](../../assets/style/preview.png) | **Look at this first.** Every colour, line weight, fill, pattern, label size and stencil on one sheet, next to crops of the hand-drawn maps. |
 | [`style-sheet.md`](style-sheet.md) | The rules in words: line weights, palette, fills, shading, labels, layers, stencils. |
-| [`tokens.json`](tokens.json) | The same rules as data. Scripts read this; it is the one place to change a value. |
-| [`tokens.css`](tokens.css) | CSS classes built from the tokens (`rm-s-*`, `rm-m-*`, `rm-f-*`, `rm-c-*`, `rm-t-*`). Generated. |
+| [`tokens.json`](../../assets/style/tokens.json) | The same rules as data. Scripts read this; it is the one place to change a value. |
+| [`tokens.css`](../../assets/style/tokens.css) | CSS classes built from the tokens (`rm-s-*`, `rm-m-*`, `rm-f-*`, `rm-c-*`, `rm-t-*`). Generated. |
 | [`../../assets/stencils/`](../../assets/stencils/) | One SVG per stencil (tree, palm, compass...), `patterns.svg` for hatching, and `stencils.svg` with everything (generated). |
-| [`preview.svg`](preview.svg) | Source of the preview. Generated. |
-| [`build.py`](build.py) | Rebuilds `tokens.css`, the style block in every stencil, `stencils.svg`, the reference crops in `ref/` and the preview. |
-| [`measure.py`](measure.py), [`measured.json`](measured.json) | How the colours and line widths were measured off `img/maps`, and the result. |
+| [`preview.svg`](../../assets/style/preview.svg) | Source of the preview. Generated. |
+| [`build.py`](../../tools/style/build.py) | Rebuilds `tokens.css`, the style block in every stencil, `stencils.svg`, the reference crops in `assets/examples/style/` and the preview. |
+| [`measure.py`](../../tools/style/measure.py), [`measured.json`](../../assets/style/measured.json) | How the colours and line widths were measured off `addons/remapster/img/maps`, and the result. |
 
 ## What to look at first
 
@@ -44,18 +44,18 @@ Keep the classes on the paths (`rm-f-tree`, `rm-s-detail`...); they are what tie
 From the repo root, with Python 3, Pillow and numpy:
 
 ```
-python3 -I docs/style/build.py --png
+python3 -I tools/style/build.py --png
 ```
 
 `--png` renders `preview.png` with `rsvg-convert`. The preview uses Crimson Pro and Uncial Antiqua (free, from Google Fonts); install them first or the labels fall back to another serif. The build stops with a message if a stencil and the tokens disagree.
 
-`python3 -I docs/style/measure.py` re-measures the art and prints JSON; `--crops DIR` saves each sample box so you can check what it measured.
+`python3 -I tools/style/measure.py` re-measures the art and prints JSON; `--crops DIR` saves each sample box so you can check what it measured.
 
 ## Changes for Spalose
 
 Things the map generator changed in this folder. Each one is yours to accept or undo.
 
-- **`walls.art`** (build step 4 of the map generator, decided by the owner as Q12 of `docs/mapgen/SPEC.md`). The `walls` layer now has an `.art` sublayer like the other hand-editable layers, so you can redraw a wall by hand. `tokens.json` marks `walls` as `both` and the layer table in the style sheet says so. A redrawn wall does not hide the generated one by itself: list the generated element's id under `hidden` in `metadata/mapgen/<map>.json` (open question 11 below).
+- **`walls.art`** (build step 4 of the map generator, decided by the owner as Q12 of `docs/mapgen/SPEC.md`). The `walls` layer now has an `.art` sublayer like the other hand-editable layers, so you can redraw a wall by hand. `tokens.json` marks `walls` as `both` and the layer table in the style sheet says so. A redrawn wall does not hide the generated one by itself: list the generated element's id under `hidden` in `zones/<zone>/<id>/settings.json` (open question 11 below).
 - **Height shading** (build step 5 of the map generator, section 10 of `docs/mapgen/SPEC.md`). This changes the rule that towns are flat. Your Lower Jeuno predates your height details and looks flat; your later maps do not. The generator now tints every floor from dark to light as it rises, multiplied over the floor fill:
   - In towns and dungeons, each area between the drawn walls gets one flat tone from its median height, in 5 bands, and stairs get a ramp between the two tones they join. Fields get 12 bands, so they read as a smooth gradient.
   - New tokens, all guesses to tune on Lower Jeuno: `shading.height` (`low` #5a3a1a, `high` #ffffff, `bands_town` 5, `bands_field` 12, `opacity` 0.35).

@@ -2,7 +2,7 @@
 
 This is how a generated map should look so it sits next to Spalose's hand-drawn maps without standing out. The generator writes exact geometry (walkable area, walls, steps, water, height); this page says how to ink it.
 
-It is a first draft for Spalose to correct. Every value is in [`tokens.json`](tokens.json), which is what the scripts read. Values marked **guess** are mine; the rest I measured off `img/maps` with [`measure.py`](measure.py) (output in [`measured.json`](measured.json)) or took from the ornament theme. The sheet [`preview.png`](preview.png) shows all of it next to crops of the real maps.
+It is a first draft for Spalose to correct. Every value is in [`tokens.json`](../../assets/style/tokens.json), which is what the scripts read. Values marked **guess** are mine; the rest I measured off `addons/remapster/img/maps` with [`measure.py`](../../tools/style/measure.py) (output in [`measured.json`](../../assets/style/measured.json)) or took from the ornament theme. The sheet [`preview.png`](../../assets/style/preview.png) shows all of it next to crops of the real maps.
 
 ## Scale
 
@@ -152,7 +152,7 @@ Order, bottom to top, with the ids the generator writes:
 | `buildings` | both | buildings, towers, huts, doors, bridges |
 | `decorations` | both | trees, tufts, rocks, mountains, dunes, cliff ticks |
 | `grid` | generated | grid lines, over the art and under the text, as on the hand-drawn maps |
-| `labels` | both | text ornaments from `metadata/ornaments/` |
+| `labels` | both | text ornaments from the map's `ornaments.json` |
 | `ornaments` | both | banner, compass, floor stack, legend, nation header |
 
 The POC's `walkable` group becomes the walkable fill inside `terrain`; its `walls` and `water` keep their names.
@@ -162,7 +162,7 @@ The POC's `walkable` group becomes the walkable fill inside `terrain`; its `wall
 - `<g id="walls.gen">`: the generator deletes and rewrites it on every run. Edits made here are lost.
 - `<g id="walls.art">`: Spalose's. The generator copies it through unchanged and never writes into it. It sits above `.gen`.
 
-Layers marked "generated" only have `.gen`. To change a generated label or ornament, use the overrides in the map's ornament file. To replace a piece of generated geometry, draw the new one in `.art`; until question 11 in the [README](README.md) is settled, hide the generated original by listing its id under `hidden` in `metadata/mapgen/<map>.json`. To change how every map looks, edit `tokens.json` or a stencil instead.
+Layers marked "generated" only have `.gen`. To change a generated label or ornament, use the overrides in the map's ornament file. To replace a piece of generated geometry, draw the new one in `.art`; until question 11 in the [README](README.md) is settled, hide the generated original by listing its id under `hidden` in `zones/<zone>/<id>/settings.json`. To change how every map looks, edit `tokens.json` or a stencil instead.
 
 Map geometry takes its look from classes, so a token change restyles every map on the next build without touching the paths.
 

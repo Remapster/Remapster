@@ -27,6 +27,8 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   features.geojson           doors, zone lines, lifts, sub-area boxes, markers
   drawing.svg                the cartographer's drawing: 2048 px, pieces grouped by area (SPEC 25; older maps 512, by layer)
   labels.json                the decorator's labels (ornament entries; in px when it says "units": "px")
+  ornaments.json             the map's labels and ornaments (docs/ornaments/format.md), for a map that has the file or settings.json
+  settings.json              people's settings for this map: params, hidden, seeds (tools/mapgen/params.py); few maps have one
   map.svg                    the composed map, committed after review
   map.png                    map.svg rendered by compose                not in git (rebuilt)
   renders/map.webp           the composed map cropped to the drawing with its labels, 2048 px: the picture the pull requests
@@ -53,4 +55,4 @@ Rules:
 - **Committed**: `zone.json`, `frame.json`, the geojsons, `trim.json`, the notes, status and findings files, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg` and its picture `renders/map.webp`. Stages write them deterministically (sorted keys, floats rounded to 3 places, the same WebP settings), so a rerun leaves no diff. Nothing here shows Spalose's art.
 - **Writes** go through a temporary file and a rename, so a file made read-only through a hardlink (the agent's sandbox) can still be replaced. `tools/mapgen/imgio.py` reads and writes the images; `zone_dir()` in `tools/mapgen/bundle.py` is the one place that maps a map key to its folder.
 - **Caches and runs.** Collision triangles, Recast spans, renders and the extraction go to the work root's `cache/<zone>/<id>/`; the agents' sandboxes, check output and run reports to its `runs/<zone>/<id>/`. Not here.
-- **Existing files stay where they are for now:** `metadata/zones`, `metadata/ornaments`, `metadata/mapgen` and `img/maps`.
+- **What the addon loads stays with the addon:** `addons/remapster/metadata/zones` and `addons/remapster/img/maps`.
