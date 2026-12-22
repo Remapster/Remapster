@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-21",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-21",
+     "reviewed": {
+      "decor.svg": "7510672a55d121f9ac95c80d4b26730a2a78abb3",
+      "drawing.svg": "df7e0e66f79b83f1af994f51285e10219533fe3f",
+      "labels.json": "76e6994f367b1c4775c274cf1b7c8fa460d55454",
+      "map.svg": "663022a3cc99a93a1adbea683ed5de306b2f2d8e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "decorator",
+       "cell": "D-7/d2",
+       "severity": "med",
+       "category": "readability",
+       "title": "the Orastery's fill hides the inner sides of both outside stairs"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "C-6/c2",
+       "severity": "low",
+       "category": "missing",
+       "title": "the strip of ground behind the third warehouse is not drawn"
+      },
+      {
+       "id": "F003",
+       "agent": "decorator",
+       "cell": "I-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "Kususu's Hoodoos is lettered unlike the other shops"
+      },
+      {
+       "id": "F004",
+       "agent": "decorator",
+       "cell": "E-11/a2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "the ringed jetties show water where a stone pillar stands"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-21",
+   "what": "loop 1 review 1: open for the roles: 1 med, 3 low, sent back from the cartographer"
+  }
+ ]
+}
