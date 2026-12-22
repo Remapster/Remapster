@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "04e02fd0c47672f041661635790b99dc47e0896f",
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "1501d6fe9e7eecf539a4f97ad86c4ebce3512a66",
+    "trim.json": "bb8a292294ad21d176c6aeb249818365e3e730a1",
+    "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ring-openings",
+   "text": "The two large holes inside the ring are open drops to the floor of a hall on another map of the zone: no floor on purpose. Their uneven edges are ledges, as on the game's map.",
+   "applies_to": {
+    "box": [
+     920,
+     984,
+     1064,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-ends",
+   "text": "Five corridors end open on purpose, where they go on in another map of the zone: (992, 768), (896, 864), (1280, 992), (832, 1120), (1152, 1184). The short floor past each is context: it only shows that the way goes on, and its direction is taken straight on. The game's map closes the north one at about (992, 780); this map leaves it open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "secret-wall",
+   "text": "The wall across the south hall at x 1087 is a stone wall that is itself the door _47n. The game's map leaves it out. It is drawn as two short pieces with an opening of 12 px, wider than the door's box of 6 px, so that the end behind it reads as reachable. In the game the stone fills the whole width until it opens.",
+   "applies_to": {
+    "box": [
+     1080,
+     1232,
+     1134,
+     1264
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "idol-platform",
+   "text": "The small open ring in this room is the edge of a raised platform with a dark metal idol, open to the west where its ramp comes up. Its two free ends are meant. The game's map does not draw it; an idol landmark at (1124, 992) would explain it.",
+   "applies_to": {
+    "box": [
+     1104,
+     976,
+     1136,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pillars",
+   "text": "The feet of four rock pillars on the ring, at about (916, 1032), (916, 1076), (1004, 1096) and (1032, 980), are left out, as on the game's map; the drops check lists them.",
+   "applies_to": {
+    "box": [
+     904,
+     968,
+     1084,
+     1148
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "no-exits",
+   "text": "The map has no zone lines, so svgq reach calls the whole floor one island. All of it is connected.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "04e02fd0c47672f041661635790b99dc47e0896f",
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "1501d6fe9e7eecf539a4f97ad86c4ebce3512a66",
+    "trim.json": "bb8a292294ad21d176c6aeb249818365e3e730a1",
+    "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
+   },
+   "outputs": {
+    "drawing.svg": "5f1d54dc29e5cb2bdf801ff914da3ed51fb87976"
+   }
+  }
+ ]
+}
