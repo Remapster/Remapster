@@ -1341,7 +1341,7 @@ Added 2026-12-22, for zones with several maps to draw (Akaden's plan of 2026-12-
 
 **The queue.** First come, first served over all maps: a role's ticket is made when it is ready to start, so a map's next role goes to the back. All maps are in line from the start of the zone run (`queued` in their `run.json`), so a first role goes before any second one that waits, even when its data stages took longer. Only a session that was cut off, by a crash or a usage limit, goes to the front (section 29).
 
-**Memory.** The heavy steps of all maps share the heavy lock, and the data stages of no more than `maxHeavyJobs` maps are started at once. A step of a zone's map ends after its heavy work (`run --step --lean`, exit code 75), and a new process waits for the agent's place: it holds about 90 MB, where the end of a `compose` holds 400 MB (Southern San d'Oria, 2026-12-22). The review sheets take the lock too in a zone with several maps.
+**Memory.** The heavy steps of all maps share the heavy lock, and the data stages of no more than `maxHeavyJobs` maps are started at once. A step of a zone's map ends after its heavy work (`run --step --lean`, exit code 75), and a new process waits for the agent's place: it holds about 90 MB, where the end of a `compose` holds 400 MB (Southern San d'Oria, 2026-12-22). The largest step there is the reviewer's cells: 8 GB with 3 processes, over 9 GB with the usual 6, for one map at a time. The review sheets take the lock too in a zone with several maps.
 
 **Commits.** Each commit takes the paths of one map only (its folder and its ornament file), or of the zone's own files, one commit at a time per checkout. What another map has half written, or staged, stays out. The message names the map.
 
