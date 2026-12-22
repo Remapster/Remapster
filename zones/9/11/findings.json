@@ -1,0 +1,64 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/11",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:13Z",
+   "reviewed": {
+    "decor.svg": "1e13a875d76453081022a2f7221f39ef02c0bbfc",
+    "drawing.svg": "02fb68c5b32a60566dcc4c1f0567d5c9887cc5b5",
+    "labels.json": "bd2f70dd2d88b57f9adab0e811d015ae9589da1f",
+    "map.svg": "8983779c89c1dee82b5602ff277b081d853d0c05"
+   },
+   "coverage": {
+    "G-7": "west wing loop: closed walls, corners join, fits the game's map; no data here, as the handoff says",
+    "H-7": "two north rooms and the measured 10 px doorways at (992, 890), (1082, 864) and (1082, 928) are open; walls join",
+    "G-8": "west wing rooms and passage to the hall are open and joined at x 896; fits the game's map",
+    "H-8": "round hall open at all four passages; the thin arcs there are decoration as on the game's map, not walls",
+    "I-7": "north-east loop: both ways round are clear, corners join, fits data and the game's map",
+    "G-9": "glacier passage leaves the west room and turns south; both walls unbroken, fits the game's map",
+    "G-10": "passage runs south and is open; from y 1300 it is the way out, with thin sides, as the rules want",
+    "H-9": "south rooms join through the open archway at x 1024, and the west room opens to the glacier passage; walls join",
+    "I-9": "south-east wing loop: closed walls, corners join, fits the game's map; no data here",
+    "I-8": "passage from the hall runs on into the south-east wing without a line across at x 1152; walls join, fits the game's map",
+    "G-11": "way out fades, then the arrow leads down to the label Beaucedine Glacier; as on the game's map. The label has no link, see the finding"
+   },
+   "summary": "The map is clean and fits both the measured floor and the game's map. All ways are open, the walls join, and the one name, Beaucedine Glacier, stands where the game prints it. The west wing, the south-east wing, the second south room and the glacier passage come from the game's map only."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "data",
+   "cell": "G-11",
+   "box": [
+    800,
+    1374,
+    1012,
+    1590
+   ],
+   "ids": [
+    "exit.beaucedine-glacier"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "the exit to Beaucedine Glacier is not in the exit data",
+   "text": "The game's map has an arrow and the name Beaucedine Glacier at the south end of the passage, but exits.json is empty and the brief lists no such exit. The decorator added the label by hand, so it has no link to the zone. The drawing is right. What is wanted: the exit in the data, or the zone's link set on this label.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
