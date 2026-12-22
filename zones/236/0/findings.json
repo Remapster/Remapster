@@ -717,6 +717,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each porch keeps its gold fill, now without a stroke, and has its outline as an open line: nothing is drawn along the building, so the agency's own door gaps show, and the outer side has a gap of 10 px where people step in.",
+     "changed": [
+      "porch.agency-north",
+      "porch.agency-north.outline",
+      "porch.agency-west",
+      "porch.agency-west.outline",
+      "porch.agency-east",
+      "porch.agency-east.outline",
+      "porch.agency-south",
+      "porch.agency-south.outline"
+     ]
     }
    ]
   },
@@ -747,6 +764,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Tried the place north of the line at y 831: 'North' is about 80 px wide as rendered, and its 'h' touches the land edge or its 'N' the passage (the old F003 again). So the label stays south-east of the gate, clear of the lines round it, with a short leader that ends on the gate's floor.",
+     "changed": [
+      "place.north-gate"
+     ]
     }
    ]
   },
@@ -777,6 +804,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The post has the same outline without the gold, filled in the pale paper tone so that the quay's edge and the water do not show through it; the floor classes are not for decor. crane-arm is as it was.",
+     "changed": [
+      "crane"
+     ]
     }
    ]
   },

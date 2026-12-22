@@ -9,7 +9,12 @@ No notes and no open findings this round.
 
 Unsure of:
 - Air Travel Agency is not where the game map prints it (see handoff.json).
-- North Gate stands just south-east of the gate; the passage as drawn takes the printed place.
+- North Gate stands just south-east of the gate, now with a short leader (F010); between the passage and the land edge it is a few px too wide.
 - Harbor Way is one size smaller, to clear both street edges.
 - The three shops at (1224, 624), (1256, 728) and (1360, 748) have no name on the game map, so none here.
 - `out/decor.svg` and `out/labels.json` are written by `scratch/build.py`.
+
+# Round 2
+
+- F009: porch outlines open at the doors and on the outer side. F010: leader to the gate. F011: the crane's post is pale, no longer gold.
+- Rye Bridge's floor now runs to y 1395: the banks still meet the bridgehead, nothing to change.

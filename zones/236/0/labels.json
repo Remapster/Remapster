@@ -243,20 +243,30 @@
    "type": "door",
    "anchor": {
     "map": [
-     1575,
-     825
+     1566,
+     824
     ]
    },
    "label": {
     "text": "North\nGate",
     "offset": [
-     55,
-     47
+     26.5,
+     52
     ],
-    "align": "center",
+    "align": "left",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1606, 795); moved just south-east of the gate, off the passage and the cliff line"
+   "note": "gamemap: printed at (1606, 795); there it touches the passage or the land edge, so it stands south-east of the gate with a short leader",
+   "leader": {
+    "points": [
+     [
+      10,
+      26
+     ]
+    ],
+    "shape": "straight",
+    "start": "none"
+   }
   },
   {
    "id": "water.dalha-river",

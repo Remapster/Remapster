@@ -20,6 +20,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "25785e5be052f554a605a37f3db2c1454771f66c",
+    "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+    "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+    "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -146,7 +164,7 @@
   },
   {
    "id": "ore-heaps-on-ledge",
-   "text": "decor-check names the ore heaps and the crane: the heaps end on the line along their foot on purpose, and the crane stands across the quay's edge as on the game map.",
+   "text": "decor-check names the ore heaps and the crane: the heaps end on the line along their foot on purpose, and the crane's post stands across the quay's edge as on the game map, in the paper tone, as the floor classes are not for decor.",
    "applies_to": {
     "box": [
      850,
@@ -179,6 +197,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-22"
+  },
+  {
+   "id": "north-gate-leader",
+   "text": "North Gate has a short leader that ends on the gate's floor. It crosses the gate's wall and the start of the high ground's line, which begins at that wall.",
+   "applies_to": {
+    "box": [
+     1560,
+     818,
+     1675,
+     910
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
   }
  ],
  "pending": [
@@ -197,6 +233,23 @@
    "outputs": {
     "decor.svg": "68049c33b34ba1a368eb45e3c6e5076a42fd4990",
     "labels.json": "f75e0720f76f89499403d79d77828cf2acce689c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "25785e5be052f554a605a37f3db2c1454771f66c",
+    "edges.geojson": "c8c96d3d45c0f68ef9acfc6e2ea5956971532791",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "65ae71c893352c9a9dbcbc0870233f5d5b1f79e7",
+    "trim.json": "0b536911caa68445096288541fbfc423141fd7a0",
+    "walkable.geojson": "843b07538365a272fb04b295a5e5ffd87eeaecf5"
+   },
+   "outputs": {
+    "decor.svg": "4269acdda6d02af0ce96ef2cd4fbd48cdffaa66a",
+    "labels.json": "547f76ed188b2ac33f159e37e5d3889d88b26fa7"
    }
   }
  ]
