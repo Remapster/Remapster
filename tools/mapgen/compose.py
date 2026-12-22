@@ -1091,6 +1091,23 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
     return paths, light, info
 
 
+def covered_ways(drawing):
+    """The covered ways through rock that show from above: floor of the class rm-f-paper, less the floor of the levels over it.
+    It is floor like any other but has the land's colour, so no shading lies on it."""
+    out, over = Polygon(), Polygon()
+    for k in sorted(drawing.levels, reverse=True):
+        paper, plain = [], []
+        for el in drawing.groups.get(f'floor-L{k}', []):
+            for e in el.iter():
+                if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES:
+                    (paper if 'rm-f-paper' in cls_of(e) else plain).append(e)
+        area = lambda els: shapely.union_all([SR.area_of([r for r in SR.element_rings(e) if r[1]]) for e in els])
+        if paper:
+            out = out.union(area(paper).difference(over))
+        over = over.union(area(plain + paper))
+    return shapely.union_all(polygons(out))
+
+
 def hillshade(floor, heights, frame):
     """(window, greys): the hillshade of the lowest level's heights over the drawn floor and a rim round it, which is
     all that shows of it. Only there are the gaps in the heights filled; the rest of the window is one grey."""
@@ -1685,6 +1702,11 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         defs.append('<mask id="rm-tone-light" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
                     + ''.join(light_paths) + '</mask>')
     defs.append(f'<clipPath id="rm-clip-floor"><path d="{D.poly_d(floor_all)}"/></clipPath>')
+    clip = 'rm-clip-floor'
+    covered = covered_ways(drawing)
+    if not covered.is_empty:                      # no tone and no hillshade over them (style guide)
+        clip = 'rm-clip-tone'
+        defs.append(f'<clipPath id="{clip}"><path clip-rule="evenodd" d="{D.poly_d(floor_all.difference(covered))}"/></clipPath>')
     way_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
     shores = strokes_of([el for els in [*drawing.groups.values(), *decor.values()] for el in els]) + way_sides
     fade = water_fade(decor, floor_all, frame, tokens, heights.size, shores)
@@ -1719,18 +1741,18 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         for gid in ('terrain.gen.context', 'walls.gen'):
             by_id(root, gid).set('mask', 'url(#rm-way-fade)')
     if tone_paths:
-        add('shading.gen.tone', f'<g id="tone" opacity="{sh["opacity"]}" clip-path="url(#rm-clip-floor)">'
+        add('shading.gen.tone', f'<g id="tone" opacity="{sh["opacity"]}" clip-path="url(#{clip})">'
             + ''.join(tone_paths) + '</g>')
     if lit:
         add('terrain.gen.tone', f'<rect id="tone.light" x="0" y="0" width="512" height="512" '
             f'fill="{colour_of(tokens, sh["light"])}" opacity="{sh["light_opacity"]}" mask="url(#rm-tone-light)" '
-            'clip-path="url(#rm-clip-floor)"/>')
+            f'clip-path="url(#{clip})"/>')
     if fade:
         by_id(root, 'water.gen').set('mask', 'url(#rm-water-fade)')
     if hs is not None:
         t = tokens['shading']['hillshade']
         add('shading.gen.hillshade', f'<image id="hillshade" {image_at(hs[0], heights.size)} opacity="{t["opacity"]}" '
-            f'clip-path="url(#rm-clip-floor)" href="{hs[1]}"/>')
+            f'clip-path="url(#{clip})" href="{hs[1]}"/>')
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
     doc = ornaments(bundle, labels, repo, write=not preview) if with_labels else None
     if doc:

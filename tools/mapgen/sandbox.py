@@ -7,6 +7,8 @@ cartographer agent-in/, the decorator decor-in/.
 Every sandbox holds:
 - skill/: the role's skill, the files of .claude/skills/remapster-<role>/ (SPEC 21), copies pinned by their git blob,
   which must equal the committed version;
+- style-guide/: the style guide (.claude/skills/remapster-style-guide/), pinned likewise: common.md and the file of the map's type,
+  for a battlefield also that of its look (zonefile.guides, by frame.json);
 - the role's feedback (<role>.feedback.json, SPEC 18), copied from zones/, so the editors can edit it while the sandbox stands;
 - frame.json without the check settings (`params.art_style`, `params.client_style`); for the drawing roles in px;
 - the game map (gamemap.webp and its sidecar, from the map's cache folder);
@@ -16,7 +18,7 @@ Every sandbox holds:
 The surveyor's also holds its previous trim.json, if any. The cartographer and the decorator build their SVGs on one
 canvas of 2048 x 2048 px, so every position in their sandboxes is in px (SPEC 25): the copies of the data here are
 converted from map units, and so is a drawing from before that. Their sandboxes also hold:
-- ximap.py (the viewer, SPEC 26), measure.py, svgq.py and svgreach.py from tools/mapgen/agent/, style/ (style-sheet.md and assets/stencils/), pinned like the skill,
+- ximap.py (the viewer, SPEC 26), measure.py, svgq.py and svgreach.py from tools/mapgen/agent/, style/ (assets/stencils/), pinned like the skill,
   tokens.css with the px classes only, and stencils.json, each stencil's size and anchor;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
   labels; each anchor in px) and brief.md, which agent-in regenerates in the run folder;
@@ -92,6 +94,7 @@ from dataclasses import dataclass, field
 from . import history as H
 from . import layout as LY
 from . import sandgit as SG
+from . import zonefile
 from .imgio import atomic_write, json_text
 
 SKILLS = '.claude/skills'
@@ -109,8 +112,7 @@ SVGQ = [('svgq.py', 'tools/mapgen/agent/svgq.py'),      # every role's: the SVGs
 SVGQ_PARTS = [('svglabels.py', 'tools/mapgen/agent/svglabels.py'),   # svgq's commands in their own files, beside it
               ('svgtraced.py', 'tools/mapgen/agent/svgtraced.py')]
 COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), *SVGQ,
-               *SVGQ_PARTS, SVGEDIT,
-               ('style/style-sheet.md', 'docs/style/style-sheet.md')]
+               *SVGQ_PARTS, SVGEDIT]
 TERMS = ('terms.md', '.claude/skills/remapster-terminology/roles.md')    # every role's: the words mapgen uses
 TOKENS, TOKENS_CSS = 'assets/style/tokens.json', 'assets/style/tokens.css'
 WITHHELD = ('edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
@@ -289,7 +291,7 @@ def exits_doc(bundle, repo='.'):
 
 def _px_frame(frame):
     """frame.json for a drawing role: the canvas and px per yalm instead of the game map's record."""
-    out = {k: frame[k] for k in ('map', 'zone', 'remapster_map', 'map_id', 'params') if k in frame}
+    out = {k: frame[k] for k in ('map', 'zone', 'remapster_map', 'map_id', 'type', 'look', 'params') if k in frame}
     return {**out, 'units': 'px', 'size': LY.SIZE, 'px_per_yalm': round(frame['s'] * LY.PX, 6)}
 
 
@@ -657,11 +659,11 @@ def _fill(bundle, repo, R, folder, css, home):
         shutil.copyfile(src, os.path.join(folder, rel))
         placed[rel] = None
 
-    for rel, src in R.docs(repo):
+    frame = bundle.frame()
+    for rel, src in R.docs(repo) + zonefile.guides([zonefile.frame_style(frame)]):
         os.makedirs(os.path.dirname(os.path.join(folder, rel)), exist_ok=True)
         shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
         placed[rel] = src
-    frame = bundle.frame()
     frame['params'] = {k: v for k, v in frame['params'].items() if k not in CHECK_PARAMS}
     atomic_write(os.path.join(folder, 'frame.json'), json_text(_px_frame(frame) if R.in_px else frame))
     placed['frame.json'] = None
@@ -1006,7 +1008,7 @@ def _lock(folder, placed):
     """Placed files read-only (the wrappers runnable), the pinned folders too; the agent's folders writable."""
     for rel in placed:
         os.chmod(os.path.join(folder, rel), 0o555 if rel.removesuffix('.cmd') in WRAPPERS else 0o444)
-    for d in [os.path.join('guides', r) for r in MAKERS] + ['guides', 'skill', 'style/stencils', 'style', 'gallery']:
+    for d in [os.path.join('guides', r) for r in MAKERS] + ['guides', 'style-guide', 'skill', 'style/stencils', 'style', 'gallery']:
         if os.path.isdir(os.path.join(folder, d)):
             os.chmod(os.path.join(folder, d), 0o555)
     for d in WRITABLE:
@@ -1395,7 +1397,7 @@ def _prepare(bundle, R, folder, css, placed):
     if R.name == 'cartographer':
         put('drawing.svg', LY.prepared(LY.px_css(css, LY.CARTOGRAPHER_CLASSES), _room_areas(bundle)))
     else:
-        put('decor.svg', LY.prepared(LY.px_css(css), LY.areas_of(LY.parse(os.path.join(folder, 'drawing.svg')))))
+        put('decor.svg', LY.prepared(LY.role_css(css), LY.areas_of(LY.parse(os.path.join(folder, 'drawing.svg')))))
         put('labels.json', json_text({'units': 'px', 'labels': []}))
 
 
@@ -1420,7 +1422,8 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
             shutil.copyfile(os.path.join(stencils, name), os.path.join(folder, 'style', 'stencils', name))
             placed[f'style/stencils/{name}'] = f'{STENCILS}/{name}'
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
-        place('style/tokens.css', LY.px_css(fh.read()))
+        had = os.path.join(bundle.zone, 'decor.svg')              # a drawn map's decor may have a class no role uses now
+        place('style/tokens.css', LY.role_css(fh.read(), LY.without_styles(_read(had)) if os.path.exists(had) else ''))
     with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
         sizes = json.load(fh)['stencils']
     place('style/stencils.json', json_text({k: {n: v[n] for n in ('size_px', 'anchor_px') if n in v}
@@ -1531,7 +1534,8 @@ def read_manifest(folder):
 
 def pinned_source(R, rel):
     """The repository path a pinned sandbox file was copied from, or None for a placed file that is not a document."""
-    for prefix, src in (('skill/', R.skill), ('style/stencils/', STENCILS), ('gallery/', GALLERY)):
+    for prefix, src in (('skill/', R.skill), ('style/stencils/', STENCILS), ('gallery/', GALLERY),
+                        ('style-guide/', zonefile.GUIDE)):
         if rel.startswith(prefix):
             return f'{src}/{rel[len(prefix):]}'
     m = re.match(r'guides/(\w+)/(.+)$', rel)

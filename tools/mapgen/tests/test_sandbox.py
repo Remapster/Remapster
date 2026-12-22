@@ -252,7 +252,7 @@ class BriefTests(Sandbox):
         with open(brief.path(self.b)) as fh:
             text = fh.read()
         for want in ('| z1 |', '| _1 |', 'homepoint_1', '(8, 16) px', '`gamemap` types are moved by it',
-                     'Kind: **town**', '4 px per yalm', '(400, 280)', '| 0 | 20000.0 |'):
+                     'Type: **city**. Most walls are built', '4 px per yalm', '(400, 280)', '| 0 | 20000.0 |'):
             self.assertIn(want, text)
         self.assertNotIn('map unit', text)
         self.assertIsNone(sandbox.TRACES.search(text))
@@ -332,7 +332,7 @@ class AgentInTests(Sandbox):
         man = sandbox.read_manifest(self.folder)
         for rel in ('skill/SKILL.md', 'ximap.py', 'brief.md', 'frame.json', 'exits.json', 'features.geojson', 'drawing.svg', 'style/stencils.json',
                     'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
-                    'gamemap.webp', 'style/tokens.css', 'style/style-sheet.md', 'style/stencils/tower.svg'):
+                    'gamemap.webp', 'style/tokens.css', 'style-guide/common.md', 'style-guide/city.md', 'style/stencils/tower.svg'):
             self.assertIn(rel, man, rel)
         self.assertTrue(man['skill/SKILL.md']['blob'])
         self.assertIsNone(man['brief.md']['blob'])
@@ -443,6 +443,12 @@ class AgentInTests(Sandbox):
         self.assertNotIn('art_style', fr['params'])
         self.assertNotIn('client_style', fr['params'])
         self.assertIn('theme_kind', fr['params'])
+        self.assertFalse(os.path.exists(self.path('style', 'style-sheet.md')))
+        man = sandbox.read_manifest(self.path())
+        self.assertEqual(sorted(r for r in man if r.startswith('style-guide/')), ['style-guide/city.md', 'style-guide/common.md'])
+        self.assertTrue(man['style-guide/city.md']['blob'])                    # pinned, so it may name an editor
+        with open(self.path('style', 'tokens.css')) as fh:
+            self.assertNotRegex(fh.read(), 'edge_glow|mountain_wash')           # the stencils' shading
         with open(self.path('exits.json')) as fh:
             ex = json.load(fh)
         self.assertEqual([o['id'] for o in ex['exits']], ['exit.zone_line:z1'])

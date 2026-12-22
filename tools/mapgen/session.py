@@ -91,15 +91,21 @@ def _head(repo):
 
 
 def pins(repo='.'):
-    """{'skills': {role: hash}, 'agents': {role: blob}} of the skills and agent definitions as they are now."""
+    """{'skills': {role: hash}, 'guide': {role: hash}, 'agents': {role: blob}} of the skills, the style guide (one for all)
+    and the agent definitions as they are now."""
     from .sandbox import ORDER, SKILLS, git_blob
-    out = {'skills': {}, 'agents': {}}
+    from .zonefile import GUIDE
+
+    def folder(d):
+        lines = [f'{n} {git_blob(os.path.join(d, n))}' for n in sorted(os.listdir(d)) if os.path.isfile(os.path.join(d, n))]
+        return hashlib.sha1('\n'.join(lines).encode()).hexdigest()
+    out, guide = {'skills': {}, 'guide': {}, 'agents': {}}, os.path.join(repo, GUIDE)
     for role in ORDER:
         d = os.path.join(repo, SKILLS, f'remapster-{role}')
         if os.path.isdir(d):
-            lines = [f'{n} {git_blob(os.path.join(d, n))}' for n in sorted(os.listdir(d))
-                     if os.path.isfile(os.path.join(d, n))]
-            out['skills'][role] = hashlib.sha1('\n'.join(lines).encode()).hexdigest()
+            out['skills'][role] = folder(d)
+        if os.path.isdir(guide):
+            out['guide'][role] = folder(guide)
         a = os.path.join(repo, AGENT_DEFS, f'remapster-{role}.md')
         if os.path.exists(a):
             out['agents'][role] = git_blob(a)
@@ -123,7 +129,7 @@ def pin_changes(bundle, role, repo='.'):
     doc = ensure(bundle, repo)
     cur = pins(repo)
     out = []
-    for kind, what in (('skills', 'skill'), ('agents', 'agent definition')):
+    for kind, what in (('skills', 'skill'), ('guide', 'style guide'), ('agents', 'agent definition')):
         was, isnow = doc['pins'].get(kind, {}).get(role), cur[kind].get(role)
         if was and isnow and was != isnow:
             w = f'the {role}\'s {what} changed since the run pinned it ({was[:10]} -> {isnow[:10]})'

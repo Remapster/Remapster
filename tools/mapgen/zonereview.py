@@ -24,7 +24,7 @@ from . import layout as LY
 from . import review as R
 from . import run as U
 from . import sandbox as S
-from . import zonecut
+from . import zonecut, zonefile
 from . import sandgit as SG
 from . import session as SN
 from .imgio import atomic_write, json_text
@@ -169,8 +169,8 @@ def _fill(z, maps, left, at, folder, repo):
     for r in S.ORDER:
         put(f'guides/{r}/SKILL.md', os.path.join(skills(r), 'SKILL.md'), pin=f'{S.SKILLS}/remapster-{r}/SKILL.md')
     put(S.TERMS[0], os.path.join(repo, S.TERMS[1]), pin=S.TERMS[1])
-    style = dict(S.COMMON_DOCS)['style/style-sheet.md']
-    put('style/style-sheet.md', os.path.join(repo, style), pin=style)
+    for rel, src in zonefile.guides([zonefile.frame_style(b.frame()) for b in maps]):       # of each type the zone has
+        put(rel, os.path.join(repo, src), pin=src)
     with open(os.path.join(repo, S.TOKENS_CSS), encoding='utf-8') as fh:
         css = LY.px_css(fh.read())
     names, listed = {m['id']: m.get('name') for m in (z.doc or {}).get('maps', [])}, []

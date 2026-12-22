@@ -376,7 +376,7 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
         out['L1'] = a
     sim = simplicity_of_drawing(drawing, Y, data.axes)
     att1 = simplicity_of_edges(edges, Y, data.axes)
-    town = frame['params']['theme_kind'] in ('town', 'dungeon')
+    town = frame['params']['theme_kind'] == 'town'         # walls along the main directions: only a city's (style guide)
     out['L12'] = {'drawing': sim, 'attempt_1': att1, 'town': town}
     out['L12']['ok'] = (sim.get('vertices_per_100_yalm', 1e9) <= SIMPLE['vpm'] and sim.get('short_share', 1) <= SIMPLE['short']
                         and (not town or (sim.get('axis_share') or 0) >= SIMPLE['axis'])
