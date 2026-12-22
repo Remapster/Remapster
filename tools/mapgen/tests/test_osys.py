@@ -231,6 +231,8 @@ class Files(Folder):
         os.makedirs(self.path('a/b'))
         self.put('a/b/x', '')
         os.chmod(self.path('a/b/x'), 0o444)
+        os.mkdir(self.path('a/c'), 0o700)
+        os.chmod(self.path('a/c'), 0o555)                     # Windows deletes no read-only folder by itself
         osys.rmtree(self.path('a'))
         self.assertFalse(os.path.exists(self.path('a')))
         with self.assertRaises(FileNotFoundError):

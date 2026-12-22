@@ -521,6 +521,8 @@ def rmtree(folder, ignore_errors=False):
             if do in (os.unlink, os.remove):
                 remove(path)
             else:
+                if do is os.rmdir:                         # a read-only folder does not go
+                    os.chmod(path, 0o755)
                 patient(lambda: do(path))
         except OSError:
             if not ignore_errors:
