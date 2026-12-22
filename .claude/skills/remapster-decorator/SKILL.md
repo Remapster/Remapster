@@ -19,7 +19,7 @@ The cartographer drew the walls and floors. You add what makes them read as a pl
 
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `decorator.notes.json`: what people want on this map. It overrides the rules here.
-- `brief.md`: exits, markers, water, floor nobody walks, the doors and rooms of a town, and what the earlier roles tell you. Read it once, whole.
+- `brief.md`: exits, the ways to the other maps of the zone, markers, water, floor nobody walks, the doors and rooms of a town, and what the earlier roles tell you. Read it once, whole.
 - `drawing.svg`: the floorplan. It is not yours to change.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
 - `gamemap.webp`: the game's own map. `xi` shows it lined up, as `original`.

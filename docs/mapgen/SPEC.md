@@ -1349,6 +1349,8 @@ What belongs to no map is `0`, unless the zone has a map 0; then it is `null` in
 
 A map's stages make it themselves when it is missing or the game's files, the map records or the rules (`VERSION`) changed. Two maps that start at once make it once. Losing it only costs time.
 
+**In the roles' briefs.** `brief.md` of a map that meets others has "Ways to the other maps": from `connections.json`, each place in the map's own px, its width, height and kind, and the map beyond. `svgq reach` counts these as ways in: floor that joins one is no island, an exit on it is not cut off, and a way with no drawn floor at it is named. It is information, not a rule. A map that meets no other has no such section, so the brief of a zone with one map is what it was.
+
 **The patch** (`geopatch.py`) is what people change. `mg cut <zone> move|unmove|map|unmap` writes it, sorted, with one map and one move per line, so that two people's changes merge.
 
 - A **move** gives the object with a hash to a map, with who and why. A move whose hash is no longer in the game is reported by `mg cut` and in `geometry.json` (`moves_left`); the rest applies.

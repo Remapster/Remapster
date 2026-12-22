@@ -18,7 +18,7 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game's o
 
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `cartographer.notes.json`: what people want on this map. It overrides the rules here.
-- `brief.md`: levels, exits, water, floor nobody walks, the doors and rooms of a town, and what the surveyor tells you. Read it once, whole.
+- `brief.md`: levels, exits, the ways to the other maps of the zone, water, floor nobody walks, the doors and rooms of a town, and what the surveyor tells you. Read it once, whole.
 - `walls.svg`: the wall lines traced from the geometry, your starting point. A wall that several layers have is there once: `data-also` names the other layers, and `--layer` finds it on each.
 - `texturemap.<layer>.webp`, `heightmap.<layer>.webp`: the place from above and its heights.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.

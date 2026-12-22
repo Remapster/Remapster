@@ -27,7 +27,9 @@ narrower than --gap px (default 1 yalm) counts as shut. An exit is a zone line t
 on the drawn floor within --near px of it (default 1 yalm). The exits that share the region most exits reach (or
 --from X Y's region) are reachable; the others are cut off, and say which other exits they share a region with. An
 exit whose mouth (its zone line's long side) blocking lines run along within --near px, leaving less than half of it
-free, is not reachable either, whatever the flood says: a wall shuts it.
+free, is not reachable either, whatever the flood says: a wall shuts it. In a zone with several maps the ways to the
+other maps that brief.md lists are ways in too: floor that joins one is no island, an exit on it is not cut off, and a
+way with no drawn floor at it is named.
 
 doors. A door's box is the door's plane: its long side is the doorway. svgq looks along that side (--side px beyond
 each end, default 1 yalm) within --band px of it (default 1 yalm): the walls, hidden walls, room outlines and buildings
@@ -342,8 +344,22 @@ def regions_geom(lab, n, ras):
     return out
 
 
-def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable=None):
-    """The reach report of a drawing (a dict): exits, islands, and with `walkable` ([(feature, px geometry)]) splits."""
+WAY = re.compile(r'^\| ([^|]+) \| [^|]+ \| \((-?\d+), (-?\d+)\) \| ([\d.]+) \| -?[\d.]+ \|$', re.M)
+
+
+def ways(path):
+    """[(leads to, x, y, width in yalm)] of brief.md's table of the ways to the zone's other maps; [] without one."""
+    p = beside(path, 'brief.md')
+    if not p:
+        return []
+    with open(p, encoding='utf-8') as fh:
+        part = re.search(r'^## Ways to the other maps$(.*?)(?=^## |\Z)', fh.read(), re.M | re.S)
+    return [(m[1], float(m[2]), float(m[3]), float(m[4])) for m in WAY.finditer(part[1])] if part else []
+
+
+def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable=None, others=()):
+    """The reach report of a drawing (a dict): exits, islands, with `walkable` ([(feature, px geometry)]) splits, and with
+    `others` (`ways`) the ways to the zone's other maps."""
     Y = Q.px_per_yalm(d.path)
     gap = Y if gap is None else gap
     near = Y if near is None else near
@@ -356,6 +372,8 @@ def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable
            'exits': [], 'islands': [], 'splits': None, 'set_aside': aside, 'from': 'exits'}
     if floor.is_empty:
         out['exits'] = [{'id': i, 'reachable': False, 'why': 'nothing drawn as floor'} for i, _, _ in ex]
+        if others:
+            out['ways'] = [{'to': to, 'at': [x, y], 'cell': cell_at(x, y), 'floor': False} for to, x, y, _ in others]
         return out
     ras = Raster(box(0, 0, Q.SIZE, Q.SIZE).bounds, k)
     wall_mask = ras.lines([ln for _, ln in walls], gap)
@@ -367,6 +385,11 @@ def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable
         m = ras.mask_of(g.buffer(near))
         hit = sorted({int(v) for v in np.unique(lab[m]) if v})
         seeds[i] = hit
+    joined = set()                                # the regions with a way to another map
+    for to, x, y, width in others:                # within a quarter of its width: the floor's end, not what lies beside it
+        hit = {int(v) for v in np.unique(lab[ras.mask_of(Point(x, y).buffer(max(near, width * Y / 4)))]) if v}
+        joined |= hit
+        out.setdefault('ways', []).append({'to': to, 'at': [x, y], 'cell': cell_at(x, y), 'floor': bool(hit)})
     if start is not None:
         x, y = start
         ix, iy = int((x - ras.x0) * ras.k), int((y - ras.y0) * ras.k)
@@ -391,7 +414,7 @@ def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable
                        f'{opening:.0f} of {width:.0f} px)', mouth=across)
         elif not seeds[i]:
             row.update(reachable=False, why=f'no drawn floor within {near:.0f} px of the zone line')
-        elif main in seeds[i]:
+        elif main in seeds[i] or (start is None and joined & set(seeds[i])):
             row.update(reachable=True)
         else:
             shared = sorted(j for j, h in seeds.items() if j != i and set(h) & set(seeds[i]))
@@ -400,7 +423,7 @@ def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable
                        + ('point' if start is not None else 'other exits')
                        + (f'; it shares it with {", ".join(shared)}' if shared else ''), shares=shared)
         out['exits'].append(row)
-    reached = {r for h in seeds.values() for r in h} | ({main} if main else set())
+    reached = {r for h in seeds.values() for r in h} | joined | ({main} if main else set())
     for r, (area, bx, pt) in sorted(regs.items(), key=lambda t: -t[1][0]):
         if r in reached or area < min_area:
             continue
@@ -498,12 +521,14 @@ def reach_text(r):
     """The report, verdict first (2026-12-21): its first line says OK or NOT OK and names every problem, so no `head`,
     `tail` or `grep` hides one; the details follow, islands by area."""
     cut = [e for e in r['exits'] if not e['reachable']]
+    ways_ = r.get('ways') or []
     probs = [f'exit {e["id"]} not reachable' for e in cut]
+    probs += [f'no drawn floor at the way to {w["to"]} at {w["cell"]}' for w in ways_ if not w['floor']]
     probs += [f'island {i["area_yalm2"]} yalm² at {i["cell"]}' + (f' ({"; ".join(i["flags"])})' if i.get('flags') else '')
               for i in r['islands']]
     probs += [f'{s["wall"]} cuts data floor {s["piece"]} at {s["cell"]}' for s in r['splits'] or []]
     t = [(f'reach: NOT OK, {len(probs)} problem{"s" * (len(probs) != 1)}: ' + '; '.join(probs)) if probs else
-         f'reach: OK: all {len(r["exits"])} exits reachable, no island'
+         f'reach: OK: all {len(r["exits"])} exits reachable, {f"floor at all {len(ways_)} ways to other maps, " if ways_ else ""}no island'
          + ('' if r['splits'] is None else ', no wall cuts a data floor piece')]
     t.append(f'{r["file"]}: reach from {"the exits" if r["from"] == "exits" else "%s,%s (%s)" % (Q.fmt(r["from"]["at"][0]), Q.fmt(r["from"]["at"][1]), r["from"]["cell"])}'
              f' (openings under {r["gap_px"]:.1f} px count as shut)')
@@ -511,6 +536,8 @@ def reach_text(r):
         dest = f' to zone {e["dest_zone"]}' if e.get('dest_zone') is not None else ''
         where = f'  at {Q.fmt(e["at"][0])},{Q.fmt(e["at"][1])} {e["cell"]}' if 'at' in e else ''
         t.append(f'  exit {e["id"]}{dest}: ' + ('reachable' if e['reachable'] else f'NOT reachable: {e["why"]}') + where)
+    t += [f'  way to {w["to"]}: ' + ('drawn' if w['floor'] else 'NO drawn floor there') +
+          f'  at {Q.fmt(w["at"][0])},{Q.fmt(w["at"][1])} {w["cell"]}' for w in ways_]
     for i in r['islands']:
         t.append(f'  island {i["area_yalm2"]} yalm² at {i["cell"]}, box {Q.fmt_box(i["box"])}, cells '
                  f'{" ".join(i["cells"])}; walls round it: {", ".join(i["walls"][:12]) or "-"}'
@@ -581,7 +608,7 @@ def cmd_reach(a):
     if p:
         walk = read_geojson(Q.find(p) if a.walkable else p)
     r = reach(d, features(d.path, a.features and Q.find(a.features)), start=start, gap=a.gap, near=a.near,
-              island=a.island, k=a.scale, walkable=walk)
+              island=a.island, k=a.scale, walkable=walk, others=ways(d.path))
     if p and os.path.basename(p) == 'rooms.geojson':     # a sandbox's: what it may see of the data floor
         r['rooms_only'] = True
     flag_islands(r, d.path, d)
