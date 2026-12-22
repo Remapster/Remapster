@@ -234,6 +234,30 @@ class LabelspotTests(Labels):
         a.at = None
         self.assertEqual(Q._labels_mod()._target_and_area(a, {**lab, 'note': 'brief: x'}, [])[0], (600, 600))
 
+    def test_a_range_in_a_note(self):
+        """230's tavern (2026-12-22): a note that gives the printed text's box, x and y as ranges, stopped labelspot
+        and labels. It is where the label goes; a note the code cannot read is plain text."""
+        L = Q._labels_mod()
+        for note, want in (('gamemap: printed at (941-1319, 376-409), leader into the tavern', (941, 376, 1319, 409)),
+                           ('gamemap: printed on two lines at (894 \u2013 1094, 859.5-949)', (894, 859.5, 1094, 949)),
+                           ('gamemap: at (160-280, 805)', (160, 805, 280, 805)), ('gamemap: (12.5, -3)', (12.5, -3, 12.5, -3)),
+                           ('gamemap: in red at (in red at 160-280, 805)', None), ('gamemap: (1-2-3, 4)', None),
+                           ('gamemap: (., -)', None), ('gamemap: (1.2.3, 4)', None), ('gamemap: left of it', None), ('', None)):
+            self.assertEqual(L.printed_at({'note': note}), want, note)
+        self.assertIsNone(L.printed_at(None))
+        lab = {'id': 'x', 'note': 'gamemap: printed at (941-1319, 376-409)', 'anchor': {'map': [600, 600]}}
+        a = type('A', (), {'area': None, 'within': None, 'at': None})()
+        self.assertEqual(L._target_and_area(a, lab, [])[0], (1130, 392.5))
+        self.assertTrue(L.as_printed(lab, box(1250, 380, 1300, 400)))
+        self.assertFalse(L.as_printed(lab, box(100, 100, 200, 120)))
+        doc = json.loads(json.dumps(LABELS))
+        for x, note in zip(doc['labels'], ('gamemap: printed at (300-420, 690-720)', 'gamemap: (1-2-3, x)')):
+            x['note'] = note
+        with open(self.path('labels.json'), 'w') as fh:
+            json.dump(doc, fh)
+        self.assertTrue(self.json_q('labelspot', '--label', 'shop.a', '--label', 'shop.b', '--all')[0]['spots'])
+        self.run_q('labels')
+
     def test_rank_tries_wrap_and_smaller(self):
         """With nothing clear (a ring of walls round the target), the wrap and the smaller class are tried too."""
         ring = ''.join(f'<polyline id="r{i}" class="rm-s-wall_built" points="{x},300 {x},1700"/>'
