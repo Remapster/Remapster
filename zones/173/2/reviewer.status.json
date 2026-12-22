@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -92,7 +92,30 @@
    "at": "2026-12-22",
    "why": "zone review 1.1",
    "new_notes": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "b2cda1eb33628beeb9affda6daf564a1146509d5",
+      "drawing.svg": "7f9a0b62238777335e76c4507565ecd752ea96b4",
+      "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab",
+      "map.svg": "e16b570f35de063afe926ee672124d3432af7607"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "agent": "surveyor",
+       "cell": "H-9/d1",
+       "severity": "low",
+       "category": "missing",
+       "title": "the rock bridge is cut out of the layer"
+      }
+     ],
+     "notes": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -107,7 +130,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+      "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+      "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+     },
+     "cartographer": {
+      "edges.geojson": "c210e9b22af39c4bfe091671e32f9d444e6a94e2",
+      "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+      "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+      "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31",
+      "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+     },
+     "decorator": {
+      "drawing.svg": "7f9a0b62238777335e76c4507565ecd752ea96b4",
+      "edges.geojson": "c210e9b22af39c4bfe091671e32f9d444e6a94e2",
+      "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+      "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+      "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31",
+      "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -130,6 +181,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-22",
    "what": "loop 2 started: zone review 1.1; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
   }
  ]
 }

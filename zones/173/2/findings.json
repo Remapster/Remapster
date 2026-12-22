@@ -58,6 +58,63 @@
     "K-10": "no floor here; the side tunnel is cut at K-9's lower edge as meant"
    },
    "summary": "The map is sound: walls, galleries, rock bridge, stream openings, pools and the shell cave agree with the heights, the texture and the game's map, and every way is open. Only small blemishes are left: the exit arrow beside its road, a notch in the shell cave's wall, hard cut ends, and the rock bridge missing from the surveyor's layer."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T10:12Z",
+   "reviewed": {
+    "decor.svg": "b2cda1eb33628beeb9affda6daf564a1146509d5",
+    "drawing.svg": "7f9a0b62238777335e76c4507565ecd752ea96b4",
+    "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab",
+    "map.svg": "e16b570f35de063afe926ee672124d3432af7607"
+   },
+   "coverage": {
+    "C-6": "the label is flush left now, at the game map's place, clear of every wall",
+    "C-7": "closed alcove as before, right",
+    "D-7": "wall as before, right",
+    "K-6": "the first tunnel's stub starts at the wall end and fades out",
+    "L-6": "both stubs start at the wall ends and fade out",
+    "K-7": "wall as before; the tunnel now runs on into its stub",
+    "L-7": "tunnels, pillar and shelf ledge as before; both ways on read as open",
+    "M-6": "the second tunnel's stub fades out",
+    "M-7": "north wall as before; the north hole is a brown pit now, closed by its outline",
+    "C-8": "passage wall as before; the exit's stub goes straight north and fades",
+    "D-8": "fork and arch as before, open on all sides",
+    "G-7": "the side tunnel's stub starts at the wall end and fades",
+    "H-7": "the stub's east side meets the wall end and fades",
+    "G-8": "as before: tunnel open, wall and gallery ledge meet at d3",
+    "H-8": "gallery, ledge and the bridge's west edge as before, right",
+    "I-7": "the side tunnel's stub starts at the wall end and fades",
+    "J-7": "the stub's east side meets the wall end and fades",
+    "I-8": "gallery, ledge and the bridge's east edge as before, right",
+    "J-8": "ledge and hall wall meet at b3 as before; tunnel open to its stub",
+    "N-7": "pit's east bank right; the hall now runs on into a fading stub with thin sides",
+    "M-8": "south wall and the south pit's west side right; the way between the pits is clear",
+    "N-8": "south pit brown and closed; the hall's stub fades as in N-7",
+    "B-8": "the arrow goes on north from the end of the short straight stub; the bend is gone",
+    "B-9": "outer wall as before, right",
+    "C-9": "both walls of the bend as before, right",
+    "E-8": "outer wall of the bend as before, right",
+    "D-9": "both walls as before, only their waver redrawn",
+    "E-9": "wide passage as before, open on to the south",
+    "K-8": "hall open and its walls as before, right",
+    "L-8": "south wall with its notch as before, right",
+    "K-9": "wall as before; the south tunnel is open to its stub",
+    "F-9": "both walls and the open side passage as before, right",
+    "E-10": "passage wall as before, right",
+    "F-10": "southern passage as before, right",
+    "G-9": "walls, ledge and passage as before, right",
+    "H-9": "gallery and bridge as before; the merged wall keeps its course",
+    "G-10": "passage and west pool as before, right",
+    "H-10": "the wall runs unbroken round the corner at d4 now; junction and pools as before",
+    "I-9": "bridge edge, gallery end and hall wall still meet at b2",
+    "J-9": "wall and hall pool as before; tunnel open to its stub",
+    "I-10": "cave wall unbroken after the merge; pools and shell as before; _4t2 is the shell, no doorway",
+    "J-10": "the south tunnel's stub starts at the wall end and fades",
+    "K-10": "the south tunnel's stub, east side, starts at the wall end and fades"
+   },
+   "summary": "The map is sound and would guide a player. The six ways on to the other maps now fade out, the exit road, arrow and label sit as on the game's map, the two holes at the east end are dry pits, and the shell cave's wall is unbroken. Only the rock bridge missing from the surveyor's layer stays open; the map itself draws it."
   }
  ],
  "findings": [
@@ -76,7 +133,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "the faded road bends west, away from the exit arrow",
@@ -98,6 +155,13 @@
      "changed": [
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 is a short straight stub to y 1040 and the arrow goes on north from its end"
     }
    ]
   },
@@ -116,7 +180,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "notch where two walls meet at the shell cave's south side",
@@ -139,6 +203,13 @@
       "wall-ta16de",
       "wall-t13e4d"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one unbroken line runs round the corner at (1068, 1315); no gap or burr at zoom 8"
     }
    ]
   },
@@ -166,6 +237,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the surveyor has not run since: the layer tunnel still shows the hall floor where the bridge is. The map draws the bridge rightly, so it stays low"
     }
    ]
   },
@@ -184,7 +262,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "floor that goes on into other maps ends in a hard straight edge",
@@ -196,6 +274,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the context stubs floor-4 to floor-9 now fade out with thin sides at all six cuts; at x 1792 only a very faint step of tone is left"
     }
    ]
   },
@@ -230,6 +315,13 @@
       "ripple.stream-north",
       "ripple.stream-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "mg view with the dark filter shows bare rock in both holes; they are filled brown with no ripples. The fill lightens the inner rim of the outlines a little, which does not hurt the reading"
     }
    ],
    "agent": "decorator",
@@ -250,7 +342,7 @@
    "category": "wrong",
    "title": "The two pits at the east end are drawn as water",
    "text": "The two holes on either side of the path are filled as water with ripples. They are dry pits: seen from above in 3D with the dark filter, the bottom is bare rock some 7 yalm below the floor. Map 173/1 shows the same two holes, at its (182, 1180) and (196, 1238), as brown pits, and maps 173/3 and 173/4 draw their like as pits too. Draw them as map 173/1 does: the hole filled with rm-f-edge_glow on the landmarks layer, no ripples. The lines wall-5 and wall-t3089e around them are right.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -283,6 +375,13 @@
       "floor-8",
       "floor-9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all six openings have a stub that starts at the wall ends, is as wide as the opening and fades with its far end open"
     }
    ],
    "agent": "cartographer",
@@ -300,7 +399,7 @@
    "category": "missing",
    "title": "No way on is drawn at the six openings to the other maps",
    "text": "At the six places where this map goes on into another one, the floor and both walls stop dead: at (960, 960) to map 173/5, at (1215, 960), (1472, 832) and (1599, 832) to 173/3, at (1343, 1215) to 173/4 and at (1792, 961) to 173/1. The other side of each, on maps 173/1, 173/3 and 173/4, fades out with thin sides, and so do the exits to other zones. Here a player cannot tell a way on from a drawing that was cut off. Draw a short piece of the floor beyond each opening on the context layer, about 32 px long, as wide as the opening, its sides starting at the wall ends and its far end open. Only floor-2, the way to Eastern Altepa Desert, has one now. Also in: J-8, L-7, K-9, N-7.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -328,6 +427,13 @@
      "changed": [
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the way goes straight north from the wall ends to y 1040; the curl to the west is gone"
     }
    ],
    "agent": "cartographer",
@@ -345,7 +451,7 @@
    "category": "design",
    "title": "The way to Eastern Altepa Desert curls west under a north arrow",
    "text": "The faded way beyond this exit bends round to the west and ends at (230, 1026), while the arrow stands apart at (310, 1012) and points north. The exits on maps 173/1 and 173/5 have a short straight way with the arrow going on from its end, and the game's map has it so here too, open to the north. Cut floor-2 to a short piece going straight north from the wall ends at (302, 1076) and (337, 1076), to about y 1040.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F008",
@@ -373,6 +479,13 @@
      "changed": [
       "exit.zone_line:z4t2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both lines are flush left at x 170, where the game's map prints them, clear of walls"
     }
    ],
    "agent": "decorator",
@@ -390,7 +503,7 @@
    "category": "design",
    "title": "Eastern Altepa Desert is centred, Western Altepa Desert is not",
    "text": "The two lines of this label are centred. Its twin on map 173/5, Western Altepa Desert, is set flush left, and the game's maps print both flush left. Set this one flush left too, at the place the game's map prints it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
