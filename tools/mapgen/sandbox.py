@@ -188,6 +188,9 @@ REVIEWED = ('drawing.svg', 'decor.svg', 'labels.json')    # kept in previous/ wh
 ROLES[REVIEWER] = Role(REVIEWER, 'review-in', None, ('review-delta.json',), (),
                        REVIEW_NOTES + REVIEW_FILES + DATA + SURVEYED, inputs=REVIEW_FILES, draws=False)
 ORDER = tuple(ROLES)
+# The zone reviewer (zonereview.py) works on a zone, not on a map: it is in no map's order.
+ZONE_REVIEWER = 'zone-reviewer'
+ROLES[ZONE_REVIEWER] = Role(ZONE_REVIEWER, 'review-in', None, ('review-delta.json',), (), (), draws=False)
 TRACES = re.compile(r'mapgen\.agent|img/maps|art\.png|spalose|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
 TEXT = ('.md', '.json', '.geojson', '.txt', '.svg')
 

@@ -131,12 +131,12 @@ def look(repo='.'):
 
 class Place:
     """A ticket of this process. `fh` is its open file: whoever has a copy of it holds the ticket."""
-    def __init__(self, top, about, first=None):
+    def __init__(self, top, about, first=None, queued=None):
         import fcntl
         self.top, self.about = top, about
         with _mutex(top):
             ended = _drop(top, about.get('root')) if first else None
-            self.name = f'{_name(ended or first or time.time_ns(), bool(first))}-{os.getpid()}.json'
+            self.name = f'{_name(ended or first or queued or time.time_ns(), bool(first))}-{os.getpid()}.json'
             self.fh = open(os.path.join(top, self.name), 'w+', encoding='utf-8')
             fcntl.flock(self.fh, fcntl.LOCK_EX)
             self._put(state=WAITING, since=time.time(), pid=os.getpid())
@@ -181,9 +181,10 @@ class Place:
 
 
 def take(repo, about, waits=lambda n, limit, ahead: None, first=None, look=lambda: None, usage=lambda x: None,
-         hurry=lambda: False):
+         hurry=lambda: False, queued=None):
     """A Place for a session, once it is its turn; None where there are no locks (Windows). `about`: what the ticket says
     ({map, role, round, root, repo}, and account and model where a usage limit counts). `first`: for a retry, when its session crashed (time_ns); it goes before all who wait.
+    `queued`: its place in the line (time_ns) when that is not now: a zone's maps are in line since their run began.
     `waits` is called when it begins to wait for a place, `usage` with the entry when it begins to wait for a usage limit,
     and `look` before every look: what it raises ends the wait. `hurry()`: try in spite of a usage limit. `maxAgents` is
     read again at every look: a change of it holds at once."""
@@ -193,7 +194,7 @@ def take(repo, about, waits=lambda n, limit, ahead: None, first=None, look=lambd
         return None
     limit, told = C.value(repo, 'maxAgents'), None
     look()
-    place = Place(folder(repo), dict(about), first)
+    place = Place(folder(repo), dict(about), first, queued)
     try:
         while True:
             look()

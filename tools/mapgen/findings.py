@@ -78,7 +78,7 @@ SIZE = 2048                                 # px of the map
 ID_RE = re.compile(r'F(\d{3,})$')
 EDITABLE = ('agent', 'cell', 'box', 'ids', 'severity', 'category', 'title', 'text')   # what a change may set
 CONTENT = ('reviewed', 'coverage', 'notes', 'summary', 'new', 'changes')     # a delta's fields, besides `format`
-CHANGE = ('id', 'why', 'status') + EDITABLE                                  # a change's
+CHANGE = ('id', 'why', 'status')            # a change's, besides what it sets (fields)
 REPLY = ('id', 'reply', 'text', 'changed')                                   # a role reply's
 ENUMS = ('agent', 'severity', 'category', 'status', 'reply')                 # written in any case, kept in lower
 TITLE_MAX = 80
@@ -95,7 +95,7 @@ def new(map_key):
 
 
 def path(bundle):
-    return os.path.join(bundle.zone, FILE)
+    return os.path.join(bundle.zone, getattr(bundle, 'findings', FILE))       # a zone's: review.json (zonerun.ZoneBundle)
 
 
 def load(bundle):
@@ -258,11 +258,13 @@ def _cell_problem(cell):
     return None
 
 
-def finding_problems(f, new_one=True, leaks=True):
+def finding_problems(f, new_one=True, leaks=True, maps=None):
     """What is wrong with one finding's fields (agent, cell, box, ids, severity, category, title, text); [] when
     fine. `new_one` is False for a change, which gives only the fields it sets. `leaks` runs the art leak check, which
-    only text being written now gets: a committed file is not locked by a stricter check later."""
+    only text being written now gets: a committed file is not locked by a stricter check later. `maps`: a zone's (fields)."""
     out = []
+    if maps is not None and (new_one or 'map' in f) and f.get('map') not in maps:
+        out.append(f'map {_show(f.get("map"))} is not one of {", ".join(maps)}')
     want = {'agent': AGENTS, 'severity': SEVERITIES, 'category': CATEGORIES}
     for k, allowed in want.items():
         if (new_one or k in f) and f.get(k) not in allowed:
@@ -315,7 +317,7 @@ def problems(doc):
         seen.add(fid)
         if isinstance(doc.get('next_id'), int) and n >= doc['next_id']:
             out.append(f'{fid} is not below next_id {doc["next_id"]}')
-        out += [f'{fid}: {p}' for p in finding_problems(f, leaks=False)]
+        out += [f'{fid}: {p}' for p in finding_problems(f, leaks=False, maps=doc.get('maps'))]
         if not isinstance(f.get('title'), str) or not f['title'].strip():
             out.append(f'{fid}: no title')
         if f.get('status') not in STATUSES:
@@ -334,6 +336,11 @@ def problems(doc):
 
 
 # ---- writing --------------------------------------------------------------------------------------------------------
+
+def fields(doc):
+    """What a finding may set in this file: with `map` in the zone review's, which has the zone's maps in `maps`."""
+    return EDITABLE + (('map',) if 'maps' in doc else ())
+
 
 def _title(f):
     if f.get('title'):
@@ -465,7 +472,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
             skip(f'change {i}', 'not an object', True)
             continue
         c = _present(c)
-        unknown = _unknown(c, CHANGE)
+        unknown = _unknown(c, CHANGE + fields(doc))
         f = find(doc, c.get('id'))
         if f is None:
             why = f'no finding {_show(c.get("id"))}' + (f'; {unknown}' if unknown else '')
@@ -482,8 +489,8 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
                  '; severity not changed')
             del c['severity']
         why = c.get('why')
-        sets = {k: c[k] for k in EDITABLE if k in c}
-        bad = finding_problems(sets, new_one=False)
+        sets = {k: c[k] for k in fields(doc) if k in c}
+        bad = finding_problems(sets, new_one=False, maps=doc.get('maps'))
         if not isinstance(why, str) or not why:
             bad.append('no why')
         elif N.leaks(why):
@@ -495,7 +502,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
         if not bad:
             if 'cell' in sets and 'box' not in sets:
                 sets['box'] = cell_box(sets['cell'])
-            bad = finding_problems({**f, **sets}, leaks=False)       # the finding as the change would leave it
+            bad = finding_problems({**f, **sets}, leaks=False, maps=doc.get('maps'))       # the finding as the change would leave it
         if bad:
             skip(where, '; '.join(bad + ([unknown] if unknown else [])), maybe)
             continue
@@ -521,8 +528,8 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
             skip(where, 'not an object', True)
             continue
         n = _good_box(_present(n), where, report)
-        unknown = _unknown(n, EDITABLE)
-        bad = finding_problems(n)
+        unknown = _unknown(n, fields(doc))
+        bad = finding_problems(n, maps=doc.get('maps'))
         if bad:
             skip(where, '; '.join(bad + ([unknown] if unknown else [])), _new_maybe_medplus(n))
             continue
@@ -530,7 +537,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
             report.append(f'{where}: {unknown}; the rest taken')
         twin = next((g for g in doc['findings'] if resend and (g['loop'], g['raised']) == (loop, rnd) and (
             g['status'] == 'open' or _settled(g)) and all(
-            g.get(k) == n.get(k) for k in ('agent', 'cell', 'category', 'text'))), None)
+            g.get(k) == n.get(k) for k in ('map', 'agent', 'cell', 'category', 'text'))), None)
         if twin:
             was = twin['severity']
             report.append(f'{where}: taken the first time, as {twin["id"]}')
@@ -543,7 +550,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
                 report[-1] += f'; its severity is {n["severity"]} now'
             continue
         box = n.get('box') or (cell_box(n['cell']) if n.get('cell') else None)
-        f = {'id': take_id(doc), 'agent': n['agent']}
+        f = {'id': take_id(doc), **({'map': n['map']} if 'maps' in doc else {}), 'agent': n['agent']}
         if n.get('cell'):
             f['cell'] = n['cell']
         if box:
@@ -554,7 +561,7 @@ def merge_delta(doc, delta, loop, rnd, at=None, by=REVIEWER, resend=False):
                   'raised': rnd, 'title': _title(n), 'text': n['text'],
                   'history': [{**stamp, 'by': by, 'status': 'open', 'text': 'raised'}]})
         if box:
-            near = [g['id'] for g in doc['findings'] if g['agent'] == f['agent'] and g.get('box')
+            near = [g['id'] for g in doc['findings'] if g['agent'] == f['agent'] and g.get('map') == f.get('map') and g.get('box')
                     and (g['status'] in ('fixed', 'accepted') or _settled(g)) and not earlier_run(g)
                     and _overlap(g['box'], box)]
             if near:

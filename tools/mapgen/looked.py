@@ -107,7 +107,7 @@ def needed(folder, drawn, changed, handoffs=None):
     if drawn is None:
         return None
     asked = _json(os.path.join(folder, 'round.json')) or {}
-    if changed == 'all' or asked.get('review') in FULL_REVIEWS:
+    if changed == 'all' or asked.get('full', asked.get('review') in FULL_REVIEWS):
         return sorted(drawn, key=order)
     out = set(changed)
     for f in (_json(os.path.join(folder, 'findings.json')) or {}).get('findings', []):

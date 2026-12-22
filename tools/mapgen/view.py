@@ -370,17 +370,20 @@ def sandbox_out(bundle, name, out=None, folder=None):
     folder = folder if folder is not None else os.environ.get(SANDBOX_ENV)
     if not folder:
         return None
+    of = os.path.join(folder, 'maps', bundle.map.split('/')[-1])            # the zone reviewer's: a folder per map
+    if os.path.exists(os.path.join(folder, 'frame.json')) or not os.path.exists(os.path.join(of, 'frame.json')):
+        of = folder
     try:
-        with open(os.path.join(folder, 'frame.json'), encoding='utf-8') as fh:
+        with open(os.path.join(of, 'frame.json'), encoding='utf-8') as fh:
             key = str(json.load(fh)['map'])
     except (OSError, ValueError, KeyError):
         raise ValueError(f'{SANDBOX_ENV}={folder} is no sandbox (no frame.json naming its map)') from None
     if not same_map(key, bundle):
         raise ValueError(f'this sandbox ({folder}) holds map {key}, not {bundle.map}')
     if out is None:
-        return os.path.join(folder, 'views', name)
+        return os.path.join(of, 'views', name)
     out = os.path.join(folder, out)               # a relative one is the sandbox's: mg itself runs in the repository
-    if not any(inside(out, os.path.join(folder, d)) for d in ('views', 'scratch')):
+    if not any(inside(out, d) for d in (os.path.join(of, 'views'), *(os.path.join(folder, d) for d in ('views', 'scratch')))):
         raise ValueError(f'--out {out}: in a sandbox pictures go in its views/ or scratch/')
     return out
 

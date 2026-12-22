@@ -61,11 +61,15 @@ def check_lsb_out(repo, out):
 
 
 def zone_name(repo, zone):
-    p = os.path.join(repo, maps.ZONES_DIR, f'{zone}.json')
-    if not os.path.exists(p):
-        return ''
-    with open(p, encoding='utf-8', errors='replace') as fh:
-        m = re.search(r'//\s*(.+)', fh.readline())
+    """The zone's name: the comment on the first line of its file, else the one beside it in the list of zones."""
+    p, m = os.path.join(repo, maps.ZONES_DIR, f'{zone}.json'), None
+    if os.path.exists(p):
+        with open(p, encoding='utf-8', errors='replace') as fh:
+            m = re.search(r'//\s*(.+)', fh.readline())
+    world = os.path.join(repo, os.path.dirname(maps.ZONES_DIR), 'world.json')
+    if not m and os.path.exists(world):
+        with open(world, encoding='utf-8', errors='replace') as fh:
+            m = re.search(rf'"zone":\s*{zone}\s*,?\s*\}}\s*,?\s*//\s*(.+)', fh.read())
     return m.group(1).strip().strip('"\'').replace('"', "'") if m else ''
 
 
