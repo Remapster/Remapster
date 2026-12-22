@@ -1,0 +1,14 @@
+{
+ "format": "remapster-notes/1",
+ "role": "surveyor",
+ "notes": [
+  {
+   "id": "north-rooms-only",
+   "by": "Akaden",
+   "at": "2026-12-22",
+   "kind": "note",
+   "text": "Draw only the two north rooms and the corridors a player can walk from them, up to the warps. The way south ends at the warp at about (992, 928) px of the 2048 px map. Everything past it goes: the round hall, its arms, the west and south-east wings, the south rooms, the passage to the glacier and the label Beaucedine Glacier. Warps in the rooms' own corridors: (1136, 864) and (1136, 928), both to map 16. Floor on the way to these stays. The hall is in the game's own picture for this map; leaving it out is wanted, do not raise it as a finding. Only the floor of the two north rooms and their corridors up to the warps needs to show.",
+   "why": "Warps in the zone's own file move a player on before the central hall, so on 10 and 11 a player reaches only the two north rooms (checked twice in game data; that the server always follows those warps is a guess). Akaden's decision, relayed by Bev."
+  }
+ ]
+}
