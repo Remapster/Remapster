@@ -519,7 +519,7 @@ def advance(bundle, repo='.', launcher=None, by='runner', pin=True, done=None, h
             if n['step'] == 'done':
                 out.append(f'stop: {n["why"]}')
                 if SN.load(bundle).get('state') != 'ended':
-                    wrap_up(bundle, n, out, repo, heavy)
+                    wrap_up(bundle, n, out, repo)
                 out += [f'  {c}' for c in n['left'] + n['commands']]
                 return 0, out
             if n.get('cause'):
@@ -559,16 +559,15 @@ def report(bundle, name, repo='.'):
                           text=True, stdin=subprocess.DEVNULL)
 
 
-def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
+def wrap_up(bundle, n, out, repo='.'):
     """The end of a run (B.4): the review sheets, whose failure stops nothing, the PR's text in <run>/pr/, and run.json's
     end. Opening the pull request is the coordinator's."""
     from . import session as SN
     from . import sheets
     from .run import write_pr
-    for name in ('sheets',):
-        with heavy():                             # a process of its own: its memory goes with it
-            t0 = time.time()
-            r = report(bundle, name, repo)
+    for name in ('sheets',):                      # not under the heavy lock: 0.4 GB for a town, 1.7 GB for 112, the largest
+        t0 = time.time()
+        r = report(bundle, name, repo)            # a process of its own: its memory goes with it
         SN.step(bundle, name, t0, ok=r.returncode == 0)
         said = (r.stdout if r.returncode == 0 else r.stderr).strip().splitlines()[-1:] or ['']
         out.append(f'{name}{"" if r.returncode == 0 else " failed"}: {said[0]}')

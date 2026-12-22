@@ -21,6 +21,7 @@ import re
 import tempfile
 
 import shapely
+import shapely.ops
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box, shape
 
 Q = None                                     # svgq, set by svgq.helper when it loads this module
@@ -30,6 +31,11 @@ BESIDE_PX = 12.0                             # a leader within 12 px of another 
 WALL_HALF = 1.5                              # half a drawn wall's stroke (docs/style/tokens.css, rm-s-wall_built)
 ON_WALL_LEN = 8.0                            # px of a wall a fill may touch before decor-check names it
 STICKS_OUT = 0.3                             # a decor line with no more of its length than this outside a room is the room's
+FAR_PX, FAR_ELSE = {'building': 40.0, 'door': 40.0, 'callout': 40.0, 'exit': 80.0}, 100.0   # px a label with no leader
+                                             # may stand from its point (or arrow); a place or an area takes more
+PRINTED_PX = 60.0                            # a label this near the point the game map prints it at stands there
+ARROW_BESIDE, ARROW_GAP = 8.0, 60.0          # an exit arrow starts this far beside its road, or past its end
+EDGE_PX = 6.0                                # a line crossed this near drawn water is its shore; near a building, its wall
 STROKE_PX = 2.0                              # a point this near a line sits on its stroke
 FRAME = (64, 1984)                           # the grid frame in px: a label box must lie inside it
 LINE_LAYERS = ('walls', 'walls-hidden', 'interiors', 'buildings', 'decorations', 'landmarks', 'doors', 'stairs')
@@ -245,6 +251,41 @@ def drawn_floor(ds):
 
 # ---- shapes of labels ---------------------------------------------------------------------------------------------------
 
+def all_floor(ds):
+    """Everything drawn that an exit's road can be: the floors and the context, one shape."""
+    got = [it.area for d in ds for it in d.items
+           if (Q.FLOOR_LAYER.match(it.layer) or it.layer == 'context') and not it.area.is_empty]
+    return shapely.union_all(got) if got else None
+
+
+def as_printed(lab, bx):
+    """Does the label stand where its note says the game map prints it ("gamemap: printed at (x, y)")?"""
+    m = GAMEMAP_AT.search(str(lab.get('note') or ''))
+    return bool(m) and bx.distance(Point(float(m[1]), float(m[2]))) <= PRINTED_PX
+
+
+def placing(lab, lay, bx, leader, floor):
+    """What about a label's place is worth a look, in plain words: far from what it names with no leader, or an exit
+    arrow that does not start at its road. Advice: a label where the game map prints it is never far."""
+    out, at, ar = [], Point(lay['x'], lay['y']), arrow_line(lab)
+    if leader is None:
+        far = min(bx.distance(g) for g in (at, ar) if g is not None)
+        if far > FAR_PX.get(lab.get('type'), FAR_ELSE) and not as_printed(lab, bx):
+            out.append(f'is {far:.0f} px from {"its arrow" if ar is not None else "what it names"}, with no leader')
+    if ar is not None and floor is not None:
+        (x, y), (x1, y1) = ar.coords[0], ar.coords[-1]
+        near = shapely.ops.nearest_points(Point(x, y), floor)[1]
+        ux, uy = (x1 - x) / ar.length, (y1 - y) / ar.length
+        beside = abs((near.x - x) * uy - (near.y - y) * ux)
+        gap = math.hypot(near.x - x, near.y - y)
+        where = f'({x:.0f}, {y:.0f}), the nearest drawn floor is at ({near.x:.0f}, {near.y:.0f})'
+        if beside > ARROW_BESIDE:
+            out.append(f'has an arrow that starts {beside:.0f} px beside its road: it starts at {where}')
+        elif gap > ARROW_GAP:
+            out.append(f'has an arrow that starts {gap:.0f} px past the end of its road: it starts at {where}')
+    return out
+
+
 def arrow_line(lab):
     """An exit's arrow in px, as compose draws it, or None."""
     ar = lab.get('arrow')
@@ -302,7 +343,7 @@ class Scene:
         self.exits = list(exits)
         self.shapes = shapes_of(self.labels + self.exits)
         self.data = Data(list(paths) + [d.path for d in ds])
-        self._drawn = None
+        self._drawn = self._water = None
         self.lines = {}
         for d in ds:
             for it in d.items:
@@ -326,6 +367,32 @@ class Scene:
                     if not inside.is_empty and inside.covers(p):
                         out.append(it.name)
         return out
+
+    def free_lines(self, p, line, own):
+        """(names of the lines of the building the leader starts in, names of the lines along drawn water) among those
+        it crosses: neither counts against it. The game map prints leaders over both."""
+        home, areas = set(), []
+        for d in self.ds:
+            for it in d.items:
+                if it.layer in ('landmarks', 'buildings'):
+                    ring = ring_polygon(it)
+                    if not ring.is_empty and ring.distance(p) <= STROKE_PX:
+                        home.add(it.parent or it.name)
+                        areas.append(ring)
+        shell = shapely.union_all(areas) if areas else None
+        shore = set()
+        if self._water is None:
+            self._water = Q.water_areas(self.ds) or Point()
+        for n, (_, g) in self.lines.items():
+            if n in home or not g.intersects(line):
+                continue
+            hit = line.intersection(g)
+            if shell is not None and hit.distance(shell) <= EDGE_PX:
+                if n not in own:
+                    home.add(n)
+            elif not self._water.is_empty and hit.distance(self._water) <= EDGE_PX:
+                shore.add(n)
+        return home, shore
 
     def crossings(self, line, me=None, skip_at=None):
         """[{what, id, at}] of everything `line` crosses: lines and shapes of the SVGs, other labels' boxes, leaders
@@ -391,13 +458,15 @@ def leader_report(lab, scene):
     end['on_stroke'] = sorted({n for n, (lay_, g) in scene.lines.items() if g.distance(p) <= STROKE_PX})
     cross = scene.crossings(line, me=lid, skip_at=(x, y))
     own = set(end.get('room_outline', []))
-    lines_crossed = sorted({c['id'] for c in cross if c['what'] in LINE_LAYERS})
+    home, shore = scene.free_lines(p, line, own)       # its own building's lines, and the edges of water
+    lines_crossed = sorted({c['id'] for c in cross if c['what'] in LINE_LAYERS} - home - shore)
+    free = {'own_building': home & {c['id'] for c in cross}, 'water_edges': shore & {c['id'] for c in cross}}
     runs = []
     for n, (layer, g) in scene.lines.items():
         if not g.intersects(line.buffer(ALONG_PX)):
             continue
         ln = along(line, g)
-        if ln > ALONG_LEN:
+        if ln > ALONG_LEN and n not in home:
             runs.append({'id': n, 'layer': layer, 'px': round(ln, 1)})
     beside = []
     for oid, (_, ld, _, _) in scene.shapes.items():
@@ -409,7 +478,7 @@ def leader_report(lab, scene):
     r = {'id': lid, 'text': ' / '.join(lay['lines']), 'leader': {'points': coords, 'shape': lab['leader'].get(
         'shape', 'straight'), 'length': round(line.length, 1), 'bends': max(len(coords) - 2, 0)},
          'end': end, 'crossings': cross, 'lines_crossed': lines_crossed,
-         'own_outline_crossed': sorted(own & set(lines_crossed)), 'along': runs, 'beside': beside, 'kinks': Q.kinks(line)}
+         'own_outline_crossed': sorted(own & set(lines_crossed)), **{k: sorted(v) for k, v in free.items()}, 'along': runs, 'beside': beside, 'kinks': Q.kinks(line)}
     r['notes'] = leader_notes(r)
     return r
 
@@ -436,12 +505,13 @@ def leader_notes(r):
         out.append(f'ends on the stroke of {", ".join(e["on_stroke"])}')
     n = len(r['lines_crossed'])
     if n:
-        others = [i for i in r['lines_crossed'] if i not in r['own_outline_crossed']]
         out.append(f'crosses {n} line{"s" if n > 1 else ""}: {", ".join(r["lines_crossed"])}'
                    + (f' ({", ".join(r["own_outline_crossed"])}: its own room\'s outline)'
                       if r['own_outline_crossed'] else '')
-                   + (' (one line may be crossed: its own room\'s outline, or the street edge)' if n > 1
-                      or (others and not e.get('room')) else ''))
+                   + (' (one line may be crossed: its own room\'s outline, or the street edge)' if n > 1 else ''))
+    for k, what in (('own_building', "its own building's lines"), ('water_edges', "the water's edge")):
+        if r.get(k):
+            out.append(f'also crosses {what}, which is fine: {", ".join(r[k])}')
     for c in r['crossings']:
         if c['what'] in ('label', 'leader', 'arrow'):
             out.append(f'crosses the {c["what"]} of {c["id"]}')
@@ -458,9 +528,8 @@ def leader_problems(r):
     unknown): what the verdict line names."""
     if r.get('leader') is None:
         return [r.get('problem', 'no leader')]
-    ok = ('ends on room ', 'room ')
-    return [x for x in r['notes'] if not x.startswith(ok) and not (x.startswith('crosses 1 line:')
-                                                                    and '(one line may be crossed' not in x)]
+    ok = ('ends on room ', 'room ', 'also crosses ')
+    return [x for x in r['notes'] if not x.startswith(ok) and not x.startswith('crosses 1 line:')]
 
 
 def cmd_leaders(a):

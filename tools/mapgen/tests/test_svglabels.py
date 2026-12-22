@@ -143,6 +143,50 @@ class LeaderTests(Labels):
         self.assertTrue(any('5 px off room 455' in n for n in r['notes']))
 
 
+    def test_own_building_and_the_waters_edge_are_free(self):
+        """2026-12-21: a leader may leave its own building and cross the edges of water (239's manors over the moat)."""
+        rects = lambda *r: ''.join(f'<path id="{i}" data-layer="{lay}" class="{c}" d="M{x},{y} h{w} v{h} h{-w} Z"/>'
+                                   for i, lay, c, x, y, w, h in r)
+        with open(self.path('decor.svg'), 'w') as fh:
+            fh.write(f'{SVG}{CSS}<g id="d">' + rects(
+                ('hall', 'landmarks', 'rm-f-building', 700, 200, 100, 100),
+                ('moat', 'water', 'rm-f-water', 503, 100, 60, 380)) + '</g></svg>')
+        with open(self.path('labels.json'), 'w') as fh:
+            json.dump({'units': 'px', 'labels': [
+                {'id': 'hall', 'type': 'building', 'anchor': {'map': [750, 250]}, 'leader': {'points': []},
+                 'label': {'text': 'Hall', 'offset': [-500, 0], 'align': 'right'}}]}, fh)
+        r = self.json_q('leaders')[0]
+        self.assertEqual((r['own_building'], r['water_edges'], r['lines_crossed']), (['hall'], ['wall-1'], []))
+        text = self.run_q('leaders')
+        self.assertTrue(text.startswith('leaders: OK'), text)
+        self.assertIn("also crosses the water's edge, which is fine: wall-1", text)
+
+
+class PlacingTests(Labels):
+    def rows(self, *labels):
+        ds = [Q.Doc(self.path('drawing.svg'))]
+        return [r['look'] for r in Q.label_rows([{**lab, 'id': f'l{i}'} for i, lab in enumerate(labels)], ds)]
+
+    def test_far_from_what_it_names(self):
+        """A label with no leader far from its point is worth a look, and not where the game map prints it so."""
+        lab = {'type': 'building', 'anchor': {'map': [300, 300]}, 'label': {'text': 'Inn', 'offset': [0, 150]}}
+        far, near, led, printed, area = self.rows(
+            lab, {**lab, 'label': {'text': 'Inn', 'offset': [0, 40]}}, {**lab, 'leader': {'points': []}},
+            {**lab, 'note': 'gamemap: printed at (290, 440)'}, {**lab, 'type': 'region', 'label': {
+                'text': 'Inn', 'offset': [0, 90]}})
+        self.assertRegex(far[0], r'^is 1\d\d px from what it names, with no leader$')
+        self.assertEqual([near, led, printed, area], [[], [], [], []])
+
+    def test_arrow_beside_its_road(self):
+        """112's F005: the arrow kept the zone line's place, 27 px beside the end of the drawn road."""
+        ex = lambda at, gap: {'type': 'exit', 'anchor': {'map': at}, 'arrow': {
+            'angle': 0, 'gap': gap, 'length': 80}, 'label': {'text': 'East', 'offset': [140, 0]}}
+        beside, straight, past = self.rows(ex([890, 927], 20), ex([900, 700], 12), ex([900, 700], 90))
+        self.assertRegex(beside[0], r'arrow that starts 27 px beside its road: it starts at \(910, 927\)')
+        self.assertEqual(straight, [])
+        self.assertIn('starts 90 px past the end of its road', past[0])
+
+
 class LabelsFullTests(Labels):
     def test_full(self):
         rows = {r['id']: r for r in self.json_q('labels', '--full')}

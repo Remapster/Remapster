@@ -36,8 +36,12 @@
         of a line gets .1, .2, ... along it. Needs a fresh walls.svg. Writes out/drawing.svg, or the -f
         file: in out/, or a map's drawing.svg in the repository.
     svgq diff --traced [WALLS DRAWING]
-        per traced id, what became of it: as traced, moved N px, cut into K, joined into ID, dropped; then the totals by
-        length, the lines drawn by hand, and the pieces whose traced line a retrace changed.
+        by place first: how much of the drawn wall length lies within 3 and 8 px of a traced line, whatever its id, how
+        much of the traced length is drawn, and the traced lines no line is drawn along, the longest first. Then per
+        traced id what became of it: as traced, moved N px (extended: it still covers its line and runs on), cut into K,
+        joined into ID, dropped (or drawn under another id: that line runs along it); the pieces that carry an id
+        but lie elsewhere; the totals by length, the lines drawn by hand, and the pieces whose traced line a retrace
+        changed.
 
 A traced line's id is `wall-t<5 hex>` (`x2`, `x3` after it on a hash collision); it comes from the line's layer, ends
 and length, so a retrace keeps the ids of the lines it does not change. A drawing piece carries a traced line when its
@@ -55,6 +59,7 @@ import math
 import os
 import re
 
+import numpy as np
 import shapely
 from lxml import etree
 from shapely.geometry import box
@@ -438,6 +443,68 @@ def cmd_copy(a):
 
 # ---- diff --traced ---------------------------------------------------------------------------------------------------
 
+NEAR, FAR = 3.0, 8.0                              # px: drawn on the line; drawn by it
+LEFT_TOP = 30                                     # the left-out lines diff --traced prints
+COVERED = 0.7                                     # of a line's length: drawn along it, under whatever id
+
+
+def _points(geom, step=2.0):
+    """Points every `step` px along the lines of a geometry, each for as much length."""
+    out = []
+    for ln in getattr(geom, 'geoms', [geom]):
+        n = max(int(round(ln.length / step)), 1)
+        out.append(shapely.line_interpolate_point(ln, (np.arange(n) + 0.5) / n, normalized=True))
+    return np.concatenate(out) if out else np.zeros(0, object)
+
+
+def _nearest(geoms, others):
+    """For the points along each of `geoms`: (index of the geometry, px to the nearest of `others`, which one)."""
+    pts = [_points(g) if not g.is_empty else np.zeros(0, object) for g in geoms]
+    of = np.repeat(np.arange(len(pts)), [len(p) for p in pts])
+    if not len(of) or not others:
+        return of, np.full(len(of), np.inf), np.full(len(of), -1)
+    (i, j), d = shapely.STRtree(others).query_nearest(np.concatenate(pts), return_distance=True, all_matches=False)
+    px, which = np.full(len(of), np.inf), np.full(len(of), -1)
+    px[i], which[i] = d, j
+    return of, px, which
+
+
+def by_place(lines, rows, drawing):
+    """What the drawing made of the traced lines by where its lines lie, whatever their ids. Adds to each row `on_map`
+    (the share of the line with a drawn one within NEAR px) and `as` (the drawn pieces along it that carry another id);
+    returns the totals."""
+    drawn = [it for it in drawing.items if it.layer in ('walls', 'walls-hidden', 'interiors') and it.lines]
+    walls = [it for it in drawn if it.layer != 'interiors']
+    geoms = [_line(it) for it in drawn]
+    of, px, which = _nearest([ln.geom for ln in lines], geoms)
+    for n, ln in enumerate(lines):
+        r, mine = rows[ln.key], of == n
+        near_ = mine & (px <= NEAR)
+        r['on_map'] = round(float(near_.sum() / max(mine.sum(), 1)), 2)
+        ids, k = np.unique(which[near_], return_counts=True)
+        r['as'] = [drawn[i].id for i, c in sorted(zip(ids, k), key=lambda t: -t[1])
+                   if c >= 0.2 * mine.sum() and key_of(drawn[i].id) != ln.key]
+    of, px, _ = _nearest([_line(it) for it in walls], [ln.geom for ln in lines])
+    length = sum(_line(it).length for it in walls) or 1.0
+    at = {ln.key: ln.geom for ln in lines}
+    strays = []
+    for it in walls:
+        g = at.get(key_of(it.id) or '')
+        if g is None:
+            continue
+        pts = _points(_line(it))
+        own = float((shapely.distance(g, pts) <= NEAR).mean())
+        r = rows[key_of(it.id)]
+        r['extended'] = own < 1 and len(r['carried_by']) == 1 and float(
+            (shapely.distance(_line(it), _points(g)) <= NEAR).mean()) >= 0.9
+        if own < 0.5 and not r['extended']:
+            strays.append({'id': it.id, 'on_its_line': round(own, 2)})
+    whole = sum(ln.length for ln in lines) or 1.0
+    return {'drawn_px': round(length, 1), 'near': round(float((px <= NEAR).mean()), 3) if len(px) else 0.0,
+            'far': round(float((px <= FAR).mean()), 3) if len(px) else 0.0,
+            'traced_drawn': round(sum(r['on_map'] * r['length'] for r in rows.values()) / whole, 3), 'strays': strays}
+
+
 def cmd_diff(a):
     """svgq diff --traced [WALLS DRAWING]."""
     if a.files and len(a.files) != 2:
@@ -448,6 +515,8 @@ def cmd_diff(a):
     for r in rows.values():
         if r['status'] == 'unused':
             r['status'] = 'dropped'
+    place = by_place(lines, rows, dr)
+    left = sorted((r for r in rows.values() if r['on_map'] < 1 - COVERED), key=lambda r: -r['length'])
     order = ['moved', 'cut', 'joined', 'dropped', 'as traced']
     kind = lambda r: 'as traced' if r['status'] == 'as traced' else r['status'].split()[0]
     out = sorted(rows.values(), key=lambda r: order.index(kind(r)))
@@ -455,19 +524,34 @@ def cmd_diff(a):
     whole = sum(t[1] for t in totals.values()) or 1.0
     hand = [it for it in dr.items if it.layer in ('walls', 'walls-hidden') and not key_of(it.id)]
     hand_px = sum(_line(it).length for it in hand)
-    text = [f'{wd.label} -> {dr.label}']
+    text = [f'{wd.label} -> {dr.label}',
+            f'by place: {100 * place["near"]:.0f}% of the {place["drawn_px"]:.0f} px of drawn walls lies within {NEAR:g} px '
+            f'of a traced line, {100 * place["far"]:.0f}% within {FAR:g} px; {100 * place["traced_drawn"]:.0f}% of the traced '
+            f'length has a drawn line within {NEAR:g} px',
+            f'traced, and no line drawn along it: {len(left)} lines, {sum(r["length"] for r in left):.0f} px, the longest '
+            'first']
+    text += [f'  {r["id"]}  {r["layer"] or "-"}  {r["length"]:g} px  bounds {Q.fmt_box(r["bounds"]) if r["bounds"] else "-"}'
+             for r in left[:LEFT_TOP]]
+    text += [f'  and {len(left) - LEFT_TOP} more, {left[LEFT_TOP]["length"]:g} px or shorter'] if len(left) > LEFT_TOP else []
+    if place['strays']:
+        text.append(f'{len(place["strays"])} pieces carry a traced id but lie on that line for under half their length: '
+                    + ', '.join(f'{x["id"]} {100 * x["on_its_line"]:.0f}%' for x in place['strays']))
+    text.append('by id:')
     for r in out:
         drawn = f', {r["drawn"]:g} px drawn' if kind(r) == 'cut' else ''
         ids = f'  ({", ".join(r["carried_by"])})' if r['carried_by'] and r['carried_by'] != [r['id']] else ''
+        more = (f', but {100 * r["on_map"]:.0f}% of it is drawn, by {", ".join(r["as"][:3])}'
+                if r['status'] == 'dropped' and r['on_map'] >= COVERED and r['as'] else
+                ' (extended)' if kind(r) == 'moved' and r.get('extended') else '')
         text.append(f'  {r["id"]}  {r["layer"] or "-"}  {r["length"]:g} px{drawn}  '
-                    f'bounds {Q.fmt_box(r["bounds"]) if r["bounds"] else "-"}  {r["status"]}{ids}')
+                    f'bounds {Q.fmt_box(r["bounds"]) if r["bounds"] else "-"}  {r["status"]}{more}{ids}')
     text.append(f'{len(out)} traced lines, {whole:.0f} px: ' + ', '.join(
         f'{k} {totals[k][0]} ({totals[k][1]:.0f} px, {100 * totals[k][1] / whole:.0f}%)' for k in order if k in totals))
     text.append(f'drawn by hand: {len(hand)} walls ({hand_px:.0f} px)')
     if gone:
         text.append(f'{len(gone)} pieces carry a traced id of a line a retrace changed: ' + ', '.join(gone))
-    Q.emit(a, {'walls': wd.label, 'drawing': dr.label, 'lines': out,
-               'totals': {k: {'lines': totals[k][0], 'px': round(totals[k][1], 1)} for k in order if k in totals},
+    Q.emit(a, {'walls': wd.label, 'drawing': dr.label, 'by_place': place, 'left_out': [r['id'] for r in left],
+               'lines': out, 'totals': {k: {'lines': totals[k][0], 'px': round(totals[k][1], 1)} for k in order if k in totals},
                'hand': {'lines': len(hand), 'px': round(hand_px, 1)}, 'gone': gone}, text)
 
 

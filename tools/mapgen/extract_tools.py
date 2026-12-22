@@ -1,8 +1,10 @@
 """The surveyor's helpers around extract.py (SPEC 16): look at a point, a room, a hidden blob or a walls trace before
 changing trim.json, and change it through a schema check instead of by hand.
 
-    mg extract probe  <map> --layer L --at U V [--r R]   floor spans, layer surface, cut and the op that set it, the
-                                                          surfaces over the point (top first, what removed the rest)
+    mg extract probe  <map> --layer L --at U V [U V ...] [--r R]
+                                                          floor spans, layer surface, cut and the op that set it, the
+                                                          surfaces over the point (top first, what removed the rest);
+                                                          many points: a line for each, the rest in a file
     mg extract rooms  <map> [--layer L] [--json] [--small] per room: box, floor, storeys, stacking, visible share per
                                                           layer, top hider, the lowest surface over its floor, markers
     mg extract floors <map> [--level K] [--box ...]       the walkable pieces of walkable.geojson
@@ -1052,15 +1054,18 @@ def bare_pieces(sc, sp, frame, ctx=None, g=X.COVER_GRID, min_area=1.0):
 
 # ---- probe ---------------------------------------------------------------------------------------------------------
 
-def cut_ops_at(layer, sp, frame, u, v, g=2048):
+def cut_ops_at(layer, sp, frame, u, v, g=2048, surf=None, tm=None):
     """[(op index, op, cut height here or None when the point is outside its box)] and the layer surface (raw: the
-    highest target floor in this pixel, smoothed: as the cut uses it)."""
-    tm = X.targets(layer, sp)
+    highest target floor in this pixel, smoothed: as the cut uses it). `tm`, `surf`: extract.targets of the layer and
+    their floor_surface on the g grid, when the caller has them."""
+    tm = X.targets(layer, sp) if tm is None else tm
     k = g / 512
     c, r = min(int(u * k), g - 1), min(int(v * k), g - 1)
     in_px = tm & (np.clip((sp['u'] * k).astype(int), 0, g - 1) == c) & (np.clip((sp['v'] * k).astype(int), 0, g - 1) == r)
     raw = float(sp['h'][in_px].max()) if in_px.any() else None
-    smooth = float(X.floor_surface(sp, tm, frame, g)[r, c]) if tm.any() else None
+    if surf is None and tm.any():
+        surf = X.floor_surface(sp, tm, frame, g)
+    smooth = float(surf[r, c]) if tm.any() else None
     out = []
     for i, op in enumerate(layer.get('ops', [])):
         if op['op'] != 'cut':
@@ -1072,15 +1077,48 @@ def cut_ops_at(layer, sp, frame, u, v, g=2048):
     return out, raw, smooth
 
 
-def probe(bundle, layer_name, u, v, r=1.0, client=None, trim_path=None, ctx=None):
-    """Text: what sets the picture at one point of a layer."""
+class Probed:
+    """What every probe of a layer reads, loaded once: the scene, the floor spans, the layer and its cut."""
+
+    def __init__(self, bundle, layer_name, client=None, trim_path=None):
+        self.frame = bundle.frame()
+        self.sc = X.scene(bundle, client)
+        trim = X.read_trim(bundle, trim_path)
+        self.sp = X.floor_spans(bundle, trim)
+        self.layer = X.layer_named(trim, layer_name)
+        self.targets = X.targets(self.layer, self.sp)
+        self.surf = X.floor_surface(self.sp, self.targets, self.frame, 2048) if self.targets.any() else None
+        self.cut = X.cut_raster(self.layer, self.sp, self.frame)
+
+
+def probes(bundle, layer_name, points, r=1.0, client=None, trim_path=None):
+    """Many points of a layer in one run: ([a line per point: the floor there and whether the picture shows it, what is
+    on top, the cut], [the whole probe text of each])."""
     from .texture import context
-    frame = bundle.frame()
-    sc = X.scene(bundle, client)
-    trim = X.read_trim(bundle, trim_path)
-    sp = X.floor_spans(bundle, trim)
-    layer = X.layer_named(trim, layer_name)
-    tm = X.targets(layer, sp)
+    d, ctx = Probed(bundle, layer_name, client, trim_path), context()
+    rows, texts = [], []
+    try:
+        for u, v in points:
+            said = {}
+            texts.append(probe(bundle, layer_name, u, v, r, ctx=ctx, data=d, said=said))
+            by = {}
+            for src, h, st in said['floors']:
+                by.setdefault((src, st), []).append(h)
+            floors = ', '.join(f'{st} {min(hs)}{f" to {max(hs)}" if min(hs) < max(hs) else ""}'
+                               f'{"" if src == "main" else f" ({src})"}' for (src, st), hs in by.items())
+            cut = '-' if said['cut'] is None else f'{said["cut"]:.1f} (ops[{said["cut_by"]}])'
+            rows.append(f'{u:g} {v:g} | {floors or "none"} | {said["top"]} | {cut}')
+    finally:
+        ctx.release()
+    return ['point | floors within ' + f'{r:g} m.u.: h and status | top surface | cut here'] + rows, texts
+
+
+def probe(bundle, layer_name, u, v, r=1.0, client=None, trim_path=None, ctx=None, data=None, said=None):
+    """Text: what sets the picture at one point of a layer. `data`: a Probed the caller has; `said`: a dict that gets
+    the floors [(bake, h, status)], the top surface and the cut."""
+    from .texture import context
+    d = data or Probed(bundle, layer_name, client, trim_path)
+    frame, sc, sp, layer, tm = d.frame, d.sc, d.sp, d.layer, d.targets
     lines = [f'probe {bundle.map} layer {layer_name} at ({u:g}, {v:g}), spans within {r:g} m.u.']
     # the picture here, as cover renders it
     own = ctx is None
@@ -1089,7 +1127,7 @@ def probe(bundle, layer_name, u, v, r=1.0, client=None, trim_path=None, ctx=None
         side = max(2 * r, 1.0)
         view = (u - side / 2, v - side / 2, side)
         px = max(int(round(side * X.COVER_GRID / 512)), 8)
-        _, h, top = X.render_layer(sc, layer, sp, frame, px, view, ctx)
+        _, h, top = X.render_layer(sc, layer, sp, frame, px, view, ctx, d.cut)
         _, h_all, _ = X.render_layer(sc, None, sp, frame, px, view, ctx)
     finally:
         if own:
@@ -1111,7 +1149,7 @@ def probe(bundle, layer_name, u, v, r=1.0, client=None, trim_path=None, ctx=None
     lines.append('floor spans: bake | level | h | status | spans')
     lines += [f'  {s} | {lv} | {hh} | {st} | {n}' for (s, lv, hh, st), n in
               sorted(groups.items(), key=lambda t: (-t[0][2], t[0][0]))] or ['  none (no floor here)']
-    cuts, raw, smooth = cut_ops_at(layer, sp, frame, u, v)
+    cuts, raw, smooth = cut_ops_at(layer, sp, frame, u, v, surf=d.surf, tm=tm)
     lines.append(f'layer floor surface here: raw {"-" if raw is None else f"{raw:.2f}"} (highest target floor in this '
                  f'0.25 m.u. pixel), smoothed {"-" if smooth is None else f"{smooth:.2f}"} (filled from the nearest '
                  f'floor and averaged over {X.SMOOTH_YALM:g} yalm: `above` cuts sit on this)')
@@ -1130,6 +1168,11 @@ def probe(bundle, layer_name, u, v, r=1.0, client=None, trim_path=None, ctx=None
     th, tk = at(h, u, v), int(at(top, u, v))
     lines.append('top surface (as rendered): ' + ('nothing drawn' if np.isnan(th) or tk < 0 else
                                                   f'h {th:.2f}, {sc.ids[tk]} {sc.placed[tk].mesh}'))
+    if said is not None:
+        order = sorted(groups.items(), key=lambda t: (-t[0][2], t[0][0]))
+        said.update(floors=list(dict.fromkeys((src, hh, st) for (src, _, hh, st), _ in order)), cut=cut_h,
+                    cut_by=min(live, key=lambda t: t[2])[0] if live else None,
+                    top=lines[-1].partition(': ')[2])
     # every surface over the point and what the layer does to it
     s = soup(sc, frame)
     rows = near_rows(sc, [u, v, u, v])

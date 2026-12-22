@@ -18,7 +18,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `round.json`: the review's number, the notes to answer (`new_notes`) and what the roles tell you (`handoffs`).
 - `findings.json`: every finding with its history: the roles' replies and people's words. One marked `earlier_run` is about an older drawing of this map: look whether it is still so, and open it again if it is.
 - `<role>.notes.json`, where there are notes: what people want on this map.
-- `brief.md`: exits, doors, rooms, levels.
+- `brief.md`: exits, levels, water, the doors and rooms of a town.
 - `map.svg`: the finished map. `drawing.svg`, `decor.svg` and `labels.json` are what it is made of.
 - `walls.svg`, `texturemap.<layer>.webp`, `heightmap.<layer>.webp`, `rooms.geojson`: the data.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
@@ -31,14 +31,14 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 ## How to work
 
 1. Read `round.json`, the notes, the brief and the open findings.
-2. Look at the whole map once, as a player who wants to find a shop.
+2. Look at the whole map once, as a player who wants to find a way.
 3. Go through the cells. In reviews 1 and 8, every drawn cell. In between, the changed cells (their neighbours are in the list), the place of every open finding, and of every new note and handoff. `START.md` lists them.
-   - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` of every one. Open `sheet.webp` beside it (heights, texture, the game's map) where the map raises a question; mg counts only the map.
+   - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` of every one. When the map raises a question, open `sheet.webp` beside it (heights, texture, the game's map) before you judge; mg counts only the map.
    - Read one picture per turn, and write its cells' words in `out/review-delta.json` at once. A picture you read before your context was compacted no longer counts: mg sends you back for it.
    - `./mgpy skill/cells.py --cells H-8` cuts `views/cells/H-8/`, the cell with its 8 neighbours (judge the middle one), with `roles.webp`, who drew what. `./mgpy skill/cells.py before H-8` draws the map as the last review saw it.
    - mg counts the pictures you Read, not what you list. A picture of the map counts for the cells it shows whole at zoom 4 or closer, up to six; a wider one only for its middle cell.
 4. Write each fault down as you see it, and a few words on every cell.
-5. Run reach, doors, labels, leaders and drops (on every layer; `svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine.
+5. Run reach, doors, labels, leaders and drops (`svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine.
 
 | to | command |
 |---|---|
@@ -48,7 +48,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 | see any region closer | `./xi crop 246 1 H-8 I-9 --zoom 2 --maps map,height,texture,walls,original-overlay` |
 | find cut-off places and shut exits, loose wall ends, closed doors (and those shut since the last review) | `./mgpy svgq.py reach`, `./mgpy svgq.py lint`, `./mgpy svgq.py doors` |
 | check labels, leaders and the decor's edges | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders`, `./mgpy svgq.py decor-check` |
-| find drops with no line, on each layer | `./mgpy measure.py drops 0 0 2048 2048 --layer L0 --drawing` |
+| find drops with no line, the tallest beside walked floor first | `./mgpy measure.py drops 0 0 2048 2048 --layer all --drawing` |
 | see what changed, by cell | `./mgpy svgq.py diff --cells` (needs an earlier review) |
 | look at the place in 3D | `./mg view 246 1 --at H-8 --yaw 90 --pitch -20` |
 
@@ -97,7 +97,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 - `changes` gives every open finding a word, in each review. Look at the place; do not go by the role's reply. `status` is `open`, `fixed`, `withdrawn` (you were wrong, or it is a duplicate: then say of which in `why`, and carry its points into that one) or `accepted` (it differs, and that is fine). `why` is always needed.
 - A fault that comes back opens its old id again. What a person has settled stays settled.
 - A role may refuse a finding. If its reason is good, accept it; if not, say why and leave it open.
-- Do not ask for stairs, door symbols or anything else the rules leave out.
+- Do not ask for stairs, door symbols or anything else the rules leave out. Islets the game's map has and the data does not are drawn on purpose, not invented.
 
 ## Later rounds
 
