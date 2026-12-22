@@ -49,6 +49,26 @@
     "reviewer:north-rooms-only": "followed: the missing hall, wings and passage are not raised"
    },
    "summary": "The map now shows only the two north rooms and their three corridors up to the warps, as note north-rooms-only asks. Walls and floor fit the data, every link is open and nothing past the warps is left. One blemish: the floor is cut off hard at the three warps."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-22T13:44Z",
+   "reviewed": {
+    "decor.svg": "8d30514b37e557b246221b4396e3979b86ff46e4",
+    "drawing.svg": "6f1ba34ff62fd6c09cec0ddc9913a900aeb29a41",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "09ea9228dc97fdf177b57533d5f3347f92a7a0f4"
+   },
+   "coverage": {
+    "H-7": "doorway to the south corridor and both doorways east are open and in their measured places; link between the rooms open; south corridor fades out before y 928; clean",
+    "I-7": "both east corridors join the room wall and fade out before x 1136, nothing past the warps; clean"
+   },
+   "notes": {
+    "cartographer:narrow-doorways": "followed: walls stand beside the openings at x 987 to 997 on y 890, and at y 859 to 869 and y 923 to 933 on x 1082, as traced; the link between the rooms is not narrowed in the data and stays wide",
+    "reviewer:narrow-doorways": "followed: checked against the texture and the traced lines; the difference from the game's map is not raised"
+   },
+   "summary": "The two north rooms and their three corridors read clearly. The three narrow doorways of the data are now drawn with walls on both sides, and the corridors fade out before their warps instead of ending in a hard cut. No fault found."
   }
  ],
  "findings": [
@@ -70,7 +90,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The three corridors end in a hard cut at their warps",
@@ -104,6 +124,13 @@
       "wall-t306ff",
       "wall-t1439c"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all three corridors now fade out with thin sides inside their warps, with no label or mark; the 27 px length is fine, since compose needs more than the corridor's width"
     }
    ]
   }
