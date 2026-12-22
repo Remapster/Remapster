@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7a3feb4110e5bbadaa650321b1c8dec1fa91b2b6",
+    "features.geojson": "f5adee06cca52b915cf074393b39242aa8cd144e",
+    "frame.json": "c7dda72c8ca7281d23c75cb93755887719802ba5",
+    "trim.json": "ad723de0a6af404c03fba4d4d9493f46a5890475",
+    "walkable.geojson": "e84c755de0615ef1480342fd2f27ad6333d93907"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wavy-hall-wall",
+   "text": "The hall's wall follows the wavy stone band, as the game's map does. The floor data and the traced lines run on to a straight square behind it, up to 7 px away: that strip is behind the wall and is left out on purpose.",
+   "applies_to": {
+    "box": [
+     970,
+     1098,
+     1078,
+     1206
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pool",
+   "text": "The floor has a round hole for the pool, centre (1024, 1152), radius 15 px, with wall-1 as its rim: fill it with water. The stone rim is wider in the picture (radius about 20 px); one ring at the water's edge follows the game's map.",
+   "applies_to": {
+    "box": [
+     1007,
+     1135,
+     1041,
+     1169
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-ends",
+   "text": "The passage is open on purpose at the west (832, 1120) and at the south (1024, 1376). The floor beyond is context, to x 812 and x 1004, as far as the game's map draws it; the data has no floor there. The brief lists no exit for either, so svgq reach calls the whole map an island: that is expected. In the preview compose draws no thin sides on these two context pieces, so the ends look cut off beside the game's map: that is not in the drawing.",
+   "applies_to": {
+    "box": [
+     810,
+     1112,
+     1064,
+     1384
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-posts",
+   "text": "The four lamp stands round the pool and the two thin posts in the hall get no line. svgq finish lists the stands and the pool's outer rim as drops: they are not ledges.",
+   "applies_to": {
+    "box": [
+     986,
+     1114,
+     1062,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "7a3feb4110e5bbadaa650321b1c8dec1fa91b2b6",
+    "features.geojson": "f5adee06cca52b915cf074393b39242aa8cd144e",
+    "frame.json": "c7dda72c8ca7281d23c75cb93755887719802ba5",
+    "trim.json": "ad723de0a6af404c03fba4d4d9493f46a5890475",
+    "walkable.geojson": "e84c755de0615ef1480342fd2f27ad6333d93907"
+   },
+   "outputs": {
+    "drawing.svg": "6cc3fa24e8c4030cb716ac0160ced582b837679f"
+   }
+  }
+ ]
+}

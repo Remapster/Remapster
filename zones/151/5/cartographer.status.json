@@ -1,0 +1,210 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "697b189023733855c7936c4d415abf1ec061bc25",
+    "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+    "frame.json": "a19df239602e603160268415f8db4e38eb6942d5",
+    "trim.json": "36d30445c6e56a7dd47e924fa8ed5d54aa607de7",
+    "walkable.geojson": "a066ab82c813073d22e8e078fdbb0c1bb48a4922"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys-drawn",
+   "text": "Two storeys: the gallery (16 yalms) is on floor-L1, the garden (0) on floor-L0. The brief counts only one walkable level, 0; the gallery is put on L1 on purpose, as on L0 compose mixes the heights of both storeys and the gallery's tone comes out in patches. The scalloped line between them is a drop of 16 yalms with no stair in this map, so svgq reach names them as separate islands: that is right.",
+   "applies_to": {
+    "box": [
+     950,
+     886,
+     1164,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "tone-points",
+   "text": "Tone set to main 16 and lowest -14, so the garden is plainly darker than the gallery.",
+   "applies_to": {
+    "box": [
+     950,
+     886,
+     1164,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "closed-towers",
+   "text": "The half circles along the outer wall of the gallery are closed round towers: solid, so no floor inside. walkable.geojson counts them as floor only because of the cut at 19 yalms. The game's map leaves them out; they are drawn because they narrow the walk by about half.",
+   "applies_to": {
+    "box": [
+     960,
+     896,
+     1152,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corner-chambers-drawn",
+   "text": "The lobes at three corners are walkable chambers open to the gallery; the game's map cuts these corners off. The pillars in their arches are not drawn.",
+   "applies_to": {
+    "box": [
+     948,
+     884,
+     1164,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-garden-passage",
+   "text": "The passage west out of the garden runs at garden height under the gallery and beside the south-west chamber. Dashed lines are its walls under the gallery. The gallery's own wall crosses over it at x 966 on purpose. The game's map does not show this way.",
+   "applies_to": {
+    "box": [
+     912,
+     1040,
+     1012,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "garden-foot",
+   "text": "The game's map has a faint line inside the gallery, the foot of the garden wall 6 to 10 px under the gallery's edge. It is left out: it would run along the fronts of the towers. Garden floor is drawn up to the gallery's edge.",
+   "applies_to": {
+    "box": [
+     974,
+     904,
+     1140,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pool-shape",
+   "text": "The water's hole in the garden floor is the shore at -0.5 yalm: pool and south-east pond are one shape joined by a neck at (1095, 1034), as on the game's map. The arm north goes under the gallery's edge at (1056, 928): stop the water there. The bridge to the island is floor over the water.",
+   "applies_to": {
+    "box": [
+     1004,
+     924,
+     1126,
+     1062
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "island-tower-trunk",
+   "text": "The octagon on the island is the solid trunk of the great tower, whose wide head is not drawn. It needs a landmark or label to make sense; the game's map leaves it out.",
+   "applies_to": {
+    "box": [
+     1046,
+     982,
+     1066,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "east-room-end",
+   "text": "The game's map fades the passage east out at about x 1210. Drawn whole, through the door _476 (open, no line) to the closed room at its end, a dead end. The bridge's side walls are widened to 14 px for the door.",
+   "applies_to": {
+    "box": [
+     1146,
+     976,
+     1264,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "697b189023733855c7936c4d415abf1ec061bc25",
+    "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+    "frame.json": "a19df239602e603160268415f8db4e38eb6942d5",
+    "trim.json": "36d30445c6e56a7dd47e924fa8ed5d54aa607de7",
+    "walkable.geojson": "a066ab82c813073d22e8e078fdbb0c1bb48a4922"
+   },
+   "outputs": {
+    "drawing.svg": "c31eec17bfbdbd8f838c79923204682a2bdf1af0"
+   }
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys-drawn",
+   "text": "Two storeys on one map. The inner scalloped line is the open edge of the gallery (about 16 yalms, light), a drop to the garden (about 0 yalms, dark). The ground floor runs on a little way under the gallery; that part has no floor piece, because it would darken the gallery above it. The gallery floor is on floor-L1 although the brief counts one level, for the same reason.",
+   "applies_to": {
+    "box": [
+     960,
+     886,
+     1162,
+     1098
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gallery-bays",
+   "text": "The thirteen round bays in front of the gallery's straight outer wall are solid stone, not rooms or alcoves: no floor inside them, though their outlines are closed. The brief calls their tops alcoves.",
+   "applies_to": {
+    "box": [
+     966,
+     902,
+     1146,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-passage",
+   "text": "The passage to the Altar Room is on the garden storey and runs under the first west bay and the gallery into the garden. The outer wall is open for it at x 966, y 922 to 934. The front of the bay is drawn across it on purpose, as it stands on the gallery above, so svgq reach calls the garden and gallery cut off from this exit. Two dashed lines lead from the bay to the edge of the gallery: keep labels and decorations off them. The game map leaves this passage out.",
+   "applies_to": {
+    "box": [
+     832,
+     856,
+     1008,
+     946
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stacked-exits",
+   "text": "The north-east and east openings exist on both storeys, one above the other. Solid lines are the gallery's opening, dashed lines the garden's below it. The floor past them has no data on this map: its bends follow the game's map, and the east one runs about 26 px further south than printed.",
+   "applies_to": {
+    "box": [
+     1108,
+     856,
+     1200,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corner-towers",
+   "text": "The three round rooms at the gallery's corners are real floor, open to the gallery. The game's map cuts these corners off straight.",
+   "applies_to": {
+    "box": [
+     960,
+     886,
+     1162,
+     1098
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "tower-foot",
+   "text": "The ring on the island is the solid foot of a great stone tower, not a pit. It could take a tower landmark.",
+   "applies_to": {
+    "box": [
+     1048,
+     985,
+     1064,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pool",
+   "text": "The pool, its south-west pond and the channel are left open in the floor. The channel ends at the south wall, at a grate. The bridge at y 988 to 996 crosses the water. The shore corners at the bridge moved: now (1102,988) on its north side and (1098,996) on its south side; water.pool should follow.",
+   "applies_to": {
+    "box": [
+     988,
+     943,
+     1106,
+     1084
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   },
+   "outputs": {
+    "drawing.svg": "f285627e804ea3d73371f0e7f824edd4845deb86"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   },
+   "outputs": {
+    "drawing.svg": "653f9a05d496f9b64bcf22964c73af898e474b20"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+    "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+    "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+    "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+    "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+   },
+   "outputs": {
+    "drawing.svg": "b9c1b9b6e0971273ade2ef2f9ca6cba4b52177be"
+   }
+  }
+ ]
+}

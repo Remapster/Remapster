@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5f1d54dc29e5cb2bdf801ff914da3ed51fb87976",
+    "edges.geojson": "04e02fd0c47672f041661635790b99dc47e0896f",
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "1501d6fe9e7eecf539a4f97ad86c4ebce3512a66",
+    "trim.json": "bb8a292294ad21d176c6aeb249818365e3e730a1",
+    "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b9e4b15cd37ca07676fc731ae15e47a1521881dc",
+    "edges.geojson": "04e02fd0c47672f041661635790b99dc47e0896f",
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "1501d6fe9e7eecf539a4f97ad86c4ebce3512a66",
+    "trim.json": "bb8a292294ad21d176c6aeb249818365e3e730a1",
+    "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game's map prints no name inside the plan, only the title, and the brief lists no exits. No water either: the game's map draws none and the map has no water picture.",
+   "applies_to": {
+    "box": [
+     672,
+     704,
+     1376,
+     1344
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "idol",
+   "text": "The dot in the Idol Room is the dark metal idol on its raised platform, measured on the texture map at (1124, 992). The game's map does not draw it; it explains the open ring round it.",
+   "applies_to": {
+    "box": [
+     1104,
+     976,
+     1136,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "braziers",
+   "text": "The two small rings at the closed end of the south hall are standing braziers, at (1116.7, 1241.2) and (1116.7, 1254.3). The game's map does not draw them. The small stand between them at the east wall is left out: it is too close to the wall to read.",
+   "applies_to": {
+    "box": [
+     1085,
+     1235,
+     1130,
+     1261
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ring-drops-unmarked",
+   "text": "The two openings inside the ring are drops to a hall on another map of the zone. They carry no one-way mark: the data here does not show whether players can jump down, and the game's map marks nothing.",
+   "applies_to": {
+    "box": [
+     920,
+     984,
+     1064,
+     1128
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "5f1d54dc29e5cb2bdf801ff914da3ed51fb87976",
+    "edges.geojson": "04e02fd0c47672f041661635790b99dc47e0896f",
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "1501d6fe9e7eecf539a4f97ad86c4ebce3512a66",
+    "trim.json": "bb8a292294ad21d176c6aeb249818365e3e730a1",
+    "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
+   },
+   "outputs": {
+    "decor.svg": "19af8afd34a30075435eaaf0c164668de9630a14",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

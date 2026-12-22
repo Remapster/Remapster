@@ -1,0 +1,252 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "70773deeb8eb59cf2b3c1316232128ec47710566",
+      "drawing.svg": "f285627e804ea3d73371f0e7f824edd4845deb86",
+      "labels.json": "82742df0caba27b982780cbfc4b0c100ab1a4d75",
+      "map.svg": "bf95edeb6e51867df3fd30b58b845f6165dec508"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "I-8/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The shore line leaves the water's edge at the bridge"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+      "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+      "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+     },
+     "cartographer": {
+      "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+      "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+      "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+      "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+      "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+     },
+     "decorator": {
+      "drawing.svg": "f285627e804ea3d73371f0e7f824edd4845deb86",
+      "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+      "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+      "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+      "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+      "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-22",
+   "why": "zone review 1.1",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "f1de496bb317acbc719101975c4efbf354f8fda0",
+      "drawing.svg": "653f9a05d496f9b64bcf22964c73af898e474b20",
+      "labels.json": "82742df0caba27b982780cbfc4b0c100ab1a4d75",
+      "map.svg": "ade57b2bc6a332d3e17be54d188159d1144e2f59"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "agent": "cartographer",
+       "cell": "H-7/a4",
+       "severity": "med",
+       "category": "readability",
+       "title": "The passage to the Altar Room looks closed at the garden"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    1
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "the one review after zone review 1.1, open: 1 med",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+      "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+      "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+     },
+     "cartographer": {
+      "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+      "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+      "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+      "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+      "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+     },
+     "decorator": {
+      "drawing.svg": "653f9a05d496f9b64bcf22964c73af898e474b20",
+      "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+      "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+      "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+      "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+      "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "zone-reviewer",
+   "at": "2026-12-22",
+   "why": "zone review 1.2",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "ad77bca116078cb696e45bf1cf93cd42103e728d",
+      "drawing.svg": "b9c1b9b6e0971273ade2ef2f9ca6cba4b52177be",
+      "labels.json": "82742df0caba27b982780cbfc4b0c100ab1a4d75",
+      "map.svg": "e78551f4504ec6149e637f22dabc540ac5ae7f65"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    2
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+      "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+      "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+     },
+     "cartographer": {
+      "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+      "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+      "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+      "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+      "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+     },
+     "decorator": {
+      "drawing.svg": "b9c1b9b6e0971273ade2ef2f9ca6cba4b52177be",
+      "edges.geojson": "d0343c062e876cba03bbd95950621ddf07450769",
+      "features.geojson": "8f601014ff855c25b977612f06bf6713deb95d29",
+      "frame.json": "b7e08734864074c3a8e4476af1b45ca747e6d9c1",
+      "trim.json": "57dfd8c2dd7edcd77d8f4f247d754bd543002024",
+      "walkable.geojson": "d58cf4e00608348547eed2e50bdb2beb6e946ebc"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 completed: review 1: no open med+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 started: zone review 1.1; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 1 med"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: the one review after zone review 1.1, open: 1 med"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 started: zone review 1.2; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 3 completed: review 1: no open med+"
+  }
+ ]
+}

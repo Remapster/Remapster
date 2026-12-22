@@ -1,0 +1,119 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "halls",
+   "why": "all corridors, rooms and the pool hall, with the whole low east corridor to its north end under the trapdoor room",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      292,
+      259,
+      300,
+      269
+     ],
+     "h": [
+      -26,
+      -16
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls over the corridors and rooms"
+    },
+    {
+     "op": "drop",
+     "box": [
+      291,
+      259,
+      301,
+      269
+     ],
+     "h": [
+      -28,
+      -6
+     ],
+     "why": "the trapdoor room with its lamps and arrows, over the north end of the low corridor; it has its own layer"
+    }
+   ]
+  },
+  {
+   "name": "trapdoor-room",
+   "why": "the small room at height -24 that stands over the north end of the low east corridor (-40)",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      292,
+      259,
+      300,
+      269
+     ],
+     "h": [
+      -26,
+      -16
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceiling and upper walls of the trapdoor room"
+    },
+    {
+     "op": "drop",
+     "box": [
+      180,
+      150,
+      291,
+      350
+     ],
+     "h": [
+      -60,
+      60
+     ],
+     "why": "the halls west of the trapdoor room, shown in halls"
+    },
+    {
+     "op": "drop",
+     "box": [
+      291,
+      255,
+      320,
+      350
+     ],
+     "h": [
+      -60,
+      -28
+     ],
+     "why": "the low corridor under and south of the trapdoor room, shown in halls"
+    },
+    {
+     "op": "drop",
+     "box": [
+      291,
+      270,
+      320,
+      350
+     ],
+     "h": [
+      -60,
+      60
+     ],
+     "why": "the rest of the east corridor as it climbs south, shown in halls"
+    }
+   ]
+  }
+ ]
+}

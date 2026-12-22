@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (gallery 0.996, garden 0.996; all floor 0.986); marked not floor, in none of these shares: 112.1 m.u.² of reached floor: gallery.ops[1] 9.3 (doorway behind a closed tower at gallery height: opens on empty air outside and the tower has no door to the gallery); gallery.ops[2] 9.6 (doorway behind a closed tower at gallery height: opens on empty air outside and the tower has no door to the gallery); garden.ops[1] 14.1 (ground that runs on behind the solid garden wall, under the gallery: nobody gets there (north, west of the stream)); garden.ops[2] 14.1 (ground that runs on behind the solid garden wall, under the gallery: nobody gets there (north, east of the stream)); garden.ops[3] 8 (ground that runs on behind the solid garden wall, under the gallery: nobody gets there (west)); garden.ops[4] 4.6 (ground that runs on behind the solid garden wall, under the gallery: nobody gets there (east)); garden.ops[5] 11.6 (ground that runs on behind the solid garden wall, under the gallery: nobody gets there (south)); garden.ops[6] 20.7 (the north-west passage at garden height: the wall closes its mouth, no way in from the garden); garden.ops[7] 20.2 (the north-east passage at garden height: the wall closes its mouth, no way in from the garden); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+    "frame.json": "a19df239602e603160268415f8db4e38eb6942d5",
+    "walkable.geojson": "a066ab82c813073d22e8e078fdbb0c1bb48a4922"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys",
+   "text": "Two storeys: the gallery (floor at 16 yalms) lies over the outer strip of the garden (floor at 0, island at 4). Layer gallery shows the gallery with the garden in its middle, as the game's map does. Layer garden shows the lower storey alone. Between them stands a solid front wall with no stair in this map.",
+   "applies_to": {
+    "box": [
+     238,
+     222,
+     290,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "garden-wall-foot",
+   "text": "In layer garden the ground mesh runs on behind the solid front wall. The real edge of the garden is the thin scalloped brown line (the foot of the wall), not the stepped outer edge of the grass. Leave out the traced lines along the grass edge, mainly in the north at y 226 to 228, and join the pieces along the scalloped foot.",
+   "applies_to": {
+    "box": [
+     243,
+     226,
+     286,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "closed-passages",
+   "text": "At garden height the passages in the north-west (240 to 246, 230 to 234) and north-east (278 to 282, 224 to 230) are closed by the wall and open on empty air outside: no floor, no exit. At gallery height the north-west doorway (240, 232) is a real way west; the game's map draws it.",
+   "applies_to": {
+    "box": [
+     239,
+     223,
+     282,
+     235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "garden-ways-out",
+   "text": "Real ways out of the garden: the passage west at (240, 264) and the gate south at (264, 272). Both lead to corridors that are on other maps of the zone. The game's map marks only the south gate, faintly.",
+   "applies_to": {
+    "box": [
+     239,
+     262,
+     266,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stream-culvert",
+   "text": "The dark ground in the pool is the water of the brief. Its arm north runs under a low arch in the wall at (264, 228) and ends in the black patch: a culvert, not a way out.",
+   "applies_to": {
+    "box": [
+     261,
+     224,
+     267,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gallery-towers",
+   "text": "The half circles along the outer wall of the gallery are closed round towers with windows and no door. The trim cuts them open at 19 yalms, so floor texture shows inside: it is not walkable. The doorways behind two of them, at (248, 272) and (280, 224), open on empty air: no exits.",
+   "applies_to": {
+    "box": [
+     240,
+     224,
+     288,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "corner-chambers",
+   "text": "The dark lobes at the north-west, north-east and south-west corners are chambers open to the gallery through a wide arch with pillars. They are walkable. The game's map does not draw them.",
+   "applies_to": {
+    "box": [
+     237,
+     221,
+     291,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "island-tower",
+   "text": "The white hole in the island is the hollow trunk of the tower that stands there, cut because its wide head hides the island. Treat it as solid. The game's map does not draw the tower.",
+   "applies_to": {
+    "box": [
+     258,
+     242,
+     270,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "palms",
+   "text": "The grey rings in layer garden are cut palm trunks, not walls.",
+   "applies_to": {
+    "box": [
+     249,
+     234,
+     286,
+     270
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "No shape that the game's map draws is removed. Not drawn there and removed: the tops of the outer wall and towers, the roofs of the bridge and of the room at its east end, the cones that stand outside the wall.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+    "frame.json": "a19df239602e603160268415f8db4e38eb6942d5",
+    "walkable.geojson": "a066ab82c813073d22e8e078fdbb0c1bb48a4922"
+   },
+   "outputs": {
+    "trim.json": "36d30445c6e56a7dd47e924fa8ed5d54aa607de7"
+   }
+  }
+ ]
+}

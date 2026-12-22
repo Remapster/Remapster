@@ -1,0 +1,72 @@
+{
+ "format": "remapster-findings/1",
+ "map": "151/15",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T10:55Z",
+   "reviewed": {
+    "decor.svg": "cffa42a891cdce187517551e306878d0ba82bfc7",
+    "drawing.svg": "4a1f7034bde9075eee84ae9de11650dbc28d5cd4",
+    "labels.json": "97c8e2e39c816ab2c19062ec1af21673498724d5",
+    "map.svg": "9f531ed6eb90393a7e1786b7812152e40d56a812"
+   },
+   "coverage": {
+    "G-5": "corridor and small octagonal room closed and joined, as on the game's map",
+    "H-5": "corridor corner joins, floor continuous",
+    "G-6": "open south end fades out, no wall across it",
+    "H-6": "both bends join, way is clear, tone steps follow the slope",
+    "H-7": "long corridor straight and clear, opens into the ring's north side",
+    "G-8": "ring corner, narrow neck and octagonal room join and stay open; way to the big hall is clear",
+    "H-8": "scalloped hall wall joins the west way; pool and two north posts shown as in the data; the drops listed there are the posts",
+    "I-8": "ring corner clean; trapdoor room closed on purpose (_47d is in its floor), corridor under it dashed; reach calls the room and the corridor islands, right by the data: no way on this map joins them to the halls",
+    "I-9": "one-way drop line and arrow point north to the lower floor; ring and low corridor walls join",
+    "G-9": "ring, square pillar block and cross corridor join, no wall over a way",
+    "H-9": "doors _474, _47y, _47z, _47u and _475, _m70, _m71 stand in open corridors: the leaves' own openings are inside the drawn way, so 'no line' and 'shut' are fine; shrine statue shown; the statue stands about 3 px too far north, see the finding; the drops listed are posts, door frame and statue, not floor edges",
+    "G-10": "way west is open at _47o and the zone line, thin sides beyond it",
+    "H-10": "junction to the ring open, narrow neck joins on both sides",
+    "F-10": "way to the Altar Room fades out at its drawn end; the arrow starts there and the label is clear",
+    "I-10": "ring corner joins, low corridor straight and clear",
+    "J-10": "open north end fades out, no wall across it",
+    "I-11": "corridor bend joins, way is clear",
+    "J-11": "second bend joins and leads to the open end"
+   },
+   "summary": "The map follows the game's map and the data closely: every way is open, walls join, and the exit to the Altar Room is clear. The pool, the shrine, the one-way drop and the trapdoor room are extra to the game's map and hold up against the data. One small blemish: the shrine statue is about 3 px off."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "decorator",
+   "cell": "H-9/d4",
+   "box": [
+    1049,
+    1178,
+    1063,
+    1197
+   ],
+   "ids": [
+    "shrine-statue",
+    "shrine-dais"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "shrine statue stands 3 px too far north on its dais",
+   "text": "shrine-statue is drawn at (1056, 1187). The halls height map has the statue's peak (-19.4 yalm) at (1056, 1190), and the texture shows the dark statue there. The dais top (-22.3) goes on south to about y 1195, but shrine-dais ends at y 1192. Right: the statue centred at (1056, 1190), and the closed south end of the dais at about y 1195, still clear of the room's wall at y 1197.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "75a7403e3a31ce0acfe0b5d751181ae601a79dc1",
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "0c1bcbec6e34f387dcbce7d59fe890ec5099c220",
+    "trim.json": "80a50cdc901556060044b15ccad756ac526118c5",
+    "walkable.geojson": "bafa7f6ea3271d43de98db265fdd1323285de0db"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-pillars",
+   "text": "The six small closed outlines in the great hall are rock drawn on purpose: four pillars at (976,1010), (960,1056), (1003,1055), (1036,1030) and two lower rocks at (944,1018), (958,1098), about 3 yalm high. The game's map leaves them out, but people have to walk round them. The rounded bumps of the hall wall beside the west arch, at (1034,980) and at (1002,1096) are pillars that stand against the wall. The thin fire stands are not drawn.",
+   "applies_to": {
+    "box": [
+     900,
+     965,
+     1085,
+     1145
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "statue-platform",
+   "text": "A rock platform with a statue lies just inside the middle west arch, the way in. It rises gently from the arch to 2 yalm over the hall and slopes off at its sides and front. It has no line, because one would look like a wall across the entrance. A landmark for the statue at (930,1056) would explain the place.",
+   "applies_to": {
+    "box": [
+     908,
+     1036,
+     940,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "statue-room",
+   "text": "The round room at the end of the short way south of the hall holds a statue on a raised stone at (1056,1123). No line is drawn for it; it wants a landmark.",
+   "applies_to": {
+    "box": [
+     1038,
+     1102,
+     1074,
+     1138
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ways-on",
+   "text": "Three corridors end open on purpose, where this map's data stops: west at (896,864), east at (1280,992) and south-east at (1152,1312). They lead on to other maps of the castle and are not zone exits.",
+   "applies_to": {
+    "box": [
+     880,
+     840,
+     1300,
+     1330
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "entrance-bend",
+   "text": "West of the zone line at x 765 the entrance corridor is drawn as the way beyond the exit. It bends south at x 690, as the geometry does; the game's map draws it straight and fades it at about x 700.",
+   "applies_to": {
+    "box": [
+     660,
+     1040,
+     770,
+     1092
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "75a7403e3a31ce0acfe0b5d751181ae601a79dc1",
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "0c1bcbec6e34f387dcbce7d59fe890ec5099c220",
+    "trim.json": "80a50cdc901556060044b15ccad756ac526118c5",
+    "walkable.geojson": "bafa7f6ea3271d43de98db265fdd1323285de0db"
+   },
+   "outputs": {
+    "drawing.svg": "4beb6dc644bfc49eaf5b017fcc7212f2a60c0596"
+   }
+  }
+ ]
+}

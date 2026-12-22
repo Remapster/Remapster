@@ -1,0 +1,316 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-beyond-game-map",
+   "text": "The trap room, lower corridor, arena and north corridor (everything north of about y 904) are not on the game map. They are drawn from the pictures on purpose.",
+   "applies_to": {
+    "box": [
+     908,
+     572,
+     1076,
+     904
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "terrace-passage",
+   "text": "The north terrace (72 yalm) lies over the passage that runs from the north bridge to the north corridor. The passage is dashed (walls-hidden) and open. The terrace edge at y 697 and the arena wall at y 656 cross above it on purpose: they are edges of the upper floor, no shut door. A door report on _479 is expected.",
+   "applies_to": {
+    "box": [
+     980,
+     650,
+     1004,
+     720
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "trap-room",
+   "text": "The trap room (72 yalm) lies over the south end of the lower corridor (56 yalm), whose dashed walls show under it. The room has no level way north: its closed north wall is right. The trap floor (door _478, 987-997 by 861-867) drops to the corridor, so a landmark there would help.",
+   "applies_to": {
+    "box": [
+     976,
+     848,
+     1008,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ramps",
+   "text": "The open ends in the arena are right. Outside the ledge the long ramp climbs along the wall to the terrace; the strip x 925-933 (east: 1051-1059) is a second ramp from the ground up to the bridge end, open at its north end near y 706.",
+   "applies_to": {
+    "box": [
+     910,
+     664,
+     1074,
+     750
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "steps-south",
+   "text": "South of the middle platform the ledge at y 773 is the front of a block about 59.5 yalm high. People walk round its sides: its short ends at y 767 and the opening at x 984-1000, y 781 are meant.",
+   "applies_to": {
+    "box": [
+     970,
+     752,
+     1014,
+     784
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-bridges",
+   "text": "One walks under the east and west bridges and the two spurs. Only their edges are drawn; the short pieces of bank under their ends are left out, because a dash there looks like a wall across the bridge.",
+   "applies_to": {
+    "box": [
+     925,
+     728,
+     1059,
+     778
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "nests",
+   "text": "Left out: the six nests on the south half of the arena wall. The floor runs on under them. They could be landmarks or decoration.",
+   "applies_to": {
+    "box": [
+     912,
+     744,
+     1072,
+     816
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "channels",
+   "text": "The floor is open at the two sunk channels (x 976-982 and 1002-1008, y 781-814) for water at about 55.4 yalm. Until water is drawn they show as plain paper. Fire bowls stand in them.",
+   "applies_to": {
+    "box": [
+     974,
+     779,
+     1010,
+     816
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "open-ends",
+   "text": "The entrance corridor goes on past the data to the east (y 1178-1190), as on the game map; it is open and fades on purpose. The brief lists no exits.",
+   "applies_to": {
+    "box": [
+     1020,
+     1174,
+     1062,
+     1194
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "buttresses",
+   "text": "The three pointed outlines under each long ramp are solid rock buttresses, steep from the ground up to the ramp. Nobody walks on them; the bays between them are open ground.",
+   "applies_to": {
+    "box": [
+     930,
+     670,
+     1054,
+     708
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "north-ledge",
+   "text": "The line across the north corridor at y 588 is a ledge, no wall: the floor drops about 6 yalm there, from 61.8 to 55.8, and people can only drop north, down to map 2. The floor beyond it is meant.",
+   "applies_to": {
+    "box": [
+     984,
+     574,
+     1000,
+     596
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   },
+   "outputs": {
+    "drawing.svg": "23cce0f904fbbfb95bf448d7fb7452c4d62e5d03"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   },
+   "outputs": {
+    "drawing.svg": "73ad5766262c665fca1abde39446f950f561410e"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "7c62c7374d6a0d89b32f6b9b511a9df41d05502e",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "c9affc6c7914461221566ea2b2822e54047afce5",
+    "trim.json": "61c369662dccd233d44c852ff7ab72b7e8799a92",
+    "walkable.geojson": "f888e368acf56c448f084e36d5ba35eb607b9105"
+   },
+   "outputs": {
+    "drawing.svg": "b21a9ee510028fa6c537561326a539575e2a5c8d"
+   }
+  }
+ ]
+}

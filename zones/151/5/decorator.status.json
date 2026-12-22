@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c31eec17bfbdbd8f838c79923204682a2bdf1af0",
+    "edges.geojson": "697b189023733855c7936c4d415abf1ec061bc25",
+    "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+    "frame.json": "a19df239602e603160268415f8db4e38eb6942d5",
+    "trim.json": "36d30445c6e56a7dd47e924fa8ed5d54aa607de7",
+    "walkable.geojson": "a066ab82c813073d22e8e078fdbb0c1bb48a4922"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game's map prints no name here except the zone title, and the brief lists no exits or named rooms.",
+   "applies_to": {
+    "box": [
+     900,
+     880,
+     1270,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "additions-to-game-map",
+   "text": "Not on the game's map, added from the texture map and the 3D view: seven palms in the garden, the filled trunk of the tower on the island, and two braziers in the east room. The palms are small stars seen from above, as the palm stencil (48 px) is too large for the garden.",
+   "applies_to": {
+    "box": [
+     986,
+     922,
+     1263,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stream-stops-at-gallery",
+   "text": "The stream north of the pool stops at the gallery's edge (y 928): beyond it the water runs under the gallery floor.",
+   "applies_to": {
+    "box": [
+     1050,
+     900,
+     1064,
+     932
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "c31eec17bfbdbd8f838c79923204682a2bdf1af0",
+    "edges.geojson": "697b189023733855c7936c4d415abf1ec061bc25",
+    "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+    "frame.json": "a19df239602e603160268415f8db4e38eb6942d5",
+    "trim.json": "36d30445c6e56a7dd47e924fa8ed5d54aa607de7",
+    "walkable.geojson": "a066ab82c813073d22e8e078fdbb0c1bb48a4922"
+   },
+   "outputs": {
+    "decor.svg": "4db05edd6e45fe246b830357255527b8d88ff1a7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

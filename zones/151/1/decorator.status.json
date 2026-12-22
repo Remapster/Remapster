@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4beb6dc644bfc49eaf5b017fcc7212f2a60c0596",
+    "edges.geojson": "75a7403e3a31ce0acfe0b5d751181ae601a79dc1",
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "0c1bcbec6e34f387dcbce7d59fe890ec5099c220",
+    "trim.json": "80a50cdc901556060044b15ccad756ac526118c5",
+    "walkable.geojson": "bafa7f6ea3271d43de98db265fdd1323285de0db"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "statues",
+   "text": "The game's map draws neither statue. Both are added as small landmarks (a ringed dot): one on the rock platform just inside the middle west arch, one in the round room south of the hall. People walk round them. The platform itself has no outline, since a line there would read as a wall across the way in.",
+   "applies_to": {
+    "box": [
+     908,
+     1036,
+     1074,
+     1138
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "ways-on-unnamed",
+   "text": "The three corridors that end open, at (896,864), (1280,992) and (1152,1312), have no label: the game's map prints none, and no file here says which map of the castle each leads to.",
+   "applies_to": {
+    "box": [
+     880,
+     840,
+     1300,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "exit-arrow",
+   "text": "The exit arrow lies level at y 1056, as on the game's map, though the drawn road bends south as it fades at about x 672.",
+   "applies_to": {
+    "box": [
+     580,
+     1030,
+     770,
+     1092
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "4beb6dc644bfc49eaf5b017fcc7212f2a60c0596",
+    "edges.geojson": "75a7403e3a31ce0acfe0b5d751181ae601a79dc1",
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "0c1bcbec6e34f387dcbce7d59fe890ec5099c220",
+    "trim.json": "80a50cdc901556060044b15ccad756ac526118c5",
+    "walkable.geojson": "bafa7f6ea3271d43de98db265fdd1323285de0db"
+   },
+   "outputs": {
+    "decor.svg": "1de0980491a6de10d30d0e18fc5d579dedd2d1b5",
+    "labels.json": "5514c754272bc5f507869cfd657269ce073ef1f7"
+   }
+  }
+ ]
+}

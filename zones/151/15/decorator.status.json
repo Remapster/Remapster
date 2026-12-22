@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4a1f7034bde9075eee84ae9de11650dbc28d5cd4",
+    "edges.geojson": "4bb5f4a99dcd16a30f35c72af5712a0043ec3040",
+    "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+    "frame.json": "6b1ba90352d3da29cdf48ebaf68e2e45c21f7b19",
+    "trim.json": "d2240080384489763e5ce2ee595842875ca8a225",
+    "walkable.geojson": "946c99a25fd53ee5728ca6944754674dacdae64c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-not-on-gamemap",
+   "text": "The pool in the big hall, its four posts, the shrine statue with its dais and the one-way drop are not on the game's map. They come from the brief, the texture map and the 3D view.",
+   "applies_to": {
+    "box": [
+     1000,
+     1064,
+     1128,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "exit-at-road-end",
+   "text": "The Altar Room arrow starts at the end of the drawn road, (768, 1312), not at the zone line at x 887.",
+   "applies_to": {
+    "box": [
+     440,
+     1280,
+     888,
+     1344
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "trapdoor-unnamed",
+   "text": "The trapdoor room has no label: the game's map leaves the room out and prints no name for it.",
+   "applies_to": {
+    "box": [
+     1168,
+     1036,
+     1200,
+     1076
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "4a1f7034bde9075eee84ae9de11650dbc28d5cd4",
+    "edges.geojson": "4bb5f4a99dcd16a30f35c72af5712a0043ec3040",
+    "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+    "frame.json": "6b1ba90352d3da29cdf48ebaf68e2e45c21f7b19",
+    "trim.json": "d2240080384489763e5ce2ee595842875ca8a225",
+    "walkable.geojson": "946c99a25fd53ee5728ca6944754674dacdae64c"
+   },
+   "outputs": {
+    "decor.svg": "cffa42a891cdce187517551e306878d0ba82bfc7",
+    "labels.json": "97c8e2e39c816ab2c19062ec1af21673498724d5"
+   }
+  }
+ ]
+}

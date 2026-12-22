@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "19af8afd34a30075435eaaf0c164668de9630a14",
+      "drawing.svg": "5f1d54dc29e5cb2bdf801ff914da3ed51fb87976",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "2e1f8ffb17be2cdaacf9e44be323f4f237c65b44"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "H-6/b3",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The north corridor is drawn open at its south end, where a high wall closes it"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "H-10/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The stone door's two stubs lie half under the grid line"
+      },
+      {
+       "id": "F003",
+       "agent": "cartographer",
+       "cell": "H-6/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The long climb in the north corridor has no height tone"
+      },
+      {
+       "id": "F004",
+       "agent": "compose",
+       "cell": "G-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The rough wall's end juts past the corner at the west hall"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "19af8afd34a30075435eaaf0c164668de9630a14",
+      "drawing.svg": "b9e4b15cd37ca07676fc731ae15e47a1521881dc",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "fe7eb011fad18d00a9a45d08423d2aa01a840846"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "agent": "compose",
+       "cell": "G-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The rough wall's end juts past the corner at the west hall"
+      },
+      {
+       "id": "F005",
+       "agent": "compose",
+       "cell": "H-6/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The climbs get no height tone: the whole floor is toned as one area"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 2: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+      "frame.json": "1501d6fe9e7eecf539a4f97ad86c4ebce3512a66",
+      "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
+     },
+     "cartographer": {
+      "edges.geojson": "04e02fd0c47672f041661635790b99dc47e0896f",
+      "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+      "frame.json": "1501d6fe9e7eecf539a4f97ad86c4ebce3512a66",
+      "trim.json": "bb8a292294ad21d176c6aeb249818365e3e730a1",
+      "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
+     },
+     "decorator": {
+      "drawing.svg": "b9e4b15cd37ca07676fc731ae15e47a1521881dc",
+      "edges.geojson": "04e02fd0c47672f041661635790b99dc47e0896f",
+      "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+      "frame.json": "1501d6fe9e7eecf539a4f97ad86c4ebce3512a66",
+      "trim.json": "bb8a292294ad21d176c6aeb249818365e3e730a1",
+      "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: 1 high, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 completed: review 2: no open med+"
+  }
+ ]
+}
