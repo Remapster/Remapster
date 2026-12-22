@@ -1,0 +1,41 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "tunnel",
+   "why": "the whole tunnel: the low cavern floor, the ledges and two rock bridges over it, and the passages",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the rock ceiling over the tunnel, and the inward-leaning tops of its walls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      156,
+      321,
+      195,
+      341
+     ],
+     "h": [
+      8,
+      18
+     ],
+     "why": "five dark holes high in the wall of the spring cave, 3 yalms and more over its floor: nobody can climb into them"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  }
+ ]
+}
