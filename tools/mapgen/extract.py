@@ -546,10 +546,15 @@ def survey(bundle, sp, per, trim):
     for src in np.unique(sp['source'][pick]):
         sel = pick & (sp['source'] == src)
         cf = CellFrame(B.load_spans(bundle.path('nav', f'{src}.spans.npz')), frame)
+        at = np.flatnonzero(sel)                    # the piece's spans are among these: test only them, in its box
+        su, sv = sp['u'][at], sp['v'][at]
         for poly in polygons(cf.mask_polygon(sp['i'][sel], sp['j'][sel])):
             if poly.area / (Y * Y) < FLOOR_MIN:
                 continue
-            inside = sel & shapely.contains_xy(poly.buffer(0.01 * Y), sp['u'], sp['v'])
+            grown = poly.buffer(0.01 * Y)
+            x0, y0, x1, y1 = grown.bounds
+            inbox = np.flatnonzero((su >= x0) & (su <= x1) & (sv >= y0) & (sv <= y1))
+            inside = at[inbox[shapely.contains_xy(grown, su[inbox], sv[inbox])]]
             h = sp['h'][inside]
             pieces.append({'geom': poly, 'src': str(src), 'h': [round(float(h.min()), 2), round(float(h.max()), 2)],
                            'mid': float(np.median(h)), 'water': bool(sp['water'][inside].mean() > 0.5),
@@ -559,11 +564,12 @@ def survey(bundle, sp, per, trim):
         p['sub_area'] = int(p['src'][2:]) if p['src'] != 'main' else next(
             (f['properties']['sub_area'] for f in rooms if f['geometry'].intersection(g).area > 0.5 * g.area
              and f['properties']['h'][0] - near <= mid <= f['properties']['h'][1] + near), None)
-        touch = {}
+        touch, grown = {}, None
         for f in levels:
             lo, hi = f['properties']['h']
             if lo - near <= mid <= hi + near:
-                a = f['geometry'].intersection(g.buffer(Y)).area
+                grown = g.buffer(Y) if grown is None else grown       # once a piece, not once a level piece
+                a = f['geometry'].intersection(grown).area
                 if a > 0:
                     touch[f['properties']['level']] = touch.get(f['properties']['level'], 0.0) + a
         p['level'] = max(touch, key=touch.get) if touch else 0
