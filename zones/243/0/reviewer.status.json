@@ -1,0 +1,55 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "aadb989fca4529c1fb78e3fb09fbc78c5778af0f",
+      "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d",
+      "labels.json": "ff404c30cb763899b5f454393a18e3c79cf67de4",
+      "map.svg": "d20b05ba93cd2c3b36f2b27b5a9e0949b23cff4c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F010",
+       "agent": "decorator",
+       "cell": "I-11/c1",
+       "severity": "med",
+       "category": "readability",
+       "title": "The arc's two wall lines run through the Residential Area label"
+      }
+     ],
+     "notes": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: 1 med, sent back from the decorator"
+  }
+ ]
+}
