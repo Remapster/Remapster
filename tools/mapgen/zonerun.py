@@ -252,11 +252,11 @@ class ZoneRun:
         for line in out:
             self.say(f'zone {z.map}: {line}')
 
-    def ask(self, start, units, out, how, why):
+    def ask(self, start, units, out, how, why, wait=None):
         """debrief.debrief for the zone; zone-run.json's `debrief` counts the answers of all its sessions as they come."""
         had = self.doc.get('debrief')
         got = DB.debrief(self.z, [*units, (self.z, how)], out, how, why, self.doc['started'],
-                         lambda asked, answered: self.put(debrief={'start': start, 'asked': asked, 'answered': answered}))
+                         lambda asked, answered: self.put(debrief={'start': start, 'asked': asked, 'answered': answered}), wait)
         error = (SN.load(self.z).get('debrief') or {}).get('error')
         self.put(debrief=_told(start, got) if got else {'start': start, 'error': error} if error else had)
 
@@ -350,7 +350,12 @@ def _renew(zone, repo):
         return None
     if SN.load(z).get('state') != 'ended':        # one of before 2026-12-22 does not say so in its run.json
         SN.set_state(z, 'ended')
-    return DB.renew(z, lambda: over(load(z)) and ZoneRun(zone, repo).work())
+
+    def retry(z, out):                            # with the maps whose runs are over with it
+        r = ZoneRun(zone, repo)
+        r.ask(SN.now(), [(b, SN.load(b)['debrief'].get('how') or DB.ENDED) for b in r.maps if DB.broken(b)], out,
+              SN.load(z)['debrief'].get('how') or DB.ENDED, r.doc.get('why'), DB.AGAIN_WAIT)
+    return DB.renew(z, lambda: over(load(z)) and ZoneRun(zone, repo).work(), retry)
 
 
 def close(zone, repo='.'):
@@ -373,7 +378,7 @@ def close(zone, repo='.'):
             SN.ensure(z, repo)
             DB._commit_ready(z, out)
             was, left = r.doc.get('state'), [b.map for b in r.maps if not finished(b)]
-            how = DB.FAILED if left or was != 'ended' else DB.ENDED
+            how = DB.broken(z) and SN.load(z)['debrief'].get('how') or (DB.FAILED if left or was != 'ended' else DB.ENDED)
             had = {b.map: DB.marks(b) for b in runs}
             r.put(state='debrief')
             try:

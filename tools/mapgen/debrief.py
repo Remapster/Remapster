@@ -18,8 +18,8 @@ there, and an entry is written once per run and part. A commit that failed is ma
 debrief` (`uncommitted` in run.json). How far each role's entries reach is in <run>/debrief/told.json, as it was when the roles
 were asked: what a run does during its debrief is the next one's.
 
-**Places.** Each copy takes a place among the `maxAgents` of places.py, behind every role agent that waits for one. When none
-came free for PLACE_WAIT, mg writes the entry from the notes.
+**Places.** Each copy takes a place among the `maxAgents` of places.py, in line with the role agents: first come, first served.
+When none came free for PLACE_WAIT, mg writes the entry from the notes.
 
 **After it** a run that ended is closed (`closed`). Nothing resumes its sessions: what brings the map back (a note, `mg
 review`, changes asked for, the zone review of a later zone run) begins a new run (`renew`), in new sandboxes made from git.
@@ -65,6 +65,8 @@ TIMEOUT = 120                               # seconds a copy has to answer
 TRIES = 2
 EARLY = (50, 58)                            # minutes a session has been idle when a zone run asks it early
 SEVERITIES = ('critical', 'high', 'medium', 'low')
+SAY_WAIT = 60                               # seconds a copy waits for a place before a line says so
+AGAIN_WAIT = 60                             # seconds for places when a broken debrief is tried again before a new run
 PLACE_WAIT = 1800                           # seconds a debrief waits for places at most: the pull request waits for it
 RUN_WAIT = 10                               # seconds to wait for a map's run.lock, for its run.json
 LONG_WAIT = 600                             # seconds: a longer wait is more than a nuisance
@@ -111,14 +113,25 @@ def broken(b):
     return closed(b) and bool((SN.load(b).get('debrief') or {}).get('error'))
 
 
-def renew(b, again=lambda: True):
+def renew(b, again=lambda: True, retry=None):
     """The run is closed and there is something to do on the map: its folder goes into the archive and a new run begins, with
-    the launcher it had. `again`: whether there is, asked with the archive's lock held. Returns what there is to say, or None
-    when the run goes on as it is; A.Stop when it cannot be archived now. Not under the run's own lock."""
+    the launcher it had. A debrief of it that broke is tried once more first (`retry(b, out)`: a zone's). `again`: whether there
+    is, asked with the archive's lock held. Returns what there is to say, or None when the run goes on as it is; A.Stop when it
+    cannot be archived now. Not under the run's own lock."""
     from . import archive
+    from .run import _flock
     said = commit_left(b)
     if not (closed(b) and again()):
         return said
+    if broken(b):
+        out = [said] if said else []
+        with _flock(os.path.join(b.root, 'run.lock'), wait=False):
+            if broken(b):                         # else another `mg run` was first
+                out.append(f'{b.map}: the debrief of its last run broke; it is tried again before the new run')
+                (retry or _once_more)(b, out)
+                if broken(b):
+                    out.append(f'{b.map}: the new run begins without it; what the roles answered is in the archived run')
+        said = '\n'.join(out) or None
     with archive._locked(b.repo):
         if not (closed(b) and again()):           # another `mg run` was first
             return said
@@ -127,8 +140,15 @@ def renew(b, again=lambda: True):
             path = archive._archive(b, force=True)
         except SystemExit as e:
             raise A.Stop(str(e)) from None
-        SN.save(b, {**SN.load(b), **{k: had[k] for k in ('launcher', 'launched_by_run', 'fake', 'queued', 'repo') if k in had}})
+        SN.save(b, {**SN.load(b), **{k: had[k] for k in ('launcher', 'launched_by_run', 'fake', 'queued', 'repo', 'uncommitted') if k in had}})
     return (f'{said}\n' if said else '') + f'{b.map}: a new run: the last one is over, it is in {os.path.basename(path)}'
+
+
+def _once_more(b, out, wait=AGAIN_WAIT):
+    """Try the broken debrief of a run that is over again, as what it was."""
+    doc = SN.load(b)
+    how = doc['debrief'].get('how') or ENDED
+    debrief(b, [(b, how)], out, how, doc.get('failed'), wait=wait)
 
 
 def map_again(b):
@@ -278,9 +298,9 @@ def _own_cost(doc, role, got):
     return None if usd is None else round(usd, 6), model
 
 
-def fork(how, b, role, text, look=lambda: None):
-    """Ask a copy of the role's claude -p session, once there is a place for it (`look` before every look for one: what it
-    raises ends the wait). Returns claude's JSON result; Bad or Lost without one."""
+def fork(how, b, role, text, look=lambda waited=0: None):
+    """Ask a copy of the role's claude -p session, once there is a place for it (`look`, with the seconds waited, before every
+    look for one: what it raises ends the wait). Returns claude's JSON result; Bad or Lost without one."""
     from . import run as U
     r = SN.role_doc(SN.load(b), role)
     if not r['session']:
@@ -302,8 +322,9 @@ def fork(how, b, role, text, look=lambda: None):
     atomic_write(path, json_text({**rules, 'hooks': {'PreToolUse': [{'matcher': '*', 'hooks': [no]}]}}))
     cmd[i] = path
     cmd[-1:-1] = ['--fork-session', '--no-session-persistence']
+    since = time.time()
     place = PL.take(b.repo, {'map': b.map, 'role': role, 'round': len(r['runs']), 'debrief': True, 'repo': os.path.abspath(b.repo),
-                             'root': os.path.abspath(os.path.join(b.root, FOLDER))}, look=look, last=True)      # no role's
+                             'root': os.path.abspath(os.path.join(b.root, FOLDER))}, look=lambda: look(time.time() - since))      # no role's
     with contextlib.closing(place) if place else contextlib.nullcontext(), \
             tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
         try:
@@ -339,7 +360,7 @@ def fork(how, b, role, text, look=lambda: None):
     return got
 
 
-def ask(b, role, look=lambda: None):
+def ask(b, role, look=lambda waited=0: None):
     """Ask a copy of the role's session, once more when that may help. Keeps and returns {mark, at, s, cost_usd, model,
     answer} or, without an answer, {mark, at, s, cost_usd, model, why}. A.Stop only from `look`, as in `fork`."""
     t0, usd, model, why, answer = time.time(), 0, None, None, None
@@ -414,7 +435,7 @@ class Early:
                 if EARLY[0] <= idle and key not in self.tried and idle < 60 and not saved(b, role) and not self.over.is_set():
                     self.tried.add(key)
                     end = (now or time.time()) + (60 - idle) * 60
-                    x = ask(b, role, lambda: self._still(end))
+                    x = ask(b, role, lambda waited=0: self._still(end))
                     self.say(f'{b.map}: debrief: the {role} was asked early'
                              + ('' if x.get('answer') else f', without an answer ({x["why"]})'))
                     out.append((b.map, role))
@@ -655,14 +676,20 @@ def _after(its, how):
     return DUE if its == ENDED and how == FAILED else DONE
 
 
-def debrief(main, units, out, how=ENDED, why=None, run=None, tell=lambda asked, answered: None):
+def debrief(main, units, out, how=ENDED, why=None, run=None, tell=lambda asked, answered: None,
+            wait=None):
     """The debrief of a run: `main`, the map or zone whose run it is, and `units` [(bundle, how)], every run folder in it.
     Returns {seconds, cost_usd, sessions, from_notes, part}, or None when there was nothing to do or it failed; it raises
     nothing but A.Stop, when the run is stopped on purpose while it waits for a place. `run`: the run's name when main's
-    run.json has another (a zone's). `tell(asked, answered)` as the answers come."""
+    run.json has another (a zone's). `tell(asked, answered)` as the answers come. `wait`: seconds for places, else PLACE_WAIT."""
+    were = [(b, SN.load(b)['debrief']) for b, _ in units if broken(b)]
     try:
-        return _debrief(main, units, out, how, why, run, tell)
-    except A.Stop:
+        return _debrief(main, units, out, how, why, run, tell, PLACE_WAIT if wait is None else wait)
+    except (A.Stop, KeyboardInterrupt):
+        for b, x in were:                         # over all the same, and broken still
+            with _alone(b, main, RUN_WAIT) as ok:
+                if ok:
+                    SN.put(b, debrief=x)
         raise
     except (Exception, SystemExit) as e:
         out.append(f'debrief failed, the run goes on without it: {type(e).__name__}: {e}; `mapgen debrief {main.map}` tries again')
@@ -671,30 +698,35 @@ def debrief(main, units, out, how=ENDED, why=None, run=None, tell=lambda asked, 
             with contextlib.suppress(Exception), _alone(b, main, RUN_WAIT) as ok:
                 x = SN.load(b).get('debrief') or {}
                 if ok and (b.map == main.map or x.get('state') in (DUE, RUNNING)):
-                    SN.put(b, debrief={**x, 'state': _after(its, how), 'end': SN.now(), 'error': f'{type(e).__name__}: {e}'})
+                    SN.put(b, debrief={**x, 'how': its, 'state': _after(its, how), 'end': SN.now(), 'error': f'{type(e).__name__}: {e}'})
         return None
 
 
-def _looker(main, t0):
-    """What every look for a place asks first: whether the run was stopped, or the wait is long enough."""
+def _looker(main, t0, wait):
+    """What every look for a place asks first: whether the run was stopped, or the wait is long enough (`wait` seconds since
+    `t0`). It says once when a copy has waited for SAY_WAIT."""
     from .run import _stopped
+    quiet = threading.Lock()                      # held once it is said
 
-    def look():
+    def look(waited=0):
         with contextlib.suppress(FileNotFoundError):
             if os.path.getmtime(_stopped(main)) > t0:
                 raise A.Stop('the run was stopped on purpose in its debrief')
-        if time.time() > t0 + PLACE_WAIT:
-            raise Lost(f'no place for an agent was free for {PLACE_WAIT / 60:.0f} min')
+        if time.time() > t0 + wait:
+            raise Lost(f'no place for an agent was free for {wait / 60:.0f} min')
+        if waited > SAY_WAIT and quiet.acquire(blocking=False):
+            print(f'{main.map}: the debrief waits for a place among the role agents, until {SN.stamp(t0 + wait)[11:16]} at most '
+                  '(`mapgen config` shows them)', flush=True)
     return look
 
 
-def _answers(main, jobs, shown, tell):
+def _answers(main, jobs, shown, tell, wait):
     """[what `ask` gave] of the jobs [(bundle, role)], side by side; run.json's `debrief` ({map: it}) counts them."""
-    got, look = {}, _looker(main, time.time())
+    got, look = {}, _looker(main, time.time(), wait)
     pool = ThreadPoolExecutor(max(1, min(len(jobs), C.value(main.repo, 'maxAgents'))))
+    tell(len(jobs), 0)
     try:
         todo = {pool.submit(lambda b, role: saved(b, role) or ask(b, role, look), *j): i for i, j in enumerate(jobs)}
-        tell(len(jobs), 0)
         for f in as_completed(todo):
             i, b = todo[f], jobs[todo[f]][0]
             got[i] = f.result()
@@ -709,7 +741,7 @@ def _answers(main, jobs, shown, tell):
     return [got[i] for i in range(len(jobs))]
 
 
-def _debrief(main, units, out, how, why, run, tell):
+def _debrief(main, units, out, how, why, run, tell, wait):
     t0, started = time.time(), SN.now()
     total, every = _go_on(main, units, out), units
     units = [(b, its) for b, its in units if b is main or _news(b, its)]
@@ -733,7 +765,7 @@ def _debrief(main, units, out, how, why, run, tell):
         with _alone(b, main) as ok:
             if ok:
                 SN.put(b, debrief=dict(shown[b.map]))
-    got = _answers(main, jobs, shown, tell)
+    got = _answers(main, jobs, shown, tell, wait)
     head = {'part': shown[main.map]['part'], 'date': N.today()}
     outcome = {'run': run or run_id(main), **head, 'outcome': how}
     ids = {m: sorted({i for r in d.get('roles', {}).values() for i in (r.get('session'), r.get('agent_id'), *(
@@ -764,7 +796,7 @@ def _debrief(main, units, out, how, why, run, tell):
     for b, its in units:
         mine, doc = [x for (c, _), x in zip(jobs, got) if c is b], docs[b.map]
         plan['units'].append({
-            'map': b.map, 'debrief': {**shown[b.map], 'state': _after(its, how)}, 'cost_usd': paid(mine),
+            'map': b.map, 'run': run_id(b), 'debrief': {**shown[b.map], 'state': _after(its, how)}, 'cost_usd': paid(mine),
             's': plan['issues']['seconds'] if b is main else max((x['s'] for x in mine), default=0),
             'told': {'part': shown[b.map]['part'], 'how': its, 'steps': len(doc.get('steps', [])), 'rounds': len(doc.get('rounds', [])),
                      'roles': {**told(b).get('roles', {}), **{r: _mark(doc, r) for r in doc.get('roles', {}) if _mark(doc, r)}}}})
@@ -796,6 +828,8 @@ def _go_on(main, units, out):
     _commit_ready(main, out)
     for u in sorted(plan['units'], key=lambda u: u['map'] == main.map):
         b, d = of(u['map']), u['debrief']
+        if SN.load(b).get('started') != u['run']:         # it has begun a new run since
+            continue
         os.makedirs(os.path.join(b.root, FOLDER), exist_ok=True)
         atomic_write(os.path.join(b.root, FOLDER, TOLD), json_text(u['told']))
         with _alone(b, main, RUN_WAIT) as ok:
@@ -872,8 +906,10 @@ def close(b, out):
                 return
             if working(b):
                 raise SystemExit(f'{b.map}: the {working(b)} is at work; `mapgen stop {b.map}` ends it')
+            if broken(b):
+                return _once_more(b, out, None)
             doc = SN.load(b)
-            how = (doc['debrief'].get('how') if broken(b) else None) or (ENDED if doc.get('state') == 'ended' else FAILED)
+            how = ENDED if doc.get('state') == 'ended' else FAILED
             debrief(b, [(b, how)], out, how, doc.get('failed'))
             end_of(b)
     except A.Stop as e:
