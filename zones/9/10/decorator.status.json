@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9e487598215af6903c9564f81581c5a75531da21",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-circle-closed",
+   "text": "The game's map draws the round hall as a whole circle, also across its four passages. The walls stay open there; hall-ring closes the circle with thin, lighter decoration lines. They are not walls or doors: people walk over them.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "glacier-exit-no-link",
+   "text": "The label exit.beaucedine-glacier was added by hand from the game's map, because exits.json is empty. It has no link: no file in the sandbox gives the zone id of Beaucedine Glacier.",
+   "applies_to": {
+    "box": [
+     800,
+     1374,
+     1070,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "hall-step-left-out",
+   "text": "The dark ring on the round hall's floor in the texture is a step of about 0.25 yalm that is walked over. The game's map does not draw it, so it is left out.",
+   "applies_to": {
+    "box": [
+     982,
+     982,
+     1066,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "9e487598215af6903c9564f81581c5a75531da21",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "aeaa94f665a1715e952e5d7d8e7c3c979e63b812",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "decor.svg": "25f68bf65e575b9a1d24a9259d220c9fd0e747da",
+    "labels.json": "01d12e26f92618294c10fc7e9e8c0ea328d64155"
+   }
+  }
+ ]
+}
