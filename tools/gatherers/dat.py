@@ -22,7 +22,7 @@ def install_root():
     if os.environ.get('FFXI_DIR'):
         return os.environ['FFXI_DIR']
     if os.path.exists(LOCAL_SETTINGS):
-        with open(LOCAL_SETTINGS, encoding='utf-8') as fh:
+        with open(LOCAL_SETTINGS, encoding='utf-8-sig') as fh:      # PowerShell 5.1 writes a BOM
             return json.load(fh).get('ffxi_dir')
     return None
 

@@ -186,6 +186,35 @@ class Doctor(unittest.TestCase):
             with mock.patch.object(ops, 'git_bash', return_value='/c/Git/bin/bash.exe'):
                 self.assertEqual(ops._git_program(windows=True)[0], 'ok')
 
+    def test_a_git_bash_path_that_points_nowhere(self):
+        with mock.patch.object(ops.shutil, 'which', lambda c: '/c/Git/cmd/git.exe'), \
+                mock.patch.object(ops, '_said', return_value=(True, 'git version 2.50.0.windows.1')), \
+                mock.patch.object(ops, 'git_bash', return_value='/c/Git/bin/bash.exe'), \
+                mock.patch.dict(os.environ, {'CLAUDE_CODE_GIT_BASH_PATH': os.path.join(self.repo, 'no', 'bash.exe')}):
+            state, text = ops._git_program(windows=True)
+        self.assertEqual(state, 'warning')
+        self.assertIn('$CLAUDE_CODE_GIT_BASH_PATH names', text)
+        self.assertIn('which is not there', text)
+
+    def test_settings_with_a_bom(self):
+        """PowerShell 5.1's `Set-Content -Encoding utf8` starts the file with a BOM: every reader of the settings takes it."""
+        from tools.gatherers import dat
+        from tools.mapgen import bundle, config as C
+        with open(os.path.join(self.repo, 'local.settings.json'), 'w', encoding='utf-8-sig') as fh:
+            json.dump({'workDir': 'work', 'ffxi_dir': self.repo, 'editor': 'Akaden', 'maxAgents': 2}, fh)
+        code = os.path.join(self.repo, 'code')
+        os.makedirs(code)
+        with open(os.path.join(os.path.dirname(ops.__file__), '..', '..', 'mapgen.settings.json'), encoding='utf-8') as fh, \
+                open(os.path.join(code, 'mapgen.settings.json'), 'w', encoding='utf-8-sig') as out:
+            out.write(fh.read())
+        self.assertEqual(bundle.local_settings(self.repo)['workDir'], 'work')
+        self.assertEqual(ops._settings(self.repo)[0], 'ok')
+        with mock.patch.object(C, 'CODE', code):
+            self.assertEqual(C.value(self.repo, 'maxAgents'), 2)
+            self.assertEqual(C.value(self.repo, 'maxHeavyJobs'), 1)
+        with mock.patch.object(dat, 'LOCAL_SETTINGS', os.path.join(self.repo, 'local.settings.json')):
+            self.assertEqual(dat.install_root(), self.repo)
+
     def test_claude_on_windows_is_an_exe(self):
         with mock.patch.object(ops, '_said', return_value=(True, '2.1.0 (Claude Code)')):
             for path, state in (('/n/npm/claude.cmd', 'warning'), ('/u/.local/bin/claude.exe', 'ok')):
@@ -271,6 +300,27 @@ class Doctor(unittest.TestCase):
         self.assertEqual(rows['OpenGL'], ('warning', 'the check itself failed: RuntimeError: broken'))
         self.assertIn('suggested', rows)
 
+    def test_an_old_check_that_cannot_run_is_missing(self):
+        """A check of before 2026-12-22 that fails stops the doctor's exit code, as its traceback did."""
+        self.settings(workDir='work', ffxi_dir=self.repo, editor='Akaden')
+        for name, f in (('settings', '_settings'), ('FFXI', '_ffxi'), ('config', '_config'), ('commits', '_owner'),
+                        ('rsvg-convert', '_rsvg'), ('Recast', '_recast'), ('claude', '_claude')):
+            with self.subTest(name), mock.patch.object(ops, f, side_effect=PermissionError(13, 'Permission denied')):
+                rows = self.rows()
+                self.assertEqual(rows[name], ('missing', 'the check itself failed: PermissionError: [Errno 13] Permission denied'))
+
+    def test_no_git_on_path_is_missing_and_the_doctor_says_so_by_its_exit_code(self):
+        self.settings(workDir='work', ffxi_dir=self.repo, editor='Akaden')
+        with mock.patch.object(ops.A, '_git', side_effect=FileNotFoundError(2, 'No such file or directory', 'git')):
+            rows = self.rows(which=lambda c: None if c == 'git' else f'/bin/{c}')
+            with mock.patch.object(ops, 'doctor', return_value=[(k, *v) for k, v in rows.items()]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                code = cli.main(['doctor'])
+        self.assertEqual(rows['git'][0], 'missing')
+        self.assertIn('FileNotFoundError', rows['git'][1])
+        self.assertEqual(rows['git program'][0], 'warning')
+        self.assertEqual(code, 1)
+
     def test_mend_says_how_to_start_mg(self):
         with mock.patch.object(ops.osys, 'WINDOWS', True):
             self.assertEqual(ops._mg(), '.\\mg.cmd')
@@ -288,7 +338,7 @@ class Doctor(unittest.TestCase):
             defaults = json.load(fh)
         self.assertEqual(ops.suggest(64, 16), {k: defaults[k] for k in ('maxAgents', 'maxHeavyJobs', 'maxLightJobs')})
         cases = {(20, 6): (4, 1, 2),          # Bev's computer, which ran these well (2026-12-22)
-                 (12, 4): (2, 1, 2), (16, 4): (3, 1, 2), (32, 8): (4, 1, 2), (64, 24): (6, 1, 4),
+                 (12, 4): (1, 1, 1), (16, 4): (2, 1, 2), (32, 8): (4, 1, 2), (64, 24): (6, 1, 4),
                  (128, 32): (8, 3, 5), (8, 4): (1, 1, 1), (8, 64): (1, 1, 1)}
         for (gb, cpus), want in cases.items():
             with self.subTest(gb=gb, cpus=cpus):

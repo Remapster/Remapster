@@ -64,7 +64,7 @@ def local_settings(repo='.'):
     path = os.path.join(repo, SETTINGS)
     if not os.path.exists(path):
         return {}
-    with open(path, encoding='utf-8') as fh:
+    with open(path, encoding='utf-8-sig') as fh:          # with or without a BOM, as PowerShell 5.1 writes one
         return json.load(fh)
 
 

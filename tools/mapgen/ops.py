@@ -159,7 +159,7 @@ MEND = {
             'macos': '`xcode-select --install`'},
     'git bash': {'windows': 'install Git for Windows (`winget install --id Git.Git -e`), or name its bash.exe in '
                             '$CLAUDE_CODE_GIT_BASH_PATH'},
-    'gh': {'linux': 'install gh (docs/mapgen/INSTALL.md, step 8), then `gh auth login`',
+    'gh': {'linux': 'install gh (docs/mapgen/INSTALL.md, step 0), then `gh auth login`',
            'windows': '`winget install --id GitHub.cli -e`, then `gh auth login`', 'macos': '`brew install gh`, then `gh auth login`'},
     'claude': {'linux': '`curl -fsSL https://claude.ai/install.sh | bash`',
                'windows': 'in PowerShell, `irm https://claude.ai/install.ps1 | iex`, then %USERPROFILE%\\.local\\bin on PATH '
@@ -196,6 +196,10 @@ def _git_program(windows=None):
     ok, text = _said(['git', '--version'], 30)
     if not ok or not windows:
         return (OK if ok else WARN), text.splitlines()[0] if text else 'no answer'
+    named = os.environ.get('CLAUDE_CODE_GIT_BASH_PATH')
+    if named and not os.path.isfile(named):          # claude goes by it, not by the Git Bash mg would find
+        return WARN, f'{text}, but $CLAUDE_CODE_GIT_BASH_PATH names {named}, which is not there: name the bash.exe of ' \
+                     'Git for Windows in it, or remove it'
     bash = git_bash(shutil.which('git'))
     return (OK, f'{text}, Git Bash {bash}') if bash else (WARN, f'{text}, but no Git Bash for claude: {mend("git bash")}')
 
@@ -358,14 +362,16 @@ SYSTEM_GB = {True: 4, False: 2}             # memory the system itself takes, on
 def suggest(total_gb, cpus):
     """maxAgents, maxHeavyJobs and maxLightJobs for a computer with this memory (GB) and these processors.
 
-    A session mostly waits for its answers: about 3 GB with what it runs, and little of the processors. Four of them ran
-    well on Bev's 6 processors and 20 GB (2026-12-22), beside a heavy step and two light ones: at least four where the
-    memory holds them, and one more for every 4 processors from 20 on. Light steps (compose, cells, pictures) take a
-    processor and about 2 GB each: two, and more from 18 processors on. A heavy step may take NEED_GB: a second one
-    only from 70 GB and 16 processors. 20 GB and 6 processors give 4, 1 and 2; 64 GB and 16 processors the defaults of mapgen.settings.json."""
+    From what ran, not a sum of the worst cases: a session takes about 3 GB with what it runs, a light step (compose,
+    cells, pictures) about 2 and a heavy one up to NEED_GB, but they seldom all peak at once. Bev's 6 processors and 20 GB
+    ran 4 sessions, a heavy step and 2 light ones well (2026-12-22). So: 8 GB for the system and a heavy step's share,
+    then a session for every 3 GB more and a light step for every 4. Processors: a session mostly waits, so at least 4,
+    and one more for every 4 processors from 20 on; light steps 2, more from 18 processors on; a second heavy step only
+    from 70 GB and 16 processors. 20 GB and 6 processors give 4, 1 and 2; 12 GB and 4 processors 1, 1 and 1; 64 GB and
+    16 processors the defaults of mapgen.settings.json."""
     heavy = max(1, min(cpus // 8, int((total_gb - 6) // 32)))
-    light = max(1, min(max(2, cpus // 6), int((total_gb - 8) // 2)))
-    agents = max(1, min(max(4, cpus // 4), int((total_gb - 6) // 3)))
+    light = max(1, min(max(2, cpus // 6), int((total_gb - 8) // 4)))
+    agents = max(1, min(max(4, cpus // 4), int((total_gb - 8) // 3)))
     return {'maxAgents': agents, 'maxHeavyJobs': heavy, 'maxLightJobs': light}
 
 
@@ -390,25 +396,30 @@ def _suggested(repo, total, windows=None):
     return OK, text
 
 
-def _check(f, *args):
-    """(state, text) of one check; one that fails says so, so that the other lines still show."""
+# The checks of before 2026-12-22: one of them that cannot run is missing, as its traceback was, and stops the doctor's
+# exit code; one of the checks added since then only warns.
+OLD = {'settings', 'config', 'FFXI', 'commits', 'history', 'git', 'claude', 'rsvg-convert', 'Recast'}
+
+
+def _check(name, f, *args):
+    """(name, state, text) of one check. One that fails says so, so that the other lines still show."""
     try:
-        return f(*args)
+        return (name, *f(*args))
     except Exception as e:                      # noqa: BLE001 - the doctor reports, whatever a check meets
-        return WARN, f'the check itself failed: {type(e).__name__}: {e}'
+        return name, MISSING if name in OLD else WARN, f'the check itself failed: {type(e).__name__}: {e}'
 
 
 def doctor(repo='.', smoke=False):
     """[(name, state, text)] of what a run needs on this machine; state is ok, warning or missing. `smoke` also asks
     claude for one answer. It writes nothing."""
-    rows = [('settings', *_check(_settings, repo))]
+    rows = [_check('settings', _settings, repo)]
     readable = rows[0][1] != MISSING or not os.path.exists(os.path.join(repo, SETTINGS))   # broken: the rest reads it too
     if readable:
-        rows += [('config', *_check(_config, repo)), ('FFXI', *_check(_ffxi, repo)), ('commits', *_check(_owner, repo)),
-                 ('history', *_check(_history, repo)), ('git', *_check(_git_user, repo))]
-    rows += [('git program', *_check(_git_program)), ('gh', *_check(_gh)), ('claude', *_check(_claude, smoke)),
-             ('uv', *_check(_uv)), ('Python', *_check(_python)), ('fonts', *_check(_fonts)), ('rsvg-convert', *_check(_rsvg)),
-             ('Recast', *_check(_recast, repo)), ('OpenGL', *_check(_opengl))]
+        rows += [_check('config', _config, repo), _check('FFXI', _ffxi, repo), _check('commits', _owner, repo),
+                 _check('history', _history, repo), _check('git', _git_user, repo)]
+    rows += [_check('git program', _git_program), _check('gh', _gh), _check('claude', _claude, smoke), _check('uv', _uv),
+             _check('Python', _python), _check('fonts', _fonts), _check('rsvg-convert', _rsvg),
+             _check('Recast', _recast, repo), _check('OpenGL', _opengl)]
     try:
         total, free = osys.memory_gb()
     except Exception:                           # noqa: BLE001
@@ -420,8 +431,8 @@ def doctor(repo='.', smoke=False):
         except Exception as e:                  # noqa: BLE001
             rows.append(('work root', WARN, f'the check itself failed: {type(e).__name__}: {e}'))
         else:
-            rows += [('disk', *_check(_disk, root)), ('work root', *_check(_work_place, repo, root))]
-    return rows + [('suggested', *_check(_suggested, repo, total))]
+            rows += [_check('disk', _disk, root), _check('work root', _work_place, repo, root)]
+    return rows + [_check('suggested', _suggested, repo, total)]
 
 
 # ---- fresh ----------------------------------------------------------------------------------------------------------
