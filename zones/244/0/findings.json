@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/1",
  "map": "244/0",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -151,6 +151,58 @@
     "L-12": "ring r4.0 ends in L-12/c4 where the game map's arc fades; clean"
    },
    "summary": "The labels now follow the game map: all seven shop names are in one large type on open paper with long leaders, and Chocobo Stables is east of the street. Walls, floors, rooms and exits are unchanged and sound. Only a low blemish is left: the Batallia Downs label still reaches a few px over the context road."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-22T11:56Z",
+   "reviewed": {
+    "decor.svg": "5152f7b44d2433ad2db912639b667373c3a146c9",
+    "drawing.svg": "cf95b6f8673f6ecc2791f641919fd1faad7bea98",
+    "labels.json": "e4e84b93fb408c4af604a58251ab037008aa2875",
+    "map.svg": "1aacf3ea2d82740929b78f157d0700f31e51215c"
+   },
+   "coverage": {
+    "C-1": "only the faded far end of the Batallia road; clean",
+    "D-1": "the context road fades out toward the frame, both edges straight",
+    "D-2": "context road, even thin sides; the bridge's stepped buttresses below it are rightly left out",
+    "H-2": "the game's map has only its title banner (UPPER JEUNO) here, no place; right to leave it out",
+    "E-2": "east side of the context road only, straight and clean",
+    "D-3": "west side of the context road; the Batallia Downs label starts below and stays off it",
+    "E-3": "context road runs through with both thin sides; clean",
+    "E-4": "context road with the exit arrow on it, as the game's map has the arrow on the road; clean",
+    "F-4": "east road side meets the gatehouse corner; clean",
+    "E-5": "only the road's west side and the gatehouse corner; clean",
+    "F-5": "gatehouse as two closed side blocks with the passage open between them, exit z6s0 open; walls join. The game's cross line over the passage is rightly left out",
+    "G-5": "north clock tower, gold with its cross as the game's map; M & P's leader on open paper; clean",
+    "G-6": "M & P's Market open at _6s3, street strip round it, pier (reach's island there is solid) and tower base; walls join. The planter drops beside the shop are inside the court's edge and need no line",
+    "H-6": "north-east balcony as an empty outline: it is at street height, not far below as the handoff says, but no walkable floor reaches it, so empty is right; Stables leader passes clear of it",
+    "F-6": "west street edge runs straight to the pier, pier closed and solid (reach's island), wall goes on to the corner block; clean",
+    "E-7": "tip of the north-west balcony and the Eatery's leader; clean",
+    "F-7": "balcony, room 452 and the Eatery (448) open at _6s2 and _6s1, gold as the game's; wall-t41c12 is the game map's own line, its free end is where the shop front begins and only a dead-end nook of a few yalms lies behind it",
+    "G-7": "stables yard: door _6s6 open, stair from the street open at its west end, parapet gap inside; stables outline on the plaza is the room below. The yard has the street's tone though it lies 8 yalms lower",
+    "H-7": "east clock tower, yard corner and the closed block east of Viette's, all gold as the game's; walls join",
+    "I-7": "north warehouse and the quay's stepped east end follow the texture; the thin crane jibs past it are not in the game's map and rightly left out",
+    "H-8": "Viette's and Durable Shields open at _6s7 and _6sa, court between them free; short flagged drops are crates and planters; leader leaves beside the door",
+    "I-8": "south warehouse and quay end, corners joined; Viette's leader crosses the court and one wall only",
+    "F-8": "Eatery annex gold as the game's, back wall of the shop row straight and joined; clean",
+    "G-8": "rooms 451 and 450 open at _6s4 and _6s5, two solid piers (reach's islands), light well outlined as a shaft; Artisan Bridge reads clear of every line and only crosses the grid, as the game's does",
+    "F-9": "west warehouse gold and closed, south-west balcony without floor; the walkway behind the warehouse closes at its end; clean",
+    "G-9": "court ledges with free ends where steps pass, but wall-t9bb9f lies over a third of the warehouse steps' top; Infirmary open at _6s8, temple terrace edge follows the texture",
+    "F-10": "tip of the lower balcony and the Infirmary's leader; clean",
+    "G-10": "Infirmary and its closed west end gold; _6sb is a partition inside the one room, so no line there is right; back wall joined",
+    "H-9": "temple open at _6s9 with its ridge line as the game's; terrace edge wall-tdf4e0 is free at both ends where the steps are; Durable Shields' own wall joins",
+    "I-9": "stepped street edge follows the parapet, outer ring meets it; clean",
+    "H-10": "temple's back terrace closed, ring pair and its short wall join the street corner; leader crosses one wall",
+    "I-10": "tower hall with its big pillar (wall-900, reach's solid island) and short door jambs; way in from the street open, rings stop at the walls",
+    "J-10": "way to Ru'Lude Gardens open past z6s4 and fading, arrow starts where it ends, east ring touches the outer one as in the game's map; clean",
+    "I-11": "tower hall's small square, way to Lower Jeuno open past z6s2, residential corridor joins; rings stop at its walls",
+    "J-11": "corridor's wider part follows the texture, south ring meets the wall; clean",
+    "H-11": "both rings cut cleanly where the way to Lower Jeuno passes; its bends are smooth enough",
+    "H-12": "road fades out, arrow starts at its end, rings run on to the south ring as in the game's map; clean",
+    "J-12": "residential corridor open at zmro, nothing drawn past it as the rules ask; the arrow starts past the core ring, about 60 px on, where the game's map has it"
+   },
+   "summary": "Upper Jeuno is right and easy to read: all four exits are open, every shop opens at its door, and the gold blocks, towers, rings and names of the game's map are there. Two low blemishes are left: the sunken stables yard has the same tone as the street 8 yalms above it, and a court ledge lies over part of the west warehouse's steps."
   }
  ],
  "findings": [
@@ -324,6 +376,67 @@
      "at": "2026-12-22T11:37Z",
      "text": "fresh run",
      "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "agent": "cartographer",
+   "cell": "G-7/d3",
+   "box": [
+    888,
+    869,
+    994,
+    966
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The sunken stables yard has the same tone as the street",
+   "text": "The yard (floor-2) lies at -8, eight yalms under the street at 0, but the finished map shows both in exactly the same colour (241, 218, 164), so it reads as a walled court at street level. mg tone says why: no heights are set, so one step of tone is 15 yalms. With the lowest height set nearer (-30 is the closest allowed, about 7.5 yalms a step) the yard should come out one step darker while the street, quay and terraces stay plain. Check in the preview that no other floor turns patchy.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "agent": "cartographer",
+   "cell": "G-9/c2",
+   "box": [
+    872,
+    1115,
+    920,
+    1145
+   ],
+   "ids": [
+    "wall-t9bb9f",
+    "wall-t6ed44"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "Court ledge lies over part of the warehouse steps",
+   "text": "The steps from the west court up to the warehouse door have their top edge from about (886, 1135) to (903, 1125) and people walk the whole width. wall-t9bb9f runs from (917, 1117) on to (897, 1128), so its last 6 px or so stand across the top of the steps, while on the other side wall-t6ed44 stops at (874, 1142), 10 px short of them, though the ledge there drops 1.1 yalm. End wall-t9bb9f at about (904, 1124) and carry wall-t6ed44 on to about (884, 1136), so that the gap is the steps.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
