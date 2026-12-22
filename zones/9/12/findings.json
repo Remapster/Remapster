@@ -1,0 +1,68 @@
+{
+ "format": "remapster-findings/1",
+ "map": "9/12",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T11:14Z",
+   "reviewed": {
+    "decor.svg": "860226cfe423257dc070fc8d01d023d68dd33906",
+    "drawing.svg": "1efa7afc49554a15279dd199772b7924fa559dcc",
+    "labels.json": "dfe3b4a5ddfbbf2571b999f42fba8d427bf74431",
+    "map.svg": "3ed051a9bb0c53116026732dd145dbaa0df4fd3a"
+   },
+   "coverage": {
+    "F-8": "faded stub of the west stairs, open at the far end, clean",
+    "G-7": "west half of the west lift room: outer circle, ring and walkway join; the shaft is rightly left without floor",
+    "G-8": "west stairs with straight sides, west side room with its hole and drop arrow, open to the hall",
+    "H-7": "both lift rooms: ring, walkway and landing join and lead south; round walls angular (see finding). Door _i9m flagged narrow is fine: 16 px is the full width of the walkway",
+    "H-8": "two rooms and the hall, walls join. Openings at (1056,965) and (1082,992) kept: brick stands there in 3D, but also at (966,992), which the game's map opens, and the floor runs through",
+    "I-7": "east half of the east lift room: walls join, shaft left without floor, round wall angular (see finding). Door _i9k flagged narrow is fine: 16 px is the full width of the walkway",
+    "I-8": "east stairs with straight sides, east side room with its hole and drop arrow",
+    "J-8": "faded stub of the east stairs, open at the far end, clean",
+    "H-9": "corridor leaves the hall and turns east then south, corners join, clean",
+    "I-9": "east wall of the corridor, corner joins, clean",
+    "H-10": "west wall of the straight corridor, clean",
+    "I-10": "east wall of the straight corridor, clean",
+    "H-11": "corridor walls end at the zone line and fade out, arrow follows the way on, clean",
+    "I-11": "east side of the exit, fades like the west side; the turn past the zone line is rightly left out"
+   },
+   "summary": "The map is complete and reads well: lift rooms, halls, side rooms, both stairs and the corridor match the floor data, and the one exit is open and named. Walls join and no wall closes a way. Only a blemish is left: the round walls of the lift rooms look angular."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "H-7/b1",
+   "box": [
+    903,
+    839,
+    1145,
+    953
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The round walls of the lift rooms look angular",
+   "text": "wall-1 and wall-2 are drawn as straight pieces of 11 to 15 px, so both big circles show corners all the way round. The game's map draws them as smooth circles. Right: a smooth arc of radius about 57 px round (960, 896) and round (1088, 896) in place of the short pieces, still meeting the landing at (1000, 937) and (1048, 937) and the walkway's foot at (952, 952) and (1096, 952). Leave the walls of the landing as they are. Also in: G-7, I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
