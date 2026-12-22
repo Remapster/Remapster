@@ -29,10 +29,13 @@ with what the session said; `mapgen run` goes on with it and counts from the sta
 session. The limit holds for every run of the account on the machine. `mapgen run` by a person on a run that waits for one
 goes on at once.
 
-**The heavy lock.** What loads a zone's geometry (the data stages, cover and the trim's replay, the cell pictures,
-compose, check) runs under one lock shared by the machine: `heavyLock` in local.settings.json, default
-/tmp/remapster-heavy.lock. Do not wrap `mapgen run` or `wait` in that lock yourself: they would wait for each other.
+**The heavy lock.** What loads a zone's geometry (a zone's cut, the data stages, cover and the trim's replay) runs under
+one lock shared by the machine: `heavyLock` in local.settings.json, default /tmp/remapster-heavy.lock. Do not wrap
+`mapgen run` or `wait` in that lock yourself: they would wait for each other.
 `maxHeavyJobs` (config.py) lets more than one run at once: the second takes <heavyLock>.2, and so on.
+The light steps (compose, a zone's review sheets, the reviewer's cells: seconds) do not wait for it. They have a limit of
+their own, `maxLightJobs` at once, <heavyLock>.light and <heavyLock>.light.2 (advance.light). The cells of the largest maps
+take as much as a heavy step, 4.9 GB on 111, so only one of the light steps at work cuts cells (<heavyLock>.cells).
 
 **Places for agents** (places.py). A claude -p session starts only when fewer than `maxAgents` of all runs on the machine
 are at work. `run` waits its turn before it starts one, and the session's shell holds the place until the session ends.
@@ -108,7 +111,21 @@ LOCK_WAIT = 1.0                             # seconds: a shorter wait for the he
 def heavy_paths(repo='.'):
     """The lock files of the heavy jobs, `maxHeavyJobs` of them. The first is the one `flock` by hand takes."""
     path = os.path.expanduser(local_settings(repo).get('heavyLock') or HEAVY_LOCK)
-    return [path] + [f'{path}.{i}' for i in range(2, C.value(repo, 'maxHeavyJobs') + 1)]
+    return _numbered(path, C.value(repo, 'maxHeavyJobs'))
+
+
+def light_paths(repo='.'):
+    """The lock files of the light steps, `maxLightJobs` of them."""
+    return _numbered(heavy_paths(repo)[0] + '.light', C.value(repo, 'maxLightJobs'))
+
+
+def cells_paths(repo='.'):
+    """The lock file of the one light step that may cut a reviewer's cells."""
+    return [heavy_paths(repo)[0] + '.cells']
+
+
+def _numbered(path, n):
+    return [path] + [f'{path}.{i}' for i in range(2, n + 1)]
 
 
 @contextlib.contextmanager
@@ -154,10 +171,22 @@ def lock_holder(path):
 def heavy_lock(repo='.', bundle=None):
     """The heavy lock as a context factory, `heavy(role)`. While it is held, its file names the holder: pid, map, role
     and since when. A wait for it of LOCK_WAIT or more goes into the bundle's run log and run.json's steps as `lock
-    wait`, with the role it was for, if any, and who held the lock when the wait began (`behind`)."""
+    wait`, with the role it was for, if any, and who held the lock when the wait began (`behind`). `heavy.light(role)`
+    is the same for a light step, with the light steps' own locks; for the reviewer it is the cut of its cells."""
+    heavy, one, cells = (_lock_of(paths, repo, bundle) for paths in (heavy_paths, light_paths, cells_paths))
+
     @contextlib.contextmanager
-    def heavy(role=None):
-        paths = heavy_paths(repo)
+    def light(role=None):
+        with cells(role) if role == S.REVIEWER else contextlib.nullcontext(), one(role):
+            yield
+    heavy.light = light
+    return heavy
+
+
+def _lock_of(paths_of, repo, bundle):
+    @contextlib.contextmanager
+    def lock(role=None):
+        paths = paths_of(repo)
         t0, behind = time.time(), lock_holder(paths[0])
         with _any_lock(paths) as path:
             if bundle is not None and time.time() - t0 >= LOCK_WAIT:
@@ -170,7 +199,7 @@ def heavy_lock(repo='.', bundle=None):
                 yield
             finally:
                 _name_lock(path, '')
-    return heavy
+    return lock
 
 
 def _name_lock(path, text):
@@ -286,12 +315,16 @@ def _not_stopped(bundle):
 
 
 def unless_stopped(bundle, heavy):
-    """`heavy`, but with A.Stop for a run that was stopped while it waited for the lock."""
-    @contextlib.contextmanager
-    def lock(role=None):
-        with heavy(role):
-            _not_stopped(bundle)
-            yield
+    """`heavy`, and its light one, but with A.Stop for a run that was stopped while it waited for the lock."""
+    def guarded(inner):
+        @contextlib.contextmanager
+        def lock(role=None):
+            with inner(role):
+                _not_stopped(bundle)
+                yield
+        return lock
+    lock = guarded(heavy)
+    lock.light = guarded(A.light(heavy))
     return lock
 
 
