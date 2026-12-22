@@ -1,21 +1,23 @@
-# Port San d'Oria (232, map 1): cartographer, round 1
+# Port San d'Oria, 232/0, round 1
 
-No notes and no findings this round.
+No notes and no open findings.
 
-## What I drew
-- One level-0 floor for the whole walkable area. It came from the street layer's floor outline. I took out the small post holes, the stone frames by the pier and the dock wall top.
-- Walls come from the street layer's traced lines. I merged and straightened them into long runs. For example the ramp edges of the west arm are now three lines (wall-tdc296, wall-t8c8f3, wall-tde99c) in place of eleven segments.
-- I removed the strays: the lines inside rooms 364, 365, 366, 367 and 368, the steps on the pier landings, and the pillar boxes along the docks street. The game map does not draw those boxes. I kept the pillar notches along the plaza and the auction square, because the game map draws them.
-- Rooms 364-368 each have one outline, open at their doors. Room 369 (the agency) is drawn by hand from its traced outline, because no layer shows its floor at its height.
-- Cargo deck: see `cargo-deck` in handoff.json. Two level-1 bars, and walls-hidden under them.
-- Exits: the west gate to Northern San d'Oria is open, with a short `context` way beyond it. The residential gate is open, with only a scrap of floor past the zone line, so that the exit counts as reached.
+## Moved or simplified
+- Pillars, crates, counters and parapet blocks along the quays and squares are floor, with no outline, as on the game's map.
+- Jogs of a few px are ruled straight: the west side of the north pier (x 944 and 947 to 945), the north wall of the auction square, the notches at the stairs of both gate halls.
+- The dock's east wall is one line at x 1254; the low quay's south edge is its outer edge at y 1018.
+- The passage to the gallery is up to 4 px wider at its inner bend, so that it shares a line with the gallery.
 
-## On purpose
-- The basin's east side is one wall line, not a pier (handoff `dock-wall-line`).
-- The gangway and the passage behind door _6gs follow the game map, which draws the bar as street (handoff `gangway-and-back-passage`).
-- The forecourt of the pub, at x 896-934, is about 1.3-1.6 yalms over the street. It gets no line: it is a low step, and the game map draws none.
+## Left out
+- The docked airship and room 369, the outer harbour wall and towers, the beams at y 518 to 531, the edges of the black water planes.
+- P10, a parapet between the two ramps of the pier: drawn as the line at y 700.
+- P14, at the front of the auction terrace: covered by the terrace's floor.
+
+## Not as the game's map
+- The north pier is drawn whole, to y 368.
+- The pier's east end is open at the airship's door.
+- Room 366 follows the room's floor, rounded and smaller than the game's square.
 
 ## Unsure
-- The back passage east of door _6gs (x 1100-1204) shows in no texture layer. Its shape comes from walkable.geojson only.
-- Whether the agency (sa369) is really entered from that passage at v 665. The brief lists no door there.
-- Inside the cargo rooms the 4-to-8-yalm ramps get no line, since rooms stay empty. The drops reports list them.
+- Room 367 is open at the mouth of the gallery passage, where it has no door (see handoff cargo-a-mouth).
+- The strips north and south of the agency are blocked by objects only and are drawn open.

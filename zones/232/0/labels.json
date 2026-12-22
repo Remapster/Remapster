@@ -1,255 +1,264 @@
 {
-  "labels": [
-    {
-      "anchor": {
-        "map": [
-          730.24,
-          1268.8
-        ]
-      },
-      "arrow": {
-        "angle": 135.0,
-        "gap": 92,
-        "length": 84
-      },
-      "id": "exit.zone_line:z6g0",
-      "label": {
-        "align": "right",
-        "offset": [
-          -135.6,
-          77
-        ],
-        "text": "Northern San d'Oria",
-        "valign": "top",
-        "wrap": 320
-      },
-      "link": {
-        "zone": 231
-      },
-      "note": "exits.json: the exit label compose generates (rid:z6g0>z6f7); moved up 58 px to sit between the grid lines at 1344 and 1472, where the game map prints it",
-      "style": "label.exit.city",
-      "type": "exit"
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     730.24,
+     1268.8
+    ]
+   },
+   "arrow": {
+    "angle": 135.0,
+    "gap": 36,
+    "length": 70
+   },
+   "id": "exit.zone_line:z6g0",
+   "label": {
+    "align": "right",
+    "offset": [
+     -74,
+     89
+    ],
+    "text": "Northern San d'Oria",
+    "valign": "top",
+    "wrap": 250
+   },
+   "link": {
+    "zone": 231
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6g0>z6f7); gamemap: printed at (516, 1411)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1354.44,
+     1277.68
+    ]
+   },
+   "arrow": {
+    "angle": 45.0,
+    "gap": 24,
+    "length": 72
+   },
+   "id": "exit.residential:zmr4",
+   "label": {
+    "align": "left",
+    "offset": [
+     84,
+     83
+    ],
+    "text": {
+     "key": "exit.residential"
     },
-    {
-      "anchor": {
-        "map": [
-          1354.44,
-          1277.68
-        ]
-      },
-      "arrow": {
-        "angle": 45.0,
-        "gap": 92,
-        "length": 84
-      },
-      "id": "exit.residential:zmr4",
-      "label": {
-        "align": "left",
-        "offset": [
-          135.6,
-          70
-        ],
-        "text": {
-          "key": "exit.residential"
-        },
-        "valign": "top",
-        "wrap": 320
-      },
-      "note": "exits.json: the exit label compose generates (rid:zmr4); moved up 66 px to sit between the grid lines at 1344 and 1472, where the game map prints it",
-      "style": "label.exit.residential",
-      "type": "exit"
-    },
-    {
-      "id": "bldg.air_travel_agency",
-      "type": "building",
-      "anchor": {
-        "map": [
-          980,
-          744
-        ]
-      },
-      "label": {
-        "text": "Air Travel Agency",
-        "offset": [
-          -166,
-          -88
-        ],
-        "align": "right"
-      },
-      "note": "gamemap: printed at (645, 612); its leader ends on the gold block, room 364",
-      "room": 364,
-      "leader": {
-        "points": [],
-        "shape": "straight",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "place.airship_docks",
-      "type": "place",
-      "anchor": {
-        "map": [
-          1115,
-          553
-        ]
-      },
-      "label": {
-        "text": "Airship Docks",
-        "offset": [
-          0,
-          0
-        ],
-        "align": "center"
-      },
-      "note": "gamemap: printed at (1292, 605), across the dock's east wall; moved west into the basin it names, as a label may not cross the wall"
-    },
-    {
-      "id": "bldg.rusty_anchor_pub",
-      "type": "building",
-      "anchor": {
-        "map": [
-          880,
-          947
-        ]
-      },
-      "label": {
-        "text": "Rusty Anchor Pub",
-        "offset": [
-          -175,
-          -179
-        ],
-        "align": "right"
-      },
-      "note": "gamemap: printed at (600, 790); leader to room 365",
-      "room": 365,
-      "leader": {
-        "points": [],
-        "shape": "straight",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "bldg.cargo_room_a",
-      "type": "building",
-      "anchor": {
-        "map": [
-          1101,
-          1152
-        ]
-      },
-      "label": {
-        "text": "Cargo Room A",
-        "offset": [
-          -396,
-          -152
-        ],
-        "align": "right"
-      },
-      "note": "gamemap: printed at (600, 1040); its leader goes to the east room (367), through door _6g1",
-      "room": 367,
-      "leader": {
-        "points": [
-          [
-            0,
-            -47
-          ],
-          [
-            -201,
-            -152
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "bldg.cargo_room_b",
-      "type": "building",
-      "anchor": {
-        "map": [
-          1037,
-          1152
-        ]
-      },
-      "label": {
-        "text": "Cargo Room B",
-        "offset": [
-          -332,
-          -98
-        ],
-        "align": "right"
-      },
-      "note": "gamemap: printed at (600, 1090); moved up 36 px to stay below the grid line at 1088; its leader goes to the west room (368), through door _6g2",
-      "room": 368,
-      "leader": {
-        "points": [
-          [
-            0,
-            -42
-          ],
-          [
-            -137,
-            -98
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "bldg.regines_magicmart",
-      "type": "building",
-      "anchor": {
-        "map": [
-          1310,
-          1082
-        ]
-      },
-      "label": {
-        "text": "Regine's Magicmart",
-        "offset": [
-          180,
-          -186
-        ],
-        "align": "left"
-      },
-      "note": "gamemap: printed at (1650, 930); leader to room 366",
-      "room": 366,
-      "leader": {
-        "points": [
-          [
-            170,
-            -186
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "bldg.north_auction_house",
-      "type": "building",
-      "anchor": {
-        "map": [
-          1068,
-          1325
-        ]
-      },
-      "label": {
-        "text": "North Auction House",
-        "offset": [
-          0,
-          184
-        ],
-        "align": "center"
-      },
-      "note": "gamemap: printed at (1072, 1505); its leader runs up to the raised gallery of the auction square, as the game map's does",
-      "leader": {
-        "points": [],
-        "shape": "straight",
-        "start": "dot"
-      }
-    }
-  ],
-  "units": "px"
+    "valign": "top",
+    "wrap": 320
+   },
+   "note": "exits.json: the exit label compose generates (rid:zmr4); gamemap: printed at (1578, 1411)",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "shop.agency",
+   "type": "building",
+   "anchor": {
+    "map": [
+     988,
+     747
+    ]
+   },
+   "label": {
+    "text": "Air Travel Agency",
+    "offset": [
+     -176,
+     -139
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (644, 608)",
+   "room": 364,
+   "leader": {
+    "points": [
+     [
+      -130.5,
+      -130.5
+     ]
+    ],
+    "shape": "elbow",
+    "start": "none"
+   }
+  },
+  {
+   "id": "shop.pub",
+   "type": "building",
+   "anchor": {
+    "map": [
+     873,
+     938
+    ]
+   },
+   "label": {
+    "text": "Rusty Anchor Pub",
+    "offset": [
+     -175,
+     -138
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (529, 800)",
+   "room": 365,
+   "leader": {
+    "points": [
+     [
+      -129.5,
+      -129.5
+     ]
+    ],
+    "shape": "elbow",
+    "start": "none"
+   }
+  },
+  {
+   "id": "shop.cargo-a",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1104,
+     1153
+    ]
+   },
+   "label": {
+    "text": "Cargo Room A",
+    "offset": [
+     -404,
+     -123.5
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (558, 1040); up 10 px to make room for Cargo Room B",
+   "room": 367,
+   "leader": {
+    "points": [
+     [
+      -115.0,
+      -115.0
+     ]
+    ],
+    "shape": "elbow",
+    "start": "none"
+   }
+  },
+  {
+   "id": "shop.cargo-b",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1040,
+     1153
+    ]
+   },
+   "label": {
+    "text": "Cargo Room B",
+    "offset": [
+     -340,
+     -87
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (558, 1092); up 26 px, as the grid line at y 1088 runs through the printed place",
+   "room": 368,
+   "leader": {
+    "points": [
+     [
+      -78.5,
+      -78.5
+     ]
+    ],
+    "shape": "elbow",
+    "start": "none"
+   }
+  },
+  {
+   "id": "shop.magicmart",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1312,
+     1073
+    ]
+   },
+   "label": {
+    "text": "Regine's Magicmart",
+    "offset": [
+     176,
+     -141
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1669, 932)",
+   "room": 366,
+   "leader": {
+    "points": [
+     [
+      132.5,
+      -132.5
+     ]
+    ],
+    "shape": "elbow",
+    "start": "none"
+   }
+  },
+  {
+   "id": "auction",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1069,
+     1318
+    ]
+   },
+   "label": {
+    "text": "North Auction House",
+    "offset": [
+     0,
+     186
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1070, 1504)",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "none"
+   }
+  },
+  {
+   "id": "docks",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1150,
+     600
+    ]
+   },
+   "label": {
+    "text": "Airship Docks",
+    "offset": [
+     122,
+     4
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1292, 604); moved east, clear of the dock's east wall and the water"
+  }
+ ],
+ "units": "px"
 }

@@ -1,15 +1,14 @@
-# Decorator notes, map 232-1 (Port San d'Oria), round 1
+# Port San d'Oria, decor, round 1
 
-There were no notes or findings this round.
+No notes and no findings this round.
 
-## Done
-- Water: the dock basin, which the game map shows as the green "Airship Docks" area. It is traced from water.webp minus the floor, in two pieces (north of v 700 from x 840, the basin south of it from x 940). It stops at the dock wall at x 1258, as the game map does. It uses `rm-f-pond` to match the game map's green wash. Below v 700, west of the pier, the game map shows paper, so no water is drawn there.
-- Landmark: the gold-filled block in the dock square (room 364), drawn as `rm-f-building`, as the game map fills it.
-- Labels, each where the game map prints it: Air Travel Agency, Airship Docks, Rusty Anchor Pub, Cargo Room A, Cargo Room B, Regine's Magicmart and North Auction House. Both exit labels are moved up so that they sit between grid lines.
-- No decorations. The lighthouses out at sea are scenery the game map does not draw, so they are left out.
+- Water: the airship dock on both sides of the pier, as the game's map tints it.
+- Landmarks: the Air Travel Agency in gold with its outline, and the square building of Regine's Magicmart.
+- Decorations: the agency's counter and partition, the rope that closes the yard beside it, and the rails in both cargo rooms.
+- Names: all seven of the game's map and both exits. Airship Docks and Cargo Rooms A and B are moved a little; each label's note says why.
 
-## Unsure
-- Room 364 or 369 as the Air Travel Agency: the label follows the game map, which points at 364.
-- Cargo Room A is 367 (east) and B is 368 (west), read from the game map's leaders.
-- The cargo room leaders cross two lines each; see the handoff. The Air Travel Agency leader is reported as crossing the gold block, which lies on the room's own outline.
-- The pond class for the basin may look heavier than the game map's pale green.
+Unsure of:
+- Airship Docks is beside the dock's east wall, not over the water as printed.
+- The two cargo leaders cross two walls each.
+- The agency's gold is on its measured room, about 10 px lower and a little narrower than the game's map has it.
+- The short upright line between the rails in each cargo room of the game's map is left out: it looks like the edge of a stair or ramp.
