@@ -1,15 +1,18 @@
 # Pso'Xja 9/10: survey notes
 
-One layer, `halls`: all real floor lies at height 0 (down to -0.25), and none lies over other floor.
+One layer, `halls`: the two north rooms and their corridors up to the warps. All of it lies at height 0 (down to -0.25), and none lies over other floor.
 
-- `cut` 3 yalm over the floor: ceilings, the dome, upper walls.
-- `notfloor` from 3 to 21 yalm: moulding, pillar and door-frame tops and the dome's cornice ring. They are the whole of levels 1 and 2 in the brief. 3D views show wall ornament and no way up.
+- `cut` 3 yalm over the floor: ceilings and upper walls.
+- `notfloor` from 3 to 21 yalm: moulding, pillar and door-frame tops. Wall ornament, no way up.
+- Three areas past the warps, each with a `scenery` op (takes its floor out of the count) and a `cut` at a fixed height under the floor (takes it out of the picture). A `drop` left ragged ends at the warps, since it takes whole triangles.
 
-Cover: 100% of the layer and of all floor. Before the `notfloor` it was 91%, all of the gap being these ledges.
-Wall preview: 14 lines, default tracing. It closes three open arches (see the handoff).
-Notes and findings: none this round.
+## Notes
+
+- `north-rooms-only`: done. Cut lines in map units: y 232 for the passage south, x 284 for the two arms of the loop. The round hall, its arms, the south passage and room, and the loop's east end are gone.
+
+Cover: 100% of the floor that is left. Wall preview: 11 lines, open at all three warps.
+Findings: none this round.
 
 ## Unsure
 
-- The game's map draws west and south-east loops, more rooms and the passage to Beaucedine Glacier. The zone's geometry has nothing at those places. I do not know why; the three open arches lead that way.
-- Zone lines lie part way along passages, so floor past them may not be reached from this side. I kept it: the data counts it as walkable.
+- The note does not name the east end of the north-east loop. It lies past both east warps, so "up to the warps" takes it out. If it should stay, remove the ops with the box [284, 208, 304, 239].
