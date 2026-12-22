@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 from PIL import Image
@@ -183,8 +184,14 @@ def lum(png, u, v):
 
 @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
 class ComposeTests(unittest.TestCase):
+    """On the synthetic street's few yalms, so with no minimum scale (`min_range`; test_tone.py has that)."""
+
     def setUp(self):
         self.repo = TempRepo().__enter__()
+        tokens = {**TOKENS, 'shading': {**TOKENS['shading'], 'height': {**TOKENS['shading']['height'], 'min_range': 0}}}
+        patch = mock.patch.object(compose, 'load_tokens', lambda repo='.': tokens)
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def tearDown(self):
         self.repo.__exit__()
@@ -450,9 +457,11 @@ class ComposeTests(unittest.TestCase):
     def test_band_from_main_floor(self):
         """SPEC 23: the main floor is step 0, one scale both ways, clipped at bands-1; a flat map is all step 0."""
         hs = compose.Heights.__new__(compose.Heights)
-        hs.lo, hs.hi, hs.main, hs.bands = -2.0, 8.0, 0.0, 5
+        hs.lo, hs.hi, hs.bands = -2.0, 8.0, 5
+        hs.fit(0.0)
         self.assertEqual(list(hs.band(np.array([-2.0, 0.0, 1.9, 2.0, 8.0, 20.0]))), [-1, 0, 0, 1, 4, 4])
-        hs.lo = hs.hi = hs.main = 3.0
+        hs.lo = hs.hi = 3.0
+        hs.fit(3.0)
         self.assertEqual(hs.band(3.0), 0)
         self.assertEqual(compose.tone_colour(TOKENS, 4, 5), '#ffffff')
         flat = {**TOKENS, 'shading': {**TOKENS['shading'], 'height': {**TOKENS['shading']['height'], 'opacity': 0}}}

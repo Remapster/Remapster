@@ -199,6 +199,9 @@ class Doc:
         self.errors, self.whole = [], [0, 0]
 
 
+TONE = 'data-tone-'                     # on drawing.svg's root: the tone points an agent set (tone.py)
+
+
 def parse(path):
     return etree.parse(path, etree.XMLParser(resolve_entities=False, no_network=True)).getroot()
 
@@ -235,6 +238,9 @@ def from_px(root, kind='drawing'):
     """An area-layout document as a Doc in map units, its pieces sorted into layers."""
     doc = Doc(etree.Element(f'{{{NS}}}svg', nsmap={None: NS, 'xlink': XLINK}), root)
     doc.root.set('viewBox', '0 0 512 512')
+    for k in root.attrib:
+        if k.startswith(TONE):                            # the cartographer's tone points (tone.py), in yalms
+            doc.root.set(k, root.get(k))
     bad = {}                                              # rule -> the names that break it: one error per rule
 
     def wrong(rule, name):

@@ -465,11 +465,11 @@ Amended for attempt 4: the gallery grows to 11 spots, adding a terrace with fann
 
 ## 10. Height shading
 
-`compose` draws the shading from the height rasters (section 5). The agent does not draw it, and cannot override it (Q4). There are two parts, tone and hillshade, in the `shading` layer, both clipped to the agent's drawn floor of the matching level.
+`compose` draws the shading from the height rasters (section 5). The agent does not draw it, and cannot override it (Q4), but for the three points its scale runs between (section 23). There are two parts, tone and hillshade, in the `shading` layer, both clipped to the agent's drawn floor of the matching level.
 
 ### 1. Tone by height
 
-Each floor is tinted from dark to light as height rises, over the map's walkable height range: the 5th to 95th percentile, all levels together.
+Each floor is tinted from dark to light as height rises, over the map's walkable height range: the 5th to 95th percentile, all levels together, widened to a minimum scale on a map with less (section 23).
 
 - **Towns and dungeons.** Tone regions are built from the drawn floor, so levels joined by stairs do not merge into one region:
   1. Close gaps narrower than 2 yalm between the agent's walls. This may also close a door or exit gap, which only affects tone. The closing works on a copy: it never writes back into the walls or doors.
@@ -511,7 +511,7 @@ This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno p
 - **Layer order.** The floor fill is opaque, so a multiplied layer under `terrain` would never show. `shading` moved to just above `terrain` in `tokens.json`; the change is flagged to Spalose with the new tokens.
 - **Closing gaps** joins each wall end to the nearest other wall, or to the drawn floor's edge, when it is under 2 yalm away. A morphological closing does not bridge two walls that end in line, which is the usual door gap.
 - **Regions** are grown back by the 0.25-yalm wall strip, clipped to the floor, and painted lightest first, so the tone edge falls on the wall's centre line under the stroke. Upper levels are painted after lower ones and cover them.
-- **A flat map** (5th and 95th percentile under 0.001 yalm apart) is all in the top band, so it is untinted.
+- **A flat map** is all on the main floor's step, so it is untinted.
 - **Clean shapes.** One path per level and tone step; a region's lighter isobands, which its flat tone covers, are left out, and a flight whose two ends have one tone joins that shape.
   - Heights within 0.75 yalm of a drawn wall are left out. They and the holes in the height map take the nearest height left in the region, so a tone edge beside a wall falls on its line. They never take it, nor a tone, from across a drawn wall of any level, also where the region goes on round the wall's open end (2026-12-20).
   - Inside a region a patch under 40 yalm² takes the tone beside it (on 230 and 245 the scraps reach 31, the one real patch 1,095). Edges that follow no wall are simplified to 0.5 yalm.
@@ -682,7 +682,7 @@ The owner accepted every default below on 2026-12-14, including `map1/` for one-
 | Q7 | One-map zones: `map1/` or the zone root? The owner's example put `map.svg` at the zone root. | `map1/` always, so no tool branches. |
 | Q8 | No GPU or EGL on the build machine? | `texture` fails with a clear message. EGL works on the current build machine; OSMesa is not installed, and is added only if needed. |
 | Q9 | Stair false positives: striped paving or railings inside walkable floor. Is the agent's confirmation enough, or should the brief drop low-score regions? | The agent confirms each region, and the brief lists all of them with scores and signal. Revisit after attempt 2's stair review. Superseded by section 20: the decorator finds the stairs. |
-| Q10 | Height tone across the zone or per map? | Per map, over its own walkable range, so each map uses the full scale. |
+| Q10 | Height tone across the zone or per map? | Per map, over its own walkable range, so each map uses the full scale. Since 2026-12-21 a map with little height does not: section 23's minimum scale. |
 | Q11 | May the agent run its own helper scripts? | Yes, inside `agent-in/scratch/` only, and it names them in its notes. |
 | Q12 | Does furniture (the title banner, the compass) come from the agent? | No. It comes from the ornament defaults or from people. PROMPT.md says so. |
 | Q13 | Where does the drop shadow apply? | Nowhere: the owner removed it on 2026-12-17 (section 10.2). |
@@ -973,7 +973,12 @@ Added 2026-12-16, the owner's decisions after the city runs of 230, 235 and 246.
 
 **Shading from the main floor.** Section 10.1's tone ran from dark at the lowest floor to white at the highest, so 230's street, near the bottom of its range, came out dark. Now the main floor keeps the plain floor colour, higher floors get lighter and lower floors darker:
 - The main floor is the area-weighted median height of the drawn lowest-level floor: the street a reader stands on. 230: -0.83 yalm (range -2.17 to 8.82); 245: -0.02 (range -6 to 6.03).
-- A height is a signed step from the main floor, `trunc((h - main) / span * (bands - 1))`, where `span` is the larger of the two sides, so a step means the same height above and below.
+- A height is a signed step from the main floor, `trunc((h - main) / side * (bands - 1))`, where `side` is the distance from the main floor to the scale's end on that side. Heights past an end take the end's step.
+- **Three points and a minimum scale** (`tone.py`; the owner, 2026-12-21: low maps ran through the whole range of tones over 8 yalm). The scale runs from a lowest point over the main floor to a highest.
+  - From the map's heights, both ends lie as far from the main floor as the farther of the 5th and 95th percentile, so a step means the same height above and below, and at least half the minimum scale.
+  - The minimum, lowest to highest, is `shading.height.min_range`, 120 yalm: the 5th to 95th percentile of Beaucedine Glacier's height maps (-20.3 to 99.7; all of it -21.3 to 104.7). A map with less changes colour less: a city comes out in one or two tones, Xarcabard (37 yalm) in 10 instead of 22, and Beaucedine as before.
+  - An agent may set any of the points, in yalms: `./mg tone 246 --main -8 --highest 22`; without a value it shows the map's heights, the points in use and the minimum; `--clear` takes them out. The cartographer does, as it draws the floors and sees the preview. They are `data-tone-lowest`, `data-tone-main` and `data-tone-highest` on the root of `drawing.svg`, so agent-out, later rounds, compose and `mg fresh` treat them as the rest of the drawing.
+  - The sides may differ, but each is at least `min_side` (a quarter) of the minimum, 30 yalm. Ends set too close are pushed apart: an end nobody set gives way first, else both, in the proportion asked for. `mg tone` and `mg compose` say what was used instead (`tone_points`, `tone_set` and `tone_notes` in `compose.json`). Nothing is refused, and no check asks for the points.
 - Steps below are multiplied toward `shading.height.low` as before, but no further than keeps the floor fill `shading.height.over_water` (8) luminance levels lighter than the lightest water wash over the paper (2026-12-20: Bastok Markets' road below the main floor came out darker than its river). In a town that stops the tone at 46% of the way to `low`, in a field at 37%. Steps up to half that are unchanged; the deeper ones are spread evenly from there to it, so each stays darker than the one above.
 - Steps above get `shading.height.light` (white) at up to `light_opacity` in a normal-blend group in `terrain`, because the multiplied `shading` layer can only darken.
 - The level height maps `heightmap.L<k>` are committed in `zones/` for every map again (section 18 had moved them to `build/` for extracted maps). `compose` reads them only, so a clean checkout and one with `build/` give byte-identical maps (checked on 245).
