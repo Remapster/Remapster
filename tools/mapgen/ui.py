@@ -370,7 +370,7 @@ def summary(w, b, doc, seen=None):
     out['roles'] = role_runs(doc, session, out['waiting'])
     out['status'] = notes_json(b, doc, session)['status'] if session else None
     out['queue'] = queued(b, doc, role, ticket, zone_of(b, doc)) if out['lane'] == 'queue' else None
-    out['reviews'] = len([x for x in doc.get('rounds', []) if x.get('round') is not None])
+    out['reviews'] = len(doc.get('rounds', []))           # a line per review (advance.py)
     return {**out, 'state': doc.get('state'), 'role': role, 'rev': _rev(k), 'since': since,
             'checkout': os.path.basename(doc.get('repo') or '') or None, 'end': doc.get('end')}
 

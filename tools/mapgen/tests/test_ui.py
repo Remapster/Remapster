@@ -284,7 +284,7 @@ class Board(Base):
                 run('cartographer', 2, '2026-12-20T09:50:00', '2026-12-20T09:55:00', 300, 'findings')]},
             'decorator': {'runs': [run('decorator', 1, '2026-12-20T09:34:00', '2026-12-20T09:40:00', 360)]},
             'reviewer': {'runs': [run('reviewer', 1, '2026-12-20T09:42:00', '2026-12-20T09:49:00', 400, 'review')]}},
-            'rounds': [{'loop': 1, 'round': 1, 'at': '2026-12-20T09:49:00'}]}
+            'rounds': [{'loop': 1, 'n': 1, 'review': {'counts': {'med': 1}}}, {'loop': 1, 'n': 2, 'review': {}}]}
         doc.update(kw)
         return doc
 
@@ -360,7 +360,7 @@ class Board(Base):
     def test_a_run_on_the_board(self):
         SN.save(self.b, self.doc())
         got = ui.summary(self.w, self.b, SN.load(self.b))
-        self.assertEqual((got['zone'], got['lane'], got['session'], got['status'], got['reviews']), ('900', 'queue', None, None, 1))
+        self.assertEqual((got['zone'], got['lane'], got['session'], got['status'], got['reviews']), ('900', 'queue', None, None, 2))
         self.assertEqual(got['roles']['cartographer']['s'], 1500)
         self.assertEqual(got['queue']['role'], 'decorator')
         self.assertEqual((got['zone_name'], got['name']), (None, None))              # no zone.json
