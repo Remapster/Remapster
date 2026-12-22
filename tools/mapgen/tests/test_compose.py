@@ -928,6 +928,25 @@ class SpeedTests(unittest.TestCase):
         want = ndimage.distance_transform_edt(left) >= compose.SIDE_PX
         self.assertTrue(np.array_equal(ndimage.binary_erosion(left, compose.SIDE_DISC), want))
 
+    def test_hillshade_fills_only_what_shows(self):
+        """The gaps are filled within 2 * RIM px of the floor alone: there the picture is what a fill of the whole
+        window gives, short of its last px, and beyond it one grey."""
+        from tools.mapgen.heights import hillshade as hs
+        size = 900
+        h = np.where(self.known, ndimage.gaussian_filter(self.a, 3) * 40, np.nan)[:size, :size].astype(np.float32)
+        heights = mock.Mock(h={0: h}, size=size)
+        floor = box(80, 90, 260, 300).union(box(300, 320, 340, 360))
+        win, got = compose.hillshade(floor, heights, {'s': 1.0})
+        known = np.isfinite(h)
+        r, c, r1, c1 = compose.nearest_at(known, ~known)
+        full = np.where(known, h, 0).astype(np.float32)
+        full[r, c] = h[r1, c1]
+        want = hs(full[win], size / 512.0)
+        mask = compose.poly_part(floor, size, win)[1]
+        shows = compose.grow(mask, 2 * compose.RIM - 1)
+        self.assertTrue(np.array_equal(got[shows], want[shows]))
+        self.assertFalse(got[~compose.grow(mask, 2 * compose.RIM)].any())
+
     def test_grow(self):
         for r in (1, 2.4, 6):
             want = ndimage.distance_transform_edt(~self.known) <= r

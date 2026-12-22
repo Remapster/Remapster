@@ -1080,7 +1080,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
 
 def hillshade(floor, heights, frame):
     """(window, greys): the hillshade of the lowest level's heights over the drawn floor and a rim round it, which is
-    all that shows of it."""
+    all that shows of it. Only there are the gaps in the heights filled; the rest of the window is one grey."""
     from .heights import hillshade as hs
     k = min(heights.h) if heights.h else None
     if k is None or floor.is_empty:
@@ -1090,12 +1090,15 @@ def hillshade(floor, heights, frame):
         return None
     h = heights.h[k]
     known = np.isfinite(h)
+    near = grow(poly_part(floor, heights.size, win)[1], 2 * RIM)     # what the floor's clip shows, and a rim
     need = np.zeros(h.shape, bool)
-    need[win] = True
+    need[win] = near
     r, c, r1, c1 = nearest_at(known, need & ~known)
     part = np.where(known[win], h[win], 0).astype(np.float32)
     part[r - win[0].start, c - win[1].start] = h[r1, c1]
-    return win, hs(part, heights.size / 512.0 * frame['s'])
+    grey = hs(part, heights.size / 512.0 * frame['s'])
+    grey[~near] = 0                              # hidden by the clip: one grey, which the PNG packs to nothing
+    return win, grey
 
 
 def image_at(win, size):
