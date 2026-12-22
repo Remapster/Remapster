@@ -1,0 +1,288 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-21",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "land-has-no-fill",
+   "text": "The west cliff top, the two headlands, the north-east and south-east shores, the rocks and the lighthouse island are land drawn by their shore line only, with no floor fill, as the game map shows them (plain land, not street). They are not water: keep the bay's water out of them.",
+   "applies_to": {
+    "box": [
+     64,
+     700,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "water-bounds",
+   "text": "Water that the drawing bounds: the bay between the shores, the two basins inside the Orastery's quay (holes in the floor), the river from its cut north end down through both bridges, the inlet between the agency and the north-east shore. Paper left bare inside street walls elsewhere is rock, not water.",
+   "applies_to": {
+    "box": [
+     64,
+     260,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "west-shore-end",
+   "text": "The west shore line stops at (240, 1472), as on the game map, where the bay fades out toward the compass. The land in the data runs on south to y 1728. The river is cut at y 269 for the same reason: the title banner.",
+   "applies_to": {
+    "box": [
+     190,
+     1300,
+     360,
+     1740
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "ships",
+   "text": "Four shop ships with a smaller hull beside each. The big hulls are for a building fill. The small square in each is the shop floor behind the counter (rooms 412 and 413; 413 is one outline in three parts, one per ship). It has no door: customers are served over the ship's side from the smaller hull, so it is closed on purpose.",
+   "applies_to": {
+    "box": [
+     330,
+     930,
+     1110,
+     1250
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "closed-buildings",
+   "text": "The three warehouses are closed buildings nobody enters: outline plus floor, for a building fill.",
+   "applies_to": {
+    "box": [
+     400,
+     620,
+     950,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "orastery-levels",
+   "text": "Room 411 and its passage south lie under a terrace (floor-L1). The outer solid curve is the terrace edge, the dashed one the building wall under it. The short lines beside the hall are the sides of two outside stairs, open at the north. The tower's oval base on the terrace is not drawn: it needs its landmark. The quay south is reached only through door _6o2.",
+   "applies_to": {
+    "box": [
+     470,
+     790,
+     732,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "agency-roof",
+   "text": "The agency's roof is a terrace people reach by the stair on its north-east side (floor-L1, open at its north-west end). The roof itself is not drawn as an upper floor, because it covers rooms 408 and 409 completely.",
+   "applies_to": {
+    "box": [
+     1560,
+     790,
+     1695,
+     918
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "agency-pier-open",
+   "text": "The pier's far end is open on purpose: door _6os, the airship gate, is there. The cabin (room 416) lies alone in the water, with no door in the data, so its outline is closed. The game map leaves it out. The round basket at (1725, 881) needs its landmark.",
+   "applies_to": {
+    "box": [
+     1655,
+     935,
+     1810,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "residential-terrace",
+   "text": "The raised terrace is drawn as one plain strip from x 1504 to x 1683. Its outer 15 px on both sides lie behind roots and are not reached. The two half rounds are root fences people cannot cross: the game map has an oval there.",
+   "applies_to": {
+    "box": [
+     1500,
+     440,
+     1690,
+     480
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "gate-nooks",
+   "text": "Two closed floor pieces beside the west gate: raised paving nobody reaches.",
+   "applies_to": {
+    "box": [
+     188,
+     508,
+     234,
+     656
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "rafts-and-rings",
+   "text": "Two log rafts and two ringed jetties in the bay, as on the game map. Nobody reaches them. The thin booms beside the rafts (about (400,1255) and (400,1351)) are not drawn.",
+   "applies_to": {
+    "box": [
+     335,
+     1230,
+     650,
+     1495
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "consulate-garden",
+   "text": "Room 410 is one outline over both halves of the house; door _6o4 joins them inside. The part of the wall west of the room is a raised garden nobody reaches.",
+   "applies_to": {
+    "box": [
+     620,
+     630,
+     738,
+     750
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  },
+  {
+   "id": "shared-lines",
+   "text": "Outlines of rooms 408 to 411 run exactly on their building's walls, up to 3 px outside the measured floor, so the two do not make a double line.",
+   "applies_to": {
+    "box": [
+     555,
+     630,
+     1690,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-21"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-21",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "ad45257bcffdd72cc0b35d18236a950713eb01de",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b4ea06276f3c82801d22622cde7dbadfcfe90f23",
+    "trim.json": "e5e2160c706b22669141e575459d05f3fcb8e0d6",
+    "walkable.geojson": "02268b6d67fd9d02db0659159b06fad65b9f3cca"
+   },
+   "outputs": {
+    "drawing.svg": "df7e0e66f79b83f1af994f51285e10219533fe3f"
+   }
+  }
+ ]
+}
