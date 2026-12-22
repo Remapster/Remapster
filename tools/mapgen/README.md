@@ -69,7 +69,8 @@ Data and tools:
 
 | command | what it does |
 |---|---|
-| `./mg build-recast` | fetch and build Recast into `build/third_party/` (checked against a pinned SHA-256) |
+| `./mg install [fonts] [rsvg] [recast]` | download and install what needs no administrator: the fonts for this user, rsvg-convert and Recast into `build/third_party/`, each checked against a pinned SHA-256 (docs/mapgen/INSTALL.md). Without a name, all three |
+| `./mg build-recast` | fetch and build Recast into `build/third_party/` (checked against a pinned SHA-256), with zig c++ or `$CXX` |
 | `./mg setup 246` | setup: the steps `frame` to `brief` |
 | `./mg debrief 246` | ask the roles of a run that stopped and will not go on what got in their way, and close it (SPEC 34) |
 | `./mg compose 246 [--preview --role R]` | `map.svg` from the roles' files; `--preview` from a sandbox, into its `preview/` |

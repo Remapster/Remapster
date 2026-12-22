@@ -23,6 +23,8 @@ import sys
 import time
 
 WINDOWS = os.name == 'nt'
+MACOS = sys.platform == 'darwin'
+LINUX = sys.platform.startswith('linux')
 MAX_ARG = 24_000 if WINDOWS else 100_000    # bytes of one argument (Linux allows 128 KiB, Windows 32,767 characters in all)
 
 
@@ -210,13 +212,35 @@ def machine_dir():
     return '/tmp'
 
 
-def free_gb(path='/proc/meminfo'):
-    """Memory a new process can have, in GB, or None where the system does not say."""
+def memory_gb(path='/proc/meminfo'):
+    """(all, free) memory in GB: free is what a new process can have. Either is None where the system does not say.
+    Windows asks GlobalMemoryStatusEx, macOS says only all of it."""
+    if WINDOWS:
+        import ctypes
+
+        class Status(ctypes.Structure):
+            _fields_ = [('dwLength', ctypes.c_ulong), ('dwMemoryLoad', ctypes.c_ulong)] + \
+                       [(k, ctypes.c_ulonglong) for k in ('total', 'free', 'pagefile', 'freepagefile', 'virtual',
+                                                          'freevirtual', 'freeextended')]
+        m = Status(dwLength=ctypes.sizeof(Status))
+        return (m.total / 1000 ** 3, m.free / 1000 ** 3) if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)) \
+            else (None, None)
+    got = {}
     try:
         with open(path, encoding='ascii') as fh:
             for line in fh:
-                if line.startswith('MemAvailable:'):
-                    return int(line.split()[1]) * 1024 / 1000 ** 3
-    except OSError:
+                key, _, rest = line.partition(':')
+                if key in ('MemTotal', 'MemAvailable'):
+                    got[key] = int(rest.split()[0]) * 1024 / 1000 ** 3
+    except (OSError, ValueError, IndexError):
         pass
-    return None
+    if 'MemTotal' not in got and MACOS:
+        with contextlib.suppress(OSError, ValueError, subprocess.SubprocessError):
+            got['MemTotal'] = int(subprocess.run(['sysctl', '-n', 'hw.memsize'], capture_output=True, text=True,
+                                                 timeout=10).stdout) / 1000 ** 3
+    return got.get('MemTotal'), got.get('MemAvailable')
+
+
+def free_gb(path='/proc/meminfo'):
+    """Memory a new process can have, in GB, or None where the system does not say."""
+    return memory_gb(path)[1]

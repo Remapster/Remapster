@@ -2,7 +2,18 @@
 
 What you need to run `tools/mapgen` (mapgen) and the sessions of its roles on Windows, Linux or macOS. The commands and mapgen itself are described in [`tools/mapgen/README.md`](../../tools/mapgen/README.md).
 
-Only Linux is tested. Steps marked **(not verified)** come from the tools' own documentation and have not been run on that system yet. If you run them, fix this page with what actually worked.
+Linux is tested. On Windows, Bev tried what this page says was tried on a Windows 11 VM (2026-12-22). Steps marked **(not verified)** or **(not tried)** come from the tools' own documentation and have not been run on that system yet. If you run them, fix this page with what actually worked.
+
+## The short way
+
+Once uv and Python work (step 1), two commands from the repository root do the rest that needs no administrator:
+
+```
+./mg install          # mg.cmd install on Windows
+./mg doctor
+```
+
+`install` downloads the fonts, rsvg-convert and the compiler for Recast, checks each against a pinned SHA-256, and builds Recast. `install fonts`, `install rsvg` or `install recast` does one of them; `--force` does it again. `doctor` then checks everything else this page names, and says for each fault how to mend it on your system. It writes nothing. The steps below say what both do, and what to install by hand.
 
 ## What needs what
 
@@ -10,12 +21,14 @@ Only Linux is tested. Steps marked **(not verified)** come from the tools' own d
 |---|---|
 | uv | everything |
 | The Python packages below | everything; `ximap.py` in a role's sandbox needs only numpy and Pillow |
-| `rsvg-convert` (librsvg) | `compose`, `picture`, the vector map types of `ximap`, the style previews |
-| A C++ compiler (g++ or clang++) | `build-recast`, once per checkout |
+| `rsvg-convert` (librsvg) | `compose`, `picture`, the vector map types of `ximap`, the style previews. `mg install rsvg` downloads it on Linux and Windows |
+| Recast | `bake`, in `setup`. `mg install recast` builds it, with a compiler uv downloads |
 | A headless OpenGL context (moderngl) | `texture` and `extract`, the texture and height maps; their tests skip without one |
 | The FFXI client | every step that reads the game's data |
 | gh | opening pull requests for a finished map |
-| The fonts Crimson Pro and Uncial Antiqua | labels in composed maps and style previews look right |
+| The fonts Crimson Pro and Uncial Antiqua | labels in composed maps and style previews look right. `mg install fonts` installs them |
+| Git, and on Windows Git Bash | everything; Claude Code on Windows runs its commands in Git Bash |
+| claude | starting the sessions of the roles |
 
 Node is not needed. Nothing in the repository runs JavaScript.
 
@@ -28,6 +41,8 @@ uv runs mapgen with its packages in a cached environment, so nothing is installe
 | Linux | `curl -LsSf https://astral.sh/uv/install.sh \| sh`, or your distribution's package (`pacman -S uv`, ...) |
 | macOS | `brew install uv`, or the same curl installer **(not verified)** |
 | Windows | `winget install --id astral-sh.uv -e` in PowerShell **(not verified)** |
+
+Use uv 0.13.17 or newer. 0.13.0 cannot fetch the pinned Python (3.13.18); 0.13.17 can. `uv self update` updates a uv from the installer; a package manager's uv updates with the package manager. `mg doctor` warns about an older one.
 
 The versions of Python and of the packages are pinned, so that every computer draws the same: [`tools/mapgen/python-version`](../../tools/mapgen/python-version) and [`tools/mapgen/requirements.txt`](../../tools/mapgen/requirements.txt), which `mg` and `mgpy` read:
 
@@ -45,15 +60,27 @@ Run that once from the repository root; uv downloads that Python and the package
 
 ## 2. rsvg-convert
 
+`mg install rsvg` downloads librsvg 2.62.4 from conda-forge, with the libraries it needs, into `build/third_party/librsvg/` (about 45 MB of packages, 150 MB unpacked). `tools/mapgen/librsvg.lock.json` names every package and its SHA-256, for Linux (x86-64) and Windows (x64); mg checks each download against it and installs nothing else. Of the programs in those packages it keeps only `rsvg-convert`. The download goes in the checkout, so do it in each checkout or worktree that runs mapgen.
+
+When it is there, every `mg` command puts its folder first on `PATH`, for itself and the sessions it starts. Without it, mg uses the system's `rsvg-convert`, as before. `mg doctor` says which one draws. It uses the fonts the system has; conda's own fonts are left out.
+
+On Linux the downloaded and the system's rsvg-convert draw the same maps: on three finished maps, only 83 to 176 of 4.2 million pixels differ, all on the edges of label glyphs, by at most 8 of 255. No label moves or changes width.
+
+On Windows the download draws the same pictures as on Linux, byte for byte, when `PANGOCAIRO_BACKEND=fc` is set: then pango lays out text with fontconfig, as on Linux. Without it, it uses Windows' own font backend and every label shifts. Every `mg` command sets it on Windows (unless it is set already), for itself and the sessions it starts. Set it yourself when you run `rsvg-convert` outside mg, as `xi` in a session started by hand does: `$env:PANGOCAIRO_BACKEND = 'fc'` in PowerShell, or once for the user with `setx PANGOCAIRO_BACKEND fc`. Its DLLs all sit beside `rsvg-convert.exe` in `Library\bin`, and its fontconfig reads the system's and the user's font folders. (Tried on Bev's Windows 11 VM, 2026-12-22.)
+
+To use the system's instead, install it and delete `build/third_party/librsvg/`:
+
 | OS | Install |
 |---|---|
 | Debian, Ubuntu | `sudo apt-get install librsvg2-bin` |
 | Fedora | `sudo dnf install librsvg2-tools` |
 | Arch | `sudo pacman -S librsvg` |
-| macOS | `brew install librsvg` **(not verified)** |
+| macOS | `brew install librsvg` **(not verified)**. There is no download for macOS |
 | Windows | MSYS2 **(not verified)**: install it from msys2.org, then in its UCRT64 shell run `pacman -S --needed mingw-w64-ucrt-x86_64-librsvg`, and add `C:\msys64\ucrt64\bin` to your `PATH` |
 
 Check with `rsvg-convert --version`. On Windows the DLLs it needs sit beside it in `ucrt64\bin`, so keep that whole folder on `PATH`, not a copy of the exe.
+
+To pin another librsvg, change `RSVG` in `tools/mapgen/downloads.py` and run `./mgpy -m tools.mapgen.downloads lock` (it solves the packages with py-rattler), then `mg install rsvg`.
 
 ## ximap on Windows
 
@@ -66,25 +93,15 @@ Check with `rsvg-convert --version`. On Windows the DLLs it needs sit beside it 
 - **Console.** A console in cp1252 or cp437 shows the characters it lacks as `\u...` escapes; nothing fails. `$env:PYTHONUTF8 = '1'` prints them as they are, in a terminal that shows UTF-8.
 - **Line ends.** A checkout with CRLF line ends (git's `text=auto` with `core.autocrlf`) still counts as the drawing `compose` saw.
 
-## 3. A C++ compiler, and Recast
+## 3. Recast
 
-`build-recast` downloads Recast v1.6.0 into `build/third_party/`, checks it against a pinned SHA-256, and compiles `tools/mapgen/recast/bake.cpp` with it. It runs `$CXX` if set, else `g++`, else `clang++`, with GCC-style flags (`-O2 -std=c++14`). There is no CMake step. Recast is fetched at build time and never committed (`tools/mapgen/THIRD_PARTY.md`).
+`mg install recast` (or `mg build-recast`) downloads Recast v1.6.0 into `build/third_party/`, checks it against a pinned SHA-256, and compiles `tools/mapgen/recast/bake.cpp` with it. There is no CMake step. Recast is fetched at build time and never committed (`tools/mapgen/THIRD_PARTY.md`).
 
-| OS | Compiler |
-|---|---|
-| Debian, Ubuntu | `sudo apt-get install build-essential` |
-| Fedora | `sudo dnf install gcc-c++` |
-| Arch | `sudo pacman -S gcc` |
-| macOS | `xcode-select --install` gives `clang++` **(not verified)** |
-| Windows | MSYS2's MinGW g++ **(not verified)**: `pacman -S --needed mingw-w64-ucrt-x86_64-gcc` in the UCRT64 shell, with `ucrt64\bin` on `PATH` as above. Visual Studio's `cl.exe` takes other flags and does not work; an LLVM `clang++` should |
+No compiler needs installing. mg compiles with `zig c++` from the PyPI package `ziglang`, pinned in `tools/mapgen/downloads.py`, which uv downloads the first time (about 100 MB, into uv's cache). The build takes about 20 seconds. It builds for any x86-64 processor and without fused multiply-add, so every computer bakes the same spans: on Linux the zig build and a g++ build bake identical spans for 18 maps (232/0, 111/0 and the 16 maps of 9).
 
-Then, from the repository root:
+`$CXX`, when set, wins: mg compiles with it instead, with GCC-style flags (`-O2 -std=c++14 -ffp-contract=off`). `$CXX` must be the compiler's path alone, without flags. Visual Studio's `cl.exe` takes other flags and does not work.
 
-```
-./mg build-recast
-```
-
-`$CXX` must be the compiler's path alone, without flags.
+On Windows zig builds `bake.exe` the same way, and it bakes the same bytes as on Linux (tried on Bev's Windows 11 VM, 2026-12-22).
 
 ## 4. A headless OpenGL context
 
@@ -126,7 +143,13 @@ Everything mapgen writes outside git (the runs, the caches rebuilt from the DATs
 
 ## 6. Fonts
 
-Composed maps and the style previews use Crimson Pro and Uncial Antiqua, both free from Google Fonts. Install them as your system installs fonts (on Linux into `~/.local/share/fonts`, then `fc-cache -f`). Without them `rsvg-convert` falls back to another serif and the labels change size. See `docs/style/README.md`.
+Composed maps and the style previews use Crimson Pro (upright and italic) and Uncial Antiqua, both free from Google Fonts. Without them `rsvg-convert` falls back to another serif and the labels change size. See `docs/style/README.md`.
+
+`mg install fonts` downloads them from a pinned commit of github.com/google/fonts, checks each file's SHA-256, and installs them for the current user. No administrator is needed.
+
+- Linux: into `~/.local/share/fonts/remapster/` (`$XDG_DATA_HOME/fonts/remapster/`), then `fc-cache`.
+- Windows: into `%LOCALAPPDATA%\Microsoft\Windows\Fonts\`, each named in the user's font list in the registry (`HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Fonts`), as Windows' own "Install" does. No administrator needed (tried on Bev's Windows 11 VM, 2026-12-22).
+- macOS **(not tried)**: into `~/Library/Fonts/`.
 
 ## 7. The role skills for Codex
 
@@ -151,16 +174,53 @@ The GitHub CLI opens the pull request for a finished map.
 
 Then `gh auth login`.
 
+## 9. Git and claude
+
+| OS | Git |
+|---|---|
+| Debian, Ubuntu | `sudo apt-get install git` |
+| Fedora | `sudo dnf install git` |
+| Arch | `sudo pacman -S git` |
+| macOS | `xcode-select --install` **(not verified)** |
+| Windows | `winget install --id Git.Git -e`, which brings Git Bash. It asks for an administrator, even with `--scope user` (Bev's Windows 11 VM, 2026-12-22) |
+
+Claude Code on Windows runs its commands in Git Bash. It finds `bash.exe` beside `git.exe`, or where `$CLAUDE_CODE_GIT_BASH_PATH` says.
+
+claude, the native install:
+
+- Linux, macOS: `curl -fsSL https://claude.ai/install.sh | bash`
+- Windows, in PowerShell: `irm https://claude.ai/install.ps1 | iex`. It puts `claude.exe` in `%USERPROFILE%\.local\bin` and does not add that folder to `PATH` (Bev's Windows 11 VM, 2026-12-22). Add it for the user, then open a new terminal:
+  ```
+  [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ";$env:USERPROFILE\.local\bin", 'User')
+  ```
+  mg starts sessions only with a real `claude.exe`, not the `claude.cmd` of an npm install.
+
+Then sign in: run `claude` once.
+
 ## Checking the install
 
-From the repository root:
+From the repository root, `./mg doctor` (`mg.cmd doctor` on Windows). Each line is `ok`, `warning` or `missing`, and a fault says how to mend it on your system. Only a `missing` line stops a run; the checks added on 2026-12-22 only warn. It checks:
+
+- the settings, the FFXI install, who commits and the git user (as before);
+- git, and on Windows Git Bash, which Claude Code needs (`$CLAUDE_CODE_GIT_BASH_PATH`, else beside `git.exe`) **(not tried)**. Step 9;
+- gh, and whether it is signed in to github.com;
+- claude and its version. On Windows it must be a real `claude.exe`, as the native installer puts it: mg cannot start the `claude.cmd` of an npm install. When claude is not on `PATH` but `%USERPROFILE%\.local\bin\claude.exe` is there, it says to add that folder (step 9) **(not tried)**;
+- uv 0.13.17 or newer (step 1), and Python 3.12 or newer;
+- the fonts;
+- rsvg-convert, the downloaded one or the system's;
+- Recast;
+- OpenGL: it opens the context the texture render uses, in a process of its own;
+- the memory, all and free;
+- the free disk space for the work root: under 20 GB is a warning;
+- the work root's place: a warning for a temporary folder, a network share, or a folder in the repository that git does not ignore. The settings line already warns about a folder a sync program copies (OneDrive, Dropbox, ...) and, on Windows, a work root longer than 60 characters: a run's deepest files are about 140 characters below it, and Windows stops at 260 **(not tried)**;
+- and it suggests `maxAgents`, `maxHeavyJobs` and `maxLightJobs` for the computer's memory and processors, next to what is set. It changes none of them: put the ones you want in `local.settings.json`. 64 GB and 16 processors give the defaults (4, 1 and 2); 32 GB and 8 processors give 2, 1 and 1.
+
+`./mg doctor --smoke` also asks claude for one short answer.
+
+Then the tests:
 
 ```
-uv --version
-rsvg-convert --version
-g++ --version            # or clang++ --version, or "$CXX" --version
-gh --version
 ./mgpy -m unittest discover -s tools/mapgen/tests -t .
 ```
 
-Tests that need OpenGL or `rsvg-convert` skip without them. The Lower Jeuno texture tests (`test_texture.LowerJeunoTextureMapTests`) run whenever OpenGL works, and need the client and a built 245: run `build-recast` and `setup 245` first, or expect those three to fail in a fresh checkout.
+Tests that need OpenGL or `rsvg-convert` skip without them. The Lower Jeuno texture tests (`test_texture.LowerJeunoTextureMapTests`) run whenever OpenGL works, and need the client and a built 245: run `mg install recast` and `setup 245` first, or expect those three to fail in a fresh checkout.

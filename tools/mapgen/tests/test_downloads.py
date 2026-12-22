@@ -1,0 +1,264 @@
+"""What `mg install` downloads (downloads.py): pins, checks, conda's prefix, the fonts, and Recast's compiler."""
+import contextlib
+import io
+import json
+import os
+import pathlib
+import re
+import shutil
+import tarfile
+import tempfile
+import unittest
+import zipfile
+from unittest import mock
+
+from tools.mapgen import bake, downloads as D
+
+PH = '/home/conda/feedstock_root/build_artifacts/x_' + 'placehold_' * 20      # conda's placeholder, 230 characters
+
+
+class Folder(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.dir = d.name
+
+    def file(self, name, data=b''):
+        path = os.path.join(self.dir, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'wb') as fh:
+            fh.write(data)
+        return path
+
+
+class Pins(unittest.TestCase):
+    def test_the_lock_names_every_package_by_its_checksum(self):
+        doc = D._lock()
+        self.assertEqual(doc['librsvg'], D.RSVG)
+        self.assertEqual(sorted(doc['platforms']), sorted(D.PLATFORMS))
+        for plat, packages in doc['platforms'].items():
+            names = {p['name'] for p in packages}
+            self.assertIn('librsvg', names, plat)
+            self.assertIn('fontconfig', names, plat)
+            self.assertEqual([p['version'] for p in packages if p['name'] == 'librsvg'], [D.RSVG])
+            for p in packages:
+                self.assertRegex(p['sha256'], r'^[0-9a-f]{64}$')
+                self.assertTrue(p['url'].startswith(f'https://conda.anaconda.org/conda-forge/{plat}/')
+                                or p['url'].startswith('https://conda.anaconda.org/conda-forge/noarch/'), p['url'])
+                self.assertTrue(p['url'].endswith('.conda'), p['url'])
+                self.assertFalse([s for s in D.SKIP if re.fullmatch(s.replace('*', '.*'), p['name'])], p['name'])
+            self.assertFalse(names & {'python', 'openssl'}, plat)
+
+    def test_the_fonts_are_pinned(self):
+        self.assertEqual(D.FAMILIES, ['Crimson Pro', 'Uncial Antiqua'])
+        self.assertRegex(D.FONTS_COMMIT, r'^[0-9a-f]{40}$')
+        for name, (family, win_name, path, digest) in D.FONTS.items():
+            self.assertRegex(digest, r'^[0-9a-f]{64}$')
+            self.assertEqual(os.path.basename(path), name)
+            self.assertTrue(win_name.startswith(family) and win_name.endswith('(TrueType)'))
+
+    def test_tools_run_pinned_through_uv(self):
+        with mock.patch.dict(os.environ, {'UV': '/opt/uv'}):
+            self.assertEqual(D.zig_cxx(), ['/opt/uv', 'run', '--quiet', '--no-project', '--with', D.ZIG, 'python', '-I',
+                                           '-m', 'ziglang', 'c++'])
+        self.assertRegex(D.ZIG, r'^ziglang==\d+\.\d+\.\d+$')
+        with mock.patch.dict(os.environ, {'UV': ''}), mock.patch.object(D.shutil, 'which', return_value=None), \
+                self.assertRaisesRegex(D.Failed, 'no uv'):
+            D.zig_cxx()
+
+
+class Get(Folder):
+    def test_a_good_download_stays_a_bad_one_goes(self):
+        src = self.file('src/a.bin', b'remapster')
+        url, good = pathlib.Path(src).as_uri(), D.sha256(src)
+        out = os.path.join(self.dir, 'cache', 'a.bin')
+        self.assertEqual(D.get(url, good, out), out)
+        os.remove(src)
+        self.assertEqual(D.get(url, good, out), out)                # downloaded once
+        with self.assertRaisesRegex(D.Failed, 'removed, try again'):
+            D.get(url, '0' * 64, out)
+        self.assertFalse(os.path.exists(out))
+
+
+class Prefix(Folder):
+    def test_text_gets_the_prefix(self):
+        path = self.file('fonts.conf', f'<dir>{PH}/fonts</dir><cachedir>{PH}/var</cachedir>'.encode())
+        D.relocate(path, PH, '/home/me/build/third_party/librsvg', 'text')
+        with open(path) as fh:
+            self.assertEqual(fh.read(), '<dir>/home/me/build/third_party/librsvg/fonts</dir>'
+                                        '<cachedir>/home/me/build/third_party/librsvg/var</cachedir>')
+
+    def test_a_binary_keeps_its_length(self):
+        data = b'\x7fELF\0' + f'{PH}/etc/fonts'.encode() + b'\0\0more\0' + f'{PH}/share:{PH}/lib'.encode() + b'\0end'
+        path = self.file('libfontconfig.so', data)
+        D.relocate(path, PH, '/opt/rsvg', 'binary')
+        with open(path, 'rb') as fh:
+            got = fh.read()
+        self.assertEqual(len(got), len(data))
+        strings = got.split(b'\0')
+        self.assertIn(b'/opt/rsvg/etc/fonts', strings)
+        self.assertIn(b'/opt/rsvg/share:/opt/rsvg/lib', strings)
+        self.assertTrue(got.endswith(b'\0end') and got.startswith(b'\x7fELF\0'))
+        self.assertNotIn(b'placehold', got)
+
+    def test_a_prefix_longer_than_the_placeholder_is_refused(self):
+        path = self.file('lib.so', f'{PH}/x\0'.encode())
+        with self.assertRaisesRegex(D.Failed, 'shorter path'):
+            D.relocate(path, PH, '/' + 'x' * 300, 'binary')
+
+    def test_only_rsvg_convert_of_the_programs(self):
+        for name, wanted in (('bin/rsvg-convert', True), ('bin/xz', False), ('bin/fc-cache', False),
+                             ('lib/libcairo.so.2', True), ('include/cairo.h', False), ('etc/fonts/fonts.conf', True),
+                             ('Library/bin/rsvg-convert.exe', True), ('Library/bin/cairo.dll', True),
+                             ('Library/bin/xz.exe', False), ('Library/include/cairo.h', False), ('Scripts/x.py', False)):
+            self.assertEqual(D._wanted(name), wanted, name)
+
+
+def tar(members):
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode='w') as t:
+        for name, data in members.items():
+            info = tarfile.TarInfo(name)
+            info.size, info.mode = len(data), 0o755
+            t.addfile(info, io.BytesIO(data))
+    return buf.getvalue()
+
+
+class Unpack(Folder):
+    def conda(self, stem, files, paths):
+        """A .conda package whose tar files are stored as they are; `_unzstd` is mocked to copy them."""
+        path = os.path.join(self.dir, f'{stem}.conda')
+        with zipfile.ZipFile(path, 'w') as z:
+            z.writestr('metadata.json', '{"conda_pkg_format_version": 2}')
+            z.writestr(f'pkg-{stem}.tar.zst', tar(files))
+            z.writestr(f'info-{stem}.tar.zst', tar({'info/paths.json': json.dumps({'paths': paths}).encode()}))
+        return path
+
+    def test_a_package_unpacked_and_moved(self):
+        conda = self.conda('fontconfig-2.18.4-h0', {'etc/fonts/fonts.conf': f'<dir>{PH}/fonts</dir>'.encode(),
+                                                     'lib/libfontconfig.so.1': f'x{PH}/etc\0y'.encode(),
+                                                     'bin/fc-cache': b'#!', 'include/fontconfig.h': b''},
+                           [{'_path': 'etc/fonts/fonts.conf', 'prefix_placeholder': PH, 'file_mode': 'text'},
+                            {'_path': 'lib/libfontconfig.so.1', 'prefix_placeholder': PH, 'file_mode': 'binary'},
+                            {'_path': 'bin/fc-cache', 'prefix_placeholder': PH, 'file_mode': 'text'}])
+        into, work = os.path.join(self.dir, 'new'), os.path.join(self.dir, 'work')
+        os.makedirs(work)
+        with mock.patch.object(D, '_unzstd', lambda pairs: [shutil.copy(a, b) for a, b in pairs]):
+            D.unpack(conda, into, '/opt/rsvg', work)
+        got = {os.path.relpath(os.path.join(d, n), into) for d, _, ns in os.walk(into) for n in ns}
+        self.assertEqual(got, {'etc/fonts/fonts.conf', 'lib/libfontconfig.so.1'})
+        with open(os.path.join(into, 'etc', 'fonts', 'fonts.conf')) as fh:
+            self.assertEqual(fh.read(), '<dir>/opt/rsvg/fonts</dir>')
+        with open(os.path.join(into, 'lib', 'libfontconfig.so.1'), 'rb') as fh:
+            self.assertEqual(fh.read().split(b'\0')[0], b'x/opt/rsvg/etc')
+        self.assertEqual(os.listdir(work), [])                     # the tar files go
+
+
+class Use(Folder):
+    def test_the_download_goes_first_on_path_once(self):
+        exe = self.file('librsvg/bin/rsvg-convert')
+        self.file(f'librsvg/{D.MARK}', b'x\n')
+        with mock.patch.object(D, 'RSVG_DIR', os.path.join(self.dir, 'librsvg')), \
+                mock.patch.dict(os.environ, {'PATH': '/usr/bin'}), mock.patch.object(D.osys, 'WINDOWS', False):
+            self.assertEqual(D.use(), exe)
+            D.use()
+            self.assertEqual(os.environ['PATH'], os.path.dirname(exe) + os.pathsep + '/usr/bin')
+            self.assertFalse(D.rsvg_current())                     # another stamp than the lock's
+
+    def test_without_it_nothing_changes(self):
+        with mock.patch.object(D, 'RSVG_DIR', os.path.join(self.dir, 'none')), mock.patch.dict(os.environ, {'PATH': '/usr/bin'}):
+            self.assertIsNone(D.use())
+            self.assertEqual(os.environ['PATH'], '/usr/bin')
+
+    def test_a_half_unpacked_one_does_not_count(self):
+        self.file('librsvg/bin/rsvg-convert')
+        with mock.patch.object(D, 'RSVG_DIR', os.path.join(self.dir, 'librsvg')), mock.patch.object(D.osys, 'WINDOWS', False):
+            self.assertIsNone(D.rsvg_convert())
+
+    def test_windows_lays_out_text_with_fontconfig(self):
+        with mock.patch.object(D, 'RSVG_DIR', os.path.join(self.dir, 'none')), mock.patch.object(D.osys, 'WINDOWS', True), \
+                mock.patch.dict(os.environ, {'PATH': 'C:/x'}):
+            os.environ.pop('PANGOCAIRO_BACKEND', None)
+            D.use()
+            self.assertEqual(os.environ['PANGOCAIRO_BACKEND'], 'fc')
+            os.environ['PANGOCAIRO_BACKEND'] = 'win32'             # one set by hand stays
+            D.use()
+            self.assertEqual(os.environ['PANGOCAIRO_BACKEND'], 'win32')
+        with mock.patch.object(D, 'RSVG_DIR', os.path.join(self.dir, 'none')), mock.patch.object(D.osys, 'WINDOWS', False), \
+                mock.patch.dict(os.environ, {}):
+            os.environ.pop('PANGOCAIRO_BACKEND', None)
+            D.use()
+            self.assertNotIn('PANGOCAIRO_BACKEND', os.environ)
+
+    def test_no_librsvg_for_another_system(self):
+        with mock.patch.object(D.platform, 'machine', return_value='arm64'), self.assertRaisesRegex(D.Failed, 'INSTALL'):
+            D.install_rsvg()
+
+
+class Fonts(Folder):
+    def test_where_a_user_s_fonts_go(self):
+        with mock.patch.dict(os.environ, {'XDG_DATA_HOME': '/x/share'}), mock.patch.object(D.osys, 'MACOS', False), \
+                mock.patch.object(D.osys, 'WINDOWS', False):
+            self.assertEqual(D.fonts_dir(), '/x/share/fonts/remapster')
+
+    def test_which_are_missing_by_fc_list(self):
+        said = 'Crimson Pro,Crimson Pro SemiBold\nNoto Serif\n'
+        with mock.patch.object(D.osys, 'WINDOWS', False), mock.patch.object(D.shutil, 'which', return_value='/bin/fc-list'), \
+                mock.patch.object(D.subprocess, 'run', return_value=mock.Mock(stdout=said)):
+            self.assertEqual(D.fonts_missing(), ['Uncial Antiqua'])
+
+    def test_installed_into_the_user_s_folder(self):
+        def get(url, digest, path):
+            self.assertIn(D.FONTS_COMMIT, url)
+            self.assertNotIn('[', url)                              # quoted
+            return self.file(os.path.relpath(path, self.dir))
+        with mock.patch.object(D, 'fonts_dir', return_value=os.path.join(self.dir, 'fonts')), \
+                mock.patch.object(D, 'get', side_effect=get), mock.patch.object(D.osys, 'WINDOWS', False), \
+                mock.patch.object(D.osys, 'MACOS', False), mock.patch.object(D.shutil, 'which', return_value=None):
+            self.assertEqual(D.install_fonts(), os.path.join(self.dir, 'fonts'))
+        self.assertEqual(sorted(os.listdir(os.path.join(self.dir, 'fonts'))), sorted(D.FONTS))
+
+
+class Command(unittest.TestCase):
+    def test_a_part_it_does_not_know(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            D.main(['everything'])
+
+    def test_each_part_says_what_it_did_and_a_failure_is_reported(self):
+        with mock.patch.object(D, 'install_fonts', return_value='/f'), \
+                mock.patch.object(D, 'install_rsvg', side_effect=D.Failed('no network')), \
+                contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(D.main(['fonts', 'rsvg']), 1)
+        self.assertIn('fonts: Crimson Pro, Uncial Antiqua in /f', out.getvalue())
+        self.assertIn('rsvg: no network', err.getvalue())
+
+
+class RecastCompiler(Folder):
+    """build-recast compiles with $CXX where it is set, else with the pinned zig c++, for any x86-64."""
+
+    def build(self, env):
+        src = os.path.join(self.dir, 'recastnavigation', 'Recast')
+        self.file('recastnavigation/Recast/Source/Recast.cpp')
+        os.makedirs(os.path.join(src, 'Include'), exist_ok=True)
+        with mock.patch.object(bake, 'RECAST_DIR', os.path.join(self.dir, 'recastnavigation')), \
+                mock.patch.object(bake, 'BAKE_BIN', os.path.join(self.dir, 'bin', 'bake')), \
+                mock.patch.dict(os.environ, env), mock.patch.object(bake.subprocess, 'run') as run:
+            bake.build_recast(force=True)
+        return run.call_args[0][0]
+
+    def test_zig_without_cxx(self):
+        with mock.patch.dict(os.environ, {'UV': '/opt/uv'}):
+            os.environ.pop('CXX', None)
+            cmd, zig = self.build({}), D.zig_cxx()
+        self.assertEqual(cmd[:len(zig) + 1], [*zig, '-mcpu=baseline'])
+        self.assertIn('-ffp-contract=off', cmd)
+
+    def test_cxx_wins(self):
+        cmd = self.build({'CXX': '/usr/bin/g++'})
+        self.assertEqual(cmd[0], '/usr/bin/g++')
+        self.assertNotIn('ziglang', ' '.join(cmd))
+        self.assertIn('-ffp-contract=off', cmd)
+
+
+if __name__ == '__main__':
+    unittest.main()
