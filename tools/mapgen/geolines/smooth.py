@@ -1,5 +1,7 @@
 """Pieces of a natural line made into one drawn line: joined where they go on into each other, the saw-tooth taken out,
 its curve and its corners kept (the ray tracer's last steps)."""
+import heapq
+
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -119,19 +121,75 @@ def despike(P, closed):
     """P without its spikes: a point where the line turns back (more than SPIKE_DEG) between two segments under
     SPIKE px (the rim stepping round one triangle and back)."""
     P = np.asarray(P)
-    changed = True
-    while changed and len(P) > (3 if closed else 2):
-        changed = False
-        n = len(P)
-        for k in range(n) if closed else range(1, n - 1):
-            a, b, c = P[k - 1, :2], P[k, :2], P[(k + 1) % n, :2]
-            u, v = b - a, c - b
-            lu, lv = np.hypot(*u), np.hypot(*v)
-            if lu < SPIKE and lv < SPIKE and np.dot(u, v) < np.cos(np.radians(SPIKE_DEG)) * lu * lv:
-                P = np.delete(P, k, 0)
-                changed = True
-                break
-    return P
+    n, least = len(P), 3 if closed else 2
+    if n <= least:
+        return P
+    cos = np.cos(np.radians(SPIKE_DEG))
+    X = P[:, :2]
+
+    def spike(i, j, k):
+        u, v = X[j] - X[i], X[k] - X[j]
+        lu, lv = np.hypot(*u), np.hypot(*v)
+        return lu < SPIKE and lv < SPIKE and np.dot(u, v) < cos * lu * lv
+    # every point that may be one, at once (with a margin for rounding); then the first is taken out until none is left
+    U, V = X - np.roll(X, 1, 0), np.roll(X, -1, 0) - X
+    lu, lv = np.hypot(U[:, 0], U[:, 1]), np.hypot(V[:, 0], V[:, 1])
+    may = (lu < SPIKE + 1e-6) & (lv < SPIKE + 1e-6) & (np.einsum('ij,ij->i', U, V) < cos * lu * lv + 1e-6)
+    if not closed:
+        may[[0, -1]] = False
+    before, after = np.arange(n) - 1, np.arange(n) + 1       # who is beside whom, as points go
+    before[0], after[-1] = n - 1, 0
+    todo = np.flatnonzero(may).tolist()                      # a heap: the lowest first
+    first, last, gone = 0, n - 1, np.zeros(n, bool)
+    while todo and n > least:
+        k = heapq.heappop(todo)
+        if gone[k] or (not closed and k in (first, last)) or not spike(before[k], k, after[k]):
+            continue
+        a, b = int(before[k]), int(after[k])
+        gone[k] = True
+        n -= 1
+        after[a], before[b] = b, a
+        heapq.heappush(todo, a)                              # only its neighbours turn another way now
+        heapq.heappush(todo, b)
+    return P[~gone]
+
+
+def _windows(s, pinned, total, width):
+    """(points (K,), their windows (K, M), the windows' sizes (K,)), widest first: for every point not pinned the points
+    within `width` along the line (positions s; total: a closed line's length, else None), in index order, up to the
+    nearest pin either side. Only the first `size` of a window's row count."""
+    n = len(s)
+    free = np.flatnonzero(~pinned)
+    if not len(free):
+        return free, np.zeros((0, 0), int), free
+    reach = width + 1e-6                                     # a little wide here: the test below is the exact one
+    if total is None:
+        t, own = s, np.arange(n)
+    else:                                                    # the loop laid out three times: windows run over its seam
+        t, own = np.r_[s - total, s, s + total], np.tile(np.arange(n), 3)
+    lo, hi = np.searchsorted(t, s[free] - reach, 'left'), np.searchsorted(t, s[free] + reach, 'right')
+    if (hi - lo).max() >= n:                                 # shorter than a window: every point, once
+        t, own, lo, hi = s, np.arange(n), np.zeros(len(free), int), np.full(len(free), n)
+    found = []
+    for i in range(0, len(free), 4096):
+        k, l, h = free[i:i + 4096], lo[i:i + 4096], hi[i:i + 4096]
+        at = l[:, None] + np.arange((h - l).max())
+        w = at < h[:, None]
+        q = own[np.minimum(at, len(own) - 1)]
+        ds = s[q] - s[k][:, None]
+        if total is not None:
+            ds = (ds + total / 2) % total - total / 2
+        w &= np.abs(ds) <= width
+        # never average across a pinned point: the window stops at the nearest pins either side
+        pin = w & pinned[q]
+        w &= ds >= np.where(pin & (ds < 0), ds, -np.inf).max(1)[:, None]
+        w &= ds <= np.where(pin & (ds > 0), ds, np.inf).min(1)[:, None]
+        found.append((k, np.sort(np.where(w, q, n), 1), w.sum(1)))        # n: not in the window, sorted last
+    most = max(int(m.max()) for _, _, m in found)
+    q = np.concatenate([np.pad(q[:, :most], ((0, 0), (0, max(most - q.shape[1], 0)))) for _, q, _ in found])
+    m = np.concatenate([m for _, _, m in found])
+    o = np.argsort(-m, kind='stable')
+    return free[o], q[o], m[o]
 
 
 def smooth(ln, step=1.0, width=SMOOTH):
@@ -140,49 +198,35 @@ def smooth(ln, step=1.0, width=SMOOTH):
     px. A straight run stays straight, a corner sharp, a curve a curve. None for a loop with nothing left."""
     P = despike(ln.pts, ln.closed)
     closed = ln.closed
-    if closed and len(P) < 3:
+    if closed and (len(P) < 3 or not np.ptp(P[:, :2], 0).any()):     # nothing left, or all on one spot
         return None
     pin = _corners(P[:, :2], closed)
     if not closed:
         pin[[0, -1]] = True
     # resample every `step` px, keeping the original points
     R = np.vstack([P, P[:1]]) if closed else P
-    pts, pinned = [], []
-    for k in range(len(R) - 1):
-        a, b = R[k], R[k + 1]
-        L = float(np.hypot(*(b - a)[:2]))
-        n = max(1, int(np.ceil(L / step)))
-        t = np.arange(n) / n
-        pts.append(a + t[:, None] * (b - a))
-        pinned.append(np.r_[pin[k % len(P)], np.zeros(n - 1, bool)])
+    D = np.diff(R, axis=0)
+    n = np.maximum(np.ceil(np.hypot(D[:, 0], D[:, 1]) / step), 1).astype(int)
+    at = np.repeat(np.arange(len(D)), n)
+    first = np.cumsum(n) - n
+    t = (np.arange(len(at)) - first[at]) / n[at]
+    Q = R[at] + t[:, None] * D[at]
+    S = np.zeros(len(Q), bool)
+    S[first] = pin[:len(D)]
     if not closed:
-        pts.append(R[-1:])
-        pinned.append(np.array([True]))
-    Q, S = np.vstack(pts), np.concatenate(pinned)
+        Q, S = np.vstack([Q, R[-1:]]), np.r_[S, True]
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.vstack([Q, Q[:1]]) if closed else Q, axis=0)[:, :2], axis=1))]
     total = s[-1]
     s = s[:len(Q)]
     piv = np.flatnonzero(S)
-    win = []
-    for k in range(len(Q)):
-        if S[k]:
-            continue
-        ds = s - s[k]
-        if closed:
-            ds = (ds + total / 2) % total - total / 2
-        w = np.abs(ds) <= width
-        # never average across a pinned point: the window stops at the nearest pins either side
-        if len(piv):
-            dp = ds[piv]
-            lo = dp[dp < 0].max(initial=-np.inf)
-            hi = dp[dp > 0].min(initial=np.inf)
-            w &= (ds >= lo) & (ds <= hi)
-        win.append((k, np.flatnonzero(w)))
     out = Q.copy()
-    for _ in range(PASSES):
-        prev = out.copy()
-        for k, w in win:
-            out[k] = prev[w].mean(0)
+    k, w, m = _windows(s, S, total if closed else None, width)
+    having = np.searchsorted(-m, -np.arange(w.shape[1]), 'left')     # how many windows have a j-th point
+    for _ in range(PASSES if len(k) else 0):
+        acc = out[w[:, 0]]
+        for j in range(1, w.shape[1]):
+            acc[:having[j]] += out[w[:having[j], j]]
+        out[k] = acc / m[:, None]
     keep = C._dp_pinned(np.vstack([out, out[:1]]) if closed else out, CHORD, piv)
     if closed:
         keep = keep[keep < len(out)]

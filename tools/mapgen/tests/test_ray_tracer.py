@@ -51,6 +51,38 @@ def world_y(ln):
     return -(ln.pts[:, 1] / 4 + FRAME['record']['off_y'])
 
 
+class CliffStep(unittest.TestCase):
+    """_drops and _edge take all rays at once and answer as one ray after another does."""
+
+    def test_as_one_by_one(self):
+        r = np.random.default_rng(2)
+        want, s = Tracing(), np.arange(1, 13) * RT.STEP
+        n, ppy = 3000, 3.2
+        down, at_floor = r.random((n, 12)) < 0.2, r.random((n, 12)) < 0.15
+        P, a = r.uniform(5, 2040, (n, 2)), r.uniform(0, 2 * np.pi, n)
+        N, least = np.stack([np.cos(a), np.sin(a)], 1), r.uniform(0, 1, n)
+        hmap = np.where(r.random((2048, 2048)) < 0.1, np.nan, r.uniform(0, 3, (2048, 2048))).astype(np.float32)
+        rows, found = [], []
+        for i in range(n):
+            if not down[i].any():
+                continue
+            k = int(np.flatnonzero(down[i])[0])
+            last = np.flatnonzero(at_floor[i, :k])
+            s0 = s[last[-1]] if len(last) else 0.0
+            if at_floor[i, k:k + int(round(RT.HOLE / RT.STEP)) + 1].any() or s[k] - s0 > want.cliff_ease_yalm:
+                continue
+            rows.append((i, s0, s[k]))
+            u = np.arange(s0, s[k] + 1e-9, 1 / ppy)
+            q = P[i] + (u * ppy)[:, None] * N[i]
+            gone = ~(hmap[np.clip(q[:, 1].astype(int), 0, 2047), np.clip(q[:, 0].astype(int), 0, 2047)] >= least[i])
+            found.append(u[np.argmax(gone)] if gone.any() else None)
+        i, s0, sk = RT._drops(down, at_floor, s, want)
+        self.assertEqual(list(zip(i.tolist(), s0.tolist(), sk.tolist())), rows)
+        t, ok = RT._edge(hmap, P[i], N[i], least[i], s0, sk, ppy)
+        self.assertEqual([x if y else None for x, y in zip(t.tolist(), ok.tolist())], found)
+        self.assertTrue(len(rows) > 500 and None in found and any(x is not None for x in found))
+
+
 class Bank(unittest.TestCase):
     """A plateau 5 yalm high over ground, a curving bank between, floor on both."""
 

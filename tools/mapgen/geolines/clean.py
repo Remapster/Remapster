@@ -328,6 +328,29 @@ def _solid(path, chord, is_floor, h):
     return not is_floor(np.array([[p.x, p.y]]), np.array([h]))[0]
 
 
+def _column_starts(P, closed, path_max, turn):
+    """The vertices after which a column's detour may start (_column_at's first tests, with a little to spare): within
+    `path_max` px of path the line goes on nearly as it came, or at a corner of 90 +- `turn` degrees."""
+    n = len(P)
+    D = np.roll(P[:, :2], -1, axis=0) - P[:, :2]                             # segment k: from point k to the next
+    L = np.hypot(D[:, 0], D[:, 1])
+    at = np.r_[0.0, np.cumsum(np.r_[L, L])]
+    i = np.arange(n) if closed else np.arange(1, n - 2)
+    out = np.zeros(n, bool)
+    for step in range(2, n - 1):
+        i = i[at[i + step] - at[i + 1] <= path_max + 1e-6]      # the detour's first side is not counted there either
+        if not closed:
+            i = i[i + step < n - 1]
+        if not len(i):
+            break
+        a, b = D[i - 1], D[(i + step) % n]
+        ang = np.degrees(np.arccos(np.clip((a * b).sum(1) / np.maximum(L[i - 1] * L[(i + step) % n], 1e-300), -1, 1)))
+        hit = (ang <= 3.0 + 1e-6) | (np.abs(ang - 90) <= turn + 1e-6)
+        out[i[hit]] = True
+        i = i[~hit]
+    return out
+
+
 def _column_at(P, i, closed, is_floor, deep, path_max, turn):
     """(new points, 'flat' or 'corner') when a column detour starts after vertex i, else None."""
     n = len(P)
@@ -391,12 +414,16 @@ def columns(lines, is_floor, deep=COLUMN_DEEP, path_max=COLUMN_PATH, turn=COLUMN
     for ln in lines:
         P = ln.pts
         i = 0 if ln.closed else 1
+        starts = None
         while len(P) >= 4 and i < (len(P) if ln.closed else len(P) - 2):
-            r = _column_at(P, i, ln.closed, is_floor, deep, path_max, turn)
+            if starts is None:
+                starts = _column_starts(P, ln.closed, path_max, turn)
+            r = _column_at(P, i, ln.closed, is_floor, deep, path_max, turn) if starts[i] else None
             if r is None:
                 i += 1
                 continue
             P, kind = r
+            starts = None
             flat += kind == 'flat'
             corner += kind == 'corner'
         out.append(Line(P, ln.closed))
@@ -426,20 +453,15 @@ def columns(lines, is_floor, deep=COLUMN_DEEP, path_max=COLUMN_PATH, turn=COLUMN
 def _samples(ln, step=1.0):
     """(points (K,3), arc length (K,), direction (K,2)) along a line every `step` px, the vertices included."""
     R = ln.ring()
-    pts, s, dirs = [], [], []
-    acc = 0.0
-    for a, b in zip(R[:-1], R[1:]):
-        L = float(np.hypot(*(b - a)[:2]))
-        n = max(1, int(np.ceil(L / step)))
-        t = np.arange(n) / n
-        pts.append(a + t[:, None] * (b - a))
-        s.append(acc + t * L)
-        dirs.append(np.tile((b - a)[:2] / max(L, 1e-12), (n, 1)))
-        acc += L
-    pts.append(R[-1:])
-    s.append([acc])
-    dirs.append(dirs[-1][-1:])
-    return np.vstack(pts), np.concatenate(s), np.vstack(dirs)
+    d = np.diff(R, axis=0)
+    L = np.hypot(d[:, 0], d[:, 1])
+    n = np.maximum(1, np.ceil(L / step).astype(int))
+    first = np.cumsum(n) - n
+    k = np.repeat(np.arange(len(n)), n)
+    t = (np.arange(len(k)) - first[k]) / n[k]
+    dirs = (d[:, :2] / np.maximum(L, 1e-12)[:, None])[np.r_[k, k[-1:]]]
+    acc = np.r_[0.0, np.cumsum(L)]
+    return np.vstack([R[k] + t[:, None] * d[k], R[-1:]]), np.r_[acc[k] + t * L[k], acc[-1]], dirs
 
 
 def _cut(ln, s0, s1):
@@ -528,39 +550,41 @@ def duplicates(lines, is_floor, probe, min_win, beside=BESIDE, reach=None):
     tree = shapely.STRtree(segs)
     cos_par = np.cos(np.radians(PARALLEL_DEG))
     samp = [_samples(ln) for ln in lines]
-    near = {}       # line i -> per side-by-side sample: sample index, partner line, away unit vector, midpoint, foot arc
-    for i, (P, s, D) in enumerate(samp):
-        si, sj = tree.query(shapely.points(P[:, :2]), predicate='dwithin', distance=beside if reach is None else reach)
-        o = own[sj]
-        d = (B[sj] - A[sj])[:, :2]
-        L = np.maximum(np.linalg.norm(d, axis=1), 1e-12)
-        t = np.clip(np.einsum('ij,ij->i', P[si, :2] - A[sj, :2], d) / L ** 2, 0, 1)
-        # a line folding back beside itself pairs with itself where the way round along it is more than BESIDE and
-        # more than twice the way across (along a straight run the two are equal); its later part gives way
-        ds = s[si] - (seg_s[sj] + t * L)
-        if lines[i].closed:
-            ds = np.where(np.abs(ds) > lens[i] / 2, ds - np.sign(ds) * lens[i], ds)
-        across = np.linalg.norm(P[si, :2] - (A[sj, :2] + t[:, None] * d), axis=1)
-        m = (o != i) | ((ds > beside) & (ds > 2 * across))
-        par = np.abs(np.einsum('ij,ij->i', D[si], d)) / L >= cos_par
-        m &= par
-        si, sj, o, d, L, t, ds = si[m], sj[m], o[m], d[m], L[m], t[m], ds[m]
-        if not len(si):
-            continue
-        foot = A[sj, :2] + t[:, None] * d
-        away = P[si, :2] - foot
-        al = np.linalg.norm(away, axis=1)
-        away = np.where(al[:, None] > 1e-6, away / np.maximum(al, 1e-12)[:, None], 0.0)
-        near[i] = (si, o, away, (P[si, :2] + foot) / 2, s[si] - ds)
+    # every line's samples at once: per side-by-side pair the sample, the partner line, away unit vector, midpoint, foot arc
+    P, s, D = (np.concatenate(x) for x in zip(*samp))
+    count = np.array([len(x[1]) for x in samp])
+    base = np.cumsum(count) - count
+    me = np.repeat(np.arange(len(lines)), count)
+    closed = np.array([ln.closed for ln in lines])
+    si, sj = tree.query(shapely.points(P[:, :2]), predicate='dwithin', distance=beside if reach is None else reach)
+    i, o = me[si], own[sj]
+    d = (B[sj] - A[sj])[:, :2]
+    L = np.maximum(np.linalg.norm(d, axis=1), 1e-12)
+    t = np.clip(np.einsum('ij,ij->i', P[si, :2] - A[sj, :2], d) / L ** 2, 0, 1)
+    # a line folding back beside itself pairs with itself where the way round along it is more than BESIDE and
+    # more than twice the way across (along a straight run the two are equal); its later part gives way
+    ds = s[si] - (seg_s[sj] + t * L)
+    ds = np.where(closed[i] & (np.abs(ds) > lens[i] / 2), ds - np.sign(ds) * lens[i], ds)
+    foot = A[sj, :2] + t[:, None] * d
+    across = np.linalg.norm(P[si, :2] - foot, axis=1)
+    m = (o != i) | ((ds > beside) & (ds > 2 * across))
+    m &= np.abs(np.einsum('ij,ij->i', D[si], d)) / L >= cos_par
+    si, i, o, foot, ds = si[m], i[m], o[m], foot[m], ds[m]
+    away = P[si, :2] - foot
+    al = np.linalg.norm(away, axis=1)
+    away = np.where(al[:, None] > 1e-6, away / np.maximum(al, 1e-12)[:, None], 0.0)
     # how well each line faces floor against each partner
-    face, solid = {}, {}
-    for i, (si, o, away, mid, _) in near.items():
-        P = samp[i][0]
-        f = is_floor(P[si, :2] + away * probe, P[si, 2]) & (np.abs(away).sum(1) > 0)
-        between = is_floor(mid, P[si, 2])
-        for j in np.unique(o):
-            face[(i, j)] = float(f[o == j].mean())
-            solid[(i, j)] = float(1 - between[o == j].mean())
+    f = is_floor(P[si, :2] + away * probe, P[si, 2]) & (np.abs(away).sum(1) > 0) if len(si) else np.zeros(0, bool)
+    between = is_floor((P[si, :2] + foot) / 2, P[si, 2]) if len(si) else f
+    pair, inv, cnt = np.unique(i * len(lines) + o, return_inverse=True, return_counts=True)
+    keys = [(int(k // len(lines)), int(k % len(lines))) for k in pair]
+    face = dict(zip(keys, (np.bincount(inv, f, len(pair)) / cnt).tolist()))
+    solid = dict(zip(keys, (1 - np.bincount(inv, between, len(pair)) / cnt).tolist()))
+    ends = np.searchsorted(i, np.arange(len(lines) + 1))
+    foot_s = s[si] - ds         # once, not per line: the slices below keep the whole array
+    near = {int(k): (si[ends[k]:ends[k + 1]] - base[k], o[ends[k]:ends[k + 1]],
+                     foot_s[ends[k]:ends[k + 1]]) for k in np.unique(i)}
+
     def loses(i, j):
         short, long_ = (i, j) if (lens[i], -i) < (lens[j], -j) else (j, i)
         flip = (solid.get((short, long_), 0.0) >= 0.5 and lens[short] >= min_win
@@ -573,7 +597,7 @@ def duplicates(lines, is_floor, probe, min_win, beside=BESIDE, reach=None):
         if i not in near:
             out.append(ln)
             continue
-        si, o, *_, foot_s = near[i]
+        si, o, foot_s = near[i]
         P, s, _ = samp[i]
         shadow = np.zeros(len(P), bool)
         for j in np.unique(o):
@@ -852,17 +876,20 @@ def _tees(lines, level_dh=LEVEL_DH):
         for p in ln.pts:
             use[_key(p)] = use.get(_key(p), 0) + 1
     made = 0
+    tree = None                                              # of all segments, until an end is moved
     for i in range(len(lines)):
         if lines[i].closed:
             continue
         for e in (0, -1):
-            segs, own, A, B = _segments(lines)
-            first = np.r_[0, np.flatnonzero(np.diff(own)) + 1]
             P = lines[i].pts
             if use[_key(P[e])] > 1:                          # already a point of another line (or of its own)
                 continue
+            if tree is None:
+                segs, own, A, B = _segments(lines)
+                first = np.r_[0, np.flatnonzero(np.diff(own)) + 1]
+                tree = shapely.STRtree(segs)
             best = None
-            for sj in shapely.STRtree(segs).query(shapely.Point(P[e, :2]), predicate='dwithin', distance=TEE):
+            for sj in tree.query(shapely.Point(P[e, :2]), predicate='dwithin', distance=TEE):
                 j = own[sj]
                 if j == i:
                     continue
@@ -889,6 +916,7 @@ def _tees(lines, level_dh=LEVEL_DH):
             lines[i] = Line(P, False, lines[i].h)
             use[_key(foot)] = use.get(_key(foot), 0) + 2
             made += 1
+            tree = None
     return made
 
 

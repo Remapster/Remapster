@@ -216,13 +216,33 @@ def clutter(lines, natural, walk, ppy, want=Tracing(), keep=()):
     return list(small)
 
 
+ROUND = 0.06         # px: how far a buffer of 3 px may be off a true one: its arcs are chords (0.015), and GEOS takes a
+#                      line's bends under 1% of the distance away before it draws one (0.03)
+
+
 def beside(lines, natural, px=3.0):
     """Per line: whether half of it or more runs within px of a natural line."""
-    if not natural:
+    if not lines or not natural:
         return np.zeros(len(lines), bool)
-    u = shapely.unary_union([shapely.LineString(ln.ring()[:, :2]) for ln in natural]).buffer(px)
-    return np.array([shapely.LineString(ln.ring()[:, :2]).intersection(u).length >= 0.5 * ln.length() for ln in lines],
-                    bool)
+    segs, _, A, B = C._segments(natural)
+    g = [shapely.LineString(ln.ring()[:, :2]) for ln in lines]
+    who, seg = shapely.STRtree(segs).query(g, predicate='dwithin', distance=px + ROUND)
+    out = np.zeros(len(lines), bool)
+    whole = None                                             # the buffer round all natural lines: slow, and rarely needed
+    for i in np.unique(who):                                 # only the pieces near the line
+        k = np.sort(seg[who == i])
+        on = np.any(A[k[1:]] != B[k[:-1]], axis=1) | (np.diff(k) > 1)       # where the next piece is not the next segment
+        near = [shapely.LineString(np.vstack([A[q, :2], B[q[-1:], :2]])) for q in np.split(k, np.flatnonzero(on) + 1)]
+        half = 0.5 * lines[i].length()
+
+        def runs(px):
+            return g[i].intersection(shapely.unary_union(shapely.buffer(near, px))).length >= half
+        out[i] = runs(px - ROUND)
+        if not out[i] and runs(px + ROUND):                  # so near the limit that the arcs' chords decide
+            if whole is None:
+                whole = shapely.unary_union([shapely.LineString(ln.ring()[:, :2]) for ln in natural]).buffer(px)
+            out[i] = g[i].intersection(whole).length >= half
+    return out
 
 
 def _besides(new, lines, owner, but, s):

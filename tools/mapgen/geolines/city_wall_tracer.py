@@ -11,6 +11,7 @@ own foot): deeper lines are hidden under the floor above, and a bank's foot on t
 It keeps straight walls straight and corners sharp. On natural ground (a bank, a cliff, roots) its meetings come and
 go, and ray_tracer.py draws those walls instead; walls.layer_lines puts the two together.
 """
+import dataclasses
 import logging
 import time
 
@@ -91,58 +92,82 @@ def floors(layer):
     return D.Surfaces(layer.tri, _faces(layer)[0])
 
 
-def lines(layer, frame, want=Tracing()):
+@dataclasses.dataclass
+class Built:
+    """What a layer's triangles alone say, before its cut, water, settings and frame: the slow part of `lines`. The
+    layers of a map often have the same triangles and differ in the cut."""
+    m0: np.ndarray        # (M, 3) the meetings of floor and wall
+    m1: np.ndarray
+    lean: np.ndarray      # (M,) slope of the wall's face, degrees
+    up: np.ndarray        # (M,) a wall stands WALL_UP over it
+    down: np.ndarray      # (M,) ... or, if not, the floor ends over a drop
+    m_floor: np.ndarray   # (M,) one of the two, and it has floor FLOOR_DEPTH in on a side
+    e0: np.ndarray        # (E, 3) the open edges with no wall over them
+    e1: np.ndarray
+    block: np.ndarray     # (E,) only a terrain block's end
+    e_floor: np.ndarray   # (E,) none, and it has floor FLOOR_DEPTH in on a side
+
+
+def _solids(layer):
+    return D.Surfaces(layer.tri, ~layer.alpha & (D.normals(layer.tri)[1] > 1e-6))
+
+
+def built(layer):
+    """The Built of a layer: of its `tri`, `alpha` and `scenery`."""
+    floor, wall = _faces(layer)
+    m = D.meetings(layer.tri, floor, wall)
+    walls, floors, solids = D.Walls(layer.tri, wall), D.Surfaces(layer.tri, floor), _solids(layer)
+
+    def some(mask, ask, *arrays):
+        """`mask`, where `ask` says yes too: it is asked only there."""
+        out = mask.copy()
+        out[mask] = ask(*(a[mask] for a in arrays))
+        return out
+    mid = (m.p0 + m.p1) / 2
+    up = D.standing(walls, mid[:, :2], mid[:, 2], WALL_UP)
+    down = some(~up, lambda p, q: D.ledge(floors, p, q, WALL_DOWN, WALL_UP), m.p0, m.p1)
+    m_floor = some(up | down, lambda p, q: D.floored(floors, p, q, FLOOR_DEPTH, FLOOR_BAND), m.p0, m.p1)
+    e0, e1 = D.open_edges(layer.tri, floor, solids, WALL_DOWN, WALL_UP)
+    e_mid = (e0 + e1) / 2
+    seen = ~D.standing(walls, e_mid[:, :2], e_mid[:, 2], WALL_UP)       # a rim running on under a wall is not seen
+    e0, e1 = e0[seen], e1[seen]
+    block = D.block_edges(e0, e1, solids, walls)
+    e_floor = some(~block, lambda p, q: D.floored(floors, p, q, FLOOR_DEPTH, FLOOR_BAND), e0, e1)
+    n, _ = D.normals(layer.tri[m.wall])
+    lean = np.degrees(np.arccos(np.clip(np.abs(n[:, 2]), 0, 1)))
+    return Built(m.p0, m.p1, lean, up, down, m_floor, e0, e1, block, e_floor)
+
+
+def lines(layer, frame, want=Tracing(), have=None):
     """(lines, stats, floors, solids, natural, lean) of one layer: the tracer's lines before the clean-up
     rounds, the detect.Surfaces of its floor and of all its surfaces, whether each line is natural, and the Lean of
-    its meetings. want: the layer's settings (Tracing.city are those that count here)."""
+    its meetings. want: the layer's settings (Tracing.city are those that count here). have: its Built, when known."""
     st = {}
     t0 = time.time()
 
     def lap(name):
         st.setdefault('t', {})[name] = round(time.time() - t0, 1)
         log.info('  %s %s: %.1f s', layer.name, name, time.time() - t0)
-    floor, wall = _faces(layer)
-    m = D.meetings(layer.tri, floor, wall)
-    st['meetings'] = len(m.p0)
-    lap('meetings')
-    keep = D.below_cut(layer, frame, m.p0) & D.below_cut(layer, frame, m.p1)
-    st['under_cut'] = int(keep.sum())
-    idx = np.flatnonzero(keep)
-    mid = (m.p0[idx] + m.p1[idx]) / 2
-    walls = D.Walls(layer.tri, wall)
-    up = D.standing(walls, mid[:, :2], mid[:, 2], WALL_UP)
-    st['standing'] = int(up.sum())
-    rest = idx[~up]
-    floors = D.Surfaces(layer.tri, floor)
-    down = D.ledge(floors, m.p0[rest], m.p1[rest], WALL_DOWN, WALL_UP)
-    st['ledge'] = int(down.sum())
-    keep[:] = False
-    keep[idx[up]] = True
-    keep[rest[down]] = True
-    st['tall'] = int(keep.sum())
-    solids = D.Surfaces(layer.tri, ~layer.alpha & (D.normals(layer.tri)[1] > 1e-6))
-    e0, e1 = D.open_edges(layer.tri, floor, solids, WALL_DOWN, WALL_UP)
-    e_mid = (e0 + e1) / 2
-    e_keep = D.below_cut(layer, frame, e0) & D.below_cut(layer, frame, e1) & \
-        ~D.standing(walls, e_mid[:, :2], e_mid[:, 2], WALL_UP)       # a rim running on under a wall is not seen
-    e0, e1 = e0[e_keep], e1[e_keep]
-    block = D.block_edges(e0, e1, solids, walls)
-    st['block_edges'] = int(block.sum())
-    e0, e1 = e0[~block], e1[~block]
-    st['open_edges'] = len(e0)
-    p0, p1 = np.vstack([m.p0[keep], e0]), np.vstack([m.p1[keep], e1])
-    n, _ = D.normals(layer.tri[m.wall[keep]])
-    lean = np.r_[np.degrees(np.arccos(np.clip(np.abs(n[:, 2]), 0, 1))), np.full(len(e0), 90.0)]   # face slope
-    ok = D.floored(floors, p0, p1, FLOOR_DEPTH, FLOOR_BAND)
-    p0, p1, lean = p0[ok], p1[ok], lean[ok]
-    st['bounds_floor'] = int(ok.sum())
+    g = have or built(layer)
+    lap('built')
+    floors_, solids = floors(layer), _solids(layer)
+    m_cut = D.below_cut(layer, frame, g.m0) & D.below_cut(layer, frame, g.m1)
+    e_cut = D.below_cut(layer, frame, g.e0) & D.below_cut(layer, frame, g.e1)
+    st['meetings'], st['under_cut'] = len(g.m0), int(m_cut.sum())
+    st['standing'], st['ledge'] = int((m_cut & g.up).sum()), int((m_cut & g.down).sum())
+    st['tall'] = st['standing'] + st['ledge']
+    st['block_edges'], st['open_edges'] = int((e_cut & g.block).sum()), int((e_cut & ~g.block).sum())
+    m, e = m_cut & g.m_floor, e_cut & g.e_floor
+    p0, p1 = np.vstack([g.m0[m], g.e0[e]]), np.vstack([g.m1[m], g.e1[e]])
+    lean = np.r_[g.lean[m], np.full(int(e.sum()), 90.0)]     # face slope
+    st['bounds_floor'] = len(p0)
     mid = (p0 + p1) / 2
     ok = ~buried(layer, frame, solids, mid, want)
     # a cliff that leans over its own foot covers the line at the foot, but not the ground the line bounds
     for q in D._sides(p0, p1, FLOOR_DEPTH)[1]:
         k = np.flatnonzero(~ok)
         side = np.c_[q[k], mid[k, 2]]
-        ok[k] = floors.near(q[k], mid[k, 2], FLOOR_BAND, FLOOR_BAND) & ~buried(layer, frame, solids, side, want)
+        ok[k] = floors_.near(q[k], mid[k, 2], FLOOR_BAND, FLOOR_BAND) & ~buried(layer, frame, solids, side, want)
     p0, p1, lean = p0[ok], p1[ok], lean[ok]
     st['not_buried'] = int(ok.sum())
     lap('tests')
@@ -161,7 +186,7 @@ def lines(layer, frame, want=Tracing()):
     def is_floor(q, h):
         r, sc = frame['record'], frame['s']
         w = np.stack([(q[:, 0] / 4 + r['off_x']) / sc, -(q[:, 1] / 4 + r['off_y']) / sc], 1)
-        return floors.near(w, h, FLOOR_BAND, FLOOR_BAND)
+        return floors_.near(w, h, FLOOR_BAND, FLOOR_BAND)
     lines, st['columns_flattened'], st['columns_cornered'] = C.columns(lines, is_floor)
     lap('columns')
     lines = C.collinear(lines)
@@ -169,7 +194,7 @@ def lines(layer, frame, want=Tracing()):
     lines, nat = sized(lines, ppy, ev.lines(lines), want.city_scale)
     st['sized'] = len(lines)
     st['natural'] = int(sum(nat))
-    return lines, st, floors, solids, nat, ev
+    return lines, st, floors_, solids, nat, ev
 
 
 class Lean:
