@@ -1,0 +1,124 @@
+{
+ "format": "remapster-findings/1",
+ "map": "151/4",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T10:51Z",
+   "reviewed": {
+    "decor.svg": "fec37801173eb0ee939fc0f9688d419d22edcd86",
+    "drawing.svg": "23cce0f904fbbfb95bf448d7fb7452c4d62e5d03",
+    "labels.json": "648646670c877fea49b5a8d24c234900fe8bf31d",
+    "map.svg": "f327c1f43e3896926b65e7648ec70c68678ced81"
+   },
+   "coverage": {
+    "G-5": "arena wall and long west ramp follow the texture; the buttresses under the ramp are not drawn",
+    "H-5": "corridor and dashed passage are right; the terrace edge is open over door _479, so the bridge seems to lead onto the terrace; the arena wall over the passage at y 656 is meant; the corridor's north end stops without thin sides",
+    "G-6": "west bridge, both ramps, spur and nests agree with heights and 3D; the open ledge ends at 933,708 and 925,722 are the foot and the head of the ramps, fine",
+    "H-6": "middle platform, bridges, spurs, steps and channels agree with the 3D view; the ends of ledge-1 are where the side steps run down, fine",
+    "G-7": "north-west room as on the game map, open to its passage at door _m75; clean",
+    "H-7": "trap room, trap floor mark and shrine sit on the texture; the lower corridor is dashed under the room and its closed north wall is right; label clear; hall and north-east room clean, open at _477, _47x and _m74",
+    "G-8": "west hall and south-west room match the game map, open at _m73; clean",
+    "H-8": "cross halls and south-east room match the game map, open at _m72; the small traced pillars are rightly left out; clean",
+    "H-9": "entrance corridor and its bend match the game map; the east end is open and fades as there; clean"
+   },
+   "summary": "The halls, their four rooms and the entrance corridor match the game map and the data, and the arena beyond it is drawn well from the pictures. One place misleads: the terrace edge is open above door _479, so the north bridge seems to climb onto the terrace. The rest is small: the buttresses under the long ramps are missing, and the corridor's north end does not fade like the east one."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "H-5/a4",
+   "box": [
+    980,
+    690,
+    1004,
+    702
+   ],
+   "ids": [
+    "ledge-tec48e",
+    "ledge-tab373"
+   ],
+   "severity": "med",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The terrace edge is open above door _479, so the north bridge seems to lead onto the terrace",
+   "text": "ledge-tec48e and ledge-tab373 stop at x 986 and x 998 at y 697, and the floor runs on between them. It reads as a level way from the middle platform onto the north terrace and its ramps. The terrace is at 72 yalm, the bridge below it at about 59.7: in the 3D view a wall about 12 yalm high stands there, with door _479 at its foot. The way goes under the terrace. Right: carry the terrace edge on across x 986 to 998 at about y 697 as one curve, solid, as the arena wall already crosses the same passage at y 656. Keep the passage below open and dashed (wall-ta9850, wall-4), and the bridge's sides as they are. The line is the edge of the upper floor, not a shut door; a door report on _479 is then expected.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "cartographer",
+   "cell": "G-5/d4",
+   "box": [
+    936,
+    676,
+    1048,
+    706
+   ],
+   "ids": [
+    "ledge-tb7ff7",
+    "ledge-t8f785"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The buttresses under the two long ramps are not drawn",
+   "text": "Under each long ramp solid rock buttresses stand out about 6 yalm into the arena, with alcoves between them (3D view from 975,725 to the north-west; both texture layers). They rise steeply from the ground at 56 yalm to the ramp, and the map shows plain floor there. Right: a simple outline of each, joined to ledge-tb7ff7 on the west side and to ledge-t8f785 on the east, a few points each, with the floor between them open. Traced pieces to start from: wall-t4c67d, wall-tf628e, wall-ta96d5. Also in: H-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "compose",
+   "cell": "H-5/a1",
+   "box": [
+    980,
+    574,
+    1004,
+    592
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The north corridor's open end has no thin fading sides",
+   "text": "At the east end of the entrance corridor (H-9) the walls run on as thin lines that fade. At the north end, over floor-2 (y 576 to 588), there are none: both walls stop square at y 588 and the floor beyond is one pale patch. Right: the same thin fading sides as at the east end.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
