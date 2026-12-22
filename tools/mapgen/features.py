@@ -24,10 +24,10 @@ from shapely.geometry import Point, Polygon
 
 from tools.gatherers.gatherers import RidLinks
 
-from . import collision
+from . import collision, zonefile
 from .bundle import feature, zone_dir
 from .frame import project, remapster_entry, zone_doc
-from .params import TOWNS, settings_path
+from .params import settings_path
 
 KINDS = {'_': 'door', 'z': 'zone_line', 'm': 'sub_area', '@': 'lift', 'e': 'event'}
 RESIDENTIAL = re.compile(r'^zm[rs]')
@@ -311,27 +311,18 @@ def inside_point(b, arrivals, floor_xy, frame, near_arrival=8.0, reach_r=3.0):
 
 # ---- ornaments ----------------------------------------------------------------------------------------------------
 
-def zone_kind(zone, client):
-    if zone in TOWNS:
-        return 'town'
-    return 'dungeon' if len(client.map_records().get(zone, [])) >= 3 else 'field'
-
-
 def exit_style(src_kind, dst_kind):
     if src_kind == 'town':
         return 'label.exit.city' if dst_kind == 'town' else 'label.exit.field'
     return 'label.exit'
 
 
-def label_block(angle, text, sub=None):
+def label_block(angle, text):
     a = math.radians(angle)
     dx, dy = math.cos(a), math.sin(a)
-    label = {'text': text, 'offset': [round(LABEL_DIST * dx, 1), round(LABEL_DIST * dy, 1)],
-             'align': 'left' if dx > 0.38 else ('right' if dx < -0.38 else 'center'),
-             'valign': 'top' if dy > 0.38 else ('bottom' if dy < -0.38 else 'middle'), 'wrap': LABEL_WRAP}
-    if sub is not None:
-        label['sub'] = sub
-    return label
+    return {'text': text, 'offset': [round(LABEL_DIST * dx, 1), round(LABEL_DIST * dy, 1)],
+            'align': 'left' if dx > 0.38 else ('right' if dx < -0.38 else 'center'),
+            'valign': 'top' if dy > 0.38 else ('bottom' if dy < -0.38 else 'middle'), 'wrap': LABEL_WRAP}
 
 
 def label_in_frame(o, frame, tokens, zone_name):
@@ -381,19 +372,15 @@ def exit_ornaments(frame, feats, client, repo='.'):
             first = min((f for _, f in g), key=lambda f: f['properties']['rid'])
             p = first['properties']
             angle = mean_angle([f['properties']['angle'] for _, f in g])
-            n_maps = len(zone_doc(dest, repo).get('maps', []))
-            sub = {'key': 'map.link.sub', 'args': {'n': 1}} if n_maps > 1 else None
             ref = ', '.join(sorted(f'{f["properties"]["rid"]}>{f["properties"]["dest_box"]}' for _, f in g))
             out.append({
                 'id': f'exit.zone_line:{p["rid"]}', 'type': 'exit',
                 'source': {'kind': 'generated', 'rule': 'exit.zone_line', 'key': f'rid:{ref}', 'confidence': 'high'},
                 'anchor': world_anchor(p), 'link': {'zone': dest},
-                'label': label_block(angle, {'key': 'zone.name', 'args': {'zone': dest}}, sub),
+                'label': label_block(angle, {'key': 'zone.name', 'args': {'zone': dest}}),
                 'arrow': {'angle': angle, 'length': ARROW_LEN, 'gap': ARROW_GAP},
-                'style': exit_style(src_kind, zone_kind(dest, client)),
+                'style': exit_style(src_kind, zonefile.LOOKS[zonefile.zone_look(dest, repo)]),
             })
-            if sub is not None:
-                out[-1]['comment'] = 'Arrival map number not resolved yet: check sub.args.n.'
     res = [f for f in zl if f['properties']['role'] == 'residential']
     for g in cluster([(f['geometry'].centroid, f) for f in res], CLUSTER_U):
         first = min((f for _, f in g), key=lambda f: f['properties']['rid'])

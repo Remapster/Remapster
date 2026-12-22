@@ -796,6 +796,7 @@ def run_setup(bundle, out, repo='.', heavy=contextlib.nullcontext):
     finally:
         SN.put(bundle, setup=None)
     out.append(f'setup: frame to brief in {time.time() - t0:.0f} s')
+    out += zonefile.style_lines(bundle)
 
 
 def run(bundle, repo='.', launcher=None, pin=True, done=None, by='coordinator', heavy=None, person=False, lean=False):

@@ -49,17 +49,30 @@ def grids(s):
     return {'height': g, 'texture': g * m}
 
 
+def drawn(bundle):
+    """The frame.json of a map that has a drawing, else None: a map takes its type and wading from zone.json when it is drawn
+    from the start, and keeps them until `mapgen fresh` drops the drawing."""
+    if bundle.exists('frame.json') and os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
+        return bundle.frame()
+    return None
+
+
 def build(bundle, client, repo='.'):
     t0 = time.time()
     zone, map_id = zonefile.resolve(bundle.map, repo)
     rec, entry = find_record(client, zone, map_id, repo), zonefile.entry(bundle.map, repo)
     n_records = len(client.map_records().get(zone, []))
-    params = P.effective(bundle.map, zone, n_records, repo)
+    old = drawn(bundle)
+    params = P.effective(bundle.map, zone, n_records, repo, old)
+    kind, look, _ = zonefile.style_of(bundle.map, repo)
+    style = {k: old[k] for k in ('type', 'look') if k in old} if old else \
+        {'type': kind, **({'look': look} if kind == zonefile.BATTLEFIELD else {})}
     bx, bn = world_bounds(rec.scale, rec.off_x, rec.off_y, params['bounds_margin_yalm'])
     frame = {
         'format': 'remapster-mapframe/1',
         'map': bundle.map, 'zone': zone, 'map_id': rec.map_id,
         'remapster_map': entry.get('remapster'),  # its place in the addon's metadata/zones, or None (zone.json)
+        **style,                                  # none on a map drawn before there were types
         'record': {'scale': rec.scale, 'off_x': rec.off_x, 'off_y': rec.off_y, 'file_id': rec.file_id},
         'record_found_by': entry.get('linked_by') or 'map id',
         's': rec.scale / 5,
