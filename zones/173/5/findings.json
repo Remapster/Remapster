@@ -1,0 +1,151 @@
+{
+ "format": "remapster-findings/1",
+ "map": "173/5",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-22T10:06Z",
+   "reviewed": {
+    "decor.svg": "b58bdfc74879ddc99437b37d623bf5b8ed23ad9c",
+    "drawing.svg": "4e59aff8cbd2d48e6bb14b92439c4e161ed6fdd6",
+    "labels.json": "9f8c1f7dec3124f9762a176a86e10f15c20d807f",
+    "map.svg": "b87f657c2930efabda0f0c0c5c20d5cb7be84e59"
+   },
+   "coverage": {
+    "C-4": "exit arrow starts at the end of the drawn way and points west as in the game's map; the bend north past the zone line is left out, as the game's map does",
+    "D-4": "both walls follow the tunnel, the exit is open; the drops reported at x 402 lie past the zone line",
+    "D-5": "tunnel walls follow the rock edge, clean",
+    "E-5": "junction open on all three sides, walls on the rock edge",
+    "F-5": "dead-end chamber has the shape of the data and the game's map",
+    "E-6": "tunnel walls clean, way south open",
+    "F-6": "west pool fills the space between shore and rock, as on the game's map; walls join at the pool",
+    "G-5": "west side of the north room, on the rock edge",
+    "H-5": "round head of the north room; the drops reported there are the foot of the rock beside the drawn wall",
+    "G-6": "north pool fills to the rock, shape as in the data and the game's map",
+    "H-6": "shore meets the south wall, the tunnel leaves the room open",
+    "E-7": "south-west corner of the pool room, wall on the rock edge",
+    "F-7": "pool room opens east into the tunnel, both walls join; the drops reported at x 696 to 720 are the rock foot beside the drawn wall",
+    "G-7": "tunnel bends south, walls clean",
+    "H-7": "north tunnel turns east, walls on the rock edge",
+    "G-8": "slope down to the pool junction is walkable, no line needed",
+    "H-8": "junction open three ways; the pools stand where the pictures show water, with way round them",
+    "I-7": "junction open west, east and south; walls on the rock edge",
+    "J-7": "tunnel turns south, clean; the drops reported there are the rock foot beside the drawn walls",
+    "I-8": "slope and the pool as in the pictures, the shore keeps clear of both walls",
+    "J-8": "tunnel with its bulge west, as in the data and the game's map",
+    "K-8": "north-east side tunnel with its small nook, as in the data",
+    "J-9": "wide hall, open north, west and east; the low terraces inside are gentle slopes and need no line",
+    "K-9": "east end of the hall and the way north-east, walls on the rock edge",
+    "L-8": "dead end, closed all round, shape as in the data and the game's map",
+    "F-9": "west end of the cavern; the black hole high in the rock is rightly left out",
+    "F-10": "cavern's west wall; the holes at about 7 to 11 yalms are out of reach and rightly left out",
+    "G-9": "north wall of the cavern simplified over the fungus shelves, pool as in the pictures",
+    "G-10": "south wall and the pools as in layer cavern; the holes south of it (drop reported at y 1270) are left out rightly",
+    "H-9": "rock bridge over the cavern: solid edges, cavern wall dashed below, all lines join; floor below has the same tone as the deck, see the low finding",
+    "H-10": "south end of the bridge joins the same way; the hole south of the pool is rightly left out",
+    "I-9": "cavern climbs east into the hall as a walkable slope, rightly with no line across it",
+    "I-10": "cavern's south-east corner, walls closed and on the rock edge",
+    "H-11": "T junction open three ways, the pools leave a way past them",
+    "G-11": "chamber, large pool and clam are right (door _4t3 is that clam, no opening needed); the holes are high in the rock and rightly left out; the shore of the south pool touches the wall, see the low finding",
+    "I-11": "south tunnel and its two pools as in the pictures, the way between them is open",
+    "I-12": "open south end: the faded floor hardly shows and has no side lines, see the low finding for compose"
+   },
+   "summary": "The map is right and a player can find every way: the tunnels, both pool rooms, the cavern under the rock bridge and the south chamber match the data and the game's map, every junction is open and the exit is labelled. Only blemishes are left: the cavern has the same tone as the bridge over it, one pool touches its wall, and the open south end has no side lines."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "agent": "cartographer",
+   "cell": "H-9/d4",
+   "box": [
+    1032,
+    1168,
+    1080,
+    1236
+   ],
+   "ids": [
+    "floor-9",
+    "floor-10"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "the cavern under the rock bridge has the same tone as the deck",
+   "text": "The deck lies at about 4.7 yalm and the cavern floor under it at about -1.4, but both are drawn in the same tone, so only the dashed walls tell a player that the tunnel passes over the cavern. mg tone shows one step of tone at 15 yalm under the main floor (9.8), which the cavern (11 under it) does not reach. Right would be a cavern one step darker than the deck, with the deck and the tunnels plain: try a main height of about 14.5 to 15 with mg tone and look at the preview. If that makes the slopes or the other tunnels read worse, leave it as it is. Also in: H-10, G-9, G-10, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "agent": "cartographer",
+   "cell": "G-11/d4",
+   "box": [
+    900,
+    1432,
+    932,
+    1456
+   ],
+   "ids": [
+    "wall-17"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "the shore of the small south pool touches the chamber's wall",
+   "text": "The lower right edge of wall-17 runs into the wall near (922, 1449), where the wall comes up to a corner; the handoff small-pools-moved says shore and wall should not touch. Right would be 2 to 3 px of floor between the two lines: move the lower right points of wall-17 up and left, or the whole pool up by about 3 px while it stays clear of the clam at (908, 1426). The decorator's water.pool-17 has to follow the new shore.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "agent": "compose",
+   "cell": "I-12/d1",
+   "box": [
+    1168,
+    1466,
+    1206,
+    1496
+   ],
+   "ids": [
+    "floor-14"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "the way beyond the open south end hardly shows",
+   "text": "floor-14 is drawn in context like floor-13 at the west exit, but only floor-13 gets the thin side lines; floor-14 is a barely visible patch. Both walls stop on the grid line at y 1471, so the grid line can pass for the end of the tunnel. Right would be the same thin, fading sides as at the west exit, as the game's map lets both walls run out past the grid line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
