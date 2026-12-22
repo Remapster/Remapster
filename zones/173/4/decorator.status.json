@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "51d784507a39d8e2cf6961f8205ba8cdb6d88c24",
+    "edges.geojson": "7c3867f0b43ceb407a44425f167a08a3e92a3748",
+    "features.geojson": "e3539ea33dbdfeb315740fd5d6633922c4904c29",
+    "frame.json": "c20a33226099efe904c24c0c524ddeeae670bf3a",
+    "trim.json": "596ac2aa7ace067b791ea39f23b1e221e843c9f1",
+    "walkable.geojson": "7bec3a6d10521b6e648741f66169a8d587b1e127"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-fill",
+   "text": "The two pits across the big chamber have a dark rock fill, not water. The brief lists them as water, but the 3D view shows a bare rock floor about 7 yalm down. The game's map fills them as two dark bars.",
+   "applies_to": {
+    "box": [
+     1000,
+     910,
+     1046,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pools-drawn",
+   "text": "The 23 small pools are filled as water inside the floorplan's outlines, as the brief and the cartographer ask. The game's map shows only the one at the south end.",
+   "applies_to": {
+    "box": [
+     660,
+     890,
+     1410,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game's map prints no name but the zone title, and the brief lists no exits. The two open passages in the north have no exit label because no file here says where they lead.",
+   "applies_to": {
+    "box": [
+     620,
+     795,
+     1175,
+     962
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "51d784507a39d8e2cf6961f8205ba8cdb6d88c24",
+    "edges.geojson": "7c3867f0b43ceb407a44425f167a08a3e92a3748",
+    "features.geojson": "e3539ea33dbdfeb315740fd5d6633922c4904c29",
+    "frame.json": "c20a33226099efe904c24c0c524ddeeae670bf3a",
+    "trim.json": "596ac2aa7ace067b791ea39f23b1e221e843c9f1",
+    "walkable.geojson": "7bec3a6d10521b6e648741f66169a8d587b1e127"
+   },
+   "outputs": {
+    "decor.svg": "b33b284e8c2a5b12c764d362bf656032a409bec2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

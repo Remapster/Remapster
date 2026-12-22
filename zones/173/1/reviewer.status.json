@@ -1,0 +1,187 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "3b85ef3f705c10b8ecd1b7a1816d25768497ab70",
+      "drawing.svg": "51e49f8fd16867569fae1037d5934e31bdba269c",
+      "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43",
+      "map.svg": "5fb61cad9e17b909bee486a647e83bf59aa23f06"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "compose",
+       "cell": "F-8/d4",
+       "severity": "med",
+       "category": "correctness",
+       "title": "The two rock bridges have the dark tone of the low floor under them"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "B-10/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A strip of floor is left between the south pit and the cavern wall"
+      },
+      {
+       "id": "F003",
+       "agent": "compose",
+       "cell": "A-9/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Hard tone edge across the cavern where the way west begins"
+      },
+      {
+       "id": "F004",
+       "agent": "decorator",
+       "cell": "D-9/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "Two tall stone outcrops on the cavern floor have no rock"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+      "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+      "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+     },
+     "cartographer": {
+      "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+      "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+      "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+      "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+      "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+     },
+     "decorator": {
+      "drawing.svg": "51e49f8fd16867569fae1037d5934e31bdba269c",
+      "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+      "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+      "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+      "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+      "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-22",
+   "why": "zone review 1.1",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "bbe1e504842b518a7654221482937320aad13a5e",
+      "drawing.svg": "fda4eea6ba5e3195bee866a6ca29bb74dce6ffe5",
+      "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43",
+      "map.svg": "b3ceed0e959d0349d8c20f1ccea71d6117fc3913"
+     },
+     "sent_back": false,
+     "findings": [],
+     "notes": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    1
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+      "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+      "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+     },
+     "cartographer": {
+      "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+      "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+      "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+      "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+      "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+     },
+     "decorator": {
+      "drawing.svg": "fda4eea6ba5e3195bee866a6ca29bb74dce6ffe5",
+      "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+      "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+      "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+      "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+      "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 completed: review 1: no open med+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 started: zone review 1.1; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 review 1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 2 completed: review 1: no open med+"
+  }
+ ]
+}

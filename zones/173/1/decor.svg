@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-grid{fill:none;stroke:#ae8259;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#f0d396}
+.rm-f-edge_glow{fill:#926332;fill-opacity:0.8}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_city{fill:#8f8c62;fill-opacity:0.35}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-mountain_wash{fill:#856438;fill-opacity:0.5}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#f0d396}
+.rm-c-edge_glow{stroke:#926332}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_city{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-mountain_wash{stroke:#856438}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+</style></defs>
+<g id="tunnel-floor" data-name="Tunnel floor">
+</g>
+<g id="bridges" data-name="Rock bridges">
+</g>
+<g id="ways-out" data-name="Ways out">
+</g>
+<g id="outer-walls" data-name="Tunnel walls">
+</g>
+<g id="cavern" data-name="Cavern ledges">
+<use id="outcrop-1" data-layer="decorations" href="#rm-rock" x="544" y="1140" width="28" height="20"/>
+<use id="outcrop-2" data-layer="decorations" href="#rm-rock" x="517" y="1104" width="28" height="20"/>
+</g>
+<g id="west-pits" data-name="West pits">
+<path id="pit-north" data-layer="landmarks" class="rm-f-edge_glow" d="M167.2,1154.2 L169.2,1179.7 L176,1196.3 L184.5,1205.8 L193.5,1205.8 L196.8,1195.8 L194.8,1172 L196.8,1154.2 Z"/>
+<path id="pit-north-edge" data-layer="landmarks" class="rm-s-decoration rm-c-ink" d="M167.2,1154.2 L169.2,1179.7 L176,1196.3 L184.5,1205.8 L193.5,1205.8 L196.8,1195.8 L194.8,1172 L196.8,1154.2 Z"/>
+<path id="pit-south" data-layer="landmarks" class="rm-f-edge_glow" d="M186.8,1225.2 L199.5,1224.2 L206.8,1234.3 L204.9,1245.2 L194,1250.7 L185.2,1243.4 L184.3,1232.2 Z"/>
+<path id="pit-south-edge" data-layer="landmarks" class="rm-s-decoration rm-c-ink" d="M186.8,1225.2 L199.5,1224.2 L206.8,1234.3 L204.9,1245.2 L194,1250.7 L185.2,1243.4 L184.3,1232.2 Z"/>
+</g>
+<g id="spring-cave" data-name="Spring cave">
+<path id="water.spring-west" data-layer="water" class="rm-f-water" d="M664,1277 L670,1277 L673,1284 L673,1295 L669,1299 L663,1297 L661,1290 L663,1284 Z"/>
+<path id="water.spring-south" data-layer="water" class="rm-f-water" d="M686,1314 L690,1307 L688,1298 L692,1297 L702,1306 L718,1307 L727,1316 L718,1328 L704,1322 L684,1328 Z"/>
+<path id="water.spring-east" data-layer="water" class="rm-f-water" d="M739,1284 L744,1283 L749,1290 L748,1298 L741,1305 L734,1303 L735,1293 Z"/>
+<path id="giant-clam" data-layer="decorations" class="rm-f-rock" d="M720,1303.5 L715,1297 L716,1293.5 L719,1293 L722,1291.5 L725,1293 L728,1293.5 L729,1297 L724,1303.5 Z"/>
+<path id="giant-clam-ribs" data-layer="decorations" class="rm-s-detail" d="M720,1303.5 L715,1297 L716,1293.5 L719,1293 L722,1291.5 L725,1293 L728,1293.5 L729,1297 L724,1303.5 Z M721,1303 L719,1293 M722,1303 L722,1291.5 M723,1303 L725,1293"/>
+</g>
+</svg>

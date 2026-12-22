@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (tunnel 0.996; all floor 0.990); marked not floor, in none of these shares: 46.1 m.u.² of reached floor: tunnel.ops[1] 39.3 (five burrow holes high in the wall of the shell cave, 4 to 10 yalms over its floor: nobody can climb into them); tunnel.ops[2] 6.8 (ledge and rock over the mouth of the stream tunnel in the north wall, cut off from the hall floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+    "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "galleries",
+   "text": "Two raised galleries run along the main hall, north (v about 255 to 264) and south (v about 280 to 291). Their floor is at about 5.5 yalms, the hall's at about 0. The edge between is a rock drop, not a full wall, and it is one of the inner lines the game's map draws here. The small white holes along it are rock columns cut through by the trim, not pits.",
+   "applies_to": {
+    "box": [
+     224,
+     252,
+     315,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shell-cave",
+   "text": "Round cave with a giant shell at (277, 315). The data's door _4t2 is that shell: there is no doorway to open in a wall. The dark patches along the east wall are pools of water at 4.5 yalms; the cave's wall runs behind them, and the preview's wall lines are incomplete there. The dark spoke at (287, 326) is what is left of a burrow hole high in the wall: do not draw it.",
+   "applies_to": {
+    "box": [
+     256,
+     300,
+     293,
+     341
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "stream",
+   "text": "A stream runs north to south under the hall, 5 to 11 yalms below its floor. It shows in two openings in the floor, with a land bridge between them at v about 238 to 242, which is the way east. The game's map draws both openings. The dark boxes at (429, 220) and (433, 255) are the stream's tunnel mouths, no floor.",
+   "applies_to": {
+    "box": [
+     422,
+     216,
+     440,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pools",
+   "text": "The dark soft patches at (231, 319), (242, 313), (249, 319) and (330, 279) are small pools of water. The game's map does not draw them.",
+   "applies_to": {
+    "box": [
+     226,
+     274,
+     334,
+     323
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "map-edges",
+   "text": "Floor that goes on into another map of the zone is cut straight: the hall at u 448, side tunnels at the top at (240, 240), (304, 240), (368, 208) and (400, 208), and one at the bottom at (336, 304). Leave these ends open; they are no walls.",
+   "applies_to": {
+    "box": [
+     230,
+     205,
+     450,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-loop",
+   "text": "The zone line to Eastern Altepa Desert is at (80, 269). The tunnel goes on past it, round to a closed end at (56, 290). The game's map stops at the zone line with an arrow, so the part beyond is probably never walked. It is in the walkable data and kept in the trim.",
+   "applies_to": {
+    "box": [
+     43,
+     250,
+     84,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only the cave roof and what hangs from it. No shape the game's map draws was seen to be lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "9fe90dfedf9111afb47fe46f20884fa6b78e6a43",
+    "walkable.geojson": "20dff1681a9144dc17a13a1a6300da0039d23bf9"
+   },
+   "outputs": {
+    "trim.json": "8ab2248d13365903c3d97479c6808896047fcb31"
+   }
+  }
+ ]
+}

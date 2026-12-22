@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "51e49f8fd16867569fae1037d5934e31bdba269c",
+    "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+    "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+    "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fda4eea6ba5e3195bee866a6ca29bb74dce6ffe5",
+    "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+    "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+    "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spring-cave-decor",
+   "text": "The spring cave's three pools and the small shell for the giant clam at (722, 1298) are not on the game's map, which leaves the cave out. The pools come from water.webp and the 3D view. The shell is not a door.",
+   "applies_to": {
+    "box": [
+     650,
+     1258,
+     756,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-pit-fill",
+   "text": "The dark fills in the two west pits are intended: the game's map draws both dark. They mark deep holes, not raised rock or water.",
+   "applies_to": {
+    "box": [
+     165,
+     1152,
+     210,
+     1254
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "tall-outcrops",
+   "text": "F004 and F008 disagree on rock-1: F004 keeps it, F008 takes it out. It is out with the other four low mounds. The two rocks left in the hall mark tall outcrops, about 5 yalms high in the height map, that one walks round. The game's map draws neither. Whether the other maps have and draw outcrops like these cannot be seen from this folder.",
+   "applies_to": {
+    "box": [
+     517,
+     1104,
+     572,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "51e49f8fd16867569fae1037d5934e31bdba269c",
+    "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+    "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+    "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+   },
+   "outputs": {
+    "decor.svg": "3b85ef3f705c10b8ecd1b7a1816d25768497ab70",
+    "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "fda4eea6ba5e3195bee866a6ca29bb74dce6ffe5",
+    "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+    "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+    "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+   },
+   "outputs": {
+    "decor.svg": "bbe1e504842b518a7654221482937320aad13a5e",
+    "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43"
+   }
+  }
+ ]
+}

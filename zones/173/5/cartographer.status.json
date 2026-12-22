@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ec5a944d872e440e18438a45235a85f6a3c9d121",
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "b6d73dbaca8f6c98f498e025473b62f49fc0df51",
+    "trim.json": "460c05c445a6a841211ca50c1b150e06b51a8065",
+    "walkable.geojson": "1a39b780f32dca8fc3840facbf39512dd3e93311"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pools",
+   "text": "17 dark patches in the pictures are water. The floor is cut out inside each and a water-edge line drawn round it. The three largest lie against the rock (west pool room, north pool room, west end of the south chamber): there the shore line runs from wall to wall and the water fills the space between shore and wall. The game's map shows only these three. All need the decorator's water fill, or they read as holes.",
+   "applies_to": {
+    "box": [
+     740,
+     700,
+     1200,
+     1465
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "small-pools-moved",
+   "text": "Seven small pools beside a wall are moved 2 to 5 px away from it on purpose, so that the shore line and the wall do not touch: take the water shape from the drawn shore lines, not from the data.",
+   "applies_to": {
+    "box": [
+     820,
+     1040,
+     1070,
+     1455
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rock-bridge-drawn",
+   "text": "The north-south tunnel crosses the cavern on a rock bridge, about 5 yalms up. The deck is floor-L1 (the brief knows one level only); the cavern floor and its two walls go on below it, the walls dashed in walls-hidden. Nobody passes from the tunnel to the cavern here on the level: it is a drop.",
+   "applies_to": {
+    "box": [
+     1032,
+     1168,
+     1080,
+     1264
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "wall-holes-left-out",
+   "text": "The narrow black holes round the west part of the cavern and round the south chamber are left out on purpose: they look out of reach and the game's map does not draw them. Traced lines there are unused, and the drops report still names some.",
+   "applies_to": {
+    "box": [
+     785,
+     1135,
+     985,
+     1490
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-exit-end",
+   "text": "The passage past the zone line is drawn as a short straight end to x 424. In the data it bends north to (380, 368); the game's map does not draw that.",
+   "applies_to": {
+    "box": [
+     352,
+     360,
+     488,
+     536
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "south-end",
+   "text": "The south tunnel ends at y 1471, the edge of the data, and is left open. A short faded piece of floor beyond it, to y 1494, is not measured: it holds the map_d marker at (1184, 1484).",
+   "applies_to": {
+    "box": [
+     1165,
+     1465,
+     1205,
+     1496
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "door-4t3",
+   "text": "Door _4t3 stands free on the floor of the south chamber, at a small round object in the pictures. No wall is near, so there is nothing to open.",
+   "applies_to": {
+    "box": [
+     900,
+     1417,
+     918,
+     1434
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "ec5a944d872e440e18438a45235a85f6a3c9d121",
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "b6d73dbaca8f6c98f498e025473b62f49fc0df51",
+    "trim.json": "460c05c445a6a841211ca50c1b150e06b51a8065",
+    "walkable.geojson": "1a39b780f32dca8fc3840facbf39512dd3e93311"
+   },
+   "outputs": {
+    "drawing.svg": "4e59aff8cbd2d48e6bb14b92439c4e161ed6fdd6"
+   }
+  }
+ ]
+}

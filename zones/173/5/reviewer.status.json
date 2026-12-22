@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/1",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "runner",
+   "at": "2026-12-22",
+   "why": "after the decorator",
+   "new_notes": [],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "2026-12-22",
+     "reviewed": {
+      "decor.svg": "b58bdfc74879ddc99437b37d623bf5b8ed23ad9c",
+      "drawing.svg": "4e59aff8cbd2d48e6bb14b92439c4e161ed6fdd6",
+      "labels.json": "9f8c1f7dec3124f9762a176a86e10f15c20d807f",
+      "map.svg": "b87f657c2930efabda0f0c0c5c20d5cb7be84e59"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "agent": "cartographer",
+       "cell": "H-9/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "the cavern under the rock bridge has the same tone as the deck"
+      },
+      {
+       "id": "F002",
+       "agent": "cartographer",
+       "cell": "G-11/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the shore of the small south pool touches the chamber's wall"
+      },
+      {
+       "id": "F003",
+       "agent": "compose",
+       "cell": "I-12/d1",
+       "severity": "low",
+       "category": "readability",
+       "title": "the way beyond the open south end hardly shows"
+      }
+     ],
+     "notes": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-22",
+    "how": "review 1: no open med+",
+    "seen": [],
+    "notes": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+      "frame.json": "b6d73dbaca8f6c98f498e025473b62f49fc0df51",
+      "walkable.geojson": "1a39b780f32dca8fc3840facbf39512dd3e93311"
+     },
+     "cartographer": {
+      "edges.geojson": "ec5a944d872e440e18438a45235a85f6a3c9d121",
+      "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+      "frame.json": "b6d73dbaca8f6c98f498e025473b62f49fc0df51",
+      "trim.json": "460c05c445a6a841211ca50c1b150e06b51a8065",
+      "walkable.geojson": "1a39b780f32dca8fc3840facbf39512dd3e93311"
+     },
+     "decorator": {
+      "drawing.svg": "4e59aff8cbd2d48e6bb14b92439c4e161ed6fdd6",
+      "edges.geojson": "ec5a944d872e440e18438a45235a85f6a3c9d121",
+      "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+      "frame.json": "b6d73dbaca8f6c98f498e025473b62f49fc0df51",
+      "trim.json": "460c05c445a6a841211ca50c1b150e06b51a8065",
+      "walkable.geojson": "1a39b780f32dca8fc3840facbf39512dd3e93311"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 review 1: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-22",
+   "what": "loop 1 completed: review 1: no open med+"
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "format": "remapster-status/1",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+    "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+    "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+    "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+    "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-beyond-data",
+   "text": "The floor and walls west of x 256 are drawn from the game's map and from 3D views of the whole zone, as this map's pictures stop at x 256. The low cavern runs on there with the same width. Its wall line is approximate.",
+   "applies_to": {
+    "box": [
+     118,
+     1148,
+     258,
+     1276
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-pits",
+   "text": "Two deep dark pits in the cavern floor with a natural rock bridge between them, seen in the 3D view and drawn dark on the game's map. They are cut out of the floor on purpose. Both open into the wall: the south rim of the south pit is the cavern wall. They want a dark fill.",
+   "applies_to": {
+    "box": [
+     165,
+     1152,
+     210,
+     1254
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "bridges-and-ledges",
+   "text": "The two narrow strips across the cavern are natural bridges on floor-L1; the low floor runs on under them. The long inner lines are the edges of ledges about 6 yalms over the low floor, not walls to the ceiling. The dashes under each bridge are the edges of the low hall running on below.",
+   "applies_to": {
+    "box": [
+     290,
+     1038,
+     1120,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "spring-pools",
+   "text": "Three shallow pools are left out of the floor here for the decorator's water, each with a water edge. The south one has no line of its own along the cave wall: its water reaches the wall. The one door of the brief is on a giant clam on open floor and needs no opening. The game's map leaves the whole cave out.",
+   "applies_to": {
+    "box": [
+     650,
+     1258,
+     756,
+     1330
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "added-passages",
+   "text": "The game's map leaves out the loop passage in the south-east, the spring cave, the passage south and the one north-west. They are walked floor in the data and are drawn.",
+   "applies_to": {
+    "box": [
+     300,
+     1005,
+     1364,
+     1378
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "zeruhn-end",
+   "text": "The data's tunnel runs on past the zone line, east to x 2001. It is beyond the exit, so only a short piece is drawn as context, as the game's map ends it.",
+   "applies_to": {
+    "box": [
+     1836,
+     840,
+     2004,
+     915
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "left-out-rocks",
+   "text": "Flat boulder plates 1 to 1.5 yalms high on the low cavern floor, and the rock pillars along the ledge edges, have no line on purpose: the game's map leaves them out and one walks round them. The decorator may show some as rocks.",
+   "applies_to": {
+    "box": [
+     256,
+     1030,
+     1130,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+    "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+    "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+   },
+   "outputs": {
+    "drawing.svg": "51e49f8fd16867569fae1037d5934e31bdba269c"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "2edb040dcbc8a7e6100f636c17febaf9f4d9cf0e",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "cd28918c56396399b5e5f870a3df011e1bd52f8c",
+    "trim.json": "3a06c30f06900ca24f6f754a61e90019c2c560fb",
+    "walkable.geojson": "a6ae0ac6de05b09c3e9baa199c35d0e04c4efd71"
+   },
+   "outputs": {
+    "drawing.svg": "fda4eea6ba5e3195bee866a6ca29bb74dce6ffe5"
+   }
+  }
+ ]
+}

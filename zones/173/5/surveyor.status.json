@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/1",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-22",
+   "what": "extract cover passed (tunnel 0.988, cavern 0.999; all floor 0.989); marked not floor, in none of these shares: 277.7 m.u.² of reached floor: tunnel.ops[1] 277.7 (shelf fungi on the cavern walls, up to 14 yalms up: nobody walks there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "b6d73dbaca8f6c98f498e025473b62f49fc0df51",
+    "walkable.geojson": "1a39b780f32dca8fc3840facbf39512dd3e93311"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-bridge",
+   "text": "A rock bridge carries the north-south tunnel over the cavern, about 5 yalms (h 4.6 to 4.8) over the cavern floor (h -1.4). The cavern goes on under it, with about 5 yalms of headroom. Layer tunnel shows the bridge, layer cavern the floor below. The brief and walkable.geojson know one level only and do not list the bridge deck. In the top view the bridge has nearly the colour of the floor: its two edges are faint curves near x 262 and x 266. The game's map draws the tunnel straight through the cavern.",
+   "applies_to": {
+    "box": [
+     258,
+     292,
+     270,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "cavern-east-line",
+   "text": "The line of layer cavern that closes its east end (near x 300, y 284 to 298) is no wall: the picture ends there because the floor climbs out of the layer. The floor goes on without a break into the hall to the east; layer tunnel shows it.",
+   "applies_to": {
+    "box": [
+     294,
+     282,
+     306,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "wall-holes-cavern",
+   "text": "The narrow black spikes round the west part of the cavern are dark holes in the rock, most of them high in the wall (floor h about 6 to 12, the cavern floor is near 0). The data counts some of their floor as walkable, but they look out of reach, and the game's map does not draw them. Their lines are not the cavern's wall.",
+   "applies_to": {
+    "box": [
+     194,
+     284,
+     246,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "wall-holes-south",
+   "text": "The same black holes round the south-west chamber (floor h about 8 to 17, the chamber floor is near 5). They look out of reach, and the game's map does not draw them.",
+   "applies_to": {
+    "box": [
+     210,
+     331,
+     232,
+     372
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "shelf-fungi",
+   "text": "The pale discs along the cavern walls are shelf fungi growing out of the rock. They are marked as no floor; the higher ones are cut away, some low ones still show.",
+   "applies_to": {
+    "box": [
+     198,
+     283,
+     300,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "pools",
+   "text": "The dark patches are water. The game's map draws the two in the north-west and north rooms, near (194, 199) and (238, 185), in green, and shades one in the south-west chamber. The brief calls these places plain ground, but the pictures show pools.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "west-exit",
+   "text": "The zone line to Western Altepa Desert is near (117, 128), where the game's map ends the tunnel with an arrow. The rock tunnel goes on past it to (95, 92); the trim leaves that piece in, and the game's map does not draw it.",
+   "applies_to": {
+    "box": [
+     88,
+     90,
+     122,
+     134
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "south-exit",
+   "text": "The tunnel ends in a straight cut at y 368: the edge of this map's data, not a wall. The game's map leaves it open too. The brief lists no exit here.",
+   "applies_to": {
+    "box": [
+     290,
+     362,
+     302,
+     369
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "b6d73dbaca8f6c98f498e025473b62f49fc0df51",
+    "walkable.geojson": "1a39b780f32dca8fc3840facbf39512dd3e93311"
+   },
+   "outputs": {
+    "trim.json": "460c05c445a6a841211ca50c1b150e06b51a8065"
+   }
+  }
+ ]
+}
