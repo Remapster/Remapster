@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/1",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -52,6 +52,23 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "Bev",
+   "at": "2026-12-22",
+   "why": "Akaden's note: narrow doorways (relayed by Bev)",
+   "new_notes": [
+    "cartographer:narrow-doorways",
+    "reviewer:narrow-doorways"
+   ],
+   "rounds": [],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -69,6 +86,11 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 1 completed: review 1: no open med+"
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-22",
+   "what": "loop 2 started: Akaden's note: narrow doorways (relayed by Bev); first the cartographer"
   }
  ]
 }
