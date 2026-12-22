@@ -19,6 +19,23 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
   }
  ],
  "handoff": [
@@ -43,13 +60,13 @@
   },
   {
    "id": "stair-heads",
-   "text": "The two side stairs climb south out of the hall's platforms and this map's data stops at y 1037, where they go on into map 9/14. Their south ends are left open on purpose and look as if they stop over the pit: no way beyond shows there, because compose leaves out context floor that lies on drawn floor.",
+   "text": "The two side stairs climb south from the hall's platforms to a landing in each south corner, then turn along the south wall, up to map 9/14. This map's data stops at y 1037. The landings (to y 1082) are drawn past it as floor of the upper level, on purpose, from the whole-zone view, and the paler floor from x 933 to 961 and from x 1087 to 1115 is the way beyond. The line at y 1050 is the parapet over the pit. The way beyond ends flat against the pit, without a fade: a fade there would also fade the hall's corner walls. In truth the walk goes on along the whole south wall, over the pit.",
    "applies_to": {
     "box": [
      902,
      1005,
      1146,
-     1062
+     1082
     ]
    },
    "for": [
@@ -150,6 +167,21 @@
    },
    "outputs": {
     "drawing.svg": "8fd6c8abb1f2ef31fc4e4e9e1345c64e45df570b"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "2d77c4da93ab212b4b51de0ab8115f894a85b448",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "drawing.svg": "6746522cb6027cc2f7c2a01c8382b512fc44b683"
    }
   }
  ]

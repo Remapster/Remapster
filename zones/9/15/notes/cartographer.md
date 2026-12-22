@@ -1,5 +1,9 @@
-# Notes, map 9/15, round 1
+# Notes, map 9/15
 
+## Round 2
+- F001, partly done: the side stairs now lead to corner landings and turn along the south wall, with a parapet over the pit. The landings lie past this map's data and are taken from the whole-zone view. The way beyond is paler but does not fade: in compose, a fade there also fades the hall's walls.
+
+## Round 1
 First drawing. There were no notes and no findings.
 
 ## Drawn differently from the game's map
@@ -17,4 +21,4 @@ First drawing. There were no notes and no findings.
 ## Unsure
 - What lies past the end of the stair corridor at (704, 960). It is left open.
 - Whether players ever stand on the pit floor.
-- The side stairs end open over the pit, as they go on in map 9/14.
+- The way beyond the side stairs ends flat against the pit at x 961 and x 1087; the real walk goes on along the whole south wall, in map 9/14.

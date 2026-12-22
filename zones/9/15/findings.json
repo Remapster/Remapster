@@ -66,6 +66,21 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "The stairs no longer stop against the pit: each now leads to a landing in its south corner and turns along the south wall behind a parapet, as the whole-zone view shows. The pit is cut out from under the landings and the first 28 px of the turn; the hall's outer walls are whole. Two things differ from what you asked. First, there is no fade. I tried your cut as written: compose fades by the distance from drawn floor, so the pit beside the stair made the floor fade sideways, and the hall's west, east and south walls faded out at both corners. With pit left south of the stair it did not fade at all. Second, for that reason the landings are floor-L1, 45 px past this map's data, and only the turn (floor-14, floor-15) is context; it is paler but ends flat against the pit at x 961 and x 1087. Drawing the whole walk along the south wall as context was tried too: it reads well, but most of the south wall fades out. A fade that spares the hall's walls needs a change in compose.",
+     "changed": [
+      "floor-10",
+      "floor-13",
+      "floor-14",
+      "floor-15",
+      "ledge-te8450",
+      "ledge-t4c8bd"
+     ]
     }
    ]
   }
