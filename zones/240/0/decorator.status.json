@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/1",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-22",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "832107223c3a2597c4bbfefc888b9199acd9ba7e",
+    "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+    "trim.json": "0e90ef689f7ce5ae42ee89bcddd8f90336ab5732",
+    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+   }
+  },
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pending: pipeline run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "river-bar",
+   "text": "The narrow bar the game's map draws across Blacktea River near y 585 to 600 is left out: the data has only water there. The line at y 633 is the waterfall's brink; two waterfall stencils mark it.",
+   "applies_to": {
+    "box": [
+     1114,
+     570,
+     1190,
+     680
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "airship-cabin-label",
+   "text": "The square past the agency's pier is the airship's cabin, room 416. The game's map leaves it out; it has a building outline and the label Airship, so that the lone floor makes sense. The name comes from the brief.",
+   "applies_to": {
+    "box": [
+     1740,
+     945,
+     1920,
+     1010
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "moved-names",
+   "text": "Moved from where the game's map prints them, so that they cross no wall or shore: Warehouse 1 and 2 (west), Orastery and Kususu's Hoodoos (west), Hohbiba-Mubiba's Wands of Wonder (east of the cape, its leader crosses the cape), Blacktea River (turned, in the river).",
+   "applies_to": {
+    "box": [
+     620,
+     460,
+     1690,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "gate-steps",
+   "text": "The half circle and the small stepped shapes the game's map draws in the middle of the residential gate are taken for its steps and left out, as the map draws no stairs.",
+   "applies_to": {
+    "box": [
+     1560,
+     440,
+     1626,
+     482
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "waters-map-number",
+   "text": "The line (Map #1) under Windurst Waters came with the exit label and is marked there as not resolved. Nothing in the decorator's folder confirms the number.",
+   "applies_to": {
+    "box": [
+     490,
+     80,
+     840,
+     200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-22"
+  }
+ ],
+ "pending": [
+  {
+   "by": "runner",
+   "at": "2026-12-22",
+   "what": "pipeline run",
+   "inputs": {
+    "drawing.svg": "832107223c3a2597c4bbfefc888b9199acd9ba7e",
+    "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
+    "trim.json": "0e90ef689f7ce5ae42ee89bcddd8f90336ab5732",
+    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+   },
+   "outputs": {
+    "decor.svg": "ebc94590832929c978036dce03485ebeb9897c65",
+    "labels.json": "46a345a77bf3c1d99d28ecab4a8954edf2d9fbd3"
+   }
+  }
+ ]
+}
