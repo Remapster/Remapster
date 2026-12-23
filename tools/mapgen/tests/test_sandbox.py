@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 from shapely.geometry import Point, box
 
-from tools.mapgen import brief, imgio, notes, osys, review, sandbox, sandgit, session
+from tools.mapgen import brief, imgio, notes, osys, review, sandbox, sandgit, session, zonefile
 from tools.mapgen import notes as N
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.imgio import atomic_write
@@ -1568,6 +1568,34 @@ class RefreshTests(Sandbox):
         self.assertIn('skill changed since the run pinned it', session.last_run(self.b, 'cartographer')
                       ['pin_warnings'][0])
         self.assertEqual(len(session.load(self.b)['warnings']), 1)
+
+    def test_a_resumed_role_is_told_what_changed_in_its_guides(self):
+        """Its session has the old rules in mind (review of #190, 2026-12-23)."""
+        claude = os.path.join(self.repo.root, '.claude')
+        if os.path.islink(claude):                                             # of its own, as this writes in it
+            real = os.path.realpath(claude)
+            os.remove(claude)
+            for d in ('skills', 'agents'):
+                shutil.copytree(os.path.join(real, d), os.path.join(claude, d))
+        page = os.path.join(self.repo.root, zonefile.GUIDE, 'walls.html')
+
+        def write(text):
+            with open(page, 'w', encoding='utf-8') as fh:
+                fh.write(text)
+        self.assertNotIn('Your guides changed', self.start())
+        write('<article id="W-01">\n<p>One.\n</article>\n<article id="W-02">\n<p>Two.\n</article>\n')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        session.update_run(self.b, 'cartographer', end='then')
+        write('<article id="W-01">\n<p>One.\n</article>\n<article id="W-02">\n<p>Other.\n</article>\n<article id="W-03">\n</article>\n')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        line = 'Read these again; the new text holds: style-guide/walls.html (W-02, W-03).'
+        self.assertIn(line, self.start())
+        self.assertIn('Inputs changed since your last round: none.', self.start())
+        sandbox.build(self.b, self.repo.root, pin=False)                       # refreshed before it was read
+        self.assertIn(line, self.start())
+        session.update_run(self.b, 'cartographer', end='then')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('Your guides changed', self.start())
 
 
 COVER_FAILS = {'passed': False, 'goal': 0.98, 'layers': [{'layer': 'ground', 'visible_share': 0.9}],

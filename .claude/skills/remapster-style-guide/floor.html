@@ -14,7 +14,7 @@
 <img src="pics/ground.svg" alt>
 <p>The floor colour follows the ground: one for laid floor, one for natural ground. One map can have both. <i>(Spalose, 2026-12-23)</i>
 <p class="how">Laid: <code>rm-f-floor_built: #f1daa4</code>. Natural: <code>rm-f-floor_field: #f0d396</code>.
-<p>Natural ground is darker than the bare paper: darkest along its inner edge, <code>#e3bd73</code> at the wall, fading softly over about 80 to 100 px to about <code>#eac883</code>. The land outside stays bare paper. It is to look like a shallow bowl in the paper, as on the hand-drawn map of Rolanberry Fields. <i>(Spalose, 2026-12-23)</i> <b>Not built yet:</b> use the class as it is, and add no darker edge by hand.
+<p>Natural ground is darker than the bare paper: darkest along its inner edge, <code>#e3bd73</code> at the wall, fading softly over about 80 to 100 px to about <code>#eac883</code>. The land outside stays bare paper. It is to look like a shallow bowl in the paper, as on the hand-drawn map of Rolanberry Fields. <i>(Spalose, 2026-12-23)</i> In caves and on low ground in the open as well. <i>(proposed, 2026-12-23)</i> <b>Not built yet:</b> use the class as it is, and add no darker edge by hand.
 </article>
 <article id="F-02">
 <img src="pics/fountain.svg" alt>
@@ -22,7 +22,8 @@
 </article>
 <article id="F-03">
 <img src="pics/court.svg" alt>
-<p>A whole part of a map that players cannot reach is drawn too, unless a remark leaves it out. <i>(Spalose, 2026-12-23)</i>
+<p>A whole part of a map that players cannot reach is drawn too, but steps back: its lines have half their opacity, its floor stays as it is. <i>(Spalose, 2026-12-23)</i> A remark can leave it out.
+<p class="how"><b>Not built yet:</b> draw it with the usual classes.
 </article>
 <article id="F-04">
 <img src="pics/ends.svg" alt>
@@ -42,14 +43,16 @@
 </article>
 <article id="F-08">
 <img src="pics/stairs.svg" alt>
-<p>No stairs and no treads, the lines of single steps. <i>(Akaden, 2026-12-19)</i> A change of height without a wall is plain floor.
+<p>Stairs are drawn: thin lines across the climb, at a quarter of the opacity of the walls, so that they read as stairs and not as walls. The height tone runs on under them. <i>(Spalose, 2026-12-23)</i> A ramp, a slope without steps, is plain floor.
+<p class="how">The decorator draws them, the cartographer leaves plain floor. <b>Not built yet:</b> compose leaves stairs out, so draw none.
 </article>
 
 <h2>Height</h2>
 <p>compose shades; the cartographer may set its three heights: the lowest, the main floor and the highest.
 <article id="H-01">
 <img src="pics/tone.svg" alt>
-<p>The floor's tone shows its height: the main floor, which most of the map stands on, is plain, higher floor lighter, lower floor darker. A map with little height hardly changes colour. <i>(Akaden, 2026-12-16 and 2026-12-21)</i> On flat floor the tone is even.
+<p>The floor's tone shows its height: the main floor is plain, higher floor lighter, lower floor darker. The main floor is the height with half of the walkable area above it and half below; mapgen works it out. A map with little height hardly changes colour. <i>(Akaden, 2026-12-16 and 2026-12-21)</i> On flat floor the tone is even.
+<p class="how">If a map looks off in review, its feedback can set another main floor, such as the height with the most walkable area. <i>(Spalose, 2026-12-23)</i>
 </article>
 <article id="H-02">
 <img src="pics/areas.svg" alt>
@@ -70,7 +73,7 @@
 </article>
 <article id="H-06">
 <img src="pics/drops.svg" alt>
-<p>Every drop has a soft shadow on the lower ground, along its foot: along cliffs in the open as well as in cities and dungeons. Its strength follows the height: half up to about a player's height, about 70 % at a storey, full at a high cliff, which is that of the shadows on Spalose's hand-drawn maps. Its soft edge is wide: it fades out at least 60 px from the line. Furniture, clutter and buildings have none. <i>(Spalose, 2026-12-23)</i>
+<p>Every drop has a soft shadow on the lower ground, along its foot. Its strength follows the height: half up to about a player's height, about 70 % at a storey, full at a high cliff, which is that of the shadows on Spalose's hand-drawn maps. Its soft edge is wide: it fades out at least 60 px from the line. Furniture, clutter and buildings have none. <i>(Spalose, 2026-12-23)</i> It is the same in cities, dungeons and caves as in the open. <i>(proposed, 2026-12-23)</i>
 <p class="how">Duller than the inner edge of natural ground (<a href="floor.html#F-01">F-01</a>); it multiplies, and comes in addition to the height tone. <b>Not built yet:</b> add none by hand.
 </article>
 </main>

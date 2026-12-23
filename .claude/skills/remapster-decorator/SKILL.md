@@ -46,7 +46,7 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git r
 |---|---|
 | see your work over the game map | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps gamemap-decor,texture-decor` |
 | trace the water in a box | `./mgpy measure.py water 600 900 900 1200 --minus-floor --into out/decor.svg --area docks --id water.docks` |
-| add a shape | `./mgpy svgq.py add docks '<circle id="fountain" data-layer="landmarks" class="rm-s-building" cx="1104" cy="784" r="12"/>'` (add `rm-f-building` only where the game map fills it) |
+| add a shape | `./mgpy svgq.py add docks '<circle id="fountain" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="1104" cy="784" r="12"/>'` (`rm-f-building` in place of `rm-f-paper` only where the game map fills it with gold) |
 | find a room's floor and a point for its label | `./mgpy svgq.py room 468` |
 | find where a label fits | `./mgpy svgq.py labelspot --label shop.gems --rank` |
 | change a label | `./mgpy svgq.py label set shop.gems label.offset=[40,-12]` |

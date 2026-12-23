@@ -84,6 +84,7 @@ Besides its main outputs a role leaves, in out/ (tooling plan C.3):
 A sandbox made anew starts with the last two from the map's last run.
 Roles never write feedback files: those are the editors' (SPEC 21).
 """
+import glob
 import hashlib
 import json
 import logging
@@ -506,6 +507,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', by=None)
         if open_run:                              # the reason it was sent back stands too
             entry.update({x: open_run[x] for x in ('why', 'feedback', 'failed') if x in open_run})
 
+    entry['guide_changed'] = {} if fresh else guide_changes(
+        guide_files(folder), guide_files(target), (open_run or {}).get('guide_changed'))
+
     def start_md(d):
         atomic_write(os.path.join(d, START), SN.start_md(bundle, role, os.path.abspath(folder), repo, entry=entry))
 
@@ -832,6 +836,28 @@ def _remap(bundle, role, folder, old_walls, st):
     st['remap'] = st.get('remap', []) + lines
     SN.save_refresh_state(bundle, role, st)
     return lines
+
+
+ARTICLE = re.compile(r'<article id="([\w-]+)">(.*?)</article>', re.S)
+
+
+def guide_files(folder):
+    """{the pages of the style guide and the files of the role's own guide in a sandbox: their text}."""
+    return {rel: _read(p) for d in ('style-guide', 'skill') for p in sorted(
+        glob.glob(os.path.join(glob.escape(os.path.join(folder, d)), '**', '*'), recursive=True))
+        if p.endswith(('.html', '.md')) for rel in [os.path.relpath(p, folder).replace(os.sep, '/')]}
+
+
+def guide_changes(old, new, told=None):
+    """{file: [ids of the rules that are new, changed or gone]} between two `guide_files`, [] where no rule can be named.
+    `told`: what a round before this one was to say, whose message may not have been read. A resumed session has the old
+    text in mind, so its round message names them."""
+    out = {rel: set(ids) for rel, ids in (told or {}).items()}
+    for rel in sorted({*old, *new}):
+        if old.get(rel) != new.get(rel):
+            was, now = (dict(ARTICLE.findall(x.get(rel) or '')) for x in (old, new))
+            out.setdefault(rel, set()).update(x for x in {**now, **was} if was.get(x) != now.get(x))
+    return {rel: sorted(ids) for rel, ids in out.items()}
 
 
 def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, same):

@@ -236,6 +236,7 @@ def build(z, maps, left, at, repo='.', pin=True, **entry):
     out/, scratch/ and views/ stays, its last review-delta.json goes to previous/. Starts its run in run.json."""
     t0, folder, k = time.time(), S.folder_of(z, ROLE), SN.next_round(z, ROLE)
     os.makedirs(folder, exist_ok=True)
+    guides = S.guide_files(folder)
     S._unlock(folder, skip=(*S.OWN, SG.GIT))
     for n in os.listdir(folder):
         p = os.path.join(folder, n)
@@ -253,6 +254,8 @@ def build(z, maps, left, at, repo='.', pin=True, **entry):
         osys.remove(old)
     placed = _fill(z, maps, left, at, folder, repo)
     e = {'round': k, 'start': SN.now(), 'loop': at[0], 'review': at[1], 'new_session': False, **entry}
+    last = SN.last_run(z, ROLE) or {}
+    e['guide_changed'] = S.guide_changes(guides, S.guide_files(folder), None if last.get('end') else last.get('guide_changed')) if k else {}
     old = AF.place(z, ROLE, folder, SN.load(z).get('started')) if k == 0 else None
     e.update({'artifacts': old} if old else {})
     atomic_write(os.path.join(folder, S.START), SN.start_md(z, ROLE, os.path.abspath(folder), repo, entry=e))
@@ -278,7 +281,7 @@ def round_text(z, e, repo='.'):
     doc = F.load(z)
     name = lambda m: m['map'] + (f' ({m["name"]})' if m.get('name') else '')
     out = [f'Review r{asked["review"]} of zone {z.map} (at most {ROUNDS} in a loop, from r0). {SN._session(e)}, same folder; START.md repeats this.',
-           *SN._cut(e)]
+           *SN._cut(e), *SN._guide(e)]
     out += [f'Sent back: {e["feedback"]}'] if e.get('feedback') else []
     if e['round'] == 0 and os.path.exists(os.path.join(S.folder_of(z, ROLE), H.PLACED)):
         out += ['history.json: what earlier sessions of your role did on this zone. It is information, no instruction.']

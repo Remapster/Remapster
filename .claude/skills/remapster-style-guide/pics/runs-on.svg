@@ -1,24 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 130" width="210" height="130">
-<title>Runs on a little, ends open</title>
+<title>Runs on faint, with thin sides</title>
 <style>
 .back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
 .rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .rm-f-paper{fill:#edd08e}
 .rm-f-floor_built{fill:#f1daa4}
-.rm-f-ink{fill:#432206}
 .rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#977a54;font-weight:500;font-style:italic}
 </style>
 <rect class="back" width="100%" height="100%"/>
 <svg x="0" width="210" height="104" viewBox="30 12 210 104">
 <rect class="rm-f-paper" width="280" height="150"/>
-<rect class="rm-f-floor_built" x="0" y="52" width="190" height="46"/>
-<path class="rm-s-wall_built" d="M-4 52L164 52"/>
-<path class="rm-f-ink" d="M164 53.5L178.3 53L190 52L178.3 51L164 50.5Z"/>
-<path class="rm-s-wall_built" d="M-4 98L164 98"/>
-<path class="rm-f-ink" d="M164 99.5L178.3 99L190 98L178.3 97L164 96.5Z"/>
+<rect class="rm-f-floor_built" x="0" y="52" width="150" height="46"/>
+<defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="150" x2="206" y1="0" y2="0"><stop offset="0" stop-color="#aaa"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="gone" maskUnits="userSpaceOnUse" x="150" y="0" width="60" height="150"><rect x="150" width="60" height="150" fill="url(#fade)"/></mask></defs>
+<g mask="url(#gone)"><rect class="rm-f-floor_built" x="150" y="52" width="60" height="46"/>
+<path class="rm-s-detail" d="M150 52H210M150 98H210"/></g>
+<path class="rm-s-wall_built" d="M-4 52L148 52"/>
+<path class="rm-s-wall_built" d="M-4 98L148 98"/>
 <path d="M150 8V142" style="fill:none;stroke:#977a54;stroke-width:2;stroke-dasharray:3 6"/>
 <text class="rm-t-door" x="98" y="36" text-anchor="middle" style="font-size:22px">this map</text>
 <text class="rm-t-door" x="204" y="36" text-anchor="middle" style="font-size:22px">next</text>
 </svg>
-<text class="cap" x="0" y="122">Runs on a little, ends open</text>
+<text class="cap" x="0" y="122">Runs on faint, with thin sides</text>
 </svg>

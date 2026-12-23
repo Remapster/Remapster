@@ -1192,7 +1192,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 | `agent-tool` | the coordinator starts the agent itself with the message printed, then `advance <map> --done ROLE` (Codex) |
 | `fake` | canned outputs, for tests (`--fake DIR`) |
 
-**The round message** says only what changed and what is open: inputs, findings word for word, feedback, what `agent-out` refused. START.md in the sandbox says the same. Standing instructions are in the skill and the agent definition.
+**The round message** says only what changed and what is open: inputs, findings word for word, feedback, what `agent-out` refused. START.md in the sandbox says the same. Standing instructions are in the skill and the agent definition. Where the style guide or the role's own guide changed since its last round, a line names the files and the rules in them (2026-12-23): a resumed session still has the old text in mind.
 
 **Sandboxes last the whole run.** `agent-in` makes a role's on its first run and refreshes it after: changed inputs are replaced, the old copies go to `previous/`, and `out/`, `scratch/`, `views/` and the role's report stay. A refused `agent-in` changes nothing. `--force` starts over. A new run's sandbox starts with the role's `reports/<role>.md` and handoff and its history (section 34), and with an empty `scratch/`: until 2026-12-22 it got the files of the map's last archive there, old mistakes with them. Now they are in `mapgen-artifacts/`, to read or not (section 34).
 
@@ -1533,8 +1533,8 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 - An exit's label has no second line. The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
 - A covered way (`rm-f-paper` on a floor layer) is floor to every tool, but compose puts no height tone and no hillshade on it.
 - Its sides are dashed, `rm-s-trail` on `walls` (Akaden, 2026-12-23; thin solid lines before). They bound water there like any wall. In the decor `rm-s-trail` bounds nothing, as before.
-- Not in compose yet: a darker natural ground with a soft inner edge (F-01), a soft shadow on the lower ground along every drop (H-06), and wall lines that taper where they end in the open (W-10). Still in compose, though the guide rules it out: the hillshade (H-03).
-- Water in a city has the colour of the sea (S-03, Spalose, 2026-12-23). The class `rm-f-water_city` stays while finished maps use it.
+- Not in compose yet: a darker natural ground with a soft inner edge (F-01), a soft shadow on the lower ground along every drop (H-06), and wall lines that taper where they end in the open (W-10). Since Spalose's remarks of 2026-12-23 also: stairs as thin, faint lines (F-08), lines at half opacity round what nobody can reach (F-03), the dashed outline of the lower of two rooms (R-04), the arrow at a one-way drop (E-09), and the sea out to the edge of the map (S-05). Still in compose, though the guide rules it out: the hillshade (H-03).
+- Water in a city has the colour of the sea (S-03, Spalose, 2026-12-23), and `measure.py water` writes `rm-f-water` on every map. The class `rm-f-water_city` stays while finished maps use it.
 - A road in the open is a filled band of `rm-f-floor_built` in the decor (Spalose, 2026-12-23), no longer two dashed lines. It is a decoration: no tool takes it for floor.
 - The brief says city, world, dungeon or battlefield, and what most walls there are. Only a city has "streets".
 - The share of walls along the main directions (L12) is asked of a city only.

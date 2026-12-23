@@ -645,10 +645,10 @@ class WaterTests(Folder):
         shutil.copy(os.path.join(self.dir, 'drawing.svg'), path)
         out = self.measure('water', 0, 0, 1024, 1024, '--minus-floor', '--into', 'out/decor.svg', '--area', 'canal')
         self.assertIn('wrote water-1 into canal in out/decor.svg', out)
-        self.assertIn('<path id="water-1" data-layer="water" class="rm-f-water_city" fill-rule="evenodd" d="M',
+        self.assertIn('<path id="water-1" data-layer="water" class="rm-f-water" fill-rule="evenodd" d="M',
                       self.out_svg('decor.svg'))
         self.measure('water', 0, 0, 60, 60, '--into', 'out/decor.svg', '--area', 'canal', code=2)
-        for theme in ('dungeon', 'field'):                                 # only a city has the lighter wash (style guide)
+        for theme in ('dungeon', 'field'):                                 # one colour on every map (style guide, S-03)
             with open(os.path.join(self.dir, 'frame.json'), encoding='utf-8') as fh:
                 frame = json.load(fh)
             frame['params']['theme_kind'] = theme
