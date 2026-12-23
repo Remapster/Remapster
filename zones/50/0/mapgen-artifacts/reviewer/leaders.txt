@@ -1,0 +1,38 @@
+leaders: NOT OK, 3 of 6: square.serpentking crosses 2 lines: wall-89, wall-t18f6d (one line may be crossed: its own room's outline, or the street edge); way.colosseum crosses 4 lines: wall-111, wall-130, wall-t68716, wall-t71f98 (one line may be crossed: its own room's outline, or the street edge); way.pit ends 69.8 px off room 565's data floor (the room its anchor is in or near: no `room` given): `svgq room` gives a point on it, crosses 4 lines: wall-109, wall-159, wall-t235c9, wall-tde621 (one line may be crossed: its own room's outline, or the street edge)
+square.serpentking  "Serpentking / Square"  straight, 270.8 px, 1 bends, from 1140,1034
+    end: floor floor-24; door door._1e2 120 px away
+    crosses 2 lines: wall-89, wall-t18f6d (one line may be crossed: its own room's outline, or the street edge)
+    crossing walls wall-89 at 1184,996.8
+    crossing walls wall-t18f6d at 1165,1012.9
+temple.walahra  "Walahra / Temple"  straight, 158.3 px, 1 bends, from 1346,920
+    end: floor floor-506; door door._1e3 88 px away; room outline floor-506
+    ends on room 562's data floor
+    crosses 1 line: floor-506 (floor-506: its own room's outline)
+    crossing interiors floor-506 at 1350.9,900
+chamber.passage  "Chamber of / Passage"  straight, 218.7 px, 1 bends, from 1490,925
+    end: floor floor-504; door door._1e4 91.4 px away; room outline floor-504
+    ends on room 560's data floor
+    crosses 1 line: floor-504 (floor-504: its own room's outline)
+    crossing interiors floor-504 at 1533,877.9
+agency.commissions  "Commissions / Agency"  straight, 186 px, 1 bends, from 1518,1206
+    end: floor floor-505; door door._1e5 76 px away; room outline floor-505
+    ends on room 561's data floor
+    crosses 1 line: floor-505 (floor-505: its own room's outline)
+    crossing interiors floor-505 at 1534,1218.1
+way.colosseum  "The Colosseum"  straight, 247.6 px, 1 bends, from 1437,1344
+    end: floor floor-2, floor-74; door door._1e7 2.9 px away; room outline (none found)
+    room 566 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    crosses 4 lines: wall-111, wall-130, wall-t68716, wall-t71f98 (one line may be crossed: its own room's outline, or the street edge)
+    crossing walls wall-130 at 1457,1352.7
+    crossing walls wall-111 at 1440,1345.3
+    crossing walls wall-t68716 at 1530,1384.6 1476,1361
+    crossing walls-hidden wall-t71f98 at 1459.9,1354
+way.pit  "The Pit"  straight, 308 px, 1 bends, from 1345,1425
+    end: floor floor-2, floor-75; door door._1e9 7.7 px away; room outline floor-503
+    ends 69.8 px off room 565's data floor (the room its anchor is in or near: no `room` given): `svgq room` gives a point on it
+    crosses 4 lines: wall-109, wall-159, wall-t235c9, wall-tde621 (one line may be crossed: its own room's outline, or the street edge)
+    crossing walls wall-t235c9 at 1404,1470.8
+    crossing walls-hidden wall-159 at 1354,1432
+    crossing walls wall-109 at 1364.3,1440
+    crossing walls wall-tde621 at 1385,1456
+6 leaders. Rules: ends on its room's data floor; crosses at most one line (its own outline, or the street edge); never along a line (<4 px for >16 px) nor beside another leader (<12 px)

@@ -20,7 +20,8 @@ next on the map, review loop included, and `review <map> --by WHO` starts a new 
 review.md into the run's review/. `run <map>` takes the run one step on (setup,
 the role sessions mg launches itself, agent-out, commits, compose) and `wait <map>` goes on until it ends or
 stops; on a zone with several maps `run <zone>` runs them all, then the zone review (SPEC 33); `advance <map> [--done ROLE]` is the same step for sessions started by hand (SPEC 29). `debrief <map>` asks the roles of a
-run that stopped and will not go on what got in their way, and closes it (SPEC 34; a run that ends does it itself). `timings <map>`
+run that stopped and will not go on what got in their way, and closes it (SPEC 34; a run that ends does it itself). `artifacts <map>` writes the map's mapgen-artifacts/ from a run
+that was over before runs did that themselves (`artifacts -h`). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the editor. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
 geometry (`view -h`). `cut <zone>` gives each object of a zone to one of its maps and finds where the maps meet (SPEC 32,
 `cut -h`); the steps of a map do it themselves when it is missing. `tone <map>` shows or sets the three heights its floor colours run between (`tone -h`). `filters [<map> ...]` lists the picture filters the roles used. `zones [<zone> ...]`
@@ -212,17 +213,18 @@ def findings_main(a, p):
     if not {'list': len(rest) == 1, 'reply': len(rest) == 2, 'render': rest}.get(how):
         p.error('findings list <map> [--role R] [--open] [--status S] [--cell C] | reply <map> F012 --by WHO --text T '
                 '[--status S] [--severity V] | render <map>')
+    from . import zonerun
+    of = lambda m: zonerun.ZoneBundle(m) if zonerun.is_zone(m) else Bundle(m)       # the zone review's
     if how == 'render':
         from .imgio import atomic_write
         for m in rest:
-            b = Bundle(m)
+            b = of(m)
             doc = F.load(b)
             os.makedirs(b.review, exist_ok=True)
             atomic_write(os.path.join(b.review, 'review.md'), F.render(doc))
             print(os.path.join(b.review, 'review.md'))
         return 0
-    from . import zonerun
-    b = zonerun.ZoneBundle(rest[0]) if zonerun.is_zone(rest[0]) else Bundle(rest[0])       # the zone review's
+    b = of(rest[0])
     doc = F.load(b)
     if how == 'reply':
         F.person(doc, rest[1], a.by, a.text, status=a.status, severity=a.severity)
@@ -311,6 +313,9 @@ def main(argv=None):
     if argv[:1] == ['filters']:
         from . import filteruse
         return filteruse.main(argv[1:])
+    if argv[:1] == ['artifacts']:
+        from . import artifacts
+        return artifacts.main(argv[1:])
     if argv[:1] == ['new-terms']:
         from . import newterms
         return newterms.main(argv[1:])
@@ -325,7 +330,7 @@ def main(argv=None):
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'picture', 'feedback', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
-                                                'trim', 'zones', 'cut', 'move-names', 'new-terms'],
+                                                'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='feedback: optionally `approve`, `pending` or `add` first; a map: <zone> (its one map) or <zone>/<the game\'s number>; <zone>_<n> is the map with Remapster number n (regress: '
