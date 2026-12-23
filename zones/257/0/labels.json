@@ -1,0 +1,312 @@
+{
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     592,
+     1052
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 272,
+    "length": 84
+   },
+   "id": "exit.zone_line:z752",
+   "label": {
+    "align": "left",
+    "offset": [
+     -392,
+     110
+    ],
+    "text": "Western Adoulin",
+    "valign": "middle",
+    "wrap": 400
+   },
+   "link": {
+    "zone": 256
+   },
+   "note": "exits: moved under its arrow. gamemap: printed at (285, 1161)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     729.6,
+     898.4
+    ]
+   },
+   "arrow": {
+    "angle": 0.0,
+    "gap": 44,
+    "length": 60
+   },
+   "id": "exit.zone_line:z754",
+   "label": {
+    "align": "right",
+    "offset": [
+     -196,
+     0
+    ],
+    "text": "Rala Waterways",
+    "valign": "middle",
+    "wrap": 400
+   },
+   "link": {
+    "zone": 258
+   },
+   "note": "exits: not printed on the game map; stands outside the sea, beside the quay",
+   "style": "label.exit.field",
+   "type": "exit",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "anchor": {
+    "map": [
+     940.8,
+     1436
+    ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 4,
+    "length": 44
+   },
+   "id": "exit.residential:zmsa",
+   "label": {
+    "align": "right",
+    "offset": [
+     -16,
+     178
+    ],
+    "text": {
+     "key": "exit.residential"
+    },
+    "valign": "top",
+    "wrap": 240
+   },
+   "note": "exits: left of the shore line. gamemap: printed at (1010, 1661); two lines, because one line crosses the shore line",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "cafe",
+   "type": "building",
+   "anchor": {
+    "map": [
+     912,
+     948
+    ]
+   },
+   "label": {
+    "text": "Café des Larmes",
+    "offset": [
+     -182,
+     -548
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (892, 398)",
+   "leader": {
+    "points": [
+     [
+      -240,
+      -548
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "peacekeepers",
+   "type": "building",
+   "anchor": {
+    "map": [
+     783,
+     935
+    ]
+   },
+   "label": {
+    "text": "Peacekeepers' Coalition",
+    "offset": [
+     -288,
+     -293
+    ],
+    "align": "right",
+    "valign": "middle",
+    "wrap": 270
+   },
+   "note": "gamemap: printed at (363, 658), in two lines",
+   "leader": {
+    "points": [
+     [
+      -207,
+      -293
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "room": 589
+  },
+  {
+   "id": "scouts",
+   "type": "building",
+   "anchor": {
+    "map": [
+     775,
+     1152
+    ]
+   },
+   "label": {
+    "text": "Scouts' Coalition",
+    "offset": [
+     -240,
+     299
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (370, 1462)",
+   "leader": {
+    "points": [
+     [
+      -190,
+      299
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "room": 590
+  },
+  {
+   "id": "library",
+   "type": "building",
+   "anchor": {
+    "map": [
+     778,
+     1290
+    ]
+   },
+   "label": {
+    "text": "Celennia Memorial Library",
+    "offset": [
+     -78,
+     506
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (948, 1798)",
+   "leader": {
+    "points": [
+     [
+      -146,
+      506
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "auction",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1065,
+     1345
+    ]
+   },
+   "label": {
+    "text": "Eastern Auction House",
+    "offset": [
+     20,
+     340
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1332, 1440); there it crosses the aqueduct and the walls, so it stands south of the town with a leader",
+   "leader": {
+    "points": [
+     [
+      -12,
+      340
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "castle",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1802,
+     1142
+    ]
+   },
+   "label": {
+    "text": "Adoulin Castle",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1802, 1142)"
+  },
+  {
+   "id": "esplanade",
+   "type": "region",
+   "anchor": {
+    "map": [
+     1318,
+     1182
+    ]
+   },
+   "label": {
+    "text": "Coronal Esplanade",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1370, 1184); the next smaller type, to stand clear of the ramp wall and the gate"
+  },
+  {
+   "id": "big-bridge",
+   "type": "place",
+   "anchor": {
+    "map": [
+     470,
+     1040
+    ]
+   },
+   "label": {
+    "text": "Big Bridge",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (450, 1042)"
+  }
+ ],
+ "units": "px"
+}
