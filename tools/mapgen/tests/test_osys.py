@@ -58,7 +58,7 @@ class Folder(unittest.TestCase):
 
     def read(self, name):
         with contextlib.suppress(FileNotFoundError):
-            with open(self.path(name), encoding='utf-8') as fh:
+            with osys.reading(self.path(name)) as fh:
                 return fh.read()
 
 
@@ -205,7 +205,9 @@ class Sessions(Folder):
         code = 'import os, numpy; print(os.getsid(0) == os.getpid() if hasattr(os, "getsid") else True, os.getcwd())'
         p = osys.spawn(['-c', code], self.dir, self.path('log'))
         said = f'before\nTrue {os.path.realpath(self.dir)}\n'
-        until(lambda: self.read('log') == said or None, 60)
+        with contextlib.suppress(AssertionError):             # so that a failure shows what the log says
+            until(lambda: self.read('log') == said or None, 60)
+        self.assertEqual(self.read('log'), said)
         until(lambda: osys.started(p.pid) is None)
 
 

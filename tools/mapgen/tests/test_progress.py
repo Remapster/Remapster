@@ -11,7 +11,7 @@ import time
 import unittest
 from unittest import mock
 
-from tools.mapgen import progress as P, run as U, sandgit as SG, session as SN, ui
+from tools.mapgen import osys, progress as P, run as U, sandgit as SG, session as SN, ui
 from tools.mapgen.tests import standin
 from tools.mapgen.tests import test_run as TR
 from tools.mapgen.tests import test_ui as TU
@@ -192,7 +192,7 @@ class Harmless(Base):
         self.assertTrue(self.timer.tick())
 
     def test_the_sandbox_goes_away(self):
-        shutil.rmtree(self.box)
+        osys.rmtree(self.box)
         self.skipped('no repository')
         n = []
         self.timer.alive = lambda: n.append(1) or len(n) < 5           # and the timer goes on to its end

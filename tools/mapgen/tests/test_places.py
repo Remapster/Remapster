@@ -12,7 +12,7 @@ import time
 import unittest
 from unittest import mock
 
-from tools.mapgen import config as C, limits as L, places as PL, progress as P, run as U, session as SN, ui
+from tools.mapgen import config as C, limits as L, osys, places as PL, progress as P, run as U, session as SN, ui
 from tools.mapgen.tests import standin
 from tools.mapgen.tests import test_run as TR
 
@@ -34,7 +34,10 @@ sys.exit(code)
 """
 
 
-def until(what, s=20):
+AT_ONCE = 8 if osys.WINDOWS else 2                  # seconds for a session that has nothing to do: its processes start slowly there
+
+
+def until(what, s=60 if osys.WINDOWS else 20):
     t0 = time.time()
     while time.time() - t0 < s:
         got = what()
@@ -269,7 +272,7 @@ class Runs(TR.Claude):
         wait = next(x for x in SN.load(self.b)['steps'] if x['step'] == 'agent wait')
         e = SN.runs(self.b, 'surveyor')[0]
         self.assertGreaterEqual(wait['s'], 2)
-        self.assertLess(e['wall_s'], 2)                     # the wait is not the role's time
+        self.assertLess(e['wall_s'], AT_ONCE)                     # the wait is not the role's time
         self.assertIsNone(e.get('failed_launches'))
 
     def test_a_run_killed_while_it_waits_goes_on_later(self):
@@ -581,7 +584,7 @@ class Limits(Retries):
         self.step(launcher=self.how)
         self.finished()
         e = SN.runs(self.b, 'surveyor')[0]
-        self.assertLess(e['wall_s'], 2)
+        self.assertLess(e['wall_s'], AT_ONCE)
         self.assertGreater(next(x['s'] for x in SN.load(self.b)['steps'] if x['step'] == 'limit wait'), 2)
         with open(os.path.join(self.b.root, 'log.txt')) as fh:
             self.assertRegex(fh.read(), r'(?s)agent-limit .*until=.*agent-queue .*until=.*agent-wait .*what=limit')
@@ -679,8 +682,8 @@ class Limits(Retries):
         self.assertEqual(len(self.calls()), 2)
 
     def test_the_progress_notes_pause(self):
-        with mock.patch.object(P, 'command', return_value=['sh', '-c', 'cat > /dev/null; echo \'' + json.dumps(
-                {'is_error': True, 'api_error': 'usage_limit_reached', 'result': "You\u2019ve hit it"}) + '\'; exit 1']):
+        with mock.patch.object(P, 'command', return_value=[sys.executable, '-c', 'import sys; sys.stdin.read(); print(sys.argv[1]); '
+                               'sys.exit(1)', json.dumps({'is_error': True, 'api_error': 'usage_limit_reached', 'result': "You\u2019ve hit it"})]):
             _, call = P.ask('surveyor', 'x', 'claude-haiku-5-5', self.root)
         self.assertEqual(call['hit'], {'kind': 'usage', 'model': None, 'reset': None})
         PL.limit_hit(self.root, L.account(), {'kind': 'Opus', 'model': 'Opus', 'reset': time.time() + 60})

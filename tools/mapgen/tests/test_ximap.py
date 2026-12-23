@@ -64,7 +64,7 @@ def tile(folder, name, side=512, empty=(90, 90, 90)):
     doc['tiles'] = tiles
     if blank:
         doc['empty'] = {'colour': list(empty), 'tiles': blank}
-    os.remove(side_path)                          # agent-in's are read-only links
+    osys.remove(side_path)                        # agent-in's are read-only links
     with open(side_path, 'w', encoding='utf-8') as fh:
         json.dump(doc, fh)
 

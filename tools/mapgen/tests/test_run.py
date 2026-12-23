@@ -1063,7 +1063,7 @@ class Claude(Base):
         return os.path.join(d, name)
 
     def finished(self, role='surveyor'):
-        for _ in range(500):
+        for _ in range(3000 if osys.WINDOWS else 500):
             if SN.is_done(self.b, role):
                 return
             time.sleep(0.02)
@@ -1182,6 +1182,7 @@ class Claude(Base):
         self.assertIn("the surveyor's session failed", '\n'.join(self.said))
         os.remove(fail)
         self.assertEqual(self.step(launcher=self.how), 0)
+        self.finished()
 
     def test_a_lost_session_starts_anew(self):
         self.step(launcher=self.how)
