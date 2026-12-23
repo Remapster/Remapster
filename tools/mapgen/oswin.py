@@ -289,10 +289,10 @@ def _start(spec):
 # ---- a role's session ---------------------------------------------------------------------------------------------------
 
 def _wait_for(look, pid, start, limit=STARTS):
-    """Wait until `look()` says something, while the process lives. What it said, or None."""
+    """Wait until `look()` says something, while the process lives. What it said, or None. `start` None: it had ended already."""
     t0 = time.monotonic()
     while time.monotonic() - t0 < limit:
-        lives = started(pid) == start
+        lives = start is not None and started(pid) == start
         got = look()
         if got or not lives:
             return got

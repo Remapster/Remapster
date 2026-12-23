@@ -326,6 +326,21 @@ class StandIn(Folder):
                         start()
                     self.assertEqual(popen.return_value.kill.called, bool(code))
 
+    def test_a_runner_that_ended_at_once_is_not_waited_for(self):
+        with open(self.path('ticket'), 'w') as ticket:
+            self.put(detached=lambda *a, **kw: 5, started=lambda pid: None)
+            t0 = time.monotonic()
+            with self.assertRaisesRegex(OSError, 'did not start'):
+                self.w.launch_session(['claude'], self.dir, self.path('s'), self.path('s.done'), ticket, self.path('lock'))
+            self.assertLess(time.monotonic() - t0, 5)
+
+        def quick(cmd, *a, **kw):                                             # it was through before mg looked
+            with open(self.path('s.pid'), 'w') as fh:
+                fh.write('5 77\n')
+            return 5
+        self.put(detached=quick)
+        self.assertEqual(self.w.launch_session(['claude'], self.dir, self.path('s'), self.path('s.done')), 5)
+
 
 @unittest.skipUnless(osys.WINDOWS, 'of the Windows half')
 class Windows(Folder):
