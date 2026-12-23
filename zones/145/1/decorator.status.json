@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "93e9f6a43297c5b962e380ee1114827a0cd03eb5",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-huts-closed",
+   "text": "The two domed huts at the ways south are drawn closed, as the game map draws them. People walk through both by arched doorways: the lines are landmark lines, not walls, and the floor under them is open.",
+   "applies_to": {
+    "box": [
+     900,
+     1478,
+     948,
+     1514
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gate-hut-east-closed",
+   "text": "The east one of the two huts of gate-huts-closed: the same holds.",
+   "applies_to": {
+    "box": [
+     1165,
+     1476,
+     1213,
+     1512
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pools-not-on-game-map",
+   "text": "The pool in the west dead end and the pit pool with its rock are not on the game map. The data has water at both, and the floorplan leaves them open with a water edge, so they are filled like the pool in the east dead end, which the game map colours. The rock keeps the wall line of the floorplan.",
+   "applies_to": {
+    "box": [
+     902,
+     1288,
+     952,
+     1343
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "waded-channels-plain",
+   "text": "The dark channels in the three north camps, the one under the stone bridge and the small puddles are left without water: people wade them, the floorplan has floor there and the game map shows plain ground.",
+   "applies_to": {
+    "box": [
+     796,
+     540,
+     1022,
+     868
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "palms-added",
+   "text": "The three palms are not on the game map. Palms grow in these camps in the game; the spots follow the rings of grass round their trunks, moved a few px to keep clear of the walls.",
+   "applies_to": {
+    "box": [
+     976,
+     1190,
+     1080,
+     1814
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "93e9f6a43297c5b962e380ee1114827a0cd03eb5",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   },
+   "outputs": {
+    "decor.svg": "c125496d4bb4a4fa03b05ee8425695e7db975162",
+    "labels.json": "e779c20d9fc76f07fff8ec47f21108c5827191e3"
+   }
+  }
+ ]
+}
