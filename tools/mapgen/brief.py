@@ -632,7 +632,7 @@ def text(bundle, repo='.'):
     lines += ['', '## Exits', '', 'Zone lines. Leave the wall open across each exit that leads out. Their labels '
               'are in `exits.json`; the decorator places them (they start in its `labels.json` as labels of type '
               '`exit`, with the exit\'s id).'
-              + (' A residential exit leads to the Mog House, not a road: draw nothing in `context` past it.'
+              + (' A residential exit leads to the Mog House, not a road: draw nothing in `context` past it, except a very shallow way where the pictures show one (E-07).'
                  if any(f['properties'].get('role') == 'residential' for f in exits) else ''), '',
               '| id | leads to | direction (map °, 0 east, clockwise) | at (px) |', '|---|---|---|---|']
     for f in exits:
@@ -739,7 +739,8 @@ def text(bundle, repo='.'):
             if home:
                 warn.append(f'Floor past the residential exit {", ".join(f["properties"]["rid"] for f in home)}: '
                             f'{yalm2(u["area_u2"])} yalm² at {_bbox(u["bbox"])}, height {u["h"]}. It leads to the '
-                            'Mog House, not a road: draw nothing past it, in `context` or anywhere.')
+                            'Mog House, not a road: draw nothing past it, in `context` or anywhere, except where the way is very '
+                            'shallow (E-07).')
                 continue
             unreached.append(f'{yalm2(u["area_u2"])} yalm² at {_bbox(u["bbox"])}, height {u["h"]}')
     if unreached:                                 # one line: 230 had 13 of the same words

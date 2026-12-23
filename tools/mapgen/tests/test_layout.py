@@ -123,6 +123,15 @@ class LayoutTests(Files):
         self.assertIn('width and height', self.errors(area(wall), head=HEAD.replace('width="2048"', 'width="512"')))
         self.assertIn('viewBox must be', self.errors(area(wall), head=HEAD.replace('0 0 2048 2048', '0 0 1024 1024')))
 
+    def test_a_slope_line_has_a_layer_and_a_class_of_its_own(self):
+        """H-03: neither is any use without the other, and the line is no wall."""
+        line = '<path id="ledge-9" class="{}" data-layer="{}" d="M100,100 L180,100"/>'
+        floor = '<rect id="floor-149" class="rm-f-floor_built" x="100" y="100" width="80" height="60"/>'
+        d = self.read(area(floor, line.format('rm-s-slope', 'slopes')))
+        self.assertEqual((d.errors, d.walls, [g.length for gid, _, g, _ in d.shapes if gid == 'slopes']), ([], [], [20]))
+        for cls, layer in (('rm-s-slope', 'walls'), ('rm-s-wall', 'slopes')):
+            self.assertIn('north of a gradual slope', self.errors(area(floor, line.format(cls, layer))), layer)
+
     def test_old_layer_layout_is_read_as_it_is(self):
         p = self.write(TC.TERRACES)
         doc = LY.read(p)
@@ -418,12 +427,13 @@ class DecoratorFiles(FX.Decorator):
 
     def test_agent_out_takes_the_outputs_with_no_check(self):
         """No software check decides on the decorator's files: agent-out takes them once the sandbox is clean, with
-        labels compose would refuse nothing for. A stairs group and a door symbol an older decor.svg had are taken
-        too, and named in the run for the next round (2026-12-20)."""
+        labels compose would refuse nothing for. A door symbol an older decor.svg had is taken too, and named in
+        the run for the next round (2026-12-20); its stairs are the decorator's again (2026-12-23)."""
         self.write(decor=FX.OLD_DECOR, labels=({**FX.SHOP, 'anchor': {'map': [300, 300]}}, FX.STREET), px=True)
         self.assertEqual(sandbox.take_out(self.b, self.repo.root, role='decorator'), ['decor.svg', 'labels.json'])
-        self.assertIn('flight.east (stairs), door.east (doors)',
-                      session.last_run(self.b, 'decorator')['not_drawn'][0])
+        said = session.last_run(self.b, 'decorator')['not_drawn'][0]
+        self.assertIn('door.east (doors)', said)
+        self.assertNotIn('flight.east', said)
         sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
         FX.write_json(self.path('out', 'handoff.json'), [{'id': 'east-steps', 'text': 'steps east of the shop',
                                                           'applies_to': {'box': [400, 160, 480, 400]}}])
@@ -506,7 +516,7 @@ class ComposeTests(unittest.TestCase):
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
     def test_the_class_decides_the_wobble(self):
-        """Brick: `wall_built` stays as drawn, in a field too. Rock: `wall` wobbles, in a town too, and keeps its name."""
+        """Brick: `wall_built` stays straight, in a field too, its open ends tapered. Rock: `wall` wobbles, in a town too, and keeps its name."""
         text = drawing(area(TS.PX_FLOOR, piece('line', 'wall-1', 'rm-s-wall_built'),
                             piece('circle', 'wall-2', 'rm-s-wall', data_name='the pit')))
         for kind in ('field', 'town'):
@@ -514,7 +524,8 @@ class ComposeTests(unittest.TestCase):
                 repo.code()
                 b = repo.bundle(text, HEIGHTS, theme=kind)
                 root = etree.parse(compose.build(b, repo.root)).getroot()
-            self.assertEqual(LY.local(compose.by_id(root, 'wall-1')), 'line')
+            self.assertEqual([(LY.local(e), e.get('class')) for e in compose.by_id(root, 'wall-1')],
+                             [('path', 'rm-m-wall_built'), ('path', 'rm-f-ink')])
             pit = compose.by_id(root, 'wall-2')
             self.assertEqual((LY.local(pit), pit.get('class'), pit.get('data-name'), pit.get('data-area')),
                              ('path', 'rm-f-ink', 'the pit', 'market-street'))
@@ -553,15 +564,16 @@ class DecorComposeTests(FX.Decorator):
         self.assertEqual(info['decor_skipped'], [])
         self.assertNotIn('ramps', info['tone'])
 
-    def test_stairs_and_door_symbols_are_skipped_and_named(self):
-        """A `stairs` or `doors` group in decor.svg is skipped and named in compose.json; their map.svg groups stay
-        in the layer contract, empty (plan A.6)."""
+    def test_stairs_are_drawn_and_door_symbols_skipped_and_named(self):
+        """A `doors` group in decor.svg is skipped and named in compose.json; its map.svg group stays in the layer
+        contract, empty (plan A.6). A flight is drawn thin and faint, also one of an older decor (2026-12-23)."""
         root = self.compose(FX.OLD_DECOR)
-        self.assertEqual(self.b.read_json('compose', 'compose.json')['decor_skipped'], ['stairs', 'doors'])
-        for gid in ('steps.gen.stairs', 'buildings.gen.doors'):
-            g = compose.by_id(root, gid)
-            self.assertEqual([c for c in g if isinstance(c.tag, str)], [], gid)
-        self.assertFalse([e for e in root.iter() if (e.get('id') or '').startswith(('flight.', 'door.east'))])
+        self.assertEqual(self.b.read_json('compose', 'compose.json')['decor_skipped'], ['doors'])
+        self.assertEqual([c for c in compose.by_id(root, 'buildings.gen.doors') if isinstance(c.tag, str)], [])
+        self.assertFalse([e for e in root.iter() if (e.get('id') or '').startswith('door.east')])
+        treads = [e for e in compose.by_id(root, 'steps.gen.stairs').iter() if e.get('class')]
+        self.assertTrue(treads)
+        self.assertEqual({e.get('class') for e in treads}, {'rm-m-stair'})
 
     def test_decorator_preview(self):
         self.write()

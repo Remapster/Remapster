@@ -39,7 +39,7 @@ ARROW_BESIDE, ARROW_GAP = 8.0, 60.0          # an exit arrow starts this far bes
 EDGE_PX = 6.0                                # a line crossed this near drawn water is its shore; near a building, its wall
 STROKE_PX = 2.0                              # a point this near a line sits on its stroke
 FRAME = (64, 1984)                           # the grid frame in px: a label box must lie inside it
-LINE_LAYERS = ('walls', 'walls-hidden', 'interiors', 'buildings', 'decorations', 'landmarks', 'doors', 'stairs')
+LINE_LAYERS = ('walls', 'walls-hidden', 'slopes', 'interiors', 'buildings', 'decorations', 'landmarks', 'doors', 'stairs')
 # One label class smaller: the type that gives it (labels.md types), the class, its size.
 PENALTY = {'box': 3, 'grid': 2, 'leader': 1, 'soft': 0.5}   # labelspot --rank: what each crossing costs
 SMALLER = {'area': ('region', 'region'), 'building': ('region', 'region'), 'region': ('door', 'door'),

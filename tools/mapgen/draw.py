@@ -58,9 +58,10 @@ def noise(rnd, wavelength, period=None):
     return lambda s: sum(math.sin(2 * math.pi * s / wavelength * f + p) for f, p in waves) / 4 * 2
 
 
-def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False):
+def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, taper=(False, False)):
     """Filled outline (path d) of an open line, offset and widened by seeded noise. Token values are px at 2048. A
-    `closed` line (its last point is its first) becomes a band with no seam: an outer and an inner ring (even-odd)."""
+    `closed` line (its last point is its first) becomes a band with no seam: an outer and an inner ring (even-odd).
+    `taper`: whether its start and its end narrow to a point."""
     wb, k = tokens['wobble'], tokens['units']['px_per_map_unit']
     rnd = random.Random(seed)
     pts = list(coords)
@@ -87,10 +88,73 @@ def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False):
         o = wb['offset_amplitude_px'] / k * off(s)
         half = (wb['width_min_px'] + (wb['width_max_px'] - wb['width_min_px']) * (wid(s) + 1) / 2) / 2 / k
         half *= width_scale
+        if any(taper):
+            half = min(half, half * taper_share(tokens, acc, s, taper) + tokens['taper']['tip_px'] / 2 / k)
+        o = min(max(o, -half), half)       # it always covers the line itself, the straight edge of the floor (W-01)
         left.append((x + nx * (o + half), y + ny * (o + half)))
         right.append((x + nx * (o - half), y + ny * (o - half)))
     rings = [left, right[::-1]] if closed else [left + right[::-1]]
     return ' '.join('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in ring) + ' Z' for ring in rings)
+
+
+def taper_length(tokens, length):
+    """Over how much of a line's end it narrows, in map units: a third of a short line."""
+    return min(tokens['taper']['length_px'] / tokens['units']['px_per_map_unit'], length / 3)
+
+
+def taper_share(tokens, length, s, ends):
+    """The share of its width a line has at `s` along it, with its open `ends` (start, end) tapered."""
+    far = max(taper_length(tokens, length), 1e-9)
+    d = min(s if ends[0] else far, length - s if ends[1] else far)
+    return min(max(d / far, 0.0), 1.0) ** 0.8
+
+
+def brush_d(line, tokens, stroke):
+    """The outline of a line of the class `stroke`, to be filled: like a brush stroke, thin at both ends, over the
+    stroke's `taper_share` of its length."""
+    from shapely.geometry import Point
+    t = tokens['strokes'][stroke]
+    k = tokens['units']['px_per_map_unit']
+    half, tip, far = t['width_px'] / 2 / k, tokens['taper']['tip_px'] / 2 / k, max(line.length * t['taper_share'], 1e-9)
+    n = max(int(line.length * 2), 8)
+    bends = [line.project(Point(p)) for p in line.coords[1:-1]]
+    even = [line.length * i / n for i in range(n + 1)]
+    at = sorted(bends + [s for s in even if s in (0, line.length) or all(abs(s - b) > 0.2 for b in bends)])   # no two in one spot
+    left, right = [], []
+    for s in at:
+        p, a, b = (line.interpolate(min(max(v, 0), line.length)) for v in (s, s - 0.1, s + 0.1))
+        ln = math.hypot(b.x - a.x, b.y - a.y) or 1.0
+        nx, ny = (a.y - b.y) / ln, (b.x - a.x) / ln
+        w = max(half * min(max(min(s, line.length - s), 0) / far, 1.0) ** 0.8, tip)
+        left.append((p.x + nx * w, p.y + ny * w))
+        right.append((p.x - nx * w, p.y - ny * w))
+    return 'M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in left + right[::-1]) + ' Z'
+
+
+def tapered(line, tokens, stroke, ends):
+    """(path d of the stroked middle, [path d of each tip]) of a line of the class `stroke` whose open ends taper: the
+    tips are filled outlines that take over where the stroke stops."""
+    from shapely.ops import substring
+    k = tokens['units']['px_per_map_unit']
+    half, tip = tokens['strokes'][stroke]['width_px'] / 2 / k, tokens['taper']['tip_px'] / 2 / k
+    far, tips = taper_length(tokens, line.length), []
+    for start in (True, False):
+        if not ends[0 if start else 1]:
+            continue
+        part = substring(line, 0, far) if start else substring(line, line.length, line.length - far)     # tip first
+        n = max(int(part.length * 4), 4)
+        pts = [part.interpolate(part.length * i / n) for i in range(n + 1)]
+        left, right = [], []
+        for i, p in enumerate(pts):
+            a, b = pts[max(i - 1, 0)], pts[min(i + 1, n)]
+            dx, dy = b.x - a.x, b.y - a.y
+            ln = math.hypot(dx, dy) or 1.0
+            w = max(half * (i / n) ** 0.8, tip)
+            left.append((p.x - dy / ln * w, p.y + dx / ln * w))
+            right.append((p.x + dy / ln * w, p.y - dx / ln * w))
+        tips.append('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in left + right[::-1]) + ' Z')
+    middle = substring(line, far if ends[0] else 0, line.length - (far if ends[1] else 0))
+    return lines_d([middle]), tips
 
 
 # ---- stencils -------------------------------------------------------------------------------------------------------
@@ -114,6 +178,7 @@ TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door
               'floor_link': 'exit'}
 GLYPH_EM = 0.5            # average glyph width, in font sizes
 LEVEL_EM = 0.35           # how far round the text's middle a leader may meet it, in font sizes
+HOME_ARROW = 12.0           # map units: the longest arrow of an exit to the Residential Area (style guide E-07)
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
            'map.subtitle': 'Map #{n}'}
 
@@ -267,13 +332,16 @@ def label_svg(o, frame, tokens, zone_name):
     if arrow and 'angle' in arrow:
         t = math.radians(arrow['angle'])
         ux, uy = math.cos(t), math.sin(t)
+        home = fill == 'rm-f-label_residential'                  # a small one in the label's blue (style guide E-07)
         g, ln = arrow.get('gap', 0.0), arrow.get('length', 10.0)
+        ln = min(ln, HOME_ARROW) if home else ln
         x0, y0, x1, y1 = x + ux * g, y + uy * g, x + ux * (g + ln), y + uy * (g + ln)
         hx, hy = -uy, ux
-        head = [(x1 + ux * 2.0, y1 + uy * 2.0), (x1 + hx * 1.2, y1 + hy * 1.2), (x1 - hx * 1.2, y1 - hy * 1.2)]
+        b = 0.8 if home else 1.0
+        head = [(x1 + ux * 2.0 * b, y1 + uy * 2.0 * b), (x1 + hx * 1.2 * b, y1 + hy * 1.2 * b), (x1 - hx * 1.2 * b, y1 - hy * 1.2 * b)]
         out.append(f'<g id={quoteattr(o["id"] + ".arrow")}>'
-                   f'<path class="rm-m-leader" d="M{x0:.2f},{y0:.2f} L{x1:.2f},{y1:.2f}"/>'
-                   f'<path class="rm-f-label" d="M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in head) + ' Z"/></g>')
+                   f'<path class="rm-m-leader{" rm-c-label_residential" if home else ""}" d="M{x0:.2f},{y0:.2f} L{x1:.2f},{y1:.2f}"/>'
+                   f'<path class="{fill if home else "rm-f-label"}" d="M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in head) + ' Z"/></g>')
     return ''.join(out)
 
 

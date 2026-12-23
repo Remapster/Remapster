@@ -61,7 +61,7 @@ ROOM = 'M150,40 L200,40 L200,100 L150,100 Z'
 DRAWING = TS.DRAWING.replace('<g id="walls">', f'<g id="interiors"><path id="room.5" class="rm-m-detail" d="{ROOM}"/>'
                              '</g>\n<g id="walls">').replace('</svg>', '<g id="decorations"/>\n</svg>')
 DECOR = TC.HEAD + '''
-<g id="landmarks"><rect id="fountain" class="rm-f-water_city rm-m-water_edge" x="90" y="60" width="10" height="10"/></g>
+<g id="landmarks"><rect id="fountain" class="rm-f-water rm-m-water_edge" x="90" y="60" width="10" height="10"/></g>
 <g id="decorations">
 <rect id="planter" class="rm-m-decoration" x="60" y="50" width="10" height="10"/>
 <path id="counter" class="rm-m-detail" d="M185,50 L185,90"/>

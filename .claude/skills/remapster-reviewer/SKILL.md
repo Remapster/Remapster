@@ -70,7 +70,7 @@ Judge by the style guide: what it asks for and the map lacks is a finding. **Wha
 1. The ways: no wall across one, and every spot can be reached.
 2. Walls that do not reach their corner or do not join.
 3. Drops with no line. The brief gives the climb.
-4. The floor: missing, invented, or on the wrong level. A patch of another tone on flat floor is a finding for `compose`. Levels that should differ more or less in tone, or the wrong floor plain, go to the `cartographer`, who can set the three heights (`./mg tone 246` shows them).
+4. The floor: missing, invented, or on the wrong level. A patch of another tone on flat floor is a finding for `compose`. Two are meant and are none: the darker edge of natural ground along its walls (F-01) and the shadow at the foot of a drop (H-06). Levels that should differ more or less in tone, or the wrong floor plain, go to the `cartographer`, who can set the three heights (`./mg tone 246` shows them).
 5. Rooms: their place and their doors.
 6. The landmarks and names of the game map: all there, at the right thing, and as it draws them. Check every label for lines through it or against it.
 7. The whole: a map drawn by hand, not a scan.

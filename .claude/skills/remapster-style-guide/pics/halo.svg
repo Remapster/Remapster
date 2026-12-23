@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 134" width="418" height="134">
-<title>Right: To come: paper shows round a symbol; Wrong: Straight on ground and water</title>
+<title>Right: Paper shines through round it; Wrong: Straight on ground and water</title>
 <style>
 .back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
-.rm-s-wall{fill:none;stroke:#432206;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
 .rm-f-paper{fill:#edd08e}
-.rm-f-floor_field{fill:#f0d396}
+.rm-f-floor_field{fill:#eac883}
 .rm-f-water{fill:#8f8c62;fill-opacity:0.5}
 .rm-f-tree{fill:#805c2e;fill-opacity:0.85}
 .rm-f-palm{fill:#4e2208}
@@ -16,7 +16,7 @@
 <symbol id="rm-palm" viewBox="0 0 48 52" style="overflow:visible"><g class="rm-f-palm"><path d="M22.4 50 Q20.6 34 25.2 17.4 L27.4 17.8 Q24.2 34 25.8 50 Q24 51 22.4 50 Z"/><path d="M26 17 Q31 6.5 44.5 8.5 Q38 9.8 34.6 12.6 L37.4 12.8 Q31.6 13.6 27.4 18.4 Z"/><path d="M26.4 17.6 Q37.6 15.2 45.6 25.4 Q40 22.4 35.8 22.8 L37.6 24.6 Q31.8 21.8 26.4 19.4 Z"/><path d="M25.6 17 Q20.6 6 7.4 6.8 Q13.8 8.4 16.8 11.4 L14 11.4 Q19.8 12.4 24 17.8 Z"/><path d="M25 17.8 Q14 15.2 3.2 24 Q9.4 21.6 13.2 22.2 L11.2 23.8 Q17.4 21.4 24.8 19.6 Z"/><path d="M26 17 Q24.6 7.4 29.2 2.2 Q27.6 8.6 28.4 11.6 Q28.4 14.4 27 17.4 Z"/><circle cx="25.4" cy="18.8" r="2"/></g><g class="rm-s-highlight"><path d="M28 15 Q34 10 41 9.6"/><path d="M28.4 18.6 Q36 18 42.6 23"/><path d="M23.6 15.2 Q18 10 11 8.6"/><path d="M23.4 18.8 Q15 18.8 7.6 22.6"/></g></symbol>
 </defs>
 <rect class="back" width="100%" height="100%"/>
-<defs><filter id="halo" filterUnits="userSpaceOnUse" x="30" y="10" width="220" height="110"><feMorphology in="SourceAlpha" operator="dilate" radius="5"/><feGaussianBlur stdDeviation="3" result="b"/><feFlood flood-color="#edd08e"/><feComposite in2="b" operator="in"/></filter></defs>
+<defs><filter id="halo" filterUnits="userSpaceOnUse" x="30" y="10" width="220" height="110"><feMorphology in="SourceAlpha" operator="dilate" radius="5"/><feGaussianBlur stdDeviation="3" result="b"/><feFlood flood-color="#edd08e" flood-opacity=".5"/><feComposite in2="b" operator="in"/></filter></defs>
 <svg x="0" width="204" height="90" viewBox="38 20 204 90">
 <rect class="rm-f-paper" width="280" height="150"/>
 <rect class="rm-f-floor_field" width="140" height="150"/>
@@ -30,8 +30,8 @@
 <use href="#rm-palm" x="176" y="34" width="48" height="52"/>
 </svg>
 <path class="right" d="M2 103l4.5 5 8-11"/>
-<text class="cap" x="19" y="108">To come: paper shows</text>
-<text class="cap" x="19" y="126">round a symbol</text>
+<text class="cap" x="19" y="108">Paper shines</text>
+<text class="cap" x="19" y="126">through round it</text>
 <svg x="214" width="204" height="90" viewBox="38 20 204 90">
 <rect class="rm-f-paper" width="280" height="150"/>
 <rect class="rm-f-floor_field" width="140" height="150"/>
