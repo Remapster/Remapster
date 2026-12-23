@@ -1,0 +1,56 @@
+{
+ "format": "remapster-findings/2",
+ "map": "145",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T22:34Z",
+   "reviewed": {
+    "145/1": "064615e068d4c4fd8eb631b850e156f709cebb23",
+    "145/15": "30db060e371dbffe505053aa6b10fc417d6b39a4"
+   },
+   "summary": "The two maps fit together: all three passages between 145/1 and 145/15 lie at the same px on both and are open on both sides, and no floor is drawn on the wrong map. One small difference is left: the drop at the edge of the tunnel hollows has a line on 145/15 and none on 145/1.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "145/1",
+   "role": "cartographer",
+   "cell": "I-7/a3",
+   "box": [
+    1088,
+    912,
+    1112,
+    930
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The drop at the tunnel hollows has a line on 145/15 and none here",
+   "text": "The east tunnel (floor-3) widens round a sunk hollow. On its north-east side the floor drops about 2.9 yalms within 1.6 yalms, roughly from (1092,916) to (1108,927) (heightmap, and the step shows in 3D from (1078,915) at yaw 120). The west tunnel (floor-2) has the same hollow, with the same drop roughly from (978,989) to (964,1001). 145/15 has two hollows of the same shape and height, and draws this drop on each as a short ledge (its ledge-1 and ledge-2). Right looks like: one short ledge at each of the two places here, drawn as on 145/15, along the steep part only. The way round the hollow stays open, so the lines must not reach the tunnel's walls. Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "145/1",
+  "145/15"
+ ]
+}
