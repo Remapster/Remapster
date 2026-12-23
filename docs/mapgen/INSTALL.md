@@ -2,6 +2,8 @@
 
 What you need to run `tools/mapgen` (mapgen) and the sessions of its roles on Windows, Linux or macOS. The commands and mapgen itself are described in [`tools/mapgen/README.md`](../../tools/mapgen/README.md).
 
+**On a new computer, let Claude do it: [NEW-COMPUTER.md](NEW-COMPUTER.md).** It leads to the skill [`remapster-install`](../../.claude/skills/remapster-install/SKILL.md), which goes through this page for you and asks what it cannot find out. This page is the reference: for the skill, and for an install by hand.
+
 Linux is tested: everything here runs there. On Windows, Bev tried most of it on a Windows 11 VM with PowerShell 5.1 on 2026-12-22, as a user with administrator rights, and this page says what, each time. Steps marked **(not verified)** or **(not tried)** come from the tools' own documentation and have not been run on that system yet. If you run them, fix this page with what actually worked.
 
 On Windows that is so far:
@@ -16,6 +18,7 @@ On Windows that is so far:
 - **not tried**:
   - a user without administrator rights;
   - the clone from GitHub with the sparse checkout (step 0);
+  - the skill `remapster-install`, with NEW-COMPUTER.md;
   - a work root in a temporary folder.
 
 ## The short way
@@ -61,7 +64,7 @@ Everything else runs from a checkout, so this comes first. The repository is pri
 
 | OS | Git |
 |---|---|
-| Debian, Ubuntu | `sudo apt-get install git` |
+| Debian, Ubuntu | `sudo apt-get update && sudo apt-get install -y git` |
 | Fedora | `sudo dnf install git` |
 | Arch | `sudo pacman -S git` |
 | macOS | `xcode-select --install` **(not verified)** |
@@ -74,6 +77,7 @@ The GitHub CLI signs git in to GitHub, and later opens the pull request for a fi
 | Debian, Ubuntu | GitHub's apt repository, see cli.github.com |
 | Fedora | `sudo dnf install gh` |
 | Arch | `sudo pacman -S github-cli` |
+| any Linux, without an administrator (it is not updated with the system) | the archive `gh_<version>_linux_amd64.tar.gz` from github.com/cli/cli/releases, checked against `gh_<version>_checksums.txt` there, its `bin/gh` into `~/.local/bin` |
 | macOS | `brew install gh` **(not verified)** |
 | Windows | `winget install --id GitHub.cli -e` (Bev's Windows 11 VM, 2026-12-22) |
 
@@ -88,10 +92,10 @@ gh auth setup-git
 
 Without it, git asks for a password over https, and GitHub does not take one. On Linux git fails that way on this repository, and with gh as its credential helper it reads it (2026-12-22). Git for Windows has its own sign-in window, which may do instead **(not tried)**.
 
-Then clone the repository. The hand-drawn maps are large, and mapgen does not need them, so leave them out:
+Then clone the repository. The hand-drawn maps are large, and mapgen does not need them, so leave them out. `--filter=blob:none` leaves out their old versions too: about 150 MB instead of over 4 GB (Linux, 2026-12-22). git fetches an old file from GitHub when something asks for it:
 
 ```
-git clone --no-checkout https://github.com/AkadenTK/Remapster.git
+git clone --filter=blob:none --no-checkout https://github.com/AkadenTK/Remapster.git
 cd Remapster
 git sparse-checkout set --no-cone '/*' '!/img/maps/' '!/addons/remapster/img/maps/'
 git checkout master
@@ -108,6 +112,8 @@ uv runs mapgen with its packages in a cached environment, so nothing is installe
 | Linux | `curl -LsSf https://astral.sh/uv/install.sh \| sh`, or your distribution's package (`pacman -S uv`, ...) |
 | macOS | `brew install uv`, or the same curl installer **(not verified)** |
 | Windows | `winget install --id astral-sh.uv -e` in PowerShell (Bev's Windows 11 VM, 2026-12-22), then a new window |
+
+On Linux the installer puts uv into `~/.local/bin` and, unless `UV_NO_MODIFY_PATH=1` is set, adds that folder to `PATH` in the shell's startup files.
 
 Use uv 0.13.17 or newer. 0.13.0 cannot fetch the pinned Python (3.13.18); 0.13.17 can. `uv self update` updates a uv from the installer; a package manager's uv updates with the package manager. `mg doctor` warns about an older one.
 
