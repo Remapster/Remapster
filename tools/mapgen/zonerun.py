@@ -450,8 +450,9 @@ def status(zone, repo='.'):
     last = found['rounds'][-1] if found['rounds'] else None
     said = 'none yet' if not last else f'{R.name(last["loop"], last["round"])}, ' + (
         last.get('end') or (f'sent back {", ".join(last["sent"])}' if last.get('sent') else 'open'))
-    return out + [f'zone review: {said}; open findings: {F.counts_text(F._counts(Z.problems_left(z)))}',
-                  U.said_stopped(z) or f'`mapgen run {zone}` goes on']
+    then = f'its run is closed; `mapgen run {zone}` begins a new one' if doc.get('closed') else \
+        not DB.closed(z) and U.said_stopped(z) or f'`mapgen run {zone}` goes on'
+    return out + [f'zone review: {said}; open findings: {F.counts_text(F._counts(Z.problems_left(z)))}', then]
 
 
 # ---- the pull request -----------------------------------------------------------------------------------------------------

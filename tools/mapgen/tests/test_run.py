@@ -745,6 +745,29 @@ class Loops(Base):
         self.assertIn('index.lock', words)
         os.remove(lock)
 
+    def test_only_a_lock_of_git_is_called_one(self):
+        """A commit hook may name a file such as uv.lock: no advice to delete it."""
+        ours, git = os.path.join(self.root, 'uv.lock'), os.path.join(self.root, '.git', 'refs', 'x.lock')
+        said = f"error: '{ours}' is out of date\nfatal: Unable to create '{git}': File exists."
+        for p in (ours, git):
+            self.assertIsNone(A._git_lock(self.root, said))
+            open(p, 'w').close()
+        self.assertEqual(A._git_lock(self.root, said), git)
+        self.assertIsNone(A._git_lock(self.root, said.split('\n')[0]))
+        tree = os.path.join(self.root, 'tree')                          # its index is in its own folder, the refs are not
+        subprocess.run(['git', '-C', self.root, 'worktree', 'add', '-q', '--detach', tree], check=True, capture_output=True)
+        index = os.path.join(self.root, '.git', 'worktrees', 'tree', 'index.lock')
+        open(index, 'w').close()
+        for p in (index, git):
+            self.assertEqual(A._git_lock(tree, f"'{ours}' '{p}'"), p)
+        bad = mock.Mock(returncode=1, stdout='', stderr=said.split('\n')[0])
+        real = A._git
+        with mock.patch.object(A.time, 'sleep'), self.assertRaises(A.Stop) as e, \
+                mock.patch.object(A, '_git', side_effect=lambda r, *a, **k: bad if a[0] == 'commit' else real(r, *a, **k)):
+            A._git_write(self.root, 'commit')
+        self.assertNotIn('delete', str(e.exception))
+        self.assertIn('is out of date', str(e.exception))
+
     def test_by_hand(self):
         """The fallback: `mapgen run` with the agent-tool launcher prints the message and waits to be told."""
         self.said = []
