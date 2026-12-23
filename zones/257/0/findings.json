@@ -190,6 +190,31 @@
     "N-13": "right to leave empty: the game map draws only its compass here, which the style guide leaves out for now"
    },
    "summary": "The map is nearly done. The arrow to Rala Waterways lies in its way, the castle road is a real road, the domes and the library are clean, and the aqueducts fade out. The round terrace on the ramp now shows under the tower, but two lines still shut its mouth. The rest is tone, which is compose's."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-23T21:43Z",
+   "reviewed": {
+    "decor.svg": "dfb03fb1d131f30c64b6e371fdd28d5661a2ce82",
+    "drawing.svg": "2517d8ec707c92b9c99a5045d9ad31db6847c13b",
+    "labels.json": "28d06632ec21474bc769d6b40a5ff6419f894f83",
+    "map.svg": "cce8f8aa4b79e3496793494e9bce4c230cfa1b54"
+   },
+   "coverage": {
+    "H-7": "house blocks and the aqueduct's edge as before; clean",
+    "I-7": "ramp's head as before; the aqueduct's plain tone is F007",
+    "H-8": "square, statue and shaft as before; clean",
+    "I-8": "the round terrace is open to the ramp: no line at x 1141, and the ledge starts at y 1049; the tone edges on the ramp are F007",
+    "J-7": "walls clean; the shop's portico is still a step lighter, which is F007",
+    "J-8": "east lane, its stairs' line and the houses as before; clean",
+    "N-8": "castle road's walls clean; the step of tone at x 1811 is unchanged, which is F009",
+    "O-8": "the road's fade ends before x 1886; clean",
+    "H-9": "court and the street to the aqueduct as before; clean",
+    "I-9": "way under the aqueduct with dashed sides, the wall south of the tower whole again from y 1067; clean",
+    "J-9": "gardens, channels and the esplanade's name as before; clean"
+   },
+   "summary": "The map is ready for the editors. Every way people walk is open and drawn, the round terrace on the ramp now too, and the landmarks and names of the game map are in place. Two low findings on tone are left, both for compose."
   }
  ],
  "findings": [
@@ -531,6 +556,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: the shop's portico is still a step lighter than the ramp, the ramp's steps still have slanted and notched edges, and the aqueducts still have the plain tone of the street at 0."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the portico is a step lighter than the ramp, the ramp's steps have slanted and notched edges, and the aqueducts have the plain tone of the street at 0."
     }
    ]
   },
@@ -550,7 +582,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Two lines shut the mouth of the ramp's round terrace",
@@ -573,6 +605,13 @@
       "wall-t2baf0",
       "ledge-te7ee9"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No line crosses the mouth at x 1141 any more, and the ledge starts at y 1049, where the drop passes 1 yalm. The terrace is open to the ramp; the aqueduct's wall is whole north and south of it."
     }
    ]
   },
@@ -604,6 +643,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the road past x 1811 still starts in the plain tone beside the near white floor."
     }
    ]
   }
