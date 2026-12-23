@@ -103,7 +103,7 @@ This replaces the earlier rule that towns are flat: the hand-drawn Lower Jeuno l
 
 There is no drop shadow: the owner removed it on 2026-12-17.
 
-**Hillshade**, world look only:
+**Hillshade**, world look only. It is to go: no light and shadow on slopes, on any map (H-03, Spalose, 2026-12-23). compose still draws it, and by a mistake in `heights.hillshade` from the south-east:
 - Light from the north-west, azimuth 315°, altitude 45°, as on old maps.
 - 18% opacity: shadow `#5a3a1a`, lit slopes `#fff6dc`, flat ground white (no change).
 - Stencils use the same light: shadow facets face south-east (rock, mountain, hut, crystal, the compass's dark halves face clockwise).
@@ -172,7 +172,7 @@ One file per stencil in [`../../assets/stencils/`](../../assets/stencils/), each
 - The symbol's `viewBox` is `0 0 w h` in px at 2048: the size it is drawn at on a 2048 map.
 - `rm:anchor="x y"` is the point that lands on the map position: the foot of a tree, the centre of a building, the start of a cliff segment, the centre of the compass. `tokens.json` repeats size and anchor, and `build.py` stops if they disagree.
 - Colours come only from classes (`rm-f-tree`, `rm-s-detail`, `rm-c-ink`...). No colour is written in a stencil, so a palette change in the tokens reaches every stencil.
-- North is up, light from the north-west. Bridges and cliff segments lie along x and are rotated by the generator.
+- North is up; the stencils are lit from the north-west. Bridges and cliff segments lie along x and are rotated by the generator.
 
 Place one like this, at its size, with its anchor on the point (px, py):
 

@@ -72,7 +72,7 @@ Things the map generator changed in this folder. Each one is yours to accept or 
 Things I guessed. Each one is a value in `tokens.json` marked `"source": "guess"` or `"by eye"`.
 
 1. **Fonts.** What are the label, banner and sea-name faces? I matched Crimson Pro (semibold) and Uncial Antiqua by eye. And the handwriting face for notes?
-2. **Hillshade.** The art has none. I set a faint one (18%, light from the north-west) for fields only. Keep it, change the strength, or drop it?
+2. **Hillshade.** The art has none. I set a faint one (18%, light from the north-west) for fields only. Keep it, change the strength, or drop it? *Drop it (Spalose, 2026-12-23): H-03 in the style guide. Not taken out of compose yet.*
 3. **Snow, sand, lava.** The art uses the same ochre floor in snow and desert zones, and no map shows lava. Should generated maps add colour for these, or stay monochrome like the art?
 4. **Edge glow width.** About 20 px by eye. Is there a set width, and does it change between zones (Valkurm has almost none, Beaucedine a lot)?
 5. **Wobble.** 1.2 px offset, 3-5 px width, by eye. Too much, too little?

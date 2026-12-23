@@ -494,7 +494,7 @@ Removed on 2026-12-17, the owner's decision: the tone alone tells levels apart. 
 
 ### 3. Hillshade
 
-Fields only, as the style sheet has it now.
+Fields only, as the style sheet has it now. To be taken out (H-03, Spalose, 2026-12-23).
 
 ### New tokens
 
@@ -1533,7 +1533,7 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 - An exit's label has no second line. The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
 - A covered way (`rm-f-paper` on a floor layer) is floor to every tool, but compose puts no height tone and no hillshade on it.
 - Its sides are dashed, `rm-s-trail` on `walls` (Akaden, 2026-12-23; thin solid lines before). They bound water there like any wall. In the decor `rm-s-trail` bounds nothing, as before.
-- Not in compose yet: a darker natural ground with a soft inner edge (F-01), and a soft shadow on the lower ground along every drop (H-06).
+- Not in compose yet: a darker natural ground with a soft inner edge (F-01), a soft shadow on the lower ground along every drop (H-06), and wall lines that taper where they end in the open (W-10). Still in compose, though the guide rules it out: the hillshade (H-03).
 - Water in a city has the colour of the sea (S-03, Spalose, 2026-12-23). The class `rm-f-water_city` stays while finished maps use it.
 - A road in the open is a filled band of `rm-f-floor_built` in the decor (Spalose, 2026-12-23), no longer two dashed lines. It is a decoration: no tool takes it for floor.
 - The brief says city, world, dungeon or battlefield, and what most walls there are. Only a city has "streets".

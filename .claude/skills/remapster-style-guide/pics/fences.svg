@@ -7,6 +7,7 @@
 .rm-f-paper{fill:#edd08e}
 .rm-f-floor_built{fill:#f1daa4}
 .rm-f-floor_field{fill:#f0d396}
+.rm-f-ink{fill:#432206}
 .rm-f-water{fill:#8f8c62;fill-opacity:0.5}
 </style>
 <defs class="stencils">
@@ -18,17 +19,23 @@
 <rect class="rm-f-floor_field" x="0" y="0" width="280" height="150"/>
 <use href="#rm-tuft" x="60" y="34" width="24" height="16"/>
 <use href="#rm-tuft" x="200" y="100" width="24" height="16"/>
-<path class="rm-s-wall_built" d="M118 80L162 80"/>
+<path class="rm-s-wall_built" d="M132.7 80L147.3 80"/>
+<path class="rm-f-ink" d="M147.3 81.5L155.4 81L162 80L155.4 79L147.3 78.5Z"/>
+<path class="rm-f-ink" d="M132.7 78.5L124.6 79L118 80L124.6 81L132.7 81.5Z"/>
 </svg>
 <path class="wrong" d="M3 112l10 10M13 112l-10 10"/>
 <text class="cap" x="19" y="122">One short fence</text>
 <svg x="246" width="236" height="104" viewBox="22 14 236 104">
 <rect class="rm-f-paper" width="280" height="150"/>
 <rect class="rm-f-floor_field" x="0" y="0" width="280" height="150"/>
-<path class="rm-s-wall_built" d="M30 40L190 40"/>
-<path class="rm-s-wall_built" d="M90 75L250 75"/>
-<path class="rm-s-wall_built" d="M30 110L190 110"/>
-<path class="rm-s-wall_built" d="M250 20L250 75"/>
+<path class="rm-s-wall_built" d="M30 40L164 40"/>
+<path class="rm-f-ink" d="M164 41.5L178.3 41L190 40L178.3 39L164 38.5Z"/>
+<path class="rm-s-wall_built" d="M116 75L250 75"/>
+<path class="rm-f-ink" d="M116 73.5L101.7 74L90 75L101.7 76L116 76.5Z"/>
+<path class="rm-s-wall_built" d="M30 110L164 110"/>
+<path class="rm-f-ink" d="M164 111.5L178.3 111L190 110L178.3 109L164 108.5Z"/>
+<path class="rm-s-wall_built" d="M250 38.3L250 75"/>
+<path class="rm-f-ink" d="M251.5 38.3L251.1 28.2L250 20L248.9 28.2L248.5 38.3Z"/>
 <path class="rm-s-wall_built" d="M30 40L30 110"/>
 </svg>
 <path class="right" d="M248 117l4.5 5 8-11"/>
