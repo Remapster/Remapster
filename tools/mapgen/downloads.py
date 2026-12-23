@@ -20,7 +20,6 @@ made-up terrains, and its rsvg-convert draws three maps into the same PNG files 
 import contextlib
 import fnmatch
 import hashlib
-import io
 import json
 import os
 import platform
@@ -112,6 +111,27 @@ def _swap(new, path):
         raise
 
 
+def _swap_folder(new, path):
+    """The folder `new` in place of `path`. The old one is set aside whole first: when that fails (on Windows, while a program
+    in it runs), it stays as it was and `new` goes."""
+    old = path + '.old'
+    osys.rmtree(old, ignore_errors=True)
+    try:
+        if os.path.exists(path):
+            osys.rename(path, old)
+        try:
+            osys.rename(new, path)
+        except OSError:
+            if os.path.exists(old):
+                osys.rename(old, path)
+            raise
+    except OSError as e:
+        osys.rmtree(new, ignore_errors=True)
+        raise Failed(f'cannot replace {path}: {e.strerror}. Is a program in it running? What was there stays: run '
+                     'it again when no map is being drawn') from None
+    osys.rmtree(old, ignore_errors=True)
+
+
 def _put(src, path):
     """A copy of `src` in place of `path`, whole or not at all."""
     shutil.copyfile(src, path + '.new')
@@ -152,7 +172,7 @@ def tool(name, force=False):
     if os.path.exists(os.path.join(target, MARK)) and not force:
         return target
     new = target + '.new'
-    shutil.rmtree(new, ignore_errors=True)
+    osys.rmtree(new, ignore_errors=True)
     try:
         subprocess.run([uv(), 'pip', 'install', '--quiet', '--require-hashes', '--no-deps', '--python', sys.executable,
                         '--target', new, '-r', os.path.join(PINS, f'{name}.txt')], check=True)
@@ -161,8 +181,7 @@ def tool(name, force=False):
                      'the connection, then run it again') from None
     with open(os.path.join(new, MARK), 'w', encoding='ascii') as fh:
         fh.write(sha256(os.path.join(PINS, f'{name}.txt')) + '\n')
-    shutil.rmtree(target, ignore_errors=True)
-    osys.replace(new, target)
+    _swap_folder(new, target)
     return target
 
 
@@ -317,14 +336,13 @@ def install_rsvg(force=False):
         return rsvg_convert()
     files = [get(p['url'], p['sha256'], os.path.join(CACHE, p['url'].rsplit('/', 1)[1]), force) for p in packages]
     new = RSVG_DIR + '.new'
-    shutil.rmtree(new, ignore_errors=True)
+    osys.rmtree(new, ignore_errors=True)
     with tempfile.TemporaryDirectory(dir=CACHE) as work:
         for f in files:
             unpack(f, new, RSVG_DIR, work)
     with open(os.path.join(new, MARK), 'w', encoding='ascii') as fh:
         fh.write(_stamp(packages) + '\n')
-    shutil.rmtree(RSVG_DIR, ignore_errors=True)
-    osys.replace(new, RSVG_DIR)
+    _swap_folder(new, RSVG_DIR)
     return rsvg_convert()
 
 

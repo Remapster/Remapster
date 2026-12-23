@@ -41,7 +41,7 @@ class Base(unittest.TestCase):
     def put(self, rel, text='x'):
         p = os.path.join(self.repo, *rel.split('/'))
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, 'w', encoding='utf-8') as fh:
+        with open(p, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(text)
         return p
 

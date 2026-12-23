@@ -24,7 +24,7 @@ class Folder(unittest.TestCase):
         self.dir = d.name
 
     def file(self, name, data=b''):
-        path = os.path.join(self.dir, name)
+        path = os.path.join(self.dir, *name.split('/'))
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'wb') as fh:
             fh.write(data)
@@ -102,7 +102,7 @@ class Tool(Folder):
 
     def test_zig_is_in_the_package(self):
         with mock.patch.object(D, 'tool', return_value='/t/zig-pkg') as tool, mock.patch.object(D.osys, 'WINDOWS', False):
-            self.assertEqual(D.zig_cxx(), ['/t/zig-pkg/ziglang/zig', 'c++'])
+            self.assertEqual(D.zig_cxx(), [os.path.join('/t/zig-pkg', 'ziglang', 'zig'), 'c++'])
         tool.assert_called_once_with('ziglang', False)
         with mock.patch.object(D, 'tool', return_value='/t/zig-pkg'), mock.patch.object(D.osys, 'WINDOWS', True):
             self.assertTrue(D.zig_cxx()[0].endswith('zig.exe'))
@@ -189,6 +189,44 @@ class Get(Folder):
         self.assertNotIn('SHA-256', said)
 
 
+class SwapFolder(Folder):
+    def swap(self):
+        """A new librsvg in place of the old one: what the folder holds then, and what is beside it."""
+        self.file('rsvg.new/bin/exe', b'new')
+        try:
+            D._swap_folder(os.path.join(self.dir, 'rsvg.new'), os.path.join(self.dir, 'rsvg'))
+        finally:
+            with open(os.path.join(self.dir, 'rsvg', 'bin', 'exe'), 'rb') as fh:
+                self.now = fh.read(), sorted(os.listdir(self.dir))
+
+    def test_the_new_folder_or_the_old_one_whole(self):
+        self.swap()                                                # there was none
+        self.file('rsvg/bin/exe', b'old')
+        self.file('rsvg.old/x')                                    # of an install that was stopped
+        self.swap()
+        self.assertEqual(self.now, (b'new', ['rsvg']))
+        self.file('rsvg/bin/exe', b'old')
+        real = D.osys.rename
+        for fails in ('rsvg', 'rsvg.new'):
+            def rename(src, dst):
+                if os.path.basename(src) == fails:
+                    raise PermissionError(13, 'Access is denied')
+                real(src, dst)
+            with self.subTest(fails=fails), mock.patch.object(D.osys, 'rename', rename):
+                with self.assertRaisesRegex(D.Failed, 'cannot replace .*rsvg: Access is denied'):
+                    self.swap()
+                self.assertEqual(self.now, (b'old', ['rsvg']))
+
+    @unittest.skipUnless(D.osys.WINDOWS, 'elsewhere an open file is in nobody\'s way')
+    def test_while_a_program_in_it_runs(self):
+        self.file('rsvg/bin/exe', b'old')
+        with open(os.path.join(self.dir, 'rsvg', 'bin', 'exe'), 'rb'), self.assertRaises(D.Failed):
+            self.swap()
+        self.assertEqual(self.now, (b'old', ['rsvg']))
+        self.swap()
+        self.assertEqual(self.now, (b'new', ['rsvg']))
+
+
 class Answer(io.BytesIO):
     """What urlopen answers: a body and its headers."""
 
@@ -262,7 +300,7 @@ class Unpack(Folder):
         os.makedirs(work)
         with mock.patch.object(D, '_unzstd', lambda pairs: [shutil.copy(a, b) for a, b in pairs]):
             D.unpack(conda, into, '/opt/rsvg', work)
-        got = {os.path.relpath(os.path.join(d, n), into) for d, _, ns in os.walk(into) for n in ns}
+        got = {os.path.relpath(os.path.join(d, n), into).replace(os.sep, '/') for d, _, ns in os.walk(into) for n in ns}
         self.assertEqual(got, {'etc/fonts/fonts.conf', 'lib/libfontconfig.so.1'})
         with open(os.path.join(into, 'etc', 'fonts', 'fonts.conf')) as fh:
             self.assertEqual(fh.read(), '<dir>/opt/rsvg/fonts</dir>')
@@ -316,7 +354,7 @@ class Fonts(Folder):
     def test_where_a_user_s_fonts_go(self):
         with mock.patch.dict(os.environ, {'XDG_DATA_HOME': '/x/share'}), mock.patch.object(D.osys, 'MACOS', False), \
                 mock.patch.object(D.osys, 'WINDOWS', False):
-            self.assertEqual(D.fonts_dir(), '/x/share/fonts/remapster')
+            self.assertEqual(D.fonts_dir(), os.path.join('/x/share', 'fonts', 'remapster'))
 
     def test_which_are_missing_by_fc_list(self):
         said = 'Crimson Pro,Crimson Pro SemiBold\nNoto Serif\n'
