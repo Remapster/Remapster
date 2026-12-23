@@ -783,6 +783,23 @@ class Sandbox(unittest.TestCase):
             for name in ('map.webp', 'texture.L0.webp', 'height.L0.webp', 'sheet.webp'):
                 self.assertIn(name, got)
 
+    def test_a_changed_cell_with_nothing_drawn_any_more_is_not_told(self):
+        """A changed cell that cells.py --index no longer lists as drawn is left out of the reviewer's changed cells."""
+        os.makedirs(self.path('previous'), exist_ok=True)
+        shutil.copy(self.path('map.svg'), self.path('previous', 'map.svg'))
+
+        def index(bundle, folder, workers, *args):
+            os.makedirs(os.path.join(folder, 'views', 'cells'), exist_ok=True)
+            with open(os.path.join(folder, 'views', 'cells', 'index.json'), 'w') as fh:
+                json.dump({'drawn': ['H-8', 'H-9']}, fh)
+            return True, 'cells listed'
+        with mock.patch.object(sandbox, 'first_review', return_value=False), \
+                mock.patch.object(sandbox, 'changed_cells', return_value=['A-1', 'H-8']), \
+                mock.patch.object(sandbox, '_cells_py', side_effect=index):
+            line, told, ok = sandbox._index_cells(self.b, self.folder, 1)
+        self.assertEqual((line, told, ok), ('cells listed', ['H-8'], True))
+        self.assertEqual(session.last_run(self.b, 'reviewer')['cells_changed'], ['H-8'])
+
     def test_changed_cells(self):
         import numpy as np
         a = np.zeros((2048, 2048, 4), int)

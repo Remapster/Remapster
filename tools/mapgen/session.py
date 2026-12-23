@@ -33,7 +33,7 @@ START = 'START.md'
 MAX_REVIEWS = 8
 ZONE_REVIEWER = 'zone-reviewer'             # sees all maps of a zone (zonereview.py); its run folder is the zone's
 AGENT_DEFS = '.claude/agents'
-SETUP = 'setup'                            # the state and step of what runs before any role (`data` in a run.json /1)
+SETUP = 'setup'                            # the state and step of what runs before any role (`data` until 2026-12-22)
 
 
 def path(bundle):
@@ -54,14 +54,8 @@ def tag(k):
 
 
 def _from_r0(doc):
-    """A run.json of before 2026-12-22, its rounds and reviews counted from 0. Its files keep their names (`files`).
-    Its setup's state and step were `data`."""
+    """A run.json of before 2026-12-22, its rounds and reviews counted from 0. Its files keep their names (`files`)."""
     less = lambda e, *keys: e.update({k: e[k] - 1 for k in keys if isinstance(e.get(k), int)})
-    if doc.get('state') == 'data':
-        doc['state'] = SETUP
-    for x in doc.get('steps', []):
-        if x.get('step') == 'data':
-            x['step'] = SETUP
     for role, r in doc.get('roles', {}).items():
         for e in r.get('runs', []):
             e['files'] = f'{role}-r{e.get("round", 1)}'
@@ -78,7 +72,13 @@ def load(bundle):
     if os.path.exists(p):
         with osys.reading(p) as fh:
             doc = json.load(fh)
-        return _from_r0(doc) if doc.get('format') == ONE_BASED else doc
+        doc = _from_r0(doc) if doc.get('format') == ONE_BASED else doc
+        if doc.get('state') == 'data':          # until 2026-12-22 the setup's state and step were `data`, also in /2
+            doc['state'] = SETUP
+        for x in doc.get('steps', []):
+            if x.get('step') == 'data':
+                x['step'] = SETUP
+        return doc
     return {'format': FORMAT, 'map': bundle.map, 'base': None, 'launcher': 'agent-tool', 'pins': {},
             'coordinator': {}, 'state': 'build', 'round': None, 'max_reviews': MAX_REVIEWS, 'roles': {}, 'rounds': [],
             'steps': [], 'decisions': [], 'warnings': []}
