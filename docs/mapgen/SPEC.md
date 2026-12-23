@@ -1582,28 +1582,35 @@ Added 2026-12-23, after Spalose's rules of that day (F-01, H-03, H-06, W-10, L-0
 - **The edge of natural ground** (F-01; `ground_edge`). `rm-f-floor_field` is `#eac883`, and toward a natural wall (`rm-s-wall`) on the rim of the floor it turns to `floor_edge`, `#e3bd73`, over 90 px. Only the rim of all floor together counts, so there is none at a ledge inside the floor, at a joint between floor pieces or levels, or where the rim has no natural wall: mouths, exits, laid floor. It lies in `terrain.gen.edge`, clipped to the natural ground that shows.
 - **The shadow at drops** (H-06; `shading.drops`). Every 1.5 px along each wall line, the height is read on both sides, on the floor that shows, so a walkway over a street counts. Where they differ by more than about 1 yalm there is a drop. Its shadow lies on the low side, 50 % at 2 yalm, 70 % at 5, 100 % at 20, straight in between, and is gone after about 65 px. It stops at the next drawn line, does not go round a line's end, and fades toward an open end. None in rooms, on covered ways, beside raised floor under 120 square yalm that lines close in (stalls, counters, planters), or where the data has no height on either side. It multiplies, in `shading.gen.drops`. A drop without a line has none: the line is the cartographer's (W-05).
 - **Tapered ends** (W-10; `taper`). An end of a wall line of either class narrows over its last 28 px, at most a third of the line. It keeps its width within 6 px of any other drawn line, and a built wall also at the rim of the floor (an exit) and where another line lies ahead of it within 20 yalm (the other side of a door or gate). A tapered built wall is a group with the wall's id: the stroke and its tips.
-- **Roads** (L-05; `road`). In the open, a `rm-f-floor_built` shape on the decorator's `decorations` gets a soft edge of 10 px. It lies in `terrain.gen.roads`, under the height tone, so it gets lighter with the ground.
+- **Roads** (L-05; `road`). A `rm-f-road` shape on the decorator's `decorations` gets a soft edge of 14 px. In the open a `rm-f-floor_built` shape there is taken for one too: that was their class before. It lies in `terrain.gen.roads`, under the height tone, so it gets lighter with the ground.
 - **No light on slopes** (H-03). The hillshade is gone from compose, `heights.py` and the tokens.
 
 **From Spalose's remarks of 2026-12-23:**
 
 - **Stairs** (F-08; class `stair`). The decorator draws them again, on the `stairs` layer of `decor.svg`, one line per tread, as until 2026-12-19. They have what it takes: the height map and the texture. The cartographer leaves plain floor, and a tread anywhere else is left out and named. No tool finds or checks them. compose puts them in `steps.gen.stairs`; the tone runs on under them, with no ramp of their own. A `rm-s-step` tread in an older decor is drawn as `rm-s-stair`.
 - **What nobody can reach** (F-03; `unreached`). `data-unreached` on a piece, or on a shape inside one, puts its lines at half their opacity. Its fill stays. The role that draws it sets it: the walkable data does not say it for sure, and has nothing on islets only the game map shows.
-- **The lower of two rooms** (R-04; class `room_below`). The cartographer gives its outline this class.
+- **The lower of two rooms** (R-04; class `room_below`). The cartographer gives its whole outline this class. compose takes what the outlines of the other rooms go round, doors shut, and dashes only the parts inside (`place_rooms_below`); the rest is `detail`, like any room. So the role says only which room is lower, and no cut can be wrong. A drawing's own preview shows the whole outline dashed.
 - **The open sea** (S-05; `fills.water.sea`). Water that comes within 4 px of the square edge of the map is sea. compose fades it over 160 px at that edge, and from 150 px to 1,100 px away from the floor down to 35 %. Both fades multiply. Other water fades at its open ends as before (section 23), and so does a sea that stops short of the edge, as in older decor.
 - **The one-way arrow** (E-09; stencil `one-way`). The decorator places it, anchor on the edge, and may turn it. Its light border is in the stencil, six soft strokes that lighten what is under them.
+- **Labels** (N-09; `labels`, `shading.label_glow`). Place, building, region, water and door have Spalose's sizes and opacities; an exit is as before. All of them are `label`, the dark brown: a proposal, as region, water and door in `label_light` are hard to read at 50 to 60 %. compose puts all texts in `labels.text`, over the leaders, and under them a copy, spread by 3 px, blurred, in the paper's colour, at 52 %, that lightens what it lies on (`mix-blend-mode: screen`).
+- **Lines.** `detail` is 2 px wide, the grid has half its opacity.
+- **Slopes** (H-03; class `slope`, layer `slopes`). The cartographer draws the line north of a gradual slope there, where its shading ends. It is no wall: no shadow, it splits no tone and blocks no way. compose puts it in `steps.gen.slopes` as one filled brush stroke, narrowing over a third of its length at each end (`taper_share`). agent-out refuses the class on another layer, and another class on this one.
+- **Paper round symbols** (L-06; `halo`). One mask, the silhouettes of the symbols in `halo.stencils` spread by 5 px and blurred, takes at most half away (`strength`). It lies on the floor of every level, the water, the tones and shadows on them, and the decorator's fills in `halo.fills`; a filled shape with a line is split for it, so that the line stays whole. Landmarks keep their gold.
+- **The exit to the Residential Area** (E-07). Its arrow is in the label's blue, with a smaller head, and at most 48 px long. compose shortens it (`draw.HOME_ARROW`); the setup writes the usual length, so finished maps' setups stay up to date. The sides of a way that starts within 6 yalms of the exit are drawn like the nearest wall, not as thin sides.
+- **Brush strokes** (L-08). `mountain` and `hill` are filled strokes that run out to points, and end at different heights.
 
-**Proposals, each one value to change** (Spalose has not decided them):
+**Still proposals.** When a slope is worth a line, and where the line of a slope that is no round hill lies (H-03, only text). The dark brown of region, water and door labels (N-09, `labels`). And H-01: in the open, lower floor is no darker than the main floor, `shading.height.darker.field` 0 (1 is as in cities). Spalose's word is that it never gets as dark as water, which the limit of section 23 ensures at any value.
 
-| proposal | value in `tokens.json` |
+**Numbers chosen by eye.** Spalose confirmed the other rules on 2026-12-23. These values are ours, each one place in `tokens.json`:
+
+| what | value |
 |---|---|
-| in the open, lower floor is no darker than the main floor | `shading.height.darker.field`: 0 (1 is as in cities) |
-| in a narrow way the edge takes at most a quarter of the width | `ground_edge.way_share`: 0.25 |
-| cities have the shadow at drops too | `shading.drops.looks`: take out `town` |
-| islets have their lines at half opacity, as F-03 | no value: `data-unreached` on them; the sentence in S-02 |
-| how the sea fades | `fills.water.sea` |
-| a road gets lighter with the ground | no value: its place under the tone, `compose.place_roads` |
-| a road is as wide as in the game | no value: the decorator draws the width; the sentence in L-05 |
+| in a narrow way the ground's edge takes at most a quarter of the width | `ground_edge.way_share` |
+| how long the taper is | `taper` |
+| the colour of roads, and how soft their edge is | `palette.road`, `road.edge_blur_px` |
+| how strong and wide the glow of labels is | `shading.label_glow` |
+| how wide the paper round symbols is | `halo` |
+| how far and how much the sea fades | `fills.water.sea` |
 
 Water in a city now has the sea's stronger colour, so H-05's limit (section 23) lets the tone go further on laid floor than before. On natural ground it is reckoned with the ground's darkest colour, `floor_edge`, so there it goes less far. The limit does not count the shadow at drops, which comes on top.
 

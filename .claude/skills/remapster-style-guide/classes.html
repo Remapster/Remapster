@@ -35,12 +35,18 @@
 <article id="rm-s-detail">
 <svg viewBox="0 0 150 56"><path class="rm-s-detail" d="M14 38H60V18H136"/></svg>
 <p>The thin outline of a room, the sides of the way past an exit, fine lines inside symbols. <a href="exits.html#R-03">R-03</a></p>
-<p class="how">#7e522e, 1.5 px; round corners</p>
+<p class="how">#7e522e, 2 px; round corners</p>
 <pre>&lt;path class="rm-s-detail" d="M100 200 L300 200"/&gt;</pre>
+</article>
+<article id="rm-s-slope">
+<svg viewBox="0 0 150 56"><rect class="rm-f-floor_field" width="150" height="56"/><path class="rm-s-slope" d="M14 42Q75 -12 136 42"/></svg>
+<p>The line north of a gradual slope people walk on, in the open. compose thins its ends. <a href="world.html#H-03">H-03</a></p>
+<p class="how">#432206, 40 %, 2 px; round, thin at both ends</p>
+<pre>&lt;path class="rm-s-slope" data-layer="slopes" d="M100 200 L300 200"/&gt;</pre>
 </article>
 <article id="rm-s-trail">
 <svg viewBox="0 0 150 56"><rect class="rm-f-floor_field" width="150" height="56"/><rect class="rm-f-paper" x="14" y="14" width="122" height="28"/><path class="rm-s-trail" d="M14 14H136M14 42H136"/></svg>
-<p>The two sides of a covered way. Alone, any other dashed line. <a href="exits.html#E-08">E-08</a></p>
+<p>The two sides of a covered way. Alone, any other covered edge. <a href="exits.html#E-08">E-08</a> <a href="water.html#L-05">L-05</a></p>
 <p class="how">#7e522e, 60 %, 2 px, dashes 7 and gaps 5; round corners</p>
 <pre>&lt;path class="rm-s-trail" d="M100 200 L300 200"/&gt;</pre>
 </article>
@@ -64,8 +70,8 @@
 </article>
 <article id="rm-s-grid">
 <svg viewBox="0 0 150 56"><path class="rm-s-grid" d="M14 28H136"/></svg>
-<p>The grid over the map. <a href="labels.html#N-05">N-05</a> It is to have half its opacity. <i>(Spalose, 2026-12-23)</i></p>
-<p class="how">#ae8259, 2 px; sharp corners</p>
+<p>The grid over the map. <a href="labels.html#N-05">N-05</a></p>
+<p class="how">#ae8259, 50 %, 2 px; sharp corners</p>
 <pre>&lt;path class="rm-s-grid" d="M100 200 L300 200"/&gt;</pre>
 </article>
 <article id="rm-s-stair">
@@ -76,8 +82,8 @@
 </article>
 <article id="rm-s-room_below">
 <svg viewBox="0 0 150 56"><path class="rm-s-room_below" d="M14 46V10H136V46"/></svg>
-<p>The outline of the lower of two rooms one above the other. <a href="exits.html#R-04">R-04</a></p>
-<p class="how">#7e522e, 75 %, 1.5 px, dashes 7 and gaps 5; round corners</p>
+<p>The whole outline of the lower of two rooms one above the other. compose dashes only what lies under the upper room; the rest it draws as <code>rm-s-detail</code>. <a href="exits.html#R-04">R-04</a></p>
+<p class="how">#7e522e, 75 %, 2 px, dashes 7 and gaps 5; round corners</p>
 <pre>&lt;path class="rm-s-room_below" d="M100 200 L300 200"/&gt;</pre>
 </article>
 <article id="rm-s-step">
@@ -116,6 +122,12 @@
 <p>Floor laid with brick, tile or planks. Also the band of a road in the open. <a href="floor.html#F-01">F-01</a></p>
 <p class="how">#f1daa4</p>
 <pre>&lt;rect class="rm-f-floor_built" x="100" y="100" width="80" height="60"/&gt;</pre>
+</article>
+<article id="rm-f-road">
+<svg viewBox="0 0 150 56"><rect class="rm-f-floor_field" width="150" height="56"/><rect class="rm-f-road" y="18" width="150" height="20"/></svg>
+<p>A road or trail in the open, on the decor's <code>decorations</code>. compose softens its edges. <a href="water.html#L-05">L-05</a></p>
+<p class="how">#f5e1b1</p>
+<pre>&lt;path class="rm-f-road" data-layer="decorations" d="M100 200 L300 200 L300 216 L100 216 Z"/&gt;</pre>
 </article>
 <article id="rm-f-floor_field">
 <svg viewBox="0 0 150 56"><rect class="rm-f-floor_field" x="14" y="10" width="122" height="36"/></svg>
@@ -263,7 +275,7 @@
 </article>
 <article id="rm-f-label_light">
 <svg viewBox="0 0 150 56"><rect class="rm-f-label_light" x="14" y="10" width="122" height="36"/></svg>
-<p>Light lettering: regions, doors, water. <a href="labels.html#N-09">N-09</a></p>
+<p>Light lettering: the names of seas. <a href="labels.html#N-09">N-09</a></p>
 <p class="how">#977a54</p>
 <pre>&lt;rect class="rm-f-label_light" x="100" y="100" width="80" height="60"/&gt;</pre>
 </article>
@@ -313,31 +325,31 @@
 <article id="rm-t-area">
 <svg viewBox="0 0 340 66"><text class="rm-t-area" x="170" y="46" text-anchor="middle">Market Square</text></svg>
 <p>Streets, squares and other places. <a href="labels.html#N-07">N-07</a></p>
-<p class="how">#6e4523, 34 px; Crimson Pro italic</p>
+<p class="how">#6e4523, 75 %, 36 px; Crimson Pro italic</p>
 <pre>&lt;text class="rm-t-area" x="100" y="200"&gt;Market Square&lt;/text&gt;</pre>
 </article>
 <article id="rm-t-building">
 <svg viewBox="0 0 340 66"><text class="rm-t-building" x="170" y="46" text-anchor="middle">Old Mill</text></svg>
 <p>Buildings and shops. <a href="labels.html#N-09">N-09</a></p>
-<p class="how">#6e4523, 34 px; Crimson Pro</p>
+<p class="how">#6e4523, 85 %, 34 px; Crimson Pro</p>
 <pre>&lt;text class="rm-t-building" x="100" y="200"&gt;Old Mill&lt;/text&gt;</pre>
 </article>
 <article id="rm-t-region">
 <svg viewBox="0 0 340 66"><text class="rm-t-region" x="170" y="46" text-anchor="middle">Windy Hills</text></svg>
 <p>Regions and hills. <a href="world.html#N-08">N-08</a></p>
-<p class="how">#977a54, 30 px; Crimson Pro italic</p>
+<p class="how">#6e4523, 60 %, 32 px; Crimson Pro italic</p>
 <pre>&lt;text class="rm-t-region" x="100" y="200"&gt;Windy Hills&lt;/text&gt;</pre>
 </article>
 <article id="rm-t-water">
 <svg viewBox="0 0 340 66"><text class="rm-t-water" x="170" y="46" text-anchor="middle">Mill Pond</text></svg>
 <p>Rivers, lakes and ponds. <a href="world.html#N-08">N-08</a></p>
-<p class="how">#977a54, 30 px; Crimson Pro italic</p>
+<p class="how">#6e4523, 60 %, 28 px; Crimson Pro italic</p>
 <pre>&lt;text class="rm-t-water" x="100" y="200"&gt;Mill Pond&lt;/text&gt;</pre>
 </article>
 <article id="rm-t-door">
 <svg viewBox="0 0 340 66"><text class="rm-t-door" x="170" y="46" text-anchor="middle">West Door</text></svg>
 <p>Doors and gates. <a href="labels.html#N-09">N-09</a></p>
-<p class="how">#977a54, 28 px; Crimson Pro italic</p>
+<p class="how">#6e4523, 50 %, 26 px; Crimson Pro italic</p>
 <pre>&lt;text class="rm-t-door" x="100" y="200"&gt;West Door&lt;/text&gt;</pre>
 </article>
 <article id="rm-t-sea">

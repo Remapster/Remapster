@@ -46,7 +46,7 @@ def values(names):
     palette = TOK['palette']
     if kind == 't':
         t = TOK['labels'][name]
-        return f'{palette[t["colour"]]["value"]}, {t["size_px"]} px'
+        return f'{palette[t["colour"]]["value"]}, ' + (f'{t["opacity"] * 100:.0f} %, ' if 'opacity' in t else '') + f'{t["size_px"]} px'
     t = TOK['strokes'][name] if kind == 's' else {}
     colour = palette[re.sub('^rm-c-', '', names.split()[1]) if ' ' in names else t.get('colour', name)]
     opacity = t.get('opacity', 1) * colour.get('opacity', 1)

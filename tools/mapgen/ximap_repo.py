@@ -113,7 +113,7 @@ def maker_of(gid):
     None for a group that only holds others; labels.gen is mixed (`role_svg`)."""
     if gid.endswith('.art'):
         return 'by hand'
-    if gid in (*compose.DECOR_MAP.values(), 'water.gen.edge'):
+    if gid in (*compose.DECOR_MAP.values(), 'water.gen.edge', 'terrain.gen.roads'):
         return 'decorator'
     if gid in compose.GROUP_MAP.values() or gid.startswith(('terrain.gen.walkable-L', 'walls.gen.L')):
         return 'cartographer'
@@ -148,6 +148,9 @@ def role_svg(svg, labels):
     for g in list(root.iter(f'{ns}g')):
         gid = g.get('id') or ''
         if gid == 'labels.gen':
+            for held in [e for e in g if e.get('id') in ('labels.text', 'labels.glow')]:     # tinted without the glow
+                g.extend(list(held))
+                g.remove(held)
             for name in ('compose', 'decorator'):
                 part = [e for e in g if (e.get('id') in own) == (name == 'decorator')]
                 box = etree.Element(f'{ns}g', {'filter': f'url(#{filter_id(name)})'})

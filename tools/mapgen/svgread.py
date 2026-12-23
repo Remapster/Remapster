@@ -17,7 +17,7 @@ from .bundle import polygons, read_geojson, union
 
 SVG_NS = 'http://www.w3.org/2000/svg'
 XLINK = '{http://www.w3.org/1999/xlink}href'
-GROUPS_FIXED = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations']
+GROUPS_FIXED = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'slopes', 'doors', 'decorations']
 STAIRS = 'stairs are the decorator\'s: in the drawing a height change with no wall is plain floor'
 WATER = 'water is the decorator\'s (decor.svg, SPEC 23): draw only the floor and walkways over it'
 SHAPES = {'path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse'}
@@ -205,14 +205,16 @@ def stencil_anchors(repo='.'):
 
 
 def use_point(el, anchor=(0.0, 0.0)):
-    """The point a <use> places its stencil at: x, y plus the anchor, then its transform (translate, and rotate
-    about a centre, which leaves the point where it is when the centre is the anchor)."""
+    """The point a <use> places its stencil at: x, y plus the anchor, then its transform (translate, scale, as
+    for a mirrored one, and rotate about a centre, which leaves the point where it is when the centre is the anchor)."""
     x, y = float(el.get('x', 0)) + anchor[0], float(el.get('y', 0)) + anchor[1]
     tf = el.get('transform', '')
-    for kind, args in reversed(re.findall(r'(translate|rotate)\s*\(([^)]*)\)', tf)):
+    for kind, args in reversed(re.findall(r'(translate|rotate|scale)\s*\(([^)]*)\)', tf)):
         v = [float(t) for t in re.findall(_NUM, args)]
         if kind == 'translate':
             x, y = x + v[0], y + (v[1] if len(v) > 1 else 0.0)
+        elif kind == 'scale':
+            x, y = x * v[0], y * v[-1]
         elif v:
             cx, cy = (v[1], v[2]) if len(v) >= 3 else (0.0, 0.0)
             a = math.radians(v[0])

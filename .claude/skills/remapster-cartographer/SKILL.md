@@ -72,9 +72,10 @@ Each piece sits in its area group and names its drawing layer:
 |---|---|---|
 | `floor-L0`, `floor-L1`, ... | the floor of each level | `rm-f-floor_built` or `rm-f-floor_field`, by the ground; `rm-f-paper` for a covered way |
 | `context` | floor past the exits and passages | the same |
-| `interiors` | room outlines, with `data-sub-area` | `rm-s-detail` |
+| `interiors` | room outlines, with `data-sub-area` | `rm-s-detail`; `rm-s-room_below` for the whole outline of a room under another (R-04) |
 | `walls` | walls, ledges and edges | `rm-s-wall_built` or `rm-s-wall`, by the ground; `rm-s-water_edge`; `rm-s-trail` for the two sides of a covered way, dashed |
 | `walls-hidden` | walls that run on under a bridge; compose dashes them | as for `walls` |
+| `slopes` | in the open, the line north of a gradual slope people walk on, where its shading ends (H-03); id as a ledge's | `rm-s-slope` |
 
 - Only `path`, `polygon`, `polyline`, `line`, `rect`, `circle` and `ellipse`, with classes from `tokens.css`. No text, images, transforms or inline styles.
 - Whole px, few points. Lines that meet share the same end point.

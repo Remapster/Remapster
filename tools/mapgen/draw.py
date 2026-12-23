@@ -90,6 +90,7 @@ def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, tape
         half *= width_scale
         if any(taper):
             half = min(half, half * taper_share(tokens, acc, s, taper) + tokens['taper']['tip_px'] / 2 / k)
+        o = min(max(o, -half), half)       # it always covers the line itself, the straight edge of the floor (W-01)
         left.append((x + nx * (o + half), y + ny * (o + half)))
         right.append((x + nx * (o - half), y + ny * (o - half)))
     rings = [left, right[::-1]] if closed else [left + right[::-1]]
@@ -106,6 +107,26 @@ def taper_share(tokens, length, s, ends):
     far = max(taper_length(tokens, length), 1e-9)
     d = min(s if ends[0] else far, length - s if ends[1] else far)
     return min(max(d / far, 0.0), 1.0) ** 0.8
+
+
+def brush_d(line, tokens, stroke):
+    """The outline of a line of the class `stroke`, to be filled: like a brush stroke, thin at both ends, over the
+    stroke's `taper_share` of its length."""
+    from shapely.geometry import Point
+    t = tokens['strokes'][stroke]
+    k = tokens['units']['px_per_map_unit']
+    half, tip, far = t['width_px'] / 2 / k, tokens['taper']['tip_px'] / 2 / k, max(line.length * t['taper_share'], 1e-9)
+    n = max(int(line.length * 2), 8)
+    at = sorted({line.length * i / n for i in range(n + 1)} | {line.project(Point(p)) for p in line.coords[1:-1]})
+    left, right = [], []
+    for s in at:
+        p, a, b = (line.interpolate(min(max(v, 0), line.length)) for v in (s, s - 0.1, s + 0.1))
+        ln = math.hypot(b.x - a.x, b.y - a.y) or 1.0
+        nx, ny = (a.y - b.y) / ln, (b.x - a.x) / ln
+        w = max(half * min(max(min(s, line.length - s), 0) / far, 1.0) ** 0.8, tip)
+        left.append((p.x + nx * w, p.y + ny * w))
+        right.append((p.x - nx * w, p.y - ny * w))
+    return 'M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in left + right[::-1]) + ' Z'
 
 
 def tapered(line, tokens, stroke, ends):
@@ -155,6 +176,7 @@ TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door
               'floor_link': 'exit'}
 GLYPH_EM = 0.5            # average glyph width, in font sizes
 LEVEL_EM = 0.35           # how far round the text's middle a leader may meet it, in font sizes
+HOME_ARROW = 12.0           # map units: the longest arrow of an exit to the Residential Area (style guide E-07)
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
            'map.subtitle': 'Map #{n}'}
 
@@ -308,13 +330,16 @@ def label_svg(o, frame, tokens, zone_name):
     if arrow and 'angle' in arrow:
         t = math.radians(arrow['angle'])
         ux, uy = math.cos(t), math.sin(t)
+        home = fill == 'rm-f-label_residential'                  # a small one in the label's blue (style guide E-07)
         g, ln = arrow.get('gap', 0.0), arrow.get('length', 10.0)
+        ln = min(ln, HOME_ARROW) if home else ln
         x0, y0, x1, y1 = x + ux * g, y + uy * g, x + ux * (g + ln), y + uy * (g + ln)
         hx, hy = -uy, ux
-        head = [(x1 + ux * 2.0, y1 + uy * 2.0), (x1 + hx * 1.2, y1 + hy * 1.2), (x1 - hx * 1.2, y1 - hy * 1.2)]
+        b = 0.8 if home else 1.0
+        head = [(x1 + ux * 2.0 * b, y1 + uy * 2.0 * b), (x1 + hx * 1.2 * b, y1 + hy * 1.2 * b), (x1 - hx * 1.2 * b, y1 - hy * 1.2 * b)]
         out.append(f'<g id={quoteattr(o["id"] + ".arrow")}>'
-                   f'<path class="rm-m-leader" d="M{x0:.2f},{y0:.2f} L{x1:.2f},{y1:.2f}"/>'
-                   f'<path class="rm-f-label" d="M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in head) + ' Z"/></g>')
+                   f'<path class="rm-m-leader{" rm-c-label_residential" if home else ""}" d="M{x0:.2f},{y0:.2f} L{x1:.2f},{y1:.2f}"/>'
+                   f'<path class="{fill if home else "rm-f-label"}" d="M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in head) + ' Z"/></g>')
     return ''.join(out)
 
 

@@ -17,7 +17,7 @@ import numpy as np
 import shapely
 from PIL import Image
 from scipy import ndimage
-from shapely.geometry import box
+from shapely.geometry import LineString, box
 
 from tools.mapgen import compose, draw as D, imgio, osys, svgread as SR
 from tools.mapgen.bundle import Bundle, feature, zone_dir
@@ -328,13 +328,24 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(by_id(root, 'isle.line').get('opacity'), '0.5')
         self.assertIsNone(by_id(root, 'wall.out').get('opacity'))
 
+    def test_a_natural_wall_covers_the_edge_of_its_floor(self):
+        """Style guide W-01: the wobbling line lies over the edge of the floor all along, so nothing straight shows
+        beside it."""
+        line = LineString([(20, 20), (90, 26), (160, 18), (220, 40)])
+        for seed in 'abcdefgh':
+            band = shapely.union_all([shapely.make_valid(shapely.Polygon(p)) for p, _ in SR.path_rings(
+                D.wobble_d(list(line.coords), TOKENS, seed))])
+            self.assertLess(line.difference(band.buffer(0.02)).length, 0.3, seed)      # a hair at its ends
+
     def test_a_road_lies_under_the_tone_in_the_open(self):
         decor = HEAD + ('<g id="decorations"><path id="road" class="rm-f-floor_built" d="M30,60 L200,60 L200,66 L30,66 Z"/>'
                         '</g></svg>')
-        for theme, group in (('field', 'terrain.gen.roads'), ('town', 'decorations.gen.decor')):
+        for theme, group, cls in (('field', 'terrain.gen.roads', 'rm-f-road'), ('town', 'terrain.gen.roads', 'rm-f-road'),
+                                  ('town', 'decorations.gen.decor', 'rm-f-floor_built')):      # the class until 2026-12-23
+            decor = decor.replace('rm-f-floor_built', cls).replace('rm-f-road', cls)
             b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=decor, theme=theme)
             root = parse(compose.build(b, self.repo.root))
-            self.assertEqual(parent_id(root, 'road'), group)
+            self.assertEqual((parent_id(root, 'road'), by_id(root, 'road').get('class')), (group, cls))
         order = [g.get('id') for g in by_id(root, 'terrain.gen')]
         self.assertLess(order.index('terrain.gen.roads'), order.index('terrain.gen.tone'))
 
@@ -601,7 +612,7 @@ class ComposeTests(unittest.TestCase):
     def fade_of(self, drawing=PLAIN, water=None, heights=None, theme='town', landmarks=''):
         """(the composed root, the grey of its water mask at a map point) with this water in decor.svg."""
         dec = decor('', water).replace('<g id="landmarks"/>', f'<g id="landmarks">{landmarks}</g>') if water else None
-        b = self.repo.bundle(drawing, {0: street(lambda x, y: np.zeros(x.shape))}, decor=dec, theme=theme)
+        b = self.repo.bundle(drawing, heights or {0: street(lambda x, y: np.zeros(x.shape))}, decor=dec, theme=theme)
         root = parse(compose.build(b, self.repo.root))
         mask = by_id(root, 'rm-water-fade')
         return root, lambda u, v: 255 if mask is None else grey_at(mask.find(f'{{{compose.NS["svg"]}}}image'), u, v)
@@ -648,6 +659,65 @@ class ComposeTests(unittest.TestCase):
         root, _ = self.fade_of(walled)
         ends = [x for ln in SR.lines_of(SR.element_rings(by_id(root, 'context.sides'))) for x, y in ln.coords if y < 61]
         self.assertGreater(min(ends), 298)                                       # the walled side gets no second line
+
+    def test_the_way_to_the_residential_area_has_the_wall_s_thickness(self):
+        """E-07: its sides are drawn as the wall they join, not as thin sides."""
+        way = '<g id="context"><path id="way" class="rm-f-floor_built" d="M220,60 L300,60 L300,80 L220,80 Z"/></g>'
+        b = self.repo.bundle(PLAIN.replace('<g id="walls">', way + '<g id="walls">'), {0: street(lambda x, y: 0 * x)})
+        frame = b.frame()
+        sides = [LineString([(220, 60), (300, 60)]), LineString([(20, 300), (90, 300)])]
+        drawing = compose.Drawing(b.zone + '/drawing.svg', self.repo.root)
+        for role, thick in (('residential', 1), ('zone', 0)):
+            with mock.patch.object(type(b), 'read_features', return_value=[feature('exit-1', 'exit', box(218, 60, 222, 80), role=role)]):
+                rest, text = compose.home_sides(sides, drawing, b, frame, TOKENS)
+            self.assertEqual((len(rest), text.count('rm-m-wall_built')), (2 - thick, thick), role)
+
+    def test_a_slope_line_is_a_brush_stroke(self):
+        """H-03: one filled outline, thin at both ends, at the token's strength, and no wall: no shadow, no split tone."""
+        from lxml import etree
+        slope = PLAIN.replace('</svg>', '<g id="slopes"><path id="ledge-7" data-name="hill" class="rm-m-slope" d="M60,80 Q100,40 140,80"/></g></svg>')
+        h = {0: street(lambda x, y: x / 20)}
+        root, _ = self.fade_of(slope, heights=h)
+        g = by_id(root, 'ledge-7')
+        self.assertEqual((parent_id(root, 'ledge-7'), g.get('opacity'), g.get('data-name')), ('steps.gen.slopes', '0.4', 'hill'))
+        (pts, closed), = SR.element_rings(g[0])
+        self.assertTrue(closed)
+        n = len(pts) // 2
+        wide = [math.dist(pts[i], pts[-1 - i]) for i in range(n)]
+        self.assertAlmostEqual(max(wide), 0.5, delta=0.02)
+        self.assertLess(max(wide[0], wide[-1]), 0.25)
+        plain, _ = self.fade_of(PLAIN, heights=h)
+        for gid in ('shading.gen', 'walls.gen'):
+            self.assertEqual(etree.tostring(by_id(root, gid)), etree.tostring(by_id(plain, gid)))
+
+    def test_a_lower_room_is_dashed_only_under_the_upper_one(self):
+        """R-04: the parts of the lower outline inside the upper room, whose doors are open, are dashed; the rest is
+        solid. A nook elsewhere in the upper outline's element covers nothing between."""
+        up = '<path id="up" class="rm-m-detail" d="M50,60 L40,60 L40,30 L90,30 L90,60 L60,60 M150,30 L160,30 L160,40 L150,40"/>'
+        low = '<path id="low" data-sub-area="7" class="rm-m-room_below" d="M130,70 L130,45 L70,45 L70,80 L130,80 L130,76"/>'
+        for text, dashed in ((up + low, 35.0), (low, 0.0)):
+            root, _ = self.fade_of(PLAIN.replace('<g id="walls">', f'<g id="interiors">{text}</g><g id="walls">'))
+            g = by_id(root, 'low')
+            got = {c.get('class'): sum(ln.length for ln in SR.lines_of(SR.element_rings(c))) for c in g}
+            self.assertEqual(g.get('data-sub-area'), '7')
+            self.assertAlmostEqual(got.get('rm-m-room_below', 0), dashed, delta=0.6)
+            self.assertAlmostEqual(sum(got.values()), 184, delta=0.1)            # nothing is lost
+        self.assertEqual(list(got), ['rm-m-detail'])
+
+    def test_paper_shines_through_round_symbols(self):
+        """L-06: a mask of half strength on floor, water, tones and fills, on no line."""
+        deco = ('<g id="decorations"><use id="oak" href="#rm-tree" x="100" y="60" width="11" height="13"/>'
+                '<path id="farm" class="rm-f-vegetation rm-m-decoration" d="M90,50 L130,50 L130,90 L90,90 Z"/></g>')
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: x / 20)}, decor('', POND).replace('<g id="decorations"/>', deco))
+        root = parse(compose.build(b, self.repo.root))
+        im = by_id(root, 'rm-halo').find(f'{{{compose.NS["svg"]}}}image')
+        self.assertAlmostEqual(grey_at(im, 105.5, 66), 255 * (1 - TOKENS['halo']['strength']), delta=2)
+        self.assertEqual(grey_at(im, 60, 60), 255)
+        masked = {e.get('id') for e in root.iter() if e.get('mask') == 'url(#rm-halo)'}
+        self.assertLessEqual({'terrain.gen.walkable-L0', 'farm.fill'}, masked)
+        self.assertFalse([m for m in masked if m.startswith(('walls', 'steps', 'labels', 'grid'))])
+        line = by_id(root, 'farm')
+        self.assertEqual((line.get('class'), line.get('mask')), ('rm-m-decoration', None))
 
     def test_a_scrap_of_context_is_no_way(self):
         root, _ = self.fade_of(PLAIN.replace('<g id="walls">', '<g id="context"><path class="rm-f-floor_built" '
@@ -739,7 +809,11 @@ class ComposeTests(unittest.TestCase):
         agent = doc['generated'][1]
         self.assertNotIn('note', agent)
         self.assertEqual(agent['source']['rule'], 'mapgen.agent')
-        self.assertEqual(parent_id(root, 'agent:square'), 'labels.gen')
+        self.assertEqual(parent_id(root, 'agent:square'), 'labels.text')
+        order = [e.get('id') for e in by_id(root, 'labels.gen')]                 # leaders, the glow, the texts
+        self.assertEqual(order[-2:], ['labels.glow', 'labels.text'])
+        self.assertEqual({e.tag.rpartition('}')[2] for e in by_id(root, 'labels.text')}, {'text'})
+        self.assertIsNotNone(by_id(root, 'rm-label-glow'))
         self.assertEqual([t.text for t in by_id(root, 'agent:square')], ['Upper', 'Terrace'])
         self.assertEqual(''.join(by_id(root, 'exit:z1').itertext()), 'Way out')       # override merged
         compose.build(b, self.repo.root)
@@ -1335,6 +1409,15 @@ class LabelTests(unittest.TestCase):
         self.assertIn('M100.00,98.00 L100.00,88.00', s)                         # 270 degrees points up the map
         field = D.label_svg({**o, 'style': 'label.exit.field'}, self.fr, TOKENS, lambda z: '')
         self.assertIn(f'style="fill:{TOKENS["palette"]["label_exit_field"]["value"]}"', field)
+
+    def test_the_residential_arrow_is_small_and_blue(self):
+        o = {'id': 'exit:r', 'type': 'exit', 'anchor': {'map': [200, 200]},
+             'label': {'text': 'Residential Area', 'wrap': 12, 'offset': [0, 48], 'align': 'center'},
+             'arrow': {'angle': 90, 'length': 21, 'gap': 23}}
+        for style, end, blue in (('label.exit.residential', 235, 2), ('label.exit', 244, 0)):
+            svg = D.label_svg({**o, 'style': style}, self.fr, TOKENS, lambda z: '')
+            self.assertIn(f'L200.00,{end:.2f}"', svg)
+            self.assertEqual(svg[svg.index('.arrow'):].count('label_residential'), blue, style)
 
     def test_label_box(self):
         o = {'id': 'a', 'type': 'place', 'anchor': {'map': [100, 100]}, 'label': {'text': 'Square', 'align': 'left'}}

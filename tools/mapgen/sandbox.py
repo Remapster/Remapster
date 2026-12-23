@@ -851,13 +851,13 @@ def guide_files(folder):
 def guide_changes(old, new, told=None):
     """{file: [ids of the rules that are new, changed or gone]} between two `guide_files`, [] where no rule can be named.
     `told`: what a round before this one was to say, whose message may not have been read. A resumed session has the old
-    text in mind, so its round message names them."""
+    text in mind, so its round message names them. A file that is gone is not named: nobody can read it again."""
     out = {rel: set(ids) for rel, ids in (told or {}).items()}
     for rel in sorted({*old, *new}):
         if old.get(rel) != new.get(rel):
             was, now = (dict(ARTICLE.findall(x.get(rel) or '')) for x in (old, new))
             out.setdefault(rel, set()).update(x for x in {**now, **was} if was.get(x) != now.get(x))
-    return {rel: sorted(ids) for rel, ids in out.items()}
+    return {rel: sorted(ids) for rel, ids in out.items() if rel in new}
 
 
 def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, same):

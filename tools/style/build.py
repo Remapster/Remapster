@@ -106,7 +106,7 @@ def build_css(t):
         f = t['fonts'][l['font']]
         fam = ', '.join("'%s'" % x if ' ' in x else x for x in [f['family']] + f['fallback'] if x != 'TBD')
         r = ['font-family:' + fam, 'font-size:%spx' % fmt(l['size_px']), 'fill:' + pal[l['colour']]['value'],
-             'font-weight:%s' % f.get('weight', 400), 'font-style:' + f.get('style', 'normal')]
+             *(['fill-opacity:' + fmt(l['opacity'])] if 'opacity' in l else []), 'font-weight:%s' % f.get('weight', 400), 'font-style:' + f.get('style', 'normal')]
         if l.get('case') == 'upper':
             r.append('text-transform:uppercase')
         if 'letter_spacing_em' in l:

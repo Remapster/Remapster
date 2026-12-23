@@ -123,6 +123,15 @@ class LayoutTests(Files):
         self.assertIn('width and height', self.errors(area(wall), head=HEAD.replace('width="2048"', 'width="512"')))
         self.assertIn('viewBox must be', self.errors(area(wall), head=HEAD.replace('0 0 2048 2048', '0 0 1024 1024')))
 
+    def test_a_slope_line_has_a_layer_and_a_class_of_its_own(self):
+        """H-03: neither is any use without the other, and the line is no wall."""
+        line = '<path id="ledge-9" class="{}" data-layer="{}" d="M100,100 L180,100"/>'
+        floor = '<rect id="floor-149" class="rm-f-floor_built" x="100" y="100" width="80" height="60"/>'
+        d = self.read(area(floor, line.format('rm-s-slope', 'slopes')))
+        self.assertEqual((d.errors, d.walls, [g.length for gid, _, g, _ in d.shapes if gid == 'slopes']), ([], [], [20]))
+        for cls, layer in (('rm-s-slope', 'walls'), ('rm-s-wall', 'slopes')):
+            self.assertIn('north of a gradual slope', self.errors(area(floor, line.format(cls, layer))), layer)
+
     def test_old_layer_layout_is_read_as_it_is(self):
         p = self.write(TC.TERRACES)
         doc = LY.read(p)

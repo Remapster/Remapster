@@ -94,7 +94,7 @@ GEN_GROUPS = {
     'shading': ['tone', 'drops'],
     'water': ['fill', 'edge'],
     'walls': ['L{level}', 'hidden', 'interiors'],
-    'steps': ['stairs'],
+    'steps': ['slopes', 'stairs'],
     'buildings': ['blocks', 'doors', 'landmarks'],
     'decorations': ['stencils', 'decor'],
     'grid': [],
@@ -104,7 +104,7 @@ GEN_GROUPS = {
 # drawing.svg group -> map.svg group (SPEC 11); `walls` goes to walls.gen.L<k> by the floor it bounds
 GROUP_MAP = {'context': 'terrain.gen.context', 'interiors': 'walls.gen.interiors',
              'buildings': 'buildings.gen.blocks', 'walls-hidden': 'walls.gen.hidden',
-             'decorations': 'decorations.gen.stencils'}
+             'slopes': 'steps.gen.slopes', 'decorations': 'decorations.gen.stencils'}
 # drawing.svg groups older drawings may have that the map no longer draws (2026-12-19), named in `decor_skipped`
 DRAWING_DROPPED = ('doors',)
 # decor.svg group (the decorator's, SPEC 19, 20, 23) -> map.svg group: water under the floor (its outlines, stroke-only
@@ -130,6 +130,9 @@ SEA_GRID = 1024           # px: the grid of the sea's fades, which are wide and 
 NO_SHORE = {'rm-m-ripple', 'rm-m-trail', 'rm-m-highlight', 'rm-m-grid', 'rm-m-leader'}      # lines that bound nothing
 WAY_SIDE = 'rm-m-trail'   # but among the drawing's walls it is the side of a covered way, a wall (style guide E-08)
 WAY_LEAST = 6.0           # map units: a shorter way past an exit has no room to fade out
+ROOM_EDGE = 0.25          # map units: a lower room's wall this close to the edge of the upper one lies beside it, not under it
+HALO_GRID = 2048          # px: the mask of the paper round the symbols
+HOME_NEAR = 6.0           # yalm: a way that starts this near an exit to the Residential Area is its way (style guide E-07)
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
 PREVIEW_PX = 4096         # px: a preview's picture, and the most its shading is worked out at (a large field's is 8192)
@@ -1267,6 +1270,8 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level, open_ends={}):
     for gid, target in GROUP_MAP.items():
         for el in drawing.groups.get(gid, []):
             by_id(root, target).append(copy.deepcopy(el))
+    place_slopes(by_id(root, 'steps.gen.slopes'), tokens)
+    place_rooms_below(by_id(root, 'walls.gen.interiors'))
     for k in drawing.levels:
         for el, lns in walls_by_level.get(('all', k), []):
             if el.getparent() is not None and any(a.get('id') == 'walls-hidden' for a in el.iterancestors()):
@@ -1364,6 +1369,97 @@ def place_decor(root, decor):
             by_id(root, 'water.gen.edge' if edge else DECOR_MAP[gid]).append(twin)
 
 
+def glow_labels(root, tokens):
+    """The soft glow round every label (style guide N-09): the texts go into `labels.text`, over the leaders, and a copy
+    of them, spread, blurred and in the paper's colour, lightens what lies under them."""
+    t, k, gen = tokens['shading']['label_glow'], tokens['units']['px_per_map_unit'], by_id(root, 'labels.gen')
+    texts = [e for e in gen if isinstance(e.tag, str) and etree.QName(e).localname == 'text']
+    if not texts or not t['opacity']:
+        return
+    root.find('svg:defs', NS).extend(fragment(
+        '<filter id="rm-label-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">'
+        f'<feMorphology in="SourceAlpha" operator="dilate" radius="{t["spread_px"] / k:g}"/>'
+        '<feComponentTransfer><feFuncA type="linear" slope="3"/></feComponentTransfer>'       # a faint label glows as well
+        f'<feGaussianBlur stdDeviation="{t["blur_px"] / 2 / k:g}" result="b"/>'
+        f'<feFlood flood-color="{colour_of(tokens, t["colour"])}"/><feComposite in2="b" operator="in"/></filter>'))
+    group = etree.SubElement(gen, f'{SVG}g', id='labels.text')
+    group.extend(texts)
+    glow = fragment(f'<use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" '
+                    f'opacity="{t["opacity"]:g}" style="mix-blend-mode:screen"/>')[0]
+    group.addprevious(glow)
+
+
+def halo(root, tokens):
+    """The paper round the symbols (style guide L-06): a mask, soft at its edge, that takes half of the floor, the water,
+    the tones and shadows on them and the decorator's fills round every symbol in `halo.stencils`, and no line. How
+    many symbols."""
+    t = tokens['halo']
+    names = {f'#rm-{n}' for n in t['stencils']}
+    uses = [u for gid in ('decorations.gen', 'buildings.gen') for u in by_id(root, gid).iter(f'{SVG}use')
+            if (u.get('href') or u.get(SR.XLINK)) in names]
+    if not uses:
+        return 0
+    alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
+    for e in (*root.iter(f'{SVG}style'), *root.iter(f'{SVG}symbol'), *uses):
+        alone.append(copy.deepcopy(e))
+    png = subprocess.run(['rsvg-convert', '-w', str(HALO_GRID), '-h', str(HALO_GRID)], input=etree.tostring(alone), stdout=subprocess.PIPE, check=True)
+    ink = np.asarray(Image.open(io.BytesIO(png.stdout)).convert('RGBA'))[..., 3] > 100
+    px = HALO_GRID / 2048
+    wide = ndimage.distance_transform_edt(~ink) <= t['spread_px'] * px
+    grey = np.rint(255 * (1 - t['strength'] * ndimage.gaussian_filter(wide.astype(np.float32), t['blur_px'] / 2 * px))).astype(np.uint8)
+    # a picture, as the other masks: an SVG filter would run again for every group the mask lies on
+    root.find('svg:defs', NS).extend(fragment('<mask id="rm-halo" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
+                                              f'<image x="0" y="0" width="512" height="512" preserveAspectRatio="none" href="{png_uri(grey)}"/></mask>'))
+    groups = [g for gid in ('terrain.gen', 'shading.gen') for g in by_id(root, gid) if g.get('id') != 'terrain.gen.context']
+    groups += [by_id(root, 'water.gen.fill'), *root.iterfind('.//svg:g[@id="context.fills"]', NS)]
+    for g in groups:
+        if len(g) and g.get('mask'):              # it fades already: the two masks one inside the other
+            inner = etree.Element(f'{SVG}g', id='halo.' + g.get('id').partition('.')[0])
+            inner.extend(list(g))
+            g.append(inner)
+            g = inner
+        if len(g):
+            g.set('mask', 'url(#rm-halo)')
+    fills = {f'rm-f-{n}' for n in t['fills']}
+    for e in [e for e in by_id(root, 'decorations.gen.decor').iter() if isinstance(e.tag, str)
+              and etree.QName(e).localname in SR.SHAPES and fills & set(cls_of(e))]:
+        lines = [c for c in cls_of(e) if c not in fills]
+        if any(c.startswith('rm-m-') for c in lines):            # its line stays whole: a shape of its own
+            line = copy.deepcopy(e)
+            line.set('class', ' '.join(lines))
+            line.attrib.pop('fill', None)
+            if e.get('id'):
+                e.set('id', e.get('id') + '.fill')
+            e.set('class', ' '.join(c for c in cls_of(e) if c in fills))
+            e.addnext(line)
+        e.set('mask', 'url(#rm-halo)')
+    return len(uses)
+
+
+def home_sides(sides, drawing, bundle, frame, tokens):
+    """The sides of the ways to the Residential Area out of `sides` (`ways`), as SVG: as thick as the wall they join
+    (style guide E-07). ([the other sides], text)."""
+    try:
+        homes = [f['geometry'] for f in bundle.read_features('geometry', 'features.geojson')
+                 if f['properties'].get('role') == 'residential'] if sides else []
+    except FileNotFoundError:
+        homes = []
+    walls = [(cls_of(el), ln) for el, lns in drawing.lines('walls') for ln in lns
+             if {'rm-m-wall', 'rm-m-wall_built'} & set(cls_of(el))]
+    if not homes or not walls:
+        return sides, ''
+    near, rest, out = shapely.union_all(homes).buffer(HOME_NEAR * frame['s']), [], []
+    for ln in sides:
+        if not ln.intersects(near):
+            rest.append(ln)
+            continue
+        built = 'rm-m-wall_built' in min(walls, key=lambda w: w[1].distance(ln))[0]
+        name = f'context.home.{len(out)}'
+        out.append(D.path(name, 'rm-m-wall_built', D.lines_d([ln])) if built else
+                   D.path(name, 'rm-f-ink', D.wobble_d(list(ln.coords), tokens, D.wobble_seed(frame, name))))
+    return rest, ''.join(out)
+
+
 def fade_unreached(root, tokens):
     """The lines round what nobody can reach (`data-unreached` on a piece or a shape), at `unreached.opacity` of their
     own (style guide F-03, S-02). The floor inside keeps its colour. How many."""
@@ -1383,15 +1479,16 @@ def fade_unreached(root, tokens):
     return n
 
 
-def place_roads(root, tokens):
-    """Roads in the open (style guide L-05): every rm-f-floor_built shape among the decorator's decorations, moved under
-    the height tone, so that it gets lighter with the ground, and with a soft edge. Each gets a filter of its own, as
-    large as the shape and its blur, in the defs."""
+def place_roads(root, tokens, field):
+    """Roads (style guide L-05): every rm-f-road shape among the decorator's decorations, in the open an rm-f-floor_built
+    one too (their class until 2026-12-23), moved under the height tone, so that it gets lighter with the ground, and
+    with a soft edge. Each gets a filter of its own, as large as the shape and its blur, in the defs."""
     blur = tokens['road']['edge_blur_px'] / 2 / tokens['units']['px_per_map_unit']
     defs = root.find('svg:defs', NS)
     roads = [e for e in by_id(root, 'decorations.gen.decor').iter() if isinstance(e.tag, str)
-             and etree.QName(e).localname in SR.SHAPES and 'rm-f-floor_built' in cls_of(e)]
+             and etree.QName(e).localname in SR.SHAPES and {'rm-f-road', 'rm-f-floor_built' if field else ''} & set(cls_of(e))]
     for e in roads:
+        e.set('class', 'rm-f-road')
         by_id(root, 'terrain.gen.roads').append(e)
     for n, e in enumerate(roads if blur else ()):
         pts = np.concatenate([np.asarray(r, float) for r, _ in SR.element_rings(e)] or [np.zeros((1, 2))])
@@ -1551,6 +1648,57 @@ def distance_to(mask, far):
             out[b] = np.clip(d[tuple(slice(s.start - w.start, s.stop - w.start) for s, w in zip(b, win))] / far, 0, 1)
     each(part, blocks(np.ones(mask.shape, bool)))
     return out
+
+
+def named(el, inner, extra=''):
+    """A group with the id and the data attributes of `el`, holding `inner`, in its place."""
+    names = ''.join(f' {a}={quoteattr(v)}' for a, v in el.attrib.items() if a == 'id' or a.startswith('data-'))
+    for e in fragment(f'<g{names}{extra}>{inner}</g>'):
+        el.addprevious(e)
+    el.getparent().remove(el)
+
+
+def place_slopes(dest, tokens):
+    """The lines north of gradual slopes (style guide H-03) as brush strokes: thin at both ends, one filled outline
+    each, so that nothing lies double where the ink is faint."""
+    for el in list(dest):
+        lines = SR.lines_of(SR.element_rings(el))
+        if lines:
+            named(el, f'<path class="rm-f-ink" d="{" ".join(D.brush_d(ln, tokens, "slope") for ln in lines)}"/>',
+                  f' opacity="{tokens["strokes"]["slope"]["opacity"]:g}"')
+
+
+def room_area(el):
+    """What a room's outline goes round, its doors shut: the free ends of its lines are joined two by two, nearest
+    first, so a room with several doors is one room and an outline with several nooks stays several."""
+    rings = SR.element_rings(el)
+    lines = [LineString(p) for p, closed in rings if not closed and len(p) > 1]
+    free = [Point(ln.coords[i]) for ln in lines for i in (0, -1)]
+    pairs = sorted((free[i].distance(free[j]), i, j) for i in range(len(free)) for j in range(i))
+    left, doors = set(range(len(free))), []
+    for _, i, j in pairs:
+        if i in left and j in left:
+            left -= {i, j}
+            doors.append(LineString([free[i], free[j]]))
+    shut = list(shapely.polygonize([shapely.union_all(lines + doors)]).geoms) if lines else []
+    return shapely.union_all([SR.area_of([r for r in rings if r[1]]), *shut])
+
+
+def place_rooms_below(dest):
+    """The lower of two rooms one above the other (style guide R-04): its outline is solid like any room's and dashed
+    only where it runs inside an upper room. The cartographer gives the whole outline the class `room_below`."""
+    below = [el for el in dest if 'rm-m-room_below' in cls_of(el)]
+    if not below:
+        return
+    upper = shapely.union_all([room_area(el) for el in dest if 'rm-m-detail' in cls_of(el)]).buffer(-ROOM_EDGE)
+    for el in below:
+        lines = shapely.union_all(SR.lines_of(SR.element_rings(el)))
+        parts = []
+        for cls, g in (('rm-m-detail', lines.difference(upper)), ('rm-m-room_below', lines.intersection(upper))):
+            g = [ln for ln in shapely.get_parts(shapely.line_merge(g)) if ln.length > 0] if g.length else []
+            if g:
+                parts.append(f'<path class="{cls}" d="{D.lines_d(g)}"/>')
+        named(el, ''.join(parts))
 
 
 def place_wall(root, el, lns, k, frame, tokens, field, px=False, open_ends={}):
@@ -1839,7 +1987,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     place_drawing(root, drawing, frame, tokens, walls, tapers)
     place_decor(root, decor)
     unreached = fade_unreached(root, tokens)
-    roads = place_roads(root, tokens) if frame['params']['theme_kind'] == 'field' else 0
+    roads = place_roads(root, tokens, frame['params']['theme_kind'] == 'field')
     if grey['edge']:
         add('terrain.gen.edge', '<rect id="ground.edge" class="rm-f-floor_edge" x="0" y="0" width="512" height="512" '
             'mask="url(#rm-edge)" clip-path="url(#rm-clip-natural)"/>')
@@ -1847,7 +1995,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         add('shading.gen.drops', f'<rect id="drops" x="0" y="0" width="512" height="512" '
             f'fill="{colour_of(tokens, tokens["shading"]["drops"]["colour"])}" mask="url(#rm-drops)" clip-path="url(#rm-clip-floor)"/>')
     if way_sides:
-        add('terrain.gen.context', D.path('context.sides', 'rm-m-detail', D.lines_d(way_sides)))
+        thin, thick = home_sides(way_sides, drawing, bundle, frame, tokens)
+        add('terrain.gen.context', (D.path('context.sides', 'rm-m-detail', D.lines_d(thin)) if thin else '') + thick)
     if way_fade:
         for gid in ('terrain.gen.context', 'walls.gen'):
             by_id(root, gid).set('mask', 'url(#rm-way-fade)')
@@ -1862,11 +2011,13 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         by_id(root, 'water.gen').set('mask', 'url(#rm-water-fade)')
     if sea is not None:                           # inside the other: the two fades multiply
         by_id(root, 'water.gen.fill').set('mask', 'url(#rm-sea-fade)')
+    halos = halo(root, tokens)
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
     doc = ornaments(bundle, labels, repo, write=not preview) if with_labels else None
     if doc:
         name = zone_namer(repo)
         add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in label_items(doc)))
+        glow_labels(root, tokens)
 
     copied, missing = {'art': [], 'layers': [], 'defs': [], 'namedview': False}, []
     zone_svg = os.path.join(bundle.zone, 'map.svg')
@@ -1900,7 +2051,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'roads': roads, 'unreached': unreached, 'sea': sea is not None, 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'roads': roads, 'halos': halos, 'unreached': unreached, 'sea': sea is not None, 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

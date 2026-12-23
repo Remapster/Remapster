@@ -1599,6 +1599,7 @@ class RefreshTests(Sandbox):
         session.update_run(self.b, 'cartographer', end='then')
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertNotIn('Your guides changed', self.start())
+        self.assertEqual(sandbox.guide_changes({'common.md': 'old', 'a.html': 'x'}, {'a.html': 'y'}, {'city.md': []}), {'a.html': []})
 
 
 COVER_FAILS = {'passed': False, 'goal': 0.98, 'layers': [{'layer': 'ground', 'visible_share': 0.9}],

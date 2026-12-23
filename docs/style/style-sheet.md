@@ -16,14 +16,15 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 | wall_built | 3 px | ink | square, miter | edges on laid floor |
 | step | 2 px | ink | round, round | the outline of a few symbols |
 | stair | 1.5 px, 25 % | ink | butt, round | one line per tread (Spalose, 2026-12-23) |
-| room_below | 1.5 px, 75 %, dashes 7 and gaps 5 | ink_deco | butt, round | the lower of two rooms one above the other (Spalose, 2026-12-23) |
+| slope | 2 px, 40% | ink | round, round | north of a gradual slope in the open, where its shading ends; thin at both ends (Spalose, 2026-12-23) |
+| room_below | 2 px, 75 %, dashes 7 and gaps 5 | ink_deco | butt, round | the lower of two rooms one above the other, only where it lies under the upper one (Spalose, 2026-12-23) |
 | building | 3 px | ink | square, miter | building outlines |
 | water_edge | 2 px at 60% | ink | round, round | water inside the walkable area (ponds, the Bastok river); open sea has no outline of its own, its coast is a wall (**guess**) |
 | decoration | 2 px | ink_deco `#7e522e` | round, round | tufts, hills, mountain outlines |
-| detail | 1.5 px | ink_deco | round, round | fine lines inside stencils |
-| grid | 2 px | grid `#ae8259` | butt | the lettered grid |
+| detail | 2 px (Spalose, 2026-12-23) | ink_deco | round, round | outlines of rooms, sides of the way past an exit, fine lines inside stencils |
+| grid | 2 px at 50% (Spalose, 2026-12-23) | grid `#ae8259` | butt | the lettered grid |
 | leader | 2 px | label `#6e4523` | butt | label leader lines |
-| trail | 2 px dashed 7/5, 60% | ink_deco | butt | the two sides of a covered way, and any single dashed line. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a band of `floor_built` instead |
+| trail | 2 px dashed 7/5, 60% | ink_deco | butt | the two sides of a covered way, and any other covered edge. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a soft band of `road` instead |
 
 How I measured: dark runs across the lines in fixed boxes. Castle Oztroja's walls are 4 px in 70% of the runs; Southern San d'Oria's walls and building outlines are mostly 3 px; leaders and grid lines are 2 px in 97% of runs. Field coasts (Valkurm Dunes) spread from 2 to 6 px, most often 3-4 px, because they are drawn by hand.
 
@@ -51,6 +52,7 @@ Measured colours are the median of a box of the art; ink colours are the median 
 | floor_built | `#f1daa4` | | Oztroja hall, Victory Square |
 | floor_field | `#eac883` | | Spalose, 2026-12-23, after Rolanberry Fields; Valkurm Dunes measured `#f0d396` |
 | floor_edge | `#e3bd73` | | the same, at the wall |
+| road | `#f5e1b1` | | roads in the open (Spalose, 2026-12-23: brighter than laid floor) |
 | edge_glow | `#926332` at 0.8 | `#a47944` at the wall | Beaucedine Glacier, Bibiki Bay. No longer offered |
 | ink | `#432206` | | Oztroja walls (Valkurm coast: `#4e2209`) |
 | ink_deco | `#7e522e` | | Mount Yuhtunga outlines |
@@ -104,7 +106,7 @@ The generator shades from its height maps. What the shading must show is in the 
 
 This replaces the earlier rule that towns are flat: the hand-drawn Lower Jeuno looks flat, the later hand-drawn maps do not.
 
-In the open the tone only goes lighter (`shading.height.darker.field`, a proposal), as natural ground is dark already.
+In the open the tone only goes lighter (`shading.height.darker.field`, a proposal; that it never gets as dark as water is Spalose's, 2026-12-23), as natural ground is dark already.
 
 **Shadow at drops**, every map (H-06, Spalose, 2026-12-23): `#d6cbb5`, multiplied, on the lower ground along the foot of a drop. That is 20% darker, the darkest tenth of the shadows measured on the hand-drawn maps. 50% of it up to 2 yalm, 70% at 5, all of it at 20. Across, it is a band of 32 px blurred by 15.
 
@@ -114,7 +116,7 @@ In the open the tone only goes lighter (`shading.height.darker.field`, a proposa
 
 Fonts: the art's lettering is a semibold old-style serif. The closest free faces I found are **Crimson Pro** (600 for names, 500 italic for regions, streets, doors and water) and **Uncial Antiqua** for sea names. Both are OFL and on Google Fonts. The runtime theme names Constantia; I don't know the art's real face (**guess**). The handwriting face is unknown.
 
-Sizes are the ornament theme's, measured from OCR boxes on the art:
+The sizes and opacities of areas, buildings, regions, doors and water are Spalose's (2026-12-23); the others are the ornament theme's, measured from OCR boxes on the art:
 
 | label | font | size |
 |---|---|---|
@@ -122,11 +124,11 @@ Sizes are the ornament theme's, measured from OCR boxes on the art:
 | nation header | serif, capitals | 52 px |
 | exit | serif | 42 px |
 | exit in a town, town side | serif | 48 px |
-| area, street, square | serif italic | 34 px |
-| building callout | serif | 34 px |
-| region, outpost | serif italic, label_light | 30 px |
-| door, gate | serif italic, label_light | 28 px |
-| river, lake | serif italic, label_light | 30 px |
+| area, street, square | serif italic | 36 px, 75% |
+| building callout | serif | 34 px, 85% |
+| region, outpost | serif italic, label | 32 px, 60% |
+| door, gate | serif italic, label | 26 px, 50% |
+| river, lake | serif italic, label | 28 px, 60% |
 | sea, bay, strait | uncial, capitals, letter spacing 1.2 em, label_light | 32 px |
 | grid letters | serif, grid colour | 24 px |
 
@@ -136,7 +138,8 @@ Where a label stands is in the style guide. Measured on the hand-drawn maps ([or
 
 - An exit's label sits about 194 px out from the exit, along its direction, with a thin arrow between.
 - The leader of a building's label runs level and bends once into the building.
-- Labels share the ink shadow.
+- Labels share the ink shadow, and have a soft glow in the paper's colour (`shading.label_glow`; Spalose, 2026-12-23).
+- Round symbols the paper shows (`halo`): a mask that takes away floor, ground and water, no glow.
 
 ## Layers
 

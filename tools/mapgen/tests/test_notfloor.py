@@ -195,7 +195,7 @@ class StageTests(unittest.TestCase):
         """Compose's tone reads the level height maps: the bridge's step is gone from both its levels."""
         b = self.b
         floors = {0: box(10, 472, 20, 512), 1: box(10, 490, 20, 494)}
-        drawing = SimpleNamespace(floors=floors, levels=[0, 1], rooms=shapely.Polygon())
+        drawing = SimpleNamespace(floors=floors, levels=[0, 1], rooms=shapely.Polygon(), groups={})
         tokens = C.load_tokens(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))))
 
         def tones():
