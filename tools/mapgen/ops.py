@@ -52,7 +52,7 @@ def _settings(repo):
         main = A._git(repo, 'rev-parse', '--path-format=absolute', '--git-common-dir', check=False).stdout.strip()
         src = os.path.join(os.path.dirname(main), SETTINGS) if main else ''
         there = os.path.exists(src) and os.path.abspath(src) != os.path.abspath(path)
-        return MISSING, f'no {SETTINGS} here: ' + (f'cp {src} .' if there else 'docs/mapgen/INSTALL.md says what is in it')
+        return MISSING, f'no {SETTINGS} here: ' + (f'cp {src.replace(os.sep, "/")} .' if there else 'docs/mapgen/INSTALL.md says what is in it')
     try:
         st = local_settings(repo)
     except (ValueError, OSError) as e:

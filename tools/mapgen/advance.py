@@ -1,6 +1,6 @@
 """One step of a map's run (SPEC 29, tooling plan B.4): from the end of one agent to the start of the next. `mapgen run`
 and `mapgen wait` (run.py) drive it with role sessions mg launches itself; `mapgen advance <map> [--done ROLE]` is the
-same step for a coordinator that starts the agents by hand (the fallback, the only way on Windows). In order:
+same step for a coordinator that starts the agents by hand (the fallback). In order:
 
 1. The agent in flight, if any (the role whose last agent-in in the run log has no agent-out, accept or agent-time
    line after it), once it has finished: its done file (`<run>/sessions/<role>.done`, the launcher's) is there, or
@@ -136,13 +136,19 @@ def _committing(repo):
 
 
 def _git_write(repo, *args, env=None):
-    """git add or commit, again while another git holds one of the checkout's locks. Stop with git's words."""
+    """git add or commit, again while another git holds one of the checkout's locks. Stop with git's words, and
+    with what to do about a lock that stays."""
     for left in reversed(range(GIT_TRIES)):
         p = _git(repo, *args, env=env, check=False)
         if not p.returncode:
             return
         if not left or '.lock' not in p.stderr:
-            raise Stop(f'git {args[0]} failed, nothing committed: {(p.stderr or p.stdout).strip()}')
+            held = re.search(r"'([^'\n]+\.lock)'", p.stderr)
+            said = f'git {args[0]} failed, nothing committed: '
+            if held and os.path.exists(held[1]):
+                said += f'{held[1]} is still there, and a git that was killed leaves it behind. When no git is at work in ' \
+                        'this checkout, delete that file and run this again. git said:\n'
+            raise Stop(said + (p.stderr or p.stdout).strip())
         time.sleep(GIT_WAIT)
 
 
@@ -152,7 +158,7 @@ def _clear_torn(bundle):
         for name in files:
             m = re.search(r'.\.tmp(\d+)$', name)
             if m and (int(m[1]) == os.getpid() or osys.started(int(m[1])) is None):
-                os.remove(os.path.join(d, name))
+                osys.remove(os.path.join(d, name))
 
 
 def _several(bundle, repo):

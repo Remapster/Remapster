@@ -7,7 +7,7 @@ description: How to take a map through mapgen, from its data to an open pull req
 
 You run mapgen on one map. mg starts the role sessions, checks what they leave, commits it and goes on by itself. You start it, answer its stops and open the pull request. You do not draw, review, or message a role. Use the terms of the skill `remapster-terminology`, also with the editors.
 
-Run `./mg` from the repository root (`mg.cmd` on Windows; in cmd, put the folder that `mg workdir` prints where a command here has `$(./mg workdir)`). A map's key is the zone where it has one map, `246`, and `<zone>/<map>` in any zone: `246/0`, `9/3` (`zones/<zone>/zone.json` lists them). An editor may say only a name ("draw Rabao"): search the `zone.json` files for it. `151_2` is a Remapster number: the commands say which map that is.
+Run `./mg` from the repository root (on Windows too, in Git Bash, where Claude Code runs its commands; in PowerShell and cmd it is `mg.cmd`, and in cmd put the folder that `mg workdir` prints where a command here has `$(./mg workdir)`). A map's key is the zone where it has one map, `246`, and `<zone>/<map>` in any zone: `246/0`, `9/3` (`zones/<zone>/zone.json` lists them). An editor may say only a name ("draw Rabao"): search the `zone.json` files for it. `151_2` is a Remapster number: the commands say which map that is.
 
 In the commands below, `--by WHO` is the editor whose words you pass on, and `--by YOU` your own name (`bot` in `local.settings.json`), or "coordinator". Whose computer it is stands there too, as `editor`; where it is missing, ask once and write it in.
 
@@ -42,7 +42,7 @@ After a review with a medium or worse finding for a role, the earliest role with
 ## Run a map
 
 1. `git fetch`, then a branch of its own from `origin/master`: `mapgen/<zone>-<id>-<n>` (`mapgen/9-3-1`), `<n>` counting that map's branches. If the checkout has changes of an editor's, or a run is going in it, take a checkout of its own ("Several runs at once"). One map per branch, but a zone run has one for the zone. The feedback the editors have for this run goes in now (below).
-2. `./mg doctor`. Put right every `missing` line. `warning` lines do not stop a run.
+2. `./mg doctor`. Put right every `missing` line; on a computer that was never prepared, the skill `remapster-install` does it. `warning` lines do not stop a run.
 3. Open the draft pull request, so that the other editor sees what you draw. GitHub takes no pull request for a branch without a commit of its own, hence the empty one:
    ```
    git commit --allow-empty -m "Map generation: <map name> (<map key>) begins"
@@ -64,7 +64,7 @@ Leave the checkout alone while its run goes on: no pull, merge or change of bran
 
 Both commands can be stopped and run again at any time. Never wrap them in the machine's heavy lock: they take it themselves.
 
-**Sessions started by hand** (Windows, Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Record the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When a session has finished: `./mg advance <map> --done <role>`, which prints the next one.
+**Sessions started by hand** (Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Record the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When a session has finished: `./mg advance <map> --done <role>`, which prints the next one.
 
 ## Watch a run
 

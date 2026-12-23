@@ -15,6 +15,8 @@ from tools.mapgen.tests.test_advance import ME
 from tools.mapgen.tests.test_run import DECOR, FIXED, LABELS, LOW, MED, TRIM, Base
 from tools.mapgen.tests.test_sandbox import PX_DRAWING
 
+EXE = '.exe' if ops.osys.WINDOWS else ''             # mg takes only a real claude.exe there
+
 
 class Doctor(unittest.TestCase):
     def setUp(self):
@@ -36,7 +38,7 @@ class Doctor(unittest.TestCase):
         """The system's temporary folder somewhere else than this test's repository."""
         return mock.patch.object(ops.tempfile, 'gettempdir', return_value='/the/temp')
 
-    def rows(self, which=lambda c: f'/bin/{c}', said=(True, '1.0'), gb=20.0, total=64.0, disk=100, fonts=(), **kw):
+    def rows(self, which=lambda c: f'/bin/{c}{EXE}', said=(True, '1.0'), gb=20.0, total=64.0, disk=100, fonts=(), **kw):
         """The doctor's rows, with what it asks this computer answered: `said` is one answer for every command, or a
         function of the command."""
         answer = said if callable(said) else lambda cmd, timeout: said
@@ -89,7 +91,7 @@ class Doctor(unittest.TestCase):
                 subprocess.run(['git', '-C', self.repo, 'config', f'user.{key}', value], check=True)
             self.assertEqual(self.rows()['git'][0], 'warning')
             subprocess.run(['git', '-C', self.repo, 'config', 'user.email', 'owner@example.org'], check=True)
-            rows = self.rows(said=lambda cmd, t: (True, 'uv 0.13.17' if cmd[-1] == '--version' and cmd[0].endswith('uv')
+            rows = self.rows(said=lambda cmd, t: (True, 'uv 0.13.17' if cmd[-1] == '--version' and os.path.basename(cmd[0]) in ('uv', 'uv.exe')
                                                   else '1.0'))
             self.assertEqual({v[0] for v in rows.values()}, {'ok'}, rows)
             self.assertNotIn('example.org', str(rows))
@@ -143,7 +145,7 @@ class Doctor(unittest.TestCase):
                        env={**os.environ, **ME})
         tree = os.path.join(self.repo, 'tree')
         subprocess.run(['git', '-C', self.repo, 'worktree', 'add', '-q', '--detach', tree], check=True)
-        self.assertIn('cp ' + os.path.join(os.path.realpath(self.repo), 'local.settings.json'), ops._settings(tree)[1])
+        self.assertIn('cp ' + os.path.join(os.path.realpath(self.repo), 'local.settings.json').replace(os.sep, '/'), ops._settings(tree)[1])
 
     def test_smoke(self):
         self.settings()
@@ -161,20 +163,23 @@ class Doctor(unittest.TestCase):
         p = os.path.join(self.repo, 'meminfo')
         with open(p, 'w') as fh:
             fh.write('MemTotal:       62500000 kB\nMemFree: 1 kB\nMemAvailable:   9765625 kB\n')
-        self.assertEqual(ops.osys.memory_gb(p), (64.0, 10.0))
-        self.assertEqual(ops.osys.free_gb(p), 10.0)
-        with mock.patch.object(ops.osys, 'MACOS', False):
+        with mock.patch.object(ops.osys, 'WINDOWS', False), mock.patch.object(ops.osys, 'MACOS', False):
+            self.assertEqual(ops.osys.memory_gb(p), (64.0, 10.0))
+            self.assertEqual(ops.osys.free_gb(p), 10.0)
             self.assertEqual(ops.osys.memory_gb(p + 'x'), (None, None))
         self.assertEqual(ops._memory(64.0, 10.0), ('ok', '64 GB, 10.0 GB free'))
         self.assertEqual(ops._memory(None, None)[0], 'warning')
 
     def test_git_bash(self):
-        there = {'/c/Git/bin/bash.exe'}
-        self.assertEqual(ops.git_bash('/c/Git/cmd/git.exe', there.__contains__), '/c/Git/bin/bash.exe')
-        self.assertEqual(ops.git_bash('/c/Git/mingw64/bin/git.exe', there.__contains__), '/c/Git/bin/bash.exe')
-        self.assertIsNone(ops.git_bash('/d/Other/git.exe', there.__contains__))
+        def bash(git, *there):
+            got = ops.git_bash(git, lambda p: p.replace(os.sep, '/') in there)
+            return got and got.replace(os.sep, '/')
+        there = '/c/Git/bin/bash.exe'
+        self.assertEqual(bash('/c/Git/cmd/git.exe', there), there)
+        self.assertEqual(bash('/c/Git/mingw64/bin/git.exe', there), there)
+        self.assertIsNone(bash('/d/Other/git.exe', there))
         with mock.patch.dict(os.environ, {'CLAUDE_CODE_GIT_BASH_PATH': '/e/bash.exe'}):
-            self.assertEqual(ops.git_bash('/c/Git/cmd/git.exe', {'/e/bash.exe', *there}.__contains__), '/e/bash.exe')
+            self.assertEqual(bash('/c/Git/cmd/git.exe', '/e/bash.exe', there), '/e/bash.exe')
 
     def test_git_on_windows_needs_git_bash(self):
         with mock.patch.object(ops.shutil, 'which', lambda c: '/c/Git/cmd/git.exe'), \

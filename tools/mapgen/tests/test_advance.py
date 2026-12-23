@@ -73,7 +73,7 @@ class Advance(unittest.TestCase):
         self.assertIn('start (or resume) the remapster-surveyor agent with this message', text)
         self.assertIn(f'--done surveyor', text)
         self.assertIn(f'Map key: 900/0 (', text)
-        self.assertIn(f'Your sandbox: {sandbox.folder_of(self.b, "surveyor")}{os.sep}.', text)
+        self.assertIn(f'Your sandbox: {sandbox.folder_of(self.b, "surveyor").replace(os.sep, "/")}/.', text)
         self.assertIn('Round r0 of map 900/0.', text)
         self.assertIn('This is your first round (no send-back).', text)
         self.assertEqual(A.in_flight(self.b)[0], 'surveyor')

@@ -611,7 +611,7 @@ def role(base=None):
 
 
 def show_path(p):
-    rel = os.path.relpath(p, HERE)
+    rel = os.path.relpath(p, HERE).replace(os.sep, '/')       # with /: Git Bash on Windows takes \ for something else
     return rel if not rel.startswith('..') else p
 
 

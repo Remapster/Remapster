@@ -293,6 +293,11 @@ def stamp(paths):
     return [[s.st_size, s.st_mtime_ns] if s else None for s in (os.stat(p) if os.path.exists(p) else None for p in paths)]
 
 
+def slashes(path):
+    """The path as agents get it, with / on every system: Git Bash takes \\ for something else."""
+    return str(path).replace(os.sep, '/')
+
+
 def kept_cut(bundle, trim, layer):
     """cut_raster of a layer for a picture, without the floor spans when it was worked out before: a round of views
     between two edits, or after a new drop or keep, has the same cut. Kept in the cache's geometry/cuts/ (16 MB each, the
@@ -1303,7 +1308,7 @@ def main(argv=None):
     work = trim_arg(b, a.trim_file) if a.action in ('view', 'meshes', 'cover', 'probe', 'rooms', 'hidden', 'bare') or \
         (a.action == 'walls' and a.preview) else None
     if work and not a.json:
-        print(f'trim: {work}')
+        print(f'trim: {slashes(work)}')
     if a.action == 'view':
         views = views_folder(b)
         filt = None if a.kind == 'depth' else a.filt
@@ -1360,7 +1365,7 @@ def main(argv=None):
             with open(kept, 'w', encoding='utf-8') as fh:
                 fh.write(text + '\n')
             print(f'cover run {n} kept in {folder} (`--diff` compares, `mg trim <map> restore {n}` brings it back); '
-                  f'this text is in {kept}: read or grep it there rather than run cover again')
+                  f'this text is in {slashes(kept)}: read or grep it there rather than run cover again')
         if old:
             print(XT.cover_diff(report, old[1], old[0]))
     elif a.action == 'probe':

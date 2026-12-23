@@ -648,7 +648,7 @@ class TracedTests(Folder):
             fh.write('# role: decorator\n')
         shutil.copyfile(self.path('decor.svg'), self.path('out', 'decor.svg'))
         self.assertEqual(self.json_q('traced', 'copy', self.a, '--area', 'market')['file'],
-                         os.path.join('out', 'drawing.svg'))
+                         'out/drawing.svg')
         os.remove(self.path('out', 'drawing.svg'))
         self.run_q('traced', 'copy', self.a, '--area', 'market', code=2)
         self.assertIn('out/drawing.svg is not there', self.err)

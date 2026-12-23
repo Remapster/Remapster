@@ -23,6 +23,7 @@ import os
 import subprocess
 import time
 
+from . import osys
 from .imgio import atomic_write, json_text
 
 RUN = 'run.json'
@@ -69,7 +70,7 @@ def load(bundle):
     """run.json, or a new record (not yet written)."""
     p = path(bundle)
     if os.path.exists(p):
-        with open(p, encoding='utf-8') as fh:
+        with osys.reading(p) as fh:
             doc = json.load(fh)
         return _from_r0(doc) if doc.get('format') == ONE_BASED else doc
     return {'format': FORMAT, 'map': bundle.map, 'base': None, 'launcher': 'agent-tool', 'pins': {},
@@ -329,7 +330,7 @@ def crashed(bundle, error):
     p = os.path.join(bundle.root, SESSIONS, 'crash.txt')
     if error is None:
         if os.path.exists(p):
-            os.remove(p)
+            osys.remove(p)
         return ''
     os.makedirs(os.path.dirname(p), exist_ok=True)
     atomic_write(p, ''.join(traceback.format_exception(error)))
@@ -357,7 +358,7 @@ def is_done(bundle, role):
 def clear_done(bundle, role):
     p = done_path(bundle, role)
     if os.path.exists(p):
-        os.remove(p)
+        osys.remove(p)
 
 
 # ---- feedback and findings, as a round reports them ----------------------------------------------------------------------
@@ -437,7 +438,7 @@ def _list(xs):
 def header(bundle, role, folder, repo='.'):
     from .brief import zone_title
     return (f"{'Zone' if role == ZONE_REVIEWER else 'Map key'}: {bundle.map} ({zone_title(bundle.frame(), repo)}). Your sandbox: {folder.replace(os.sep, '/')}/. Run every "
-            'command through the wrappers in it (mg, xi, mgpy; .cmd on Windows), from any folder.')
+            f'command through the wrappers in it (mg, xi, mgpy{"" if osys.WINDOWS else "; .cmd on Windows"}), from any folder.')
 
 
 def open_counts(bundle):

@@ -9,7 +9,7 @@ import unittest
 from PIL import Image
 
 from tools.mapgen import gone as G
-from tools.mapgen import sandbox
+from tools.mapgen import osys, sandbox
 
 HAVE_RSVG = shutil.which('rsvg-convert') is not None
 HAVE_GIT = shutil.which('git') is not None
@@ -137,7 +137,7 @@ class PlaceTests(unittest.TestCase):
 
     def setUp(self):
         self.repo = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.repo)
+        self.addCleanup(osys.rmtree, self.repo)
         here = os.path.dirname(os.path.abspath(__file__))
         tokens = os.path.join(self.repo, 'assets', 'style')
         os.makedirs(tokens)

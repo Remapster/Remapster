@@ -1,5 +1,6 @@
 """looked.py: the cells the reviewer really looked at, counted in its transcript, and the one review it stays when mg sends
 it back for the rest (the owner's condition, 2026-12-20)."""
+import contextlib
 import json
 import os
 import shutil
@@ -9,7 +10,7 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import advance as A
-from tools.mapgen import cli, findings as F, looked as L, review as R, run as U, sandbox, session as SN
+from tools.mapgen import cli, findings as F, looked as L, osys, review as R, run as U, sandbox, session as SN
 from tools.mapgen.tests import test_review as TR
 from tools.mapgen.tests.test_run import Base, BUILD, FIXED, LOW, MED
 
@@ -369,10 +370,8 @@ class TestSentBack(Base):
 
     def test_the_command(self):
         self.stopped_below()
-        cwd = os.getcwd()
-        os.chdir(self.root)
-        self.addCleanup(os.chdir, cwd)
-        with mock.patch('tools.mapgen.cli.Bundle', return_value=self.b), mock.patch('builtins.print') as said:
+        with contextlib.chdir(self.root), mock.patch('tools.mapgen.cli.Bundle', return_value=self.b), \
+                mock.patch('builtins.print') as said:
             self.assertEqual(cli.main(['review', '900', '--again', '--by', 'Bev']), 0)
         self.assertIn('goes back to the reviewer once more', said.call_args[0][0])
         self.assertEqual(L.verdict(self.b, SN.last_run(self.b, 'reviewer')['looked']), 'back')
@@ -421,7 +420,7 @@ class TestSentBack(Base):
         folder = sandbox.folder_of(self.b, 'reviewer')
         with open(os.path.join(folder, 'views', 'cells', 'index.json'), 'w') as fh:
             json.dump({'drawn': TEN}, fh)
-        os.remove(os.path.join(folder, 'round.json'))                         # agent-in's, read-only
+        osys.remove(os.path.join(folder, 'round.json'))                        # agent-in's, read-only
         with open(os.path.join(folder, 'round.json'), 'w') as fh:
             json.dump({'loop': 1, 'review': 2}, fh)
         self.assertEqual(L.count(self.b, None)['needed'], ['A-5'])

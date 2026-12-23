@@ -379,7 +379,7 @@ def sandbox_out(bundle, name, out=None, folder=None):
         raise ValueError(f'this sandbox ({folder}) holds map {key}, not {bundle.map}')
     if out is None:
         return os.path.join(of, 'views', name)
-    out = os.path.join(folder, out)               # a relative one is the sandbox's: mg itself runs in the repository
+    out = os.path.normpath(os.path.join(folder, out))      # a relative one is the sandbox's: mg itself runs in the repository
     if not any(inside(out, d) for d in (os.path.join(of, 'views'), *(os.path.join(folder, d) for d in ('views', 'scratch')))):
         raise ValueError(f'--out {out}: in a sandbox pictures go in its views/ or scratch/')
     return out

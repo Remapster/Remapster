@@ -24,6 +24,7 @@ import re
 import time
 import zoneinfo
 
+from . import osys
 from .imgio import atomic_write
 
 FILE = 'limits'
@@ -119,7 +120,7 @@ def account():
 
 def load(top):
     try:
-        with open(os.path.join(top, FILE), encoding='utf-8') as fh:
+        with osys.reading(os.path.join(top, FILE)) as fh:
             return [x for x in json.load(fh) if isinstance(x, dict) and 'until' in x]
     except (OSError, ValueError, TypeError):
         return []
