@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "9a2bc3efb94b6d38383a91b3bbf8ab29961d6c19",
+      "drawing.svg": "60317c2ef674173ab250d8e63e6e9493c3b60f55",
+      "labels.json": "deddc579f76c99c2b19bf5bc2b71b59e1146db23",
+      "map.svg": "e712359077badd6b24825e81f4f3ecad01232f46"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-6/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-5 and wall-6 end blunt beside the fading road"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-9/b2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The guild houses' outlines close the footbridge and the roof stairs"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}

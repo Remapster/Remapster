@@ -1,0 +1,116 @@
+{
+ "format": "remapster-findings/2",
+ "map": "248/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T21:17Z",
+   "reviewed": {
+    "decor.svg": "9a2bc3efb94b6d38383a91b3bbf8ab29961d6c19",
+    "drawing.svg": "60317c2ef674173ab250d8e63e6e9493c3b60f55",
+    "labels.json": "deddc579f76c99c2b19bf5bc2b71b59e1146db23",
+    "map.svg": "e712359077badd6b24825e81f4f3ecad01232f46"
+   },
+   "coverage": {
+    "H-6": "the road is open to the north and fades, as wide as in the data; the exit arrow stands over it; wall-5 follows the cliff top but ends blunt at y 784 (finding)",
+    "I-6": "the east side of the road is right; wall-6 follows the cliff top and ends blunt at y 784 as wall-5 does",
+    "H-7": "cliff foot and cliff top agree with texture and game map; wall-3 is the west half of the gate fence and joins the cliff; the gate is open in the middle",
+    "I-7": "gatehouse filled as on the game map, fence wall-4 meets it (lint's free end is only the join to the landmark); cliff foot and top right",
+    "F-8": "cliff top wall-5 follows the rock band; the Fishermen's Guild leader runs clear over empty land",
+    "G-8": "cliff top and cliff foot as in texture and game map; both guild leaders cross them, as on the game map, and stay easy to follow",
+    "F-9": "Mayor's Residence has the shape of the roofs trim and the game map, open at door _6w0; cliff foot wall-t1f0c6 closes the yard; label leader ends in the house",
+    "G-9": "wall-t62804 is the yard's edge above the lower street, its free west end is where the stairs begin; the gap between ledge-t8ba81 and ledge-t72a3b is the level way to door _6w1; round house end right; guild-west-edge closes the foot of the roof stair (finding)",
+    "H-8": "the way from the gate down to the guild houses is open and as wide as in the data; cliff lines right; the Weavers' Guild leader crosses them as on the game map",
+    "I-8": "terrace wall-1 with its palm agrees with texture and game map; inn outline right; the free ends of the ledges are where the stairs level out",
+    "H-9": "guild-west-edge and guild-east-edge close both ends of the footbridge (finding); the shape of houses, bridge and ledges is right; the lint gaps at wall-17 and wall-19 are the level way under the bridge; wall-7 and wall-8 are hidden under the houses; the 1 yalm drops listed here are at the limit of a step",
+    "I-9": "guild-east-edge closes the foot of the east roof stair (finding in H-9); inn open at door _6w3; wall-t19d42 between the wings is a real drop, under the house its fill hides it; shed right (its 3.4 yalm drop is its own roof edge); ledge-t255ad, ledge-t7237c and wall-t19d42 end where stairs reach the level",
+    "J-8": "yard behind the inn is open all round; cliff top and foot join where the rock bands join; the Shepherd's Muster leader crosses the yard's edge and the house only",
+    "J-9": "east cliff right, inn's straight east side right, open at door _6w3; nothing missing",
+    "D-11": "shore line follows the foot of the cliff and ends where the data and the game map end it; the sea fades out to the west",
+    "E-11": "shore right, sea meets it all along; nothing missing",
+    "F-10": "headland and shore as in the data; no floor there, rightly: nobody reaches the hill",
+    "G-10": "quay edge right; wall-9 and wall-10 are the terrace ledge, the gap between them is the short stair to the quay, as on the game map; lean-to filled as there, its fill over wall-t8fa00 hides nothing",
+    "F-11": "shore follows the foot of the cliff, sea meets it; the buoy ropes in the water are not on the game map and are rightly left out",
+    "H-10": "harbour edge, rowboat and lower quay right; the pier is open to the square; the ledge above the quay is a real drop of over 1 yalm",
+    "I-10": "Sea Travel Agency filled as on the game map; doors _6wx and _6wy have no line on purpose: they stand between thin ropes the game map does not draw; its leader crosses the street edge only",
+    "H-11": "the way onto the ferry fades out past door _6ww, its thin sides cover the drops the check lists; the ferry's cabin is scenery and rightly left out",
+    "I-11": "open sea, only the tip of the east headland's shore; right",
+    "J-10": "shore follows the foot of the cliff; the Sea Travel Agency leader is clear",
+    "K-10": "label stands where the game map prints it, clear of the shore; shore right",
+    "J-11": "open sea under the shore, right",
+    "K-11": "shore bulge as in the data; the sea begins to fade in the south-east",
+    "L-10": "label clear of the shore; wall-2 ends at x 1536 where the data and the game map end the shore, so its free end is right",
+    "L-11": "the sea fades out to the east under the end of the shore, as wanted for open sea",
+    "M-13": "empty on our map, rightly: the game map draws only its compass here, an ornament that is not built yet",
+    "N-13": "empty, rightly: the east half of the same compass; the data has nothing here"
+   },
+   "summary": "The map is close to the game map and the data: every street, terrace, house and name is there, and all ways on the ground are open. One fault needs a fix: the outlines of the two guild houses close the footbridge and the stairs to the roofs. The rest is one blemish at the north end."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-6/c3",
+   "box": [
+    1030,
+    780,
+    1140,
+    790
+   ],
+   "ids": [
+    "wall-5",
+    "wall-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-5 and wall-6 end blunt beside the fading road",
+   "text": "The two cliff-top lines stop at y 784 at full width with a square end, halfway along the part of the road that fades (y 736 to 818). They look cut off. The game map draws them on to about y 720 and lets them thin out there, beside the road's own edges. Right would be: both run as far north as the road is drawn, y 736, so all four lines stop together. Also in: I-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-9/b2",
+   "box": [
+    954,
+    1093,
+    1096,
+    1137
+   ],
+   "ids": [
+    "guild-west-edge",
+    "guild-east-edge"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The guild houses' outlines close the footbridge and the roof stairs",
+   "text": "People walk from the street up a stair onto each guild roof and over the footbridge from roof to roof. The drawing leaves these ways open (wall-14 to wall-17 stop at them), but the landmark outlines drawn on top run across all four. 1) Footbridge: guild-west-edge has a line at x 1003 and guild-east-edge one at x 1047, both from y 1121 to 1134, where the bridge meets the roof. Roof and bridge are one level there, 11.8 yalm. 2) Stair feet: guild-west-edge has a line at x 957 and guild-east-edge one at x 1093, both from y 1096 to 1108. The stair rises there from the street, 6.5 yalm, without a drop, to 11.9. Right would be: both outlines open at these four places, with the same ends as wall-12 to wall-17, so the bridge runs into both houses and each stair is open to the street. The gold fill, the rest of the outlines and the gaps at doors _6w1 and _6w2 stay as they are. Also in: G-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
