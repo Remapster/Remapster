@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "f38951b348826d277f7714c3b2c488d70f1cdce6",
+      "drawing.svg": "d08fa5ec66f4cc564e0454db6fd411c2f1007afc",
+      "labels.json": "daad2da48850c3513dfb674652fd9578e82f4a98",
+      "map.svg": "20be7b749c394d793d6a1f5cc9ac02057beb0436"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F014",
+       "role": "decorator",
+       "cell": "C-7/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The north pool's fill cuts its west corner"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+      "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+     },
+     "cartographer": {
+      "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+      "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+      "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+     },
+     "decorator": {
+      "drawing.svg": "d08fa5ec66f4cc564e0454db6fd411c2f1007afc",
+      "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+      "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+      "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 completed: r0: no open medium+"
+  }
+ ]
+}
