@@ -223,11 +223,28 @@ class EditTests(Folder):
         self.assertNotIn('data-name="west"', self.text('out', 'drawing.svg'))
 
     def test_finish_runs_the_checks_verdicts_first(self):
-        """Run fixes 3: lint, drops on every layer, reach and doors in one go, offered; a report that blocks nothing."""
-        out = self.run_q('finish', '-f', 'drawing.svg').splitlines()
+        """Run fixes 3: lint, drops on every layer, reach and doors in one go, offered; a report that blocks nothing.
+        The tools sit flat beside the height map as in a sandbox, so finish's own measure.py runs the drops."""
+        for name, src in sandbox.COMMON_DOCS:
+            shutil.copyfile(os.path.join(REPO, src), self.path(name))
+        arr = np.zeros((512, 512, 4), np.uint8)
+        arr[..., 0], arr[..., 3] = 51, 255                              # floor at 2.0 everywhere (0 to 10 yalm)
+        arr[256:, :, 0] = 0                                             # and a drop to 0.0 across the middle
+        from PIL import Image
+        Image.fromarray(arr).save(self.path('heightmap.L0.webp'), lossless=True)
+        with open(self.path('heightmap.L0.json'), 'w') as fh:
+            json.dump({'size': [512, 512], 'tiles': None, 'height': {'min': 0.0, 'max': 10.0}}, fh)
+        with open(self.path('frame.json'), 'w') as fh:
+            json.dump({'map': '900', 'px_per_yalm': 3.2, 'size': 2048, 'units': 'px',
+                       'params': {'climb': 1.0, 'agent_height': 2.0, 'theme_kind': 'town'}}, fh)
+        r = subprocess.run([sys.executable, self.path('svgq.py'), 'finish', '-f', 'drawing.svg'], cwd=self.dir,
+                           capture_output=True, text=True, encoding='utf-8')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = r.stdout.splitlines()
         self.assertRegex(out[0], r'^finish: (NOT OK, \d+ of \d+ checks to look at|OK: all \d+ checks clear)$')
-        names = [x.strip().split(':')[0] for x in out[1:out.index('')]]
-        self.assertEqual([n for n in names if not n.startswith('drops')], ['lint', 'reach', 'doors'])
+        verdicts = [x.strip() for x in out[1:out.index('')]]
+        self.assertEqual([v.split(':')[0] for v in verdicts], ['lint', 'reach', 'doors', 'drops'])
+        self.assertTrue(verdicts[3].startswith('drops: NOT OK, '), verdicts[3])   # it ran and found the drop (B1)
         self.assertIn('== lint ==', out)
         self.assertIn('== doors ==', out)
 
