@@ -28,5 +28,5 @@ Adds to `common.md`, which says how to read the ids and marks.
 
 ## Shading
 
-- **H-03** The height tone has twelve steps, which read as smooth. Slopes have faint light and shadow, lit from the north-west. (under discussion)
+- **H-03** The height tone has twelve steps, which read as smooth. (Spalose, 2026-12-23) Slopes have faint light and shadow, lit from the north-west. (under discussion: only the light and shadow on slopes)
   - Example: a hillside gets a little lighter all the way up, with no visible bands.

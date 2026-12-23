@@ -25,7 +25,7 @@ class ReferenceTests(unittest.TestCase):
 
     def test_what_is_under_discussion(self):
         _, open_ids = R.read_guide()
-        self.assertEqual(sorted(open_ids), ['H-03', 'S-03'])
+        self.assertEqual(sorted(open_ids), ['H-03'])
 
     def test_no_line_or_class_of_the_guide_is_lost(self):
         """Every bullet of the guide has an id, so it reaches the page."""

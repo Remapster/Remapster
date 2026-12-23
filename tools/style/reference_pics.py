@@ -102,7 +102,7 @@ def pics():
     def dw(a, b): return rect(F, 0, 20, 128, 110) + rect(F, 152, 20, 128, 110) + rect(F, 128, a, 24, b - a) + line(N, (-4, 20), (128, 20), (128, a), (152, a), (152, 20), (284, 20)) + line(N, (-4, 130), (128, 130), (128, b), (152, b), (152, 130), (284, 130))
     P['doorway'] = [pan(dw(62, 86), 'As narrow as it is', True), pan(rect(F, 0, 20, 280, 110) + line(N, (-4, 20), (284, 20)) + line(N, (-4, 130), (284, 130)), 'As wide as the corridor', False)]
     # water
-    P['water'] = [pan(rect('rm-f-water', 0, 0, 280, 150), 'Sea, lake, river: ' + pct('water'), h=90), pan(rect('rm-f-pond', 0, 0, 280, 150), 'Pond, spring: ' + pct('pond'), h=90), pan(rect('rm-f-water_city', 0, 0, 280, 150), 'In a city: ' + pct('water_city'), h=90)]
+    P['water'] = [pan(rect('rm-f-water', 0, 0, 280, 150), 'Sea, lake, river: ' + pct('water'), h=90), pan(rect('rm-f-pond', 0, 0, 280, 150), 'Pond, spring: ' + pct('pond'), h=90)]
     po = smooth([(90, 76), (112, 48), (150, 44), (186, 58), (194, 88), (164, 110), (120, 106)], True)
     coast = smooth([(0, 78), (50, 88), (96, 70), (150, 84), (210, 68), (280, 80)])
     P['pond'] = [pan(rect('rm-f-floor_field', 0, 0, 280, 150) + area('rm-f-paper', *po) + area('rm-f-pond', *po) + area('rm-s-water_edge', *po), 'A pond inside the floor: thin edge'),

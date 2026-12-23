@@ -55,7 +55,7 @@ COLOURS = {
     'floor_field': ('Floor of natural ground: rock, sand, grass, snow. It is to become darker than the paper.', 'F-01'),
     'ink': ('Dark ink as a filled shape. The finished map uses it for uneven natural walls.', 'W-01'),
     'ink_deco': ('Lighter ink as a filled shape, for small decorations.', 'L-03'),
-    'water': ('Sea, lakes and rivers.', 'S-03'), 'water_city': ('Water in a city.', 'S-03'),
+    'water': ('Sea, lakes and rivers.', 'S-03'), 'water_city': ('The lighter water of finished city maps. No longer used for new ones.', 'S-03'),
     'pond': ('Ponds and springs.', 'S-03'), 'water_line': ('The colour of the ripple line.', 'S-03'),
     'building': ('Gold, only where the game map fills a building or landmark.', 'L-01'),
     'vegetation': ('Farms and areas of grass.', 'M-04'), 'tree': ('Broadleaf trees and conifers.', 'L-07'),

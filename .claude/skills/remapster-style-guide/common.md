@@ -106,14 +106,15 @@ An exit leads to another zone. A passage leads to another map of the same zone. 
 
 ## Water
 
-*S-03 is under discussion: the colours stay as they are until the editors have talked about them.*
-
 - **S-01** Water lies under the floor and stops at it. (Akaden, 2026-12-16) It is drawn where the game map shows it, inside the water of the data, up to or under its shore line.
   - Example: a wooden pier runs out over the harbour. The pier has its floor colour, and no water shows through.
   - Check: is there no water on any floor, and no bare strip between water and shore?
 - **S-02** Islets that only the game map has are drawn, though the data shows open water there. (Akaden, 2026-12-21)
-- **S-03** One colour for sea, lakes and rivers, another for ponds and springs. A plain wash, an even see-through colour, with no ripples.
+- **S-03** Sea, lakes and rivers have one colour, in a city too. Ponds and springs have a greener one. There is no third. (Spalose, 2026-12-23) A plain wash, an even see-through colour, with no ripples.
+  - Example: the canal through a town has the colour of the sea outside its harbour. The fountain pond in its park is greener.
   - Sea, lakes, rivers: `rm-f-water` (`#8f8c62`, 50 %). Ponds, springs: `rm-f-pond` (`#879a52`, 50 %).
+  - `rm-f-water_city`, a lighter wash on finished city maps, is no longer used for new ones. `measure.py water` still picks it in a city: give it `--class rm-f-water`.
+  - Check: is all water that is no pond the same colour?
 - **S-04** The shore has a line where ground meets water. Ponds and basins inside the floor have a thin edge; open sea has none. (Spalose, 2026-12-23)
   - Example: a beach has the uneven line of a natural wall. A garden pond has a thinner line all round. Out at sea the water just fades.
   - Edge: `rm-s-water_edge` (`#432206`, 60 %, 2 px).
@@ -185,9 +186,11 @@ compose shades; the cartographer may set its three heights: the lowest, the main
   - Example: a knee-high stage on a square has the square's colour, and so has a small lookout above it.
 - **H-05** Floor is never darker than water.
   - Example: the lowest walk beside a canal is still lighter than the canal.
-- **H-06** Shadow is only for places where walkable areas side by side differ clearly in height, never for furniture, clutter or buildings. It comes in addition to the tone. (proposed, 2026-12-23: the wording, the side it falls on and the size of the drop are not settled)
-  - Example: where a high terrace meets the street below it, there may be a shadow. A counter in a shop has none.
+- **H-06** Every drop has a soft shadow on the lower ground, along its foot: along cliffs in the open as well as in cities and dungeons. Its strength follows the height. A drop of about a player's height or less has half the strength of the strongest, which is that of the shadows on Spalose's hand-drawn maps. Furniture, clutter and buildings have none. (Spalose, 2026-12-23)
+  - It is a duller colour than the inner edge of natural ground (F-01), and multiplies: what lies under it shows through, darker. It comes in addition to the height tone.
+  - Example: below a high cliff the meadow is clearly darker along the rock. At the foot of a low terrace the shadow is half as strong. A counter in a shop has none.
   - **Not built yet:** no such shadow is drawn. Add none by hand.
+  - Check: is the shadow always on the lower side of a drop, and stronger under a higher one?
 
 ## Several maps of one zone
 

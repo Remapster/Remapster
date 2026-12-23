@@ -23,8 +23,6 @@ Adds to `common.md`, which says how to read the ids and marks.
 
 ## Water and ships
 
-- **S-03** Water in a city has the lighter wash. *Waiting for the talk about water.*
-  - `rm-f-water_city` (`#8f8c62`, 35 %).
 - **L-10** A ship or airship at its quay is a landmark, drawn if the game map draws it. (Spalose, 2026-12-23)
   - It is drawn on the water, without floor colour (F-05).
 

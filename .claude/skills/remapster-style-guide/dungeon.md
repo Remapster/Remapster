@@ -25,10 +25,6 @@ Adds to `common.md`, which says how to read the ids and marks.
 - **L-09** A dungeon has no trees or other stencils of the open land, except where trees grow in the dungeon itself. (Spalose, 2026-12-23)
   - Example: roots hanging into a cave are no reason for trees. A walled garden with real trees is.
 
-## Water
-
-- **S-03** `rm-f-water` or `rm-f-pond`, as in the common guide. *Waiting for the talk about water.*
-
 ## Shading
 
 - **H-02** As in a city: each area between walls has one flat tone, one of five shades from dark (low) to light (high). A long ramp goes from shade to shade along its length. Slopes are not lit from one side, as hills in the open are. That holds for a beastmen fort in the open too. (Spalose, 2026-12-23)
