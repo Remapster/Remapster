@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "81bb1ad9b848239b090882a28a4d9ab71f3a162f",
+      "drawing.svg": "c25a97c4b140e8f6f80c465ce89d1ad02e92e2f1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "111e3d359c8affb027a97289ed00e5a3b6352bce"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-6/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The closed stub north of the east chamber looks like a passage"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The two short ledges look like blots"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}

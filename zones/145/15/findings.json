@@ -1,0 +1,98 @@
+{
+ "format": "remapster-findings/2",
+ "map": "145/15",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T22:16Z",
+   "reviewed": {
+    "decor.svg": "81bb1ad9b848239b090882a28a4d9ab71f3a162f",
+    "drawing.svg": "c25a97c4b140e8f6f80c465ce89d1ad02e92e2f1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "111e3d359c8affb027a97289ed00e5a3b6352bce"
+   },
+   "coverage": {
+    "F-6": "the west chamber follows the outer edge of its floor; baskets, pots and fire stand read well; the door at (800, 832) is open; the drops measured here are the baskets and pots, which need no ledge",
+    "G-6": "the chamber and the way to it are right; the closed stub north of it looks like an open passage; the brief's passage to 145/0 at (877, 800) lies on the canopy, so the closed wall there is right; the island reach names is the stub",
+    "F-7": "the bend south of the door is open and its walls join",
+    "G-7": "the ways are open, the walls follow the floor; ledge-1 stands at a real bank, the rock explains the floor nobody walks; its free ends are right, the bank runs out into the slope; the 1.2 yalm bank north of it lies too close to the wall for a line of its own",
+    "F-8": "the ramp up and the bend follow the floor; the passage to 145/1 is open and fades out",
+    "G-8": "the small chamber keeps its shape, all three sides join, the ways are open",
+    "H-7": "passage, bend and the central cave's chamber follow the floor and the game map; ledge-2 stands at a real bank; its free ends are right, the bank runs out into the slope",
+    "I-7": "the fork is open on all three sides, the walls join",
+    "H-8": "the central cave's passage is straight through the notch, open to 145/1 and fading out",
+    "I-8": "the south chamber and its passage follow the floor; the faint piece in the east is the end of the passage from J-8",
+    "J-7": "the ramp up and the bend follow the floor, the walls join",
+    "J-8": "the bend comes back west and the passage to 145/1 is open and fades out"
+   },
+   "summary": "The map matches the floor and the game map closely: every way is open, the walls join and the three passages to 145/1 fade out as they should. One thing misleads: a closed stub north of the east chamber looks like a passage. The two short ledges in the bends look a little blotchy."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-6/b3",
+   "box": [
+    854,
+    764,
+    875,
+    784
+   ],
+   "ids": [
+    "floor-3",
+    "wall-t90c6f",
+    "wall-tba93f"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The closed stub north of the east chamber looks like a passage",
+   "text": "floor-3 with its two sides wall-t90c6f and wall-tba93f reads as a way out to the north with its end cut off. Nobody gets in: from inside the chamber the 3D view shows solid stone across its mouth, no path reaches it, the brief lists no exit or passage there, and the game map does not draw it. A player would look for a way that is not there. Right: take out these three shapes and keep the chamber's own north wall (part of wall-t6b9aa, y 780) closed as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-7/d3",
+   "box": [
+    924,
+    898,
+    944,
+    921
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two short ledges look like blots",
+   "text": "The ledges are at the right place, but the uneven edge makes these lines, only 19 px long, swell to about 6 px with blunt, slanted ends, so they look like ink blots or small rocks rather than the edge of a bank. Right: on a line this short the edge varies less and the ends taper or stay round. Also in: H-7/c3 and H-7/d3 (ledge-2).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
