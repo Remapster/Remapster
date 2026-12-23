@@ -246,45 +246,54 @@ def reach(free, whose, far):
 
 # ---- line ends -------------------------------------------------------------------------------------------------------
 
-def open_ends(walls, others, floor, frame, tokens):
+def open_ends(walls, others, floor, frame, tokens, beside=()):
     """{(id of a wall's element, number of its line): (its start, its end)}: whether each end of a wall is in the open and
-    tapers (`taper` in the tokens). `walls`: [(element, [LineString])]; `others`: every other drawn line."""
+    tapers (`taper` in the tokens). `walls`: [(element, [LineString])]; `others`: every other drawn line that a wall can
+    meet or that can be the other side of an opening; `beside`: lines it can only meet, such as a kerb."""
     t = tokens['taper']
     k = tokens['units']['px_per_map_unit']
     join, gap = t['join_px'] / k, max(t['opening_yalm'] * frame['s'], 4 * t['join_px'] / k)
+    door = t['door_yalm'] * frame['s']
     mine = [(el, i, ln) for el, lns in walls for i, ln in enumerate(lns) if ln.length > 0]
     every = np.array([ln for _, _, ln in mine] + [ln for ln in others if ln.length > 0], dtype=object)
-    tree, rim = shapely.STRtree(every), floor.boundary
-    out = {}
+    met = np.array([*every, *(ln for ln in beside if ln.length > 0)], dtype=object)
+    tree, meets, rim = shapely.STRtree(every), shapely.STRtree(met), floor.boundary
+    free, built = {}, {}                          # (number of the wall, 0 at its start or 1): where it ends
     for n, (el, i, ln) in enumerate(mine):
         if not set(CO.cls_of(el)) & set(WALLS) or ln.is_closed:
             continue
-        built, ends = 'rm-m-wall' not in CO.cls_of(el), []
-        for back in (False, True):
-            pts = np.asarray(ln.coords)[::-1] if back else np.asarray(ln.coords)
+        for side in (0, 1):
+            pts = np.asarray(ln.coords)[::-1] if side else np.asarray(ln.coords)
             own, end = LineString(pts), Point(pts[0])
             rest = substring(own, 2 * join, own.length) if own.length > 3 * join else None
-            touch = [every[j] for j in tree.query(end, 'dwithin', join) if j != n]
-            if touch or (rest is not None and rest.distance(end) <= join):
-                ends.append(False)
+            if any(j != n for j in meets.query(end, 'dwithin', join)) or (rest is not None and rest.distance(end) <= join):
                 continue
-            if built and (end.distance(rim) <= join or faces(own, end, [every[j] for j in tree.query(end, 'dwithin', gap)
-                                                                       if j != n], gap)):
-                ends.append(False)
-                continue
-            ends.append(True)
-        if any(ends):
-            out[id(el), i] = tuple(ends)
-    return out
+            free[n, side] = end
+            if 'rm-m-wall' not in CO.cls_of(el):
+                built[n, side] = end
+    kept = set()
+    for (n, side), end in built.items():
+        view = ahead(mine[n][2], side, gap)
+        if end.distance(rim) <= join or any(j != n for j in tree.query(view, 'intersects')):
+            kept.add((n, side))
+        for key, other in built.items():          # the other side of the opening keeps its width too
+            way = end.distance(other)
+            if key != (n, side) and way <= gap and (key[0] != n or mine[n][2].length > 2 * way) and (way <= door or view.intersects(other)):
+                kept |= {(n, side), key}
+    out = {}
+    for n, side in free.keys() - kept:
+        el, i, _ = mine[n]
+        out.setdefault((id(el), i), [False, False])[side] = True
+    return {key: tuple(ends) for key, ends in out.items()}
 
 
-def faces(own, end, lines, gap):
-    """Whether a line lies ahead of the end, within `gap` and AHEAD degrees of its direction: the end is one side of an
-    opening."""
-    back = own.interpolate(min(1.5, own.length / 2))
+def ahead(ln, side, gap):
+    """What lies before an end of a line (`side` 0: its start, 1: its end), within `gap` and AHEAD degrees of its
+    direction: where the other side of an opening is looked for."""
+    at = lambda d: ln.interpolate(ln.length - d if side else d)
+    end, back = at(0), at(min(1.5, ln.length / 2))
     u = np.array([end.x - back.x, end.y - back.y])
     u /= max(np.hypot(*u), 1e-9)
-    ahead = Polygon([(end.x, end.y)] + [
+    return Polygon([(end.x, end.y)] + [
         (end.x + gap * (u[0] * math.cos(a) - u[1] * math.sin(a)), end.y + gap * (u[0] * math.sin(a) + u[1] * math.cos(a)))
         for a in np.radians(np.linspace(-AHEAD, AHEAD, 9))])
-    return any(ln.intersects(ahead) for ln in lines)

@@ -1662,7 +1662,7 @@ def place_slopes(dest, tokens):
     """The lines north of gradual slopes (style guide H-03) as brush strokes: thin at both ends, one filled outline
     each, so that nothing lies double where the ink is faint."""
     for el in list(dest):
-        lines = SR.lines_of(SR.element_rings(el))
+        lines = SR.lines_of(SR.element_rings(el, 48))
         if lines:
             named(el, f'<path class="rm-f-ink" d="{" ".join(D.brush_d(ln, tokens, "slope") for ln in lines)}"/>',
                   f' opacity="{tokens["strokes"]["slope"]["opacity"]:g}"')
@@ -1983,7 +1983,10 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     others = [ln for g in ('walls-hidden', 'interiors', 'buildings') for _, lns in drawing.lines(g) for ln in lns] + way_sides
     others += [ln for g, els in decor.items() if g not in ('decorations', 'stairs') for el in els for sub in el.iter()
                if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES for ln in SR.lines_of(SR.element_rings(sub))]
-    tapers = RL.open_ends(drawing.lines('walls'), others, floor_all, frame, tokens)
+    beside = [ln for el in decor.get('decorations', []) for sub in el.iter() if isinstance(sub.tag, str)       # kerbs, garden edges
+              and etree.QName(sub).localname in SR.SHAPES and any(c.startswith('rm-m-') for c in cls_of(sub))
+              for ln in SR.lines_of(SR.element_rings(sub))]
+    tapers = RL.open_ends(drawing.lines('walls'), others, floor_all, frame, tokens, beside)
     place_drawing(root, drawing, frame, tokens, walls, tapers)
     place_decor(root, decor)
     unreached = fade_unreached(root, tokens)

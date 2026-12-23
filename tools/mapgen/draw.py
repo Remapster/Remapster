@@ -117,7 +117,9 @@ def brush_d(line, tokens, stroke):
     k = tokens['units']['px_per_map_unit']
     half, tip, far = t['width_px'] / 2 / k, tokens['taper']['tip_px'] / 2 / k, max(line.length * t['taper_share'], 1e-9)
     n = max(int(line.length * 2), 8)
-    at = sorted({line.length * i / n for i in range(n + 1)} | {line.project(Point(p)) for p in line.coords[1:-1]})
+    bends = [line.project(Point(p)) for p in line.coords[1:-1]]
+    even = [line.length * i / n for i in range(n + 1)]
+    at = sorted(bends + [s for s in even if s in (0, line.length) or all(abs(s - b) > 0.2 for b in bends)])   # no two in one spot
     left, right = [], []
     for s in at:
         p, a, b = (line.interpolate(min(max(v, 0), line.length)) for v in (s, s - 0.1, s + 0.1))

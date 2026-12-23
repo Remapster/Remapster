@@ -686,6 +686,8 @@ class ComposeTests(unittest.TestCase):
         wide = [math.dist(pts[i], pts[-1 - i]) for i in range(n)]
         self.assertAlmostEqual(max(wide), 0.5, delta=0.02)
         self.assertLess(max(wide[0], wide[-1]), 0.25)
+        way = np.degrees(np.unwrap(np.arctan2(*np.diff(np.array(pts[1:n - 1]), axis=0).T[::-1])))
+        self.assertLess(np.abs(np.diff(way)).max(), 8)                           # a curve, no corners
         plain, _ = self.fade_of(PLAIN, heights=h)
         for gid in ('shading.gen', 'walls.gen'):
             self.assertEqual(etree.tostring(by_id(root, gid)), etree.tostring(by_id(plain, gid)))

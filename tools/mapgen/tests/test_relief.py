@@ -128,10 +128,10 @@ class Drops(unittest.TestCase):
 class Ends(unittest.TestCase):
     FLOOR = box(20, 20, 220, 120)
 
-    def ends(self, walls, others=()):
+    def ends(self, walls, others=(), beside=()):
         """{id: (start, end)} of the open ends of [(id, class, [points])]."""
         els = [(compose.fragment(f'<path id="{i}" class="{c}"/>')[0], [LineString(p)]) for i, c, p in walls]
-        got = relief.open_ends(els, list(others), self.FLOOR, {'s': 1.0}, TOKENS)
+        got = relief.open_ends(els, list(others), self.FLOOR, {'s': 1.0}, TOKENS, beside)
         return {el.get('id'): got.get((id(el), 0), (False, False)) for el, _ in els}
 
     def test_open_and_joined(self):
@@ -150,6 +150,27 @@ class Ends(unittest.TestCase):
         self.assertEqual(gap('rm-m-wall_built', 5), {'a': (True, False), 'b': (False, True)})
         self.assertEqual(gap('rm-m-wall', 5), {'a': (True, True), 'b': (True, True)})
         self.assertEqual(gap('rm-m-wall_built', 40), {'a': (True, True), 'b': (True, True)})
+
+    def test_a_door_in_a_corner(self):
+        """234: one wall points at the opening, the other runs past it; or both run side by side, or splay. Both sides
+        keep their width, one line round a room with a door too; a short stub in the open has two points."""
+        w = 'rm-m-wall_built'
+        for b, far in (([(106, 72), (106, 110)], 'corner'), ([(40, 78), (100, 78)], 'side by side'), ([(40, 82), (100, 82)], '231, 12 yalm wide'), ([(109, 78), (150, 110)], 'splayed'),
+                       ([(115, 72), (115, 110)], 'a wide gate one of them faces')):
+            got = self.ends([('a', w, [(40, 70), (100, 70)]), ('b', w, b)])
+            near = 0 if b[0][0] >= 100 else 1
+            self.assertEqual((got['a'][1], got['b'][near]), (False, False), far)
+            self.assertEqual((got['a'][0], got['b'][1 - near]), (True, True) if near == 0 else (False, False), far)
+        self.assertEqual(self.ends([('a', w, [(60, 40), (40, 40), (40, 80), (90, 80), (90, 40), (66, 46)])])['a'], (False, False))
+        self.assertEqual(self.ends([('a', w, [(60, 40), (66, 40)])])['a'], (True, True))
+        self.assertEqual(self.ends([('a', w, [(40, 70), (100, 70)]), ('b', 'rm-m-wall', [(106, 72), (106, 110)])])['b'], (True, True))
+
+    def test_a_wall_that_runs_on_as_a_kerb(self):
+        """231: a line it can meet, not the other side of an opening."""
+        wall = [('a', 'rm-m-wall_built', [(40, 70), (100, 70)])]
+        self.assertEqual(self.ends(wall, beside=[LineString([(100, 70), (150, 70)])])['a'], (True, False))
+        self.assertEqual(self.ends(wall, beside=[LineString([(110, 60), (110, 80)])])['a'], (True, True))
+        self.assertEqual(self.ends(wall, [LineString([(110, 60), (110, 80)])])['a'], (True, False))
 
     def test_a_built_wall_at_an_exit(self):
         got = self.ends([('a', 'rm-m-wall_built', [(200, 60), (220, 60)]), ('n', 'rm-m-wall', [(200, 90), (220, 90)])])
@@ -174,6 +195,17 @@ class Ends(unittest.TestCase):
 
 
 class Composed(unittest.TestCase):
+    def test_a_wall_meets_the_decorator_s_lines_not_its_roads_or_symbols(self):
+        d = 'M118,70 L122,70 L122,90 L118,90 Z'
+        for what, tapers in ((f'<path id="k" class="rm-m-decoration" d="{d}"/>', False), (f'<path id="k" class="rm-f-road" d="{d}"/>', True),
+                             ('<use id="k" href="#rm-tree" x="116" y="70" width="8" height="10"/>', True)):
+            with TempRepo() as repo:
+                b = repo.bundle(HEAD + f'<g id="floor-L0">{FLOOR}</g><g id="walls">{RING}<path id="spur" class="rm-m-wall_built" '
+                                'd="M120,20 L120,70"/></g></svg>', {0: street(lambda x, y: np.zeros(x.shape))},
+                                HEAD + f'<g id="water"/><g id="landmarks"/><g id="decorations">{what}</g></svg>')
+                root = parse(compose.build(b, repo.root))
+                self.assertEqual(by_id(root, 'spur').tag.endswith('}g'), tapers, what)
+
     def test_a_tapered_wall_keeps_its_name(self):
         with TempRepo() as repo:
             b = repo.bundle(HEAD + f'<g id="floor-L0">{FLOOR}</g><g id="walls">{RING}<path id="spur" data-name="Spur" '
