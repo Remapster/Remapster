@@ -1,6 +1,10 @@
-# Selbina 248/0, decorator, round r0
+# Selbina 248/0, decorator, round r1
 
-There were no remarks and no findings.
+There are no remarks.
+
+## Round r1
+- **F002, fixed:** the outlines of the two guild houses are open where the footbridge meets the roofs and at the feet of the roof stairs.
+- The new thin cliff-top lines beside the gate road touch nothing of mine. Nothing else changed.
 
 ## Drawn
 - **Water:** the harbour and open sea, along the whole drawn shore.
