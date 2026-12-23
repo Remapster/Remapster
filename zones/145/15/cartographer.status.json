@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "north-stub-closed",
-   "text": "The short way north of the east chamber is drawn as floor, because the data has it, but the chamber's wall runs closed across its south end at y 780. mg view from inside the chamber shows solid stone there: nobody gets in. Its north end is open because the data ends there. The game map does not draw it. It is no passage and needs no arrow or label.",
+   "text": "The pictures show a short way north of the east chamber, and the brief lists it under floor nobody walks. It is left out on purpose (F001): solid stone stands across its mouth, no path reaches it, and the game map does not draw it. The chamber's north wall is closed at y 780.",
    "applies_to": {
     "box": [
      850,
@@ -150,6 +167,21 @@
    },
    "outputs": {
     "drawing.svg": "c25a97c4b140e8f6f80c465ce89d1ad02e92e2f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   },
+   "outputs": {
+    "drawing.svg": "7d84adb108cf6f79cd6759e1f06c9497e05eb0cb"
    }
   }
  ]
