@@ -313,6 +313,19 @@ class StandIn(Folder):
         self.assertEqual(self.session(3), ('3\n', '{"session": true}'))          # kept for its retry
         self.assertEqual(self.session(0, remove=refused), ('0\n', ''))           # says nothing: the next look clears it
 
+    def test_a_process_that_is_not_let_go_is_ended(self):
+        """Started suspended, it would stand still for ever, with its slot."""
+        for start in (lambda: self.w._in_job(['x'], 1), lambda: self.w._start({'cmd': ['x'], 'cwd': self.dir, 'log': None})):
+            for code in (0, -1073741790):                                     # 0xc0000022, access denied
+                self.nt.NtResumeProcess.return_value = code
+                with self.subTest(code=code), mock.patch('subprocess.Popen') as popen:
+                    if code:
+                        with self.assertRaisesRegex(OSError, '0xc0000022'):
+                            start()
+                    else:
+                        start()
+                    self.assertEqual(popen.return_value.kill.called, bool(code))
+
 
 @unittest.skipUnless(osys.WINDOWS, 'of the Windows half')
 class Windows(Folder):

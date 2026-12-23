@@ -172,6 +172,14 @@ def _end_job(job):
         time.sleep(.01)
 
 
+def _let_go_on(p):
+    """Let a process that was started suspended begin. One that does not would stand still for ever: it is ended instead."""
+    code = nt.NtResumeProcess(int(p._handle))
+    if code < 0:
+        p.kill()
+        raise OSError(f'Windows did not let it begin (NTSTATUS {code & 0xFFFFFFFF:#010x})')
+
+
 def _in_job(cmd, job, flags=0, **kw):
     """Popen(cmd) in the job from its first step on, so that nothing it starts can slip out."""
     p = subprocess.Popen(cmd, creationflags=NO_WINDOW | NEW_GROUP | SUSPENDED | flags, **kw)
@@ -179,7 +187,7 @@ def _in_job(cmd, job, flags=0, **kw):
         e = _error()
         p.kill()
         raise e
-    nt.NtResumeProcess(int(p._handle))
+    _let_go_on(p)
     return p
 
 
@@ -274,7 +282,7 @@ def _start(spec):
         if not known or x.basic.flags & KILL_ON_CLOSE:
             p.kill()
             return 'job'
-    nt.NtResumeProcess(int(p._handle))
+    _let_go_on(p)
     return str(p.pid)
 
 
