@@ -3,32 +3,41 @@
   {
    "anchor": {
     "map": [
-     618,
-     1242
+     812,
+     1224
     ]
-   },
-   "arrow": {
-    "angle": 180,
-    "gap": 8,
-    "length": 72
    },
    "id": "exit.zone_line:z3a8",
    "label": {
     "align": "right",
     "offset": [
-     -98,
-     34
+     -216,
+     176
     ],
     "text": "Bibiki Bay",
     "valign": "middle",
-    "wrap": 160
+    "wrap": 320
    },
    "link": {
     "zone": 4
    },
-   "note": "gamemap: printed at (440, 1280); the arrow stands where the game map has it, the way itself ends under the cliff at (748, 1223)",
+   "note": "gamemap: printed at (440, 1280); moved south, with a leader to the mouth of the way at the beach, as neither the land north of the way nor the shore west of it has room",
    "style": "label.exit",
-   "type": "exit"
+   "type": "exit",
+   "leader": {
+    "points": [
+     [
+      0,
+      40
+     ],
+     [
+      -136,
+      176
+     ]
+    ],
+    "shape": "straight",
+    "start": "arrow"
+   }
   },
   {
    "anchor": {
@@ -221,7 +230,7 @@
    "label": {
     "text": "Khoonta Dunes",
     "offset": [
-     -132,
+     -112,
      100
     ],
     "align": "left",

@@ -20,18 +20,36 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d29da8fd5cd09b8bc4641914fee1badca88e9a61",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "6c2058dc167be4054cf12bf287c683eb37134f03",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "bibiki-arrow",
-   "text": "The label and arrow of Bibiki Bay stand where the game map prints them. The way itself ends under the cliff at (748, 1223), 130 px east of the arrow; an arrow from there would run over the shore and its cliffs.",
+   "id": "bibiki-label",
+   "text": "The label of Bibiki Bay stands south of where the game map prints it, with a leader over the sea to the mouth of its way at the beach. The name is too wide for the empty land north of the way, and a straight arrow west from the way's end would cross both cliff lines of the narrow neck.",
    "applies_to": {
     "box": [
-     400,
-     1210,
-     814,
-     1330
+     415,
+     1220,
+     815,
+     1428
     ]
    },
    "for": [
@@ -68,24 +86,6 @@
      840,
      1675,
      1320
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "kibubu-spelling",
-   "text": "The game map prints Kibubu Lighthouse with a u at the end. The cartographer's note in the brief writes Kibuba. The label follows the game map; please check the letter.",
-   "applies_to": {
-    "box": [
-     1535,
-     1120,
-     1675,
-     1195
     ]
    },
    "for": [
@@ -148,6 +148,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "lighthouse-foot",
+   "text": "The peak of Kibubu Lighthouse is filled with the colour of the paper and covers the traced foot, wall-t3cf23. With the foot showing between its two strokes it read as a letter A. The rock stands where the foot is.",
+   "applies_to": {
+    "box": [
+     1472,
+     1141,
+     1505,
+     1182
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -166,6 +185,23 @@
    "outputs": {
     "decor.svg": "8a7dedf74f1650ef6f2fd05a57c872d80281e1b8",
     "labels.json": "e3710606d3e2e4ddbe5da2ead09aabb3341c26dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d29da8fd5cd09b8bc4641914fee1badca88e9a61",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "6c2058dc167be4054cf12bf287c683eb37134f03",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "decor.svg": "27a22350984f06b20b8ceccca8a7fe409c7c7df2",
+    "labels.json": "bf7080201dade7ec7f5b63be2f6d28b3c0e5d0df"
    }
   }
  ]
