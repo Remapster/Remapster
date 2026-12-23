@@ -22,7 +22,7 @@ DEFAULTS = {
     'bounds_margin_yalm': 16.0,
     'grid': 2048,
     'reach': None,         # on | off; None = off for zones with three or more map records (Q10), else on
-    # Recast bake (SPEC 6.3), in yalms
+    # Recast bake (SPEC-v1 6.3), in yalms
     'cell_size': 0.25,
     'cell_height': 0.1,
     'agent_height': 2.0,

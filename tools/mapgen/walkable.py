@@ -1,4 +1,4 @@
-"""The `collision` and `walkable` stages (SPEC.md 6.2, 6.4).
+"""The `collision` and `walkable` stages (SPEC-v1.md 6.2, 6.4).
 
 `walkable` turns the bake and its flood (bake.py, reach.py) into geometry:
 
@@ -119,7 +119,7 @@ def poc_polygon(tris, frame):
 
 
 def default_line_class(theme_kind, side='void'):
-    """SPEC 6.4 step 5: towns use wall_built for every side but water; elsewhere wall (cliff for field drops)."""
+    """SPEC-v1 6.4 step 5: towns use wall_built for every side but water; elsewhere wall (cliff for field drops)."""
     if side == 'water':
         return 'water_edge'
     if theme_kind == 'town':
@@ -297,7 +297,7 @@ def border_key(i, j, d):
 
 
 def inner_edges(s, sel, level, params, cols=None):
-    """SPEC 6.4 step 5 inner edges over the selected (reached dry) spans.
+    """SPEC-v1 6.4 step 5 inner edges over the selected (reached dry) spans.
 
     (a) step: the span has no link toward a neighbour column that holds a selected span more than climb away (the
         nearest in height counts). The border is recorded once, from the lower floor's view (`rise`).
@@ -376,7 +376,7 @@ def wall_polygon(cf, wi, wj, min_area):
 # ---- outline sides ----------------------------------------------------------------------------------------------
 
 def classify_sides(ring, s, sel, cf, params, inside_h, obst=None, cols=None):
-    """Split a ring into runs with one `side` each: rise, drop, water or void (SPEC 6.4 step 5).
+    """Split a ring into runs with one `side` each: rise, drop, water or void (SPEC-v1 6.4 step 5).
 
     Points every cell along the ring look half a cell inward for the floor height (the selected span nearest
     inside_h) and 1.5 cells outward for what lies beyond."""
@@ -589,7 +589,7 @@ class FloorNear:
 
 
 def cut_edges(edges, cuts, floor_at, seen, min_len=0.05, min_cut=0.25):
-    """SPEC 6.4 step 6: the part of an edge line inside a door or exit cut, running along the opening's width and
+    """SPEC-v1 6.4 step 6: the part of an edge line inside a door or exit cut, running along the opening's width and
     lying at its floor height, becomes its own edge with line_class `door` or `exit` and the id `door.<rid>` or
     `exit.<rid>`; the rest of the line keeps its class. Returns the new edge list and the cut length per kind."""
     out, lengths = [], {}
@@ -668,7 +668,7 @@ def build(bundle):
     by_level = {}
     for p, lev, sel, cells, poly in piece_polygons(pairs, piece_of, pieces, piece_levels, tri2d[zsel], reach_off,
                                                   params):
-        if not reach_off:       # with reach off every floor triangle counts (the POC polygon, SPEC 6.4 tests)
+        if not reach_off:       # with reach off every floor triangle counts (the POC polygon, SPEC-v1 6.4 tests)
             poly = poly.intersection(cf.mask_polygon(main['i'][cells], main['j'][cells], grow=1))
         poly = clean_polygons(poly.difference(walls), params['min_area'])
         if poly.is_empty:

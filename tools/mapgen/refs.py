@@ -1,4 +1,4 @@
-"""The `refs` stage (SPEC.md 6.8): the game map's image and Spalose's art, both at 2048 in the bundle, and the
+"""The `refs` stage (SPEC-v1.md 6.8): the game map's image and Spalose's art, both at 2048 in the bundle, and the
 game map as gamemap.webp in the map's cache folder (Square Enix data, never committed) at its own size. Its sidecar holds the
 measured shift of the game map against the game transform (`game_map_shift`, the one place that measures it), in px at
 2048 and in map units, or null when none stands out: the offset at which the game map's dark lines best fit the walkable

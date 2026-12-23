@@ -1,4 +1,4 @@
-"""The `heights` stage (SPEC.md 6.5): a height raster per level from the kept floor triangles, and a hillshade.
+"""The `heights` stage (SPEC-v1.md 6.5): a height raster per level from the kept floor triangles, and a hillshade.
 
 heights/L<k>.npy is float32 yalms on the frame grid (2048 by default), NaN where the level has no floor. The highest
 surface wins inside a level. heights/L<k>.png previews it, heights/hillshade.png shades level 0 (azimuth 315°,

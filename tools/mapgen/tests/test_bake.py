@@ -1,4 +1,4 @@
-"""Synthetic tests for the bake, flood, walkable edges, heights and the R0 render (SPEC.md 6.3-6.5, 6.9)."""
+"""Synthetic tests for the bake, flood, walkable edges, heights and the R0 render (SPEC-v1.md 6.3-6.5, 6.9)."""
 import tempfile
 import unittest
 

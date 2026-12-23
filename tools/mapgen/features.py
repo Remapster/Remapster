@@ -1,4 +1,4 @@
-"""The `features` stage (SPEC.md 6.6): RID boxes and markers as map features, plus the exit ornaments.
+"""The `features` stage (SPEC-v1.md 6.6): RID boxes and markers as map features, plus the exit ornaments.
 
 Writes geometry/features.geojson: one feature per RID box on this map, with its projected oriented rectangle, world
 centre and kind (door `_`, zone_line `z`, sub_area `m`, lift `@`, event `e`). A zone line carries its destination
@@ -102,7 +102,7 @@ def cluster(items, radius):
 
 
 
-# ---- edge cuts (SPEC 6.4 step 6) -----------------------------------------------------------------------------------
+# ---- edge cuts (SPEC-v1 6.4 step 6) --------------------------------------------------------------------------------
 
 DOOR_REACH = 1.0          # yalms the door cut reaches either side of the 0.2-yalm door plane
 EXIT_REACH = 1.5          # yalms the exit cut reaches beyond a zone-line box's thin sides

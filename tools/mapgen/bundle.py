@@ -178,7 +178,7 @@ def _canonical_ring(coords):
 
 
 def stable_id(kind, level, geom):
-    """<kind>.<level>.<hash8> from the geometry's vertices rounded to 0.25 map units (SPEC 9.3)."""
+    """<kind>.<level>.<hash8> from the geometry's vertices rounded to 0.25 map units (SPEC-v1 9.3)."""
     if geom.geom_type == 'Polygon':
         rings = [_canonical_ring(geom.exterior.coords)] + sorted(_canonical_ring(r.coords) for r in geom.interiors)
     elif geom.geom_type == 'LinearRing':

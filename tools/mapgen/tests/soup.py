@@ -1,4 +1,4 @@
-"""Synthetic collision soups for the bake, flood and walkable tests (SPEC.md 6.3, 6.4).
+"""Synthetic collision soups for the bake, flood and walkable tests (SPEC-v1.md 6.3, 6.4).
 
 World axes (x east, n north, h up). The test frame maps 1 yalm to 1 map unit: u = x, v = 512 - n.
 """

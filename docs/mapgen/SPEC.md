@@ -181,14 +181,14 @@ The data stages make the files the agent reads and the checks use. Most are v1's
 | `walkable` | as v1 6.4, without line classes (the agent picks them). With `reach: off`, floors over each other keep their levels (below) | `walkable.geojson`, `edges.geojson` |
 | `features` | as v1 6.6, including the exit ornaments in `zones/<zone>/<id>/ornaments.json` | `features.geojson` |
 | `heights` | v1 6.5, written as 8-bit WebP per level with min and max in the sidecar, only for levels that have floor in `walkable.geojson`. The float rasters stay in the cache. The hillshade is computed in `compose`, not stored. | `heightmap.L<k>.webp` |
-| `texture` | **new**, section 7 | `texturemap.L<k>.webp`, `texturemap.full.webp` |
-| `refs` | game map as WebP. Spalose's art goes to the cache only, for `check`. | `gamemap.webp` |
-| `brief` | generated facts for the agent (section 9.1), from the data steps only | `brief.md` |
+| `texture` | **new**, section 7 | ~~`texturemap.L<k>.webp`, `texturemap.full.webp`~~ (cache, section 24) |
+| `refs` | game map as WebP. Spalose's art goes to the cache only, for `check`. | ~~`gamemap.webp`~~ (cache, section 24) |
+| `brief` | generated facts for the agent (section 9.1), from the data steps only | ~~`brief.md`~~ (`brief.md` in the run folder, section 24) |
 | `render` (R0) | as v1 6.9 R0, a debug view in the cache only | (cache) |
 
 **Levels with `reach: off`** (added 2026-12-22, after the run of zone 173). Zones with three or more maps count every floor of the bake, reached or not, because floors behind drops, lifts and doors are not reached from an entry (v1 Q10), and a cut map may hold no entry at all. v1 made one outline of all of it, on one level, so a bridge over a hall was in no level of its own: 173/2's was missed by the surveyor and the brief. The outline stays as it was, so no floor is lost, and each part of it has the lowest level that lies in it. The floors above that come on top of it, one outline per level, by the levels `reach` gives every span (the floors under it in its column). So a level-1 piece lies over level-0 floor, as with `reach: on`, and `heights`, `texture`, the brief and the surveyor's cover get every level there is. With `reach: on` nothing changed.
 
-`all` runs these stages in this order: frame, collision, bake, reach, features, walkable, heights, texture, refs, brief. The agent comes next, then ~~`drawcheck`,~~ `compose` and `check`.
+~~`all`~~ `setup` runs these stages in this order (`cli.SETUP_PARTS`): frame, collision, bake, reach, features, walkable, heights, render, texture, refs, brief. The agent comes next, then ~~`drawcheck`,~~ `compose` and `check`.
 
 ## 7. The texture map
 
@@ -279,8 +279,8 @@ The agent works in a sandbox folder, `agent-in/` in the map's run folder (`<work
 
 | file | why |
 |---|---|
-| `PROMPT.md` (from `tools/mapgen/agent/`) | the contract below, the same for every map |
-| `view.py` (from `tools/mapgen/agent/`) | the viewer: crops of the texture map, game map and height map (9.3); replaced by `ximap.py` in section 26 |
+| ~~`PROMPT.md` (from `tools/mapgen/agent/`)~~ | ~~the contract below, the same for every map~~; the role skills since section 21 |
+| ~~`view.py` (from `tools/mapgen/agent/`)~~ | the viewer: crops of the texture map, game map and height map (9.3); replaced by `ximap.py` in section 26 |
 | `frame.json`, `brief.md` | the map, its levels and height ranges, doors, exits, warnings, and the game map's measured shift against the game transform (for 245 (11, 2) px at 2048) |
 | `texturemap.*`, `gamemap.webp` | what the place looks like, and the game's own map (which also names places and shops) |
 | `heightmap.*` | the floor height per level; where it has no value there is no floor on that level |
@@ -305,7 +305,7 @@ The height map still shows where floor is, as an image: no value means no floor.
 - `brief.md` is written from the data stages only. It never includes the findings in `zones/<zone>/<id>/settings.json`, the Lower Jeuno facts of this spec or v1, or anything from attempt 1's report.
 - ~~`drawcheck` output never mentions the art.~~
 - `agent-in/MANIFEST.txt` lists every file with its hash. Criterion L11 checks two things:
-  - **Copied documents** (`PROMPT.md`, `view.py`, `style/`, `format.md`, and the gallery's `gallery.json` and pairs) are pinned by their git blob hash, and must match the committed versions. These sanctioned inputs talk about the art by design, so they are not grepped, but nothing map-specific can slip into them.
+  - **Copied documents** (~~`PROMPT.md`, `view.py`,~~ `style/`, `format.md`, and the gallery's `gallery.json` and pairs) are pinned by their git blob hash, and must match the committed versions. These sanctioned inputs talk about the art by design, so they are not grepped, but nothing map-specific can slip into them.
   - **Files generated for the map** (`brief.md`, `exits.json`, `frame.json` without its check settings, the geojsons, the sidecars~~, and `drawcheck.*` when present~~) are grepped for `mapgen.agent`, `addons/remapster/img/maps`, `art.png`, `Spalose` and the word "art" (whole word, any case). Any hit fails. "Whole word" counts `_` as part of a word, so a key like `art_style` would not match; that is why `agent-in` drops `params.art_style` and the other check settings from its copy of `frame.json`.
 
 **Helper scripts.** The agent may write and run its own throwaway scripts inside `agent-in/scratch/`, for example to measure where a step in the height map runs, or to write the SVG from coordinates it chose. It must not turn the height map into outlines wholesale (amended for attempt 3). It writes nothing anywhere else except its outputs in `agent-in/out/`.
@@ -561,7 +561,7 @@ The `.art` copy-through and the hide hook are kept from v1 9.4, unchanged, and s
 - The `.gen` groups are those of the table: `paper.gen.fill`; `terrain.gen.walkable-L<k>`, `.context`; `shading.gen.tone`, `.hillshade`; `water.gen.fill`, `.edge`; `walls.gen.L<k>`, `.hidden`, `.interiors`; `steps.gen.stairs`; `buildings.gen.blocks`, `.doors`; `decorations.gen.stencils`. v1's `paper.gen.edge`, `shading.gen.render`, `steps.gen.steps` and `buildings.gen.bridges` are gone; `check` reads the contract from `compose.GEN_GROUPS`.
 - A wall goes to the level whose drawn floor (grown by 0.5 yalm) holds most of it and whose edge is nearest. Stroke-only water shapes go to `water.gen.edge`. Hidden walls are dashed by their group. Shapes the agent left without an id get `<group>.<n>`, so the hide hook can name them.
 - ~~`compose` refuses a drawing with `drawcheck` structure errors. Geometry errors are `agent-out`'s gate.~~
-- A map with no `drawing.svg` is skipped, so `all` and `regress` still run on every map; `check` then reports no `map.svg` and passes its SVG gate.
+- A map with no `drawing.svg` is skipped, so ~~`all`~~ `setup` and `regress` still run on every map; `check` then reports no `map.svg` and passes its SVG gate.
 - `map.png` is rendered at the frame's grid beside `map.svg` and ignored by git. The preview is rendered at 4096 px, and its shading is worked out on at most 4096 px too (2026-12-21); the final map uses the whole height grid, 8192 px on large fields.
 - **Speed** (2026-12-21). `compose` works inside the floor's window and in parts of 512 px side by side, and keeps grey images as grey PNGs of just that window. The picture is the same to the pixel on all 18 finished maps.
 - **A covered passage** (walkable, under rock, as 240's two): a floor piece on `floor-L<k>` with the class `rm-f-paper`, the land's colour, and its sides on `walls` as `rm-s-detail`. It is still floor to `reach`.
@@ -767,7 +767,7 @@ Added 2026-12-15 after the owner's review of walkable drawing 1. mapgen's agents
 **Notes and status files**, in the map's folder, one pair per role (`tools/mapgen/notes.py`):
 - `<role>.feedback.json`: instructions and things to look at for that role on this map. Each remark says who wrote it, when, why, its `kind` and, when it helps, what it `applies_to` (a sub-area id, a box, a feature id). Amended 2026-12-17 (the owner): remarks are instructions the role follows with judgement, not a rigid system. A note may give exact px ranges, none, or a direction in words; `applies_to` is required only for the kinds the tools act on, and nothing checks that an element of the output is tagged with a remark's id. Amended 2026-12-18 (the owner): a note's words are never converted, so a place an editor gives in px is never multiplied again (on 230 the decorator's copy of "the bend at about (912,1668) px" read (3648,6672)). Only a place marked as map units (`map units`, `m.u.`, `u`, `v`) gets its px added beside it, in the drawing roles' sandboxes and the brief (`layout.px_gloss`); `applies_to.box` stays in map units in the file and is converted. Since section 21 only the editors write feedback; a role hands facts forward as findings in its status file. Kinds the tools act on: `exclude` (~~drawcheck and ~~the brief expect nothing there; drawing it is not an error), `floor` (the reason a piece of floor is not walkable) and `review` (a spot `drawsheet` and `extract sheet` show close up). The brief prints the cartographer's feedback and `agent-in` places `cartographer.feedback.json`.
 - `<role>.status.json`: the role's state, decisions, handoff and history, and the git blobs of its runs' inputs, so a rerun can tell whether they changed (`notes.stale`).
-- Notes are agent inputs, so the sandbox's leak check (`sandbox.TRACES`) covers them: none of the hand-drawn maps and no description of the one of this zone. An editor's name is no leak (2026-12-22): Spalose gives remarks and runs mapgen from a folder of that name. `python -m tools.mapgen notes <map>` checks the format and the leak.
+- Notes are agent inputs, so the sandbox's leak check (`sandbox.TRACES`) covers them: none of the hand-drawn maps and no description of the one of this zone. An editor's name is no leak (2026-12-22): Spalose gives remarks and runs mapgen from a folder of that name. ~~`python -m tools.mapgen notes <map>`~~ `mg feedback <map>` checks the format and the leak.
 
 `zones/<zone>/<id>/settings.json` keeps only `params` (and the hide hook's `hidden`); its findings and review spots move to these files. `brief.md` is generated and moves to `build/mapgen/<map>/` (the run folder since section 24). A map with an extraction keeps its level height maps (compose's tone source) in `build/mapgen/<map>/heights/`: only the layer maps are in `zones/`.
 
@@ -835,7 +835,7 @@ Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare 
 | `feedback approve <map> --role R --by WHO (--what ANSWER \| --pr URL)` | the editor's approval by hand, before a merge |
 | `picture <map>` | write the picture for the map's PR, `zones/<zone>/<id>/renders/map.webp` |
 
-**Skills.** Each role is a folder `.claude/skills/remapster-<role>/`: `SKILL.md` (frontmatter `name` and `description`) holds the role's whole instructions: what it makes, what it gets, how it works, its rules, what it leaves for the next role and what done means. The decorator has the label format beside it (`labels.md`), the reviewer its viewer (`cells.py`). How to run a map is the `remapster-coordinator` skill. The scripts stay in `tools/mapgen/`; the skills call the CLI. `agent-in` copies the skill folder into the sandbox's `skill/`, pinned by its committed git blob like the style files, so `verify` (L11) still checks the agent's instructions and leaves them out of the leak grep. `view.py` stays in `tools/mapgen/agent/`. Commands in the role skills are written as they are run from the sandbox folder: `./mg`, `./xi`, `./mgpy`. What was particular to 245 in the surveyor's instructions (the five problems, what to keep) moved to 245's `surveyor.feedback.json`.
+**Skills.** Each role is a folder `.claude/skills/remapster-<role>/`: `SKILL.md` (frontmatter `name` and `description`) holds the role's whole instructions: what it makes, what it gets, how it works, its rules, what it leaves for the next role and what done means. The decorator has the label format beside it (`labels.md`), the reviewer its viewer (`cells.py`). How to run a map is the `remapster-coordinator` skill. The scripts stay in `tools/mapgen/`; the skills call the CLI. `agent-in` copies the skill folder into the sandbox's `skill/`, pinned by its committed git blob like the style files, so `verify` (L11) still checks the agent's instructions and leaves them out of the leak grep. ~~`view.py` stays in `tools/mapgen/agent/`.~~ Commands in the role skills are written as they are run from the sandbox folder: `./mg`, `./xi`, `./mgpy`. What was particular to 245 in the surveyor's instructions (the five problems, what to keep) moved to 245's `surveyor.feedback.json`.
 
 **The surveyor's sandbox.** `survey-in/` holds the skill, `surveyor.feedback.json`, `frame.json` without the check settings, the game map and the previous `trim.json`. The surveyor writes `out/trim.json`; `extract view`, `meshes` and `cover` read it once it exists (they print which trim they read), and `view` writes into the sandbox's `views/`. Its scratch scripts are free: the process rules are for the roles that draw. In every sandbox the feedback (and the decorator's `drawing.svg`) are copies, not hardlinks, so an editor can edit a feedback file while a sandbox stands; only the images stay hardlinked. `agent-out --role surveyor` runs `extract cover` on `out/trim.json`, refuses unless it passes (since 2026-12-17 the coordinator may accept a failed cover, 22.7), copies it and replays it (`extract build`). A rerun that keeps the approved trim copies `trim.json` to `out/` and runs `agent-out`.
 
@@ -915,8 +915,8 @@ A role goes on in the same session and sandbox (section 29).
 
 The owner: "Tracing is fine actually. ... So if tracing helps speed it up, we should." The tracing ban goes: `sandbox.TRACING` and its `verify` check are removed, and the skills no longer forbid contouring or vectorising. `BYPASS` stays: a scratch script may still not import mapgen's code, because that would run a check without its log.
 
-A sanctioned tool, `measure.py`, sits beside `view.py` in the cartographer's and decorator's sandboxes, pinned like it:
-- `measure outline <u0> <v0> <u1> <v1> [--layer L] [--tol 0.5] [--at u v]` splits the box's height map into floors (4-connected pixels within the climb), and prints each floor's heights, area and box, then its outline and holes over `--min-area` (4 yalm²) as straight runs: Douglas-Peucker at `--tol` yalm, each run with its ends in map units, length, bearing and residual (the farthest the data strays from it). Runs on the box's border are marked. Then an SVG path of the outline.
+A sanctioned tool, `measure.py`, sits beside ~~`view.py`~~ `ximap.py` in the cartographer's and decorator's sandboxes, pinned like it:
+- `measure outline <u0> <v0> <u1> <v1> [--trim T] [--tol 0.5] [--at u v]` splits the box's height map into floors (4-connected pixels within the climb), and prints each floor's heights, area and box, then its outline and holes over `--min-area` (4 yalm²) as straight runs: Douglas-Peucker at `--tol` yalm, each run with its ends in map units, length, bearing and residual (the farthest the data strays from it). Runs on the box's border are marked. Then an SVG path of the outline.
 - `measure line <u0> <v0> <u1> <v1>` lists the stretches of floor along a line with their heights, and the steps between them.
 
 They replace the height tables, scanlines and ASCII dumps the agents wrote for themselves (20 to 46 per attempt in the audit). The skill tells the cartographer to start from `measure outline` and choose which runs to keep, join and straighten, the way the game map draws the place, rather than work outlines out in its head. The decorator gets `measure line` for the rise under a stair.
@@ -1156,7 +1156,7 @@ After the decorator the map is composed and the reviewer looks at it, cell by ce
 | `next <map>` | the next step, why, and its command; on a finished map also the open findings of medium severity and worse |
 | `review <map> --by WHO [--why W]` | open a new loop on a finished map |
 | `review <map> --again --by WHO` | send a reviewer that looked at too little back once more, in the same review |
-| `findings list <map> [--agent R] [--open] [--status S] [--cell C]` | the findings |
+| `findings list <map> [--role R] [--open] [--status S] [--cell C]` | the findings |
 | `findings reply <map> F012 --by WHO --text T [--status S] [--severity V]` | an editor's word on one, which settles it; to have a low one fixed, `--severity medium` |
 | `findings render <map>` | `review.md` and the PR's section, in the run's `review/`; both count this run's findings apart from those of the runs before the last `mg fresh` |
 | `feedback add <map> --role R --by WHO --id ID --kind K --text T --why W [--box ...] [--finding F012]` | an editor's remark for a role (`--role reviewer`: only to check) |

@@ -289,7 +289,7 @@ class ClientTests(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_CLIENT and HAVE_RECAST, 'needs the FFXI install and Recast (build-recast)')
 class LowerJeunoBakeTests(unittest.TestCase):
-    """SPEC 6.3 tests on 245: doors seed the right floor, zone lines are reached, every sub-area bake reaches floor,
+    """SPEC-v1 6.3 tests on 245: doors seed the right floor, zone lines are reached, every sub-area bake reaches floor,
     the floor in front of each seeded door is walkable, and the rotation of RID boxes stops the exits."""
 
     @classmethod
@@ -398,7 +398,7 @@ class OrnamentFileTests(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_CLIENT and HAVE_RECAST, 'needs the FFXI install and Recast (build-recast)')
 class ReachOffTests(unittest.TestCase):
-    """SPEC 6.4: with reach off (151_1, three or more records) the walkable union is the POC polygon."""
+    """SPEC-v1 6.4: with reach off (151_1, three or more records) the walkable union is the POC polygon."""
 
     def test_151_1_matches_poc(self):
         from tools.gatherers.dat import Client

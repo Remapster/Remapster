@@ -1,4 +1,4 @@
-"""The flood over a bake (SPEC.md 6.3, flood steps 1-8): seeds, reach, levels, level cleanup, pieces, unreached and
+"""The flood over a bake (SPEC-v1.md 6.3, flood steps 1-8): seeds, reach, levels, level cleanup, pieces, unreached and
 water components. Pure functions over the span arrays from bake.py, plus the stage driver `build`.
 
 Span arrays (bake.read_spans): i, j (cell), y (floor, ch units above bmin[1]), h (headroom), area (1 floor,
@@ -91,7 +91,7 @@ class Columns:
 
 def box_spans(s, box, grow=1.0, vwin=2.0, mask=None, geo=None):
     """Spans inside a box grown by `grow` horizontally, within its height window grown by `vwin`. In each column only
-    the span nearest the box centre's height is kept (SPEC 6.3 flood step 1). `geo`: (centres x, n, floor_h) of the
+    the span nearest the box centre's height is kept (SPEC-v1 6.3 flood step 1). `geo`: (centres x, n, floor_h) of the
     bake, when the caller asks for many boxes."""
     x, n, fh = geo or (*centres(s), floor_h(s))
     pad = math.hypot(box.size[0], box.size[2]) / 2 + grow + s['cs']
@@ -295,7 +295,7 @@ def relabel_small(s, sel, level, min_cells):
 
 
 def water_touch(s, reached_dry, climb):
-    """Water spans with reached dry floor within `climb` in a neighbouring cell (SPEC 6.4 step 3)."""
+    """Water spans with reached dry floor within `climb` in a neighbouring cell (SPEC-v1 6.4 step 3)."""
     water = np.flatnonzero(s['area'] == B.AREA_WATER)
     touch = np.zeros(len(s['y']), bool)
     if not len(water):
