@@ -1,5 +1,7 @@
 """What differs between systems (osys.py, oswin.py): the locks, a session's process and its ticket, and files others have open."""
 import contextlib
+import ctypes
+import importlib.util
 import json
 import os
 import shlex
@@ -37,7 +39,7 @@ sys.exit(3 if how == 'crash' else 0)
 STARTER = """import json, os, sys, time
 from tools.mapgen import osys
 d, how, stay = sys.argv[1:]
-fh = open(d + '/ticket', 'w+')
+fh = osys.creating(d + '/ticket')
 osys.grab(fh)
 pid = osys.launch_session([sys.executable, d + '/session.py', how, d + '/up'], d, d + '/s', d + '/s.done', fh, d + '/lock')
 with open(d + '/pid', 'w') as out:
@@ -269,6 +271,49 @@ class Files(Folder):
         self.assertGreater(n, 50)
 
 
+class StandIn(Folder):
+    """What oswin.py decides, on every system: its code with a stand-in for Windows (`k`, `nt`), on plain files. What Windows
+    itself does is in `Windows`."""
+    def setUp(self):
+        super().setUp()
+        dlls = {'kernel32': mock.MagicMock(), 'ntdll': mock.MagicMock()}
+        dlls['ntdll'].NtResumeProcess.return_value = 0
+        self.w = importlib.util.module_from_spec(importlib.util.spec_from_file_location(
+            'tools.mapgen.oswin_with_a_stand_in', os.path.join(REPO, 'tools', 'mapgen', 'oswin.py')))
+        with mock.patch.dict(sys.modules, msvcrt=mock.MagicMock()), \
+                mock.patch.object(ctypes, 'WinDLL', lambda name, **kw: dlls[name], create=True):
+            self.w.__spec__.loader.exec_module(self.w)
+        self.nt = dlls['ntdll']
+        self.put(reading=open, updating=lambda p: open(p, 'r+'), remove=os.remove, replace=os.replace, grab=lambda fh, wait=True: True,
+                 let_go=lambda fh: None, started=lambda pid: '77', _job=lambda name=None: 1, _end_job=lambda job: None)
+
+    def put(self, **stubs):
+        for name, stub in stubs.items():
+            p = mock.patch.object(self.w, name, stub)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def session(self, code, **stubs):
+        """The runner with a ticket, its command ending with `code`."""
+        self.put(_in_job=lambda *a, **kw: mock.Mock(wait=lambda: code), **stubs)
+        with open(self.path('ticket'), 'w') as fh:
+            fh.write('{"session": true}')
+        with open(self.path('s.start'), 'w') as fh:
+            fh.write(json.dumps({'word': 'w', 'cmd': ['claude'], 'cwd': self.dir, 'done': self.path('s.done'),
+                                 'ticket': self.path('ticket'), 'guard': self.path('lock')}) + '\n')
+        self.w._session(self.path('s'), 'w')
+        return self.read('s.done'), self.read('ticket')
+
+    def test_a_session_says_it_is_done_whatever_becomes_of_its_ticket(self):
+        def refused(path):
+            if path == self.path('ticket'):
+                raise PermissionError(13, 'in use')
+            os.remove(path)
+        self.assertEqual(self.session(0), ('0\n', None))
+        self.assertEqual(self.session(3), ('3\n', '{"session": true}'))          # kept for its retry
+        self.assertEqual(self.session(0, remove=refused), ('0\n', ''))           # says nothing: the next look clears it
+
+
 @unittest.skipUnless(osys.WINDOWS, 'of the Windows half')
 class Windows(Folder):
     def test_it_waits_for_one_who_has_the_file_open(self):
@@ -288,12 +333,29 @@ class Windows(Folder):
     def launch(self, ticket=True, **kw):
         with open(self.path('session.py'), 'w') as fh:
             fh.write(SESSION)
-        fh = open(self.path('ticket'), 'w+') if ticket else None
+        self.fh = fh = osys.creating(self.path('ticket')) if ticket else None
         if fh:
             self.addCleanup(fh.close)
             osys.grab(fh)
         return osys.launch_session([sys.executable, self.path('session.py'), kw.get('how', 'end'), self.path('up')], self.dir,
                                    self.path('s'), self.path('s.done'), fh, ticket and self.path('lock'))
+
+    def test_a_ticket_that_mg_still_has_open_is_in_nobodys_way(self):
+        """A session that ends before mg has let go of its copy: neither waits for the other."""
+        self.launch()
+        with osys.lock(self.path('lock')):                                    # as `owner`: mg writes who has it now
+            self.fh.write('{}')
+            self.fh.flush()
+        until(lambda: self.read('s.done'))
+        self.assertEqual((self.read('s.done'), os.path.exists(self.path('ticket'))), ('0\n', False))
+        self.assertFalse(self.fh.closed)
+
+    def test_a_ticket_that_something_else_has_open(self):
+        self.launch(how='slow')
+        with open(self.path('ticket')):                                       # not so that it can be deleted
+            until(lambda: self.read('s.done'))
+            self.assertEqual(self.read('s.done'), '0\n')
+        self.assertEqual(self.read('ticket'), '')
 
     def test_a_launch_that_was_settled_never_begins(self):
         """mg was killed when the runner was under way; the next mg settles it, and starts another."""
@@ -334,7 +396,7 @@ osys.settle(base)
 if not os.path.exists(base + '.pid'):
     with contextlib.suppress(FileNotFoundError):
         osys.remove(d + '/ticket')                                            # the one of the dead mg
-    fh = open(d + '/ticket', 'w+')
+    fh = osys.creating(d + '/ticket')
     osys.grab(fh)
     osys.launch_session([sys.executable, d + '/session.py', d + '/log'], d, base, base + '.done', fh, d + '/lock')
 """

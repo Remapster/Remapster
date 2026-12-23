@@ -415,12 +415,13 @@ def _session(base, word):
             err.write(f'{spec["cmd"][0]}: {e}\n'.encode())
             code = 127 if isinstance(e, FileNotFoundError) else 126
     _end_job(job)                                          # what it left running has the sandbox open
-    with _held(spec['ticket'] and spec['guard']):
-        if ticket:
-            ticket.close()                                 # one that ended well takes it away; another leaves it for its retry
-            if not code:
-                with contextlib.suppress(FileNotFoundError):
+    if ticket:
+        with contextlib.suppress(OSError):                 # whatever is wrong with the ticket: the work is done, and .done says so
+            if not code:                                   # one that ended well takes it away; another leaves it for its retry
+                with _held(spec['guard']):
+                    ticket.truncate(0)                     # one that cannot be removed says nothing: the next look clears it
                     remove(spec['ticket'])
+        ticket.close()
     with contextlib.suppress(OSError):
         remove(base + '.start')
     _put(spec['done'], f'{code}\n')
@@ -531,11 +532,12 @@ def rmtree(folder, ignore_errors=False):
 
 
 def _open_shared(path, flags):
-    """For open(): a file that others may replace or delete while we read it."""
-    h = k.CreateFileW(path, 0x80000000, 7, None, 3, 0x80, None)
+    """For open(): a file that others may replace or delete while we have it open."""
+    write = flags & os.O_RDWR
+    h = k.CreateFileW(path, 0xC0000000 if write else 0x80000000, 7, None, 2 if flags & os.O_TRUNC else 3, 0x80, None)
     if h == NONE:
         raise _error(path)
-    return msvcrt.open_osfhandle(h, flags | os.O_NOINHERIT)
+    return msvcrt.open_osfhandle(h, flags)
 
 
 def reading(path, encoding='utf-8', errors=None):
@@ -543,7 +545,11 @@ def reading(path, encoding='utf-8', errors=None):
 
 
 def updating(path):
-    return patient(lambda: open(path, 'r+', encoding='utf-8'))
+    return patient(lambda: open(path, 'r+', encoding='utf-8', opener=_open_shared))
+
+
+def creating(path):
+    return patient(lambda: open(path, 'w+', encoding='utf-8', opener=_open_shared))
 
 
 def main(argv):

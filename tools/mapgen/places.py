@@ -136,7 +136,7 @@ class Place:
         with _mutex(top):
             ended = _drop(top, about.get('root')) if first else None
             self.name = f'{_name(ended or first or queued or time.time_ns(), bool(first))}-{os.getpid()}.json'
-            self.fh = open(os.path.join(top, self.name), 'w+', encoding='utf-8')
+            self.fh = osys.creating(os.path.join(top, self.name))      # the session may end, and take it away, before we let go
             osys.grab(self.fh)
             self._put(state=WAITING, since=time.time(), pid=os.getpid())
 

@@ -1541,7 +1541,7 @@ Added 2026-12-22. mapgen is to run on Windows itself. What Linux and Windows do 
 | `settle` | after an mg that was killed in the middle of a launch: the session is there, or never comes |
 | `spawn` | a Python of ours that goes on when mg ends: the watch page, the progress notes |
 | `spawn_group`, `kill_group` | a child mg waits for, and the end of it and all it started: a debrief's copy, a progress note |
-| `replace`, `remove`, `rename`, `rmtree`, `reading`, `updating` | files that others may have open, or that are read-only |
+| `replace`, `remove`, `rename`, `rmtree`, `reading`, `updating`, `creating` | files that others may have open, or that are read-only |
 | `lower_priority`, `machine_dir`, `free_gb`, `MAX_ARG` | what their names say |
 
 `agent/svgq.py` and `agent/svglabels.py` run alone in a sandbox and keep their own `os.replace`.
@@ -1558,7 +1558,7 @@ Added 2026-12-22. mapgen is to run on Windows itself. What Linux and Windows do 
 - **What needs our packages** (`spawn`) gets its own environment through `uv run`.
 - **Files.** One that somebody has open cannot be replaced, removed or renamed. The functions try for up to 5 s. `reading` opens a file so that it is in nobody's way; use it for what others replace while a run is at work (run.json, zone-run.json, the usage limits). A read-only file is replaced and removed as on Linux, and its other hardlinks stay as they are.
 
-**A session's ticket.** On Linux the session's shell inherits the lock on it. A Windows process cannot: mg lets go and the runner takes it, while the runner holds the lock file of the tickets' folder (`guard`). So nobody finds the ticket free in between, and when mg dies there, the runner still gets it. A runner that finds its ticket gone does not begin.
+**A session's ticket.** On Linux the session's shell inherits the lock on it. A Windows process cannot: mg lets go and the runner takes it, while the runner holds the lock file of the tickets' folder (`guard`). So nobody finds the ticket free in between, and when mg dies there, the runner still gets it. A runner that finds its ticket gone does not begin. At the end the runner takes the ticket away although mg may still have it open: both open it so that it can be deleted (`creating`, `updating`). When something else keeps it from going, the runner empties it and writes `.done` all the same.
 
 ## Review responses
 

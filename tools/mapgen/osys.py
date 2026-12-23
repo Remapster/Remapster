@@ -10,7 +10,8 @@ session and the files it leaves (.pid, .json, .err, .done).
 
 What to know of Windows when calling these: a child does not inherit a lock. The number of a process we start for good is told
 by it, not by Popen. A file somebody has open cannot be replaced, removed or renamed, nor its folder, unless he opened it with
-`reading`; the functions here wait for him, for 5 s at most. The folder a process works in cannot be removed either.
+`reading`, `updating` or `creating`; the functions here wait for him, for 5 s at most. The folder a process works in cannot be
+removed either.
 """
 import contextlib
 import functools
@@ -233,8 +234,14 @@ def reading(path, encoding='utf-8', errors=None):
 
 @_both
 def updating(path):
-    """open() to read and write a text that is there and that another process may be deleting just now."""
+    """open() to read and write a text that is there. Another process may delete it now or while we have it open."""
     return open(path, 'r+', encoding='utf-8')
+
+
+@_both
+def creating(path):
+    """open() to write and read a new, empty text. Another process may delete it while we have it open."""
+    return open(path, 'w+', encoding='utf-8')
 
 
 def run_lock(root):
