@@ -14,7 +14,7 @@
 <img src="pics/ground.svg" alt>
 <p>The floor colour follows the ground: one for laid floor, one for natural ground. One map can have both. <i>(Spalose, 2026-12-23)</i>
 <p class="how">Laid: <code>rm-f-floor_built: #f1daa4</code>. Natural: <code>rm-f-floor_field: #f0d396</code>.
-<p>Natural ground is darker than the bare paper: darkest along its inner edge, <code>#e3bd73</code> at the wall, fading softly over about 80 to 100 px to about <code>#eac883</code>. The land outside stays bare paper. The darker edge follows every bend of the wall line, and the land on the other side does too: no straight shape shows beside or under an uneven line. <i>(Spalose, 2026-12-23)</i> It is to look like a shallow bowl in the paper, as on the hand-drawn map of Rolanberry Fields. <i>(Spalose, 2026-12-23)</i> In caves and on low ground in the open as well. <i>(proposed, 2026-12-23)</i> <b>Not built yet:</b> use the class as it is, and add no darker edge by hand.
+<p>Natural ground is darker than the bare paper: darkest along its inner edge, <code>#e3bd73</code> at the wall, fading softly over about 80 to 100 px to about <code>#eac883</code>. The land outside stays bare paper. The darker edge follows every bend of the wall line, and the land on the other side does too: no straight shape shows beside or under an uneven line. <i>(Spalose, 2026-12-23)</i> It is to look like a shallow bowl in the paper, as on the hand-drawn map of Rolanberry Fields. In caves the edge is the same, but narrower. <i>(Spalose, 2026-12-23)</i> <b>Not built yet:</b> use the class as it is, and add no darker edge by hand.
 </article>
 <article id="F-02">
 <img src="pics/fountain.svg" alt>
@@ -51,7 +51,8 @@
 <p>compose shades; the cartographer may set its three heights: the lowest, the main floor and the highest.
 <article id="H-01">
 <img src="pics/tone.svg" alt>
-<p>The floor's tone shows its height: the main floor is plain, higher floor lighter, lower floor darker. The main floor is the height with half of the walkable area above it and half below; mapgen works it out. A map with little height hardly changes colour. <i>(Akaden, 2026-12-16 and 2026-12-21)</i> On flat floor the tone is even.
+<p>The floor's tone shows its height: the main floor is plain, higher floor lighter, lower floor darker. The main floor is the height with half of the walkable area above it and half below; mapgen works it out. A map with little height hardly changes colour. <i>(Akaden, 2026-12-16 and 2026-12-21)</i> In the open the tone only gets lighter: low ground keeps the plain colour. <i>(Spalose, 2026-12-23)</i> On flat floor the tone is even.
+<p class="how"><b>Not built yet:</b> compose still darkens low ground in the open.
 <p class="how">If a map looks off in review, its feedback can set another main floor, such as the height with the most walkable area. <i>(Spalose, 2026-12-23)</i>
 </article>
 <article id="H-02">
@@ -73,7 +74,7 @@
 </article>
 <article id="H-06">
 <img src="pics/drops.svg" alt>
-<p>Every drop has a soft shadow on the lower ground, along its foot. Its strength follows the height: half up to about a player's height, about 70 % at a storey, full at a high cliff, which is that of the shadows on Spalose's hand-drawn maps. Its soft edge is wide: it fades out at least 60 px from the line. Furniture, clutter and buildings have none. <i>(Spalose, 2026-12-23)</i> It is the same in cities, dungeons and caves as in the open. <i>(proposed, 2026-12-23)</i>
+<p>Every drop has a soft shadow on the lower ground, along its foot. Its strength follows the height: half up to about a player's height, about 70 % at a storey, full at a high cliff, which is that of the shadows on Spalose's hand-drawn maps. Its soft edge is wide: it fades out at least 60 px from the line. Furniture, clutter and buildings have none. It is the same in cities, dungeons and caves as in the open. <i>(Spalose, 2026-12-23)</i>
 <p class="how">Duller than the inner edge of natural ground (<a href="floor.html#F-01">F-01</a>); it multiplies, and comes in addition to the height tone. <b>Not built yet:</b> add none by hand.
 </article>
 </main>
