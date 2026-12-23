@@ -281,9 +281,14 @@ def _stopped(bundle):
     return os.path.join(bundle.root, STOPPED)
 
 
+def said_stopped(bundle):
+    """That the run was stopped on purpose and what goes on with it, or None."""
+    return f'the run was stopped on purpose; `mapgen run {bundle.map}` goes on' if os.path.exists(_stopped(bundle)) else None
+
+
 def _not_stopped(bundle):
-    if os.path.exists(_stopped(bundle)):
-        raise A.Stop(f'the run was stopped on purpose; `mapgen run {bundle.map}` goes on')
+    if said := said_stopped(bundle):
+        raise A.Stop(said)
 
 
 def unless_stopped(bundle, heavy):

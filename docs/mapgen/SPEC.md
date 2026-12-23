@@ -1267,7 +1267,7 @@ Added 2026-12-20: `check` no longer runs at the end of a run: no role read its r
 | `reruns <map> --cap N --by WHO` | more extra rounds: N in all per role or step and loop |
 | `decide <map> --what W --why Y --by WHO` | log a decision for the editors; it goes in the PR and reaches no role |
 | `timings <map>` | the run's times and costs |
-| `stop <map>` | stop the run on purpose; its agent is not retried |
+| `stop <map>` | stop the run on purpose; its agent is not retried. `next` says so until `run` goes on |
 | `config` | the settings in use, the file each comes from, and who has the places now |
 | `doctor [--smoke]` | what this machine lacks for a run |
 | `fresh <map> --by WHO` | start the map over: archive the run, remove what its runs made and commit that. The editors' feedback, hand work in `map.svg` and `findings.json` stay, its open findings withdrawn. The history stays too, but roles get only what comes after. `--force`: its agent is dead |

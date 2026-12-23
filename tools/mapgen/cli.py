@@ -166,8 +166,11 @@ def regress(maps, client):
 def print_next(bundle):
     """`mapgen next`: the step that comes next on the map, why, and its commands (SPEC 27)."""
     from . import advance
+    from .run import said_stopped
     n = advance.next_step(bundle)
     print(f'{bundle.map}: next: {n["step"]} ({n["why"]})')
+    if said := said_stopped(bundle):
+        print(f'  {said}')
     if n.get('errors'):
         print('  errors:')
         print('\n'.join(f'    - {e}' for e in n['errors']))

@@ -907,7 +907,13 @@ class LightSteps(Base):
         U.stop(self.b)
         with self.assertRaises(A.Stop), A.light(lock)():
             self.fail('it went on')
-
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            cli.print_next(self.b)
+        self.assertIn(f'the run was stopped on purpose; `mapgen run {self.b.map}` goes on', out.getvalue())
+        os.remove(U._stopped(self.b))
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            cli.print_next(self.b)
+        self.assertNotIn('stopped on purpose', out.getvalue())
 
 
 LIGHT = """import sys
