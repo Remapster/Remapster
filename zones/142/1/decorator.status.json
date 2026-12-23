@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b58809533b37d4c91a93b61136ce67078f14b31d",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -95,6 +113,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "rocks-filled",
+   "text": "The twelve rocks with a closed ledge (F002) are filled with rm-f-rock, as on map 142/2 (F003). The game map leaves these rocks out. Each fill lies about 1.5 px inside its ledge, because compose lays it over the line: when a ledge moves, its fill has to follow.",
+   "applies_to": {
+    "box": [
+     939,
+     748,
+     1521,
+     1169
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -112,6 +148,23 @@
    },
    "outputs": {
     "decor.svg": "cb3e35941d262c48ee0caba1ad99b18bd15387fc",
+    "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b58809533b37d4c91a93b61136ce67078f14b31d",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   },
+   "outputs": {
+    "decor.svg": "1ce9ac0d6e616aabfb88e5a20d2e935b39356673",
     "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c"
    }
   }
