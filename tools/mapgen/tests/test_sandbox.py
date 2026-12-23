@@ -238,6 +238,33 @@ class GitTests(Sandbox):
         self.assertFalse(os.path.exists(aside))
         self.assertEqual(self.subjects()[-1], 'agent-in: r0 of the cartographer, as mg placed it')
 
+    def test_a_fresh_start_deletes_nothing_it_could_not_commit(self):
+        """A git that was killed leaves an index.lock, and every later commit fails: the old sandbox is set aside whole."""
+        kept = [os.path.join(self.b.root, f'agent-in.not-committed-{n}') for n in (1, 2)]
+        for folder in kept:
+            with open(self.path('scratch', 'mine.py'), 'w') as fh:
+                fh.write(folder)
+            open(self.path('.git', 'index.lock'), 'w').close()
+            with self.assertLogs('tools.mapgen', 'WARNING') as said:
+                sandbox.build(self.b, self.repo.root, pin=False, force=True)
+            self.assertIn(f'it is kept, whole, in {folder}', said.output[-1])
+            self.assertIn(folder, session.load(self.b)['warnings'][-1]['what'])
+            with open(os.path.join(folder, 'scratch', 'mine.py')) as fh:
+                self.assertEqual(fh.read(), folder)
+            self.assertTrue(os.path.exists(os.path.join(folder, '.git', 'HEAD')))      # with its history
+            self.assertFalse(os.path.exists(self.path('scratch', 'mine.py')))
+            self.assertEqual(self.subjects(), [self.subjects()[0]])                     # and the new one can commit again
+            self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        self.assertEqual(sorted(n for n in os.listdir(self.b.root) if 'not-committed' in n), [os.path.basename(x) for x in kept])
+
+    def test_a_fresh_start_stopped_while_it_deleted_the_old_one(self):
+        """What was left of the old sandbox had been committed: it goes, and nothing is set aside."""
+        shutil.move(self.path('.git'), os.path.join(self.b.root, '.agent-in.git'))
+        sandbox.build(self.b, self.repo.root, pin=False, force=True)
+        self.assertFalse([n for n in os.listdir(self.b.root) if 'not-committed' in n])
+        self.assertEqual(self.subjects()[-1], 'agent-in: r0 of the cartographer, as mg placed it')
+
     def test_the_archive_keeps_it(self):
         import tarfile
         from tools.mapgen import archive as A

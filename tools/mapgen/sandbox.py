@@ -83,6 +83,7 @@ Roles never write feedback files: those are the editors' (SPEC 21).
 """
 import hashlib
 import json
+import logging
 import os
 import re
 import shutil
@@ -97,6 +98,8 @@ from . import osys
 from . import sandgit as SG
 from . import zonefile
 from .imgio import atomic_write, json_text
+
+log = logging.getLogger(__name__)
 
 SKILLS = '.claude/skills'
 PREVIOUS = 'previous'                       # old copies of the inputs: previous/r<k>/ per round, previous/<name> the last
@@ -537,8 +540,10 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', by=None)
         entry.update(changed_inputs=[], edits={}, saved={}, previous=None, zones=zones, remap=[])
         _write_manifest(target, manifest)
         if os.path.isdir(folder):                 # `--force`: a fresh start, with what it held in its history
-            SG.commit(folder, f'before r{k} starts over: what the sandbox held')
-            SG.hold(folder, _git_aside(bundle, R))
+            if SG.commit(folder, f'before r{k} starts over: what the sandbox held'):
+                SG.hold(folder, _git_aside(bundle, R))
+            elif SG.has_repo(folder) or not os.path.isdir(_git_aside(bundle, R)):     # else a fresh start committed it, and was stopped
+                _keep(bundle, R, folder)
         _remove(folder)
         osys.rename(target, folder)
     else:
@@ -610,6 +615,21 @@ def _mg_pictures(placed):
 def _git_aside(bundle, R):
     """Where the sandbox's repository waits while `agent-in --force` replaces the folder."""
     return os.path.join(bundle.root, f'.{R.folder}.git')
+
+
+def _keep(bundle, R, folder):
+    """Set a sandbox aside whole, its repository with it, when what it holds could not be committed (a git that was killed
+    leaves an index.lock): `agent-in --force` deletes no work that is nowhere else. The fresh sandbox gets a new repository."""
+    from . import session as SN
+    n = 1
+    while os.path.exists(kept := os.path.join(bundle.root, f'{R.folder}.not-committed-{n}')):
+        n += 1
+    osys.rename(folder, kept)
+    what = f'what the {R.name}\'s sandbox held could not be committed before it started over: it is kept, whole, in {kept}'
+    log.warning(what)
+    doc = SN.load(bundle)
+    doc.setdefault('warnings', []).append({'at': SN.now(), 'what': what})
+    SN.save(bundle, doc)
 
 
 def _moved_on(staging, placed, had):
