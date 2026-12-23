@@ -31,6 +31,7 @@ import os
 import re
 import subprocess
 
+from . import osys
 from .bundle import ZONES_DIR, atomic_write, json_text, work_root
 from .sandbox import blob_of
 
@@ -179,14 +180,14 @@ def zones(repo='.', go=False):
         lost = _same_words(json.loads(old), json.loads(new))
         if lost:
             raise SystemExit(f'{path}: not converted, these texts would change: {lost[:3]}')
-        out.append(f'{os.path.relpath(path, repo)}: {said}')
+        out.append(f'{os.path.relpath(path, repo).replace(os.sep, "/")}: {said}')
         count[os.path.basename(to).split('.', 1)[-1] if to.endswith('back.json') else os.path.basename(to)] += 1
         if go:
             with open(path, 'rb') as fh:
                 crlf = b'\r\n' in fh.read()
             atomic_write(to, new.replace('\n', '\r\n') if crlf else new)
             if to != path:
-                os.remove(path)
+                osys.remove(path)
 
     def files(name):
         return sorted(glob.glob(os.path.join(top, '*', name)) + glob.glob(os.path.join(top, '*', '*', name)))
@@ -218,10 +219,10 @@ def zones(repo='.', go=False):
     for path in files('notes'):
         if os.path.isdir(path):
             to = os.path.join(os.path.dirname(path), 'reports')
-            out.append(f'{os.path.relpath(path, repo)}/: now reports/, {len(os.listdir(path))} reports')
+            out.append(f'{os.path.relpath(path, repo).replace(os.sep, "/")}/: now reports/, {len(os.listdir(path))} reports')
             count['reports'] += len(os.listdir(path))
             if go:
-                os.rename(path, to)
+                osys.rename(path, to)
     gone = sum(x is None for x in blobs.had.values())
     if out:
         out.append(f'zones/: {", ".join(f"{n} {k}" for k, n in sorted(count.items()))}'

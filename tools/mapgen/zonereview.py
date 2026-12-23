@@ -24,7 +24,7 @@ from . import layout as LY
 from . import review as R
 from . import run as U
 from . import sandbox as S
-from . import zonecut, zonefile
+from . import osys, zonecut, zonefile
 from . import sandgit as SG
 from . import session as SN
 from .imgio import atomic_write, json_text
@@ -220,14 +220,13 @@ def _fill(z, maps, left, at, folder, repo):
                                  'not_finished': left, 'reviewed': blobs(maps),
                                  'changed': [m for m, x in blobs(maps).items() if m in before and before[m] != x],
                                  'new': [b.map for b in maps if b.map not in before]}))
-    for kind in ('mg', 'mgpy'):
-        name = kind + ('.cmd' if os.name == 'nt' else '')
-        put(name, text=S.wrapper_text(kind, os.path.abspath(folder), os.path.abspath(repo)))
-    if os.name != 'nt':                           # `xi crop 9 3 ...` with the ximap.py of map 3
-        q = "'" + os.path.abspath(folder).replace("'", "'\\''") + "'"
-        put('xi', text='#!/bin/sh\n# this sandbox\'s ximap, from any folder (mapgen)\n'
-            f'case "$2" in */*) m="${{2#*/}}";; *) m="$3";; esac; [ -f {q}/maps/"$m"/ximap.py ] || m={maps[0].map.split("/")[1]}\n'
-            f'exec {q}/mgpy {q}/maps/"$m"/ximap.py "$@"\n')
+    for name in ('mg', 'mgpy', *(('mg.cmd', 'mgpy.cmd') if osys.WINDOWS else ())):
+        put(name, text=S.wrapper_text(name.removesuffix('.cmd'), os.path.abspath(folder), os.path.abspath(repo), cmd=name.endswith('.cmd')))
+    # `xi crop 9 3 ...` with the ximap.py of map 3; its sessions run it in Git Bash on Windows
+    q = "'" + os.path.abspath(folder).replace(os.sep, '/').replace("'", "'\\''") + "'"
+    put('xi', text='#!/bin/sh\n# this sandbox\'s ximap, from any folder (mapgen)\n'
+        f'case "$2" in */*) m="${{2#*/}}";; *) m="$3";; esac; [ -f {q}/maps/"$m"/ximap.py ] || m={maps[0].map.split("/")[1]}\n'
+        f'exec {q}/mgpy {q}/maps/"$m"/ximap.py "$@"\n')
     return placed
 
 
@@ -240,17 +239,17 @@ def build(z, maps, left, at, repo='.', pin=True, **entry):
     for n in os.listdir(folder):
         p = os.path.join(folder, n)
         if n not in (*S.WRITABLE, SG.GIT, 'maps'):
-            shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
+            osys.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else osys.remove(p)
     for d, dirs, files in os.walk(os.path.join(folder, 'maps')):
         dirs[:] = [n for n in dirs if n != 'views']                     # its pictures (xi writes them there)
         for n in files:
-            os.remove(os.path.join(d, n))
+            osys.remove(os.path.join(d, n))
     for d in S.WRITABLE:
         os.makedirs(os.path.join(folder, d), exist_ok=True)
     old = os.path.join(folder, 'out', F.DELTA)
     if os.path.exists(old) and not entry.get('feedback'):
         S._keep_out(folder, F.DELTA, k - 1)
-        os.remove(old)
+        osys.remove(old)
     placed = _fill(z, maps, left, at, folder, repo)
     e = {'round': k, 'start': SN.now(), 'loop': at[0], 'review': at[1], 'new_session': False, **entry}
     atomic_write(os.path.join(folder, S.START), SN.start_md(z, ROLE, os.path.abspath(folder), repo, entry=e))
@@ -452,7 +451,7 @@ def send_back(z, maps, repo='.'):
         b = by[m]
         _give(b, found, at, doc)
         first = min((f['role'] for f in found), key=R.AGENTS.index)
-        with U._flock(os.path.join(b.root, 'run.lock'), wait=False):      # not while the sweep packs its run
+        with U._flock(osys.run_lock(b.root), wait=False):      # not while the sweep packs its run
             sent[m] = R.open_for_zone(b, first, at)['loop']
             if os.path.exists(SN.path(b)) and not debrief.closed(b):          # else a new run (debrief.renew)
                 SN.set_state(b, 'review', end=None)

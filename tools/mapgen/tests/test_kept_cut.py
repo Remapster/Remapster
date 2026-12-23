@@ -11,7 +11,7 @@ from unittest import mock
 
 import numpy as np
 
-from tools.mapgen import extract as X
+from tools.mapgen import extract as X, osys
 from tools.mapgen.tests import soup
 from tools.mapgen.tests.test_extract import scene
 from tools.mapgen.tests.test_notfloor import write_notes
@@ -216,8 +216,13 @@ class KeepCutTests(unittest.TestCase):
                 t.start()
             reads = 0
             while reads < 20 or any(t.is_alive() for t in threads):
-                with np.load(path) as z:
-                    self.assertEqual(np.ptp(z['cut']), 0)
+                try:
+                    with np.load(path) as z:
+                        self.assertEqual(np.ptp(z['cut']), 0)
+                except PermissionError:                              # Windows, just when it is replaced: kept_cut cuts anew
+                    if not osys.WINDOWS:
+                        raise
+                    continue
                 reads += 1
             for t in threads:
                 t.join()

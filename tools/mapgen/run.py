@@ -5,7 +5,7 @@ launches itself, and the figures of a run. Our own code.
 role, detached, then returns. The first time, on a new run folder, it runs setup (`mapgen setup`'s stages) first. `wait`
 repeats that until the run ends or stops; run it in the background, the coordinator stays free. Both can be
 stopped and started again at any time: everything they know is in the run folder and the map's status files. One map has
-one `run` at a time (`<run>/run.lock`) and at most one role session.
+one `run` at a time (`<run>/run.lock`, osys.run_lock) and at most one role session.
 
 **The launcher** (B.3, step 0). `claude-p`, the default where the claude command is: each role has one session for the
 whole run, `claude -p --session-id <uuid>` the first time and `--resume <uuid>` after, always from its sandbox and with
@@ -248,7 +248,7 @@ def read_result(bundle, role):
     """(exit code, the JSON result or {}, its path) of the role's last session run."""
     path = os.path.join(bundle.root, SN.SESSIONS, f'{SN.stem(role, SN.last_run(bundle, role) or {})}.json')
     try:
-        with open(SN.done_path(bundle, role), encoding='utf-8') as fh:
+        with osys.reading(SN.done_path(bundle, role)) as fh:
             code = int(fh.read().strip() or 0)
     except (OSError, ValueError):
         code = None
@@ -264,7 +264,7 @@ def left_pid(bundle, role, e):
     """(pid, when it started, whether it runs) of the session whose shell left its pid for the role's run `e`; (None,
     None, False) without one."""
     try:
-        with open(os.path.join(bundle.root, SN.SESSIONS, f'{SN.stem(role, e)}.pid'), encoding='utf-8') as fh:
+        with osys.reading(os.path.join(bundle.root, SN.SESSIONS, f'{SN.stem(role, e)}.pid')) as fh:
             pid, _, start = fh.read().strip().partition(' ')
         return int(pid), start or 'unknown', osys.started(int(pid)) in (start or 'unknown', 'unknown')
     except (OSError, ValueError):
@@ -281,9 +281,14 @@ def _stopped(bundle):
     return os.path.join(bundle.root, STOPPED)
 
 
+def said_stopped(bundle):
+    """That the run was stopped on purpose and what goes on with it, or None."""
+    return f'the run was stopped on purpose; `mapgen run {bundle.map}` goes on' if os.path.exists(_stopped(bundle)) else None
+
+
 def _not_stopped(bundle):
-    if os.path.exists(_stopped(bundle)):
-        raise A.Stop(f'the run was stopped on purpose; `mapgen run {bundle.map}` goes on')
+    if said := said_stopped(bundle):
+        raise A.Stop(said)
 
 
 def unless_stopped(bundle, heavy):
@@ -307,6 +312,8 @@ def stop(bundle):
     if not os.path.exists(SN.path(bundle)):
         raise SystemExit(f'{bundle.map} has no run')
     atomic_write(_stopped(bundle), SN.now() + '\n')       # first: `wait` looks when the session has gone
+    for role in roles_of(bundle):                         # of an mg that was killed in the middle of a launch
+        osys.settle(os.path.join(bundle.root, SN.SESSIONS, SN.stem(role, SN.last_run(bundle, role) or {})))
     role = working(bundle)
     if role:
         e = SN.last_run(bundle, role)
@@ -341,7 +348,7 @@ def go_on(bundle):
             not SN.is_done(bundle, flight[0]):
         with contextlib.suppress(A.Stop):
             Session()._failed(bundle, flight[0], 'stopped on purpose', person=True)
-    os.remove(_stopped(bundle))
+    osys.remove(_stopped(bundle))
 
 
 class Session:
@@ -358,6 +365,7 @@ class Session:
         e = SN.last_run(bundle, role) or {}
         if e.get('launched'):
             return True
+        osys.settle(os.path.join(bundle.root, SN.SESSIONS, SN.stem(role, e)))         # it is there now, or never comes
         pid, start, alive = left_pid(bundle, role, e)
         if pid is None or not alive and not SN.is_done(bundle, role):
             return False
@@ -505,7 +513,7 @@ class ClaudeP(Session):
         e, hurry = SN.last_run(bundle, role) or {}, os.path.join(bundle.root, HURRY)
         waited = []                               # [(for what, since when)]
         with contextlib.suppress(FileNotFoundError):
-            os.remove(hurry)                      # of an earlier wait
+            osys.remove(hurry)                      # of an earlier wait
 
         def ends():
             if waited:
@@ -609,10 +617,15 @@ class ClaudeP(Session):
         os.makedirs(os.path.dirname(done), exist_ok=True)
         SN.clear_done(bundle, role)
         if os.path.exists(base + '.pid'):
-            os.remove(base + '.pid')
+            osys.remove(base + '.pid')
         place = self.place
-        pid = osys.launch_session(self.command(bundle, role, text, r['session'], new, repo), os.path.abspath(S.folder_of(bundle, role)),
-                                  base, done, place and place.fh, place and place.guard, C.child_env())
+        try:
+            pid = osys.launch_session(self.command(bundle, role, text, r['session'], new, repo), os.path.abspath(S.folder_of(bundle, role)),
+                                      base, done, place and place.fh, place and place.guard, C.child_env())
+        except OSError as e:
+            self.leave_place()
+            _not_stopped(bundle)                  # `mapgen stop` came in between
+            raise A.Stop(f'the {role} could not be started: {e}. `mapgen run {bundle.map}` tries again') from None
         if place:
             place.owner(pid)
         self.leave_place()
@@ -702,12 +715,19 @@ class Fake(Session):
 LAUNCHERS = {x.name: x for x in (ClaudeP, A.ByHand, Fake)}
 
 
+def can_start_claude():
+    """Whether `claude` on PATH is one a session can be started with. On Windows only a real claude.exe is: npm's claude.CMD is
+    not found by its bare name (the doctor says so too, ops._claude)."""
+    exe = shutil.which('claude')
+    return bool(exe) and (not osys.WINDOWS or exe.lower().endswith('.exe'))
+
+
 def launcher_of(bundle, name=None, fake=None, repo='.'):
-    """The run's launcher, kept in run.json: the one asked for, the run's own, or claude -p where there is one."""
+    """The run's launcher, kept in run.json: the one asked for, the run's own, or claude -p where it can be started."""
     had = os.path.exists(SN.path(bundle))
     doc = SN.ensure(bundle, repo)
     name = name or ('fake' if fake else None) or (doc.get('launcher') if had and doc.get('launched_by_run') else None) or \
-        (ClaudeP.name if osys.detaches() and shutil.which('claude') else A.ByHand.name)
+        (ClaudeP.name if can_start_claude() else A.ByHand.name)
     if name == Fake.name and not (fake or doc.get('fake')):
         raise SystemExit('--launcher fake needs --fake DIR')
     doc.update({'launcher': name, 'launched_by_run': True, **({'fake': os.path.abspath(fake)} if fake else {})})
@@ -766,7 +786,7 @@ def run(bundle, repo='.', launcher=None, pin=True, done=None, by='coordinator', 
         from . import debrief
         said = debrief.map_again(bundle)
         out += [said] if said else []
-        with _flock(os.path.join(bundle.root, 'run.lock'), wait=False):
+        with _flock(osys.run_lock(bundle.root), wait=False):
             SN.ensure(bundle, repo)
             go_on(bundle) if person else _not_stopped(bundle)       # a step never undoes a stop
             if data_due(bundle):
@@ -822,7 +842,7 @@ def wait(bundle, step, poll=POLL, say=print):
     """`mapgen wait`: `step()` (a `run`, returning its exit code) each time the role session in flight has ended, until
     the run ends or stops. Returns the last exit code."""
     if os.path.exists(_stopped(bundle)):          # of a stop before this `wait`: it goes on from there
-        with _flock(os.path.join(bundle.root, 'run.lock')):
+        with _flock(osys.run_lock(bundle.root)):
             go_on(bundle)
     while True:
         flight = A.in_flight(bundle)

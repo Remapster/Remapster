@@ -4,13 +4,12 @@ import io
 import json
 import os
 import re
-import shutil
 import tarfile
 import tempfile
 import unittest
 import unittest.mock
 
-from tools.mapgen import archive as A, movenames as M, run as U, sandbox as S, session as SN, ui, zonefile as Z
+from tools.mapgen import archive as A, movenames as M, osys, run as U, sandbox as S, session as SN, ui, zonefile as Z
 from tools.mapgen.bundle import Bundle
 
 ZONES = {238: [(1, 1), (2, 2)], 239: [(0, 1)], 9: [(8, 16), (9, 16), (1, 1)]}
@@ -29,7 +28,7 @@ def tree(folder):
 class Base(unittest.TestCase):
     def setUp(self):
         self.repo = os.path.realpath(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.repo)
+        self.addCleanup(osys.rmtree, self.repo)
         self.work, self.home = os.path.join(self.repo, 'work'), os.path.join(self.repo, 'claude')
         self.put('local.settings.json', json.dumps({'workDir': 'work', 'heavyLock': os.path.join(self.repo, 'heavy.lock')}))
         for zone, maps in ZONES.items():
@@ -42,7 +41,7 @@ class Base(unittest.TestCase):
     def put(self, rel, text='x'):
         p = os.path.join(self.repo, *rel.split('/'))
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, 'w', encoding='utf-8') as fh:
+        with open(p, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(text)
         return p
 
@@ -118,7 +117,7 @@ class Move(Base):
     def test_refused_while_something_is_at_work(self):
         self.folders()
         before = tree(self.work)
-        for lock in (os.path.join(self.work, 'runs', '239', 'map1', 'run.lock'), os.path.join(self.repo, 'heavy.lock'),
+        for lock in (osys.run_lock(os.path.join(self.work, 'runs', '239', 'map1')), os.path.join(self.repo, 'heavy.lock'),
                      os.path.join(self.work, 'archive', '.lock')):
             with U._flock(lock):
                 code, said = self.go('--go')
@@ -164,7 +163,7 @@ class Move(Base):
         self.assertTrue(os.path.exists(os.path.join(os.path.dirname(U.transcript('s1')), 's1', 'subagents', 'a.jsonl')))
         got = tree(os.path.join(new, 'agent-in'))
         for name in ('mg', S.START):
-            self.assertEqual(got[name].decode(), f'cd {new}/agent-in/out {old}2\n')
+            self.assertEqual(got[name].decode(), f'cd {os.path.join(new, "agent-in")}/out {old}2\n')
             self.assertIn(f'{S.sha(os.path.join(new, "agent-in", name))}  {len(got[name])}  {name}', got['MANIFEST.txt'].decode())
             self.assertIn(S.sha(os.path.join(new, 'agent-in', name)), SN.refresh_state(now, 'cartographer')['placed'][name])
         self.assertIn(rows[2], got['MANIFEST.txt'].decode())                 # not one of mg's: as it was
@@ -191,6 +190,6 @@ class OldArchives(Base):
             self.assertEqual((A.map_of(name, self.repo), os.path.basename(A.last_archive(b))), ('238/1', name))
             self.assertEqual(ui.extract(self.repo, name), b.root)
             self.assertEqual(sorted(tree(b.root)), ['decor-in/scratch/a.py', 'run.json'])
-            shutil.rmtree(b.root)
+            osys.rmtree(b.root)
             if 'map1' in name:
                 self.assertEqual(self.go('--go')[0], 0)

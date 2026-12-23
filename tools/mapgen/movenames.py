@@ -29,7 +29,7 @@ import os
 import re
 
 from . import archive as AR
-from . import zonefile
+from . import osys, zonefile
 from .bundle import README, Bundle, work_root
 from .imgio import atomic_write, json_text
 
@@ -119,7 +119,7 @@ def _quiet(repo, force=False, hold=False):
         old = [_at(f'{zone}/{zonefile.old_id(zone, n, repo) or 0}', root, repo) for kind, zone, n, root in _old_dirs(repo)
                if kind == 'runs' and os.path.isdir(root)]
         for b in [*old, *AR.runs(repo)]:
-            lock = os.path.join(b.root, 'run.lock')
+            lock = osys.run_lock(b.root)
             if os.path.exists(lock):
                 take(lock, f'{b.root}: a `mapgen run` is at work')
             said = AR.live(b, ended=False, force=force) if b in old else \
@@ -148,7 +148,7 @@ def move_session(session, old, new):
     os.makedirs(to, exist_ok=True)
     for name in (session, f'{session}.jsonl'):    # the transcript last: it is what says where the session is
         if os.path.exists(os.path.join(os.path.dirname(at), name)) and not os.path.exists(os.path.join(to, name)):
-            os.rename(os.path.join(os.path.dirname(at), name), os.path.join(to, name))
+            osys.rename(os.path.join(os.path.dirname(at), name), os.path.join(to, name))
     return transcript(session)
 
 
@@ -253,7 +253,7 @@ def move(repo='.', say=print):
                 fix_run(_at(key, old, repo), old, new)
             elif kind == 'cache':
                 fix_cache(Bundle(key, repo), old)
-            os.rename(old, new)
+            osys.rename(old, new)
         except OSError as e:                      # Windows: a file of it is open
             stay.append((old, f'it cannot be renamed now ({e}): run this again'))
             continue
@@ -270,7 +270,7 @@ def move(repo='.', say=print):
 
 
 def _short(path, repo):
-    return os.path.relpath(path, work_root(repo))
+    return os.path.relpath(path, work_root(repo)).replace(os.sep, '/')
 
 
 def main(argv=None, repo='.'):

@@ -9,4 +9,12 @@ PYTHONUTF8=1; export PYTHONUTF8
 # the versions of Python and the packages: tools/mapgen/python-version and requirements.txt
 PINS="$(cd "$(dirname "$0")" && pwd)/tools/mapgen"
 read -r PY < "$PINS/python-version"
+if [ "$OS" = Windows_NT ]; then
+  # pictures as mg draws them (downloads.use): its rsvg-convert, which lays out text with fontconfig
+  RSVG="$(dirname "$(dirname "$PINS")")/build/third_party/librsvg"
+  [ ! -f "$RSVG/remapster-lock.sha256" ] || PATH="$RSVG/Library/bin:$PATH"
+  PANGOCAIRO_BACKEND=${PANGOCAIRO_BACKEND:-fc}; export PANGOCAIRO_BACKEND
+  . "$PINS/gitbash.sh"
+  PINS=$(cygpath -m -- "$PINS")
+fi
 exec uv run -q --python "$PY" --with-requirements "$PINS/requirements.txt" python "$@"

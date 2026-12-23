@@ -179,11 +179,13 @@ def _archive(bundle, today=None, ended=False, force=False, command='archive'):
         if why:
             raise SystemExit(f'{bundle.root}: not archived: {why}')
     try:
-        with run._flock(os.path.join(bundle.root, 'run.lock'), wait=False):
+        with run._flock(osys.run_lock(bundle.root), wait=False):
             check(bundle)
             return _pack(bundle, today, check)
     except advance.Stop as e:
         raise SystemExit(f'{bundle.root}: not archived: {e}') from None
+    finally:
+        osys.drop_run_lock(bundle.root)
 
 
 def _asides(bundle):
@@ -203,21 +205,22 @@ def recover(bundle):
     back, or, when something was written at its place meanwhile, into its archive; one that was being deleted goes."""
     (packing, going), mark = _asides(bundle), _mark(bundle)
     for p in glob.glob(glob.escape(mark) + '.tmp*'):     # stopped while it was written
-        os.remove(p)
+        osys.remove(p)
     if os.path.exists(mark):
         with open(mark, encoding='utf-8') as fh:
             name = fh.read()
         if name and os.path.isdir(packing) and os.path.exists(os.path.join(archive_dir(bundle.repo), name)):
             _sync(archive_dir(bundle.repo))
-            os.rename(packing, going)
-        os.remove(mark)
+            osys.rename(packing, going)
+        osys.remove(mark)
     if os.path.isdir(going):
         log.warning(f'{bundle.root}: deleting the rest of it: it is archived, only its deletion was stopped')
         _delete(going)
+        osys.drop_run_lock(bundle.root)
     if not os.path.isdir(packing):
         return
     if not os.path.isdir(bundle.root):
-        os.rename(packing, bundle.root)
+        osys.rename(packing, bundle.root)
         log.warning(f'{bundle.root}: put back: its archiving was stopped')
     else:
         log.warning(f'{bundle.root}: the run that was being archived is now in {_finish(bundle, packing)}')
@@ -242,13 +245,13 @@ def _clear_torn(repo):
     for n in os.listdir(folder) if os.path.isdir(folder) else []:
         m = re.search(r'\.tar\.xz\.tmp(\d+)$', n)
         if m and (int(m[1]) == os.getpid() or osys.started(int(m[1])) is None):
-            os.remove(os.path.join(folder, n))
+            osys.remove(os.path.join(folder, n))
 
 
 def _sync(path):
     """The file, or the folder's list of names, is on the disk when this returns."""
     folder = os.path.isdir(path)
-    if folder and os.name == 'nt':                # Windows opens no folder
+    if folder and osys.WINDOWS:                   # it opens no folder
         return
     fd = os.open(path, os.O_RDONLY if folder else os.O_RDWR)
     try:
@@ -306,7 +309,7 @@ def _pack(bundle, today, check=lambda b: None):
     start in it by its path."""
     packing, _ = _asides(bundle)
     try:
-        os.rename(bundle.root, packing)
+        osys.rename(bundle.root, packing)
     except FileNotFoundError:
         raise
     except OSError as e:                             # Windows: a file of it is open
@@ -318,7 +321,7 @@ def _pack(bundle, today, check=lambda b: None):
         return _finish(bundle, packing, today)
     finally:
         if os.path.isdir(packing) and not os.path.isdir(bundle.root):
-            os.rename(packing, bundle.root)
+            osys.rename(packing, bundle.root)
 
 
 def _finish(bundle, src, today=None):
@@ -355,9 +358,9 @@ def _finish(bundle, src, today=None):
     finally:
         for p in (tmp, *(() if done else (path, mark))):
             if os.path.exists(p):
-                os.remove(p)
-    os.rename(src, going)
-    os.remove(mark)
+                osys.remove(p)
+    osys.rename(src, going)
+    osys.remove(mark)
     _note(bundle.repo, f'archived {bundle.root} to {os.path.basename(path)} ({os.path.getsize(path) // 1024} KiB)')
     _delete(going)
     return path
@@ -367,7 +370,7 @@ def _delete(folder):
     from .sandbox import _unlock
     try:
         _unlock(folder)                              # sandboxes are read-only
-        shutil.rmtree(folder)
+        osys.rmtree(folder)
     except OSError as e:                             # it is archived: the next archiving tries again
         log.warning(f'{folder}: archived, but not deleted: {e}')
 
@@ -465,7 +468,7 @@ def prune(repo='.', disk_usage=shutil.disk_usage, size_of=tree_size):
             break
         p = os.path.join(folder, n)
         size = os.path.getsize(p)
-        os.remove(p)
+        osys.remove(p)
         used -= size
         deleted.append(p)
         _note(repo, f'pruned {n} ({size // 1024} KiB): {used / total:.0%} of {what} now used')

@@ -56,6 +56,12 @@ PATH = re.compile(rf'file:/+{END}'
                   r'|(?<![\w-])(?:-(?:home|Users|root|mnt|private|workspaces?)|[A-Z]-)-[\w.-]+')
 
 
+def _spellings(path):
+    """The path as it may stand in a text: C:\\x\\y on Windows is also C:/x/y, and /c/x/y in Git Bash."""
+    drive, rest = os.path.splitdrive(path.replace(os.sep, '/'))
+    return {path, drive + rest, f'/{drive[0].lower()}{rest}'} if drive[1:] == ':' else {path}
+
+
 def clean(v, folders=(), ids=()):
     """The text, or every text in the value, as it may stand in git: `folders` (a sandbox, the checkout) cut from the paths in
     it, and no other path of the computer, email address or session id. `ids`: those of the run's own sessions and agents, of
@@ -66,8 +72,8 @@ def clean(v, folders=(), ids=()):
         return [clean(x, folders, ids) for x in v]
     if not isinstance(v, str):
         return v
-    for d in sorted({os.path.abspath(d) for d in folders if d}, key=len, reverse=True):
-        v = v.replace(d + os.sep, '').replace(d, 'the folder')
+    for d in sorted({x for d in folders if d for x in _spellings(os.path.abspath(d))}, key=len, reverse=True):
+        v = v.replace(d + (os.sep if os.sep in d else '/'), '').replace(d, 'the folder')
     v = v.encode('utf-8', 'replace').decode('utf-8')
     for what, by in ((EMAIL, '[email]'), (SESSION, '[session]')):
         v = what.sub(by, v)

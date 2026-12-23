@@ -16,6 +16,8 @@ from types import SimpleNamespace
 import numpy as np
 from PIL import Image
 
+from tools.mapgen import osys
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 XIMAP = os.path.join(HERE, '..', 'agent', 'ximap.py')
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -47,7 +49,7 @@ def tile(folder, name, side=512, empty=(90, 90, 90)):
     whole, side_path = os.path.join(folder, f'{name}.webp'), os.path.join(folder, f'{name}.json')
     with Image.open(whole) as im:
         arr = np.asarray(im.convert('RGB'))
-    os.remove(whole)
+    osys.remove(whole)
     with open(side_path, encoding='utf-8') as fh:
         doc = json.load(fh)
     tiles, blank = [], []
@@ -62,7 +64,7 @@ def tile(folder, name, side=512, empty=(90, 90, 90)):
     doc['tiles'] = tiles
     if blank:
         doc['empty'] = {'colour': list(empty), 'tiles': blank}
-    os.remove(side_path)                          # agent-in's are read-only links
+    osys.remove(side_path)                        # agent-in's are read-only links
     with open(side_path, 'w', encoding='utf-8') as fh:
         json.dump(doc, fh)
 
@@ -261,10 +263,14 @@ class Sizes(Base):
         repo = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, repo)
         self.put('MANIFEST.txt', '# role: decorator\n')
-        with open(os.path.join(repo, 'mg'), 'w') as fh:
-            fh.write('#!/bin/sh\necho "$@" > "%s/args.txt"\nmkdir -p "%s/preview"\ncp "%s/out/drawing.svg" '
-                     '"%s/preview/map.svg"\necho geometry check: 0 errors\n' % ((self.dir,) * 4))
-        os.chmod(os.path.join(repo, 'mg'), 0o755)
+        with open(os.path.join(repo, 'mg.py'), 'w', encoding='utf-8') as fh:
+            fh.write('import os, shutil, sys\nos.chdir(%r)\nopen("args.txt", "w").write(" ".join(sys.argv[1:]))\n'
+                     'os.makedirs("preview", exist_ok=True)\nshutil.copyfile("out/drawing.svg", "preview/map.svg")\n'
+                     'print("geometry check: 0 errors")\n' % self.dir)
+        with open(os.path.join(repo, 'mg.cmd' if os.name == 'nt' else 'mg'), 'w', encoding='utf-8') as fh:
+            fh.write(f'@"{sys.executable}" "%~dp0mg.py" %*\n' if os.name == 'nt' else
+                     f'#!/bin/sh\nexec "{sys.executable}" "{repo}/mg.py" "$@"\n')
+        os.chmod(fh.name, 0o755)
         self.put(os.path.join('out', 'drawing.svg'), PX_DRAWING)
         self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'map', code=X.ALL_MISSING)   # no repository named
         self.assertIn('through the sandbox', self.err)
@@ -991,7 +997,7 @@ class Windows(Base):
         self.assertEqual(rel_in(r'C:\Repo\zones\245\map1\drawing.svg', r'c:\repo'), 'zones/245/map1/drawing.svg')
         self.assertIsNone(rel_in(r'D:\work\cache\245\map1\gamemap.webp', r'C:\repo'))
         self.assertEqual(X.show_from(r'D:\work\cache\x.webp', r'C:\repo', ntpath), r'D:\work\cache\x.webp')
-        self.assertEqual(X.show_from(r'C:\repo\zones\x.svg', r'C:\repo', ntpath), r'zones\x.svg')
+        self.assertEqual(X.show_from(r'C:\repo\zones\x.svg', r'C:\repo', ntpath), 'zones/x.svg')
         self.assertTrue(X.same(r'C:\Work\Zones\245', r'c:\work\zones\245\.', ntpath))
 
     def test_another_drive_is_outside_not_a_crash(self):

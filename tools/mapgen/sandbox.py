@@ -43,7 +43,7 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   (the canvas with the drawing's areas, no labels).
 
 Every sandbox also holds wrappers that work from any folder (SPEC 29): `mg` (mapgen), `mgpy` (Python with every
-package mapgen uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap); `.cmd` files on Windows.
+package mapgen uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap), on Windows with `.cmd` twins.
 
 history.json, when there is any: what earlier sessions of the role did on the map (history.py, SPEC 34).
 
@@ -83,6 +83,7 @@ Roles never write feedback files: those are the editors' (SPEC 21).
 """
 import hashlib
 import json
+import logging
 import os
 import re
 import shutil
@@ -97,6 +98,8 @@ from . import osys
 from . import sandgit as SG
 from . import zonefile
 from .imgio import atomic_write, json_text
+
+log = logging.getLogger(__name__)
 
 SKILLS = '.claude/skills'
 PREVIOUS = 'previous'                       # old copies of the inputs: previous/r<k>/ per round, previous/<name> the last
@@ -537,10 +540,12 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', by=None)
         entry.update(changed_inputs=[], edits={}, saved={}, previous=None, zones=zones, remap=[])
         _write_manifest(target, manifest)
         if os.path.isdir(folder):                 # `--force`: a fresh start, with what it held in its history
-            SG.commit(folder, f'before r{k} starts over: what the sandbox held')
-            SG.hold(folder, _git_aside(bundle, R))
+            if SG.commit(folder, f'before r{k} starts over: what the sandbox held'):
+                SG.hold(folder, _git_aside(bundle, R))
+            elif SG.has_repo(folder) or not os.path.isdir(_git_aside(bundle, R)):     # else a fresh start committed it, and was stopped
+                _keep(bundle, R, folder)
         _remove(folder)
-        os.rename(target, folder)
+        osys.rename(target, folder)
     else:
         _unlock(target)
         changed, edits, old_walls = _sync(bundle, R, folder, target, placed, base, k - 1, css, repo, zones, st, same)
@@ -612,6 +617,21 @@ def _git_aside(bundle, R):
     return os.path.join(bundle.root, f'.{R.folder}.git')
 
 
+def _keep(bundle, R, folder):
+    """Set a sandbox aside whole, its repository with it, when what it holds could not be committed (a git that was killed
+    leaves an index.lock): `agent-in --force` deletes no work that is nowhere else. The fresh sandbox gets a new repository."""
+    from . import session as SN
+    n = 1
+    while os.path.exists(kept := os.path.join(bundle.root, f'{R.folder}.not-committed-{n}')):
+        n += 1
+    osys.rename(folder, kept)
+    what = f'what the {R.name}\'s sandbox held could not be committed before it started over: it is kept, whole, in {kept}'
+    log.warning(what)
+    doc = SN.load(bundle)
+    doc.setdefault('warnings', []).append({'at': SN.now(), 'what': what})
+    SN.save(bundle, doc)
+
+
 def _moved_on(staging, placed, had):
     """Whether what would be placed differs from what the manifest `had` lists."""
     return had is None or any(rel != 'round.json' and (had.get(rel) or {}).get('sha') != sha(os.path.join(staging, rel))
@@ -621,7 +641,7 @@ def _moved_on(staging, placed, had):
 def _remove(folder):
     if os.path.exists(folder):
         _unlock(folder)
-        shutil.rmtree(folder)
+        osys.rmtree(folder)
 
 
 def _refuse_unlisted(bundle, R, folder):
@@ -738,7 +758,7 @@ def _copy_old(src, dst):
     """A writable copy of `src` at `dst`, whatever was there."""
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if os.path.lexists(dst):
-        os.remove(dst)
+        osys.remove(dst)
     shutil.copyfile(src, dst)
     os.chmod(dst, 0o644)
 
@@ -829,7 +849,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
     for name in LEGACY:                           # the checks' files from before 2026-12-19: verify would refuse them
         p = os.path.join(folder, name)
         if os.path.isfile(p):
-            os.remove(p)
+            osys.remove(p)
     if st.get('undo_round') != last:              # that refresh's run was recorded after all
         st.update(undo={}, undo_round=last)
     ours, yours = st.setdefault('placed', {}), st.setdefault('saved', {})
@@ -862,7 +882,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
             keep_mine(f'{PREVIOUS}/{rel}', rel)
             keep_mine(f'{PREVIOUS}/r{base}/{rel}', rel)
             if was and os.path.isfile(rk) and sha(rk) != was:             # the copy of the last run's file, worked on
-                os.remove(rk)
+                osys.remove(rk)
                 if os.path.isfile(prev) and sha(prev) == was:
                     _copy_old(prev, rk)
         if keep and was != (sha(new) if rel in placed else None):
@@ -872,14 +892,14 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
             if was and os.path.exists(rk):
                 _copy_old(rk, prev)
             elif os.path.isfile(prev):
-                os.remove(prev)
+                osys.remove(prev)
         elif keep:                                # as the last run saw it
             for stale in (prev, rk):
                 if os.path.isfile(stale):
-                    os.remove(stale)
+                    osys.remove(stale)
         if rel not in placed:
             if os.path.exists(cur):
-                os.remove(cur)
+                osys.remove(cur)
         elif not os.path.exists(cur) or sha(cur) != sha(new) or os.stat(cur).st_nlink > 1:
             if rel == 'walls.svg' and os.path.exists(cur) and rel not in yours and sha(cur) != sha(new):
                 old_walls = prev if os.path.exists(prev) and sha(prev) == sha(cur) else os.path.join(staging, 'walls.old.svg')
@@ -934,7 +954,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
         if R.name == REVIEWER:                    # each review writes its own findings and report
             if os.path.exists(p) and not same:
                 _keep_out(folder, name, last)
-                os.remove(p)
+                osys.remove(p)
             continue
         z = os.path.join(bundle.zone, name)
         known, at = SN.baseline(bundle, R.name, name)
@@ -951,7 +971,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
                 elif name in undo and os.path.exists(p):          # stopped before it was removed
                     set_aside(name, p)
                 if name in undo and os.path.exists(p):            # later it is the agent's, written again on purpose
-                    os.remove(p)
+                    osys.remove(p)
                 mine = f'; yours is {kept[name]}' if name in kept else ''
                 edits[name] = (f'{name} (an editor deleted it in zones/ since your last run, so out/{name} is gone '
                                f'too{mine}; nothing puts it back unless you write it again)')
@@ -994,7 +1014,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
     p = os.path.join(folder, 'out', REPLIES)
     if os.path.exists(p) and sha(p) == (SN.last_run(bundle, R.name) or {}).get('replies_taken'):
         _keep_out(folder, REPLIES, last)          # they are in findings.json: the next round's answers are new
-        os.remove(p)
+        osys.remove(p)
     SN.save_refresh_state(bundle, R.name, st)
     return changed, edits, old_walls
 
@@ -1152,7 +1172,7 @@ def _index_cells(bundle, folder, workers):
                     if not re.fullmatch(r'(map|roles|sheet|gamemap|height\..+|texture\..+)\.(webp|json)', n):
                         rel = os.path.relpath(os.path.join(d, n), folder).replace(os.sep, '/')
                         _keep_beside(os.path.join(d, n), folder, f'{PREVIOUS}/{SN.tag(last)}/{rel}')
-            shutil.rmtree(here)
+            osys.rmtree(here)
     ok, line = _cells_py(bundle, folder, workers, '--index')
     try:
         now = json.loads(_read(os.path.join(root, 'index.json'))).get('drawn')
@@ -1199,17 +1219,16 @@ def cells_differing(a, b, cell=128, origin=64, n=15):
     return [_cell_name(c, r) for c, r in sorted(hit, key=lambda t: (t[1], t[0]))]
 
 
-def wrapper_text(kind, folder, repo, nt=None):
+def wrapper_text(kind, folder, repo, cmd=False):
     """A sandbox's wrapper, `mg` (mapgen through the repository's mg, with REMAPSTER_SANDBOX set so `view` writes
     into the sandbox's views/), `mgpy` (Python with mapgen's packages)
     or `xi` (the sandbox's ximap.py, with REMAPSTER_REPO set so `map` can run the preview), each working from any
-    folder: a sh script, or on Windows a .cmd (SPEC 29)."""
-    nt = os.name == 'nt' if nt is None else nt
-    if nt:
+    folder: a sh script, which a session on Windows runs in Git Bash, or `cmd`: its .cmd twin, for PowerShell (SPEC 29)."""
+    if cmd:
         run = {'mg': f'set "REMAPSTER_SANDBOX={folder}"\r\ncall "{repo}\\mg.cmd" %*', 'mgpy': f'call "{repo}\\mgpy.cmd" %*',
                'xi': f'set "REMAPSTER_REPO={repo}"\r\ncall "{repo}\\mgpy.cmd" "{folder}\\ximap.py" %*'}[kind]
         return f'@echo off\r\nrem {WRAPPERS[kind]} (agent-in)\r\nsetlocal\r\n{run}\r\nexit /b %ERRORLEVEL%\r\n'
-    q = lambda p: "'" + p.replace("'", "'\\''") + "'"
+    q = lambda p: "'" + p.replace(os.sep, '/').replace("'", "'\\''") + "'"
     run = {'mg': f'REMAPSTER_SANDBOX={q(folder)}; export REMAPSTER_SANDBOX\nexec {q(repo + "/mg")} "$@"', 'mgpy': f'exec {q(repo + "/mgpy")} "$@"',
            'xi': f'REMAPSTER_REPO={q(repo)}; export REMAPSTER_REPO\nexec {q(repo + "/mgpy")} {q(folder + "/ximap.py")} "$@"'
            }[kind]
@@ -1221,10 +1240,10 @@ def _wrappers(folder, R, repo, placed, home):
     for kind in WRAPPERS:
         if kind == 'xi' and not R.in_px:
             continue
-        rel = kind + ('.cmd' if os.name == 'nt' else '')
-        with open(os.path.join(folder, rel), 'w', encoding='utf-8', newline='') as fh:
-            fh.write(wrapper_text(kind, os.path.abspath(home), os.path.abspath(repo)))
-        placed[rel] = None
+        for end in ('', '.cmd') if osys.WINDOWS else ('',):
+            with open(os.path.join(folder, kind + end), 'w', encoding='utf-8', newline='') as fh:
+                fh.write(wrapper_text(kind, os.path.abspath(home), os.path.abspath(repo), cmd=bool(end)))
+            placed[kind + end] = None
 
 
 def _seed_out(folder, R, placed, only_missing=False, leave=()):
@@ -1462,7 +1481,7 @@ def clear_torn(folder):
         for name in files:
             if re.search(r'.\.tmp\d+$', name):
                 os.chmod(d, 0o755)
-                os.remove(os.path.join(d, name))
+                osys.remove(os.path.join(d, name))
 
 
 def verify(folder, repo='.', pin=True, man=None, role=None):

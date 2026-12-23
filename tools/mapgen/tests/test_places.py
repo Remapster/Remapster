@@ -4,7 +4,6 @@ import contextlib
 import io
 import json
 import os
-import signal
 import subprocess
 import sys
 import tempfile
@@ -13,7 +12,8 @@ import time
 import unittest
 from unittest import mock
 
-from tools.mapgen import config as C, limits as L, places as PL, progress as P, run as U, session as SN, ui
+from tools.mapgen import config as C, limits as L, osys, places as PL, progress as P, run as U, session as SN, ui
+from tools.mapgen.tests import standin
 from tools.mapgen.tests import test_run as TR
 
 HOLD = """import sys, time
@@ -34,7 +34,10 @@ sys.exit(code)
 """
 
 
-def until(what, s=20):
+AT_ONCE = 8 if osys.WINDOWS else 2                  # seconds for a session that has nothing to do: its processes start slowly there
+
+
+def until(what, s=60 if osys.WINDOWS else 20):
     t0 = time.time()
     while time.time() - t0 < s:
         got = what()
@@ -55,7 +58,6 @@ def put(repo, **kw):
     os.replace(path + '.new', path)
 
 
-@unittest.skipUnless(os.name == 'posix', 'the places are flocks')
 class Places(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
@@ -197,13 +199,14 @@ class Runs(TR.Claude):
         for p in self.mgs:                                  # first: one that waits would start a session now
             p.kill()
             p.wait()
-            p.stdout.close()
+            for f in filter(None, (p.stdin, p.stdout)):
+                f.close()
         top = PL.folder(self.root)
         self.assertEqual(top, os.path.join(self.root, 'agents'))
         for x in PL.look(self.root)['working']:
             if x.get('session'):                            # the other tickets are of this process
                 with contextlib.suppress(ProcessLookupError):
-                    os.killpg(x['pid'], signal.SIGKILL)
+                    standin.kill(x['pid'])
         super().tearDown()
 
     def mg(self, root=None):
@@ -221,7 +224,7 @@ class Runs(TR.Claude):
         self.step(launcher=self.how)
         e = SN.last_run(self.b, 'surveyor')
         self.assertEqual([x['pid'] for x in PL.look(self.root)['working']], [e['pid']])
-        os.killpg(e['pid'], signal.SIGKILL)
+        standin.kill(e['pid'])
         until(lambda: self.at() == ([], []))
         os.remove(slow)
         self.step(launcher=self.how)                        # says it failed: no retries here
@@ -235,7 +238,7 @@ class Runs(TR.Claude):
         with open(exe) as fh:
             text = fh.read()
         with open(exe, 'w') as fh:
-            fh.write(text.replace('print(', "import subprocess; subprocess.Popen(['sleep', '20'], stdout=subprocess.DEVNULL)"
+            fh.write(text.replace('print(', "import subprocess; subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(20)'], stdout=subprocess.DEVNULL)"
                                   '\nprint(', 1))
         self.step(launcher=self.how)
         self.finished()
@@ -270,7 +273,7 @@ class Runs(TR.Claude):
         wait = next(x for x in SN.load(self.b)['steps'] if x['step'] == 'agent wait')
         e = SN.runs(self.b, 'surveyor')[0]
         self.assertGreaterEqual(wait['s'], 2)
-        self.assertLess(e['wall_s'], 2)                     # the wait is not the role's time
+        self.assertLess(e['wall_s'], AT_ONCE)                     # the wait is not the role's time
         self.assertIsNone(e.get('failed_launches'))
 
     def test_a_run_killed_while_it_waits_goes_on_later(self):
@@ -305,7 +308,7 @@ class Runs(TR.Claude):
         self.assertEqual([len(x) for x in self.at()], [2, 1])
         third, first = self.at()[1][0], PL.look(self.root)['working'][0]
         os.remove(slow)
-        os.killpg(first['pid'], signal.SIGKILL)
+        standin.kill(first['pid'])
         until(lambda: U._process(first['pid']) is None)
         PL.let_go(self.root, first['root'])                 # no `mapgen wait` there that would retry it
         self.assertEqual([p.wait(20) for p in ps], [0, 0, 0])
@@ -328,7 +331,7 @@ class Retries(Runs):
         """The session at work is killed, once it has its transcript."""
         until(lambda: U.transcript(SN.load(self.b)['roles']['surveyor']['session']))
         pid = self.e()['pid']
-        os.killpg(pid, signal.SIGKILL)
+        standin.kill(pid)
         until(lambda: U._process(pid) is None)
 
     def go_wait(self, repo=None):
@@ -342,7 +345,7 @@ class Retries(Runs):
     def waiter(self, name='other'):
         p = subprocess.Popen([sys.executable, '-c', HOLD, self.root, name], cwd=TR.REPO, stdin=subprocess.PIPE,
                              stdout=subprocess.PIPE, text=True)
-        self.addCleanup(lambda: (p.kill(), p.communicate()))
+        self.mgs.append(p)
         until(lambda: name in [x.get('map') for x in PL.look(self.root)['waiting']])
         return p
 
@@ -582,7 +585,7 @@ class Limits(Retries):
         self.step(launcher=self.how)
         self.finished()
         e = SN.runs(self.b, 'surveyor')[0]
-        self.assertLess(e['wall_s'], 2)
+        self.assertLess(e['wall_s'], AT_ONCE)
         self.assertGreater(next(x['s'] for x in SN.load(self.b)['steps'] if x['step'] == 'limit wait'), 2)
         with open(os.path.join(self.b.root, 'log.txt')) as fh:
             self.assertRegex(fh.read(), r'(?s)agent-limit .*until=.*agent-queue .*until=.*agent-wait .*what=limit')
@@ -593,7 +596,7 @@ class Limits(Retries):
         a, b = self.others(2)
         for o in (a, b):
             put(o.root, maxAgents=1)
-        lifts = self.limit(6)
+        lifts = self.limit(25 if osys.WINDOWS else 6)      # until all three wait
         self.step(launcher=self.how)
         self.finished()
         PL.limit_hit(self.root, L.account(), {'kind': '5-hour', 'model': None, 'reset': lifts})      # as its step will
@@ -606,7 +609,7 @@ class Limits(Retries):
         until(lambda: len(self.at()[1]) == 3)
         self.assertEqual(self.at()[1][0], os.path.abspath(self.b.root))
         for t in ts:
-            t.join(30)
+            t.join(60)
         for o in (self, a, b):
             until(lambda o=o: SN.is_done(o.b, 'surveyor'))
         self.assertEqual(self.met(), 1)
@@ -680,8 +683,8 @@ class Limits(Retries):
         self.assertEqual(len(self.calls()), 2)
 
     def test_the_progress_notes_pause(self):
-        with mock.patch.object(P, 'command', return_value=['sh', '-c', 'cat > /dev/null; echo \'' + json.dumps(
-                {'is_error': True, 'api_error': 'usage_limit_reached', 'result': "You\u2019ve hit it"}) + '\'; exit 1']):
+        with mock.patch.object(P, 'command', return_value=[sys.executable, '-c', 'import sys; sys.stdin.read(); print(sys.argv[1]); '
+                               'sys.exit(1)', json.dumps({'is_error': True, 'api_error': 'usage_limit_reached', 'result': "You\u2019ve hit it"})]):
             _, call = P.ask('surveyor', 'x', 'claude-haiku-5-5', self.root)
         self.assertEqual(call['hit'], {'kind': 'usage', 'model': None, 'reset': None})
         PL.limit_hit(self.root, L.account(), {'kind': 'Opus', 'model': 'Opus', 'reset': time.time() + 60})

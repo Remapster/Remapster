@@ -63,6 +63,7 @@ import time
 from typing import NamedTuple
 
 from . import notes as N
+from . import osys
 from .review import AGENTS as ROLES, CATEGORIES, SEVERITIES, cell_box
 
 FORMAT = 'remapster-findings/2'
@@ -103,7 +104,7 @@ def load(bundle):
     p = path(bundle)
     if not os.path.exists(p):
         return new(bundle.map)
-    with open(p, encoding='utf-8') as fh:
+    with osys.reading(p) as fh:
         doc = json.load(fh)
     bad = problems(doc)
     if bad:
