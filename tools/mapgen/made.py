@@ -29,6 +29,11 @@ CHANGES = ('--invert-grep', f'--grep=^{SAME}$')         # git log's options for 
 # A commit to the data stages' code whose message has this and zone numbers (`Mapgen-Output: changed 105 116`) changes the
 # output of those zones and of no other: the data of the others is not out of date for it.
 ONLY = 'Mapgen-Output: changed'
+# A commit whose message has this line gives maps another look from now on, and the editors want no finished map changed
+# for it (SPEC 39): a map composed before it stays as it is until it is drawn again, and is not out of date. For compose
+# alone; it says nothing about the data stages.
+NEW_LOOK = 'Mapgen-Output: new look, for maps drawn from now on'
+COMPOSE_CHANGES = (*CHANGES, f'--grep=^{NEW_LOOK}$')
 
 
 def path(bundle, stage):

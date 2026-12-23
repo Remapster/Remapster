@@ -63,13 +63,15 @@ In a zone with several maps your data and pictures show your map only. `--of zon
 
 ## The decor
 
-Put each thing in the group of its area and name its drawing layer: `water`, `landmarks` or `decorations`.
+Put each thing in the group of its area and name its drawing layer: `water`, `stairs`, `landmarks` or `decorations`.
 
-- Classes only from `tokens.css`, for dashes too. No inline styles, no floor or wall classes but `rm-f-floor_built` for a road in the open (L-05), and no id the drawing uses.
+- Classes only from `tokens.css`, for dashes too. No inline styles, no floor or wall classes; a road in the open has its own, `rm-f-road` (L-05), and no id the drawing uses.
 - A stencil is `<use href="#rm-tower" x=".." y=".." width=".." height=".."/>`. Width and height are its `size_px`; x and y are the position minus its `anchor_px`. In a group, make some 5 to 10 % larger or smaller, `anchor_px` with them (L-07).
-- **Water**: `brief.md` lists all that shows from above. Draw it within `water.webp`; it may run under its shore line. compose fades open sea.
+- **Water**: `brief.md` lists all that shows from above. Draw it within `water.webp`; it may run under its shore line. Open sea goes on past it to the edge of the map (S-05); compose fades it.
 - **Rooms** are empty when you get them; draw something in one where that helps.
-- compose leaves out a shape on a `stairs` or `doors` drawing layer, a tread or a door symbol, and your next round names each.
+- **Stairs** (F-08) are yours: the cartographer leaves plain floor. Look where the height map changes across floor with no wall between; lines across the climb in the texture mean stairs, none mean a ramp. Draw one `rm-s-stair` line per tread on `stairs`, from side to side, square to the climb, fanned where the flight bends. Leave out what lies under a bridge.
+- A one-way drop (E-09) gets the stencil `rm-one-way`, its anchor on the edge, turned with `transform="rotate(DEGREES X Y)"`.
+- compose leaves out a door symbol and whatever is on a `doors` drawing layer, and your next round names each.
 
 ## The labels
 

@@ -17,7 +17,7 @@ import numpy as np
 import shapely
 from PIL import Image
 from scipy import ndimage
-from shapely.geometry import box
+from shapely.geometry import LineString, box
 
 from tools.mapgen import compose, draw as D, imgio, osys, svgread as SR
 from tools.mapgen.bundle import Bundle, feature, zone_dir
@@ -37,7 +37,7 @@ RING = '<path id="wall.out" class="rm-m-wall_built" d="M20,20 L220,20 L220,120 L
 
 # A town street in two terraces split by a built wall at x = 120, a level-1 walkway over the west terrace with the
 # street edge under it hidden; a door, a tree and a building as drawings had before SPEC 18 gave them to the decorator;
-# the decorator's water, and the flight of steps and door the map no longer draws (2026-12-19).
+# the decorator's water and flight of steps, and a door the map no longer draws (2026-12-19).
 TERRACES = HEAD + f'''
 <g id="floor-L0">{FLOOR}</g>
 <g id="floor-L1"><path id="floor.walkway" class="rm-f-floor_built" d="M60,40 L80,40 L80,100 L60,100 Z"/></g>
@@ -231,12 +231,13 @@ class ComposeTests(unittest.TestCase):
             self.assertEqual(parent_id(root, el), group, el)
         self.assertEqual(by_id(root, 'walls.gen.hidden').get('stroke-dasharray'), '1 1.5')
         self.assertEqual(by_id(root, 'context.fills').get('opacity'), str(TOKENS['fills']['context']['opacity']))
-        for el in ('door.1', 'door.2', 'flight.gate', 'tread.1'):                 # no door symbols, no stairs
+        for el in ('door.1', 'door.2'):                                          # no door symbols; their group stays, empty
             self.assertIsNone(by_id(root, el), el)
-        for group in ('buildings.gen.doors', 'steps.gen.stairs'):                # their groups stay, empty
-            self.assertEqual(len(by_id(root, group)), 0, group)
+        self.assertEqual(len(by_id(root, 'buildings.gen.doors')), 0)
+        self.assertEqual(parent_id(root, 'flight.gate'), 'steps.gen.stairs')
+        self.assertEqual(by_id(root, 'tread.1').get('class'), 'rm-m-stair')       # an older decor's step, thin and faint
         info = b.read_json('compose', 'compose.json')
-        self.assertEqual(info['decor_skipped'], ['drawing.svg doors', 'stairs', 'doors'])
+        self.assertEqual(info['decor_skipped'], ['drawing.svg doors', 'doors'])
         self.assertNotIn('ramps', info['tone'])
         layers = [el.get('id') for el in root if compose.is_layer(el)]
         self.assertEqual(layers.index('shading'), layers.index('terrain') + 1)        # tone over the floor fill
@@ -272,7 +273,7 @@ class ComposeTests(unittest.TestCase):
         png = os.path.join(b.zone, 'map.png')
         west, east = lum(png, 100, 106), lum(png, 160, 106)
         self.assertGreater(east, west + 10)
-        self.assertAlmostEqual(lum(png, 117.5, 106), west, delta=2)
+        self.assertLess(lum(png, 117.5, 106), west - 5)                  # the shadow at the foot (H-06), on the low side only
         self.assertAlmostEqual(lum(png, 122.5, 106), east, delta=2)
         info = b.read_json('compose', 'compose.json')
         self.assertEqual(info['tone']['isoband_regions'], 0)
@@ -309,18 +310,79 @@ class ComposeTests(unittest.TestCase):
         for gone in ('wall.step', 'flight', 'up'):
             self.assertIsNone(by_id(root, gone), gone)
 
+    def test_the_lines_round_what_nobody_can_reach_are_half_as_strong(self):
+        """`data-unreached` (style guide F-03): lines at half their opacity, the floor as it is, a natural wall too."""
+        drawing = PLAIN.replace('<g id="walls">', '<g id="walls"><path id="yard" class="rm-m-wall_built" data-unreached="1" '
+                                'd="M30,45 L40,45"/><path id="rock" class="rm-m-wall" data-unreached="1" d="M60,45 L90,45"/>')
+        decor = (HEAD + '<g id="landmarks"><g id="isle" data-unreached="1"><path id="isle.hut" class="rm-f-building rm-m-building" '
+                 'd="M30,30 L40,30 L40,40 Z"/><path id="isle.line" class="rm-m-trail" d="M30,50 L40,50"/></g></g></svg>')
+        b = self.repo.bundle(drawing, {0: street(lambda x, y: np.zeros_like(x))}, decor=decor)
+        root = parse(compose.build(b, self.repo.root))
+        self.assertEqual(b.read_json('compose', 'compose.json')['unreached'], 3)
+        halves = [e for e in root.iter() if e.get('data-unreached') and e.get('id') in ('yard', 'rock')]
+        self.assertEqual(len(halves), 2)
+        for e in halves:                                       # a tapered wall is a group: its shapes carry it
+            self.assertEqual({s.get('opacity') for s in e.iter() if s.tag.endswith('path')}, {'0.5'})
+        self.assertEqual(by_id(root, 'isle.hut').get('style'), 'stroke-opacity:0.5')
+        self.assertIsNone(by_id(root, 'isle.hut').get('opacity'))
+        self.assertEqual(by_id(root, 'isle.line').get('opacity'), '0.5')
+        self.assertIsNone(by_id(root, 'wall.out').get('opacity'))
+
+    def test_a_natural_wall_covers_the_edge_of_its_floor(self):
+        """Style guide W-01: the wobbling line lies over the edge of the floor all along, so nothing straight shows
+        beside it."""
+        line = LineString([(20, 20), (90, 26), (160, 18), (220, 40)])
+        for seed in 'abcdefgh':
+            band = shapely.union_all([shapely.make_valid(shapely.Polygon(p)) for p, _ in SR.path_rings(
+                D.wobble_d(list(line.coords), TOKENS, seed))])
+            self.assertLess(line.difference(band.buffer(0.02)).length, 0.3, seed)      # a hair at its ends
+
+    def test_a_road_lies_under_the_tone_in_the_open(self):
+        decor = HEAD + ('<g id="decorations"><path id="road" class="rm-f-floor_built" d="M30,60 L200,60 L200,66 L30,66 Z"/>'
+                        '</g></svg>')
+        for theme, group, cls in (('field', 'terrain.gen.roads', 'rm-f-road'), ('town', 'terrain.gen.roads', 'rm-f-road'),
+                                  ('town', 'decorations.gen.decor', 'rm-f-floor_built')):      # the class until 2026-12-23
+            decor = decor.replace('rm-f-floor_built', cls).replace('rm-f-road', cls)
+            b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=decor, theme=theme)
+            root = parse(compose.build(b, self.repo.root))
+            self.assertEqual((parent_id(root, 'road'), by_id(root, 'road').get('class')), (group, cls))
+        order = [g.get('id') for g in by_id(root, 'terrain.gen')]
+        self.assertLess(order.index('terrain.gen.roads'), order.index('terrain.gen.tone'))
+
+    def test_open_sea_fades_at_the_edge_and_far_from_the_floor(self):
+        """Style guide S-05: water that reaches the square edge of the map is sea; a lake keeps its strength."""
+        sea = '<path id="sea" class="rm-f-water" d="M0,140 L512,140 L512,512 L0,512 Z"/>'
+        lake = '<path id="lake" class="rm-f-water" d="M300,20 L340,20 L340,60 L300,60 Z"/>'
+        grey = compose.sea_fade(self.water(sea + lake), box(20, 20, 220, 120), TOKENS)
+        at = lambda x, y: grey[int(y * 2), int(x * 2)] / 255
+        self.assertGreater(at(120, 150), 0.99)                 # beside the floor
+        self.assertGreater(at(120, 150), at(120, 300) + 0.1)   # farther out
+        self.assertGreater(at(120, 300), at(120, 430) + 0.1)
+        self.assertLess(at(120, 510), 0.05)                    # at the edge of the map
+        self.assertEqual(at(320, 40), 1)
+        self.assertGreater(at(470, 470), TOKENS['fills']['water']['sea']['far_share'] - 0.02)
+        self.assertIsNone(compose.sea_fade(self.water(lake), box(20, 20, 220, 120), TOKENS))
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=decor('', sea))
+        root = parse(compose.build(b, self.repo.root))
+        self.assertEqual(by_id(root, 'water.gen.fill').get('mask'), 'url(#rm-sea-fade)')
+        self.assertTrue(b.read_json('compose', 'compose.json')['sea'])
+
+    @staticmethod
+    def water(shapes):
+        from lxml import etree
+        return {'water': list(etree.fromstring(decor('', shapes))[0])}
+
     def test_terraces_joined_by_stairs(self):
-        """The map draws no stairs (2026-12-19): a decorator's flight between two terraces with no wall between them
-        is skipped and adds no ramp. The terraces share one tone region, and each keeps its own tone."""
+        """A decorator's flight between two terraces with no wall between them is drawn (2026-12-23) and adds no ramp. The terraces share one tone region, and each keeps its own tone."""
         h = street(lambda x, y: np.clip((x - 110) * 0.6, 0, 6))
         b = self.repo.bundle(STAIR_JOIN, {0: h}, decor=JOIN_FLIGHT)
         root = parse(compose.build(b, self.repo.root))
         info = b.read_json('compose', 'compose.json')
-        self.assertEqual(info['decor_skipped'], ['stairs'])
+        self.assertEqual(info['decor_skipped'], [])
         self.assertNotIn('ramps', info['tone'])
         self.assertEqual(info['tone']['regions'], 1)
         self.assertIsNone(root.find('.//{http://www.w3.org/2000/svg}linearGradient'))
-        self.assertEqual(len(by_id(root, 'steps.gen.stairs')), 0)
+        self.assertEqual(len(by_id(root, 'steps.gen.stairs')), 1)
         png = os.path.join(b.zone, 'map.png')
         self.assertGreater(lum(png, 180, 70), lum(png, 60, 70) + 10)
 
@@ -360,22 +422,38 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(compose.cliffs(h, inside, 1.0)[:, 2].tolist(), [False, True, False])
 
     def test_field(self):
-        """A 6-yalm natural drop in a field: isobands and the hillshade, the natural wall wobbled."""
+        """A 6-yalm natural drop in a field: the natural wall wobbled, and no light on slopes (H-03)."""
         b = self.repo.bundle(FIELD, {0: street(lambda x, y: np.where(y < 70, 6.0, 0.0))}, theme='field')
         root = parse(compose.build(b, self.repo.root))
         self.assertEqual(by_id(root, 'cliff').get('class'), 'rm-f-ink')          # wobbled natural wall
-        self.assertGreater(len(set(tone_fills(root))), 1)                        # isobands
-        self.assertIsNotNone(by_id(root, 'hillshade'))
+        self.assertGreater(len(by_id(root, 'rm-tone-light')), 1)                 # isobands
+        self.assertIsNone(by_id(root, 'hillshade'))
+        self.assertEqual([el.get('id') for el in by_id(root, 'shading.gen')], ['shading.gen.tone', 'shading.gen.drops'])
 
-    def test_no_drop_shadow_and_an_old_one_goes(self):
-        """The owner's decision of 2026-12-17: no shadow under a steep fall, in towns or fields, and a map composed
-        with one loses it when it is composed again."""
+    def test_lower_ground_in_the_open_is_no_darker(self):
+        """shading.height.darker (a proposal of 2026-12-23): in a field the floor below the main floor keeps its colour, in
+        a town it is darkened, natural ground less far than laid floor, as it is darker already."""
+        low = lambda x, y: np.where(y < 40, -40.0, 0.0)
+        ground = FIELD.replace('d="M20,70 L220,70"', 'd="M20,40 L220,40"')
+        root = parse(compose.build(self.repo.bundle(ground, {0: street(low)}, theme='field'), self.repo.root))
+        self.assertEqual(set(tone_fills(root)), {'#ffffff'})
+        both = ground.replace('<g id="floor-L0">', '<g id="floor-L0"><path class="rm-f-floor_built" d="M20,20 L120,20 L120,120 L20,120 Z"/>'
+                              ).replace('M20,20 L220,20 L220,120 L20,120', 'M120,20 L220,20 L220,120 L120,120')
+        root = parse(compose.build(self.repo.bundle(both, {0: street(low)}, theme='dungeon'), self.repo.root))
+        tones = {el.get('id'): el.get('fill') for el in by_id(root, 'tone')}
+        laid, natural = (next(v for k, v in tones.items() if '.b-' in k and k.endswith('.natural') == wild) for wild in (False, True))
+        self.assertLess(compose.luminance(compose.hex_rgb(laid)), compose.luminance(compose.hex_rgb(natural)))
+        self.assertNotEqual(natural, '#ffffff')
+
+    def test_no_shadow_where_no_line_is_and_an_old_one_goes(self):
+        """A steep fall with no line drawn along it has no shadow, in towns or fields, and a map composed with that of
+        before 2026-12-17 loses it when it is composed again."""
         from lxml import etree
         for theme in ('town', 'field'):
             b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.where(x < 120, 6.0, 0.0))}, theme=theme)
             svg = compose.build(b, self.repo.root)
             root = parse(svg)
-            self.assertIsNone(by_id(root, 'shading.gen.drop'))
+            self.assertIsNone(by_id(root, 'drops'))
             old = etree.SubElement(by_id(root, 'shading.gen'), f'{{{compose.NS["svg"]}}}g', id='shading.gen.drop')
             etree.SubElement(old, f'{{{compose.NS["svg"]}}}image', id='drop.L0', href='data:image/png;base64,')
             etree.ElementTree(root).write(svg, xml_declaration=True, encoding='UTF-8')
@@ -489,7 +567,7 @@ class ComposeTests(unittest.TestCase):
         paper = compose.hex_rgb(pal['paper']['value'])
         water = max(compose.luminance(paper * (1 - pal[k]['opacity']) + compose.hex_rgb(pal[k]['value']) * pal[k]['opacity'])
                     for k in ('water', 'water_city'))
-        for fills in (('floor_built',), ('floor_built', 'floor_field')):
+        for fills in compose.FILLS.values():
             for bands in (5, 12):
                 lum = []
                 for b in range(0, -bands, -1):
@@ -534,7 +612,7 @@ class ComposeTests(unittest.TestCase):
     def fade_of(self, drawing=PLAIN, water=None, heights=None, theme='town', landmarks=''):
         """(the composed root, the grey of its water mask at a map point) with this water in decor.svg."""
         dec = decor('', water).replace('<g id="landmarks"/>', f'<g id="landmarks">{landmarks}</g>') if water else None
-        b = self.repo.bundle(drawing, {0: street(lambda x, y: np.zeros(x.shape))}, decor=dec, theme=theme)
+        b = self.repo.bundle(drawing, heights or {0: street(lambda x, y: np.zeros(x.shape))}, decor=dec, theme=theme)
         root = parse(compose.build(b, self.repo.root))
         mask = by_id(root, 'rm-water-fade')
         return root, lambda u, v: 255 if mask is None else grey_at(mask.find(f'{{{compose.NS["svg"]}}}image'), u, v)
@@ -582,6 +660,67 @@ class ComposeTests(unittest.TestCase):
         ends = [x for ln in SR.lines_of(SR.element_rings(by_id(root, 'context.sides'))) for x, y in ln.coords if y < 61]
         self.assertGreater(min(ends), 298)                                       # the walled side gets no second line
 
+    def test_the_way_to_the_residential_area_has_the_wall_s_thickness(self):
+        """E-07: its sides are drawn as the wall they join, not as thin sides."""
+        way = '<g id="context"><path id="way" class="rm-f-floor_built" d="M220,60 L300,60 L300,80 L220,80 Z"/></g>'
+        b = self.repo.bundle(PLAIN.replace('<g id="walls">', way + '<g id="walls">'), {0: street(lambda x, y: 0 * x)})
+        frame = b.frame()
+        sides = [LineString([(220, 60), (300, 60)]), LineString([(20, 300), (90, 300)])]
+        drawing = compose.Drawing(b.zone + '/drawing.svg', self.repo.root)
+        for role, thick in (('residential', 1), ('zone', 0)):
+            with mock.patch.object(type(b), 'read_features', return_value=[feature('exit-1', 'exit', box(218, 60, 222, 80), role=role)]):
+                rest, text = compose.home_sides(sides, drawing, b, frame, TOKENS)
+            self.assertEqual((len(rest), text.count('rm-m-wall_built')), (2 - thick, thick), role)
+
+    def test_a_slope_line_is_a_brush_stroke(self):
+        """H-03: one filled outline, thin at both ends, at the token's strength, and no wall: no shadow, no split tone."""
+        from lxml import etree
+        slope = PLAIN.replace('</svg>', '<g id="slopes"><path id="ledge-7" data-name="hill" class="rm-m-slope" d="M60,80 Q100,40 140,80"/></g></svg>')
+        h = {0: street(lambda x, y: x / 20)}
+        root, _ = self.fade_of(slope, heights=h)
+        g = by_id(root, 'ledge-7')
+        self.assertEqual((parent_id(root, 'ledge-7'), g.get('opacity'), g.get('data-name')), ('steps.gen.slopes', '0.4', 'hill'))
+        (pts, closed), = SR.element_rings(g[0])
+        self.assertTrue(closed)
+        n = len(pts) // 2
+        wide = [math.dist(pts[i], pts[-1 - i]) for i in range(n)]
+        self.assertAlmostEqual(max(wide), 0.5, delta=0.02)
+        self.assertLess(max(wide[0], wide[-1]), 0.25)
+        way = np.degrees(np.unwrap(np.arctan2(*np.diff(np.array(pts[1:n - 1]), axis=0).T[::-1])))
+        self.assertLess(np.abs(np.diff(way)).max(), 8)                           # a curve, no corners
+        plain, _ = self.fade_of(PLAIN, heights=h)
+        for gid in ('shading.gen', 'walls.gen'):
+            self.assertEqual(etree.tostring(by_id(root, gid)), etree.tostring(by_id(plain, gid)))
+
+    def test_a_lower_room_is_dashed_only_under_the_upper_one(self):
+        """R-04: the parts of the lower outline inside the upper room, whose doors are open, are dashed; the rest is
+        solid. A nook elsewhere in the upper outline's element covers nothing between."""
+        up = '<path id="up" class="rm-m-detail" d="M50,60 L40,60 L40,30 L90,30 L90,60 L60,60 M150,30 L160,30 L160,40 L150,40"/>'
+        low = '<path id="low" data-sub-area="7" class="rm-m-room_below" d="M130,70 L130,45 L70,45 L70,80 L130,80 L130,76"/>'
+        for text, dashed in ((up + low, 35.0), (low, 0.0)):
+            root, _ = self.fade_of(PLAIN.replace('<g id="walls">', f'<g id="interiors">{text}</g><g id="walls">'))
+            g = by_id(root, 'low')
+            got = {c.get('class'): sum(ln.length for ln in SR.lines_of(SR.element_rings(c))) for c in g}
+            self.assertEqual(g.get('data-sub-area'), '7')
+            self.assertAlmostEqual(got.get('rm-m-room_below', 0), dashed, delta=0.6)
+            self.assertAlmostEqual(sum(got.values()), 184, delta=0.1)            # nothing is lost
+        self.assertEqual(list(got), ['rm-m-detail'])
+
+    def test_paper_shines_through_round_symbols(self):
+        """L-06: a mask of half strength on floor, water, tones and fills, on no line."""
+        deco = ('<g id="decorations"><use id="oak" href="#rm-tree" x="100" y="60" width="11" height="13"/>'
+                '<path id="farm" class="rm-f-vegetation rm-m-decoration" d="M90,50 L130,50 L130,90 L90,90 Z"/></g>')
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: x / 20)}, decor('', POND).replace('<g id="decorations"/>', deco))
+        root = parse(compose.build(b, self.repo.root))
+        im = by_id(root, 'rm-halo').find(f'{{{compose.NS["svg"]}}}image')
+        self.assertAlmostEqual(grey_at(im, 105.5, 66), 255 * (1 - TOKENS['halo']['strength']), delta=2)
+        self.assertEqual(grey_at(im, 60, 60), 255)
+        masked = {e.get('id') for e in root.iter() if e.get('mask') == 'url(#rm-halo)'}
+        self.assertLessEqual({'terrain.gen.walkable-L0', 'farm.fill'}, masked)
+        self.assertFalse([m for m in masked if m.startswith(('walls', 'steps', 'labels', 'grid'))])
+        line = by_id(root, 'farm')
+        self.assertEqual((line.get('class'), line.get('mask')), ('rm-m-decoration', None))
+
     def test_a_scrap_of_context_is_no_way(self):
         root, _ = self.fade_of(PLAIN.replace('<g id="walls">', '<g id="context"><path class="rm-f-floor_built" '
                                              'd="M220,60 L224,60 L224,80 L220,80 Z"/></g><g id="walls">'))
@@ -596,11 +735,11 @@ class ComposeTests(unittest.TestCase):
                                'class="rm-m-trail" d="M220,60 L260,60 M220,80 L260,80"/></g></svg>')
         self.assertEqual((parent_id(root, 'passage'), by_id(root, 'passage').get('class')),
                          ('terrain.gen.walkable-L0', 'rm-f-paper'))
-        clip = shapely.Polygon(SR.element_rings(by_id(root, 'rm-clip-tone')[0])[0][0])       # no tone and no hillshade on it
+        clip = shapely.Polygon(SR.element_rings(by_id(root, 'rm-clip-tone')[0])[0][0])       # no tone on it
         whole = shapely.Polygon(SR.element_rings(by_id(root, 'rm-clip-floor')[0])[0][0])
         self.assertTrue(whole.contains(shapely.Point(240, 70)))
         self.assertFalse(clip.contains(shapely.Point(240, 70)))
-        shaded = [e for e in root.iter() if isinstance(e.tag, str) and e.get('id') in ('tone', 'tone.light', 'hillshade')]
+        shaded = [e for e in root.iter() if isinstance(e.tag, str) and e.get('id') in ('tone', 'tone.light')]
         self.assertTrue(shaded)
         self.assertEqual({e.get('clip-path') for e in shaded}, {'url(#rm-clip-tone)'})
         self.assertIsNone(by_id(self.fade_of(PLAIN)[0], 'rm-clip-tone'))
@@ -672,12 +811,37 @@ class ComposeTests(unittest.TestCase):
         agent = doc['generated'][1]
         self.assertNotIn('note', agent)
         self.assertEqual(agent['source']['rule'], 'mapgen.agent')
-        self.assertEqual(parent_id(root, 'agent:square'), 'labels.gen')
+        self.assertEqual(parent_id(root, 'agent:square'), 'labels.on-tint')      # on laid floor
+        order = [e.get('id') for e in by_id(root, 'labels.gen')]                 # leaders, the glow, the texts
+        self.assertEqual(order[-3:], ['labels.on-tint', 'labels.glow', 'labels.text'])
+        self.assertEqual({e.tag.rpartition('}')[2] for e in by_id(root, 'labels.text')}, {'text'})
+        self.assertIsNotNone(by_id(root, 'rm-label-glow'))
         self.assertEqual([t.text for t in by_id(root, 'agent:square')], ['Upper', 'Terrace'])
         self.assertEqual(''.join(by_id(root, 'exit:z1').itertext()), 'Way out')       # override merged
         compose.build(b, self.repo.root)
         with open(self.repo.in_zones('ornaments.json')) as fh:
             self.assertEqual(len(json.load(fh)['generated']), 2)
+
+    def test_a_label_on_a_tint_has_a_mask_and_one_on_paper_a_glow(self):
+        """N-09: by what lies under most of its text. Never both; gold counts as paper; covered ways are paper."""
+        at = {'paper': (400, 300), 'gold': (400, 200), 'water': (320, 420), 'floor': (120, 70), 'mostly-floor': (205, 100), 'mostly-paper': (238, 40)}
+        labels = [{'id': i, 'type': 'place', 'anchor': {'map': list(p)}, 'label': {'text': 'Mmmmmmmm'}, 'note': 'brief: x'} for i, p in at.items()]
+        self.repo.settings()
+        self.repo.ornaments({**self.ornament_doc(), 'generated': []})
+        dec = decor('', '<path id="lake" class="rm-f-water" d="M260,390 L400,390 L400,450 L260,450 Z"/>').replace(
+            '<g id="landmarks"/>', '<g id="landmarks"><path id="hall" class="rm-f-building" d="M350,180 L450,180 L450,220 L350,220 Z"/></g>')
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros(x.shape))}, decor=dec, labels=labels)
+        root = parse(compose.build(b, self.repo.root))
+        for i in at:
+            on = 'labels.on-tint' if i in ('water', 'floor', 'mostly-floor') else 'labels.text'
+            self.assertEqual(parent_id(root, f'agent:{i}'), on, i)
+        self.assertEqual(by_id(root, 'labels.glow').get('href'), '#labels.text')
+        im = by_id(root, 'rm-halo').find(f'{{{compose.NS["svg"]}}}image')
+        a = image_of(im)[..., 0]
+        least = lambda p: a[int((p[1] - 8) * 4):int((p[1] + 8) * 4), int((p[0] - 12) * 4):int((p[0] + 12) * 4)].min()
+        self.assertAlmostEqual(int(least(at['water'])), 255 * (1 - TOKENS['halo']['strength']), delta=2)
+        self.assertEqual((least(at['paper']), least(at['gold'])), (255, 255))
+        self.assertFalse([e.get('id') for e in root.iter() if e.get('mask') == 'url(#rm-halo)' and (e.get('id') or '').startswith(('labels', 'walls'))])
 
     def test_exit_labels_from_labels_json(self):
         """Plan E: the decorator places the exit labels. An exit entry of labels.json (the generated id) replaces the
@@ -826,7 +990,8 @@ class ShadingTests(unittest.TestCase):
         again, made = self.compose()
         self.assertFalse(made)
         self.assertEqual(again, first)
-        self.assertIn(b'id="hillshade"', again)
+        self.assertIn(b'id="ground.edge"', again)
+        self.assertIn(b'id="drops"', again)
         with open(self.b.path('log.txt')) as fh:
             self.assertEqual([' shading=kept' in ln for ln in fh.read().splitlines()], [False, True])
 
@@ -873,11 +1038,11 @@ class ShadingTests(unittest.TestCase):
             fh.write('\n')
         self.assertNotEqual(self.key(), before)
         tokens = compose.load_tokens(REPO)
-        tokens['shading']['hillshade']['opacity'] = 0.5
+        tokens['ground_edge']['width_px'] = 50
         self.assertNotEqual(self.key(tokens=tokens), self.key())
 
     def test_changed_code_is_a_miss(self):
-        """compose.py, a module it imports (and one that imports), heights.py: each changes the key."""
+        """compose.py, a module it imports (and one that imports), relief.py: each changes the key."""
         code = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, code)
         for p in glob.glob(os.path.join(compose.CODE, '*.py')):
@@ -886,7 +1051,7 @@ class ShadingTests(unittest.TestCase):
             compose.shading_code.cache_clear()
             self.addCleanup(compose.shading_code.cache_clear)
             keys = [self.key()]
-            for name in ('compose.py', 'tone.py', 'layout.py', 'heights.py'):
+            for name in ('compose.py', 'tone.py', 'layout.py', 'relief.py'):
                 with open(os.path.join(code, name), 'a') as fh:
                     fh.write('\n# changed\n')
                 compose.shading_code.cache_clear()
@@ -1119,25 +1284,6 @@ class SpeedTests(unittest.TestCase):
         want = ndimage.distance_transform_edt(left) >= compose.SIDE_PX
         self.assertTrue(np.array_equal(ndimage.binary_erosion(left, compose.SIDE_DISC), want))
 
-    def test_hillshade_fills_only_what_shows(self):
-        """The gaps are filled within 2 * RIM px of the floor alone: there the picture is what a fill of the whole
-        window gives, short of its last px, and beyond it one grey."""
-        from tools.mapgen.heights import hillshade as hs
-        size = 900
-        h = np.where(self.known, ndimage.gaussian_filter(self.a, 3) * 40, np.nan)[:size, :size].astype(np.float32)
-        heights = mock.Mock(h={0: h}, size=size)
-        floor = box(80, 90, 260, 300).union(box(300, 320, 340, 360))
-        win, got = compose.hillshade(floor, heights, {'s': 1.0})
-        known = np.isfinite(h)
-        r, c, r1, c1 = compose.nearest_at(known, ~known)
-        full = np.where(known, h, 0).astype(np.float32)
-        full[r, c] = h[r1, c1]
-        want = hs(full[win], size / 512.0)
-        mask = compose.poly_part(floor, size, win)[1]
-        shows = compose.grow(mask, 2 * compose.RIM - 1)
-        self.assertTrue(np.array_equal(got[shows], want[shows]))
-        self.assertFalse(got[~compose.grow(mask, 2 * compose.RIM)].any())
-
     def test_grow(self):
         for r in (1, 2.4, 6):
             want = ndimage.distance_transform_edt(~self.known) <= r
@@ -1286,6 +1432,15 @@ class LabelTests(unittest.TestCase):
         self.assertIn('M100.00,98.00 L100.00,88.00', s)                         # 270 degrees points up the map
         field = D.label_svg({**o, 'style': 'label.exit.field'}, self.fr, TOKENS, lambda z: '')
         self.assertIn(f'style="fill:{TOKENS["palette"]["label_exit_field"]["value"]}"', field)
+
+    def test_the_residential_arrow_is_small_and_blue(self):
+        o = {'id': 'exit:r', 'type': 'exit', 'anchor': {'map': [200, 200]},
+             'label': {'text': 'Residential Area', 'wrap': 12, 'offset': [0, 48], 'align': 'center'},
+             'arrow': {'angle': 90, 'length': 21, 'gap': 23}}
+        for style, end, blue in (('label.exit.residential', 235, 2), ('label.exit', 244, 0)):
+            svg = D.label_svg({**o, 'style': style}, self.fr, TOKENS, lambda z: '')
+            self.assertIn(f'L200.00,{end:.2f}"', svg)
+            self.assertEqual(svg[svg.index('.arrow'):].count('label_residential'), blue, style)
 
     def test_label_box(self):
         o = {'id': 'a', 'type': 'place', 'anchor': {'map': [100, 100]}, 'label': {'text': 'Square', 'align': 'left'}}

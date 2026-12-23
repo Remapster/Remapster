@@ -155,15 +155,15 @@ XLINK = '{http://www.w3.org/1999/xlink}href'
 SHAPES = ('path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse', 'use')
 CELL, ORIGIN, CELLS = 128, 64, 15                 # the map's grid in px: cell side, first line, cells a side
 FLOOR_LAYER = re.compile(r'floor-L\d+$')
-DRAWING_LAYERS = ('context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations')
-DECOR_LAYERS = ('water', 'landmarks', 'decorations')
-DECOR_DROPPED = ('stairs', 'doors')               # older decor files: the map draws no stairs or door symbols now
+DRAWING_LAYERS = ('context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'slopes', 'doors', 'decorations')
+DECOR_LAYERS = ('water', 'stairs', 'landmarks', 'decorations')
+DECOR_DROPPED = ('doors',)                        # older decor files: the map draws no door symbols now
 AREA_LAYERS = ('interiors', 'context', 'water')   # closed shapes there are areas, whatever their class
 # The labels as compose draws them (tools/mapgen/draw.py and assets/style/tokens.json, which the tests compare with):
 # the class of each type or style, its font size and sub-line size in px, and the average glyph width in font sizes.
 LABEL_SIZE = {'zone_title': (38, None), 'nation': (52, None), 'exit': (42, 28), 'exit_city': (48, None),
-              'area': (34, None), 'building': (34, None), 'region': (30, None), 'door': (28, None),
-              'water': (30, None), 'sea': (32, None), 'grid': (24, None)}
+              'area': (36, None), 'building': (34, None), 'region': (32, None), 'door': (26, None),
+              'water': (28, None), 'sea': (32, None), 'grid': (24, None)}
 STYLE_CLASS = {'label.exit': 'exit', 'label.exit.city': 'exit_city', 'label.exit.field': 'exit',
                'label.exit.residential': 'exit'}
 TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door', 'building': 'building',
@@ -189,7 +189,7 @@ ITALIC_CLASSES, UPPER_CLASSES = ('area', 'region', 'door', 'water'), ('zone_titl
 SEA_SPACING = 1.2                # em between the letters of a sea's name (assets/style/tokens.json)
 LABEL_CLEAR = 3.0               # px a label's text keeps from walls, room outlines and decoration, or it is NOT OK
 FRAME, FRAME_MARGIN = (64, 1984), 4.0    # the grid frame in px, and what a label keeps inside it
-CLEAR_LAYERS = ('walls', 'interiors', 'buildings', 'decorations', 'landmarks')
+CLEAR_LAYERS = ('walls', 'slopes', 'interiors', 'buildings', 'decorations', 'landmarks')
 WATER_TYPES = ('water_name', 'sea')     # labels that belong on water
 DROPS_TOP = 40                  # finish: the drops it prints beside walked floor, and elsewhere
 LEVEL_EM = 0.35                 # how far round the text's middle a leader may meet it, in font sizes
@@ -931,7 +931,9 @@ def compose_refuses(d, el):
                    f'line\'s id (wall-t3f9a, cut: wall-t3f9a.1)')
     if layer is not None and not (FLOOR_LAYER.match(layer) or layer in DRAWING_LAYERS):
         out.append(f'{name}: data-layer is floor-L0, floor-L1, ..., context or interiors for a floor, walls or '
-                   f'walls-hidden for a wall or ledge, not {layer}')
+                   f'walls-hidden for a wall or ledge, slopes for the line north of a gradual slope, not {layer}')
+    if (layer == 'slopes') != ('rm-s-slope' in (el.get('class') or '').split()):
+        out.append(f'{name}: the line north of a gradual slope has data-layer="slopes" and the class rm-s-slope; a wall or ledge has neither')
     for x in el.iter():
         if x is not el and isinstance(x.tag, str) and x.get('data-layer'):
             out.append(f'{name}: data-layer goes on the element directly in the area group')

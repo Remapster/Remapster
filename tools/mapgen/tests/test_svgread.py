@@ -36,6 +36,10 @@ class UsePointTests(unittest.TestCase):
         self.assertAlmostEqual(p.y, 10.0)
         p = SR.use_point(self.el(x=1, y=2, transform='translate(5, 6)'))
         self.assertEqual((p.x, p.y), (6.0, 8.0))
+        p = SR.use_point(self.el(x=-210, y=40, transform='scale(-1 1)'), (10, 5))        # a mirrored tree (L-07)
+        self.assertEqual((p.x, p.y), (200, 45))
+        p = SR.use_point(self.el(x=0, y=0, transform='translate(200 45) scale(-1.1 1.1)'))
+        self.assertEqual((p.x, p.y), (200, 45))
 
     def test_door_anchor_from_tokens(self):
         repo = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))

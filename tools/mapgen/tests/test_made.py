@@ -135,8 +135,15 @@ class Unchanged(Base):
         self.assertTrue(was)
         self.change('moved = 1\n', f'Files move\n\n{MADE.SAME}', 3600)
         self.assertEqual(XR.code_time(place, ['code/compose.py']), was)
-        self.change('y = 2\n', 'a real change', 7200)
+        self.change('look = 2\n', f'Darker ground\n\n{MADE.NEW_LOOK}\n\nCo-Authored-By: x <x@x>', 5400)
+        self.assertEqual(XR.code_time(place, ['code/compose.py'], MADE.COMPOSE_CHANGES), was)      # finished maps stay
         self.assertGreater(XR.code_time(place, ['code/compose.py']), was)
+        self.change('y = 2\n', 'a real change', 7200)
+        self.assertGreater(XR.code_time(place, ['code/compose.py'], MADE.COMPOSE_CHANGES), was)
+
+    def test_a_new_look_says_nothing_about_the_data(self):
+        self.change('look = 2\n', f'Darker ground\n\n{MADE.NEW_LOOK}', 60)
+        self.assertEqual(self.late(), ['changed frame.py'])
 
 
 class Checked(Base):
