@@ -1997,6 +1997,8 @@ def _check_handoff(entries, p):
                              f'{{"sub_area": 456}} or {{"feature": "_6j0"}}')
         if 'box' in f.get('applies_to', {}) and not is_box(f['applies_to']['box']):
             raise SystemExit(f'{p}: {f["id"]}: the box must be four numbers, [u0, v0, u1, v1] in px')
+        if f.get('meant', False) not in (True, False):
+            raise SystemExit(f'{p}: {f["id"]}: meant must be true or false')
         to = f.get('for')
         to = [to] if isinstance(to, str) else to
         if to is not None and not (isinstance(to, list) and all(x in readers for x in to)):

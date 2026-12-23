@@ -81,7 +81,7 @@ Put each thing in the group of its area and name its drawing layer: `water`, `la
 
 If the floorplan is wrong, do not draw over it. Write it in `handoff.json` `for` the `cartographer`; the reviewer reads it and decides. Put there too what the reviewer could take for a mistake, such as a known difference from the game's map.
 `[{"id": "wall-across-path", "for": ["cartographer"], "text": "...", "applies_to": {"box": [880, 1010, 960, 1060]}}]`
-`applies_to` is a `box` in px, a `sub_area` or a `feature`. The file is the whole list: keep what still holds. In everything you write, cite a remark by its id, and avoid the word "art": mg refuses or skips the text otherwise.
+`applies_to` is a `box` in px, a `sub_area` or a `feature`. `"meant": true` in an entry with a `box` or a `feature` says that what `svgq.py reach` reports there is no mistake; it then lists it as meant and no longer counts it. The file is the whole list: keep what still holds. In everything you write, cite a remark by its id, and avoid the word "art": mg refuses or skips the text otherwise.
 
 ## Later rounds
 

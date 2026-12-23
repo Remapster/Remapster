@@ -1872,6 +1872,9 @@ def parser():
     s.add_argument('--walkable', help='a walkable.geojson: the walls that cut a data floor piece (default beside the '
                    'drawing; in a sandbox rooms.geojson, the rooms\' floors only)')
     s.add_argument('--no-walkable', action='store_true', help='do not look for data floor cuts')
+    s.add_argument('--map', help='the finished map to look at for ways its ink closes (default preview/map.svg when it is '
+                   'newer than the drawing, else the map.svg beside it)')
+    s.add_argument('--no-ink', action='store_true', help='do not look for ways the ink closes')
     s = sub.add_parser('doors', parents=[common], help='each door: the lines at it and its opening (svgreach.py)')
     s.add_argument('--box', type=float, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'), help='only doors in this box')
     s.add_argument('--band', type=float, help='px either side of the doorway to look (default 1 yalm)')

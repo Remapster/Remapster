@@ -1,10 +1,11 @@
 """svgq's reports on the drawing as a whole (SPEC 28): reach, doors, and diff --cells.
 
-    svgq reach [--from exits | --from X Y] [--gap PX] [--walkable FILE]
+    svgq reach [--from exits | --from X Y] [--gap PX] [--walkable FILE] [--map FILE | --no-ink]
         floods the drawn floor from each exit's zone line: which exits the drawn floor joins, the walled-off islands
         of drawn floor (over --island yalm², 9 by default) by area with their box and cells, and, with a
-        rooms.geojson or walkable.geojson beside the drawing, the walls that cut one data floor piece in two. Its
-        first line is the verdict, OK or NOT OK, naming every problem.
+        rooms.geojson or walkable.geojson beside the drawing, the walls that cut one data floor piece in two, and
+        the ways the finished ink closes. Its first line is the verdict, OK or NOT OK, naming every problem
+        (of the walls that cut data floor the first 8; the lines below name all).
     svgq doors [--box X0 Y0 X1 Y1] [--was FILE]
         each door of features.geojson: the lines that cross its box, the drawn opening against the door's width, and
         open / narrow / shut / wall through / no line; and the doors open in the drawing the round started from
@@ -31,6 +32,18 @@ free, is not reachable either, whatever the flood says: a wall shuts it. In a zo
 other maps that brief.md lists are ways in too: floor that joins one is no island, an exit on it is not cut off, and a
 way with no drawn floor at it is named.
 
+The finished ink (2026-12-23). A wall is drawn as a thin line and inked about 4 px wide, and the decorator adds more, so
+a way can be open in the drawing and closed on the map. reach looks at the finished map (--map, else preview/map.svg when
+it is newer than the drawing, else the map.svg beside it) for every place on the reached floor where the ink runs from
+side to side, up to 20 px wide; without a finished map each line counts as wide as its class is inked. Closed by walls or
+the outline of a building, it is a problem. Closed only by something drawn on the floor (a tree, a bar, a fence), it is
+named to look at. A gap no wider than the ink with another way round, and floor cut off that is smaller than 400 px²,
+are only counted. --no-ink leaves this out.
+
+A handoff with `"meant": true` and an `applies_to` with a `box` (px) or a `feature` (an exit's id) says that a problem
+there is no mistake: reach names it as meant, with the handoff's id, and no longer counts it. It reads the role's own
+out/handoff.json, the brief and round.json.
+
 doors. A door's box is the door's plane: its long side is the doorway. svgq looks along that side (--side px beyond
 each end, default 1 yalm) within --band px of it (default 1 yalm): the walls, hidden walls, room outlines and buildings
 there, each `along` the doorway or `across` it, and the widest stretch of the doorway no line along it covers (the
@@ -44,6 +57,8 @@ import json
 import math
 import os
 import re
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import shapely
@@ -356,9 +371,10 @@ def ways(path):
     return [(m[1], float(m[2]), float(m[3]), float(m[4])) for m in WAY.finditer(part[1])] if part else []
 
 
-def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable=None, others=()):
+def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable=None, others=(), ink='auto'):
     """The reach report of a drawing (a dict): exits, islands, with `walkable` ([(feature, px geometry)]) splits, and with
-    `others` (`ways`) the ways to the zone's other maps."""
+    `others` (`ways`) the ways to the zone's other maps. `ink`: the finished map to look at for ways its ink closes,
+    'auto' for the one beside the drawing (`finished_map`), None for no such look."""
     Y = Q.px_per_yalm(d.path)
     gap = Y if gap is None else gap
     near = Y if near is None else near
@@ -432,6 +448,278 @@ def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable
                                'walls': sorted({it.name for it, ln in walls if ln.intersects(box(*bx).buffer(gap))})})
     if walkable is not None:
         out['splits'] = splits(walkable, walls, gap, min_area, k)
+    if ink is not None:
+        path, why = finished_map(d) if ink == 'auto' else (ink, None)
+        masks = None
+        if path:
+            try:
+                with ThreadPoolExecutor(2) as pool:
+                    masks = list(pool.map(lambda full: ink_mask(path, ras, full), (False, True)))
+            except (OSError, ValueError, subprocess.SubprocessError) as e:
+                path, why = None, f'{os.path.basename(path)} could not be drawn: {e}'
+        if masks is None:
+            masks = [line_mask(walls, ras)]
+        out['ink'] = {'from': os.path.relpath(path, os.path.dirname(os.path.abspath(d.path))) if path else None, 'why': why}
+        out['shut'] = shut_ways(d, np.isin(lab, sorted(reached)) if reached else free, masks, ras)
+    return out
+
+
+# ---- the finished ink -------------------------------------------------------------------------------------------------------
+
+INKED = ('walls', 'buildings', 'decorations')                   # the layers of a finished map that can close a way
+NOT_INKED = re.compile(r'(^|\.)(hidden|doors|arrows?)$')         # groups in them that do not
+THIN = re.compile(r'rm-[ms]-(detail|highlight|ripple|trail|leader|step|stair|slope|room_below|water_edge|grid)$')
+OUTLINED = re.compile(r'rm-(f-(building|snow|floor_\w+|paper|rock)|[ms]-building)$')
+FLAT_USE = re.compile(r'#rm-(door|one-way|ladder|bridge|compass|ripple|stairs?)')      # symbols one walks over or through
+INK_ALPHA = 90              # of 255: ink that covers the floor. Less is a way's fade
+LEAST = 12.0                # px²: clear floor smaller than this is no side of a way
+CLEAR = 1.5                 # px: a gap in the ink narrower than this reads as closed
+DEEP = 9.0                  # px: ink wider than twice this is not looked through
+WIDE = 20.0                 # px: a place wider than this is no narrow way
+AROUND = 14.0               # px round a closed spot where another way past it counts
+STROKE = {'wall_built': 3.0, 'building': 3.0}                   # px, the drawing's own lines without a finished map
+NATURAL = 4.0               # px, the middle width of a natural wall's ink
+BESIDE = 3.5                # px: a wall drawn this near along an edge closes it on purpose
+FIRST = 8                   # walls that cut a data floor piece, in the verdict's line
+STRIP = 400.0               # px²: floor cut off that is smaller than this is a strip between two lines, no way on
+DRAWN_ON = re.compile(r'rm-[fms]-decoration$')                  # what the decorator set on the floor, in any layer
+
+
+def finished_map(d):
+    """(path of the finished map this drawing went into, None) or (None, why there is none to go by): preview/map.svg
+    when it is newer than the drawing and the decorations, or the map.svg placed beside drawing.svg."""
+    here = os.path.dirname(os.path.abspath(d.path))
+    own = os.path.basename(here) in ('out', 'scratch')
+    root = os.path.dirname(here) if own else here
+    files = [f for f in (d.path, os.path.join(root, 'out', 'decor.svg')) if os.path.exists(f)]
+    p, why = os.path.join(root, 'preview', 'map.svg'), 'no finished map here yet'
+    if os.path.exists(p):
+        if os.path.getmtime(p) >= max(os.path.getmtime(f) for f in files):
+            return p, None
+        why = 'preview/map.svg is older than the drawing'
+    p = os.path.join(root, 'map.svg')
+    return (p, None) if not own and os.path.exists(p) else (None, why)
+
+
+def ink_only(path, decorated=True):
+    """The finished map with nothing left but what can close a way: walls, buildings and, when `decorated`, decorations,
+    without hidden walls, doors, steps, arrows and thin detail."""
+    from lxml import etree
+    root = etree.parse(path).getroot()
+    inked = INKED if decorated else INKED[:2]
+    name = lambda e: etree.QName(e).localname if isinstance(e.tag, str) else ''
+    for top in list(root):
+        if name(top) == 'g' and (top.get('id') or '').split('.')[0] not in inked or name(top) == 'metadata':
+            root.remove(top)
+    for g in [e for e in root if name(e) == 'g']:
+        for e in list(g.iter()):
+            n, up = name(e), e.getparent()
+            if not n or up is None:
+                continue
+            cls = [c for c in (e.get('class') or '').split() if c.startswith('rm-')]
+            href = next((v for k, v in e.attrib.items() if k.endswith('href')), '')
+            if n in ('text', 'image') or (n == 'g' and NOT_INKED.search(e.get('id') or '')) or \
+                    (cls and all(THIN.match(c) for c in cls)) or \
+                    (not decorated and (n == 'use' or any(DRAWN_ON.match(c) for c in cls))) or (n == 'use' and FLAT_USE.match(href)):
+                up.remove(e)
+            elif any(OUTLINED.match(c) for c in cls):         # its outline closes a way; what it is filled with does not
+                e.set('style', (e.get('style') or '') + ';fill:none')
+    return etree.tostring(root)
+
+
+def ink_mask(path, ras, decorated=True):
+    """Where the finished map has ink that covers the floor, on the raster."""
+    import shutil
+    import tempfile
+    from PIL import Image
+    tool = shutil.which('rsvg-convert')
+    if not tool:
+        raise OSError('no rsvg-convert on this machine')
+    size = int(round(Q.SIZE * ras.k))
+    with tempfile.TemporaryDirectory() as tmp:
+        a, b = os.path.join(tmp, 'ink.svg'), os.path.join(tmp, 'ink.png')
+        with open(a, 'wb') as fh:
+            fh.write(ink_only(path, decorated))
+        subprocess.run([tool, '--unlimited', '-w', str(size), '-h', str(size), a, '-o', b], check=True,
+                       capture_output=True)
+        with Image.open(b) as im:
+            alpha = np.array(im.convert('RGBA').getchannel('A'))
+    out = np.zeros((ras.h, ras.w), bool)
+    x, y = int(round(-ras.x0 * ras.k)), int(round(-ras.y0 * ras.k))
+    part = alpha[:ras.h - y, :ras.w - x] >= INK_ALPHA
+    out[y:y + part.shape[0], x:x + part.shape[1]] = part
+    return out
+
+
+def line_mask(walls, ras):
+    """The same from the drawing's own lines, each as wide as its class is inked."""
+    by = {}
+    for it, ln in walls:
+        cls = ' '.join((it.el.get('class') or '').split())
+        w = next((v for k, v in STROKE.items() if k in cls), NATURAL)
+        by.setdefault(w, []).append(ln)
+    out = np.zeros((ras.h, ras.w), bool)
+    for w, lines in by.items():
+        out |= ras.lines(lines, w)
+    return out
+
+
+def walked(clear, open_, steps):
+    """(source, steps) over the raster, flat: for every open cell without clear floor, the clear cell nearest to it on
+    foot, through open cells only, and how far that is; -1 where none is within `steps`."""
+    h, w = clear.shape
+    src = np.full(h * w, -1, np.int64)
+    far = np.zeros(h * w, np.int32)
+    todo = (open_ & ~clear)
+    todo[[0, -1], :] = todo[:, [0, -1]] = False            # so that no neighbour runs off the raster
+    todo = todo.ravel()
+    front = np.flatnonzero(clear.ravel())
+    src[front] = front
+    straight, slant = (1, -1, w, -w), (w + 1, w - 1, 1 - w, -w - 1)
+    # only cells beside covered ones start
+    beside_ = np.zeros(len(front), bool)
+    for o in straight + slant:
+        beside_ |= todo[np.clip(front + o, 0, h * w - 1)]
+    front = front[beside_]
+    for n in range(1, steps + 1):
+        fresh = []
+        for o in straight + (slant if n % 2 == 0 else ()):  # every second step slantwise too: nearly a circle
+            to = front + o
+            ok = todo[to] & (src[to] < 0)
+            to, of = to[ok], front[ok]
+            src[to] = src[of]
+            far[to] = n
+            fresh.append(to)
+        front = np.unique(np.concatenate(fresh)) if fresh else front[:0]
+        if not len(front):
+            break
+    return src.reshape(h, w), far.reshape(h, w)
+
+
+def pinches(open_, ink, ras, least):
+    """[{at, cell, width_px, cuts_px2}] of the places where a way the flood goes through is covered by ink from side to side: open
+    in the drawing, closed to the eye. `least`: px² of clear floor each side must have near it.
+
+    Each covered cell belongs to the clear floor nearest to it on foot. Where two neighbours belong to clear floor on
+    two sides, and those sides do not join within a short walk, a way is closed. Something drawn across a place wider
+    than WIDE is a bridge or a landmark, not a way closed by mistake. `cuts_px2`: the clear floor on its smaller side when
+    the two sides join nowhere else on the map (None: there is another way round)."""
+    from scipy import ndimage
+    k = ras.k
+    if not open_.any():
+        return []
+    ys, xs = np.flatnonzero(open_.any(1)), np.flatnonzero(open_.any(0))       # only the part of the map with floor
+    top, left = max(ys[0] - 4, 0), max(xs[0] - 4, 0)
+    part = (slice(top, ys[-1] + 5), slice(left, xs[-1] + 5))
+    open_, ink = open_[part], ink[part]
+    r = CLEAR * k / 2
+    n = int(math.ceil(r))
+    yy, xx = np.mgrid[-n:n + 1, -n:n + 1]
+    clear = open_ & ~ndimage.binary_dilation(ink, structure=xx ** 2 + yy ** 2 <= r * r)
+    if not clear.any():
+        return []
+    lab, _ = label(clear)
+    sizes = np.bincount(lab.ravel())
+    clear &= (sizes >= least * k * k)[lab]                           # specks between two lines are no side
+    h, w = clear.shape
+    src, far = walked(clear, open_, int(DEEP * k))
+    hits = np.zeros_like(clear)
+    for dy, dx in ((0, 1), (1, 0)):
+        a = (slice(0, h - dy), slice(0, w - dx))
+        b = (slice(dy, None), slice(dx, None))
+        both = (src[a] >= 0) & (src[b] >= 0) & (far[a] + far[b] > 0) & (src[a] != src[b])
+        apart = np.hypot(src[a] // w - src[b] // w, src[a] % w - src[b] % w)
+        hits[a] |= both & (apart > 0.7 * (far[a] + far[b])) & (apart > CLEAR * k)
+    spots, _ = ndimage.label(ndimage.binary_dilation(hits, iterations=int(3 * k)))
+    width = ndimage.distance_transform_edt(open_)
+    out = []
+    for i, sl in enumerate(ndimage.find_objects(spots), 1):
+        ys, xs = np.nonzero(hits[sl] & (spots[sl] == i))
+        if not len(ys):
+            continue
+        ys, xs = ys + sl[0].start, xs + sl[1].start
+        j = int(np.argmax(width[ys, xs]))                            # the middle of the way
+        y, x = int(ys[j]), int(xs[j])
+        wide = 2 * float(width[y, x]) / k
+        if wide > WIDE:
+            continue
+        m = int((AROUND + wide) * k)
+        win = (slice(max(y - m, 0), y + m + 1), slice(max(x - m, 0), x + m + 1))
+        near, _ = label(open_[win])
+        parts, _ = label(clear[win] & (near == near[y - win[0].start, x - win[1].start]))
+        big = np.bincount(parts.ravel()) >= least * k * k
+        ends = {int(parts[int(v) // w - win[0].start, int(v) % w - win[1].start])
+                for yx in ((y, x), (y, x + 1), (y + 1, x)) for v in (src[yx],)
+                if v >= 0 and win[0].start <= v // w < win[0].stop and win[1].start <= v % w < win[1].stop}
+        if len([e for e in ends if e and big[e]]) < 2:
+            continue
+        sides = {int(lab.flat[src[yx]]) for yx in ((y, x), (y, x + 1), (y + 1, x)) if src[yx] >= 0}
+        cut = min(sizes[v] for v in sides) / k ** 2 if len(sides) > 1 else 0
+        px, py = ras.x0 + (left + x + .5) / k, ras.y0 + (top + y + .5) / k
+        out.append({'at': [round(px, 1), round(py, 1)], 'cell': cell_at(px, py), 'width_px': round(wide, 1),
+                    'cuts_px2': round(float(cut), 1) if cut else None})
+    return sorted(out, key=lambda o: (o['at'][1], o['at'][0]))
+
+
+def shut_ways(d, open_, masks, ras):
+    """Every way that is open in the drawing and closed by the ink, `by` what: 'walls' (walls and the outlines of
+    buildings, the first mask), or 'decoration' (only with what the decorator drew on the floor, the second). `why_not`
+    names the ones that are no way lost: a 'strip' between two lines, or a 'hair', a gap between two line ends no wider
+    than the ink, with another way round."""
+    out = []
+    for by, mask in zip(('walls', 'decoration'), masks):
+        for o in pinches(open_, mask, ras, LEAST) + closed_joints(d, mask, ras):
+            if all(math.dist(o['at'], x['at']) > (8 if x['by'] == by else 14) for x in out):
+                cut = o['cuts_px2']
+                out.append({**o, 'by': by, 'why_not': 'strip' if cut and cut < STRIP else
+                            'hair' if not cut and o['width_px'] <= NATURAL else None})
+    return out
+
+
+def closed_joints(d, ink, ras):
+    """[{at, cell, width_px, joint}]: the open stretches of an upper floor's edge (floor-L1 and up), where people step on
+    to the floor beside it, such as a stair's foot or the end of a footbridge, that ink runs along from end to end. The
+    flood sees such a place as one wide floor when more floor lies under it."""
+    upper = [it for it in d.items if Q.FLOOR_LAYER.match(it.layer) and it.layer != 'floor-L0' and not it.area.is_empty]
+    if not upper:
+        return []
+    others = [it for it in d.items if (Q.FLOOR_LAYER.match(it.layer) or it.layer == 'context') and not it.area.is_empty]
+    lines = [ln for it in d.items if it.layer in (*BLOCKING, 'walls-hidden') for ln in it.lines]
+    walled = shapely.union_all(lines).buffer(1.5) if lines else Polygon()
+    solid = [ln for it in d.items if it.layer in BLOCKING for ln in it.lines]
+    solid = shapely.union_all(solid).buffer(BESIDE, cap_style='flat') if solid else Polygon()
+    k, out = ras.k, []
+    for it in upper:
+        beside_ = shapely.union_all([o.area for o in others if o is not it])
+        for part in getattr(it.area.boundary, 'geoms', [it.area.boundary]):
+            free = part.difference(walled)
+            if free.geom_type == 'MultiLineString':
+                free = shapely.line_merge(free)
+            for ln in getattr(free, 'geoms', [free]):
+                if ln.geom_type != 'LineString' or not NATURAL < ln.length <= WIDE or \
+                        ln.intersection(solid).length > 0.95 * ln.length:
+                    continue
+                n = max(int(ln.length * k), 2)
+                pts = [ln.interpolate((i + .5) / n, normalized=True) for i in range(n)]
+                mid, end = ln.interpolate(.5, normalized=True), ln.interpolate(min(.5 + .5 / ln.length, 1), normalized=True)
+                ux, uy = end.x - mid.x, end.y - mid.y
+                far = math.hypot(ux, uy) or 1.0
+                nx, ny = -uy / far, ux / far
+                if not all(beside_.intersects(Point(mid.x + v * nx, mid.y + v * ny)) or
+                           it.area.intersects(Point(mid.x + v * nx, mid.y + v * ny)) for v in (4, -4)):
+                    continue                                           # nothing to step on to there
+                seen = []
+                for q in pts:                                          # ink on the edge, or up to 2 px beside it
+                    seen.append(any(ink[min(max(int((q.y + v * ny - ras.y0) * k), 0), ras.h - 1),
+                                        min(max(int((q.x + v * nx - ras.x0) * k), 0), ras.w - 1)]
+                                    for v in (0, .5, -.5, 1, -1, 1.5, -1.5, 2, -2)))
+                gap = run = 0
+                for v in seen:
+                    run = 0 if v else run + 1
+                    gap = max(gap, run)
+                if gap / k < CLEAR and not any(math.dist(o['at'], (mid.x, mid.y)) < 4 for o in out):
+                    out.append({'at': [round(mid.x, 1), round(mid.y, 1)], 'cell': cell_at(mid.x, mid.y),
+                                'width_px': round(ln.length, 1), 'cuts_px2': None, 'joint': it.name})
     return out
 
 
@@ -516,19 +804,109 @@ def splits(walkable, walls, gap, min_area, k):
     return out
 
 
+# ---- what a handoff says is meant -----------------------------------------------------------------------------------------------
+
+HANDED = re.compile(r'^- \*\*(?P<id>[^*]+)\*\* \([^)]*?\bbox \[(?P<box>[^\]]+)\][^)]*?\bmeant\b[^)]*\)', re.M)
+HANDED_FEATURE = re.compile(r'^- \*\*(?P<id>[^*]+)\*\* \([^)]*?\bfeature (?P<feature>[^;)\s]+)[^)]*?\bmeant\b[^)]*\)', re.M)
+
+
+def meant_marks(path):
+    """[{id, box or feature}] of the handoffs that say `"meant": true` of a place, for the sandbox a drawing lies in: the
+    role's own out/handoff.json, those in the brief and, for the reviewer, those in round.json. In px."""
+    here = os.path.dirname(os.path.abspath(path))
+    root = os.path.dirname(here) if os.path.basename(here) in ('out', 'scratch') else here
+    out = []
+    for name in ('out/handoff.json', 'round.json'):
+        try:
+            with open(os.path.join(root, name), encoding='utf-8') as fh:
+                doc = json.load(fh)
+        except (OSError, ValueError):                    # none yet, or half written: agent-out says so, not reach
+            continue
+        for e in (doc.get('handoffs') or []) if isinstance(doc, dict) else doc if isinstance(doc, list) else []:
+            to = e.get('applies_to') if isinstance(e, dict) and e.get('meant') is True else None
+            if isinstance(to, dict):
+                out.append({'id': str(e.get('id')), **{k: to[k] for k in ('box', 'feature') if k in to}})
+    try:
+        with open(os.path.join(root, 'brief.md'), encoding='utf-8') as fh:
+            text = fh.read()
+    except OSError:
+        text = ''
+    out += [{'id': m['id'], 'box': m['box'].split(',')} for m in HANDED.finditer(text)]
+    out += [{'id': m['id'], 'feature': m['feature']} for m in HANDED_FEATURE.finditer(text)]
+    good = []
+    for m in out:
+        if 'box' in m:
+            try:
+                x0, y0, x1, y1 = (float(v) for v in m['box'])
+            except (TypeError, ValueError):
+                continue
+            m = {**m, 'box': [min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)]}
+        if ('box' in m or 'feature' in m) and m not in good:
+            good.append(m)
+    return good
+
+
+def mark_meant(r, marks):
+    """Give each problem of the report that a mark covers its `meant`, the handoff's id: an exit by its name or place, an
+    island when the box covers half of its own box, any other spot by its place."""
+    def by(row):
+        for m in marks:
+            if m.get('feature') and m['feature'] == row.get('id'):
+                return m['id']
+            if 'box' not in m:
+                continue
+            b = box(*m['box'])
+            if 'box' in row:
+                own = box(*row['box'])
+                if own.intersection(b).area >= own.area / 2:
+                    return m['id']
+            elif 'at' in row and b.covers(Point(row['at'])):
+                return m['id']
+        return None
+    rows = [e for e in r['exits'] if not e['reachable']] + r['islands'] + (r['splits'] or []) + r.get('shut', []) + \
+        [w for w in r.get('ways') or [] if not w['floor']]
+    for row in rows:
+        who = by(row)
+        if who:
+            row['meant'] = who
+
+
+def shut_text(s):
+    return (f'the ink closes a way {s["width_px"]:.0f} px wide at {s["cell"]} ({s["at"][0]:.0f},{s["at"][1]:.0f})'
+            + (f', the edge of {s["joint"]}' if s.get('joint') else ''))
+
+
 def reach_text(r):
     """The report, verdict first (2026-12-21): its first line says OK or NOT OK and names every problem, so no `head`,
     `tail` or `grep` hides one; the details follow, islands by area."""
     cut = [e for e in r['exits'] if not e['reachable']]
     ways_ = r.get('ways') or []
-    probs = [f'exit {e["id"]} not reachable' for e in cut]
-    probs += [f'no drawn floor at the way to {w["to"]} at {w["cell"]}' for w in ways_ if not w['floor']]
-    probs += [f'island {i["area_yalm2"]} yalm² at {i["cell"]}' + (f' ({"; ".join(i["flags"])})' if i.get('flags') else '')
+    shut = [x for x in r.get('shut', []) if not x['why_not']]
+    found = [(e, f'exit {e["id"]} not reachable') for e in cut]
+    found += [(w, f'no drawn floor at the way to {w["to"]} at {w["cell"]}') for w in ways_ if not w['floor']]
+    found += [(x, shut_text(x)) for x in shut if x['by'] == 'walls']
+    found += [(i, f'island {i["area_yalm2"]} yalm² at {i["cell"]}' + (f' ({"; ".join(i["flags"])})' if i.get('flags') else ''))
               for i in r['islands']]
-    probs += [f'{s["wall"]} cuts data floor {s["piece"]} at {s["cell"]}' for s in r['splits'] or []]
-    t = [(f'reach: NOT OK, {len(probs)} problem{"s" * (len(probs) != 1)}: ' + '; '.join(probs)) if probs else
-         f'reach: OK: all {len(r["exits"])} exits reachable, {f"floor at all {len(ways_)} ways to other maps, " if ways_ else ""}no island'
-         + ('' if r['splits'] is None else ', no wall cuts a data floor piece')]
+    cuts = [(s, f'{s["wall"]} cuts data floor {s["piece"]} at {s["cell"]}') for s in r['splits'] or []]
+    found += cuts
+    n = sum(not row.get('meant') for row, _ in found)
+    more = [row for row, _ in cuts if not row.get('meant')][FIRST:]          # the lines below name them all
+    probs = [x for row, x in found if not row.get('meant') and not any(row is m for m in more)]
+    probs += [f'and {len(more)} more walls that cut a data floor piece (below)'] if more else []
+    meant = [f'{x} (meant: {row["meant"]})' for row, x in found if row.get('meant')]
+    also = f'; {len(meant)} more a handoff says is meant' if meant else ''
+    t = [(f'reach: NOT OK, {n} problem{"s" * (n != 1)}: ' + '; '.join(probs) + also) if probs else
+         (f'reach: OK: nothing but {len(meant)} place{"s" * (len(meant) != 1)} a handoff says {"are" if len(meant) > 1 else "is"} meant'
+          if meant else
+          f'reach: OK: all {len(r["exits"])} exits reachable, {f"floor at all {len(ways_)} ways to other maps, " if ways_ else ""}no island'
+          + ('' if r['splits'] is None else ', no wall cuts a data floor piece')
+          + (', no way closed by the ink' if 'shut' in r else ''))]
+    t += [f'  meant: {x}' for x in meant]
+    across = [x for x in shut if x['by'] == 'decoration' and not x.get('meant')]
+    if across:
+        t.append(f'  to look at, no problem by itself: something drawn on the floor covers {len(across)} narrow '
+                 f'way{"s" * (len(across) != 1)} from side to side: '
+                 + '; '.join(f'{x["cell"]} ({x["at"][0]:.0f},{x["at"][1]:.0f}), {x["width_px"]:.0f} px' for x in across))
     t.append(f'{r["file"]}: reach from {"the exits" if r["from"] == "exits" else "%s,%s (%s)" % (Q.fmt(r["from"]["at"][0]), Q.fmt(r["from"]["at"][1]), r["from"]["cell"])}'
              f' (openings under {r["gap_px"]:.1f} px count as shut)')
     for e in r['exits']:
@@ -546,6 +924,14 @@ def reach_text(r):
         for s in r['splits']:
             t.append(f'  {s["wall"]} cuts data floor {s["piece"]} at {s["cell"]} ({Q.fmt(s["at"][0])},{Q.fmt(s["at"][1])}):'
                      f' {s["parts"]} parts, {s["joined_without"]} without it')
+    if 'ink' in r:
+        small = [x for x in r['shut'] if x['why_not']]
+        src = r['ink']['from']
+        t.append(f'  ink: judged by {src}' if src else
+                 f'  ink: judged by the width each line gets ({r["ink"]["why"]}; ./mg compose <map> --preview makes one)')
+        if small:
+            t[-1] += (f'; {len(small)} gap{"s" * (len(small) != 1)} no wider than a line, or strips between two lines, '
+                      'closed too: no way lost (--json lists them)')
     for a in r.get('set_aside', []):
         t.append(f'  not a split: {a["line"]}, {a["why"]}')
     t.append(f'  {len(r["exits"])} exits, {len(cut)} not reachable; {len(r["islands"])} islands'
@@ -607,10 +993,12 @@ def cmd_reach(a):
     if p:
         walk = read_geojson(Q.find(p) if a.walkable else p)
     r = reach(d, features(d.path, a.features and Q.find(a.features)), start=start, gap=a.gap, near=a.near,
-              island=a.island, k=a.scale, walkable=walk, others=ways(d.path))
+              island=a.island, k=a.scale, walkable=walk, others=ways(d.path),
+              ink=None if a.no_ink else Q.find(a.map) if a.map else 'auto')
     if p and os.path.basename(p) == 'rooms.geojson':     # a sandbox's: what it may see of the data floor
         r['rooms_only'] = True
     flag_islands(r, d.path, d)
+    mark_meant(r, meant_marks(d.path))
     Q.emit(a, r, reach_text(r))
 
 
