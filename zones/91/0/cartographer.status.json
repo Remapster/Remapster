@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "531903e191724a4e50b41129b537e2a654aa5bf3",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -175,7 +192,7 @@
   },
   {
    "id": "pale-ridges",
-   "text": "The long closed shapes are the white ridges, up to 20 yalms high. They count as islands because nobody walks through them. The game map draws the same outlines.",
+   "text": "The white ridges, up to 20 yalms high. Wide parts are closed outlines, which count as islands because nobody walks through them. Where a ridge is too narrow for two sides, at (1361, 838) and (1427, 957), it is one line. The game map draws them much the same.",
    "applies_to": {
     "box": [
      1344,
@@ -231,7 +248,7 @@
   },
   {
    "id": "field-walls",
-   "text": "The short straight strokes along the road are low fieldstone walls people cannot walk over. The game map does not have them. The one at (964-982, 1468) is not in the traced lines; I took it from the list of unreached floor.",
+   "text": "The short straight strokes along the road are low fieldstone walls people cannot walk over. The game map does not have them. Seven of them are not in the traced lines; I took them from the texture map, the drops and the list of unreached floor.",
    "applies_to": {
     "box": [
      790,
@@ -301,6 +318,21 @@
    },
    "outputs": {
     "drawing.svg": "5938e023a51ff06a5016f924a9a8776b33fab6c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "531903e191724a4e50b41129b537e2a654aa5bf3",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   },
+   "outputs": {
+    "drawing.svg": "ef89b0f236f855308678e49d4822cce7029ac0fe"
    }
   }
  ]
