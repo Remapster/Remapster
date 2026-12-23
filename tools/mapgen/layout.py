@@ -33,11 +33,11 @@ NS = 'http://www.w3.org/2000/svg'
 XLINK = 'http://www.w3.org/1999/xlink'
 STYLE_ID = 'rm-tokens'
 DRAWING_LAYERS = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations']
-DECOR_LAYERS = ['water', 'landmarks', 'decorations']
+DECOR_LAYERS = ['water', 'stairs', 'landmarks', 'decorations']
 DECOR_ALWAYS = ('landmarks', 'decorations')
-# The map draws no door symbols and no stairs (2026-12-19): pieces on these layers are read into their own groups,
-# which compose skips and names in compose.json, never drawn as decorations.
-DECOR_DROPPED = ('stairs', 'doors')
+# The map draws no door symbols (2026-12-19): pieces on this layer are read into their own group, which compose skips
+# and names in compose.json, never drawn as decorations. Stairs are the decorator's again since 2026-12-23 (F-08).
+DECOR_DROPPED = ('doors',)
 OLD_LAYERS = ('doors', 'buildings', 'decorations')       # the decorator's since SPEC 18, not the cartographer's
 FLOOR_LAYER = re.compile(r'floor-L\d+$')
 # A piece's id: its kind and a number (hand-drawn: wall-388), or a traced line's id from walls.svg (wall-t3f9a,
@@ -373,7 +373,8 @@ def _piece_from_px(piece, doc, wrong):
 
 # ---- writing ---------------------------------------------------------------------------------------------------------
 
-SHADES = ('edge_glow', 'mountain_wash')         # the shading of stencils: no role draws with them (style guide)
+# No role draws with them (style guide): compose's, the stencils', and two that only older decor has.
+SHADES = ('floor_edge', 'mountain_wash', 'edge_glow', 'water_city')
 
 
 def role_css(css, had=''):
@@ -388,7 +389,7 @@ def px_css(css, classes=None):
 
 
 CARTOGRAPHER_CLASSES = ('rm-f-floor_built', 'rm-f-floor_field', 'rm-s-wall_built', 'rm-s-wall', 'rm-s-water_edge',
-                        'rm-s-detail', 'rm-f-paper', 'rm-s-trail')          # paper and trail: a covered way, its sides
+                        'rm-s-detail', 'rm-s-room_below', 'rm-f-paper', 'rm-s-trail')          # paper and trail: a covered way, its sides
 
 
 def _document(css, body):

@@ -52,7 +52,7 @@
 </article>
 <article id="rm-s-decoration">
 <svg viewBox="0 0 150 56"><path class="rm-s-decoration" d="M14 34C40 10 60 24 80 32S120 30 136 20"/></svg>
-<p>Decorations such as tufts, hills and planters. With the red colour it is the one-way line. <a href="exits.html#E-09">E-09</a></p>
+<p>Decorations such as tufts, hills and planters. <a href="water.html#L-03">L-03</a></p>
 <p class="how">#7e522e, 2 px; round corners</p>
 <pre>&lt;path class="rm-s-decoration" d="M100 200 L300 200"/&gt;</pre>
 </article>
@@ -68,9 +68,21 @@
 <p class="how">#ae8259, 2 px; sharp corners</p>
 <pre>&lt;path class="rm-s-grid" d="M100 200 L300 200"/&gt;</pre>
 </article>
+<article id="rm-s-stair">
+<svg viewBox="0 0 150 56"><rect class="rm-f-floor_built" width="150" height="56"/><path class="rm-s-stair" d="M30 8V48"/><path class="rm-s-stair" d="M40 8V48"/><path class="rm-s-stair" d="M50 8V48"/><path class="rm-s-stair" d="M60 8V48"/><path class="rm-s-stair" d="M70 8V48"/><path class="rm-s-stair" d="M80 8V48"/><path class="rm-s-stair" d="M90 8V48"/><path class="rm-s-stair" d="M100 8V48"/><path class="rm-s-stair" d="M110 8V48"/><path class="rm-s-stair" d="M120 8V48"/></svg>
+<p>One line per tread of a stairway, on the decor's <code>stairs</code>. <a href="floor.html#F-08">F-08</a></p>
+<p class="how">#432206, 25 %, 1.5 px; round corners</p>
+<pre>&lt;path class="rm-s-stair" data-layer="stairs" d="M100 200 L100 240"/&gt;</pre>
+</article>
+<article id="rm-s-room_below">
+<svg viewBox="0 0 150 56"><path class="rm-s-room_below" d="M14 46V10H136V46"/></svg>
+<p>The outline of the lower of two rooms one above the other. <a href="exits.html#R-04">R-04</a></p>
+<p class="how">#7e522e, 75 %, 1.5 px, dashes 7 and gaps 5; round corners</p>
+<pre>&lt;path class="rm-s-room_below" d="M100 200 L300 200"/&gt;</pre>
+</article>
 <article id="rm-s-step">
 <svg viewBox="0 0 150 56"><path class="rm-s-step" d="M14 38H60V18H136"/></svg>
-<p>The outline of a few symbols. Stairs are to get a class of their own. <a href="floor.html#F-08">F-08</a></p>
+<p>The outline of a few symbols. Not for stairs: they have <a href="#rm-s-stair">rm-s-stair</a>.</p>
 <p class="how">#432206, 2 px; round corners</p>
 <pre>&lt;path class="rm-s-step" d="M100 200 L300 200"/&gt;</pre>
 </article>
@@ -107,8 +119,8 @@
 </article>
 <article id="rm-f-floor_field">
 <svg viewBox="0 0 150 56"><rect class="rm-f-floor_field" x="14" y="10" width="122" height="36"/></svg>
-<p>Floor of natural ground: rock, sand, grass, snow. It is to become darker than the paper. <a href="floor.html#F-01">F-01</a></p>
-<p class="how">#f0d396</p>
+<p>Floor of natural ground: rock, sand, grass, snow. compose darkens it along natural walls. <a href="floor.html#F-01">F-01</a></p>
+<p class="how">#eac883</p>
 <pre>&lt;rect class="rm-f-floor_field" x="100" y="100" width="80" height="60"/&gt;</pre>
 </article>
 <article id="rm-f-ink">
@@ -131,8 +143,8 @@
 </article>
 <article id="rm-f-water_city">
 <svg viewBox="0 0 150 56"><rect class="rm-f-water_city" x="14" y="10" width="122" height="36"/></svg>
-<p>The lighter water of finished city maps. No longer used for new ones. <a href="water.html#S-03">S-03</a></p>
-<p class="how">#8f8c62, 35 %</p>
+<p>Water of older city maps, now the same as the sea. Not for new ones. <a href="water.html#S-03">S-03</a></p>
+<p class="how">#8f8c62, 50 %</p>
 <pre>&lt;rect class="rm-f-water_city" x="100" y="100" width="80" height="60"/&gt;</pre>
 </article>
 <article id="rm-f-pond">
@@ -195,9 +207,15 @@
 <p class="how">#856438, 50 %</p>
 <pre>&lt;rect class="rm-f-mountain_wash" x="100" y="100" width="80" height="60"/&gt;</pre>
 </article>
+<article id="rm-f-floor_edge">
+<svg viewBox="0 0 150 56"><rect class="rm-f-floor_edge" x="14" y="10" width="122" height="36"/></svg>
+<p>Natural ground right at its wall. compose lays it on; not for drawing by hand. <a href="floor.html#F-01">F-01</a></p>
+<p class="how">#e3bd73</p>
+<pre>&lt;rect class="rm-f-floor_edge" x="100" y="100" width="80" height="60"/&gt;</pre>
+</article>
 <article id="rm-f-edge_glow">
 <svg viewBox="0 0 150 56"><rect class="rm-f-edge_glow" x="14" y="10" width="122" height="36"/></svg>
-<p>An earlier, darker plan for the inner edge of natural floor; F-01 has the present one. Not for drawing by hand. <a href="floor.html#F-01">F-01</a></p>
+<p>Pits and dark edges on a few older maps. Not for new ones. <a href="floor.html#F-01">F-01</a></p>
 <p class="how">#926332, 80 %</p>
 <pre>&lt;rect class="rm-f-edge_glow" x="100" y="100" width="80" height="60"/&gt;</pre>
 </article>
@@ -263,10 +281,15 @@
 </article>
 <article id="rm-f-one_way">
 <svg viewBox="0 0 150 56"><rect class="rm-f-one_way" x="14" y="10" width="122" height="36"/></svg>
-<p>One-way signs: the triangle, and the line when used as a line colour. <a href="exits.html#E-09">E-09</a></p>
+<p>The one-way arrow, the symbol <code>rm-one-way</code>. <a href="exits.html#E-09">E-09</a></p>
 <p class="how">#9c2f2a</p>
-<pre>&lt;path class="rm-s-decoration rm-c-one_way" d="M100 200 L100 240"/&gt;
-&lt;path class="rm-f-one_way" d="M106 213 L106 227 L118 220 Z"/&gt;</pre>
+<pre>&lt;use href=&quot;#rm-one-way&quot; x="156" y="179" width="112" height="40"/&gt;</pre>
+</article>
+<article id="rm-f-one_way_light">
+<svg viewBox="0 0 150 56"><rect class="rm-f-one_way_light" x="14" y="10" width="122" height="36"/></svg>
+<p>The soft light border inside the one-way arrow. <a href="exits.html#E-09">E-09</a></p>
+<p class="how">#fff3cf</p>
+<pre>&lt;use href=&quot;#rm-one-way&quot; x="156" y="179" width="112" height="40"/&gt;</pre>
 </article>
 </div>
 </section>

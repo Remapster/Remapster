@@ -485,7 +485,7 @@ class AgentInTests(Sandbox):
                          {f'style-guide/{p}.html' for p in pages} | {f'style-guide/sheets/{p}.png' for p in pages})
         self.assertTrue(man['style-guide/city.html']['blob'])                    # pinned, so it may name an editor
         with open(self.path('style', 'tokens.css')) as fh:
-            self.assertNotRegex(fh.read(), 'edge_glow|mountain_wash')           # the stencils' shading
+            self.assertNotRegex(fh.read(), 'floor_edge|mountain_wash|edge_glow|water_city')           # the stencils' shading
         with open(self.path('exits.json')) as fh:
             ex = json.load(fh)
         self.assertEqual([o['id'] for o in ex['exits']], ['exit.zone_line:z1'])
@@ -1419,18 +1419,20 @@ class RefreshTests(Sandbox):
         self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
 
     def test_stairs_and_door_symbols_are_reported(self):
-        """The map draws neither (2026-12-19). A report, not a refusal (the owner, 2026-12-20): agent-out takes the
+        """No door symbols (2026-12-19), and stairs only on the decor's `stairs` (2026-12-23). A report, not a refusal (the owner, 2026-12-20): agent-out takes the
         files and names every such shape in the run, for the role's next round and for the reviewer; nothing is
         removed for it and nothing is sent back."""
         self.out(PX_DRAWING.replace('</g>', '<rect id="door-1" data-layer="doors" class="rm-s-wall_built" x="80" '
-                                            'y="240" width="8" height="80"/></g>'))
+                                            'y="240" width="8" height="80"/>'
+                                            '<path id="flight" data-layer="stairs" class="rm-s-stair" d="M100,250 L100,300"/></g>'))
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
             self.assertIn('door-1', fh.read())
         said = session.last_run(self.b, 'cartographer')['not_drawn']
         self.assertEqual(len(said), 1)
-        self.assertIn('drawing.svg: 1 shapes of stairs or door symbols', said[0])
+        self.assertIn('drawing.svg: 2 shapes of door symbols, or of stairs outside', said[0])
         self.assertIn('door-1 (doors)', said[0])
+        self.assertIn('flight (stairs)', said[0])
         sandbox.build(self.b, self.repo.root, pin=False)
         text = session.round_text(self.b, 'cartographer')
         self.assertIn('Your last round drew what the map does not draw', text)
@@ -1451,10 +1453,11 @@ class RefreshTests(Sandbox):
             fh.write(decor)
         self.assertIn('decor.svg', sandbox.take_out(self.b, self.repo.root, role='decorator'))
         said = session.last_run(self.b, 'decorator')['not_drawn']
-        self.assertIn('decor.svg: 4 shapes', said[0])
-        for want in ('flight.a (stairs)', 'door.b (doors)', 'fountain (a door symbol)', 'fountain (a stair)'):
+        self.assertIn('decor.svg: 3 shapes', said[0])
+        for want in ('door.b (doors)', 'fountain (a door symbol)', 'fountain (a stair)'):
             self.assertIn(want, said[0])
         self.assertNotIn('well', said[0])
+        self.assertNotIn('flight.a', said[0])
         self.assertEqual(session._not_drawn_review(self.b), [f'agent-out took shapes the map does not draw, and '
                                                              f'compose left them out: decorator {said[0]}.'])
 

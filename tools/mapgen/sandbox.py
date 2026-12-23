@@ -115,7 +115,7 @@ START = 'START.md'                          # the round message, placed (session
 LEGACY = tuple(f'{c}{x}' for c in ('drawcheck', 'decorcheck') for x in ('.json', '.md', '-details.md', '.log')) + \
     ('preview.log',)
 STENCILS = 'assets/stencils'
-NO_STENCILS = ('door', 'stairs', 'ladder')     # the map draws none (2026-12-19): not among a role's stencils
+NO_STENCILS = ('door', 'stairs', 'ladder')     # not among a role's stencils: no door symbols, and stairs are lines (F-08)
 SVGEDIT = ('svgedit.py', 'tools/mapgen/agent/svgedit.py')   # svgq's path editing: not the surveyor's, who draws no SVG
 SVGQ = [('svgq.py', 'tools/mapgen/agent/svgq.py'),      # every role's: the SVGs by element (SPEC 28), and the
         ('svgreach.py', 'tools/mapgen/agent/svgreach.py')]  # module of its reach, doors and diff --cells
@@ -1707,9 +1707,9 @@ def _parses(bundle, folder, R, repo='.'):
 
 
 def stairs_or_doors(path, kind):
-    """The names of what drawing.svg or decor.svg (`kind` drawing or decor) draws that the map does not (2026-12-19):
-    every shape on a `stairs` or `doors` layer (a data-layer in the area layout, a group in the layer layout), and a
-    stair tread, a door symbol or the stairs stencil anywhere else."""
+    """The names of what drawing.svg or decor.svg (`kind` drawing or decor) draws that compose leaves out: every shape on
+    a `doors` layer (a data-layer in the area layout, a group in the layer layout), in the drawing on `stairs` too, a
+    door symbol or the stairs stencil anywhere, and a tread outside the decor's `stairs`."""
     from lxml import etree
     root = LY.read(path, kind).root
     out = []
@@ -1717,20 +1717,21 @@ def stairs_or_doors(path, kind):
         if not isinstance(g.tag, str) or etree.QName(g).localname != 'g':
             continue
         for c in (c for c in g if isinstance(c.tag, str) and etree.QName(c).localname not in ('desc', 'title')):
-            if g.get('id') in LY.DECOR_DROPPED:
+            stairs = g.get('id') == 'stairs'
+            if g.get('id') in LY.DECOR_DROPPED or stairs and kind == 'drawing':
                 out.append(f'{c.get("id") or "<" + etree.QName(c).localname + ">"} ({g.get("id")})')
                 continue
             for el in (x for x in c.iter() if isinstance(x.tag, str)):
                 href = el.get('href') or el.get(f'{{{LY.XLINK}}}href') or ''
                 cls = set((el.get('class') or '').split())
-                if href in ('#rm-door', '#rm-stairs') or cls & {'rm-m-step', 'rm-s-step'}:
+                if href in ('#rm-door', '#rm-stairs') or not stairs and cls & {'rm-m-step', 'rm-s-step', 'rm-m-stair', 'rm-s-stair'}:
                     what = 'a door symbol' if href == '#rm-door' else 'a stair'
                     out.append(f'{el.get("id") or c.get("id") or "<" + etree.QName(el).localname + ">"} ({what})')
     return out
 
 
 def _stairs_or_doors_found(folder, R):
-    """A line for each of drawing.svg and decor.svg that draws stairs or door symbols, naming each shape. A report, not
+    """A line for each of drawing.svg and decor.svg that draws door symbols, or stairs where none belong, naming each shape. A report, not
     a refusal (the owner, 2026-12-20): agent-out takes the files, compose skips the shapes, and the lines go in the
     run (`not_drawn`) for the role's next round and for the reviewer."""
     out = []
@@ -1741,8 +1742,8 @@ def _stairs_or_doors_found(folder, R):
         found = stairs_or_doors(p, kind)
         if found:
             more = f' and {len(found) - 80} more' if len(found) > 80 else ''
-            out.append(f'{name}: {len(found)} shapes of stairs or door symbols, which the map does not draw and '
-                       f'compose leaves out: {", ".join(found[:80])}{more}')
+            out.append(f'{name}: {len(found)} shapes of door symbols, or of stairs outside the decor\'s `stairs` '
+                       f'layer, which compose leaves out: {", ".join(found[:80])}{more}')
     return out
 
 

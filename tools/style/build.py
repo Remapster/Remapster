@@ -7,12 +7,12 @@ Writes:
   assets/stencils/<name>.svg         only the <style id="rm-tokens"> block, refreshed from the tokens
   assets/stencils/patterns.svg       the same block
   assets/stencils/stencils.svg       every symbol, pattern and filter in one file, with a catalogue to look at
-  assets/examples/style/*.jpg|png    reference crops of the hand-drawn maps and the hillshade demo
+  assets/examples/style/*.jpg        reference crops of the hand-drawn maps
   assets/style/preview.svg           the review sheet
   assets/style/preview.png           with --png, rendered by rsvg-convert
 
 It stops with an error if a stencil file and the tokens disagree (missing file, wrong id, size or anchor).
-Needs Python 3 with Pillow and numpy (the crops and the hillshade demo).
+Needs Python 3 with Pillow (the crops).
 """
 import argparse
 import json
@@ -26,7 +26,6 @@ import sys
 import tempfile
 from xml.sax.saxutils import escape
 
-import numpy as np
 from PIL import Image
 
 STYLE = 'assets/style'
@@ -141,8 +140,7 @@ def inject(path, css):
 
 def filters(t):
     """Filters from the tokens, in px and (suffix -m) in map units."""
-    pal, sh, glow = t['palette'], t['shading']['ink_shadow'], t['edge_glow']
-    gcol = pal[glow['colour']]
+    pal, sh, glow = t['palette'], t['shading']['ink_shadow'], t['ground_edge']
     out = []
     for suffix, k in (('', 1), ('-m', PX_PER_UNIT)):
         out.append(
@@ -153,12 +151,12 @@ def filters(t):
             % (suffix, fmt(sh['blur_px'] / 2 / k), fmt(sh['dx_px'] / k), fmt(sh['dy_px'] / k),
                pal[sh['colour']]['value'], fmt(sh['opacity'])))
         out.append(
-            '<filter id="rm-edge-glow%s" x="-5%%" y="-5%%" width="110%%" height="110%%" color-interpolation-filters="sRGB">'
+            '<filter id="rm-ground-edge%s" x="-5%%" y="-5%%" width="110%%" height="110%%" color-interpolation-filters="sRGB">'
             '<feGaussianBlur in="SourceAlpha" stdDeviation="%s" result="b"/>'
             '<feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="2" k3="-2" result="edge"/>'
-            '<feFlood flood-color="%s" flood-opacity="%s"/><feComposite in2="edge" operator="in" result="g"/>'
+            '<feFlood flood-color="%s"/><feComposite in2="edge" operator="in" result="g"/>'
             '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>'
-            % (suffix, fmt(glow['width_px'] / 2 / k), gcol['value'], fmt(gcol.get('opacity', 1))))
+            % (suffix, fmt(glow['width_px'] / 2 / k), pal[glow['colour']]['value']))
         out.append(
             '<filter id="rm-soft-edge%s" x="-10%%" y="-10%%" width="120%%" height="120%%">'
             '<feGaussianBlur stdDeviation="%s"/></filter>'
@@ -232,41 +230,14 @@ def write_stencils_svg(t, css, symbols, patterns):
 # ---------------------------------------------------------------- reference crops and demos
 
 def write_refs():
+    if not os.path.isdir(MAPS):                   # a sparse checkout without the hand-drawn maps: the crops stay
+        return
     out = CROPS
     os.makedirs(out, exist_ok=True)
     cache = {}
     for name, (m, (x, y, w, h)) in REFS.items():
         img = cache.setdefault(m, Image.open(os.path.join(MAPS, m + '.png')).convert('RGB'))
         img.crop((x, y, x + w, y + h)).save(os.path.join(out, name + '.jpg'), quality=85)
-
-
-def hex_rgb(h):
-    return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], dtype=np.float64)
-
-
-def write_hillshade_demo(t, w=360, h=240):
-    """Two hills lit by the token's sun, as the multiply layer the generator would write."""
-    hs = t['shading']['hillshade']
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float64)
-    z = 60 * np.exp(-((xx - 120) ** 2 + (yy - 120) ** 2) / (2 * 45 ** 2))
-    z += 40 * np.exp(-((xx - 250) ** 2 + (yy - 140) ** 2) / (2 * 35 ** 2))
-    dzdy, dzdx = np.gradient(z * hs['z_factor'])
-    az, alt = math.radians(hs['azimuth_deg']), math.radians(hs['altitude_deg'])
-    # image y points south; azimuth is clockwise from north
-    lx, ly, lz = math.sin(az) * math.cos(alt), -math.cos(az) * math.cos(alt), math.sin(alt)
-    n = np.dstack([-dzdx, -dzdy, np.ones_like(z)])
-    n /= np.linalg.norm(n, axis=2, keepdims=True)
-    lit = np.clip(n[..., 0] * lx + n[..., 1] * ly + n[..., 2] * lz, 0, 1)
-    flat = math.sin(alt)
-    shadow, light = hex_rgb(hs['shadow']), hex_rgb(hs['light'])
-    white = np.array([255.0, 255, 255])
-    # multiply layer: white where the slope is lit like flat ground, shadow colour where it faces away
-    k = np.clip((flat - lit) / flat, 0, 1)[..., None]
-    g = np.clip((lit - flat) / (1 - flat), 0, 1)[..., None]
-    rgb = white * (1 - k) + shadow * k
-    rgb = rgb * (1 - g) + light * g
-    Image.fromarray(rgb.astype(np.uint8)).save(os.path.join(CROPS, 'hillshade-demo.png'))
-    return w, h
 
 
 def wobble_path(t, pts, closed=True):
@@ -388,12 +359,12 @@ def preview(t, css, symbols, patterns):
     text(60, y, 'Wobble on natural edges (reference algorithm in build.py):', 'rm-t-building', 'font-size:28px')
     y += 30
     pts = blob(300, y + 120, 110, seed=5)
-    o.append('<path class="rm-f-floor_field" d="%s" filter="url(#rm-edge-glow)"/>' % pathd(pts))
+    o.append('<path class="rm-f-floor_field" d="%s" filter="url(#rm-ground-edge)"/>' % pathd(pts))
     o.append('<path class="rm-f-ink" fill-rule="evenodd" d="%s" filter="url(#rm-ink-shadow)"/>' % wobble_path(t, pts))
     pts2 = [(700, y + 30), (1000, y + 30), (1000, y + 110), (1100, y + 110), (1100, y + 210), (700, y + 210)]
     o.append('<path class="rm-f-floor_built rm-s-wall_built" d="%s" filter="url(#rm-ink-shadow)"/>' % pathd(pts2))
     o.append('<path class="rm-s-step" d="M760 %d L760 %d M780 %d L780 %d M800 %d L800 %d"/>' % ((y + 120, y + 190) * 3))
-    text(1160, y + 90, 'Left: field edge, wobbled, 3-5 px, with the inner glow.', 'rm-t-door', 'font-size:24px')
+    text(1160, y + 90, 'Left: field edge, wobbled, 3-5 px; the ground darkens softly toward it.', 'rm-t-door', 'font-size:24px')
     text(1160, y + 125, 'Right: town or dungeon wall, straight 3 px, mitred; thin step lines inside.', 'rm-t-door', 'font-size:24px')
     text(1160, y + 160, 'Both carry the soft ink shadow (1, 2) px.', 'rm-t-door', 'font-size:24px')
     y += 260
@@ -426,21 +397,22 @@ def preview(t, css, symbols, patterns):
     y += 250
 
     # shading
-    hs = t['shading']['hillshade']
-    heading('Shading', 'Hillshade with light from the north-west (azimuth %s, altitude %s), multiplied over the map. Guess: the art has none.'
-            % (hs['azimuth_deg'], hs['altitude_deg']))
-    w, h = write_hillshade_demo(t)
-    for i, (op, label) in enumerate(((hs['opacity'], 'at the token opacity %s' % hs['opacity']), (min(1, hs['opacity'] * 4), 'at 4x, to read the direction'))):
-        x0 = 40 + i * (w + 80)
-        o.append('<rect x="%d" y="%d" width="%d" height="%d" class="rm-f-floor_field"/>' % (x0, y, w, h))
-        o.append('<image href="%s/hillshade-demo.png" xlink:href="%s/hillshade-demo.png" x="%d" y="%d" width="%d" height="%d" style="mix-blend-mode:multiply;opacity:%s"/>' % (HREF, HREF, x0, y, w, h, fmt(op)))
-        text(x0, y + h + 34, label, 'rm-t-door', 'font-size:24px')
-    x0 = 40 + 2 * (w + 80)
-    cx, cy = x0 + 90, y + 110
-    o.append('<g transform="translate(%d %d)"><circle r="70" class="rm-s-detail"/><circle cx="-60" cy="-60" r="14" class="rm-f-compass_light rm-s-detail"/>'
-             '<path class="rm-s-step rm-c-one_way" d="M-40 -40 L14 14"/><path class="rm-f-one_way" d="M24 24 L0 14 L14 0 Z"/></g>' % (cx, cy))
-    text(x0 + 20, y + h + 34, 'sun from the NW', 'rm-t-door', 'font-size:24px')
-    y += h + 60
+    d = t['shading']['drops']
+    heading('Shading', 'The shadow on the lower ground along the foot of a drop, multiplied over it. The height tone is not shown here.')
+    steps = [(2, 'up to a player\'s height'), (5, 'a storey'), (20, 'a high cliff')]
+    o.append('<clipPath id="rm-drop-low"><rect x="0" y="%d" width="%d" height="150"/></clipPath>' % (y + 50, W))
+    o.append('<filter id="rm-drop-blur" filterUnits="userSpaceOnUse" x="0" y="%d" width="%d" height="300"><feGaussianBlur stdDeviation="%s"/></filter>'
+             % (y - 50, W, fmt(d['blur_px'])))
+    for i, (h, label) in enumerate(steps):
+        x0 = 40 + i * 440
+        share = dict(map(tuple, d['strength']))[h]
+        o.append('<rect x="%d" y="%d" width="400" height="200" class="rm-f-floor_field"/>' % (x0, y))
+        o.append('<g clip-path="url(#rm-drop-low)" style="mix-blend-mode:multiply"><path filter="url(#rm-drop-blur)" d="M%d %d h320" '
+                 'style="fill:none;stroke:%s;stroke-width:%s;stroke-opacity:%s"/></g>'
+                 % (x0 + 40, y + 50, d['colour'], fmt(2 * d['reach_px']), fmt(share)))
+        o.append('<path class="rm-s-wall" d="M%d %d h320"/>' % (x0 + 40, y + 50))
+        text(x0, y + 234, '%s: %s%%' % (label, fmt(share * 100)), 'rm-t-door', 'font-size:24px')
+    y += 270
 
     # labels
     heading('Labels', 'Font sizes from the ornament theme (measured off the art). Crimson Pro and Uncial Antiqua are the closest free faces I found.')

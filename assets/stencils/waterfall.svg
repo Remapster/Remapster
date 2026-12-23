@@ -7,10 +7,12 @@
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
 .rm-s-building{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
 .rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-room_below{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:7 5}
 .rm-s-grid{fill:none;stroke:#ae8259;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
@@ -20,10 +22,12 @@
 .rm-m-wall{fill:none;stroke:#432206;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
 .rm-m-wall_built{fill:none;stroke:#432206;stroke-width:0.75;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-m-step{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-stair{fill:none;stroke:#432206;stroke-width:0.375;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
 .rm-m-building{fill:none;stroke:#432206;stroke-width:0.75;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-m-water_edge{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
 .rm-m-decoration{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
 .rm-m-detail{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-room_below{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.75 1.25}
 .rm-m-grid{fill:none;stroke:#ae8259;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-leader{fill:none;stroke:#6e4523;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-trail{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:1.75 1.25}
@@ -32,12 +36,13 @@
 /* Fills: rm-f-NAME. Stroke colour only: rm-c-NAME (combine with an rm-s class). */
 .rm-f-paper{fill:#edd08e}
 .rm-f-floor_built{fill:#f1daa4}
-.rm-f-floor_field{fill:#f0d396}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-floor_edge{fill:#e3bd73}
 .rm-f-edge_glow{fill:#926332;fill-opacity:0.8}
 .rm-f-ink{fill:#432206}
 .rm-f-ink_deco{fill:#7e522e}
 .rm-f-water{fill:#8f8c62;fill-opacity:0.5}
-.rm-f-water_city{fill:#8f8c62;fill-opacity:0.35}
+.rm-f-water_city{fill:#8f8c62;fill-opacity:0.5}
 .rm-f-water_line{fill:#5f6a4c}
 .rm-f-pond{fill:#879a52;fill-opacity:0.5}
 .rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
@@ -59,9 +64,11 @@
 .rm-f-label_exit_field{fill:#9c4c36}
 .rm-f-label_residential{fill:#5d5477}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
-.rm-c-floor_field{stroke:#f0d396}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-floor_edge{stroke:#e3bd73}
 .rm-c-edge_glow{stroke:#926332}
 .rm-c-ink{stroke:#432206}
 .rm-c-ink_deco{stroke:#7e522e}
@@ -88,6 +95,7 @@
 .rm-c-label_exit_field{stroke:#9c4c36}
 .rm-c-label_residential{stroke:#5d5477}
 .rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
 .rm-t-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:52px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}

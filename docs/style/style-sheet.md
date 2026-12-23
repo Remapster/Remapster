@@ -14,7 +14,9 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 |---|---|---|---|---|
 | wall | 4 px (3-5 with wobble) | ink `#432206` | round, round | edges on natural ground, coasts |
 | wall_built | 3 px | ink | square, miter | edges on laid floor |
-| step | 2 px | ink | round, round | no longer used: the map draws no stairs |
+| step | 2 px | ink | round, round | the outline of a few symbols |
+| stair | 1.5 px, 25 % | ink | butt, round | one line per tread (Spalose, 2026-12-23) |
+| room_below | 1.5 px, 75 %, dashes 7 and gaps 5 | ink_deco | butt, round | the lower of two rooms one above the other (Spalose, 2026-12-23) |
 | building | 3 px | ink | square, miter | building outlines |
 | water_edge | 2 px at 60% | ink | round, round | water inside the walkable area (ponds, the Bastok river); open sea has no outline of its own, its coast is a wall (**guess**) |
 | decoration | 2 px | ink_deco `#7e522e` | round, round | tufts, hills, mountain outlines |
@@ -47,12 +49,13 @@ Measured colours are the median of a box of the art; ink colours are the median 
 |---|---|---|---|
 | paper | `#edd08e` | | Oztroja, West Ronfaure, S. San d'Oria, empty paper |
 | floor_built | `#f1daa4` | | Oztroja hall, Victory Square |
-| floor_field | `#f0d396` | | Valkurm Dunes, centre of the walkable area |
-| edge_glow | `#926332` at 0.8 | `#a47944` at the wall | Beaucedine Glacier, Bibiki Bay |
+| floor_field | `#eac883` | | Spalose, 2026-12-23, after Rolanberry Fields; Valkurm Dunes measured `#f0d396` |
+| floor_edge | `#e3bd73` | | the same, at the wall |
+| edge_glow | `#926332` at 0.8 | `#a47944` at the wall | Beaucedine Glacier, Bibiki Bay. No longer offered |
 | ink | `#432206` | | Oztroja walls (Valkurm coast: `#4e2209`) |
 | ink_deco | `#7e522e` | | Mount Yuhtunga outlines |
 | water | `#8f8c62` at 0.5 | `#beae78` | Sea of Zafmlug, Bibiki Bay, Gugru Blue |
-| water_city | `#8f8c62` at 0.35 | `#cbbb88` | Bastok Markets |
+| water_city | `#8f8c62` at 0.5 | `#beae78` | no longer offered: the sea's colour (Spalose, 2026-12-23); Bastok Markets measured 0.35 |
 | water_line | `#5f6a4c` | | **guess** (the art draws no ripples) |
 | pond | `#879a52` at 0.5 | `#bab570` | Knightwell |
 | vegetation | `#8dae7a` at 0.5 | `#bdbf84` | Dhalmel Farm |
@@ -81,7 +84,7 @@ What surprised me: the maps are nearly monochrome. Snowfields, deserts and grass
 Which fill goes where is in the style guide. The values:
 
 - **Laid floor.** Flat `floor_built`, no glow.
-- **Natural ground.** `floor_field`. The hand-drawn maps have an ochre band inside the edge, about 20 px wide, fading inward (filter `rm-edge-glow`); Beaucedine and Bibiki Bay show it best. The width is **by eye**, and generated maps do not have the band yet.
+- **Natural ground.** `floor_field`, darkening to `floor_edge` over the last 90 px before a natural wall, at most a quarter of a narrow way (`ground_edge`). compose works it out from the drawing; the filter `rm-ground-edge` is for the preview.
 - **Sea and lakes.** Plain wash, no lines. Where the wash meets open paper (outside the map) its edge is blurred about 12 px (`rm-soft-edge`); where it meets a coast the coast line covers it.
 - **Ponds, farms.** Small green washes.
 - **Cliffs.** `cliff-edge` ticks repeat every 32 px. The art itself marks cliffs only with the thick edge and the glow.
@@ -101,12 +104,11 @@ The generator shades from its height maps. What the shading must show is in the 
 
 This replaces the earlier rule that towns are flat: the hand-drawn Lower Jeuno looks flat, the later hand-drawn maps do not.
 
-There is no drop shadow: the owner removed it on 2026-12-17.
+In the open the tone only goes lighter (`shading.height.darker.field`, a proposal), as natural ground is dark already.
 
-**Hillshade**, world look only. It is to go: no light and shadow on slopes, on any map (H-03, Spalose, 2026-12-23). compose still draws it, and by a mistake in `heights.hillshade` from the south-east:
-- Light from the north-west, azimuth 315°, altitude 45°, as on old maps.
-- 18% opacity: shadow `#5a3a1a`, lit slopes `#fff6dc`, flat ground white (no change).
-- Stencils use the same light: shadow facets face south-east (rock, mountain, hut, crystal, the compass's dark halves face clockwise).
+**Shadow at drops**, every map (H-06, Spalose, 2026-12-23): `#d6cbb5`, multiplied, on the lower ground along the foot of a drop. That is 20% darker, the darkest tenth of the shadows measured on the hand-drawn maps. 50% of it up to 2 yalm, 70% at 5, all of it at 20. Across, it is a band of 32 px blurred by 15.
+
+**No light on slopes** (H-03, Spalose, 2026-12-23). Stencils keep their own light from the north-west: shadow facets face south-east (rock, mountain, hut, crystal, the compass's dark halves face clockwise).
 
 ## Labels
 
@@ -144,10 +146,10 @@ Order, bottom to top, with the ids the generator writes:
 |---|---|---|
 | `paper` | generated | parchment, torn or clean edge |
 | `water` | both | washes, water edges, ripples, waterfalls, under the floor; faded out where it is open (no floor and no drawn line at its edge) |
-| `terrain` | both | walkable fill with glow, snow, sand, lava, vegetation; the light part of the height tone |
-| `shading` | generated | height tone, hillshade (multiply, over the fill) |
+| `terrain` | both | walkable fill, the darker edge of natural ground, snow, sand, lava, vegetation; the light part of the height tone |
+| `shading` | generated | height tone, shadow at drops (multiply, over the fill) |
 | `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
-| `steps` | both | empty: the map draws no stairs |
+| `steps` | both | the decorator's stairs |
 | `buildings` | both | buildings, towers, huts |
 | `decorations` | both | trees, tufts, rocks, mountains, dunes, cliff ticks |
 | `grid` | generated | grid lines, over the art and under the text, as on the hand-drawn maps |
@@ -194,6 +196,6 @@ Place one like this, at its size, with its anchor on the point (px, py):
 | dune | Valkurm Dunes | | crystal | not in the art |
 | compass | every map | | | |
 
-The map draws no stairs, ladder or door stencil (2026-12-19). Their files stay here; the roles' folders leave them out, and their symbols in `stencils.svg`.
+The map draws no stairs, ladder or door stencil (2026-12-19); stairs are lines of the class `stair`. Their files stay here; the roles' folders leave them out, and their symbols in `stencils.svg`.
 
 No hand-drawn map has a scale bar, so there is no stencil for one.

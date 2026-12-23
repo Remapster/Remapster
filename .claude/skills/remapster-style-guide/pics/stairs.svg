@@ -3,6 +3,7 @@
 <style>
 .back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
 .rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
 .rm-f-paper{fill:#edd08e}
 .rm-f-floor_built{fill:#f1daa4}
 </style>
@@ -12,14 +13,14 @@
 <rect class="rm-f-floor_built" x="0" y="40" width="280" height="70"/>
 <path class="rm-s-wall_built" d="M-4 40L284 40"/>
 <path class="rm-s-wall_built" d="M-4 110L284 110"/>
-<path class="rm-s-wall_built" style="stroke-width:1.5;opacity:.25" d="M107 42L107 108"/>
-<path class="rm-s-wall_built" style="stroke-width:1.5;opacity:.25" d="M116 42L116 108"/>
-<path class="rm-s-wall_built" style="stroke-width:1.5;opacity:.25" d="M125 42L125 108"/>
-<path class="rm-s-wall_built" style="stroke-width:1.5;opacity:.25" d="M134 42L134 108"/>
-<path class="rm-s-wall_built" style="stroke-width:1.5;opacity:.25" d="M143 42L143 108"/>
-<path class="rm-s-wall_built" style="stroke-width:1.5;opacity:.25" d="M152 42L152 108"/>
-<path class="rm-s-wall_built" style="stroke-width:1.5;opacity:.25" d="M161 42L161 108"/>
-<path class="rm-s-wall_built" style="stroke-width:1.5;opacity:.25" d="M170 42L170 108"/>
+<path class="rm-s-stair" d="M107 42L107 108"/>
+<path class="rm-s-stair" d="M116 42L116 108"/>
+<path class="rm-s-stair" d="M125 42L125 108"/>
+<path class="rm-s-stair" d="M134 42L134 108"/>
+<path class="rm-s-stair" d="M143 42L143 108"/>
+<path class="rm-s-stair" d="M152 42L152 108"/>
+<path class="rm-s-stair" d="M161 42L161 108"/>
+<path class="rm-s-stair" d="M170 42L170 108"/>
 </svg>
 <path class="right" d="M2 107l4.5 5 8-11"/>
 <text class="cap" x="19" y="112">To come: faint</text>

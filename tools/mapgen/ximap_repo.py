@@ -174,7 +174,7 @@ def roles(view):
 
 # ---- where a file came from, and whether it is out of date ----------------------------------------------------------------
 
-COMPOSE_CODE = ('tools/mapgen/compose.py', 'tools/mapgen/draw.py', 'assets/style/tokens.json', 'assets/style/tokens.css',
+COMPOSE_CODE = ('tools/mapgen/compose.py', 'tools/mapgen/relief.py', 'tools/mapgen/draw.py', 'assets/style/tokens.json', 'assets/style/tokens.css',
                 'docs/style/tokens.json', 'docs/style/tokens.css')     # where the tokens were until 2026-12-22
 REFS_CODE = ('tools/mapgen/refs.py',)
 ROLE_OF = {'drawing.svg': 'cartographer', 'decor.svg': 'decorator', 'labels.json': 'decorator', 'trim.json': 'surveyor'}
@@ -248,9 +248,10 @@ def built_at(place, path, stage):
     return at
 
 
-def code_time(place, paths):
-    """The newest commit time of the code that makes a file, but for commits that say it makes the same (MADE.SAME)."""
-    got = _git(place.base, 'log', '-1', '--format=%ct', *MADE.CHANGES, '--', *paths)
+def code_time(place, paths, changes=MADE.CHANGES):
+    """The newest commit time of the code that makes a file, but for commits that say it makes the same (MADE.SAME), or
+    others `changes` leaves out."""
+    got = _git(place.base, 'log', '-1', '--format=%ct', *changes, '--', *paths)
     return int(got) if got else 0
 
 
@@ -342,6 +343,6 @@ def map_late(place, path):
         newer = [place.show(p) for p in parts if os.path.exists(p) and made_at(place, p) > when]
     if newer:
         out.append(f'older than {", ".join(newer)}; run `mapgen compose {place.key}`')
-    if code_time(place, COMPOSE_CODE) > when:
+    if code_time(place, COMPOSE_CODE, MADE.COMPOSE_CHANGES) > when:
         out.append(f'made by older compose code; run `mapgen compose {place.key}`')
     return out

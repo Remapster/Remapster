@@ -18,7 +18,7 @@ from .bundle import polygons, read_geojson, union
 SVG_NS = 'http://www.w3.org/2000/svg'
 XLINK = '{http://www.w3.org/1999/xlink}href'
 GROUPS_FIXED = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations']
-STAIRS = 'the map draws no stairs: a height change with no wall is plain floor'
+STAIRS = 'stairs are the decorator\'s: in the drawing a height change with no wall is plain floor'
 WATER = 'water is the decorator\'s (decor.svg, SPEC 23): draw only the floor and walkways over it'
 SHAPES = {'path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse'}
 ALLOWED = SHAPES | {'g', 'use', 'desc', 'title'}

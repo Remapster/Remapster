@@ -58,9 +58,10 @@ def noise(rnd, wavelength, period=None):
     return lambda s: sum(math.sin(2 * math.pi * s / wavelength * f + p) for f, p in waves) / 4 * 2
 
 
-def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False):
+def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, taper=(False, False)):
     """Filled outline (path d) of an open line, offset and widened by seeded noise. Token values are px at 2048. A
-    `closed` line (its last point is its first) becomes a band with no seam: an outer and an inner ring (even-odd)."""
+    `closed` line (its last point is its first) becomes a band with no seam: an outer and an inner ring (even-odd).
+    `taper`: whether its start and its end narrow to a point."""
     wb, k = tokens['wobble'], tokens['units']['px_per_map_unit']
     rnd = random.Random(seed)
     pts = list(coords)
@@ -87,10 +88,50 @@ def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False):
         o = wb['offset_amplitude_px'] / k * off(s)
         half = (wb['width_min_px'] + (wb['width_max_px'] - wb['width_min_px']) * (wid(s) + 1) / 2) / 2 / k
         half *= width_scale
+        if any(taper):
+            half = min(half, half * taper_share(tokens, acc, s, taper) + tokens['taper']['tip_px'] / 2 / k)
         left.append((x + nx * (o + half), y + ny * (o + half)))
         right.append((x + nx * (o - half), y + ny * (o - half)))
     rings = [left, right[::-1]] if closed else [left + right[::-1]]
     return ' '.join('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in ring) + ' Z' for ring in rings)
+
+
+def taper_length(tokens, length):
+    """Over how much of a line's end it narrows, in map units: a third of a short line."""
+    return min(tokens['taper']['length_px'] / tokens['units']['px_per_map_unit'], length / 3)
+
+
+def taper_share(tokens, length, s, ends):
+    """The share of its width a line has at `s` along it, with its open `ends` (start, end) tapered."""
+    far = max(taper_length(tokens, length), 1e-9)
+    d = min(s if ends[0] else far, length - s if ends[1] else far)
+    return min(max(d / far, 0.0), 1.0) ** 0.8
+
+
+def tapered(line, tokens, stroke, ends):
+    """(path d of the stroked middle, [path d of each tip]) of a line of the class `stroke` whose open ends taper: the
+    tips are filled outlines that take over where the stroke stops."""
+    from shapely.ops import substring
+    k = tokens['units']['px_per_map_unit']
+    half, tip = tokens['strokes'][stroke]['width_px'] / 2 / k, tokens['taper']['tip_px'] / 2 / k
+    far, tips = taper_length(tokens, line.length), []
+    for start in (True, False):
+        if not ends[0 if start else 1]:
+            continue
+        part = substring(line, 0, far) if start else substring(line, line.length, line.length - far)     # tip first
+        n = max(int(part.length * 4), 4)
+        pts = [part.interpolate(part.length * i / n) for i in range(n + 1)]
+        left, right = [], []
+        for i, p in enumerate(pts):
+            a, b = pts[max(i - 1, 0)], pts[min(i + 1, n)]
+            dx, dy = b.x - a.x, b.y - a.y
+            ln = math.hypot(dx, dy) or 1.0
+            w = max(half * (i / n) ** 0.8, tip)
+            left.append((p.x - dy / ln * w, p.y + dx / ln * w))
+            right.append((p.x + dy / ln * w, p.y - dx / ln * w))
+        tips.append('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in left + right[::-1]) + ' Z')
+    middle = substring(line, far if ends[0] else 0, line.length - (far if ends[1] else 0))
+    return lines_d([middle]), tips
 
 
 # ---- stencils -------------------------------------------------------------------------------------------------------

@@ -156,8 +156,8 @@ SHAPES = ('path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse', 'u
 CELL, ORIGIN, CELLS = 128, 64, 15                 # the map's grid in px: cell side, first line, cells a side
 FLOOR_LAYER = re.compile(r'floor-L\d+$')
 DRAWING_LAYERS = ('context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations')
-DECOR_LAYERS = ('water', 'landmarks', 'decorations')
-DECOR_DROPPED = ('stairs', 'doors')               # older decor files: the map draws no stairs or door symbols now
+DECOR_LAYERS = ('water', 'stairs', 'landmarks', 'decorations')
+DECOR_DROPPED = ('doors',)                        # older decor files: the map draws no door symbols now
 AREA_LAYERS = ('interiors', 'context', 'water')   # closed shapes there are areas, whatever their class
 # The labels as compose draws them (tools/mapgen/draw.py and assets/style/tokens.json, which the tests compare with):
 # the class of each type or style, its font size and sub-line size in px, and the average glyph width in font sizes.

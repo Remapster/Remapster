@@ -7,10 +7,12 @@
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
 .rm-s-building{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
 .rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-room_below{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:7 5}
 .rm-s-grid{fill:none;stroke:#ae8259;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
@@ -20,10 +22,12 @@
 .rm-m-wall{fill:none;stroke:#432206;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
 .rm-m-wall_built{fill:none;stroke:#432206;stroke-width:0.75;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-m-step{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-stair{fill:none;stroke:#432206;stroke-width:0.375;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
 .rm-m-building{fill:none;stroke:#432206;stroke-width:0.75;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-m-water_edge{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
 .rm-m-decoration{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
 .rm-m-detail{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-room_below{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.75 1.25}
 .rm-m-grid{fill:none;stroke:#ae8259;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-leader{fill:none;stroke:#6e4523;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-trail{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:1.75 1.25}
@@ -32,12 +36,13 @@
 /* Fills: rm-f-NAME. Stroke colour only: rm-c-NAME (combine with an rm-s class). */
 .rm-f-paper{fill:#edd08e}
 .rm-f-floor_built{fill:#f1daa4}
-.rm-f-floor_field{fill:#f0d396}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-floor_edge{fill:#e3bd73}
 .rm-f-edge_glow{fill:#926332;fill-opacity:0.8}
 .rm-f-ink{fill:#432206}
 .rm-f-ink_deco{fill:#7e522e}
 .rm-f-water{fill:#8f8c62;fill-opacity:0.5}
-.rm-f-water_city{fill:#8f8c62;fill-opacity:0.35}
+.rm-f-water_city{fill:#8f8c62;fill-opacity:0.5}
 .rm-f-water_line{fill:#5f6a4c}
 .rm-f-pond{fill:#879a52;fill-opacity:0.5}
 .rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
@@ -59,9 +64,11 @@
 .rm-f-label_exit_field{fill:#9c4c36}
 .rm-f-label_residential{fill:#5d5477}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
-.rm-c-floor_field{stroke:#f0d396}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-floor_edge{stroke:#e3bd73}
 .rm-c-edge_glow{stroke:#926332}
 .rm-c-ink{stroke:#432206}
 .rm-c-ink_deco{stroke:#7e522e}
@@ -88,6 +95,7 @@
 .rm-c-label_exit_field{stroke:#9c4c36}
 .rm-c-label_residential{stroke:#5d5477}
 .rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
 .rm-t-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:52px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
@@ -117,10 +125,10 @@
 </style>
 <defs>
 <filter id="rm-ink-shadow" x="-10%" y="-10%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1"/><feOffset dx="1" dy="2" result="o"/><feFlood flood-color="#432206" flood-opacity="0.35"/><feComposite in2="o" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="rm-edge-glow" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="b"/><feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="2" k3="-2" result="edge"/><feFlood flood-color="#926332" flood-opacity="0.8"/><feComposite in2="edge" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>
+<filter id="rm-ground-edge" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="45" result="b"/><feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="2" k3="-2" result="edge"/><feFlood flood-color="#e3bd73"/><feComposite in2="edge" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>
 <filter id="rm-soft-edge" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="rm-ink-shadow-m" x="-10%" y="-10%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="0.25"/><feOffset dx="0.25" dy="0.5" result="o"/><feFlood flood-color="#432206" flood-opacity="0.35"/><feComposite in2="o" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="rm-edge-glow-m" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="b"/><feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="2" k3="-2" result="edge"/><feFlood flood-color="#926332" flood-opacity="0.8"/><feComposite in2="edge" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>
+<filter id="rm-ground-edge-m" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="11.25" result="b"/><feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="2" k3="-2" result="edge"/><feFlood flood-color="#e3bd73"/><feComposite in2="edge" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>
 <filter id="rm-soft-edge-m" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>
 <pattern id="rm-hatch-water" patternUnits="userSpaceOnUse" width="48" height="24">
       <title>Water lines: offset wavy strokes. Off by default; the art uses a plain wash.</title>
@@ -300,6 +308,19 @@
     <path class="rm-f-paper" style="opacity:0.6" d="M9 3 L5 12 L7.6 30 L9 30 L9 12 Z"/>
     <path class="rm-f-mountain_wash" d="M16 13 L19 18 L17 30 L16 30 L16.4 18 Z"/>
   </symbol>
+<symbol id="rm-one-way" viewBox="0 0 112 40" rm:anchor="44 21" style="overflow:visible">
+    <title>One-way arrow. Its tail lies where people come from, its head where they get to. It points right; turn it with rotate.</title>
+    <g class="rm-c-one_way_light" fill="none" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:screen">
+      <path stroke-width="14" stroke-opacity="0.1" d="M7.7 24.7 L14.0 22.9 L20.4 21.3 L26.8 19.9 L33.3 18.8 L39.8 17.8 L46.3 17.1 L52.9 16.7 L59.5 16.5 L66.2 16.6 L72.9 16.9 L79.6 17.4 L86.3 18.1 L85.7 22.7 L79.1 22.0 L72.6 21.5 L66.1 21.2 L59.6 21.1 L53.1 21.3 L46.7 21.6 L40.2 22.0 L33.8 22.7 L27.4 23.5 L21.1 24.5 L14.7 25.8 L8.3 27.3 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z"/>
+      <path stroke-width="12" stroke-opacity="0.12" d="M7.7 24.7 L14.0 22.9 L20.4 21.3 L26.8 19.9 L33.3 18.8 L39.8 17.8 L46.3 17.1 L52.9 16.7 L59.5 16.5 L66.2 16.6 L72.9 16.9 L79.6 17.4 L86.3 18.1 L85.7 22.7 L79.1 22.0 L72.6 21.5 L66.1 21.2 L59.6 21.1 L53.1 21.3 L46.7 21.6 L40.2 22.0 L33.8 22.7 L27.4 23.5 L21.1 24.5 L14.7 25.8 L8.3 27.3 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z"/>
+      <path stroke-width="10" stroke-opacity="0.15" d="M7.7 24.7 L14.0 22.9 L20.4 21.3 L26.8 19.9 L33.3 18.8 L39.8 17.8 L46.3 17.1 L52.9 16.7 L59.5 16.5 L66.2 16.6 L72.9 16.9 L79.6 17.4 L86.3 18.1 L85.7 22.7 L79.1 22.0 L72.6 21.5 L66.1 21.2 L59.6 21.1 L53.1 21.3 L46.7 21.6 L40.2 22.0 L33.8 22.7 L27.4 23.5 L21.1 24.5 L14.7 25.8 L8.3 27.3 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z"/>
+      <path stroke-width="8" stroke-opacity="0.18" d="M7.7 24.7 L14.0 22.9 L20.4 21.3 L26.8 19.9 L33.3 18.8 L39.8 17.8 L46.3 17.1 L52.9 16.7 L59.5 16.5 L66.2 16.6 L72.9 16.9 L79.6 17.4 L86.3 18.1 L85.7 22.7 L79.1 22.0 L72.6 21.5 L66.1 21.2 L59.6 21.1 L53.1 21.3 L46.7 21.6 L40.2 22.0 L33.8 22.7 L27.4 23.5 L21.1 24.5 L14.7 25.8 L8.3 27.3 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z"/>
+      <path stroke-width="6" stroke-opacity="0.22" d="M7.7 24.7 L14.0 22.9 L20.4 21.3 L26.8 19.9 L33.3 18.8 L39.8 17.8 L46.3 17.1 L52.9 16.7 L59.5 16.5 L66.2 16.6 L72.9 16.9 L79.6 17.4 L86.3 18.1 L85.7 22.7 L79.1 22.0 L72.6 21.5 L66.1 21.2 L59.6 21.1 L53.1 21.3 L46.7 21.6 L40.2 22.0 L33.8 22.7 L27.4 23.5 L21.1 24.5 L14.7 25.8 L8.3 27.3 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z"/>
+      <path stroke-width="4" stroke-opacity="0.3" d="M7.7 24.7 L14.0 22.9 L20.4 21.3 L26.8 19.9 L33.3 18.8 L39.8 17.8 L46.3 17.1 L52.9 16.7 L59.5 16.5 L66.2 16.6 L72.9 16.9 L79.6 17.4 L86.3 18.1 L85.7 22.7 L79.1 22.0 L72.6 21.5 L66.1 21.2 L59.6 21.1 L53.1 21.3 L46.7 21.6 L40.2 22.0 L33.8 22.7 L27.4 23.5 L21.1 24.5 L14.7 25.8 L8.3 27.3 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z"/>
+    </g>
+    <path class="rm-f-one_way" d="M7.7 24.7 L14.0 22.9 L20.4 21.3 L26.8 19.9 L33.3 18.8 L39.8 17.8 L46.3 17.1 L52.9 16.7 L59.5 16.5 L66.2 16.6 L72.9 16.9 L79.6 17.4 L86.3 18.1 L85.7 22.7 L79.1 22.0 L72.6 21.5 L66.1 21.2 L59.6 21.1 L53.1 21.3 L46.7 21.6 L40.2 22.0 L33.8 22.7 L27.4 23.5 L21.1 24.5 L14.7 25.8 L8.3 27.3 Z"/>
+    <path class="rm-f-one_way" d="M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z"/>
+  </symbol>
 <symbol id="rm-compass" viewBox="0 0 380 430" rm:anchor="190 232" style="overflow:visible">
     <title>Compass rose. Eight points in a double ring, north spike longest; the dark half of each point faces clockwise.</title>
     <g class="rm-s-detail rm-c-compass">
@@ -356,6 +377,8 @@
 <text x="100.0" y="785" class="rm-t-door" style="font-size:20px;text-anchor:middle">dune</text>
 <use href="#rm-crystal" xlink:href="#rm-crystal" x="280" y="653" width="40" height="64"/>
 <text x="300.0" y="785" class="rm-t-door" style="font-size:20px;text-anchor:middle">crystal</text>
-<use href="#rm-compass" xlink:href="#rm-compass" x="433.7209" y="610" width="132.5581" height="150"/>
-<text x="500.0" y="785" class="rm-t-door" style="font-size:20px;text-anchor:middle">compass</text>
+<use href="#rm-one-way" xlink:href="#rm-one-way" x="425" y="658.2143" width="150" height="53.5714"/>
+<text x="500.0" y="785" class="rm-t-door" style="font-size:20px;text-anchor:middle">one-way</text>
+<use href="#rm-compass" xlink:href="#rm-compass" x="633.7209" y="610" width="132.5581" height="150"/>
+<text x="700.0" y="785" class="rm-t-door" style="font-size:20px;text-anchor:middle">compass</text>
 </svg>

@@ -14,7 +14,7 @@ out_png = sys.argv[1]
 DRAW = T.HEAD + f'''
 <g id="floor-L0">{T.FLOOR}<path class="rm-f-floor_built" d="M220,60 L300,60 L300,180 L220,180 Z"/></g>
 <g id="floor-L1"><path id="floor.walkway" class="rm-f-floor_built" d="M60,40 L80,40 L80,100 L60,100 Z"/></g>
-<g id="water"><path id="pond" class="rm-f-water_city" d="M150,30 L170,30 L170,40 L150,40 Z"/></g>
+<g id="water"><path id="pond" class="rm-f-water" d="M150,30 L170,30 L170,40 L150,40 Z"/></g>
 <g id="context"/>
 <g id="interiors"/>
 <g id="buildings"><path id="house" class="rm-m-building rm-f-building" d="M190,90 L210,90 L210,110 L190,110 Z"/></g>

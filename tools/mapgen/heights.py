@@ -1,8 +1,7 @@
-"""The `heights` stage (SPEC-v1.md 6.5): a height raster per level from the kept floor triangles, and a hillshade.
+"""The `heights` stage (SPEC-v1.md 6.5): a height raster per level from the kept floor triangles.
 
 heights/L<k>.npy is float32 yalms on the frame grid (2048 by default), NaN where the level has no floor. The highest
-surface wins inside a level. heights/L<k>.png previews it, heights/hillshade.png shades level 0 (azimuth 315°,
-altitude 45°, slope in yalms) with the gaps filled from the nearest floor. These stay in the map's cache folder (bundle.work_root).
+surface wins inside a level. heights/L<k>.png previews it. These stay in the map's cache folder (bundle.work_root).
 
 The data of record is zones/<zone>/<id>/heightmap.L<k>.webp (SPEC v2 sections 5 and 6): 8-bit, on the height grid
 G_d, one per level that has floor in walkable.geojson (so without what is marked as not floor, notfloor.py); files of
@@ -21,8 +20,6 @@ from . import collision, imgio
 from .frame import grids
 from .raster import cover, zbuffer
 
-AZIMUTH, ALTITUDE = 315.0, 45.0
-
 
 def level_raster(tri2d, h, grid):
     """Highest floor per pixel of the given triangles: (grid, grid) float32, NaN off the floor."""
@@ -40,16 +37,6 @@ def fill_nearest(a):
     from scipy import ndimage
     idx = ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True)
     return a[tuple(idx)].astype(np.float32)
-
-
-def hillshade(h, px_per_yalm, azimuth=AZIMUTH, altitude=ALTITUDE):
-    """8-bit hillshade of a filled height raster (rows run south, columns east)."""
-    dy, dx = np.gradient(h.astype(float), 1.0 / px_per_yalm)    # per yalm
-    slope = np.arctan(np.hypot(dx, dy))
-    aspect = np.arctan2(-dx, dy)                                 # image rows grow south
-    az, alt = np.radians(360.0 - azimuth + 90.0), np.radians(altitude)
-    shade = np.sin(alt) * np.cos(slope) + np.cos(alt) * np.sin(slope) * np.cos(az - aspect)
-    return (np.clip(shade, 0, 1) * 255).astype(np.uint8)
 
 
 def preview(h, lo, hi):
@@ -118,7 +105,5 @@ def build(bundle):
             os.remove(p)                        # a level that has no floor any more (notfloor.py)
     published = publish(bundle, frame, rasters)
     out['published'] = ','.join(f'L{k}' for k in published) or None
-    l0 = np.load(bundle.path('heights', f'L{levels[0]}.npy'))
-    Image.fromarray(hillshade(fill_nearest(l0), frame['s'] * grid / 512)).save(bundle.path('heights', 'hillshade.png'))
     bundle.log('heights', t0, levels=len(levels), **out)
     return out
