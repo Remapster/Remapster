@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
+    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
+    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "house-blocks",
+   "text": "The ground under and between the houses is left as paper, though the brief lists it under 'Floor nobody walks'. In 3D it is hidden under the houses, and the game map draws these blocks darker than the streets. Filled, the streets would no longer read. Gardens, planters, lawns and the arcades beside the streets are floor. The reviewer decides if the blocks should be filled after all.",
+   "applies_to": {
+    "box": [
+     710,
+     604,
+     1581,
+     1500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "aqueduct",
+   "text": "The two aqueducts are bridges nobody reaches, drawn because the game map draws them. The street, the court and the ramp's round bay run on under the west one, so svgq reach calls the parts east of it islands. People walk through below, between y 1161 and 1205. The gap in the data at x 1302 to 1363 is drawn closed, as on the game map. Its square and round towers are not drawn: they are landmarks for the decorator, the one at (1108, 1052) above all.",
+   "applies_to": {
+    "box": [
+     1074,
+     474,
+     1677,
+     1630
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ramp-divider",
+   "text": "The line at x 1197 is the drop between the two lanes of the ramp. It runs down to y 1205: the west lane ends at height 0, the esplanade beside it is at 40. The game map leaves it open at the foot, the data does not.",
+   "applies_to": {
+    "box": [
+     1190,
+     915,
+     1204,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gate",
+   "text": "A closed gate stands across the esplanade at x 1445. The street and the ramp to the castle east of it are drawn, and nobody reaches them. No line is drawn at the gate: a landmark there would explain it.",
+   "applies_to": {
+    "box": [
+     1436,
+     1155,
+     1456,
+     1229
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "waterway",
+   "text": "The way to Rala Waterways runs from the quay east under the street at height -8. Its mouth is the opening in the parapet at y 891 to 906, and its sides are dashed. The street above has no opening there. The context piece past the exit lies under the street and does not show.",
+   "applies_to": {
+    "box": [
+     698,
+     783,
+     762,
+     911
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "halls",
+   "text": "Each coalition hall is one outline with a dividing wall: the store room, open to the street on the east, and the room north of it behind a door. The outline follows the building, not the thin strip of floor in rooms.geojson.",
+   "applies_to": {
+    "box": [
+     746,
+     909,
+     845,
+     1194
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "channels",
+   "text": "The small closed boxes in front of the gardens are sunken channels with water, cut out of the floor.",
+   "applies_to": {
+    "box": [
+     880,
+     872,
+     1424,
+     1243
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
+    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
+    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+   },
+   "outputs": {
+    "drawing.svg": "d5d221f12763c686f266ee2f0d6955ef3f5ed010"
+   }
+  }
+ ]
+}
