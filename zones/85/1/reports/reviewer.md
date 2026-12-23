@@ -1,9 +1,10 @@
-# Review r0, map 85/1
+# Review r1, map 85/1
 
-One medium finding, the rest low. What I am unsure of:
+The four faults of r0 that went to the roles are put right. Only low findings are left. What I am unsure of:
 
-- **Devil's Finger.** The game map draws a tongue of land into the pond; this zone's geometry has none, only a rock pillar near its foot. That the pillar is the landmark is a reading. The editors should say whether the tongue is drawn too.
-- **Ledges at the south-west bridge.** The heights show drops of 2 to 4 yalms. I read the points off the height map; which slopes a player can climb I judged from the 3D view, not by walking.
-- **Rims of the yards.** The drops tool lists many banks of about 2 yalms just inside the yards' walls. I take each for the foot of the rock face whose upper edge is already drawn, looked at in the pictures and not one by one.
-- **The Peehune.** I could not read the river's name on the game map any better than the decorator did. It should be spelled the same on 85/0.
-- **Bellenorgue Abbey.** Its leader crosses three lines, against the guide. The game map's does the same and no nearer spot is clear, so I raised nothing.
+- **Devil's Finger (F002).** Still for the editors: the game map draws a tongue of land into the pond, this zone's geometry has only a rock pillar near its foot. That the pillar is the landmark is a reading.
+- **The river's west end.** It is open now, but its water stops at a straight edge, while the north and south ends fade. The guide has no fade where lines lie within 8 px, so I raised nothing.
+- **wall-57 (I-10).** A line in the river with water on both sides. It was there in r0 and I missed it.
+- **Rims of the yards.** The drops tool still lists many banks of about 2 yalms just inside the yards' walls. I take them for the foot of rock faces that are already drawn, and did not check each one.
+- **The Peehune.** The spelling is a reading of a faded name. It should be the same on 85/0.
+- **Bellenorgue Abbey.** Its leader crosses three lines, against the guide, as the game map's does. No nearer spot is clear.
