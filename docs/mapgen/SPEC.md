@@ -1274,7 +1274,7 @@ Added 2026-12-20: `check` no longer runs at the end of a run: no role read its r
 | `debrief <map>` or `<zone>` | debrief a run that stopped and will not go on, and close it (section 34) |
 | `archive <map>`, `archive --sweep` | section 24 |
 
-**Wrappers.** `mg` (mapgen), `mgpy` (Python with the packages the tools need) and `xi` (ximap), at the repository root and in each sandbox, with `.cmd` twins for Windows. They run from any folder.
+**Wrappers.** `mg` (mapgen), `mgpy` (Python with the packages the tools need) and `xi` (ximap), at the repository root and in each sandbox, with `.cmd` twins for Windows. They run from any folder. On Windows the agents call the same three as elsewhere, through Git Bash; the `.cmd` files are for PowerShell and cmd, which break an argument with `<`, `>`, `"`, `&` or `|`. `tools/mapgen/gitbash.sh` hands each argument on as it was typed: only a path of Git Bash (`/c/work`, `/tmp/x`, also behind `--into=`) becomes the Windows path.
 
 **Doors.** A room outline is open at each of its doors and nowhere else. The cartographer draws the openings; there are no door symbols.
 
