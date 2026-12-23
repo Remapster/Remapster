@@ -1,0 +1,121 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the open oasis town, its tents and spring, and the high ground round it",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      200,
+      352,
+      237,
+      421
+     ],
+     "h": [
+      -20.1,
+      4.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_ri_w17*_h",
+      "_ri_w06*_h",
+      "_ri_w16*_h"
+     ],
+     "why": "palms and bushes over the sand people walk on"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      128,
+      144,
+      384,
+      284
+     ],
+     "h": [
+      -3,
+      13
+     ],
+     "why": "the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (north part, town floor here is under -4)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      128,
+      284,
+      172,
+      305
+     ],
+     "h": [
+      -3,
+      13
+     ],
+     "why": "the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (its low west corner)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      284,
+      288,
+      336
+     ],
+     "h": [
+      0.5,
+      13
+     ],
+     "why": "the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (east part)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      284,
+      256,
+      368
+     ],
+     "h": [
+      5.3,
+      13
+     ],
+     "why": "the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (south part, over the tunnel; the way out is under 5)"
+    }
+   ]
+  },
+  {
+   "name": "tunnel",
+   "why": "the entrance tunnel to Western Altepa Desert, which runs under the high ground in the south",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      200,
+      352,
+      237,
+      421
+     ],
+     "h": [
+      -20.1,
+      4.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the hill and the tunnel's own rock roof over its floor"
+    }
+   ]
+  }
+ ]
+}
