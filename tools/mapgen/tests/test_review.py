@@ -151,31 +151,6 @@ class Loop(unittest.TestCase):
         nxt = R.next_step(self.b)
         self.assertEqual((nxt['step'], nxt['why']), ('review', 'review loop 1, r1 (at most 8 reviews)'))
 
-    def test_an_older_round_with_a_check_step(self):
-        """A round recorded before check left the loop still ends when its other fixes are made."""
-        R.start(self.b, 'runner', 'x')
-        R.take(self.b, listed(self.b, finding('decorator')), {})
-        doc = R.record(self.b)
-        doc['loops'][0]['rounds'][0]['redo'] = ['decorator', 'compose', 'check']
-        N._write_status(self.b, 'reviewer', doc)
-        self.fixes('decorator', 'compose')
-        self.assertEqual(R.next_step(self.b)['step'], 'review')
-
-    def test_an_older_round_with_check_done_too(self):
-        """A round saved before 2026-12-19 with `check` in both redo and done: next_step goes on, no StopIteration."""
-        R.start(self.b, 'runner', 'x')
-        R.take(self.b, listed(self.b, finding('decorator')), {})
-        doc = R.record(self.b)
-        doc['loops'][0]['rounds'][0].update(redo=['decorator', 'compose', 'check'],
-                                            done=['decorator', 'compose', 'check'])
-        N._write_status(self.b, 'reviewer', doc)
-        self.assertEqual(R.next_step(self.b)['step'], 'review')
-        doc['loops'][0]['rounds'][0]['done'] = ['decorator', 'check']
-        N._write_status(self.b, 'reviewer', doc)
-        self.assertEqual(R.next_step(self.b)['step'], 'compose')
-        self.fixes('compose')
-        self.assertEqual(R.next_step(self.b)['step'], 'review')
-
     def test_eight_reviews_then_completed_not_rejected(self):
         R.start(self.b, 'runner', 'x')
         for k in range(R.REVIEWS):
@@ -759,6 +734,38 @@ class Sandbox(unittest.TestCase):
         self.assertIn('B-2', cut)
         self.assertFalse(os.path.exists(self.path('views', 'cells', drawn[0])))
         self.assertEqual(os.listdir(self.path('previous', f'r{k}', 'views', 'cells', drawn[0])), ['mine.md'])
+        r = subprocess.run([sys.executable, self.path('skill', 'cells.py'), 'before', 'B-2', 'C-3/a1'],
+                           capture_output=True, text=True)                      # the map the last review saw, asked
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.split(), ['views/before/B-2.webp', 'views/before/C-3.webp'])
+        from PIL import Image
+        with Image.open(self.path('views', 'before', 'B-2.webp')) as img:
+            self.assertEqual(img.size, (3 * 128 * 4, 3 * 128 * 4))
+
+    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    def test_the_larger_pictures_show_every_drawn_cell(self):
+        """SPEC 29, tooling plan B.2: few larger pictures, 2 by 2 cells each, show every cell this review needs; each
+        with its sheet and a sidecar `xi px` reads, kept in the map's cache, which a fresh start keeps."""
+        sandbox.cut_cells(self.b, self.folder, workers=1)
+        with open(self.path('views', 'cells', 'index.json')) as fh:
+            cells = sorted(json.load(fh)['drawn'])
+        with open(self.path('views', 'blocks', 'index.json')) as fh:
+            blocks = json.load(fh)
+        self.assertEqual(sorted(blocks['needed']), cells)
+        self.assertLessEqual(set(cells), {c for b in blocks['blocks'] for c in b['cells']})
+        self.assertLess(len(blocks['blocks']), len(cells) / 2)
+        for b in blocks['blocks']:
+            with open(self.path('views', 'blocks', b['name'], 'map.json')) as fh:
+                doc = json.load(fh)
+            self.assertEqual(doc['format'], 'ximap-picture/1')
+            self.assertEqual(looked.cells_in(doc), b['cells'])                  # one picture counts for all it shows
+            self.assertIn('sheet.webp', os.listdir(self.path('views', 'blocks', b['name'])))
+        cache = os.path.join(self.b.cache, sandbox.CELLS_CACHE)
+        self.assertFalse(os.path.abspath(cache).startswith(os.path.abspath(self.b.root) + os.sep))   # fresh keeps it
+        self.assertEqual(len(os.listdir(cache)), 2 * 3 * len(blocks['blocks']))  # height.L0, texture.L0, original each
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+        with open(os.path.join(self.b.root, 'log.txt')) as fh:
+            self.assertIn(' cells ', fh.read())
 
     @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
     def test_the_data_sheets_with_a_texture_in_tiles(self):
@@ -775,156 +782,22 @@ class Sandbox(unittest.TestCase):
             for name in ('map.webp', 'texture.L0.webp', 'height.L0.webp', 'sheet.webp'):
                 self.assertIn(name, got)
 
-    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
-    @mock.patch.object(sandbox, 'EACH_CELL', True)
-    def test_agent_in_cuts_the_cells_and_reuses_what_did_not_change(self):
-        """SPEC 29, tooling plan B.2: mg cuts every drawn cell for the first review; after a refresh only the cells
-        whose map changed and their neighbours, the height, texture and original pictures copied from the run folder's
-        <cache>/cells/; the map the last review saw only when asked for."""
-        line, cut = sandbox.cut_cells(self.b, self.folder, workers=2)
-        self.assertRegex(line, r'^\d+ cells in .* 2 workers, 0 pictures from the cache\)')
-        self.assertEqual(cut, 'all')
-        cells = sorted(n for n in os.listdir(self.path('views', 'cells'))
-                       if os.path.isdir(self.path('views', 'cells', n)))      # beside them index.json
-        self.assertTrue(cells)
-        with open(self.path('views', 'cells', 'index.json')) as fh:
-            self.assertEqual(sorted(json.load(fh)['drawn']), cells)
-        self.assertIn('sheet.webp', os.listdir(self.path('views', 'cells', cells[0])))
-        cache = os.path.join(self.b.cache, sandbox.CELLS_CACHE)
-        self.assertFalse(os.path.abspath(cache).startswith(os.path.abspath(self.b.root) + os.sep))   # fresh keeps it
-        kept = sorted(os.listdir(cache))
-        with open(self.path('views', 'blocks', 'index.json')) as fh:   # the larger pictures show every drawn cell
-            blocks = json.load(fh)
-        self.assertEqual(sorted(blocks['needed']), cells)
-        self.assertLessEqual(set(cells), {c for b in blocks['blocks'] for c in b['cells']})
-        self.assertLess(len(blocks['blocks']), len(cells) / 2)
-        self.assertEqual(sorted(session.last_run(self.b, 'reviewer')['cells_needed']), cells)
-        for b in blocks['blocks']:
-            with open(self.path('views', 'blocks', b['name'], 'map.json')) as fh:
-                self.assertEqual(looked.cells_in(json.load(fh)), b['cells'])        # one picture counts for all it shows
-            self.assertIn('sheet.webp', os.listdir(self.path('views', 'blocks', b['name'])))
-        # height.L0, texture.L0, original per cell and per larger picture, each
-        self.assertEqual(len(kept), 2 * 3 * (len(cells) + len(blocks['blocks'])))
-        for name in ('map', 'roles', 'height.L0', 'sheet'):           # with its sidecar (`xi px` on a cell picture)
-            with open(self.path('views', 'cells', cells[0], f'{name}.json')) as fh:
-                self.assertEqual(json.load(fh)['format'], 'ximap-picture/1')
-        self.assertIn('the cell pictures stand', sandbox.cut_cells(self.b, self.folder, workers=1)[0])
-        self.assertEqual(session.last_run(self.b, 'reviewer')['cells_changed'], 'all')    # the first review: every cell
-        self.reviewed()
-        self.assertEqual(sandbox.cut_cells(self.b, self.folder, workers=1)[1], [])    # nothing changed
-        with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:
-            fh.write(MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,60"'))
-        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
-        self.assertTrue(os.path.exists(self.path('previous', 'map.svg')))
-        line, cut = sandbox.cut_cells(self.b, self.folder, workers=1)
-        self.assertIn('B-2', cut)
-        self.assertNotIn('A-12', cut)
-        drawn = cut
-        self.assertLessEqual(set(cut), set(cells))
-        self.assertIn(f'{3 * len(drawn)} pictures from the cache', line)
-        self.assertFalse([c for c in drawn if os.path.exists(self.path('views', 'cells', c, 'before.webp'))])
-        r = subprocess.run([sys.executable, self.path('skill', 'cells.py'), 'before', 'B-2', 'C-3/a1'],
-                           capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(r.stdout.split(), ['views/before/B-2.webp', 'views/before/C-3.webp'])
-        from PIL import Image
-        with Image.open(self.path('views', 'before', 'B-2.webp')) as img:
-            self.assertEqual(img.size, (3 * 128 * 4, 3 * 128 * 4))
-        with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:        # an editor's edit in the same review
-            fh.write(MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,64"'))
-        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
-        stale = self.path('views', 'cells', next(c for c in cells if c not in drawn), 'before.webp')
-        open(stale, 'wb').close()                                          # what an older mg cut, in a cell that stands
-        line, again = sandbox.cut_cells(self.b, self.folder, workers=1)
-        self.assertFalse(os.path.exists(stale))
-        self.assertIn('B-2', again)
-        self.assertNotIn('every cell again', line)
-        self.assertEqual(sorted(os.listdir(cache)), kept)
-        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
-        with open(os.path.join(self.b.root, 'log.txt')) as fh:
-            self.assertIn(' cells ', fh.read())
+    def test_a_changed_cell_with_nothing_drawn_any_more_is_not_told(self):
+        """A changed cell that cells.py --index no longer lists as drawn is left out of the reviewer's changed cells."""
+        os.makedirs(self.path('previous'), exist_ok=True)
+        shutil.copy(self.path('map.svg'), self.path('previous', 'map.svg'))
 
-    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
-    @mock.patch.object(sandbox, 'EACH_CELL', True)
-    def test_a_later_cut_keeps_up(self):
-        """A partial cut lists the drawn cells in index.json and clears a cell that became empty; after a surveyor
-        rerun every cell is cut again, with the changed cells those of the map."""
-        def index():
-            with open(self.path('views', 'cells', 'index.json')) as fh:
-                return json.load(fh)
-
-        def there():
-            return sorted(n for n in os.listdir(self.path('views', 'cells'))
-                          if os.path.isdir(self.path('views', 'cells', n)))
-
-        def compose(text, drawing):
-            for name, t in (('map.svg', text), ('drawing.svg', drawing)):
-                with open(os.path.join(self.b.zone, name), 'w') as fh:
-                    fh.write(t)
-            self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
-        spot = '<path id="spot" style="stroke:#000;stroke-width:2;fill:none" d="M420,420 L424,424"/></svg>'
-        wall = ('<g id="hut" data-name="Hut"><path id="wall-9" class="rm-s-wall_built" d="M1680,1680 L1696,1696"/>'
-                '</g></svg>')
-        compose(MAP.replace('</svg>', spot), TS.PX_DRAWING.replace('</svg>', wall))
-        sandbox.cut_cells(self.b, self.folder, workers=1)
-        self.reviewed()
-        self.assertIn('M-13', there())
-        self.assertIn('M-13', index()['drawn'])
-        compose(MAP, TS.PX_DRAWING)                                                       # the spot is gone
-        line, cut = sandbox.cut_cells(self.b, self.folder, workers=1)
-        self.assertNotIn('M-13', cut)                                      # nothing is drawn there now
-        self.assertIn('M-13', sandbox.changed_cells(self.path('previous', 'map.svg'), self.path('map.svg')))
-        self.assertLessEqual(set(cut), set(index()['drawn']))
-        self.assertEqual(session.last_run(self.b, 'reviewer')['cells_changed'], cut)      # START.md's list
-        self.assertNotIn('A-1', cut)
-        self.assertNotIn('M-13', there())
-        self.assertEqual(sorted(index()['drawn']), there())
-        self.assertIn('A-1', there())
-        with open(self.path('views', 'cells', 'game_only.json')) as fh:         # the whole map's, from a part cut too
-            self.assertEqual(index()['game_only'], json.load(fh)['game_only'])
-
-        self.reviewed()
-        TS.extracted(self.b, 100)                                         # the surveyor reran: new layers, a trace
-        self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
-        self.assertTrue(os.path.exists(self.path('walls.svg')))
-        line, cut = sandbox.cut_cells(self.b, self.folder, workers=1)
-        self.assertEqual(cut, [])                                          # the map is the same
-        self.assertIn('every cell again', line)
-        for c in there():
-            self.assertTrue(os.path.exists(self.path('views', 'cells', c, 'height.ground.webp')), c)
-        self.assertEqual(sorted(index()['drawn']), there())
-        self.assertIn('the cell pictures stand', sandbox.cut_cells(self.b, self.folder, workers=1)[0])
-        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
-
-    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
-    @mock.patch.object(sandbox, 'EACH_CELL', True)
-    def test_a_map_that_looks_the_same(self):
-        """Third review of #58: a map that differs in its text only: the pictures stand for it, so the next review is
-        not told that every cell changed. And a file the reviewer keeps beside a cell's pictures is not lost."""
-        def review_of(text):
-            with open(os.path.join(self.b.zone, 'map.svg'), 'w') as fh:
-                fh.write(text)
-            self.folder = sandbox.build(self.b, self.repo.root, pin=False, role='reviewer')
-            got = sandbox.cut_cells(self.b, self.folder, workers=1)
-            return got
-        sandbox.cut_cells(self.b, self.folder, workers=1)
-        self.reviewed()
-        same = MAP.replace('</svg>', '<!-- composed again --></svg>')
-        line, cut = review_of(same)
-        self.assertTrue(line.startswith('no cell to cut again: the cell pictures stand'), line)
-        self.assertEqual(cut, [])
-        self.reviewed()
-        line, cut = review_of(same)
-        self.assertTrue(line.startswith('no cell to cut again: the cell pictures stand'), line)
-        self.assertEqual(cut, [])
-        self.reviewed()
-        for name in ('mine.md', 'mine.webp'):
-            with open(self.path('views', 'cells', 'B-2', name), 'w') as fh:
-                fh.write('mine')
-        k = session.last_run(self.b, 'reviewer')['round']
-        self.assertIn('B-2', review_of(MAP.replace('d="M20,20 L220,20"', 'd="M20,60 L220,60"'))[1])
-        self.assertEqual(sorted(os.listdir(self.path('previous', f'r{k}', 'views', 'cells', 'B-2'))),
-                         ['mine.md', 'mine.webp'])
+        def index(bundle, folder, workers, *args):
+            os.makedirs(os.path.join(folder, 'views', 'cells'), exist_ok=True)
+            with open(os.path.join(folder, 'views', 'cells', 'index.json'), 'w') as fh:
+                json.dump({'drawn': ['H-8', 'H-9']}, fh)
+            return True, 'cells listed'
+        with mock.patch.object(sandbox, 'first_review', return_value=False), \
+                mock.patch.object(sandbox, 'changed_cells', return_value=['A-1', 'H-8']), \
+                mock.patch.object(sandbox, '_cells_py', side_effect=index):
+            line, told, ok = sandbox._index_cells(self.b, self.folder, 1)
+        self.assertEqual((line, told, ok), ('cells listed', ['H-8'], True))
+        self.assertEqual(session.last_run(self.b, 'reviewer')['cells_changed'], ['H-8'])
 
     def test_changed_cells(self):
         import numpy as np

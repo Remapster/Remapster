@@ -740,7 +740,7 @@ def launcher_of(bundle, name=None, fake=None, repo='.'):
 def data_due(bundle):
     """Whether setup comes first: a run folder no role has worked in, and no setup done for it yet."""
     doc = SN.load(bundle)
-    return not (any(x['step'] in SN.SETUP and x.get('ok') for x in doc.get('steps', []))
+    return not (any(x['step'] == SN.SETUP and x.get('ok') for x in doc.get('steps', []))
                 or any(x.get('runs') for x in doc.get('roles', {}).values())
                 or any(os.path.isdir(S.folder_of(bundle, r)) for r in S.ORDER))
 
@@ -914,7 +914,7 @@ def timing_rows(bundle):
                              e.get('why', '') if not i else 'cells', p.get('wall_s', ''), sec(p.get('duration_ms')),
                              sec(p.get('duration_api_ms')), p.get('num_turns') or '',
                              '' if p.get('cost_usd') is None else round(p['cost_usd'], 2)))
-    rows += [(x['start'], 'mg ' + (SN.SETUP[0] if x['step'] in SN.SETUP else x['step']) + (f' ({x["role"]})' if x.get('role') else ''),
+    rows += [(x['start'], 'mg ' + x['step'] + (f' ({x["role"]})' if x.get('role') else ''),
               '', '', x['s'], '', '', '', '' if x.get('cost_usd') is None else round(x['cost_usd'], 2)) for x in doc.get('steps', [])]
     return sorted(rows, key=lambda r: r[0])
 

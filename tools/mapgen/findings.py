@@ -605,11 +605,10 @@ def latest(doc):
     return last.get('loop', 0), last.get('round', 0)
 
 
-def add_replies(doc, role, replies, loop, rnd, comments=False, zone=None):
+def add_replies(doc, role, replies, loop, rnd, zone=None):
     """Append a role's replies, [{id, reply, text, changed}], verbatim as history entries (doc changes only once all
-    are in; a reply the round already has is not doubled). Status never changes. `comments`: an entry may lack `reply`
-    (a role's out/findings.json of before 2026-12-19, which only says what was done). Returns the report: what was
-    skipped or blanked, and the role's open findings it did not answer (`zone`: open_for's)."""
+    are in; a reply the round already has is not doubled). Status never changes. Returns the report: what was skipped
+    or blanked, and the role's open findings it did not answer (`zone`: open_for's)."""
     target, doc = doc, copy.deepcopy(doc)
     report = []
     answered = set()
@@ -626,10 +625,10 @@ def add_replies(doc, role, replies, loop, rnd, comments=False, zone=None):
         unknown = _unknown(r, REPLY)
         if unknown:
             report.append(f'{where}: {unknown}')
-        if r.get('reply') not in REPLIES and not (comments and 'reply' not in r):
+        if r.get('reply') not in REPLIES:
             report.append(f'{where}: reply {_show(r.get("reply"))} is not one of {", ".join(REPLIES)}; skipped')
             continue
-        entry = {'loop': loop, 'round': rnd, 'by': role, **({'reply': r['reply']} if 'reply' in r else {}),
+        entry = {'loop': loop, 'round': rnd, 'by': role, 'reply': r['reply'],
                  'text': _free_text(r.get('text'), f'{where}: text', report)}
         changed = []
         for x in _items(r.get('changed'), f'{where}: changed', report):

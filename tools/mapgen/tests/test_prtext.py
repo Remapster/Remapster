@@ -70,7 +70,7 @@ class Repo(unittest.TestCase):
     def ran(self, i, **kw):
         SN.save(self.b(i), {**SN.load(self.b(i)), 'state': 'ended', 'end': {'at': at(60), 'how': 'r0: no open medium+'},
                             'roles': {'surveyor': {'session': 'secret-id', 'runs': [session(1, 5, 1.5)]}},
-                            'steps': [step('data', 0, 1), step('picture', 6, 0, ok=True)], **kw})
+                            'steps': [step('setup', 0, 1), step('picture', 6, 0, ok=True)], **kw})
 
     def find(self, i, *severities, title='a wall is missing'):
         doc = F.new(f'900/{i}')
@@ -267,7 +267,7 @@ class Debrief(Repo):
 
     def test_time_and_cost(self):
         """A zone's debrief: one time for all maps, the cost of each; it takes nothing of a map's own time."""
-        late = lambda usd, s, n: [step('data', 0, 1), step('debrief', 100, s / 60, cost_usd=usd, sessions=n, from_reports=0)]
+        late = lambda usd, s, n: [step('setup', 0, 1), step('debrief', 100, s / 60, cost_usd=usd, sessions=n, from_reports=0)]
         for i in self.IDS:
             self.ran(i, steps=late(0.2, 9, 4), decisions=[{'at': at(3), 'by': 'B', 'what': 'x', 'why': 'y'}])
         z = ZR.ZoneBundle('900', self.root)

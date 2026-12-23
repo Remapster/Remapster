@@ -33,7 +33,7 @@ START = 'START.md'
 MAX_REVIEWS = 8
 ZONE_REVIEWER = 'zone-reviewer'             # sees all maps of a zone (zonereview.py); its run folder is the zone's
 AGENT_DEFS = '.claude/agents'
-SETUP = ('setup', 'data')                  # the state and step of what runs before any role; `data` until 2026-12-22
+SETUP = 'setup'                            # the state and step of what runs before any role (`data` until 2026-12-22)
 
 
 def path(bundle):
@@ -72,7 +72,13 @@ def load(bundle):
     if os.path.exists(p):
         with osys.reading(p) as fh:
             doc = json.load(fh)
-        return _from_r0(doc) if doc.get('format') == ONE_BASED else doc
+        doc = _from_r0(doc) if doc.get('format') == ONE_BASED else doc
+        if doc.get('state') == 'data':          # until 2026-12-22 the setup's state and step were `data`, also in /2
+            doc['state'] = SETUP
+        for x in doc.get('steps', []):
+            if x.get('step') == 'data':
+                x['step'] = SETUP
+        return doc
     return {'format': FORMAT, 'map': bundle.map, 'base': None, 'launcher': 'agent-tool', 'pins': {},
             'coordinator': {}, 'state': 'build', 'round': None, 'max_reviews': MAX_REVIEWS, 'roles': {}, 'rounds': [],
             'steps': [], 'decisions': [], 'warnings': []}
@@ -369,10 +375,9 @@ def note_hash(note):
 
 
 def note_hashes(bundle, roles):
-    """{'<role>:<id>': hash} of the editors' feedback for these roles (a `fix` remark of before 2026-12-19 is a finding)."""
+    """{'<role>:<id>': hash} of the editors' feedback for these roles."""
     from . import notes as N
-    return {f'{r}:{n["id"]}': note_hash(n) for r in roles for n in N.notes(bundle, r)
-            if n.get('by') != 'reviewer'}
+    return {f'{r}:{n["id"]}': note_hash(n) for r in roles for n in N.notes(bundle, r)}
 
 
 def changed_notes(old, new):

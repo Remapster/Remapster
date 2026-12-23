@@ -516,7 +516,7 @@ def known(b, doc):
         for f in fails:
             add('medium', f'compose failed: {_short("; ".join(f["errors"]))}', 'compose')
     for step, n in broken.items():
-        if step not in ('compose', *SN.SETUP):    # setup's failure is why the run stopped
+        if step not in ('compose', SN.SETUP):     # setup's failure is why the run stopped
             add('medium', f'mg {step} failed{_times(n)}', step)
     if doc.get('failed'):
         add('medium' if doc.get('decision') == doc['failed'] else 'critical', f'{STOPPED}{_short(doc["failed"], 800)}')

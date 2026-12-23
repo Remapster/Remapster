@@ -1090,15 +1090,6 @@ CELLS_CACHE = 'cells'                       # in the map's cache: the reviewer's
                                             # across `mg fresh` (they are keyed by their inputs; 2026-12-20)
 
 
-def _cells_made_of(folder):
-    """What the cell pictures are made of besides the map: one sha over the layers, the traced lines (their ids are
-    drawn on the pictures) and the code."""
-    names = [n for n in os.listdir(folder) if n.startswith(IMAGES) or n in ('frame.json', 'walls.svg', 'ximap.py')]
-    names.append('skill/cells.py')
-    return sha_of('\n'.join(f'{n} {sha(os.path.join(folder, n))}' for n in sorted(names)
-                            if os.path.exists(os.path.join(folder, n))).encode())
-
-
 def first_review(bundle):
     """Whether no review of the map was ever taken, or none in this run: its reviewer is new to the map."""
     from . import review
@@ -1109,13 +1100,10 @@ def first_review(bundle):
 
 def cut_cells(bundle, folder=None, workers=None, repo='.'):
     """The reviewer's pictures, cut by mg when its sandbox is refreshed (SPEC 29, tooling plan B.2): the sandbox's
-    skill/cells.py, run on it with the map's cache, <cache>/cells/. Unless EACH_CELL it only lists the drawn cells
-    (views/cells/index.json) and the changed ones, and cuts no picture per cell; the reviewer cuts one when it asks.
-    With EACH_CELL: the height, texture and game map pictures of cells whose inputs did not change are copied from the
-    last review. views/cells/cut.json says what the pictures there were
-    made of. The first review gets every drawn cell; a later one the cells whose map changed since the last review and
-    their neighbours, or every cell again when the layers or the traced lines changed (a surveyor rerun). The map the
-    last review saw is drawn only when the reviewer asks for it (`cells.py before`). A cell with nothing drawn in it any more loses its folder, and index.json lists the drawn ones.
+    skill/cells.py, run on it with the map's cache, <cache>/cells/. It lists the drawn cells (views/cells/index.json)
+    and the changed ones, and cuts no picture per cell (until 2026-12-21 it cut them all); the reviewer cuts one when it
+    asks. The first review gets every drawn cell; a later one the cells whose map changed since the last review and
+    their neighbours. The map the last review saw is drawn only when the reviewer asks for it (`cells.py before`).
     Then come the larger pictures (views/blocks/), 2 by 2 cells each, few enough to show every cell this review needs
     (looked.needed, kept in run.json for the count at its end).
     Returns (its summary line, the cells changed since the last review: 'all' before the first one is taken, or a list
@@ -1124,7 +1112,7 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     from . import session as SN
     t0, workers = time.time(), workers or CELL_WORKERS
     folder = folder or folder_of(bundle, REVIEWER)
-    line, cells, ok = _cut_cells(bundle, folder, workers)
+    line, cells, ok = _index_cells(bundle, folder, workers)
     run = SN.last_run(bundle, REVIEWER) or {}
     before = next((e for e in SN.runs(bundle, REVIEWER) if e['round'] == run.get('base')), {}).get('handoffs')
     new = None if before is None else set(run.get('handoffs', [])) - set(before)
@@ -1158,14 +1146,10 @@ def _cells_py(bundle, folder, workers, *args):
 
 CELL_WORKERS = 2                            # processes for mg's cut: 4.9 GB and 26 s on 111, where 6 took 9.9 GB and 22 s
 
-EACH_CELL = False                           # mg cuts each cell's own pictures too; off since 2026-12-21: the reviewer
-                                            # reads the larger ones and cuts a cell's (cells.py --cells) when it asks
-
 
 def _index_cells(bundle, folder, workers):
-    """cut_cells' first part when mg cuts no picture per cell: cells.py --index lists the drawn cells. A cell folder the
-    reviewer cut from another map goes (a file of its own there to previous/). Returns (line, changed cells, whether it
-    went well)."""
+    """cut_cells' first part: cells.py --index lists the drawn cells. A cell folder the reviewer cut from another map
+    goes (a file of its own there to previous/). Returns (line, changed cells, whether it went well)."""
     from . import session as SN
     root = os.path.join(folder, 'views', 'cells')
     prev, now_map = os.path.join(folder, PREVIOUS, 'map.svg'), os.path.join(folder, 'map.svg')
@@ -1201,88 +1185,6 @@ def _index_cells(bundle, folder, workers):
         return f'the drawn cells were not listed (the reviewer can run skill/cells.py --index): {line}', told, False
     atomic_write(made, json_text(state))
     return line, told, True
-
-
-def _cut_cells(bundle, folder, workers):
-    """cut_cells' first part, the pictures per cell (or only their list, _index_cells, unless EACH_CELL). Returns (line,
-    changed cells, whether it went well)."""
-    if not EACH_CELL:
-        return _index_cells(bundle, folder, workers)
-    from . import session as SN
-    root = os.path.join(folder, 'views', 'cells')
-    prev, now_map = os.path.join(folder, PREVIOUS, 'map.svg'), os.path.join(folder, 'map.svg')
-    index, made = os.path.join(root, 'index.json'), os.path.join(root, 'cut.json')
-    before = sha(prev) if os.path.exists(prev) else sha(now_map)      # the map the last review saw
-    state = {'map': sha(now_map), 'prev': before, 'of': _cells_made_of(folder)}
-
-    def doc_of(p):
-        try:
-            return json.loads(_read(p))
-        except (OSError, ValueError):
-            return {}
-
-    def folders():
-        return [n for n in (os.listdir(root) if os.path.isdir(root) else []) if re.fullmatch(r'[A-O]-\d{1,2}', n)
-                and os.path.isdir(os.path.join(root, n))]
-    was, drawn = doc_of(made), doc_of(index).get('drawn')
-    last = (SN.last_run(bundle, REVIEWER) or {'round': 0})['round'] - 1
-
-    def drop(c):
-        """The cell's pictures go; a file of the reviewer's own in there goes to previous/."""
-        for d, _, files in os.walk(os.path.join(root, c)):
-            for n in files:
-                if n not in was['files'] if 'files' in was else not n.endswith(('.webp', '.json')):
-                    rel = os.path.relpath(os.path.join(d, n), folder).replace(os.sep, '/')
-                    _keep_beside(os.path.join(d, n), folder, f'{PREVIOUS}/{SN.tag(last)}/{rel}')
-        osys.rmtree(os.path.join(root, c))
-    changed = changed_cells(prev, now_map) if os.path.exists(prev) else []
-    state['cells'] = changed
-    if not folders() or drawn is None or was.get('of') != state['of']:
-        todo = 'all'
-    elif was.get('map') == state['map']:
-        todo = []
-    elif was.get('map') == before:
-        todo = changed
-    elif was.get('prev') == before:               # a second refresh in one review: both differ from the last review's
-        todo = sorted(set(changed) | set(was.get('cells', [])))
-    else:
-        todo = 'all'
-    if todo != 'all':
-        todo = sorted(set(todo) | {c for c in drawn if not os.path.exists(os.path.join(root, c, 'sheet.webp'))})
-    first = first_review(bundle)
-    # no old map to compare with, and the pictures are of neither: every cell may have changed
-    cells = 'all' if first or (todo == 'all' and not os.path.exists(prev) and was.get('map') not in (None, state['map'])) \
-        else changed
-
-    def tell():
-        """The changed cells among the drawn ones, for START.md."""
-        now = doc_of(index).get('drawn')
-        told = cells if cells == 'all' or now is None else [c for c in cells if c in now]
-        SN.update_run(bundle, REVIEWER, cells_changed=told)
-        return told
-    for c in folders():
-        if todo == 'all' or c in todo:            # cut again, or nothing is drawn there now
-            drop(c)
-        elif os.path.exists(os.path.join(root, c, 'before.webp')):     # mg cut these until 2026-12-20; now stale
-            osys.remove(os.path.join(root, c, 'before.webp'))
-    if not todo:
-        if was.get('map') != state['map'] or was.get('prev') != state['prev']:      # they show this map too
-            atomic_write(made, json_text({**was, **state}))
-        return 'no cell to cut again: the cell pictures stand', tell(), True
-    if os.path.exists(made):                      # until this cut is through
-        osys.remove(made)
-    ok, line = _cells_py(bundle, folder, workers, *(['--cells', *todo] if todo != 'all' else []))
-    if not ok:
-        return f'the cell pictures failed (the reviewer can run skill/cells.py itself): {line}', tell(), False
-    if todo != 'all':                             # cells.py writes it only when it cuts every cell
-        asked = doc_of(os.path.join(folder, 'round.json'))
-        game = doc_of(os.path.join(root, 'game_only.json')).get('game_only', [])     # the whole map's, cells.py's
-        atomic_write(index, json_text({'drawn': sorted(folders(), key=lambda c: (int(c[2:]), c[0])), 'game_only': game,
-                                       'review': f'{asked.get("loop", 1)}.{asked.get("review")}', 'at': SN.now()}))
-    state['files'] = sorted({n for c in folders() for n in os.listdir(os.path.join(root, c))})    # mg's names there
-    atomic_write(made, json_text(state))
-    again = ' (every cell again: the trims, the traced lines or the viewer changed)' if todo == 'all' and was else ''
-    return line + again, tell(), True
 
 
 CELL_DIFF = 16                              # a cell changed when a pixel of the map differs by more than this (0-255)
