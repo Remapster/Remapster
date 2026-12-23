@@ -1,0 +1,265 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+    "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+    "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+    "trim.json": "d3401fc62fc4cf32de8b9cecfd3527b5df42c49c",
+    "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "covered-ways",
+   "text": "The narrow winding ways between the valleys and the maze are closed tunnels, so they are covered ways: paper floor, dashed sides. The game map does not draw most of them openly. Dead ends are closed by the dashed line.",
+   "applies_to": {
+    "box": [
+     525,
+     672,
+     1528,
+     1555
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ways-under-ground",
+   "text": "Dashed pairs on open ground are tunnels under it: west valley, H-6, H-7, F-10, the outpost valley, K-7 and H-9. The solid valley wall runs on over such a tunnel on purpose. The floor-L1 pieces there are the ground over the tunnel; they are no bridges and have no edges.",
+   "applies_to": {
+    "box": [
+     557,
+     717,
+     1401,
+     1441
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "way-to-gemini-falls",
+   "text": "svgq reach calls the K-7 area and exit z3fc cut off. The way there starts in the sunken basin of the maze at I-7, south-east corner (1134, 906), and runs under the maze wall at (1149, 911). I saw the opening in a 3D view from inside the basin; walkable.geojson and both trims do not show those 15 px.",
+   "applies_to": {
+    "box": [
+     1125,
+     895,
+     1165,
+     920
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "way-from-g8-basin",
+   "text": "The covered way at (818, 1114) runs under the ground to an opening in the south wall of the basin at (826, 1101). Seen in 3D; the short stretch between is drawn from the two ends.",
+   "applies_to": {
+    "box": [
+     808,
+     1096,
+     834,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "basins-and-bridges",
+   "text": "Two basins about 10 yalms deep in the maze (G-8 and I-7) are each crossed by a giant root or log people walk on, drawn as a bridge. The root at G-8 forks at its south end; it is drawn as one bar. Each basin has an open side where the ground slopes down gradually: north at G-8, west at I-7. A gully at H-9 is open at both ends.",
+   "applies_to": {
+    "box": [
+     815,
+     850,
+     1140,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pits",
+   "text": "Pairs of short ledges at (752, 1298), (944, 1364), (653, 1168) and (1362, 945) are the sides of ramps that go down into the tunnels under the ground.",
+   "applies_to": {
+    "box": [
+     640,
+     935,
+     1375,
+     1375
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pools",
+   "text": "The floor has holes for the pools and streams of Gemini Falls (K-7) and by Hidden Valley (F-11). They have no line yet: water and its edge are yours. The two pools at the foot of the ledges, (1328, 881) and (851, 1424), lie on the low side.",
+   "applies_to": {
+    "box": [
+     704,
+     842,
+     1495,
+     1465
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trunks",
+   "text": "The small rings in the maze are giant tree trunks standing on the floor. The small box at (895, 1415) is the raised platform beside the outpost.",
+   "applies_to": {
+    "box": [
+     800,
+     960,
+     1130,
+     1500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "unreached-parts",
+   "text": "Two parts nobody reaches are drawn with data-unreached: the way west of G-6, shut by a wooden gate at (877, 720), and the maze corner at (1008, 1048), which the game map draws. Its outline is my reading of the height map.",
+   "applies_to": {
+    "box": [
+     781,
+     684,
+     1018,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "kazham-end",
+   "text": "The valley floor goes on north of the Kazham zone line and bends east. It is drawn as the way past the exit only up to y 606, as on the game map.",
+   "applies_to": {
+    "box": [
+     860,
+     585,
+     985,
+     662
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "own-lines",
+   "text": "The outlines follow the edge of the walkable floor and are lines of my own; none has a traced id, so svgq diff --traced lists all traced lines as dropped or under another id. The traced lines inside the valleys mark the foot of the grassy bank, which people walk up.",
+   "applies_to": {
+    "box": [
+     448,
+     576,
+     1600,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-labels",
+   "text": "The label Yhoator Jungle at (1376, 1008) lies over the south end of the Gemini Falls area in the preview and needs another place.",
+   "applies_to": {
+    "box": [
+     1370,
+     980,
+     1700,
+     1040
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+    "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+    "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+    "trim.json": "d3401fc62fc4cf32de8b9cecfd3527b5df42c49c",
+    "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+   },
+   "outputs": {
+    "drawing.svg": "c2409f742965ddd76193da9cab6038a3cfd4e0f5"
+   }
+  }
+ ]
+}
