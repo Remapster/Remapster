@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 292" width="460" height="292">
-<title>The kinds of label</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 292" width="500" height="292">
+<title>The kinds of label, each with a soft glow</title>
 <style>
 .back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-f-paper{fill:#edd08e}
+.rm-f-floor_field{fill:#f0d396}
 .rm-t-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-t-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:34px;fill:#6e4523;font-weight:500;font-style:italic}
 .rm-t-building{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:34px;fill:#6e4523;font-weight:600;font-style:normal}
@@ -11,20 +13,29 @@
 .rm-t-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:30px;fill:#977a54;font-weight:500;font-style:italic}
 </style>
 <rect class="back" width="100%" height="100%"/>
-<svg x="0" width="460" height="266" viewBox="0 0 460 266">
-<rect class="rm-f-paper" width="460" height="266"/>
-<text class="rm-t-exit" x="20" y="46">North Road</text>
-<text class="" x="440" y="46" text-anchor="end" style="font:20px sans-serif;fill:#6e4523">exit, 42 px</text>
-<text class="rm-t-area" x="20" y="92">Market Square</text>
-<text class="" x="440" y="92" text-anchor="end" style="font:20px sans-serif;fill:#6e4523">place, 34 px</text>
-<text class="rm-t-building" x="20" y="134">Old Mill</text>
-<text class="" x="440" y="134" text-anchor="end" style="font:20px sans-serif;fill:#6e4523">building, 34 px</text>
-<text class="rm-t-region" x="20" y="174">Windy Hills</text>
-<text class="" x="440" y="174" text-anchor="end" style="font:20px sans-serif;fill:#6e4523">region, 30 px</text>
-<text class="rm-t-water" x="20" y="212">Mill Pond</text>
-<text class="" x="440" y="212" text-anchor="end" style="font:20px sans-serif;fill:#6e4523">water, 30 px</text>
-<text class="rm-t-door" x="20" y="248">West Door</text>
-<text class="" x="440" y="248" text-anchor="end" style="font:20px sans-serif;fill:#6e4523">door, 28 px</text>
+<svg x="0" width="500" height="266" viewBox="0 0 500 266">
+<rect class="rm-f-paper" width="500" height="266"/>
+<path class="rm-f-floor_field" d="M150 0H330V266H150Z"/>
+<path class="rm-s-wall_built" d="M150 -4V270"/>
+<defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="500" height="266"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<g filter="url(#glow)" style="mix-blend-mode:screen;opacity:.6"><text class="rm-t-exit" x="20" y="46" style="font-size:42px;fill:#edd08e;stroke:#edd08e;stroke-width:7">North Road</text></g>
+<text class="rm-t-exit" x="20" y="46" style="font-size:42px;opacity:1">North Road</text>
+<text x="490" y="46" text-anchor="end" style="font:19px sans-serif;fill:#6e4523">exit, 42 px</text>
+<g filter="url(#glow)" style="mix-blend-mode:screen;opacity:.6"><text class="rm-t-area" x="20" y="92" style="font-size:36px;fill:#edd08e;stroke:#edd08e;stroke-width:7">Market Square</text></g>
+<text class="rm-t-area" x="20" y="92" style="font-size:36px;opacity:0.75">Market Square</text>
+<text x="490" y="92" text-anchor="end" style="font:19px sans-serif;fill:#6e4523">place, 36 px, 75 %</text>
+<g filter="url(#glow)" style="mix-blend-mode:screen;opacity:.6"><text class="rm-t-building" x="20" y="134" style="font-size:34px;fill:#edd08e;stroke:#edd08e;stroke-width:7">Old Mill</text></g>
+<text class="rm-t-building" x="20" y="134" style="font-size:34px;opacity:0.85">Old Mill</text>
+<text x="490" y="134" text-anchor="end" style="font:19px sans-serif;fill:#6e4523">building, 34 px, 85 %</text>
+<g filter="url(#glow)" style="mix-blend-mode:screen;opacity:.6"><text class="rm-t-region" x="20" y="174" style="font-size:32px;fill:#edd08e;stroke:#edd08e;stroke-width:7">Windy Hills</text></g>
+<text class="rm-t-region" x="20" y="174" style="font-size:32px;opacity:0.6">Windy Hills</text>
+<text x="490" y="174" text-anchor="end" style="font:19px sans-serif;fill:#6e4523">region, 32 px, 60 %</text>
+<g filter="url(#glow)" style="mix-blend-mode:screen;opacity:.6"><text class="rm-t-water" x="20" y="210" style="font-size:28px;fill:#edd08e;stroke:#edd08e;stroke-width:7">Mill Pond</text></g>
+<text class="rm-t-water" x="20" y="210" style="font-size:28px;opacity:0.6">Mill Pond</text>
+<text x="490" y="210" text-anchor="end" style="font:19px sans-serif;fill:#6e4523">water, 28 px, 60 %</text>
+<g filter="url(#glow)" style="mix-blend-mode:screen;opacity:.6"><text class="rm-t-door" x="20" y="244" style="font-size:26px;fill:#edd08e;stroke:#edd08e;stroke-width:7">West Door</text></g>
+<text class="rm-t-door" x="20" y="244" style="font-size:26px;opacity:0.5">West Door</text>
+<text x="490" y="244" text-anchor="end" style="font:19px sans-serif;fill:#6e4523">door, 26 px, 50 %</text>
 </svg>
-<text class="cap" x="0" y="284">The kinds of label</text>
+<text class="cap" x="0" y="284">The kinds of label, each with a soft glow</text>
 </svg>

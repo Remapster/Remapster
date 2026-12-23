@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 116" width="350" height="116">
-<title>Right: Upright, in their own size; Wrong: Turned, or stretched</title>
+<title>Right: Upright, mirrored if you like; Wrong: Turned, or stretched</title>
 <style>
 .back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
 .rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -21,12 +21,13 @@
 <svg x="0" width="170" height="72" viewBox="66 38 170 72">
 <rect class="rm-f-paper" width="280" height="150"/>
 <rect class="rm-f-floor_field" x="0" y="0" width="280" height="150"/>
-<use href="#rm-tree" x="78" y="50" width="44" height="52"/>
-<use href="#rm-hut" x="162" y="72" width="32" height="28"/>
+<use href="#rm-tree" x="70" y="50" width="44" height="52"/>
+<use href="#rm-tree" transform="translate(286 0) scale(-1 1)" x="121" y="50" width="44" height="52"/>
+<use href="#rm-hut" x="186" y="72" width="32" height="28"/>
 </svg>
 <path class="right" d="M2 85l4.5 5 8-11"/>
-<text class="cap" x="19" y="90">Upright, in their own</text>
-<text class="cap" x="19" y="108">size</text>
+<text class="cap" x="19" y="90">Upright, mirrored if</text>
+<text class="cap" x="19" y="108">you like</text>
 <svg x="180" width="170" height="72" viewBox="66 38 170 72">
 <rect class="rm-f-paper" width="280" height="150"/>
 <rect class="rm-f-floor_field" x="0" y="0" width="280" height="150"/>

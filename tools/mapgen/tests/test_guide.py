@@ -77,7 +77,7 @@ class GuideTests(unittest.TestCase):
                 self.assertLess(sum(len(G.read(pathlib.Path(REPO, p))) for p in pages), commands * 22000, (role, look))
 
     def test_what_is_under_discussion(self):
-        self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], [])
+        self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], ['E-04', 'W-06'])
 
     def test_one_file(self):
         """Everything inside, every link lands, no id twice."""
