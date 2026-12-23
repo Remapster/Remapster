@@ -366,7 +366,7 @@ class AgentInTests(Sandbox):
         man = sandbox.read_manifest(self.folder)
         for rel in ('skill/SKILL.md', 'ximap.py', 'brief.md', 'frame.json', 'exits.json', 'features.geojson', 'drawing.svg', 'style/stencils.json',
                     'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
-                    'gamemap.webp', 'style/tokens.css', 'style-guide/common.html', 'style-guide/city.html', 'style/stencils/tower.svg'):
+                    'gamemap.webp', 'style/tokens.css', 'style-guide/index.html', 'style-guide/city.html', 'style/stencils/tower.svg'):
             self.assertIn(rel, man, rel)
         self.assertTrue(man['skill/SKILL.md']['blob'])
         self.assertIsNone(man['brief.md']['blob'])
@@ -480,9 +480,9 @@ class AgentInTests(Sandbox):
         self.assertIn('theme_kind', fr['params'])
         self.assertFalse(os.path.exists(self.path('style', 'style-sheet.md')))
         man = sandbox.read_manifest(self.path())
-        self.assertEqual(sorted(r for r in man if r.startswith('style-guide/') and '/sheets/' not in r), ['style-guide/city.html', 'style-guide/common.html'])
-        self.assertEqual(sorted(r.rsplit('/')[-1] for r in man if r.startswith('style-guide/sheets/')),
-                         ['city.png', *(f'common-{s}.png' for s in ('floor', 'labels', 'rooms', 'walls', 'water'))])
+        pages = {'index', 'walls', 'floor', 'exits', 'city'}                    # the cartographer's
+        self.assertEqual({r for r in man if r.startswith('style-guide/')},
+                         {f'style-guide/{p}.html' for p in pages} | {f'style-guide/sheets/{p}.png' for p in pages})
         self.assertTrue(man['style-guide/city.html']['blob'])                    # pinned, so it may name an editor
         with open(self.path('style', 'tokens.css')) as fh:
             self.assertNotRegex(fh.read(), 'edge_glow|mountain_wash')           # the stencils' shading

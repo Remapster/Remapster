@@ -51,7 +51,10 @@ DEFAULT = 'dungeon'                         # a zone nobody gave a type: said, n
 STYLE = ('type', 'look', 'wade')            # an editor's, of a zone or a map
 UNMAPPED_CITIES = (242, 280)                # cities the game has no map of, so with no zone.json: Heavens Tower, Mog Garden
 GUIDE = '.claude/skills/remapster-style-guide'
-COMMON_SHEETS = tuple(f'common-{s}' for s in ('walls', 'floor', 'rooms', 'water', 'labels'))    # of common.html; a type's page has one
+# the style guide's pages for all maps, and which of them a role works by; the reviewers have all
+GUIDE_PAGES = ('index', 'walls', 'floor', 'exits', 'water', 'labels')
+ROLE_PAGES = {'surveyor': ('index', 'floor', 'exits'), 'cartographer': ('index', 'walls', 'floor', 'exits'),
+              'decorator': ('index', 'exits', 'water', 'labels')}
 
 
 class NoMap(ValueError):
@@ -204,12 +207,11 @@ def frame_style(frame):
     return frame.get('type') or look, look
 
 
-def guides(styles):
-    """[(name in a sandbox, repo path)] of the style guide's files for maps of these (type, look)s: the common page and that
-    of each type, a battlefield's look's too, and the picture sheets of these pages."""
-    names = ['common', *(n for n in reversed(TYPES) if any(n in s for s in styles))]
-    files = [f'{n}.html' for n in names] + [f'sheets/{s}.png' for s in (*COMMON_SHEETS, *names[1:])]
-    return [(f'style-guide/{n}', f'{GUIDE}/{n}') for n in files]
+def guides(styles, role=None):
+    """[(name in a sandbox, repo path)] of the style guide's files for a role on maps of these (type, look)s: its pages for
+    all maps and the page of each type, a battlefield's look's too, each with its picture sheet."""
+    names = [*ROLE_PAGES.get(role, GUIDE_PAGES), *(n for n in reversed(TYPES) if any(n in s for s in styles))]
+    return [(f'style-guide/{f}', f'{GUIDE}/{f}') for n in names for f in (f'{n}.html', f'sheets/{n}.png')]
 
 
 def style_text(kind, look):

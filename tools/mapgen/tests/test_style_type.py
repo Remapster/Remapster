@@ -75,10 +75,13 @@ class Types(unittest.TestCase):
         self.assertEqual(Z.style_lines(self.drawn(type='battlefield', look='dungeon')), [])
 
     def test_the_guide_of_a_map(self):
-        names = lambda *s: [n.split('/')[1] for n, _ in Z.guides(s) if n.endswith('.html')]
-        self.assertEqual(names(Z.frame_style({'params': {'theme_kind': 'field'}})), ['common.html', 'world.html'])
-        self.assertEqual(names(('battlefield', 'dungeon')), ['common.html', 'battlefield.html', 'dungeon.html'])
-        self.assertEqual(sorted(names(('city', 'city'), ('dungeon', 'dungeon'))), ['city.html', 'common.html', 'dungeon.html'])
+        names = lambda *s, role=None: [n.split('/')[1][:-5] for n, _ in Z.guides(s, role) if n.endswith('.html')]
+        every = list(Z.GUIDE_PAGES)
+        self.assertEqual(names(Z.frame_style({'params': {'theme_kind': 'field'}})), [*every, 'world'])
+        self.assertEqual(names(('battlefield', 'dungeon'), role='reviewer'), [*every, 'battlefield', 'dungeon'])
+        self.assertEqual(sorted(names(('city', 'city'), ('dungeon', 'dungeon'))), sorted([*every, 'city', 'dungeon']))
+        self.assertEqual(names(('city', 'city'), role='surveyor'), ['index', 'floor', 'exits', 'city'])
+        self.assertEqual(names(('city', 'city'), role='decorator'), ['index', 'exits', 'water', 'labels', 'city'])
 
     def test_an_editor_sets_it(self):
         self.zone(maps=({'id': 1}, {'id': 2}))

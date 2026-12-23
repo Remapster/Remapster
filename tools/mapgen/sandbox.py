@@ -7,8 +7,8 @@ cartographer agent-in/, the decorator decor-in/.
 Every sandbox holds:
 - skill/: the role's skill, the files of .claude/skills/remapster-<role>/ (SPEC 21), copies pinned by their git blob,
   which must equal the committed version;
-- style-guide/: the style guide (.claude/skills/remapster-style-guide/), pinned likewise: common.html and the page of the map's
-  type, for a battlefield also that of its look, and the picture sheets of these pages (zonefile.guides, by frame.json);
+- style-guide/: the style guide (.claude/skills/remapster-style-guide/), pinned likewise: the role's pages (all for a
+  reviewer) and that of the map's type, for a battlefield also that of its look, each with its picture sheet (zonefile.guides, by frame.json);
 - the role's feedback (<role>.feedback.json, SPEC 18), copied from zones/, so the editors can edit it while the sandbox stands;
 - frame.json without the check settings (`params.art_style`, `params.client_style`); for the drawing roles in px;
 - the game map (gamemap.webp and its sidecar, from the map's cache folder);
@@ -691,7 +691,7 @@ def _fill(bundle, repo, R, folder, css, home):
         placed[rel] = None
 
     frame = bundle.frame()
-    for rel, src in R.docs(repo) + zonefile.guides([zonefile.frame_style(frame)]):
+    for rel, src in R.docs(repo) + zonefile.guides([zonefile.frame_style(frame)], R.name):
         os.makedirs(os.path.dirname(os.path.join(folder, rel)), exist_ok=True)
         shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
         placed[rel] = src

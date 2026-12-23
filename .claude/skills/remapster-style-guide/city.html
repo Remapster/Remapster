@@ -2,69 +2,39 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>City: Remapster style guide</title>
+<title>City</title>
 <link rel="stylesheet" href="guide.css">
-<nav><a href="index.html">Style guide</a>
-<a href="common.html">Every map</a>
-<a href="city.html">City</a>
-<a href="world.html">World</a>
-<a href="dungeon.html">Dungeon</a>
-<a href="battlefield.html">Battlefield</a>
-<a href="classes.html">Classes</a></nav>
-<main data-types="city">
+<nav><a href="index.html">Style guide</a></nav>
+<main>
 <h1>City</h1>
-<p>Adds to <a href="common.html">common.html</a>, which says how to read the ids and marks.</p>
-
-<section data-sheet="city">
-<h2>Walls and floor</h2>
+<article id="T-01">
+<p>Towns; also ships and airships, if one is ever drawn.
+</article>
 <article id="W-02">
-<img src="pics/harbour.svg" alt="">
-<p>Most walls are built. Natural edges, such as a harbour's rocks or a cliff behind the houses, stay uneven.</p>
+<img src="pics/harbour.svg" alt>
+<p>Most walls are built. Natural edges, such as a harbour's rocks or a cliff behind the houses, stay uneven.
 </article>
 <article id="W-09">
-<img src="pics/front.svg" alt="">
-<p>A street wall is one long line fitted to its edge. At least half of the wall length runs straight for 8 yalms or more. <i>(Spalose, 2026-12-23)</i></p>
-<p class="check">Do most street walls run on for 8 yalms or more without a bend?</p>
+<img src="pics/front.svg" alt>
+<p>A street wall is one long line fitted to its edge. At least half of the wall length runs straight for 8 yalms or more. <i>(Spalose, 2026-12-23)</i>
 </article>
-</section>
-
-<section data-sheet="city">
-<h2>Rooms</h2>
 <article id="R-02">
-<p>Shops, guilds, inns and houses are rooms. Halls people walk through, such as those of an airship terminal, are street. <i>(Spalose, 2026-12-23)</i></p>
-<p class="eg">An inn is a room. The terminal hall you cross to reach the airship is street.</p>
+<p>Shops, guilds, inns and houses are rooms. Halls people walk through, such as those of an airship terminal, are street. <i>(Spalose, 2026-12-23)</i>
 </article>
-</section>
-
-<section data-sheet="city">
-<h2>Exits</h2>
 <article id="E-06">
-<img src="pics/exit-labels.svg" alt="">
-<p>An exit to a World or Dungeon zone has a red label. An exit to another City has a dark, larger one.</p>
-<p class="how">Red: <code>#9c4c36</code>, 42 px. Dark: <code>rm-t-exit_city</code> (<code>#6e4523</code>, 48 px).</p>
+<img src="pics/exit-labels.svg" alt>
+<p>An exit to a World or Dungeon zone has a red label. An exit to another City has a dark, larger one.
+<p class="how">Red: <code>#9c4c36</code>, 42 px. Dark: <code>rm-t-exit_city: #6e4523, 48 px</code>.
 </article>
 <article id="E-07">
-<img src="pics/residential.svg" alt="">
-<p>Nothing is drawn past the exit to the Residential Area. <i>(Akaden, 2026-12-18)</i> It has that name, in blue, <code>#5d5477</code>.</p>
+<img src="pics/residential.svg" alt>
+<p>Nothing is drawn past the exit to the Residential Area. <i>(Akaden, 2026-12-18)</i> It has that name, in blue, <code>#5d5477</code>.
 </article>
-</section>
-
-<section data-sheet="city">
-<h2>Water and ships</h2>
 <article id="L-10">
-<p>A ship or airship at its quay is a landmark, drawn if the game map draws it. <i>(Spalose, 2026-12-23)</i></p>
-<p class="how">It is drawn on the water, without floor colour (<a href="common.html#F-05">F-05</a>).</p>
+<p>A ship or airship at its quay is a landmark, drawn if the game map draws it. <i>(Spalose, 2026-12-23)</i> It is drawn on the water, without floor colour (<a href="floor.html#F-05">F-05</a>).
 </article>
-</section>
-
-<section data-sheet="city">
-<h2>Labels</h2>
 <article id="N-04">
-<img src="pics/column.svg" alt="">
-<p>Buildings, shops, streets and squares have the names the game map prints. Names that do not fit inside stand beside the town in tidy columns, each with a leader. <i>(Spalose, 2026-12-23)</i></p>
-<p class="eg">In a crowded market the shop names stand in one straight column beside the town, each with its line.</p>
-<p class="check">Is every name of the game map there, and every column straight?</p>
+<img src="pics/column.svg" alt>
+<p>Buildings, shops, streets and squares have the names the game map prints. Names that do not fit inside stand beside the town in tidy columns, each with a leader. <i>(Spalose, 2026-12-23)</i>
 </article>
-</section>
-
 </main>

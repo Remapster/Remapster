@@ -41,15 +41,15 @@ class GuideTests(unittest.TestCase):
 
     def test_faults_are_named(self):
         f = self.copy()
-        self.change(f, 'common.html', '<code>rm-s-detail</code> (<code>#7e522e</code>, 1.5 px)', '<code>rm-s-detail</code> (<code>#7e522e</code>, 2 px)')
-        self.change(f, 'common.html', 'pics/room.svg', 'pics/rooms.svg')
-        self.change(f, 'city.html', 'common.html#F-05', 'common.html#F-55')
+        self.change(f, 'exits.html', 'rm-s-detail: #7e522e, 1.5 px', 'rm-s-detail: #7e522e, 2 px')
+        self.change(f, 'exits.html', 'pics/room.svg', 'pics/rooms.svg')
+        self.change(f, 'city.html', 'floor.html#F-05', 'floor.html#F-55')
         self.change(f, 'city.html', '#5d5477', '#0000ff')
         self.change(f, 'classes.html', '#432206, 4 px', '#432206, 5 px')
         self.change(f, 'world.html', '(Spalose, 2026-12-23)', '(somebody)')
         got = '\n'.join(G.problems(f))
-        for part in ('common.html R-03: rm-s-detail has #7e522e, 2 px; the tokens say #7e522e, 1.5 px', 'pics/rooms.svg is not there',
-                     'pics/room.svg: no page shows it', 'city.html: common.html#F-55 leads to no', 'city.html E-07: #0000ff',
+        for part in ('exits.html R-03: rm-s-detail has #7e522e, 2 px; the tokens say #7e522e, 1.5 px', 'pics/rooms.svg is not there',
+                     'pics/room.svg: no page shows it', 'city.html: floor.html#F-55 leads to no', 'city.html E-07: #0000ff',
                      'classes.html rm-s-wall: the tokens say #432206, 4 px', '"(somebody)" is no mark'):
             self.assertIn(part, got)
 
@@ -60,14 +60,14 @@ class GuideTests(unittest.TestCase):
         self.change(f, 'pics/front.svg', '#432206', '#432207')
         self.assertEqual(G.stale(f), ['pics/front.svg: not the style of the tokens', 'sheets/city.png is out of date'])
 
-    def test_the_sandboxes_get_every_sheet_of_their_pages(self):
-        for kind in ('city', 'world', 'dungeon', 'battlefield'):
-            files = [src for _, src in zonefile.guides([(kind, 'dungeon' if kind == 'battlefield' else kind)])]
-            for src in files:
-                self.assertTrue(os.path.exists(os.path.join(REPO, src)), src)
-            pages = ' '.join(G.read(pathlib.Path(REPO, src)) for src in files if src.endswith('.html'))
-            self.assertEqual(sorted(set(re.findall(r'data-sheet="([\w-]+)"', pages))),
-                             sorted(pathlib.Path(src).stem for src in files if src.endswith('.png')), kind)
+    def test_the_sandboxes_get_pages_that_exist_and_every_page_reaches_a_drawing_role(self):
+        given = set()
+        for role in ('surveyor', 'cartographer', 'decorator', 'reviewer'):
+            for kind in ('city', 'world', 'dungeon', 'battlefield'):
+                for _, src in zonefile.guides([(kind, 'dungeon' if kind == 'battlefield' else kind)], role):
+                    self.assertTrue(os.path.exists(os.path.join(REPO, src)), src)
+                    given |= {pathlib.Path(src).stem} if role in ('cartographer', 'decorator') else set()
+        self.assertEqual(given, set(G.PAGES) - {'classes'})
 
     def test_what_is_under_discussion(self):
         self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], ['H-03'])

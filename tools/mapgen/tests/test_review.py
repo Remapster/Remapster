@@ -491,7 +491,7 @@ class Sandbox(unittest.TestCase):
         self.assertTrue(self.folder.endswith('review-in'))
         man = sandbox.read_manifest(self.folder)
         for rel in ('skill/SKILL.md', 'skill/cells.py', 'ximap.py', 'svgq.py', 'svgreach.py', 'svgedit.py',
-                    'measure.py', 'style-guide/common.html', 'style-guide/city.html', 'style-guide/sheets/city.png',
+                    'measure.py', 'style-guide/walls.html', 'style-guide/labels.html', 'style-guide/city.html', 'style-guide/sheets/city.png',
                     'guides/cartographer/SKILL.md', 'guides/decorator/SKILL.md', 'guides/decorator/labels.md',
                     'guides/surveyor/SKILL.md', 'map.svg', 'roles.svg', 'drawing.svg', 'decor.svg', 'labels.json',
                     'cartographer.feedback.json', 'round.json', 'brief.md', 'frame.json', 'features.geojson',

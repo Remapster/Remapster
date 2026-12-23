@@ -6,8 +6,8 @@
 
 The guide is .claude/skills/remapster-style-guide/: HTML pages and one SVG per drawing (pics/), all edited by hand.
 Two things in there are written by this script: the <style> and the symbols at the top of each SVG, from
-assets/style/tokens.css and assets/stencils/, and sheets/*.png. A sheet shows the drawings of the sections that name it
-(data-sheet), each under the ids of its criteria. It is what a role looks at, as an agent cannot open an SVG as a picture.
+assets/style/tokens.css and assets/stencils/, and sheets/*.png. The sheet of a page shows the drawings of its criteria,
+each under their ids. It is what a role looks at, as an agent cannot open an SVG as a picture.
 A sheet carries a hash of what it is made of, so a changed drawing shows without making the picture again.
 Needs rsvg-convert, as mapgen does, and the fonts of the labels.
 """
@@ -26,12 +26,12 @@ from PIL import Image, PngImagePlugin
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 GUIDE = REPO / '.claude/skills/remapster-style-guide'
-PAGES = ('index', 'common', 'city', 'world', 'dungeon', 'battlefield', 'classes')
+PAGES = ('index', 'walls', 'floor', 'exits', 'water', 'labels', 'city', 'world', 'dungeon', 'battlefield', 'classes')
 TOK = json.loads((REPO / 'assets/style/tokens.json').read_text(encoding='utf-8'))
 CSS = dict(re.findall(r'^\.(rm-[a-z]+-\w+)(\{.*\})$', (REPO / 'assets/style/tokens.css').read_text(encoding='utf-8'), re.M))
 OWN = ('.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}'
        '.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}')
-WIDE, SCALE, LONG = 1804, .74, 1500         # the most a sheet is wide before scaling, its scale, the longest side of the picture
+SCALE, LONG, GAP = .66, 1500, 12                # of a sheet's drawings, the longest side of its picture, between drawings
 MARKS = r'\((?:(?:Akaden|Spalose|proposed), \d{4}-\d\d-\d\d.*|.*(?:Akaden|Spalose).*\d{4}-\d\d-\d\d.*|under discussion.*)\)'
 CLASS = r'rm-[sfct]-\w+'
 
@@ -92,35 +92,48 @@ def articles(text):
 
 
 def sheets(folder=GUIDE):
-    """{sheet: {drawing: [ids]}}, in the order of the pages."""
+    """{page: {drawing: [ids]}}, of the pages with drawings."""
     out = {}
     for page in PAGES:
-        for name, body in re.findall(r'<section data-sheet="([\w-]+)">(.*?)</section>', read(folder / f'{page}.html'), re.S):
-            for cid, art in articles(body):
-                for pic in re.findall(r'src="pics/([\w-]+)\.svg"', art):
-                    out.setdefault(name, {}).setdefault(pic, []).append(cid)
+        for cid, art in articles(read(folder / f'{page}.html')):
+            for pic in re.findall(r'src="pics/([\w-]+)\.svg"', art):
+                out.setdefault(page, {}).setdefault(pic, []).append(cid)
     return out
 
 
+def pack(sizes, wide):
+    """([(x, y)], height) of boxes set close together in this width: each as high up as it fits, then as far left."""
+    sky, out = [(0, 0)], []                       # (x, y) of each step of the lower edge so far, from left to right
+    for w, h in sizes:
+        best = None
+        for x, _ in sky:
+            if x + w <= wide:
+                y = max(b for i, (a, b) in enumerate(sky) if a < x + w and (i + 1 == len(sky) or sky[i + 1][0] > x))
+                best = min(best or (y, x), (y, x))
+        y, x = best
+        after = [b for a, b in sky if a <= x + w][-1]
+        sky = sorted([(a, b) for a, b in sky if a < x or a > x + w] + [(x, y + h)] + ([(x + w, after)] if x + w < wide else []))
+        out.append((x, y))
+    return out, max(b for _, b in sky)
+
+
 def sheet_svg(pics, folder=GUIDE):
-    """A sheet: the drawings in rows, each under its ids."""
-    rows, x = [[]], 0
+    """(A sheet, its width, its height): the drawings, each under its ids, in the width that takes the least room."""
+    items = []
     for name, ids in pics.items():
         svg = read(folder / f'pics/{name}.svg')
         w, h = (float(v) for v in re.search(r'width="([\d.]+)" height="([\d.]+)"', svg).groups())
-        item = (name, ids, svg, w, h)
-        fit = next((r for r in rows if sum(i[3] + 24 for i in r) + w <= WIDE - 40), None)      # a gap further up is used
-        (fit if fit is not None else rows.append([]) or rows[-1]).append(item)
-    y, body, wide = 14, '', 0
-    for row in (r for r in rows if r):
-        x = 20
-        for name, ids, svg, w, h in row:
-            body += (f'<text x="{x}" y="{y + 19}" style="font:600 20px \'Crimson Pro\',Georgia,serif;fill:#e8c058">{", ".join(ids)}</text>\n'
-                     + inline(svg, name).replace('<svg ', f'<svg x="{x}" y="{y + 27}" ', 1))
-            x += w + 24
-            wide = max(wide, x - 4)
-        y += 27 + max(i[4] for i in row) + 14
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {wide:g} {y:g}"><style>\n{rules()}\n</style>\n<rect width="100%" height="100%" fill="#17130f"/>\n{body}</svg>\n', wide, y
+        items.append((name, ids, svg, w, h))
+    items.sort(key=lambda i: -i[4])               # the highest first: they pack best, and the ids say which is which
+    sizes, most = [(w + GAP, h + 20 + GAP) for *_, w, h in items], LONG / SCALE - GAP
+    tries = [(wide, *pack(sizes, wide)) for wide in range(int(max(w for w, _ in sizes)) + 1, int(most), 10)]
+    wide, at, high = min((t for t in tries if t[2] <= most), key=lambda t: (t[0] + GAP) * (t[2] + GAP), default=tries[-1])
+    body = ''.join(f'<text x="{x + GAP:g}" y="{y + GAP + 14:g}" style="font:600 18px \'Crimson Pro\',Georgia,serif;fill:#e8c058">{", ".join(ids)}</text>\n'
+                   + inline(svg, name).replace('<svg ', f'<svg x="{x + GAP:g}" y="{y + GAP + 20:g}" ', 1)
+                   for (name, ids, svg, *_), (x, y) in zip(items, at))
+    wide, high = wide + GAP, high + GAP
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {wide:g} {high:g}"><style>\n{rules()}\n</style>\n'
+            f'<rect width="100%" height="100%" fill="#17130f"/>\n{body}</svg>\n'), wide, high
 
 
 def sha(text):
@@ -157,13 +170,13 @@ def problems(folder=GUIDE):
         for cid, art in articles(t):
             here = f'{page}.html {cid}'
             said = re.sub(r'</?code>', '`', art)
-            for c, got in re.findall(rf'`({CLASS}(?: rm-c-\w+)?)` \(`?([^)]*)\)', said):
+            for c, got in re.findall(rf'`({CLASS}(?: rm-c-\w+)?): ([^`]*)`', said):
                 try:
                     want = values(c)
                 except KeyError:
                     want = 'no such class'
-                if got.replace('`', '') != want:
-                    out.append(f'{here}: {c} has {got.replace("`", "")}; the tokens say {want}')
+                if got != want:
+                    out.append(f'{here}: {c} has {got}; the tokens say {want}')
             out += [f'{here}: {h} is not a colour of the tokens' for h in re.findall('`(#[0-9a-f]{6})`', said)
                     if h not in colours and 'Not built yet' not in art]
             out += [f'{here}: {c} is no class' for c in re.findall(rf'`({CLASS})', said) if c not in CSS]
@@ -198,8 +211,8 @@ def stale(folder=GUIDE):
                 if im.info.get('guide') != sha(svg):
                     out.append(f'sheets/{name}.png is out of date')
                 if max(im.size) > LONG:
-                    out.append(f'sheets/{name}.png is {im.size[0]} x {im.size[1]} px, over {LONG}: give some of its sections another sheet')
-    return out + [f'sheets/{f.name}: no section names it' for f in sorted((folder / 'sheets').glob('*.png')) if f.stem not in want]
+                    out.append(f'sheets/{name}.png is {im.size[0]} x {im.size[1]} px, over {LONG}: split the page')
+    return out + [f'sheets/{f.name}: no page has it' for f in sorted((folder / 'sheets').glob('*.png')) if f.stem not in want]
 
 
 def one(folder=GUIDE):
