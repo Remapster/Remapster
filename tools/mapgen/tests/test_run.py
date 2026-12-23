@@ -797,7 +797,8 @@ class Loops(Base):
         waits = [x for x in SN.load(self.b)['steps'] if x['step'] == 'lock wait']
         self.assertEqual([x['role'] for x in waits], ['reviewer'])
         self.assertGreaterEqual(waits[0]['s'], U.LOCK_WAIT)
-        self.assertIn('python', waits[0]['behind'])                            # a holder that wrote no name: its command
+        if not osys.WINDOWS:                                                   # which does not say whose a lock is
+            self.assertIn('python', waits[0]['behind'])                        # a holder that wrote no name: its command
         with open(os.path.join(self.b.root, 'log.txt')) as fh:
             self.assertIn('lock-wait', fh.read())
 

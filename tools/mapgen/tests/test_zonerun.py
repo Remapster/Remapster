@@ -536,7 +536,8 @@ class Texts(Zone):
 class Queue(unittest.TestCase):
     """The tickets with 16 maps at once: threads stand for the maps, each with its own lock on its ticket."""
     def test_every_first_role_goes_before_a_second_one(self):
-        with tempfile.TemporaryDirectory() as root, mock.patch.object(PL, 'POLL', 0.01):
+        with tempfile.TemporaryDirectory() as root, \
+                mock.patch.object(PL, 'POLL', 0.2 if osys.WINDOWS else 0.01):     # there a lock is asked for again and again
             with open(os.path.join(root, 'local.settings.json'), 'w') as fh:
                 json.dump({'agentPlaces': os.path.join(root, 'agents'), 'maxAgents': 4}, fh)
             order, most, at_work, guard, t0 = [], [0], [0], threading.Lock(), time.time_ns()

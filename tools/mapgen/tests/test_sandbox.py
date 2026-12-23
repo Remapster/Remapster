@@ -532,7 +532,7 @@ class AgentInTests(Sandbox):
             self.assertIn('PYTHONUTF8=1', text)
             self.assertNotIn('--with ', text)
             self.assertEqual('\r\n' in text, n.endswith('.cmd'), n)
-        r = subprocess.run([os.path.join(TC.REPO, 'mgpy'), '-c', 'import json, platform, sys; from importlib.metadata import version; '
+        r = subprocess.run([os.path.join(TC.REPO, 'mgpy.cmd' if osys.WINDOWS else 'mgpy'), '-c', 'import json, platform, sys; from importlib.metadata import version; '
                             'print(json.dumps([platform.python_version(), sys.flags.utf8_mode, {n: version(n) for n in sys.argv[1:]}]))',
                             *pins], capture_output=True, text=True, cwd=tempfile.gettempdir())
         self.assertEqual(json.loads(r.stdout), [python.strip(), 1, pins], r.stderr)
@@ -606,7 +606,7 @@ class AgentInTests(Sandbox):
                 repo.code()
                 b = make_map(repo)
                 folder = sandbox.build(b, repo.root, pin=False)
-                self.assertIn('/Spalose/', os.path.abspath(folder))
+                self.assertIn('/Spalose/', os.path.abspath(folder).replace(os.sep, '/'))
                 self.assertEqual(sandbox.verify(folder, repo.root, pin=False), [])
                 with open(os.path.join(folder, 'scratch', 'art.png'), 'wb') as fh:
                     fh.write(b'x')
@@ -1088,7 +1088,7 @@ class RefreshTests(Sandbox):
         with self.assertRaises(SystemExit) as e:
             sandbox.take_out(self.b, self.repo.root)
         for want in (z, kept, 'mapgen agent-in 900/0 --role cartographer'):
-            self.assertIn(want, str(e.exception))
+            self.assertIn(want.replace(os.sep, '/'), str(e.exception).replace(os.sep, '/'))
         with open(z) as fh:
             self.assertEqual(fh.read(), theirs)
         with open(kept) as fh:

@@ -199,7 +199,8 @@ class Runs(TR.Claude):
         for p in self.mgs:                                  # first: one that waits would start a session now
             p.kill()
             p.wait()
-            p.stdout.close()
+            for f in filter(None, (p.stdin, p.stdout)):
+                f.close()
         top = PL.folder(self.root)
         self.assertEqual(top, os.path.join(self.root, 'agents'))
         for x in PL.look(self.root)['working']:
@@ -344,7 +345,7 @@ class Retries(Runs):
     def waiter(self, name='other'):
         p = subprocess.Popen([sys.executable, '-c', HOLD, self.root, name], cwd=TR.REPO, stdin=subprocess.PIPE,
                              stdout=subprocess.PIPE, text=True)
-        self.addCleanup(lambda: (p.kill(), p.communicate()))
+        self.mgs.append(p)
         until(lambda: name in [x.get('map') for x in PL.look(self.root)['waiting']])
         return p
 
@@ -595,7 +596,7 @@ class Limits(Retries):
         a, b = self.others(2)
         for o in (a, b):
             put(o.root, maxAgents=1)
-        lifts = self.limit(6)
+        lifts = self.limit(25 if osys.WINDOWS else 6)      # until all three wait
         self.step(launcher=self.how)
         self.finished()
         PL.limit_hit(self.root, L.account(), {'kind': '5-hour', 'model': None, 'reset': lifts})      # as its step will
@@ -608,7 +609,7 @@ class Limits(Retries):
         until(lambda: len(self.at()[1]) == 3)
         self.assertEqual(self.at()[1][0], os.path.abspath(self.b.root))
         for t in ts:
-            t.join(30)
+            t.join(60)
         for o in (self, a, b):
             until(lambda o=o: SN.is_done(o.b, 'surveyor'))
         self.assertEqual(self.met(), 1)
