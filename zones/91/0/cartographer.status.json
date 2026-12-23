@@ -1,0 +1,307 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "531903e191724a4e50b41129b537e2a654aa5bf3",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ponds",
+   "text": "Four holes in the floor are ponds: Fountain of Promises, Fountain of Partings and two small ones at (689, 1200) and (1327, 1263). I left their edges to the decorator, who draws water and pond edge.",
+   "applies_to": {
+    "box": [
+     517,
+     1157,
+     1345,
+     1430
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "coast",
+   "text": "The game map also draws pale land outside the cliffs, a coast and the Bastore Sea. The data has none of it, so no floor or shore line is drawn there.",
+   "applies_to": {
+    "box": [
+     64,
+     440,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "market-bridge",
+   "text": "The Market Bridge has no geometry and no exit in the data. It is drawn from the game map as a way beyond. The floor before it ends open at y 512, at the edge of the data.",
+   "applies_to": {
+    "box": [
+     1390,
+     345,
+     1530,
+     530
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "great-jeuno-bridge",
+   "text": "This bridge follows the angle of the data, which is less steep than on the game map. From about x 1640 on it is my extension, to reach as far as the game map does. The exit label starts on top of it and has to move.",
+   "applies_to": {
+    "box": [
+     1500,
+     490,
+     1795,
+     640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gate-2j1",
+   "text": "The wall walk (floor-L1) passes over the road gate _2j1. Its two edges are open there on purpose, so that the gate reads as a way through. The gaps at (1252, 688) and (1297, 716) are where the stairs come up.",
+   "applies_to": {
+    "box": [
+     1216,
+     656,
+     1330,
+     748
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hollow-walls",
+   "text": "The brief lists floor behind door _2j1 as a room. Following the surveyor's hollow-walls note it is the core of a solid wall, so it is not drawn as a room.",
+   "applies_to": {
+    "box": [
+     1216,
+     658,
+     1328,
+     748
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "fort-walls",
+   "text": "The gate walls are 3 to 5 yalms thick and drawn as one line each, with gaps a little wider than the doors so that they stay visible at this scale. They stand on grass but are brick, so they use the built line. The four short lines are free-standing brick barricades.",
+   "applies_to": {
+    "box": [
+     1060,
+     590,
+     1520,
+     1125
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "campaign-fort",
+   "text": "The closed square is the small castle with four corner towers and a keep. Its east side has a shut door that the data does not list, so the wall stays closed. It needs its landmark.",
+   "applies_to": {
+    "box": [
+     1312,
+     864,
+     1344,
+     896
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pale-ridges",
+   "text": "The long closed shapes are the white ridges, up to 20 yalms high. They count as islands because nobody walks through them. The game map draws the same outlines.",
+   "applies_to": {
+    "box": [
+     1344,
+     788,
+     1484,
+     1358
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ridge-in-cliff",
+   "text": "The spike in the cliff line at (1434, 1183) is a fifth white ridge standing in the cliff.",
+   "applies_to": {
+    "box": [
+     1416,
+     1176,
+     1440,
+     1204
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "siege-platforms",
+   "text": "The fourteen small U shapes are stone platforms with siege engines and a low wall on three sides. The game map does not have them.",
+   "applies_to": {
+    "box": [
+     790,
+     1010,
+     1165,
+     1580
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "field-walls",
+   "text": "The short straight strokes along the road are low fieldstone walls people cannot walk over. The game map does not have them. The one at (964-982, 1468) is not in the traced lines; I took it from the list of unreached floor.",
+   "applies_to": {
+    "box": [
+     790,
+     830,
+     1130,
+     1650
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ledges",
+   "text": "The long free lines in the fields are rocky ledges, followed in the texture map. They are steep in places and can be walked up in others; most are on the game map too.",
+   "applies_to": {
+    "box": [
+     650,
+     960,
+     1265,
+     1670
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "small-building",
+   "text": "The short straight piece in the cliff at (545, 1149) is the front of a stone building with a door. The data lists no door there. It needs a landmark.",
+   "applies_to": {
+    "box": [
+     526,
+     1134,
+     556,
+     1162
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "531903e191724a4e50b41129b537e2a654aa5bf3",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   },
+   "outputs": {
+    "drawing.svg": "5938e023a51ff06a5016f924a9a8776b33fab6c9"
+   }
+  }
+ ]
+}
