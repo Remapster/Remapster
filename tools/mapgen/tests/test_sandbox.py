@@ -562,6 +562,7 @@ class AgentInTests(Sandbox):
         r = subprocess.run([os.path.join(TC.REPO, 'mgpy.cmd' if osys.WINDOWS else 'mgpy'), '-c', 'import json, platform, sys; from importlib.metadata import version; '
                             'print(json.dumps([platform.python_version(), sys.flags.utf8_mode, {n: version(n) for n in sys.argv[1:]}]))',
                             *pins], capture_output=True, text=True, cwd=tempfile.gettempdir())
+        self.assertEqual(r.returncode, 0, f'{r.stdout}\n{r.stderr}')
         self.assertEqual(json.loads(r.stdout), [python.strip(), 1, pins], r.stderr)
 
     def test_verify_finds(self):
