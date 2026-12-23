@@ -1,0 +1,220 @@
+{
+ "format": "remapster-findings/2",
+ "map": "85/1",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T21:39Z",
+   "reviewed": {
+    "decor.svg": "41d396147fb6cba07bd3a1c02f767561ff0c5185",
+    "drawing.svg": "58bf125c8bc2c3424782478f42e27cbf120c3aa5",
+    "labels.json": "046ddc68286921a6c5fb7d6e94f7e2208c32c0ca",
+    "map.svg": "3ea9d0d44401c56bd5f76151e86a68c019b899e1"
+   },
+   "coverage": {
+    "F-5": "the loop way in the north, both edges clean",
+    "G-5": "no floor here, only the river's start at the east edge",
+    "F-6": "yard with its hut, ways round it open, as on the game map",
+    "G-6": "ring way round the block, both edges closed and clean",
+    "H-5": "the river's open north end; the two loose ends lint names at 960,663 and 960,681 are where the data stops, so fine",
+    "H-6": "river with its banks, shores join; the islands are banks reached only by wading",
+    "I-6": "dead end off the river, closed at the pit; the pit is a thin outline, which explains the end",
+    "E-6": "west way and the way beside the block, both open and clean",
+    "D-7": "the river's west end: wall-17 shuts it, though the river goes on there; else clean",
+    "E-7": "way south and its branch east, clean",
+    "J-6": "way to the exit, open all along",
+    "K-6": "past the exit the road runs open and fades, arrow above its end; fine",
+    "J-7": "gate _2d0 open between its two short walls, the yard's north side clean",
+    "K-7": "way east and the dead end in the north, clean",
+    "F-7": "yard with two huts, the way south-east clean",
+    "G-7": "dead end and the yard's way out, open and clean",
+    "F-8": "way to the bridge over the river, looked at closer",
+    "G-8": "way east and the river below it, the banks closed off by a thin edge; clean",
+    "H-7": "bridge over the river open at both ends, shores join; the bank at c4 is reached only by wading",
+    "I-7": "way east and its branch south, clean",
+    "H-8": "abbey whole and gold on its mound, both ledges match the heights (4 to 6 yalms), the bent bridge is open at both ends",
+    "I-8": "two bridges from the abbey's ground east, both open; the strip behind wall-24 is a bank nobody reaches; the hollow at 1099,1075 is only about 5 yalms wide, no line needed",
+    "L-7": "the way round the north-east, open and clean",
+    "L-8": "way south clean; only the long leader of Devil's Finger crosses it",
+    "D-8": "river bend and the way to its shore from the south, open; the banks have their thin edge",
+    "E-8": "dead end with its gold pit as on the game map, river below clean",
+    "D-9": "passage south past _2d2, open and fading; no wall across",
+    "E-9": "only the corner of the yard to the east, clean",
+    "J-8": "pond yard, both ways south drawn right: the ledge at 1249,1057 is a real drop of 6 yalms; three points on the pond and Devil's Finger",
+    "K-8": "block east of the pond and the way south, clean; the leader of Devil's Finger crosses the block",
+    "J-9": "dead end and the way south-east, open and clean",
+    "K-9": "yard with two huts, its ways in open",
+    "F-9": "gate _2d1 open, the passage west runs on and fades; the way south into the yard is open",
+    "G-9": "yard with two huts, edges as in the data",
+    "F-10": "block and huts right, the way round the south open",
+    "G-10": "yard's east edge and the way east, clean",
+    "H-9": "both bridges to the abbey's ground open at each end; the bridge's foot in the yard looked at closer",
+    "I-9": "river's bend, shores join; the two banks are reached only by wading",
+    "H-10": "dead end with its gold pit as on the game map, the crossing of the ways open",
+    "I-10": "bridge open at both ends; the abbey's leader crosses the way here, as on the game map, and no nearer spot is clear, so fine",
+    "L-9": "dead end with its gold pit, the way round the block and the hut right",
+    "L-10": "the block's south-east corner, clean",
+    "E-10": "yard's south-west corner and the way round the block, clean",
+    "J-10": "the ways east of the river join as on the game map, shores fine",
+    "K-10": "yard with its hut, ways in open",
+    "J-11": "river's south end, open where the data stops; the islands are banks reached only by wading",
+    "H-11": "dead end in the south, closed and clean"
+   },
+   "summary": "The ways, bridges, yards and exits match the data and the game map, and every way can be walked. One thing goes back: the rock ledges at the foot of the south-west bridge have no line. The rest is low: the river's west end is shut, the land in the pond is too sharp, and the leader of Devil's Finger is long. One question for the editors: the game map draws Devil's Finger as a tongue of land."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "D-7/c4",
+   "box": [
+    524,
+    924,
+    544,
+    942
+   ],
+   "ids": [
+    "wall-17"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-17 closes the river's west end",
+   "text": "wall-17 is a heavy line right across the river at its west end, so the river seems to start at a wall. The height map and texture show the channel going on north-west past two rocks, and the game map lets the river fade out there with no line across. Right: the two shores stay, and the end between them is open, as at the river's north and south ends.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "J-8/b2",
+   "box": [
+    1232,
+    1000,
+    1272,
+    1054
+   ],
+   "ids": [
+    "devils-finger"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the game map draws Devil's Finger as a tongue of land, this one as a pillar",
+   "text": "A question for the editors. The game map's leader ends on a narrow tongue of land that runs from the way at (1249, 1057) north across the yard and widens in the pond near (1248, 1014). This zone's geometry has no such tongue: mg view and the height map show open pond there, bed near -8 yalms, and a rock pillar at (1254, 1045), straight ahead when one comes up the way from the south. devils-finger is that pillar, by its place only; no data names it. The game map's sheet is titled Davoi, so it may show the other zone's shape. Either the pillar stays as it is, or the tongue is drawn too, as islets that only the game map has are. I would keep the pillar: people cannot walk out there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "K-8/a3",
+   "box": [
+    1254,
+    1006,
+    1822,
+    1050
+   ],
+   "ids": [
+    "place.devils_finger"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the leader of Devil's Finger crosses two walls and runs along one",
+   "text": "The leader is 380 px long, crosses wall-t3c099 twice and wall-tfa796 once, and lies along wall-t3c099 for 17 px near (1371, 1040). The guide allows one line besides its own building. Your own handoff names a clear spot: label.offset=[131.9,-39.4] with label.wrap=119, two lines in the empty block to the east, with a short leader over one wall. Take that one. Also in: L-8, M-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "J-8/c2",
+   "box": [
+    1266,
+    988,
+    1308,
+    1016
+   ],
+   "ids": [
+    "wall-t072eb"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the land between the pond's two arms is a sharp spike",
+   "text": "wall-t072eb comes to a single point at (1292, 991). In the texture, the walkable floor and on the game map this land has a rounded end about 14 px wide, from about (1285, 996) over (1292, 992) to (1300, 998), with its east side falling steeply to (1304, 1010). Right: two or three points more there, so the end is blunt. The floor's hole and the pond follow the same line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "H-9/a2",
+   "box": [
+    964,
+    1122,
+    994,
+    1150
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the rock ledges at the foot of the south-west bridge have no line",
+   "text": "The bridge from the abbey's ground lands at (986, 1130) on a mound about 3.5 yalms high; the yard west and south of it is at -4. The map shows both as one open floor, but rock faces of 2 to 4 yalms stand between them (height map; mg view at 950,1150, yaw 65). Two ledges are missing. The long one, about: (967, 1137), (967, 1140), (971, 1147), (978, 1148), (979, 1142), (984, 1141), (991, 1142), joined to the yard's wall at its east end. The short one, from the yard's north wall near (977, 1125) down to (974, 1133). The way up from the yard runs between them, near (970, 1135), and must stay open; so must the bridge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

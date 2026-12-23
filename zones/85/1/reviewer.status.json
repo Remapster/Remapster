@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "41d396147fb6cba07bd3a1c02f767561ff0c5185",
+      "drawing.svg": "58bf125c8bc2c3424782478f42e27cbf120c3aa5",
+      "labels.json": "046ddc68286921a6c5fb7d6e94f7e2208c32c0ca",
+      "map.svg": "3ea9d0d44401c56bd5f76151e86a68c019b899e1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "D-7/c4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "wall-17 closes the river's west end"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "J-8/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the game map draws Devil's Finger as a tongue of land, this one as a pillar"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "K-8/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "the leader of Devil's Finger crosses two walls and runs along one"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "J-8/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the land between the pond's two arms is a sharp spike"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "H-9/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "the rock ledges at the foot of the south-west bridge have no line"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
