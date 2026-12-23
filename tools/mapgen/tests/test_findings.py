@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tools.mapgen import cli, findings as F, notes as N, review as R
+from tools.mapgen import cli, findings as F
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.sandbox import TRACES
 

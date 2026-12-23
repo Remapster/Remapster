@@ -268,13 +268,12 @@ class ComposeTests(unittest.TestCase):
     def test_terraces_split_by_a_wall(self):
         """The higher terrace is lighter and the tone edge lies on the drawn wall."""
         b = self.terraces()
-        svg = compose.build(b, self.repo.root)
+        compose.build(b, self.repo.root)
         png = os.path.join(b.zone, 'map.png')
         west, east = lum(png, 100, 106), lum(png, 160, 106)
         self.assertGreater(east, west + 10)
         self.assertAlmostEqual(lum(png, 117.5, 106), west, delta=2)
         self.assertAlmostEqual(lum(png, 122.5, 106), east, delta=2)
-        root = parse(svg)
         info = b.read_json('compose', 'compose.json')
         self.assertEqual(info['tone']['isoband_regions'], 0)
         self.assertEqual(info['tone']['regions'], 3)                     # two terraces and the walkway

@@ -1381,15 +1381,6 @@ def _seed_exits(folder, dst):
         atomic_write(dst, json_text(doc))
 
 
-def seeded_files(folder):
-    """{rel: sha} of the files agent-in seeded into out/ (MANIFEST.txt's `# seeded:` lines)."""
-    p = os.path.join(folder, 'MANIFEST.txt')
-    if not os.path.exists(p):
-        return {}
-    with open(p, encoding='utf-8') as fh:
-        return {parts[3]: parts[2] for parts in (line.split() for line in fh if line.startswith('# seeded: '))}
-
-
 def _prepare(bundle, R, folder, css, placed):
     """The files a drawing role starts from where it has no earlier ones: the canvas with the styles and empty area
     groups (the rooms, or the drawing's areas), and for the decorator a labels.json with no labels."""

@@ -1,5 +1,5 @@
-"""Readers for the agents' SVG files (SPEC 9.2): drawing.svg and decor.svg parsed into shapes in map units, the
-element rules both follow, and the data a drawing is measured against (the surveyor's floor per level, the exits, the
+"""Readers for the agents' SVG files (SPEC 9.2): drawing.svg parsed into shapes in map units, its
+element rules, and the data a drawing is measured against (the surveyor's floor per level, the exits, the
 markers). Our own code. compose, brief, check and criteria read the files through this module; it reports what it
 finds and decides nothing."""
 import json
@@ -10,7 +10,7 @@ import re
 import numpy as np
 import shapely
 from lxml import etree
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon
 
 from . import layout as LY
 from .bundle import polygons, read_geojson, union
@@ -497,111 +497,3 @@ def simplicity(lines, Y, axis=None, vertices=None, short=1.0, axis_deg=2.0, long
     if axis is not None and len(ln):
         out['axis_share'] = round(float(ln[angle_off(ang, axis) <= axis_deg].sum() / ln.sum()), 4)
     return out
-
-
-# ---- reading decor.svg -------------------------------------------------------------------------------------------
-
-DECOR_GROUPS = ['water', 'landmarks', 'decorations']
-DECOR_OPTIONAL = {'water'}
-DECOR_DROPPED = ('stairs', 'doors')    # the map draws no stairs and no door symbols (2026-12-19): skipped, noted
-SOFT = {'rm-f-mountain_wash', 'rm-f-edge_glow'}                   # shading washes
-FLOORPLAN = {'rm-f-floor_built', 'rm-f-floor_field', 'rm-m-wall', 'rm-m-wall_built'}
-STEP = 'rm-m-step'                     # treads: no longer drawn
-
-
-class Decor:
-    """decor.svg: its elements per group as (group, element, geometry), and what does not follow the rules
-    (`errors`: (rule, message, place); a reader's notes, which decide nothing)."""
-
-    def __init__(self):
-        self.items, self.ids, self.errors = [], {}, []
-        self.px = False                # drawn in the area layout: the report is in px
-
-
-def element_geom(el, sizes):
-    """A decor element's shape in map units: closed rings as area, open ones as lines, a <use> as its box."""
-    tag = etree.QName(el).localname
-    if tag == 'use':
-        name = (el.get('href') or el.get(XLINK) or '')[4:]
-        w, h = sizes.get(name, (0.0, 0.0))
-        x, y = float(el.get('x', 0)), float(el.get('y', 0))
-        w, h = float(el.get('width', w)), float(el.get('height', h))
-        return box(x, y, x + w, y + h)
-    rings = element_rings(el)
-    area = area_of([r for r in rings if r[1]], True)
-    lines = lines_of([r for r in rings if not r[1]])
-    return shapely.union_all([area, *lines])
-
-
-def read_decor(path, repo='.'):
-    """decor.svg as a Decor. A `stairs` or `doors` group, a tread or a door symbol is skipped and noted."""
-    d = Decor()
-    err = d.errors.append
-    if not os.path.exists(path):
-        err(('structure', 'no decor.svg', None))
-        return d
-    try:
-        doc = LY.read(path, 'decor')
-    except (etree.XMLSyntaxError, OSError) as e:
-        err(('structure', f'decor.svg does not parse: {e}', None))
-        return d
-    root, d.px = doc.root, doc.px
-    say = (lambda name: name.replace('rm-m-', 'rm-s-')) if d.px else (lambda name: name)      # classes as the file has them
-    vb = [float(t) for t in re.findall(_NUM, root.get('viewBox', ''))]
-    if etree.QName(root).localname != 'svg' or vb != [0, 0, 512, 512]:
-        err(('structure', 'decor.svg must be an <svg> with viewBox "0 0 2048 2048"', None))
-    d.ids = validate_elements(doc.source, err, repo)
-    if d.px:                                              # the elements' own ids: both files may have the same areas
-        d.ids = {el.get('id'): el for g in root for el in g.iter() if el is not g and el.get('id')}
-    d.errors += doc.errors
-    with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
-        sizes = {k: (v['size_px'][0] / 4, v['size_px'][1] / 4) for k, v in json.load(fh)['stencils'].items()
-                 if k != 'note'}
-    names = [g.get('id') for g in root if isinstance(g.tag, str) and etree.QName(g).localname == 'g']
-    for gid in DECOR_DROPPED:
-        if any(isinstance(c.tag, str) for g in root if g.get('id') == gid for c in g):
-            err(('structure', f'a `{gid}` group: the map draws no {"stairs" if gid == "stairs" else "door symbols"}; '
-                 'compose skips it', None))
-    names = [n for n in names if n not in DECOR_DROPPED]
-    if names != [g for g in DECOR_GROUPS if g in names or g not in DECOR_OPTIONAL]:
-        err(('structure', f'top-level groups {names}; want exactly {DECOR_GROUPS} (`water` may be left out)', None))
-    plain_lines(doc.source, err, say('rm-m-trail'))
-    for g in root:
-        if not isinstance(g.tag, str) or etree.QName(g).localname != 'g' or g.get('id') not in DECOR_GROUPS:
-            continue
-        for el in g.iter():
-            if not isinstance(el.tag, str):
-                continue
-            tag = etree.QName(el).localname
-            bad = FLOORPLAN & set(_cls(el))
-            if bad:
-                err(('structure', f'{el.get("id") or tag}: class {say(sorted(bad)[0])} draws the floorplan, which is the '
-                     "cartographer's", None))
-            if STEP in _cls(el):
-                err(('structure', f'{el.get("id") or tag}: class {say(STEP)} is a tread; the map draws no stairs', None))
-            if tag not in SHAPES and tag != 'use':
-                continue
-            if tag == 'use' and (el.get('href') or el.get(XLINK)) == '#rm-door':
-                err(('structure', f'{el.get("id") or tag} in `{g.get("id")}`: the map draws no door symbols', None))
-                continue
-            try:
-                geom = element_geom(el, sizes)
-            except ValueError as e:
-                err(('structure', f'{g.get("id")}: {e}', None))
-                continue
-            d.items.append((g.get('id'), el, geom))
-    return d
-
-
-def plain_lines(root, err, trail='rm-m-trail'):
-    """Line styles, dashes included, come only from the token classes: no dash or opacity written by hand, and no
-    pattern fill or shading class."""
-    for el in root.iter():
-        if not isinstance(el.tag, str):
-            continue
-        soft = sorted(SOFT & set(_cls(el)))
-        soft += [k for k, v in el.attrib.items() if k == 'stroke-dasharray' or k.endswith('opacity')
-                 or (k in ('fill', 'stroke') and 'url(' in v)]
-        if soft:
-            err(('plain lines', f'{el.get("id") or etree.QName(el).localname}: {soft[0]}; take line styles from the '
-                 f'style guide\'s classes (a dashed line is `{trail}`), with no hatching or shading', None))

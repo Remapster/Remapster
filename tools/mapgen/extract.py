@@ -854,7 +854,6 @@ def view(bundle, layer_name, kind, box=None, px=VIEW_PX, client=None, trim_path=
 
 def meshes(bundle, layer_name=None, box=None, at=None, client=None, trim_path=None, of=None):
     """Text table of the meshes with triangles in a box (or within 0.5 map units of a point), highest first."""
-    frame = bundle.frame()
     sc = scene(bundle, client, of)
     trim = read_trim(bundle, trim_path)
     layer = None if layer_name in (None, 'none') else layer_named(trim, layer_name)

@@ -5,7 +5,6 @@ import os
 import re
 
 import numpy as np
-from PIL import Image, ImageDraw
 
 from . import compose, imgio
 from . import made as MADE

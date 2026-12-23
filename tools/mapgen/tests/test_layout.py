@@ -204,43 +204,12 @@ class ShapeTests(Files):
         self.assertAlmostEqual(turned.bounds[1], -20, delta=0.2)
         self.assertEqual(ends('m5,5 a5,5 0 0 1 10,0')[-1], (15, 5))
 
-    def test_decor_shapes(self):
-        for name, (_, want) in SHAPES.items():
-            with self.subTest(name):
-                el = piece(name, 'basin', 'rm-s-decoration', data_layer='landmarks')
-                d = SR.read_decor(self.write(drawing(area(el)), "decor.svg"), TC.REPO)
-                self.assertEqual(d.errors, [])
-                (group, _, geom), = d.items
-                self.assertEqual(group, 'landmarks')
-                if want:
-                    self.assertAlmostEqual(geom.area * 16 / want, 1, delta=0.02)
-
 
 class DecorLayoutTests(Files):
-    def decor(self, *els):
-        return SR.read_decor(self.write(drawing(area(*els)), 'decor.svg'), TC.REPO)
-
-    def test_layers_and_no_stairs_or_doors(self):
-        """The map draws no stairs and no door symbols (2026-12-19): such pieces are noted and skipped, never read
-        as decorations."""
-        d = self.decor('<g id="flight.a" data-layer="stairs"><line class="rm-s-step" x1="0" y1="0" x2="0" y2="40"/></g>',
-                       '<use id="door.a" data-layer="doors" href="#rm-door" x="400" y="400"/>',
-                       '<g id="tree.a" data-layer="decorations"><circle class="rm-f-tree" cx="8" cy="8" r="4"/></g>')
-        self.assertEqual([g for g, _, _ in d.items], ['decorations'])                   # the tree alone
-        self.assertEqual(len(d.errors), 2, d.errors)
-        self.assertTrue(any('`stairs` group: the map draws no stairs' in m for _, m, _ in d.errors), d.errors)
-        self.assertTrue(any('`doors` group: the map draws no door symbols' in m for _, m, _ in d.errors), d.errors)
-        self.assertNotIn('market-street', d.ids)                                  # the drawing has the same area
+    def test_an_older_decor_with_stairs_reads(self):
+        """The map draws no stairs (2026-12-19), but an older decor.svg with a `stairs` group still reads."""
         doc = LY.read(self.write(drawing(area('<g id="flight.a" data-layer="stairs"/>')), 'decor.svg'), 'decor')
-        self.assertEqual(doc.errors, [])                                          # an older file reads as it is
-
-    def test_rules(self):
-        says = lambda *els: ' / '.join(m for _, m, _ in self.decor(*els).errors)
-        self.assertIn('names its layer', says('<circle id="x" class="rm-f-tree" cx="8" cy="8" r="4"/>'))
-        self.assertIn('rm-s-wall_built draws the floorplan',
-                      says('<line data-layer="landmarks" class="rm-s-wall_built" x1="0" y1="0" x2="9" y2="9"/>'))
-        self.assertIn('`rm-s-trail`', says('<line data-layer="decorations" class="rm-s-detail" stroke-dasharray="2" '
-                                           'x1="0" y1="0" x2="9" y2="9"/>'))
+        self.assertEqual(doc.errors, [])
 
 
 class TextTests(unittest.TestCase):
@@ -489,7 +458,7 @@ class DecoratorFiles(FX.Decorator):
         folder = sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
         p = os.path.join(folder, 'decor.svg')
         self.assertEqual(LY.areas_of(LY.parse(p)), [('market-street', 'Market Street')])
-        self.assertEqual(SR.read_decor(p, self.repo.root).errors, [])
+        self.assertEqual(LY.read(p, 'decor').errors, [])
         with open(os.path.join(folder, 'labels.json')) as fh:
             self.assertEqual(json.load(fh), {'units': 'px', 'labels': []})
 

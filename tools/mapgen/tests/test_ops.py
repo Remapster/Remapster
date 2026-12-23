@@ -397,7 +397,7 @@ class Fresh(Base):
         self.assertEqual(F.take_id(doc), 'F003')
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')           # committed, by the editor
         self.assertEqual(self.git('log', '-1', '--format=%an'), 'The Owner')
-        self.assertIsNotNone(archive.last_archive(self.b))
+        self.assertIn(self.b.map, [archive.map_of(n, self.b.repo) for n in os.listdir(archive.archive_dir(self.b.repo))])
         self.assertFalse(os.path.exists(SN.path(self.b)))
 
     def test_the_next_run_starts_from_nothing(self):

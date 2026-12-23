@@ -126,13 +126,6 @@ def head(folder):
     return _git(folder, 'rev-parse', '-q', '--verify', 'HEAD').stdout.strip() or None
 
 
-def log_lines(folder, n=20):
-    """The sandbox repository's last commits, newest first, as `hash subject` lines ([] when there is none)."""
-    if not has_repo(folder):
-        return []
-    return _git(folder, 'log', f'-{n}', '--format=%h %s').stdout.splitlines()
-
-
 def hold(folder, aside):
     """Set the sandbox's repository aside (`aside`, beside the sandbox) while `agent-in --force` replaces the folder."""
     if has_repo(folder) and not os.path.exists(aside):

@@ -123,13 +123,6 @@ def camera(eye, yaw, pitch, fov, size):
     return perspective(fov, size[0] / size[1]) @ view_matrix(eye, yaw, pitch)
 
 
-def to_screen(mvp, size, pts):
-    """World points (N, 3) -> (N, 2) picture pixels (x right, y down) and (N,) a mask of points in front."""
-    p = np.c_[np.asarray(pts, float), np.ones(len(pts))] @ mvp.T
-    ndc = p[:, :2] / p[:, 3:4]
-    return np.c_[(ndc[:, 0] + 1) / 2 * size[0], (1 - ndc[:, 1]) / 2 * size[1]], p[:, 3] > 0
-
-
 # ---- the map's frame and floors -------------------------------------------------------------------------------------
 
 def pixel_to_world(frame, x, y):

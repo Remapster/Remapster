@@ -79,9 +79,6 @@ class RidLinks:
                         sorted({h.zone for h in hits}))
         return hits[0] if hits else None
 
-    def has_exit(self, src, dst):
-        return any(t.zone == dst for _, t in self.departures.get(src, ()))
-
 
 def cluster(points, radius=CLUSTER_YALMS):
     """Group (x, north, height, payload) tuples: single-link clustering on 3D distance."""

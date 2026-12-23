@@ -47,10 +47,6 @@ class Rule:
     position: dict = field(hash=False, compare=False)
     raw: dict = field(hash=False, compare=False)
 
-    @property
-    def confidence(self):
-        return self.raw.get('confidence')
-
 
 def _matcher(m):
     name = m.get('name') or {'type': 'empty', 'value': ''}

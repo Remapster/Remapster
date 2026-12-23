@@ -16,7 +16,6 @@ from shapely.geometry import Point, box
 
 from tools.mapgen import brief, imgio, notes, review, sandbox, sandgit, session
 from tools.mapgen import notes as N
-from tools.mapgen import layout as LY
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.imgio import atomic_write
 from tools.mapgen.tests import test_compose as TC
@@ -489,7 +488,8 @@ class AgentInTests(Sandbox):
         self.assertFalse(os.access(os.path.join(folder, 'drawing.svg'), os.W_OK))
         with open(seed) as fh, open(os.path.join(folder, 'drawing.svg')) as fp:
             self.assertEqual(fh.read(), fp.read())
-        self.assertIn('out/drawing.svg', sandbox.seeded_files(folder))
+        with open(os.path.join(folder, 'MANIFEST.txt'), encoding='utf-8') as fh:
+            self.assertIn('out/drawing.svg', [ln.split()[3] for ln in fh if ln.startswith('# seeded: ')])
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
         self.assertFalse(hasattr(sandbox, 'holds_work'))                          # the done signal says it (B.2)
 

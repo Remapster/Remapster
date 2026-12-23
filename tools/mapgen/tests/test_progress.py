@@ -420,7 +420,7 @@ class Launched(TR.Claude):
         self.assertEqual(self.step(launcher=self.how), 0, self.said)
         self.assertTrue(SN.runs(self.b, 'surveyor')[0]['end'])
         self.assertTrue(all(self.timers) and len(self.timers) == 2)          # the surveyor's and the cartographer's
-        self.assertIn('agent-out: what the surveyor left', '\n'.join(SG.log_lines(folder)))
+        self.assertIn('agent-out: what the surveyor left', SG._git(folder, 'log', '--format=%s').stdout)
 
     def test_timings_count_the_calls_apart(self):
         self.step(launcher=self.how)

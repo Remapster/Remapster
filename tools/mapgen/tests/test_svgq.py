@@ -3,7 +3,6 @@ labelspot) and measure.py's profile and line, alone and in the sandboxes agent-i
 import contextlib
 import io
 import json
-import math
 import os
 import re
 import shutil

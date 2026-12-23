@@ -20,7 +20,6 @@ made-up terrains, and its rsvg-convert draws three maps into the same PNG files 
 import contextlib
 import fnmatch
 import hashlib
-import io
 import json
 import os
 import platform
