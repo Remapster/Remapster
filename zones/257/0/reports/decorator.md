@@ -1,10 +1,6 @@
-# Report, r1 of 257/0
+# Report, r2 of 257/0
 
-There were no remarks. Two findings:
-- F001, fixed: the arrow to Rala Waterways stands between the two dashed lines, and the leader ends on the quay before it.
-- F002, partly: the ramp's round bay and its dashed edge show inside the tower. One wall of the floorplan still crosses its mouth; that is for the cartographer (`bay-wall`).
-
-The lines of the castle road are gone, because the floorplan now has the road itself.
+There were no remarks and no open findings. The floorplan changed in two places, both at the round bay under the tower at (1108, 1052): the aqueduct's wall is open at the bay's mouth, and the ledge at x 1158 starts further south. The bay now opens to the ramp. Nothing in the decor or the labels had to change. The handoff `bay-wall` is settled and gone.
 
 ## Drawn
 - Water: the sea on both sides of Big Bridge, and the 14 sunken channels.
@@ -18,7 +14,6 @@ The lines of the castle road are gone, because the floorplan now has the road it
 - `item-shop-gold`: The game map fills the item shop's portico in gold. In the data most of it is walked floor, open to the ramp, so it stays plain floor.
 - `auction-gold`: The Eastern Auction House is gold only at x 1056 to 1074. The game map fills from x 1033, but the strip to 1056 is an arcade people walk in.
 - `tower-fill`: The tower bases have a paper fill, so that the aqueduct's walls do not run through them. decor-check lists them, the bridge posts, the library, the auction house and the castle gate for lying on walls: that is meant. The fill of the tower at (1108, 1052) leaves out the ramp's round bay.
-- `bay-wall`: The ramp's round bay runs on under the tower and is open to the ramp. wall-t2baf0 still crosses its mouth as a solid line at x 1141, y 1037 to 1067. Please open it there, or put that piece in walls-hidden.
 - `castle-gate`: The closed gate at x 1445 is drawn as two pillars with a line between them. The game map has only two faint lines there. It explains why nobody walks east of it.
 - `shaft`: The game map gives the square shaft at (1052, 1052) the tone of water. The data has no water there, so it is an outline only.
 - `leaders-as-printed`: The leaders to the cafe and the two coalitions follow the game map's own and cross more lines than the proposed rule allows. The cafe, the library and the auction house have no room in the data, so their leaders end on the building.
