@@ -1,6 +1,8 @@
-# Report: Selbina, 248/0, round r0
+# Report: Selbina, 248/0, rounds r0 and r1
 
-No feedback and no findings came with this round.
+## Round r1
+- F001, partly: the two cliff-top lines beside the gate road run on to y 736, thin from y 818 on like the road's sides. They end without a fade, which the drawing cannot give them.
+- brief.md changed only by my own handoff notes; nothing else in the drawing changed.
 
 ## Drawn
 - Gate road, upper street, Mayor's yard, inn yard, guild terraces and harbour as one floor, with a line at each drop people cannot walk up. All stairways are open plain floor.

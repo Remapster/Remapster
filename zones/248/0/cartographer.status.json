@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1203e5896db76713fd81bf77cf929bfddb3cc406",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "3e28d097b9fc4547d94532e73bce6b48968c6607",
+    "trim.json": "d4fa60507178c85bafd4bd6b2f81e074bfe7dbfb",
+    "walkable.geojson": "145536b4d940f4de1682c4665faf567d7426d2ac"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -81,11 +98,11 @@
   },
   {
    "id": "cliff-tops",
-   "text": "The outer lines beside the gate road and above the town are the tops of the cliffs, taken from the texture map and the game map; no line is traced there. The ground between the two lines is hill nobody reaches, so it has no floor. They end at y 784, where the drawn road fades.",
+   "text": "The outer lines beside the gate road and above the town are the tops of the cliffs, taken from the texture map and the game map; no line is traced there. The ground between the two lines is hill nobody reaches, so it has no floor. North of y 818, where the road starts to fade, they go on as thin lines to y 736, like the road's own sides.",
    "applies_to": {
     "box": [
      797,
-     780,
+     730,
      1262,
      1096
     ]
@@ -180,6 +197,21 @@
    },
    "outputs": {
     "drawing.svg": "60317c2ef674173ab250d8e63e6e9493c3b60f55"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1203e5896db76713fd81bf77cf929bfddb3cc406",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "3e28d097b9fc4547d94532e73bce6b48968c6607",
+    "trim.json": "d4fa60507178c85bafd4bd6b2f81e074bfe7dbfb",
+    "walkable.geojson": "145536b4d940f4de1682c4665faf567d7426d2ac"
+   },
+   "outputs": {
+    "drawing.svg": "7fb04f2e1c1c55ac3c706ecdffebc7d644756f5e"
    }
   }
  ]
