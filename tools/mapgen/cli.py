@@ -262,10 +262,20 @@ def zone_main(a, p):
         from . import session
         from .imgio import atomic_write
         atomic_write(session.done_path(zonerun.ZoneBundle(zone), a.done), '0\n')
+    say_others(zone, a)
     page = start_ui()
     if page:
         print(f'ui: {page[0]}', flush=True)
     return zonerun.run(zone, by=a.by, person=a.stage == 'run')
+
+
+def say_others(key, a):
+    """Before `run` (not its steps, not the fake launcher's tests): the open pull requests of other branches with the same
+    map or zone, a line each (others.py). It goes on whatever they say."""
+    if a.stage == 'run' and not a.step and not a.fake and a.launcher != 'fake':
+        from . import others
+        for line in others.lines(key):
+            print(line, flush=True)
 
 
 def start_ui():
@@ -574,6 +584,7 @@ def main(argv=None):
             p.error(f'{a.stage} <map> [--launcher claude-p|agent-tool|fake] [--fake DIR] [--done ROLE]')
         b = Bundle(a.maps[0])
         how = run.launcher_of(b, a.launcher, a.fake) if a.launcher or a.fake else None
+        say_others(b.map, a)
         page = start_ui()
         if page and (page[1] or a.stage == 'wait'):
             print(f'ui: {page[0]}', flush=True)

@@ -41,11 +41,18 @@ After a review with a medium or worse finding for a role, the earliest role with
 
 ## Run a map
 
-1. `git fetch`, then a branch of its own from `origin/master`: `mapgen/<zone>-<id>-<n>` (`mapgen/9-3-1`), `<n>` counting that map's branches. If the checkout has changes of an editor's, or a run is going in it, take a checkout of its own ("Several runs at once"). One map per branch, but a zone run has one for the zone. `gh pr list` shows whether somebody already has that map; then ask the editor before you start. The feedback the editors have for this run goes in now (below).
+1. `git fetch`, then a branch of its own from `origin/master`: `mapgen/<zone>-<id>-<n>` (`mapgen/9-3-1`), `<n>` counting that map's branches. If the checkout has changes of an editor's, or a run is going in it, take a checkout of its own ("Several runs at once"). One map per branch, but a zone run has one for the zone. The feedback the editors have for this run goes in now (below).
 2. `./mg doctor`. Put right every `missing` line. `warning` lines do not stop a run.
-3. `./mg run <map>`. It runs setup (the data the roles draw from) and starts the surveyor.
-4. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops and needs you (exit 1). A map took 15 to 80 minutes in December 2026, longer when it waits for a slot; a zone with many maps takes hours. You are free meanwhile. Claude Code may end a background command after a time limit (30 minutes unless you set `timeout`, 2 hours at most): the role works on, so start `wait` again.
-5. Then see to the end of the run and open the pull request (both below).
+3. Open the draft pull request, so that the other editor sees what you draw. GitHub takes no pull request for a branch without a commit of its own, hence the empty one:
+   ```
+   git commit --allow-empty -m "Map generation: <map name> (<map key>) begins"
+   git push -u origin HEAD
+   gh pr create --draft --title "Map generation: <zone name> (<map key>)" --body "<editor> runs <map name> (<map key>) since <date> <time> UTC."
+   ```
+   The text names the map and the editor, nothing else: no email address, computer name, path or picture. Without gh, a sign-in or the network, tell the editor in one line and go on: the pull request then opens at the end.
+4. `./mg run <map>`. It names the open pull requests of other branches that have the same map or zone, then runs setup (the data the roles draw from) and starts the surveyor. Tell the editor who else draws it, in a sentence; it stops nothing.
+5. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops and needs you (exit 1). A map took 15 to 80 minutes in December 2026, longer when it waits for a slot; a zone with many maps takes hours. You are free meanwhile. Claude Code may end a background command after a time limit (30 minutes unless you set `timeout`, 2 hours at most): the role works on, so start `wait` again.
+6. Then see to the end of the run and the pull request (both below).
 
 At most `maxAgents` sessions work at once on this PC, over all runs. A run over that waits for a slot and goes on by itself; `./mg config` shows who has the slots. `./mg run` can then take long to return: run it in the background when many maps are at work.
 
@@ -87,11 +94,11 @@ Repair nothing in the run folder by hand, and do not begin again with `fresh` be
 
 ## Run a zone with several maps
 
-1. A branch for the zone, `mapgen/<zone>-<n>` (`mapgen/9-1`), and the editors' feedback, as for a map. `./mg doctor`.
-2. `./mg run 9`, in the background. It cuts the zone, runs every map that needs drawing side by side, then the zone review, and returns when all is done (exit 0) or something needs you (exit 1). Finished maps are not drawn again.
+1. A branch for the zone, `mapgen/<zone>-<n>` (`mapgen/9-1`), and the editors' feedback, as for a map. `./mg doctor`. The draft pull request as for a map, titled `Map generation: <zone name> (9)`, its text `<editor> runs <zone name> (9) since <date> <time> UTC.`
+2. `./mg run 9`, in the background. It names the open pull requests that have the zone or a map of it, as for a map, cuts the zone, runs every map that needs drawing side by side, then the zone review, and returns when all is done (exit 0) or something needs you (exit 1). Finished maps are not drawn again.
 3. `./mg next 9` says how each map stands and why one failed. A failed map holds up no other. Put it right as below, with its own key (`9/3`), then `./mg run 9/3` while the zone runs, or `./mg run 9` after it has ended: it goes on with what is left.
 4. `./mg stop 9` stops the zone, `./mg stop 9/3` one map. `./mg run 9` goes on.
-5. The end of the run, then one pull request for the zone, both below. The text is `$(./mg workdir)/runs/9/zone/pr/body.md`, the title `Map generation: <zone name> (9)`. It shows the maps that changed and names those that are not finished; their files on the branch are drafts. Ask an editor whether to open it with a map missing.
+5. The end of the run, then the zone's pull request, both below. The text is `$(./mg workdir)/runs/9/zone/pr/body.md`, the title `Map generation: <zone name> (9)`. It shows the maps that changed and names those that are not finished; their files on the branch are drafts. Ask an editor whether to open it with a map missing.
 
 The zone reviewer looks at all finished maps together and can send some back, for one round of fixes and one review each, at most 8 times. A low finding goes back once, and only when a worse one sends maps back anyway. Its findings are in `zones/9/review.json`: `./mg findings list 9 --open`, and `./mg findings reply 9 F003 --by WHO --text T` for an editor's word. What stays open is in the pull request and does not hold it up.
 
@@ -124,7 +131,7 @@ What to know of it:
 
 Where the choice is yours, read the error and the role's `out/report.md` in its sandbox first. Send it back when the last rounds came nearer or the role says what it would still do. Accept when what is left does no harm on the map: name it in the reason, since the pull request shows it. When the same error comes back unchanged, more rounds seldom help; look whether the tool is at fault.
 
-Only the surveyor's trims and a review can be accepted. When the cartographer, the decorator or compose gets no further, there is no map to hand in: tell the editor what stands in the way and let them choose: more rounds, mending the tool and starting over, or closing the run with `./mg debrief <map>`.
+Only the surveyor's trims and a review can be accepted. When the cartographer, the decorator or compose gets no further, there is no map to hand in: tell the editor what stands in the way and let them choose: more rounds, mending the tool and starting over, or closing the run with `./mg debrief <map>`. A run that is given up closes its draft too, with the reason: `gh pr close <number> --comment "<reason>"`.
 
 `reruns` takes no reason, so give it with `./mg decide`. A role out of rounds also comes out as a `CRITICAL` issue: that is for the editor to know, and does not take the decision from you.
 
@@ -158,14 +165,14 @@ For the editors: findings for `data` and `compose`, findings still open at the e
 
 ## Commits
 
-mg commits the map's files after every role, compose and review, and the map's picture and the debrief's files at the end. It takes your changes in the map's folder with the next step. Commit by hand only feedback or replies added after the run ended, when you do not run it again; the `git` line of `./mg doctor` says who such a commit is by.
+mg commits the map's files after every role, compose and review, and the map's picture and the debrief's files at the end. It takes your changes in the map's folder with the next step. Commit by hand only the empty commit for the draft, and feedback or replies added after the run ended, when you do not run it again; the `git` line of `./mg doctor` says who such a commit is by.
 
 Never commit anything from the work root: renders are Square Enix data. Tool fixes never go on a map's branch.
 
 ## The pull request
 
 1. `./mg feedback <map>` must say `clean`. The outputs it lists as pending are those not on `origin/master` yet: before the merge that is as it should be.
-2. Push the branch: the text shows the picture of each changed map from the pushed commit. `gh pr create --title "Map generation: <zone name> (<map key>)" --body-file <run>/pr/body.md`, with a last line that says who wrote it, such as "by <bot> for <editor>": put it in a copy, since mg writes `body.md` again. `<run>` is `$(./mg workdir)/runs/<zone>/<id>`.
+2. Push the branch: the text shows the picture of each changed map from the pushed commit. The text is `<run>/pr/body.md` with a last line that says who wrote it, such as "by <bot> for <editor>": put it in a copy, since mg writes `body.md` again. `<run>` is `$(./mg workdir)/runs/<zone>/<id>`. Then `gh pr edit <number> --body-file <copy>` and `gh pr ready <number>`. With no draft (gh had no answer at the start), `gh pr create --title "Map generation: <zone name> (<map key>)" --body-file <copy>`.
 3. Give the editor the link, with the open findings and what you let through in a sentence or two.
 4. Leave the run folder until the merge: the sweep needs it to see that the run has merged.
 

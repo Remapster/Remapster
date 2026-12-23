@@ -43,7 +43,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 
 | command | what it does |
 |---|---|
-| `./mg run 246` | take the run one step on, starting the next session |
+| `./mg run 246` | take the run one step on, starting the next session; first, the open pull requests of other branches with the same map |
 | `./mg wait 246` | go on until the run ends or stops; in the background |
 | `./mg run 9` | a zone with several maps: run all that need drawing, then the zone review; in the background (SPEC 33) |
 | `./mg advance 246 --done ROLE` | the same step for sessions started by hand |
