@@ -69,6 +69,50 @@
     "M-14": "empty; the lower half of the compass, not built yet: right to leave out"
    },
    "summary": "A good first map: the shape of the canyons, tunnels, passages and exits matches the data and the game map, every way is open and both labels are clear. One thing sends it back: the two one-way drops across the camps look like closed walls. The rest are blemishes: the wavy line of the tower huts and small notches at wall joins."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-23T22:31Z",
+   "reviewed": {
+    "decor.svg": "a2526f57ae4acefb45178686369a75a807fb80ac",
+    "drawing.svg": "71033933396bb82c1b106b36ed53ae51a4a09618",
+    "labels.json": "e779c20d9fc76f07fff8ec47f21108c5827191e3",
+    "map.svg": "064615e068d4c4fd8eb631b850e156f709cebb23"
+   },
+   "coverage": {
+    "G-9": "red line on the high side of ledge-1, its triangle points west to the low side; both tunnel mouths stay open",
+    "F-10": "unchanged and clean: way west open, bridge ramp open",
+    "G-10": "red line runs with ledge-1 round its corner, the second triangle points south to the low side; bridge, channel and pit pool unchanged",
+    "H-9": "unchanged walls; the palm's crown stands clear of them after its small move",
+    "I-9": "unchanged and clean, tunnel mouth open",
+    "H-10": "the red line follows ledge-1 to near the south wall, the triangle points west to the low side; palm clear of it",
+    "I-10": "unchanged and clean, ways open",
+    "J-11": "red line on the high side of ledge-2, triangle points east to the low side; hut ring now straight and eight-sided",
+    "K-11": "hut ring ledge-3 now straight and eight-sided, walls unchanged",
+    "J-12": "second triangle of ledge-2 points east; the red line stops short of the south wall and crosses nothing",
+    "K-12": "unchanged: dead end and pool fine; the notch at (1376,1479) is still there",
+    "J-9": "unchanged and clean",
+    "J-10": "hut ring ledge-t55590 now straight and eight-sided in the same place; ways south and east open",
+    "K-10": "unchanged: bend of the way whole and open",
+    "F-11": "unchanged: west camp and its ways open and joined",
+    "G-11": "both hut rings (ledge-t68f9b, ledge-4) now straight and eight-sided; the notch at (943,1376) is still there",
+    "F-12": "unchanged: way in open, exit arrow fine",
+    "G-12": "unchanged: way to Balga's Dais open under the gate hut, drawn closed as on the game map",
+    "H-11": "unchanged: bend between the camps open and joined",
+    "I-11": "unchanged: way into the high west half open",
+    "H-12": "unchanged: camp corner whole",
+    "I-12": "unchanged: way south open under the gate hut",
+    "H-13": "unchanged: both camps joined by an open way",
+    "I-13": "unchanged: east walls whole",
+    "H-14": "unchanged: camp wall whole, palms and block clear of each other",
+    "F-8": "unchanged: passage to 145/15 open and fading",
+    "G-8": "unchanged: covered ways fork and join, no line across",
+    "H-8": "unchanged: middle passage fades and stays apart from the round chamber",
+    "I-8": "unchanged: fork to the east passage open",
+    "F-6": "unchanged walls; the notch of F002 at (813,797) is still there"
+   },
+   "summary": "The map is ready: every way is open, the two one-way drops now have clear red marks, and the tower huts have straight, built outlines. Only the small notches at wall joins are left, a blemish for compose."
   }
  ],
  "findings": [
@@ -88,7 +132,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two one-way drops across the camps read as closed walls",
@@ -117,6 +161,13 @@
       "drop-mark-east-2",
       "palm-camp"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ledges have a red line on their high side, and the triangles point to the low side: west and south at ledge-1, east at ledge-2. At normal size they no longer read as closed walls. The lines cross nothing and the ledges are unchanged."
     }
    ]
   },
@@ -147,6 +198,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed: the notches at (813,797), (943,1376) and (1376,1479) are still there."
     }
    ]
   },
@@ -169,7 +227,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The feet of the five tower huts have the wavy line of a cliff",
@@ -195,6 +253,13 @@
       "ledge-3",
       "ledge-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five rings are straight and eight-sided now, in the same places, and read as built huts."
     }
    ]
   }
