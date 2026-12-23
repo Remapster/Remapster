@@ -1,6 +1,11 @@
-# Giddeus, map 145/1, round r0
+# Giddeus, map 145/1, round r1
 
-There were no remarks and no findings.
+## This round
+
+- F003, fixed: the five tower hut rings now have the built wall line. Shapes and places are the same.
+- The brief changed only by my own handoff notes. Nothing else in the drawing changed.
+
+The rest of this report is from round r0, which had no remarks and no findings.
 
 ## What I drew
 
