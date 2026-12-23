@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a925e1064d84033242eb305c2be1ee0badac79a1",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "6c2058dc167be4054cf12bf287c683eb37134f03",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bibiki-arrow",
+   "text": "The label and arrow of Bibiki Bay stand where the game map prints them. The way itself ends under the cliff at (748, 1223), 130 px east of the arrow; an arrow from there would run over the shore and its cliffs.",
+   "applies_to": {
+    "box": [
+     400,
+     1210,
+     814,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "onzozo-label",
+   "text": "The game map does not name the Labyrinth of Onzozo. North of its way there is only sea, so the label stands on the paper northwest of the land, with a leader to the mouth of the way instead of the usual arrow.",
+   "applies_to": {
+    "box": [
+     868,
+     605,
+     1392,
+     816
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "names-on-sea",
+   "text": "Mighoya Dunes, Khoonta Dunes and Kibubu Lighthouse stand on the sea, where the game map prints them. Inside the beaches and on the headland there is no room for them.",
+   "applies_to": {
+    "box": [
+     810,
+     840,
+     1675,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "kibubu-spelling",
+   "text": "The game map prints Kibubu Lighthouse with a u at the end. The cartographer's note in the brief writes Kibuba. The label follows the game map; please check the letter.",
+   "applies_to": {
+    "box": [
+     1535,
+     1120,
+     1675,
+     1195
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "sea-extent",
+   "text": "The sea reaches as far as the game map tints it, about to the name Gugru Blue in the south, so it is wider than elsewhere. The name is on two lines, as the guide asks for seas; the game map has it on one.",
+   "applies_to": {
+    "box": [
+     590,
+     518,
+     1714,
+     1778
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost-colour",
+   "text": "The outpost is a red square on the game map. No token has that red for a landmark, so it is the gold of buildings.",
+   "applies_to": {
+    "box": [
+     630,
+     920,
+     650,
+     938
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "small-rocks",
+   "text": "The game map draws a small peak at each of the small closed rocks. The floorplan already outlines them and the hill stencil is larger than they are, so they have none.",
+   "applies_to": {
+    "box": [
+     676,
+     803,
+     1080,
+     1182
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a925e1064d84033242eb305c2be1ee0badac79a1",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "6c2058dc167be4054cf12bf287c683eb37134f03",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "decor.svg": "8a7dedf74f1650ef6f2fd05a57c872d80281e1b8",
+    "labels.json": "e3710606d3e2e4ddbe5da2ead09aabb3341c26dc"
+   }
+  }
+ ]
+}
