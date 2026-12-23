@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "c125496d4bb4a4fa03b05ee8425695e7db975162",
+      "drawing.svg": "93e9f6a43297c5b962e380ee1114827a0cd03eb5",
+      "labels.json": "e779c20d9fc76f07fff8ec47f21108c5827191e3",
+      "map.svg": "abccdb01f93f95399f664b916e63891d0835a149"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-10/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The two one-way drops across the camps read as closed walls"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-6/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Small notches where two pieces of a natural wall meet"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-10/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The feet of the five tower huts have the wavy line of a cliff"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
