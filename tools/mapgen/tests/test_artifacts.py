@@ -1,19 +1,26 @@
 """SPEC 34: mapgen-artifacts/, the scripts and data files of the roles and the run's record in git: what is taken and what is not,
 nothing personal in it, a run that ends, fails or whose debrief breaks, the next run's sandbox, `mapgen fresh`, and by hand."""
 import json
+import ntpath
 import os
 import shutil
 import subprocess
 import unittest
 from unittest import mock
 
-from tools.mapgen import advance as A, archive, artifacts as AF, debrief as D, history as H, notes as N, ops, review as R
+from tools.mapgen import advance as A, artifacts as AF, debrief as D, history as H, notes as N, ops, review as R
 from tools.mapgen import run as U, sandbox as S, session as SN, zonereview as Z
 from tools.mapgen.tests import test_debrief as TD
 from tools.mapgen.tests import test_run as TR
 from tools.mapgen.tests import test_zonerun as TZ
 
 SVG = '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0,0"/></svg>'
+
+
+def collect(b, how='ended'):
+    out = []
+    AF.write(AF.gather(b, how, out), out)
+    return out
 
 
 class Files:
@@ -83,11 +90,10 @@ class Run(Files, TD.Base):
         self.assertEqual(self.go()[0], 0)
         doc = self.record()
         self.assertEqual(list(doc), ['format', 'map', 'run', 'ended', 'outcome', 'end', 'mapgen', 'launcher', 'sessions', 'steps', 'rounds',
-                                     'progress_notes', 'files'])
+                                     'files'])
         self.assertEqual(list(doc['sessions'][0]), ['role', 'round', 'part', 'why', 'new_session', 'model', 'start', 's', 'api_s', 'turns',
                                                     'tokens', 'cost_usd', 'refused', 'crashed'])
-        self.assertEqual(list(doc['rounds'][0]), ['loop', 'round', 'open', 'sent_back_to', 'maps_sent_back', 'sends', 'cells_needed',
-                                                  'cells_opened'])
+        self.assertEqual(list(doc['rounds'][0]), ['loop', 'round', 'open', 'sent_back_to', 'sends', 'cells_needed', 'cells_opened'])
 
     def test_tokens_model_and_cost(self):
         self.put(os.path.join(self.b.root, 'sessions', 'c.json'), json.dumps(
@@ -134,9 +140,9 @@ class Run(Files, TD.Base):
                 raise PermissionError(13, 'no')
             return real(p, *a, **kw)
         with mock.patch.object(AF, 'open', no, create=True), self.assertLogs('mapgen', 'WARNING') as said:
-            AF.collect(self.b, 'ended')
+            collect(self.b)
         self.assertEqual(self.has(), ['cartographer/b.py', 'run.json'])
-        self.assertIn('cartographer/a.py: PermissionError', said.output[0])
+        self.assertIn('cartographer/a.py (PermissionError)', said.output[0])
 
     def test_a_run_that_failed_and_goes_on(self):
         self.settings(agentRetries=0)
@@ -160,14 +166,14 @@ class Run(Files, TD.Base):
         self.assertEqual(self.go()[0], 0)
         doc = SN.load(self.b)
         top = os.path.join(self.b.zone, AF.FOLDER)
-        AF.collect(self.b, 'ended')
+        collect(self.b)
         self.put(os.path.join(top, 'cartographer', 'old.py'), 'old')
         self.put(os.path.join(top, 'run.json'), json.dumps({'run': '2026-01-01T00:00:00', 'files': {
             'cartographer': {'run': '2026-01-01T00:00:00', 'files': {'old.py': 3}}}}))
         for k in ('finished', 'end'):
             doc['roles']['cartographer']['runs'][0].pop(k, None)
         SN.save(self.b, doc)
-        AF.collect(self.b, 'failed')
+        collect(self.b, 'failed')
         self.assertIn('cartographer/old.py', self.has())
 
 
@@ -176,7 +182,7 @@ class Next(Files, TD.Base):
         """The first run is over; the cartographer gets a remark, so that it and what comes after it run again."""
         SN.put(self.b, started='2026-12-01T10:00:00')
         shutil.rmtree(os.path.join(self.b.zone, AF.FOLDER))
-        AF.collect(self.b, 'ended')
+        collect(self.b)
         self.git('add', '-A', '--', 'zones')
         self.git('commit', '-q', '-m', 'the first run', env={**os.environ, **TR.ME})
         N.add_note(self.b, 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x', 'text': 'The gate is open.'})
@@ -278,10 +284,10 @@ class Taken(Files, TD.Base):
         self.box = S.folder_of(self.b, 'cartographer')
 
     def of(self, **files):
-        shutil.rmtree(os.path.join(self.box, 'scratch'))
+        shutil.rmtree(os.path.join(self.box, 'scratch'), ignore_errors=True)
         for rel, data in files.items():
             self.put(os.path.join(self.box, 'scratch', rel), data)
-        self.said = AF.collect(self.b, 'ended')[1]
+        self.said = collect(self.b)
         return [x.removeprefix('cartographer/') for x in self.has() if x != 'run.json']
 
     def test_not_copies_pictures_or_binaries(self):
@@ -300,7 +306,7 @@ class Taken(Files, TD.Base):
         with self.assertLogs('mapgen', 'WARNING') as said:
             self.assertEqual(self.of(**{'geometry.json': '{"a": 1}', 'heights/a.txt': 'x', 'art.py': 'x', 'edges.geojson': '{"a": 1}',
                                         'see.py': 'open("addons/remapster/img/maps/1.png")', 'ok.py': 'x'}), ['ok.py'])
-        self.assertEqual(len(said.output), 5, said.output)
+        self.assertEqual((len(said.output), said.output[0].count('cartographer/')), (1, 5), said.output)
         self.clean = self.git('status', '--porcelain', '--ignored', '--', 'zones')
         self.assertNotIn('!!', self.clean)
 
@@ -312,13 +318,62 @@ class Taken(Files, TD.Base):
 
     def test_sizes(self):
         with mock.patch.multiple(AF, FILE_MAX=100, MAP_MAX=150):
-            got = self.of(**{'big.txt': 'x' * 101, 'huge.txt': 'x' * 9000, 'huge.bak': b'\0' * 9000, 'a.txt': 'x' * 60, 'b.txt': 'x' * 70,
+            got = self.of(**{'big.txt': 'x' * 101, 'huge.txt': 'x ' * 4500, 'huge.bak': b'\0' * 9000, 'a.txt': 'x' * 60, 'b.txt': 'x' * 70,
                              'z.py': 'x' * 80})
         self.assertEqual(got, ['a.txt', 'z.py'])                        # the scripts first, then the small ones
         self.assertEqual([x for x in self.said if 'left out' in x], [
-            '900/0: mapgen-artifacts: left out for their size: cartographer/b.txt (0 KB), cartographer/big.txt (0 KB), '
+            '900/0: mapgen-artifacts: left out for their size or number: cartographer/b.txt (0 KB), cartographer/big.txt (0 KB), '
             'cartographer/huge.txt (9 KB)'])
-        self.assertEqual(self.record()['files']['cartographer']['too_large'], {'b.txt': 70, 'big.txt': 101, 'huge.txt': 9000})
+        x = self.record()['files']['cartographer']
+        self.assertEqual((x['left_out'], x['left_out_n']), ({'b.txt': 70, 'big.txt': 101, 'huge.txt': 9000}, 3))
+
+    def test_many_files(self):
+        """A loop that writes a file per cell holds nothing up, says little, and does not crowd out the role's script."""
+        real, cleaned = AF.H.anonymous, []
+        with mock.patch.object(AF.H, 'anonymous', lambda text, ids=(): cleaned.append(len(text)) or real(text, ids)):
+            got = self.of(**{f'c/{i}.txt': 'word ' * 40_000 for i in range(150)}, **{f'venv/lib/{i}.py': 'x' for i in range(150)},
+                          **{'build.py': 'b = 1\n' * 4500})
+        self.assertEqual(got, ['build.py'])
+        self.assertLess(max(cleaned), AF.FILE_MAX)                      # what is too large is not even cleaned
+        x = self.record()['files']['cartographer']
+        self.assertEqual((len(x['left_out']), x['left_out_n']), (10, 150))
+        self.assertLess(len(' '.join(self.said)), 700)
+        self.assertIn(' and 140 more', self.said[-1])
+        with self.assertLogs('mapgen', 'WARNING') as said:
+            self.of(**{f'{i}.env': 'x' for i in range(30)})
+        self.assertEqual(len(said.output), 1)
+        self.assertIn(' and 20 more', said.output[0])
+
+    def test_not_pictures_as_text_orders_or_keys(self):
+        with self.assertLogs('mapgen', 'WARNING'):
+            self.assertEqual(self.of(**{'p.ppm': 'P3 1 1 1 0 0 0', 'p.XPM': 'x', 'x.b64': 'x', 'm.stl': 'solid', 'x.txt': 'a = ' + 'iVBO' * 250,
+                                        'CLAUDE.md': 'x', 'd/claude.local.md': 'x', 'Agents.md': 'x', '.env': 'x', 'creds.env': 'x',
+                                        'env.py': 'x', 'my-claude.md': 'x'}), ['env.py', 'my-claude.md'])
+
+    @unittest.skipIf(os.name == 'nt', 'links need a right there')
+    def test_not_what_a_link_leads_to(self):
+        self.of()
+        self.put(os.path.join(self.root, 'code', 'secret.py'), 'x')
+        os.symlink(os.path.join(self.root, 'code'), os.path.join(self.box, 'scratch'))
+        collect(self.b)
+        self.assertEqual(self.has(), ['run.json'])
+
+    def test_a_write_that_fails(self):
+        """What was there stays, and nothing new is left for the map's next commit."""
+        self.assertEqual(self.of(**{'a.py': 'old', 'gone.py': 'x'}), ['a.py', 'gone.py'])
+        was = {x: self.text(x) for x in self.has()}
+        real = AF.atomic_write
+
+        def full(p, data):
+            if p.endswith('run.json'):
+                self.put(f'{p}.tmp{os.getpid()}', 'ha')
+                raise OSError(28, 'No space left on device')
+            real(p, data)
+        with mock.patch.object(AF, 'atomic_write', full), self.assertLogs('mapgen', 'WARNING'):
+            self.of(**{'a.py': 'new', 'sub/b.py': 'x'})
+        self.assertIn('not collected', self.said[0])
+        self.assertEqual({x: self.text(x) for x in self.has()}, was)
+        self.assertEqual([n for n in os.listdir(self.b.zone) if AF.FOLDER in n], [AF.FOLDER])
 
 
 class Personal(Files, TD.Base):
@@ -343,18 +398,44 @@ class Personal(Files, TD.Base):
                 ("open('/home/joq/work/runs/900/map1/agent-in/out/x.svg')", "open('out/x.svg')"),      # before it moved
                 ('C:\\Users\\Jo Q\\w\\runs\\900\\0\\agent-in\\scratch\\a.py', 'scratch\\a.py'),
                 (f'{root}/mg x', '[repo]/mg x'), (f'{work}/cache/900', '[repo]/build/cache/900'),
-                ('/home/joq/x.py', '~/x.py'), ('file:///home/ann/x', 'file://~/x'), ('cp /home/ann b/c', 'cp ~ b/c'), ('/Users/ann/x', '~/x'), ('/mnt/c/Users/ann/x', '~/x'),
-                ('/c/Users/ann/x', '~/x'), ('"C:\\\\Users\\\\ann\\\\x"', '"~\\\\x"'), ('C:/Users/Ann B/x y', '~/x y'), ('/root/x', '~/x'),
+                ('/home/joq/x.py', '~/x.py'), ('file:///home/ann/x', 'file:/~/x'), ('cp /home/ann b/c', 'cp ~ b/c'), ('/Users/ann/x', '~/x'), ('/mnt/c/Users/ann/x', '~/x'),
+                ('/c/Users/ann/x', '~/x'), ('"C:\\\\Users\\\\ann\\\\x"', '"~\\\\x"'), ('C:/Users/Ann B/x y', '~/x y'), ('/root/x', '[path]'),
                 ('/var/home/ann/x', '~/x'), ('/mnt/disk-of-ann/x', '[path]'), ('D:\\Ann\\work\\x', '[path]'), ('\\\\nas\\ann\\x', '[path]'),
                 ('/tmp/claude-1/-home-joq-w/x', '/tmp/claude-1/[path]/x')):
             with self.subTest(text):
                 self.assertEqual(self.p.clean(text), want)
 
+    def test_homes_of_others(self):
+        """However it is written, and the whole name: in WSL the account of Windows is another one."""
+        for text, want in (
+                ('C:\\Users\\John Doe', '~'), ('P = "C:\\Users\\John Doe"', 'P = "~"'), ('C:\\Users\\John Doe\nx', '~\nx'),
+                ('\\\\wsl$\\Ubuntu\\home\\jdoe', '~'), ('//wsl.localhost/Ubuntu/home/jdoe/x', '~/x'),
+                ('"\\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\jdoe\\\\x"', '"~\\\\x"'), ('"\\/home\\/jdoe\\/x"', '"~\\/x"'),
+                ('/export/home/jdoe', '~'), ('?p=%2Fhome%2Fjdoe%2Fx', '?p=~%2Fx'), ('%2Fhome%2Fjoq%2Fx', '~/x')):
+            with self.subTest(text):
+                self.assertEqual(self.p.clean(text), want)
+                self.assertNotRegex(H.clean(text), '(?i)doe|joq')             # the debrief's texts, by the same patterns
+
+    def test_keys(self):
+        for key in ('sk-ant-api03-' + 'aB3_' * 20, 'ghp_' + 'a1B2' * 9, 'github_pat_' + 'a1B2' * 9):
+            self.assertEqual((self.p.clean(f'K = "{key}"'), H.clean(key)), ('K = "[key]"', '[key]'))
+
+    def test_the_name_git_has(self):
+        self.settings(editorName='', editorEmail='')
+        self.git('config', 'user.name', 'Gil Itname')
+        self.git('config', 'user.email', 'gil@example.org')
+        self.assertEqual(AF.Private(self.b, self.doc, self.box).clean('by Gil Itname'), 'by [name]')
+
+    def test_an_account_that_is_a_word_of_python(self):
+        with mock.patch.object(AF.getpass, 'getuser', return_value='max'):
+            self.assertEqual(AF.Private(self.b, self.doc, self.box).clean('max(a, b)'), 'max(a, b)')
+
     def test_a_folder_on_windows(self):
-        p = AF._path_re('C:\\w k\\Remapster')
-        for text in ('C:\\w k\\Remapster\\mg', 'c:/w k/remapster/mg', '/c/w k/Remapster/mg', '"C:\\\\w k\\\\Remapster\\\\mg"'):
-            self.assertRegex(p.sub('R', text), r'^"?R[\\/]+mg"?$')
-        self.assertIsNone(p.search('C:\\w k\\Remapster-2\\mg'))
+        with mock.patch.object(H.os, 'path', ntpath):
+            sub = lambda text: H.without(text, 'C:\\w k\\Remapster', 'R/', 'R')
+            for text in ('C:\\w k\\Remapster\\mg', 'c:/w k/remapster/mg', '/c/w k/Remapster/mg', '"C:\\\\w k\\\\Remapster\\\\mg"'):
+                self.assertEqual(sub(text).strip('"'), 'R/mg')
+            self.assertEqual(sub('C:\\w k\\Remapster-2\\mg'), 'C:\\w k\\Remapster-2\\mg')
 
     def test_names_and_ids(self):
         self.assertEqual(self.p.clean('joq JOQ otherjo jos-tower jos-tower.lan Jo Q. Public jo@example.org 01f58eb2 e9cf24408e9f '
@@ -406,20 +487,19 @@ class ByHand(Files, TD.Base):
         with self.assertRaisesRegex(SystemExit, 'not over'):
             AF.by_hand(self.b)
 
-    def test_from_its_archive(self):
+    def test_from_another_folder(self):
         AF.by_hand(self.b)
         want = self.text('run.json')
         shutil.rmtree(os.path.join(self.b.zone, AF.FOLDER))
-        path = archive.archive(self.b)
-        AF.by_hand(self.b)
-        self.assertEqual((self.has(), self.text('run.json')), (['cartographer/build.py', 'run.json'], want))
-        with self.assertRaisesRegex(SystemExit, 'is a run of 900/0'):
-            b = TR.Bundle('900/0', self.root)
-            b.map = '900/7'
-            AF.by_hand(b, path)
-        os.remove(path)
-        with self.assertRaisesRegex(SystemExit, 'no archive'):
+        there = shutil.move(self.b.root, os.path.join(self.root, 'unpacked'))
+        with self.assertRaisesRegex(SystemExit, 'no run in'):
             AF.by_hand(self.b)
+        AF.by_hand(self.b, there)
+        self.assertEqual((self.has(), self.text('run.json')), (['cartographer/build.py', 'run.json'], want))
+        b = TR.Bundle('900/0', self.root)
+        b.map = '900/7'
+        with self.assertRaisesRegex(SystemExit, 'is a run of 900/0'):
+            AF.by_hand(b, there)
 
     def test_an_older_run_replaces_nothing(self):
         AF.by_hand(self.b)
@@ -428,13 +508,6 @@ class ByHand(Files, TD.Base):
         SN.put(self.b, started='2026-01-01T00:00:00')
         AF.by_hand(self.b)
         self.assertEqual({x: self.text(x) for x in self.has()}, want)
-
-    def test_which_archive_is_the_newest(self):
-        names = ['2026-12-20-900-0.tar.xz', '2026-12-22-900-0.tar.xz', '2026-12-22-900-0-2.tar.xz', '2026-12-22-900-0-10.tar.xz',
-                 '2026-12-23-900-1.tar.xz', '2026-12-23-900-zone.tar.xz']
-        for n in names[::-1]:
-            self.put(os.path.join(archive.archive_dir(self.root), n), 'x')
-        self.assertEqual([os.path.basename(p) for p in AF._archives(self.b)], names[:4])
 
     def test_the_command(self):
         p = subprocess.run([TD.sys.executable, '-m', 'tools.mapgen', 'artifacts', '-h'], cwd=TR.REPO, capture_output=True, text=True)
@@ -457,7 +530,7 @@ class Zone(Files, TZ.Zone):
         # the next zone run
         SN.put(self.z, started='2026-12-01T10:00:00')
         shutil.rmtree(os.path.join(self.z.zone, AF.FOLDER))
-        AF.collect(self.z, 'ended')
+        collect(self.z)
         box = os.path.join(self.root, 'box')
         self.assertEqual(AF.place(self.z, Z.ROLE, box, 'another'), {'run': '2026-12-01', 'files': 1})
         self.git('add', '-A', '--', 'zones')
@@ -466,7 +539,6 @@ class Zone(Files, TZ.Zone):
         ops.fresh(self.map(1), 'Akaden', self.root)
         self.assertEqual((self.has(self.map(1)), self.has(self.z)), ([], ['run.json', 'zone-reviewer/look.py']))
         ops.fresh(self.map(1), 'Akaden', self.root)
-        self.assertEqual(self.record(self.z)['fresh'], ['900/1'])
         ops.fresh(self.map(2), 'Akaden', self.root)
         self.assertEqual(self.has(self.z), [])
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')

@@ -817,17 +817,11 @@ def _to_commit(main, paths, how):
                               'what': ' of the failed run' if how == FAILED else ''})
 
 
-def _collect(b, how, out, at=None, step=None):
-    """What the roles made and the run's record (artifacts.py): [the folder to commit], [] when there is none."""
-    folder, said = AF.collect(b, how, at, step)
-    out += said
-    return [folder] if folder else []
-
-
 def _collect_all(main, units, how, out):
-    """The same after a debrief that broke, for every unit, committed."""
+    """After a debrief that broke: what the roles made and the runs' records (artifacts.py), committed."""
+    got = [AF.gather(b, its, out) for b, its in units]
     with A._committing(main.repo):
-        paths = [p for b, its in units for p in _collect(b, its, out)]
+        paths = [p for x in got for p in AF.write(x, out)]
         if paths:
             _to_commit(main, paths, how)
     _commit_ready(main, out)
@@ -845,17 +839,19 @@ def _go_on(main, units, out):
     by, x = {b.map: b for b, _ in [*units, (main, None)]}, plan['issues']
     of = lambda m: by.get(m) or Bundle(m, main.repo)
     zone = main.map.split('/')[0]
+    got = []
+    for u in plan['units']:                       # before the lock, which others wait for
+        b, d = of(u['map']), u['debrief']
+        if SN.load(b).get('started') == u['run']:         # else it has begun a new run since
+            got.append(AF.gather(b, d['how'], out, SN.stamp(plan['t0'] + x['seconds']),
+                                 {'step': 'debrief', 'start': SN.stamp(plan['t0']), 's': u['s'], 'ok': True, 'cost_usd': u['cost_usd'],
+                                  'sessions': d['asked'], 'from_reports': d['asked'] - d['answered'], 'part': d['part']}))
     with A._committing(main.repo):                # two maps of one zone may end together
         for h in plan['histories']:
             H.add(of(h['map']), h['role'], h['entry'])
         H.add_issues(int(zone), x, main.repo)
         paths = [H.issues_path(zone, main.repo), *(H.path(of(h['map']), h['role']) for h in plan['histories'])]
-        for u in plan['units']:
-            b, d = of(u['map']), u['debrief']
-            if SN.load(b).get('started') == u['run']:     # else it has begun a new run since
-                paths += _collect(b, d['how'], out, SN.stamp(plan['t0'] + x['seconds']),
-                                  {'step': 'debrief', 'start': SN.stamp(plan['t0']), 's': u['s'], 'ok': True, 'cost_usd': u['cost_usd'],
-                                   'sessions': d['asked'], 'from_reports': d['asked'] - d['answered'], 'part': d['part']})
+        paths += [p for g in got for p in AF.write(g, out)]
         _to_commit(main, paths, x['outcome'])
     _commit_ready(main, out)
     for u in sorted(plan['units'], key=lambda u: u['map'] == main.map):

@@ -42,30 +42,44 @@ ABOUT = ('What earlier sessions of your role did on this map, the oldest first. 
 # of an entry, what a role gets
 FOR_ROLES = ('date', 'outcome', 'rounds', 'summary', 'happened', 'choices', 'worked', 'why', 'report', 'handoff')
 EMAIL = re.compile(r'(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
+KEY = re.compile(r'\b(?:sk-[\w-]{20,}|gh[oprsu]_\w{20,}|github_pat_\w{20,}|AKIA[A-Z\d]{16}|xox[a-z]-[\w-]{10,})')
 SESSION = re.compile(r'\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b|\bagent-[0-9a-f]{8,}\b', re.I)
 TOPS = ('home|root|tmp|Users|mnt|media|var|opt|usr|srv|run|etc|private|Volumes|data|work|workspaces?|app|build|dev|proc|nix|snap|'
         'cygdrive|Library|Applications')
 START = r'(?<![\w.~/\\-])'
 END = r'(?:(?<=Program) Files(?: \(x86\))?|[^\s"\'`<>|),;\]}])*'          # the one folder name with spaces that everybody has
+SEP = r'(?:[\\/]{1,4}|%2F|%5C)'              # either slash, doubled in a string, or in a URL; not +: a long line must not take minutes
+NAME = r'[^\\/\s"\'`<>|:*?()\[\]{},;=$%&]+'
+HOME = re.compile(rf'(?:(?<![\w.~])(?<!file:)|(?<=%2F))(?:(?:{SEP}wsl(?:\$|\.localhost){SEP}[\w.-]+)?(?:/(?:var|export))?{SEP}home{SEP}({NAME})'
+                  rf'|/Users/({NAME})|(?:(?:/mnt)?/[a-z]/Users/|[a-z]:{SEP}Users{SEP})'      # on Windows with spaces
+                  rf'([^\\/:*?"\'<>|%\r\n]{{1,40}}(?={SEP}|["\'\r\n]|$)|{NAME}(?-i: [A-Z][\w.-]+)?))', re.I)
+# a folder of ~/.claude/projects: the path of the project with - for /
+PROJECT = re.compile(r'(?<![\w-])(?:-(?:home|Users|root|mnt|private|workspaces?)|[A-Z]-)-[\w.-]+')
 PATH = re.compile(rf'file:/+{END}'
-                  rf'|{START}(?:~[\w.-]*/|/(?:{TOPS})/|/[A-Za-z]/(?=[\w.]))' + END +
+                  rf'|{START}(?:~[\w.-]*[\\/]|/(?:{TOPS})/|/[A-Za-z]/(?=[\w.]))' + END +
                   rf'|{START}[A-Za-z]:\\+(?:[^\\/:*?"<>|\r\n,;]{{1,40}}\\+)*' + END +      # folders with spaces, up to the last \
-                  rf'|{START}[A-Za-z]:/(?!/)(?:Users/[^\\/:*?"<>|\r\n,;]{{1,40}}/)?' + END +
-                  rf'|{START}\\\\\w' + END +
-                  # a folder of ~/.claude/projects: the path of the project with - for /
-                  r'|(?<![\w-])(?:-(?:home|Users|root|mnt|private|workspaces?)|[A-Z]-)-[\w.-]+')
+                  rf'|{START}[A-Za-z]:/(?!/)' + END +
+                  rf'|{START}(?:\\{{4}}[\w.$-]+\\\\|\\\\[\w.$-]+\\\w)' + END +             # \\server\share, not the \\n of a script
+                  rf'|{PROJECT.pattern}')
 
 
-def _spellings(path):
-    """The path as it may stand in a text: C:\\x\\y on Windows is also C:/x/y, and /c/x/y in Git Bash."""
-    drive, rest = os.path.splitdrive(path.replace(os.sep, '/'))
-    return {path, drive + rest, f'/{drive[0].lower()}{rest}'} if drive[1:] == ':' else {path}
+def without(text, path, inside, itself):
+    """The text with the folder `path`, in any spelling (C:\\x is also C:/x, and /c/x in Git Bash), replaced: by `inside`, with its
+    slash, where the path goes on below it, else by `itself`."""
+    drive, rest = os.path.splitdrive(os.path.abspath(path))
+    parts = [re.escape(x) for x in re.split(r'[\\/]+', rest) if x]
+    if not parts:
+        return text
+    head = rf'(?:{re.escape(drive)}|(?:/mnt)?/{re.escape(drive[0])})' if drive[1:] == ':' else re.escape(drive)
+    p, how = rf'(?<![\w.~]){head}{SEP}{SEP.join(parts)}', re.I if drive else 0
+    text = re.sub(rf'{p}{SEP}(?=[\w.])', lambda m: inside, text, flags=how)
+    return re.sub(rf'{p}(?![\w-])', lambda m: itself, text, flags=how)
 
 
 def anonymous(text, ids=()):
-    """The text without email addresses and session ids; `ids` as in `clean`."""
+    """The text with ~ for every home folder, and without email addresses, access keys and session ids; `ids` as in `clean`."""
     text = text.encode('utf-8', 'replace').decode('utf-8')
-    for what, by in ((EMAIL, '[email]'), (SESSION, '[session]')):
+    for what, by in ((HOME, '~'), (EMAIL, '[email]'), (KEY, '[key]'), (SESSION, '[session]')):
         text = what.sub(by, text)
     for x in ids:
         text = text.replace(x, '[session]')
@@ -84,8 +98,8 @@ def clean(v, folders=(), ids=()):
         return [clean(x, folders, ids) for x in v]
     if not isinstance(v, str):
         return v
-    for d in sorted({x for d in folders if d for x in _spellings(os.path.abspath(d))}, key=len, reverse=True):
-        v = v.replace(d + (os.sep if os.sep in d else '/'), '').replace(d, 'the folder')
+    for d in sorted(filter(None, folders), key=lambda d: -len(os.path.abspath(d))):
+        v = without(v, d, '', 'the folder')
     return PATH.sub('[path]', anonymous(v, ids))
 
 
