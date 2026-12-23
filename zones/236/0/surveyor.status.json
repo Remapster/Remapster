@@ -1,0 +1,221 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.996, lower 0.995; all floor 0.996); marked not floor, in none of these shares: 362.5 m.u.² of reached floor: street.ops[8] 209.5 (market awnings: canopy tops are no floor (F-05)); street.ops[9] 153 (the eaves and porch roofs of the warehouses and the agency are roofs, not floor); lower.ops[10] 209.5 (market awnings: canopy tops are no floor (F-05)); lower.ops[11] 153 (the eaves and porch roofs of the warehouses and the agency are roofs, not floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "Two trims. 'street' is the town from above with the upper storeys; 'lower' is the same town with what lies under other floor laid open: the lower storeys of rooms 316, 317 and 320, the tunnel under Harbor Way, the yard under the loading platform, and the street under the stairs' landing. Outside these places both show the same.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "harbor-way-tunnel",
+   "text": "A tunnel runs north to south under Harbor Way, floor at -4.9, with an arched mouth at each end; people walk through it from the quay to the back yard. It is a covered way: see the lower trim. The game map does not show it openly.",
+   "applies_to": {
+    "box": [
+     248,
+     183,
+     251.2,
+     207
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "loading-platform",
+   "text": "A timber platform with a stair, top at about -1.4, stands over the yard at -4.9. The street trim shows the platform, the lower trim the yard under it.",
+   "applies_to": {
+    "box": [
+     267.6,
+     163.2,
+     277.8,
+     170.2
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs-landing",
+   "text": "The landing at the head of the stairs down to Beligen Square juts out over the street (2.1 over -7.5). The street trim shows the landing. In the lower trim it is gone, and a small white wedge beside the stairs is a gap of the cut, not a hole in the floor.",
+   "applies_to": {
+    "box": [
+     326,
+     223.6,
+     336.4,
+     232
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "agency-storeys",
+   "text": "Room 316, the Air Travel Agency, has a hall at -1.9 and an upper floor and walkway at 2.6, joined by stairs. Neither trim shows it whole: about 42% in street, 57% in lower, together 98.6%. White patches inside its wall: in street, places without any surface; in lower, also where the upper floor was cut away and the data has no floor of the hall under it. They are not holes to draw.",
+   "applies_to": {
+    "box": [
+     195,
+     204,
+     225,
+     228
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "warehouse-storeys",
+   "text": "Rooms 317 and 320, the two warehouses, have a store at -4.6 entered from the yard in the north and an upper room at 2.3 entered from Harbor Way in the south. The upper room covers only the south part: its floor is in street, the store's in lower. The diagonal light and dark parts of the floor are lighting in the texture, not a wall or a step.",
+   "applies_to": {
+    "box": [
+     185,
+     172,
+     215,
+     193.5
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "airship-cabin",
+   "text": "Room 315 and the deck west of it (240,257 to 249,283) are an airship at its quay: a cabin alone over the water, and a deck with no surface in the data. The trims mark both as scenery (F-05), so they are in no cover figure. The cabin still shows in the pictures: it is not a shop or a room of the town. The game map draws no ship there, only the quay, so L-10 asks for none.",
+   "applies_to": {
+    "box": [
+     239,
+     257.2,
+     262.6,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "market-awnings",
+   "text": "Seven tan shapes are market awnings over stalls, not floor. The game map draws them in gold. The street trim keeps them; the lower trim removes the five near the agency and Harbor Way and shows the ground under them. The two on Beligen Square stay in both.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "drawbridge-ends",
+   "text": "Removed: the timber beams that span the drawbridge at each end at 6 to 10 yalm, as they hide the way under them. The stone piers beside the way stay up to 2 yalm. The small white squares at the piers (304 to 308 and 326 to 330, at y 256 to 260 and 347 to 352) are the piers' hollow towers cut open: solid stone, not floor and not water. The long timber shapes at x 309 are water wheels.",
+   "applies_to": {
+    "box": [
+     299,
+     253,
+     331,
+     355
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "quay-crane",
+   "text": "Removed: the crane's arm. It reaches over the quay and the water, high up. Its foot stays, as the game map outlines it.",
+   "applies_to": {
+    "box": [
+     284.6,
+     219,
+     288.2,
+     240.5
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "roofs-removed",
+   "text": "Removed: the roofs of all shops, the agency and the two warehouses, which the game map draws as filled buildings. Their rooms show instead.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cliffs-cut",
+   "text": "The cliffs round the town and most of the scenery south of the river stand high over any floor, so the cut removes them. The game map draws the edge of the land there. For its true shape use the untrimmed view (./mg extract view 236 --trim none).",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   },
+   "outputs": {
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824"
+   }
+  }
+ ]
+}
