@@ -1,0 +1,259 @@
+{
+ "format": "remapster-findings/2",
+ "map": "121/0",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T20:27Z",
+   "reviewed": {
+    "decor.svg": "f18d1ed7e780bbd9cb4dadf6a49c326752e19d36",
+    "drawing.svg": "3c6e55b6548608fb20e817d3b6dc1a2141ae8940",
+    "labels.json": "3eddaeb5802ea4e9a996ed5d2bbfec25f6c03242",
+    "map.svg": "b8a9486af3a9d579a1673a3c2754f79a18960b45"
+   },
+   "coverage": {
+    "F-4": "open mouth to Ro'Maeve, faded way, arrow and label line up; clean",
+    "F-5": "double lines match the split in the walkable floor (bank over the path); ledge-1 touches the wall at (754,652), a blemish",
+    "E-6": "west bay as on the game map; clean",
+    "F-6": "ledge pair and trees at their trunk holes; clean",
+    "D-7": "west edge follows the walkable floor; clean",
+    "E-7": "upper loop open both ways, tree at its hole; clean",
+    "D-8": "only the bend at the edge of E-8; clean",
+    "E-8": "crystal-1 and its ring fill the way at (662,1036); the tree and trunk stand on their holes",
+    "F-7": "the two wall lines cross at (752,860) and (721,957), the way looks shut; the glade itself is right",
+    "F-8": "narrow way drawn through the pool as on the game map; its north end is part of the pinch at (721,957)",
+    "G-8": "crystal-2 reaches the wall at (922,1040), the way looks shut; the rest is clean",
+    "H-7": "sunken dead end north of the great glade, as in the heights; tree-12 at its hole; clean",
+    "I-7": "west end of the north-east glade follows the bank; clean",
+    "H-8": "great glade with the free trunk, as on the game map; clean",
+    "I-8": "label Outpost clear of the walls; clean",
+    "J-7": "north-east glade, walls at the foot of the bank as in the heights; clean",
+    "J-8": "narrow way south from the glade open all along, and the second dead end; clean",
+    "K-8": "corner of the dead end and the wall south of it; clean",
+    "E-9": "south-west glade and its way in are open, tree and trunk at their holes; clean",
+    "F-9": "way south from the middle glade open; the fallen trunk is rightly left out; clean",
+    "E-10": "south edge of the glade with trunk-3; clean",
+    "F-10": "third dead end as in the heights; clean",
+    "G-9": "the way from the west looks shut at (860,1166) and (903,1168), see the pinch finding; outpost and trunks right",
+    "H-9": "great glade narrows to the outpost as on the game map; leader crosses one wall; clean",
+    "G-10": "crystal-3 leaves a sliver of the way at (923,1262); free trunk at (850,1325) right",
+    "H-10": "label Dragon's Aery 2.6 px from the wall, else clean",
+    "I-9": "way east open, tree-15 at its hole; clean",
+    "J-9": "both ways to the north-east glade open; clean",
+    "I-10": "way from Dragon's Aery open at the exit and at the low end of ledge-3, whose free end is meant; crystal-4 leaves its way open",
+    "J-10": "east loop follows the banks; clean",
+    "K-9": "south edge of the junction glade and north-west side of the east glade; clean",
+    "L-9": "tip of the east glade follows the bank; clean",
+    "K-10": "way to the east glade open; small steps in the ink where wall pieces meet at (1423,1230)",
+    "L-10": "east glade, floor and wall as in the heights; clean",
+    "E-11": "way to Meriphataud Mountains open and shaped as on the game map; clean",
+    "F-11": "broad way east with tree-7 at its hole; clean",
+    "E-12": "exit gully open and faded, arrow starts at its end; clean",
+    "G-11": "loop round the island open on both sides, free trunk and edge trunks right; clean",
+    "H-11": "narrow way east looks shut at its west mouth (969,1368), under tree-11",
+    "I-11": "broad way and tree-14 as on the game map; clean",
+    "J-11": "south edge of the glade and tree-19; clean",
+    "J-12": "north-western exit to The Boyahda Tree open; it shares the label of the eastern exit, as the style guide allows; clean",
+    "K-11": "way south from the junction glade open all along, tree-20 at its hole; clean",
+    "K-12": "trunks at their holes, eastern exit to The Boyahda Tree open with its arrow; clean",
+    "J-13": "south edge of the southern loop with trunk-34; clean",
+    "K-13": "corner of the southern loop and the exit arrow; clean"
+   },
+   "summary": "The shape, exits, trees and names of the map are right, and all five exits can be reached. The main fault is that several narrow ways look shut, five where the two inked walls meet and three where a crystal stands in the path. The rest are blemishes."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-5/b3",
+   "box": [
+    746,
+    638,
+    764,
+    666
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-1 runs into the wall beside it",
+   "text": "Near (754, 652) ledge-1 and the outer wall of the northern arm swell into one blot, so the bank between them looks closed. The walkable floor has a strip about 7 px wide there. Move ledge-1 about 2 px east at its two points between y 644 and y 656, so that both lines stay apart.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-7/b1",
+   "box": [
+    742,
+    846,
+    764,
+    878
+   ],
+   "ids": [
+    "wall-t7ff3c",
+    "wall-t41017",
+    "wall-ta93cb",
+    "wall-t51693",
+    "wall-tc7189",
+    "wall-t200d4",
+    "wall-t2e82c"
+   ],
+   "severity": "high",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Narrow ways look shut where their two walls meet",
+   "text": "South of the northern arm at (752, 860) and (721, 957), west of the outpost at (860, 1166) and (903, 1168), and at the west mouth of the southern way at (969, 1368), the two wall lines of the way run into each other, so a player sees a closed way. The walkable floor goes through all five, 5 to 8 px wide, and the game map draws these ways. Move the lines apart there, about 10 px from centre to centre as in your other narrow ways, so that a clear strip of floor shows between the inked edges. compose thickens the lines by about 3 px to each side: look at map.svg at zoom 6, not only at the drawing. Also in: F-8, G-9, H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "E-8/c3",
+   "box": [
+    640,
+    1022,
+    674,
+    1054
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rings of the crystal pits leave no visible way past them",
+   "text": "wall-1 at (656, 1039) and wall-2 at (912, 1040) stand so close to the wall beside them that the ink closes the gap: at (665, 1036) and at (922, 1040). The walkable floor passes there, over the roots and along the east side of the pit. Each pit touches the bank on its west or north side in the data. Join the ring to that bank, so that the pit is a bay of the wall, and keep a clear strip of about 10 px on the side where the path runs. Also in: G-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "G-8/c3",
+   "box": [
+    902,
+    1016,
+    926,
+    1050
+   ],
+   "ids": [
+    "crystal-1",
+    "crystal-2",
+    "crystal-3"
+   ],
+   "severity": "high",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three crystals block the way they stand beside",
+   "text": "The crystal stencils are about 20 px wide and fill the path, which is 10 to 15 px wide here. crystal-2 touches the wall at (922, 1040), crystal-1 the wall at (666, 1036), and crystal-3 leaves about 2 px at (923, 1262), so the paths look shut although they are open in the walkable floor. The game map has only a small circle there. Stand each crystal further onto the bank side of its pit, away from the path: crystal-1 to the west, crystal-2 and crystal-3 to the north-west, so that a clear strip of floor shows beside it. crystal-4 leaves its way open. Also in: E-8, G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "H-10/a1",
+   "box": [
+    954,
+    1233,
+    1118,
+    1322
+   ],
+   "ids": [
+    "exit.zone_line:z3d6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Label Dragon's Aery stands too close to a wall",
+   "text": "The check measures 2.6 px to wall-t2e82c; the style guide asks for 3 px from every line. Move the label 2 px away from that wall.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "K-10/c1",
+   "box": [
+    1412,
+    1220,
+    1432,
+    1236
+   ],
+   "ids": [
+    "wall-te593c",
+    "wall-td3033"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The inked edge breaks where two wall pieces meet",
+   "text": "The pieces share an end point, but their inked edges end blunt and at other widths, so a step or a hairline shows, as at (1423, 1230), (1352, 1270) and (872, 1160). A hand-drawn line would run through. Also in: G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
