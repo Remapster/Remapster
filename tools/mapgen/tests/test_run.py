@@ -758,6 +758,16 @@ class Loops(Base):
         U.note_agent(self.b, 'cartographer', 'agent-7')
         self.assertEqual(SN.load(self.b)['roles']['cartographer']['agent_id'], 'agent-7')
 
+    def test_the_launcher_where_nobody_chose_one(self):
+        """On Windows npm's claude.CMD starts no session: the roles are started by hand there."""
+        for windows, found, want in ((False, '/usr/bin/claude', 'claude-p'), (False, None, 'agent-tool'),
+                                     (True, 'C:\\Users\\x\\.local\\bin\\claude.EXE', 'claude-p'), (True, None, 'agent-tool'),
+                                     (True, 'C:\\Users\\x\\AppData\\Roaming\\npm\\claude.CMD', 'agent-tool')):
+            with self.subTest(windows=windows, found=found), mock.patch.object(U.shutil, 'which', return_value=found), \
+                    mock.patch.object(U.osys, 'WINDOWS', windows), mock.patch.object(SN, 'ensure', return_value={}), \
+                    mock.patch.object(SN, 'save'):
+                self.assertEqual(U.launcher_of(self.b, repo=self.root).name, want)
+
     def test_decide_and_timings(self):
         self.review(1)
         self.go()

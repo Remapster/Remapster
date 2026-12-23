@@ -710,12 +710,19 @@ class Fake(Session):
 LAUNCHERS = {x.name: x for x in (ClaudeP, A.ByHand, Fake)}
 
 
+def can_start_claude():
+    """Whether `claude` on PATH is one a session can be started with. On Windows only a real claude.exe is: npm's claude.CMD is
+    not found by its bare name (the doctor says so too, ops._claude)."""
+    exe = shutil.which('claude')
+    return bool(exe) and (not osys.WINDOWS or exe.lower().endswith('.exe'))
+
+
 def launcher_of(bundle, name=None, fake=None, repo='.'):
-    """The run's launcher, kept in run.json: the one asked for, the run's own, or claude -p where there is one."""
+    """The run's launcher, kept in run.json: the one asked for, the run's own, or claude -p where it can be started."""
     had = os.path.exists(SN.path(bundle))
     doc = SN.ensure(bundle, repo)
     name = name or ('fake' if fake else None) or (doc.get('launcher') if had and doc.get('launched_by_run') else None) or \
-        (ClaudeP.name if shutil.which('claude') else A.ByHand.name)
+        (ClaudeP.name if can_start_claude() else A.ByHand.name)
     if name == Fake.name and not (fake or doc.get('fake')):
         raise SystemExit('--launcher fake needs --fake DIR')
     doc.update({'launcher': name, 'launched_by_run': True, **({'fake': os.path.abspath(fake)} if fake else {})})
