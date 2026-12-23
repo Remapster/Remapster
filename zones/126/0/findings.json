@@ -76,6 +76,63 @@
     "I-11": "cave open to the exit, its end fades, the arrow starts below it; clean"
    },
    "summary": "The map is close to done: coast, plateaus, both caves, the tower, the great wall, conduits and sea stacks are where the data and the game map have them, and all three exits are open. One way between two plateaus is shut by its own wall lines at (976, 904), and the name Delkfutt's Tower stands between the arrow to Behemoth's Dominion and its label. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-23T22:37Z",
+   "reviewed": {
+    "decor.svg": "233e873206fda85bea85d561c273067703e4dcab",
+    "drawing.svg": "8def87abc285f6a91d1e57f7adb36572e4208814",
+    "labels.json": "1aafe0aa60adf16994114400742c929e53b279de",
+    "map.svg": "f65b6420abdccab2d26b9774242ce56603b4fcdb"
+   },
+   "coverage": {
+    "C-4": "Behemoth's Dominion clear of coast and grid lines, unchanged",
+    "C-5": "coast clean, nothing between arrow and its label now",
+    "D-5": "the tower's name is gone from over the arrow, cave open to the exit",
+    "E-4": "coast joined, clean",
+    "F-4": "coast joined, clean",
+    "E-5": "Delkfutt's Tower in two lines, clear of the cave's sides",
+    "F-5": "the name's letters keep about 9 px from the cave spur; cave whole; cliff wall-18 as on the game map",
+    "G-5": "way into the west cave open, joints clean, coast clean",
+    "N-5": "coast unchanged, clean",
+    "O-5": "coast and its free end unchanged, clean",
+    "C-6": "coast joined, unchanged",
+    "D-6": "coast joined, unchanged",
+    "E-6": "cave arm, conduit-7 and label's Lower unchanged, letters clear of lines",
+    "F-6": "tower, great wall and hall unchanged, hall open",
+    "E-7": "label's letters clear of the grid line and wall-15",
+    "F-7": "cliff lines join at the great wall's south end; the joined wall-td16a7 is clean",
+    "G-6": "field open, joined plateau walls clean; shading as before (F004)",
+    "H-6": "coast and plateaus joined without notches, way between them open",
+    "G-7": "ways round the inner plateau open, conduit-1 unchanged",
+    "H-7": "the way north-west of the pit is now a clear strip, as wide as the data; pit unchanged",
+    "I-6": "coast clean, the inner cliff's free end (now wall-11) as on the game map",
+    "J-6": "coast joined, unchanged",
+    "I-7": "field open, the joined walls run on without notches",
+    "M-6": "coast joined, clean",
+    "N-6": "coast joined, clean",
+    "N-7": "coast joined, clean",
+    "O-6": "coast's free end as on the game map, clean",
+    "O-7": "coast joined, water meets it, clean",
+    "E-8": "coast joined, unchanged",
+    "F-8": "shore is one unbroken line now, the notch is gone; the way round the bay open",
+    "F-9": "sea stack unchanged",
+    "G-8": "the narrow way east is clearly open, coast joined",
+    "G-9": "coast and stack unchanged",
+    "H-9": "coast and stacks unchanged",
+    "H-8": "ways between the plateaus wider and open; the south-west strip along the coast still open",
+    "I-8": "mouth of the south cave wider and open, conduit-2 unchanged",
+    "J-8": "inner cliff and coast are one line now, meeting behind conduit-6, clean",
+    "I-9": "cave, conduits and coast unchanged",
+    "K-8": "coast joined, clean",
+    "L-8": "coast joined, clean",
+    "M-8": "coast joined, clean",
+    "N-8": "coast joined, clean",
+    "I-10": "cave unchanged and open"
+   },
+   "summary": "The three faults for the roles are fixed: the way north-west of the pit is open, the arrow to Behemoth's Dominion has only its own label near it, and the coast runs unbroken. The other narrow ways are wider too, and the changes broke nothing. Only the stepped slope shading, a low finding for compose, stays open."
   }
  ],
  "findings": [
@@ -95,7 +152,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two plateau walls touch and shut the way north-west of the pit",
@@ -124,6 +181,13 @@
       "wall-t037dd",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 7 a clear strip of floor runs all along the way, about 9 px wide at (976, 904). The bend at (977, 1028), the way at (902, 1003) and the mouth of the south cave are open as well."
     }
    ]
   },
@@ -143,7 +207,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Delkfutt's Tower stands between the Behemoth's Dominion label and its arrow",
@@ -165,6 +229,13 @@
      "changed": [
       "place.delkfutts-tower"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Delkfutt's Tower now stands in two lines above the tower, clear of the cave's sides. Nothing stands between the exit arrow and Behemoth's Dominion."
     }
    ]
   },
@@ -184,7 +255,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Notch in the coast where two walls meet",
@@ -211,6 +282,13 @@
       "wall-td16a7",
       "wall-11"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shore is one unbroken line through (817, 1004); at zoom 8 the notch is gone."
     }
    ]
   },
@@ -241,6 +319,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The stepped lines still show on the snow fields from zoom 4. compose has not changed them; it is for the editors."
     }
    ]
   }
