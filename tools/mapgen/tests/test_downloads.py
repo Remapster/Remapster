@@ -23,6 +23,9 @@ class Folder(unittest.TestCase):
         self.addCleanup(d.cleanup)
         self.dir = d.name
 
+    def path(self, name):
+        return os.path.join(self.dir, name)
+
     def file(self, name, data=b''):
         path = os.path.join(self.dir, *name.split('/'))
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -94,6 +97,20 @@ class Tool(Folder):
         self.assertFalse(os.path.exists(got + '.new'))
         self.assertEqual(self.install()[1].call_count, 0)           # there already
         self.assertEqual(self.install(force=True)[1].call_count, 1)
+
+    def test_one_stopped_in_the_middle_of_the_swap_needs_no_download(self):
+        """The old folder was set aside and the new one not yet in its place."""
+        got, _ = self.install()
+        with mock.patch.object(D, 'RSVG_DIR', self.path('rsvg')), mock.patch.object(D, 'CACHE', self.dir), \
+                mock.patch.object(D, 'conda_platform', return_value='linux-64'), mock.patch.object(D.osys, 'WINDOWS', False), \
+                mock.patch.object(D, 'get', side_effect=D.Failed('a download')):
+            exe = self.file('rsvg/bin/rsvg-convert')
+            self.file(f'rsvg/{D.MARK}', D._stamp(D._lock()['platforms']['linux-64']).encode())
+            for folder, install in ((got, lambda: self.install()[1].call_count), (self.path('rsvg'), D.install_rsvg)):
+                os.rename(folder, folder + '.old')
+                self.assertIn(install(), (0, exe))
+                self.assertTrue(os.path.isfile(os.path.join(folder, D.MARK)))
+                self.assertFalse(os.path.exists(folder + '.old'))
 
     def test_a_failure_leaves_nothing_half_there(self):
         with self.assertRaisesRegex(D.Failed, 'pins/ziglang.txt'):

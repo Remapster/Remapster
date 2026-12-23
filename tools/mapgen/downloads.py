@@ -111,10 +111,18 @@ def _swap(new, path):
         raise
 
 
+def _put_back(path):
+    """An install that was stopped in the middle of `_swap_folder`: the old folder, whole, back in the place that is empty."""
+    if os.path.isdir(path + '.old') and not os.path.exists(path):
+        with contextlib.suppress(OSError):
+            osys.rename(path + '.old', path)
+
+
 def _swap_folder(new, path):
     """The folder `new` in place of `path`. The old one is set aside whole first: when that fails (on Windows, while a program
     in it runs), it stays as it was and `new` goes."""
     old = path + '.old'
+    _put_back(path)
     osys.rmtree(old, ignore_errors=True)
     try:
         if os.path.exists(path):
@@ -169,6 +177,7 @@ def tool(name, force=False):
     every file checked against the hashes in pins/<name>.txt (`uv run --with` would not check them)."""
     py = f'py{sys.version_info[0]}{sys.version_info[1]}'
     target = os.path.join(CODE, THIRD_PARTY, 'pypi', f'{name}-{TOOLS[name]}-{py}')
+    _put_back(target)
     if os.path.exists(os.path.join(target, MARK)) and not force:
         return target
     new = target + '.new'
@@ -332,6 +341,7 @@ def install_rsvg(force=False):
         raise Failed(f'librsvg.lock.json has no librsvg for {sys.platform} on {platform.machine()}: install rsvg-convert '
                      'as docs/mapgen/INSTALL.md says')
     packages = _lock()['platforms'][plat]
+    _put_back(RSVG_DIR)
     if rsvg_current() and rsvg_convert() and not force:
         return rsvg_convert()
     files = [get(p['url'], p['sha256'], os.path.join(CACHE, p['url'].rsplit('/', 1)[1]), force) for p in packages]
