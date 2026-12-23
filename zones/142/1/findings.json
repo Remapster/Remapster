@@ -1,0 +1,75 @@
+{
+ "format": "remapster-findings/2",
+ "map": "142/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T21:32Z",
+   "reviewed": {
+    "decor.svg": "cb3e35941d262c48ee0caba1ad99b18bd15387fc",
+    "drawing.svg": "6efcec418bad1dd74df1d213cde049538b3081e0",
+    "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c",
+    "map.svg": "2a86ea4182cb140bf0b77831b7a4e23642e0180d"
+   },
+   "coverage": {
+    "K-5": "exit tunnel to Fort Ghelsba open at its west end, the stub runs on as the game map has it; clean",
+    "L-5": "the bend of the tunnel follows data and game map; clean",
+    "K-6": "west wall of the cave with its nook, as the game map draws it; the arrow starts just past the stub; small pillar at 1460,756 left out as the game map does",
+    "L-6": "east wall follows data and game map; clean, no wall across the way",
+    "H-7": "only the arrow and the stub end of the Fort Ghelsba tunnel; clean",
+    "I-7": "walls follow data and game map, pillar wall-6 is on the game map; the free ledge-t0e864 is the crest of a ridge people walk round, so its free ends are right; two wall ends at d2 and c4 do not close, see the finding",
+    "H-8": "exit tunnel open; the way between middle and small cave at b4 is open, as on the game map",
+    "I-8": "tunnel to the small cave is open from end to end; walls join",
+    "J-7": "walls follow data and game map; the small east pool at c3 is plain floor, as the game map has it, so no finding",
+    "K-7": "winding tunnel to the north east cave is open all along; clean",
+    "J-8": "both bays, the hooked spur and pillar wall-7 are as on the game map; clean",
+    "G-8": "north west bay of the middle cave follows data and game map; clean",
+    "G-9": "tunnel from the pool cave is open; the gap at d2 between wall-t93346 and wall-t331c8 is about 5 px wide, as in the data",
+    "H-9": "east wall and pillar wall-4 as on the game map; the rock island wall-t93346 is closed and in place",
+    "F-8": "only the top edge of the pool cave tunnel, clean",
+    "F-9": "pool, rock island wall-t54618 and walls follow data and game map; pond as the game map shades it; the spur tip at d3 has a cut end, see the finding",
+    "D-9": "exit tunnel to Ghelsba Outpost is open, stub as far as the game map; label clear of all lines",
+    "E-9": "arrow runs on from the stub, label above it is clear; clean",
+    "D-10": "bend of the exit tunnel follows data and game map; clean",
+    "E-10": "west cave with pillars wall-1 and wall-2 and the hooked spur, as on the game map; floor passes on both sides of the pillars; the spur tip at c2 is notched, see the finding",
+    "F-10": "the bend between west and pool cave is open and as on the game map; clean"
+   },
+   "summary": "A clear, simple cave map: every way from the three exits through the five caves is open, and the walls, pillars and pool agree with the data and the game map. Only a blemish is left, at the spur tips where two walls meet."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-7/c4",
+   "box": [
+    1168,
+    938,
+    1178,
+    950
+   ],
+   "ids": [
+    "wall-5",
+    "wall-t1ed08"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Spur tips where two walls meet end in cut, open ends",
+   "text": "wall-5 and wall-t1ed08 share the end point 1174,942 in drawing.svg, but in map.svg their uneven strokes end in two square cuts side by side, with a slit between them, so the rock spur looks like an open fork. The same happens at three more shared end points: wall-t167a8 and wall-8 at 1205,885 (ragged, blunt tip), wall-tb6669 and wall-t89de2 at 651,1259 (notched tip), wall-3 and wall-t331c8 at 810,1168 (the two ends only touch at a corner). Right would be one closed, rounded tip, as at the spurs drawn by a single path, such as the one of wall-t1ed08 at 972,1046. The end points in the drawing are right and need no change. Also in: E-10, F-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

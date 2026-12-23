@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "cb3e35941d262c48ee0caba1ad99b18bd15387fc",
+      "drawing.svg": "6efcec418bad1dd74df1d213cde049538b3081e0",
+      "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c",
+      "map.svg": "2a86ea4182cb140bf0b77831b7a4e23642e0180d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "I-7/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "Spur tips where two walls meet end in cut, open ends"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+      "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+      "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+     },
+     "cartographer": {
+      "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+      "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+      "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+      "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+      "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+     },
+     "decorator": {
+      "drawing.svg": "6efcec418bad1dd74df1d213cde049538b3081e0",
+      "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+      "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+      "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+      "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+      "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
