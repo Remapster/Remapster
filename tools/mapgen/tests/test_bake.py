@@ -1,12 +1,16 @@
 """Synthetic tests for the bake, flood, walkable edges, heights and the R0 render (SPEC-v1.md 6.3-6.5, 6.9)."""
+import os
+import struct
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 import shapely
 from shapely.geometry import LineString, Point
 
-from tools.mapgen import heights, raster, reach, render, walkable
+from tools.mapgen import bake, heights, raster, reach, render, walkable
 from tools.mapgen.reach import Box
 from tools.mapgen.tests.soup import HAVE_RECAST, Soup, box, frame, run, spans_at
 
@@ -125,6 +129,102 @@ class FloodTests(unittest.TestCase):
         inter = kinds(b, 'interior')
         self.assertEqual({f['properties']['sub_area'] for f in inter}, {7})
         self.assertAlmostEqual(sum(f['geometry'].area for f in inter), 300, delta=10)
+
+
+@unittest.skipUnless(HAVE_RECAST, 'Recast not fetched (python -m tools.mapgen build-recast)')
+class SpanLimitTests(unittest.TestCase):
+    """Recast numbers a bake's spans in 24 bits (bake.MAX_SPANS). Here the limit is a few thousand."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = self.tmp.name
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    @staticmethod
+    def soup():
+        """Streets, a bridge with ramps, stairs, blocks and water: floors over floors and walls on every seam, some of
+        them just on a cell's edge, and slopes that no cell edge meets."""
+        s = Soup().floor(-2, -2, 40, 40, 0).floor(3, 0, 5, 40, 6).floor(5, 0, 12, 40, 6, h1=0)
+        for k in range(13):
+            s.block(14, 3 * k, 16, 3 * k + 1.5, 0, 3).block(18 + k * 0.13, 3 * k + 0.37, 20, 3 * k + 2.11, 0, 0.8)
+        s.stairs(22, 0, 28, 39.9, 0, 5, 12).floor(30, 0, 38, 40, -0.5, terrain=9)
+        rng = np.random.default_rng(5)
+        for c in rng.uniform([0, 0, 1], [38, 38, 9], (150, 3)):
+            s.tris.append(c + rng.uniform(-3, 3, (3, 3)) * (1, 1, 0.4))
+            s.terrain.append(0)
+            s.source.append(0)
+        return s
+
+    def limited(self, limit, runs):
+        """Recast with room for `limit` spans: past it the bake's file has what bake.cpp leaves there, zeros."""
+        real = subprocess.run
+
+        def run_(cmd, **kw):
+            done = real(cmd, **kw)
+            if len(cmd) == 3 and cmd[2].endswith('.rmsp'):
+                with open(cmd[2], 'r+b') as fh:
+                    head = '<4sIii3f2fII'
+                    n = struct.unpack(head, fh.read(struct.calcsize(head)))[-2]
+                    runs.append(n)
+                    at = fh.tell()
+                    for size in (4, 4, 2, 1, 1, 16):          # i, j, y, h, area, nbr
+                        if n > limit:
+                            fh.seek(at + limit * size)
+                            fh.write(bytes((n - limit) * size))
+                        at += n * size
+            return done
+        return mock.patch.multiple(bake, MAX_SPANS=limit, create=True), mock.patch.object(bake.subprocess, 'run', run_)
+
+    def test_more_spans_than_recast_can_number(self):
+        whole = run(os.path.join(self.root, 'a'), self.soup(), [box('e', 1, 5, 1)])
+        want = bake.load_spans(whole.path('nav', 'main.spans.npz'))
+        n = len(want['y'])
+        for limit in (n - 1, n // 3, n // 9):
+            with self.subTest(limit=limit, spans=n):
+                runs = []
+                a, b = self.limited(limit, runs)
+                with a, b:
+                    joined = run(os.path.join(self.root, str(limit)), self.soup(), [box('e', 1, 5, 1)])
+                self.assertGreater(len(runs), 2)
+                got = bake.load_spans(joined.path('nav', 'main.spans.npz'))
+                self.assertEqual(list(got), list(want))
+                for k in want:
+                    self.assertEqual(np.asarray(got[k]).dtype, np.asarray(want[k]).dtype, k)
+                    if k in ('y', 'h', 'obot', 'otop'):
+                        # Recast cuts a triangle row by row from the grid's edge on, each cut rounded: where a slope
+                        # just meets a step of 0.1 yalm, a strip may round it to the other side
+                        off = np.abs(got[k].astype(int) - want[k])
+                        self.assertLessEqual(off.max(), 1, k)
+                        self.assertLess((off > 0).mean(), 0.002, k)
+                    else:
+                        np.testing.assert_array_equal(got[k], want[k], k)
+                r, w = reach.load(joined), reach.load(whole)
+                for k in w:
+                    np.testing.assert_array_equal(r[k], w[k], k)
+
+    def test_blocks_change_no_result(self):
+        # reach and walkable read links and triangles in blocks, for the memory: the same for every size of them
+        boxes = [box('e', 1, 5, 1), door(4, 20, 6)]
+        want = run(os.path.join(self.root, 'a'), self.soup(), boxes, max_drop=3.0)
+        with mock.patch.object(reach, 'BLOCK', 997), mock.patch.object(walkable, 'ASSIGN_TRIS', 7):
+            got = run(os.path.join(self.root, 'b'), self.soup(), boxes, max_drop=3.0)
+        r, w = reach.load(got), reach.load(want)
+        for k in w:
+            np.testing.assert_array_equal(r[k], w[k], k)
+        for name in ('walkable.geojson', 'edges.geojson', 'summary.json'):
+            with open(got.path('geometry', name), 'rb') as a, open(want.path('geometry', name), 'rb') as b:
+                self.assertEqual(a.read(), b.read(), name)
+
+    def test_a_bake_at_the_limit_is_baked_once(self):
+        whole = run(os.path.join(self.root, 'a'), self.soup(), stages=('bake',))
+        n = len(bake.load_spans(whole.path('nav', 'main.spans.npz'))['y'])
+        runs = []
+        a, b = self.limited(n, runs)
+        with a, b:
+            run(os.path.join(self.root, 'b'), self.soup(), stages=('bake',))
+        self.assertEqual(runs, [n])
 
 
 @unittest.skipUnless(HAVE_RECAST, 'Recast not fetched (python -m tools.mapgen build-recast)')

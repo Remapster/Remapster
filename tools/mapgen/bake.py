@@ -29,6 +29,8 @@ BAKE_SRC = os.path.join(os.path.dirname(__file__), 'recast', 'bake.cpp')
 
 AREA_BLOCK, AREA_FLOOR, AREA_WATER = 0, 1, 3
 MAX_SPAN_HEIGHT = 8191   # Recast's 13-bit span heights
+MAX_SPANS = 1 << 24      # rcCompactCell.index has 24 bits: in a bake with more spans than this it starts from 0 again
+MAX_LAYERS = 63          # Recast links a span to one of the lowest 63 of the neighbour cell (RC_NOT_CONNECTED is 63)
 
 
 # ---- Recast fetch and build -------------------------------------------------------------------------------------
@@ -75,13 +77,17 @@ def write_soup(path, tri, areas, bmin, bmax, params):
         fh.write(np.ascontiguousarray(areas, np.uint8).tobytes())
 
 
+HEAD = '<4sIii3f2fII'
+
+
 def read_spans(path):
+    """The spans of a bake; of one with more than MAX_SPANS only the grid and `count`, as its spans are wrong."""
     with open(path, 'rb') as fh:
-        data = fh.read()
-    magic, ver, w, h, bx, by, bz, cs, ch, ns, no = struct.unpack_from('<4sIii3f2fII', data, 0)
-    if magic != b'RMSP' or ver != 1:
-        raise ValueError(f'{path}: not an RMSP v1 file')
-    o = struct.calcsize('<4sIii3f2fII')
+        magic, ver, w, h, bx, by, bz, cs, ch, ns, no = struct.unpack(HEAD, fh.read(struct.calcsize(HEAD)))
+        if magic != b'RMSP' or ver != 1:
+            raise ValueError(f'{path}: not an RMSP v1 file')
+        data = fh.read() if ns <= MAX_SPANS else b''
+    o = 0
 
     def take(dtype, count):
         nonlocal o
@@ -90,6 +96,8 @@ def read_spans(path):
         return a.copy()
 
     s = {'width': w, 'height': h, 'bmin': np.array([bx, by, bz]), 'cs': cs, 'ch': ch}
+    if ns > MAX_SPANS:
+        return {**s, 'count': ns}
     s['i'], s['j'] = take('<i4', ns), take('<i4', ns)
     s['y'], s['h'], s['area'] = take('<u2', ns), take('u1', ns), take('u1', ns)
     s['nbr'] = take('<i4', ns * 4).reshape(ns, 4)
@@ -98,6 +106,7 @@ def read_spans(path):
 
 
 def run_bake(tri, areas, bmin, bmax, params, workdir, name):
+    """Bake a soup. One with more spans than Recast can number is baked again in strips (bake_strips)."""
     soup = os.path.join(workdir, f'{name}.rmts')
     out = os.path.join(workdir, f'{name}.rmsp')
     write_soup(soup, tri, areas, bmin, bmax, params)
@@ -105,7 +114,65 @@ def run_bake(tri, areas, bmin, bmax, params, workdir, name):
     spans = read_spans(out)
     os.remove(soup)
     os.remove(out)
+    if 'count' in spans:
+        return bake_strips(spans, tri, areas, bmin, bmax, params, workdir, name)
     return spans
+
+
+def bake_strips(whole, tri, areas, bmin, bmax, params, workdir, name):
+    """The bake `whole` (its grid and its number of spans), baked in strips of rows and joined: the same cells, the same
+    order, and links across the seams by Recast's rule. Each strip is baked with one more row on either side, which is
+    then cut off: Recast puts what lies beyond a grid's edge into its outermost row."""
+    h, cs = whole['height'], params['cell_size']
+    count = whole['count'] // MAX_SPANS + 2              # one more than would do if the spans lay evenly
+    if h < 4 * count:
+        raise ValueError(f'{name}: {whole["count"]} spans in {h} rows are more than Recast can number')
+    rows = [h * k // count for k in range(count + 1)]
+    n0, n1 = tri[:, :, 1].min(1), tri[:, :, 1].max(1)
+    strips, first = [], 0
+    for r0, r1 in zip(rows, rows[1:]):
+        p0, p1 = max(r0 - 1, 0), min(r1 + 1, h)
+        lo, hi = bmin[2] + p0 * cs, bmin[2] + p1 * cs
+        near = (n1 >= lo - cs) & (n0 <= hi + cs)
+        s = run_bake(tri[near], areas[near], (bmin[0], bmin[1], lo), (bmax[0], bmax[1], hi), params, workdir, name)
+        if (s['width'], s['height']) != (whole['width'], p1 - p0):
+            raise ValueError(f'{name}: a strip of {s["width"]} x {s["height"]} cells, not {whole["width"]} x {p1 - p0}')
+        a, b = np.searchsorted(s['j'], [r0 - p0, r1 - p0]).tolist()
+        nbr = s['nbr'][a:b] - a
+        nbr[(s['nbr'][a:b] < a) | (s['nbr'][a:b] >= b)] = -1             # none, or in a row cut off
+        nbr[nbr >= 0] += first
+        cut = {k: s[k][a:b].copy() for k in ('i', 'j', 'y', 'h', 'area')}
+        o = slice(*np.searchsorted(s['oj'], [r0 - p0, r1 - p0]).tolist())
+        cut.update({k: s[k][o] for k in ('oi', 'oj', 'obot', 'otop')}, nbr=nbr)
+        cut['j'], cut['oj'] = cut['j'] + p0, cut['oj'] + p0
+        strips.append(cut)
+        first += b - a
+        del s
+    out = {k: whole[k] for k in ('width', 'height', 'bmin', 'cs', 'ch')}
+    for k in ('i', 'j', 'y', 'h', 'area', 'nbr', 'oi', 'oj', 'obot', 'otop'):
+        out[k] = np.concatenate([s.pop(k) for s in strips])
+    for r in rows[1:-1]:
+        a, b, c = np.searchsorted(out['j'], [r - 1, r, r + 1]).tolist()
+        link_rows(out, slice(a, b), slice(b, c), 1, params)
+        link_rows(out, slice(b, c), slice(a, b), 3, params)
+    return out
+
+
+def link_rows(s, here, there, d, params):
+    """The links in direction `d` from the spans of one row to those of the next, as rcBuildCompactHeightfield makes them:
+    the lowest span of the neighbour cell within the climb and with the agent's headroom above both."""
+    ch = np.float32(params['cell_height'])               # Recast divides as floats
+    tall, climb = np.ceil(np.float32(params['agent_height']) / ch), np.floor(np.float32(params['climb']) / ch)
+    y0, y1 = s['y'][here].astype(np.int64), s['y'][there].astype(np.int64)
+    top0, top1 = y0 + s['h'][here], y1 + s['h'][there]
+    lo, hi = (np.searchsorted(s['i'][there], s['i'][here], side) for side in ('left', 'right'))
+    to = np.full(len(y0), -1, np.int32)
+    for k in range(min(int((hi - lo).max(initial=0)), MAX_LAYERS)):
+        p = np.flatnonzero((to < 0) & (lo + k < hi))
+        q = lo[p] + k
+        ok = ((np.minimum(top0[p], top1[q]) - np.maximum(y0[p], y1[q]) >= tall) & (np.abs(y1[q] - y0[p]) <= climb))
+        to[p[ok]] = q[ok] + there.start
+    s['nbr'][here, d] = to
 
 
 def save_spans(path, s):
