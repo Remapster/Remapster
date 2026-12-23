@@ -373,7 +373,42 @@ class Taken(Files, TD.Base):
             self.of(**{'a.py': 'new', 'sub/b.py': 'x'})
         self.assertIn('not collected', self.said[0])
         self.assertEqual({x: self.text(x) for x in self.has()}, was)
-        self.assertEqual([n for n in os.listdir(self.b.zone) if AF.FOLDER in n], [AF.FOLDER])
+        self.assertEqual(self.folders(), [AF.FOLDER])
+
+    def folders(self):
+        return sorted(n for n in os.listdir(self.b.zone) if AF.FOLDER in n)
+
+    def test_a_new_folder_that_cannot_take_its_place(self):
+        """The old one comes back; if that fails too, it is kept, and the next collecting puts it back."""
+        self.of(**{'a.py': 'old'})
+        was = {x: self.text(x) for x in self.has()}
+        real = AF.osys.rename
+        for bad, left in (('.new',), [AF.FOLDER]), (('.new', '.old'), [f'{AF.FOLDER}.old']):
+            def no(src, dst, bad=bad):
+                if src.endswith(bad):
+                    raise PermissionError(13, 'in use')
+                real(src, dst)
+            with mock.patch.object(AF.osys, 'rename', no), self.assertLogs('mapgen', 'WARNING'):
+                self.of(**{'a.py': 'new'})
+            self.assertIn('not collected', self.said[0])
+            self.assertEqual(self.folders(), left)
+            if left == [AF.FOLDER]:
+                self.assertEqual({x: self.text(x) for x in self.has()}, was)
+        self.assertEqual(self.of(**{'a.py': 'new'}), ['a.py'])
+        self.assertEqual((self.text('cartographer/a.py'), self.folders()), ('new', [AF.FOLDER]))
+
+    def test_a_run_killed_between_the_two_renames(self):
+        self.of(**{'a.py': 'x'})
+        top = os.path.join(self.b.zone, AF.FOLDER)
+        doc = self.record()                       # a role this run does not have: only the old folder has its files
+        doc['files']['zone-reviewer'] = {'run': '2026-01-01T00:00:00', 'files': {'kept.py': 4}}
+        self.put(os.path.join(top, 'run.json'), json.dumps(doc))
+        self.put(os.path.join(top, 'zone-reviewer', 'kept.py'), 'kept')
+        os.rename(top, f'{top}.old')
+        self.put(os.path.join(f'{top}.new', 'half.py'), 'x')
+        self.assertEqual(self.of(**{'a.py': 'y'}), ['a.py', 'zone-reviewer/kept.py'])
+        self.assertIn('zone-reviewer', self.record()['files'])
+        self.assertEqual(self.folders(), [AF.FOLDER])
 
 
 class Personal(Files, TD.Base):

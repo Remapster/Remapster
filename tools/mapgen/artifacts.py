@@ -289,6 +289,7 @@ def gather(b, how, out, at=None, debrief=None):
 
 def _gather(b, how, at, debrief):
     from .sandbox import ROLES, folder_of, sha
+    _put_back(os.path.join(b.zone, FOLDER))       # a run was killed there
     doc = SN.load(b)
     roles = [r for r in ROLES if doc.get('roles', {}).get(r, {}).get('runs')]
     if not roles or not os.path.isdir(b.zone):    # no session had anything to do
@@ -352,13 +353,19 @@ def write(got, out):
         return []
 
 
+def _put_back(dest):
+    """The old folder, when `_write` had moved it away and the new one did not come."""
+    if os.path.isdir(f'{dest}.old') and not os.path.isdir(dest):
+        osys.rename(f'{dest}.old', dest)
+
+
 def _write(b, new, doc, run, problems, out):
     dest = os.path.join(b.zone, FOLDER)
     made, old = f'{dest}.new', f'{dest}.old'      # made beside it: when a write fails, the old one is as it was
     mine = {r: x for r, x in doc['files'].items() if x['run'] == run}
     try:
         for d in (made, old):                     # of a run that was killed here
-            shutil.rmtree(d, ignore_errors=True)
+            osys.rmtree(d, ignore_errors=True)
         if os.path.isdir(dest):
             shutil.copytree(dest, made, ignore=lambda d, names: set(mine) & set(names) if d == dest else ())
         for role, rel, text in new:
@@ -369,11 +376,15 @@ def _write(b, new, doc, run, problems, out):
                 problems.append(f'{role}/{rel} ({e.strerror or type(e).__name__})')
         atomic_write(os.path.join(made, RECORD), _record_text(doc))
         if os.path.isdir(dest):
-            os.rename(dest, old)
-        os.rename(made, dest)
+            osys.rename(dest, old)
+        try:
+            osys.rename(made, dest)
+        except BaseException:
+            _put_back(dest)
+            raise
+        osys.rmtree(old, ignore_errors=True)
     finally:
-        for d in (made, old):
-            shutil.rmtree(d, ignore_errors=True)
+        osys.rmtree(made, ignore_errors=True)
     sizes = [n for x in mine.values() for n in x['files'].values()]
     out.append(f'{b.map}: {FOLDER}: {len(sizes)} files of the roles, {sum(sizes) / 1000:.0f} KB, and the run\'s record')
     n, large = sum(x['left_out_n'] for x in mine.values()), [f'{r}/{rel} ({s / 1000:.0f} KB)' for r, x in mine.items()
