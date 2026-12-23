@@ -161,6 +161,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The two walls now stand 12 px or more apart along the narrow part, and a clear strip of floor shows all the way to the overlook in the preview. I measured the rest of the main floor for the same fault: no way on it is narrower than 8 px between its lines.",
+     "changed": [
+      "wall-t09adf",
+      "wall-t582aa",
+      "floor-3"
+     ]
     }
    ]
   },
@@ -191,6 +203,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The short line now stands at (701, 1104) to (708, 1105), and the way between is open. ledge-t7b5a6 is set to its break as well, (657, 1124) round to (675, 1105).",
+     "changed": [
+      "ledge-t83849",
+      "ledge-t7b5a6"
+     ]
     }
    ]
   },
@@ -222,6 +245,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "One rule for all banks: a line where the walkable floor is broken for 7 px or more, and only there. The two lines start at their breaks, and the four breaks at y 828, 860, 893 and 988 have a line. ledge-t2136c is set to its break too. The bank near (1073, 960) had the same fault, a line across floor people walk on: it is now two lines, ledge-tf4a77 and wall-27.",
+     "changed": [
+      "ledge-t0541c",
+      "ledge-tde5c1",
+      "ledge-t2136c",
+      "ledge-tf4a77",
+      "wall-23",
+      "wall-24",
+      "wall-25",
+      "wall-26",
+      "wall-27"
+     ]
     }
    ]
   },

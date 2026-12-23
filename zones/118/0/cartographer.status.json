@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "6c2058dc167be4054cf12bf287c683eb37134f03",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -81,13 +98,13 @@
   },
   {
    "id": "widened-necks",
-   "text": "The narrowest roads are only 6 to 10 px wide in the data, so two wall lines would close them to the eye. Their walls are moved apart by 2 to 5 px on each side: on the road to Tahrongi Canyon, on both ends of the northern hill road, on the road north of the southern hill, and on the road to Mhaura.",
+   "text": "The narrowest roads are only 5 to 10 px wide in the data, so two wall lines would close them to the eye. Their walls are moved apart by 2 to 5 px on each side: on the road to Tahrongi Canyon, on both ends of the northern hill road, on the road north of the southern hill, on the way to the southwest overlook near (721, 1197), and on the road to Mhaura.",
    "applies_to": {
     "box": [
      484,
      734,
      1176,
-     1142
+     1226
     ]
    },
    "for": [
@@ -156,13 +173,13 @@
   },
   {
    "id": "plateau-banks",
-   "text": "The short lines inside the plateau and in the western hollow are steep banks, 5 to 7 yalms, drawn only where the walkable floor is broken. Between and beside them people walk up. The game map does not draw them.",
+   "text": "The short lines inside the plateau and in the western hollow stand exactly where the walkable floor is broken by a steep bank, each break of 7 px or more. Between them people walk up the same bank, so the gaps are right and the loose ends are meant. The game map does not draw them.",
    "applies_to": {
     "box": [
      656,
-     950,
-     1302,
-     1130
+     826,
+     1300,
+     1126
     ]
    },
    "for": [
@@ -192,7 +209,7 @@
   },
   {
    "id": "lighthouse-and-hills",
-   "text": "The small outline at (1482, 1160) is the foot of Kibuba Lighthouse as traced; its landmark goes there. The large closed outlines inside the land are rock nobody enters: the game map fills them with mountains.",
+   "text": "The small outline at (1482, 1160) is the foot of the lighthouse as traced; its landmark goes there. The large closed outlines inside the land are rock nobody enters: the game map fills them with mountains.",
    "applies_to": {
     "box": [
      1478,
@@ -223,6 +240,21 @@
    },
    "outputs": {
     "drawing.svg": "a925e1064d84033242eb305c2be1ee0badac79a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "6c2058dc167be4054cf12bf287c683eb37134f03",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "drawing.svg": "d29da8fd5cd09b8bc4641914fee1badca88e9a61"
    }
   }
  ]

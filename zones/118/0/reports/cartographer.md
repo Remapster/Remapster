@@ -1,6 +1,11 @@
-# Report: Buburimu Peninsula, map 118/0, round r0
+# Report: Buburimu Peninsula, map 118/0, rounds r0 and r1
 
-First drawing. There were no remarks and no findings.
+There were no remarks. Round r1 answers three findings.
+
+## Round r1
+
+- F003: the walls on the way to the southwest overlook are moved apart, so the way reads as open.
+- F004 and F005: every short bank line now stands where the walkable floor is broken for 7 px or more, and nowhere else. Five short lines are new. The bank near (1073, 960) follows the same rule, though no finding named it.
 
 ## What is drawn
 
@@ -23,7 +28,7 @@ Most walls follow the edge of the walkable floor or the edge of the coast in the
 
 ## Unsure
 
-- The short lines inside the plateau and the western hollow. The banks are real, 5 to 7 yalms, but people walk up beside them and the game map draws nothing. The check calls their ends loose.
+- The short lines inside the plateau and the western hollow. They are right by the data, but so short and far apart that they look like stray marks, and the game map draws nothing there. The check calls their ends loose.
 - The covered ways lie under ground people walk on. They are drawn on top so that they can be seen.
 - The exit to the Labyrinth of Onzozo has a context piece that the plateau hides, so the way seems to stop at (1383, 780).
 - The style guide says both that the shore is outlined and that open sea has no edge. I drew the shore as the edge of the floor, with no line.
