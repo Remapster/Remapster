@@ -66,6 +66,61 @@
     "J-12": "southern tip closed, follows the game map"
    },
    "summary": "The land, roads, cliffs and beaches follow the data and the game map, and every reached part is open on paper. Three things send it back: the cliff lines close the narrow way in F-9 to the eye, Kibubu Lighthouse is drawn as a castle tower, and the Bibiki Bay arrow starts far from its way. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-23T22:49Z",
+   "reviewed": {
+    "decor.svg": "27a22350984f06b20b8ceccca8a7fe409c7c7df2",
+    "drawing.svg": "d29da8fd5cd09b8bc4641914fee1badca88e9a61",
+    "labels.json": "bf7080201dade7ec7f5b63be2f6d28b3c0e5d0df",
+    "map.svg": "822a1d3f511be4385d1104bd111ad13be3058d1e"
+   },
+   "coverage": {
+    "J-5": "unchanged and joined, the Onzozo leader crosses one wall only",
+    "K-5": "coast corner only, unchanged",
+    "J-6": "cliffs unchanged; the top of the new bank line wall-23 at its break",
+    "K-6": "cliff head and covered way as before; the way past the exit still does not show (F008)",
+    "D-6": "unchanged, walls continuous",
+    "D-7": "road to Tahrongi open to the exit, fades out",
+    "E-7": "outpost, leader and trail in place, unchanged",
+    "F-6": "unchanged; covered way meets the open cliff",
+    "G-6": "the mountain moved west stays inside the hill outline, clear of the wall",
+    "F-7": "unchanged, trail and walls continuous",
+    "G-7": "unchanged apart from the moved mountain, hills.6 stands before its foot and reads well",
+    "H-6": "hills.4 now stands clear of the mountain; walls unchanged",
+    "I-6": "cliff unchanged and continuous",
+    "H-7": "trail fork and hill foot unchanged",
+    "I-7": "unchanged, open plateau with the trail",
+    "J-7": "three short bank lines now stand at the breaks of the walkable floor; ramp to the beach open",
+    "K-7": "shore and cliff unchanged; the name on the sea still faint (F002)",
+    "J-8": "bank lines now start and end at the breaks; trail and cliff unchanged",
+    "K-8": "coast and islet unchanged (reach island, as intended)",
+    "E-8": "unchanged, cliff continuous",
+    "F-8": "ways past the rocks and the hill open; hills.13 moved clear of the mountain",
+    "E-9": "ledge-t7b5a6 and ledge-t83849 stand at the breaks of the bank, the way between is open",
+    "F-9": "the way to the southwest overlook is open with a clear strip of floor",
+    "G-8": "hills.10 moved clear of the mountain, road south of the hill open",
+    "H-8": "ledge-tf4a77 and the new wall-27 stand at the two breaks of the bank",
+    "G-9": "beach cliffs unchanged and joined",
+    "H-9": "ramp to the beach open, unchanged",
+    "I-8": "unchanged; the shading still shows terrace lines (F009)",
+    "I-9": "road to Mhaura open and fading, unchanged",
+    "J-9": "cliff and trail unchanged",
+    "H-10": "beach edge and shore beside Mhaura joined, unchanged (reach island, as intended)",
+    "I-10": "Mhaura label clear of the lines, unchanged",
+    "K-9": "headland and trail unchanged",
+    "L-9": "the lighthouse is now a slim pointed peak on its foot, clear of the coast",
+    "K-10": "coast unchanged and joined",
+    "L-10": "islet unchanged (reach island, as intended)",
+    "E-10": "shore strips unchanged and closed (reach islands, as intended); the old arrow is gone",
+    "F-10": "the Bibiki Bay leader ends in the mouth of its way at the beach; the way past the exit still has no sides (F008)",
+    "E-11": "Bibiki Bay label stands on the paper beside the sea, its leader crosses only water",
+    "G-10": "Khoonta Dunes moved 20 px east, clear of the shore and of the leader; way between the beaches open (its cliff tip is the reach island)",
+    "H-11": "west shore strip of Mhaura unchanged and closed (reach island, as intended)"
+   },
+   "summary": "All six findings for the cartographer and the decorator are fixed: the way to the southwest overlook is open, the lighthouse is a peak, and the Bibiki Bay leader ends at its way. Nothing new was found. Three low findings for compose stay open for the editors."
   }
  ],
  "findings": [
@@ -85,7 +140,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "hills.4 stands in the flank of the mountain hills.5",
@@ -110,6 +165,13 @@
       "hills.10",
       "hills.13"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "hills.4 and the mountain hills.5 no longer touch; each peak reads by itself, and all stay inside the outline"
     }
    ]
   },
@@ -143,6 +205,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the names on the sea have the same tone as before and stay faint; for the editors"
     }
    ]
   },
@@ -162,7 +231,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two cliff lines close the way to the southwest overlook",
@@ -186,6 +255,13 @@
       "wall-t582aa",
       "floor-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the walls stand well apart and the floor shows all the way to the overlook; compared with the lines of the finished map, no reached floor of the land is cut off any more"
     }
    ]
   },
@@ -204,7 +280,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-t83849 is not where the bank stops people",
@@ -227,6 +303,13 @@
       "ledge-t83849",
       "ledge-t7b5a6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t83849 stands at (701, 1104) to (708, 1105), where the walkable floor is broken, and the floor between it and ledge-t7b5a6 is open"
     }
    ]
   },
@@ -246,7 +329,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Bank lines do not match the places where people are stopped",
@@ -276,6 +359,13 @@
       "wall-26",
       "wall-27"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t0541c and ledge-tde5c1 start at their breaks, and wall-23 to wall-26 give the four breaks without a line theirs; the loose ends lint names are these lines' own"
     }
    ]
   },
@@ -294,7 +384,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Kibubu Lighthouse is drawn as a castle tower",
@@ -317,6 +407,13 @@
       "lighthouse",
       "lighthouse.ridge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the tower is gone; an outlined pointed peak without gold stands on the foot of the rock, as the game map draws it"
     }
    ]
   },
@@ -335,7 +432,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The Bibiki Bay arrow does not start at the way to Bibiki Bay",
@@ -359,6 +456,13 @@
       "khoonta-dunes",
       "water.sea"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader points into the mouth of the way at (812, 1224), where players go in, and crosses no cliff line. The label is far from the way and not where the game map prints it, but the leader makes the link clear, and the land north of the way is too narrow for an exit's type"
     }
    ]
   },
@@ -390,6 +494,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "floor-23 and floor-24 still have no thin sides, and the way to Bibiki Bay still ends in two blunt lines at x 781; for the editors"
     }
    ]
   },
@@ -420,6 +531,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the thin stepped outlines are still on the whole floor; for the editors"
     }
    ]
   }
