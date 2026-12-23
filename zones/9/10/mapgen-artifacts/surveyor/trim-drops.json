@@ -1,0 +1,120 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "halls",
+   "why": "the one floor of this map, at height 0: the round hall, the square rooms and the passages",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, the dome and upper walls over the halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223,
+      208,
+      300,
+      303
+     ],
+     "h": [
+      3,
+      21
+     ],
+     "why": "tops of wall mouldings, pillars and door frames at 4, 14 and 18 yalm or more, under one map unit deep, and the cornice ring of the dome: no stair or ramp goes up to any of them, the only floor is at 0"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      223,
+      232,
+      254,
+      304
+     ],
+     "h": [
+      -10,
+      30
+     ],
+     "why": "note north-rooms-only: past the warp zi9e at px (992, 928): the south half of the north passage, the round hall and the west arm"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      254,
+      240,
+      304,
+      304
+     ],
+     "h": [
+      -10,
+      30
+     ],
+     "why": "note north-rooms-only: the rest of the round hall, the east arm, the south passage and the south room"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      284,
+      208,
+      304,
+      239
+     ],
+     "h": [
+      -10,
+      30
+     ],
+     "why": "note north-rooms-only: the end of the north-east loop, past the warps z09e and z09g at px (1136, 864) and (1136, 928)"
+    },
+    {
+     "op": "drop",
+     "box": [
+      223,
+      232,
+      254,
+      304
+     ],
+     "h": [
+      -10,
+      30
+     ],
+     "why": "note north-rooms-only: past the warp zi9e at px (992, 928): the south half of the north passage, the round hall and the west arm"
+    },
+    {
+     "op": "drop",
+     "box": [
+      254,
+      240,
+      304,
+      304
+     ],
+     "h": [
+      -10,
+      30
+     ],
+     "why": "note north-rooms-only: the rest of the round hall, the east arm, the south passage and the south room"
+    },
+    {
+     "op": "drop",
+     "box": [
+      284,
+      208,
+      304,
+      239
+     ],
+     "h": [
+      -10,
+      30
+     ],
+     "why": "note north-rooms-only: the end of the north-east loop, past the warps z09e and z09g"
+    }
+   ]
+  }
+ ]
+}

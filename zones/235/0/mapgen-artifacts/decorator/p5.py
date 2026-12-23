@@ -1,0 +1,21 @@
+s=open('scratch/build.py').read()
+def r(a,b):
+    global s
+    assert a in s,a
+    s=s.replace(a,b)
+r("c=w['wall-te09bb']\n","c=w['wall-te09bb']+w['wall-22']+w['wall-21']\n")
+r("(520,1350),(578,1365)","(511,1341),(520,1350),(578,1365)")
+r("'truss-n.1',[(506,566)","'truss-n.1',[(501,561)")
+r("(369,1046)]","(364.5,1050.5)]")
+r("S=open('decor.svg').read()","import subprocess as _s\nS=_s.check_output(['git','show','d22a913:out/decor.svg'],text=True)")
+open('scratch/build.py','w').write(s)
+s=open('scratch/labels.py').read()
+r("[-150,124],'center'","[-196,124],'center'")
+r("(105,1281)","(330,1281)");r("wrap=235)","wrap=235,al='right')")
+r("(320,1795),note","(530,1795),al='right',note")
+r("(72,771),note","(310,771),al='right',note");r("leader=[(311,771)]","leader=[]")
+r("if leader:","if leader is not None:")
+r("(788,938),al='left'" if "(788,938)" in s else "(788,935),al='left'","(962,928),al='left'")
+r("so smaller and moved above the ring'","where no clear floor is large enough; so smaller, east along the street, with a leader into the plaza',leader=[]")
+r("'Firewater Circle',","'Firewater Circle',");r("'place.firewater','place',813,1050","'place.firewater','place',870,941")
+open('scratch/labels.py','w').write(s)
