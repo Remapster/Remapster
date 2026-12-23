@@ -32,6 +32,7 @@ from . import advance as A
 from . import config as C
 from . import debrief as DB
 from . import findings as F
+from . import osys
 from . import places as PL
 from . import review as R
 from . import run as U
@@ -95,7 +96,7 @@ def from_r0(doc):
 
 def load(z):
     try:
-        with open(os.path.join(z.root, FILE), encoding='utf-8') as fh:
+        with osys.reading(os.path.join(z.root, FILE)) as fh:
             return from_r0(json.load(fh))
     except FileNotFoundError:
         return {'format': FORMAT, 'zone': int(z.map), 'state': None, 'started': None, 'ended': None, 'maps': {}}
@@ -372,7 +373,7 @@ def close(zone, repo='.'):
     z, out, start = ZoneBundle(zone, repo), [], SN.now()
     if not os.path.exists(os.path.join(z.root, FILE)):
         raise SystemExit(f'zone {zone} has no run')
-    lock = lambda b: U._flock(os.path.join(b.root, 'run.lock'), wait=False)
+    lock = lambda b: U._flock(osys.run_lock(b.root), wait=False)
     try:
         with lock(z):                             # of the maps' runs only for a moment: the answers take minutes
             r = ZoneRun(zone, repo)
@@ -413,7 +414,7 @@ def run(zone, repo='.', person=True, **kw):
             if said:
                 print(said, flush=True)
         os.makedirs(z.root, exist_ok=True)
-        with U._flock(os.path.join(z.root, 'run.lock'), wait=False):
+        with U._flock(osys.run_lock(z.root), wait=False):
             return ZoneRun(zone, repo, **kw).go()
     except A.Stop as e:                           # held: every stop of the run itself ends in go
         hurried = [x for x in PL.look(repo)[PL.WAITING] if person and x.get('usage') and

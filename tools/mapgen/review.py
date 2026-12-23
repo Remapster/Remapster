@@ -36,6 +36,7 @@ import re
 import subprocess
 
 from . import notes as N
+from . import osys
 
 REVIEWS = 8                                 # reviews per loop (the owner, 2026-12-19; 3 before)
 FULL_REVIEWS = (0, REVIEWS - 1)             # r0 and the last: those that look at every drawn cell (looked.py)
@@ -176,7 +177,7 @@ def begin(bundle, by, why):
     if not os.path.exists(SN.path(bundle)) or debrief.closed(bundle):
         return start(bundle, by, why)
     try:
-        with run._flock(os.path.join(bundle.root, 'run.lock'), wait=False):      # not while the sweep packs it
+        with run._flock(osys.run_lock(bundle.root), wait=False):      # not while the sweep packs it
             loop = start(bundle, by, why)
             SN.set_state(bundle, 'review', end=None)
             return loop

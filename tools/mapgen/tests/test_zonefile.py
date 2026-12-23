@@ -133,9 +133,9 @@ class Ignored(unittest.TestCase):
             'renders/texturemap.webp', 'renders/a.webp', 'renders/map.png', 'renders/sub/map.webp', 'extract/renders/map.webp')
 
     def ignored(self, paths):
-        r = subprocess.run(['git', 'check-ignore', '--no-index', '--stdin'], cwd=REPO, input='\n'.join(paths),
-                           capture_output=True, text=True)
-        return set(r.stdout.split('\n')) - {''}
+        r = subprocess.run(['git', 'check-ignore', '--no-index', '--stdin'], cwd=REPO,
+                           input='\n'.join(paths).encode(), capture_output=True)            # bytes: \n stays \n on Windows
+        return set(r.stdout.decode().split('\n')) - {''}
 
     def test_game_data(self):
         paths = [f'zones/{at}/{name}' for at in ('239/0', '9/12', '9/101') for name in self.GAME]

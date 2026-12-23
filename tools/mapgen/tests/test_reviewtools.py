@@ -464,13 +464,19 @@ def crop(place, box, zoom, maps, out=None, **k):
     return 0, written, [], None
 cells.X.crop = crop
 cells.labels = lambda place: [('map', 'map'), ('roles', 'roles'), ('height:L0', 'height'), ('texture:L0', 'texture')]
-cells._init = lambda: None
-sys.exit(cells.picker(['blocks', *sys.argv[3:]]))
+def _init():
+    pass
+cells._init = _init
+if __name__ == '__main__':
+    sys.exit(cells.picker(['blocks', *sys.argv[3:]]))
 """
 
     def cut(self, bad, shade, *args):
         """`cells.py blocks` with ximap's crop made up: grey pictures of `shade`, and what `bad` says goes wrong."""
-        return subprocess.run([sys.executable, '-c', self.CUT, json.dumps(bad), str(shade), *args], capture_output=True,
+        path = os.path.join(self.box, 'skill', 'cut.py')     # a file: on Windows each worker process loads it again
+        with open(path, 'w') as fh:
+            fh.write(self.CUT)
+        return subprocess.run([sys.executable, path, json.dumps(bad), str(shade), *args], capture_output=True,
                               text=True, cwd=os.path.join(self.box, 'skill'))
 
     def shade(self, rel):

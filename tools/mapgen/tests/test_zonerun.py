@@ -14,7 +14,7 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import advance as A
-from tools.mapgen import cli, findings as F, places as PL, review as R, run as U, sandbox as S, session as SN
+from tools.mapgen import cli, findings as F, osys, places as PL, review as R, run as U, sandbox as S, session as SN
 from tools.mapgen import view as V, zonereview as Z, zonerun as ZR
 from tools.mapgen.brief import doors_section
 from tools.mapgen.bundle import Bundle
@@ -533,11 +533,11 @@ class Texts(Zone):
             self.assertFalse(ZR.is_zone('900'))                         # one to draw: as every zone with one map
 
 
-@unittest.skipUnless(os.name == 'posix', 'the places are flocks')
 class Queue(unittest.TestCase):
     """The tickets with 16 maps at once: threads stand for the maps, each with its own lock on its ticket."""
     def test_every_first_role_goes_before_a_second_one(self):
-        with tempfile.TemporaryDirectory() as root, mock.patch.object(PL, 'POLL', 0.01):
+        with tempfile.TemporaryDirectory() as root, \
+                mock.patch.object(PL, 'POLL', 0.2 if osys.WINDOWS else 0.01):     # there a lock is asked for again and again
             with open(os.path.join(root, 'local.settings.json'), 'w') as fh:
                 json.dump({'agentPlaces': os.path.join(root, 'agents'), 'maxAgents': 4}, fh)
             order, most, at_work, guard, t0 = [], [0], [0], threading.Lock(), time.time_ns()
@@ -554,13 +554,13 @@ class Queue(unittest.TestCase):
                             order.append((i, role))
                             at_work[0] += 1
                             most[0] = max(most[0], at_work[0])
-                        time.sleep(0.05)
+                        time.sleep(1 if osys.WINDOWS else 0.05)       # longer than all need to get in line
                         with guard:
                             at_work[0] -= 1
                         name = p.fh.name
                         p.close()
                         with contextlib.suppress(FileNotFoundError):
-                            os.remove(name)
+                            osys.remove(name)
                         if not crashed:
                             break
                         crashed, first = False, time.time_ns()

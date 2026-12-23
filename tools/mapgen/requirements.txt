@@ -1,8 +1,8 @@
 # The packages of mapgen, each with its version, so that every computer runs and draws the same. mg, mgpy (and through
 # them the sandboxes and xi) and the tests read this file; the version of Python is in python-version beside it.
 # A new version of one can change a drawing: compose the finished maps before and after. All of them anew, from the
-# eight that the code imports:
-#   echo numpy shapely scipy pillow pyyaml jsonschema lxml moderngl | tr ' ' '\n' |
+# eight that the code imports, and the time zones, which Windows has not (the reset of a usage limit names one):
+#   echo "numpy shapely scipy pillow pyyaml jsonschema lxml moderngl tzdata;sys_platform=='win32'" | tr ' ' '\n' |
 #     uv pip compile --universal --no-annotate --no-header --python-version "$(cat tools/mapgen/python-version)" -
 attrs==26.1.0
 glcontext==3.3.0
@@ -17,3 +17,4 @@ referencing==0.37.0
 rpds-py==2026.9.1
 scipy==1.18.1
 shapely==2.2.0
+tzdata==2026.6 ; sys_platform == 'win32'

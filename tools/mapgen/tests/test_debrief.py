@@ -1,6 +1,7 @@
 """SPEC 34: the history, the debrief at the end of a run and after a failed one, what brings a finished map back, and setup's
 record, with fake agents; the copy of a claude session with a stand-in for claude."""
 import json
+import ntpath
 import os
 import subprocess
 import sys
@@ -10,9 +11,10 @@ import time
 import unittest
 from unittest import mock
 
-from tools.mapgen import advance as A, archive, cli, config, debrief as D, history as H, notes as N, ops, places as PL
+from tools.mapgen import advance as A, archive, cli, config, debrief as D, history as H, notes as N, ops, osys, places as PL
 from tools.mapgen import review as R, run as U
 from tools.mapgen import sandbox as S, session as SN, zonereview as Z, zonerun as ZR
+from tools.mapgen.tests import standin
 from tools.mapgen.tests import test_review as TV
 from tools.mapgen.tests import test_run as TR
 from tools.mapgen.tests import test_zonerun as TZ
@@ -482,6 +484,7 @@ class Reading(unittest.TestCase):
                 D.read(bad)
 
     def test_clean(self):
+        box = os.path.abspath('/work/box').replace(os.sep, '/')                # with its drive on Windows
         for said, want in (('/work/box/out/a.svg in /work/box', 'out/a.svg in the folder'),
                            ('see /home/me/x.py, or C:\\Users\\me\\y', 'see [path], or [path]'),
                            ('session 01f58eb2-b063-4589-8c33-201ee02025ed', 'session [session]'),
@@ -494,7 +497,10 @@ class Reading(unittest.TestCase):
                            ('/mnt/c/Program Files (x86)/PlayOnline/x is', '[path] is'), ('C:\\Users\\Me Too\\x', '[path]'),
                            ('C:/Users/Me Too/x is 3/4', '[path] is 3/4'), ('the top-home-end, well-data', 'the top-home-end, well-data'),
                            ('F001: /svg/g[2]/path, 1/2 of out/data/x', 'F001: /svg/g[2]/path, 1/2 of out/data/x')):
-            self.assertEqual(H.clean(said, ('/work/box',)), want)
+            self.assertEqual(H.clean(said.replace('/work/box', box), ('/work/box',)), want)
+        with mock.patch.object(H.os, 'path', ntpath), mock.patch.object(H.os, 'sep', '\\'):
+            for at in ('C:\\work\\box\\', 'C:/work/box/', '/c/work/box/'):
+                self.assertEqual(H.clean(f'{at}out in {at[:-1]}', ('C:\\work\\box',)), 'out in the folder')
         self.assertIn('Do not quote the game', D.PROMPT)
 
     def test_an_entry_is_a_line_and_two_branches_keep_both(self):
@@ -656,7 +662,7 @@ class Zone(TZ.Zone):
 
         def free():                               # the debrief has the map's lock for moments only
             try:
-                with U._flock(os.path.join(b.root, 'run.lock'), wait=False):
+                with U._flock(osys.run_lock(b.root), wait=False):
                     if len(seen) == 1:
                         SN.start_run(b, 'cartographer', None)
                     return True
@@ -756,7 +762,6 @@ print(json.dumps(dict(result=json.dumps(dict(summary='Done.', issues=[])), is_er
 '''
 
 
-@unittest.skipUnless(os.name == 'posix', 'claude-p is launched through sh')
 class Fork(Base):
     def setUp(self):
         super().setUp()
@@ -764,9 +769,7 @@ class Fork(Base):
         os.makedirs(os.path.join(self.home, 'bin'))
         os.makedirs(os.path.join(self.home, 'projects', 'x'))
         exe = os.path.join(self.home, 'bin', 'claude')
-        with open(exe, 'w') as fh:
-            fh.write(FORK.replace('{python}', sys.executable).replace('{{', '{').replace('}}', '}'))
-        os.chmod(exe, 0o755)
+        standin.program(exe, FORK.replace('{python}', sys.executable).replace('{{', '{').replace('}}', '}'))
         p = mock.patch.dict(os.environ, {'PATH': os.path.join(self.home, 'bin') + os.pathsep + os.environ['PATH'],
                                          'CLAUDE_CONFIG_DIR': self.home})
         p.start()
@@ -846,6 +849,7 @@ class Fork(Base):
         with mock.patch.object(D, 'PLACE_WAIT', 60), self.assertRaises(A.Stop):
             D.debrief(self.b, [(self.b, D.ENDED)], [])
         stop.join()
+        busy.close()                              # before the folder goes: Windows removes no open file
 
     def test_when_it_cannot_be_asked(self):
         def why():

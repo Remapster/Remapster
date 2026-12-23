@@ -12,7 +12,7 @@ import os
 import tempfile
 import time
 
-from tools.mapgen import session as SN, ui, zonerun as ZR
+from tools.mapgen import osys, session as SN, ui, zonerun as ZR
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.imgio import atomic_write
 
@@ -58,7 +58,7 @@ def write_map(repo, key, roles=(), state='build', live=None, held=False, log=Non
     if live:
         LIVE[b.map] = live
     if held:
-        HELD.add(os.path.join(b.root, 'run.lock'))
+        HELD.add(osys.run_lock(b.root))
     return b
 
 
@@ -123,7 +123,7 @@ def busy():
                                         'maps': {m: {'state': s, 'since': ago(100), 'why': None} for m, s in maps.items()},
                                         'review': None})
     put(SN.path(z), {'format': SN.FORMAT, 'map': '900', 'repo': repo, 'state': 'build', 'roles': {}, 'steps': []})
-    HELD.add(os.path.join(z.root, 'run.lock'))
+    HELD.add(osys.run_lock(z.root))
     return repo
 
 

@@ -16,6 +16,8 @@ from types import SimpleNamespace
 import numpy as np
 from PIL import Image
 
+from tools.mapgen import osys
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 XIMAP = os.path.join(HERE, '..', 'agent', 'ximap.py')
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -47,7 +49,7 @@ def tile(folder, name, side=512, empty=(90, 90, 90)):
     whole, side_path = os.path.join(folder, f'{name}.webp'), os.path.join(folder, f'{name}.json')
     with Image.open(whole) as im:
         arr = np.asarray(im.convert('RGB'))
-    os.remove(whole)
+    osys.remove(whole)
     with open(side_path, encoding='utf-8') as fh:
         doc = json.load(fh)
     tiles, blank = [], []
@@ -62,7 +64,7 @@ def tile(folder, name, side=512, empty=(90, 90, 90)):
     doc['tiles'] = tiles
     if blank:
         doc['empty'] = {'colour': list(empty), 'tiles': blank}
-    os.remove(side_path)                          # agent-in's are read-only links
+    osys.remove(side_path)                        # agent-in's are read-only links
     with open(side_path, 'w', encoding='utf-8') as fh:
         json.dump(doc, fh)
 
@@ -991,7 +993,7 @@ class Windows(Base):
         self.assertEqual(rel_in(r'C:\Repo\zones\245\map1\drawing.svg', r'c:\repo'), 'zones/245/map1/drawing.svg')
         self.assertIsNone(rel_in(r'D:\work\cache\245\map1\gamemap.webp', r'C:\repo'))
         self.assertEqual(X.show_from(r'D:\work\cache\x.webp', r'C:\repo', ntpath), r'D:\work\cache\x.webp')
-        self.assertEqual(X.show_from(r'C:\repo\zones\x.svg', r'C:\repo', ntpath), r'zones\x.svg')
+        self.assertEqual(X.show_from(r'C:\repo\zones\x.svg', r'C:\repo', ntpath), 'zones/x.svg')
         self.assertTrue(X.same(r'C:\Work\Zones\245', r'c:\work\zones\245\.', ntpath))
 
     def test_another_drive_is_outside_not_a_crash(self):

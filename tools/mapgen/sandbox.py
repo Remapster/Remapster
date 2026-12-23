@@ -83,6 +83,7 @@ Roles never write feedback files: those are the editors' (SPEC 21).
 """
 import hashlib
 import json
+import logging
 import os
 import re
 import shutil
@@ -97,6 +98,8 @@ from . import osys
 from . import sandgit as SG
 from . import zonefile
 from .imgio import atomic_write, json_text
+
+log = logging.getLogger(__name__)
 
 SKILLS = '.claude/skills'
 PREVIOUS = 'previous'                       # old copies of the inputs: previous/r<k>/ per round, previous/<name> the last
@@ -537,10 +540,12 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', by=None)
         entry.update(changed_inputs=[], edits={}, saved={}, previous=None, zones=zones, remap=[])
         _write_manifest(target, manifest)
         if os.path.isdir(folder):                 # `--force`: a fresh start, with what it held in its history
-            SG.commit(folder, f'before r{k} starts over: what the sandbox held')
-            SG.hold(folder, _git_aside(bundle, R))
+            if SG.commit(folder, f'before r{k} starts over: what the sandbox held'):
+                SG.hold(folder, _git_aside(bundle, R))
+            elif SG.has_repo(folder) or not os.path.isdir(_git_aside(bundle, R)):     # else a fresh start committed it, and was stopped
+                _keep(bundle, R, folder)
         _remove(folder)
-        os.rename(target, folder)
+        osys.rename(target, folder)
     else:
         _unlock(target)
         changed, edits, old_walls = _sync(bundle, R, folder, target, placed, base, k - 1, css, repo, zones, st, same)
@@ -612,6 +617,21 @@ def _git_aside(bundle, R):
     return os.path.join(bundle.root, f'.{R.folder}.git')
 
 
+def _keep(bundle, R, folder):
+    """Set a sandbox aside whole, its repository with it, when what it holds could not be committed (a git that was killed
+    leaves an index.lock): `agent-in --force` deletes no work that is nowhere else. The fresh sandbox gets a new repository."""
+    from . import session as SN
+    n = 1
+    while os.path.exists(kept := os.path.join(bundle.root, f'{R.folder}.not-committed-{n}')):
+        n += 1
+    osys.rename(folder, kept)
+    what = f'what the {R.name}\'s sandbox held could not be committed before it started over: it is kept, whole, in {kept}'
+    log.warning(what)
+    doc = SN.load(bundle)
+    doc.setdefault('warnings', []).append({'at': SN.now(), 'what': what})
+    SN.save(bundle, doc)
+
+
 def _moved_on(staging, placed, had):
     """Whether what would be placed differs from what the manifest `had` lists."""
     return had is None or any(rel != 'round.json' and (had.get(rel) or {}).get('sha') != sha(os.path.join(staging, rel))
@@ -621,7 +641,7 @@ def _moved_on(staging, placed, had):
 def _remove(folder):
     if os.path.exists(folder):
         _unlock(folder)
-        shutil.rmtree(folder)
+        osys.rmtree(folder)
 
 
 def _refuse_unlisted(bundle, R, folder):
@@ -738,7 +758,7 @@ def _copy_old(src, dst):
     """A writable copy of `src` at `dst`, whatever was there."""
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if os.path.lexists(dst):
-        os.remove(dst)
+        osys.remove(dst)
     shutil.copyfile(src, dst)
     os.chmod(dst, 0o644)
 
@@ -829,7 +849,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
     for name in LEGACY:                           # the checks' files from before 2026-12-19: verify would refuse them
         p = os.path.join(folder, name)
         if os.path.isfile(p):
-            os.remove(p)
+            osys.remove(p)
     if st.get('undo_round') != last:              # that refresh's run was recorded after all
         st.update(undo={}, undo_round=last)
     ours, yours = st.setdefault('placed', {}), st.setdefault('saved', {})
@@ -862,7 +882,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
             keep_mine(f'{PREVIOUS}/{rel}', rel)
             keep_mine(f'{PREVIOUS}/r{base}/{rel}', rel)
             if was and os.path.isfile(rk) and sha(rk) != was:             # the copy of the last run's file, worked on
-                os.remove(rk)
+                osys.remove(rk)
                 if os.path.isfile(prev) and sha(prev) == was:
                     _copy_old(prev, rk)
         if keep and was != (sha(new) if rel in placed else None):
@@ -872,14 +892,14 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
             if was and os.path.exists(rk):
                 _copy_old(rk, prev)
             elif os.path.isfile(prev):
-                os.remove(prev)
+                osys.remove(prev)
         elif keep:                                # as the last run saw it
             for stale in (prev, rk):
                 if os.path.isfile(stale):
-                    os.remove(stale)
+                    osys.remove(stale)
         if rel not in placed:
             if os.path.exists(cur):
-                os.remove(cur)
+                osys.remove(cur)
         elif not os.path.exists(cur) or sha(cur) != sha(new) or os.stat(cur).st_nlink > 1:
             if rel == 'walls.svg' and os.path.exists(cur) and rel not in yours and sha(cur) != sha(new):
                 old_walls = prev if os.path.exists(prev) and sha(prev) == sha(cur) else os.path.join(staging, 'walls.old.svg')
@@ -934,7 +954,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
         if R.name == REVIEWER:                    # each review writes its own findings and report
             if os.path.exists(p) and not same:
                 _keep_out(folder, name, last)
-                os.remove(p)
+                osys.remove(p)
             continue
         z = os.path.join(bundle.zone, name)
         known, at = SN.baseline(bundle, R.name, name)
@@ -951,7 +971,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
                 elif name in undo and os.path.exists(p):          # stopped before it was removed
                     set_aside(name, p)
                 if name in undo and os.path.exists(p):            # later it is the agent's, written again on purpose
-                    os.remove(p)
+                    osys.remove(p)
                 mine = f'; yours is {kept[name]}' if name in kept else ''
                 edits[name] = (f'{name} (an editor deleted it in zones/ since your last run, so out/{name} is gone '
                                f'too{mine}; nothing puts it back unless you write it again)')
@@ -994,7 +1014,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
     p = os.path.join(folder, 'out', REPLIES)
     if os.path.exists(p) and sha(p) == (SN.last_run(bundle, R.name) or {}).get('replies_taken'):
         _keep_out(folder, REPLIES, last)          # they are in findings.json: the next round's answers are new
-        os.remove(p)
+        osys.remove(p)
     SN.save_refresh_state(bundle, R.name, st)
     return changed, edits, old_walls
 
@@ -1168,7 +1188,7 @@ def _index_cells(bundle, folder, workers):
                     if not re.fullmatch(r'(map|roles|sheet|gamemap|height\..+|texture\..+)\.(webp|json)', n):
                         rel = os.path.relpath(os.path.join(d, n), folder).replace(os.sep, '/')
                         _keep_beside(os.path.join(d, n), folder, f'{PREVIOUS}/{SN.tag(last)}/{rel}')
-            shutil.rmtree(here)
+            osys.rmtree(here)
     ok, line = _cells_py(bundle, folder, workers, '--index')
     try:
         now = json.loads(_read(os.path.join(root, 'index.json'))).get('drawn')
@@ -1213,7 +1233,7 @@ def _cut_cells(bundle, folder, workers):
                 if n not in was['files'] if 'files' in was else not n.endswith(('.webp', '.json')):
                     rel = os.path.relpath(os.path.join(d, n), folder).replace(os.sep, '/')
                     _keep_beside(os.path.join(d, n), folder, f'{PREVIOUS}/{SN.tag(last)}/{rel}')
-        shutil.rmtree(os.path.join(root, c))
+        osys.rmtree(os.path.join(root, c))
     changed = changed_cells(prev, now_map) if os.path.exists(prev) else []
     state['cells'] = changed
     if not folders() or drawn is None or was.get('of') != state['of']:
@@ -1243,13 +1263,13 @@ def _cut_cells(bundle, folder, workers):
         if todo == 'all' or c in todo:            # cut again, or nothing is drawn there now
             drop(c)
         elif os.path.exists(os.path.join(root, c, 'before.webp')):     # mg cut these until 2026-12-20; now stale
-            os.remove(os.path.join(root, c, 'before.webp'))
+            osys.remove(os.path.join(root, c, 'before.webp'))
     if not todo:
         if was.get('map') != state['map'] or was.get('prev') != state['prev']:      # they show this map too
             atomic_write(made, json_text({**was, **state}))
         return 'no cell to cut again: the cell pictures stand', tell(), True
     if os.path.exists(made):                      # until this cut is through
-        os.remove(made)
+        osys.remove(made)
     ok, line = _cells_py(bundle, folder, workers, *(['--cells', *todo] if todo != 'all' else []))
     if not ok:
         return f'the cell pictures failed (the reviewer can run skill/cells.py itself): {line}', tell(), False
@@ -1560,7 +1580,7 @@ def clear_torn(folder):
         for name in files:
             if re.search(r'.\.tmp\d+$', name):
                 os.chmod(d, 0o755)
-                os.remove(os.path.join(d, name))
+                osys.remove(os.path.join(d, name))
 
 
 def verify(folder, repo='.', pin=True, man=None, role=None):

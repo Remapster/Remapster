@@ -125,7 +125,7 @@ def renew(b, again=lambda: True, retry=None):
         return said
     if broken(b):
         out = [said] if said else []
-        with _flock(os.path.join(b.root, 'run.lock'), wait=False):
+        with _flock(osys.run_lock(b.root), wait=False):
             if broken(b):                         # else another `mg run` was first
                 out.append(f'{b.map}: the debrief of its last run broke; it is tried again before the new run')
                 (retry or _once_more)(b, out)
@@ -619,7 +619,7 @@ def commit_left(main):
     from .run import _flock
     out = []
     if SN.load(main).get('uncommitted'):
-        with contextlib.suppress(A.Stop), _flock(os.path.join(main.root, 'run.lock'), wait=False):      # else that one does it
+        with contextlib.suppress(A.Stop), _flock(osys.run_lock(main.root), wait=False):      # else that one does it
             _commit_ready(main, out)
     return '\n'.join(out) or None
 
@@ -662,7 +662,7 @@ def _alone(b, main, wait=0):
         ok = b.map == main.map
         while not ok:
             try:
-                held.enter_context(_flock(os.path.join(b.root, 'run.lock'), wait=False))
+                held.enter_context(_flock(osys.run_lock(b.root), wait=False))
                 ok = True
             except A.Stop:
                 if time.time() >= end:
@@ -839,7 +839,7 @@ def _go_on(main, units, out):
                     SN.step(b, 'debrief', plan['t0'], ok=True, cost_usd=u['cost_usd'], sessions=d['asked'],
                             from_reports=d['asked'] - d['answered'], part=d['part'], s=u['s'])
                 SN.put(b, debrief={**d, 'end': SN.now()})
-    os.remove(ready)
+    osys.remove(ready)
     n = collections.Counter(i['severity'] for i in x['issues'])
     out.append(f'debrief: {x["sessions"]} sessions in {x["seconds"]:.0f} s, ${x["cost_usd"]:.2f}'
                + (f', {x["from_reports"]} of them from the reports ({"; ".join(plan["not_asked"])})' if x['from_reports'] else '')
@@ -900,7 +900,7 @@ def close(b, out):
     if not os.path.exists(SN.path(b)):
         raise SystemExit(f'{b.map} has no run')
     try:
-        with _flock(os.path.join(b.root, 'run.lock'), wait=False):
+        with _flock(osys.run_lock(b.root), wait=False):
             _commit_ready(b, out)
             if closed(b) and not broken(b):
                 out.append(f'{b.map}: its run is over already')

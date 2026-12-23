@@ -1,6 +1,6 @@
 """One step of a map's run (SPEC 29, tooling plan B.4): from the end of one agent to the start of the next. `mapgen run`
 and `mapgen wait` (run.py) drive it with role sessions mg launches itself; `mapgen advance <map> [--done ROLE]` is the
-same step for a coordinator that starts the agents by hand (the fallback, the only way on Windows). In order:
+same step for a coordinator that starts the agents by hand (the fallback). In order:
 
 1. The agent in flight, if any (the role whose last agent-in in the run log has no agent-out, accept or agent-time
    line after it), once it has finished: its done file (`<run>/sessions/<role>.done`, the launcher's) is there, or
@@ -152,7 +152,7 @@ def _clear_torn(bundle):
         for name in files:
             m = re.search(r'.\.tmp(\d+)$', name)
             if m and (int(m[1]) == os.getpid() or osys.started(int(m[1])) is None):
-                os.remove(os.path.join(d, name))
+                osys.remove(os.path.join(d, name))
 
 
 def _several(bundle, repo):

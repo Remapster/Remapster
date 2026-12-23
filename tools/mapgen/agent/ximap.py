@@ -218,9 +218,9 @@ def same(a, b, pm=os.path):
 
 
 def show_from(path, base, pm=os.path):
-    """A path as people read it: relative to `base` when it lies there, else in full."""
+    """A path as people read it: relative to `base`, with / between names, when it lies there, else in full."""
     rel = rel_in(path, base, pm)
-    return path if rel is None else rel.replace('/', pm.sep)
+    return path if rel is None else rel
 
 
 def safe_output():

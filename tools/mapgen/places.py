@@ -7,7 +7,8 @@ of a dead owner and counts for nothing, so a run or session that crashed or was 
 The waiting run holds its own; when it starts the session, the session's shell takes the lock over (run.ClaudeP.launch)
 and has it until the session ends. A session that ends well removes its ticket. Of one that crashed the ticket stays, and
 keeps the place for that run's retry for GRACE seconds: longer than `mapgen wait` takes to start it, and not for ever when
-nobody does. Tickets are read and written under one short lock, the folder's `lock`.
+nobody does. Tickets are read and written under one short lock, the folder's `lock`; on Windows,
+where no lock can be inherited, the session's process also takes the ticket over under it.
 
 The tickets of retries come before all others, in the order of the crashes. A copy that the debrief asks (debrief.py) has a ticket
 like any role agent: first come, first served.
@@ -51,8 +52,8 @@ def _scan(top):
     for name in sorted(os.listdir(top)):
         if not name.endswith('.json'):
             continue
-        path = os.path.join(top, name)
-        with contextlib.suppress(FileNotFoundError), open(path, 'r+', encoding='utf-8') as fh:      # just ended well
+        path, gone = os.path.join(top, name), False
+        with contextlib.suppress(FileNotFoundError), osys.updating(path) as fh:      # just ended well
             try:
                 x = json.load(fh)
             except ValueError:
@@ -67,7 +68,10 @@ def _scan(top):
                 fh.write(json.dumps(x))
                 out.append({**x, 'state': KEPT, 'name': _name(x['ended'], True), 'file': path})
             else:
-                os.remove(path)
+                gone = True
+        if gone:                                  # when it is closed: under _mutex nobody takes it meanwhile
+            with contextlib.suppress(FileNotFoundError):
+                osys.remove(path)
     return out
 
 
@@ -87,7 +91,7 @@ def _drop(top, root):
     """When the crashed session of the run ended, its kept ticket removed; None without one. Under _mutex."""
     for x in _scan(top):
         if x['state'] == KEPT and x.get('root') == root:
-            os.remove(x['file'])
+            osys.remove(x['file'])
             return x['ended']
     return None
 
@@ -132,7 +136,7 @@ class Place:
         with _mutex(top):
             ended = _drop(top, about.get('root')) if first else None
             self.name = f'{_name(ended or first or queued or time.time_ns(), bool(first))}-{os.getpid()}.json'
-            self.fh = open(os.path.join(top, self.name), 'w+', encoding='utf-8')
+            self.fh = osys.creating(os.path.join(top, self.name))      # the session may end, and take it away, before we let go
             osys.grab(self.fh)
             self._put(state=WAITING, since=time.time(), pid=os.getpid())
 

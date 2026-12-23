@@ -695,7 +695,7 @@ def cmd_findings(a):
         print(f'{f["id"]} box {" ".join(str(round(v)) for v in f["box"])} ({" ".join(f["cells"])}), zoom {zoom}: '
               f'{(f["text"] or "")[:80]}')
         for path, _, label in written:
-            print(f'  {os.path.relpath(path, BOX)}')
+            print(f'  {os.path.relpath(path, BOX).replace(os.sep, "/")}')
         for label, why in miss:
             print(f'  {label}: not available: {why}')
     return 0
@@ -720,7 +720,7 @@ def cmd_before(a):
         img = X.rsvg(X.viewport(text, (x, y, x + 3 * X.CELL, y + 3 * X.CELL), (side, side)), (side, side))
         path = os.path.join(out, f'{name(c, r)}.webp')
         img.convert('RGB').save(path, 'WEBP', lossless=True)
-        print(os.path.relpath(path, BOX))
+        print(os.path.relpath(path, BOX).replace(os.sep, '/'))
     return 0
 
 

@@ -19,7 +19,7 @@ from PIL import Image
 from scipy import ndimage
 from shapely.geometry import box
 
-from tools.mapgen import compose, draw as D, imgio, svgread as SR
+from tools.mapgen import compose, draw as D, imgio, osys, svgread as SR
 from tools.mapgen.bundle import Bundle, feature, zone_dir
 from tools.mapgen.frame import ZONES_DIR
 from tools.mapgen.tests import soup
@@ -127,7 +127,7 @@ class TempRepo:
         link(os.path.join(REPO, '.claude'), os.path.join(self.root, '.claude'))
 
     def __exit__(self, *exc):
-        shutil.rmtree(self.root)
+        osys.rmtree(self.root)                # on Windows a process that was just ended has its files a moment longer
 
     def bundle(self, drawing, heights, decor=None, theme='town', labels=None, folder=None):
         b = Bundle(KEY, repo=self.root)

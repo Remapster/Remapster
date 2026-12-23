@@ -18,6 +18,8 @@ import shutil
 import subprocess
 import time
 
+from . import osys
+
 log = logging.getLogger(__name__)
 
 GIT = '.git'
@@ -136,14 +138,14 @@ def log_lines(folder, n=20):
 def hold(folder, aside):
     """Set the sandbox's repository aside (`aside`, beside the sandbox) while `agent-in --force` replaces the folder."""
     if has_repo(folder) and not os.path.exists(aside):
-        shutil.move(os.path.join(folder, GIT), aside)
+        osys.rename(os.path.join(folder, GIT), aside)
 
 
 def put_back(aside, folder):
     """The repository set aside, into the sandbox that has none: after the fresh start, or after one that was
     stopped half way (the history is never lost to it)."""
     if os.path.isdir(aside) and os.path.isdir(folder) and not os.path.lexists(os.path.join(folder, GIT)):
-        shutil.move(aside, os.path.join(folder, GIT))
+        osys.rename(aside, os.path.join(folder, GIT))
 
 
 def history_names(folder):

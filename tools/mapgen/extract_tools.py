@@ -1527,12 +1527,12 @@ def trim_main(argv=None):
         source = edit_source(b, path, a.file)
     trim = read_file(source)
     if a.action == 'show':
-        print(f'trim: {path}')
+        print(f'trim: {X.slashes(path)}')
         print(show(trim, a.args[0] if a.args else None))
         return 0
     if a.action == 'validate':
         errs = check_trim(trim)
-        print(f'trim: {path}')
+        print(f'trim: {X.slashes(path)}')
         print('\n'.join(errs) if errs else 'valid')
         return 1 if errs else 0
     if a.action == 'restore':
@@ -1545,7 +1545,7 @@ def trim_main(argv=None):
         except (IndexError, ValueError) as e:
             raise SystemExit(f'{a.action}: missing or bad arguments ({e}); see --help') from None
     errs = check_trim(new)
-    print(f'trim: {path}' + ('' if source == path else f' (not there yet: starting from {source})'))
+    print(f'trim: {X.slashes(path)}' + ('' if source == path else f' (not there yet: starting from {source})'))
     print(diff_text(trim, new))
     if errs:
         print('not written, the result does not check:\n' + '\n'.join(f'  {e}' for e in errs))
