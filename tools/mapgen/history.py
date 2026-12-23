@@ -41,7 +41,7 @@ ABOUT = ('What earlier sessions of your role did on this map, the oldest first. 
          'the editors\' feedback and what you see yourself rank above it.')
 # of an entry, what a role gets
 FOR_ROLES = ('date', 'outcome', 'rounds', 'summary', 'happened', 'choices', 'worked', 'why', 'report', 'handoff')
-EMAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
+EMAIL = re.compile(r'(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
 SESSION = re.compile(r'\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b|\bagent-[0-9a-f]{8,}\b', re.I)
 TOPS = ('home|root|tmp|Users|mnt|media|var|opt|usr|srv|run|etc|private|Volumes|data|work|workspaces?|app|build|dev|proc|nix|snap|'
         'cygdrive|Library|Applications')
@@ -62,6 +62,18 @@ def _spellings(path):
     return {path, drive + rest, f'/{drive[0].lower()}{rest}'} if drive[1:] == ':' else {path}
 
 
+def anonymous(text, ids=()):
+    """The text without email addresses and session ids; `ids` as in `clean`."""
+    text = text.encode('utf-8', 'replace').decode('utf-8')
+    for what, by in ((EMAIL, '[email]'), (SESSION, '[session]')):
+        text = what.sub(by, text)
+    for x in ids:
+        text = text.replace(x, '[session]')
+        if re.fullmatch(r'[0-9a-f-]{12,}', x):
+            text = re.sub(rf'(?<!\w){x[:8]}(?!\w)', '[session]', text)
+    return text
+
+
 def clean(v, folders=(), ids=()):
     """The text, or every text in the value, as it may stand in git: `folders` (a sandbox, the checkout) cut from the paths in
     it, and no other path of the computer, email address or session id. `ids`: those of the run's own sessions and agents, of
@@ -74,14 +86,7 @@ def clean(v, folders=(), ids=()):
         return v
     for d in sorted({x for d in folders if d for x in _spellings(os.path.abspath(d))}, key=len, reverse=True):
         v = v.replace(d + (os.sep if os.sep in d else '/'), '').replace(d, 'the folder')
-    v = v.encode('utf-8', 'replace').decode('utf-8')
-    for what, by in ((EMAIL, '[email]'), (SESSION, '[session]')):
-        v = what.sub(by, v)
-    for x in ids:
-        v = v.replace(x, '[session]')
-        if re.fullmatch(r'[0-9a-f-]{12,}', x):
-            v = re.sub(rf'(?<!\w){x[:8]}(?!\w)', '[session]', v)
-    return PATH.sub('[path]', v)
+    return PATH.sub('[path]', anonymous(v, ids))
 
 
 def _untraced(v):

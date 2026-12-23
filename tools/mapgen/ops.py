@@ -22,6 +22,7 @@ import sys
 import tempfile
 
 from . import advance as A
+from . import artifacts as AF
 from . import config as C
 from . import downloads as D
 from . import history as H
@@ -470,6 +471,8 @@ def _unexplained(bundle, repo, paths):
                     fh.write(_head(repo, path) or b'<svg/>')
                 if not hand_work(was, repo):
                     continue
+        elif how == 'D' and name.startswith(f'{AF.FOLDER}/'):
+            continue
         elif how == 'D' and any(fnmatch.fnmatch(name, n) for n in made(bundle)):
             continue
         elif how == 'M' and name == F.FILE:
@@ -527,12 +530,15 @@ def fresh(bundle, by, repo='.', force=False):
     mine, empty = H.mark_zone_fresh(bundle, by)
     if empty:
         out.append('history: every map of the zone was made fresh, so the zone reviewer starts without its own too')
+    if AF.fresh(bundle):
+        out.append(f'removed: {AF.FOLDER}/, the roles\' files of earlier runs (git has them)')
     shutil.rmtree(bundle.extract, ignore_errors=True)             # the replay of the trim that went
     kept = sum(len(N.notes(bundle, r)) for r in N.NOTE_ROLES)
     out.append(f'kept: {kept} remarks of the editors and {len(doc["findings"])} findings'
                + (f', and map.svg for the hand work in it ({", ".join(hand)})' if hand else ''))
     try:
-        c = A.commit(bundle, 'fresh run: the outputs and status files removed', repo, [os.path.relpath(mine, repo)] if mine else [])
+        c = A.commit(bundle, 'fresh run: the outputs and status files removed', repo,
+                     ([os.path.relpath(mine, repo)] if mine else []) + AF.fresh_zone(bundle))
     except A.Stop as e:
         raise SystemExit('\n'.join([*out, str(e)])) from None
     return out + ([f'committed: {c}'] if c else []) + [f'next: `mapgen run {bundle.map}`']

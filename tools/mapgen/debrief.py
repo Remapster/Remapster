@@ -43,6 +43,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from . import advance as A
+from . import artifacts as AF
 from . import config as C
 from . import cost
 from . import history as H
@@ -172,9 +173,7 @@ def run_id(b):
     """When the run began, its name in the history. For one that began before run.json said so: its first agent-in or step."""
     doc = SN.load(b)
     if not doc.get('started'):
-        first = [x['runs'][0]['start'] for x in doc.get('roles', {}).values() if x.get('runs')] + \
-            [x['start'] for x in doc.get('steps', [])]
-        SN.put(b, started=min(first, default=SN.now()))
+        SN.put(b, started=AF.began(doc) or SN.now())
     return SN.load(b)['started']
 
 
@@ -700,6 +699,11 @@ def debrief(main, units, out, how=ENDED, why=None, run=None, tell=lambda asked, 
                 x = SN.load(b).get('debrief') or {}
                 if ok and (b.map == main.map or x.get('state') in (DUE, RUNNING)):
                     SN.put(b, debrief={**x, 'how': its, 'state': _after(its, how), 'end': SN.now(), 'error': f'{type(e).__name__}: {e}'})
+        try:
+            _collect_all(main, units, how, out)
+        except (Exception, SystemExit) as e:
+            out.append(f'{AF.FOLDER} not committed: {type(e).__name__}: {e}')
+            log.info(out[-1])
         return None
 
 
@@ -806,6 +810,29 @@ def _debrief(main, units, out, how, why, run, tell, wait):
     return _go_on(main, units, out)
 
 
+def _to_commit(main, paths, how):
+    """Note them in run.json, for `_commit_ready`, with those an earlier commit could not take."""
+    had = (SN.load(main).get('uncommitted') or {}).get('paths', [])
+    SN.put(main, uncommitted={'paths': sorted({*had, *(os.path.relpath(p, main.repo).replace(os.sep, '/') for p in paths)}),
+                              'what': ' of the failed run' if how == FAILED else ''})
+
+
+def _collect(b, how, out, at=None, step=None):
+    """What the roles made and the run's record (artifacts.py): [the folder to commit], [] when there is none."""
+    folder, said = AF.collect(b, how, at, step)
+    out += said
+    return [folder] if folder else []
+
+
+def _collect_all(main, units, how, out):
+    """The same after a debrief that broke, for every unit, committed."""
+    with A._committing(main.repo):
+        paths = [p for b, its in units for p in _collect(b, its, out)]
+        if paths:
+            _to_commit(main, paths, how)
+    _commit_ready(main, out)
+
+
 def _go_on(main, units, out):
     """Write what <run>/debrief/entries.json has ready: the entries, the commit, how far they reach. All of it may be there
     already. Returns `debrief`'s, or None when nothing was ready."""
@@ -823,9 +850,13 @@ def _go_on(main, units, out):
             H.add(of(h['map']), h['role'], h['entry'])
         H.add_issues(int(zone), x, main.repo)
         paths = [H.issues_path(zone, main.repo), *(H.path(of(h['map']), h['role']) for h in plan['histories'])]
-        had = (SN.load(main).get('uncommitted') or {}).get('paths', [])
-        SN.put(main, uncommitted={'paths': sorted({*had, *(os.path.relpath(p, main.repo).replace(os.sep, '/') for p in paths)}),
-                                  'what': ' of the failed run' if x['outcome'] == FAILED else ''})
+        for u in plan['units']:
+            b, d = of(u['map']), u['debrief']
+            if SN.load(b).get('started') == u['run']:     # else it has begun a new run since
+                paths += _collect(b, d['how'], out, SN.stamp(plan['t0'] + x['seconds']),
+                                  {'step': 'debrief', 'start': SN.stamp(plan['t0']), 's': u['s'], 'ok': True, 'cost_usd': u['cost_usd'],
+                                   'sessions': d['asked'], 'from_reports': d['asked'] - d['answered'], 'part': d['part']})
+        _to_commit(main, paths, x['outcome'])
     _commit_ready(main, out)
     for u in sorted(plan['units'], key=lambda u: u['map'] == main.map):
         b, d = of(u['map']), u['debrief']
