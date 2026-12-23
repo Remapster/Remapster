@@ -1,0 +1,32 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave, one level of floor under a rock roof",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock roof over the caves and tunnels"
+    },
+    {
+     "op": "cut",
+     "above": 1.5,
+     "box": [
+      204.9,
+      291,
+      210.2,
+      294.2
+     ],
+     "why": "the low roof of the small side tunnel east of the pool cave, under 3 yalms over its floor"
+    }
+   ]
+  }
+ ]
+}
