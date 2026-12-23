@@ -166,8 +166,11 @@ def regress(maps, client):
 def print_next(bundle):
     """`mapgen next`: the step that comes next on the map, why, and its commands (SPEC 27)."""
     from . import advance
+    from .run import said_stopped
     n = advance.next_step(bundle)
     print(f'{bundle.map}: next: {n["step"]} ({n["why"]})')
+    if said := said_stopped(bundle):
+        print(f'  {said}')
     if n.get('errors'):
         print('  errors:')
         print('\n'.join(f'    - {e}' for e in n['errors']))
@@ -294,6 +297,7 @@ def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
     from . import downloads
+    os.environ.pop('MSYS2_ARG_CONV_EXCL', None)   # of gitbash.sh, for this start only: the sessions' Git Bash goes on as usual
     downloads.use()                               # the downloaded rsvg-convert first, for mg and what it starts
     if argv[:1] == ['install']:
         return downloads.main(argv[1:])

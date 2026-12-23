@@ -728,7 +728,7 @@ class Loops(Base):
                       self.message('reviewer', 2))
 
     def test_two_maps_commit_in_one_checkout(self):
-        """Another git's index.lock is waited for; one that stays stops the run with git's words."""
+        """Another git's index.lock is waited for; one that stays stops the run, and its first line says what to do."""
         lock = os.path.join(self.root, '.git', 'index.lock')
         with open(os.path.join(self.b.zone, 'trim.json'), 'w') as fh:
             fh.write(TRIM)
@@ -740,7 +740,9 @@ class Loops(Base):
             fh.write(TRIM + ' ')
         with mock.patch.object(A.time, 'sleep'), self.assertRaises(A.Stop) as e:
             A.commit(self.b, 'x', self.root)
-        self.assertIn('index.lock', str(e.exception))
+        first, words = str(e.exception).split('\n', 1)
+        self.assertRegex(first, 'index.lock is still there.*When no git is at work in this checkout, delete that file and run this again')
+        self.assertIn('index.lock', words)
         os.remove(lock)
 
     def test_by_hand(self):
@@ -905,7 +907,13 @@ class LightSteps(Base):
         U.stop(self.b)
         with self.assertRaises(A.Stop), A.light(lock)():
             self.fail('it went on')
-
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            cli.print_next(self.b)
+        self.assertIn(f'the run was stopped on purpose; `mapgen run {self.b.map}` goes on', out.getvalue())
+        os.remove(U._stopped(self.b))
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            cli.print_next(self.b)
+        self.assertNotIn('stopped on purpose', out.getvalue())
 
 
 LIGHT = """import sys

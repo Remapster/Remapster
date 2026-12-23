@@ -279,6 +279,27 @@ class Locks(Base):
             fh.flush()
             self.assertEqual(ui.url(lock), 'http://127.0.0.1:1/')
 
+    def test_a_slow_first_start_on_windows_is_waited_for(self):
+        """There uv first makes an environment for the server. One that has ended is not waited for."""
+        clock, up, alive = [0.0], [44.0], [True]
+
+        def sleep(s):
+            clock[0] += s
+        with unittest.mock.patch.object(ui, 'paths', return_value=(os.path.join(self.repo, 'l'), self.listed, 'log')), \
+                unittest.mock.patch.object(ui, 'url', side_effect=lambda lock: 'there' if clock[0] >= up[0] else None), \
+                unittest.mock.patch.object(ui.time, 'time', side_effect=lambda: clock[0]), \
+                unittest.mock.patch.object(ui.time, 'sleep', side_effect=sleep), \
+                unittest.mock.patch.object(osys, 'spawn', return_value=unittest.mock.Mock(pid=1)), \
+                unittest.mock.patch.object(osys, 'started', side_effect=lambda pid: 'x' if alive[0] else None), \
+                unittest.mock.patch.object(osys, 'WINDOWS', True):
+            self.assertEqual(ui.ensure(self.repo), ('there', True))
+            clock[0], alive[0] = 0.0, False
+            self.assertEqual(ui.ensure(self.repo), (None, True))
+            self.assertLess(clock[0], 1)
+            with unittest.mock.patch.object(osys, 'WINDOWS', False):       # elsewhere as before
+                self.assertEqual(ui.ensure(self.repo), (None, True))
+                self.assertAlmostEqual(clock[0], ui.WAIT, delta=0.2)
+
 
 def run(role, k, start, end=None, wall=None, why='build'):
     return {'round': k, 'why': why, 'start': start, 'end': end, 'wall_s': wall, 'launched': 'claude-p'}

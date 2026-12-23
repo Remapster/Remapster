@@ -263,10 +263,14 @@ class Sizes(Base):
         repo = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, repo)
         self.put('MANIFEST.txt', '# role: decorator\n')
-        with open(os.path.join(repo, 'mg'), 'w') as fh:
-            fh.write('#!/bin/sh\necho "$@" > "%s/args.txt"\nmkdir -p "%s/preview"\ncp "%s/out/drawing.svg" '
-                     '"%s/preview/map.svg"\necho geometry check: 0 errors\n' % ((self.dir,) * 4))
-        os.chmod(os.path.join(repo, 'mg'), 0o755)
+        with open(os.path.join(repo, 'mg.py'), 'w', encoding='utf-8') as fh:
+            fh.write('import os, shutil, sys\nos.chdir(%r)\nopen("args.txt", "w").write(" ".join(sys.argv[1:]))\n'
+                     'os.makedirs("preview", exist_ok=True)\nshutil.copyfile("out/drawing.svg", "preview/map.svg")\n'
+                     'print("geometry check: 0 errors")\n' % self.dir)
+        with open(os.path.join(repo, 'mg.cmd' if os.name == 'nt' else 'mg'), 'w', encoding='utf-8') as fh:
+            fh.write(f'@"{sys.executable}" "%~dp0mg.py" %*\n' if os.name == 'nt' else
+                     f'#!/bin/sh\nexec "{sys.executable}" "{repo}/mg.py" "$@"\n')
+        os.chmod(fh.name, 0o755)
         self.put(os.path.join('out', 'drawing.svg'), PX_DRAWING)
         self.run_x('crop', '900', '0', 'H-8', 'H-8', '--maps', 'map', code=X.ALL_MISSING)   # no repository named
         self.assertIn('through the sandbox', self.err)

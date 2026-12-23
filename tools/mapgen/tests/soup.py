@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from tools.mapgen import bake, collision, reach
+from tools.mapgen import bake, collision, osys, reach
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.params import DEFAULTS
 
@@ -136,4 +136,4 @@ def spans_at(b, x, n, name='main'):
 
 
 HAVE_RECAST = os.path.isdir(os.path.join(bake.RECAST_DIR, 'Recast')) and \
-    __import__('shutil').which('g++') is not None
+    (osys.WINDOWS or __import__('shutil').which('g++') is not None)      # Windows has no g++: there zig always builds it

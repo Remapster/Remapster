@@ -438,7 +438,7 @@ def _list(xs):
 def header(bundle, role, folder, repo='.'):
     from .brief import zone_title
     return (f"{'Zone' if role == ZONE_REVIEWER else 'Map key'}: {bundle.map} ({zone_title(bundle.frame(), repo)}). Your sandbox: {folder.replace(os.sep, '/')}/. Run every "
-            'command through the wrappers in it (mg, xi, mgpy; .cmd on Windows), from any folder.')
+            f'command through the wrappers in it (mg, xi, mgpy{"" if osys.WINDOWS else "; .cmd on Windows"}), from any folder.')
 
 
 def open_counts(bundle):

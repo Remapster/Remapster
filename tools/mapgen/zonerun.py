@@ -451,7 +451,7 @@ def status(zone, repo='.'):
     said = 'none yet' if not last else f'{R.name(last["loop"], last["round"])}, ' + (
         last.get('end') or (f'sent back {", ".join(last["sent"])}' if last.get('sent') else 'open'))
     return out + [f'zone review: {said}; open findings: {F.counts_text(F._counts(Z.problems_left(z)))}',
-                  f'`mapgen run {zone}` goes on']
+                  U.said_stopped(z) or f'`mapgen run {zone}` goes on']
 
 
 # ---- the pull request -----------------------------------------------------------------------------------------------------

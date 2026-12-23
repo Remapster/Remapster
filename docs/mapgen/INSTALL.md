@@ -137,11 +137,11 @@ Run that once from the repository root; uv downloads that Python and the package
 
 On Windows `mg install rsvg` works (Bev's Windows 11 VM, 2026-12-22).
 
-When it is there, every `mg` command puts its folder first on `PATH`, for itself and the sessions it starts. Without it, mg uses the system's `rsvg-convert`, as before. `mg doctor` says which one draws. It uses the fonts the system has; conda's own fonts are left out.
+When it is there, every `mg` command (on Windows also `mgpy` and `xi`) puts its folder first on `PATH`, for itself and the sessions it starts. Without it, mg uses the system's `rsvg-convert`, as before. `mg doctor` says which one draws. It uses the fonts the system has; conda's own fonts are left out.
 
 On Linux the downloaded and the system's rsvg-convert draw the same maps: on three finished maps, only 83 to 176 of 4.2 million pixels differ, all on the edges of label glyphs, by at most 8 of 255. No label moves or changes width.
 
-On Windows the download draws the same pictures as on Linux, byte for byte, with `PANGOCAIRO_BACKEND=fc` set: 48/0, 231/0 and 246/0 at 2048 px gave the same PNG files. With it, pango lays out text with fontconfig, as on Linux. Without it, it uses Windows' own font backend and every label shifts. Every `mg` command sets it on Windows (unless it is set already), for itself and the sessions it starts. Set it yourself when you run `rsvg-convert` outside mg, as `xi` in a session started by hand does: `$env:PANGOCAIRO_BACKEND = 'fc'` in PowerShell, or once for the user with `setx PANGOCAIRO_BACKEND fc`. Its DLLs all sit beside `rsvg-convert.exe` in `Library\bin`, and its fontconfig reads the system's and the user's font folders (Bev's Windows 11 VM, 2026-12-22).
+On Windows the download draws the same pictures as on Linux, byte for byte, with `PANGOCAIRO_BACKEND=fc` set: 48/0, 231/0 and 246/0 at 2048 px gave the same PNG files. With it, pango lays out text with fontconfig, as on Linux. Without it, pango uses Windows' own font backend, and every label shifts. `mg`, `mgpy` and `xi` set it on Windows, unless it is set already, and find the downloaded `rsvg-convert` themselves. Only when you run `rsvg-convert` by itself, set it first: `$env:PANGOCAIRO_BACKEND = 'fc'` in PowerShell. The DLLs of the download all sit beside `rsvg-convert.exe` in `Library\bin`, and its fontconfig reads the system's and the user's font folders (Bev's Windows 11 VM, 2026-12-22).
 
 To use the system's instead, install it and delete `build/third_party/librsvg/`:
 

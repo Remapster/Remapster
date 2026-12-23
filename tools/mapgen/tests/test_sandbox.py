@@ -20,6 +20,7 @@ from tools.mapgen import layout as LY
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.imgio import atomic_write
 from tools.mapgen.tests import test_compose as TC
+from tools.mapgen.tests.standin import SH, script, sh_path
 
 HAVE_RSVG = shutil.which('rsvg-convert') is not None
 HAVE_GIT = shutil.which('git') is not None
@@ -524,24 +525,42 @@ class AgentInTests(Sandbox):
     def test_wrappers_work_from_any_folder(self):
         """SPEC 29: mg, mgpy and xi in the sandbox, read and run, in the manifest; each runs from another folder."""
         man = sandbox.read_manifest(self.folder)
-        for name in ('mg', 'mgpy', 'xi'):
+        for name in ('mg', 'mgpy', 'xi', *(('mg.cmd', 'mgpy.cmd', 'xi.cmd') if osys.WINDOWS else ())):
             p = self.path(name)
             self.assertIn(name, man)
             self.assertTrue(os.access(p, os.X_OK) and not os.access(p, os.W_OK), name)
         with open(self.path('xi')) as fh:
             text = fh.read()
         self.assertIn('REMAPSTER_REPO=', text)
-        self.assertIn(os.path.join(self.folder, 'ximap.py'), text)
-        win = sandbox.wrapper_text('xi', 'C:\\runs\\agent-in', 'C:\\repo', nt=True)
+        self.assertIn(sh_path(self.folder, 'ximap.py'), text)                 # / on Windows too: it is for Git Bash
+        win = sandbox.wrapper_text('xi', 'C:\\runs\\agent-in', 'C:\\repo', cmd=True)
         self.assertIn('set "REMAPSTER_REPO=C:\\repo"\r\ncall "C:\\repo\\mgpy.cmd" "C:\\runs\\agent-in\\ximap.py" %*', win)
         self.assertTrue(win.endswith('exit /b %ERRORLEVEL%\r\n'))
-        with open(os.path.join(self.repo.root, 'mgpy'), 'w') as fh:       # a stand-in for the repository's mgpy
-            fh.write('#!/bin/sh\necho "$REMAPSTER_REPO" "$@"\n')
-        os.chmod(os.path.join(self.repo.root, 'mgpy'), 0o755)
-        r = subprocess.run([self.path('xi'), 'types'], capture_output=True, text=True, cwd=tempfile.gettempdir())
-        self.assertEqual(r.stdout.split(), [os.path.abspath(self.repo.root), os.path.join(self.folder, 'ximap.py'),
-                                            'types'])
+        script(os.path.join(self.repo.root, 'mgpy'), 'echo "$REMAPSTER_REPO" "$@"')       # a stand-in for the repository's
+        r = subprocess.run([*SH, self.path('xi'), 'types'], capture_output=True, text=True, cwd=tempfile.gettempdir())
+        self.assertEqual(r.stdout.split(), [sh_path(os.path.abspath(self.repo.root)), sh_path(self.folder, 'ximap.py'), 'types'])
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
+
+    def test_what_a_session_types_arrives_whole_through_git_bash(self):
+        """gitbash.sh, which the repository's mg and mgpy read on Windows: only a path is rewritten, no SVG and no text. Here
+        with a stand-in for cygpath, except on Windows."""
+        here = tempfile.mkdtemp(dir=self.repo.root)
+        script(os.path.join(here, 'cygpath'), 'echo "W:$3"')
+        show = 'import json, sys; print(json.dumps(sys.argv[1:]))'
+        script(os.path.join(here, 'run'), ('' if osys.WINDOWS else f'PATH="{here}:$PATH"\n') +
+               f'. "{sh_path(TC.REPO, "tools", "mapgen", "gitbash.sh")}"\nexec "{sh_path(sys.executable)}" -c \'{show}\' "$@"')
+        same = ['/>', '</g>', '<circle id="a" cx="1"/>', '{"op": "cut", "why": "a\'s $HOME `x`"}', 'walls:all,height', 'a+b', '', '/2', '//',
+                'label.offset=[40,-12]', '--box=/a_b', 'two\nlines \\ "q"', 'é – 日本', '--at', '-8', '--text=</g>', '/q9/x', 'C:\\a\\b']
+        paths = ['/tmp/x y.svg', '--into=/tmp/é.svg', '/dev/null']
+        r = subprocess.run([*SH, os.path.join(here, 'run'), *same, *paths], capture_output=True, text=True, encoding='utf-8', stdin=subprocess.DEVNULL)
+        got = json.loads(r.stdout or 'null') or self.fail(r.stderr)
+        self.assertEqual(got[:len(same)], same)
+        if not osys.WINDOWS:
+            self.assertEqual(got[len(same):], ['W:/tmp/x y.svg', '--into=W:/tmp/é.svg', 'NUL'])
+        else:
+            self.assertRegex(' '.join(got[len(same):]), r'^[A-Z]:/.*/x y\.svg --into=[A-Z]:/.*/é\.svg NUL$')
+            r = subprocess.run([*SH, os.path.join(here, 'run'), '/c/Windows/x.svg', '--into=/c/a b'], capture_output=True, text=True)
+            self.assertEqual(json.loads(r.stdout), ['C:/Windows/x.svg', '--into=C:/a b'])
 
     def test_the_repository_wrappers_run_the_pinned_versions(self):
         """One list for all: every package of it with its version, and what runs these tests has them."""
@@ -1017,20 +1036,18 @@ class RefreshTests(Sandbox):
 
     def test_the_wrappers_run_from_the_sandbox_after_a_refresh(self):
         """Review of #58, 1: a refresh fills a staging folder, but xi and mg name the sandbox itself."""
-        for name, run in (('mgpy', f'exec {sys.executable} "$@"'), ('mg', 'echo "$REMAPSTER_SANDBOX" "$@"')):
-            with open(os.path.join(self.repo.root, name), 'w') as fh:      # the repository's, without uv
-                fh.write(f'#!/bin/sh\n{run}\n')
-            os.chmod(os.path.join(self.repo.root, name), 0o755)
+        for name, run in (('mgpy', f'exec "{sh_path(sys.executable)}" "$@"'), ('mg', 'echo "$REMAPSTER_SANDBOX" "$@"')):
+            script(os.path.join(self.repo.root, name), run)                # the repository's, without uv
         for _ in range(2):
             sandbox.build(self.b, self.repo.root, pin=False)
             for name in ('mg', 'mgpy', 'xi'):
                 with open(self.path(name)) as fh:
                     self.assertNotIn('.refresh-', fh.read())
-            r = subprocess.run([self.path('xi'), 'types'], capture_output=True, text=True, cwd=tempfile.gettempdir())
+            r = subprocess.run([*SH, self.path('xi'), 'types'], capture_output=True, text=True, cwd=tempfile.gettempdir())
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn('height', r.stdout)
-            r = subprocess.run([self.path('mg'), 'view'], capture_output=True, text=True, cwd=tempfile.gettempdir())
-            self.assertEqual(r.stdout.split(), [os.path.abspath(self.folder), 'view'])
+            r = subprocess.run([*SH, self.path('mg'), 'view'], capture_output=True, text=True, cwd=tempfile.gettempdir())
+            self.assertEqual(r.stdout.split(), [sh_path(os.path.abspath(self.folder)), 'view'])
 
     def test_a_persons_edit_is_applied_once(self):
         """Review of #58, 3: the second refresh leaves the work the agent did on top of the edit."""

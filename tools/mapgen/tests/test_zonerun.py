@@ -198,7 +198,9 @@ class Runs(Zone):
         self.assertEqual(ZR.load(self.z)['state'], 'stopped')
         self.assertIn('stopped', self.states().values())
         self.assertFalse(os.path.exists(F.path(self.z)))
+        self.assertEqual(ZR.status('900', self.root)[-1], 'the run was stopped on purpose; `mapgen run 900` goes on')
         self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
+        self.assertEqual(ZR.status('900', self.root)[-1], '`mapgen run 900` goes on')
         self.assertEqual(set(self.states().values()), {'finished', 'no run'})
         for i in self.IDS:
             self.assertEqual(sorted(set(self.of(i))), sorted(BUILD))    # nothing was drawn twice

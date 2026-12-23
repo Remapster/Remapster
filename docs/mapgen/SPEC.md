@@ -1267,14 +1267,14 @@ Added 2026-12-20: `check` no longer runs at the end of a run: no role read its r
 | `reruns <map> --cap N --by WHO` | more extra rounds: N in all per role or step and loop |
 | `decide <map> --what W --why Y --by WHO` | log a decision for the editors; it goes in the PR and reaches no role |
 | `timings <map>` | the run's times and costs |
-| `stop <map>` | stop the run on purpose; its agent is not retried |
+| `stop <map>` | stop the run on purpose; its agent is not retried. `next` says so until `run` goes on |
 | `config` | the settings in use, the file each comes from, and who has the places now |
 | `doctor [--smoke]` | what this machine lacks for a run |
 | `fresh <map> --by WHO` | start the map over: archive the run, remove what its runs made and commit that. The editors' feedback, hand work in `map.svg` and `findings.json` stay, its open findings withdrawn. The history stays too, but roles get only what comes after. `--force`: its agent is dead |
 | `debrief <map>` or `<zone>` | debrief a run that stopped and will not go on, and close it (section 34) |
 | `archive <map>`, `archive --sweep` | section 24 |
 
-**Wrappers.** `mg` (mapgen), `mgpy` (Python with the packages the tools need) and `xi` (ximap), at the repository root and in each sandbox, with `.cmd` twins for Windows. They run from any folder.
+**Wrappers.** `mg` (mapgen), `mgpy` (Python with the packages the tools need) and `xi` (ximap), at the repository root and in each sandbox, with `.cmd` twins for Windows. They run from any folder. On Windows the agents call the same three as elsewhere, through Git Bash; the `.cmd` files are for PowerShell and cmd, which break an argument with `<`, `>`, `"`, `&` or `|`. `tools/mapgen/gitbash.sh` hands each argument on as it was typed: only a path of Git Bash (`/c/work`, `/tmp/x`, also behind `--into=`) becomes the Windows path.
 
 **Doors.** A room outline is open at each of its doors and nowhere else. The cartographer draws the openings; there are no door symbols.
 
@@ -1555,7 +1555,7 @@ Added 2026-12-22. mapgen is to run on Windows itself. What Linux and Windows do 
 - **What goes on when mg ends.** A middleman on the base Python starts it outside of our job and ends at once. Where our job lets none go and ends its processes, or may be in another job that does (Windows does not say), Windows' own service (WMI) starts the middleman; that takes 3 to 17 s. When WMI cannot and our job itself ends nothing, it starts in our job. Signing out and a restart end every session. The next `mg run` or `mg wait` then goes on as after a crash.
 - **A role's session** is watched over by a runner, `oswin.py` itself on the base Python: uv throws mg's own environment away when mg ends. The runner takes the ticket, writes `.pid`, starts the command in a job, and writes `.done` last. When it is killed, Windows ends the session and all it started, and there is no `.done`. A session that ends well leaves nothing running either.
 - **A launch in the middle of which mg is killed.** `<base>.start` has the launch's own word. The runner begins only while that word stands there; the next mg takes it away (`settle`). So there are never two sessions of one role.
-- **What needs our packages** (`spawn`) gets its own environment through `uv run`.
+- **What needs our packages** (`spawn`) gets its own environment through `uv run`. The first one on a computer takes a while to make, so the watch page has 90 s to come up there.
 - **Files.** One that somebody has open cannot be replaced, removed or renamed. The functions try for up to 5 s. `reading` opens a file so that it is in nobody's way; use it for what others replace while a run is at work (run.json, zone-run.json, the usage limits). A read-only file is replaced and removed as on Linux, and its other hardlinks stay as they are.
 
 **A session's ticket.** On Linux the session's shell inherits the lock on it. A Windows process cannot: mg lets go and the runner takes it, while the runner holds the lock file of the tickets' folder (`guard`). So nobody finds the ticket free in between, and when mg dies there, the runner still gets it. A runner that finds its ticket gone does not begin. At the end the runner takes the ticket away although mg may still have it open: both open it so that it can be deleted (`creating`, `updating`). When something else keeps it from going, the runner empties it and writes `.done` all the same.

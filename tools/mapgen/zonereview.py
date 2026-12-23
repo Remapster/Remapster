@@ -220,14 +220,13 @@ def _fill(z, maps, left, at, folder, repo):
                                  'not_finished': left, 'reviewed': blobs(maps),
                                  'changed': [m for m, x in blobs(maps).items() if m in before and before[m] != x],
                                  'new': [b.map for b in maps if b.map not in before]}))
-    for kind in ('mg', 'mgpy'):
-        name = kind + ('.cmd' if os.name == 'nt' else '')
-        put(name, text=S.wrapper_text(kind, os.path.abspath(folder), os.path.abspath(repo)))
-    if os.name != 'nt':                           # `xi crop 9 3 ...` with the ximap.py of map 3
-        q = "'" + os.path.abspath(folder).replace("'", "'\\''") + "'"
-        put('xi', text='#!/bin/sh\n# this sandbox\'s ximap, from any folder (mapgen)\n'
-            f'case "$2" in */*) m="${{2#*/}}";; *) m="$3";; esac; [ -f {q}/maps/"$m"/ximap.py ] || m={maps[0].map.split("/")[1]}\n'
-            f'exec {q}/mgpy {q}/maps/"$m"/ximap.py "$@"\n')
+    for name in ('mg', 'mgpy', *(('mg.cmd', 'mgpy.cmd') if osys.WINDOWS else ())):
+        put(name, text=S.wrapper_text(name.removesuffix('.cmd'), os.path.abspath(folder), os.path.abspath(repo), cmd=name.endswith('.cmd')))
+    # `xi crop 9 3 ...` with the ximap.py of map 3; its sessions run it in Git Bash on Windows
+    q = "'" + os.path.abspath(folder).replace(os.sep, '/').replace("'", "'\\''") + "'"
+    put('xi', text='#!/bin/sh\n# this sandbox\'s ximap, from any folder (mapgen)\n'
+        f'case "$2" in */*) m="${{2#*/}}";; *) m="$3";; esac; [ -f {q}/maps/"$m"/ximap.py ] || m={maps[0].map.split("/")[1]}\n'
+        f'exec {q}/mgpy {q}/maps/"$m"/ximap.py "$@"\n')
     return placed
 
 

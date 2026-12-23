@@ -2,6 +2,7 @@
 import glob
 import io
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -41,6 +42,29 @@ def program(path, text):
             out.writestr('__main__.py', MAIN.replace('{sh}', sh))
         with open(path + '.exe', 'wb') as fh:
             fh.write(_launcher() + f'#!"{sys.executable}"\n'.encode() + z.getvalue())
+
+
+def _sh():
+    """How a sh script is run: on Windows by Git Bash, as the sessions of Claude Code run it."""
+    if not osys.WINDOWS:
+        return []
+    from tools.mapgen import ops
+    return [ops.git_bash(shutil.which('git'))]
+
+
+SH = _sh()
+
+
+def sh_path(*parts):
+    """A path as it stands in our sh scripts: with / on Windows too."""
+    return os.path.join(*parts).replace(os.sep, '/')
+
+
+def script(path, text):
+    """The sh script `text` at `path`."""
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(f'#!/bin/sh\n{text}\n')
+    os.chmod(path, 0o755)
 
 
 def kill(pid):
