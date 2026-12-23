@@ -1,13 +1,10 @@
-# Decorator report, map 121/0, round r1
+# Decorator report, map 121/0, round r2
 
 ## Findings
-- F004: fixed. Crystals 1 to 3 stand on the bank beside their pits, and trunk-14 is shorter, so the path past each pit is clear.
-- F005: fixed. The label Dragon's Aery keeps 3 px from the walls above and below it. There is no room for more.
-
-The changed walls asked for nothing else.
+- F007: fixed. tree-18 stands 14 px further east, tree-11 24 px east and 7 px south, so floor shows into both narrow ways. Only the tip of tree-11 still touches its way.
 
 ## Drawn
-- 20 conifers where the game map draws trees with crowns, and 40 trunks where it draws bare trunks. All stand on the trunk holes of the texture map or, where a hole runs into the edge, on the game map's spot. Three of them fill the closed rings in the floor.
+- 20 conifers where the game map draws trees with crowns, and 40 trunks where it draws bare trunks. All but tree-11 and tree-18, moved off the ways beside them, stand on the trunk holes of the texture map or, where a hole runs into the edge, on the game map's spot. Three of them fill the closed rings in the floor.
 - A crystal beside or on each of the four crystal pits, and the outpost as a gold block.
 - Labels: Outpost, with a leader, and the exits to Ro'Maeve, Meriphataud Mountains, The Boyahda Tree and Dragon's Aery. Their arrows start at the end of the drawn roads.
 - No water: the game map shows none.
