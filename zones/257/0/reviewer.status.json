@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -89,6 +89,50 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "dfb03fb1d131f30c64b6e371fdd28d5661a2ce82",
+      "drawing.svg": "a6b02b4da69f92fdc94d93f3c0d8b9baf4ef6874",
+      "labels.json": "28d06632ec21474bc769d6b40a5ff6419f894f83",
+      "map.svg": "57c7a2cc8a990934bc1476f4a5d56bcde531271c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Tones on the ramp and the aqueducts do not follow the height"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "I-8/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two lines shut the mouth of the ramp's round terrace"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "N-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The castle road's fade starts with a step of tone"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ]
   }
@@ -103,6 +147,11 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 1 r0: open for the roles: 3 medium, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }

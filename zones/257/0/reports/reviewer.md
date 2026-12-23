@@ -1,19 +1,20 @@
-# Review r0 of Eastern Adoulin, 257/0
+# Review r1 of Eastern Adoulin, 257/0
 
-Seven findings: three medium (two for the decorator, one for the cartographer) and four low (three for the cartographer, one for compose).
+Six of the seven findings of r0 are fixed. F007 (tones, for compose) is open. Two are new: one medium for the cartographer, one low for compose.
+
+## Corrected from r0
+
+In r0 the line at x 1158 beside the terrace was called right. That holds only from about y 1048 south. North of it the drop is under 1 yalm and people walk over it, so the line is too long.
 
 ## Checked and left as it is
 
-- All floor of `walkable.geojson` is inside the drawn floor, apart from slivers under 8 square yalms and the strip past the bridge's exit.
-- `reach` lists three islands. They come from the aqueduct's solid edges, which lie over the street as a bridge does; people walk through below. The part east of the gate at x 1445 is closed in the game as well.
-- `lint`: the gap at (710,906) is the waterway's mouth. The loose ends are open ends of the aqueducts, the two shore lines, the ramp's divider and the lines beside its two stairs.
-- `drops` beside walked floor: lamps, planters, carts and furniture.
-- `leaders`: cafe, library and auction house have no room in the data, so their leaders end on the building. The cafe's leader crosses more lines than the proposed rule allows, but follows the game map's own.
-- The house blocks stay paper: filled, the streets would no longer read.
+- `reach` still lists three islands: the aqueducts' solid edges lie over the street as a bridge's do, and the part past the gate at x 1445 is closed in the game.
+- `lint`: the gap at (710,906) is the waterway's mouth. The free ends are the two shore lines, the ramp's divider and the lines beside its stairs.
+- `drops` beside walked floor: lamps, planters, carts and furniture, as before.
+- `leaders`: cafe, library and auction house have no room in the data, and the leaders follow the game map's own.
 - N-13 holds only the game map's compass.
 
 ## Unsure
 
-- The castle road: how much of it belongs on the map. Nobody reaches it, and its outer edge at y 620 is an estimate of the decorator's.
-- The square tower: the game map draws it whole, and the terrace lies under it. The finding asks for both to show; an editor may prefer the tower alone.
-- The tones: whether bridges nobody reaches should take the tone of their height is not settled in the style guide.
+- The castle road follows the data, longer than the game map's shortened form. Its stretch at y 620 to 668 has no paving in the data, only parapets.
+- Whether bridges nobody reaches should take the tone of their height is not settled in the style guide.
