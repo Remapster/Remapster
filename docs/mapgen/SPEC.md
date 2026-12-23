@@ -818,9 +818,9 @@ Added 2026-12-15, the owner's decision after decorator pass 2 of 245: "shift one
 
 ## 21. Phase 1 of the pipeline: role skills, real inputs, approvals by PR
 
-Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare for stress testing against other cities + exploring single-map outdoor maps and rules for those + exploring single-map dungeon maps and rules for those + exploring multi-map areas and rules for those. To prepare, build mapgen for what currently works (Lower Jeuno, and potentially other city maps). We'll iterate afterward." Phase 2, the queue that runs the roles on many maps (the coordinator skill `remapster-pipeline`, the issues, the Action), is specified in `SPEC-queue.md`, in phase 2's own pull request; this section is what it builds on.
+Added 2026-12-15. The owner (Akaden): "start implementing phase 1 only. Prepare for stress testing against other cities + exploring single-map outdoor maps and rules for those + exploring single-map dungeon maps and rules for those + exploring multi-map areas and rules for those. To prepare, build mapgen for what currently works (Lower Jeuno, and potentially other city maps). We'll iterate afterward." Phase 2, a queue that runs the roles on many maps, was planned but never built; Akaden dropped the plan on 2026-12-22 (HISTORY.md).
 
-**The interface with phase 2.**
+**The agents, the skills and the commands.**
 - mapgen's agents are a coordinator (the skill `remapster-coordinator`) and four roles' sessions. Each role is one session for the whole run, started by mg in its sandbox and resumed each round with mg's own message (section 29). `agent-in` builds the sandbox; `agent-out` checks the outputs and copies them to `zones/`. `run` calls both.
 - The skills live in `.claude/skills/`. Codex users link `.agents/skills` to it themselves; the repository has no link.
 - Before any role, on each machine and checkout, the data steps run (`all <map>`): they fill the map's folders in the work root (section 24), which `agent-in` and the checks read. `agent-in` regenerates the brief itself.
