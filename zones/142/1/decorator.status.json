@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6efcec418bad1dd74df1d213cde049538b3081e0",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-west-pond",
+   "text": "The west pool is drawn as a pond with its edge, on the shore of the cartographer's floor hole. The game map shows only a faint darker patch there and no shore line; the texture and height maps show the pool clearly. The stalagmites in it are left out, because the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     744,
+     1127,
+     792,
+     1177
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pool-east-left-out",
+   "text": "The smaller east pool is not drawn: the game map shows plain ground there, and water is drawn where the game map shows it. The texture map shows the same dark surface as in the west pool, so the two pools now look different. If it should be water, the floor first needs a hole there, which is the cartographer's work; the pond can follow.",
+   "applies_to": {
+    "box": [
+     1256,
+     900,
+     1302,
+     926
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-arrows-turned",
+   "text": "The three exit arrows are turned about 22 to 25 degrees from the direction in exits.json, on purpose: each runs on from the slanted end of its drawn tunnel. The label Ghelsba Outpost stands above its arrow, not at its tip, because the pool cave leaves no space there.",
+   "applies_to": {
+    "box": [
+     370,
+     1095,
+     700,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "no-names",
+   "text": "The game map prints no place names inside the grotto and draws no landmarks, only its title. So the exit labels are the only labels.",
+   "applies_to": {
+    "box": [
+     520,
+     670,
+     1550,
+     1285
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6efcec418bad1dd74df1d213cde049538b3081e0",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   },
+   "outputs": {
+    "decor.svg": "cb3e35941d262c48ee0caba1ad99b18bd15387fc",
+    "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c"
+   }
+  }
+ ]
+}
