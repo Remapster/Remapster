@@ -80,7 +80,7 @@ These were tests of the process, not maps to keep. All three pull requests (#9 t
 
 #21 answered these: every problem listed, retries that go on from the last attempt, `measure` to trace outlines, and tracing allowed. #22 gave the water to the decorator, set the height tone from the main floor, and stopped counting ship decks as floor. #23 moved renders and run folders out of the repository into a work root.
 
-The queue for many maps ("phase 2", [SPEC-queue.md](SPEC-queue.md), #25) was specified then. It has not been built: one map has to come out right first.
+The queue for many maps ("phase 2", `SPEC-queue.md`, #25) was specified then. It was never built, and on 2026-12-22 Akaden dropped the plan: much of it had come about in another way, and a new one waits until some real maps have run. The old text is in git (648f235b).
 
 ## 12-17: clearer roles, and a reviewer
 
