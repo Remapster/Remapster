@@ -1294,6 +1294,16 @@ def main(argv=None):
         from .extract_tools import trim_main
         return trim_main(argv[1:])
     a = parse(argv)
+    if a.json or a.action not in LISTS or getattr(a, 'ids', False) or getattr(a, 'as_selectors', False):
+        return _run(a)
+    from .agent import ximap
+    return ximap.short_output(lambda: _run(a), f'extract-{a.action}')
+
+
+LISTS = ('meshes', 'probe', 'rooms', 'floors', 'hidden', 'cover')       # shortened when a role reads them (ximap.shorten)
+
+
+def _run(a):
     logging.basicConfig(level=logging.WARNING, format='%(message)s')
     from . import extract_tools as XT
     if a.action == 'walls' and a.diff:

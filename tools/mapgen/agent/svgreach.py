@@ -32,7 +32,7 @@ free, is not reachable either, whatever the flood says: a wall shuts it. In a zo
 other maps that brief.md lists are ways in too: floor that joins one is no island, an exit on it is not cut off, and a
 way with no drawn floor at it is named.
 
-The finished ink (2026-12-23). A wall is drawn as a thin line and inked about 4 px wide, and the decorator adds more, so
+reach, the finished ink (2026-12-23). A wall is drawn as a thin line and inked about 4 px wide, and the decorator adds more, so
 a way can be open in the drawing and closed on the map. reach looks at the finished map (--map, else preview/map.svg when
 it is newer than the drawing, else the map.svg beside it) for every place on the reached floor where the ink runs from
 side to side, up to 20 px wide; without a finished map each line counts as wide as its class is inked. Closed by walls or
@@ -40,7 +40,7 @@ the outline of a building, it is a problem. Closed only by something drawn on th
 named to look at. A gap no wider than the ink with another way round, and floor cut off that is smaller than 400 px²,
 are only counted. --no-ink leaves this out.
 
-A handoff with `"meant": true` and an `applies_to` with a `box` (px) or a `feature` (an exit's id) says that a problem
+reach, what is meant. A handoff with `"meant": true` and an `applies_to` with a `box` (px) or a `feature` (an exit's id) says that a problem
 there is no mistake: reach names it as meant, with the handoff's id, and no longer counts it. It reads the role's own
 out/handoff.json, the brief and round.json.
 
@@ -909,10 +909,10 @@ def reach_text(r):
                  + '; '.join(f'{x["cell"]} ({x["at"][0]:.0f},{x["at"][1]:.0f}), {x["width_px"]:.0f} px' for x in across))
     t.append(f'{r["file"]}: reach from {"the exits" if r["from"] == "exits" else "%s,%s (%s)" % (Q.fmt(r["from"]["at"][0]), Q.fmt(r["from"]["at"][1]), r["from"]["cell"])}'
              f' (openings under {r["gap_px"]:.1f} px count as shut)')
-    for e in r['exits']:
+    for e in cut:
         dest = f' to zone {e["dest_zone"]}' if e.get('dest_zone') is not None else ''
         where = f'  at {Q.fmt(e["at"][0])},{Q.fmt(e["at"][1])} {e["cell"]}' if 'at' in e else ''
-        t.append(f'  exit {e["id"]}{dest}: ' + ('reachable' if e['reachable'] else f'NOT reachable: {e["why"]}') + where)
+        t.append(f'  exit {e["id"]}{dest}: ' + f'NOT reachable: {e["why"]}' + where)
     t += [f'  way to {w["to"]}: ' + ('drawn' if w['floor'] else 'NO drawn floor there') +
           f'  at {Q.fmt(w["at"][0])},{Q.fmt(w["at"][1])} {w["cell"]}' for w in ways_]
     for i in r['islands']:
@@ -924,6 +924,10 @@ def reach_text(r):
         for s in r['splits']:
             t.append(f'  {s["wall"]} cuts data floor {s["piece"]} at {s["cell"]} ({Q.fmt(s["at"][0])},{Q.fmt(s["at"][1])}):'
                      f' {s["parts"]} parts, {s["joined_without"]} without it')
+    for e in (e for e in r['exits'] if e['reachable']):
+        dest = f' to zone {e["dest_zone"]}' if e.get('dest_zone') is not None else ''
+        where = f'  at {Q.fmt(e["at"][0])},{Q.fmt(e["at"][1])} {e["cell"]}' if 'at' in e else ''
+        t.append(f'  exit {e["id"]}{dest}: ' + 'reachable' + where)
     if 'ink' in r:
         small = [x for x in r['shut'] if x['why_not']]
         src = r['ink']['from']
@@ -1125,7 +1129,7 @@ def cmd_doors(a):
     shut = newly_shut(rows, door_report(Q.Doc(before, Q.show_path(before)), feats, band=a.band, side=a.side,
                                         box_=a.box)) if before else {}
     text = []
-    for r in rows:
+    for r in sorted(rows, key=lambda r: r['status'] == 'open' and r['id'] not in shut):       # what is wrong first
         els = ', '.join(f'{e["id"]} ({e["layer"]}, {e["how"]})' for e in r['elements']) or '-'
         extra = f' by {", ".join(r["through"])}' if r['through'] else ''
         if r['id'] in shut:

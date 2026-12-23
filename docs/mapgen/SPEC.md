@@ -1620,6 +1620,20 @@ Water in a city now has the sea's stronger colour, so H-05's limit (section 23) 
 - Only `ximap` marks a map as made by older compose code. The commits of this change have the line `Mapgen-Output: new look, for maps drawn from now on` (`made.NEW_LOOK`), and `ximap` leaves such commits out for `map.svg`. Unlike `Mapgen-Output: unchanged` (section 35) it does not say that the output is the same, and it says nothing for the data stages. Write it only when the editors want finished maps left alone. The pull request must be merged with its commits, not squashed.
 - Whoever composes a finished map again, for a corrected label for instance, gets the whole new look. A map has one look, never a mix. A later commit to compose without the line marks all maps again, as before.
 
+## 40. Fewer tokens for the roles' tools
+
+Asked for by Akaden after the benchmark of 2026-12-23. Nothing is refused, and every full output stays in reach.
+
+**Long outputs.** What svgq, measure and `mg extract meshes`, `probe`, `rooms`, `floors`, `hidden` and `cover` print to a session is cut when it has over 8,000 characters: its first lines up to 5,000 characters, a line that says how many lines and characters are left out, and its last line, the totals. All of it is in the sandbox's `scratch/full/<command>.txt`, written anew each time. An output that goes into a pipe or a file of the sandbox is whole, and so is `--json`, a table (`measure grid`, `profile`), what is asked for by id (`svgq show`, `path`) and everything outside a sandbox (`ximap.short_output`). `svgq finish` prints the details only of the checks that found something, the first 1,500 characters of each, with the command for the rest. Reports begin with what is wrong: `doors` with the doors that are not open, `reach` with its problems, `traced list` with the lines nothing is drawn along, the longest first.
+
+**Helps.** `svgq -h` and `measure -h` have a line a command. `svgq COMMAND -h` says how that one works, `svgq help` everything.
+
+**The finished ink.** `svgq reach` also looks at the finished map for ways the ink closes, because a wall drawn as a thin line is inked about 4 px wide: on 126, 121 and 248 it said OK where a way was shut on the map. Closed by walls or the outline of a building, a way is a problem; closed only by something drawn on the floor, it is named to look at. It takes `preview/map.svg` when that is newer than the drawing, else the `map.svg` beside it, else the width each line gets.
+
+**Meant.** An entry of `handoff.json` may have `"meant": true` beside an `applies_to` with a `box` or a `feature`. What reach finds there is then listed as meant, with the entry's id, and does not count in its verdict. The brief and `round.json` pass the mark on.
+
+**A map that does not exist.** `mg run`, `wait`, `next`, `setup`, `fresh` and `review` say so at once, with the maps the zone has, before anything is made for it.
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.

@@ -233,6 +233,108 @@ def safe_output():
             pass
 
 
+# ---- long outputs ----------------------------------------------------------------------------------------------------
+
+LONG, SHORT = 8000, 5000        # characters: an output over LONG is shown to a role up to SHORT (about 1,600 tokens)
+FULL = 'scratch/full'           # in a sandbox: where all of it goes
+
+
+def read_by_a_role(stdout_fd=1):
+    """The sandbox whose session reads what this command prints as it is, else None: what goes on into another command
+    or into a file of the sandbox stays whole, and so does everything outside a sandbox."""
+    import stat
+    root = os.environ.get('REMAPSTER_SANDBOX') or HERE
+    if not os.path.isdir(os.path.join(root, 'scratch')) or not os.path.isdir(os.path.join(root, 'out')):
+        return None
+    try:
+        st = os.fstat(stdout_fd)
+    except OSError:
+        return None
+    if stat.S_ISFIFO(st.st_mode):
+        return None
+    if stat.S_ISREG(st.st_mode):
+        for folder in {root, os.getcwd()}:
+            for d in (folder, *(e.path for e in os.scandir(folder) if e.is_dir())):
+                for e in os.scandir(d):
+                    if e.is_file() and os.path.samestat(e.stat(), st):
+                        return None                 # `> scratch/list.txt`
+    return root
+
+
+def shorten(text, name, root):
+    """`text` cut to its first lines when it is long, with what was left out, its last line (the totals) and the file
+    that holds all of it, `<root>/scratch/full/<name>.txt`."""
+    if len(text) <= LONG:
+        return text
+    lines = text.rstrip('\n').split('\n')
+    path = os.path.join(root, *FULL.split('/'), name + '.txt')
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+    except OSError:
+        return text
+    n = size = 0
+    while n < len(lines) - 1 and size + len(lines[n]) < SHORT:
+        size += len(lines[n]) + 1
+        n += 1
+    head = lines[:n] or [lines[0][:SHORT] + ' ...']
+    left = lines[max(n, 1):]
+    if not left:                                    # one long line
+        left = [lines[0][SHORT:]]
+    return '\n'.join(head + [f'... {len(left)} more line{"s" * (len(left) != 1)}, {sum(map(len, left)):,} characters. All of it: '
+                             f'{FULL}/{name}.txt (piped into grep, say, the command gives every line)']
+                     + ([lines[-1][:SHORT]] if len(left) > 1 else [])) + '\n'
+
+
+def passages(doc, name, prog):
+    """What a tool's text says of one command: its usage lines and the paragraphs that begin with its name."""
+    out, on = [], False
+    for line in doc.split('\n'):                      # `    svgq lint ...` and the lines under it, further in
+        m = re.match(r'(\s+)(?:python )?' + re.escape(prog) + r'(?:\.py)?\s+([a-z][\w-]*)', line)
+        if m:
+            on, depth = m[2] == name, len(m[1])
+        elif on and (not line.strip() or len(line) - len(line.lstrip()) <= depth):
+            on = False
+        if on:
+            out.append(line)
+    text = ['\n'.join(out)] if out else []
+    for part in re.split(r'\n\s*\n|\n(?=[a-z][\w-]*\s{2,}\S)', doc):
+        if re.match(r'`?' + re.escape(name) + r'(`|[.,]|\s{2,})', part):
+            text.append(part.rstrip())
+    return '\n\n'.join(text)
+
+
+def short_help(p, sub, doc, about, prog):
+    """Give a tool with many commands a short help: a line a command, each command's own part of `doc` under its -h, and
+    all of `doc` with `<prog> help`."""
+    p.description = doc.split('\n\n')[0].strip()
+    p.epilog = about + (f'\n\n{prog} COMMAND -h: how one command works, with its options. {prog} help: the whole text '
+                        f'({len(doc) // 100 / 10:g} thousand characters).')
+    sub.metavar = 'COMMAND'
+    for name, s in sub.choices.items():
+        text = passages(doc, name, prog)
+        if text and not s.epilog:
+            s.epilog, s.formatter_class = text, argparse.RawDescriptionHelpFormatter
+    s = sub.add_parser('help', help='everything about every command')
+    s.set_defaults(whole_text=doc)
+
+
+def short_output(run, name):
+    """run(), what it prints shortened when a role reads it (`shorten`)."""
+    import contextlib
+    import io
+    root = read_by_a_role()
+    if root is None:
+        return run()
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            return run()
+    finally:
+        sys.stdout.write(shorten(out.getvalue(), name, root))
+
+
 # ---- where the files are ---------------------------------------------------------------------------------------------
 
 REPLAY = "the surveyor's replay, `mapgen extract build {map}`"
