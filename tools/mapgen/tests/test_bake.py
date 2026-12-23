@@ -146,10 +146,14 @@ class SpanLimitTests(unittest.TestCase):
     def soup():
         """Streets, a bridge with ramps, stairs, blocks and water: floors over floors and walls on every seam, some of
         them just on a cell's edge, and slopes that no cell edge meets."""
-        s = Soup().floor(-2, -2, 40, 40, 0).floor(3, 0, 5, 40, 6).floor(5, 0, 12, 40, 6, h1=0)
+        s = Soup()
+        for n in range(-2, 40):                 # short pieces: a triangle counts in every strip that it touches
+            s.floor(-2, n, 40, n + 1, 0)
+        for n in range(0, 40, 2):
+            s.floor(3, n, 5, n + 2, 6).floor(5, n, 12, n + 2, 6, h1=0).floor(30, n, 38, n + 2, -0.5, terrain=9)
         for k in range(13):
             s.block(14, 3 * k, 16, 3 * k + 1.5, 0, 3).block(18 + k * 0.13, 3 * k + 0.37, 20, 3 * k + 2.11, 0, 0.8)
-        s.stairs(22, 0, 28, 39.9, 0, 5, 12).floor(30, 0, 38, 40, -0.5, terrain=9)
+        s.stairs(22, 0, 28, 39.9, 0, 5, 12)
         rng = np.random.default_rng(5)
         for c in rng.uniform([0, 0, 1], [38, 38, 9], (150, 3)):
             s.tris.append(c + rng.uniform(-3, 3, (3, 3)) * (1, 1, 0.4))
@@ -175,34 +179,34 @@ class SpanLimitTests(unittest.TestCase):
                             fh.write(bytes((n - limit) * size))
                         at += n * size
             return done
-        return mock.patch.multiple(bake, MAX_SPANS=limit, create=True), mock.patch.object(bake.subprocess, 'run', run_)
+        return mock.patch.object(bake, 'MAX_SPANS', limit), mock.patch.object(bake.subprocess, 'run', run_)
 
     def test_more_spans_than_recast_can_number(self):
         whole = run(os.path.join(self.root, 'a'), self.soup(), [box('e', 1, 5, 1)])
         want = bake.load_spans(whole.path('nav', 'main.spans.npz'))
         n = len(want['y'])
-        for limit in (n - 1, n // 3, n // 9):
+        for limit in (n - 1, n // 3, n // 4):
             with self.subTest(limit=limit, spans=n):
                 runs = []
                 a, b = self.limited(limit, runs)
                 with a, b:
                     joined = run(os.path.join(self.root, str(limit)), self.soup(), [box('e', 1, 5, 1)])
                 self.assertGreater(len(runs), 2)
+                if limit == n // 4:             # one of the strips is itself over the limit, and is halved
+                    self.assertTrue([r for r in runs[1:] if r > limit], runs)
                 got = bake.load_spans(joined.path('nav', 'main.spans.npz'))
                 self.assertEqual(list(got), list(want))
-                for k in want:
+                for k in want:                  # exactly the bake that Recast makes with room for all, links and all
                     self.assertEqual(np.asarray(got[k]).dtype, np.asarray(want[k]).dtype, k)
-                    if k in ('y', 'h', 'obot', 'otop'):
-                        # Recast cuts a triangle row by row from the grid's edge on, each cut rounded: where a slope
-                        # just meets a step of 0.1 yalm, a strip may round it to the other side
-                        off = np.abs(got[k].astype(int) - want[k])
-                        self.assertLessEqual(off.max(), 1, k)
-                        self.assertLess((off > 0).mean(), 0.002, k)
-                    else:
-                        np.testing.assert_array_equal(got[k], want[k], k)
+                    np.testing.assert_array_equal(got[k], want[k], k)
                 r, w = reach.load(joined), reach.load(whole)
                 for k in w:
                     np.testing.assert_array_equal(r[k], w[k], k)
+
+    def test_a_row_over_the_limit_stops(self):
+        a, b = self.limited(300, [])            # the triangles at one row make more spans than that
+        with a, b, self.assertRaisesRegex(ValueError, 'more than Recast can number'):
+            run(self.root, self.soup(), stages=('bake',))
 
     def test_blocks_change_no_result(self):
         # reach and walkable read links and triangles in blocks, for the memory: the same for every size of them
