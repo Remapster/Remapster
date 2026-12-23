@@ -553,6 +553,10 @@ class ComposeTests(unittest.TestCase):
         wall = PLAIN.replace('</g>\n</svg>', '<path id="coast" class="rm-m-wall" d="M220,20 L300,20 L300,120 L220,120"/></g>\n</svg>')
         root, grey = self.fade_of(wall, sea)
         self.assertIsNone(by_id(root, 'rm-water-fade'))                          # a line all round: no fade at all
+        root, _ = self.fade_of(wall.replace('"rm-m-wall"', '"rm-m-trail"'), sea)
+        self.assertIsNone(by_id(root, 'rm-water-fade'))                          # the side of a covered way is a wall
+        _, grey = self.fade_of(water=sea, landmarks=shore.format(300).replace('detail', 'trail'))
+        self.assertLess(grey(299, 70), 60)                                       # a dashed line of the decor is none
 
     def test_a_way_past_an_exit_has_sides_and_fades_out(self):
         """111, 239, 240: two thin side lines, none across the far end or where a wall is drawn; the fill, the lines and
@@ -585,10 +589,11 @@ class ComposeTests(unittest.TestCase):
         self.assertIsNone(by_id(root, 'rm-way-fade'))
 
     def test_a_covered_passage_in_the_land_s_colour(self):
-        """240: walkable floor drawn as the game's map draws a passage under rock, with the classes there are."""
+        """240: walkable floor drawn as the game's map draws a passage under rock, with the classes there are. Its sides
+        are two dashed lines (Akaden, 2026-12-23), which stay as drawn: dashed by their class, not made uneven."""
         root, _ = self.fade_of(HEAD + '<g id="floor-L0">' + FLOOR + '<path id="passage" class="rm-f-paper" '
                                'd="M220,60 L260,60 L260,80 L220,80 Z"/></g><g id="walls"><path id="rim" '
-                               'class="rm-m-detail" d="M220,60 L260,60 M220,80 L260,80"/></g></svg>')
+                               'class="rm-m-trail" d="M220,60 L260,60 M220,80 L260,80"/></g></svg>')
         self.assertEqual((parent_id(root, 'passage'), by_id(root, 'passage').get('class')),
                          ('terrain.gen.walkable-L0', 'rm-f-paper'))
         clip = shapely.Polygon(SR.element_rings(by_id(root, 'rm-clip-tone')[0])[0][0])       # no tone and no hillshade on it
@@ -599,7 +604,8 @@ class ComposeTests(unittest.TestCase):
         self.assertTrue(shaded)
         self.assertEqual({e.get('clip-path') for e in shaded}, {'url(#rm-clip-tone)'})
         self.assertIsNone(by_id(self.fade_of(PLAIN)[0], 'rm-clip-tone'))
-        self.assertEqual((parent_id(root, 'rim'), by_id(root, 'rim').get('class')), ('walls.gen.L0', 'rm-m-detail'))
+        self.assertEqual((parent_id(root, 'rim'), by_id(root, 'rim').get('class')), ('walls.gen.L0', 'rm-m-trail'))
+        self.assertEqual([ln.length for ln in SR.lines_of(SR.element_rings(by_id(root, 'rim')))], [40, 40])
 
     def test_hide_hook(self):
         self.repo.settings(hidden=['wall.mid', 'house', 'nothing.here'])

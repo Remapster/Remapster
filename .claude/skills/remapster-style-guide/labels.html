@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Labels</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="index.html">Style guide</a></nav>
+<main>
+<h1>Labels</h1>
+<article id="N-01">
+<p>A name comes from the game map or the data, never from memory.
+</article>
+<article id="N-02">
+<img src="pics/people.svg" alt>
+<p>Places have labels. Enemies, chests and characters are markers in Remapster, not part of the drawing. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="N-03">
+<img src="pics/fit.svg" alt>
+<p>A label stands where the game map prints it, in the size of its kind (<a href="labels.html#N-09">N-09</a>). <i>(Spalose, 2026-12-23)</i> If it does not fit there, wrap it, take the next smaller type, or move it out with a leader, the thin line from a label to its place. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="N-05">
+<img src="pics/label-grid.svg" alt>
+<p>Text lies between two horizontal grid lines, which run every 128 px from 64. <i>(Akaden, 2026-12-17)</i> Text turned on its side lies between two vertical ones.
+</article>
+<article id="N-06">
+<img src="pics/clear.svg" alt>
+<p>A label crosses no wall, stays inside the frame (64 to 1984 px) and keeps 3 px from every line. It lies on water only if it names the water. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="N-07">
+<img src="pics/lane.svg" alt>
+<p>Streets and squares are named inside their shape, turned along a slanted street.
+</article>
+<article id="N-09">
+<img src="pics/label-sizes.svg" alt>
+<p>Each kind of label has its own size and strength: exit 42 px, full; place 36 px, 75 %; building 34 px, 85 %; region 32 px, 60 %; water 28 px, 60 %; door 26 px, 50 %. <i>(Spalose, 2026-12-23)</i>
+<p>Every label has a soft glow round it in the colour of the paper, which lightens what lies under it, so that it is easy to read. <i>(Spalose, 2026-12-23)</i>
+<p class="how"><b>Not built yet:</b> compose sets size, strength and glow. You give each label its type and nothing else. Now: Exit <code>rm-t-exit: #6e4523, 42 px</code>, place <code>rm-t-area: #6e4523, 34 px</code>, building <code>rm-t-building: #6e4523, 34 px</code>, region <code>rm-t-region: #977a54, 30 px</code>, water <code>rm-t-water: #977a54, 30 px</code>, door <code>rm-t-door: #977a54, 28 px</code>.
+</article>
+<article id="N-10">
+<img src="pics/near.svg" alt>
+<p>A label where the game map prints it, or near its place, needs no leader. Near is up to about 40 px for a building or door, 80 for an exit, 100 for a place or region. <i>(Spalose, 2026-12-23)</i>
+<p class="check">Is it clear without guessing what each name belongs to?
+</article>
+<article id="N-11">
+<img src="pics/leader.svg" alt>
+<p>A leader may cross its own building, the edges of water and one line more: the room's outline or the street's edge. It never runs along a line, and two side by side keep 12 px apart. <i>(Spalose, 2026-12-23)</i> A shop's leader ends on that room's floor. <i>(Akaden, 2026-12-19)</i>
+</article>
+<article id="E-04">
+<img src="pics/zone-name.svg" alt>
+<p>An exit's label is the zone's name alone, with no second line such as "(Map #2)". Nothing on a map says which map a passage leads to. <i>(Akaden, 2026-12-22)</i> It holds until Akaden and Spalose have settled how maps are numbered. <i>(under discussion)</i>
+</article>
+<article id="E-05">
+<img src="pics/arrows.svg" alt>
+<p>The arrow of an exit starts where the drawn road ends, and the label moves to fit. Exits to the same zone within 160 px of each other share one label. <i>(Spalose, 2026-12-23)</i>
+</article>
+
+<h2>Not built yet</h2>
+<p>Planned, and on no finished map. A map without them is complete.
+<article id="P-01">
+<p>The title banner, nation header, grid letters, compass, legend and small picture of the levels; the lettering for the names of seas; signs for warps and for the starting point of a battlefield; links to other maps.
+</article>
+<article id="P-02">
+<img src="pics/papers.svg" alt>
+<p>Papers in other colours for [S] zones, Abyssea, Dynamis and Escha, painted backgrounds, and the torn or clean edge of the map.
+</article>
+<article id="P-03">
+<p>What a rule marks as not built yet: F-01, F-03, F-08, H-01, H-03, H-06, W-10, R-03, R-04, E-07, E-09, S-02, S-05, L-05, L-06, L-08, N-09. Also the soft shadow under ink lines.
+</article>
+</main>

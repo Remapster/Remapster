@@ -1,6 +1,6 @@
 # Map style sheet
 
-The measurements behind the look of a generated map: line widths, colours, fonts, shading values, layers and stencils, and how they become tokens. **The rules on how a map looks are in the style guide**, [`.claude/skills/remapster-style-guide/`](../../.claude/skills/remapster-style-guide/SKILL.md); no role reads this page.
+The measurements behind the look of a generated map: line widths, colours, fonts, shading values, layers and stencils, and how they become tokens. **The rules on how a map looks are in the style guide**, [`.claude/skills/remapster-style-guide/`](../../.claude/skills/remapster-style-guide/index.html); no role reads this page.
 
 It is a first draft for Spalose to correct. Every value is in [`tokens.json`](../../assets/style/tokens.json), which is what the scripts read. Values marked **guess** are mine; the rest I measured off `addons/remapster/img/maps` with [`measure.py`](../../tools/style/measure.py) (output in [`measured.json`](../../assets/style/measured.json)) or took from the ornament theme. The sheet [`preview.png`](../../assets/style/preview.png) shows all of it next to crops of the real maps.
 
@@ -21,7 +21,7 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 | detail | 1.5 px | ink_deco | round, round | fine lines inside stencils |
 | grid | 2 px | grid `#ae8259` | butt | the lettered grid |
 | leader | 2 px | label `#6e4523` | butt | label leader lines |
-| trail | 2 px dashed 7/5, 60% | ink_deco | butt | trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band) and every other dashed line |
+| trail | 2 px dashed 7/5, 60% | ink_deco | butt | the two sides of a covered way, and any single dashed line. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a band of `floor_built` instead |
 
 How I measured: dark runs across the lines in fixed boxes. Castle Oztroja's walls are 4 px in 70% of the runs; Southern San d'Oria's walls and building outlines are mostly 3 px; leaders and grid lines are 2 px in 97% of runs. Field coasts (Valkurm Dunes) spread from 2 to 6 px, most often 3-4 px, because they are drawn by hand.
 
@@ -103,7 +103,7 @@ This replaces the earlier rule that towns are flat: the hand-drawn Lower Jeuno l
 
 There is no drop shadow: the owner removed it on 2026-12-17.
 
-**Hillshade**, world look only:
+**Hillshade**, world look only. It is to go: no light and shadow on slopes, on any map (H-03, Spalose, 2026-12-23). compose still draws it, and by a mistake in `heights.hillshade` from the south-east:
 - Light from the north-west, azimuth 315°, altitude 45°, as on old maps.
 - 18% opacity: shadow `#5a3a1a`, lit slopes `#fff6dc`, flat ground white (no change).
 - Stencils use the same light: shadow facets face south-east (rock, mountain, hut, crystal, the compass's dark halves face clockwise).
@@ -172,7 +172,7 @@ One file per stencil in [`../../assets/stencils/`](../../assets/stencils/), each
 - The symbol's `viewBox` is `0 0 w h` in px at 2048: the size it is drawn at on a 2048 map.
 - `rm:anchor="x y"` is the point that lands on the map position: the foot of a tree, the centre of a building, the start of a cliff segment, the centre of the compass. `tokens.json` repeats size and anchor, and `build.py` stops if they disagree.
 - Colours come only from classes (`rm-f-tree`, `rm-s-detail`, `rm-c-ink`...). No colour is written in a stencil, so a palette change in the tokens reaches every stencil.
-- North is up, light from the north-west. Bridges and cliff segments lie along x and are rotated by the generator.
+- North is up; the stencils are lit from the north-west. Bridges and cliff segments lie along x and are rotated by the generator.
 
 Place one like this, at its size, with its anchor on the point (px, py):
 

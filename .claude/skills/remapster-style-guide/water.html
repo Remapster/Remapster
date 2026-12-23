@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Water and landmarks</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="index.html">Style guide</a></nav>
+<main>
+<h1>Water and landmarks</h1>
+
+<h2>Water</h2>
+<article id="S-01">
+<img src="pics/pier.svg" alt>
+<p>Water lies under the floor and stops at it. <i>(Akaden, 2026-12-16)</i> It is drawn where the game map shows it, inside the water of the data, up to or under its shore line.
+</article>
+<article id="S-02">
+<img src="pics/islets.svg" alt>
+<p>Islets that only the game map has are drawn, though the data shows open water there. <i>(Akaden, 2026-12-21)</i> Their lines have half their opacity, as those of every part nobody can reach. <i>(Spalose, 2026-12-23)</i>
+<p class="how"><b>Not built yet:</b> draw them with the usual classes.
+</article>
+<article id="S-03">
+<img src="pics/water.svg" alt>
+<p>Sea, lakes and rivers have one colour, in a city too. Ponds and springs have a greener one. There is no third. <i>(Spalose, 2026-12-23)</i> A plain wash, an even see-through colour, with no ripples.
+<p class="how">Sea, lakes, rivers: <code>rm-f-water: #8f8c62, 50 %</code>. Ponds, springs: <code>rm-f-pond: #879a52, 50 %</code>. <code>rm-f-water_city</code> is only on older maps.
+</article>
+<article id="S-04">
+<img src="pics/pond.svg" alt>
+<p>Ponds and basins inside the floor have a thin edge; open sea has none. <i>(Spalose, 2026-12-23)</i> The decorator draws the water and these edges. The line of the shore is the cartographer's.
+<p class="how">Edge: <code>rm-s-water_edge: #432206, 60 %, 2 px</code>
+</article>
+<article id="S-05">
+<img src="pics/sea.svg" alt>
+<p>The whole sea is coloured, out to the square edge of the map. It fades softly near that edge, and gets fainter the farther it is from where people walk. <i>(Spalose, 2026-12-23)</i> A map can need something else; its feedback then says so.
+<p class="how"><b>Not built yet:</b> until then the sea reaches only a little way out, and compose fades it there. No paper-coloured shape lies over the fade.
+</article>
+
+<h2>Landmarks, decorations and roads</h2>
+<p>A landmark is a thing people find their way by, such as a fountain. A decoration explains or enlivens a place, such as a tree. A stencil is a ready-made symbol.
+<article id="L-01">
+<img src="pics/landmark.svg" alt>
+<p>Every landmark of the game map is there, drawn as the game map draws it: outline and inner shapes, and gold only where it fills. <i>(Akaden, 2026-12-20)</i> Where it is not gold, or that is unclear, it has the paper colour inside, so that it does not read as floor. <i>(Spalose, 2026-12-23)</i> It never hides floor people walk on.
+<p class="how">Outline: <code>rm-s-building: #432206, 3 px</code>. Gold: <code>rm-f-building: #e8c058</code>. Paper: <code>rm-f-paper: #edd08e</code>.
+</article>
+<article id="F-08">
+<img src="pics/stairs.svg" alt>
+<p>Stairs are thin lines across the climb, at a quarter of the opacity of the walls. The decorator finds them in the texture and the height map and draws them. A slope without lines across it in the texture is a ramp, and stays plain floor. <i>(Spalose, 2026-12-23)</i>
+<p class="how"><b>Not built yet:</b> compose leaves stairs out, so draw none.
+</article>
+<article id="L-02">
+<img src="pics/whole.svg" alt>
+<p>A landmark's shape stays whole. If a label does not fit, the label moves. <i>(Akaden, 2026-12-20)</i> On an older hand-drawn map a label can lie over a landmark on purpose; there the version that reads better goes. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="L-03">
+<img src="pics/gap.svg" alt>
+<p>Decorations explain the place: trees, planters, plinths, why floor is not walked on.
+</article>
+<article id="L-04">
+<img src="pics/flat.svg" alt>
+<p>Landmarks and decorations are plain solid lines and flat fills. No shading. <i>(Akaden, 2026-12-17)</i> No hatching, which is shading with many fine lines side by side. <i>(Spalose, 2026-12-23)</i> The game maps have hatching in places; whether some landmarks get it stays open until the editors have looked at examples.
+</article>
+<article id="L-05">
+<img src="pics/road.svg" alt>
+<p>Dashes appear only where this guide has them. <i>(Akaden, 2026-12-17)</i> A road in the open is a soft, solid, light band, the lightest shade of the map, without outline or dashes. Most are footpaths and trails, not paved, so its edges are very soft. Its colour is brighter than laid floor, about <code>#f5e1b1</code>. It gets lighter with the ground, so that it stays the lightest shade where it is. It is as wide as in the game. <i>(Spalose, 2026-12-23)</i> Any single dashed line is <code>rm-s-trail</code>. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Road: a filled shape on <code>decorations</code>, <code>rm-f-floor_built: #f1daa4</code>. <b>Not built yet:</b> the brighter colour, the softer edge and the lighter road on high ground. Roads that the community asks for come later; a map without them is complete.
+</article>
+<article id="L-06">
+<img src="pics/symbols.svg" alt>
+<img src="pics/stencil.svg" alt>
+<img src="pics/halo.svg" alt>
+<p>A stencil stands upright, in its own size. It may be mirrored left to right, and in a group be 5 to 10 % larger or smaller (<a href="world.html#L-07">L-07</a>). Spalose is to replace the stencils with drawings of their own, some in several variants. <i>(Spalose, 2026-12-23)</i>
+<p>Round every symbol the paper shows, softly: a halo cuts away natural ground, farmland, water and every other fill, but no line. <i>(Spalose, 2026-12-23)</i>
+<p class="how"><b>Not built yet:</b> add nothing by hand.
+<p class="how"><code>transform="translate(400 0) scale(-1 1)"</code> mirrors a stencil that stands at X = 200: the first number is twice X.
+</article>
+</main>

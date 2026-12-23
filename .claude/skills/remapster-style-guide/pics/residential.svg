@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 146" width="410" height="146">
+<title>Right: At most a shallow way; Wrong: A long way past it</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-t-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#6e4523;font-weight:600;font-style:normal}
+</style>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="200" height="120" viewBox="40 4 200 120">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="84" width="280" height="66"/>
+<path class="rm-s-wall_built" d="M-4 84L120 84"/>
+<path class="rm-s-wall_built" d="M160 84L284 84"/>
+<rect class="rm-f-floor_built" x="120" y="74" width="40" height="10" opacity=".45"/>
+<path class="rm-s-wall_built" d="M120 84V74M160 84V74"/>
+<path style="fill:none;stroke:#5d5477;stroke-width:2" d="M140 68V52"/>
+<path style="fill:#5d5477" d="M140 45L144.5 54H135.5Z"/>
+<text class="rm-t-exit" x="140" y="36" text-anchor="middle" style="font-size:28px;fill:#5d5477">Residential Area</text>
+</svg>
+<path class="right" d="M2 133l4.5 5 8-11"/>
+<text class="cap" x="19" y="138">At most a shallow way</text>
+<svg x="210" width="200" height="120" viewBox="40 4 200 120">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="84" width="280" height="66"/>
+<path class="rm-s-wall_built" d="M-4 84L120 84"/>
+<path class="rm-s-wall_built" d="M160 84L284 84"/>
+<rect class="rm-f-floor_built" x="120" y="44" width="40" height="40" opacity=".45"/>
+<path class="rm-s-wall_built" d="M120 84V44M160 84V44"/>
+<text class="rm-t-exit" x="140" y="32" text-anchor="middle" style="font-size:28px;fill:#5d5477">Residential Area</text>
+</svg>
+<path class="wrong" d="M213 128l10 10M223 128l-10 10"/>
+<text class="cap" x="229" y="138">A long way past it</text>
+</svg>

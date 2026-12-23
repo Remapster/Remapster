@@ -345,7 +345,7 @@ Amended 2026-12-15 (section 20): there is no `stairs` group. Stairs are the deco
 Stairs left this list on 2026-12-15: the decorator draws them (section 20).
 
 **Simplification.** This is the point of v2. ~~It is also the reference `drawcheck` measures against (9.3).~~
-The rules are in the style guide (`common.md`, "Walls"; `city.md` for the long straight walls of a street).
+The rules are in the style guide (`walls.html`; `city.html` for the long straight walls of a street).
 
 **Labels.**
 - `labels.json` holds ornament entries in the existing format, without `source`, as in v1 8.2. `compose` writes them into the `generated` section of `zones/<zone>/<id>/ornaments.json` with the rule `mapgen.agent`.
@@ -364,7 +364,7 @@ The rules are in the style guide (`common.md`, "Walls"; `city.md` for the long s
 - write anything other than its outputs and its scratch files.
 
 **Amended for attempt 3.**
-- The game map as the composition, the fitted walls of a street, sunken channels and thin buildings are in the style guide.
+- The game map as the composition, the fitted walls of a street, sunken channels and thin things such as fences are in the style guide.
 - **Hidden walls under bridges** go in `walls-hidden`, drawn all the way across.
 
 **Amended for attempt 4** (the attempt-3 report's ranked fixes; the rules of attempt 3 stand).
@@ -494,7 +494,7 @@ Removed on 2026-12-17, the owner's decision: the tone alone tells levels apart. 
 
 ### 3. Hillshade
 
-Fields only, as the style sheet has it now.
+Fields only, as the style sheet has it now. To be taken out (H-03, Spalose, 2026-12-23).
 
 ### New tokens
 
@@ -565,7 +565,7 @@ The `.art` copy-through and the hide hook are kept from v1 9.4, unchanged, and s
 - A map with no `drawing.svg` is skipped, so ~~`all`~~ `setup` and `regress` still run on every map; `check` then reports no `map.svg` and passes its SVG gate.
 - `map.png` is rendered at the frame's grid beside `map.svg` and ignored by git. The preview is rendered at 4096 px, and its shading is worked out on at most 4096 px too (2026-12-21); the final map uses the whole height grid, 8192 px on large fields.
 - **Speed** (2026-12-21). `compose` works inside the floor's window and in parts of 512 px side by side, and keeps grey images as grey PNGs of just that window. The picture is the same to the pixel on all 18 finished maps.
-- **A covered passage** (walkable, under rock, as 240's two): a floor piece on `floor-L<k>` with the class `rm-f-paper`, the land's colour, and its sides on `walls` as `rm-s-detail`. It is still floor to `reach`.
+- **A covered passage** (walkable, under rock, as 240's two): a floor piece on `floor-L<k>` with the class `rm-f-paper`, the land's colour, and its sides on `walls` as ~~`rm-s-detail`~~ `rm-s-trail`, two dashed lines (2026-12-23, section 37). It is still floor to `reach`.
 - Labels: `\n` always breaks a line, then each line wraps at `wrap`. A leader runs from the anchor through its `points` to the side of the text block (`attach`, or the nearest side), straight, as an elbow (level into the text) or as a curve, with the `start` mark. The agent's labels go into the ornament file's `generated` section without their `note`; with no ornament file they are drawn only.
 - The run's facts (what was carried over, dangling hidden ids, tone regions, ramps, shapes) go to `compose/compose.json` in the map's run folder (`preview.json` for a preview).
 
@@ -1192,7 +1192,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 | `agent-tool` | the coordinator starts the agent itself with the message printed, then `advance <map> --done ROLE` (Codex) |
 | `fake` | canned outputs, for tests (`--fake DIR`) |
 
-**The round message** says only what changed and what is open: inputs, findings word for word, feedback, what `agent-out` refused. START.md in the sandbox says the same. Standing instructions are in the skill and the agent definition.
+**The round message** says only what changed and what is open: inputs, findings word for word, feedback, what `agent-out` refused. START.md in the sandbox says the same. Standing instructions are in the skill and the agent definition. Where the style guide or the role's own guide changed since its last round, a line names the files and the rules in them (2026-12-23): a resumed session still has the old text in mind.
 
 **Sandboxes last the whole run.** `agent-in` makes a role's on its first run and refreshes it after: changed inputs are replaced, the old copies go to `previous/`, and `out/`, `scratch/`, `views/` and the role's report stay. A refused `agent-in` changes nothing. `--force` starts over. A new run's sandbox starts with the role's `reports/<role>.md` and handoff and its history (section 34), and with an empty `scratch/`: until 2026-12-22 it got the files of the map's last archive there, old mistakes with them. Now they are in `mapgen-artifacts/`, to read or not (section 34).
 
@@ -1518,7 +1518,7 @@ Added 2026-12-22 (Akaden). Every thing in Remapster and mapgen has one official 
 
 ## 37. The style guide and the type of a map
 
-Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on how a map looks: `common.md` for all maps, `city.md`, `world.md`, `dungeon.md` and `battlefield.md` for what a type adds or does otherwise. The role guides say how a role works, `docs/style/style-sheet.md` how the tokens came to be. A rule stands in one place.
+Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on how a map looks: `index.html`, `walls.html`, `floor.html`, `exits.html`, `water.html` and `labels.html` for all maps, `city.html`, `world.html`, `dungeon.html` and `battlefield.html` for what a type adds or does otherwise. The role guides say how a role works, `docs/style/style-sheet.md` how the tokens came to be. A rule stands in one place.
 
 **Every zone has a `type` in zone.json**, and a map may have its own (section 32). A `battlefield` also has a `look`: city, world or dungeon. `zonefile.py` reads them:
 - Where a type is missing or unknown, the map is a dungeon, and mg says so in a line. Nothing stops.
@@ -1527,14 +1527,20 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 
 **A map takes its type when it is drawn from the start.** Setup writes type, look and wading into `frame.json`, and everything else reads them there. A map that has a `drawing.svg` keeps what its `frame.json` says, also when setup runs again; `mg fresh` drops the drawing, so the next run takes what zone.json says. Where the two differ, `mg stale` and setup say so in a line. It makes nothing stale.
 
-**The sandboxes.** Each role gets `style-guide/common.md` and the file of the map's type, for a battlefield also that of its look; the zone reviewer gets the file of each type among its maps. They are pinned like the role guide, and run.json notes when the guide changed during a run. `style/style-sheet.md` is no longer placed. The reviewers judge by the guide, and raise nothing it leaves open or lists as not built.
+**The sandboxes.** Each role gets only the pages it works by (`zonefile.ROLE_PAGES`; the reviewers get all) and the page of the map's type, for a battlefield also that of its look, each with its picture sheet in `style-guide/sheets/`. The zone reviewer gets the page of each type among its maps. They are pinned like the role guide, and run.json notes when the guide changed during a run. `style/style-sheet.md` is no longer placed. The reviewers judge by the guide, and raise nothing it leaves open or lists as not built.
 
 **What else follows from the guide:**
 - An exit's label has no second line. The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
 - A covered way (`rm-f-paper` on a floor layer) is floor to every tool, but compose puts no height tone and no hillshade on it.
+- Its sides are dashed, `rm-s-trail` on `walls` (Akaden, 2026-12-23; thin solid lines before). They bound water there like any wall. In the decor `rm-s-trail` bounds nothing, as before.
+- Not in compose yet: a darker natural ground with a soft inner edge (F-01), a soft shadow on the lower ground along every drop (H-06), and wall lines that taper where they end in the open (W-10). Since Spalose's remarks of 2026-12-23 also: stairs as thin, faint lines (F-08), lines at half opacity round what nobody can reach (F-03), the dashed outline of the lower of two rooms (R-04), the arrow at a one-way drop (E-09), the sea out to the edge of the map (S-05), the new sizes and strengths of the labels and their glow (N-09), brighter and softer roads (L-05), rooms' outlines of 2 px (R-03) and the grid at half its opacity. Still in compose, though the guide rules it out: the hillshade (H-03).
+- Water in a city has the colour of the sea (S-03, Spalose, 2026-12-23), and `measure.py water` writes `rm-f-water` on every map. The class `rm-f-water_city` stays while finished maps use it.
+- A road in the open is a filled band of `rm-f-floor_built` in the decor (Spalose, 2026-12-23), no longer two dashed lines. It is a decoration: no tool takes it for floor.
 - The brief says city, world, dungeon or battlefield, and what most walls there are. Only a city has "streets".
 - The share of walls along the main directions (L12) is asked of a city only.
 - The decorator's classes leave out `edge_glow` and `mountain_wash`, which are the stencils', unless the map's decor has them from before.
+
+**The guide is HTML pages** (2026-12-23), in the skill's folder: one page per subject, one per type, `index.html` and `classes.html`, with one SVG per drawing in `pics/`. People edit them by hand and open them in a browser; agents read the same files. Every criterion has an id (W-05), and the guide repeats the values of the classes it names. An agent cannot look at an SVG, so `tools/style/guide.py` puts the drawings of each page on a picture sheet of the same name (`sheets/*.png`, at most 1,500 px). It also gives each SVG its styles from `tokens.css`, checks links, ids and values, and with `--one` makes one file of everything. `tests/test_guide.py` fails while a value is not that of the tokens, a link is dead or a sheet is out of date. A sheet carries a hash of what it is made of, so the test draws nothing.
 
 ## 38. What differs between systems: `osys.py`
 

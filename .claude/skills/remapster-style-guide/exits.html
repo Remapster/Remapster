@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Rooms and exits</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="index.html">Style guide</a></nav>
+<main>
+<h1>Rooms and exits</h1>
+
+<h2>Rooms</h2>
+<article id="R-01">
+<img src="pics/entered.svg" alt>
+<p>A room is a place people enter and leave by its own door, so floor behind a door is a room. If people walk through it to get on, or the game map draws it as street, it is street: floor with walls. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="R-03">
+<img src="pics/room.svg" alt>
+<p>The opening is the door: there are no door symbols. <i>(Akaden, 2026-12-19)</i> A room has one thin outline, open at each door, as wide as the door, and nowhere else.
+<p class="how"><code>rm-s-detail: #7e522e, 1.5 px</code>. It is to be 2 px wide. <i>(Spalose, 2026-12-23)</i> <b>Not built yet:</b> compose sets the width.
+</article>
+<article id="R-04">
+<img src="pics/stacked.svg" alt>
+<p>Rooms one above the other each have their own outline, even where the lines cross. <i>(Akaden, 2026-12-19)</i> The outline of the lower one is dashed, at three quarters of its opacity. <i>(Spalose, 2026-12-23)</i>
+<p class="how"><b>Not built yet:</b> draw both with <code>rm-s-detail</code>.
+</article>
+<article id="R-05">
+<img src="pics/counter.svg" alt>
+<p>The cartographer leaves rooms empty. The decorator adds something where it helps; counters are optional and have no shading. <i>(Akaden, 2026-12-17)</i> One that nobody can walk on is filled with the paper colour, so that people see they walk round it. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Fill: <code>rm-f-paper: #edd08e</code>. Outline: <code>rm-s-decoration: #7e522e, 2 px</code>.
+</article>
+
+<h2>Exits, passages and covered ways</h2>
+<p>An exit leads to another zone, a passage to another map of the same zone. A covered way stays on its map.
+<article id="E-01">
+<img src="pics/open.svg" alt>
+<p>The wall is open at every exit and passage, and where the floor ends at the edge of the data. Exits, stairways, ramps and passages line up on both maps, and both sides are open.
+</article>
+<article id="E-02">
+<img src="pics/way-past.svg" alt>
+<p>The way past an exit or passage is drawn as far as the game map draws it; where it draws none, a short piece of at least 32 px is enough. It is faint, with thin sides, and fades out to nothing at its open end. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Draw only its floor. compose does the rest.
+</article>
+<article id="E-08">
+<img src="pics/covered.svg" alt>
+<p><b>A covered way</b>, a tunnel or passage the game map does not show openly, has the colour of the land and two parallel dashed lines as its sides. <i>(Akaden, 2026-12-23, after Spalose)</i> Its mouths, the two ends, are open, with no line across. It counts as floor.
+<p class="how">Floor: <code>rm-f-paper: #edd08e</code>. Sides: <code>rm-s-trail: #7e522e, 60 %, 2 px, dashes 7 and gaps 5</code>. Two such lines side by side mean a covered way and nothing else.
+</article>
+<article id="E-09">
+<img src="pics/oneway.svg" alt>
+<p>A drop or gate that works one way only has a red arrow across its edge. The tail starts on the level people come from; the head lies on the level they get to, with ample room around it. The arrow is bowed very slightly, as if drawn by hand, and has a soft light border. <i>(Spalose, 2026-12-23)</i> Spalose is to make a glyph for it later.
+<p class="how"><b>Not built yet:</b> until then a red line with a small triangle. Line: <code>rm-s-decoration rm-c-one_way: #9c2f2a, 2 px</code>. Triangle: <code>rm-f-one_way: #9c2f2a</code>.
+</article>
+<article id="E-10">
+<img src="pics/lift.svg" alt>
+<p>A lift is a plain platform with the label "Elevator". Spalose may make a glyph for it later. <i>(Spalose, 2026-12-23)</i>
+</article>
+
+<h2>Several maps of one zone</h2>
+<article id="Z-01">
+<img src="pics/same.svg" alt>
+<p>One spelling for one place, one style for one kind of thing, one drawing for one landmark. Walls, water, heights and level of detail look as if one hand drew them.
+</article>
+<article id="Z-02">
+<img src="pics/strip.svg" alt>
+<p>Floor belongs to one map. Only a strip at a passage is on both.
+</article>
+</main>

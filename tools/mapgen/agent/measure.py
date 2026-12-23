@@ -68,7 +68,7 @@ drops    stretches where the floor drops by more than the climb (between two flo
 water    the water seen from above (water.webp) in the box as polygons on whole px, simplified at --simplify px, each
          over 1 yalm²; --minus-floor takes away the drawing's floor (floors, context, and rooms, an
          outline open at its doors taken as closed). --into writes them as
-         one <path> on the water trim (rm-f-water_city in a town, else rm-f-water) with --id (default water-<n>).
+         one <path> on the water trim (rm-f-water, in a city too) with --id (default water-<n>).
 fit      a circle through points (--points, or the points of the elements --ids in the drawing and decor, or -f
          FILEs), in order: its centre, radius, the residual (how far the points stray from it, the largest and the
          root mean square, px and yalm), and an SVG arc from the first point to the last through the others (arc) or
@@ -1245,7 +1245,7 @@ def water(a):
     if a.into:
         if not out:
             raise Wrong('--into: no water in the box to write')
-        cls = a.cls or ('rm-f-water_city' if param('theme_kind', 'town') == 'town' else 'rm-f-water')
+        cls = a.cls or 'rm-f-water'
         data['into'] = write_into(a, [('path', {'data-layer': 'water', 'class': cls, 'fill-rule': 'evenodd', 'd': d},
                                        'water')])
         lines.append(into_text(data['into']))

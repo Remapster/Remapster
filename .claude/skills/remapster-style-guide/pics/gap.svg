@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 130" width="310" height="130">
+<title>Right: A tree explains it; Wrong: A gap nothing explains</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+</style>
+<defs class="stencils">
+<symbol id="rm-tree" viewBox="0 0 44 52" style="overflow:visible"><g class="rm-f-tree"><path d="M20 50 L20.8 40 L15.4 33.4 L12.6 31.8 L13.4 30.8 L16.6 32.4 L20.8 37 L21 29 L19 24.6 L20.2 24.2 L22.2 28 L24.4 22.4 L25.6 23 L23.6 30 L23.8 36.6 L28.4 30.6 L30.8 29 L31.4 30 L29.6 31.6 L24.6 40 L25.4 50 Q22.7 51.2 20 50 Z"/><path d="M4.6 31.4 C2.4 28.6 4.4 24.6 7.6 25 C7.8 21.4 11.8 20 14.2 22 C16.4 20.6 19.4 22.4 18.8 25.2 C21 26.8 19.8 30.4 17 30.2 C15.8 32.6 12.4 32.6 11.4 31 C9.4 33 6 32.8 4.6 31.4 Z"/><path d="M13.4 19.4 C11.4 16.4 13.6 12.6 16.8 13.4 C17.2 8.4 22.8 6.2 25.8 9.4 C28.8 7.4 33.2 9.8 32.4 13.4 C35.6 14.4 35.4 18.8 32.2 19.6 C31.6 22.4 27.6 23.2 26 21.4 C24 23.6 20.2 23.2 19.4 21 C17.2 22.4 14 21.6 13.4 19.4 Z"/><path d="M27.4 28.8 C25.4 26.4 27.4 23 30.4 23.6 C31.4 20.6 35.6 20.2 37 22.8 C39.8 22.6 41.4 25.8 39.6 27.8 C40.6 30.4 37.6 32.4 35.4 31.2 C33.8 33 30.4 32.6 29.8 30.6 C28.6 30.8 27.8 30 27.4 28.8 Z"/></g><g class="rm-s-highlight"><path d="M8 27.6 Q10.4 25.6 13 27"/><path d="M19.4 14 Q22.4 11.6 25.6 13.4"/><path d="M31 25.6 Q33.4 24 35.8 25.4"/></g></symbol>
+</defs>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="150" height="86" viewBox="65 28 150 86">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="0" width="280" height="150"/>
+<circle style="fill:#edd08e" cx="140" cy="80" r="26"/>
+<circle class="rm-s-decoration" cx="140" cy="80" r="26"/>
+<use href="#rm-tree" x="118" y="38" width="44" height="52"/>
+</svg>
+<path class="right" d="M2 99l4.5 5 8-11"/>
+<text class="cap" x="19" y="104">A tree explains it</text>
+<svg x="160" width="150" height="86" viewBox="65 28 150 86">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="0" width="280" height="150"/>
+<circle style="fill:#edd08e" cx="140" cy="80" r="26"/>
+<circle class="rm-s-decoration" cx="140" cy="80" r="26"/>
+</svg>
+<path class="wrong" d="M163 94l10 10M173 94l-10 10"/>
+<text class="cap" x="179" y="104">A gap nothing</text>
+<text class="cap" x="179" y="122">explains</text>
+</svg>

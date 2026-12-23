@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 154" width="394" height="154">
+<title>Right: Thin outline, open at the door; Wrong: Thick outline, a door symbol</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-ink{fill:#432206}
+</style>
+<defs class="stencils">
+<symbol id="rm-door" viewBox="0 0 24 10" style="overflow:visible"><rect class="rm-f-ink" x="0.5" y="1" width="4" height="8"/><rect class="rm-f-ink" x="19.5" y="1" width="4" height="8"/><g class="rm-s-step"><path d="M4.5 3.6 L19.5 3.6 M4.5 6.4 L19.5 6.4"/></g></symbol>
+</defs>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="192" height="110" viewBox="44 12 192 110">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="96" width="280" height="54"/>
+<rect class="rm-f-floor_built" x="60" y="24" width="160" height="72"/>
+<path class="rm-s-wall_built" d="M-4 96L124 96"/>
+<path class="rm-s-wall_built" d="M156 96L284 96"/>
+<path class="rm-s-detail" style="stroke-width:2" d="M124 93L60 93L60 24L220 24L220 93L156 93"/>
+</svg>
+<path class="right" d="M2 123l4.5 5 8-11"/>
+<text class="cap" x="19" y="128">Thin outline, open at</text>
+<text class="cap" x="19" y="146">the door</text>
+<svg x="202" width="192" height="110" viewBox="44 12 192 110">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="96" width="280" height="54"/>
+<rect class="rm-f-floor_built" x="60" y="24" width="160" height="72"/>
+<path class="rm-s-wall_built" d="M-4 96L60 96"/>
+<path class="rm-s-wall_built" d="M220 96L284 96"/>
+<rect class="rm-s-wall_built" x="60" y="24" width="160" height="72"/>
+<use href="#rm-door" x="128" y="91" width="24" height="10"/>
+</svg>
+<path class="wrong" d="M205 118l10 10M215 118l-10 10"/>
+<text class="cap" x="221" y="128">Thick outline, a door</text>
+<text class="cap" x="221" y="146">symbol</text>
+</svg>

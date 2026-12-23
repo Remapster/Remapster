@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 148" width="728" height="148">
+<title>Wrong: One short fence; Right: Many walls to walk round; Right: A sunken canal: a line each side</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#f0d396}
+.rm-f-ink{fill:#432206}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+</style>
+<defs class="stencils">
+<symbol id="rm-tuft" viewBox="0 0 24 16" style="overflow:visible"><g class="rm-s-decoration"><path d="M12 15 Q11.4 8 12.4 2.4"/><path d="M11.4 15 Q8 9.6 4.6 7"/><path d="M12.6 15 Q15.8 9.4 19.6 6.6"/><path d="M10.8 15 Q6.6 12.4 2 12"/><path d="M13.2 15 Q17.4 12.6 22 12.2"/></g></symbol>
+</defs>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="236" height="104" viewBox="22 14 236 104">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_field" x="0" y="0" width="280" height="150"/>
+<use href="#rm-tuft" x="60" y="34" width="24" height="16"/>
+<use href="#rm-tuft" x="200" y="100" width="24" height="16"/>
+<path class="rm-s-wall_built" d="M132.7 80L147.3 80"/>
+<path class="rm-f-ink" d="M147.3 81.5L155.4 81L162 80L155.4 79L147.3 78.5Z"/>
+<path class="rm-f-ink" d="M132.7 78.5L124.6 79L118 80L124.6 81L132.7 81.5Z"/>
+</svg>
+<path class="wrong" d="M3 112l10 10M13 112l-10 10"/>
+<text class="cap" x="19" y="122">One short fence</text>
+<svg x="246" width="236" height="104" viewBox="22 14 236 104">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_field" x="0" y="0" width="280" height="150"/>
+<path class="rm-s-wall_built" d="M30 40L164 40"/>
+<path class="rm-f-ink" d="M164 41.5L178.3 41L190 40L178.3 39L164 38.5Z"/>
+<path class="rm-s-wall_built" d="M116 75L250 75"/>
+<path class="rm-f-ink" d="M116 73.5L101.7 74L90 75L101.7 76L116 76.5Z"/>
+<path class="rm-s-wall_built" d="M30 110L164 110"/>
+<path class="rm-f-ink" d="M164 111.5L178.3 111L190 110L178.3 109L164 108.5Z"/>
+<path class="rm-s-wall_built" d="M250 38.3L250 75"/>
+<path class="rm-f-ink" d="M251.5 38.3L251.1 28.2L250 20L248.9 28.2L248.5 38.3Z"/>
+<path class="rm-s-wall_built" d="M30 40L30 110"/>
+</svg>
+<path class="right" d="M248 117l4.5 5 8-11"/>
+<text class="cap" x="265" y="122">Many walls to walk round</text>
+<svg x="492" width="236" height="104" viewBox="22 14 236 104">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="0" width="280" height="150"/>
+<rect class="rm-f-paper" x="0" y="58" width="280" height="34"/>
+<rect class="rm-f-water" x="0" y="58" width="280" height="34"/>
+<path class="rm-s-wall_built" d="M-4 58L284 58"/>
+<path class="rm-s-wall_built" d="M-4 92L284 92"/>
+</svg>
+<path class="right" d="M494 117l4.5 5 8-11"/>
+<text class="cap" x="511" y="122">A sunken canal: a line each</text>
+<text class="cap" x="511" y="140">side</text>
+</svg>

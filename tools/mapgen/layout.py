@@ -388,7 +388,7 @@ def px_css(css, classes=None):
 
 
 CARTOGRAPHER_CLASSES = ('rm-f-floor_built', 'rm-f-floor_field', 'rm-s-wall_built', 'rm-s-wall', 'rm-s-water_edge',
-                        'rm-s-detail', 'rm-f-paper')          # paper: a covered way through rock
+                        'rm-s-detail', 'rm-f-paper', 'rm-s-trail')          # paper and trail: a covered way, its sides
 
 
 def _document(css, body):

@@ -5,7 +5,8 @@ Remapster is moving to SVG maps generated from the game's own data. Scripts prod
 | file | what it is |
 |---|---|
 | [`preview.png`](../../assets/style/preview.png) | **Look at this first.** Every colour, line weight, fill, pattern, label size and stencil on one sheet, next to crops of the hand-drawn maps. |
-| [`style-sheet.md`](style-sheet.md) | Where the values come from: line weights, palette, fills, shading, labels, layers, stencils. The rules on how a map looks are in the [style guide](../../.claude/skills/remapster-style-guide/SKILL.md). |
+| [style guide](../../.claude/skills/remapster-style-guide/index.html) | How a finished map looks: every rule with a drawing, and the list of the classes. HTML pages, edited by hand; open them in a browser. [`guide.py`](../../tools/style/guide.py) checks them against the tokens, makes the picture sheets the roles look at, and packs the whole into one file to send around (`--one`). |
+| [`style-sheet.md`](style-sheet.md) | Where the values come from: line weights, palette, fills, shading, labels, layers, stencils. The rules on how a map looks are in the [style guide](../../.claude/skills/remapster-style-guide/index.html). |
 | [`tokens.json`](../../assets/style/tokens.json) | The same rules as data. Scripts read this; it is the one place to change a value. |
 | [`tokens.css`](../../assets/style/tokens.css) | CSS classes built from the tokens (`rm-s-*`, `rm-m-*`, `rm-f-*`, `rm-c-*`, `rm-t-*`). Generated. |
 | [`../../assets/stencils/`](../../assets/stencils/) | One SVG per stencil (tree, palm, compass...), `patterns.svg` for hatching, and `stencils.svg` with everything (generated). |
@@ -71,7 +72,7 @@ Things the map generator changed in this folder. Each one is yours to accept or 
 Things I guessed. Each one is a value in `tokens.json` marked `"source": "guess"` or `"by eye"`.
 
 1. **Fonts.** What are the label, banner and sea-name faces? I matched Crimson Pro (semibold) and Uncial Antiqua by eye. And the handwriting face for notes?
-2. **Hillshade.** The art has none. I set a faint one (18%, light from the north-west) for fields only. Keep it, change the strength, or drop it?
+2. **Hillshade.** The art has none. I set a faint one (18%, light from the north-west) for fields only. Keep it, change the strength, or drop it? *Drop it (Spalose, 2026-12-23): H-03 in the style guide. Not taken out of compose yet.*
 3. **Snow, sand, lava.** The art uses the same ochre floor in snow and desert zones, and no map shows lava. Should generated maps add colour for these, or stay monochrome like the art?
 4. **Edge glow width.** About 20 px by eye. Is there a set width, and does it change between zones (Valkurm has almost none, Beaucedine a lot)?
 5. **Wobble.** 1.2 px offset, 3-5 px width, by eye. Too much, too little?

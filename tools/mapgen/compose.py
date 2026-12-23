@@ -121,6 +121,7 @@ PROP_AREA = 80.0          # square yalm: lies loose on the floor (112's beams: 3
 LINE_NEAR = 3 / 4         # map units (3 px of the 2048 map): a line this near an edge is drawn along it
 SHORE_NEAR = 2.0          # map units (8 px): water that ends this near a drawn line ends at that shore (238: 3 to 8 px)
 NO_SHORE = {'rm-m-ripple', 'rm-m-trail', 'rm-m-highlight', 'rm-m-grid', 'rm-m-leader'}      # lines that bound nothing
+WAY_SIDE = 'rm-m-trail'   # but among the drawing's walls it is the side of a covered way, a wall (style guide E-08)
 WAY_LEAST = 6.0           # map units: a shorter way past an exit has no room to fade out
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
@@ -1353,10 +1354,10 @@ def place_decor(root, decor):
             by_id(root, 'water.gen.edge' if edge else DECOR_MAP[gid]).append(twin)
 
 
-def strokes_of(elements):
+def strokes_of(elements, no_shore=NO_SHORE):
     """The lines a list of elements draws that may bound something: its shapes of a stroke class (rm-m-...)."""
     return [ln for el in elements for sub in el.iter() if isinstance(sub.tag, str)
-            and etree.QName(sub).localname in SR.SHAPES and any(c.startswith('rm-m-') and c not in NO_SHORE for c in cls_of(sub))
+            and etree.QName(sub).localname in SR.SHAPES and any(c.startswith('rm-m-') and c not in no_shore for c in cls_of(sub))
             for ln in SR.lines_of(SR.element_rings(sub))]
 
 
@@ -1694,7 +1695,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         clip = 'rm-clip-tone'
         defs.append(f'<clipPath id="{clip}"><path clip-rule="evenodd" d="{D.poly_d(floor_all.difference(covered))}"/></clipPath>')
     way_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
-    shores = strokes_of([el for els in [*drawing.groups.values(), *decor.values()] for el in els]) + way_sides
+    shores = strokes_of([el for g, els in [*drawing.groups.items(), *decor.items()] if g != 'walls' for el in els])
+    shores += strokes_of(drawing.groups.get('walls', []), NO_SHORE - {WAY_SIDE}) + way_sides
     fade = water_fade(decor, floor_all, frame, tokens, heights.size, shores)
     if fade:
         defs.append('<mask id="rm-water-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'

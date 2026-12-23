@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 120" width="186" height="120">
+<title>To come: one way down</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#977a54;font-weight:500;font-style:italic}
+</style>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="186" height="94" viewBox="48 28 186 94">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="40" width="280" height="70"/>
+<path class="rm-s-wall_built" d="M-4 40L284 40"/>
+<path class="rm-s-wall_built" d="M-4 110L284 110"/>
+<path class="rm-s-wall_built" d="M126 40V110"/>
+<defs><filter id="soft" filterUnits="userSpaceOnUse" x="80" y="40" width="140" height="70"><feGaussianBlur stdDeviation="2"/></filter></defs>
+<g filter="url(#soft)" style="opacity:.5;mix-blend-mode:screen;fill:none;stroke:#fff3cf;stroke-width:9;stroke-linecap:round;stroke-linejoin:round"><path d="M104 79C128 70 154 68 180 72"/><path d="M200 77L178 62.5L181 72.2L175 82Z"/></g>
+<path class="rm-s-decoration rm-c-one_way" style="stroke-width:4" d="M104 79C128 70 154 68 180 72"/>
+<path class="rm-f-one_way" d="M200 77L178 62.5L181 72.2L175 82Z"/>
+<text class="rm-t-door" x="88" y="66" text-anchor="middle" style="font-size:20px">high</text>
+<text class="rm-t-door" x="208" y="102" text-anchor="middle" style="font-size:20px">low</text>
+</svg>
+<text class="cap" x="0" y="112">To come: one way down</text>
+</svg>

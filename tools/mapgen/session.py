@@ -103,8 +103,9 @@ def pins(repo='.'):
     from .sandbox import ORDER, SKILLS, git_blob
     from .zonefile import GUIDE
 
-    def folder(d):
-        lines = [f'{n} {git_blob(os.path.join(d, n))}' for n in sorted(os.listdir(d)) if os.path.isfile(os.path.join(d, n))]
+    def folder(d, *subs):
+        names = sorted(os.path.join(s, n) for s in ('', *subs) if os.path.isdir(os.path.join(d, s)) for n in os.listdir(os.path.join(d, s)))
+        lines = [f'{n} {git_blob(os.path.join(d, n))}' for n in names if os.path.isfile(os.path.join(d, n))]
         return hashlib.sha1('\n'.join(lines).encode()).hexdigest()
     out, guide = {'skills': {}, 'guide': {}, 'agents': {}}, os.path.join(repo, GUIDE)
     for role in ORDER:
@@ -112,7 +113,7 @@ def pins(repo='.'):
         if os.path.isdir(d):
             out['skills'][role] = folder(d)
         if os.path.isdir(guide):
-            out['guide'][role] = folder(guide)
+            out['guide'][role] = folder(guide, 'sheets')
         a = os.path.join(repo, AGENT_DEFS, f'remapster-{role}.md')
         if os.path.exists(a):
             out['agents'][role] = git_blob(a)
@@ -563,6 +564,14 @@ def _not_drawn_review(bundle):
             if found else [])
 
 
+def _guide(e):
+    """What changed in the style guide and the role's own guide since its last round: its session still has the old text
+    in mind."""
+    files = e.get('guide_changed') or {}
+    return (['Your guides changed since your last round. Read these again; the new text holds: ' + '; '.join(
+        rel + (f' ({", ".join(ids)})' if ids else '') for rel, ids in files.items()) + '.'] if files else [])
+
+
 def round_text(bundle, role, repo='.', cells=None, entry=None):
     """The round message for the role's last run (run.json; `entry`: the one agent-in is about to record), B.5: what
     changed and what is open, verbatim."""
@@ -584,6 +593,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
         return '\n'.join([
             f'Review r{n} of map {bundle.map} (at most {R.most(loop)} in a loop, from r0){again}. {_session(e)}, same folder; START.md repeats this.',
             *_cut(e),
+            *_guide(e),
             *_prior(e),
             *_told(bundle),
             *([e['feedback']] if e.get('part', 1) > 1 else _failed(e)),
@@ -604,7 +614,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
                      + (', '.join(e['changed_inputs']) + (' (old copies in previous/)' if e.get('previous') or
                                                           e.get('edits') else '') if e.get('changed_inputs')
                         else 'none') + '.')
-    lines += _prior(e)
+    lines += _guide(e) + _prior(e)
     found = e.get('findings') or []
     lines.append('Open findings for you, verbatim: ' + ('none.' if not found else ''))
     first = ('id', 'role', 'cell', 'box', 'ids', 'severity', 'category', 'status', 'loop', 'raised', 'title', 'text')

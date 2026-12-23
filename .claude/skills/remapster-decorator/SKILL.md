@@ -20,7 +20,7 @@ The cartographer drew the walls and floors. You add what makes them read as a re
 - `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `decorator.feedback.json`: what the editors want on this map. It goes before the style guide and this role guide.
-- `style-guide/`: how the maps look, `common.md` and the file of this map's type. Read it before you draw; it holds every rule on water, landmarks, decorations, labels and leaders. In `common.md`, "Walls", "Floor" and "Shading" are not yours: leave them out.
+- `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. Yours are `index.html`, `exits.html` (rooms too), `water.html` (landmarks too), `labels.html` and the page of this map's type. Read them all in one command and look at their sheets before you draw; that of `exits` is mostly the cartographer's, open it when you need it.
 - `brief.md`: exits, the ways to the other maps of the zone, markers, water, floor nobody walks, the doors and rooms, and what the earlier roles tell you. Read it once, whole.
 - `drawing.svg`: the floorplan. It is not yours to change.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
@@ -46,7 +46,7 @@ Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git r
 |---|---|
 | see your work over the game map | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps gamemap-decor,texture-decor` |
 | trace the water in a box | `./mgpy measure.py water 600 900 900 1200 --minus-floor --into out/decor.svg --area docks --id water.docks` |
-| add a shape | `./mgpy svgq.py add docks '<circle id="fountain" data-layer="landmarks" class="rm-s-building" cx="1104" cy="784" r="12"/>'` (add `rm-f-building` only where the game map fills it) |
+| add a shape | `./mgpy svgq.py add docks '<circle id="fountain" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="1104" cy="784" r="12"/>'` (`rm-f-building` in place of `rm-f-paper` only where the game map fills it with gold) |
 | find a room's floor and a point for its label | `./mgpy svgq.py room 468` |
 | find where a label fits | `./mgpy svgq.py labelspot --label shop.gems --rank` |
 | change a label | `./mgpy svgq.py label set shop.gems label.offset=[40,-12]` |
@@ -65,8 +65,8 @@ In a zone with several maps your data and pictures show your map only. `--of zon
 
 Put each thing in the group of its area and name its drawing layer: `water`, `landmarks` or `decorations`.
 
-- Classes only from `tokens.css`, for dashes too. No inline styles, no floor or wall classes, and no id the drawing uses.
-- A stencil is `<use href="#rm-tower" x=".." y=".." width=".." height=".."/>`. Width and height are its `size_px`; x and y are the position minus its `anchor_px`.
+- Classes only from `tokens.css`, for dashes too. No inline styles, no floor or wall classes but `rm-f-floor_built` for a road in the open (L-05), and no id the drawing uses.
+- A stencil is `<use href="#rm-tower" x=".." y=".." width=".." height=".."/>`. Width and height are its `size_px`; x and y are the position minus its `anchor_px`. In a group, make some 5 to 10 % larger or smaller, `anchor_px` with them (L-07).
 - **Water**: `brief.md` lists all that shows from above. Draw it within `water.webp`; it may run under its shore line. compose fades open sea.
 - **Rooms** are empty when you get them; draw something in one where that helps.
 - compose leaves out a shape on a `stairs` or `doors` drawing layer, a tread or a door symbol, and your next round names each.

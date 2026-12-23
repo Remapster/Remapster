@@ -88,6 +88,7 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **room** | an indoor area that the game keeps apart from the street | sub-area, interior |
 | **exit** | a way out to another zone | zone line |
 | **passage** | the way a player walks to another map of the same zone | link, crossing, connection |
+| **covered way** | a tunnel or passage on one map that the game map does not show openly | hidden passage, trail |
 | **link** | only the button on the finished map that opens another map, of the same zone or not | - |
 | **place** | a named place on the map, with coordinates | - |
 | **drop** | a height difference people cannot walk up | cliff, climb |

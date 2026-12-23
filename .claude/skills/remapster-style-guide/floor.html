@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Floor and height</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="index.html">Style guide</a></nav>
+<main>
+<h1>Floor and height</h1>
+
+<h2>Floor</h2>
+<article id="F-01">
+<img src="pics/floors.svg" alt>
+<img src="pics/ground.svg" alt>
+<p>The floor colour follows the ground: one for laid floor, one for natural ground. One map can have both. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Laid: <code>rm-f-floor_built: #f1daa4</code>. Natural: <code>rm-f-floor_field: #f0d396</code>.
+<p>Natural ground is darker than the bare paper: darkest along its inner edge, <code>#e3bd73</code> at the wall, fading softly over about 80 to 100 px to about <code>#eac883</code>. The land outside stays bare paper. The darker edge follows every bend of the wall line, and the land on the other side does too: no straight shape shows beside or under an uneven line. <i>(Spalose, 2026-12-23)</i> It is to look like a shallow bowl in the paper, as on the hand-drawn map of Rolanberry Fields. In caves the edge is the same, but narrower. <i>(Spalose, 2026-12-23)</i> <b>Not built yet:</b> use the class as it is, and add no darker edge by hand.
+</article>
+<article id="F-02">
+<img src="pics/fountain.svg" alt>
+<p>Small floor nobody walks on is floor, as under a fountain or behind a counter. <i>(Akaden, 2026-12-15)</i> So is the floor under a planter. A fountain is drawn on top of it, as a landmark (<a href="water.html#L-01">L-01</a>). Every floor people can walk on shows.
+</article>
+<article id="F-03">
+<img src="pics/court.svg" alt>
+<p>A whole part of a map that players cannot reach is drawn too, but steps back: its lines have half their opacity, its floor stays as it is. <i>(Spalose, 2026-12-23)</i> A remark can leave it out.
+<p class="how"><b>Not built yet:</b> draw it with the usual classes.
+</article>
+<article id="F-04">
+<img src="pics/ends.svg" alt>
+<p>Where the game's data has no floor, none is drawn, except the short way past an exit or passage. Where floor begins that the game gives no map, the map ends, and that is no gap. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="F-05">
+<img src="pics/ship.svg" alt>
+<p>Not floor: carts, crates, canopy tops, roof ornaments, hilltops nobody can reach, and the decks and cabins of ships and airships that lie at a quay. Such a ship is a landmark with the paper colour inside (<a href="city.html#L-10">L-10</a>). Where the ship itself is the map, its deck is floor. <i>(Spalose, 2026-12-23; ships at a quay: Akaden, 2026-12-16 and 2026-12-20)</i>
+</article>
+<article id="F-06">
+<img src="pics/kept.svg" alt>
+<p>What the game map draws stays, such as fountains, towers, bridges and stairways that leave the zone, as long as it hides no floor people walk on. That holds for a bridge nobody reaches as well.
+</article>
+<article id="F-07">
+<img src="pics/bridge.svg" alt>
+<p>A bridge is plain floor on the upper level, with solid edges. What lies below runs on under it, its walls dashed. A whole level above another is drawn the same way. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="F-08">
+<img src="pics/stairs.svg" alt>
+<p>Stairs are drawn: thin lines across the climb, at a quarter of the opacity of the walls, so that they read as stairs and not as walls. The height tone runs on under them. <i>(Spalose, 2026-12-23)</i> A ramp, a slope without steps, is plain floor.
+<p class="how">The decorator draws them, the cartographer leaves plain floor. <b>Not built yet:</b> compose leaves stairs out, so draw none.
+</article>
+
+<h2>Height</h2>
+<p>compose shades; the cartographer may set its three heights: the lowest, the main floor and the highest.
+<article id="H-01">
+<img src="pics/tone.svg" alt>
+<p>The floor's tone shows its height: the main floor is plain, higher floor lighter, lower floor darker. The main floor is the height with half of the walkable area above it and half below; mapgen works it out. A map with little height hardly changes colour. <i>(Akaden, 2026-12-16 and 2026-12-21)</i> Ground in the open, however low, never gets as dark as water. <i>(Spalose, 2026-12-23)</i> So low ground there keeps the plain colour. <i>(proposed, 2026-12-23)</i> On flat floor the tone is even.
+<p class="how"><b>Not built yet:</b> compose still darkens low ground in the open.
+<p class="how">If a map looks off in review, its feedback can set another main floor, such as the height with the most walkable area. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="H-02">
+<img src="pics/areas.svg" alt>
+<p>In a city or dungeon, a beastmen fort in the open too, each area between walls has one flat tone, one of five shades from dark (low) to light (high). A long ramp goes from shade to shade along its length. Slopes are not lit from one side. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="H-03">
+<img src="pics/unlit.svg" alt>
+<p>No light and shadow on slopes, on any map. Slopes steep enough to matter are drawn as lines; for gradual ones see <a href="world.html#H-03">World</a>. The height tone stays. <i>(Spalose, 2026-12-23)</i>
+<p class="how"><b>Not built yet:</b> compose still lights slopes in the open.
+</article>
+<article id="H-04">
+<img src="pics/stage.svg" alt>
+<p>A raise under about 1 yalm has no tone of its own. <i>(Akaden, 2026-12-17)</i> Nor has a patch under 40 square yalms. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="H-05">
+<img src="pics/dry.svg" alt>
+<p>Floor is never darker than water.
+</article>
+<article id="H-06">
+<img src="pics/drops.svg" alt>
+<p>Every drop has a soft shadow on the lower ground, along its foot. Its strength follows the height: half up to about a player's height, about 70 % at a storey, full at a high cliff, which is that of the shadows on Spalose's hand-drawn maps. Its soft edge is wide: it fades out at least 60 px from the line. Furniture, clutter and buildings have none. It is the same in cities, dungeons and caves as in the open. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Duller than the inner edge of natural ground (<a href="floor.html#F-01">F-01</a>); it multiplies, and comes in addition to the height tone. <b>Not built yet:</b> add none by hand.
+</article>
+</main>

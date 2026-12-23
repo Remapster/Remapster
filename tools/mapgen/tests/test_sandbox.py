@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 from shapely.geometry import Point, box
 
-from tools.mapgen import brief, imgio, notes, osys, review, sandbox, sandgit, session
+from tools.mapgen import brief, imgio, notes, osys, review, sandbox, sandgit, session, zonefile
 from tools.mapgen import notes as N
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.imgio import atomic_write
@@ -366,7 +366,7 @@ class AgentInTests(Sandbox):
         man = sandbox.read_manifest(self.folder)
         for rel in ('skill/SKILL.md', 'ximap.py', 'brief.md', 'frame.json', 'exits.json', 'features.geojson', 'drawing.svg', 'style/stencils.json',
                     'heightmap.L0.webp', 'texturemap.L0.webp', 'texturemap.full.json',
-                    'gamemap.webp', 'style/tokens.css', 'style-guide/common.md', 'style-guide/city.md', 'style/stencils/tower.svg'):
+                    'gamemap.webp', 'style/tokens.css', 'style-guide/index.html', 'style-guide/city.html', 'style/stencils/tower.svg'):
             self.assertIn(rel, man, rel)
         self.assertTrue(man['skill/SKILL.md']['blob'])
         self.assertIsNone(man['brief.md']['blob'])
@@ -480,8 +480,10 @@ class AgentInTests(Sandbox):
         self.assertIn('theme_kind', fr['params'])
         self.assertFalse(os.path.exists(self.path('style', 'style-sheet.md')))
         man = sandbox.read_manifest(self.path())
-        self.assertEqual(sorted(r for r in man if r.startswith('style-guide/')), ['style-guide/city.md', 'style-guide/common.md'])
-        self.assertTrue(man['style-guide/city.md']['blob'])                    # pinned, so it may name an editor
+        pages = {'index', 'walls', 'floor', 'exits', 'city'}                    # the cartographer's
+        self.assertEqual({r for r in man if r.startswith('style-guide/')},
+                         {f'style-guide/{p}.html' for p in pages} | {f'style-guide/sheets/{p}.png' for p in pages})
+        self.assertTrue(man['style-guide/city.html']['blob'])                    # pinned, so it may name an editor
         with open(self.path('style', 'tokens.css')) as fh:
             self.assertNotRegex(fh.read(), 'edge_glow|mountain_wash')           # the stencils' shading
         with open(self.path('exits.json')) as fh:
@@ -1566,6 +1568,34 @@ class RefreshTests(Sandbox):
         self.assertIn('skill changed since the run pinned it', session.last_run(self.b, 'cartographer')
                       ['pin_warnings'][0])
         self.assertEqual(len(session.load(self.b)['warnings']), 1)
+
+    def test_a_resumed_role_is_told_what_changed_in_its_guides(self):
+        """Its session has the old rules in mind (review of #190, 2026-12-23)."""
+        claude = os.path.join(self.repo.root, '.claude')
+        if os.path.islink(claude):                                             # of its own, as this writes in it
+            real = os.path.realpath(claude)
+            os.remove(claude)
+            for d in ('skills', 'agents'):
+                shutil.copytree(os.path.join(real, d), os.path.join(claude, d))
+        page = os.path.join(self.repo.root, zonefile.GUIDE, 'walls.html')
+
+        def write(text):
+            with open(page, 'w', encoding='utf-8') as fh:
+                fh.write(text)
+        self.assertNotIn('Your guides changed', self.start())
+        write('<article id="W-01">\n<p>One.\n</article>\n<article id="W-02">\n<p>Two.\n</article>\n')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        session.update_run(self.b, 'cartographer', end='then')
+        write('<article id="W-01">\n<p>One.\n</article>\n<article id="W-02">\n<p>Other.\n</article>\n<article id="W-03">\n</article>\n')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        line = 'Read these again; the new text holds: style-guide/walls.html (W-02, W-03).'
+        self.assertIn(line, self.start())
+        self.assertIn('Inputs changed since your last round: none.', self.start())
+        sandbox.build(self.b, self.repo.root, pin=False)                       # refreshed before it was read
+        self.assertIn(line, self.start())
+        session.update_run(self.b, 'cartographer', end='then')
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertNotIn('Your guides changed', self.start())
 
 
 COVER_FAILS = {'passed': False, 'goal': 0.98, 'layers': [{'layer': 'ground', 'visible_share': 0.9}],

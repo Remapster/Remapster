@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 166" width="510" height="166">
+<title>Right: From the road’s end; one name for both; Wrong: Start elsewhere; the name twice</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-label{fill:#6e4523}
+.rm-t-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#6e4523;font-weight:600;font-style:normal}
+</style>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="250" height="122" viewBox="30 14 250 122">
+<rect class="rm-f-paper" width="280" height="150"/>
+<defs>
+<linearGradient id="arg" x1="0" x2="1" y1="0" y2="0">
+<stop stop-color="#fff"/>
+<stop offset="1" stop-color="#000"/>
+</linearGradient>
+<mask id="arm" maskUnits="userSpaceOnUse" x="0" y="0" width="280" height="150">
+<rect x="50" width="40" height="150" fill="#fff"/>
+<rect x="90" width="30" height="150" fill="url(#arg)"/>
+</mask>
+</defs>
+<rect class="rm-f-floor_built" x="0" y="0" width="60" height="150"/>
+<g mask="url(#arm)">
+<rect class="rm-f-floor_built" x="60" y="26" width="60" height="26" opacity=".45"/>
+<path class="rm-s-detail" d="M60 26L120 26"/>
+<path class="rm-s-detail" d="M60 52L120 52"/>
+</g>
+<g mask="url(#arm)">
+<rect class="rm-f-floor_built" x="60" y="98" width="60" height="26" opacity=".45"/>
+<path class="rm-s-detail" d="M60 98L120 98"/>
+<path class="rm-s-detail" d="M60 124L120 124"/>
+</g>
+<path class="rm-s-wall_built" d="M60 -4L60 26"/>
+<path class="rm-s-wall_built" d="M60 52L60 98"/>
+<path class="rm-s-wall_built" d="M60 124L60 154"/>
+<path class="rm-s-leader" d="M120 39L140 56.7"/>
+<path class="rm-f-label" d="M146 62L141.8 51.6L135.2 59.1Z"/>
+<path class="rm-s-leader" d="M120 111L140 93.3"/>
+<path class="rm-f-label" d="M146 88L135.2 90.9L141.8 98.4Z"/>
+<text class="rm-t-exit" x="214" y="84" text-anchor="middle" style="font-size:28px;fill:#9c4c36">Old Moor</text>
+</svg>
+<path class="right" d="M2 135l4.5 5 8-11"/>
+<text class="cap" x="19" y="140">From the road’s end; one name</text>
+<text class="cap" x="19" y="158">for both</text>
+<svg x="260" width="250" height="122" viewBox="30 14 250 122">
+<rect class="rm-f-paper" width="280" height="150"/>
+<defs>
+<linearGradient id="arg2" x1="0" x2="1" y1="0" y2="0">
+<stop stop-color="#fff"/>
+<stop offset="1" stop-color="#000"/>
+</linearGradient>
+<mask id="arm2" maskUnits="userSpaceOnUse" x="0" y="0" width="280" height="150">
+<rect x="50" width="40" height="150" fill="#fff"/>
+<rect x="90" width="30" height="150" fill="url(#arg2)"/>
+</mask>
+</defs>
+<rect class="rm-f-floor_built" x="0" y="0" width="60" height="150"/>
+<g mask="url(#arm2)">
+<rect class="rm-f-floor_built" x="60" y="26" width="60" height="26" opacity=".45"/>
+<path class="rm-s-detail" d="M60 26L120 26"/>
+<path class="rm-s-detail" d="M60 52L120 52"/>
+</g>
+<g mask="url(#arm2)">
+<rect class="rm-f-floor_built" x="60" y="98" width="60" height="26" opacity=".45"/>
+<path class="rm-s-detail" d="M60 98L120 98"/>
+<path class="rm-s-detail" d="M60 124L120 124"/>
+</g>
+<path class="rm-s-wall_built" d="M60 -4L60 26"/>
+<path class="rm-s-wall_built" d="M60 52L60 98"/>
+<path class="rm-s-wall_built" d="M60 124L60 154"/>
+<path class="rm-s-leader" d="M78 39L108 39"/>
+<path class="rm-f-label" d="M116 39L106 34L106 44Z"/>
+<path class="rm-s-leader" d="M128 111L138 111"/>
+<path class="rm-f-label" d="M146 111L136 106L136 116Z"/>
+<text class="rm-t-exit" x="214" y="48" text-anchor="middle" style="font-size:28px;fill:#9c4c36">Old Moor</text>
+<text class="rm-t-exit" x="214" y="120" text-anchor="middle" style="font-size:28px;fill:#9c4c36">Old Moor</text>
+</svg>
+<path class="wrong" d="M263 130l10 10M273 130l-10 10"/>
+<text class="cap" x="279" y="140">Start elsewhere; the name twice</text>
+</svg>

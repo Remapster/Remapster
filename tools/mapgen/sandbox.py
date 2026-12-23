@@ -7,8 +7,8 @@ cartographer agent-in/, the decorator decor-in/.
 Every sandbox holds:
 - skill/: the role's skill, the files of .claude/skills/remapster-<role>/ (SPEC 21), copies pinned by their git blob,
   which must equal the committed version;
-- style-guide/: the style guide (.claude/skills/remapster-style-guide/), pinned likewise: common.md and the file of the map's type,
-  for a battlefield also that of its look (zonefile.guides, by frame.json);
+- style-guide/: the style guide (.claude/skills/remapster-style-guide/), pinned likewise: the role's pages (all for a
+  reviewer) and that of the map's type, for a battlefield also that of its look, each with its picture sheet (zonefile.guides, by frame.json);
 - the role's feedback (<role>.feedback.json, SPEC 18), copied from zones/, so the editors can edit it while the sandbox stands;
 - frame.json without the check settings (`params.art_style`, `params.client_style`); for the drawing roles in px;
 - the game map (gamemap.webp and its sidecar, from the map's cache folder);
@@ -84,6 +84,7 @@ Besides its main outputs a role leaves, in out/ (tooling plan C.3):
 A sandbox made anew starts with the last two from the map's last run.
 Roles never write feedback files: those are the editors' (SPEC 21).
 """
+import glob
 import hashlib
 import json
 import logging
@@ -506,6 +507,9 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', by=None)
         if open_run:                              # the reason it was sent back stands too
             entry.update({x: open_run[x] for x in ('why', 'feedback', 'failed') if x in open_run})
 
+    entry['guide_changed'] = {} if fresh else guide_changes(
+        guide_files(folder), guide_files(target), (open_run or {}).get('guide_changed'))
+
     def start_md(d):
         atomic_write(os.path.join(d, START), SN.start_md(bundle, role, os.path.abspath(folder), repo, entry=entry))
 
@@ -691,7 +695,7 @@ def _fill(bundle, repo, R, folder, css, home):
         placed[rel] = None
 
     frame = bundle.frame()
-    for rel, src in R.docs(repo) + zonefile.guides([zonefile.frame_style(frame)]):
+    for rel, src in R.docs(repo) + zonefile.guides([zonefile.frame_style(frame)], R.name):
         os.makedirs(os.path.dirname(os.path.join(folder, rel)), exist_ok=True)
         shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
         placed[rel] = src
@@ -832,6 +836,28 @@ def _remap(bundle, role, folder, old_walls, st):
     st['remap'] = st.get('remap', []) + lines
     SN.save_refresh_state(bundle, role, st)
     return lines
+
+
+ARTICLE = re.compile(r'<article id="([\w-]+)">(.*?)</article>', re.S)
+
+
+def guide_files(folder):
+    """{the pages of the style guide and the files of the role's own guide in a sandbox: their text}."""
+    return {rel: _read(p) for d in ('style-guide', 'skill') for p in sorted(
+        glob.glob(os.path.join(glob.escape(os.path.join(folder, d)), '**', '*'), recursive=True))
+        if p.endswith(('.html', '.md')) for rel in [os.path.relpath(p, folder).replace(os.sep, '/')]}
+
+
+def guide_changes(old, new, told=None):
+    """{file: [ids of the rules that are new, changed or gone]} between two `guide_files`, [] where no rule can be named.
+    `told`: what a round before this one was to say, whose message may not have been read. A resumed session has the old
+    text in mind, so its round message names them."""
+    out = {rel: set(ids) for rel, ids in (told or {}).items()}
+    for rel in sorted({*old, *new}):
+        if old.get(rel) != new.get(rel):
+            was, now = (dict(ARTICLE.findall(x.get(rel) or '')) for x in (old, new))
+            out.setdefault(rel, set()).update(x for x in {**now, **was} if was.get(x) != now.get(x))
+    return {rel: sorted(ids) for rel, ids in out.items()}
 
 
 def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, same):
@@ -1039,7 +1065,7 @@ def _lock(folder, placed):
     """Placed files read-only (the wrappers runnable), the pinned folders too; the agent's folders writable."""
     for rel in placed:
         os.chmod(os.path.join(folder, rel), 0o555 if rel.removesuffix('.cmd') in WRAPPERS else 0o444)
-    for d in [os.path.join('guides', r) for r in MAKERS] + ['guides', 'style-guide', 'skill', 'style/stencils', 'style', 'gallery']:
+    for d in [os.path.join('guides', r) for r in MAKERS] + ['guides', 'style-guide/sheets', 'style-guide', 'skill', 'style/stencils', 'style', 'gallery']:
         if os.path.isdir(os.path.join(folder, d)):
             os.chmod(os.path.join(folder, d), 0o555)
     for d in WRITABLE:

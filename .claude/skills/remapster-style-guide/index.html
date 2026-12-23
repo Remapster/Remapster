@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Remapster style guide</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="walls.html">Walls</a>
+<a href="floor.html">Floor and height</a>
+<a href="exits.html">Rooms and exits</a>
+<a href="water.html">Water and landmarks</a>
+<a href="labels.html">Labels</a>
+<a href="city.html">City</a>
+<a href="world.html">World</a>
+<a href="dungeon.html">Dungeon</a>
+<a href="battlefield.html">Battlefield</a>
+<a href="classes.html">Classes</a></nav>
+<main>
+<h1>Remapster style guide</h1>
+<p>How a finished map looks. <b>px</b> are those of the finished map, 2048 px wide. A <b>yalm</b> is the game's unit of distance. <b>The game map</b> is the map the game itself shows, <b>the data</b> its own 3D shapes and names. A <b>class</b> is a named style; its values stand behind it. The <b>cartographer</b> draws walls and floors, the <b>decorator</b> the rest, and the program <b>compose</b> puts the map together.
+<p>Every rule has an id, such as W-05. One id on several pages is one rule in parts. Every map has a type, city, world, dungeon or battlefield; where that page differs from the others, it counts. <b>A name and a date</b>: that editor decided what stands before it, back to the last mark. <b>Proposed</b>: not decided yet. <b>No mark</b>: how the maps have been drawn so far. <b>Under discussion</b>: it holds as written until the editors decide. All count the same while you draw or review.
+<img src="pics/anatomy.svg" alt>
+
+<h2>The aim</h2>
+<article id="M-01">
+<img src="pics/aim.svg" alt>
+<p>A map is the game map made better: its composition and hand-drawn look, with true shapes, and with the floor it leaves out. <i>(Akaden, 2026-12-15)</i>
+<p class="check">Does a player who knows the game map find their way at once, and see more?
+</article>
+<article id="M-02">
+<img src="pics/strokes.svg" alt>
+<p>It looks drawn by hand, not like a scan or a technical drawing. <i>(Akaden, 2026-12-15)</i> Simple shapes with few points, on whole px. <i>(Akaden, 2026-12-17)</i> Lines that meet share an end point.
+</article>
+<article id="M-03">
+<img src="pics/place.svg" alt>
+<p>Shape and position are those of the game's data. What is shown, what is stressed and how it is drawn come from the game map. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="M-04">
+<img src="pics/colours.svg" alt>
+<p>The map is nearly one colour: ochre and brown. Only water, ponds, farms and gold buildings add another; snow and sand stay ochre, and so does lava. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Paper <code>rm-f-paper: #edd08e</code>, ink <code>rm-f-ink: #432206</code>, farms and grass <code>rm-f-vegetation: #8dae7a, 50 %</code>.
+</article>
+<article id="M-05">
+<p>Colours, widths and dashes come from the classes in <code>tokens.css</code>.
+</article>
+<article id="M-06">
+<img src="pics/north.svg" alt>
+<p>North is up.
+</article>
+</main>
