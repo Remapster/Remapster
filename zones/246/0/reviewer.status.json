@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [
+    "surveyor:airship-decks",
+    "surveyor:terminal-rooms",
+    "cartographer:airship-decks",
+    "cartographer:terminal-rooms",
+    "decorator:terminal-counters"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "ca1fb33b23e75ff1b6c4f621fcd7ff436a83943e",
+      "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025",
+      "labels.json": "915b50587acfb60923d49b1c774fa00b36922540",
+      "map.svg": "b0548e9aca3d8e4759096e018358c0e49e2861d3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F021",
+       "role": "decorator",
+       "cell": "D-8/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The arrow of the Residential Area starts 92 px past the end of its road"
+      }
+     ],
+     "remarks": {
+      "cartographer:airship-decks": "7447dc4a9e7b",
+      "cartographer:terminal-rooms": "8f6389053ce1",
+      "decorator:terminal-counters": "672eb99d551b",
+      "surveyor:airship-decks": "7447dc4a9e7b",
+      "surveyor:terminal-rooms": "9ada59381711"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:airship-decks",
+     "surveyor:terminal-rooms",
+     "cartographer:airship-decks",
+     "cartographer:terminal-rooms",
+     "decorator:terminal-counters"
+    ],
+    "remarks": {
+     "surveyor:airship-decks": "7447dc4a9e7b",
+     "surveyor:terminal-rooms": "9ada59381711",
+     "cartographer:airship-decks": "7447dc4a9e7b",
+     "cartographer:terminal-rooms": "8f6389053ce1",
+     "decorator:terminal-counters": "672eb99d551b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
+      "surveyor.feedback.json": "21d1d0ef0675a3c02010c17e12bee98835878262",
+      "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
+      "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
+      "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
+      "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+     },
+     "decorator": {
+      "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
+      "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025",
+      "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
+      "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
+      "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 5 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 5 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 5 completed: r0: no open medium+"
+  }
+ ]
+}
