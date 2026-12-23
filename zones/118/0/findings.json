@@ -1,0 +1,350 @@
+{
+ "format": "remapster-findings/2",
+ "map": "118/0",
+ "next_id": 10,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T22:41Z",
+   "reviewed": {
+    "decor.svg": "8a7dedf74f1650ef6f2fd05a57c872d80281e1b8",
+    "drawing.svg": "a925e1064d84033242eb305c2be1ee0badac79a1",
+    "labels.json": "e3710606d3e2e4ddbe5da2ead09aabb3341c26dc",
+    "map.svg": "3b1aaeecbe0e3e04bdc3c223296948080a48e8bf"
+   },
+   "coverage": {
+    "J-4": "northern coast strip closed and joined, cut at the top where the game map ends it; nobody reaches it, as intended (reach island)",
+    "J-5": "strip and mainland meet at the inlet, walls join; the Onzozo leader crosses one wall only",
+    "K-5": "east coast of the northern head only, follows the cliff in height and texture",
+    "L-5": "top of the large islet, closed, as on the game map",
+    "K-6": "cliff head follows the data; the covered way to Onzozo opens to the beach between the cliff ends, the leader ends at its inner end",
+    "L-6": "both islets closed and in place; unreached, as intended (reach islands)",
+    "D-6": "north bend of the road to Tahrongi, walls continuous",
+    "C-7": "end of the Tahrongi label and its arrow, clear of everything",
+    "D-7": "road stays open to the exit and fades out, both walls run along it; the arrow starts at its end",
+    "F-6": "the covered way to the Maze of Shakrami meets the open cliff; walls, small rock and hill outline follow the heights",
+    "E-7": "road, outpost and trail in place, the trail follows the road of the texture; leader ends at the outpost",
+    "F-7": "wall and trail continuous, the trail follows the road of the texture",
+    "G-6": "northern hill road open between both walls, which follow the walkable edge; mountains stand inside the closed hill",
+    "H-6": "road round the hill open to the plateau, small rock in place; hills.4 runs into the mountain (finding)",
+    "G-7": "trail on the road of the texture, small rock in place, walls joined",
+    "H-7": "trail fork as on the game map, foot of the northern hill closed and joined",
+    "I-6": "cliff follows the data and the game map, continuous",
+    "J-6": "cliff corners joined, the Onzozo leader runs over open floor only",
+    "I-7": "open plateau with the trail on the road of the texture",
+    "J-7": "the ramp to the eastern beach is open between the two cliff ends, a steady slope in the heights; trail stub as on the game map",
+    "K-7": "shore of the eastern beach without a line as on the game map; cliff joined; Mighoya Dunes stands where the game map prints it, faint on the sea (finding)",
+    "K-8": "coast closed, islet in place and closed (reach island, unreached as intended)",
+    "E-8": "west cliff continuous, corners joined",
+    "F-8": "way south past the two small rocks open; the neck at (811, 1040) between hill and cliff stays open",
+    "E-9": "cliff and small rock match the walkable edge; ledge-t83849 is off the spot where the bank cannot be climbed (finding); ridge drawn as on the game map",
+    "F-9": "the cliff lines close the narrow way at (721, 1195) (finding); the rest follows the data",
+    "G-8": "road between hill and southern cliff open, mountains and hill inside the outline",
+    "H-8": "trail on the road of the texture; ledge-tf4a77 stands where the bank breaks the walkable floor",
+    "G-9": "both beach cliffs and the plateau tongue between them follow the heights",
+    "H-9": "the ramp down to the beach is open and walkable, as on the game map; cliffs joined",
+    "I-8": "plateau open, trail end as on the game map, cliff follows the data",
+    "J-8": "bank lines partly longer than the breaks in the walkable floor and one break without a line (finding); trail on its road",
+    "I-9": "road to Mhaura open and fading, the free ends of its walls are the exit's; arrow below it",
+    "J-9": "cliff and trail follow the data",
+    "K-9": "headland and trail follow the data",
+    "L-9": "headland closed; the lighthouse is a castle tower and should be the peak of the game map (finding); the name is spelled as the game map prints it",
+    "K-10": "coast joined to the shore beside Mhaura",
+    "L-10": "islet closed and in place (reach island, unreached as intended)",
+    "E-10": "shore strips closed and joined (reach islands, unreached as the game map draws them); the Bibiki arrow starts far from its way (finding under F-10)",
+    "F-10": "the way to Bibiki Bay opens to the beach, but nothing marks it as the exit (finding), and its part past the exit has no sides (finding); islands closed",
+    "E-11": "end of the southwest strip closed, sea fades out",
+    "G-10": "way between the two beaches open at both ends (the small cliff tip before it is the reach island); shore without a line as on the game map; Khoonta Dunes where the game map prints it",
+    "H-10": "beach edge, plateau tip and shore beside Mhaura joined and closed (reach island, unreached as intended)",
+    "H-11": "west shore strip of Mhaura closed (reach island, unreached as intended)",
+    "I-10": "Mhaura label clear of the lines, inlet closed by the coast",
+    "J-10": "east shores and inlet joined and closed (reach islands, unreached as intended)",
+    "I-11": "coast of Mhaura continuous",
+    "J-11": "east strip and coast joined and closed (reach island)",
+    "I-12": "south coast of Mhaura follows the game map, closed",
+    "J-12": "southern tip closed, follows the game map"
+   },
+   "summary": "The land, roads, cliffs and beaches follow the data and the game map, and every reached part is open on paper. Three things send it back: the cliff lines close the narrow way in F-9 to the eye, Kibubu Lighthouse is drawn as a castle tower, and the Bibiki Bay arrow starts far from its way. The rest are blemishes."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-6/b4",
+   "box": [
+    988,
+    780,
+    1030,
+    834
+   ],
+   "ids": [
+    "hills.4",
+    "hills.5"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "hills.4 stands in the flank of the mountain hills.5",
+   "text": "The left leg of hills.4 crosses the right flank and the shaded side of hills.5, so the two peaks read as a tangle of lines, not as one peak before another. Right: hills.4 stands clear of the mountain, for example a little further east or north inside the same outline, as the peaks along the hill's east side stand apart on the game map.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "K-7/d1",
+   "box": [
+    1417,
+    842,
+    1603,
+    874
+   ],
+   "ids": [
+    "mighoya-dunes",
+    "khoonta-dunes",
+    "kibubu-lighthouse",
+    "gugru-blue"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The light names are faint on the sea",
+   "text": "The brown of the light italic names is close in tone to the olive of the sea, so at full view the four names are much weaker than the same type would be on the paper. Their places are right, as the game map prints them. Right: a tone of the name or of the sea that leaves them easy to read. For the editors, since both colours come from the tokens. Also in: G-10, L-9, I-12, I-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-9/a4",
+   "box": [
+    708,
+    1184,
+    736,
+    1206
+   ],
+   "ids": [
+    "wall-t582aa",
+    "wall-t09adf"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two cliff lines close the way to the southwest overlook",
+   "text": "The way from the western hollow to the ground above the shore at (736, 1215) is about 5 px wide between (712, 1194) and (727, 1201), and people walk it: walkable.geojson has it in one piece with the hollow. The two walls are drawn there as close as 4 to 5 px, so with the uneven edge compose gives them their strokes meet at (721, 1195) in the finished map, and the way looks shut. reach goes by the middle of the lines, so it does not show this. Right: the walls wall-t09adf and wall-t582aa move apart here as at the other narrow roads, so that a clear strip of floor shows all the way through.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "E-9/d1",
+   "box": [
+    676,
+    1100,
+    710,
+    1112
+   ],
+   "ids": [
+    "ledge-t83849"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-t83849 is not where the bank stops people",
+   "text": "The bank in the hollow stops people in two places: from (657, 1124) round to (675, 1105), which ledge-t7b5a6 has, and at (701, 1103) to (708, 1106). Between them the walkable floor is whole, but ledge-t83849 is drawn there, at (677, 1106) to (687, 1108), and the real break has no line. Right: the short line stands at (701, 1104) to (708, 1105), and the way between is open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "J-8/a3",
+   "box": [
+    1228,
+    824,
+    1290,
+    1044
+   ],
+   "ids": [
+    "ledge-t0541c",
+    "ledge-tde5c1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Bank lines do not match the places where people are stopped",
+   "text": "The bank west of the road stops people only where the walkable floor is broken. ledge-t0541c begins at (1236, 1006), but the break begins at (1233, 1021); ledge-tde5c1 begins at (1263, 1036), but the break begins at (1277, 1038). The same bank has breaks of 7 to 8 px with no line, at (1232, 988) to (1234, 995) and further north at (1233, 828) to (1233, 835), (1233, 860) to (1233, 867) and (1233, 893) to (1233, 900). Right: one rule for the whole bank, so the two lines start at their breaks, and the breaks of the same size have a line as ledge-t2136c has. Also in: J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "L-9/a3",
+   "box": [
+    1473,
+    1146,
+    1503,
+    1180
+   ],
+   "ids": [
+    "lighthouse"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Kibubu Lighthouse is drawn as a castle tower",
+   "text": "The map shows a built tower with battlements and a door, the stencil rm-tower. The game map draws a small pointed peak here, two strokes running down from one top at about (1484, 1152) to (1479, 1168) and (1497, 1177). In 3D the lighthouse is a tall, narrow spire of natural rock with a glowing head; there is no building, door or battlement. A player would look for a tower that is not there. Right: the landmark as the game map draws it, a slim pointed peak on the foot at (1488, 1166), in outline and without gold. The label is right in place and spelling.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "F-10/c1",
+   "box": [
+    610,
+    1200,
+    814,
+    1280
+   ],
+   "ids": [
+    "exit.zone_line:z3a8"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The Bibiki Bay arrow does not start at the way to Bibiki Bay",
+   "text": "The exit is under the cliff at (780, 1222), entered from the beach at (812, 1224), and its drawn way ends at (748, 1223). The arrow starts at (610, 1242), 138 px further west, beside a shore strip nobody reaches. So a player goes to look for the exit on the southwest shore, and nothing says that the thin-sided way at the beach is an exit. The style guide has the arrow start where the drawn road ends, and the label move to fit; the game map prints it further west because it does not draw this way. Right: label and arrow belong to the end of the way. There is empty land north of it, inside the cliff line wall-t582aa from (750, 1066) to (890, 1140) and on down to (788, 1215); if the label does not fit there, another place from which the arrow or a leader clearly leads to the way.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "compose",
+   "cell": "F-10/c1",
+   "box": [
+    748,
+    1219,
+    781,
+    1227
+   ],
+   "ids": [
+    "floor-23",
+    "floor-24"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways past the Bibiki Bay and Onzozo exits have no sides",
+   "text": "The context pieces floor-23 and floor-24 have the colour of the paper, and compose gives thin sides only to the pieces at Mhaura and Shakrami (context.sides). So the 33 px past the exit to Bibiki Bay cannot be seen, and the way breaks off in two blunt line ends at (781, 1220) and (781, 1226). Right: thin sides that fade out, as at the Maze of Shakrami. For Onzozo, floor-24 lies under the plateau floor and does not show either. Also in: K-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "compose",
+   "cell": "I-8/c1",
+   "box": [
+    1088,
+    960,
+    1216,
+    1088
+   ],
+   "ids": [
+    "shading.gen"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The slope shading shows terrace lines",
+   "text": "On gentle ground the light and shadow follow the small height steps of the height map, so close up the floor is covered with thin stepped outlines, like contour lines and circuit tracks. At full view they read as a fine grain. The style guide asks for faint light and shadow on slopes and an even tone on flat floor. Right: the heights smoothed before they are shaded, so that the slopes stay and the steps go. Seen on the whole floor, clearest in: I-8, J-8, K-9, G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
