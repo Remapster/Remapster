@@ -48,6 +48,8 @@ All three count the same while you draw or review. A mark holds for the sentence
 
 Each criterion has an id, such as W-05, that stays with it: use it when you talk about a rule. The letter is its section on the reference page. One id can stand in several files, each with the part for its type. A new criterion takes the next free number, and a number is never used again.
 
+**How a criterion is written.** So that nobody has to ask what it means: what is to be seen, in plain words; an example from a concrete place, where the rule is not plain by itself; special words explained where they stand; and the check, a question that a look at the map answers with yes or no. A rule that is plain stays one line. (Spalose, 2026-12-23)
+
 Each rule stands in one place: in `common.md` if it holds everywhere, else in the file of its type. Colours, widths and sizes are in `assets/style/tokens.json`. The guide names the class and repeats its values in brackets, as `rm-s-detail` (`#7e522e`, 1.5 px).
 
 After every change here or in the tokens, make the reference page again with `python3 tools/style/reference.py`. It stops when a value in the guide is not that of the tokens, and a test fails while the page is out of date.

@@ -185,7 +185,7 @@ def criterion(cid, parts, open_ids, pics):
         where = f'<span class="on">{FILES[name]}</span>' if len(parts) > 1 or name != 'common' else ''
         body += f'<p class="t">{where}{rich(text, IDS)}</p>\n'
         if notes:
-            body += '<ul>' + ''.join(f'<li>{rich(n, IDS)}</li>' for n in notes) + '</ul>\n'
+            body += '<ul>' + ''.join(f'<li{" class=check" if n.startswith("Check:") else ""}>{rich(n, IDS)}</li>' for n in notes) + '</ul>\n'
     talk = '<span class="talk">under discussion</span>' if cid in open_ids else ''
     body = body if not talk else body.replace('<span class="mark under">under discussion</span>', '')
     return (f'<article id="{cid}"><div class="id"><a href="#{cid}">{cid}</a>{talk}</div><div>{body}'
@@ -264,7 +264,7 @@ article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;paddin
 .id a{font-weight:600;text-decoration:none}.talk{display:block;color:var(--sky);font-size:13px}
 .t{font:400 19.5px/1.45 var(--serif);max-width:66ch;margin:0 0 6px}.on{font:600 13px/1 var(--sans);color:var(--gold);margin-right:9px}
 .mark{font:400 13px/1 var(--sans);color:var(--quiet)}.mark.proposed{color:var(--sky)}
-ul{margin:4px 0 8px;padding-left:18px;color:var(--soft);max-width:80ch}li{margin:3px 0}code,pre{font:500 13px/1.5 var(--mono)}
+ul{margin:4px 0 8px;padding-left:18px;color:var(--soft);max-width:80ch}li{margin:3px 0}.check{color:var(--text)}.check::marker{content:'✓ ';color:var(--gold)}code,pre{font:500 13px/1.5 var(--mono)}
 .hex{white-space:nowrap}.hex i{display:inline-block;width:15px;height:15px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid var(--line2)}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,280px));gap:14px 18px;margin-top:12px}.wide{grid-column:1/-1;max-width:578px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:0 36px}.k{padding:18px 0;border-top:1px solid var(--line);min-width:0}.k>svg{height:76px;background:PAPER}
