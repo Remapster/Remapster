@@ -2,6 +2,7 @@
 reviewer's skill/cells.py (the pictures a review needs). reach runs on the committed Port Jeuno
 drawing of review 2 (7c85e49), whose wall-37 shut the Qufim exit that review 1 missed, and on the fixed drawing
 (ce4eddd); the rest on made-up drawings."""
+import glob
 import json
 import os
 import random
@@ -452,7 +453,7 @@ def crop(place, box, zoom, maps, out=None, **k):
         open('died', 'w').close()
         os._exit(9)
     for label in maps.split(','):
-        with open('crops.log', 'a') as fh:
+        with open(f'crops-{os.getpid()}.log', 'a') as fh:          # on Windows two processes write over each other in one
             fh.write(json.dumps([label, list(box), cells.X.KEEP]) + '\\n')
         if what in (label, 'all'):
             raise FileNotFoundError(f'no {label} here')
@@ -548,12 +549,11 @@ if __name__ == '__main__':
 
     def crops(self):
         """[(label, box, ximap.KEEP)] of each crop since the last call."""
-        log = os.path.join(self.box, 'skill', 'crops.log')
-        if not os.path.exists(log):
-            return []
-        with open(log) as fh:
-            got = [(label, tuple(box), keep) for label, box, keep in map(json.loads, fh)]
-        os.remove(log)
+        got = []
+        for log in glob.glob(os.path.join(self.box, 'skill', 'crops-*.log')):
+            with open(log) as fh:
+                got += [(label, tuple(box), keep) for label, box, keep in map(json.loads, fh)]
+            os.remove(log)
         return got
 
     def test_the_cache_is_filled_ahead(self):
