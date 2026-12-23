@@ -343,7 +343,7 @@ def launch_session(cmd, cwd, base, done, ticket=None, guard=None, env=None):
     with _settling(base) as fh:
         fh.truncate(0)
         fh.write(json.dumps({'word': word, 'cmd': cmd, 'cwd': cwd, 'done': done, 'ticket': ticket and os.path.abspath(ticket.name),
-                             'guard': guard}) + '\n')
+                             'guard': guard and os.path.abspath(guard)}) + '\n')
     pid = detached([*_python(), 'session', base, word], os.path.dirname(_python()[0]), env=env)
     start = started(pid)
     if ticket and _wait_for(lambda: 'ready' in _says(base + '.start'), pid, start):

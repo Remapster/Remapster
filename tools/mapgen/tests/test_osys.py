@@ -354,6 +354,23 @@ class StandIn(Folder):
             want = os.path.abspath(self.path(name)).encode('utf-16-le')
             self.assertEqual(said, [(len(want), want + b'\0\0')])
 
+    def test_the_runner_gets_whole_paths(self):
+        """It works in another folder, and `agentPlaces` may be a relative one."""
+        there = os.getcwd()
+        self.addCleanup(os.chdir, there)
+        os.chdir(self.dir)
+
+        def look(cmd, *a, **kw):
+            with open('s.start') as fh:
+                self.spec = json.loads(fh.readline())
+            with open('s.pid', 'w') as fh:
+                fh.write('5 77\n')
+            return 5
+        self.put(detached=look, _wait_for=lambda look, *a, **kw: look() or True)
+        with open('ticket', 'w') as ticket:
+            self.w.launch_session(['claude'], self.dir, 's', self.path('s.done'), ticket, 'lock')
+        self.assertEqual((self.spec['ticket'], self.spec['guard']), (os.path.abspath('ticket'), os.path.abspath('lock')))
+
 
 @unittest.skipUnless(osys.WINDOWS, 'of the Windows half')
 class Windows(Folder):
