@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a6b02b4da69f92fdc94d93f3c0d8b9baf4ef6874",
+    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
+    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
+    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -99,7 +117,7 @@
   },
   {
    "id": "tower-fill",
-   "text": "The tower bases have a paper fill, so that the aqueduct's walls do not run through them. decor-check lists them, the bridge posts and the library for lying on walls: that is meant. The tower at (1108, 1052) also covers part of the ramp's round bay, which people walk below it, as on the game map.",
+   "text": "The tower bases have a paper fill, so that the aqueduct's walls do not run through them. decor-check lists them, the bridge posts, the library, the auction house and the castle gate for lying on walls: that is meant. The fill of the tower at (1108, 1052) leaves out the ramp's round bay.",
    "applies_to": {
     "box": [
      1067,
@@ -116,18 +134,18 @@
    "at": "2026-12-23"
   },
   {
-   "id": "castle-road",
-   "text": "The game map draws the road to Adoulin Castle in a shortened form. Here it follows the 3D view: east at y 668, south at x 1760, then to the castle. The outer edge at y 620 is estimated from the road's width, because the pictures do not show it.",
+   "id": "bay-wall",
+   "text": "The ramp's round bay runs on under the tower and is open to the ramp. wall-t2baf0 still crosses its mouth as a solid line at x 1141, y 1037 to 1067. Please open it there, or put that piece in walls-hidden.",
    "applies_to": {
     "box": [
-     1530,
-     620,
-     1886,
-     1077
+     1137,
+     1037,
+     1145,
+     1067
     ]
    },
    "for": [
-    "reviewer"
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -204,6 +222,23 @@
    "outputs": {
     "decor.svg": "81b2ebb496ff313e6dc84db77a17b41f7199226d",
     "labels.json": "12edd301bb21b62d2fec8e4795ae5e0e678eb74f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a6b02b4da69f92fdc94d93f3c0d8b9baf4ef6874",
+    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
+    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
+    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+   },
+   "outputs": {
+    "decor.svg": "dfb03fb1d131f30c64b6e371fdd28d5661a2ce82",
+    "labels.json": "28d06632ec21474bc769d6b40a5ff6419f894f83"
    }
   }
  ]
