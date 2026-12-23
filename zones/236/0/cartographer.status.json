@@ -1,0 +1,229 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-seen",
+   "text": "Stairs, all left as plain floor: six flights in the eastern terraces (at 1159,660; 1202,698; 1203,781; 1319,819; 1338,876; 1350,889), Rye Bridge's two (491,940 and 543,1000), Steaming Sheep terrace's two (685,852 and 608,928), to the western piers (653,982 and 692,966), Harbor Way (915,741; 1082,741; 1114,820; low steps at 954,787 and 1042,787), loading platform (1103,676), side square (1248,1122), west side of Beligen Square (1364,920 to 1331,1050), the gateway (1280,1491).",
+   "applies_to": {
+    "box": [
+     422,
+     589,
+     1395,
+     1500
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ore-heaps",
+   "text": "The floor band nobody walks north of wall-t97fd0 has no line on its north side, because the ore heaps stand on it: it needs the two heaps as a landmark, as on the game map (x 852 to 1088, y 582 to 672). The line on its south side is meant to be there (F001).",
+   "applies_to": {
+    "box": [
+     852,
+     582,
+     1090,
+     674
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "harbor-way-tunnel",
+   "text": "People walk under Harbor Way from the quay to the back yard. It is drawn as a covered way: two dashed lines and open mouths at 998,733 and 998,826. The upper floor lies over it, so its colour is the street's. The gaps in the ledge are the mouths, not a way up to Harbor Way.",
+   "applies_to": {
+    "box": [
+     990,
+     730,
+     1008,
+     830
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "landing-over-stairs",
+   "text": "The lower flight goes down to the south-west and under the landing, and comes out in the street below its round edge. The landing's edge is solid, the wall under it dashed. The line across the flight at 1337,902 is the landing's edge, not a shut stair.",
+   "applies_to": {
+    "box": [
+     1304,
+     857,
+     1386,
+     927
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "airship-pier",
+   "text": "Door _6ku is the boarding gate to the airship. The game map draws no ship, so an opening there would lead onto the water: the pier's edge stays closed, as on the game map. Doors _6kv and _6kw belong to the ship too.",
+   "applies_to": {
+    "box": [
+     930,
+     1000,
+     1050,
+     1045
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "drawbridge-piers",
+   "text": "The stone piers and water wheels beside the drawbridge are not floor. The wall runs round them, so the street has square notches there. The game map draws the piers as part of the ground.",
+   "applies_to": {
+    "box": [
+     1200,
+     1012,
+     1320,
+     1435
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "side-square",
+   "text": "The line at x 1254 is open between y 1115 and 1126, where a short stair climbs to the drawbridge (F005).",
+   "applies_to": {
+    "box": [
+     1216,
+     1076,
+     1262,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "canal",
+   "text": "The two long openings in the street west of Beligen Square are a canal with water in it: 1230 to 1271, 877 to 964, and 1229 to 1241, 982 to 1014. The game map shows water there. The closed shape at 477 to 560, 924 to 995 is water as well.",
+   "applies_to": {
+    "box": [
+     1229,
+     877,
+     1272,
+     1040
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "residential-ways",
+   "text": "The hall ends in three short ways to the Residential Area, as the pictures show; the game map has three small bumps there. Only their first 27 px are drawn.",
+   "applies_to": {
+    "box": [
+     1240,
+     1610,
+     1320,
+     1642
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "long-block",
+   "text": "A long low block stands in the residential square; the game map draws it as a bar. The floor runs on under it.",
+   "applies_to": {
+    "box": [
+     1242,
+     1522,
+     1318,
+     1537
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   },
+   "outputs": {
+    "drawing.svg": "d08fa5ec66f4cc564e0454db6fd411c2f1007afc"
+   }
+  }
+ ]
+}
