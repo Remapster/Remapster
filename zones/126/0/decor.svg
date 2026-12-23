@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-grid{fill:none;stroke:#ae8259;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#f0d396}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_city{fill:#8f8c62;fill-opacity:0.35}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#f0d396}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_city{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+</style></defs>
+<g id="coast" data-name="Coast and high ground">
+<path id="water.sea-north" data-layer="water" class="rm-f-water" d="M590,310 L593,335 L600,355 L602,380 L594,405 L600,425 L614,440 L630,437 L645,455 L660,462 L672,452 L685,448 L695,455 L707,477 L720,488 L735,497 L752,498 L762,512 L763,525 L774,535 L774,548 L785,560 L800,553 L812,565 L830,580 L848,592 L854,610 L868,622 L872,640 L880,655 L892,664 L904,664 L906,680 L914,689 L921,694 L933,695 L943,718 L955,726 L964,727 L968,730 L970,744 L980,753 L988,758 L1004,756 L1015,759 L1019,757 L1029,759 L1039,782 L1051,790 L1064,790 L1072,780 L1077,770 L1078,762 L1084,757 L1108,756 L1124,758 L1134,765 L1150,773 L1170,775 L1182,782 L1195,774 L1222,777 L1237,786 L1250,773 L1270,762 L1285,770 L1310,774 L1328,770 L1345,765 L1358,770 L1368,778 L1380,777 L1400,764 L1425,753 L1440,740 L1465,732 L1476,720 L1482,706 L1497,703 L1512,713 L1525,709 L1545,718 L1580,719 L1602,726 L1640,719 L1675,709 L1703,702 L1716,709 L1727,718 L1745,708 L1785,697 L1812,683 L1828,692 L1840,684 L1862,664 L1880,650 L1915,630 L1922,615 L1935,600 L1945,585 L1962,575 L1984,560 L1984,320 L584,320 Z"/>
+<path id="water.sea-south" data-layer="water" class="rm-f-water" d="M1972,806 L1958,820 L1945,838 L1922,850 L1905,874 L1885,885 L1848,905 L1840,928 L1810,950 L1800,970 L1785,985 L1770,1022 L1738,1033 L1715,1015 L1692,1000 L1680,985 L1668,981 L1645,994 L1620,984 L1600,992 L1590,1015 L1545,999 L1505,993 L1465,996 L1440,1010 L1410,1001 L1382,1005 L1366,997 L1350,1007 L1336,998 L1320,1010 L1295,1016 L1278,1026 L1262,1021 L1246,1024 L1237,1033 L1232,1042 L1232,1071 L1206,1072 L1195,1078 L1188,1082 L1178,1090 L1172,1100 L1164,1107 L1150,1111 L1130,1109 L1112,1110 L1104,1103 L1097,1090 L1100,1079 L1081,1078 L1077,1082 L1074,1098 L1059,1109 L1043,1107 L1038,1102 L1030,1108 L1023,1109 L1013,1104 L1003,1091 L1002,1084 L996,1077 L982,1074 L973,1080 L967,1079 L960,1080 L952,1092 L940,1100 L932,1108 L922,1115 L910,1107 L896,1112 L882,1103 L875,1092 L871,1082 L876,1068 L873,1058 L875,1047 L854,1041 L843,1027 L841,1016 L832,1007 L817,1004 L810,1013 L800,1014 L786,1010 L780,1003 L777,986 L773,981 L765,981 L760,986 L757,989 L757,998 L750,1008 L748,1009 L728,1017 L712,1012 L694,1013 L686,1000 L676,984 L668,980 L660,985 L650,978 L638,981 L622,970 L612,960 L597,957 L582,962 L568,968 L556,962 L545,950 L552,930 L555,910 L552,890 L545,870 L535,853 L515,845 L495,851 L478,845 L483,830 L480,812 L468,800 L455,782 L440,770 L430,755 L425,738 L412,725 L400,720 L385,720 L375,728 L365,715 L345,710 L327,694 L310,700 L287,702 L296,685 L304,665 L322,655 L338,635 L350,625 L346,612 L350,600 L332,593 L320,580 L323,565 L314,545 L304,525 L293,505 L286,488 L297,475 L298,460 L287,445 L278,430 L285,415 L280,405 L287,385 L286,370 L294,362 L299,350 L96,350 L96,1410 L1984,1410 L1984,806 Z M782,1040 L789,1038 L793,1044 L789,1049 L783,1048 Z M773,1033 L776,1033 L776,1036 L773,1036 Z M808,1097 L815,1096 L819,1102 L814,1110 L807,1106 Z M874,1163 L879,1171 L876,1178 L870,1176 L870,1168 Z M975,1107 L982,1105 L988,1109 L984,1114 L977,1113 Z M1034,1129 L1044,1127 L1048,1134 L1042,1145 L1034,1142 Z M1078,1188 L1083,1194 L1080,1203 L1074,1201 L1073,1193 Z M1064,1208 L1069,1208 L1069,1212 L1064,1212 Z M819,1112 L822,1112 L822,1115 L819,1115 Z M884,1158 L887,1158 L887,1161 L884,1161 Z M967,1096 L970,1096 L970,1099 L967,1099 Z M1045,1147 L1048,1147 L1048,1150 L1045,1150 Z" fill-rule="evenodd"/>
+<path id="sea-stack-1" data-layer="landmarks" class="rm-s-water_edge" d="M819,1112 L822,1112 L822,1115 L819,1115 Z"/>
+<path id="sea-stack-2" data-layer="landmarks" class="rm-s-water_edge" d="M884,1158 L887,1158 L887,1161 L884,1161 Z"/>
+<path id="sea-stack-3" data-layer="landmarks" class="rm-s-water_edge" d="M967,1096 L970,1096 L970,1099 L967,1099 Z"/>
+<path id="sea-stack-4" data-layer="landmarks" class="rm-s-water_edge" d="M1045,1147 L1048,1147 L1048,1150 L1045,1150 Z"/>
+<path id="conduit-3" data-layer="landmarks" class="rm-s-decoration rm-f-snow" d="M1127,1113 L1129,1121 L1127,1136 L1127,1146 L1123,1158 L1120,1168 L1122,1184 L1120,1198 L1130,1198 L1128,1184 L1130,1168 L1129,1160 L1133,1148 L1137,1136 L1135,1121 L1137,1113 Z"/>
+<path id="conduit-3-band2" data-layer="landmarks" class="rm-s-detail" d="M1127,1136 L1137,1136"/>
+<path id="conduit-3-band5" data-layer="landmarks" class="rm-s-detail" d="M1120,1168 L1130,1168"/>
+<path id="conduit-6" data-layer="landmarks" class="rm-s-decoration rm-f-snow" d="M1231,1033 L1238,1043 L1244,1051 L1249,1061 L1257,1055 L1248,1047 L1244,1041 L1241,1029 Z"/>
+</g>
+<g id="west-cave" data-name="Cave to Behemoth's Dominion">
+<path id="conduit-7" data-layer="landmarks" class="rm-s-decoration rm-f-snow" d="M579,733 L592,736 L608,745 L624,751 L637,759 L641,751 L626,745 L612,735 L594,730 L583,723 Z"/>
+<path id="conduit-7-band2" data-layer="landmarks" class="rm-s-detail" d="M608,745 L612,735"/>
+</g>
+<g id="south-cave" data-name="Cave to Port Jeuno">
+<path id="conduit-4" data-layer="landmarks" class="rm-s-decoration rm-f-snow" d="M1200,1149 L1191,1162 L1179,1174 L1174,1189 L1166,1204 L1160,1216 L1152,1229 L1160,1233 L1166,1218 L1174,1208 L1180,1191 L1187,1180 L1195,1166 L1208,1157 Z"/>
+<path id="conduit-4-band2" data-layer="landmarks" class="rm-s-detail" d="M1179,1174 L1187,1180"/>
+<path id="conduit-4-band4" data-layer="landmarks" class="rm-s-detail" d="M1166,1204 L1174,1208"/>
+<path id="conduit-5" data-layer="landmarks" class="rm-s-decoration rm-f-snow" d="M1145,1298 L1151,1311 L1152,1329 L1155,1343 L1153,1358 L1163,1358 L1161,1343 L1162,1327 L1157,1309 L1155,1296 Z"/>
+<path id="conduit-5-band2" data-layer="landmarks" class="rm-s-detail" d="M1152,1329 L1162,1327"/>
+</g>
+<g id="delkfutts-tower" data-name="Delkfutt's Tower">
+<path id="great-wall-north" data-layer="landmarks" class="rm-s-building rm-f-snow" d="M808,761 L797,761 L797,738 L801,734 L801,697 L808,699 L808,736 L816,739 L828,745 L816,752 L808,755 Z"/>
+<path id="great-wall-south" data-layer="landmarks" class="rm-s-building rm-f-snow" d="M808,775 L797,775 L797,798 L801,802 L801,842 L808,845 L808,800 L816,797 L828,790 L816,784 L808,781 Z"/>
+<path id="delkfutts-tower-body" data-layer="landmarks" class="rm-s-building rm-f-snow" d="M690,797 L684,791 L684,776 L688,763 L690,757 L690,751 L694,742 L697,732 L698,724 L702,717 L703,711 L701,706 L705,693 L709,705 L713,707 L717,697 L721,705 L725,704 L729,688 L733,704 L737,705 L741,697 L745,707 L749,705 L753,693 L757,706 L755,711 L755,717 L756,727 L758,744 L763,754 L768,761 L768,775 L773,782 L774,801 L765,801 L757,796 L751,793 L738,793 L729,796 L720,793 L706,790 L699,794 Z"/>
+<path id="delkfutts-tower-inner" data-layer="landmarks" class="rm-s-detail" d="M711,712 L712,722 L706,730 M747,712 L746,722 L752,730 M724,711 L725,726 L729,732 L733,726 L734,711 M715,746 L717,740 L722,737 M743,746 L741,740 L736,737 M718,783 L721,774 L724,783 M734,783 L737,774 L740,783 M702,790 L702,779 M754,793 L754,779"/>
+</g>
+<g id="snow-fields" data-name="Snow fields">
+<path id="water.pit" data-layer="water" class="rm-f-water" d="M999,940 L1004,936 L1011,935 L1010,940 L1012,944 L1014,950 L1011,954 L1003,953 L999,946 Z"/>
+<path id="conduit-1" data-layer="landmarks" class="rm-s-decoration rm-f-snow" d="M855,819 L865,827 L879,830 L887,832 L896,839 L910,840 L918,843 L927,848 L938,853 L940,849 L931,840 L920,837 L912,836 L900,829 L889,826 L881,826 L869,817 L857,815 Z"/>
+<path id="conduit-1-band1" data-layer="landmarks" class="rm-s-detail" d="M865,827 L869,817"/>
+<path id="conduit-1-band4" data-layer="landmarks" class="rm-s-detail" d="M896,839 L900,829"/>
+<path id="conduit-1-band7" data-layer="landmarks" class="rm-s-detail" d="M927,848 L931,840"/>
+<path id="conduit-2" data-layer="landmarks" class="rm-s-decoration rm-f-snow" d="M1093,960 L1098,971 L1109,977 L1116,981 L1127,994 L1137,999 L1140,1004 L1144,1000 L1139,997 L1133,986 L1118,977 L1111,973 L1106,963 L1095,958 Z"/>
+<path id="conduit-2-band1" data-layer="landmarks" class="rm-s-detail" d="M1098,971 L1106,963"/>
+<path id="conduit-2-band4" data-layer="landmarks" class="rm-s-detail" d="M1127,994 L1133,986"/>
+</g>
+</svg>
