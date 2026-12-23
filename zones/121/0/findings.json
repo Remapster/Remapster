@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "121/0",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -111,6 +111,65 @@
     "J-12": "unchanged, exit open; clean"
    },
    "summary": "The narrow ways and the ways past the crystal pits read as open now, and the five findings for the cartographer and the decorator are fixed. Two tree crowns still cover the mouths of narrow ways, one of them the way to the north-east glades. The steps in the inked edge stay open for compose."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-23T20:38Z",
+   "reviewed": {
+    "decor.svg": "a68e99b8e1535cc28bfb369e6282923e2ee9c0ec",
+    "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+    "labels.json": "2471c1feda5fd9f2edfaa38c496d97b4601381f9",
+    "map.svg": "10165fef6b9dfbaac8589fb7808c96e5101ce606"
+   },
+   "coverage": {
+    "F-5": "unchanged, ledge-1 clear of the wall; clean",
+    "E-6": "unchanged; clean",
+    "F-6": "unchanged, trees leave the broad way clear; clean",
+    "D-7": "unchanged; clean",
+    "E-7": "unchanged; clean",
+    "D-8": "unchanged; clean",
+    "E-8": "way past the pit open; the top of trunk-1 covers the bend at (588,967), a blemish",
+    "F-7": "narrow way open at both former pinches; clean",
+    "F-8": "unchanged, way open; clean",
+    "G-8": "unchanged, way past the pit open; clean",
+    "H-7": "unchanged; clean",
+    "I-7": "unchanged; clean",
+    "H-8": "unchanged; clean",
+    "I-8": "unchanged; clean",
+    "J-7": "unchanged; clean",
+    "J-8": "unchanged, narrow way open; clean",
+    "K-8": "unchanged; clean",
+    "E-9": "unchanged; clean",
+    "F-9": "unchanged; clean",
+    "E-10": "unchanged; clean",
+    "F-10": "unchanged; clean",
+    "G-9": "way from the west open; step in the ink at (872,1160), see F006",
+    "H-9": "unchanged; clean",
+    "G-10": "unchanged, way past the pit open; clean",
+    "H-10": "unchanged, label clear; clean",
+    "I-9": "unchanged; clean",
+    "J-9": "tree-18 stands clear of the way, which is open from the junction; clean",
+    "I-10": "unchanged, crystal-4 leaves its way open; clean",
+    "J-10": "tree-18 on the land east of the way; clean",
+    "K-9": "edge of tree-18 on land; clean",
+    "L-9": "unchanged; clean",
+    "K-10": "tree-18 leaves the way to the east glade clear; steps in the ink still there, see F006",
+    "L-10": "unchanged; clean",
+    "E-11": "unchanged; clean",
+    "F-11": "unchanged; clean",
+    "E-12": "unchanged, exit open with its arrow; clean",
+    "G-11": "unchanged; clean",
+    "H-11": "west mouth of the way open now, only the tip of tree-11 touches the way; clean",
+    "I-11": "unchanged; clean",
+    "J-11": "unchanged; clean",
+    "J-12": "exit open; the top of trunk-31 covers the way at (1292,1574), a blemish",
+    "K-11": "unchanged, way south open; clean",
+    "K-12": "unchanged, trunks leave the way and the exit clear; clean",
+    "J-13": "unchanged; clean",
+    "K-13": "unchanged; clean"
+   },
+   "summary": "All ways, exits, trees and names read well now, and tree-18 and tree-11 no longer cover the mouths of their ways. Two blemishes are left: the tops of two trunks cross narrow ways, and the inked edge has small steps where wall pieces meet."
   }
  ],
  "findings": [
@@ -410,6 +469,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose has not changed this: at (1423, 1230), (1422, 1238) and (872, 1160) the inked pieces still end blunt with a step between them."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed this; the steps between inked pieces are for the editors."
     }
    ]
   },
@@ -429,7 +495,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Two tree crowns cover the mouths of narrow ways",
@@ -452,6 +518,44 @@
       "tree-18",
       "tree-11"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Floor shows from the junction into the way at (1322, 1205) and through the mouth at (971, 1364). Both trees are whole and stand on land; only the tip of tree-11 touches the way. Standing off their trunk holes is the smaller fault."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "E-8/a1",
+   "box": [
+    579,
+    960,
+    598,
+    989
+   ],
+   "ids": [
+    "trunk-1",
+    "trunk-31"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "The tops of two trunks cross narrow ways",
+   "text": "The top of trunk-1 lies over the way at (588, 967) from wall to wall, and the top of trunk-31 does so at (1292, 1574). Floor shows on both sides, so the ways still read as open, but the trunk stands like a post in them. trunk-14 had the same fault and was drawn shorter: do that here too, so that the tops end at the wall. Also in: J-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

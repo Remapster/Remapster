@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -119,8 +119,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "a68e99b8e1535cc28bfb369e6282923e2ee9c0ec",
+      "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+      "labels.json": "2471c1feda5fd9f2edfaa38c496d97b4601381f9",
+      "map.svg": "10165fef6b9dfbaac8589fb7808c96e5101ce606"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "K-10/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The inked edge breaks where two wall pieces meet"
+      },
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "E-8/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The tops of two trunks cross narrow ways"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+     },
+     "cartographer": {
+      "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+      "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+     },
+     "decorator": {
+      "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+      "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+      "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -138,6 +196,16 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 1 r1: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r2: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r2: no open medium+"
   }
  ]
 }
