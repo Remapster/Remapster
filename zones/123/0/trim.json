@@ -1,0 +1,201 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "surface",
+   "why": "the open valleys and the maze with their ground whole, also where a tunnel runs under it",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "leaf roof of the maze, tree crowns and tunnel roofs"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_roof_fl01",
+      "_roof_fl02", "_roof_st01", "_roof_coi01", "_roof_coo01"
+     ],
+     "why": "rims of the maze's leaf roof that the cut leaves standing beside the floor"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      138,
+      258,
+      162,
+      302
+     ],
+     "h": [
+      -21,
+      -6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      249,
+      179,
+      262,
+      197
+     ],
+     "h": [
+      -21,
+      -6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      239,
+      219,
+      253,
+      232
+     ],
+     "h": [
+      -21,
+      -6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      223,
+      338,
+      246,
+      361
+     ],
+     "h": [
+      -21,
+      -6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      341,
+      231,
+      350,
+      241
+     ],
+     "h": [
+      -21,
+      -6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      183,
+      326,
+      193,
+      334
+     ],
+     "h": [
+      -21,
+      -6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      242,
+      289,
+      251,
+      294
+     ],
+     "h": [
+      -21,
+      -6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      207,
+      269,
+      213,
+      277
+     ],
+     "h": [
+      -21,
+      -6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      202,
+      273,
+      208,
+      280
+     ],
+     "h": [
+      -21,
+      -6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277,
+      220,
+      288,
+      230
+     ],
+     "h": [
+      -21,
+      -6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tunnels",
+   "why": "the tunnels where they run under the open ground",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the open ground and roofs over the tunnels, the leaf roof and tree crowns"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_roof_fl01",
+      "_roof_fl02", "_roof_st01", "_roof_coi01", "_roof_coo01"
+     ],
+     "why": "rims of the maze's leaf roof that the cut leaves standing beside the floor"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (surface 0.992, tunnels 0.985; all floor 0.986); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+    "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+    "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "surface shows the open ground whole and is the main picture. tunnels is the same map with the open ground taken off where a tunnel runs under it. Take only those stretches from tunnels: the west valley (E-8, E-9), H-6, H-7, F-10, the south valley (G-11, H-11), K-7, and in the maze G-8/G-9, H-9 and I-7. The grooves tunnels shows in the open ground there are no trenches.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "covered-ways",
+   "text": "The narrow winding ways between the valleys and the maze are closed tunnels with a roof; both trims show them cut open. The game map does not show most of them openly, so they are covered ways.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ledges",
+   "text": "The thin white cracks in the ground are ledges whose steep face is cut away or leans under, not gaps in the floor. The south valley falls about 16 yalms from the east part (about 0) to the west part (about -16) along x 213; the F-10 ground does the same at y 333, and K-7 falls from about -4 to -21. The maze has two smaller ones, at x 253 (H-9) and near (218, 273) (G-8, G-9).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pits",
+   "text": "The dark rocky spots at (188, 325), (236, 340) and (165, 292) in the open ground look like openings where the ground goes down into a tunnel. The one at F-10 comes out at the foot of the ledge at (188, 332). I read this from the pictures and heights; nobody has walked them.",
+   "applies_to": {
+    "box": [
+     160,
+     285,
+     242,
+     345
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "water",
+   "text": "mg extract water finds no water surface on this map. The dark green-grey beds and black holes are streams and pools, seen in 3D: K-7 at (330..359, 212..222) and (371, 244), which is Gemini Falls on the game map; F-11 at (177..190, 346..365), (200..213, 353..358) and (204, 363), by Hidden Valley. They have no automatic shore line. The black parts are the deep basins, down to about -44.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Drawn on the game map, removed by both trims: Mount Yuhtunga (a rock mass at about (355..420, 170..235), no floor people walk on, it stands over the tunnels north and east of K-7) and the jungle trees with the leaf roof of the maze (they hide the floor). The river the game map draws east of Gemini Falls and west of Hidden Valley has no floor in the data here; what lies there are tunnels.",
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "maze-trunks",
+   "text": "The round white holes in the maze are the cut trunks of giant trees: they stand on the floor. The small rings outside the floor are cut trunks too and no part of the map. The square edges of the maze's ground tiles are not its walls: use the walkable floor.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "unreached",
+   "text": "The tunnel at (195..218, 171..181) west of G-6 and the maze corner at (248..256, 254..270) with the short tunnel west of it show in both trims, but the data says nobody reaches them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+    "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+    "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+   },
+   "outputs": {
+    "trim.json": "d3401fc62fc4cf32de8b9cecfd3527b5df42c49c"
+   }
+  }
+ ]
+}
