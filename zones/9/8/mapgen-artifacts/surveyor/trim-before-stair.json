@@ -1,0 +1,35 @@
+{
+ "format": "remapster-trim/1",
+ "layers": [
+  {
+   "name": "tower",
+   "why": "the one storey of this tower: hub, rooms, halls and the ramp up to Beaucedine Glacier",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and dome over the halls, rooms and hub"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      205,
+      305,
+      304
+     ],
+     "h": [
+      2,
+      21
+     ],
+     "why": "no floor above 2 yalms here: the back of the dome over the hub, wall cornices at 4, pillar tops and ceiling edges at 14 to 16; the floor of hub, rooms and halls is all at 0, and the ramp starts south of this box"
+    }
+   ]
+  }
+ ]
+}
