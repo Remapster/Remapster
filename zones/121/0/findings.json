@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "121/0",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -62,6 +62,55 @@
     "K-13": "corner of the southern loop and the exit arrow; clean"
    },
    "summary": "The shape, exits, trees and names of the map are right, and all five exits can be reached. The main fault is that several narrow ways look shut, five where the two inked walls meet and three where a crystal stands in the path. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-23T20:35Z",
+   "reviewed": {
+    "decor.svg": "012e22ba2c3888e6fb429b8b82e51c897aa64bbe",
+    "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+    "labels.json": "2471c1feda5fd9f2edfaa38c496d97b4601381f9",
+    "map.svg": "2b5bb72c94ef6ecb94696f07a8f17af47a99d71d"
+   },
+   "coverage": {
+    "F-4": "unchanged: open mouth to Ro'Maeve; clean",
+    "F-5": "ledge-1 now stands clear of the wall; clean",
+    "E-6": "unchanged; clean",
+    "F-6": "ledge-2 and the wall apart, trees as before; clean",
+    "E-7": "upper loop open; clean",
+    "F-7": "the way is open at (752,860) and (721,957); clean",
+    "D-7": "unchanged; clean",
+    "D-8": "unchanged; clean",
+    "E-8": "the way past the pit is open on its north and east side, crystal-1 stands on the bank; clean",
+    "H-7": "unchanged; clean",
+    "I-7": "unchanged; clean",
+    "H-8": "trunk ring redrawn, same place; clean",
+    "I-8": "unchanged; clean",
+    "F-8": "narrow way open from end to end; clean",
+    "E-9": "unchanged; clean",
+    "F-9": "bend at (790,1145) widened, way open; clean",
+    "G-8": "the pit is a bay of the wall, the way south of it is open and crystal-2 stands on the bank; clean",
+    "G-9": "way from the west open at (860,1166) and (903,1168); a step in the ink at (872,1160), see F006",
+    "H-9": "unchanged; clean",
+    "G-10": "crystal-3 on the bank, a clear strip of floor past the ring at (922,1262), trunk-14 off the way; clean",
+    "H-10": "label Dragon's Aery clear of both walls; clean",
+    "I-9": "unchanged; clean",
+    "J-9": "both ways to the north-east open between their walls, but the crown of tree-18 covers the southern mouth",
+    "I-10": "way from Dragon's Aery and ledge-3 as before, crystal-4 leaves its way open; clean",
+    "J-10": "tree-18 stands at the edge of the cell and covers the way north of it, see J-9; the rest is clean",
+    "K-10": "steps in the ink at (1423,1230) and (1352,1270) still there, see F006; else clean",
+    "E-10": "unchanged; clean",
+    "F-10": "dead end as before; clean",
+    "E-11": "way to the south-west exit open; clean",
+    "F-11": "unchanged; clean",
+    "G-11": "unchanged but for the trunk rings; clean",
+    "H-11": "mouth of the way at (969,1368) open between its walls, but the crown of tree-11 lies over it",
+    "I-11": "unchanged; clean",
+    "J-11": "unchanged; clean",
+    "J-12": "unchanged, exit open; clean"
+   },
+   "summary": "The narrow ways and the ways past the crystal pits read as open now, and the five findings for the cartographer and the decorator are fixed. Two tree crowns still cover the mouths of narrow ways, one of them the way to the north-east glades. The steps in the inked edge stay open for compose."
   }
  ],
  "findings": [
@@ -80,7 +129,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-1 runs into the wall beside it",
@@ -102,6 +151,13 @@
      "changed": [
       "ledge-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Floor shows between ledge-1 and the outer wall all along, also at (754, 652)."
     }
    ]
   },
@@ -126,7 +182,7 @@
    ],
    "severity": "high",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Narrow ways look shut where their two walls meet",
@@ -156,6 +212,13 @@
       "wall-t200d4",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 6 a strip of floor shows between the walls at all five spots, and at the bend at (790, 1145). The tree crown over (971, 1364) is a finding of its own."
     }
    ]
   },
@@ -175,7 +238,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rings of the crystal pits leave no visible way past them",
@@ -203,6 +266,13 @@
       "wall-t8845b",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both pits are bays of the wall now, and a clear strip of floor runs past each, at (665, 1036) and at (922, 1040)."
     }
    ]
   },
@@ -223,7 +293,7 @@
    ],
    "severity": "high",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three crystals block the way they stand beside",
@@ -248,6 +318,13 @@
       "crystal-3",
       "trunk-14"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three crystals stand on the banks and cover no floor of the way; a strip of floor shows past each pit, and trunk-14 no longer covers the southern one."
     }
    ]
   },
@@ -266,7 +343,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Label Dragon's Aery stands too close to a wall",
@@ -288,6 +365,13 @@
      "changed": [
       "exit.zone_line:z3d6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label check is clear, 3 px to the walls above and below."
     }
    ]
   },
@@ -316,6 +400,44 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed this: at (1423, 1230), (1422, 1238) and (872, 1160) the inked pieces still end blunt with a step between them."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "J-9/d4",
+   "box": [
+    1311,
+    1183,
+    1342,
+    1240
+   ],
+   "ids": [
+    "tree-18",
+    "tree-11"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Two tree crowns cover the mouths of narrow ways",
+   "text": "The crown of tree-18 fills the way at (1322, 1205) from wall to wall. It is the way from the junction to the north-east glades, and at normal size it seems to end at the tree. The crown of tree-11 does the same at (971, 1364), the west mouth of the southern way. The walkable floor is open at both. I missed this in r0. Keep both trees whole, but stand them a little further on the land beside the way: tree-18 about 14 px east, tree-11 about 14 px east, so that floor shows from the mouth into the way. The tip of tree-11 may still touch the way. Also in: J-10, H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

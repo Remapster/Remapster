@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -81,6 +81,41 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "012e22ba2c3888e6fb429b8b82e51c897aa64bbe",
+      "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+      "labels.json": "2471c1feda5fd9f2edfaa38c496d97b4601381f9",
+      "map.svg": "2b5bb72c94ef6ecb94696f07a8f17af47a99d71d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "K-10/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The inked edge breaks where two wall pieces meet"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "J-9/d4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Two tree crowns cover the mouths of narrow ways"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ]
   }
@@ -95,6 +130,11 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 1 r0: open for the roles: 2 high, 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
