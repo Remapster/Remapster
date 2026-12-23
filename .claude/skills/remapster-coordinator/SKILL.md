@@ -110,7 +110,7 @@ mg does this by itself after the last review (for a zone, after the zone review)
 2. **The debrief**: mg asks a copy of every role's session what it did and what got in its way. It takes about a minute, or longer while other sessions have all slots, changes nothing on the map, and holds nothing up. The issues, with those mg saw itself (crashes, waits, refused outputs), go into `zones/<zone>/debrief.json`; what each role did goes into its `<role>.history.json`, for the roles of the next run. A run that failed has its debrief when it stops.
 3. **The text**, `pr/body.md` in the run folder: the pictures of the maps that changed, the open findings, what you let through or decided, the issues (the worst first), the role history (a sentence per role), the time and the cost.
 
-mg commits the picture and the debrief's files. The debrief asks for nothing more: no review of the sessions by you, no list of proposals. You then:
+mg commits the picture and the debrief's files, with the roles' scripts and data files in `mapgen-artifacts/` (SPEC 34); you need not look at those. The debrief asks for nothing more: no review of the sessions by you, no list of proposals. You then:
 
 - **Look at the picture**, beside the map on `master` where there is one. You judge nothing by it and send nobody back; if something looks lost or odd, say so to the editor with the pull request.
 - **Read what mg printed.** For each `CRITICAL` line, tell an editor and ask whether to open a GitHub issue. The text is ready in the file it names; its first line is the title. Open no issue by yourself: mg opens none either.
@@ -123,7 +123,7 @@ What to know of it:
 - After its debrief a run that ended is over: nothing goes on in its sessions. `./mg run` on the map later, for new feedback, a review or changes asked for, archives its folder and begins a new run: setup, new sessions, a full first review.
 - A run that failed stays open, and your answers below go on in the same sessions. If it will not go on, `./mg debrief <map>` (or the zone) closes it.
 - When the output says that the debrief failed or was not committed, `./mg debrief <map>` (or the zone) does it again with the answers it has, and writes `pr/body.md` again. Do it before you open the pull request. A new run tries a failed one again by itself.
-- A merge conflict in `debrief.json` or a `<role>.history.json`: keep both lines (SPEC 34).
+- A merge conflict in `debrief.json` or a `<role>.history.json`: keep both lines (SPEC 34). In `mapgen-artifacts/`: take the whole folder of the later run.
 
 ## When it stops
 
