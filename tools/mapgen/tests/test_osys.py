@@ -206,10 +206,13 @@ class Sessions(Folder):
             fh.write('before\n')
         code = 'import os, numpy; print(os.getsid(0) == os.getpid() if hasattr(os, "getsid") else True, os.getcwd())'
         p = osys.spawn(['-c', code], self.dir, self.path('log'))
+        start, t0 = osys.started(p.pid), time.monotonic()
         said = f'before\nTrue {os.path.realpath(self.dir)}\n'
         with contextlib.suppress(AssertionError):             # so that a failure shows what the log says
             until(lambda: self.read('log') == said or None, 60)
-        self.assertEqual(self.read('log'), said)
+        now = osys.started(p.pid)
+        self.assertEqual(self.read('log'), said, f'after {time.monotonic() - t0:.0f} s the process {p.pid} ' + (
+            'had ended before mg looked' if start is None else 'still lives' if now == start else 'has ended'))
         until(lambda: osys.started(p.pid) is None)
 
 
