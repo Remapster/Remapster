@@ -35,3 +35,9 @@ First drawing; there were no remarks and no findings.
 - **F006**: fixed. The library's wall is an arc on its circle.
 
 The change in brief.md only repeats my own handoff and asked for nothing.
+
+# Round r2
+
+- **F008**: fixed. The way from the ramp into the round bay is open: the aqueduct's wall has a gap there, and the ledge starts further south, at y 1049.
+
+The change in brief.md asked for nothing.

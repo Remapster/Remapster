@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
+    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
+    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -190,6 +207,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "bay-mouth",
+   "text": "The aqueduct's east wall is open on purpose at x 1141, y 1037 to 1067: people walk there from the ramp into the round bay under the tower. The ledge at x 1158 starts at y 1049, where the drop reaches about 1 yalm.",
+   "applies_to": {
+    "box": [
+     1109,
+     1033,
+     1162,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -221,6 +257,21 @@
    },
    "outputs": {
     "drawing.svg": "a6b02b4da69f92fdc94d93f3c0d8b9baf4ef6874"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
+    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
+    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+   },
+   "outputs": {
+    "drawing.svg": "2517d8ec707c92b9c99a5045d9ad31db6847c13b"
    }
   }
  ]
