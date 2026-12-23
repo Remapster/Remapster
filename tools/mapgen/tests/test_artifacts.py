@@ -1,5 +1,7 @@
 """SPEC 34: mapgen-artifacts/, the scripts and data files of the roles and the run's record in git: what is taken and what is not,
 nothing personal in it, a run that ends, fails or whose debrief breaks, the next run's sandbox, `mapgen fresh`, and by hand."""
+import contextlib
+import io
 import json
 import ntpath
 import os
@@ -8,7 +10,7 @@ import subprocess
 import unittest
 from unittest import mock
 
-from tools.mapgen import advance as A, artifacts as AF, debrief as D, history as H, notes as N, ops, review as R
+from tools.mapgen import advance as A, artifacts as AF, cli, debrief as D, history as H, notes as N, ops, review as R
 from tools.mapgen import run as U, sandbox as S, session as SN, zonereview as Z
 from tools.mapgen.tests import test_debrief as TD
 from tools.mapgen.tests import test_run as TR
@@ -21,6 +23,13 @@ def collect(b, how='ended'):
     out = []
     AF.write(AF.gather(b, how, out), out)
     return out
+
+
+def command(root, *argv, main=AF.main):
+    """(exit code, output) of `mapgen artifacts`, in the checkout `root`."""
+    with contextlib.chdir(root), contextlib.redirect_stdout(io.StringIO()) as out:
+        code = main(list(argv))
+    return code, out.getvalue()
 
 
 class Files:
@@ -544,6 +553,13 @@ class ByHand(Files, TD.Base):
         AF.by_hand(self.b)
         self.assertEqual({x: self.text(x) for x in self.has()}, want)
 
+    def test_the_command_for_a_map_and_for_none(self):
+        code, said = command(self.root, '900', 'nonsense', '900_7', '900/0')
+        self.assertEqual((code, self.has()), (1, ['cartographer/build.py', 'run.json']), said)
+        self.assertIn("map key 'nonsense' is not", said)
+        self.assertEqual(said.count('1 files of the roles'), 2, said)            # what names no map stops no other
+        self.assertEqual(command(self.root, '900')[0], 0)
+
     def test_the_command(self):
         p = subprocess.run([TD.sys.executable, '-m', 'tools.mapgen', 'artifacts', '-h'], cwd=TR.REPO, capture_output=True, text=True)
         self.assertIn('It commits', p.stdout, p.stderr)
@@ -551,6 +567,27 @@ class ByHand(Files, TD.Base):
 
 class Zone(Files, TZ.Zone):
     IDS = (1, 2)
+
+    def test_the_commands_for_a_zone(self):
+        self.makes(cartographer={'build.py': 'x'}, zone_reviewer={'look.py': 'y'})
+        self.zone_says(1, [TZ.on('900/1', {**TZ.MED, 'severity': 'low'})])
+        self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
+        want = [['run.json', 'zone-reviewer/look.py'], *[['cartographer/build.py', 'run.json']] * 2]
+        units = (self.z, self.map(1), self.map(2))
+        for b in units:
+            shutil.rmtree(os.path.join(b.zone, AF.FOLDER))
+        code, said = command(self.root, '900')
+        self.assertEqual((code, [self.has(b) for b in units]), (0, want), said)
+        for b in units:
+            shutil.rmtree(os.path.join(b.zone, AF.FOLDER))
+        code, said = command(self.root, '900', '--from', os.path.abspath(self.z.root))         # the zone review's alone
+        self.assertEqual((code, [self.has(b) for b in units]), (0, [want[0], [], []]), said)
+        code, said = command(self.root, '900/2')
+        self.assertEqual((code, self.has(self.map(1)), self.has(self.map(2))), (0, [], want[1]), said)
+        code, said = command(self.root, 'render', '900', main=lambda a: cli.main(['findings', *a]))
+        self.assertEqual(code, 0, said)
+        with open(os.path.join(self.root, said.strip()), encoding='utf-8') as fh:
+            self.assertIn('F001', fh.read())
 
     def test_a_zone_run(self):
         self.makes(cartographer={'build.py': 'x'}, zone_reviewer={'look.py': 'y'})

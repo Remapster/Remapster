@@ -475,7 +475,7 @@ def by_hand(b, source=None):
 
 
 def main(argv):
-    from . import zonerun
+    from . import zonefile, zonerun
     from .bundle import Bundle
     p = argparse.ArgumentParser(prog='mapgen artifacts', description='Write zones/<zone>/<id>/mapgen-artifacts/ from a run that is '
                                 'over (SPEC 34). A run does it itself; this is for those of before 2026-12-23. It commits nothing.')
@@ -486,10 +486,16 @@ def main(argv):
         p.error('--from goes with one map')
     code = 0
     for key in a.maps:
-        units = [Bundle(key)]
-        if zonerun.is_zone(key):
-            units = [zonerun.ZoneBundle(key)]
-            units += [] if a.source else [u for u in zonerun.maps_of(key) if os.path.exists(SN.path(u))]
+        try:
+            if zonerun.is_zone(key):              # first: no Bundle is of several maps
+                units = [zonerun.ZoneBundle(key)]
+                units += [] if a.source else [u for u in zonerun.maps_of(key) if os.path.exists(SN.path(u))]
+            else:
+                units = [Bundle(zonefile.told(key))]
+        except SystemExit as e:                   # it names no map; the others are still collected
+            print(e)
+            code = 1
+            continue
         for b in units:
             try:
                 print('\n'.join(by_hand(b, a.source and os.path.abspath(a.source))))
