@@ -1539,7 +1539,7 @@ Added 2026-12-22. mapgen is to run on Windows itself. What Linux and Windows do 
 | `settle` | after an mg that was killed in the middle of a launch: the session is there, or never comes |
 | `spawn` | a Python of ours that goes on when mg ends: the watch page, the progress notes |
 | `spawn_group`, `kill_group` | a child mg waits for, and the end of it and all it started: a debrief's copy, a progress note |
-| `replace`, `remove`, `rename`, `rmtree`, `reading` | files that others may have open, or that are read-only |
+| `replace`, `remove`, `rename`, `rmtree`, `reading`, `updating` | files that others may have open, or that are read-only |
 | `lower_priority`, `machine_dir`, `free_gb`, `MAX_ARG` | what their names say |
 
 `agent/svgq.py` and `agent/svglabels.py` run alone in a sandbox and keep their own `os.replace`.

@@ -231,6 +231,12 @@ def reading(path, encoding='utf-8', errors=None):
     return open(path, encoding=encoding, errors=errors)
 
 
+@_both
+def updating(path):
+    """open() to read and write a text that is there and that another process may be deleting just now."""
+    return open(path, 'r+', encoding='utf-8')
+
+
 def run_lock(root):
     """The lock file of the run folder `root`: one `mapgen run` at a time, and no archiving meanwhile. On Windows it is beside the
     folder, which could not be set aside with an open file in it."""

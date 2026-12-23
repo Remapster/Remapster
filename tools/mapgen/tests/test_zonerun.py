@@ -554,7 +554,7 @@ class Queue(unittest.TestCase):
                             order.append((i, role))
                             at_work[0] += 1
                             most[0] = max(most[0], at_work[0])
-                        time.sleep(0.05)
+                        time.sleep(1 if osys.WINDOWS else 0.05)       # longer than all need to get in line
                         with guard:
                             at_work[0] -= 1
                         name = p.fh.name

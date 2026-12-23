@@ -53,7 +53,7 @@ def _scan(top):
         if not name.endswith('.json'):
             continue
         path, gone = os.path.join(top, name), False
-        with contextlib.suppress(FileNotFoundError), open(path, 'r+', encoding='utf-8') as fh:      # just ended well
+        with contextlib.suppress(FileNotFoundError), osys.updating(path) as fh:      # just ended well
             try:
                 x = json.load(fh)
             except ValueError:

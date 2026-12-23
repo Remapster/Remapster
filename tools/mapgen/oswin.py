@@ -390,7 +390,7 @@ def _session(base, word):
     with _held(spec['ticket'] and spec['guard']):          # nobody looks at the tickets until it has its new owner
         if spec['ticket']:
             try:
-                ticket = open(spec['ticket'], 'r+', encoding='utf-8')
+                ticket = updating(spec['ticket'])
             except OSError as e:                           # mg died, and its ticket went with it
                 return _tell(base, f'its ticket is gone ({e})')
             _tell(base, 'ready')
@@ -540,6 +540,10 @@ def _open_shared(path, flags):
 
 def reading(path, encoding='utf-8', errors=None):
     return patient(lambda: open(path, encoding=encoding, errors=errors, opener=_open_shared))
+
+
+def updating(path):
+    return patient(lambda: open(path, 'r+', encoding='utf-8'))
 
 
 def main(argv):

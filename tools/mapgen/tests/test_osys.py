@@ -241,6 +241,18 @@ class Files(Folder):
             osys.rmtree(self.path('a'))
         osys.rmtree(self.path('a'), ignore_errors=True)
 
+    def test_a_file_that_is_in_use_for_a_moment(self):
+        """A slot's ticket that is being deleted while another mg looks at it."""
+        with self.assertRaises(FileNotFoundError):
+            osys.updating(self.path('x'))
+        self.put('x', 'text')
+        if osys.WINDOWS:
+            from tools.mapgen import oswin
+            h = oswin.k.CreateFileW(self.path('x'), 0x80000000, 0, None, 3, 0x80, None)        # nobody else may open it
+            threading.Timer(.3, oswin.k.CloseHandle, [h]).start()
+        with osys.updating(self.path('x')) as fh:
+            self.assertEqual(fh.read(), 'text')
+
     def test_who_reads_and_who_replaces_are_not_in_each_others_way(self):
         self.put('x', 'a' * 5000)
         code = ('import sys, time\nfrom tools.mapgen import osys\nt = time.time()\nn = 0\nwhile time.time() - t < 4:\n'
