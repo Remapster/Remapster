@@ -228,6 +228,11 @@ class Files(Folder):
         self.assertFalse(os.access(self.path('other'), os.W_OK) and os.name == 'nt')
         osys.remove(self.path('other'))
         self.assertEqual(os.listdir(self.dir), ['old'])
+        odd = self.path('Zo\U0001f600 ü日\U0001f600.json')
+        for text in ('1', '2'):
+            self.put('new', text)
+            osys.replace(self.path('new'), odd)
+        self.assertEqual((self.read(odd), sorted(os.listdir(self.dir))), ('2', sorted(['old', os.path.basename(odd)])))
         with self.assertRaises(FileNotFoundError):
             osys.remove(self.path('other'))
 
@@ -340,6 +345,14 @@ class StandIn(Folder):
             return 5
         self.put(detached=quick)
         self.assertEqual(self.w.launch_session(['claude'], self.dir, self.path('s'), self.path('s.done')), 5)
+
+    def test_the_whole_name_is_given_to_windows(self):
+        for name in ('run.json', 'é/日本.json', 'Zo\U0001f600/a\U0001f600b/run.json'):
+            said = []
+            self.put(_set=lambda path, kind, info: said.append((info.size, bytes(info.name))))
+            self.w._rename_over('new', self.path(name))
+            want = os.path.abspath(self.path(name)).encode('utf-16-le')
+            self.assertEqual(said, [(len(want), want + b'\0\0')])
 
 
 @unittest.skipUnless(osys.WINDOWS, 'of the Windows half')

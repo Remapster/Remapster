@@ -483,11 +483,11 @@ def _set(path, kind, info):
 
 def _rename_over(src, dst):
     """Rename in one step over what is there, also when that is read-only. Its other hardlinks stay as they are."""
-    dst = os.path.abspath(dst)
+    name = os.path.abspath(dst).encode('utf-16-le', 'surrogatepass')       # its length is in bytes, and an emoji has four
 
     class Rename(C.Structure):
-        _fields_ = [('flags', W.DWORD), ('root', W.HANDLE), ('size', W.DWORD), ('name', C.c_wchar * (len(dst) + 1))]
-    _set(os.path.abspath(src), 22, Rename(0x1 | 0x2 | 0x40, None, 2 * len(dst), dst))
+        _fields_ = [('flags', W.DWORD), ('root', W.HANDLE), ('size', W.DWORD), ('name', C.c_ubyte * (len(name) + 2))]
+    _set(os.path.abspath(src), 22, Rename(0x1 | 0x2 | 0x40, None, len(name), (C.c_ubyte * (len(name) + 2))(*name)))
 
 
 def replace(src, dst):
