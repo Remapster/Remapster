@@ -1,0 +1,86 @@
+labels: NOT OK, 2 of 22: exit.zone_line:z1e0 grid line y=1088 (the line between rows 8 and 9) runs through it; exit.residential:zmry grid line y=1344 (the line between rows 10 and 11) runs through it. To look at: exit.ferry:nashmau has an arrow that starts 72 px beside its road: it starts at (1209, 606), the nearest drawn floor is at (1184, 678); exit.ferry:mhaura has an arrow that starts 72 px beside its road: it starts at (967, 1570), the nearest drawn floor is at (992, 1498)
+exit.zone_line:z1e0  "Al Zahbi"  box 223.4 1066.4 392.1 1116.8  NOT OK
+    grid line y=1088 (the line between rows 8 and 9) runs through it
+    exit, class exit_city (48 px), anchor 582.08 1087.96
+    clearance 119.6 px (to label gate.victory)
+exit.residential:zmry  "Residential / Area"  box 333.4 1304.1 533.2 1392.3  NOT OK
+    grid line y=1344 (the line between rows 10 and 11) runs through it
+    exit, class exit (42 px), anchor 723.2 1344
+    clearance 3.4 px (to label square.stoneserpent)
+guild.alchemists  "Alchemists' Guild"  box 553.6 520.7 806.4 556.4  OK
+    building, class building (34 px), anchor 832 672, room 567
+    clearance 61.3 px (to label street.philosophers)
+hall.auction  "Auction / House"  box 438 756.7 553.4 828.1  OK
+    building, class building (34 px), anchor 664 832, room 568
+    clearance 67.6 px (to label street.philosophers)
+port.ephramad  "Port Ephramad"  box 1005.1 490.7 1210.9 526.4  OK
+    place, class area (34 px), anchor 1108 508
+    clearance 42.6 px (to interiors floor-510)
+port.al-zahbi  "Port Al Zahbi"  box 996.6 1646.7 1173.4 1682.4  OK
+    place, class area (34 px), anchor 1085 1660
+    clearance 39.7 px (to interiors floor-509)
+street.philosophers  "Philosopher's / Alley"  box 548.3 617.7 724 689.1  OK
+    place, class area (34 px), anchor 736 760
+    clearance 48.9 px (to walls wall-tc99a0)
+square.stoneserpent  "Stoneserpent / Square"  box 552.9 1395.7 724 1467.1  OK
+    place, class area (34 px), anchor 760 1420
+    clearance 3.4 px (to label exit.residential:zmry)
+gate.victory  "Victory Gate"  box 509.7 1006.9 545.4 1173.1  OK
+    place, class area (34 px), anchor 525 1090
+    clearance 12.6 px (to landmarks gate.victory.wall)
+gate.imperial  "Imperial Whitegate"  box 1607.6 957.4 1643.3 1218.6  OK
+    place, class area (34 px), anchor 1628 1088
+    clearance 7.6 px (to landmarks gate.imperial.north)
+street.balrahn  "Balrahn Way"  box 699.4 1050.7 880.6 1086.4  OK
+    place, class area (34 px), anchor 760 1088
+    clearance 5.5 px (to walls ledge-t5df2f)
+square.serpentking  "Serpentking / Square"  box 1194 747.7 1356.1 819.1  OK
+    its leader crosses the wall wall-89
+    its leader crosses the wall wall-t18f6d
+    place, class area (34 px), anchor 1140 1034
+    leader 1140,1034 1275,920 1275,825.9
+    clearance 0 px (to walls wall-61)
+street.devout  "Way of the Devout"  box 1271 1094.5 1487.1 1126  OK
+    region, class region (30 px), anchor 1390 1088
+    clearance 0 px (to walls ledge-99)
+temple.walahra  "Walahra / Temple"  box 1401 731.7 1527.1 803.1  OK
+    building, class building (34 px), anchor 1346 920, room 562, on sub-area 562
+    leader 1346,920 1380,782 1396.2,782
+    clearance 33.9 px (to interiors floor-504)
+chamber.passage  "Chamber of / Passage"  box 1653 733.7 1822.1 805.1  OK
+    building, class building (34 px), anchor 1490 925, room 560, on sub-area 560
+    leader 1490,925 1615,788 1648.2,788
+    clearance 126.1 px (to interiors floor-504)
+agency.commissions  "Commissions / Agency"  box 1678 1243.7 1872.5 1315.1  OK
+    building, class building (34 px), anchor 1518 1206, room 561, on sub-area 561
+    leader 1518,1206 1640,1298 1673.2,1298
+    clearance 36.8 px (to label gate.imperial)
+way.colosseum  "The Colosseum"  box 1678 1386.7 1897 1422.4  OK
+    its leader crosses the wall wall-111
+    its leader crosses the wall wall-130
+    its leader crosses the wall wall-t68716
+    building, class building (34 px), anchor 1437 1344
+    leader 1437,1344 1562,1398.6 1673.2,1398.6
+    clearance 10.3 px (to label street.gladiators)
+street.gladiators  "Gladiator's Alley"  box 1529.3 1432.7 1750.7 1468.4  OK
+    place, class area (34 px), anchor 1420 1420
+    clearance 10.3 px (to label way.colosseum)
+way.pit  "The Pit"  box 1610 1552.7 1714.2 1588.4  OK
+    its leader crosses the wall wall-109
+    its leader crosses the wall wall-t235c9
+    its leader crosses the wall wall-tde621
+    building, class building (34 px), anchor 1345 1425
+    leader 1345,1425 1525,1564.6 1605.2,1564.6
+    clearance 84.3 px (to label street.gladiators)
+teahouse.shararat  "Shararat / Teahouse"  box 1320 1631.7 1459.6 1703.1  OK
+    building, class building (34 px), anchor 1344 1505, room 565
+    clearance 85.7 px (to interiors floor-503)
+exit.ferry:nashmau  "Nashmau"  box 1348 584.4 1542.5 634.8  OK
+    has an arrow that starts 72 px beside its road: it starts at (1209, 606), the nearest drawn floor is at (1184, 678)
+    exit, class exit_city (48 px), anchor 1193 606
+    clearance 19 px (to walls wall-61)
+exit.ferry:mhaura  "Mhaura"  box 665.4 1548.4 828 1598.8  OK
+    has an arrow that starts 72 px beside its road: it starts at (967, 1570), the nearest drawn floor is at (992, 1498)
+    exit, class exit_city (48 px), anchor 983 1570
+    clearance 19 px (to walls wall-72)
+20 of 22 labels clear of grid lines, walls, room outlines, decoration (by 3 px), the frame's edge and water
