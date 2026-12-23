@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0b4e35c1392e7c3780a027b58c6f76b3d239c316",
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,13 +98,13 @@
    "at": "2026-12-23"
   },
   {
-   "id": "long-leaders",
-   "text": "The leaders of Bellenorgue Abbey and Devil's Finger cross more than one wall, against the leader rule. The labels stand where the game map prints them (Devil's Finger 45 px higher, so that its leader crosses the walls more cleanly), and the game map's own leaders cross the same ways. labelspot finds no clear spot within 320 px for the abbey. For Devil's Finger it finds one: wrapped in two lines in the block to the east, label.offset=[131.9,-39.4] and label.wrap=119, with a leader over one wall. I kept the place the game map prints; the reviewer may prefer the nearer one.",
+   "id": "long-leader-abbey",
+   "text": "The leader of Bellenorgue Abbey crosses more than one wall, against the leader rule. The label stands where the game map prints it, and the game map's own leader crosses the same ways. labelspot finds no clear spot within 320 px.",
    "applies_to": {
     "box": [
      1048,
-     1010,
-     1822,
+     1070,
+     1369,
      1567
     ]
    },
@@ -150,6 +168,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "finger-label-near",
+   "text": "Devil's Finger stands in two lines in the block east of the pond, not where the game map prints it, near (1790, 1066): from there its leader crossed two walls. This is what F003 asks for.",
+   "applies_to": {
+    "box": [
+     1254,
+     973,
+     1477,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -168,6 +204,23 @@
    "outputs": {
     "decor.svg": "41d396147fb6cba07bd3a1c02f767561ff0c5185",
     "labels.json": "046ddc68286921a6c5fb7d6e94f7e2208c32c0ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0b4e35c1392e7c3780a027b58c6f76b3d239c316",
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   },
+   "outputs": {
+    "decor.svg": "38840f3d53f7bf46239d3e52d135943e6921084a",
+    "labels.json": "9300f6d30f500ad511f5d5572c5fc0ae61de5c49"
    }
   }
  ]
