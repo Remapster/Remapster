@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "pits-as-crystals",
-   "text": "The four crystal pits carry a crystal stencil, where the game map has only a small circle. The water the data flags in them, and in the three small tunnel pools, is not drawn: the game map shows none, and the drawn floor covers the pools.",
+   "text": "Each of the four crystal pits has a crystal stencil; three of them stand on the bank beside the pit, so that the path past it stays clear. The game map has only a small circle. The water the data flags in them, and in the three small tunnel pools, is not drawn: the game map shows none, and the drawn floor covers the pools.",
    "applies_to": {
     "box": [
      640,
@@ -112,6 +130,23 @@
    "outputs": {
     "decor.svg": "f18d1ed7e780bbd9cb4dadf6a49c326752e19d36",
     "labels.json": "3eddaeb5802ea4e9a996ed5d2bbfec25f6c03242"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   },
+   "outputs": {
+    "decor.svg": "012e22ba2c3888e6fb429b8b82e51c897aa64bbe",
+    "labels.json": "2471c1feda5fd9f2edfaa38c496d97b4601381f9"
    }
   }
  ]

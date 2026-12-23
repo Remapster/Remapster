@@ -235,6 +235,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved onto the banks: crystal-1 11 px west and 16 px south, crystal-2 9 px west and 11 px north, crystal-3 13 px west and 13 px north. None of them covers the path now, and a strip of floor shows past each pit. At the southern pit the top of trunk-14 also covered the way under the ring, so that trunk is shorter now. crystal-4 is unchanged.",
+     "changed": [
+      "crystal-1",
+      "crystal-2",
+      "crystal-3",
+      "trunk-14"
+     ]
     }
    ]
   },
@@ -265,6 +278,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved 0.4 px up, not 2 px: the wall above, wall-t6e8b5, is as near as the one below. The label now keeps 3 px from both and the label check is clear.",
+     "changed": [
+      "exit.zone_line:z3d6"
+     ]
     }
    ]
   },
