@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,16 +78,8 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ridge-ledge",
-   "text": "The free line in the great cave is the crest of a narrow rock ridge that the game map leaves out. The height map puts its top up to 4 yalms over the floor and nobody can walk over it, so it has a ledge. Both ends are free because people walk round it.",
-   "applies_to": {
-    "box": [
-     1194,
-     936,
-     1230,
-     953
-    ]
-   },
+   "id": "rock-ledges",
+   "text": "Twelve closed ledges stand in the floor of the great, north-east, small and middle caves: rocks people cannot walk up, drawn the same way as on map 142/2. The game map leaves them out. The floor inside each is an island on purpose. Rocks under about 20 square yalms have no line, because they are only 7 to 10 px here.",
    "for": [
     "decorator",
     "reviewer"
@@ -142,6 +151,21 @@
    },
    "outputs": {
     "drawing.svg": "6efcec418bad1dd74df1d213cde049538b3081e0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   },
+   "outputs": {
+    "drawing.svg": "b58809533b37d4c91a93b61136ce67078f14b31d"
    }
   }
  ]
