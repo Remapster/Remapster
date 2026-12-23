@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "71033933396bb82c1b106b36ed53ae51a4a09618",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -97,7 +115,7 @@
   },
   {
    "id": "palms-added",
-   "text": "The three palms are not on the game map. Palms grow in these camps in the game; the spots follow the rings of grass round their trunks, moved a few px to keep clear of the walls.",
+   "text": "The three palms are not on the game map. Palms grow in these camps in the game; the spots follow the rings of grass round their trunks, moved up to about 15 px to keep clear of walls and lines.",
    "applies_to": {
     "box": [
      976,
@@ -129,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "c125496d4bb4a4fa03b05ee8425695e7db975162",
+    "labels.json": "e779c20d9fc76f07fff8ec47f21108c5827191e3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "71033933396bb82c1b106b36ed53ae51a4a09618",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   },
+   "outputs": {
+    "decor.svg": "a2526f57ae4acefb45178686369a75a807fb80ac",
     "labels.json": "e779c20d9fc76f07fff8ec47f21108c5827191e3"
    }
   }

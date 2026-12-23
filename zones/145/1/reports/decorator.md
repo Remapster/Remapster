@@ -1,6 +1,12 @@
-# Decorator, 145/1 Giddeus, r0
+# Decorator, 145/1 Giddeus, r1
 
-No remarks and no findings for this round.
+No remarks. One finding this round:
+
+- **F001**, fixed: the two one-way drops across the camps have a red line on the high side and small triangles pointing to the low side. The palm in the central camp moved 12 px east to make room.
+
+The floorplan changed only the line of the five tower huts; nothing of the decor needed to follow.
+
+What the map has:
 
 - **Water**: three pools as ponds: the two dead ends and the central pit. The game map colours only the east one. Channels and puddles people wade stay plain floor.
 - **Landmarks**: the two domed huts at the ways south, closed as on the game map, their size from the texture map; the rock beside the central pool.
@@ -11,3 +17,4 @@ Unsure of:
 - whether the west pool and the central pool should be coloured, as the game map leaves them out;
 - whether the editors want the palms, which the game map does not have;
 - whether the two huts should be open at their doorways instead of closed.
+- `decor-check` names the rock: its fill runs about 1 px under its own wall line on purpose, so that no gap shows inside the outline.
