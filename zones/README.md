@@ -9,6 +9,7 @@ zones/<zone>/                zone-wide files (npcs.json, icons.json: names reser
   review.json                the zone review's findings, in a zone with several maps (SPEC 33)
   reports/zone-reviewer.md   the zone reviewer's report: what it is unsure of, for the editors
   debrief.json               what got in the way of each run, one entry per run, for the people who keep mapgen going (SPEC 34)
+  mapgen-artifacts/          the zone review's, as the maps' below
   zone-reviewer.history.json what the zone reviewer's sessions did, as <role>.history.json below
 zones/<zone>/<id>/           per-map files; <id> is the number the game gives the map, 0 in most zones with one map (9/3 is
                              zones/9/3; Remapster's number for it is in zone.json);
@@ -22,6 +23,9 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   findings.json              every finding of the reviewer on this map, with its history and the roles' answers (SPEC 27)
   <role>.history.json        what each session of the role did, chose and found worth repeating; mg only appends (SPEC 34)
   reports/<role>.md          the role's report, for itself and for the editors, from its last run
+  mapgen-artifacts/          from the map's last run, for whoever wants them; nothing reads them but the next run's roles, if they like (SPEC 34)
+    run.json                 the run's record: each session's tokens, time and cost, each step's seconds, the reviews; what is in <role>/
+    <role>/...               the scripts and data files the role made for itself
   walkable.geojson           walkable pieces, interiors, water, unreached components (map units)
   edges.geojson              outline and inner edges
   features.geojson           doors, zone lines, lifts, the rooms' boxes, markers
