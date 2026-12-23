@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0e8acbaa6fc9d23f2f30a217ba903290804f0ea2",
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "zegham-label",
+   "text": "Zegham Hill stands on the hilltop, near where the game map prints it, wrapped and in the type door, because the terrace ledges leave no room for more. svgq labels still names the ledges t25933, tbb4c1 and tef3e5: its box is wider than the letters.",
+   "applies_to": {
+    "box": [
+     1174,
+     870,
+     1270,
+     932
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "nation-header",
+   "text": "The game map prints The Republic of BASTOK at (1424-1785, 1175-1330) with the emblem below. That is the nation header, which the style guide lists as not built yet, so it is left out. The exit there is named Port Bastok.",
+   "applies_to": {
+    "box": [
+     1424,
+     1175,
+     1785,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "oldton-one-label",
+   "text": "Two exits lead to Oldton Movalpolis, at (1361, 723) and (1457, 755), 102 px apart. They share one label (E-05). A label carries one arrow, so the west exit has none of its own.",
+   "applies_to": {
+    "box": [
+     1340,
+     700,
+     1500,
+     770
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "dangruf-anchor",
+   "text": "The label of the exit to Dangruf Wadi is anchored at the end of its drawn road, (430, 1098), not at the zone line (434, 1063), so that the arrow starts where the road ends.",
+   "applies_to": {
+    "box": [
+     360,
+     1060,
+     440,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "west-creek-water",
+   "text": "The brief calls the upper Zeikt Creek and the timber bridge dry on the game map. The game map shows the creek green from the gorge to Zegham Hill, so it is drawn as water. At its west end the gorge water runs 9 px past the water of the data, to meet the open mouth as the game map draws it.",
+   "applies_to": {
+    "box": [
+     412,
+     874,
+     1070,
+     1052
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "roads",
+   "text": "The roads follow the light bands of the texture map; the game map shows most of them too. They end in the open where the texture ends them. They cross the creeks on the bridges, so decor-check names the bridge lines.",
+   "applies_to": {
+    "box": [
+     555,
+     455,
+     1530,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0e8acbaa6fc9d23f2f30a217ba903290804f0ea2",
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   },
+   "outputs": {
+    "decor.svg": "a74330d89d7b6771b78a1f6a41dd58fd11c3e6c2",
+    "labels.json": "7ec5294d9e3beb4c016d23239e283fec8e70a9b1"
+   }
+  }
+ ]
+}
