@@ -1491,6 +1491,7 @@ Added 2026-12-22 (Akaden). The repository was the addon's folder with everything
 - Sections 12 to 15 and the review responses keep the old names: they say what was done then.
 - **The hand-drawn maps stay hidden.** The guards (`sandbox.TRACES`, `sandbox.DRAWN`, `ui.NEVER`) match `img/maps` under any folder, and `assets/examples`, where the crops are. The tests take the folder from `refs.ART_DIR`, so another move that a guard does not follow fails them. The gallery stays the one exception, as in section 9.5.
 - **Nothing is out of date for the move.** A commit whose message has the line `Mapgen-Output: unchanged` (`made.SAME`) changed no output of the code it touches: `mapgen stale` and `ximap`'s OUT OF DATE leave it out. Write it only when the output was compared with the one before. The pull request must be merged with its commits, not squashed.
+- **Out of date in some zones only.** `Mapgen-Output: changed 105 116` (`made.ONLY`, the zones' numbers with spaces between) in a commit to the data stages' code says that it changes the data of those zones and of no other. `mapgen stale` then calls only their data out of date. The same two rules hold: only when it was compared, and no squash. `ximap` does not read it: for a composed map such a commit counts as any other.
 - A composed map names the tokens' file in a comment of its style and has the tokens' hash in its `<metadata>`. Both change when a map is composed again; its drawing does not.
 
 ## 36. The terms
