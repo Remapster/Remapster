@@ -120,6 +120,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The coast now runs up to the sides of Market Bridge, at (1413, 512) and (1423, 512). In the preview the sea is even up to the shore on both sides.",
+     "changed": [
+      "coast"
+     ]
     }
    ]
   },
@@ -194,6 +204,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow now runs at y 1450.5, the middle of its way. For that the label's anchor moved from y 1457.6 to 1450.5; the name stays where it was.",
+     "changed": [
+      "exit.zone_line:z2j8"
+     ]
     }
    ]
   },
@@ -331,6 +351,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Pashhow Marshlands [S] now stands on two lines below its own arrow, at x 817-1084, y 1866-1954. Crawlers' Nest [S] and both arrows stay as they were, and nothing stands under the Crawlers' Nest arrow any more.",
+     "changed": [
+      "exit.zone_line:z2j0"
+     ]
     }
    ]
   },
@@ -364,6 +394,40 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "tree.5, tree.9 and tree.19 moved 3 to 4 px and now stand clear; tree.19 is drawn at 90 % size to fit. tree.11 is removed: the new wall-21 runs through its place, and no spot within about 28 px is free of the walls, the trail and the other trees. I checked every other tree against the changed drawing too: tree.21 is removed for the same reason (wall-22), and the others that stood too close moved by 1 to 13 px, tree.33 also at 90 % size.",
+     "changed": [
+      "tree.1",
+      "tree.2",
+      "tree.5",
+      "tree.7",
+      "tree.9",
+      "tree.12",
+      "tree.13",
+      "tree.15",
+      "tree.17",
+      "tree.18",
+      "tree.19",
+      "tree.20",
+      "tree.23",
+      "tree.25",
+      "tree.26",
+      "tree.27",
+      "tree.28",
+      "tree.30",
+      "tree.32",
+      "tree.33",
+      "tree.34",
+      "tree.35",
+      "tree.36",
+      "tree.11",
+      "tree.21"
+     ]
     }
    ]
   }
