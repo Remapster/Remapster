@@ -150,20 +150,27 @@ def url(lock):
         return None
 
 
-def ensure(repo='.', wait=10.0):
+WAIT, SLOW = 10.0, 90.0                     # seconds for the server to come up; and on Windows, where uv first makes an
+#                                             environment for it: 44 s on the VM, the first time
+
+
+def ensure(repo='.', wait=None):
     """The server's URL, started in the background when it is not up, with this checkout on its list. Returns (URL or
-    None, whether it was started)."""
+    None, whether it was started). On Windows it waits longer, but not for a server that has ended."""
     lock, _, logfile = paths(repo)
     register(repo)
     got = url(lock)
     if got:
         return got, False
-    osys.spawn(['-m', 'tools.mapgen', 'ui', '--serve'], os.path.abspath(repo), logfile)
-    t0 = time.time()
+    p = osys.spawn(['-m', 'tools.mapgen', 'ui', '--serve'], os.path.abspath(repo), logfile)
+    t0, wait = time.time(), wait or (SLOW if osys.WINDOWS else WAIT)
     while time.time() - t0 < wait:
+        ended = osys.WINDOWS and osys.started(p.pid) is None       # looked at before the lock: it may just have come up
         got = url(lock)
         if got:
             return got, True
+        if ended:
+            break
         time.sleep(0.1)
     return None, True
 
