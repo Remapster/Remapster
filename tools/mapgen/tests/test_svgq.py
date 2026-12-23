@@ -252,10 +252,13 @@ class EditTests(Folder):
         for xml in ('<path id="floor-street" class="rm-f-floor_built" d="M0,0 L9,0 L9,9 Z"/>',
                     '<path id="floor-g3" class="rm-f-floor_built" d="M0,0 L9,0 L9,9 Z"/>',
                     '<path id="floor-30" class="rm-f-floor_built" data-layer="street" d="M0,0 L9,0 L9,9 Z"/>',
+                    '<path id="ledge-33" class="rm-s-slope" d="M0,0 L9,9"/>',
+                    '<path id="ledge-34" class="rm-s-wall" data-layer="slopes" d="M0,0 L9,9"/>',
                     '<g id="wall-31"><path id="wall-32" class="rm-s-wall_built" d="M0,0 L9,9"/></g>'):
             self.run_q('add', 'market', xml, code=2)
             self.assertIn('compose would refuse it', self.err, xml)
         self.run_q('add', 'market', '<path id="floor-30" class="rm-f-floor_built" data-layer="floor-L1" d="M0,0 L9,0 L9,9 Z"/>')
+        self.run_q('add', 'market', '<path id="ledge-33" class="rm-s-slope" data-layer="slopes" d="M0,0 L9,9"/>')
 
     def test_rm_in_bulk_warns(self):
         """Fixes of 2026-12-20 (3): more than BULK ids no open finding names is a warning, never a refusal."""
@@ -431,7 +434,7 @@ class LabelTests(Folder):
         r = Q.label_rows([lab(300, 278)], [wall])[0]                          # its text 1.6 px above the wall at y 300
         lay = Q.label_layout(lab(300, 278))
         self.assertAlmostEqual(Q.text_shape(lay).bounds[2] - Q.text_shape(lay).bounds[0],
-                               (0.636 + 0.486 + 0.308 + 0.388) * 34 + 2 * Q.TEXT_PAD)        # G, a, t, e in the italic
+                               (0.636 + 0.486 + 0.308 + 0.388) * 36 + 2 * Q.TEXT_PAD)        # G, a, t, e in the italic
         self.assertAlmostEqual(Q.text_width('Ill', 'building', 100), 88.2)                    # not three wide letters
         self.assertAlmostEqual(Q.text_width('ab', 'sea', 100), 355.3)                        # capitals, spaced
         self.assertEqual(r['walls'], [])

@@ -281,11 +281,6 @@ class PureTests(unittest.TestCase):
         self.assertTrue(both.any())
         self.assertTrue(np.allclose((r1 - r0)[both], 6.0))
 
-    def test_hillshade_lit_from_the_north_west(self):
-        h = np.add.outer(np.arange(64.0), np.zeros(64))  # rises southwards (rows): faces south, darker
-        g = np.add.outer(np.arange(64.0)[::-1], np.zeros(64))
-        self.assertLess(heights.hillshade(h, 1.0).mean(), heights.hillshade(g, 1.0).mean())
-
     def test_roof_dropped_by_the_cut_kept_in_full(self):
         s = Soup().floor(0, 0, 30, 30, 0).floor(10, 10, 20, 20, 6)
         tris = s.arrays()

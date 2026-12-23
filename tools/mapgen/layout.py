@@ -32,13 +32,14 @@ SIZE = 2048
 NS = 'http://www.w3.org/2000/svg'
 XLINK = 'http://www.w3.org/1999/xlink'
 STYLE_ID = 'rm-tokens'
-DRAWING_LAYERS = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'doors', 'decorations']
-DECOR_LAYERS = ['water', 'landmarks', 'decorations']
+DRAWING_LAYERS = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'slopes', 'doors', 'decorations']
+DECOR_LAYERS = ['water', 'stairs', 'landmarks', 'decorations']
 DECOR_ALWAYS = ('landmarks', 'decorations')
-# The map draws no door symbols and no stairs (2026-12-19): pieces on these layers are read into their own groups,
-# which compose skips and names in compose.json, never drawn as decorations.
-DECOR_DROPPED = ('stairs', 'doors')
+# The map draws no door symbols (2026-12-19): pieces on this layer are read into their own group, which compose skips
+# and names in compose.json, never drawn as decorations. Stairs are the decorator's again since 2026-12-23 (F-08).
+DECOR_DROPPED = ('doors',)
 OLD_LAYERS = ('doors', 'buildings', 'decorations')       # the decorator's since SPEC 18, not the cartographer's
+LINE_LAYERS = ('walls', 'walls-hidden', 'slopes')         # their pieces are lines: walls, ledges, the lines north of slopes (H-03)
 FLOOR_LAYER = re.compile(r'floor-L\d+$')
 # A piece's id: its kind and a number (hand-drawn: wall-388), or a traced line's id from walls.svg (wall-t3f9a,
 # wall-t3f9ax2 on a hash collision; geolines.walls), kept when the line is copied, moved or made a ledge (ledge-t3f9a);
@@ -313,14 +314,16 @@ def _drawing_layer(el, wrong):
               'line\'s id from walls.svg (wall-t3f9a; a cut piece wall-t3f9a.1)', name)
     if layer is not None and not (FLOOR_LAYER.match(layer) or layer in DRAWING_LAYERS):
         wrong('data-layer is floor-L0, floor-L1, ..., context or interiors for a floor, walls or walls-hidden for a '
-              'wall or ledge', f'{name} ({layer})')
+              'wall or ledge, slopes for the line north of a gradual slope', f'{name} ({layer})')
         layer = None
     filled = any(c.startswith('rm-f-') for c in (el.get('class') or '').split())
-    floor = m.group(1) == 'floor' if m else filled or layer not in (None, 'walls', 'walls-hidden')
+    floor = m.group(1) == 'floor' if m else filled or layer not in (None, *LINE_LAYERS)
     if layer is None:
         layer = 'floor-L0' if floor else 'walls'
-    elif m and floor != (layer not in ('walls', 'walls-hidden')):
+    elif m and floor != (layer not in LINE_LAYERS):
         wrong('a floor goes on a floor layer, a wall or ledge on walls or walls-hidden', f'{name} ({layer})')
+    if (layer == 'slopes') != ('rm-s-slope' in (el.get('class') or '').split()):
+        wrong('the line north of a gradual slope has data-layer="slopes" and the class rm-s-slope; a wall or ledge has neither', name)
     if floor and layer != 'interiors' and not filled:
         wrong('a floor outside `interiors` has a fill class (rm-f-floor_built); a room\'s outline needs '
               'data-layer="interiors"', name)
@@ -373,7 +376,8 @@ def _piece_from_px(piece, doc, wrong):
 
 # ---- writing ---------------------------------------------------------------------------------------------------------
 
-SHADES = ('edge_glow', 'mountain_wash')         # the shading of stencils: no role draws with them (style guide)
+# No role draws with them (style guide): compose's, the stencils', and two that only older decor has.
+SHADES = ('floor_edge', 'mountain_wash', 'edge_glow', 'water_city')
 
 
 def role_css(css, had=''):
@@ -388,7 +392,7 @@ def px_css(css, classes=None):
 
 
 CARTOGRAPHER_CLASSES = ('rm-f-floor_built', 'rm-f-floor_field', 'rm-s-wall_built', 'rm-s-wall', 'rm-s-water_edge',
-                        'rm-s-detail', 'rm-f-paper', 'rm-s-trail')          # paper and trail: a covered way, its sides
+                        'rm-s-detail', 'rm-s-room_below', 'rm-s-slope', 'rm-f-paper', 'rm-s-trail')          # paper and trail: a covered way, its sides
 
 
 def _document(css, body):
@@ -436,7 +440,7 @@ def to_px(text, kind, css, area=None):
             aid, name = area(layer, el) if area else UNSORTED
             twin = copy.deepcopy(el)
             if kind == 'drawing' and layer not in OLD_LAYERS:
-                what = 'wall' if layer in ('walls', 'walls-hidden') else 'floor'
+                what = 'wall' if layer in LINE_LAYERS else 'floor'
                 count[what] += 1
                 if twin.get('id'):
                     twin.set('data-name', twin.get('id'))

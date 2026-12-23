@@ -95,7 +95,7 @@ TURBO = np.array([(48, 18, 59), (70, 98, 215), (53, 171, 248), (27, 229, 181), (
                   (251, 185, 56), (245, 105, 24), (202, 42, 4), (122, 4, 3)], float)
 SVG, XLINK = 'http://www.w3.org/2000/svg', 'http://www.w3.org/1999/xlink'
 # the layers from bottom to top, as they lie on the finished map (floor-L<k> is `floor`)
-STACK = ['water', 'floor', 'context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'stairs', 'landmarks', 'doors',
+STACK = ['water', 'floor', 'context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'slopes', 'stairs', 'landmarks', 'doors',
          'decorations']
 LINES = ('interiors', 'buildings', 'walls', 'walls-hidden')       # the floorplan's lines, for the overlays
 

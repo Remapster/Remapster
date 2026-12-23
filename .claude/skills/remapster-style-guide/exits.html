@@ -16,12 +16,12 @@
 <article id="R-03">
 <img src="pics/room.svg" alt>
 <p>The opening is the door: there are no door symbols. <i>(Akaden, 2026-12-19)</i> A room has one thin outline, open at each door, as wide as the door, and nowhere else.
-<p class="how"><code>rm-s-detail: #7e522e, 1.5 px</code>. It is to be 2 px wide. <i>(Spalose, 2026-12-23)</i> <b>Not built yet:</b> compose sets the width.
+<p class="how"><code>rm-s-detail: #7e522e, 2 px</code> <i>(Spalose, 2026-12-23)</i>
 </article>
 <article id="R-04">
 <img src="pics/stacked.svg" alt>
-<p>Rooms one above the other each have their own outline, even where the lines cross. <i>(Akaden, 2026-12-19)</i> The outline of the lower one is dashed, at three quarters of its opacity. <i>(Spalose, 2026-12-23)</i>
-<p class="how"><b>Not built yet:</b> draw both with <code>rm-s-detail</code>.
+<p>Rooms one above the other each have their own outline, even where the lines cross. <i>(Akaden, 2026-12-19)</i> The lower one has solid walls like any room; only where they run under the upper room are they dashed, at three quarters of their opacity. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Upper: <code>rm-s-detail: #7e522e, 2 px</code>. Lower: its whole outline as <code>rm-s-room_below</code>. compose finds the part under the upper room and dashes it, <code>#7e522e, 75 %, 2 px, dashes 7 and gaps 5</code>; the rest it draws like the upper one.
 </article>
 <article id="R-05">
 <img src="pics/counter.svg" alt>
@@ -42,13 +42,13 @@
 </article>
 <article id="E-08">
 <img src="pics/covered.svg" alt>
-<p><b>A covered way</b>, a tunnel or passage the game map does not show openly, has the colour of the land and two parallel dashed lines as its sides. <i>(Akaden, 2026-12-23, after Spalose)</i> Its mouths, the two ends, are open, with no line across. It counts as floor.
+<p><b>A covered way</b>, a tunnel or passage the game map does not show openly, has the colour of the land and two parallel dashed lines as its sides, as the land covers it. <i>(Akaden, 2026-12-23, after Spalose)</i> Its mouths, the two ends, are open, with no line across. It counts as floor.
 <p class="how">Floor: <code>rm-f-paper: #edd08e</code>. Sides: <code>rm-s-trail: #7e522e, 60 %, 2 px, dashes 7 and gaps 5</code>. Two such lines side by side mean a covered way and nothing else.
 </article>
 <article id="E-09">
 <img src="pics/oneway.svg" alt>
 <p>A drop or gate that works one way only has a red arrow across its edge. The tail starts on the level people come from; the head lies on the level they get to, with ample room around it. The arrow is bowed very slightly, as if drawn by hand, and has a soft light border. <i>(Spalose, 2026-12-23)</i> Spalose is to make a glyph for it later.
-<p class="how"><b>Not built yet:</b> until then a red line with a small triangle. Line: <code>rm-s-decoration rm-c-one_way: #9c2f2a, 2 px</code>. Triangle: <code>rm-f-one_way: #9c2f2a</code>.
+<p class="how">The stencil <code>rm-one-way</code>, <code>#9c2f2a</code>, on <code>decorations</code>. It points right; <code>transform="rotate(90 X Y)"</code> turns it down. X, Y is where it crosses the edge. It is the one stencil that may be turned.
 </article>
 <article id="E-10">
 <img src="pics/lift.svg" alt>

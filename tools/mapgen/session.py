@@ -550,11 +550,11 @@ def _removed(e, reviewer=False):
 
 
 def _not_drawn(bundle, role, e):
-    """The stairs and door symbols agent-out found in what the role's last round left (sandbox.take_out, a report)."""
+    """The door symbols and misplaced stairs agent-out found in what the role's last round left (sandbox.take_out, a report)."""
     prev = [r for r in runs(bundle, role) if r['round'] < e['round']]
     found = prev[-1].get('not_drawn') if prev else None
-    return (['Your last round drew what the map does not draw; agent-out took it and compose leaves it out. Take it '
-             'out (a door stays an opening in the wall):'] + [f'- {x}' for x in found]) if found else []
+    return (['Your last round drew what the map does not draw there; agent-out took it and compose leaves it out. '
+             'Take it out (a door stays an opening in the wall; stairs go on the decor\'s `stairs`):'] + [f'- {x}' for x in found]) if found else []
 
 
 def _not_drawn_review(bundle):

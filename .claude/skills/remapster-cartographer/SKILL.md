@@ -72,9 +72,10 @@ Each piece sits in its area group and names its drawing layer:
 |---|---|---|
 | `floor-L0`, `floor-L1`, ... | the floor of each level | `rm-f-floor_built` or `rm-f-floor_field`, by the ground; `rm-f-paper` for a covered way |
 | `context` | floor past the exits and passages | the same |
-| `interiors` | room outlines, with `data-sub-area` | `rm-s-detail` |
+| `interiors` | room outlines, with `data-sub-area` | `rm-s-detail`; `rm-s-room_below` for the whole outline of a room under another (R-04) |
 | `walls` | walls, ledges and edges | `rm-s-wall_built` or `rm-s-wall`, by the ground; `rm-s-water_edge`; `rm-s-trail` for the two sides of a covered way, dashed |
 | `walls-hidden` | walls that run on under a bridge; compose dashes them | as for `walls` |
+| `slopes` | in the open, the line over a hill, or at the top of a gradual slope that falls to the south (H-03); id as a ledge's | `rm-s-slope` |
 
 - Only `path`, `polygon`, `polyline`, `line`, `rect`, `circle` and `ellipse`, with classes from `tokens.css`. No text, images, transforms or inline styles.
 - Whole px, few points. Lines that meet share the same end point.
@@ -90,7 +91,7 @@ Each piece sits in its area group and names its drawing layer:
 - **Bridges**: the piece goes on the upper level, its edges in `walls` (the tracer may miss them), the walls below it in `walls-hidden`.
 - **Rooms**, and floor the brief lists behind a door, go in `interiors`, unless the style guide makes it street. Remove the empty group of a room the brief does not list.
 - **Exits and passages**: the way beyond goes in `context`, its floor only: compose draws the thin sides where no wall stands, and fades the end.
-- **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. If you like, set its three heights with `mg tone`: the lowest, the main floor and the highest. compose leaves out a shape on a `stairs` or `doors` drawing layer, a tread or a door symbol, and your next round names each.
+- **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. If you like, set its three heights with `mg tone`: the lowest, the main floor and the highest. Stairs are the decorator's too: leave plain floor, and tell them in your handoff where you saw some. compose leaves out a shape on a `stairs` or `doors` drawing layer, a tread or a door symbol, and your next round names each.
 
 ## For the next roles
 

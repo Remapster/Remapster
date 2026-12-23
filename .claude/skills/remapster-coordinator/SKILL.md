@@ -37,7 +37,7 @@ Don't read the role skills: this is all you need of them. In running order:
 | *compose* | a step of mg, not a role: shading, grid, the finished map | `map.svg` | none: the editors' |
 | reviewer | compares the finished map with the data and the game map, and changes nothing | `findings.json` | a spot to check |
 
-After a review with a medium or worse finding for a role, the earliest role with an open finding runs again, then every role after it, compose and the reviewer. Nobody draws door symbols, and no stairs until compose can show them (F-08).
+After a review with a medium or worse finding for a role, the earliest role with an open finding runs again, then every role after it, compose and the reviewer. The decorator draws stairs (F-08). Nobody draws door symbols.
 
 ## Run a map
 

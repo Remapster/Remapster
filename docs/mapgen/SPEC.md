@@ -249,7 +249,7 @@ Rendering is accepted when at least 95% of meshes decode by the direct or altern
 
 ## 8. Stairs
 
-**Removed 2026-12-19** (tooling plan, P2): the map draws no stairs (the owner, 2026-12-19). This section is kept for the record.
+**Drawn again since 2026-12-23** (Spalose), as section 39 says. This section is kept for the record of how it was until 2026-12-19, when they were removed (tooling plan, P2); its checks are gone.
 
 Amended 2026-12-15 (section 20): **the decorator finds and draws the stairs**, after the cartographer. No stage finds them. The cartographer draws a rise with no wall as plain floor, and a rise at a wall as a wall (a ledge).
 
@@ -320,7 +320,7 @@ The agent writes `drawing.svg` and `labels.json` into `agent-in/out/`. `agent-ou
 | group | contents |
 |---|---|
 | `floor-L0`, `floor-L1`, ... | the walkable floor per level, simplified: filled paths with `rm-f-floor_built` or `rm-f-floor_field`, by the ground, or `rm-f-paper` for a covered way (section 37) |
-| `water` | water the map shows (`rm-f-water`, `rm-f-water_city`) |
+| `water` | water the map shows (`rm-f-water`) |
 | `context` | faint context outside the walkable area: neighbouring roads, the gate houses (`rm-f-*`; `compose` draws the group at `fills.context.opacity`, 0.45, 2026-12-20, and gives the ways past the exits their sides and an end that fades, section 11) |
 | `interiors` | shop interiors as faint outlines (v1 Q5 stands) |
 | `buildings` | empty since 2026-12-17 (section 18) |
@@ -463,7 +463,7 @@ Amended for attempt 4: the gallery grows to 11 spots, adding a terrace with fann
 
 ## 10. Height shading
 
-`compose` draws the shading from the height rasters (section 5). The agent does not draw it, and cannot override it (Q4), but for the three points its scale runs between (section 23). There are two parts, tone and hillshade, in the `shading` layer, both clipped to the agent's drawn floor of the matching level.
+`compose` draws the shading from the height rasters (section 5). The agent does not draw it, and cannot override it (Q4), but for the three points its scale runs between (section 23). There are two parts, the tone and the shadow at drops, in the `shading` layer, both clipped to the agent's drawn floor.
 
 ### 1. Tone by height
 
@@ -488,13 +488,13 @@ Each floor is tinted from dark to light as height rises, over the map's walkable
   - loose things: narrower than 5 yalm, up to 80 yalm², more than the climb over the floor round them, and with no drawn line within 1.5 yalm. A line says that the height is meant. On 112 four beams lay as streaks in the hillshade.
   `heights_taken_out_px` in `compose.json` counts both.
 
-### 2. No drop shadow
+### 2. The shadow at drops
 
-Removed on 2026-12-17, the owner's decision: the tone alone tells levels apart. It had been drawn under steep falls with no wall and natural edges in fields. A map composed with it loses it when it is composed again.
+Along the foot of every drop with a line, on the lower ground (H-06, Spalose, 2026-12-23): section 39. An earlier drop shadow, under steep falls with no wall, was removed on 2026-12-17; a map composed with it loses it when it is composed again.
 
-### 3. Hillshade
+### 3. No hillshade
 
-Fields only, as the style sheet has it now. To be taken out (H-03, Spalose, 2026-12-23).
+Taken out on 2026-12-23 (H-03, Spalose): no light on slopes, on any map. It had been drawn in fields only.
 
 ### New tokens
 
@@ -508,7 +508,7 @@ This changes the style sheet's rule that towns are flat. Spalose's Lower Jeuno p
 - Two terraces split by a drawn wall: the higher one renders lighter, and the tone edge lies on the drawn wall.
 - Two terraces joined only by a flight: two flat tones and a ramp on the flight, with no isoband edge.
 - A flat map gets one band.
-- A steep fall gets no drop shadow.
+- A steep fall with no line along it gets no shadow.
 
 **As built (build step 5).** `compose.py` follows the rules above, with these details:
 - **Layer order.** The floor fill is opaque, so a multiplied layer under `terrain` would never show. `shading` moved to just above `terrain` in `tokens.json`; the change is flagged to Spalose with the new tokens.
@@ -559,7 +559,7 @@ The `.art` copy-through and the hide hook are kept from v1 9.4, unchanged, and s
 - It never writes to `zones/` or the addon's `metadata/`.
 
 **As built (build step 5).**
-- The `.gen` groups are those of the table: `paper.gen.fill`; `terrain.gen.walkable-L<k>`, `.context`; `shading.gen.tone`, `.hillshade`; `water.gen.fill`, `.edge`; `walls.gen.L<k>`, `.hidden`, `.interiors`; `steps.gen.stairs`; `buildings.gen.blocks`, `.doors`; `decorations.gen.stencils`. v1's `paper.gen.edge`, `shading.gen.render`, `steps.gen.steps` and `buildings.gen.bridges` are gone; `check` reads the contract from `compose.GEN_GROUPS`.
+- The `.gen` groups are those of the table: `paper.gen.fill`; `terrain.gen.walkable-L<k>`, `.edge`, `.tone`, `.context`; `shading.gen.tone`, `.drops`; `water.gen.fill`, `.edge`; `walls.gen.L<k>`, `.hidden`, `.interiors`; `steps.gen.stairs`; `buildings.gen.blocks`, `.doors`; `decorations.gen.stencils`. v1's `paper.gen.edge`, `shading.gen.render`, `steps.gen.steps` and `buildings.gen.bridges` are gone; `check` reads the contract from `compose.GEN_GROUPS`.
 - A wall goes to the level whose drawn floor (grown by 0.5 yalm) holds most of it and whose edge is nearest. Stroke-only water shapes go to `water.gen.edge`. Hidden walls are dashed by their group. Shapes the agent left without an id get `<group>.<n>`, so the hide hook can name them.
 - ~~`compose` refuses a drawing with `drawcheck` structure errors. Geometry errors are `agent-out`'s gate.~~
 - A map with no `drawing.svg` is skipped, so ~~`all`~~ `setup` and `regress` still run on every map; `check` then reports no `map.svg` and passes its SVG gate.
@@ -805,7 +805,7 @@ Dropped 2026-12-17 (the owner: superfluous): the *explained* check, that every p
 
 ## 20. Stairs move to the decorator
 
-**Removed 2026-12-19** (tooling plan, P2): the decorator draws no stairs either. This section is kept for the record.
+**Removed 2026-12-19** (tooling plan, P2), and back since 2026-12-23 without the checks: section 39.
 
 Added 2026-12-15, the owner's decision after decorator pass 2 of 245: "shift one responsibility from the cartographer to the decorator: The stair markings. The cartographer can simply look for walls/edges and floors. The decorator can continue looking for details but include stairs in the search by looking at the heightmap for changes in elevation and then at the texturemap for clues about stairs (lines crooked or wavy or straight, dots failing lines, and fall back to ramp)." And: "The stair finder goes. The decorator decides the stair styling (narrow/deep stairs, curves, etc)."
 
@@ -1531,14 +1531,14 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 
 **What else follows from the guide:**
 - An exit's label has no second line. The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
-- A covered way (`rm-f-paper` on a floor layer) is floor to every tool, but compose puts no height tone and no hillshade on it.
+- A covered way (`rm-f-paper` on a floor layer) is floor to every tool, but compose puts no height tone, edge or shadow on it.
 - Its sides are dashed, `rm-s-trail` on `walls` (Akaden, 2026-12-23; thin solid lines before). They bound water there like any wall. In the decor `rm-s-trail` bounds nothing, as before.
-- Not in compose yet: a darker natural ground with a soft inner edge (F-01), a soft shadow on the lower ground along every drop (H-06), and wall lines that taper where they end in the open (W-10). Since Spalose's remarks of 2026-12-23 also: stairs as thin, faint lines (F-08), lines at half opacity round what nobody can reach (F-03), the dashed outline of the lower of two rooms (R-04), the arrow at a one-way drop (E-09), the sea out to the edge of the map (S-05), the new sizes and strengths of the labels and their glow (N-09), brighter and softer roads (L-05), rooms' outlines of 2 px (R-03) and the grid at half its opacity. Still in compose, though the guide rules it out: the hillshade (H-03).
-- Water in a city has the colour of the sea (S-03, Spalose, 2026-12-23), and `measure.py water` writes `rm-f-water` on every map. The class `rm-f-water_city` stays while finished maps use it.
-- A road in the open is a filled band of `rm-f-floor_built` in the decor (Spalose, 2026-12-23), no longer two dashed lines. It is a decoration: no tool takes it for floor.
+- What compose draws of it by itself, the ground's darker edge, the shadow at drops and the tapered line ends: section 39.
+- Water in a city has the colour of the sea (S-03, Spalose, 2026-12-23), and `measure.py water` writes `rm-f-water` on every map. The class `rm-f-water_city` stays for older decor, in that same colour, and no role is offered it.
+- A road in the open is a filled band of ~~`rm-f-floor_built`~~ `rm-f-road` (section 39) in the decor (Spalose, 2026-12-23), no longer two dashed lines. It is a decoration: no tool takes it for floor.
 - The brief says city, world, dungeon or battlefield, and what most walls there are. Only a city has "streets".
 - The share of walls along the main directions (L12) is asked of a city only.
-- The decorator's classes leave out `edge_glow` and `mountain_wash`, which are the stencils', unless the map's decor has them from before.
+- The decorator's classes leave out `floor_edge` (compose's), `mountain_wash` (the stencils'), `edge_glow` and `water_city` (older maps'), unless the map's decor has them from before.
 
 **The guide is HTML pages** (2026-12-23), in the skill's folder: one page per subject, one per type, `index.html` and `classes.html`, with one SVG per drawing in `pics/`. People edit them by hand and open them in a browser; agents read the same files. Every criterion has an id (W-05), and the guide repeats the values of the classes it names. An agent cannot look at an SVG, so `tools/style/guide.py` puts the drawings of each page on a picture sheet of the same name (`sheets/*.png`, at most 1,500 px). It also gives each SVG its styles from `tokens.css`, checks links, ids and values, and with `--one` makes one file of everything. `tests/test_guide.py` fails while a value is not that of the tokens, a link is dead or a sheet is out of date. A sheet carries a hash of what it is made of, so the test draws nothing.
 
@@ -1574,6 +1574,51 @@ Added 2026-12-22. mapgen is to run on Windows itself. What Linux and Windows do 
 - **Files.** One that somebody has open cannot be replaced, removed or renamed. The functions try for up to 5 s. `reading` opens a file so that it is in nobody's way; use it for what others replace while a run is at work (run.json, zone-run.json, the usage limits). A read-only file is replaced and removed as on Linux, and its other hardlinks stay as they are.
 
 **A session's ticket.** On Linux the session's shell inherits the lock on it. A Windows process cannot: mg lets go and the runner takes it, while the runner holds the lock file of the tickets' folder (`guard`). So nobody finds the ticket free in between, and when mg dies there, the runner still gets it. A runner that finds its ticket gone does not begin. At the end the runner takes the ticket away although mg may still have it open: both open it so that it can be deleted (`creating`, `updating`). When something else keeps it from going, the runner empties it and writes `.done` all the same.
+
+## 39. What compose draws by itself, and stairs
+
+Added 2026-12-23, after Spalose's rules of that day (F-01, H-03, H-06, W-10, L-05, S-03 in the style guide). `relief.py` works it out from the drawing and the height maps, at 2048 px; no role draws any of it. Every value is in `tokens.json`.
+
+- **The edge of natural ground** (F-01; `ground_edge`). `rm-f-floor_field` is `#eac883`, and toward a natural wall (`rm-s-wall`) on the rim of the floor it turns to `floor_edge`, `#e3bd73`, over 90 px. Only the rim of all floor together counts, so there is none at a ledge inside the floor, at a joint between floor pieces or levels, or where the rim has no natural wall: mouths, exits, laid floor. It lies in `terrain.gen.edge`, clipped to the natural ground that shows.
+- **The shadow at drops** (H-06; `shading.drops`). Every 1.5 px along each wall line, the height is read on both sides, on the floor that shows, so a walkway over a street counts. Where they differ by more than about 1 yalm there is a drop. Its shadow lies on the low side, 50 % at 2 yalm, 70 % at 5, 100 % at 20, straight in between, and is gone after about 32 px (`reach_px`; twice that until Spalose saw it on 111). Full strength is 15 % darker, three quarters of what was measured. It stops at the next drawn line, does not go round a line's end, and fades toward an open end. None in rooms, on covered ways, beside raised floor under 120 square yalm that lines close in (stalls, counters, planters), or where the data has no height on either side. It multiplies, in `shading.gen.drops`. A drop without a line has none: the line is the cartographer's (W-05).
+- **Tapered ends** (W-10; `taper`). An end of a wall line of either class narrows over its last 28 px, at most a third of the line. It keeps its width within 6 px of any other drawn line, and a built wall also at the rim of the floor (an exit) and where another line lies ahead of it within 20 yalm (the other side of a door or gate). The ends of two built walls that face each other both keep their width, even if only one looks at the other, and so do two within 13 yalm of each other in any direction (`door_yalm`; a door in a corner). A stroked line among the decorator's `decorations`, such as a kerb or garden edge, is one a wall can meet, but not the other side of an opening. A tapered built wall is a group with the wall's id: the stroke and its tips.
+- **Roads** (L-05; `road`). A `rm-f-road` shape on the decorator's `decorations` gets a soft edge of 14 px. In the open a `rm-f-floor_built` shape there is taken for one too: that was their class before. It lies in `terrain.gen.roads`, under the height tone, so it gets lighter with the ground.
+- **No light on slopes** (H-03). The hillshade is gone from compose, `heights.py` and the tokens.
+
+**From Spalose's remarks of 2026-12-23:**
+
+- **Stairs** (F-08; class `stair`). The decorator draws them again, on the `stairs` layer of `decor.svg`, one line per tread, as until 2026-12-19. They have what it takes: the height map and the texture. The cartographer leaves plain floor, and a tread anywhere else is left out and named. No tool finds or checks them. compose puts them in `steps.gen.stairs`; the tone runs on under them, with no ramp of their own. A `rm-s-step` tread in an older decor is drawn as `rm-s-stair`.
+- **What nobody can reach** (F-03; `unreached`). `data-unreached` on a piece, or on a shape inside one, puts its lines at half their opacity. Its fill stays. The role that draws it sets it: the walkable data does not say it for sure, and has nothing on islets only the game map shows.
+- **The lower of two rooms** (R-04; class `room_below`). The cartographer gives its whole outline this class. compose takes what the outlines of the other rooms go round, doors shut, and dashes only the parts inside (`place_rooms_below`); the rest is `detail`, like any room. So the role says only which room is lower, and no cut can be wrong. A drawing's own preview shows the whole outline dashed.
+- **The open sea** (S-05; `fills.water.sea`). Water that comes within 4 px of the square edge of the map is sea. compose fades it over 160 px at that edge, and from 150 px to 1,100 px away from the floor down to 35 %. Both fades multiply. Other water fades at its open ends as before (section 23), and so does a sea that stops short of the edge, as in older decor.
+- **The one-way arrow** (E-09; stencil `one-way`). The decorator places it, anchor on the edge, and may turn it. Its light border is in the stencil, six soft strokes that lighten what is under them.
+- **Labels** (N-09; `labels`, `shading.label_glow`). Place, building, region, water and door have Spalose's sizes and opacities; an exit is as before. All of them are `label`, the dark brown: a proposal, as region, water and door in `label_light` are hard to read at 50 to 60 %. compose looks at what lies under each text (`tinted_labels`: the picture without lines, symbols and labels; a pixel within 6 levels of the paper counts as paper, gold as gold). Mostly paper or gold: the text goes to `labels.text`, over the leaders, and under it a copy, spread by 3 px, blurred, in the paper's colour, at 52 %, that lightens what it lies on (`mix-blend-mode: screen`). Mostly a tint, that is ground, laid floor, a road or water: it goes to `labels.on-tint` and into the mask of `halo`, with no glow.
+- **Lines.** Natural walls (`wall`) are 3 px, 2 to 4 with their unevenness. `detail` is 2 px wide, the grid has half its opacity.
+- **Slopes** (H-03; class `slope`, layer `slopes`). The cartographer draws the line there: over a hill, where its shading ends, and at the top of any other gradual slope that falls to the south. It is no wall: no shadow, it splits no tone and blocks no way. compose puts it in `steps.gen.slopes` as one filled brush stroke, narrowing over a third of its length at each end (`taper_share`). agent-out refuses the class on another layer, and another class on this one.
+- **Paper round symbols** (L-06; `halo`). One mask, the silhouettes of the symbols in `halo.stencils` and of the labels on a tint, spread by 5 px and blurred, takes at most half away (`strength`). It lies on the floor of every level, the water, the tones and shadows on them, and the decorator's fills in `halo.fills`; a filled shape with a line is split for it, so that the line stays whole. Landmarks keep their gold.
+- **The exit to the Residential Area** (E-07). Its arrow is in the label's blue, with a smaller head, and at most 48 px long. compose shortens it (`draw.HOME_ARROW`); the setup writes the usual length, so finished maps' setups stay up to date. The sides of a way that starts within 6 yalms of the exit are drawn like the nearest wall, not as thin sides.
+- **Brush strokes** (L-08). `mountain` and `hill` are filled strokes that run out to points, and end at different heights.
+
+**Still proposals.** The dark brown of region, water and door labels (N-09, `labels`). And H-01: in the open, lower floor is no darker than the main floor, `shading.height.darker.field` 0 (1 is as in cities). Spalose's word is that it never gets as dark as water, which the limit of section 23 ensures at any value.
+
+**Numbers chosen by eye.** Spalose confirmed the other rules on 2026-12-23. These values are ours, each one place in `tokens.json`:
+
+| what | value |
+|---|---|
+| in a narrow way the ground's edge takes at most a quarter of the width | `ground_edge.way_share` |
+| how long the taper is | `taper` |
+| the colour of roads, and how soft their edge is | `palette.road`, `road.edge_blur_px` |
+| how strong and wide the glow of labels is | `shading.label_glow` |
+| how wide the paper round symbols is | `halo` |
+| how far and how much the sea fades | `fills.water.sea` |
+
+Water in a city now has the sea's stronger colour, so H-05's limit (section 23) lets the tone go further on laid floor than before. On natural ground it is reckoned with the ground's darkest colour, `floor_edge`, so there it goes less far. The limit does not count the shadow at drops, which comes on top.
+
+**Finished maps stay as they are** (Akaden, 2026-12-23): no recolouring, a map changes when it is drawn again.
+
+- Nothing composes a finished map by itself, and `mg stale` and the review loop look only at the map's own files. So no `map.svg` in `zones/` changes for this.
+- Only `ximap` marks a map as made by older compose code. The commits of this change have the line `Mapgen-Output: new look, for maps drawn from now on` (`made.NEW_LOOK`), and `ximap` leaves such commits out for `map.svg`. Unlike `Mapgen-Output: unchanged` (section 35) it does not say that the output is the same, and it says nothing for the data stages. Write it only when the editors want finished maps left alone. The pull request must be merged with its commits, not squashed.
+- Whoever composes a finished map again, for a corrected label for instance, gets the whole new look. A map has one look, never a mix. A later commit to compose without the line marks all maps again, as before.
 
 ## Review responses
 
