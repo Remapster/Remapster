@@ -131,6 +131,8 @@ NO_SHORE = {'rm-m-ripple', 'rm-m-trail', 'rm-m-highlight', 'rm-m-grid', 'rm-m-le
 WAY_SIDE = 'rm-m-trail'   # but among the drawing's walls it is the side of a covered way, a wall (style guide E-08)
 WAY_LEAST = 6.0           # map units: a shorter way past an exit has no room to fade out
 ROOM_EDGE = 0.25          # map units: a lower room's wall this close to the edge of the upper one lies beside it, not under it
+LABEL_GRID = 1024         # px: the picture of what lies under the labels
+PAPER_NEAR = 6            # levels of 255: a colour this near the paper's counts as paper
 HALO_GRID = 2048          # px: the mask of the paper round the symbols
 HOME_NEAR = 6.0           # yalm: a way that starts this near an exit to the Residential Area is its way (style guide E-07)
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
@@ -1369,11 +1371,50 @@ def place_decor(root, decor):
             by_id(root, 'water.gen.edge' if edge else DECOR_MAP[gid]).append(twin)
 
 
-def glow_labels(root, tokens):
-    """The soft glow round every label (style guide N-09): the texts go into `labels.text`, over the leaders, and a copy
-    of them, spread, blurred and in the paper's colour, lightens what lies under them."""
+def tinted_labels(root, texts, tokens):
+    """Those of the label `texts` that lie mostly on a tint: ground, laid floor, a road, water, with their tones and
+    shadows (style guide N-09). Not those mostly on the plain paper or on gold. Seen in two small pictures: what is
+    under the labels, without lines and symbols, and the labels alone, each in a colour of its own."""
+    def picture(parts, size):
+        alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
+        alone.extend(parts)
+        png = subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size)], input=etree.tostring(alone), stdout=subprocess.PIPE, check=True)
+        return np.asarray(Image.open(io.BytesIO(png.stdout)).convert('RGBA')).astype(int)
+
+    style = [*root.iterfind('svg:defs', NS), *root.iter(f'{SVG}style')]
+    style = [e for e in style if not any(a in style for a in e.iterancestors())]
+    fills = {f'rm-f-{n}' for n in tokens['halo']['fills']}
+    under = [e for e in root.iter(f'{SVG}g') if e.get('id') in ('water.gen', 'terrain.gen', 'shading.gen')]       # in their order
+    under += [e for e in by_id(root, 'decorations.gen').iter() if isinstance(e.tag, str)
+              and etree.QName(e).localname in SR.SHAPES and fills & set(cls_of(e))]
+    ground = picture([copy.deepcopy(e) for e in (*style, by_id(root, 'paper.gen'), *under)], LABEL_GRID)[..., :3]
+    paper = np.array([int(colour_of(tokens, 'paper')[k:k + 2], 16) for k in (1, 3, 5)])
+    tint = np.abs(ground - paper).max(axis=2) > PAPER_NEAR
+    gold = shapely.union_all([SR.area_of([(r, True) for r, _ in SR.element_rings(e)]) for e in by_id(root, 'buildings.gen').iter()
+                              if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES and 'rm-f-building' in cls_of(e)])
+    tint &= ~poly_mask(gold, LABEL_GRID)
+    each_one = []
+    for n, e in enumerate(texts, 1):
+        e = copy.deepcopy(e)
+        e.set('style', f'{e.get("style", "")};fill:#{n:06x};fill-opacity:1'.lstrip(';'))
+        each_one.append(e)
+    names = picture([*map(copy.deepcopy, style), *each_one], LABEL_GRID * 2)
+    r, c = np.nonzero(names[..., 3] == 255)
+    whose = names[r, c, 0] * 65536 + names[r, c, 1] * 256 + names[r, c, 2]
+    size = len(texts) + 1
+    ok = whose < size
+    on = np.bincount(whose[ok], tint[r[ok] // 2, c[ok] // 2], size) / np.maximum(np.bincount(whose[ok], minlength=size), 1)
+    return [e for n, e in enumerate(texts, 1) if on[n] > 0.5]
+
+
+def glow_labels(root, tokens, tinted=()):
+    """The soft glow round every label but the `tinted` ones, round which paper shows instead (style guide N-09, `halo`):
+    the texts go into `labels.text`, the tinted ones into `labels.on-tint`, over the leaders, and a copy of the first,
+    spread, blurred and in the paper's colour, lightens what lies under them."""
     t, k, gen = tokens['shading']['label_glow'], tokens['units']['px_per_map_unit'], by_id(root, 'labels.gen')
-    texts = [e for e in gen if isinstance(e.tag, str) and etree.QName(e).localname == 'text']
+    texts = [e for e in gen if isinstance(e.tag, str) and etree.QName(e).localname == 'text' and e not in tinted]
+    if tinted:
+        etree.SubElement(gen, f'{SVG}g', id='labels.on-tint').extend(tinted)
     if not texts or not t['opacity']:
         return
     root.find('svg:defs', NS).extend(fragment(
@@ -1389,18 +1430,21 @@ def glow_labels(root, tokens):
     group.addprevious(glow)
 
 
-def halo(root, tokens):
-    """The paper round the symbols (style guide L-06): a mask, soft at its edge, that takes half of the floor, the water,
-    the tones and shadows on them and the decorator's fills round every symbol in `halo.stencils`, and no line. How
-    many symbols."""
+def halo(root, tokens, labels=(), hidden=()):
+    """The paper round the symbols (style guide L-06) and round `labels`, those on a tint (N-09): a mask, soft at its edge,
+    that takes half of the floor, the water, the tones and shadows on them and the decorator's fills round every symbol
+    in `halo.stencils`, and no line. Round what is `hidden` there is none. How many symbols."""
     t = tokens['halo']
     names = {f'#rm-{n}' for n in t['stencils']}
     uses = [u for gid in ('decorations.gen', 'buildings.gen') for u in by_id(root, gid).iter(f'{SVG}use')
-            if (u.get('href') or u.get(SR.XLINK)) in names]
-    if not uses:
+            if (u.get('href') or u.get(SR.XLINK)) in names and u.get('id') not in hidden]
+    labels = [copy.deepcopy(e) for e in labels if e.get('id') not in hidden]
+    for e in labels:
+        e.set('style', f'{e.get("style", "")};fill-opacity:1'.lstrip(';'))             # a faint label as well
+    if not uses and not labels:
         return 0
     alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
-    for e in (*root.iter(f'{SVG}style'), *root.iter(f'{SVG}symbol'), *uses):
+    for e in (*root.iter(f'{SVG}style'), *root.iter(f'{SVG}symbol'), *uses, *labels):
         alone.append(copy.deepcopy(e))
     png = subprocess.run(['rsvg-convert', '-w', str(HALO_GRID), '-h', str(HALO_GRID)], input=etree.tostring(alone), stdout=subprocess.PIPE, check=True)
     ink = np.asarray(Image.open(io.BytesIO(png.stdout)).convert('RGBA'))[..., 3] > 100
@@ -2014,13 +2058,16 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         by_id(root, 'water.gen').set('mask', 'url(#rm-water-fade)')
     if sea is not None:                           # inside the other: the two fades multiply
         by_id(root, 'water.gen.fill').set('mask', 'url(#rm-sea-fade)')
-    halos = halo(root, tokens)
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
     doc = ornaments(bundle, labels, repo, write=not preview) if with_labels else None
     if doc:
         name = zone_namer(repo)
         add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in label_items(doc)))
-        glow_labels(root, tokens)
+    hidden = set() if preview else hidden_ids(bundle.map, repo)
+    texts = [e for e in by_id(root, 'labels.gen') if isinstance(e.tag, str) and etree.QName(e).localname == 'text']
+    tinted = tinted_labels(root, texts, tokens) if texts else []
+    halos = halo(root, tokens, tinted, hidden)
+    glow_labels(root, tokens, tinted)
 
     copied, missing = {'art': [], 'layers': [], 'defs': [], 'namedview': False}, []
     zone_svg = os.path.join(bundle.zone, 'map.svg')
@@ -2029,7 +2076,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         if prev:
             copied = carry_over(root, etree.parse(prev, etree.XMLParser(huge_tree=True)).getroot(),
                                 {lid for lid, _ in layer_ids(repo)})
-        missing = apply_hidden(root, hidden_ids(bundle.map, repo))
+        missing = apply_hidden(root, hidden)
     contract = contract_missing(root, bundle, levels, repo)
     size = png_size or (PREVIEW_PX if preview else frame['grid'])
     if preview:
@@ -2054,7 +2101,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'roads': roads, 'halos': halos, 'unreached': unreached, 'sea': sea is not None, 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

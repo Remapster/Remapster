@@ -69,22 +69,23 @@ class Drops(unittest.TestCase):
         h, _ = compose.heights_of(b, d, compose.walls_index(d, fr['s']), fr, tokens)
         return relief.drop_shadow(d, h, fr, tokens)
 
-    def test_on_the_low_side_only_and_wide(self):
+    def test_on_the_low_side_only_and_gone_after_32_px(self):
         got = self.shadow(FIELD, street(lambda x, y: np.where(y < 70, 6.0, 0.0)))
         self.assertGreater(at(got, 120, 71.5), 0.6)
         self.assertEqual(at(got, 120, 68), 0)
-        self.assertGreater(at(got, 120, 70 + 40 / PX), 0.1)
-        self.assertLess(at(got, 120, 70 + 72 / PX), 0.02)
+        self.assertGreater(at(got, 120, 70 + 20 / PX), 0.1)
+        self.assertLess(at(got, 120, 70 + 36 / PX), 0.02)
 
     def test_its_strength_follows_the_height(self):
         """Half at 2 yalm, 70 % at 5, full at 20; none where the ground is walked up."""
         got = {}
         for fall in (0.5, 2, 5, 20):
             g = self.shadow(FIELD, street(lambda x, y: np.where(y < 70, float(fall), 0.0)))
-            got[fall] = at(g, 120, 71.5) if g else 0
+            got[fall] = at(g, 120, 70.9) if g else 0
         self.assertEqual(got[0.5], 0)
-        for fall, share in ((2, 0.5), (5, 0.7), (20, 1.0)):
-            self.assertAlmostEqual(got[fall], share, delta=0.06)
+        self.assertGreater(got[20], 0.8)
+        for fall, share in ((2, 0.5), (5, 0.7)):
+            self.assertAlmostEqual(got[fall] / got[20], share, delta=0.02)
 
     def test_which_looks_have_it(self):
         tokens = copy.deepcopy(TOKENS)
@@ -95,10 +96,10 @@ class Drops(unittest.TestCase):
         self.assertIsNotNone(self.shadow(FIELD, h, 'field', tokens))
 
     def test_none_past_another_line_or_round_a_small_thing(self):
-        two = FIELD.replace('</g>\n</svg>', '<path id="w2" class="rm-m-wall" d="M20,78 L220,78"/></g>\n</svg>')
+        two = FIELD.replace('</g>\n</svg>', '<path id="w2" class="rm-m-wall" d="M20,75 L220,75"/></g>\n</svg>')
         got = self.shadow(two, street(lambda x, y: np.where(y < 70, 6.0, 0.0)))
-        self.assertGreater(at(got, 120, 75), 0.3)
-        self.assertEqual(at(got, 120, 80), 0)
+        self.assertGreater(at(got, 120, 73), 0.2)
+        self.assertEqual(at(got, 120, 76.5), 0)
         stall = GROUND % '<path id="stall" class="rm-m-wall_built" d="M100,60 L108,60 L108,68 L100,68 Z"/>'
         self.assertIsNone(self.shadow(stall, street(lambda x, y: np.where((x > 100) & (x < 108) & (y > 60) & (y < 68), 6.0, 0.0))))
 
@@ -181,8 +182,8 @@ class Ends(unittest.TestCase):
         d = draw.wobble_d(list(ln.coords), TOKENS, '1.0', taper=(False, True))
         natural = shapely.Polygon(SR.element_rings(compose.fragment(f'<path d="{d}"/>')[0])[0][0]).buffer(0)
         wide = lambda g, x: g.intersection(box(x, -5, x + 0.2, 5)).area / 0.2
-        self.assertGreater(wide(natural, 20), 0.7)
-        self.assertGreater(wide(natural, 1), 0.7)
+        self.assertGreater(wide(natural, 20), 0.45)
+        self.assertGreater(wide(natural, 1), 0.45)
         self.assertLess(wide(natural, 39.7), 0.35)
         middle, tips = draw.tapered(ln, TOKENS, 'wall_built', (True, True))
         self.assertEqual(len(tips), 2)

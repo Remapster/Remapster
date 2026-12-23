@@ -12,11 +12,11 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 
 | line | width | colour | cap, join | used for |
 |---|---|---|---|---|
-| wall | 4 px (3-5 with wobble) | ink `#432206` | round, round | edges on natural ground, coasts |
+| wall | 3 px (2-4 with wobble) | ink `#432206` | round, round | edges on natural ground, coasts |
 | wall_built | 3 px | ink | square, miter | edges on laid floor |
 | step | 2 px | ink | round, round | the outline of a few symbols |
 | stair | 1.5 px, 25 % | ink | butt, round | one line per tread (Spalose, 2026-12-23) |
-| slope | 2 px, 40% | ink | round, round | north of a gradual slope in the open, where its shading ends; thin at both ends (Spalose, 2026-12-23) |
+| slope | 2 px, 40% | ink | round, round | over a hill, or at the top of a gradual slope that falls to the south, in the open; thin at both ends (Spalose, 2026-12-23) |
 | room_below | 2 px, 75 %, dashes 7 and gaps 5 | ink_deco | butt, round | the lower of two rooms one above the other, only where it lies under the upper one (Spalose, 2026-12-23) |
 | building | 3 px | ink | square, miter | building outlines |
 | water_edge | 2 px at 60% | ink | round, round | water inside the walkable area (ponds, the Bastok river); open sea has no outline of its own, its coast is a wall (**guess**) |
@@ -26,7 +26,7 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 | leader | 2 px | label `#6e4523` | butt | label leader lines |
 | trail | 2 px dashed 7/5, 60% | ink_deco | butt | the two sides of a covered way, and any other covered edge. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a soft band of `road` instead |
 
-How I measured: dark runs across the lines in fixed boxes. Castle Oztroja's walls are 4 px in 70% of the runs; Southern San d'Oria's walls and building outlines are mostly 3 px; leaders and grid lines are 2 px in 97% of runs. Field coasts (Valkurm Dunes) spread from 2 to 6 px, most often 3-4 px, because they are drawn by hand.
+How I measured: dark runs across the lines in fixed boxes. Castle Oztroja's walls are 4 px in 70% of the runs; Southern San d'Oria's walls and building outlines are mostly 3 px; leaders and grid lines are 2 px in 97% of runs. Field coasts (Valkurm Dunes) spread from 2 to 6 px, most often 3-4 px, because they are drawn by hand. Since 2026-12-23 natural walls are one step thinner than measured (Spalose).
 
 Every ink line carries a soft shadow 1 px right and 2 px down, blurred 2 px, at 35% (filter `rm-ink-shadow`). It is what makes the lines look printed into the paper rather than drawn on top.
 
@@ -35,7 +35,7 @@ Every ink line carries a soft shadow 1 px right and 2 px down, blurred 2 px, at 
 Only natural edges wobble: the class `wall`, for edges on rock, sand, grass or snow. Built walls (`wall_built`, on brick, tile or planks), buildings, grid and leaders stay as drawn; the art draws those with a ruler.
 
 - Offset the line sideways by smooth noise: amplitude 1.2 px, wavelength about 24 px.
-- Vary the width between 3 and 5 px with a second, slower noise (wavelength about 60 px).
+- Vary the width between 2 and 4 px with a second, slower noise (wavelength about 60 px).
 - Draw the result as a filled outline, not a stroke, since SVG strokes have one width.
 - Seed the noise from the zone and map number so a regenerated map wobbles the same way.
 - Bake it into the path. No SVG displacement filters: they are slow and cannot be edited.
@@ -138,7 +138,7 @@ Where a label stands is in the style guide. Measured on the hand-drawn maps ([or
 
 - An exit's label sits about 194 px out from the exit, along its direction, with a thin arrow between.
 - The leader of a building's label runs level and bends once into the building.
-- Labels share the ink shadow, and have a soft glow in the paper's colour (`shading.label_glow`; Spalose, 2026-12-23).
+- Labels share the ink shadow, and have a soft glow in the paper's colour where they lie mostly on plain paper (`shading.label_glow`); on a tint the paper shows round them as round symbols (`halo`; Spalose, 2026-12-23).
 - Round symbols the paper shows (`halo`): a mask that takes away floor, ground and water, no glow.
 
 ## Layers

@@ -811,9 +811,9 @@ class ComposeTests(unittest.TestCase):
         agent = doc['generated'][1]
         self.assertNotIn('note', agent)
         self.assertEqual(agent['source']['rule'], 'mapgen.agent')
-        self.assertEqual(parent_id(root, 'agent:square'), 'labels.text')
+        self.assertEqual(parent_id(root, 'agent:square'), 'labels.on-tint')      # on laid floor
         order = [e.get('id') for e in by_id(root, 'labels.gen')]                 # leaders, the glow, the texts
-        self.assertEqual(order[-2:], ['labels.glow', 'labels.text'])
+        self.assertEqual(order[-3:], ['labels.on-tint', 'labels.glow', 'labels.text'])
         self.assertEqual({e.tag.rpartition('}')[2] for e in by_id(root, 'labels.text')}, {'text'})
         self.assertIsNotNone(by_id(root, 'rm-label-glow'))
         self.assertEqual([t.text for t in by_id(root, 'agent:square')], ['Upper', 'Terrace'])
@@ -821,6 +821,27 @@ class ComposeTests(unittest.TestCase):
         compose.build(b, self.repo.root)
         with open(self.repo.in_zones('ornaments.json')) as fh:
             self.assertEqual(len(json.load(fh)['generated']), 2)
+
+    def test_a_label_on_a_tint_has_a_mask_and_one_on_paper_a_glow(self):
+        """N-09: by what lies under most of its text. Never both; gold counts as paper; covered ways are paper."""
+        at = {'paper': (400, 300), 'gold': (400, 200), 'water': (320, 420), 'floor': (120, 70), 'mostly-floor': (205, 100), 'mostly-paper': (238, 40)}
+        labels = [{'id': i, 'type': 'place', 'anchor': {'map': list(p)}, 'label': {'text': 'Mmmmmmmm'}, 'note': 'brief: x'} for i, p in at.items()]
+        self.repo.settings()
+        self.repo.ornaments({**self.ornament_doc(), 'generated': []})
+        dec = decor('', '<path id="lake" class="rm-f-water" d="M260,390 L400,390 L400,450 L260,450 Z"/>').replace(
+            '<g id="landmarks"/>', '<g id="landmarks"><path id="hall" class="rm-f-building" d="M350,180 L450,180 L450,220 L350,220 Z"/></g>')
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros(x.shape))}, decor=dec, labels=labels)
+        root = parse(compose.build(b, self.repo.root))
+        for i in at:
+            on = 'labels.on-tint' if i in ('water', 'floor', 'mostly-floor') else 'labels.text'
+            self.assertEqual(parent_id(root, f'agent:{i}'), on, i)
+        self.assertEqual(by_id(root, 'labels.glow').get('href'), '#labels.text')
+        im = by_id(root, 'rm-halo').find(f'{{{compose.NS["svg"]}}}image')
+        a = image_of(im)[..., 0]
+        least = lambda p: a[int((p[1] - 8) * 4):int((p[1] + 8) * 4), int((p[0] - 12) * 4):int((p[0] + 12) * 4)].min()
+        self.assertAlmostEqual(int(least(at['water'])), 255 * (1 - TOKENS['halo']['strength']), delta=2)
+        self.assertEqual((least(at['paper']), least(at['gold'])), (255, 255))
+        self.assertFalse([e.get('id') for e in root.iter() if e.get('mask') == 'url(#rm-halo)' and (e.get('id') or '').startswith(('labels', 'walls'))])
 
     def test_exit_labels_from_labels_json(self):
         """Plan E: the decorator places the exit labels. An exit entry of labels.json (the generated id) replaces the
