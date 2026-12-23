@@ -326,6 +326,11 @@ class Doctor(unittest.TestCase):
         self.assertEqual(rows['git program'][0], 'warning')
         self.assertEqual(code, 1)
 
+    def test_a_mend_says_how_mg_starts_on_that_system(self):
+        for windows, mg in ((True, '.\\mg.cmd'), (False, './mg')):
+            with self.subTest(windows=windows), mock.patch.object(ops.osys, 'WINDOWS', windows):
+                self.assertIn(f'`{mg} install recast`', ops._recast(self.repo)[1])
+
     def test_disk(self):
         with mock.patch.object(ops.shutil, 'disk_usage', return_value=shutil._ntuple_diskusage(0, 0, 400e9)) as du:
             self.assertEqual(ops._disk(os.path.join(self.repo, 'not', 'there')), ('ok', '400 GB free for the work root'))
