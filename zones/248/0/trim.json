@@ -1,0 +1,176 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the whole town at street height: streets, quay and the four rooms, all roofs off",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      237.9,
+      273.5,
+      274.8,
+      301.3
+     ],
+     "h": [
+      9.2,
+      12.7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      238.9,
+      273.5,
+      249.3,
+      277.5
+     ],
+     "h": [
+      7.3,
+      12.7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      263.2,
+      273.5,
+      273.8,
+      277.5
+     ],
+     "h": [
+      7.3,
+      12.7
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      285.0,
+      260.7,
+      309.5,
+      284.4
+     ],
+     "h": [
+      18.0,
+      20.7
+     ],
+     "why": "the inn's roof: no stairs lead up to it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      196.8,
+      282.5,
+      220.4,
+      305.2
+     ],
+     "h": [
+      14.2,
+      16.7
+     ],
+     "why": "the roof of the Mayor's Residence: no stairs lead up to it"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "roofs, ceilings, the roof bridge and palm crowns over the floor"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "d_x*"
+     ],
+     "why": "the ground and cliffs: the cut would tear holes in the cliff faces"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:381"
+     ],
+     "box": [
+      288.9,
+      260.7,
+      301.0,
+      271.5
+     ],
+     "h": [
+      14.5,
+      17.0
+     ],
+     "why": "the floor of the inn's closed north wing: without it a hole with no ground shows"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      253.3,
+      337.6,
+      268.4,
+      350.5
+     ],
+     "h": [
+      -1.0,
+      7.5
+     ],
+     "why": "the hold of the ferry, a model that floats beside the pier; the game map does not draw it"
+    }
+   ]
+  },
+  {
+   "name": "roofs",
+   "why": "the roofs of the two guild houses, which people climb to by the outside stairs, and the bridge between them",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      237.9,
+      273.5,
+      274.8,
+      301.3
+     ],
+     "h": [
+      9.2,
+      12.7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      238.9,
+      273.5,
+      249.3,
+      277.5
+     ],
+     "h": [
+      7.3,
+      12.7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      263.2,
+      273.5,
+      273.8,
+      277.5
+     ],
+     "h": [
+      7.3,
+      12.7
+     ]
+    }
+   ],
+   "ops": []
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.999, roofs 1.000; all floor 0.998); marked not floor, in none of these shares: 778 m.u.² of reached floor: street.ops[0] 504.2 (the inn's roof: no stairs lead up to it); street.ops[1] 273.8 (the roof of the Mayor's Residence: no stairs lead up to it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+    "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "guild-roofs",
+   "text": "The two guild houses have outside stairs on their north side, and a wooden bridge joins their roofs. The data says players walk there (height 11.7). The roofs trim shows these roofs, stairs and bridge; the rooms below (7.3) and the street under the bridge (6.5) show in the street trim. The street trim keeps only the lower part of each stair: take the stairs from the roofs trim.",
+   "applies_to": {
+    "box": [
+     237.9,
+     273.5,
+     274.8,
+     301.3
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "roof-bridge-removed",
+   "text": "The game map draws the bridge between the guild houses. The street trim removes it, as people walk under it; the roofs trim shows it.",
+   "applies_to": {
+    "box": [
+     250.4,
+     280,
+     262.2,
+     283.6
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "closed-roofs",
+   "text": "The roofs of the Shepherd's Muster (19.7) and of the Mayor's Residence (15.7) are marked as not floor: they are separate pieces and no stairs were found up to them. The brief lists them as floor behind doors _6w3 and _6w0, but they are roofs over the rooms.",
+   "applies_to": {
+    "box": [
+     196.8,
+     260.7,
+     309.5,
+     305.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "house-ends",
+   "text": "The game map draws the round ends of the houses. They overhang lower street that people walk on, so the street trim cuts them off there. The whole outlines show in the roofs trim, which removes nothing.",
+   "applies_to": {
+    "box": [
+     196.8,
+     260.7,
+     309.5,
+     305.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "inn-north-wing",
+   "text": "The north wing of the Shepherd's Muster is closed: no room of the game lies in it, and the dark floor there (15.1) is not reached. A keep holds it so that no hole shows. Its straight west edge at x 289 comes from that keep, not from a wall.",
+   "applies_to": {
+    "box": [
+     285,
+     260.7,
+     309.5,
+     271.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "guild-room-share",
+   "text": "Rooms 480 and 481 show 94% and 93%. The probe finds bits of the roof (about 11.7) counted in their floor; no room floor at 7.3 was listed as hidden. The roofs trim covers that height.",
+   "applies_to": {
+    "box": [
+     239.5,
+     277,
+     273,
+     296.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ferry-hold",
+   "text": "The large wooden box in the water beside the pier is the model of room 485, taken to be the hold of the ferry. It is marked as scenery and still shows in the pictures. The game map does not draw it: leave it out.",
+   "applies_to": {
+    "box": [
+     253.3,
+     337.6,
+     268.4,
+     350.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pier-end",
+   "text": "The data has walkable floor from the end of the pier (y 336) on to about y 345, with nothing drawn there even untrimmed. It looks like the way on to the ferry. No trim can show it.",
+   "applies_to": {
+    "box": [
+     268,
+     335.5,
+     272,
+     346
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "small-buildings",
+   "text": "The guard house at the Main Gate, the Sea Travel Agency, the shed by the sheep pen and the small shed at 208, 311 are buildings the game map draws, with no floor players reach inside. The street trim takes the roof off the guard house and the top off the pen's shed; their outlines stay. The shed at 208, 311 hides about 3 square map units of floor.",
+   "applies_to": {
+    "box": [
+     206,
+     218,
+     287,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shore-and-false-lines",
+   "text": "In the preview the shore line along the quay is in the lines of the roofs trim, not of the street trim. The street trim has straight lines along y 288 and x 288 that seem to be seams between ground tiles, and lines round the outer edge of the ground: they are no walls.",
+   "applies_to": {
+    "box": [
+     185,
+     116,
+     320,
+     346
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+    "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+   },
+   "outputs": {
+    "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0"
+   }
+  }
+ ]
+}
