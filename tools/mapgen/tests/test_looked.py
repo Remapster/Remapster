@@ -1,5 +1,6 @@
 """looked.py: the cells the reviewer really looked at, counted in its transcript, and the one review it stays when mg sends
 it back for the rest (the owner's condition, 2026-12-20)."""
+import contextlib
 import json
 import os
 import shutil
@@ -369,10 +370,8 @@ class TestSentBack(Base):
 
     def test_the_command(self):
         self.stopped_below()
-        cwd = os.getcwd()
-        os.chdir(self.root)
-        self.addCleanup(os.chdir, cwd)
-        with mock.patch('tools.mapgen.cli.Bundle', return_value=self.b), mock.patch('builtins.print') as said:
+        with contextlib.chdir(self.root), mock.patch('tools.mapgen.cli.Bundle', return_value=self.b), \
+                mock.patch('builtins.print') as said:
             self.assertEqual(cli.main(['review', '900', '--again', '--by', 'Bev']), 0)
         self.assertIn('goes back to the reviewer once more', said.call_args[0][0])
         self.assertEqual(L.verdict(self.b, SN.last_run(self.b, 'reviewer')['looked']), 'back')
