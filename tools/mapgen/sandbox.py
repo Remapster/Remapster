@@ -43,7 +43,7 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   (the canvas with the drawing's areas, no labels).
 
 Every sandbox also holds wrappers that work from any folder (SPEC 29): `mg` (mapgen), `mgpy` (Python with every
-package mapgen uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap); `.cmd` files on Windows.
+package mapgen uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap), on Windows with `.cmd` twins.
 
 history.json, when there is any: what earlier sessions of the role did on the map (history.py, SPEC 34).
 
@@ -1317,17 +1317,16 @@ def cells_differing(a, b, cell=128, origin=64, n=15):
     return [_cell_name(c, r) for c, r in sorted(hit, key=lambda t: (t[1], t[0]))]
 
 
-def wrapper_text(kind, folder, repo, nt=None):
+def wrapper_text(kind, folder, repo, cmd=False):
     """A sandbox's wrapper, `mg` (mapgen through the repository's mg, with REMAPSTER_SANDBOX set so `view` writes
     into the sandbox's views/), `mgpy` (Python with mapgen's packages)
     or `xi` (the sandbox's ximap.py, with REMAPSTER_REPO set so `map` can run the preview), each working from any
-    folder: a sh script, or on Windows a .cmd (SPEC 29)."""
-    nt = os.name == 'nt' if nt is None else nt
-    if nt:
+    folder: a sh script, which a session on Windows runs in Git Bash, or `cmd`: its .cmd twin, for PowerShell (SPEC 29)."""
+    if cmd:
         run = {'mg': f'set "REMAPSTER_SANDBOX={folder}"\r\ncall "{repo}\\mg.cmd" %*', 'mgpy': f'call "{repo}\\mgpy.cmd" %*',
                'xi': f'set "REMAPSTER_REPO={repo}"\r\ncall "{repo}\\mgpy.cmd" "{folder}\\ximap.py" %*'}[kind]
         return f'@echo off\r\nrem {WRAPPERS[kind]} (agent-in)\r\nsetlocal\r\n{run}\r\nexit /b %ERRORLEVEL%\r\n'
-    q = lambda p: "'" + p.replace("'", "'\\''") + "'"
+    q = lambda p: "'" + p.replace(os.sep, '/').replace("'", "'\\''") + "'"
     run = {'mg': f'REMAPSTER_SANDBOX={q(folder)}; export REMAPSTER_SANDBOX\nexec {q(repo + "/mg")} "$@"', 'mgpy': f'exec {q(repo + "/mgpy")} "$@"',
            'xi': f'REMAPSTER_REPO={q(repo)}; export REMAPSTER_REPO\nexec {q(repo + "/mgpy")} {q(folder + "/ximap.py")} "$@"'
            }[kind]
@@ -1339,10 +1338,10 @@ def _wrappers(folder, R, repo, placed, home):
     for kind in WRAPPERS:
         if kind == 'xi' and not R.in_px:
             continue
-        rel = kind + ('.cmd' if os.name == 'nt' else '')
-        with open(os.path.join(folder, rel), 'w', encoding='utf-8', newline='') as fh:
-            fh.write(wrapper_text(kind, os.path.abspath(home), os.path.abspath(repo)))
-        placed[rel] = None
+        for end in ('', '.cmd') if osys.WINDOWS else ('',):
+            with open(os.path.join(folder, kind + end), 'w', encoding='utf-8', newline='') as fh:
+                fh.write(wrapper_text(kind, os.path.abspath(home), os.path.abspath(repo), cmd=bool(end)))
+            placed[kind + end] = None
 
 
 def _seed_out(folder, R, placed, only_missing=False, leave=()):

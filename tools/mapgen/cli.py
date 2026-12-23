@@ -294,6 +294,7 @@ def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
     from . import downloads
+    os.environ.pop('MSYS2_ARG_CONV_EXCL', None)   # of gitbash.sh, for this start only: the sessions' Git Bash goes on as usual
     downloads.use()                               # the downloaded rsvg-convert first, for mg and what it starts
     if argv[:1] == ['install']:
         return downloads.main(argv[1:])

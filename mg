@@ -9,4 +9,5 @@ PYTHONUTF8=1; export PYTHONUTF8
 cd "$(dirname "$0")" || exit 1
 # the versions of Python and the packages: tools/mapgen/python-version and requirements.txt
 read -r PY < tools/mapgen/python-version
+[ "$OS" != Windows_NT ] || . ./tools/mapgen/gitbash.sh
 exec uv run -q --python "$PY" --with-requirements tools/mapgen/requirements.txt python -m tools.mapgen "$@"
