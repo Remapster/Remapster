@@ -1,0 +1,146 @@
+{
+ "format": "remapster-findings/2",
+ "map": "248/0",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T23:54Z",
+   "reviewed": {
+    "decor.svg": "85116267fb0ec65e62aec9451132635dc512e539",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "labels.json": "93b1fc3a2a0fc3fba98a8e135d5f723038f1659f",
+    "map.svg": "e46301bc19658a06edaca85274d73850fdeed416"
+   },
+   "coverage": {
+    "H-6": "road to Valkurm Dunes is open and fades out; both cliff lines follow the texture and the game map, and their free north ends taper where the game map fades them",
+    "I-6": "east side of the road and the upper cliff match the game map; the free north end tapers, which is right",
+    "H-7": "gate fence has its opening in the middle, as on the game map; cliffs follow the rock",
+    "I-7": "guard house gold and in place, the fence's east half meets it; road and upper cliff match the data",
+    "F-8": "only paper, the leader of the Fishermen's Guild and a palm that stands there in the data; clean",
+    "G-8": "upper cliff follows the rock; the leaders cross it as those of the game map do, no other way to the guild rooms",
+    "F-9": "cliff behind the Mayor's Residence matches rock and game map; room outline true to the floor, counter paper inside",
+    "G-9": "stairs west of the guilds, the ledge below the Mayor's terrace and door _6w0 agree with texture and heights; the free ledge end at 880,1139 is at the head of the stairs, where the drop runs out",
+    "H-8": "road and stairs down to the terrace are open; cliff lines on the rock, leader of the Weavers' Guild crosses them as on the game map",
+    "I-8": "stairs from the gate and beside the inn agree with the texture; the old map's palm is gone, but a palm there is decoration and nothing is lost. The closed wing of the inn: see the finding",
+    "H-9": "both guild houses, their outside stairs and the roof bridge agree with the roofs trim, the street runs on under the bridge; the 6 px between the two southern ledges and the bridge are the level head of the stairs, where there is no drop",
+    "I-9": "door _6w2 open, shed in place and gold, stairs up to the inn open at both ends; ledge ends lie where the drops run out",
+    "J-8": "cliff round the inn's terrace and the upper cliff meet as in the texture; leader clear",
+    "J-9": "door _6w3 open, counter with paper inside, the inn's leader ends on its room; terrace closed to the south-east as in the data",
+    "D-11": "shore line ends where the data's ground ends and close to where the game map ends it; pale spot and blunt end there: see the finding for compose",
+    "E-11": "shore line runs at the foot of the cliff as in the texture; clean",
+    "F-10": "cliff west of the quay follows the foot of the rock; only paper beyond, as on the game map",
+    "G-10": "both short stairs to the quay are open, the ledge between them matches texture and game map; small shed gold and in place against the cliff",
+    "F-11": "shore line follows the rock; the rope posts in the water are rightly left out",
+    "H-10": "quay edge and basin follow the stone, the boat has paper inside as it should, the pier is open at door _6ww",
+    "I-10": "Sea Travel Agency gold and in place, its leader clear; doors _6wx and _6wy are gates in a thin rope fence the game map leaves out, so no line there is right",
+    "H-11": "the way on to the ferry fades out over the water; the ferry's hold is rightly left out",
+    "I-11": "open sea and the start of the eastern shore; clean",
+    "J-10": "shore line at the foot of the cliff as in the texture, leader of the Sea Travel Agency clear of it",
+    "K-10": "Sea Travel Agency's name where the game map prints it, clear of the shore line",
+    "J-11": "open sea, even in tone; clean",
+    "K-11": "shore line dips in here as in texture and game map; clean",
+    "L-10": "name of the Sea Travel Agency clear of the shore; the shore line's end is cut off square, see the finding for compose",
+    "L-11": "open sea with a pale spot below the end of the shore line, see the finding for compose",
+    "N-13": "the game map's shapes here are its compass, which the style guide lists as not built yet; right to leave out, nothing missing"
+   },
+   "summary": "The map is sound: every way, stair, door and exit agrees with the data and the game map, and all names and landmarks of the game map are in place. What is left is small: a paper fill hides the floor of the inn's closed wing, and at both ends of the shore line the sea shows a pale spot and the line is cut off square."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "I-8/d4",
+   "box": [
+    1158,
+    1044,
+    1237,
+    1083
+   ],
+   "ids": [
+    "inn-closed-wing"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "paper fill hides the floor of the inn's closed wing",
+   "text": "inn-closed-wing fills the whole closed north wing with the paper colour, over the floor the cartographer drew there (floor-13, marked as unreached). F-03 wants a part nobody can reach drawn with lighter lines and its floor left as it is; as drawn it reads as a hole in the terrace instead of the second half of the inn, which the game map shows as one building. Right: remove only inn-closed-wing and keep floor-13 with its lighter outline. Also in: J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "D-11/c2",
+   "box": [
+    440,
+    1376,
+    600,
+    1450
+   ],
+   "ids": [
+    "water.sea",
+    "wall-4",
+    "wall-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "pale spots in the sea at both ends of the shore line",
+   "text": "Round the ends of the shore line, at 524,1383 and 1536,1342, the sea fades to the paper colour in a half circle about 60 px across, while the water on both sides of it is full. On the whole map they read as two sandbanks that neither the game map nor the data has. S-05 wants a soft fade near the edge of the map and with the distance from walked floor, not here. Right: the sea keeps an even tone past the line's ends. Also in: L-10, L-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "L-10/c4",
+   "box": [
+    1500,
+    1334,
+    1544,
+    1350
+   ],
+   "ids": [
+    "wall-6",
+    "wall-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the shore line is cut off square at both ends",
+   "text": "wall-6 ends in the open at 1536,1342 and wall-4 at 524,1383, no other line near, yet both are cut off square there instead of tapering to a point over the last 28 px (W-10); the free ends of the cliffs in H-6 and I-6 do taper. Right: both shore ends run out to a point. Also in: D-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

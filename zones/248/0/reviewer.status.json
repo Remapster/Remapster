@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "85116267fb0ec65e62aec9451132635dc512e539",
+      "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+      "labels.json": "93b1fc3a2a0fc3fba98a8e135d5f723038f1659f",
+      "map.svg": "e46301bc19658a06edaca85274d73850fdeed416"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "I-8/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "paper fill hides the floor of the inn's closed wing"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "D-11/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "pale spots in the sea at both ends of the shore line"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "L-10/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "the shore line is cut off square at both ends"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+      "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+      "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+     },
+     "cartographer": {
+      "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+      "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+      "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+      "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+      "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+     },
+     "decorator": {
+      "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+      "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+      "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+      "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+      "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+      "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
