@@ -213,17 +213,18 @@ def findings_main(a, p):
     if not {'list': len(rest) == 1, 'reply': len(rest) == 2, 'render': rest}.get(how):
         p.error('findings list <map> [--role R] [--open] [--status S] [--cell C] | reply <map> F012 --by WHO --text T '
                 '[--status S] [--severity V] | render <map>')
+    from . import zonerun
+    of = lambda m: zonerun.ZoneBundle(m) if zonerun.is_zone(m) else Bundle(m)       # the zone review's
     if how == 'render':
         from .imgio import atomic_write
         for m in rest:
-            b = Bundle(m)
+            b = of(m)
             doc = F.load(b)
             os.makedirs(b.review, exist_ok=True)
             atomic_write(os.path.join(b.review, 'review.md'), F.render(doc))
             print(os.path.join(b.review, 'review.md'))
         return 0
-    from . import zonerun
-    b = zonerun.ZoneBundle(rest[0]) if zonerun.is_zone(rest[0]) else Bundle(rest[0])       # the zone review's
+    b = of(rest[0])
     doc = F.load(b)
     if how == 'reply':
         F.person(doc, rest[1], a.by, a.text, status=a.status, severity=a.severity)
