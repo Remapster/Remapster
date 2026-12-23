@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
+    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
+    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,12 +60,12 @@
   },
   {
    "id": "aqueduct",
-   "text": "The two aqueducts are bridges nobody reaches, drawn because the game map draws them. The street, the court and the ramp's round bay run on under the west one, so svgq reach calls the parts east of it islands. People walk through below, between y 1161 and 1205. The gap in the data at x 1302 to 1363 is drawn closed, as on the game map. Its square and round towers are not drawn: they are landmarks for the decorator, the one at (1108, 1052) above all.",
+   "text": "The two aqueducts are bridges nobody reaches, drawn because the game map draws them. The street, the court and the ramp's round bay run on under the west one, so svgq reach calls the parts east of it islands. People walk through below, between y 1161 and 1205. The gap in the data at x 1302 to 1363 is drawn closed, as on the game map. Past each open end a piece in context fades out: the north one to x 1785, the south one to x 1616. The outer walls at the two bends lie on the edge of the towers' bases, clear of the domes. Its square and round towers are not drawn: they are landmarks for the decorator, the one at (1108, 1052) above all.",
    "applies_to": {
     "box": [
      1074,
      474,
-     1677,
+     1785,
      1630
     ]
    },
@@ -154,6 +171,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "castle-road-floor",
+   "text": "The road to the castle now has floor and walls of its own along its whole course, up to x 1811, and fades out to x 1886. The decorator's castle-road lines are doubled by it and can go. Its north side, y 620 to 668, and the stretch at x 1760 to 1811 above y 860 and below y 988 have no paving in the data; the parapets there show the course. The game map draws the same turns shorter, with the crossing at y 812.",
+   "applies_to": {
+    "box": [
+     1530,
+     620,
+     1886,
+     1077
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -170,6 +206,21 @@
    },
    "outputs": {
     "drawing.svg": "d5d221f12763c686f266ee2f0d6955ef3f5ed010"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
+    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
+    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+   },
+   "outputs": {
+    "drawing.svg": "a6b02b4da69f92fdc94d93f3c0d8b9baf4ef6874"
    }
   }
  ]

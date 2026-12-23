@@ -18,11 +18,20 @@ First drawing; there were no remarks and no findings.
 
 ## Unsure
 - Whether the house blocks should be filled.
-- The castle ramp goes straight north, as in the data. The game map turns it east at about y 812.
+- The road to the castle is drawn along the parapets in the data, with its north side at y 620 to 668. The game map turns it east further south, at about y 812.
+- At x 1811 the road changes from near white to the tone of context in one step.
 - The opening for the way to Rala Waterways could be read as a gap in the street's parapet.
-- Where the south aqueduct should end: I stopped at x 1616, about where the game map fades it.
 
 ## Checks
 - `reach` reports three islands. Two are the parts behind the west aqueduct, which people reach by walking under it; the third is the castle aqueduct, which nobody reaches.
-- `lint` lists free ends of the aqueducts, shores and ledges, and the mouth at the quay. All are meant.
+- `lint` lists free ends of the shores, ledges and ramp divider, and the mouth at the quay. All are meant.
 - `drops` still lists plant pots, planters, a cart and furniture, which get no line.
+
+# Round r1
+
+- **F003**: partly. The road to the castle has floor and walls along its whole course and fades at the end. A step of tone is left at x 1811.
+- **F004**: fixed. The aqueducts' walls keep clear of the two round domes.
+- **F005**: fixed. Both open ends fade out.
+- **F006**: fixed. The library's wall is an arc on its circle.
+
+The change in brief.md only repeats my own handoff and asked for nothing.
