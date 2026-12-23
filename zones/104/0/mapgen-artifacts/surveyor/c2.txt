@@ -1,0 +1,27 @@
+trim: out/trim.json
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+forest | 27396.4 | 7.9 | 0.9974 | 0.0026 | 0.0000 | 0.0000 | 13042.3
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 27388.5 m.u.² (bare 7.9 left out), visible in a layer 0.9974, in no trim's target 0.0000; by bake {'main': 0.9974}; unreached floor visible in a trim 0.9733
+
+forest: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:201 pl_moaana_coo2_m 10.5 [330.2, 250.8, 335.0, 256.0] floor [2.4, 6.0] surface [11.9, 40.5]
+  0:397 pl_moaana_coo1_m 7.0 [154.9, 184.2, 157.9, 189.2] floor [-3.5, -0.8] surface [3.2, 31.3]
+  0:779 pl_moaana_coo1_m 7.0 [194.9, 160.2, 197.9, 165.2] floor [4.5, 7.2] surface [11.2, 39.3]
+  0:780 pl_moaana_coo1_m 6.6 [248.2, 386.6, 253.2, 389.1] floor [20.5, 23.2] surface [28.0, 55.4]
+  0:4561 jug_ana_coo2_m 2.2 [332.0, 256.0, 335.0, 256.9] floor [2.6, 4.1] surface [7.1, 12.2]
+  0:846 _ghe01_06obj 0.7 [214.6, 374.8, 217.3, 375.5] floor [8.0, 9.2] surface [12.5, 18.0]
+  0:3867 kino_b01_m 0.7 [366.1, 191.9, 367.1, 192.7] floor [0.3, 3.5] surface [8.2, 10.7]
+  0:1457 _jag_kabe01_m 0.6 [181.8, 309.3, 182.7, 311.0] floor [7.9, 8.6] surface [24.9, 30.7]
+  0:1474 _jag_kabe03_m 0.6 [186.0, 292.4, 186.5, 294.1] floor [7.4, 7.5] surface [19.9, 24.3]
+  0:1475 _jag_kabe03_m 0.6 [186.0, 289.3, 186.5, 291.0] floor [7.8, 8.0] surface [19.7, 23.9]
+  0:1497 _jag_kabe01_m 0.6 [262.8, 282.9, 264.5, 283.2] floor [12.8, 13.8] surface [30.0, 34.2]
+  0:1504 _jag_kabe01_m 0.6 [239.6, 318.9, 241.2, 319.2] floor [7.9, 8.0] surface [24.2, 28.5]
+  0:1558 _jag_kabe03_m 0.6 [247.1, 307.0, 248.6, 308.1] floor [7.0, 7.4] surface [19.3, 24.3]
+  0:3869 kino_b01_m 0.6 [366.4, 181.5, 367.2, 182.3] floor [1.3, 4.0] surface [9.7, 11.7]
+  0:3873 kino_b01_m 0.6 [385.5, 189.6, 386.5, 190.5] floor [2.9, 8.0] surface [10.2, 12.8]
+Floor no picture shows (patches of 20 m.u.² or more that no trim shows or the trim marks as not floor; a report, it fails nothing; what the trim marks comes last): none
+  not named: 5 patches (170 m.u.²) nobody reaches that cross nothing: roofs, hilltops, ledges
+passed (each layer and all floor at least 0.98): True
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again

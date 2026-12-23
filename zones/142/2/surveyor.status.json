@@ -1,0 +1,125 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (cave 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+    "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+    "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-lost",
+   "text": "The cave trim removes only the rock ceiling (all that is more than 2 yalms over the floor). No shape the game map draws is removed. There is one level and there are no rooms.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "south-chamber",
+   "text": "The green chamber and the straight tunnel to it lie past the exit to Horlais Peak (zone line at map units 321, 280). The game map draws neither: its way fades out at about (328, 292). The trim shows them because the data counts them as reached floor. By 'where floor begins that the game gives no map, the map ends' in common.md they would stay out of the drawing, with a short open way past the exit.",
+   "applies_to": {
+    "box": [
+     312,
+     292,
+     346,
+     366
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The wall lines close the far ends of the west and north-east tunnels. Both ends lie past an exit: zone lines at (186, 216) to Fort Ghelsba and (322, 200) to Horlais Peak. The walls should be open there. The game map lets the west way fade at about u 178 and the north-east way at about u 336; the data runs on to u 160 and u 355.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "small-tunnels-reached",
+   "text": "Six narrow side tunnels have reached floor and wall lines, but the game map draws none of them: round (239, 188), (271, 202), (281, 209), (303, 233), (321, 252) and (252, 272), all in map units. They are 2 to 3 map units wide, dead ends with a low ceiling. The floor in them is real.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "small-tunnels-unreached",
+   "text": "Five more side tunnels show in the picture without a wall line: round (242, 175), (292, 206), (252, 237), (320, 239) and (239, 270). The data has no path into them: their floor starts over a steep rise of about 1 yalm or more. The game map does not draw them either.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pillars-and-rocks",
+   "text": "Four holes inside the caves have no floor at all, by the data: pillars at (219, 230), (230, 218), (266, 230) and (282, 245), in map units. Five other small shapes are low rocks or humps, about 1 to 2 yalms over the floor, with open space above and no path onto them: (260, 186), (282, 232), (261, 251), (309, 260) and (251, 204). The game map draws none of the nine. The preview gives some a wall line and some none.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "chamber-bank",
+   "text": "The strip at the south end of the chamber is a bank at the foot of the cliff that no path reaches, the patch brief.md warns of. The wall line is open there for that reason.",
+   "applies_to": {
+    "box": [
+     303,
+     352,
+     347,
+     366
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+    "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+    "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+   },
+   "outputs": {
+    "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1"
+   }
+  }
+ ]
+}

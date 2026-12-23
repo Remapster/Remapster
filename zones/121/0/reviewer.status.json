@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "f18d1ed7e780bbd9cb4dadf6a49c326752e19d36",
+      "drawing.svg": "3c6e55b6548608fb20e817d3b6dc1a2141ae8940",
+      "labels.json": "3eddaeb5802ea4e9a996ed5d2bbfec25f6c03242",
+      "map.svg": "b8a9486af3a9d579a1673a3c2754f79a18960b45"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-5/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "ledge-1 runs into the wall beside it"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-7/b1",
+       "severity": "high",
+       "category": "readability",
+       "title": "Narrow ways look shut where their two walls meet"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "E-8/c3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The rings of the crystal pits leave no visible way past them"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-8/c3",
+       "severity": "high",
+       "category": "readability",
+       "title": "Three crystals block the way they stand beside"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "H-10/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "Label Dragon's Aery stands too close to a wall"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "K-10/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The inked edge breaks where two wall pieces meet"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "012e22ba2c3888e6fb429b8b82e51c897aa64bbe",
+      "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+      "labels.json": "2471c1feda5fd9f2edfaa38c496d97b4601381f9",
+      "map.svg": "2b5bb72c94ef6ecb94696f07a8f17af47a99d71d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "K-10/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The inked edge breaks where two wall pieces meet"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "J-9/d4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Two tree crowns cover the mouths of narrow ways"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "a68e99b8e1535cc28bfb369e6282923e2ee9c0ec",
+      "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+      "labels.json": "2471c1feda5fd9f2edfaa38c496d97b4601381f9",
+      "map.svg": "10165fef6b9dfbaac8589fb7808c96e5101ce606"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "K-10/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The inked edge breaks where two wall pieces meet"
+      },
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "E-8/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The tops of two trunks cross narrow ways"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+     },
+     "cartographer": {
+      "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+      "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+     },
+     "decorator": {
+      "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+      "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+      "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 2 high, 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r2: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r2: no open medium+"
+  }
+ ]
+}

@@ -14,6 +14,7 @@ mark at its end: roles get only what comes after it. Stopped part way, it goes o
 import fnmatch
 import glob
 import json
+import math
 import os
 import re
 import shutil
@@ -32,7 +33,8 @@ from . import picture
 from . import sandbox as S
 from .bundle import SETTINGS, WORK_KEY, local_settings, work_root
 
-NEED_GB = 10                                # free memory a heavy step may take (its cap on the shared machine)
+NEED_GB = 8                                 # free memory for a heavy step: 7.0 GB at the most (2026-12-23), and some room
+SMALL_GB = 4                                # the same for a city or a dungeon: 3.3 GB at the most
 NEED_DISK_GB = 20                           # free on the work root's disk: the caches and runs of a few zones
 OLD_KEYS = {'owner': 'editor', 'ownerName': 'editorName', 'ownerEmail': 'editorEmail'}     # of before 2026-12-22
 LONG_ROOT = 60                              # characters: the longest path in a run is some 140 more
@@ -314,7 +316,7 @@ def _memory(total, free):
     if free is None:
         return WARN, (f'{total:.0f} GB, ' if total else '') + 'free memory not known on this system'
     return (OK if free >= NEED_GB else WARN), (f'{total:.0f} GB, ' if total else '') + f'{free:.1f} GB free' + (
-        '' if free >= NEED_GB else f', under the {NEED_GB} GB a heavy step may take')
+        '' if free >= NEED_GB else f', under the {NEED_GB} GB a large outdoor map may need (a city or a dungeon: {SMALL_GB})')
 
 
 def _existing(path):
@@ -360,19 +362,21 @@ def _work_place(repo, root, windows=None):
 SYSTEM_GB = {True: 4, False: 2}             # memory the system itself takes, on Windows and elsewhere
 
 
-def suggest(total_gb, cpus):
+def suggest(total_gb, cpus, windows=False):
     """maxAgents, maxHeavyJobs and maxLightJobs for a computer with this memory (GB) and these processors.
 
-    From what ran, not a sum of the worst cases: a session takes about 3 GB with what it runs, a light step (compose,
-    cells, pictures) about 2 and a heavy one up to NEED_GB, but they seldom all peak at once. Bev's 6 processors and 20 GB
-    ran 4 sessions, a heavy step and 2 light ones well (2026-12-22). So: 8 GB for the system and a heavy step's share,
-    then a session for every 3 GB more and a light step for every 4. Processors: a session mostly waits, so at least 4,
-    and one more for every 4 processors from 20 on; light steps 2, more from 18 processors on; a second heavy step only
-    from 70 GB and 16 processors. 20 GB and 6 processors give 4, 1 and 2; 12 GB and 4 processors 1, 1 and 1; 64 GB and
-    16 processors the defaults of mapgen.settings.json."""
-    heavy = max(1, min(cpus // 8, int((total_gb - 6) // 32)))
+    From the benchmark of 2026-12-23, on one Linux computer with 6 processors and 20 GB: a session takes 0.3 to 1.7 GB with
+    what it runs for a city or a dungeon and up to about 4 for an outdoor map, a light step up to 3 and a heavy one up to
+    7. They seldom peak at once: 4 sessions, 1 heavy step and 2 light ones ran well there, and so did 8, 2 and 3. Other
+    computers, and all of Windows, are worked out from that.
+
+    Sessions: what the system (SYSTEM_GB), a heavy step (NEED_GB) and one session at its peak (4) leave, 1 GB each; at most
+    2 more than there are processors, and at most 8, the most that was tried. A second heavy step from 28 GB beside the
+    system and 8 processors on. A light step for every 4 GB over 8, at most 2, or more from 18 processors on."""
+    room = total_gb - SYSTEM_GB[windows]
+    agents = max(1, min(cpus + 2, 8, int(room - NEED_GB - 4)))
+    heavy = 2 if room >= 28 and cpus >= 8 else 1
     light = max(1, min(max(2, cpus // 6), int((total_gb - 8) // 4)))
-    agents = max(1, min(max(4, cpus // 4), int((total_gb - 8) // 3)))
     return {'maxAgents': agents, 'maxHeavyJobs': heavy, 'maxLightJobs': light}
 
 
@@ -381,7 +385,7 @@ def _suggested(repo, total, windows=None):
     cpus = os.cpu_count() or 1
     if not total:
         return WARN, 'memory not known on this system: no values to suggest'
-    want = suggest(total, cpus)
+    want = suggest(total, cpus, windows)
     text = f'for {total:.0f} GB and {cpus} processors: ' + ', '.join(f'{k} {v}' for k, v in want.items())
     try:
         now = {k: C.value(repo, k) for k in want}
@@ -392,8 +396,10 @@ def _suggested(repo, total, windows=None):
     elif now:
         text += ', as set'
     if total - SYSTEM_GB[windows] < NEED_GB + 2:
-        return WARN, text + f'. A heavy step may take {NEED_GB} GB, which hardly fits beside ' + \
-            ('Windows' if windows else 'the system') + ': close other programs while one runs (setup, cut, texture)'
+        small = total - SYSTEM_GB[windows] < NEED_GB
+        return WARN, text + f'. A heavy step (setup, cut, texture) may take {NEED_GB} GB on a large outdoor map, which ' + \
+            ('does not fit' if small else 'hardly fits') + ' beside ' + ('Windows' if windows else 'the system') + \
+            (f': draw cities and dungeons only ({SMALL_GB} GB), with' if small else ': draw those with') + ' other programs closed'
     return OK, text
 
 
@@ -423,6 +429,7 @@ def doctor(repo='.', smoke=False):
              _check('Recast', _recast, repo), _check('OpenGL', _opengl)]
     try:
         total, free = osys.memory_gb()
+        total = total and math.ceil(total)      # as it is sold: the system reports a little less
     except Exception:                           # noqa: BLE001
         total = free = None
     rows.append(('memory', *_memory(total, free)))

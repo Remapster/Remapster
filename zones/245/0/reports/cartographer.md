@@ -1,24 +1,29 @@
-# Lower Jeuno, 245/0: round 1
+# Lower Jeuno, map 245/0, round r0
 
-A fresh drawing. All of it comes from `scratch/build.py`, which works in street coordinates.
+The drawing is new, made from the traced lines, the heights and the texture maps. The street runs at 30 degrees, and nearly every wall lies along it or square to it.
 
-## The notes
-- tenshodo-hall, aldos-room: drawn whole, from door _6tb through the inn, _6tc, the stairs, _6tf, the hall, _6tg and the second passage to _6th.
-- kshama-counter-strip: the strip is inside the outline of room 459. No counter is drawn.
-- merchants-house: left out. The wall is closed at _6t2.
-- rolanberry-road: the road ends at about y 1570.
+## Remarks
 
-## Findings of earlier runs
-- No finding is open. The points to keep hold: a clean ramp to the Mog House (F001), both sides of the north walkway stair (F002, F013), joined walls (F004), a straight west edge (F007), shared sides drawn on the same line (F009), nothing round unwalked bands (F011, F016), rooms open at their doors (F015), the road's end (F024 and the note, in place of F014).
-- F010 asked for P13 and P17 as plain bars. They are 2 to 3 px of the walkway's edge, so they are now part of the one walkway floor.
+- **tenshodo-hall**: drawn. The inn (455), door _6tc, the passage with its stairs, door _6tf, then the hall (456).
+- **aldos-room**: drawn. Door _6tg, the second passage, door _6th, then Aldo's Room (457).
+- **kshama-counter-strip**: the strip is inside the outline of room 459. No counter is drawn.
+- **merchants-house**: left out, and the wall is closed at door _6t2.
+- **rolanberry-road**: the road ends square to its direction, between (688,1525) and (766,1571). compose fades it a little before that.
+
+There are no open findings, so there are no replies.
 
 ## Moved or left out on purpose
-- The east wall is one line, 1 to 2 yalm outside the traced edge in places.
-- Small jogs of the towers, the gate blocks and the rooms are ruled straight.
-- Left out: tower ring bands, the canopy of the Chamber, crates, plants, the fountain and the hedge, and the dead strip east of the south gate.
+
+- Walls are ruled straight. Pillar notches, planters, crates and the two small bays behind the walkway are left out.
+- The upper walkway is one piece on the upper level, with solid edges.
+- The ragged ledges at both ends of the sunken middle are ruled straight across the street.
+- The two gate towers are closed shapes with no floor in them.
+- The tower arcs and the fountain are landmarks, so they are left to the decorator.
+- Nothing is drawn past the exit to the Residential Area.
 
 ## Unsure
-- The recesses at the doors under the walkway (_6t8, _6t5, _6t3) are read from the height map; their width is approximate.
-- Under the walkway at (870-910, 1300-1350) the height map shows street floor. The dashed line there is its back wall.
-- Room 455 includes both guest rooms. Whether players can enter them is not known.
-- The heights differ by 6 yalm, less than one step of tone, so the sunken middle and the walkway get no shading: only the lines show them.
+
+- Room 464 is a plain rectangle; its real west side has two round bays.
+- The walkway's back wall is one line. The real edge steps in and out by up to about 3.5 yalm.
+- The brief's warnings ask for the floor inside the gate towers as `context`. I left it out, because it reads as a way through where there is none.
+- Door _6td of the inn is drawn open, but the surveyor could not confirm that it opens.
