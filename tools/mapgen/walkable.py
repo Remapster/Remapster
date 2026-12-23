@@ -147,14 +147,25 @@ def nearest_in_columns(s, cols, i, j, h, target, limit=np.inf):
     return best
 
 
+ASSIGN_TRIS = 1 << 16       # triangles whose samples are held at once: a large outdoor map has 30 million samples
+
+
 def assign(s, tri3d, label, target, climb, min_share=0.1, cols=None):
     """Triangles to labels through their cell samples (a `target` span within climb of the triangle in the sample's
     column). Returns (majority label per triangle, -1 when under half the samples hit; hit share; and the
     (triangle, label) pairs that hold at least min_share of a kept triangle's samples). A large triangle that spans
     several pieces belongs to each of them; each piece's fill is clipped to its own cells afterwards."""
+    cols, got = cols or R.Columns(s), []
+    for a in range(0, max(len(tri3d), 1), ASSIGN_TRIS):
+        out, share, pairs = _assign(s, tri3d[a:a + ASSIGN_TRIS], label, target, climb, min_share, cols)
+        got.append((out, share, pairs + [a, 0]))
+    return tuple(np.concatenate(x) for x in zip(*got))
+
+
+def _assign(s, tri3d, label, target, climb, min_share, cols):
     org = (s['bmin'][0], s['bmin'][2])
     t, r, c, z = cover(tri3d[:, :, :2], tri3d[:, :, 2], (s['height'], s['width']), org, s['cs'], centroids=True)
-    sp = nearest_in_columns(s, cols or R.Columns(s), c, r, z, target, climb)
+    sp = nearest_in_columns(s, cols, c, r, z, target, climb)
     total = np.bincount(t, minlength=len(tri3d))
     hit = sp >= 0
     share = np.bincount(t[hit], minlength=len(tri3d)) / np.maximum(total, 1)
