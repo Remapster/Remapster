@@ -46,7 +46,9 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
 Every sandbox also holds wrappers that work from any folder (SPEC 29): `mg` (mapgen), `mgpy` (Python with every
 package mapgen uses, for scratch scripts) and, beside a ximap.py, `xi` (ximap), on Windows with `.cmd` twins.
 
-history.json, when there is any: what earlier sessions of the role did on the map (history.py, SPEC 34).
+history.json, when there is any: what earlier sessions of the role did on the map (history.py, SPEC 34). mapgen-artifacts/, when
+there is any: the scripts and data files the role made in an earlier run, for it to read or not; no input, and not in
+MANIFEST.txt (artifacts.py).
 
 A sandbox lasts the whole run (tooling plan B.2). agent-in makes it on the role's first run and refreshes it on every
 later one (`build`): only the placed files that changed are rewritten, each old copy kept in previous/r<k>/ (k the
@@ -79,7 +81,7 @@ Besides its main outputs a role leaves, in out/ (tooling plan C.3):
 - handoff.json, what it hands on to the later roles, the reviewer and the editor, [{id, for, text, applies_to}]: it
   replaces the one in its status file (notes.record_run), and the brief and round.json give it to those it is for;
 - report.md, its report, which agent-out checks in as reports/<role>.md.
-A sandbox made anew starts with the last two from the map's last run, and with the scratch files of its last archive.
+A sandbox made anew starts with the last two from the map's last run.
 Roles never write feedback files: those are the editors' (SPEC 21).
 """
 import hashlib
@@ -93,6 +95,7 @@ import subprocess
 import time
 from dataclasses import dataclass, field
 
+from . import artifacts as AF
 from . import history as H
 from . import layout as LY
 from . import osys
@@ -105,6 +108,7 @@ log = logging.getLogger(__name__)
 SKILLS = '.claude/skills'
 PREVIOUS = 'previous'                       # old copies of the inputs: previous/r<k>/ per round, previous/<name> the last
 WRITABLE = ('out', 'scratch', 'views', 'preview', PREVIOUS)
+OWN = (*WRITABLE, AF.FOLDER)                # what no check looks into: also the role's files of an earlier run (artifacts.py)
 START = 'START.md'                          # the round message, placed (session.start_md)
 # The checks' files at a sandbox's root before 2026-12-19: a refresh clears them
 LEGACY = tuple(f'{c}{x}' for c in ('drawcheck', 'decorcheck') for x in ('.json', '.md', '-details.md', '.log')) + \
@@ -519,7 +523,10 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', by=None)
             os.makedirs(os.path.join(target, d))
     seeded = _seed_out(target, R, placed) if fresh else []
     entry.update(_seed_last_run(bundle, R, target) if fresh else
-                 {x: open_run[x] for x in ('prior', 'history', 'notes_new') if x in (open_run or {})})
+                 {x: open_run[x] for x in ('prior', 'history', 'artifacts', 'notes_new') if x in (open_run or {})})
+    if fresh:
+        old = AF.place(bundle, role, target, SN.load(bundle).get('started'))
+        entry.update({'artifacts': old} if old else {})
     if fresh and k == 0:
         entry.update({'history': True} if H.PLACED in placed else {})
         doc = review.record(bundle)               # a map that was finished before: what the editors wrote since
@@ -843,7 +850,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
     if old is None:                               # a sandbox from before run.json: what it holds is all there is
         SN.save_manifest(bundle, R.name, base, _read(os.path.join(folder, 'MANIFEST.txt')))
         old = now
-    _unlock(folder, skip=(*WRITABLE, SG.GIT))
+    _unlock(folder, skip=(*OWN, SG.GIT))
     for d in WRITABLE:
         if os.path.isdir(os.path.join(folder, d)):
             os.chmod(os.path.join(folder, d), 0o755)
@@ -1269,8 +1276,8 @@ def _seed_out(folder, R, placed, only_missing=False, leave=()):
 
 def _seed_last_run(bundle, R, folder):
     """A sandbox made anew starts with what the map's last run left in git (tooling plan C.5): out/report.md from
-    reports/<role>.md and out/handoff.json from the role's status file, and no scratch file (Akaden, 2026-12-22: old scripts
-    carried old mistakes along). Returns what run.json keeps of it: `prior`, the paths, relative; `handoff_seeded`, the sha
+    reports/<role>.md and out/handoff.json from the role's status file, and nothing in scratch/ (Akaden, 2026-12-22: old scripts
+    carried old mistakes along; they are in mapgen-artifacts/, artifacts.place). Returns what run.json keeps of it: `prior`, the paths, relative; `handoff_seeded`, the sha
     of the handoff."""
     from . import notes as N
     out, more, note = [], {}, checked_in(bundle, R.name)
@@ -1469,7 +1476,7 @@ def clear_torn(folder):
     <name>.tmp<pid>), outside the agent's folders."""
     for d, dirs, files in os.walk(folder):
         if d == folder:
-            dirs[:] = [n for n in dirs if n not in WRITABLE and n != SG.GIT]
+            dirs[:] = [n for n in dirs if n not in OWN and n != SG.GIT]
         for name in files:
             if re.search(r'.\.tmp\d+$', name):
                 os.chmod(d, 0o755)
@@ -1546,7 +1553,7 @@ def _bad_names(rels, zone, writable=False):
         name = rel.rsplit('/', 1)[-1]
         if name == 'art.png' or any(d in rel for d in DRAWN) or name.startswith('art.'):
             out.append((rel, 'an art file'))
-        if name in WITHHELD and not (name == 'floor.geojson' and (writable or top_of(rel) in WRITABLE)):
+        if name in WITHHELD and not (name == 'floor.geojson' and (writable or top_of(rel) in OWN)):
             out.append((rel, 'the checks\' reference floor'))
         if rel.startswith('gallery/') and name != 'gallery.json' and zone is not None:
             from . import gallery as GA
@@ -1568,13 +1575,13 @@ def _strays(folder, listed, zone, skip=()):
                 continue
             if name == 'art.png' or any(d in rel for d in DRAWN) or name.startswith('art.'):
                 problems.append(f'{rel}: an art file in the sandbox')
-            if name in WITHHELD and not (name == 'floor.geojson' and top_of(rel) in WRITABLE):
+            if name in WITHHELD and not (name == 'floor.geojson' and top_of(rel) in OWN):
                 problems.append(f'{rel}: the floor is the checks\' reference only, never in a sandbox')
             if rel.startswith('gallery/') and name != 'gallery.json':
                 from . import gallery as G
                 if zone is not None and G.from_zone([name], zone):
                     problems.append(f'{rel}: a gallery example from the zone being drawn ({zone})')
-            if rel not in listed and rel.split('/')[0] not in WRITABLE:
+            if rel not in listed and rel.split('/')[0] not in OWN:
                 problems.append(f'{rel}: not placed by agent-in')
     return problems
 

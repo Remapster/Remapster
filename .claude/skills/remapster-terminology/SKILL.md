@@ -63,6 +63,7 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **debrief** | the last phase: every session says what it did and what got in its way | - |
 | **issue** | something from the debrief that got in the way. One on GitHub is always "GitHub issue" | failure |
 | **role history** | what earlier sessions of a role did on this map: `history.json` | history |
+| **artifacts** | the scripts and data files the roles made for themselves in a run, and the run's record, in the map's `mapgen-artifacts/`. For whoever wants them, never an input | scratch files, for the ones in git |
 | **timeline** | the versions of a drawing that the watch page replays | history |
 | **watch page** | the page `mg ui` opens | ui, widget, watcher |
 | **slot** | room for one session on this computer (`maxAgents`) | place |
