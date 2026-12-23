@@ -1,0 +1,127 @@
+{
+ "format": "remapster-findings/2",
+ "map": "247/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T13:56Z",
+   "reviewed": {
+    "decor.svg": "0c277098555900611c37962acc81b816840d458c",
+    "drawing.svg": "5ce96c04818f78d169d9b65e2dbbaec9a36fd3a2",
+    "labels.json": "1644829acce8332cf0c2f03fe2f8f86ee06d7cdd",
+    "map.svg": "ade729a7300445bf7115ea85556c0be88df60dc9"
+   },
+   "coverage": {
+    "E-5": "only the west bulge of wall-19 reaches in; clean",
+    "F-5": "north-west cliff closed, second cliff line joins at both ends",
+    "E-6": "cliff and its top line join, the strip between is not floor; clean",
+    "F-6": "tent.nw whole and gold, as on the game map; ledge-1 is a low step with a free end on purpose",
+    "G-5": "cliff closed, wall-13 and the small top line join it; clean",
+    "G-6": "tent.centre whole and gold; cliff on the east side closed",
+    "H-6": "wall-6 and wall-14 meet the cliff at both ends; strip between is not floor",
+    "J-5": "north cliff closed, wall-17 and wall-18 join it; clean",
+    "I-6": "wall-2, wall-14 and wall-15 all meet the cliff; way between the town halves open below",
+    "J-6": "ledge-2 a low step with a free end on purpose; east cliff closed",
+    "K-5": "only the edge of wall-18; clean",
+    "K-6": "cliff closed, wall-7 and the small top line in d3/d4 meet it",
+    "L-6": "only the tip of the top line of the cliff; clean",
+    "D-7": "wall-24 joins the west cliff at both ends; clean",
+    "E-7": "west cliff closed, floor even; clean",
+    "E-8": "wall-11, wall-5 and wall-4 join the cliff, no open end",
+    "F-7": "tent.w whole and gold; windmill.w a thin outline that shows why the spot is blocked (its 14 yalm drop is the tower itself, no ledge needed)",
+    "G-7": "spring with its neck as on the game map, edge follows the shore; windmill.n as windmill.w",
+    "F-8": "spring edge and west cliff clean, wall-5 joins",
+    "G-8": "spring edge clean; the name Rabao Spring stands where the game map prints it, clear of lines",
+    "H-7": "east lobe of the spring clean; ledge-3 a low step with a free end on purpose, as on the game map",
+    "I-7": "way between the town halves open, the fences are left out as on the game map; wall-3, wall-8 and wall-9 join the cliff",
+    "H-8": "cliff closed, wall-29 joins it",
+    "I-8": "only wall-29, the top of the cliff; clean",
+    "J-7": "tent.east-1 whole and gold; west cliff closed, wall-8 and wall-9 join",
+    "K-7": "tent.east-2 whole and gold; east cliff closed",
+    "J-8": "south cliff closed, wall-12 and wall-23 join it",
+    "K-8": "south cliff closed, wall-22 and wall-23 join it",
+    "L-7": "wall-21 runs so close to the cliff in a2 that the two lines touch for a few px; as narrow on the game map, no fault",
+    "L-8": "only the edge of wall-22; clean",
+    "E-9": "wall-25 joins the cliff at both ends; clean",
+    "F-9": "ledge-4 a low step with a free end on purpose, as on the game map; cliff closed",
+    "E-10": "wall-26 and wall-27 meet the cliff and each other",
+    "F-10": "west cliff closed, floor even; clean",
+    "G-9": "ledge-6 and ledge-7 leave a 12 px gap in d3 where the step goes on; low finding",
+    "H-9": "cliff closed; ledge-6 and ledge-8 low steps with free ends on purpose",
+    "G-10": "east cliff closed, wall-28 joins; clean",
+    "H-10": "ledge-5 a low step with a free end on purpose; wall-28 meets the cliff",
+    "F-11": "south cliff closed, covered way right; the second cliff line of the game map is missing (low finding)",
+    "G-11": "mouth of the covered way open in d3/d4, no line across; second cliff line missing in a3/b3, see F-11",
+    "F-12": "covered way runs on past the zone line, sides fade, far end open; arrow starts at its end",
+    "G-12": "east side of the covered way fades out; clean",
+    "H-11": "wall-30 lies close to the cliff and the lines touch for a few px, no fault; clean"
+   },
+   "summary": "The map is clear and close to the game map: the cliff is closed all round, both halves of the town and the way out are open, and the five tents, the spring and both names are there. Two small blemishes in the cliff lines are left, both low."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-9/d3",
+   "box": [
+    948,
+    1164,
+    962,
+    1184
+   ],
+   "ids": [
+    "ledge-6",
+    "ledge-7"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Gap between ledge-6 and ledge-7 where the step goes on",
+   "text": "ledge-6 ends at (953,1168) and ledge-7 starts at (956,1180), so the line has a 12 px gap that looks like a way up. The street height map has the step there too: at y 1172 it rises from -5.1 to -3.7 yalm between x 951 and 953, and at y 1176 from -5.0 to -3.2 between x 951 and 955. The game map draws the line unbroken. Right would be one line: join the two ends.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-11/d3",
+   "box": [
+    704,
+    1344,
+    884,
+    1434
+   ],
+   "ids": [
+    "wall-t6c701"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Second cliff line missing along the south cliff",
+   "text": "Elsewhere the top of the cliff is drawn as a second line behind wall-t6c701, as on the game map. Here two pieces of it are missing. One is behind the south cliff, from about (800,1402) by (828,1422) and (846,1421) back to the cliff at about (862,1411); the street texture shows this edge too. The other is the south-west corner, from about (710,1346) by (706,1386) to (735,1388) on the game map. Right would be a line for each that joins the cliff at both ends. The first must stay clear of the side of the covered way, wall-t78a18, about 8 px south of it; if there is no room, say so and leave it out. Also in: G-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
