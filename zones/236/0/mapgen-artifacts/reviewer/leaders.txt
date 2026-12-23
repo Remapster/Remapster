@@ -1,0 +1,36 @@
+leaders: NOT OK, 4 of 5: shop.warehouse-2 crosses 2 lines: deco.land-edge-north, wall-te5e2a (one line may be crossed: its own room's outline, or the street edge); shop.warehouse-1 crosses 2 lines: deco.land-edge-north, wall-te5e2a (one line may be crossed: its own room's outline, or the street edge); shop.air-travel-agency crosses 3 lines: deco.land-edge-north, floor-20, wall-tb358f (floor-20: its own room's outline) (one line may be crossed: its own room's outline, or the street edge); shop.steaming-sheep crosses 3 lines: deco.land-edge-north, floor-22, wall-tb358f (floor-22: its own room's outline) (one line may be crossed: its own room's outline, or the street edge)
+shop.warehouse-2  "Warehouse 2"  elbow, 488.2 px, 1 bends, from 768,725
+    end: floor floor-1, floor-21; door door._6k3 29.5 px away; room outline floor-21
+    ends on room 317's data floor
+    crosses 2 lines: deco.land-edge-north, wall-te5e2a (one line may be crossed: its own room's outline, or the street edge)
+    crossing decorations deco.land-edge-north at 768,496
+    crossing walls wall-te5e2a at 768,653
+shop.warehouse-1  "Warehouse 1"  elbow, 360.2 px, 1 bends, from 832,725
+    end: floor floor-1, floor-24; door door._6k4 29.1 px away; room outline floor-24
+    ends on room 320's data floor
+    crosses 2 lines: deco.land-edge-north, wall-te5e2a (one line may be crossed: its own room's outline, or the street edge)
+    crossing decorations deco.land-edge-north at 832,522
+    crossing walls wall-te5e2a at 832,653
+shop.air-travel-agency  "Air Travel Agency"  straight, 431.6 px, 1 bends, from 805,850
+    end: floor floor-1, floor-20; door door._6k6 23.5 px away; room outline floor-20
+    ends on room 316's data floor
+    crosses 3 lines: deco.land-edge-north, floor-20, wall-tb358f (floor-20: its own room's outline) (one line may be crossed: its own room's outline, or the street edge)
+    crossing decorations deco.land-edge-north at 622.5,667.5
+    crossing walls wall-tb358f at 730,775
+    crossing interiors floor-20 at 788,833
+shop.steaming-sheep  "Steaming Sheep / Restaurant"  elbow, 293.5 px, 1 bends, from 585,790
+    end: floor floor-1, floor-22; door door._6k0 28.9 px away; room outline floor-22
+    ends on room 318's data floor
+    crosses 3 lines: deco.land-edge-north, floor-22, wall-tb358f (floor-22: its own room's outline) (one line may be crossed: its own room's outline, or the street edge)
+    crossing decorations deco.land-edge-north at 528,733
+    crossing walls wall-tb358f at 556.5,761.5
+    crossing interiors floor-22 at 562,767
+shop.galvins-travel-gear  "Galvin's Travel Gear"  elbow, 634.2 px, 1 bends, from 632,905
+    end: floor floor-1, floor-23; door door._6k1 42.1 px away; room outline floor-23
+    ends on room 319's data floor
+    crosses 1 line: floor-23 (floor-23: its own room's outline)
+    also crosses the water's edge, which is fine: deco.bank-middle, wall-td17bf
+    crossing interiors floor-23 at 632,922
+    crossing decorations deco.bank-middle at 632,1421
+    crossing walls wall-td17bf at 632,989
+5 leaders. Rules: ends on its room's data floor; crosses at most one line (its own outline, or the street edge); never along a line (<4 px for >16 px) nor beside another leader (<12 px)

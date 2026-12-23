@@ -1,0 +1,55 @@
+labels: NOT OK, 1 of 14: place.drawbridge 2.9 px from deck.middle (under 3)
+exit.zone_line:z6k0  "North / Gustaberg"  box 1676 598 1860.1 686.2  OK
+    exit, class exit (42 px), anchor 1600 752
+    clearance 53 px (to decorations deco.land-edge-east)
+exit.zone_line:z6k2  "Bastok Markets"  box 311.9 1606 626 1656.4  OK
+    exit, class exit_city (48 px), anchor 468.96 1100.96
+    clearance 38 px (to decorations deco.bank-west)
+exit.residential:zmri  "Residential Area"  box 1136.2 1734 1423.6 1778.1  OK
+    exit, class exit (42 px), anchor 1279.92 1641.04
+    clearance 108 px (to walls wall-t3f631)
+shop.warehouse-2  "Warehouse 2"  box 513.7 282.7 702 318.4  OK
+    its leader crosses the wall wall-te5e2a
+    building, class building (34 px), anchor 768 725, room 317, on room 317
+    leader 768,725 768,298 706.8,298
+    clearance 189.7 px (to decorations deco.land-edge-north)
+shop.warehouse-1  "Warehouse 1"  box 894 406.7 1077.6 442.4  OK
+    its leader crosses the wall wall-te5e2a
+    building, class building (34 px), anchor 832 725, room 320, on room 320
+    leader 832,725 832,422 889.2,422
+    clearance 33.6 px (to decorations deco.land-edge-north)
+shop.air-travel-agency  "Air Travel Agency"  box 240.4 536.7 492 572.4  OK
+    its leader crosses the wall wall-tb358f
+    building, class building (34 px), anchor 805 850, room 316, on room 316
+    leader 805,850 507,552 496.8,552
+    clearance 37.3 px (to label shop.steaming-sheep)
+shop.steaming-sheep  "Steaming Sheep / Restaurant"  box 106 609.7 335.1 681.1  OK
+    its leader crosses the wall wall-tb358f
+    building, class building (34 px), anchor 585 790, room 318, on room 318
+    leader 585,790 437,642 352.8,642
+    clearance 37.3 px (to label shop.air-travel-agency)
+shop.galvins-travel-gear  "Galvin's Travel Gear"  box 666 1494.7 954.1 1530.4  OK
+    its leader crosses the wall wall-td17bf
+    building, class building (34 px), anchor 632 905, room 319, on room 319
+    leader 632,905 632,1510 661.2,1510
+    clearance 20.7 px (to decorations deco.bank-middle)
+street.harbor-way  "Harbor Way"  box 803.4 771.3 932.6 798.6  OK
+    door, class door (26 px), anchor 868 783
+    clearance 4.3 px (to walls ledge-t57d4f)
+place.beligen-square  "Beligen / Square"  box 1405.8 855.8 1512.2 931.4  OK
+    place, class area (36 px), anchor 1459 960
+    clearance 7.6 px (to landmarks fountain.beligen)
+place.north-gate  "North / Gate"  box 1614.5 772.3 1677.5 826.9  OK
+    door, class door (26 px), anchor 1575 808
+    clearance 3 px (to decorations deco.land-edge-east)
+place.rye-bridge  "Rye Bridge"  box 451.6 1142.2 485.2 1277.8  OK
+    region, class region (32 px), anchor 466 1210
+    clearance 4.8 px (to walls wall-td17bf)
+place.drawbridge  "Drawbridge"  box 1268.3 1217.9 1295.6 1342.1  NOT OK
+    2.9 px from deck.middle (under 3)
+    door, class door (26 px), anchor 1280 1280
+    clearance 0 px (to decorations deck.middle)
+water.dalha-river  "Dalha River"  box 823.3 1139.4 956.7 1168.8  OK
+    water_name, class water (28 px), anchor 890 1152
+    clearance 111.4 px (to walls wall-tf46de)
+13 of 14 labels clear of grid lines, walls, room outlines, decoration (by 3 px), the frame's edge and water
