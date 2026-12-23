@@ -185,11 +185,11 @@ def begin(bundle, by, why):
 
 
 def _unseen(bundle, loops):
-    """The notes new or changed since the last loop that ended (one from before 2026-12-20 kept no hashes: the new)."""
+    """The notes new or changed since the last loop that ended."""
     from . import session as SN
     end = next((x['end'] for x in reversed(loops) if 'end' in x), {})
     seen = set(end.get('seen', []))
-    changed = SN.changed_notes(end['remarks'], SN.note_hashes(bundle, N.NOTE_ROLES)) if 'remarks' in end else []
+    changed = SN.changed_notes(end['remarks'], SN.note_hashes(bundle, N.NOTE_ROLES)) if end else []
     return [n for n in note_ids(bundle) if n not in seen or n in changed]
 
 
@@ -354,13 +354,13 @@ def taken(bundle, asked):
 
 
 def redo(rnd):
-    """A round's steps to redo, without `check`, which left the loop (2026-12-19) but older rounds still list."""
-    return [s for s in rnd.get('redo', []) if s in STAGES]
+    """A round's steps to redo."""
+    return rnd.get('redo', [])
 
 
 def done_of(rnd):
-    """A round's steps done, without `check` (as `redo`): a round saved before 2026-12-19 may list it in both."""
-    return [s for s in rnd.get('done', []) if s in STAGES]
+    """A round's steps done."""
+    return rnd.get('done', [])
 
 
 def step_done(bundle, step):

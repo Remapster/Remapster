@@ -414,8 +414,8 @@ class AgentInTests(Sandbox):
             text = fh.read()
         self.assertIn('**house** (exclude; sub_area 466; 2026-12-15): Leave out the cutscene house.', text)
         self.assertNotIn('| 466 |', text)
-        with open(os.path.join(self.b.zone, 'surveyor.status.json'), 'w') as fh:     # SPEC 21: a file of before handoffs
-            json.dump({'format': 'remapster-status/2', 'role': 'surveyor', 'findings': [
+        with open(os.path.join(self.b.zone, 'surveyor.status.json'), 'w') as fh:     # SPEC 21: the surveyor's handoff
+            json.dump({'format': 'remapster-status/2', 'role': 'surveyor', 'handoff': [
                 {'id': 'sealed', 'by': 'surveyor', 'at': '2026-12-15', 'text': 'room 466 is sealed',
                  'applies_to': {'sub_area': 466}},
                 {'id': 'leaky', 'by': 'surveyor', 'at': '2026-12-15', 'text': 'as the art shows'}]}, fh)

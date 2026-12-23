@@ -37,7 +37,7 @@ SETUP, DEBRIEF, REST = 'setup', 'debrief', 'rest'
 PHASES = {SETUP: 'Setup', 'surveyor': 'Surveyor', 'cartographer': 'Cartographer', 'decorator': 'Decorator',
           'reviewer': 'Reviewer', SN.ZONE_REVIEWER: 'Zone reviewer',
           DEBRIEF: 'Debrief', REST: 'Compose, commits, progress notes'}
-STEPS = {'data': SETUP, 'setup': SETUP}     # mg's steps that are a phase; those for a role count as the role's
+STEPS = {'setup': SETUP}                    # mg's steps that are a phase; those for a role count as the role's
 WAITS = ('lock wait', 'agent wait', 'limit wait')          # mg's steps that are no work
 SEVERITIES = ('critical', 'high', 'medium', 'low')
 STILL = 60                                  # seconds without work: less is a moment between two steps

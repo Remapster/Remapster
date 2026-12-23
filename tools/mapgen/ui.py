@@ -234,20 +234,20 @@ def current(b, doc):
     if flight:
         runs = _runs(doc, flight[0]) or [{}]
         return flight[0], runs[-1].get('round'), SN.began(runs[-1]) if runs[-1].get('start') else flight[1]
-    if doc.get('state') in SN.SETUP:
+    if doc.get('state') == SN.SETUP:
         at = (doc.get('setup') or {}).get('start')
-        return SN.SETUP[0], None, SN.began({'start': at}) if at else os.path.getmtime(SN.path(b))     # set when it began
+        return SN.SETUP, None, SN.began({'start': at}) if at else os.path.getmtime(SN.path(b))     # set when it began
     return None, None, None
 
 
 def setup_phase(doc, live_at=None, now=None):
     """The setup's card on the board: {live, s, at, parts, ok}, or None before it. `live_at`: run.json's `setup` while
-    it runs (`at` the step); once over, its steps' time (an older run's 'data')."""
+    it runs (`at` the step); once over, its steps' time."""
     now = now or time.time()
     if live_at:
         return {'live': True, 's': now - (_t(live_at.get('start')) or now), 'at': live_at.get('at'), 'parts': None,
                 'ok': None}
-    done = [x for x in doc.get('steps', []) if x.get('step') in SN.SETUP]
+    done = [x for x in doc.get('steps', []) if x.get('step') == SN.SETUP]
     if not done:
         return None
     return {'live': False, 's': sum(x.get('s') or 0 for x in done), 'at': None, 'parts': done[-1].get('parts'),
@@ -277,7 +277,7 @@ def phases(doc, working, waiting=0):
     debrief holds the zone's run and a map's only for moments, so on the map's own row its card fills once it is over,
     and the zone's row shows it at work. `waiting`: the debrief's copies of it that wait for a place."""
     d = doc.get('debrief') or {}
-    return {'setup': setup_phase(doc, working and doc.get('state') in SN.SETUP and doc.get('setup')),
+    return {'setup': setup_phase(doc, working and doc.get('state') == SN.SETUP and doc.get('setup')),
             'debrief': debrief_phase(d, [x for x in doc.get('steps', []) if x.get('step') == DEBRIEF],
                                      working and d.get('state') == 'running', waiting)}
 
@@ -343,7 +343,7 @@ def queued(b, doc, role, ticket, zone):
     pending = role in S.ORDER and not SN.is_done(b, role)
     if ticket and ticket.get('role') in S.ORDER:
         waits = ticket['role']
-    elif pending or role == SN.SETUP[0]:
+    elif pending or role == SN.SETUP:
         waits = role
     elif doc.get('state') == DEBRIEF:
         waits = DEBRIEF

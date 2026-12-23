@@ -51,8 +51,7 @@ stale. Only the files the role reads or makes today count: older records also ha
 which are no longer committed (trim.json stands for them), and those entries are ignored.
 `record_run` is agent-out's entry: the run in the history and the role's `handoff` (its out/handoff.json), which is how
 a role hands facts to the later ones (the brief prints them), to the reviewer (round.json) and to the editor. An entry's
-`for` says whom: roles, `reviewer` or `editor`; without it, everyone later. A status file written before 2026-12-19 has
-`findings` instead, until the role's next run.
+`for` says whom: roles, `reviewer` or `editor`; without it, everyone later.
 """
 import fnmatch
 import glob
@@ -154,9 +153,8 @@ def review_spots(bundle):
 
 
 def handoff(bundle, role):
-    """What the role handed on: its status file's `handoff`, or the `findings` of before 2026-12-19."""
-    doc = status(bundle, role)
-    return doc.get('handoff', doc.get('findings', []))
+    """What the role handed on: its status file's `handoff`."""
+    return status(bundle, role).get('handoff', [])
 
 
 def meant_for(entry, role, reader):
@@ -414,7 +412,7 @@ def record_run(bundle, role, what, handoff=None, accepted=None):
         doc['accepted'] = doc.get('accepted', []) + [accepted]
     doc['history'] = doc.get('history', []) + [entry]
     if handoff is not None:
-        doc['handoff'] = _stamped(handoff, doc.get('handoff', doc.pop('findings', [])), role)
+        doc['handoff'] = _stamped(handoff, doc.get('handoff', []), role)
     _write_status(bundle, role, doc)
 
 
@@ -468,9 +466,6 @@ def problems(bundle):
                     out.append(f'{rel}: remark {n.get("id", "?")} lacks {", ".join(miss)}')
                 out += [f'{rel}: remark {n.get("id", "?")} cites {x}, which is not in {F.FILE}'
                         for x in n.get('refs', []) if x not in cited]
-                if n.get('kind') == 'fix' and n.get('by') == 'reviewer':
-                    out.append(f'{rel}: remark {n.get("id", "?")} is a review finding of before 2026-12-19: it '
-                               'belongs in findings.json')
                 if n.get('kind') in ACTIONS and not n.get('applies_to'):
                     out.append(f'{rel}: remark {n["id"]} ({n["kind"]}) says nothing about what it applies to')
                 at = n.get('applies_to') or {}

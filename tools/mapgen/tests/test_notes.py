@@ -124,8 +124,8 @@ class NotesTests(unittest.TestCase):
         self.write('surveyor.status.json', {'format': N.STATUS_FORMAT, 'role': 'surveyor', 'state': 'approved',
                                             'approvals': [{'by': 'owner', 'at': '2026-12-15', 'what': 'trim',
                                                            'outputs': {'trim.json': blob}}],
-                                            'findings': [{'id': 'water', 'by': 'surveyor', 'at': '2026-12-15',
-                                                          'text': 'the plane is not passable'}]})
+                                            'handoff': [{'id': 'water', 'by': 'surveyor', 'at': '2026-12-15',
+                                                         'text': 'the plane is not passable'}]})
         self.assertEqual(N.findings(self.b), {'water': 'the plane is not passable'})
         self.assertEqual(N.pending(self.b), {})
         with open(trim, 'w') as fh:
@@ -133,15 +133,12 @@ class NotesTests(unittest.TestCase):
         self.assertEqual(N.pending(self.b), {'surveyor': ['trim.json']})       # no longer what was approved
         self.assertEqual(N.problems(self.b), [])
 
-    def test_a_handoff_replaces_the_findings_of_before(self):
-        """The old key goes; an entry that says the same keeps its date."""
+    def test_a_handoff_entry_that_says_the_same_keeps_its_date(self):
         old = {'id': 'w', 'by': 'surveyor', 'at': '2026-12-15', 'text': 'west strip'}
-        self.write('surveyor.status.json', {'format': N.STATUS_FORMAT, 'role': 'surveyor', 'findings': [old]})
+        self.write('surveyor.status.json', {'format': N.STATUS_FORMAT, 'role': 'surveyor', 'handoff': [old]})
         self.assertEqual(N.handoff(self.b, 'surveyor'), [old])
         N.record_run(self.b, 'surveyor', 'run', [{'id': 'w', 'text': 'west strip'}, {'id': 'e', 'text': 'east'}])
-        st = N.status(self.b, 'surveyor')
-        self.assertNotIn('findings', st)
-        self.assertEqual([x['at'] for x in st['handoff']], ['2026-12-15', N.today()])
+        self.assertEqual([x['at'] for x in N.status(self.b, 'surveyor')['handoff']], ['2026-12-15', N.today()])
 
     def test_a_note_cites_findings(self):
         from tools.mapgen import findings as F

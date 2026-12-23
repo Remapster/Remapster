@@ -32,7 +32,7 @@ START = 'START.md'
 MAX_REVIEWS = 8
 ZONE_REVIEWER = 'zone-reviewer'             # sees all maps of a zone (zonereview.py); its run folder is the zone's
 AGENT_DEFS = '.claude/agents'
-SETUP = ('setup', 'data')                  # the state and step of what runs before any role; `data` until 2026-12-22
+SETUP = 'setup'                            # the state and step of what runs before any role (`data` in a run.json /1)
 
 
 def path(bundle):
@@ -53,8 +53,14 @@ def tag(k):
 
 
 def _from_r0(doc):
-    """A run.json of before 2026-12-22, its rounds and reviews counted from 0. Its files keep their names (`files`)."""
+    """A run.json of before 2026-12-22, its rounds and reviews counted from 0. Its files keep their names (`files`).
+    Its setup's state and step were `data`."""
     less = lambda e, *keys: e.update({k: e[k] - 1 for k in keys if isinstance(e.get(k), int)})
+    if doc.get('state') == 'data':
+        doc['state'] = SETUP
+    for x in doc.get('steps', []):
+        if x.get('step') == 'data':
+            x['step'] = SETUP
     for role, r in doc.get('roles', {}).items():
         for e in r.get('runs', []):
             e['files'] = f'{role}-r{e.get("round", 1)}'
@@ -368,10 +374,9 @@ def note_hash(note):
 
 
 def note_hashes(bundle, roles):
-    """{'<role>:<id>': hash} of the editors' feedback for these roles (a `fix` remark of before 2026-12-19 is a finding)."""
+    """{'<role>:<id>': hash} of the editors' feedback for these roles."""
     from . import notes as N
-    return {f'{r}:{n["id"]}': note_hash(n) for r in roles for n in N.notes(bundle, r)
-            if n.get('by') != 'reviewer'}
+    return {f'{r}:{n["id"]}': note_hash(n) for r in roles for n in N.notes(bundle, r)}
 
 
 def changed_notes(old, new):

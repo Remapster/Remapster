@@ -40,7 +40,7 @@ class Base(unittest.TestCase):
         self.b = Bundle('900', self.repo)
         doc = SN.load(self.b)
         doc.update(state='build', repo=self.repo,
-                   steps=[{'step': 'data', 'start': '2026-12-20T09:00:00', 's': 60.0, 'ok': True},
+                   steps=[{'step': 'setup', 'start': '2026-12-20T09:00:00', 's': 60.0, 'ok': True},
                           {'step': 'lock wait', 'role': 'surveyor', 'start': '2026-12-20T09:01:00', 's': 5.0}],
                    roles={'surveyor': {'session': 's1', 'runs': [
                        {'round': 0, 'why': 'build', 'start': '2026-12-20T09:02:00', 'end': '2026-12-20T09:12:00',
@@ -448,10 +448,10 @@ class Phases(Base):
         self.assertEqual(got['phases']['setup'], {'live': False, 's': 54.6, 'at': None, 'ok': True, 'parts': {
             'geometry': 20.1, 'floor': 9.8, 'texture': 21.0, 'brief': 3.7}})
 
-    def test_an_old_run_calls_it_data(self):
-        got = self.summary()                                  # the fixture: state build, a 'data' step of 60 s
+    def test_the_setup_phase(self):
+        got = self.summary()                                  # the fixture: state build, a 'setup' step of 60 s
         self.assertEqual((got['phases']['setup']['s'], got['phases']['debrief']), (60.0, None))
-        got = self.summary(True, state='data')
+        got = self.summary(True, state='setup')
         self.assertEqual((got['role'], got['phases']['setup']['live'], got['lane']), ('setup', False, 'queue'))
 
     def test_the_debrief_at_work(self):

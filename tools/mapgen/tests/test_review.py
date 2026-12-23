@@ -152,31 +152,6 @@ class Loop(unittest.TestCase):
         nxt = R.next_step(self.b)
         self.assertEqual((nxt['step'], nxt['why']), ('review', 'review loop 1, r1 (at most 8 reviews)'))
 
-    def test_an_older_round_with_a_check_step(self):
-        """A round recorded before check left the loop still ends when its other fixes are made."""
-        R.start(self.b, 'runner', 'x')
-        R.take(self.b, listed(self.b, finding('decorator')), {})
-        doc = R.record(self.b)
-        doc['loops'][0]['rounds'][0]['redo'] = ['decorator', 'compose', 'check']
-        N._write_status(self.b, 'reviewer', doc)
-        self.fixes('decorator', 'compose')
-        self.assertEqual(R.next_step(self.b)['step'], 'review')
-
-    def test_an_older_round_with_check_done_too(self):
-        """A round saved before 2026-12-19 with `check` in both redo and done: next_step goes on, no StopIteration."""
-        R.start(self.b, 'runner', 'x')
-        R.take(self.b, listed(self.b, finding('decorator')), {})
-        doc = R.record(self.b)
-        doc['loops'][0]['rounds'][0].update(redo=['decorator', 'compose', 'check'],
-                                            done=['decorator', 'compose', 'check'])
-        N._write_status(self.b, 'reviewer', doc)
-        self.assertEqual(R.next_step(self.b)['step'], 'review')
-        doc['loops'][0]['rounds'][0]['done'] = ['decorator', 'check']
-        N._write_status(self.b, 'reviewer', doc)
-        self.assertEqual(R.next_step(self.b)['step'], 'compose')
-        self.fixes('compose')
-        self.assertEqual(R.next_step(self.b)['step'], 'review')
-
     def test_eight_reviews_then_completed_not_rejected(self):
         R.start(self.b, 'runner', 'x')
         for k in range(R.REVIEWS):

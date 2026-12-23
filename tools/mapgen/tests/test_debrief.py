@@ -466,7 +466,11 @@ class Failed(Base):
             cli.run_all('900', None, told=True)
         self.assertEqual([s for _, s in seen], cli.STAGES[:cli.STAGES.index('brief') + 1])
         self.assertEqual(list(SN.load(self.b)['setup']['parts']), ['brief', 'floor', 'geometry', 'texture'])
-        SN.put(self.b, steps=[{'step': 'data', 'start': 'x', 's': 1, 'ok': True}])       # of before 2026-12-22
+        doc = {**SN.load(self.b), 'format': SN.ONE_BASED, 'state': 'data', 'steps': [{'step': 'data', 'start': 'x', 's': 1,
+                                                                                     'ok': True}]}
+        with open(SN.path(self.b), 'w', encoding='utf-8') as fh:       # a run.json of before 2026-12-22: `data` was setup
+            json.dump(doc, fh)
+        self.assertEqual((SN.load(self.b)['state'], SN.load(self.b)['steps'][0]['step']), ('setup', 'setup'))
         self.assertFalse(U.data_due(self.b))
 
 
