@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +60,7 @@
   },
   {
    "id": "narrow-ways",
-   "text": "Ways narrower than 8 px are drawn about 10 px wide, so that their two wall lines stay apart; the walls there stand up to 3 px outside the data.",
+   "text": "Ways narrower than about 8 px are drawn about 10 px wide, so that a strip of floor shows between their two wall lines; the walls there stand up to about 5 px outside the data. The strips past the crystal pits at (656, 1039) and (912, 1040) are widened the same way.",
    "for": [
     "decorator",
     "reviewer"
@@ -66,7 +83,7 @@
   },
   {
    "id": "crystal-pits",
-   "text": "The four small rings are the crystal pits, holes in the floor: (656, 1039), (912, 1040), (912, 1264), (1201, 1231). The path runs on beside each; the roots over them are not drawn. The game map has a small circle at each. A crystal landmark would explain them.",
+   "text": "Four crystal pits are holes in the floor. Those at (912, 1264) and (1201, 1231) are small rings. Those at (656, 1039) and (912, 1040) are bays of the wall, joined to the bank they touch, so land colour shows where the pit is. The path runs on beside each; the roots over them are not drawn. The game map has a small circle at each. A crystal landmark would explain them.",
    "applies_to": {
     "box": [
      640,
@@ -207,6 +224,21 @@
    },
    "outputs": {
     "drawing.svg": "3c6e55b6548608fb20e817d3b6dc1a2141ae8940"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   },
+   "outputs": {
+    "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093"
    }
   }
  ]

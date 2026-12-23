@@ -1,12 +1,16 @@
-# Cartographer's report, 121/0, r0
+# Cartographer's report, 121/0, r1
 
-No remarks and no findings were open.
+## This round
+- F002: the five narrow ways that looked shut are about 10 px wide now.
+- F003: the pits at (656, 1039) and (912, 1040) are bays of the wall, with a clear strip for the path.
+- F001: ledge-1 stands clear of the wall at (754, 652).
+- The brief changed only by my own handoff notes.
 
 ## What I drew
 - The floor is the walkable floor of the data, smoothed, on natural ground. I looked over its whole edge beside the heights, the traced lines and the game map. The edge is the foot of the forest banks, and the walls follow it by script from that floor, open at the five exits.
 - The traced lines had many gaps. I joined them into long walls, one to a stretch, so each wall carries the id of one traced line and the other ids along it are gone.
 - The low banks of the northern arm have an outer wall and an inner ledge.
-- The four crystal pits and three free-standing trunks are holes with a wall round them. The outpost is a small built square.
+- Two crystal pits and three free-standing trunks are holes with a wall round them; the other two pits are bays of the wall. The outpost is a small built square.
 
 ## Moved or left out on purpose
 - Narrow ways are widened to about 10 px. Three of them are drawn on through a small pool.
