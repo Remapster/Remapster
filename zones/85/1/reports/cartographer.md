@@ -1,6 +1,10 @@
-# Lavaule [S], map 85/1, round r0
+# Lavaule [S], map 85/1, round r1
 
-First drawing. There were no remarks and no findings.
+Three findings, all fixed; the rest of the drawing is as in r0.
+
+- F005: the two ledges at the foot of the south-west bridge are drawn, with the way up open between them.
+- F001: the line across the river's west end is gone; the end is open between the two shores.
+- F004: the land between the pond's arms has a blunt end, in the shore and in the floor.
 
 ## What is drawn
 - The ground of the fort as natural floor, with natural walls along the traced lines. The game map and the drawing agree nearly everywhere.
