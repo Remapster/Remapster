@@ -1,0 +1,229 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "6c2058dc167be4054cf12bf287c683eb37134f03",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ways-on-top",
+   "text": "Three covered ways run about 18 yalms under the cliff heads: to Bibiki Bay, between the two southern beaches, and to the Labyrinth of Onzozo. The ground over them is ordinary plateau (pieces P5, P6, P8), no bridge. They are drawn on top of it in the colour of the land with thin sides, so that players see them; nothing is on floor-L1 or walls-hidden. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     746,
+     1214,
+     914,
+     1230
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "way-onzozo",
+   "text": "The way to the Labyrinth of Onzozo starts at the beach near (1387, 807) and goes north under the plateau. Its context piece lies under the plateau floor and does not show; the thin sides end at (1383, 780), where the exit is.",
+   "applies_to": {
+    "box": [
+     1374,
+     755,
+     1396,
+     816
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shakrami-tunnel",
+   "text": "The tunnel to the Maze of Shakrami is not on the game map. It is drawn from the data as a covered way; the part past the exit is context.",
+   "applies_to": {
+    "box": [
+     706,
+     670,
+     768,
+     733
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "widened-necks",
+   "text": "The narrowest roads are only 6 to 10 px wide in the data, so two wall lines would close them to the eye. Their walls are moved apart by 2 to 5 px on each side: on the road to Tahrongi Canyon, on both ends of the northern hill road, on the road north of the southern hill, and on the road to Mhaura.",
+   "applies_to": {
+    "box": [
+     484,
+     734,
+     1176,
+     1142
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shore-no-line",
+   "text": "The sea side of the three beaches has no line, as on the game map: the edge of the floor is the shore. It lies at y 1225 in the south and x 1385 in the east, 5 px past the straight end of the walkable floor. The sea belongs right up to it.",
+   "applies_to": {
+    "box": [
+     812,
+     1100,
+     1390,
+     1230
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "mhaura-coast",
+   "text": "South of y 1390 the data ends. The coast round Mhaura there is taken from the game map. The land inside it has no floor on purpose: it stays the colour of the paper, not water.",
+   "applies_to": {
+    "box": [
+     1094,
+     1388,
+     1306,
+     1540
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "unreached-shores",
+   "text": "The northern coast strip, the shores beside Mhaura and in the southwest, and all islets are floor nobody reaches, drawn because the game map draws them. The northern strip is cut at y 524, where the game map ends it; the data goes on north.",
+   "applies_to": {
+    "box": [
+     606,
+     520,
+     1584,
+     1396
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "plateau-banks",
+   "text": "The short lines inside the plateau and in the western hollow are steep banks, 5 to 7 yalms, drawn only where the walkable floor is broken. Between and beside them people walk up. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     656,
+     950,
+     1302,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost",
+   "text": "The block at (633, 924) to (646, 933) is the outpost, a red square on the game map. It is plain floor in the drawing and needs its landmark.",
+   "applies_to": {
+    "box": [
+     633,
+     924,
+     646,
+     933
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "lighthouse-and-hills",
+   "text": "The small outline at (1482, 1160) is the foot of Kibuba Lighthouse as traced; its landmark goes there. The large closed outlines inside the land are rock nobody enters: the game map fills them with mountains.",
+   "applies_to": {
+    "box": [
+     1478,
+     1156,
+     1498,
+     1178
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "6c2058dc167be4054cf12bf287c683eb37134f03",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "drawing.svg": "a925e1064d84033242eb305c2be1ee0badac79a1"
+   }
+  }
+ ]
+}
