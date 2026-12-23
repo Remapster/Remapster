@@ -136,13 +136,19 @@ def _committing(repo):
 
 
 def _git_write(repo, *args, env=None):
-    """git add or commit, again while another git holds one of the checkout's locks. Stop with git's words."""
+    """git add or commit, again while another git holds one of the checkout's locks. Stop with git's words, and
+    with what to do about a lock that stays."""
     for left in reversed(range(GIT_TRIES)):
         p = _git(repo, *args, env=env, check=False)
         if not p.returncode:
             return
         if not left or '.lock' not in p.stderr:
-            raise Stop(f'git {args[0]} failed, nothing committed: {(p.stderr or p.stdout).strip()}')
+            held = re.search(r"'([^'\n]+\.lock)'", p.stderr)
+            said = f'git {args[0]} failed, nothing committed: '
+            if held and os.path.exists(held[1]):
+                said += f'{held[1]} is still there, and a git that was killed leaves it behind. When no git is at work in ' \
+                        'this checkout, delete that file and run this again. git said:\n'
+            raise Stop(said + (p.stderr or p.stdout).strip())
         time.sleep(GIT_WAIT)
 
 
