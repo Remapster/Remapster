@@ -47,6 +47,39 @@
     "N-13": "empty, rightly: the east half of the same compass; the data has nothing here"
    },
    "summary": "The map is close to the game map and the data: every street, terrace, house and name is there, and all ways on the ground are open. One fault needs a fix: the outlines of the two guild houses close the footbridge and the stairs to the roofs. The rest is one blemish at the north end."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-23T21:30Z",
+   "reviewed": {
+    "decor.svg": "adebd7a216ff261b7229971be1f0fea6d33844cf",
+    "drawing.svg": "7fb04f2e1c1c55ac3c706ecdffebc7d644756f5e",
+    "labels.json": "deddc579f76c99c2b19bf5bc2b71b59e1146db23",
+    "map.svg": "1c70c55245ee00dd4002dad9ee722269d4068dae"
+   },
+   "coverage": {
+    "H-6": "wall-20 carries the cliff top on to y 736 as a thin line and meets wall-5 at y 818, where the road's own side turns thin too; road and exit open",
+    "I-6": "wall-21 does the same on the east side and meets wall-6; all four lines now stop at the end of the road",
+    "H-7": "wall-5 now starts at y 818, its course here is as before; fence and cliff lines right, gate open in the middle",
+    "I-7": "wall-6 has the same course as before; gatehouse, fence wall-4 and cliff foot right",
+    "F-8": "nothing new; cliff top right, guild leader clear",
+    "G-8": "wall-5 keeps its course here; both guild leaders cross the cliff lines as on the game map",
+    "F-9": "nothing new; Mayor's Residence right, open at door _6w0",
+    "G-9": "the foot of the west roof stair is now open to the street between y 1096 and 1108, and door _6w1 is still open; ledges as before",
+    "H-8": "unchanged; the way down from the gate is open, cliff lines right",
+    "I-8": "wall-6 keeps its course; palm terrace and inn as before, right",
+    "H-9": "the footbridge now runs open into both guild houses at x 1003 and x 1047; roof edges, bridge sides and ledges join as they should; the lint gaps at the ledges are still the level way under the bridge",
+    "I-9": "the foot of the east roof stair is open to the street, door _6w2 still open; inn, shed and ledges as before",
+    "J-8": "only the hand-drawn waver of wall-6 differs; it still meets wall-t79bae at the north-east corner of the yard",
+    "J-9": "unchanged; east cliff and door _6w3 right",
+    "F-10": "unchanged; headland and shore right, no floor on the hill",
+    "G-10": "unchanged; quay, terrace ledges with the short stair between them, and lean-to right",
+    "H-10": "unchanged; harbour edge, rowboat, quay and the open pier right",
+    "I-10": "unchanged; agency right, doors _6wx and _6wy stand between thin ropes that are left out on purpose",
+    "J-10": "unchanged; leader clear, shore right"
+   },
+   "summary": "Both findings are fixed: the footbridge and the roof stairs of the guild houses are open, and the cliff tops run on beside the road to its end. Nothing else changed for the worse, and nothing new was found. The map is complete and right."
   }
  ],
  "findings": [
@@ -66,7 +99,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-5 and wall-6 end blunt beside the fading road",
@@ -91,6 +124,13 @@
       "wall-20",
       "wall-21"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both cliff tops run to y 736 with the road and turn thin at y 818 like its sides. That they do not fade is fine: a thin line no longer looks cut off."
     }
    ]
   },
@@ -110,7 +150,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The guild houses' outlines close the footbridge and the roof stairs",
@@ -133,6 +173,13 @@
       "guild-west-edge",
       "guild-east-edge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four places are open: the bridge at x 1003 and x 1047, the stair feet at x 957 and x 1093. The outlines end where wall-12 to wall-17 end, and the doors and the fill are as before."
     }
    ]
   }
