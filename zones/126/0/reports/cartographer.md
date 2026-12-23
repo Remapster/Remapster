@@ -1,4 +1,13 @@
-# Report, map 126/0, round r0
+# Report, map 126/0, round r1
+
+## This round
+- F001, fixed: the way north-west of the pit is open in ink. The other narrow ways had the same fault or came close to it, so they are widened too. Walls and floor's edge stand up to 4 px outside the walked floor there.
+- F003, fixed: the shore is one line. Seven more joints of the same kind are joined.
+- `brief.md` changed only by my own handoff; nothing followed from it.
+- `reach` and `lint` name the same islands and free ends as last round, all meant. `drops` lists more spots, because some walls now stand a little outside the floor's edge.
+- Unsure: the clear width is measured in my preview. compose draws the uneven edge anew when a wall changes, so a later change to these walls needs a new look.
+
+# Round r0
 
 First round: no remarks and no findings.
 
