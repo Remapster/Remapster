@@ -1,0 +1,83 @@
+{
+ "format": "remapster-findings/2",
+ "map": "142",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T21:35Z",
+   "reviewed": {
+    "142/1": "2a86ea4182cb140bf0b77831b7a4e23642e0180d",
+    "142/2": "96d807db576608f4963b8df4ed03cfcd8edbff49"
+   },
+   "summary": "The two maps do not touch: no passage joins them, and their floors lie on different heights where they overlap in the zone. Exits, spelling, walls, side tunnels and tone fit each other. The rocks do not: map 2 rings and fills the rocks people walk round, map 1 leaves nearly all rocks of the same size and height out.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "142/1",
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    1190,
+    900,
+    1310,
+    1012
+   ],
+   "ids": [
+    "ledge-t0e864"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Rocks in the caves have no line, map 2 draws the same ones",
+   "text": "Map 142/2 draws a closed ledge round each rock that stands in the floor (its ledge-t10658, ledge-t7fd9f, ledge-1, ledge-2: 17 to 37 square yalms, 2.1 to 2.3 yalms high). Map 142/1 has rocks as large and as high, which are holes in walkable.geojson, and draws them as open floor. The style guide wants a line at every drop people cannot walk up, and one hand on all maps of a zone. Right: a closed ledge, rm-s-wall, few points, round each rock of 26 square yalms or more. They are, as boxes in px: 1194,909-1205,922; 1291,934-1303,947; 1197,971-1210,982; 1227,966-1239,979; 1219,1000-1228,1009 (great cave); 1482,749-1493,764; 1511,803-1521,812 (north east cave); 1031,1059-1041,1068 (small cave); 966,1066-979,1077; 939,1094-951,1107; 948,1159-957,1169 (middle cave). The long rock at 1196,938-1228,951 (60 square yalms) has only the open line ledge-t0e864 along it: close it round the rock. Rocks of 15 to 20 square yalms are only about 7 to 10 px here and may stay out. The dark patch at 1258,902-1299,925 is a pool, no rock: no ledge there. Also in: J-7, I-8, J-8, L-6, H-8, G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "142/1",
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1190,
+    900,
+    1310,
+    1012
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Rocks lack the fill that map 2 gives them",
+   "text": "Map 142/2 fills the inside of its rocks with rm-f-rock (rock-north, rock-middle, rock-south-west, rock-south-east). Once the cartographer has drawn the ledges round the rocks of this map (see the finding on rocks without a line), give them the same fill, inside the ledge, so that one kind of thing looks the same on both maps. Leave the wall pillars wall-1, wall-2, wall-4, wall-6 and wall-7 without fill, as map 142/2 does with its own.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "142/1",
+  "142/2"
+ ]
+}
