@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 572 183" width="572" height="183">
+<title>Right: Stairs are plain floor; Wrong: Treads</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+</style>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="280" height="150">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="40" width="280" height="70"/>
+<path class="rm-s-wall_built" d="M-4 40L284 40"/>
+<path class="rm-s-wall_built" d="M-4 110L284 110"/>
+</svg>
+<path class="right" d="M3 167l4.5 5 8-11"/>
+<text class="cap" x="22" y="172">Stairs are plain floor</text>
+<svg x="292" width="280" height="150">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="40" width="280" height="70"/>
+<path class="rm-s-wall_built" d="M-4 40L284 40"/>
+<path class="rm-s-wall_built" d="M-4 110L284 110"/>
+<path class="rm-s-step" d="M110 42L110 108"/>
+<path class="rm-s-step" d="M119 42L119 108"/>
+<path class="rm-s-step" d="M128 42L128 108"/>
+<path class="rm-s-step" d="M137 42L137 108"/>
+<path class="rm-s-step" d="M146 42L146 108"/>
+<path class="rm-s-step" d="M155 42L155 108"/>
+<path class="rm-s-step" d="M164 42L164 108"/>
+<path class="rm-s-step" d="M173 42L173 108"/>
+</svg>
+<path class="wrong" d="M296 162l10 10M306 162l-10 10"/>
+<text class="cap" x="314" y="172">Treads</text>
+</svg>

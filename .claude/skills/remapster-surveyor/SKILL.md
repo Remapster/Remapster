@@ -19,7 +19,7 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 - `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `surveyor.feedback.json`, if there is any: what the editors want on this map. It goes before the style guide and this role guide. `box_mu` is the box in map units.
-- `style-guide/`: how the maps look, `common.md` and the file of this map's type. Read "Floor" in `common.md`: what counts as floor, what does not, and what must stay on the map.
+- `style-guide/`: how the maps look, the pages `common.html` and that of this map's type, and picture sheets in `sheets/` that show each rule under its id, right and wrong. Read "Floor" in `common.html` and look at `common-floor.png`: what counts as floor, what does not, and what must stay on the map.
 - `trim.json`, if there is one: the last trims. Work in its copy in `out/`.
 - `gamemap.webp`: the game map, 1 px per map unit. Its `.json` has the `shift` to line it up.
 - `brief.md`: levels, exits, the passages to the other maps of the zone, rooms, water and floor nobody walks, from the data. Its positions are px: divide by 4.

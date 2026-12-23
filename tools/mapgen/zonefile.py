@@ -51,6 +51,7 @@ DEFAULT = 'dungeon'                         # a zone nobody gave a type: said, n
 STYLE = ('type', 'look', 'wade')            # an editor's, of a zone or a map
 UNMAPPED_CITIES = (242, 280)                # cities the game has no map of, so with no zone.json: Heavens Tower, Mog Garden
 GUIDE = '.claude/skills/remapster-style-guide'
+COMMON_SHEETS = tuple(f'common-{s}' for s in ('walls', 'floor', 'rooms', 'water', 'labels'))    # of common.html; a type's page has one
 
 
 class NoMap(ValueError):
@@ -204,10 +205,11 @@ def frame_style(frame):
 
 
 def guides(styles):
-    """[(name in a sandbox, repo path)] of the style guide's files for maps of these (type, look)s: the common one and that
-    of each type; a battlefield's names its look's."""
+    """[(name in a sandbox, repo path)] of the style guide's files for maps of these (type, look)s: the common page and that
+    of each type, a battlefield's look's too, and the picture sheets of these pages."""
     names = ['common', *(n for n in reversed(TYPES) if any(n in s for s in styles))]
-    return [(f'style-guide/{n}.md', f'{GUIDE}/{n}.md') for n in names]
+    files = [f'{n}.html' for n in names] + [f'sheets/{s}.png' for s in (*COMMON_SHEETS, *names[1:])]
+    return [(f'style-guide/{n}', f'{GUIDE}/{n}') for n in files]
 
 
 def style_text(kind, look):

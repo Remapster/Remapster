@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 202" width="864" height="202">
+<title>Right: Each area one flat shade, higher is lighter; Right: A long ramp goes shade by shade; Wrong: A bright and a dark flank</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-f-paper{fill:#edd08e}
+.rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#977a54;font-weight:500;font-style:italic}
+</style>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="280" height="150">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="" x="10" y="24" width="80" height="102" style="fill:#d8bf8c"/>
+<rect class="" x="90" y="24" width="104" height="102" style="fill:#f1daa4"/>
+<rect class="" x="194" y="24" width="76" height="102" style="fill:#f9f0db"/>
+<path class="rm-s-wall_built" d="M10 24L270 24L270 126L10 126L10 24"/>
+<path class="rm-s-wall_built" d="M90 24L90 126"/>
+<path class="rm-s-wall_built" d="M194 24L194 126"/>
+<text class="rm-t-door" x="50" y="80" text-anchor="middle" style="font-size:24px">low</text>
+<text class="rm-t-door" x="142" y="80" text-anchor="middle" style="font-size:24px">main</text>
+<text class="rm-t-door" x="232" y="80" text-anchor="middle" style="font-size:24px">high</text>
+</svg>
+<path class="right" d="M3 167l4.5 5 8-11"/>
+<text class="cap" x="22" y="172">Each area one flat shade, higher</text>
+<text class="cap" x="22" y="191">is lighter</text>
+<svg x="292" width="280" height="150">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="" x="10" y="30" width="52.4" height="90" style="fill:#d8bf8c"/>
+<rect class="" x="62" y="30" width="52.4" height="90" style="fill:#e0c894"/>
+<rect class="" x="114" y="30" width="52.4" height="90" style="fill:#f1daa4"/>
+<rect class="" x="166" y="30" width="52.4" height="90" style="fill:#f5e5bf"/>
+<rect class="" x="218" y="30" width="52.4" height="90" style="fill:#f9f0db"/>
+<path class="rm-s-wall_built" d="M6 30L274 30"/>
+<path class="rm-s-wall_built" d="M6 120L274 120"/>
+</svg>
+<path class="right" d="M295 167l4.5 5 8-11"/>
+<text class="cap" x="314" y="172">A long ramp goes shade by shade</text>
+<svg x="584" width="280" height="150">
+<rect class="rm-f-paper" width="280" height="150"/>
+<defs>
+<linearGradient id="lit" x1="0" x2="0" y1="0" y2="1">
+<stop stop-color="#fff" stop-opacity=".45"/>
+<stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+<stop offset="1" stop-color="#5a3c14" stop-opacity=".4"/>
+</linearGradient>
+</defs>
+<rect class="" x="10" y="30" width="52.4" height="90" style="fill:#d8bf8c"/>
+<rect class="" x="62" y="30" width="52.4" height="90" style="fill:#e0c894"/>
+<rect class="" x="114" y="30" width="52.4" height="90" style="fill:#f1daa4"/>
+<rect class="" x="166" y="30" width="52.4" height="90" style="fill:#f5e5bf"/>
+<rect class="" x="218" y="30" width="52.4" height="90" style="fill:#f9f0db"/>
+<path class="rm-s-wall_built" d="M6 30L274 30"/>
+<path class="rm-s-wall_built" d="M6 120L274 120"/>
+<rect x="10" y="31" width="260" height="88" fill="url(#lit)"/>
+</svg>
+<path class="wrong" d="M588 162l10 10M598 162l-10 10"/>
+<text class="cap" x="606" y="172">A bright and a dark flank</text>
+</svg>

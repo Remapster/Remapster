@@ -1,0 +1,33 @@
+/* The look of the style guide's pages, for people. The pages hold the rules. */
+:root{color-scheme:dark;--bg:#17130f;--line:#3a3027;--text:#f0e5d0;--soft:#b9a98f;--quiet:#9a8a72;--gold:#e8c058;
+--serif:"Crimson Pro",Constantia,Georgia,serif;--sans:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-padding-top:16px}
+body{margin:0;color:var(--text);font:400 19px/1.45 var(--serif)}
+nav,main{max-width:960px;margin:0 auto;padding:0 28px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:24px;font:15px/1.5 var(--sans)}
+a{color:inherit;text-decoration-color:#6a5847;text-underline-offset:3px}
+a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{padding-bottom:80px}
+h1{font:500 46px/1.1 var(--serif);margin:36px 0 18px}
+h2{font:500 32px/1.15 var(--serif);margin:52px 0 12px}
+h3{font:600 21px/1.2 var(--serif);margin:28px 0 8px}
+p,ul{margin:0 0 9px;max-width:68ch}
+article{padding:20px 0 16px;border-top:1px solid var(--line)}
+article:target{border-top-color:var(--gold)}
+article::before{content:attr(id);display:block;color:var(--gold);font:600 17px/1 var(--sans);margin-bottom:12px}
+article[data-id]::before{content:attr(data-id)}
+article>img,article>svg,section>img,section>svg{display:block;max-width:100%;height:auto;margin:0 0 12px}
+i{font:400 14px/1 var(--sans);color:var(--quiet)}
+.how,.eg,.check{color:var(--soft);font:400 16px/1.5 var(--sans)}
+.eg::before{content:"Example: "}
+.check{color:var(--text)}
+.check::before{content:"Check: ";color:var(--gold)}
+code,pre{font:500 14px/1.5 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;color:var(--text)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--soft)}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:10px 20px 10px 0;border-top:1px solid var(--line);font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:0 36px}
+.cards svg{width:240px;background:#edd08e}
+@media(max-width:600px){nav,main{padding-left:16px;padding-right:16px}h1{font-size:38px}td,th{padding-right:12px}}

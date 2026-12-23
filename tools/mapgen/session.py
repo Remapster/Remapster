@@ -103,8 +103,9 @@ def pins(repo='.'):
     from .sandbox import ORDER, SKILLS, git_blob
     from .zonefile import GUIDE
 
-    def folder(d):
-        lines = [f'{n} {git_blob(os.path.join(d, n))}' for n in sorted(os.listdir(d)) if os.path.isfile(os.path.join(d, n))]
+    def folder(d, *subs):
+        names = sorted(os.path.join(s, n) for s in ('', *subs) if os.path.isdir(os.path.join(d, s)) for n in os.listdir(os.path.join(d, s)))
+        lines = [f'{n} {git_blob(os.path.join(d, n))}' for n in names if os.path.isfile(os.path.join(d, n))]
         return hashlib.sha1('\n'.join(lines).encode()).hexdigest()
     out, guide = {'skills': {}, 'guide': {}, 'agents': {}}, os.path.join(repo, GUIDE)
     for role in ORDER:
@@ -112,7 +113,7 @@ def pins(repo='.'):
         if os.path.isdir(d):
             out['skills'][role] = folder(d)
         if os.path.isdir(guide):
-            out['guide'][role] = folder(guide)
+            out['guide'][role] = folder(guide, 'sheets')
         a = os.path.join(repo, AGENT_DEFS, f'remapster-{role}.md')
         if os.path.exists(a):
             out['agents'][role] = git_blob(a)

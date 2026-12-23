@@ -1,6 +1,6 @@
 # Map style sheet
 
-The measurements behind the look of a generated map: line widths, colours, fonts, shading values, layers and stencils, and how they become tokens. **The rules on how a map looks are in the style guide**, [`.claude/skills/remapster-style-guide/`](../../.claude/skills/remapster-style-guide/SKILL.md); no role reads this page.
+The measurements behind the look of a generated map: line widths, colours, fonts, shading values, layers and stencils, and how they become tokens. **The rules on how a map looks are in the style guide**, [`.claude/skills/remapster-style-guide/`](../../.claude/skills/remapster-style-guide/index.html); no role reads this page.
 
 It is a first draft for Spalose to correct. Every value is in [`tokens.json`](../../assets/style/tokens.json), which is what the scripts read. Values marked **guess** are mine; the rest I measured off `addons/remapster/img/maps` with [`measure.py`](../../tools/style/measure.py) (output in [`measured.json`](../../assets/style/measured.json)) or took from the ornament theme. The sheet [`preview.png`](../../assets/style/preview.png) shows all of it next to crops of the real maps.
 

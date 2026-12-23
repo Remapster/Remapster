@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Remapster style guide</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="index.html">Style guide</a>
+<a href="common.html">Every map</a>
+<a href="city.html">City</a>
+<a href="world.html">World</a>
+<a href="dungeon.html">Dungeon</a>
+<a href="battlefield.html">Battlefield</a>
+<a href="classes.html">Classes</a></nav>
+<main>
+<h1>Remapster style guide</h1>
+<p>How a finished map looks. Each rule, called a criterion, has an id, a drawing where there is something to see, and a check.</p>
+<section>
+<img src="pics/anatomy.svg" alt="A made-up place with its parts numbered">
+</section>
+
+<section>
+<h2>What to read</h2>
+<p>Read <a href="common.html">Every map</a>, then the page of the map's type. That page holds only what differs or is added; where the two differ, it counts.</p>
+<article id="T-01">
+<p>Every map has a type.</p>
+<table>
+<tr><th><a href="city.html">City</a></th><td>Towns; also ships and airships, if one is ever drawn</td></tr>
+<tr><th><a href="world.html">World</a></th><td>Open areas under the sky; also Abyssea, Escha and Reisenjima</td></tr>
+<tr><th><a href="dungeon.html">Dungeon</a></th><td>Closed areas: caves, towers, ruins; also beastmen forts in the open</td></tr>
+<tr><th><a href="battlefield.html">Battlefield</a></th><td>Active content: a single arena, or an event such as Dynamis, Odyssey, Assault or a [U] zone. It takes the look of one of the other three (<a href="battlefield.html#T-02">T-02</a>)</td></tr>
+</table>
+</article>
+<p>The type stands in <code>zones/&lt;zone&gt;/zone.json</code>: <code>city</code>, <code>world</code>, <code>dungeon</code> or <code>battlefield</code>. A map with a <code>type</code> of its own, such as an arena in a dungeon, goes by that one. A battlefield also has a <code>look</code>. Where the type is missing, mapgen takes <code>dungeon</code> and says so.</p>
+<p>An editor changes them with <code>./mg zones 85 --type dungeon</code> or <code>./mg zones 71/2 --type battlefield --look dungeon</code>; <code>--wade on</code> or <code>off</code> says whether its water can be walked through. A change shows once the map is drawn again from the start.</p>
+</section>
+
+<section>
+<h2>The classes</h2>
+<p><a href="classes.html">Classes</a> lists every line, colour and lettering: what it is for, its values and an example to copy.</p>
+</section>
+</main>

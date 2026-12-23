@@ -20,7 +20,7 @@ The cartographer drew the walls and floors. You add what makes them read as a re
 - `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `decorator.feedback.json`: what the editors want on this map. It goes before the style guide and this role guide.
-- `style-guide/`: how the maps look, `common.md` and the file of this map's type. Read it before you draw; it holds every rule on water, landmarks, decorations, labels and leaders. In `common.md`, "Walls", "Floor" and "Shading" are not yours: leave them out.
+- `style-guide/`: how the maps look, the pages `common.html` and that of this map's type, and picture sheets in `sheets/` that show each rule under its id, right and wrong. Read both pages before you draw, and look at `common-water.png`, `common-labels.png` and the sheet of the type. The guide holds every rule on water, landmarks, decorations, labels and leaders. In `common.html`, "Walls", "Floor" and "Shading" are not yours: leave them out.
 - `brief.md`: exits, the ways to the other maps of the zone, markers, water, floor nobody walks, the doors and rooms, and what the earlier roles tell you. Read it once, whole.
 - `drawing.svg`: the floorplan. It is not yours to change.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.

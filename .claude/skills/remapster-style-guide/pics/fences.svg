@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 202" width="864" height="202">
+<title>Wrong: One short fence; Right: Many walls that players must walk round; Right: A canal below the street: one line along each side</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#f0d396}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+</style>
+<defs class="stencils">
+<symbol id="rm-tuft" viewBox="0 0 24 16" style="overflow:visible"><g class="rm-s-decoration"><path d="M12 15 Q11.4 8 12.4 2.4"/><path d="M11.4 15 Q8 9.6 4.6 7"/><path d="M12.6 15 Q15.8 9.4 19.6 6.6"/><path d="M10.8 15 Q6.6 12.4 2 12"/><path d="M13.2 15 Q17.4 12.6 22 12.2"/></g></symbol>
+</defs>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="280" height="150">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_field" x="0" y="0" width="280" height="150"/>
+<use href="#rm-tuft" x="60" y="34" width="24" height="16"/>
+<use href="#rm-tuft" x="200" y="100" width="24" height="16"/>
+<path class="rm-s-wall_built" d="M118 80L162 80"/>
+</svg>
+<path class="wrong" d="M4 162l10 10M14 162l-10 10"/>
+<text class="cap" x="22" y="172">One short fence</text>
+<svg x="292" width="280" height="150">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_field" x="0" y="0" width="280" height="150"/>
+<path class="rm-s-wall_built" d="M30 40L190 40"/>
+<path class="rm-s-wall_built" d="M90 75L250 75"/>
+<path class="rm-s-wall_built" d="M30 110L190 110"/>
+<path class="rm-s-wall_built" d="M250 20L250 75"/>
+<path class="rm-s-wall_built" d="M30 40L30 110"/>
+</svg>
+<path class="right" d="M295 167l4.5 5 8-11"/>
+<text class="cap" x="314" y="172">Many walls that players must walk</text>
+<text class="cap" x="314" y="191">round</text>
+<svg x="584" width="280" height="150">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="0" width="280" height="150"/>
+<rect class="rm-f-paper" x="0" y="58" width="280" height="34"/>
+<rect class="rm-f-water" x="0" y="58" width="280" height="34"/>
+<path class="rm-s-wall_built" d="M-4 58L284 58"/>
+<path class="rm-s-wall_built" d="M-4 92L284 92"/>
+</svg>
+<path class="right" d="M587 167l4.5 5 8-11"/>
+<text class="cap" x="606" y="172">A canal below the street: one line</text>
+<text class="cap" x="606" y="191">along each side</text>
+</svg>

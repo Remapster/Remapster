@@ -595,7 +595,7 @@ def text(bundle, repo='.'):
              '## The map', '',
              f'- Zone {frame["zone"]}, the game\'s map {frame["map_id"]}, Remapster map {frame["remapster_map"] or "none"}.',
              f'- Type: **{zonefile.style_text(kind, look)}**. ' + WALLS_ARE[look] + ': judge each wall\'s line by the floor '
-             'beside it ("Lines follow the ground" in `style-guide/common.md`).',
+             'beside it ("Lines follow the ground" in `style-guide/common.html`).',
              f'- Scale: {s * PX:g} px per yalm ({1 / (s * PX):.2f} yalm per px). Multiply yalm '
              'by this to get px.',
              f'- Climb: steps up to {p["climb"]} yalm are walked over; larger rises are edges.']

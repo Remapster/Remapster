@@ -19,7 +19,7 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game map
 - `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `cartographer.feedback.json`: what the editors want on this map. It goes before the style guide and this role guide.
-- `style-guide/`: how the maps look, `common.md` and the file of this map's type. Read it before you draw; it holds every rule on walls, floor, rooms, exits and covered ways. "Landmarks and decorations" and "Labels" are the decorator's: leave them out.
+- `style-guide/`: how the maps look, the pages `common.html` and that of this map's type, and picture sheets in `sheets/` that show each rule under its id, right and wrong. Read both pages before you draw, and look at `common-walls.png`, `common-floor.png`, `common-rooms.png` and the sheet of the type. The guide holds every rule on walls, floor, rooms, exits and covered ways. "Landmarks and decorations" and "Labels" are the decorator's: leave them out.
 - `brief.md`: levels, exits, the ways to the other maps of the zone, water, floor nobody walks, the doors and rooms, and what the surveyor tells you. Read it once, whole.
 - `walls.svg`: the wall lines traced from the geometry, your starting point. A wall that several trims have is there once: `data-also` names the other trims, and `--trim` finds it in each.
 - `texturemap.<trim>.webp`, `heightmap.<trim>.webp`: the map from above and its heights, one of each per trim.

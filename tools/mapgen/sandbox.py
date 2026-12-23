@@ -7,8 +7,8 @@ cartographer agent-in/, the decorator decor-in/.
 Every sandbox holds:
 - skill/: the role's skill, the files of .claude/skills/remapster-<role>/ (SPEC 21), copies pinned by their git blob,
   which must equal the committed version;
-- style-guide/: the style guide (.claude/skills/remapster-style-guide/), pinned likewise: common.md and the file of the map's type,
-  for a battlefield also that of its look (zonefile.guides, by frame.json);
+- style-guide/: the style guide (.claude/skills/remapster-style-guide/), pinned likewise: common.html and the page of the map's
+  type, for a battlefield also that of its look, and the picture sheets of these pages (zonefile.guides, by frame.json);
 - the role's feedback (<role>.feedback.json, SPEC 18), copied from zones/, so the editors can edit it while the sandbox stands;
 - frame.json without the check settings (`params.art_style`, `params.client_style`); for the drawing roles in px;
 - the game map (gamemap.webp and its sidecar, from the map's cache folder);
@@ -1032,7 +1032,7 @@ def _lock(folder, placed):
     """Placed files read-only (the wrappers runnable), the pinned folders too; the agent's folders writable."""
     for rel in placed:
         os.chmod(os.path.join(folder, rel), 0o555 if rel.removesuffix('.cmd') in WRAPPERS else 0o444)
-    for d in [os.path.join('guides', r) for r in MAKERS] + ['guides', 'style-guide', 'skill', 'style/stencils', 'style', 'gallery']:
+    for d in [os.path.join('guides', r) for r in MAKERS] + ['guides', 'style-guide/sheets', 'style-guide', 'skill', 'style/stencils', 'style', 'gallery']:
         if os.path.isdir(os.path.join(folder, d)):
             os.chmod(os.path.join(folder, d), 0o555)
     for d in WRITABLE:

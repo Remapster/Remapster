@@ -344,7 +344,7 @@ Amended 2026-12-15 (section 20): there is no `stairs` group. Stairs are the deco
 Stairs left this list on 2026-12-15: the decorator draws them (section 20).
 
 **Simplification.** This is the point of v2. ~~It is also the reference `drawcheck` measures against (9.3).~~
-The rules are in the style guide (`common.md`, "Walls"; `city.md` for the long straight walls of a street).
+The rules are in the style guide (`common.html`, "Walls"; `city.html` for the long straight walls of a street).
 
 **Labels.**
 - `labels.json` holds ornament entries in the existing format, without `source`, as in v1 8.2. `compose` writes them into the `generated` section of `zones/<zone>/<id>/ornaments.json` with the rule `mapgen.agent`.
@@ -1509,7 +1509,7 @@ Added 2026-12-22 (Akaden). Every thing in Remapster and mapgen has one official 
 
 ## 37. The style guide and the type of a map
 
-Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on how a map looks: `common.md` for all maps, `city.md`, `world.md`, `dungeon.md` and `battlefield.md` for what a type adds or does otherwise. The role guides say how a role works, `docs/style/style-sheet.md` how the tokens came to be. A rule stands in one place.
+Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on how a map looks: `common.html` for all maps, `city.html`, `world.html`, `dungeon.html` and `battlefield.html` for what a type adds or does otherwise. The role guides say how a role works, `docs/style/style-sheet.md` how the tokens came to be. A rule stands in one place.
 
 **Every zone has a `type` in zone.json**, and a map may have its own (section 32). A `battlefield` also has a `look`: city, world or dungeon. `zonefile.py` reads them:
 - Where a type is missing or unknown, the map is a dungeon, and mg says so in a line. Nothing stops.
@@ -1518,7 +1518,7 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 
 **A map takes its type when it is drawn from the start.** Setup writes type, look and wading into `frame.json`, and everything else reads them there. A map that has a `drawing.svg` keeps what its `frame.json` says, also when setup runs again; `mg fresh` drops the drawing, so the next run takes what zone.json says. Where the two differ, `mg stale` and setup say so in a line. It makes nothing stale.
 
-**The sandboxes.** Each role gets `style-guide/common.md` and the file of the map's type, for a battlefield also that of its look; the zone reviewer gets the file of each type among its maps. They are pinned like the role guide, and run.json notes when the guide changed during a run. `style/style-sheet.md` is no longer placed. The reviewers judge by the guide, and raise nothing it leaves open or lists as not built.
+**The sandboxes.** Each role gets `style-guide/common.html` and the page of the map's type, for a battlefield also that of its look, and the picture sheets of these pages in `style-guide/sheets/`; the role guide says which of them the role looks at. The zone reviewer gets the page of each type among its maps. They are pinned like the role guide, and run.json notes when the guide changed during a run. `style/style-sheet.md` is no longer placed. The reviewers judge by the guide, and raise nothing it leaves open or lists as not built.
 
 **What else follows from the guide:**
 - An exit's label has no second line. The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
@@ -1531,7 +1531,7 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 - The share of walls along the main directions (L12) is asked of a city only.
 - The decorator's classes leave out `edge_glow` and `mountain_wash`, which are the stencils', unless the map's decor has them from before.
 
-**Ids and the reference page** (2026-12-23). Every criterion has an id (W-05), and the guide repeats the values of the classes it names. `tools/style/reference.py` makes `docs/style/reference.html` from the guide, the tokens and its own example drawings (`tools/style/reference_pics.py`): the page the editors look at. No role gets it. The script stops when a value in the guide is not that of the tokens, and `tests/test_reference.py` fails while the page is out of date.
+**The guide is HTML pages** (2026-12-23), in the skill's folder: `common.html`, one page for each type, `index.html` and `classes.html`, with one SVG per drawing in `pics/`. People edit them by hand and open them in a browser; agents read the same files. Every criterion has an id (W-05), and the guide repeats the values of the classes it names. An agent cannot look at an SVG, so `tools/style/guide.py` puts the drawings of each section on a picture sheet (`sheets/*.png`, at most 1,500 px, `data-sheet` in the page). It also gives each SVG its styles from `tokens.css`, checks links, ids and values, and with `--one` makes one file of everything. `tests/test_guide.py` fails while a value is not that of the tokens, a link is dead or a sheet is out of date. A sheet carries a hash of what it is made of, so the test draws nothing.
 
 ## 38. What differs between systems: `osys.py`
 
