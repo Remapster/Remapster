@@ -1771,7 +1771,7 @@ def cmd_finish(a):
             ('doors', [me, 'doors', '-f', path])]
     if os.path.exists(measure):
         if floor_layers(path):
-            runs.append(('drops', [measure, 'drops', '0', '0', str(SIZE), str(SIZE), '--layer', 'all', '--top',
+            runs.append(('drops', [measure, 'drops', '0', '0', str(SIZE), str(SIZE), '--trim', 'all', '--top',
                                    str(DROPS_TOP), '--drawing', path]))
     verdicts, parts = [], []
     with ThreadPoolExecutor(len(runs)) as pool:   # side by side: 32 s one after another on 112

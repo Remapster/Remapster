@@ -15,7 +15,7 @@ from unittest import mock
 import numpy as np
 from shapely.geometry import Point, box
 
-from tools.mapgen import extract as X, extract_tools as XT, imgio, run as RUN
+from tools.mapgen import extract as X, extract_tools as XT, imgio
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.geolines import settings as TS
 from tools.mapgen.tests import soup

@@ -240,7 +240,7 @@ def summarise(recs):
     print('edges:', dict(Counter(r['edge'] for r in recs)), file=out)
     for key, thr in (('compass', 0.6), ('banner_curl', 0.6), ('floor_diamond', 0.85)):
         print(f'{key} (score >= {thr}):', sum(r[key]['score'] >= thr for r in recs), file=out)
-    kinds, colours, kw, kc = Counter(), Counter(), Counter(), Counter()
+    kinds, colours, kw = Counter(), Counter(), Counter()
     maps_with = Counter()
     for r in recs:
         seen = set()

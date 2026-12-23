@@ -11,7 +11,6 @@ clouds), with wet collision under them within the frame. So 239, 240 and 238 hav
 map whose water the client draws some other way, or that has none, has none here, and is traced as before.
 """
 import logging
-import os
 import struct
 
 import numpy as np

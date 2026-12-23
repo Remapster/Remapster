@@ -373,7 +373,7 @@ class SweepTests(Base):
         with self.assertLogs('mapgen', 'WARNING'):
             A.put_back(b)
         self.assertEqual((os.listdir(b.root), len(os.listdir(os.path.dirname(b.root)))), (['log.txt'], 1))
-        self.assertIsNotNone(A.last_archive(b))
+        self.assertIn(b.map, [A.map_of(n, self.repo) for n in os.listdir(A.archive_dir(self.repo))])
 
     def test_one_at_a_time(self):
         """Two sweeps at once: the second waits for archive/.lock, then finds nothing left."""

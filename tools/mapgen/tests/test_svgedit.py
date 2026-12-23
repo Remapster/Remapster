@@ -8,7 +8,7 @@ import sys
 import unittest
 
 import shapely
-from shapely.geometry import LineString, box
+from shapely.geometry import LineString
 
 from tools.mapgen import layout
 from tools.mapgen.tests.test_compose import committed

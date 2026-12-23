@@ -1,4 +1,4 @@
-"""The `render` stage, tier R0 (SPEC.md 6.9): the collision seen from straight above, cut per level.
+"""The `render` stage, tier R0 (SPEC-v1.md 6.9): the collision seen from straight above, cut per level.
 
 Triangles are coloured by height (blue low to orange high), shaded by their normal (light from the north-west),
 water tinted blue-green. Walls are near vertical and cover no pixels from above, so their edges are drawn as dark

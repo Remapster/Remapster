@@ -1,5 +1,4 @@
 """The type of a map (SPEC 37): zone.json says it, setup writes it into frame.json, a drawn map keeps it."""
-import json
 import os
 import tempfile
 import unittest

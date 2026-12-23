@@ -445,8 +445,7 @@ def summary(w, b, doc, seen=None):
     out['status'] = notes_json(b, doc, session)['status'] if session else None
     out['queue'] = queued(b, doc, role, ticket, zone_of(b, doc)) if out['lane'] == 'queue' else None
     out['reviews'] = len(doc.get('rounds', []))           # a line per review (advance.py)
-    return {**out, 'state': doc.get('state'), 'role': role, 'rev': k, 'since': since,
-            'checkout': os.path.basename(doc.get('repo') or '') or None, 'end': doc.get('end')}
+    return {**out, 'state': doc.get('state'), 'role': role, 'rev': k, 'since': since, 'end': doc.get('end')}
 
 
 def runs_json(listed):
@@ -763,8 +762,8 @@ def zone_summary(w, z, zr, seen=None):
                     'behind': behind} if out['lane'] == 'queue' else None
     how = out['left'] or zr.get('why') or zr.get('state')
     return {**out, 'role': ZV.ROLE if flight else None, 'rev': e.get('round'), 'since': SN.began(e) if e.get('start')
-            else None, 'checkout': os.path.basename(zr.get('repo') or '') or None,
-            'end': {'at': zr['ended'], 'how': how} if zr.get('ended') and out['lane'] in ('done', 'idle') else None}
+            else None, 'end': {'at': zr['ended'], 'how': how} if zr.get('ended') and out['lane'] in ('done', 'idle')
+            else None}
 
 
 def zone_run_json(listed, w, zone):

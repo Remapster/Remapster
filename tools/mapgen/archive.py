@@ -375,16 +375,6 @@ def _delete(folder):
         log.warning(f'{folder}: archived, but not deleted: {e}')
 
 
-def last_archive(bundle):
-    """The map's newest archived run, or None."""
-    folder, best = archive_dir(bundle.repo), []
-    for name in os.listdir(folder) if os.path.isdir(folder) else []:
-        m = ARCHIVED.fullmatch(name)
-        if m and map_of(name, bundle.repo) == bundle.map and (m[5] or '2').isdigit():       # else a copy set aside by hand
-            best.append((m[1], int(m[5] or 1), name))
-    return os.path.join(folder, max(best)[2]) if best else None
-
-
 def runs(repo='.', asides=False):
     """Bundles of every run folder in the work root (`asides`: also of those an archiving set aside)."""
     root = os.path.join(work_root(repo), 'runs')

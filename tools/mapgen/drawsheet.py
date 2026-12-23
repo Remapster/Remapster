@@ -1,4 +1,4 @@
-"""The editor's review sheet for a drawing (SPEC 17): python -m tools.mapgen drawsheet <map> <name> [--against P ...]
+"""The editor's review sheet for a drawing (SPEC 21): python -m tools.mapgen drawsheet <map> <name> [--against P ...]
 
 Writes review/<name>/ in the map's run folder (<work root>/runs/<zone>/<id>/): `full.png` and `street.png` set the composed map (zones/.../map.png) beside each
 `--against` image (earlier attempts' map.png), Spalose's art and the game map; `spot-<spot>.png` does the same at

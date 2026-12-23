@@ -54,8 +54,6 @@ class RealRules(unittest.TestCase):
         rs = rules.load()
         self.assertIn('verdical_conflux_1', rs)
         self.assertIn('geomagnetic_fount', rs)
-        self.assertEqual(rs['homepoint_1'].position['primary'], 'live_capture')
-        self.assertEqual(rs['zone'].raw['destination'], 'rid_link')
 
 
 if __name__ == '__main__':

@@ -23,7 +23,7 @@ import tempfile
 import numpy as np
 import shapely
 import shapely.ops
-from shapely.geometry import LineString, MultiPoint, Point, Polygon, box, shape
+from shapely.geometry import LineString, Point, Polygon, box, shape
 
 Q = None                                     # svgq, set by svgq.helper when it loads this module
 
@@ -106,7 +106,7 @@ class Data:
     door; its `floor` (and `height`, `levels`) is None where no file gives the baked floor."""
 
     def __init__(self, paths):
-        feats, self.features_path = geojson('features.geojson', paths)
+        feats, _ = geojson('features.geojson', paths)
         for name in FLOORS:
             walk, self.floors_path = geojson(name, paths)
             if self.floors_path:

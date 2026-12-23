@@ -19,7 +19,7 @@ class Keys(unittest.TestCase):
         for key in ('9/3', '9-3'):
             self.assertEqual(Z.resolve(key, REPO), (9, 3))
         self.assertEqual((Z.key_of('239', REPO), Z.key_of('239/0', REPO), Z.key_of('239_1', REPO)), ('239/0',) * 3)
-        self.assertEqual((Z.file_name('9/3', REPO), Bundle('9-3', REPO).map), ('9-3', '9/3'))
+        self.assertEqual(Bundle('9-3', REPO).map, '9/3')
 
     def test_remapsters_number_is_looked_up_and_said(self):
         self.assertEqual(Z.key_of('151_1', REPO), '151/1')

@@ -89,7 +89,7 @@ def quality(lines, closed=None, heights=None):
                 if not any(q.distance(e) < 1e-6 for e in ends):
                     out['crossings'] += 1
     # duplicate / near-parallel strokes
-    segs, own, A, B = [], [], [], []
+    own, A, B = [], [], []
     for i, (p, c) in enumerate(zip(P, closed)):
         R = np.vstack([p[:, :2], p[:1, :2]]) if c else p[:, :2]
         for a, b in zip(R[:-1], R[1:]):

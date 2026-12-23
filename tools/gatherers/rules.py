@@ -44,12 +44,6 @@ class Rule:
     key: str
     gather: str
     matchers: tuple
-    position: dict = field(hash=False, compare=False)
-    raw: dict = field(hash=False, compare=False)
-
-    @property
-    def confidence(self):
-        return self.raw.get('confidence')
 
 
 def _matcher(m):
@@ -74,8 +68,7 @@ def parse(doc):
         raise ValueError(f'entity-rules.yaml version {doc.get("version")!r}, expected 1')
     rules = {}
     for key, r in doc['icons'].items():
-        rules[key] = Rule(key, r.get('gather', 'none'), tuple(_matcher(m) for m in r.get('match') or ()),
-                          r.get('position') or {}, r)
+        rules[key] = Rule(key, r.get('gather', 'none'), tuple(_matcher(m) for m in r.get('match') or ()))
     return rules
 
 

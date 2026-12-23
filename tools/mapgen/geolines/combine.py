@@ -299,7 +299,7 @@ def close(lines, natural, walk, ppy):
         a, b = pairs[k]
         if a in used or b in used:
             continue
-        (i, ei, p, hp), (j, ej, q, hq) = ends[a], ends[b]
+        (i, _, p, hp), (j, _, q, hq) = ends[a], ends[b]
         if not (nat[i] or nat[j]):
             continue
         if i == j and d[k] > 0.3 * lines[i].length():

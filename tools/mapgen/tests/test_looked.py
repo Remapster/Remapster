@@ -622,7 +622,7 @@ class TestFigures(Base):
         self.claude(2.0, 80000, t + 900)
         got = how.result(self.b, 'reviewer')
         self.assertEqual((round(got['cost_usd'], 2), got['duration_api_ms']), (0.6, 5000))
-        self.assertIn('| reviewer | 1 |', U.timings_md(self.b).replace('| reviewer | 2 |', '| reviewer | 1 |'))
+        self.assertIn('| reviewer | 2 | 2.3 |', U.timings_md(self.b))           # two reviews: the sent-back part is none
 
     def test_runs_of_before(self):
         """run.json from before 2026-12-20 holds claude's totals as each run's cost (245 and 246)."""
@@ -631,7 +631,6 @@ class TestFigures(Base):
         SN.start_run(self.b, 'reviewer', '.', cost_usd=0.5, duration_api_ms=10, new_session=True)
         rows = [r[8] for r in U.timing_rows(self.b) if r[1] == 'reviewer']
         self.assertEqual(sorted(rows), sorted([1.97, 0.76, 4.74, 0.5]))
-        self.claude_total = None
         self.assertIn('| 7.97 |', U.timings_md(self.b))
 
 

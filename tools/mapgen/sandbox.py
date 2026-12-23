@@ -12,13 +12,14 @@ Every sandbox holds:
 - the role's feedback (<role>.feedback.json, SPEC 18), copied from zones/, so the editors can edit it while the sandbox stands;
 - frame.json without the check settings (`params.art_style`, `params.client_style`); for the drawing roles in px;
 - the game map (gamemap.webp and its sidecar, from the map's cache folder);
-- svgq.py and svgreach.py (its reach, doors and diff --cells) from tools/mapgen/agent/ (the SVGs by element, SPEC 28),
-  pinned like the skill.
+- svgq.py, with svgreach.py (its reach, doors and diff --cells), svglabels.py and svgtraced.py (its commands in their
+  own files) from tools/mapgen/agent/ (the SVGs by element, SPEC 28), pinned like the skill.
 
 The surveyor's also holds its previous trim.json, if any. The cartographer and the decorator build their SVGs on one
 canvas of 2048 x 2048 px, so every position in their sandboxes is in px (SPEC 25): the copies of the data here are
 converted from map units, and so is a drawing from before that. Their sandboxes also hold:
-- ximap.py (the viewer, SPEC 26), measure.py, svgq.py and svgreach.py from tools/mapgen/agent/, style/ (assets/stencils/), pinned like the skill,
+- ximap.py (the viewer, SPEC 26), measure.py and svgedit.py (svgq's path editing) from tools/mapgen/agent/, style/
+  (assets/stencils/), pinned like the skill,
   tokens.css with the px classes only, and stencils.json, each stencil's size and anchor;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
   labels; each anchor in px) and brief.md, which agent-in regenerates in the run folder;
@@ -1398,15 +1399,6 @@ def _seed_exits(folder, dst):
     doc, added = exit_labels(labels, exits)
     if added:
         atomic_write(dst, json_text(doc))
-
-
-def seeded_files(folder):
-    """{rel: sha} of the files agent-in seeded into out/ (MANIFEST.txt's `# seeded:` lines)."""
-    p = os.path.join(folder, 'MANIFEST.txt')
-    if not os.path.exists(p):
-        return {}
-    with open(p, encoding='utf-8') as fh:
-        return {parts[3]: parts[2] for parts in (line.split() for line in fh if line.startswith('# seeded: '))}
 
 
 def _prepare(bundle, R, folder, css, placed):

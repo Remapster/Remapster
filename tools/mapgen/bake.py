@@ -1,4 +1,4 @@
-"""The `bake` stage (SPEC.md 6.3): Recast compact heightfields of the main area and of each sub-area.
+"""The `bake` stage (SPEC-v1.md 6.3): Recast compact heightfields of the main area and of each sub-area.
 
 Recast is fetched at build time into build/third_party/ (`build-recast`) and never vendored or shipped; zig c++
 compiles it, or $CXX. bake.cpp (tools/mapgen/recast) rasterizes a triangle soup with our area ids and writes the
@@ -131,7 +131,7 @@ def triangles(tris, sel):
 
 
 def area_ids(tris, sel, params, map_id=None):
-    """SPEC 6.3 area ids: 0 blocks (wall bit, steeper than the floor rule, facing down, another map_id), 1 floor,
+    """SPEC-v1 6.3 area ids: 0 blocks (wall bit, steeper than the floor rule, facing down, another map_id), 1 floor,
     3 water (terrain 9)."""
     floor = (tris['normal'][sel, 2] >= floor_cos(params)) & ~tris['wall'][sel]
     if map_id is not None:
@@ -153,7 +153,7 @@ def grid_origin(frame):
 
 
 def shell_floors(zone_tri, zone_floor, sub_tris, origin, params):
-    """SPEC 6.3 main bake: zone-DAT floor triangles that lie on a sub-area's floor footprint within ±climb of that
+    """SPEC-v1 6.3 main bake: zone-DAT floor triangles that lie on a sub-area's floor footprint within ±climb of that
     floor (the shop shells' floors). zone_tri (N, 3, 3) world; zone_floor: mask of floor triangles; sub_tris: list of
     (M, 3, 3) floor triangles, one per sub-area. Returns a mask over zone_tri. A triangle goes when at least half of
     its cell samples hit."""

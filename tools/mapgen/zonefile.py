@@ -127,11 +127,6 @@ def key_of(key, repo='.'):
     return '{}/{}'.format(*resolve(key, repo))
 
 
-def file_name(key, repo='.'):
-    """'9-3': the map in branch and file names."""
-    return key_of(key, repo).replace('/', '-')
-
-
 def told(key, repo='.', say=None):
     """`key_of` for a key an editor typed: what it stands for is said (stderr) when it is Remapster's, or of a map with a
     mark; SystemExit when it names no map."""

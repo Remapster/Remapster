@@ -2,7 +2,7 @@
 leaders, and the grid. Everything is in map units (512 viewBox); token sizes are px at 2048, divided by
 `px_per_map_unit`.
 
-Wobble is deterministic (SPEC 8.3: not an agent decision): a line is resampled every half map unit, offset by smooth
+Wobble is deterministic (SPEC-v1 8.3: not an agent decision): a line is resampled every half map unit, offset by smooth
 noise and drawn as a filled outline whose half-width follows a second noise, the reference method of
 tools/style/build.py. The noise is seeded from zone * 100 + map number and the element id, so a regenerated map
 wobbles the same way and one moved line does not change the others.

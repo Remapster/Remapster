@@ -4,7 +4,6 @@ import argparse
 import contextlib
 import io
 import json
-import math
 import os
 import tempfile
 import types
@@ -32,6 +31,14 @@ def close(a, b, tol=1e-9):
     return np.allclose(np.asarray(a, float), np.asarray(b, float), atol=tol)
 
 
+def to_screen(mvp, size, pts):
+    """World points (N, 3) -> (N, 2) picture pixels (x right, y down) and (N,) a mask of points in front: the oracle
+    for the camera."""
+    p = np.c_[np.asarray(pts, float), np.ones(len(pts))] @ mvp.T
+    ndc = p[:, :2] / p[:, 3:4]
+    return np.c_[(ndc[:, 0] + 1) / 2 * size[0], (1 - ndc[:, 1]) / 2 * size[1]], p[:, 3] > 0
+
+
 class CameraTests(unittest.TestCase):
     def test_yaw_is_clockwise_from_north(self):
         for yaw, fwd in ((0, (0, 1, 0)), (90, (1, 0, 0)), (180, (0, -1, 0)), (270, (-1, 0, 0))):
@@ -51,8 +58,8 @@ class CameraTests(unittest.TestCase):
         self.assertTrue(close(u, (0, 1, 0)))                       # north at the picture's top
         self.assertTrue(close(r, (1, 0, 0)))                       # east at its right
         mvp = view.camera((0, 0, 50), 0, -90, 90, (400, 400))
-        (px,), _ = view.to_screen(mvp, (400, 400), [(10, 0, 0)])
-        (py,), _ = view.to_screen(mvp, (400, 400), [(0, 10, 0)])
+        (px,), _ = to_screen(mvp, (400, 400), [(10, 0, 0)])
+        (py,), _ = to_screen(mvp, (400, 400), [(0, 10, 0)])
         self.assertGreater(px[0], 200)
         self.assertLess(py[1], 200)
 
@@ -63,7 +70,7 @@ class CameraTests(unittest.TestCase):
                (30, -25, 2),              # 45 degrees right (south of an eastward look): the right edge at fov 90
                (30, -5, 12),              # above
                (-30, -5, 2)]              # behind
-        xy, front = view.to_screen(mvp, SIZE, pts)
+        xy, front = to_screen(mvp, SIZE, pts)
         self.assertTrue(close(xy[0], (200, 150), 1e-6))
         self.assertAlmostEqual(xy[1][0], 400, places=6)
         self.assertAlmostEqual(xy[1][1], 150, places=6)
@@ -73,7 +80,7 @@ class CameraTests(unittest.TestCase):
     def test_vertical_fov_follows_the_shape(self):
         mvp = view.camera((0, 0, 0), 0, 0, 90, SIZE)
         # tan(vfov / 2) = tan(45) * 300 / 400: a point at that slope sits on the top edge
-        (p,), _ = view.to_screen(mvp, SIZE, [(0, 100, 75)])
+        (p,), _ = to_screen(mvp, SIZE, [(0, 100, 75)])
         self.assertAlmostEqual(p[1], 0, places=6)
 
 

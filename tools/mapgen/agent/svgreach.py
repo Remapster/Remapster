@@ -225,7 +225,6 @@ def set_aside(d, walls, gap, rooms=None, heights=None):
             if o.is_empty or o.length == 0 or o.intersection(low).length < OVER_LOWER * o.length:
                 return False
         return True
-    Y = Q.px_per_yalm(d.path)
     under = set()
     over = [it.area for it in d.items if (Q.FLOOR_LAYER.match(it.layer) or it.layer == 'context')
             and not it.area.is_empty and not (it.area_id or '').startswith('room-')]

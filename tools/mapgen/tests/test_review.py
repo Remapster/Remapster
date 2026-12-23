@@ -11,7 +11,6 @@ import tempfile
 import time
 import unittest
 from unittest import mock
-from unittest import mock
 
 from shapely.geometry import box
 

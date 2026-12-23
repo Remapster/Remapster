@@ -1,4 +1,4 @@
-// bake: one Recast compact heightfield from a triangle soup (SPEC.md 6.3). Build-time tool, never shipped.
+// bake: one Recast compact heightfield from a triangle soup (SPEC-v1.md 6.3). Build-time tool, never shipped.
 //
 // Usage: bake <in.rmts> <out.rmsp>
 //

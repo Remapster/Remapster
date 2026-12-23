@@ -307,10 +307,6 @@ GAME_ONLY = 'game_only.json'          # the game_only cells of the last cut, who
 CELL_RE = re.compile(r'^([A-O])-(\d{1,2})(?:/([a-d])([1-4]))?$')
 
 
-def cells_root():
-    return os.path.join(BOX, 'views', 'cells')
-
-
 def review_key():
     """'loop.review' of round.json, or '-' when the sandbox has none."""
     try:

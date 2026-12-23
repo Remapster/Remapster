@@ -198,7 +198,6 @@ def trim_doc(bundle):
     p = os.path.join(bundle.zone, 'trim.json')
     if not os.path.exists(p):
         return None
-    import json
     with open(p, encoding='utf-8') as fh:
         return json.load(fh)
 

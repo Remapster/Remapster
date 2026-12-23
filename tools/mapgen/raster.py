@@ -1,4 +1,4 @@
-"""Triangle coverage on a regular grid, vectorized with numpy (SPEC.md 6.5, 6.9). Our own code.
+"""Triangle coverage on a regular grid, vectorized with numpy (SPEC-v1.md 6.5, 6.9). Our own code.
 
 `cover` lists, for every triangle, the grid cells whose centre lies inside it, with the depth interpolated there.
 `zbuffer` keeps the highest fragment per cell. The bake (cell samples), heights and the R0 render use them.

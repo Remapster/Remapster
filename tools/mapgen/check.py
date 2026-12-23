@@ -306,7 +306,7 @@ def svg_missing(bundle, svg_path, repo='.'):
 # ---- stage -------------------------------------------------------------------------------------------------------
 
 def cut_rows(bundle, edges):
-    """Which door and exit boxes cut an edge (SPEC 6.4 step 6)."""
+    """Which door and exit boxes cut an edge (SPEC-v1 6.4 step 6)."""
     if not bundle.exists('geometry', 'features.geojson'):
         return None
     fs = bundle.read_features('geometry', 'features.geojson')

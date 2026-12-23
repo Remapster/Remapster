@@ -29,7 +29,7 @@ python3 -m unittest discover -s tools/gatherers/tests -t .
 | `--gatherers` | `zonelines,travel` (default both). |
 | `--out` | output folder. Default `addons/remapster/metadata/generated`, or `build/gatherers-lsb` with `--allow-lsb`. |
 | `--dry-run` | print the totals, write nothing. |
-| `--client` | the FFXI install folder (read-only). Default: the owner's Steam/Proton path. |
+| `--client` | the FFXI install folder (read-only). Default: `$FFXI_DIR`, else `ffxi_dir` in `local.settings.json` (`dat.install_root`). |
 | `--captures` | live capture files or folders. Default `addons/remapster/metadata/captures/` if it exists. |
 | `--allow-lsb` | path to a LandSandBoat checkout you cloned yourself. Adds `npcs.yaml` positions as the last source. |
 | `--tolerance`, `--pair-radius` | validation thresholds in map px (40 and 250). |
@@ -62,7 +62,7 @@ LSB-derived output must never be committed. `--allow-lsb` refuses an `--out` ins
 
 ## Live capture format
 
-A future Windower addon writes these files to `addons/remapster/metadata/captures/`. They are tier `own`. A capture joins its DAT entity by `(zone, id)`. When several captures hold the same entity, the newest `captured_at` wins.
+The Windower addon [`addons/remapster_capture`](../../addons/remapster_capture/README.md) writes these files, to its own `data/captures/<zone>.json`; copy them to `addons/remapster/metadata/captures/` or pass `--captures`. They are tier `own`. A capture joins its DAT entity by `(zone, id)`. When several captures hold the same entity, the newest `captured_at` wins.
 
 ```json
 {
@@ -123,7 +123,7 @@ Markers that project off the map image or have no known floor go to `unplaced` w
 
 `maps[]` has the same order and length as the zone file's `maps[]`. A marker entry starts with the fields the runtime reads from `addons/remapster/metadata/zones` (`marker`, `x`, `y`, and `click`/`zone`/`map` for transitions). The provenance fields after them are ignored by the runtime. `map` is the destination floor, set when the destination zone has several maps and the landing box picks one. `inputs.client_tables` is the date of the client's `VTABLE.DAT` and stands in for the client version. Each entry sits on its own line, so a re-run diffs per marker.
 
-Remapster does not read these files yet. Merging them is a later step, and it follows the owner's rule (2026-12-14): a hand-placed marker keeps its position and key. A generated marker only adds what has no hand-placed partner (the report's `new`). The report's pairing is how a merge tells the two apart.
+The addon does not read these files yet; mapgen does, for the markers of a map's ornaments (`tools/mapgen/features.py`). Merging them into the addon's zone files is a later step, and it follows the owner's rule (2026-12-14): a hand-placed marker keeps its position and key. A generated marker only adds what has no hand-placed partner (the report's `new`). The report's pairing is how a merge tells the two apart.
 
 ## Validation report
 

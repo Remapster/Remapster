@@ -184,7 +184,9 @@ class Advance(unittest.TestCase):
         with open(os.path.join(self.b.zone, 'drawing.svg')) as fh:
             self.assertNotIn('L80,320', fh.read())
 
+    @mock.patch.dict(os.environ, {'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_CONFIG_NOSYSTEM': '1'})
     def test_the_owner_comes_from_settings_or_git_never_from_here(self):
+        """Not from ~/.gitconfig either: this PC's own identity would hide the Stop."""
         self.settings()
         with self.assertRaises(A.Stop) as e:
             A.owner(self.root)

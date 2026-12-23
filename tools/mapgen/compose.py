@@ -40,7 +40,6 @@ import copy
 import functools
 import glob
 import hashlib
-import importlib.util
 import io
 import json
 import logging
@@ -49,7 +48,6 @@ import os
 import pickle
 import re
 import subprocess
-import sys
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -62,7 +60,7 @@ import shapely
 from lxml import etree
 from PIL import Image, ImageDraw
 from scipy import ndimage
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import nearest_points
 
 from . import draw as D
@@ -79,7 +77,6 @@ log = logging.getLogger('mapgen')
 
 TOKENS = 'assets/style/tokens.json'
 TOKENS_CSS = 'assets/style/tokens.css'
-VALIDATE = 'tools/ornaments/validate.py'
 NS = {'svg': 'http://www.w3.org/2000/svg', 'inkscape': 'http://www.inkscape.org/namespaces/inkscape',
       'sodipodi': 'http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd', 'rm': 'urn:remapster',
       'xlink': 'http://www.w3.org/1999/xlink'}
@@ -175,18 +172,6 @@ def agent_ornament(lab):
     o['id'] = lab['id'] if ':' in lab['id'] else f'agent:{lab["id"]}'
     o['source'] = {'kind': 'generated', 'rule': 'mapgen.agent', 'key': lab['id'], 'confidence': 'medium'}
     return o
-
-
-@functools.lru_cache(maxsize=None)
-def ornament_validator(path):
-    spec = importlib.util.spec_from_file_location('ornament_validate', path)
-    mod = importlib.util.module_from_spec(spec)
-    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True      # no bytecode beside the validator
-    try:
-        spec.loader.exec_module(mod)
-    finally:
-        sys.dont_write_bytecode = keep
-    return mod.sub_validator('ornament')
 
 
 def zone_namer(repo='.'):

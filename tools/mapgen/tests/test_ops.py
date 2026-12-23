@@ -326,11 +326,10 @@ class Doctor(unittest.TestCase):
         self.assertEqual(rows['git program'][0], 'warning')
         self.assertEqual(code, 1)
 
-    def test_mend_says_how_to_start_mg(self):
-        with mock.patch.object(ops.osys, 'WINDOWS', True):
-            self.assertEqual(ops._mg(), '.\\mg.cmd')
-        with mock.patch.object(ops.osys, 'WINDOWS', False):
-            self.assertEqual(ops._mg(), './mg')
+    def test_a_mend_says_how_mg_starts_on_that_system(self):
+        for windows, mg in ((True, '.\\mg.cmd'), (False, './mg')):
+            with self.subTest(windows=windows), mock.patch.object(ops.osys, 'WINDOWS', windows):
+                self.assertIn(f'`{mg} install recast`', ops._recast(self.repo)[1])
 
     def test_disk(self):
         with mock.patch.object(ops.shutil, 'disk_usage', return_value=shutil._ntuple_diskusage(0, 0, 400e9)) as du:
@@ -402,7 +401,7 @@ class Fresh(Base):
         self.assertEqual(F.take_id(doc), 'F003')
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')           # committed, by the editor
         self.assertEqual(self.git('log', '-1', '--format=%an'), 'The Owner')
-        self.assertIsNotNone(archive.last_archive(self.b))
+        self.assertIn(self.b.map, [archive.map_of(n, self.b.repo) for n in os.listdir(archive.archive_dir(self.b.repo))])
         self.assertFalse(os.path.exists(SN.path(self.b)))
 
     def test_the_next_run_starts_from_nothing(self):

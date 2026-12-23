@@ -39,7 +39,6 @@ import argparse
 import json
 import logging
 import os
-import re
 import time
 
 from tools.gatherers.dat import Client
@@ -91,9 +90,6 @@ def run_stage(stage, bundle, client):
     if stage == 'brief':
         from . import brief
         return brief.build(bundle)
-    if stage == 'compose':
-        from . import compose
-        return compose.build(bundle)
     if stage == 'check':
         return check.build(bundle, client, baselines=baselines())
     raise ValueError(stage)
@@ -306,18 +302,9 @@ def main(argv=None):
         return config.main(argv[1:])
     if 'doctor' not in argv:                      # it changes nothing, and says what is wrong with the settings
         write_readme()
-    if argv[:1] == ['extract']:
-        from . import extract
-        return extract.main(argv[1:])
-    if argv[:1] == ['trim']:
-        from .extract_tools import trim_main
-        return trim_main(argv[1:])
     if argv[:1] == ['cut']:
         from . import zonecut
         return zonecut.main(argv[1:])
-    if argv[:1] == ['view']:
-        from . import view
-        return view.main(argv[1:])
     if argv[:1] == ['tone']:
         from . import tone
         return tone.main(argv[1:])
@@ -697,7 +684,6 @@ def main(argv=None):
         for m in a.maps:
             print(json.dumps(texture.probe(Bundle(m), client), indent=1, sort_keys=True))
         return 0
-    ok = True
     for m in a.maps:
         if a.stage == 'setup':
             r = run_all(m, client)
@@ -728,4 +714,4 @@ def main(argv=None):
         if a.stage == 'check':                    # a report for the editors: it fails nothing (plan A.4)
             print(f'{m}: report {os.path.join(Bundle(m).root, "check", "report.md")} (gates for the editors: '
                   + ', '.join(f'{k} {"ok" if r["gate"].get(k) else "missed"}' for k in r['gate_enforced']) + ')')
-    return 0 if ok else 1
+    return 0
