@@ -4,9 +4,9 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 4,
-   "by": "runner",
-   "at": "2026-12-22",
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [
     "surveyor:airship-decks",
@@ -18,22 +18,22 @@
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-22",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "38169c699057d83389cd53bf6ab887ad812b20b4",
-      "drawing.svg": "8fa2e0160357879be2376a8b7718f6d6f959c21c",
-      "labels.json": "9f8e15229a7d4ab4621d9fe6f3fe1385fcc25c65",
-      "map.svg": "641a7c3309ca65d1a2f2be609031d858b76b3b61"
+      "decor.svg": "ca1fb33b23e75ff1b6c4f621fcd7ff436a83943e",
+      "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025",
+      "labels.json": "915b50587acfb60923d49b1c774fa00b36922540",
+      "map.svg": "b0548e9aca3d8e4759096e018358c0e49e2861d3"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F020",
+       "id": "F021",
        "role": "decorator",
-       "cell": "F-8/d4",
+       "cell": "D-8/b3",
        "severity": "low",
-       "category": "correctness",
-       "title": "The inner ring arc stops just short of the bridge wall"
+       "category": "design",
+       "title": "The arrow of the Residential Area starts 92 px past the end of its road"
       }
      ],
      "remarks": {
@@ -46,8 +46,8 @@
     }
    ],
    "end": {
-    "at": "2026-12-22",
-    "how": "review 1: no open med+",
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
     "seen": [
      "surveyor:airship-decks",
      "surveyor:terminal-rooms",
@@ -65,26 +65,26 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
+      "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
       "surveyor.feedback.json": "21d1d0ef0675a3c02010c17e12bee98835878262",
-      "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
+      "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
      },
      "cartographer": {
       "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
-      "edges.geojson": "b094761b8581f43dbe8ffee6bc614886b00e375c",
+      "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
-      "trim.json": "934a3a38fa3192cdf14c5d95f0188dcfa90149f0",
-      "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
+      "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
+      "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
+      "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
      },
      "decorator": {
       "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
-      "drawing.svg": "8fa2e0160357879be2376a8b7718f6d6f959c21c",
-      "edges.geojson": "b094761b8581f43dbe8ffee6bc614886b00e375c",
+      "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025",
+      "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
-      "trim.json": "934a3a38fa3192cdf14c5d95f0188dcfa90149f0",
-      "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
+      "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
+      "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
+      "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
      }
     }
    }
@@ -92,19 +92,19 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "loop 4 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 5 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 4 review 1: open for the roles: 1 low"
+   "at": "2026-12-23",
+   "what": "loop 5 r0: open for the roles: 1 low"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 4 completed: review 1: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }

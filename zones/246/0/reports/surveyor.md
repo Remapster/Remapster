@@ -1,20 +1,25 @@
-# Port Jeuno, 246/0: survey, round 1
+# Surveyor's report, 246/0 Port Jeuno, r0
 
-## Layers
-- `bridge`: Harbor Bridge at street height, the tower and the ways west, north-west and south-west. Roofs more than 3 yalms over the floor are cut. The halls and docks are dropped, as they lie a storey lower.
-- `port`: everything under and beside the bridge at -4 to -12 yalms: stairs, Air Travel Agency halls, terminal rooms, shops, docks. The bridge deck is dropped, and roofs and canopies are cut.
+## The trims
 
-Two layers, because the passage and shops (sub-areas 468, 469) lie right under the deck.
+- **port**: the lower storey. Roofs, domes and arcades go; the bridge deck goes where the street (-8) and rooms 468 and 469 lie under it. Shows 99.4% of its target.
+- **bridge**: Harbor Bridge whole at height 0, with its two stairs, and the dock rims. Shows 98.1% of its target; the rest is a narrow ledge under the rims, which port shows.
 
-## Cover
-Passed: bridge 1.000, port 0.998, all floor 0.999. All ten rooms that are floor show at 0.999 or more.
-Out of the count: the roofs of the dock walls, the awnings, the airships, and in the rooms the counters, shelves, ceilings and door heads.
+Two trims, because the deck lies over floor people walk on. Together they show 99.5% of all reached floor. The cover passes.
 
-## Notes
-- `airship-decks`: done. Cabins 474 to 477 dropped, decks marked as scenery, pits left open.
-- `terminal-rooms`: done. All eight rooms are open from above and fully visible in `port`.
+## Remarks
 
-## Unsure
-- The brown ledge round each dock pit counts as floor. It may not be reachable. It is kept and shown.
-- The top of the dock walls (about 3,600 square map units over the four docks) is taken as roof: the data has it as pieces apart, and no stair was seen, but nobody walked it in the game.
-- The ring walls west of the bridge are cut unevenly. They are scenery.
+- **airship-decks**: followed. Cabins 474 to 477 and their decks are out of both trims; the pits are open.
+- **terminal-rooms**: followed. All eight rooms (470 to 473, 495 to 498) are open from above, each 100% visible, with their counters.
+
+## No floor
+
+- The cornice under the vaults of the terminal rooms, about 4 yalms over their floor.
+- The cloth canopies over the four gangway platforms.
+
+## Unsure of
+
+- The cover for bridge is close to the limit of 98%.
+- The wall lines of bridge still show the rooms under the deck. The cartographer has to leave them out there.
+- The high rims round the docks (-4) count as reached in the data, but from the views I found no way up to them. I kept them, as the game map draws the docks with them.
+- The roof terraces south of the bridge (height 0 to 7) are left out as roofs nobody reaches.

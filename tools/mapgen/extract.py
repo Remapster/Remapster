@@ -166,7 +166,7 @@ def floor_spans(bundle, trim=None, sc=None):
         parts['u'].append(u)
         parts['v'].append(v)
         parts['h'].append(R.floor_h(s))
-        parts['source'].append(np.full(len(u), nm))
+        parts['source'].append(np.broadcast_to(np.array(nm), len(u)))     # one word, however many spans
         parts['level'].append(rz.pop(f'{nm}_level')[dry])
         parts['reached'].append(rz.pop(f'{nm}_reached')[dry] & (s['area'] == B.AREA_FLOOR))
         parts['water'].append(s['area'] == B.AREA_WATER)
@@ -437,6 +437,36 @@ def bare_heights(sc, sp, frame, ctx=None, g=COVER_GRID):
     return render_layer(sc, None, sp, frame, g, ctx=ctx)[1]
 
 
+class Status:
+    """A word per span (coverage), kept as a number: as text a large outdoor map's 30 million take 900 MB a trim.
+    Compares and slices as an array of the words does."""
+
+    WORDS = ('', 'outside', 'empty', 'hidden', 'visible', 'bare')
+    __hash__ = None
+
+    def __init__(self, code):
+        self.code = code
+
+    def __eq__(self, word):
+        return self.code == self.WORDS.index(word)
+
+    def __ne__(self, word):
+        return self.code != self.WORDS.index(word)
+
+    def __getitem__(self, at):
+        code = self.code[at]
+        return Status(code) if isinstance(code, np.ndarray) else self.WORDS[code]
+
+    def __len__(self):
+        return len(self.code)
+
+    def tolist(self):
+        return np.asarray(self).tolist()
+
+    def __array__(self, dtype=None, copy=None):
+        return np.array(self.WORDS)[self.code].astype(dtype or '<U7')
+
+
 def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID, h_all=None):
     """Per target span: 'visible', 'hidden' (a surface over TOL above it), 'empty' (nothing drawn), 'bare' (nothing
     drawn even untrimmed: collision with no visual mesh, such as an airship's gangway, which no trim can show and
@@ -456,8 +486,7 @@ def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID, h_all=None):
     for dc, dr in ((0, 0), (d, 0), (-d, 0), (0, d), (0, -d)):
         hs = h[np.clip(rr + dr, 0, g - 1), np.clip(cc + dc, 0, g - 1)]
         near |= np.abs(hs - sp['h']) <= TOL
-    code = np.zeros(len(sp['u']), np.int8)              # as numbers, and the names at the end: text is slow to compare
-    names = np.array(['', 'outside', 'empty', 'hidden', 'visible', 'bare'], dtype='<U7')
+    code = np.zeros(len(sp['u']), np.int8)              # Status.WORDS, by number
     code[tmask & ~inside] = 1
     on = tmask & inside
     code[on & np.isnan(surf)] = 2
@@ -465,9 +494,9 @@ def coverage(sc, layer, sp, frame, ctx=None, g=COVER_GRID, h_all=None):
     vis = inside & ((surf <= sp['h'] + TOL) | near)
     code[on & vis] = 4
     code[on & np.isnan(h_all[rr, cc])] = 5
-    status = names[code]
-    count = dict(zip(names.tolist(), np.bincount(code, minlength=len(names)).tolist()))
-    hider = np.where(code == 3, hid, -1)
+    status = Status(code)
+    count = dict(zip(Status.WORDS, np.bincount(code, minlength=len(Status.WORDS)).tolist()))
+    hider = np.where(code == 3, hid, -1).astype(np.int32)
     a = sp['cell_u2']
     n = max(int(tmask.sum()) - count['bare'], 1)
     summ = {'layer': layer['name'], 'target_u2': round(tmask.sum() * a, 1),

@@ -1,0 +1,218 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.997, rooms 0.993; all floor 0.996); marked not floor, in none of these shares: 3484.8 m.u.² of reached floor: street.ops[0] 698 (hilltops west of the main gate, nobody can reach them); street.ops[1] 2786.8 (hilltops over the inn and east of the town, nobody can reach them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "25960d2c70bd38b254183f2552cd2c47cae73b8e",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "street shows the town out of doors with nothing removed but the hill over the tunnel. rooms shows the five rooms, the warehouse, the tent and the street under the bridge. Its white or water-coloured rectangles are only where rock and terraces were cut away: no floor, no water, no wall there.",
+   "applies_to": {
+    "box": [
+     185,
+     160,
+     325,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "terrace-edge-lines",
+   "text": "The wall lines of street are wrong round the terrace at 24 yalm: a false line crosses its flat floor at about v 288 to 290, u 202 to 217, and the edge down to the terrace at 16 yalm, at about u 213 to 215 from v 289 to 299, has no line. No tracing setting tried mended it. Take that edge from the street picture and the game map. The door _6x4 of room 489 opens in it.",
+   "applies_to": {
+    "box": [
+     200,
+     284,
+     221,
+     301
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "warehouse",
+   "text": "The warehouse of the game map is indoor floor at 4 yalm under the terrace at 16 yalm. It is main floor in the data, so the brief does not list it among the rooms, and it has no door there. Its opening is on the south side, towards the quay at 4 yalm. Its floor shows in rooms.",
+   "applies_to": {
+    "box": [
+     211,
+     289,
+     221,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "inn-two-storeys",
+   "text": "Room 491, the inn, has two storeys: the south part at 8 yalm (door _6x1) lies under the terrace at 16 yalm, the north part at 16 yalm (door _6x0) lies in the rock. The dark strip on the east side is the stair that joins them.",
+   "applies_to": {
+    "box": [
+     263,
+     243,
+     277,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tent",
+   "text": "The tent of the Sea Travel Agency is whole in street, for the landmark the game map fills with gold. In rooms its canopies and shutters are removed to show the floor inside; the four striped bars left are its frame, the two half rings its counters.",
+   "applies_to": {
+    "box": [
+     281,
+     285,
+     294,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bridge",
+   "text": "The bridge at 16 yalm is whole in street. rooms removes it to show the street at 4 yalm that runs on under it.",
+   "applies_to": {
+    "box": [
+     247,
+     260,
+     264,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-tunnel",
+   "text": "The road to Buburimu Peninsula goes into a tunnel at about v 205. street removes the hill over it, so the road shows as far as the game map draws it. The line the game map draws across the road at about v 205 is the edge of that hill over the tunnel mouth, not a wall: it was removed with the hill. The straight edges of the white areas beside the road are the edges of the cut or of the data.",
+   "applies_to": {
+    "box": [
+     230,
+     163,
+     264,
+     207
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hilltops",
+   "text": "The high ground west of the main gate, over the inn and east of the town (20 to 33 yalm) counts as not floor. The data calls it floor behind door _6x0, but it lies above that door, no stair leads up, and the game map gives it the tone of the land with an outline. The game map draws those outlines; the ground is still in both pictures.",
+   "applies_to": {
+    "box": [
+     217,
+     192,
+     320,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ferry-cabin",
+   "text": "A loose cabin of the ferry (room 493) stands in the bay at (253, 327), and the data has walkable floor of its gangway and deck past the end of the pier, with nothing drawn on it. Both are parts of a ship, no floor; the cabin is removed. The game map draws neither. The pier ends at v 318.5.",
+   "applies_to": {
+    "box": [
+     245,
+     319,
+     265,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "moored-boat",
+   "text": "The boat with a striped awning beside the small pier is on the game map and stays in both trims. It is no floor.",
+   "applies_to": {
+    "box": [
+     244,
+     293,
+     249,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "25960d2c70bd38b254183f2552cd2c47cae73b8e",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   },
+   "outputs": {
+    "trim.json": "8f7c9a39657557cfc0130f1f924daade34c89ffe"
+   }
+  }
+ ]
+}

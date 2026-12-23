@@ -26,6 +26,9 @@ CODE = ['frame.py', 'params.py', 'zonefile.py', 'geopatch.py', 'zonecut.py', 'co
 # made before it is not out of date for it. Only for a change whose output was compared with the one before.
 SAME = 'Mapgen-Output: unchanged'
 CHANGES = ('--invert-grep', f'--grep=^{SAME}$')         # git log's options for the other commits
+# A commit to the data stages' code whose message has this and zone numbers (`Mapgen-Output: changed 105 116`) changes the
+# output of those zones and of no other: the data of the others is not out of date for it.
+ONLY = 'Mapgen-Output: changed'
 # A commit whose message has this line gives maps another look from now on, and the editors want no finished map changed
 # for it (SPEC 39): a map composed before it stays as it is until it is drawn again, and is not out of date. For compose
 # alone; it says nothing about the data stages.
@@ -106,9 +109,14 @@ def data_late(bundle):
                            stdin=subprocess.DEVNULL)
         return p.stdout.split() if not p.returncode else []
 
+    def marked(name, zones):
+        return set(git(here, 'log', '-E', f'--grep=^{ONLY}{zones}$', '--format=%H', '--', name))
+
     def same(name, was):
-        """Whether only commits marked SAME changed the code file since its blob was `was`."""
-        last = git(here, 'log', '-1', *CHANGES, '--format=%H', '--', name)
+        """Whether only commits marked SAME, or ONLY for other zones, changed the code file since its blob was `was`."""
+        zone = bundle.map.split('/')[0]
+        others = marked(name, '( [0-9]+)+') - marked(name, f'( [0-9]+)* {zone}( [0-9]+)*')
+        last = [c for c in git(here, 'log', *CHANGES, '--format=%H', '--', name) if c not in others][:1]
         if not was or not last or git(here, 'diff', '--name-only', 'HEAD', '--', name):
             return False
         since = git(here, 'log', '--format=%H', f'{last[0]}..HEAD', '--', name)

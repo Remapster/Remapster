@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "25960d2c70bd38b254183f2552cd2c47cae73b8e",
+    "trim.json": "8f7c9a39657557cfc0130f1f924daade34c89ffe",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hill-outlines",
+   "text": "The game map outlines the high ground beside the main gate, over the inn and east and west of the town. It is left out on purpose: the brief counts it as not floor and asks for no line round it. The game map's line across the road at about v 820 is the edge of the hill over the tunnel mouth, not a wall, so the mouth is open.",
+   "applies_to": {
+    "box": [
+     730,
+     810,
+     1280,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-paper",
+   "text": "North of v 821 the road is a covered way through rock: colour of the land and thin sides, by the common guide. The game map shows it light. South of it, up to the zone line at v 893, it is an open cutting with walls.",
+   "applies_to": {
+    "box": [
+     920,
+     650,
+     1056,
+     895
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stacked-rooms",
+   "text": "Rooms 489 and 490 and the south part of room 491 lie under terraces, so their outlines cross floor and ledges. The ledge is open at each door below it.",
+   "applies_to": {
+    "box": [
+     804,
+     974,
+     1108,
+     1206
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "warehouse",
+   "text": "The warehouse is indoor floor at 4 yalm under the terrace at 16 yalm, drawn as an outline with its opening on the quay side. Its west side is drawn up to 8 px further east than in the data, to keep it clear of door _6x4 of room 489, which lies above it.",
+   "applies_to": {
+    "box": [
+     848,
+     1156,
+     886,
+     1206
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tent-outline",
+   "text": "The tent of the Sea Travel Agency is only a thin outline, open at both ends for doors _6xu and _6xv. It needs its landmark, which the game map fills with gold.",
+   "applies_to": {
+    "box": [
+     1124,
+     1140,
+     1178,
+     1173
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stair-ledges",
+   "text": "The free wall ends beside the stairs at 842,1126, 898,1145, 973,1044, 1155,1056 and 1103,1203 are right: each ledge ends where the drop beside the stair falls under 1 yalm.",
+   "applies_to": {
+    "box": [
+     836,
+     1040,
+     1160,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "small-pier",
+   "text": "The small pier at 1 yalm beside the moored boat is floor nobody reaches; it is drawn because the game map draws it. The boat is no floor. The long pier is open at its end, where the gate _6xw to the ferry stands.",
+   "applies_to": {
+    "box": [
+     974,
+     1156,
+     1060,
+     1278
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bay",
+   "text": "The bay is closed all round, as on the game map. The brief's water table ends at v 1408, but the texture map shows water as far as the south shore at about v 1640. The loose rocks near that shore are not on the game map and are left out.",
+   "applies_to": {
+    "box": [
+     790,
+     1215,
+     1232,
+     1645
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "25960d2c70bd38b254183f2552cd2c47cae73b8e",
+    "trim.json": "8f7c9a39657557cfc0130f1f924daade34c89ffe",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   },
+   "outputs": {
+    "drawing.svg": "eeb071b72958a5c0da0fee0e504dc55463a4d83f"
+   }
+  }
+ ]
+}

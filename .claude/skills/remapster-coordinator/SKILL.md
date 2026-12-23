@@ -86,9 +86,9 @@ Repair nothing in the run folder by hand, and do not begin again with `fresh` be
 
 ## Several runs at once
 
-- `maxAgents` limits the sessions, so more maps than slots only wait. Its default is 4. A heavy step takes up to about 10 GB of memory, and `maxHeavyJobs` keeps them to one at a time.
+- `maxAgents` limits the sessions, so more maps than slots only wait. Its default is 4. A heavy step takes 2 to 3 GB of memory for a city or a dungeon and up to 7 GB for a large outdoor map, and `maxHeavyJobs` limits how many run at once (default 1). `./mg doctor` suggests values for this computer.
 - If runs wait mostly for slots (`agent wait` in `./mg timings`) while memory is free, tell the editor that `maxAgents` in `local.settings.json` could go up; if the computer runs short of memory, that it should go down.
-- Maps of different zones that run side by side need a checkout each: `git worktree add ../<name> -b mapgen/<zone>-<id>-<n> origin/master` (about 3 GB). Copy `local.settings.json` into it, then `./mg doctor` there says what else it lacks. Give all of them the same `workDir`, an absolute path: without it each checkout keeps its runs and caches in its own `build/`. While a run is going, do not change the `workDir` of its checkout, or mg no longer finds the run; give the others that checkout's `build/` as an absolute path instead.
+- Maps of different zones that run side by side need a checkout each: `git worktree add ../<name> -b mapgen/<zone>-<id>-<n> origin/master` (about 3 GB; about 0.5 GB without the hand-drawn maps, tools included). Copy `local.settings.json` into it, then `./mg doctor` there says what else it lacks. Give all of them the same `workDir`, an absolute path: without it each checkout keeps its runs and caches in its own `build/`. While a run is going, do not change the `workDir` of its checkout, or mg no longer finds the run; give the others that checkout's `build/` as an absolute path instead.
 - When its map is merged and swept, `git worktree remove ../<name>`. That deletes a `build/` in it too, with the archived runs.
 - Other heavy work, such as the full tests, slows the runs: leave it until they are done.
 

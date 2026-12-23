@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bef733ad1524ddccea4f265e3edf5c9d6af86ad0",
+    "edges.geojson": "e47365c565b61b58395e095c726edc267fe361b6",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "8147007edeb4c9c7c28091019c3711f2fdd24b18",
+    "trim.json": "c0717b5f57125e593a879a94cfdecd7357bdc552",
+    "walkable.geojson": "62b3f80718e3e677778300bcbe22251b30f1e9bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trees-fewer",
+   "text": "About 80 trees stand where the game map draws about 135. The stencil is larger than the game map's tree, so in narrow places some are moved by up to 56 px or left out: north of the lake, the way to Batallia Downs, the south valleys. They are drawn at 90 % of their size.",
+   "applies_to": {
+    "box": [
+     640,
+     530,
+     1550,
+     1560
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trail-from-texture",
+   "text": "The trail follows the dark road in the texture, which lies up to about 20 px off the game map's trail. It stops at the river crossing, which stays plain floor.",
+   "applies_to": {
+    "box": [
+     660,
+     585,
+     1465,
+     1365
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "lake-rocks-drawn",
+   "text": "One rock stencil lies on each of the three rows of fallen rocks beside the lake, over the wall line, to show what closes the land. The game map draws none.",
+   "applies_to": {
+    "box": [
+     905,
+     600,
+     1150,
+     715
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost-gold",
+   "text": "The outpost house is filled gold because the game map fills it (in red). It lies exactly on wall-900 on purpose. The watchtower is left out: the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1092,
+     1024,
+     1120,
+     1052
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exits-not-on-game-map",
+   "text": "King Ranperre's Tomb and Davoi are exits in the data that the game map does not name. The game map prints Carpenters' Landing; the label keeps the data's spelling, Carpenter's Landing.",
+   "applies_to": {
+    "box": [
+     560,
+     440,
+     930,
+     1730
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "labels-moved",
+   "text": "Lake Mechieume and Maiden's Spring stand beside their water without a leader, after the world guide; the game map prints them further out, with one. Spore Hollow is moved right, off the walls. Outpost is one type smaller than a place.",
+   "applies_to": {
+    "box": [
+     420,
+     500,
+     1620,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "faint-lines-north-shore",
+   "text": "Faint straight lines in the shading cross the land north of the lake. They come from compose, not from the decor.",
+   "applies_to": {
+    "box": [
+     916,
+     540,
+     1145,
+     650
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bef733ad1524ddccea4f265e3edf5c9d6af86ad0",
+    "edges.geojson": "e47365c565b61b58395e095c726edc267fe361b6",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "8147007edeb4c9c7c28091019c3711f2fdd24b18",
+    "trim.json": "c0717b5f57125e593a879a94cfdecd7357bdc552",
+    "walkable.geojson": "62b3f80718e3e677778300bcbe22251b30f1e9bc"
+   },
+   "outputs": {
+    "decor.svg": "d9efbb4d144869ea669230d037f583bc91d83b73",
+    "labels.json": "aa316343c332d7bb9417aecf32d514142dbeb8dc"
+   }
+  }
+ ]
+}

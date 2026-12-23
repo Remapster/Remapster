@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c25a97c4b140e8f6f80c465ce89d1ad02e92e2f1",
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7d84adb108cf6f79cd6759e1f06c9497e05eb0cb",
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names-on-game-map",
+   "text": "labels.json is empty on purpose. The game map names nothing here but the zone, in its title banner, which is not built yet; the brief lists no exits, and a passage never says which map it leads to.",
+   "applies_to": {
+    "box": [
+     704,
+     752,
+     1280,
+     1104
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "chamber-decor-moved-in",
+   "text": "The baskets and pots of the west chamber stand 1 to 4 px further in than in the texture map, and the rock at (931, 854) 3 px further south, so that they keep clear of the uneven wall line. One pot between the baskets and the small baskets are left out: too small to read. The game map draws none of these; they show why nobody walks there.",
+   "applies_to": {
+    "box": [
+     780,
+     780,
+     940,
+     860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c25a97c4b140e8f6f80c465ce89d1ad02e92e2f1",
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   },
+   "outputs": {
+    "decor.svg": "81bb1ad9b848239b090882a28a4d9ab71f3a162f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
