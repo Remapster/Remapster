@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "60317c2ef674173ab250d8e63e6e9493c3b60f55",
+    "edges.geojson": "1203e5896db76713fd81bf77cf929bfddb3cc406",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "3e28d097b9fc4547d94532e73bce6b48968c6607",
+    "trim.json": "d4fa60507178c85bafd4bd6b2f81e074bfe7dbfb",
+    "walkable.geojson": "145536b4d940f4de1682c4665faf567d7426d2ac"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sea-extent",
+   "text": "The sea runs along the whole drawn shore, x 512 to 1536, down to about y 1640, with the round lower edge of the game map but less deep (the game map goes to about y 1815). The water data ends at y 1408 and at x 768 and 1280, so the rest follows the game map only.",
+   "applies_to": {
+    "box": [
+     512,
+     1228,
+     1536,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "filled-over-rooms",
+   "text": "The four houses are filled, as on the game map. In the preview the fill covers the thin room outlines in them, and the walls of the guild roofs. The house outlines are therefore drawn again as landmarks, open at the four doors _6w0 to _6w3. The closed north wing of the inn is not told apart from room 482 in the preview.",
+   "applies_to": {
+    "box": [
+     784,
+     1040,
+     1240,
+     1224
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "footbridge-plain",
+   "text": "The game map fills the footbridge between the guild houses like the houses. It is left as plain floor, as the style guide says for bridges.",
+   "applies_to": {
+    "box": [
+     1003,
+     1121,
+     1047,
+     1134
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "leaders-cross",
+   "text": "The leaders of the two guild salesrooms follow the game map. Each crosses the cliff top, the foot of the cliff and the terrace ledge, more than the one line the guide allows. A label outside the town cannot reach these houses from the north or west without crossing both cliff lines. The leaders of the inn and the Mayor's Residence cross their own room outline and one wall.",
+   "applies_to": {
+    "box": [
+     640,
+     880,
+     1240,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "walls-under-houses",
+   "text": "wall-t19d42 runs under the round west ends of the inn, and wall-t62804 under the round end of the Mayor's Residence. The house fill hides them in the preview. They could go in walls-hidden there, as is done under the guild houses; I have not changed the drawing.",
+   "applies_to": {
+    "box": [
+     838,
+     1036,
+     1172,
+     1232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "60317c2ef674173ab250d8e63e6e9493c3b60f55",
+    "edges.geojson": "1203e5896db76713fd81bf77cf929bfddb3cc406",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "3e28d097b9fc4547d94532e73bce6b48968c6607",
+    "trim.json": "d4fa60507178c85bafd4bd6b2f81e074bfe7dbfb",
+    "walkable.geojson": "145536b4d940f4de1682c4665faf567d7426d2ac"
+   },
+   "outputs": {
+    "decor.svg": "9a2bc3efb94b6d38383a91b3bbf8ab29961d6c19",
+    "labels.json": "deddc579f76c99c2b19bf5bc2b71b59e1146db23"
+   }
+  }
+ ]
+}
