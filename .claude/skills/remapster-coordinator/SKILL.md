@@ -42,7 +42,7 @@ After a review with a medium or worse finding for a role, the earliest role with
 ## Run a map
 
 1. `git fetch`, then a branch of its own from `origin/master`: `mapgen/<zone>-<id>-<n>` (`mapgen/9-3-1`), `<n>` counting that map's branches. If the checkout has changes of an editor's, or a run is going in it, take a checkout of its own ("Several runs at once"). One map per branch, but a zone run has one for the zone. The feedback the editors have for this run goes in now (below).
-2. `./mg doctor`. Put right every `missing` line. `warning` lines do not stop a run.
+2. `./mg doctor`. Put right every `missing` line; on a computer that was never prepared, the skill `remapster-install` does it. `warning` lines do not stop a run.
 3. Open the draft pull request, so that the other editor sees what you draw. GitHub takes no pull request for a branch without a commit of its own, hence the empty one:
    ```
    git commit --allow-empty -m "Map generation: <map name> (<map key>) begins"
