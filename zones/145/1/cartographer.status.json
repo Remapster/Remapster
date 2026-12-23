@@ -1,0 +1,286 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "camp-ledges",
+   "text": "The two long lines across the camps are ledges, drops of about 3 yalm that the game map does not draw. They run from wall to wall: from the high side people can only drop down. They are not strays.",
+   "applies_to": {
+    "box": [
+     905,
+     1180,
+     1010,
+     1330
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "camp-ledge-east",
+   "text": "The second of the two ledges (see camp-ledges): the west half of this camp is the high side.",
+   "applies_to": {
+    "box": [
+     1232,
+     1368,
+     1272,
+     1518
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "single-wall",
+   "text": "Along most canyon walls a narrow shelf, 3 to 6 yalm wide, runs at the cliff's foot about 3 yalm over the camp floor. The wall is drawn once, at the cliff behind it, as in the traced lines and the game map. The shelf's own edge is left out on purpose: two lines that close would run together. The drops report lists it.",
+   "applies_to": {
+    "box": [
+     640,
+     430,
+     1470,
+     1840
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnels-paper",
+   "text": "The ways between the north and south canyons are covered tunnels in rock, so they have the colour of the land and thin sides. The game map draws them like the open canyon.",
+   "applies_to": {
+    "box": [
+     736,
+     864,
+     1250,
+     1186
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "middle-passage",
+   "text": "The passage to 145/15 at (992,1024) fades inside the data, between y 1056 and 1024, where the floor sinks. A piece past its end would run into the round chamber north of it, which it does not join.",
+   "applies_to": {
+    "box": [
+     976,
+     1000,
+     1008,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "past-the-exits",
+   "text": "Past both zone lines the way is drawn only as far as the game map draws it. The bend north of z410 and the dead end with a pool south-west of z412 are left out on purpose.",
+   "applies_to": {
+    "box": [
+     780,
+     384,
+     1020,
+     1660
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bridge",
+   "text": "A stone bridge the game map does not draw. Its ramps are open: south at the west end, north at the east end. The two thin lines are the sides of the sunken channel; people can wade it.",
+   "applies_to": {
+    "box": [
+     812,
+     1245,
+     888,
+     1315
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "central-pit",
+   "text": "North-east part: a pool 3 yalm deep, left open with a water edge. South-west part: a rock about 8 yalm high, no floor. The game map shows plain ground here, so it needs water or a rock drawn in to make sense.",
+   "applies_to": {
+    "box": [
+     902,
+     1288,
+     952,
+     1343
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "den-pools",
+   "text": "Pool in the dead end, left open with a water edge. The game map colours only the east one, at (1451,1562); this one has the same shape and depth.",
+   "applies_to": {
+    "box": [
+     674,
+     1484,
+     692,
+     1513
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "den-pool-east",
+   "text": "The pool the game map colours green.",
+   "applies_to": {
+    "box": [
+     1442,
+     1548,
+     1460,
+     1577
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "plain-channels",
+   "text": "The dark channels in the three north camps, near (816,575), (816,830) and (1008,830), are under about 1 yalm deep and people wade them. The game map shows plain ground, so they are plain floor. The small puddles in the camps too.",
+   "applies_to": {
+    "box": [
+     796,
+     540,
+     1022,
+     868
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "huts",
+   "text": "The five round ledges are the walls of closed tower huts, about 4 yalm high: (892,1357), (1238,1256), (1297,1442), (1391,1441), (862,1455). The game map draws none. The low feet of the smaller huts have no line. The square at (1073,1759) is a tall block in the south camp.",
+   "applies_to": {
+    "box": [
+     850,
+     1244,
+     1404,
+     1768
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gate-huts",
+   "text": "The game map draws a small closed shape at the mouth of the way south, here and at (1190,1495). People walk through both, so the floor is open and plain; the shape is a landmark for you.",
+   "applies_to": {
+    "box": [
+     904,
+     1482,
+     938,
+     1506
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   },
+   "outputs": {
+    "drawing.svg": "93e9f6a43297c5b962e380ee1114827a0cd03eb5"
+   }
+  }
+ ]
+}
