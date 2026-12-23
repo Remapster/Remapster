@@ -16,13 +16,14 @@ from .imgio import write_npz
 from .params import cell_u2
 
 DIRS = ((-1, 0), (0, 1), (1, 0), (0, -1))   # Recast directions: (di, dj) for 0 -x, 1 +n, 2 +x, 3 -n
+SEEDS = frozenset('_m@es')      # the kinds of box that seed the flood; a set, for '' is in every string
 
 
 @dataclass(frozen=True)
 class Box:
     """A trigger box in world axes (h up): centre, size (along x, up, along n) and rotation about the vertical."""
     id: str
-    kind: str          # '_' door, 'z' zone line, 'm' sub-area, '@' lift, 'e' event, 's' extra seed
+    kind: str          # '_' door, 'z' zone line, 'm' sub-area, '@' lift, 'e' event, 's' extra seed, '' no name
     x: float
     n: float
     h: float
@@ -349,7 +350,7 @@ def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True):
                 stop[box_spans(s, b, grow=0.0, mask=ok, geo=geo)] = True
         seeds = []
         for b in boxes:
-            if b.kind in '_m@es':
+            if b.kind in SEEDS:
                 sp = box_spans(s, b, mask=ok, geo=geo)
                 seeds.append(sp)
                 seeds_info.append({'id': b.id, 'kind': b.kind, 'spans': int(len(sp)),

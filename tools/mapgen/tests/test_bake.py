@@ -89,6 +89,18 @@ class FloodTests(unittest.TestCase):
         self.assertEqual(spans_at(b, 35, 3)[1], [True])
         self.assertEqual(b.read_json('nav', 'reach.json')['main']['fallback'], 'zone lines seed')
 
+    def test_a_box_with_no_name_seeds_nothing(self):
+        # as in zone 116: the only box besides the zone line has no name, and lies in a closed corner
+        s = Soup().floor(0, 0, 40, 6, 0).wall(6, 0, 6, 6, 0, 4)
+        nameless = box('', 3, 3, 0, 1, 1, 1)
+        nameless.id = ''
+        b = run(self.root, s, [nameless, box('z', 21, 3, 1, 2, 4, 8, bid='z0')], stages=('bake', 'reach'))
+        main = b.read_json('nav', 'reach.json')['main']
+        self.assertEqual([x['id'] for x in main['seeds']], ['z0'])
+        self.assertEqual(main['fallback'], 'zone lines seed')
+        self.assertEqual(spans_at(b, 35, 3)[1], [True])
+        self.assertEqual(spans_at(b, 3, 3)[1], [False])
+
     def test_water_beside_street_not_reached_or_crossed(self):
         s = Soup().floor(0, 0, 10, 30, 0).floor(10, 0, 20, 30, 0, terrain=9).floor(20, 0, 30, 30, 0)
         b = run(self.root, s, [box('e', 5, 5, 1)])

@@ -117,6 +117,18 @@ class Unchanged(Base):
         self.change('z = 3\n', f'Files move again\n\n{MADE.SAME}', 180)
         self.assertEqual(self.late(), ['changed frame.py'])                # the real change is still there
 
+    def test_changed_in_some_zones(self):
+        for i, (line, late) in enumerate([
+                (f'{MADE.ONLY} 90 9001', False), (f'{MADE.ONLY} 900', True), (f'{MADE.ONLY} 105 900 916', True),
+                (MADE.ONLY, True), (f'{MADE.ONLY} 105, 116', True)]):        # no zones, or not as the line is written: all
+            with self.subTest(line=line):
+                with mock.patch.object(MADE, '__file__', os.path.join(self.code, 'made.py')):
+                    MADE.record(self.b, 'data', MADE.data_files(self.b))
+                self.change(f'n = {i}\n', f'A box less\n\n{line}\n\nCo-Authored-By: x <x@x>', 60 * (i + 1))
+                self.assertEqual(self.late(), ['changed frame.py'] if late else [])
+        self.change('n = 9\n', f'Another zone\n\n{MADE.ONLY} 105', 600)
+        self.assertEqual(self.late(), ['changed frame.py'])                # the change before it is still there
+
     def test_the_composed_map(self):
         place = types.SimpleNamespace(base=self.root)
         was = XR.code_time(place, ['code/compose.py'])
