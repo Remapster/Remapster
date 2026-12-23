@@ -68,7 +68,7 @@ class InkTests(unittest.TestCase):
         self.assertRegex(self.reach()[0], '^reach: OK: .*no way closed by the ink$')
 
     def test_without_a_finished_map_the_lines_count_as_wide_as_their_ink(self):
-        self.draw(4.5)
+        self.draw(4.2)
         text = self.reach()
         self.assertIn('NOT OK, 1 problem: the ink closes a way', text[0])
         self.assertTrue(any('judged by the width each line gets' in x and '--preview' in x for x in text))

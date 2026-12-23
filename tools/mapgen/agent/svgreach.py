@@ -32,7 +32,7 @@ free, is not reachable either, whatever the flood says: a wall shuts it. In a zo
 other maps that brief.md lists are ways in too: floor that joins one is no island, an exit on it is not cut off, and a
 way with no drawn floor at it is named.
 
-reach, the finished ink (2026-12-23). A wall is drawn as a thin line and inked about 4 px wide, and the decorator adds more, so
+reach, the finished ink (2026-12-23). A wall is drawn as a thin line and inked 2 to 5 px wide, and the decorator adds more, so
 a way can be open in the drawing and closed on the map. reach looks at the finished map (--map, else preview/map.svg when
 it is newer than the drawing, else the map.svg beside it) for every place on the reached floor where the ink runs from
 side to side, up to 20 px wide; without a finished map each line counts as wide as its class is inked. Closed by walls or
@@ -478,7 +478,8 @@ DEEP = 9.0                  # px: ink wider than twice this is not looked throug
 WIDE = 20.0                 # px: a place wider than this is no narrow way
 AROUND = 14.0               # px round a closed spot where another way past it counts
 STROKE = {'wall_built': 3.0, 'building': 3.0}                   # px, the drawing's own lines without a finished map
-NATURAL = 4.0               # px, the middle width of a natural wall's ink
+NATURAL = 3.0               # px, the middle width of a natural wall's ink
+HAIR = 4.0                  # px: a gap this narrow, with another way round, is two line ends that nearly meet
 BESIDE = 3.5                # px: a wall drawn this near along an edge closes it on purpose
 FIRST = 8                   # walls that cut a data floor piece, in the verdict's line
 STRIP = 400.0               # px²: floor cut off that is smaller than this is a strip between two lines, no way on
@@ -672,7 +673,7 @@ def shut_ways(d, open_, masks, ras):
             if all(math.dist(o['at'], x['at']) > (8 if x['by'] == by else 14) for x in out):
                 cut = o['cuts_px2']
                 out.append({**o, 'by': by, 'why_not': 'strip' if cut and cut < STRIP else
-                            'hair' if not cut and o['width_px'] <= NATURAL else None})
+                            'hair' if not cut and o['width_px'] <= HAIR else None})
     return out
 
 
@@ -696,7 +697,7 @@ def closed_joints(d, ink, ras):
             if free.geom_type == 'MultiLineString':
                 free = shapely.line_merge(free)
             for ln in getattr(free, 'geoms', [free]):
-                if ln.geom_type != 'LineString' or not NATURAL < ln.length <= WIDE or \
+                if ln.geom_type != 'LineString' or not HAIR < ln.length <= WIDE or \
                         ln.intersection(solid).length > 0.95 * ln.length:
                     continue
                 n = max(int(ln.length * k), 2)

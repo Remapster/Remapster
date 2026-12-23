@@ -1628,7 +1628,7 @@ Asked for by Akaden after the benchmark of 2026-12-23. Nothing is refused, and e
 
 **Helps.** `svgq -h` and `measure -h` have a line a command. `svgq COMMAND -h` says how that one works, `svgq help` everything.
 
-**The finished ink.** `svgq reach` also looks at the finished map for ways the ink closes, because a wall drawn as a thin line is inked about 4 px wide: on 126, 121 and 248 it said OK where a way was shut on the map. Closed by walls or the outline of a building, a way is a problem; closed only by something drawn on the floor, it is named to look at. It takes `preview/map.svg` when that is newer than the drawing, else the `map.svg` beside it, else the width each line gets.
+**The finished ink.** `svgq reach` also looks at the finished map for ways the ink closes, because a wall drawn as a thin line is inked 2 to 5 px wide: on 126, 121 and 248 it said OK where a way was shut on the map. Closed by walls or the outline of a building, a way is a problem; closed only by something drawn on the floor, it is named to look at. It takes `preview/map.svg` when that is newer than the drawing, else the `map.svg` beside it, else the width each line gets.
 
 **Meant.** An entry of `handoff.json` may have `"meant": true` beside an `applies_to` with a `box` or a `feature`. What reach finds there is then listed as meant, with the entry's id, and does not count in its verdict. The brief and `round.json` pass the mark on.
 
