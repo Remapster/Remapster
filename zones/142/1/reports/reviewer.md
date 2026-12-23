@@ -1,15 +1,16 @@
-# Review r0 of 142/1, Yughott Grotto
+# Review of 142/1, Yughott Grotto, after the zone review
 
-All 21 cells were looked at. The ways are open, the three exits are reached, and walls and pillars agree with the data and the game map. One low finding, for compose: four spur tips where two walls meet have cut ends.
+The 17 cells of this review were looked at. F002 and F003 are fixed: twelve rocks have closed ledges and a rock fill. F001, low and for compose, is still open. There is no new finding.
 
 ## Unsure
 
-- **The two pools look different.** The west pool is a pond, because the game map has a faint darker patch there. The east pool near (1278, 911) has the same dark surface in the texture map, but the game map shows plain ground, so it is drawn as floor. That follows the style guide, and it is no finding. An editor may want both alike.
-- **The floor has one tone.** The caves climb about 28 yalms from the west to the north east. The tone's smallest span is 120 yalms (`mg tone`), so the difference hardly shows. I took this as the rule for a map with little height.
-- **The ridge line in the great cave** (ledge-t0e864) is not on the game map. The height map shows the ridge there, so I left it.
+- **Same look as map 142/2.** This folder shows map 1 only, so I could not compare the rocks with those of map 2. I judged them by the text of F002 and F003.
+- **Slivers of floor inside the ledges.** Up to about 1.5 px show between fill and line, because the fill lies over the line and the line is uneven. I took them as too small to raise.
+- **The two pools still look different.** The west one is a pond, the east one near (1278, 911) plain floor, as the game map has it. An editor may want both alike.
+- **The floor has one tone**, though the caves climb about 28 yalms. I took this as the rule for a map with little height.
 
 ## What the tools flagged
 
-- lint: the two free ends of ledge-t0e864 are right, because people walk round the ridge.
-- drops: 14 spots beside walked floor, each at most 3 yalms long and 2.7 yalms high. I did not zoom in on each one. In the pictures of the cells they lie at the edge of rock or on small bumps, and no longer ledge is missing.
-- reach, doors, labels, leaders and decor-check are clean.
+- reach: twelve islands, all of them the insides of the new ledges. The three exits are reached.
+- drops: the same 14 short spots as in the last review, at most 2.7 yalms high. I did not zoom in on each one.
+- lint, doors, labels, leaders and decor-check are clean.
