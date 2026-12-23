@@ -292,8 +292,8 @@ class StandIn(Folder):
                 mock.patch.object(ctypes, 'WinDLL', lambda name, **kw: dlls[name], create=True):
             self.w.__spec__.loader.exec_module(self.w)
         self.nt = dlls['ntdll']
-        self.put(reading=open, updating=lambda p: open(p, 'r+'), remove=os.remove, replace=os.replace, grab=lambda fh, wait=True: True,
-                 let_go=lambda fh: None, started=lambda pid: '77', _job=lambda name=None: 1, _end_job=lambda job: None)
+        self.put(**{n: getattr(osys, n) for n in ('reading', 'updating', 'remove', 'replace')},         # this system's own
+                 grab=lambda fh, wait=True: True, let_go=lambda fh: None, started=lambda pid: '77', _job=lambda name=None: 1, _end_job=lambda job: None)
 
     def put(self, **stubs):
         for name, stub in stubs.items():
@@ -316,7 +316,7 @@ class StandIn(Folder):
         def refused(path):
             if path == self.path('ticket'):
                 raise PermissionError(13, 'in use')
-            os.remove(path)
+            osys.remove(path)
         self.assertEqual(self.session(0), ('0\n', None))
         self.assertEqual(self.session(3), ('3\n', '{"session": true}'))          # kept for its retry
         self.assertEqual(self.session(0, remove=refused), ('0\n', ''))           # says nothing: the next look clears it
