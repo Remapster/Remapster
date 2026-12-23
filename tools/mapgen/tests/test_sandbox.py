@@ -550,7 +550,8 @@ class AgentInTests(Sandbox):
         script(os.path.join(here, 'run'), ('' if osys.WINDOWS else f'PATH="{here}:$PATH"\n') +
                f'. "{sh_path(TC.REPO, "tools", "mapgen", "gitbash.sh")}"\nexec "{sh_path(sys.executable)}" -c \'{show}\' "$@"')
         same = ['/>', '</g>', '<circle id="a" cx="1"/>', '{"op": "cut", "why": "a\'s $HOME `x`"}', 'walls:all,height', 'a+b', '', '/2', '//',
-                'label.offset=[40,-12]', '--box=/a_b', 'two\nlines \\ "q"', 'é – 日本', '--at', '-8', '--text=</g>', '/q9/x', 'C:\\a\\b']
+                'label.offset=[40,-12]', '--box=/a_b', 'two\nlines \\ "q"', 'é – 日本', '--at', '-8', '--text=</g>', '/q9/x', 'C:\\a\\b',
+                '--why=/tmp/x: wrong?', '/tmp/a: is "this" <b>?', '/tmp/a\nand b', '/tmp/a|b', '--text=/tmp/*', '/c/x: wrong?', '--why=/c/x\nno more']
         paths = ['/tmp/x y.svg', '--into=/tmp/é.svg', '/dev/null']
         r = subprocess.run([*SH, os.path.join(here, 'run'), *same, *paths], capture_output=True, text=True, encoding='utf-8', stdin=subprocess.DEVNULL)
         got = json.loads(r.stdout or 'null') or self.fail(r.stderr)
