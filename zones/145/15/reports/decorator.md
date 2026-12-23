@@ -1,6 +1,6 @@
-# Decorator, Giddeus 145/15, r0
+# Decorator, Giddeus 145/15, r1
 
-There were no remarks and no findings.
+There were no remarks, and no findings for the decorator. In r1 the cartographer took out the short way north of the east chamber (F001). None of the decor touches it, so decor and labels are unchanged since r0.
 
 - **Water**: none. The brief and the data show no water.
 - **Landmarks**: none. The game map draws only the passages and chambers.
@@ -9,6 +9,5 @@ There were no remarks and no findings.
 
 ## Unsure
 
-- The short way north of the east chamber reads as an open passage. See `north-stub-reads-as-passage` in the handoff.
 - The baskets, pots and rock stand a few px off their true place, to keep clear of the wall. See `chamber-decor-moved-in`.
 - The grass tufts in the round caves and the walkable rock at (948, 879) are left out, as the game map leaves them out and they explain nothing.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7d84adb108cf6f79cd6759e1f06c9497e05eb0cb",
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   }
   }
  ],
  "handoff": [
@@ -53,25 +66,6 @@
     ]
    },
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "north-stub-reads-as-passage",
-   "text": "In the finished map the short way north of the east chamber looks like an open passage with its end cut off. The game map does not draw it and nobody gets in. Please decide whether it should stay.",
-   "applies_to": {
-    "box": [
-     856,
-     764,
-     872,
-     784
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
