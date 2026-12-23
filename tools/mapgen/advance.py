@@ -135,6 +135,15 @@ def _committing(repo):
         yield
 
 
+def _git_lock(repo, text):
+    """The lock that git's words name, when it is there and in git's own folder (a worktree has two), or None: a commit hook may
+    name a file such as uv.lock."""
+    real = lambda p: os.path.normcase(os.path.realpath(os.path.join(repo, p)))
+    own = [real(p) for p in _git(repo, 'rev-parse', '--absolute-git-dir', '--git-common-dir', check=False).stdout.splitlines() if p]
+    return next((p for p in re.findall(r"'([^'\n]+\.lock)'", text)
+                 if os.path.exists(os.path.join(repo, p)) and any(real(p).startswith(d + os.sep) for d in own)), None)
+
+
 def _git_write(repo, *args, env=None):
     """git add or commit, again while another git holds one of the checkout's locks. Stop with git's words, and
     with what to do about a lock that stays."""
@@ -143,10 +152,10 @@ def _git_write(repo, *args, env=None):
         if not p.returncode:
             return
         if not left or '.lock' not in p.stderr:
-            held = re.search(r"'([^'\n]+\.lock)'", p.stderr)
+            held = _git_lock(repo, p.stderr)
             said = f'git {args[0]} failed, nothing committed: '
-            if held and os.path.exists(held[1]):
-                said += f'{held[1]} is still there, and a git that was killed leaves it behind. When no git is at work in ' \
+            if held:
+                said += f'{held} is still there, and a git that was killed leaves it behind. When no git is at work in ' \
                         'this checkout, delete that file and run this again. git said:\n'
             raise Stop(said + (p.stderr or p.stdout).strip())
         time.sleep(GIT_WAIT)
