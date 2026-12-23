@@ -17,6 +17,8 @@ from tools.mapgen.params import DEFAULTS
 from tools.mapgen.tests import synth
 from tools.mapgen.tests.soup import HAVE_RECAST
 
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+
 HAVE_CLIENT = os.path.exists(os.path.join(DEFAULT_ROOT, 'VTABLE.DAT'))
 HAVE_RSVG = shutil.which('rsvg-convert') is not None
 
@@ -390,7 +392,7 @@ class OrnamentFileTests(unittest.TestCase):
         import subprocess
         r = subprocess.run([sys.executable, '-I', 'tools/ornaments/validate.py',
                             'zones/245/0/ornaments.json', 'docs/ornaments/examples/theme-default.json'],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, cwd=REPO)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 

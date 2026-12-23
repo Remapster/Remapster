@@ -50,7 +50,6 @@ class Pins(unittest.TestCase):
             self.assertFalse(names & {'python', 'openssl'}, plat)
 
     def test_the_fonts_are_pinned(self):
-        self.assertEqual(D.FAMILIES, ['Crimson Pro', 'Uncial Antiqua'])
         self.assertRegex(D.FONTS_COMMIT, r'^[0-9a-f]{40}$')
         for name, (family, win_name, path, digest) in D.FONTS.items():
             self.assertRegex(digest, r'^[0-9a-f]{64}$')

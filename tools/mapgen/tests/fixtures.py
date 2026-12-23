@@ -28,14 +28,14 @@ def poly_d(x0, y0, x1, y1):
 GRID = 1024
 
 
-def heights(b, level, *parts, name=None):
-    """A level height map (or, with name, a layer's) holding each (box, yalm or f(u, v)) on NaN, later ones on top."""
+def heights(b, level, *parts):
+    """A level height map holding each (box, yalm or f(u, v)) on NaN, later ones on top."""
     v, u = (np.mgrid[0:GRID, 0:GRID] + 0.5) * 512 / GRID
     h = np.full((GRID, GRID), np.nan, np.float32)
     for (x0, y0, x1, y1), z in parts:
         m = (u >= x0) & (u <= x1) & (v >= y0) & (v <= y1)
         h[m] = z(u, v)[m] if callable(z) else z
-    imgio.write_height(b.extract if name else b.zone, f'heightmap.{name or f"L{level}"}', h, {'level': level})
+    imgio.write_height(b.zone, f'heightmap.L{level}', h, {'level': level})
 
 
 def make_map(root):

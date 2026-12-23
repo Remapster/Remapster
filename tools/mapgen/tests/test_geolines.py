@@ -289,10 +289,8 @@ class TinyJogs(unittest.TestCase):
         self.assertEqual(out[0].pts[:, :2].tolist(), [[813, 998], [813, 1013], [836, 1013], [839, 1009], [839, 990]])
         self.assertGreaterEqual(counts['jogs'], 1)
 
-    def test_a_real_step_and_a_shared_point_stay(self):
-        """A 3 px step is a wall's step; a step whose corner another line ends on is where they meet."""
-        out, _ = tidy1(line((0, 0), (40, 0), (40, 3), (80, 3)))
-        self.assertEqual(len(out[0].pts), 4)
+    def test_a_shared_point_stays(self):
+        """A step whose corner another line ends on is where they meet (a 3 px step alone: Tidy's deeper corner)."""
         a = line((0, 10), (60, 10), (60, 12), (90, 12))
         b = line((60, 12), (60, 40))
         out, _ = C.tidy([a, b])

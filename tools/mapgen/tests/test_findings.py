@@ -633,7 +633,7 @@ class OddOutput(unittest.TestCase):
         self.assertNotIn('earlier_run', json.dumps(doc))
         self.assertEqual(doc['rounds'][0]['coverage'], {'H-9': 'quay'})               # kept, but not sent to the agents
         self.assertNotIn('quay', json.dumps(F.for_agents(doc)))
-        self.assertEqual(F.problems(F.for_agents(doc)) if hasattr(F, 'problems') else [], [])
+        self.assertEqual(F.problems(F.for_agents(doc)), [])
 
 
 if __name__ == '__main__':

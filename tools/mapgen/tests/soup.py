@@ -105,7 +105,7 @@ def make_bundle(root, soup, boxes=(), **params):
     return b, FakeClient(list(boxes))
 
 
-def run(root, soup, boxes=(), settings=None, stages=('bake', 'reach', 'walkable'), **params):
+def run(root, soup, boxes=(), stages=('bake', 'reach', 'walkable'), **params):
     """Bake, flood and the later stages named in `stages` (features, walkable, heights) on a synthetic
     soup. Returns the bundle."""
     from tools.mapgen import features, heights, walkable
@@ -113,7 +113,7 @@ def run(root, soup, boxes=(), settings=None, stages=('bake', 'reach', 'walkable'
     if 'bake' in stages:
         bake.build(b)
     if 'reach' in stages:
-        reach.build(b, client, settings or {})
+        reach.build(b, client, {})
     if 'features' in stages:
         features.build(b, client, write_repo=False)
     if 'walkable' in stages:

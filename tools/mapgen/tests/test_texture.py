@@ -262,10 +262,6 @@ class RenderTests(unittest.TestCase):
         self.assertTrue(texture.Drawing([], {}, FRAME, ctx).empty((0.0, 0.0, 512.0), 64))
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 def _have_client():
     from tools.gatherers.dat import DEFAULT_ROOT
     return os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll'))
@@ -410,3 +406,7 @@ class LowerJeunoTextureMapTests(unittest.TestCase):
         gaps = np.diff(dist[rises]) * 1.25                   # yalm along the profile
         self.assertLess(np.std(gaps) / np.mean(gaps), 0.15)   # periodic
         self.assertTrue(0.6 < np.mean(gaps) < 1.4)
+
+
+if __name__ == '__main__':
+    unittest.main()

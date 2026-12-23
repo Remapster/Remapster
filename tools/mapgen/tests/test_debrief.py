@@ -37,6 +37,15 @@ def until(ok, s=60):
         time.sleep(0.01)
 
 
+def clock(test):
+    """A run's name is the second it began (SN.now): a clock the test moves on (`test.ahead += 1.1`) where it would
+    otherwise wait for the next second."""
+    test.ahead = 0.0
+    p = mock.patch.object(SN, 'now', side_effect=lambda: SN.stamp(time.time() + test.ahead))
+    p.start()
+    test.addCleanup(p.stop)
+
+
 class Base(TR.Base):
     def setUp(self):
         super().setUp()
@@ -161,6 +170,7 @@ class Ended(Base):
         self.assertEqual(([len(self.history(x)) for x in S.ORDER], len(self.issues()), self.asked('surveyor')), ([1] * 4, 1, 1), out)
 
     def test_a_broken_one_is_tried_again_before_the_next_run(self):
+        clock(self)
         for again, want in ((True, 0), (False, 1)):
             with self.subTest(again):
                 self.review(1)
@@ -176,7 +186,7 @@ class Ended(Base):
                         raise ValueError('a bug')
                     return real(*a)
                 run = SN.load(self.b)['started']
-                time.sleep(1.1)                                         # a run's name is the second it began
+                self.ahead += 1.1                                       # a run's name is the second it began
                 with mock.patch.object(D, 'known', known):
                     code, text = self.go()
                 self.assertEqual((code, self.ran()), (0, ['reviewer1']), text)
@@ -185,7 +195,7 @@ class Ended(Base):
                 self.assertEqual([x['run'] == run for x in self.issues()[n:]], [True, False] if again else [False])
                 self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
                 ops.fresh(self.b, 'Akaden', self.root)
-                time.sleep(1.1)
+                self.ahead += 1.1
 
     def test_a_run_that_ended_well_is_no_failed_one(self):
         """Its debrief broke when it had failed, and again at its end before it had begun."""
@@ -389,6 +399,7 @@ class Failed(Base):
         self.assertIn('walls.svg had no south wall', [x['what'] for x in self.issues()[1]['issues']])
 
     def test_a_kill_between_writing_and_noting_loses_nothing(self):
+        clock(self)
         for name in ('_commit', 'add_issues', 'step'):
             with self.subTest(name):
                 self.settings(agentRetries=0)
@@ -412,7 +423,7 @@ class Failed(Base):
                 self.assertEqual([x['part'] for x in SN.load(self.b)['steps'] if x['step'] == 'debrief'], [1, 2])
                 self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
                 ops.fresh(self.b, 'Akaden', self.root)
-                time.sleep(1.1)                                         # a run's name is the second it began
+                self.ahead += 1.1                                       # a run's name is the second it began
 
     def test_an_ordinary_decision_is_not_critical(self):
         SN.ensure(self.b, self.root)
@@ -546,6 +557,7 @@ class Zone(TZ.Zone):
         U.Fake.asked.clear()
 
     def test_one_entry_for_the_zone_after_its_review(self):
+        clock(self)
         self.zone_says(1, [TZ.on('900/1', TZ.MED)])
         self.can('reviewer', 2, 1, **{'review-delta.json': json.dumps(TV.delta(changes=TR.FIXED))})
         self.zone_says(2, changes=[{'id': 'F001', 'status': 'fixed', 'why': 'they meet'}])
@@ -571,7 +583,7 @@ class Zone(TZ.Zone):
         self.can('reviewer', 1, 2, **{'review-delta.json': json.dumps(TV.delta(remarks={'cartographer:gate': 'followed'}))})
         self.zone_says(1)
         self.launched = []
-        time.sleep(1.1)                                                 # a run's name is the second it began
+        self.ahead += 1.1                                               # a run's name is the second it began
         self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
         self.assertEqual(self.launched[:3], ['900/2:cartographer1', '900/2:decorator1', '900/2:reviewer1'])
         self.assertEqual(self.launched[3:], ['900:zone-reviewer1'] if before else [])
@@ -697,13 +709,14 @@ class Zone(TZ.Zone):
         self.assertEqual(max(U.Fake.asked.values()), 1)
 
     def test_and_before_the_next_zone_run(self):
+        clock(self)
         self.zone_says(1)
         with mock.patch.object(D, 'known', side_effect=ValueError('a bug')):
             self.assertEqual(self.zone(), 0)
         run = ZR.load(self.z)['started']
         N.add_note(self.map(2), 'cartographer', {'id': 'gate', 'by': 'Akaden', 'kind': 'note', 'why': 'x', 'text': 'Open.'})
         self.can('reviewer', 1, 2, **{'review-delta.json': json.dumps(TV.delta(remarks={'cartographer:gate': 'followed'}))})
-        time.sleep(1.1)
+        self.ahead += 1.1
         self.assertEqual(self.zone(), 0, '\n'.join(self.lines))
         got = H.issues('900', self.root)
         self.assertEqual([(x['run'] == run, x['outcome'], x['maps']) for x in got],
