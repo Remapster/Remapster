@@ -1,5 +1,7 @@
 """SPEC 34: the history, the debrief at the end of a run and after a failed one, what brings a finished map back, and setup's
 record, with fake agents; the copy of a claude session with a stand-in for claude."""
+import contextlib
+import io
 import json
 import ntpath
 import os
@@ -439,12 +441,20 @@ class Failed(Base):
         self.assertEqual(self.go()[0], 1)
         self.assertEqual((self.issues(), self.asked('surveyor')), ([], 0))
 
+    def next(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            cli.print_next(self.b)
+        return out.getvalue()
+
     def test_a_run_that_will_not_go_on_is_closed(self):
         self.can('surveyor', 1, exit='1', **{'reply.txt': 'Not logged in', 'trim.json': TR.TRIM})
         self.assertEqual(self.go()[0], 1)
         out = []
+        U.stop(self.b)
+        self.assertIn('stopped on purpose', self.next())
         D.close(self.b, out)
         self.assertTrue(D.closed(self.b), out)
+        self.assertNotIn('goes on', self.next())
         self.assertEqual(len(self.issues()), 1)
         os.remove(os.path.join(self.canned.name, 'surveyor-r0', 'exit'))
         self.review(1)
@@ -594,8 +604,11 @@ class Zone(TZ.Zone):
         self.assertEqual(SN.load(self.map(1))['debrief']['state'], 'due')
         self.assertTrue(D.zone_open(self.map(2)))
         self.assertEqual(self.zone(), 1)                                # the same failure with more tries: the next part
+        ZR.stop('900', self.root)
+        self.assertEqual(ZR.status('900', self.root)[-1], 'the run was stopped on purpose; `mapgen run 900` goes on')
         out = ZR.close('900', self.root)
         self.assertTrue(all(D.closed(b) for b in (self.map(1), self.map(2), self.z)), out)
+        self.assertEqual(ZR.status('900', self.root)[-1], 'its run is closed; `mapgen run 900` begins a new one')
         self.assertFalse(D.zone_open(self.map(2)))
 
     def sent_back(self, k):
