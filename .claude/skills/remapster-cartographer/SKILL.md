@@ -70,10 +70,10 @@ Each piece sits in its area group and names its drawing layer:
 
 | `data-layer` | holds | class |
 |---|---|---|
-| `floor-L0`, `floor-L1`, ... | the floor of each level | `rm-f-floor_built` or `rm-f-floor_field`, by the ground; `rm-f-paper` for a covered way through rock |
+| `floor-L0`, `floor-L1`, ... | the floor of each level | `rm-f-floor_built` or `rm-f-floor_field`, by the ground; `rm-f-paper` for a covered way |
 | `context` | floor past the exits and passages | the same |
 | `interiors` | room outlines, with `data-sub-area` | `rm-s-detail` |
-| `walls` | walls, ledges and edges | `rm-s-wall_built` or `rm-s-wall`, by the ground; `rm-s-water_edge`; `rm-s-detail` for the sides of a covered way |
+| `walls` | walls, ledges and edges | `rm-s-wall_built` or `rm-s-wall`, by the ground; `rm-s-water_edge`; `rm-s-trail` for the two sides of a covered way, dashed |
 | `walls-hidden` | walls that run on under a bridge; compose dashes them | as for `walls` |
 
 - Only `path`, `polygon`, `polyline`, `line`, `rect`, `circle` and `ellipse`, with classes from `tokens.css`. No text, images, transforms or inline styles.

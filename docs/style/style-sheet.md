@@ -21,7 +21,7 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 | detail | 1.5 px | ink_deco | round, round | fine lines inside stencils |
 | grid | 2 px | grid `#ae8259` | butt | the lettered grid |
 | leader | 2 px | label `#6e4523` | butt | label leader lines |
-| trail | 2 px dashed 7/5, 60% | ink_deco | butt | trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band) and every other dashed line |
+| trail | 2 px dashed 7/5, 60% | ink_deco | butt | the two sides of a covered way, and any single dashed line. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a band of `floor_built` instead |
 
 How I measured: dark runs across the lines in fixed boxes. Castle Oztroja's walls are 4 px in 70% of the runs; Southern San d'Oria's walls and building outlines are mostly 3 px; leaders and grid lines are 2 px in 97% of runs. Field coasts (Valkurm Dunes) spread from 2 to 6 px, most often 3-4 px, because they are drawn by hand.
 

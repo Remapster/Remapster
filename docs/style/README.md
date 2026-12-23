@@ -5,6 +5,7 @@ Remapster is moving to SVG maps generated from the game's own data. Scripts prod
 | file | what it is |
 |---|---|
 | [`preview.png`](../../assets/style/preview.png) | **Look at this first.** Every colour, line weight, fill, pattern, label size and stencil on one sheet, next to crops of the hand-drawn maps. |
+| [`reference.html`](reference.html) | The style guide to look at: every criterion with example drawings, and the catalog of the classes. Generated from the guide and the tokens by [`reference.py`](../../tools/style/reference.py); open it in a browser. |
 | [`style-sheet.md`](style-sheet.md) | Where the values come from: line weights, palette, fills, shading, labels, layers, stencils. The rules on how a map looks are in the [style guide](../../.claude/skills/remapster-style-guide/SKILL.md). |
 | [`tokens.json`](../../assets/style/tokens.json) | The same rules as data. Scripts read this; it is the one place to change a value. |
 | [`tokens.css`](../../assets/style/tokens.css) | CSS classes built from the tokens (`rm-s-*`, `rm-m-*`, `rm-f-*`, `rm-c-*`, `rm-t-*`). Generated. |

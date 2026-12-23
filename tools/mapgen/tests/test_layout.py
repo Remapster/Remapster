@@ -153,6 +153,7 @@ class LayoutTests(Files):
         self.assertEqual((root.get('width'), root.get('height'), root.get('viewBox')), ('2048', '2048', '0 0 2048 2048'))
         self.assertEqual({LY.local(e) for e in root.iter()}, {'svg', 'defs', 'style', 'g'})
         self.assertIn('.rm-s-wall_built{', text)
+        self.assertIn('.rm-s-trail{', text)                                      # the sides of a covered way
         self.assertNotIn('rm-m-', text)
         self.assertEqual(SR.read_drawing(self.write(text), TC.REPO).errors, [])
         self.assertEqual(LY.areas_of(root), [('room-454', 'Room 454')])

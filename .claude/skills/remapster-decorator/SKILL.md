@@ -65,7 +65,7 @@ In a zone with several maps your data and pictures show your map only. `--of zon
 
 Put each thing in the group of its area and name its drawing layer: `water`, `landmarks` or `decorations`.
 
-- Classes only from `tokens.css`, for dashes too. No inline styles, no floor or wall classes, and no id the drawing uses.
+- Classes only from `tokens.css`, for dashes too. No inline styles, no floor or wall classes but `rm-f-floor_built` for a road in the open (L-05), and no id the drawing uses.
 - A stencil is `<use href="#rm-tower" x=".." y=".." width=".." height=".."/>`. Width and height are its `size_px`; x and y are the position minus its `anchor_px`.
 - **Water**: `brief.md` lists all that shows from above. Draw it within `water.webp`; it may run under its shore line. compose fades open sea.
 - **Rooms** are empty when you get them; draw something in one where that helps.

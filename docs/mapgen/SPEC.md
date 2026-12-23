@@ -363,7 +363,7 @@ The rules are in the style guide (`common.md`, "Walls"; `city.md` for the long s
 - write anything other than its outputs and its scratch files.
 
 **Amended for attempt 3.**
-- The game map as the composition, the fitted walls of a street, sunken channels and thin buildings are in the style guide.
+- The game map as the composition, the fitted walls of a street, sunken channels and thin things such as fences are in the style guide.
 - **Hidden walls under bridges** go in `walls-hidden`, drawn all the way across.
 
 **Amended for attempt 4** (the attempt-3 report's ranked fixes; the rules of attempt 3 stand).
@@ -564,7 +564,7 @@ The `.art` copy-through and the hide hook are kept from v1 9.4, unchanged, and s
 - A map with no `drawing.svg` is skipped, so ~~`all`~~ `setup` and `regress` still run on every map; `check` then reports no `map.svg` and passes its SVG gate.
 - `map.png` is rendered at the frame's grid beside `map.svg` and ignored by git. The preview is rendered at 4096 px, and its shading is worked out on at most 4096 px too (2026-12-21); the final map uses the whole height grid, 8192 px on large fields.
 - **Speed** (2026-12-21). `compose` works inside the floor's window and in parts of 512 px side by side, and keeps grey images as grey PNGs of just that window. The picture is the same to the pixel on all 18 finished maps.
-- **A covered passage** (walkable, under rock, as 240's two): a floor piece on `floor-L<k>` with the class `rm-f-paper`, the land's colour, and its sides on `walls` as `rm-s-detail`. It is still floor to `reach`.
+- **A covered passage** (walkable, under rock, as 240's two): a floor piece on `floor-L<k>` with the class `rm-f-paper`, the land's colour, and its sides on `walls` as ~~`rm-s-detail`~~ `rm-s-trail`, two dashed lines (2026-12-23, section 37). It is still floor to `reach`.
 - Labels: `\n` always breaks a line, then each line wraps at `wrap`. A leader runs from the anchor through its `points` to the side of the text block (`attach`, or the nearest side), straight, as an elbow (level into the text) or as a curve, with the `start` mark. The agent's labels go into the ornament file's `generated` section without their `note`; with no ornament file they are drawn only.
 - The run's facts (what was carried over, dangling hidden ids, tone regions, ramps, shapes) go to `compose/compose.json` in the map's run folder (`preview.json` for a preview).
 
@@ -1523,9 +1523,14 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 **What else follows from the guide:**
 - An exit's label has no second line. The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
 - A covered way (`rm-f-paper` on a floor layer) is floor to every tool, but compose puts no height tone and no hillshade on it.
+- Its sides are dashed, `rm-s-trail` on `walls` (Akaden, 2026-12-23; thin solid lines before). They bound water there like any wall. In the decor `rm-s-trail` bounds nothing, as before.
+- Not in compose yet: a darker natural ground with a soft inner edge (F-01), and a shadow where floors side by side differ clearly in height (H-06, proposed).
+- A road in the open is a filled band of `rm-f-floor_built` in the decor (Spalose, 2026-12-23), no longer two dashed lines. It is a decoration: no tool takes it for floor.
 - The brief says city, world, dungeon or battlefield, and what most walls there are. Only a city has "streets".
 - The share of walls along the main directions (L12) is asked of a city only.
 - The decorator's classes leave out `edge_glow` and `mountain_wash`, which are the stencils', unless the map's decor has them from before.
+
+**Ids and the reference page** (2026-12-23). Every criterion has an id (W-05), and the guide repeats the values of the classes it names. `tools/style/reference.py` makes `docs/style/reference.html` from the guide, the tokens and its own example drawings (`tools/style/reference_pics.py`): the page the editors look at. No role gets it. The script stops when a value in the guide is not that of the tokens, and `tests/test_reference.py` fails while the page is out of date.
 
 ## 38. What differs between systems: `osys.py`
 
