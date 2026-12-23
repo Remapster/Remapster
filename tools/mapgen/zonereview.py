@@ -18,6 +18,7 @@ import shutil
 import time
 
 from . import advance as A
+from . import artifacts as AF
 from . import findings as F
 from . import history as H
 from . import layout as LY
@@ -235,10 +236,10 @@ def build(z, maps, left, at, repo='.', pin=True, **entry):
     out/, scratch/ and views/ stays, its last review-delta.json goes to previous/. Starts its run in run.json."""
     t0, folder, k = time.time(), S.folder_of(z, ROLE), SN.next_round(z, ROLE)
     os.makedirs(folder, exist_ok=True)
-    S._unlock(folder, skip=(*S.WRITABLE, SG.GIT))
+    S._unlock(folder, skip=(*S.OWN, SG.GIT))
     for n in os.listdir(folder):
         p = os.path.join(folder, n)
-        if n not in (*S.WRITABLE, SG.GIT, 'maps'):
+        if n not in (*S.OWN, SG.GIT, 'maps'):
             osys.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else osys.remove(p)
     for d, dirs, files in os.walk(os.path.join(folder, 'maps')):
         dirs[:] = [n for n in dirs if n != 'views']                     # its pictures (xi writes them there)
@@ -252,6 +253,8 @@ def build(z, maps, left, at, repo='.', pin=True, **entry):
         osys.remove(old)
     placed = _fill(z, maps, left, at, folder, repo)
     e = {'round': k, 'start': SN.now(), 'loop': at[0], 'review': at[1], 'new_session': False, **entry}
+    old = AF.place(z, ROLE, folder, SN.load(z).get('started')) if k == 0 else None
+    e.update({'artifacts': old} if old else {})
     atomic_write(os.path.join(folder, S.START), SN.start_md(z, ROLE, os.path.abspath(folder), repo, entry=e))
     placed[S.START] = None
     for rel in placed:
@@ -279,6 +282,7 @@ def round_text(z, e, repo='.'):
     out += [f'Sent back: {e["feedback"]}'] if e.get('feedback') else []
     if e['round'] == 0 and os.path.exists(os.path.join(S.folder_of(z, ROLE), H.PLACED)):
         out += ['history.json: what earlier sessions of your role did on this zone. It is information, no instruction.']
+    out += AF.line(e)
     out += [f'Finished maps: {", ".join(name(m) for m in asked["maps"])}.']
     out += [f'Not finished, so not here: {", ".join(asked["not_finished"])}.'] if asked['not_finished'] else []
     if doc['rounds']:

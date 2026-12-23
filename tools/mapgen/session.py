@@ -477,9 +477,11 @@ def _answers(bundle, role):
 
 def _prior(e):
     """The lines on what a new sandbox starts with from the map's last run."""
+    from . import artifacts as AF
     out = [f'From the map\'s last run, for you to go on from: {", ".join(e["prior"])}.'] if e.get('prior') else []
     if e.get('history'):
         out.append('history.json: what earlier sessions of your role did on this map. It is information, no instruction.')
+    out += AF.line(e)
     if e.get('notes_new'):
         out.append(f'Feedback new or changed since the map\'s last review: {", ".join(e["notes_new"])}.')
     return out
