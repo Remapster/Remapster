@@ -371,6 +371,43 @@ class StandIn(Folder):
             self.w.launch_session(['claude'], self.dir, 's', self.path('s.done'), ticket, 'lock')
         self.assertEqual((self.spec['ticket'], self.spec['guard']), (os.path.abspath('ticket'), os.path.abspath('lock')))
 
+    def test_a_job_that_may_be_in_another(self):
+        """Ours lets none go and ends nothing; whether one around it does, Windows does not say."""
+        w, flags = self.w, [0]
+
+        def popen(cmd, creationflags, **kw):
+            if creationflags & w.BREAKAWAY and not leaves:
+                raise PermissionError(5, 'Access is denied')
+            return mock.Mock(pid=5, _handle=1)
+
+        def limits(job, kind, x, *a):
+            x._obj.basic.flags = flags[0]
+            return True
+        w.k.IsProcessInJob.side_effect = lambda h, job, x: setattr(x._obj, 'value', inside)
+        w.k.QueryInformationJobObject.side_effect = limits
+        spec = {'cmd': ['x'], 'cwd': self.dir, 'log': None}
+        for leaves, inside, flags[0], says, says_then in (
+                (True, False, 0, '5', '5'), (True, True, 0, 'job', 'job'),                     # out; out of one, but in another
+                (False, True, w.KILL_ON_CLOSE, 'job', 'job'), (False, True, 0, 'unsure', '5')):
+            with self.subTest(leaves=leaves, inside=inside, flags=flags[0]), mock.patch('subprocess.Popen', popen):
+                self.assertEqual((w._start(spec), w._start({**spec, 'unsure': True})), (says, says_then))
+
+    def test_where_the_job_does_not_say_wmi_comes_first(self):
+        w, asked = self.w, []
+
+        def middleman(cmd, input, **kw):
+            asked.append(json.loads(input).get('unsure', False))
+            return mock.Mock(stdout='6' if asked[-1] else first, stderr='')
+        for first, by_wmi, want, asks in (('5', None, 5, [False]), ('job', '7', 7, [False]), ('unsure', '7', 7, [False]),
+                                          ('unsure', 'WMI says 2', 6, [False, True]),          # as before: in our job
+                                          ('unsure', w.NOTHING, None, [False]), ('job', 'WMI says 2', None, [False])):
+            asked.clear()
+            with self.subTest(first=first, by_wmi=by_wmi), mock.patch('subprocess.run', middleman):
+                self.put(_by_wmi=lambda spec, env: by_wmi)
+                with contextlib.nullcontext() if want else self.assertRaisesRegex(OSError, by_wmi):
+                    self.assertEqual(w.detached(['x'], self.dir), want)
+                self.assertEqual(asked, asks)
+
 
 @unittest.skipUnless(osys.WINDOWS, 'of the Windows half')
 class Windows(Folder):
@@ -498,13 +535,24 @@ if not os.path.exists(base + '.pid'):
             fh.write('import os, sys, time\ntime.sleep(3)\nprint(sys.argv[1:], os.environ["MAPGEN_WORD"], flush=True)\n')
         code = ('import sys\nfrom tools.mapgen import osys\nd = sys.argv[1]\nosys.launch_session([sys.executable, d + "/session.py", '
                 '"a \'b\' \\"c\\" ü", "$x %PATH%\\n"], d, d + "/s", d + "/s.done")\n')
-        job = oswin._job()
-        p = oswin._in_job([sys.executable, '-c', code, self.dir], job, cwd=REPO, env={**os.environ, 'MAPGEN_WORD': 'wörd ;='})
-        self.assertEqual(p.wait(120), 0)
-        oswin._end_job(job)
-        until(lambda: self.read('s.done'), 60)
-        self.assertEqual((self.read('s.done'), self.read('s.json')),
-                         ('0\n', repr(['a \'b\' "c" ü', '$x %PATH%\n']) + ' wörd ;=\n'))
+        for inner in (False, True):                                           # True: in one that ends nothing, inside of that job
+            with self.subTest(inner=inner):
+                for x in ('s.done', 's.pid'):
+                    with contextlib.suppress(FileNotFoundError):
+                        os.remove(self.path(x))
+                job, more = oswin._job(), oswin.k.CreateJobObjectW(None, None)
+                env = {**os.environ, 'MAPGEN_WORD': 'wörd ;='}
+                p = subprocess.Popen([sys.executable, '-c', code, self.dir], cwd=REPO, env=env, creationflags=oswin.SUSPENDED)
+                self.assertTrue(oswin.k.AssignProcessToJobObject(int(job), int(p._handle)))
+                if inner:
+                    self.assertTrue(oswin.k.AssignProcessToJobObject(more, int(p._handle)))
+                oswin._let_go_on(p)
+                self.assertEqual(p.wait(120), 0)
+                oswin._end_job(job)
+                until(lambda: self.read('s.done'), 60)
+                self.assertEqual((self.read('s.done'), self.read('s.json')),
+                                 ('0\n', repr(['a \'b\' "c" ü', '$x %PATH%\n']) + ' wörd ;=\n'))
+                oswin.k.CloseHandle(more)
 
 
 if __name__ == '__main__':

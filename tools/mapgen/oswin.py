@@ -215,14 +215,18 @@ def _python():
 
 def detached(cmd, cwd, log=None, env=None):
     """Start the command so that no end of ours ends it. Its number. `log`: the file its output goes to the end of."""
-    spec = json.dumps({'cmd': cmd, 'cwd': cwd, 'log': log})
-    p = subprocess.run([*_python(), 'start'], input=spec, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                       encoding='utf-8', env=env, creationflags=NO_WINDOW)
-    said = p.stdout.strip()
-    if said == 'job':
-        said = _by_wmi(spec, env)
+    def ask(**more):
+        p = subprocess.run([*_python(), 'start'], input=json.dumps({**spec, **more}), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                           text=True, encoding='utf-8', env=env, creationflags=NO_WINDOW)
+        return p.stdout.strip() or p.stderr.strip()[-500:] or f'exit {p.returncode}'
+    spec = {'cmd': cmd, 'cwd': cwd, 'log': log}
+    said = first = ask()
+    if first in ('job', 'unsure'):
+        said = _by_wmi(json.dumps({**spec, 'unsure': True}), env)
+        if first == 'unsure' and not said.isdigit() and said != NOTHING:        # here after all; not when WMI may still start it
+            said = ask(unsure=True)
     if not said.isdigit():
-        raise OSError(f'cannot start {cmd[0]}: {said or p.stderr.strip()[-500:] or f"exit {p.returncode}"}')
+        raise OSError(f'cannot start {cmd[0]}: {said}')
     return int(said)
 
 
@@ -238,6 +242,7 @@ def spawn(args, cwd, log):
         here, 'requirements.txt'), 'python', *args], cwd, os.path.abspath(log)))
 
 
+NOTHING = 'WMI started nothing'
 WMI = """$e = [string[]](Get-ChildItem Env: | ForEach-Object { "$($_.Name)=$($_.Value)" })
 $s = New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ShowWindow=[uint16]0; EnvironmentVariables=$e}
 $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=$env:MAPGEN_WMI; ProcessStartupInformation=$s}
@@ -263,11 +268,12 @@ def _by_wmi(spec, env):
             time.sleep(.05)
         with contextlib.suppress(OSError), reading(answer) as fh:
             return fh.read().strip()
-        return 'WMI started nothing'
+        return NOTHING
 
 
 def _start(spec):
-    """The middleman: start it outside of our job and say its number; 'job' when it would be in one that ends it."""
+    """The middleman: start it outside of our job and say its number; 'job' when it would be in one that ends it. 'unsure' when
+    our job lets none go and ends nothing: Windows does not say what a job around it does. With spec['unsure'] that will do."""
     n, flags = subprocess.DEVNULL, NO_WINDOW | NEW_GROUP | SUSPENDED
     with open(spec['log'], 'a', encoding='utf-8') if spec['log'] else contextlib.nullcontext(n) as out:
         kw = {'cwd': spec['cwd'], 'stdin': n, 'stdout': out, 'stderr': out}
@@ -282,6 +288,9 @@ def _start(spec):
         if not known or x.basic.flags & KILL_ON_CLOSE:
             p.kill()
             return 'job'
+        if not spec.get('unsure'):
+            p.kill()
+            return 'unsure'
     _let_go_on(p)
     return str(p.pid)
 
