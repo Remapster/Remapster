@@ -1,4 +1,9 @@
-# Port Jeuno, decorator, round r0
+# Port Jeuno, decorator, rounds r0 and r1
+
+## Round r1
+- **F023**: fixed. Both gate towers at the east end of the bridge have their outer side and read as closed blocks.
+- **F022**: fixed. The leader of Chocobo Stables leaves the room 12 px from its corner.
+- The changed drawing (the bridge's outer south line) touches nothing else of the decor.
 
 ## Remark
 - **terminal-counters**: done. All eight terminal rooms (470, 473, 495, 498, 471, 472, 496, 497) have their four counters, traced from the texture map and checked in 3D in room 470. The space behind the counters has the paper colour.

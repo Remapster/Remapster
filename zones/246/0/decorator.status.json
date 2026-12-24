@@ -21,6 +21,25 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -131,6 +150,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "gate-towers",
+   "text": "The outer sides of the two gate towers (F023) run on the line of the bridge's sides, as the finding gives them. The real towers stand out about 2 px further, which is left out so that each side stays one line.",
+   "applies_to": {
+    "box": [
+     1357,
+     980,
+     1452,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -150,6 +187,24 @@
    "outputs": {
     "decor.svg": "e4a359f49f4f4f01136ecc0e1d95e44cf92373ef",
     "labels.json": "a05a068c8083e79bdb14e2926635260450311a11"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   },
+   "outputs": {
+    "decor.svg": "7d9dcabd7f4c7d840b81fd40b663ef4e2faee692",
+    "labels.json": "3778bf96281e22520408641ff64e459baa19e112"
    }
   }
  ]
