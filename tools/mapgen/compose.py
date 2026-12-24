@@ -142,6 +142,7 @@ PAPER_NEAR = 3            # levels of luminance of 255: ground this little darke
 HALO_GRID = 2048          # px: the mask of the paper round the symbols
 HOME_NEAR = 6.0           # yalm: a way that starts this near an exit to the Residential Area is its way (style guide E-07)
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
+TONE_GRID = 1024         # px: the grid of the smooth tone in the open
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
 PREVIEW_PX = 4096         # px: a preview's picture, and the most its shading is worked out at (a large field's is 8192)
 HIDDEN_DASH = {'stroke-dasharray': '1 1.5', 'stroke-opacity': '0.8'}   # square caps add 0.75 to each dash
@@ -1009,11 +1010,26 @@ class Tracer:
                                   if p.area > self.Y * self.Y])
 
 
+def evened(a, apart, soft):
+    """`a`, blurred by `soft` px, but nothing gets across `apart`, the pixels of drawn walls, which take the value
+    beside them."""
+    a = np.where(apart, 0, a).astype(np.float32)
+    free = ~apart
+    down, right = free[1:] & free[:-1], free[:, 1:] & free[:, :-1]
+    for _ in range(int(math.ceil(soft ** 2 / 0.4))):          # each round spreads by the root of 0.4 px
+        v, h = np.where(down, a[1:] - a[:-1], 0) * 0.2, np.where(right, a[:, 1:] - a[:, :-1], 0) * 0.2
+        a[:-1] += v
+        a[1:] -= v
+        a[:, :-1] += h
+        a[:, 1:] -= h
+    return nearest(a, free) if free.any() else a
+
+
 def tone(drawing, walls_by_level, heights, frame, tokens):
     """SPEC 10.1, 23: (paths, light, info). `paths` darken floor under the main floor (multiplied), `light` is
     the mask that lightens floor over it (grey per step, the same shapes). One path per level and step: the lighter
     steps first, each darker one on top of them, and level by level so an upper floor's tone covers the floor under
-    it."""
+    it. In the open `light` is one picture with no steps (`lighten`)."""
     Y = frame['s']
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
     bands, size = heights.bands, heights.size
@@ -1022,6 +1038,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
     every = [ln for k in drawing.levels for ln in walls_by_level.get(k, [])]      # a ledge may be filed one floor up
     darker = tokens['shading']['height'].get('darker', {}).get(frame['params']['theme_kind'], 1.0)
     paths, light, info = [], [], {'regions': 0, 'isoband_regions': 0, 'level_regions': 0}
+    smooth = None if town else np.full((TONE_GRID, TONE_GRID), np.nan, np.float32)      # in the open: the light, 0 to 1
     for k in drawing.levels:
         floor, raster = drawing.floors.get(k), heights.h.get(k)
         if floor is None or floor.is_empty or raster is None:
@@ -1067,6 +1084,8 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             mask |= m
             regions.append((grown, m, b, split or levels, levels))
         raw = level_low_raises(raw, h, mask)
+        if not town:
+            lighten(smooth, heights, floor.difference(drawing.rooms) if k == drawing.levels[0] else floor, h, raw, at, every, tokens['shading']['height']['soft_px'])
         flat, shapes = [], {}
         for grown, m, b, split, levels in regions:
             steps = np.unique(raw[m])
@@ -1106,7 +1125,35 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                         paths.append(f'<path id="tone.L{k}.b{b}{end}" fill="{fill}" d="{D.poly_d(shape)}"/>')
                 light.append(f'<path fill="{light_grey(b, bands)}" d="{d}"/>')
     info['shapes'] = len(paths)
+    if not town and np.nanmax(np.where(np.isfinite(smooth), smooth, 0)) > 0:
+        on = np.isfinite(smooth)
+        win = window(on, 4)
+        grey = dithered(nearest(smooth[win], on[win]), 8)
+        light = [f'<image {image_at(win, TONE_GRID)} href="{png_uri(grey)}"/>']
     return paths, light, info
+
+
+def lighten(smooth, heights, floor, h, bands, at, walls, soft):
+    """Writes the light of one level's floor in the open into `smooth`: how far it lies between the main floor and the
+    highest point, with no steps; a low raise keeps to the step of the ground round it (`bands`, of the heights `h`,
+    whose corner is `at`)."""
+    n = heights.bands - 1
+    up = heights.sides()[1]
+    if up < 1e-3:
+        x = np.zeros_like(h)
+    else:
+        x = np.clip(np.clip((h - heights.main) / up * n, np.maximum(bands, 0), np.minimum(np.maximum(bands + 1, 0), n)), 0, n) / n
+    size, g = heights.size, TONE_GRID
+    win = geom_window(floor, g, 4)
+    rows, cols = (((np.arange(w.start, w.stop) + 0.5) * size / g).astype(int) - a for w, a in zip(win, at))
+    ok = lambda i, m: np.clip(i, 0, m - 1)
+    part = x[np.ix_(ok(rows, x.shape[0]), ok(cols, x.shape[1]))]
+    known = np.isfinite(part)
+    if not known.any():
+        return
+    part = evened(nearest(part, known), line_mask(walls, g)[win], soft * g / 2048)
+    on = poly_part(floor, g, win)[1]
+    smooth[win] = np.where(on, part, smooth[win])
 
 
 def floor_of(drawing, k, cls):
