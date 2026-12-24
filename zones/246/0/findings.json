@@ -301,6 +301,33 @@
     "decorator:terminal-counters": "followed: four counters in each of the eight rooms, where texture and height show them, none in a door"
    },
    "summary": "The map is clear and can be used: all four exits, the halls, the eight terminal rooms, both shops and the four docks can be followed from the street, and the names of the game map are there. The gate at the east end is missing the outer sides of its two towers, so the bridge seems to pinch into a neck. Two blemishes besides."
+  },
+  {
+   "loop": 6,
+   "round": 1,
+   "at": "2026-12-24T04:43Z",
+   "reviewed": {
+    "decor.svg": "7d9dcabd7f4c7d840b81fd40b663ef4e2faee692",
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+    "labels.json": "3778bf96281e22520408641ff64e459baa19e112",
+    "map.svg": "77e04b8bd011b52b5ba6a1493e13203b7adae2c3"
+   },
+   "coverage": {
+    "K-8": "both gate towers now read as closed blocks, the passage is open; the bridge's outer south line runs on past the gate",
+    "L-8": "both south lines and the north one fade with the way out, arrow clear of them",
+    "I-7": "room 473 and its hall unchanged and clean",
+    "J-7": "room 498, counters and lower stairs clean",
+    "I-8": "bridge stairs, passage and stables' door as before, clean",
+    "J-8": "the Chocobo Stables leader now crosses the room's east side well clear of the corner; the double line of the bridge cannot be avoided",
+    "F-8": "tower hall unchanged, all ways open; the islands reach lists are raised strips nobody walks on",
+    "G-8": "raised strips and bridge sides unchanged; the Duty-Free Shop leader crosses the double south line, unavoidable",
+    "H-8": "Duty-Free Shop, passage and bridge stairs unchanged, open where people walk",
+    "I-9": "rooms and stairs unchanged, clean",
+    "J-9": "leader runs over clear paper, clear of the hall",
+    "I-10": "way to the Windurst walkway open, dashed under the band",
+    "J-10": "walkway curve and band unchanged, clean"
+   },
+   "summary": "The map is clear and complete: every exit, hall, terminal room, shop and dock can be followed from the street. The gate at the east end now reads as a gate, and all three findings of the last review are put right. The changes brought no new fault."
   }
  ],
  "findings": [
@@ -1333,7 +1360,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "The Chocobo Stables leader leaves the room through its corner",
@@ -1355,6 +1382,13 @@
      "changed": [
       "shop.stables"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The leader crosses the east side of the room at (1248, 1038), 12 px from the corner, and still ends on the room's floor."
     }
    ]
   },
@@ -1375,7 +1409,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "The two gate towers at the east end of the bridge have no outer side",
@@ -1398,6 +1432,13 @@
       "gate.north",
       "gate.south"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "gate.north and gate.south close both towers from corner to corner; they read as blocks with paper inside, and the passage is still open."
     }
    ]
   },
@@ -1417,7 +1458,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "The bridge's outer south line stops at the gate",
@@ -1442,6 +1483,13 @@
       "floor-6",
       "wall-29"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The line at y 1072 runs on beside the gate, and both south lines fade with the way past the exit, like the north side."
     }
    ]
   }
