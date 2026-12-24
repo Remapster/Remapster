@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "83cce888c807bda289324f68de37ed3a94a913de",
+      "drawing.svg": "299c4c6e17ca00452b0cb1bb85a6e3f8086b6f25",
+      "labels.json": "b3dc7f760053e0dbc34f4306dd33342fba217f73",
+      "map.svg": "9312ba650401d0de1f17b0427d6ba84f6076a575"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "D-11",
+       "severity": "medium",
+       "category": "design",
+       "title": "The sea coast is drawn in long straight strokes"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-5/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two bridges lie a little north of their planks"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-10/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The line between the two ponds stops halfway"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-6/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The northern road can hardly be seen"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Small pale patches with hard edges on the open ground"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "0d3d8e4cada7c012300d57cd3b2e1cdc5a43539e",
+      "drawing.svg": "82ad2001812fb01476a3d64d83bf903d0ce419a9",
+      "labels.json": "b3dc7f760053e0dbc34f4306dd33342fba217f73",
+      "map.svg": "608a9af2c6052ec2aa489b805709c8489a359cc0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-6/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The northern road can hardly be seen"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Small pale patches with hard edges on the open ground"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+      "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+      "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+     },
+     "cartographer": {
+      "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+      "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+      "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+      "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+      "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+     },
+     "decorator": {
+      "drawing.svg": "82ad2001812fb01476a3d64d83bf903d0ce419a9",
+      "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+      "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+      "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+      "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+      "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

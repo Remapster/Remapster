@@ -1,0 +1,126 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (field 1.000, stairs 0.989; all floor 1.000); marked not floor, in none of these shares: 24.9 m.u.² of reached floor: field.ops[1] 8.5 (buttresses of the north tower (Outer Horutoto Ruins, H-3) and the housing of its stairs: stone one could stand on, no floor); field.ops[2] 8.3 (buttresses of the east tower (Inner Horutoto Ruins, J-7) and the housing of its stairs: stone one could stand on, no floor); field.ops[3] 8.1 (buttresses of the south tower (Outer Horutoto Ruins, J-11) and the housing of its stairs: stone one could stand on, no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "towers-opened",
+   "text": "The game map draws three towers, at (244,108), (332,236) and (308,348). The trims cut them 1.25 yalm above the ground, because each holds a round room at field height with a doorway and the top of a stairway. The white ring in the texture is the solid tower wall, with its buttresses. The towers are landmarks: the decorator may still show them, as long as the room and its doorway stay readable.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tower-stairs",
+   "text": "From each tower room a stairway drops about 11 yalms under the field to the exit to the Horutoto Ruins: north from the north tower, east from the east tower, south from the south tower. The field trim keeps the ground over it; the stairs trim shows it, box (243,100)-(245,108), (332,235)-(340,237) and (307,348)-(309,356). Use the stairs trim only inside these boxes: its other lines are stray (about 1,000 short ones). The long side walls of the stairways have no wall line there in any setting tried: draw them along the edge of the stairs in the texture, straight, 1.6 map units apart, narrower for the part nearest the room.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tower-pieces-l1",
+   "text": "Pieces P1, P2 and P3 of level 1 in the brief are no bridges. They are the open ground and the tower's buttress over the stairs. The trims mark the buttresses and the sloping housing of the stairs inside the room as no floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "windurst-gate",
+   "text": "The gate to Windurst Woods is a vaulted tunnel, bent once, from (232,360) to (222.5,362). Its vault and the treetops over it are cut away in the field trim. The two round gate towers at its mouth stay.",
+   "applies_to": {
+    "box": [
+     222,
+     356,
+     235,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trees-removed",
+   "text": "All trees, palms and grass are dropped, since they hid about 5% of the floor. Where they stand shows in the untrimmed picture.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "land-behind-ponds",
+   "text": "Two pieces of flat ground with standing stones lie behind small ponds, at (200,304)-(216,320) and (208,320)-(224,336). The data says nobody reaches them, and they end straight where the data ends. The trims leave them in view. The brief lists the first as part of its floor no path reaches.",
+   "applies_to": {
+    "box": [
+     200,
+     300,
+     228,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "far-cliffs",
+   "text": "The bands of cliff north and east of the field are a backdrop far from the floor. They hide nothing and stay in the pictures; the game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+   },
+   "outputs": {
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac"
+   }
+  }
+ ]
+}

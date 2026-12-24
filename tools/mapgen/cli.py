@@ -506,6 +506,8 @@ def main(argv=None):
         return 1 if bad else 0
     if a.stage == 'stale':
         from . import notes, review
+        if not a.maps:
+            p.error('stale <map> ...: give at least one map key')
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'up to date'))
