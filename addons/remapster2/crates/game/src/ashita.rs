@@ -8,6 +8,7 @@ use crate::{
     guard::{Entry, run},
     hooks,
     parts::Folders,
+    report::{self, Launcher},
     win,
 };
 use rm_core::{
@@ -27,6 +28,7 @@ type P = *const c_void;
 /// Ashita asks for exactly the interface it has.
 const INTERFACE: f64 = 4.30;
 const NAME: &CStr = c"remapster2";
+const LAUNCHER: Launcher = Launcher { name: "Ashita v4", command: "/rmap", folder: "config/remapster2" };
 
 // ---- Ashita's objects ----
 
@@ -402,7 +404,7 @@ method!(direct3d_initialize(d: Raw) -> bool {
         // SAFETY: Ashita gives the game's device, which lives until the game closes.
         match unsafe { hooks::install(d, hooks::Set::WhatAshitaLacks) } {
             Ok(()) => addon::start(),
-            Err(why) => Line::Launcher.say(why),
+            Err(why) => report::cannot(Line::Launcher, why),
         }
         if !client::knows_maps() {
             Line::Launcher.say("The map cannot tell which map you are on: it does not know this version of the game.");
@@ -482,7 +484,7 @@ extern "system" fn expCreatePlugin(_arguments: *const c_char) -> P {
         let folder = win::own_folder().unwrap_or_default().join("../resources/remapster2");
         // What players change is where Ashita has the settings of all addons, which an update of ours does not touch.
         let settings = win::own_folder().unwrap_or_default().join("../config/remapster2");
-        addon::load(Folders { maps: folder.join("maps"), data: folder.join("data"), settings });
+        addon::load(Folders { maps: folder.join("maps"), data: folder.join("data"), settings }, LAUNCHER);
         addon::has_pads();
         true
     });

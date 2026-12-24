@@ -101,6 +101,25 @@ __asm__(R"(
     .byte 0x66, 0x3D, 0x04, 0x00, 0x72, 0x7E, 0x66, 0x3D, 0x14, 0x00, 0x73, 0x78, 0xC3
 )");
 
+// Whether an event of the character's own runs: a flag, a script, and two numbers that agree. Nothing runs this code.
+extern "C" {
+__declspec(dllexport) BYTE event_flag;
+__declspec(dllexport) void* event_script;
+__declspec(dllexport) unsigned short event_number[2];
+}
+__asm__(R"(
+    .text
+    .byte 0xA0
+    .long _event_flag
+    .byte 0x84, 0xC0, 0x74, 0x1A, 0xA1
+    .long _event_script
+    .byte 0x85, 0xC0, 0x74, 0x11, 0x66, 0xA1
+    .long _event_number
+    .byte 0x66, 0x3B, 0x05
+    .long _event_number + 2
+    .byte 0x0F, 0x94, 0xC0, 0xC3, 0x32, 0xC0, 0xC3
+)");
+
 // The characters: the player's index, the table and the target object, where the game's code says. Nothing runs this code. It is
 // written in bytes so that every distance has four of them.
 extern "C" {

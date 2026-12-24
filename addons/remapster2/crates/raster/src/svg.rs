@@ -6,7 +6,7 @@ use resvg::{
         roxmltree::{Document, Node, ParsingOptions},
     },
 };
-use rm_core::{draw::Pixels, read::Mistake};
+use rm_core::{draw::Pixels, read::Mistake, skin::Skin};
 use std::collections::HashMap;
 
 // The sample maps reach 1652 elements, 9 levels, 1.5 KB of style rules and a weight of 4 MB.
@@ -86,6 +86,17 @@ pub fn parse(svg: &[u8], css: &str, fonts: &FontdbResolver) -> Result<Tree, Stri
     let image_href =
         ImageHrefResolver { resolve_data: Box::new(|_, _, _, _| None), resolve_string: Box::new(|_, _, _| None) };
     Tree::from_xmltree(&document, &options, &Resolvers { image_href, font: fonts }).map_err(|e| e.to_string())
+}
+
+/// Whether there is enough to see in a picture as small as a dot: a twentieth of it, no more see-through than the colours of the
+/// dots may be.
+pub fn shows(svg: &[u8], css: &str, fonts: &FontdbResolver) -> Result<bool, String> {
+    const SIZE: u32 = 24;
+    let tree = parse(svg, css, fonts)?;
+    let scale = [SIZE as f32 / tree.size().width(), SIZE as f32 / tree.size().height()];
+    let picture = draw(&tree, scale, [0, 0], SIZE, SIZE, Vec::new());
+    let seen = picture.data.as_chunks::<4>().0.iter().filter(|p| p[3] >= Skin::LEAST_ALPHA).count();
+    Ok(seen >= (SIZE * SIZE / 20) as usize)
 }
 
 /// Roughly the memory of the document in bytes once every <use> is replaced by what it shows. A few hundred bytes of nested

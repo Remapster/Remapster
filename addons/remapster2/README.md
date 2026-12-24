@@ -13,7 +13,9 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `windower/` | The Windower addon that loads the DLL. |
 | `data/` | Skins and layouts, and [`GUIDE.md`](data/GUIDE.md), which says how to change them. |
 | `tests/looks/` | A second skin and layout, for tests only. |
-| [`tools/addon/`](../../tools/addon/) | Builds the map pack. |
+| `install/` | What players read first: install, update, remove, what to send us. One text for each launcher. |
+| `tests/BY-HAND.md` | What only people can test: real Windows, a real gamepad, a weak graphics card. |
+| [`tools/addon/`](../../tools/addon/) | Builds the map pack and the packages for players. |
 
 ## Build and install
 
@@ -21,9 +23,10 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 tools/build.sh           # the DLL for both launchers, build/remapster2.dll
 tools/build.sh test      # the tests that need no Windows; pull requests run these
 tools/build.sh standin   # runs the DLL as both launchers in a small stand-in game, under Wine
+tools/package.sh         # what players install: a zip for each launcher, in build/packages of the repository
 ```
 
-To update, replace the DLL, `data/` and `maps/`. Leave the players' folder alone.
+To update, replace the DLL, the Lua file, `data/` and `maps/`. Leave the players' folder alone.
 
 Seven pictures of the whole look are compared with `crates/preview/tests/looks/`. After a change that is meant, look at the new ones and keep them with `KEEP=1 cargo test -p rm-preview --test looks`.
 
@@ -36,6 +39,19 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 | what players change | `addons/remapster2/settings/` | `config/remapster2/` |
 | load it | `//lua load remapster2` | `/load remapster2` |
 | commands | `//rmap` lists them | `/rmap` |
+
+## Packages
+
+`tools/package.sh` takes the commit that is checked out, and stops when something is not committed. It publishes nothing. The version and the commit are in the name of the zip and in what `rmap version` says.
+
+- **Install and update are the same:** unpack over the launcher's folder. The zip has no file in the players' folder, and none of a skin or layout other than `paper` and `default`, so what players made stays.
+- **An update needs a restart of the game,** as the DLL stays loaded. On Windower the Lua file and the DLL compare their versions, commit included, and chat says so.
+- **Nothing leaves that must not:** [`tools/addon/leaks.py`](../../tools/addon/leaks.py) looks into both zips, the DLL too, and there is no zip when it finds something. A new kind of file has to be added there.
+- **Licences** come from the crates' own files, by [`tools/addon/licences.py`](../../tools/addon/licences.py). A crate without one that fits stops the build.
+
+## Errors
+
+After a panic, or an error that it cannot go on with, the map turns itself off. Chat has one line with the way to try again and the file to send: `error.log` in the players' folder. When the DLL cannot get into the game's drawing at all, chat says that a restart helps, and the error is in the file too. So are errors that cost only a few frames. Each entry has the time, the version, the launcher, the seconds since the start, the size of the picture, the number of the zone, the memory in use and the error, cut at its first quotation mark, as a name could follow. It never has names of characters or chat. It begins again at 64 KB (`game/src/report.rs`).
 
 ## Keys, commands and gamepad
 
@@ -69,10 +85,15 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `skin paper`, `layout default` | uses another skin or layout |
 | `share` | makes your changes the start for all characters, except whom you watch |
 | `reset`, `reset all` | undoes your changes; with `all` also those for all characters. The old file is kept beside the new one |
-| `stats` | the time that the map takes on the game's drawing thread |
+| `version` | the version and commit of the map, and the launcher |
+| `stats` | the time that the map takes on the game's drawing thread, and the memory and handles that the whole game uses. Counting the memory takes a few milliseconds |
 | `pad 9` | only on Ashita, see below |
 
 An XInput gamepad needs no setup. Any other one sends its buttons as numbers, and the map takes button 9 for the back button. If yours has another number, say it: `/rmap pad 7`. Put that line into the script that Ashita runs at its start, after the one that loads the map, to keep it. Windower does not tell addons about gamepads, so there the full map opens and closes by key, mouse and command only.
+
+`/rmap` without anything behind it is also a command of the game, for its region map. On Ashita our plugin gets it first. On Windower the game keeps its own, as ours begins with two slashes.
+
+The map is away during an event: a talk, a question of the game, a cutscene. The launchers do not know all of them, so the DLL reads the flag that the game itself uses (`in_event` in `game/src/client.rs`). A shop is no event for the game, so the map stays (seen in the game; no test covers it).
 
 The DLL stays loaded until the game closes, also after an unload. To try a new build, restart the game.
 
@@ -136,6 +157,7 @@ What still is in code, and why:
 | the game's drawing thread | reads the characters and the target, runs the core, uploads finished tiles, draws | reads files, allocates in a quiet frame, waits |
 | the launcher's thread | hands over the newest `Snapshot`, answers mouse and key events, prints chat | draws, waits |
 | a thread for one copy | puts the position on the clipboard, then ends | is waited for |
+| a thread for one entry of the log | writes it, then ends | is waited for |
 | the tile thread, lowest priority | files, unpacking, resvg | touches Direct3D |
 
 The game moves its characters on the thread that draws, before it calls Present. So they are read in our hook on Present, where none can change or go away. Windower runs Lua on a thread of its own, which must not read them.

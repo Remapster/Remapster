@@ -1,6 +1,6 @@
-# Map pack
+# Map pack and packages
 
-Builds what [`addons/remapster2`](../../addons/remapster2/README.md) draws from: each map's shapes, labels, exits and markers, and where the world falls on it. It reads only what git has. The pack itself is never committed.
+Builds the packages that players install (`addons/remapster2/tools/package.sh`), and for them the map pack: what [`addons/remapster2`](../../addons/remapster2/README.md) draws from, each map's shapes, labels, exits and markers, and where the world falls on it. It reads only what git has. The pack itself is never committed.
 
 ```sh
 PACK="uv run -q --python $(cat tools/mapgen/python-version) --with-requirements tools/addon/requirements.txt python"
@@ -18,6 +18,9 @@ The format is `addons/remapster2/crates/core/src/pack.rs`. The same input gives 
 | `rules.py` | which marker is on which map, where exits lead, the checks |
 | `kinds.py` | which kinds of markers the map shows, from [`markers.toml`](../../addons/remapster2/data/markers.toml), and which it leaves out and why |
 | `pack.py` | reads the composed files, writes the pack |
+| `package.py` | builds the zips for Windower and Ashita from one commit |
+| `leaks.py` | refuses a zip with something in it that must not leave: the game's data, pictures, names and folders of the computer that built it. `$PACK -m tools.addon.leaks ZIP...` looks into finished packages, whose commit has to be in the repository |
+| `licences.py` | collects the licences of the crates and of Rust's library |
 
 ## Rules
 

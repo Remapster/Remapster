@@ -5,7 +5,7 @@ use crate::{
     chat::Line,
     guard,
     parts::{Folders, Worker},
-    win,
+    report, win,
 };
 use rm_core::{
     swap::{Receiver, Sender},
@@ -39,7 +39,7 @@ pub fn start(session: u32, folders: Folders, ends: Ends) -> Result<(), String> {
             if let Err(why) = guard::caught(guard::Entry::Tiles, || work(session, folders, ends))
                 && addon::end(session)
             {
-                Line::Tiles.say(why);
+                report::off(Line::Tiles, why);
             }
         })
         .map(drop)
