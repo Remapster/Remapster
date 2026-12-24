@@ -228,8 +228,10 @@ const WEATHER: usize = MOON + MOONS.len();
 /// "(A-" and so on, then "1)" and so on: two of them make a position.
 pub const COLUMNS: usize = WEATHER + WEATHERS.len();
 pub const ROWS: usize = COLUMNS + Cell::GRID;
+/// "A" and so on, then "1" and so on: beside the columns and the rows of the full map.
+const HEADINGS: usize = ROWS + Cell::GRID;
 /// "0" to "9" and ":", for the clock.
-const CLOCK: usize = ROWS + Cell::GRID;
+const CLOCK: usize = HEADINGS + 2 * Cell::GRID;
 /// "0" to "9", for the floors.
 const DIGITS: usize = CLOCK + 11;
 /// All words, for the notes and then for the menu.
@@ -278,8 +280,12 @@ pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
         style: style.clone(),
     };
     let position = |t: String| text(t, sizes.position, &strong);
-    let columns = (0..Cell::GRID).map(|n| position(format!("({}-", (b'A' + n as u8) as char)));
-    let rows = (0..Cell::GRID).map(|n| position(format!("{})", n + 1)));
+    let columns = (0..Cell::GRID).map(|n| position(format!("({}-", Cell::letter(n as u8))));
+    let rows = (0..Cell::GRID).map(|n| position(format!("{})", Cell::number(n as u8))));
+    let beside = skin.style(sizes.weight, Tint::OnRuler);
+    let heading = |t: String| text(t, skin.ruler.letters, &beside);
+    let headings = (0..Cell::GRID as u8).map(|n| heading(Cell::letter(n).into()));
+    let headings = headings.chain((0..Cell::GRID as u8).map(|n| heading(Cell::number(n).to_string())));
     let clock = "0123456789:".chars().map(|c| position(c.into()));
     let digits = (0..10).map(|n| text(n.to_string(), sizes.numbers, &normal));
     let words = |size: f32| {
@@ -294,6 +300,7 @@ pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
         .chain(weathers)
         .chain(columns)
         .chain(rows)
+        .chain(headings)
         .chain(clock)
         .chain(digits)
         .chain(words(sizes.tips))
@@ -396,6 +403,16 @@ impl Pictures<'_> {
         self.texts(&[COLUMNS + column, ROWS + row], middle, size, WHITE);
     }
 
+    /// The letter of a column of the map, or the number of a row, counted from 0.
+    pub fn heading(&mut self, column: bool, n: usize, middle: [f32; 2], size: f32, color: Argb) {
+        self.texts(&[heading(column, n)], middle, size, color);
+    }
+
+    /// Half its width and height.
+    pub fn heading_half(&self, column: bool, n: usize, size: f32) -> [f32; 2] {
+        [self.sheet.places[heading(column, n)].advance / 2.0, size * 0.35]
+    }
+
     pub fn number(&mut self, n: u8, middle: [f32; 2], size: f32) {
         let digits = [n / 100, n / 10 % 10, n % 10].map(|d| DIGITS + usize::from(d));
         let first = if n > 99 { 0 } else { 1 + usize::from(n < 10) };
@@ -484,6 +501,10 @@ impl Pictures<'_> {
     }
 }
 
+fn heading(column: bool, n: usize) -> usize {
+    HEADINGS + if column { n } else { Cell::GRID + n }
+}
+
 fn letter(c: char) -> usize {
     let c = u8::try_from(c).ok().filter(|c| ASCII.contains(c)).unwrap_or(b'?');
     LETTERS + usize::from(c - ASCII.start())
@@ -505,6 +526,10 @@ mod tests {
         };
         assert_eq!([text(DAY), text(MOON), text(WEATHER + 19)], ["day-fire", "moon-0", "weather-gloom-strong"]);
         assert_eq!([text(COLUMNS), text(ROWS + 14), text(CLOCK + 10), text(DIGITS + 7)], ["(A-", "15)", ":", "7"]);
+        for n in 0..Cell::GRID as u8 {
+            let [column, row] = [true, false].map(|column| text(heading(column, n.into())));
+            assert_eq!(format!("({column}-{row})"), Cell { column: n, row: n }.to_string());
+        }
         assert_eq!([NOTES, ENTRIES].map(|n| text(n + Word::NoMap as usize)), ["No map yet"; 2]);
         assert_eq!([text(letter('A')), text(letter('~')), text(letter('\u{e4}'))], ["A", "~", "?"]);
         assert_eq!(items.len(), MARKS);

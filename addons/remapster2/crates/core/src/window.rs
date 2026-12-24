@@ -5,6 +5,7 @@ use crate::{
     input::{Area, Button, Hits},
     pack::Zone,
     places::Places,
+    ruler,
     sheet::{Icon, Pictures, Sheet, faint},
     skin::{self, Skin, Tint, Word},
     state::{Action, Cell, Hold, Layer, Layers, ViewKind},
@@ -37,6 +38,8 @@ pub struct Window {
     paper: Argb,
     grid: Argb,
     sizes: skin::Window,
+    /// The strips with the letters and numbers of the cells.
+    ruler: ruler::Style,
     /// Of the notes, of the floors' numbers, and how strong the quieter of two texts is.
     note: f32,
     numbers: f32,
@@ -79,19 +82,21 @@ impl Window {
         // From an end of the bar to the start of the line.
         let end = sizes.bar / 2.0 + sizes.beside;
         let bar = [px(sizes.track + 2.0 * end), px(sizes.bar)];
-        let needs = (bar[0] + gap + disc + 2.0 * inset).max(LEAST * scale);
-        if map.w < needs || map.h < LEAST_HIGH.max(disc.max(bar[1]) + 2.0 * inset) {
+        let ruler = ruler::Style::new(places, skin, scale);
+        // Beside the strips, where those are at the window's edge.
+        let free = inside(map, ruler.widths.map(|w| w + inset));
+        if free.w < bar[0] + gap + disc || map.w < LEAST * scale || map.h < LEAST_HIGH || free.h < disc.max(bar[1]) {
             return None;
         }
         // The bar is nearer to the side, and the disc beside it.
         let (bar_x, disc_x) = if full.controls.x > 0 {
-            let x = map.x + map.w - inset - bar[0];
+            let x = free.x + free.w - bar[0];
             (x, x - gap - disc)
         } else {
-            (map.x + inset, map.x + inset + bar[0] + gap)
+            (free.x, free.x + bar[0] + gap)
         };
         let half = (disc / 2.0).round();
-        let middle = if full.controls.y > 0 { map.y + map.h - inset - half } else { map.y + inset + disc - half };
+        let middle = if full.controls.y > 0 { free.y + free.h - half } else { free.y + disc - half };
         let bar = Rect { x: bar_x, y: middle - (bar[1] / 2.0).round(), w: bar[0], h: bar[1] };
         Some(Self {
             scale,
@@ -104,6 +109,7 @@ impl Window {
             paper: skin.colour(Tint::Paper).premultiplied(),
             grid: skin.colour(Tint::Grid).premultiplied(),
             sizes,
+            ruler,
             note: skin.text.size.tips * scale,
             numbers: skin.text.size.numbers * scale,
             second: skin.text.size.second,
@@ -198,12 +204,18 @@ impl Window {
         p.stretch(Icon::Shade, self.map, true, WHITE);
     }
 
-    /// Leaves of each exit only what can be seen: not what is behind the header, the strip or the controls on the map.
-    pub fn cut(&self, exits: &mut Vec<Button>) {
+    /// Beside the map's cells, over all that is on the map. `marks`: the cells of the mouse and of the player.
+    pub fn ruler(&self, p: &mut Pictures, view: &View, marks: [Option<Cell>; 2]) {
+        self.ruler.over(self.map, view).draw(p, &self.ruler, marks);
+    }
+
+    /// Leaves of each exit only what can be seen: not what is behind the header, the strip, the ruler or the controls on the map.
+    pub fn cut(&self, exits: &mut Vec<Button>, view: &View) {
+        let [left, top, right, bottom] = self.ruler.over(self.map, view).strips();
         exits.retain_mut(|exit| {
             let whole = rect(exit.area);
             let mut seen = whole.and(self.map);
-            for over in [self.disc, self.bar] {
+            for over in [left, top, right, bottom, self.disc, self.bar] {
                 seen = without(seen, over);
             }
             if seen != whole {
@@ -221,8 +233,9 @@ impl Window {
     }
 
     /// Whether nothing of the window lies over the map here.
-    pub fn open_map(&self, at: [f32; 2]) -> bool {
-        area(self.map).has(at) && !area(self.disc).has(at) && !area(self.bar).has(at)
+    pub fn open_map(&self, at: [f32; 2], view: &View) -> bool {
+        let over = self.ruler.over(self.map, view).strips().into_iter().chain([self.disc, self.bar]);
+        area(self.map).has(at) && !over.into_iter().any(|r| r.w > 0.0 && r.h > 0.0 && area(r).has(at))
     }
 
     /// The window around the map with all its controls.
@@ -513,10 +526,14 @@ mod tests {
     #[test]
     fn an_exit_can_be_clicked_only_where_it_shows() {
         let w = window([1920, 1080]).unwrap();
+        // So near that the ruler is at the window's edges.
+        let near = View::new([256.0; 2], w.map.middle(), 8.0, 0.0);
+        let ruler = w.ruler.widths[0];
+        assert!(ruler > 10.0);
         let cut = |x: f32, y: f32| {
             let exit = Area { middle: [x, y], half: [60.0, 14.0], round: false };
             let mut exits = vec![Button { does: Action::GoZone(1), area: exit }];
-            w.cut(&mut exits);
+            w.cut(&mut exits, &near);
             for exit in &exits {
                 let r = rect(exit.area);
                 assert!(r.and(w.map) == r, "{r:?} is behind the window");
@@ -524,11 +541,12 @@ mod tests {
             }
             exits.first().map(|e| [e.area.half[0], e.area.half[1]])
         };
-        let (m, bar) = (w.map, w.bar);
+        let (m, bar) = (inside(w.map, w.ruler.widths), w.bar);
         assert_eq!(cut(900.0, 500.0), Some([60.0, 14.0]), "all of it shows");
-        assert_eq!(cut(m.x, 500.0), Some([30.0, 14.0]), "half behind the strip");
-        assert_eq!(cut(900.0, m.y - 7.0), Some([60.0, 3.5]), "most of it behind the header");
+        assert_eq!(cut(m.x, 500.0), Some([30.0, 14.0]), "half behind the ruler");
+        assert_eq!(cut(900.0, m.y - 7.0), Some([60.0, 3.5]), "most of it behind the ruler");
         assert_eq!(cut(900.0, m.y - 14.0), None);
+        assert_eq!(cut(900.0, w.map.y - 7.0), None, "behind the header and the ruler");
         assert_eq!(cut(m.x - 61.0, 500.0), None);
         assert_eq!(cut(bar.x + 100.0, bar.y + 17.0), None, "under the zoom");
         assert_eq!(cut(bar.x + 100.0, bar.y - 4.0), Some([60.0, 9.0]), "the part above the zoom");

@@ -31,6 +31,7 @@ pub struct Skin {
     pub sizes: Sizes,
     pub border: Border,
     pub window: Window,
+    pub ruler: Ruler,
     pub menu: Menu,
     pub names: Names,
     /// In the order of `Word`.
@@ -51,8 +52,8 @@ macro_rules! named {
 
 named! {
     /// A colour of the skin. The pictures take it by its name: `fill-ink`, `stroke-ink`.
-    Tint, 25:
-    Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", Panel "panel", Cream "cream",
+    Tint, 27:
+    Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", Ruler "ruler", OnRuler "on-ruler", Panel "panel", Cream "cream",
     Party "party", Alliance "alliance", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched",
     Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark",
 }
@@ -200,6 +201,19 @@ numbers! {
 }
 
 numbers! {
+    /// The letters and numbers of the cells, in strips along the edges of the full map.
+    Ruler {
+        width "width" 8.0 60.0,
+        letters "letters" 6.0 40.0,
+        line "line" 0.0 6.0,
+        // How strong things are.
+        rule "rule" 0.0 1.0,
+        mouse "mouse" 0.0 1.0,
+        you "you" 0.0 1.0,
+    }
+}
+
+numbers! {
     /// The menu and the panel of the settings.
     Menu {
         row "row" 16.0 44.0,
@@ -272,6 +286,7 @@ impl Skin {
             s.value("lines", &mut self.border.lines, lines);
         });
         r.section("window", |s| self.window.read(s));
+        r.section("ruler", |s| self.ruler.read(s));
         r.section("menu", |s| self.menu.read(s));
         r.section("names", |s| {
             s.text("font", 60, &mut self.names.font);

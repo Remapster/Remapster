@@ -576,13 +576,15 @@ fn a_hold_without_its_end_does_no_harm() {
             hide(&mut p, false);
             p.settle();
             assert!(p.is_open());
-            let before = picture(&p);
+            // The mouse alone changes how things look, but not where they are.
+            let lies = |p: &Player| (p.view(), p.hits.clone());
+            let before = lies(&p);
             p.now.mouse = Some([from[0] - 60.0, from[1] - 200.0]);
             p.settle();
-            assert!(picture(&p) == before, "still held");
+            assert!(lies(&p) == before, "still held");
             p.act(Action::Drop([0.0, 0.0]));
             p.settle();
-            assert!(picture(&p) == before, "a release that came late moved it");
+            assert!(lies(&p) == before, "a release that came late moved it");
         }
     }
 }
@@ -1049,6 +1051,96 @@ fn screens_that_make_no_sense_neither_panic_nor_draw_outside() {
             }
         }
     }
+}
+
+/// How wide the strips with the letters are.
+fn ruler(p: &Player) -> f32 {
+    (26.0 * p.g.screen[1] as f32 / 1080.0).round()
+}
+
+/// At any size, zoom and place, each letter and number that shows is the one that the position has there, and stands in the
+/// middle of its cell when all of that shows.
+#[test]
+fn the_letters_beside_the_map_agree_with_the_position() {
+    let mut seen = [0; 2];
+    for screen in SCREENS {
+        let mut p = Player::new(screen, 0.0, 0.0);
+        for step in 0..10 {
+            let (m, side) = (p.middle(), p.window().h);
+            match step {
+                0 => (0..9).for_each(|_| p.act(Action::ZoomOut)),
+                4 | 7 => p.drag(Hold::Map, m, [side * 0.4, side * 0.3]),
+                5 | 8 => p.drag(Hold::Map, m, [-side * 0.9, -side * 0.7]),
+                _ => p.act(Action::ZoomIn),
+            }
+            p.settle();
+            let (w, wide, (_, _, scale)) = (p.window(), ruler(&p), p.view());
+            let inner = [[w.x + wide, w.x + w.w - wide], [w.y + wide, w.y + w.h - wide]];
+            let all = headings(&p.g.list, &p.g.wanted.art);
+            for (text, at) in &all {
+                let units = p.units(*at);
+                let i = usize::from(!text.starts_with(char::is_alphabetic));
+                // Where the letter is along its strip, and somewhere inside the map across it.
+                let mut place = [256.0; 2];
+                place[i] = units[i];
+                let cell = Cell::of(place).unwrap_or_else(|| panic!("{text} is beside the map, at {units:?}"));
+                let position = cell.to_string();
+                let of_position = position.trim_matches(['(', ')']).split('-').nth(i).unwrap();
+                assert_eq!(of_position, text, "{screen:?}, step {step}, {units:?}");
+                let start = Cell::START + Cell::SIDE * [cell.column, cell.row][i] as f32;
+                let ends = [start, start + Cell::SIDE].map(|v| at[i] + (v - units[i]) * scale);
+                if inner[i][0] < ends[0] && ends[1] < inner[i][1] {
+                    let off = at[i] - (ends[0] + ends[1]) / 2.0;
+                    // The base line and the size of a letter are only about right in this test.
+                    assert!(off.abs() < 0.15 * wide + 1.5, "{text} is {off} beside the middle");
+                    seen[i] += 1;
+                }
+            }
+            // Each cell of which enough shows has its letter, on both sides.
+            for i in [0, 1] {
+                for n in 0..Cell::GRID {
+                    let start = Cell::START + Cell::SIDE * n as f32;
+                    let ends = [start, start + Cell::SIDE].map(|v| {
+                        let mut at = [w.x, w.y];
+                        at[i] += (v - p.units(at)[i]) * scale;
+                        at[i].clamp(inner[i][0], inner[i][1])
+                    });
+                    let cell = Cell { column: n as u8, row: n as u8 }.to_string();
+                    let text = cell.trim_matches(['(', ')']).split('-').nth(i).unwrap();
+                    let count = all.iter().filter(|(t, _)| t == text).count();
+                    assert!(ends[1] - ends[0] < 1.5 * wide || count == 2, "{text} shows {count} times");
+                }
+            }
+        }
+    }
+    assert!(seen.iter().all(|n| *n > 500), "{seen:?}");
+}
+
+/// What lies under a strip cannot be clicked, a right click there opens nothing, and the map can be dragged from there.
+#[test]
+fn a_click_on_the_strip_is_for_the_map_alone() {
+    let mut p = Player::new(SCREEN, 0.0, 0.0);
+    (0..4).for_each(|_| p.act(Action::ZoomIn));
+    p.settle();
+    let to_jeuno = |p: &Player| p.hits.buttons.iter().find(|b| b.does == Action::Go(JEUNO)).map(|b| rect(b.area));
+    let (w, wide) = (p.window(), ruler(&p));
+    let r = to_jeuno(&p).expect("the exit shows");
+    // Half under the strip, then all of it.
+    p.drag(Hold::Map, p.middle(), [0.0, w.y + wide - r.y - r.h / 2.0]);
+    let half = to_jeuno(&p).unwrap();
+    assert!((half.y - w.y - wide).abs() < 0.1 && (half.h - r.h / 2.0).abs() < 1.5, "{half:?} of {r:?}");
+    p.drag(Hold::Map, p.middle(), [0.0, -r.h]);
+    assert_eq!(to_jeuno(&p), None);
+    for (at, opens) in [([r.x + 2.0, w.y + wide / 2.0], false), ([r.x + 2.0, w.y + wide + 60.0], true)] {
+        p.act(Action::OpenMenu(at));
+        p.frame();
+        assert_eq!(!p.hits.choices.is_empty(), opens, "{at:?}");
+    }
+    p.after(Action::CloseMenu);
+    let before = p.view();
+    p.drag(Hold::Map, [w.x + 700.0, w.y + wide / 2.0], [30.0, 50.0]);
+    let after = p.view();
+    near(after.1, [before.1[0] - 30.0 / before.2, before.1[1] - 50.0 / before.2], 0.5);
 }
 
 /// cargo test --release -p rm-core --test full -- --ignored --nocapture
