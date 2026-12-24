@@ -1,10 +1,12 @@
-# Review r1, map 4/2 (Bibiki Bay, Purgonorgo Isle)
+# Review r0 after the zone review, map 4/2 (Bibiki Bay, Purgonorgo Isle)
 
-F001 (pier) and F002 (southern mountain) are fixed. No new findings, none open.
+F003 (shores) and F004 (ferry) are fixed on this map. No new findings, none open.
 
 What I am unsure of:
 
-- The shallows are drawn as floor, though the walking data ends at the waterline. I accept the cartographer's reason (handoff shallows). In the north the game map's gold is narrower, about x 980 to 1070; the map's floor runs from 950 to 1098.
-- The southern mountain is drawn by hand. Its shade is a little lighter than the stencil's on Mt. Tokopekko, and lies on the right as there, while the game map shades the left. I take it as fine.
-- The game map has a few more palms in the southwest and south. The land there is about 30 px wide, too narrow for the palm stencil.
-- The checks: the four loose coast ends are meant (coast-ends), and door _04s lies far from all floor. Of the drops with no line I went through the tallest in r0, not all; they were rock slopes, boulders and the sides of the pier.
+- The ferry: place, size and parts are as F004 asks, but the drawing on 4/1 is not in this folder. Whether both look the same (Z-01) has to be checked with the two maps side by side.
+- In r0 and r1 I accepted the shallows as floor. The zone review was right to raise it: the shores are clearly better now.
+- The rift markers at (798,1132) and (1216,1111) now lie in the water, about 8 px off the shore. The walkable floor ends there, so I take it as right (handoff open-shores).
+- At both ends of the west and east beach a strip of walkable sand 3 to 5 px wide is left out, as the shore and the cliff line would run into one.
+- The strait to the south islet stays floor, as the game map draws both as one shape.
+- The checks: the four loose coast ends are meant (coast-ends), and door _04s lies far from all floor. Of the drops with no line I looked only at the tallest ones, not all of them.
