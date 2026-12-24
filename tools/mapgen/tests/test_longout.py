@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tools.mapgen import cli, zonefile
+from tools.mapgen import cli, extract, zonefile
 from tools.mapgen.tests.test_svgq import DRAWING
 from tools.mapgen.tests.test_ximap import load
 
@@ -31,14 +31,24 @@ class Folder(unittest.TestCase):
 class ShortenTests(Folder):
     def test_a_long_output_keeps_its_start_and_its_totals(self):
         text = ''.join(f'line {i} {"x" * 40}\n' for i in range(400)) + '400 lines in all\n'
-        got = X.shorten(text, 'svgq-list', self.dir).splitlines()
+        got = X.shorten(text, 'svgq-list', self.dir, 'svgq list --layer walls').splitlines()
         self.assertLess(sum(map(len, got)), X.SHORT + 300)
         self.assertTrue(got[0].startswith('line 0 '))
         self.assertEqual(got[-1], '400 lines in all')
-        n = int(re.match(r'\.\.\. (\d+) more lines, [\d,]+ characters\. All of it: scratch/full/svgq-list\.txt', got[-2])[1])
-        self.assertEqual(len(got) - 2 + n, 401)
-        with open(os.path.join(self.dir, 'scratch', 'full', 'svgq-list.txt'), encoding='utf-8') as fh:
-            self.assertEqual(fh.read(), text)
+        m = re.match(r'\.\.\. (\d+) more lines, [\d,]+ characters\. All of it: (scratch/full/svgq-list-\w+\.txt)', got[-2])
+        self.assertEqual(len(got) - 2 + int(m[1]), 401)
+        with open(os.path.join(self.dir, m[2]), encoding='utf-8') as fh:
+            self.assertEqual(fh.read(), '$ svgq list --layer walls\n' + text)
+
+    def test_a_later_call_leaves_an_earlier_ones_text_alone(self):
+        for command, line in (('svgq list --box 1', 'a\n'), ('svgq list --box 2', 'b\n'), ('svgq list --box 2', 'c\n')):
+            X.shorten(line * 9000, 'svgq-list', self.dir, command)
+        full = os.path.join(self.dir, 'scratch', 'full')
+        heads = []
+        for f in os.listdir(full):
+            with open(os.path.join(full, f), encoding='utf-8') as fh:
+                heads.append((fh.readline().strip(), fh.readline().strip()))
+        self.assertEqual(sorted(heads), [('$ svgq list --box 1', 'a'), ('$ svgq list --box 2', 'b'), ('$ svgq list --box 2', 'c')])
 
     def test_what_is_not_long_stays_and_leaves_no_file(self):
         text = 'x\n' * (X.LONG // 2)
@@ -82,20 +92,70 @@ class WhereItGoesTests(Folder):
         whole = self.run_q(subprocess.PIPE, 'list')
         self.assertGreater(len(whole), X.LONG)
         self.assertIn('wall-299', whole)
-        mine = os.path.join(self.dir, 'scratch', 'list.txt')
-        with open(mine, 'w', encoding='utf-8') as fh:
-            self.run_q(fh, 'list')
-        self.assertEqual(self.read(mine), whole)
-        with tempfile.TemporaryDirectory() as other:                          # where Claude Code keeps a command's output
-            path = os.path.join(other, 'output')
+        with tempfile.TemporaryDirectory() as other:
+            for mine in (os.path.join(self.dir, 'scratch', 'list.txt'), os.path.join(self.dir, 'scratch', 'a', 'b', 'list.txt'),
+                         os.path.join(other, 'elsewhere.output')):
+                os.makedirs(os.path.dirname(mine), exist_ok=True)
+                with open(mine, 'w', encoding='utf-8') as fh:
+                    self.run_q(fh, 'list')
+                self.assertEqual(self.read(mine), whole, mine)
+            path = os.path.join(other, 'claude-1000', '-a-map', 'a1b2', 'tasks', 'b3c4.output')     # Claude Code's own
+            os.makedirs(os.path.dirname(path))
             with open(path, 'w', encoding='utf-8') as fh:
                 self.run_q(fh, 'list')
             self.assertLess(len(self.read(path)), X.SHORT + 400)
-            self.assertIn('All of it: scratch/full/svgq-list.txt', self.read(path))
-            self.assertEqual(self.read(os.path.join(self.dir, 'scratch', 'full', 'svgq-list.txt')), whole)
+            full = re.search(r'All of it: (scratch/full/svgq-list-\w+\.txt)', self.read(path))[1]
+            self.assertEqual(self.read(os.path.join(self.dir, full)), '$ svgq list\n' + whole)
             with open(path, 'w', encoding='utf-8') as fh:
                 self.run_q(fh, 'list', '--json')
             self.assertGreater(len(json.loads(self.read(path))), 200)
+
+
+    def test_the_file_claude_code_keeps_outputs_in(self):
+        for path, own in (('/tmp/claude-1000/-home-x/570f/tasks/b4vs.output', True),
+                          ('/private/tmp/claude-501/-Users-x/570f/tasks/b4vs.output', True),
+                          ('\\\\?\\C:\\Users\\x\\AppData\\Local\\Temp\\claude\\C--x\\570f\\tasks\\b4vs.output', True),
+                          ('/home/x/work/runs/1/0/agent-in/scratch/list.txt', False), ('/tmp/claude-1000/a/scratch/b.txt', False),
+                          ('/home/x/tasks/list.output', False)):
+            self.assertEqual(bool(X.OUTPUT.search(path)), own, path)
+
+    def test_where_the_system_tells_no_path_nothing_is_cut(self):
+        with open(os.path.join(self.dir, 'x'), 'w') as fh, mock.patch.dict(os.environ, {'REMAPSTER_SANDBOX': self.dir}), \
+                mock.patch.object(X, 'path_of', return_value=None):
+            self.assertIsNone(X.read_by_a_role(fh.fileno()))
+
+
+class ClearChecksTests(Folder):
+    """svgq finish to a session: what reach says is meant, or worth a look, is named also when its verdict is OK."""
+
+    def test_what_is_meant_and_what_to_look_at(self):
+        q = load(os.path.join(AGENT, 'svgq.py'), 'svgq')
+        with open(os.path.join(self.dir, 'drawing.svg'), 'w', encoding='utf-8') as fh:
+            fh.write(DRAWING)
+        said = {'lint': 'x: nothing found', 'doors': 'doors: OK: all 2 doors open\n  door 1: open', 'reach':
+                'reach: OK: nothing but 1 place a handoff says is meant\n  meant: island 9 yalm² at C-3 (meant: isle)\n'
+                '  to look at, no problem by itself: something drawn on the floor covers 1 narrow way\n  exit z1: reachable'}
+
+        def run(cmd, **_):
+            return subprocess.CompletedProcess(cmd, 0, said.get(cmd[2], 'drops: 0 drops'), '')
+        out = io.StringIO()
+        with mock.patch.object(q.subprocess, 'run', run), mock.patch.object(q.helper('ximap'), 'read_by_a_role', return_value=self.dir), \
+                contextlib.redirect_stdout(out):
+            q.main(['finish', '-f', os.path.join(self.dir, 'drawing.svg')])
+        self.assertIn('  meant: island 9 yalm² at C-3 (meant: isle)', out.getvalue())
+        self.assertIn('  to look at, no problem', out.getvalue())
+        self.assertNotIn('exit z1', out.getvalue())
+        self.assertNotIn('door 1', out.getvalue())
+
+
+class CoverTests(unittest.TestCase):
+    def test_the_verdict_of_cover_is_never_cut(self):
+        with mock.patch.object(extract, '_run', return_value=0), \
+                mock.patch('tools.mapgen.agent.ximap.short_output', return_value='cut') as short:
+            self.assertEqual(extract.main(['cover', '9/3']), 0)
+            short.assert_not_called()
+            self.assertEqual(extract.main(['rooms', '9/3']), 'cut')
+            self.assertEqual(short.call_args[0][1:], ('extract-rooms', 'mg extract rooms 9/3'))
 
 
 class HelpTests(unittest.TestCase):

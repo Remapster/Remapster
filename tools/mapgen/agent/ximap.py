@@ -239,39 +239,58 @@ LONG, SHORT = 8000, 5000        # characters: an output over LONG is shown to a 
 FULL = 'scratch/full'           # in a sandbox: where all of it goes
 
 
+OUTPUT = re.compile(r'[/\\]claude[^/\\]*[/\\](?:.*[/\\])?tasks[/\\][^/\\]+\.output$')   # where Claude Code keeps what a command prints
+
+
+def path_of(fd):
+    """The path of an open file, None where the system does not tell."""
+    try:
+        if sys.platform == 'win32':
+            import ctypes
+            import msvcrt
+            name = ctypes.create_unicode_buffer(32768)
+            ask = ctypes.windll.kernel32.GetFinalPathNameByHandleW
+            ask.argtypes = (ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32)
+            return name.value if ask(msvcrt.get_osfhandle(fd), name, len(name), 0) else None
+        if sys.platform == 'darwin':
+            import fcntl
+            return os.fsdecode(fcntl.fcntl(fd, 50, bytes(1024)).split(b'\0')[0])            # F_GETPATH
+        return os.readlink(f'/proc/self/fd/{fd}')
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def read_by_a_role(stdout_fd=1):
-    """The sandbox whose session reads what this command prints as it is, else None: what goes on into another command
-    or into a file of the sandbox stays whole, and so does everything outside a sandbox."""
+    """The sandbox whose session reads what this command prints as it is, else None: only the file Claude Code keeps a
+    command's output in, or a console, is read by the session. What goes into a pipe or any other file stays whole, and so
+    does everything outside a sandbox."""
     import stat
     root = os.environ.get('REMAPSTER_SANDBOX') or HERE
     if not os.path.isdir(os.path.join(root, 'scratch')) or not os.path.isdir(os.path.join(root, 'out')):
         return None
     try:
-        st = os.fstat(stdout_fd)
+        mode = os.fstat(stdout_fd).st_mode
     except OSError:
         return None
-    if stat.S_ISFIFO(st.st_mode):
+    if stat.S_ISFIFO(mode) or stat.S_ISREG(mode) and not OUTPUT.search(path_of(stdout_fd) or ''):
         return None
-    if stat.S_ISREG(st.st_mode):
-        for folder in {root, os.getcwd()}:
-            for d in (folder, *(e.path for e in os.scandir(folder) if e.is_dir())):
-                for e in os.scandir(d):
-                    if e.is_file() and os.path.samestat(e.stat(), st):
-                        return None                 # `> scratch/list.txt`
     return root
 
 
-def shorten(text, name, root):
-    """`text` cut to its first lines when it is long, with what was left out, its last line (the totals) and the file
-    that holds all of it, `<root>/scratch/full/<name>.txt`."""
+def shorten(text, name, root, command=''):
+    """`text` cut to its first lines when it is long, with what was left out, its last line (the totals) and the file that
+    holds all of it under the command it is from. Each text has a file of its own,
+    `<root>/scratch/full/<name>-<hash>.txt`: a later call never changes what an earlier note points to."""
     if len(text) <= LONG:
         return text
+    import hashlib
     lines = text.rstrip('\n').split('\n')
-    path = os.path.join(root, *FULL.split('/'), name + '.txt')
+    file = f'{name}-{hashlib.sha1(f"{command}{chr(10)}{text}".encode("utf-8", "replace")).hexdigest()[:8]}.txt'
+    path = os.path.join(root, *FULL.split('/'), file)
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, 'w', encoding='utf-8') as fh:
-            fh.write(text)
+        with open(path, 'w', encoding='utf-8', errors='replace') as fh:
+            fh.write((f'$ {command}\n' if command else '') + text)
     except OSError:
         return text
     n = size = 0
@@ -283,7 +302,7 @@ def shorten(text, name, root):
     if not left:                                    # one long line
         left = [lines[0][SHORT:]]
     return '\n'.join(head + [f'... {len(left)} more line{"s" * (len(left) != 1)}, {sum(map(len, left)):,} characters. All of it: '
-                             f'{FULL}/{name}.txt (piped into grep, say, the command gives every line)']
+                             f'{FULL}/{file} (piped into grep, say, the command gives every line)']
                      + ([lines[-1][:SHORT]] if len(left) > 1 else [])) + '\n'
 
 
@@ -320,8 +339,8 @@ def short_help(p, sub, doc, about, prog):
     s.set_defaults(whole_text=doc)
 
 
-def short_output(run, name):
-    """run(), what it prints shortened when a role reads it (`shorten`)."""
+def short_output(run, name, command=''):
+    """run(), what it prints shortened when a role reads it (`shorten`). `command`: as it was called."""
     import contextlib
     import io
     root = read_by_a_role()
@@ -332,7 +351,7 @@ def short_output(run, name):
         with contextlib.redirect_stdout(out):
             return run()
     finally:
-        sys.stdout.write(shorten(out.getvalue(), name, root))
+        sys.stdout.write(shorten(out.getvalue(), name, root, command))
 
 
 # ---- where the files are ---------------------------------------------------------------------------------------------

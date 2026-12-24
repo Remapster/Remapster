@@ -1326,10 +1326,11 @@ def main(argv=None):
     if a.json or a.action not in LISTS or getattr(a, 'ids', False) or getattr(a, 'as_selectors', False):
         return _run(a)
     from .agent import ximap
-    return ximap.short_output(lambda: _run(a), f'extract-{a.action}')
+    return ximap.short_output(lambda: _run(a), f'extract-{a.action}', ' '.join(['mg extract', *map(str, argv)]))
 
 
-LISTS = ('meshes', 'probe', 'rooms', 'floors', 'hidden', 'cover')       # shortened when a role reads them (ximap.shorten)
+# shortened when a role reads them (ximap.shorten); not cover, whose verdict comes last
+LISTS = ('meshes', 'probe', 'rooms', 'floors', 'hidden')
 
 
 def _run(a):

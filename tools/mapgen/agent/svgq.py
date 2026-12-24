@@ -1824,7 +1824,9 @@ def cmd_finish(a):
     x = helper('ximap')
     root = x.read_by_a_role() if x and not a.json else None
     for (name, lines), v in zip(parts, verdicts):
-        if root is not None and v not in bad:      # a clear check has nothing to add to its verdict
+        if root is not None and v not in bad:      # a clear check adds only what is meant and what to look at
+            said = [ln for ln in lines[1:] if name == 'reach' and ln.startswith(('  meant: ', '  to look at'))]
+            text += ['', f'== {name} ==', *said] if said else []
             continue
         text += ['', f'== {name} =='] + (lines if root is None else first_lines(
             lines[lines[:1] == [v]:], FINISH_PART, f'./mgpy {"measure" if name == "drops" else "svgq"}.py ' + (
@@ -2037,7 +2039,8 @@ def main(argv=None):
         if x is None:
             run(a)
         else:
-            x.short_output(lambda: run(a), f'svgq-{a.cmd}')
+            x.short_output(lambda: run(a), f'svgq-{a.cmd}',
+                           ' '.join(['svgq', *(sys.argv[1:] if argv is None else map(str, argv))]))
     except Wrong as e:
         print(f'svgq {a.cmd}: {e}', file=sys.stderr)
         return 2

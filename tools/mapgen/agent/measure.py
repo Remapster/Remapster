@@ -1490,7 +1490,8 @@ def main(argv=None):
         if getattr(a, 'json', False) or a.what in ('grid', 'profile'):      # a table, or JSON: no use in part
             COMMANDS[a.what](a)
         else:
-            ximap.short_output(lambda: COMMANDS[a.what](a), f'measure-{a.what}')
+            ximap.short_output(lambda: COMMANDS[a.what](a), f'measure-{a.what}',
+                                ' '.join(['measure', *(sys.argv[1:] if argv is None else map(str, argv))]))
     except (Wrong, ximap.Wrong, ximap.Missing) as e:
         print(f'measure {a.what}: {e}', file=sys.stderr)
         return 2
