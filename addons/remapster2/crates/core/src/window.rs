@@ -6,7 +6,7 @@ use crate::{
     pack::Zone,
     sheet::{BAR, DIGITS_SIZE, DISC, Icon, KNOB, Pictures, Sheet, TOOL, WORDS_SIZE, Word, faint},
     skin::Skin,
-    state::{Action, Hold},
+    state::{Action, Hold, Layer, Layers, ViewKind},
     tiles::Reach,
     view::View,
     work::MapId,
@@ -29,6 +29,8 @@ const BESIDE: f32 = 24.0;
 const LEAST: f32 = 420.0;
 /// And this height, in pixels of any screen.
 const LEAST_HIGH: f32 = 100.0;
+/// Between two switches of layers.
+const SWITCH_GAP: f32 = 7.0;
 /// The first line of the grid and the width of its lines, in map units.
 const GRID_START: f32 = 16.0;
 const GRID_CELL: f32 = 32.0;
@@ -61,6 +63,8 @@ pub struct Content<'a> {
     /// The zone whose floors can be chosen, and which of its maps can be drawn.
     pub zone: Option<(u16, &'a Zone)>,
     pub mouse: Option<[f32; 2]>,
+    /// The layers that it shows.
+    pub layers: Layers,
 }
 
 impl Window {
@@ -182,6 +186,12 @@ impl Window {
         });
     }
 
+    /// Whether something small there could show on the map, at least a part of it.
+    pub fn near_map(&self, at: [f32; 2]) -> bool {
+        let [x, y] = [at[0] - self.map.middle()[0], at[1] - self.map.middle()[1]].map(f32::abs);
+        x < self.map.w / 2.0 + TOOL * self.scale && y < self.map.h / 2.0 + TOOL * self.scale
+    }
+
     /// Whether nothing of the window lies over the map here.
     pub fn open_map(&self, at: [f32; 2]) -> bool {
         area(self.map).has(at) && !area(self.disc).has(at) && !area(self.bar).has(at)
@@ -226,6 +236,7 @@ impl Window {
         c.tool(Icon::Pin, [pin, middle], Some(Action::TogglePin), full.pinned(), word);
         c.tool(Icon::Close, [close, middle], Some(Action::CloseFull), false, Word::Close);
 
+        self.layers(&mut c, content.layers, thin);
         if let Some((zone, floors)) = content.zone {
             self.floors(&mut c, zone, floors, content);
         }
@@ -245,6 +256,26 @@ impl Window {
         self.tip(&mut c);
     }
 
+    /// Where the middle of a layer's switch is, by its number, and that of the line below it.
+    fn switch(&self, n: usize) -> ([f32; 2], f32) {
+        let px = |size: f32| (size * self.scale).round();
+        let (x, step) = (((self.all.x + self.map.x) / 2.0).round(), px(TOOL + SWITCH_GAP));
+        let y = self.map.y + px(8.0 + TOOL / 2.0) + n as f32 * step;
+        ([x, y], y + (step / 2.0).round())
+    }
+
+    /// A switch for each layer, one below the other from the top of the strip, with a thin line between two.
+    fn layers(&self, c: &mut Controls, layers: Layers, thin: f32) {
+        for (n, layer) in Layer::ALL.into_iter().enumerate() {
+            let ((icon, word), (middle, below)) = (Icon::of_layer(layer), self.switch(n));
+            let on = layers.has(layer);
+            c.tool(icon, middle, Some(Action::ToggleLayer(ViewKind::Full, layer)), on, word);
+            let half = (13.0 * self.scale).round();
+            let line = Rect { x: middle[0] - half, y: below, w: 2.0 * half, h: thin };
+            c.p.fill(line, faint(self.gold, 0.5));
+        }
+    }
+
     /// The game's own numbers of the zone's maps, one below the other at the end of the strip.
     fn floors(&self, c: &mut Controls, zone: u16, floors: &Zone, content: &Content) {
         let (count, s) = (floors.maps.len() as f32, self.scale);
@@ -252,7 +283,8 @@ impl Window {
             return;
         }
         let end = self.map.y + self.map.h - (10.0 * s).round();
-        let step = (c.tool + 5.0 * s).min((end - self.map.y) / count);
+        let start = self.switch(Layer::ALL.len() - 1).1 + (5.0 * s).round();
+        let step = (c.tool + 5.0 * s).min((end - start) / count);
         let x = ((self.all.x + self.map.x) / 2.0).round();
         for (n, map) in floors.maps.keys().enumerate() {
             let id = MapId { zone, map: *map };
@@ -307,8 +339,11 @@ impl Window {
         let away = c.tool / 2.0 + half[1] + 5.0 * s;
         let y = if button[1] < self.map.y { button[1] + away } else { button[1] - away };
         let edge = half[0] + 8.0 * s;
-        let x = button[0].clamp(all.x + edge, all.x + all.w - edge);
-        let middle = [x, y].map(f32::round);
+        let mut middle = [button[0].clamp(all.x + edge, all.x + all.w - edge), y].map(f32::round);
+        if button[0] < self.map.x && button[1] > self.map.y {
+            // Beside the strip, as there is another button above.
+            middle = [button[0] + c.tool / 2.0 + 14.0 * s + half[0], button[1]].map(f32::round);
+        }
         c.p.stretch(Icon::Tip, rect(Area { middle, half, round: false }), false, WHITE);
         c.p.word(word, middle, WORDS_SIZE * s, WHITE);
     }
@@ -329,7 +364,8 @@ impl Controls<'_> {
         self.mouse.is_some_and(|m| area.has(m))
     }
 
-    /// A button of the header or the one back to the player; paler and dead when it does nothing now.
+    /// A button of the header, the one back to the player or a switch; paler and dead when it does nothing now. A switch that is
+    /// off is paler too.
     fn tool(&mut self, icon: Icon, middle: [f32; 2], does: Option<Action>, on: bool, name: Word) {
         let area = Area { middle, half: [self.tool / 2.0; 2], round: false };
         let over = does.is_some() && self.over(area);
@@ -337,7 +373,8 @@ impl Controls<'_> {
             let around = if icon == Icon::Centre { Icon::Ring } else { Icon::Chosen };
             self.p.icon(around, middle, 0.0, faint(WHITE, if on { 1.0 } else { 0.6 }));
         }
-        self.p.icon(icon, middle, 0.0, faint(WHITE, if does.is_some() { 1.0 } else { 0.45 }));
+        let off = matches!(does, Some(Action::ToggleLayer(..))) && !on;
+        self.p.icon(icon, middle, 0.0, faint(WHITE, if does.is_some() && !off { 1.0 } else { 0.45 }));
         if over {
             self.tip = Some((name, middle));
         }

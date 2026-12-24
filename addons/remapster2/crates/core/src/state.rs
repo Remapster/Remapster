@@ -91,6 +91,10 @@ pub enum Layer {
     Party,
 }
 
+/// The layers that one view shows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Layers(u8);
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ViewKind {
     Minimap,
@@ -146,6 +150,31 @@ impl Name {
 
 impl Layer {
     pub const ALL: [Layer; 6] = [Self::Travel, Self::Shops, Self::Npcs, Self::Monsters, Self::Players, Self::Party];
+
+    /// As in the skin and in commands.
+    pub fn name(self) -> &'static str {
+        ["travel", "shops", "npcs", "monsters", "players", "party"][self as usize]
+    }
+
+    pub fn from_name(name: &str) -> Option<Layer> {
+        Self::ALL.into_iter().find(|l| l.name().eq_ignore_ascii_case(name))
+    }
+}
+
+impl Layers {
+    pub fn has(self, layer: Layer) -> bool {
+        self.0 & 1 << layer as u8 != 0
+    }
+
+    pub fn toggle(&mut self, layer: Layer) {
+        self.0 ^= 1 << layer as u8;
+    }
+}
+
+impl FromIterator<Layer> for Layers {
+    fn from_iter<I: IntoIterator<Item = Layer>>(all: I) -> Self {
+        Self(all.into_iter().fold(0, |bits, layer| bits | 1 << layer as u8))
+    }
 }
 
 impl Key {
