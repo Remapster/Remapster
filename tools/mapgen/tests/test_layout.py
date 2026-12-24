@@ -558,7 +558,8 @@ class DecorComposeTests(FX.Decorator):
         root = self.compose(FX.DECOR)
         ids = lambda gid: [e.get('id') for e in compose.by_id(root, gid)]
         self.assertEqual(ids('buildings.gen.landmarks'), ['fountain'])
-        self.assertEqual(ids('decorations.gen.decor'), ['planter', 'counter'])
+        self.assertEqual(ids('decorations.gen.decor'), [])                       # thin lines, but under the walls (W-04)
+        self.assertEqual(ids('thin.decorations.gen.decor'), ['planter', 'counter'])
         self.assertIn('agent:shop', [e.get('id') for e in root.iter() if e.get('id')])
         info = self.b.read_json('compose', 'compose.json')
         self.assertEqual(info['decor_skipped'], [])
