@@ -1,0 +1,150 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.995, stables 0.986; all floor 0.995); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+    "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stables-under-street",
+   "text": "The stables room (443, floor at -8 yalms) lies under the street (floor at 0). Only the trim 'stables' shows it; 'street' shows the street over it. Its door _6s6 opens to the sunken yard at about (234, 220). The yard is seen in both trims, the stair up to the street whole only in 'street'.",
+   "applies_to": {
+    "box": [
+     212,
+     203,
+     246,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stables-lines-in-street",
+   "text": "In the wall lines of 'street', the lines on the open street at about (212..236, 203..222) are the walls of the stables room below, not walls of the street. The street's edge over the yard is a real drop of 8 yalms. The street juts out over the yard on pillars there by about 2 yalms or more, on the north and west (piece P4 of the brief): that strip is street, no bridge, and the yard runs on under it to the wall, which 'stables' shows. The yard's east wall has its line only in 'stables'.",
+   "applies_to": {
+    "box": [
+     212,
+     203,
+     247,
+     240
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gates-removed",
+   "text": "The cut removes the upper parts of the gatehouse on the Batallia road (178..208, 141..175) and of two arches over the street, at about (213, 196) and (230, 258). The road runs under all three, so they would hide walked floor. The white strips beside the road in the gatehouse are the inside of its walls, no floor and no hole. For their shape see the view with --trim none.",
+   "applies_to": {
+    "box": [
+     178,
+     141,
+     236,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "warehouses-removed",
+   "text": "The game map draws gold buildings that have no reached floor inside: the long halls at about (258..290, 220..248), (270..300, 247..273) and (196..232, 263..292). The cut removes their roofs, so 'street' shows paper or bare wall tops there. Take their outlines from the view with --trim none.",
+   "applies_to": {
+    "box": [
+     196,
+     220,
+     300,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rings-cut",
+   "text": "The large arcs of the game map round the plaza are the walls of the great towers, up to 130 yalms high. Untrimmed they lie over the residential way, so the cut takes them; only their feet are left as thin bands. No floor people reach is on them. Their lines in the preview are broken pieces.",
+   "applies_to": {
+    "box": [
+     244,
+     300,
+     420,
+     480
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "towers-kept",
+   "text": "Two towers stand off the bridge at about (217, 175) and (255, 218); the game map draws both in gold. 'street' keeps them whole. The second lacks its east corner in the data, also untrimmed; the game map draws it as a square.",
+   "applies_to": {
+    "box": [
+     209,
+     167,
+     265,
+     227
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+    "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+   },
+   "outputs": {
+    "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402"
+   }
+  }
+ ]
+}
