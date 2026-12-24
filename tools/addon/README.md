@@ -38,7 +38,7 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 
 **Markers**
 - A marker goes to its `map`, by way of its place in the world and the map's `frame.json`. One that is off the map, or on a map that is drawn elsewhere, stops the build.
-- A marker without a map (`not converted`) is left out, and the build reports how many each zone has.
+- A marker without a map (`not converted`) is left out, and so is one on a map that `zone.json` marks as `empty`. The build reports how many each zone has.
 - Generated markers are added where the gatherers' report calls them `new`.
 
 **Kinds.** `markers.toml` has an entry for each kind that a player sees: its icon, its layer (`travel` or `shops`) and its tooltip. The index takes over the entries that occur in the pack.

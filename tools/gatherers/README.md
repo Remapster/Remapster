@@ -100,7 +100,7 @@ A place that none of these settles, or that is off the map by the client's recor
 
 ## Output
 
-`zones/<zone>/exits.generated.json`, and `markers.generated.json` for what is no exit. [docs/zone-data.md](../../docs/zone-data.md) has the fields. The positions are the world's, not pixels, so they hold for every drawing of the map. An exit's `to` has a `map` when its zone has several maps and the landing box picks one. `inputs.client_tables` is the date of the client's `VTABLE.DAT` and stands in for the client version.
+`zones/<zone>/exits.generated.json`, and `markers.generated.json` for what is no exit. [docs/zone-data.md](../../docs/zone-data.md) has the fields. The positions are the world's, not pixels, so they hold for every drawing of the map. An exit's `to` has a `map` when the place it leads to is on a known map. `inputs.client_tables` is the date of the client's `VTABLE.DAT` and stands in for the client version.
 
 An entity without a position, such as a home point nobody has captured, is only in the report.
 

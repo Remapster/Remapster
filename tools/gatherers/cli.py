@@ -76,10 +76,12 @@ def main(argv=None):
     unknown = set(gatherer_names) - set(GATHERERS)
     if unknown:
         raise SystemExit(f'unknown gatherers: {", ".join(sorted(unknown))}')
-    out_dir = a.out or (LSB_OUT if a.allow_lsb else DEFAULT_OUT)
+    ours = os.path.join(a.repo, DEFAULT_OUT)
+    out_dir = a.out or (LSB_OUT if a.allow_lsb else ours)
+    into_ours = os.path.realpath(out_dir) == os.path.realpath(ours)
     if a.allow_lsb:
         check_lsb_out(a.repo, out_dir)
-    if out_dir == DEFAULT_OUT and (a.icons or gatherer_names != list(GATHERERS)) and not a.dry_run:
+    if into_ours and (a.icons or gatherer_names != list(GATHERERS)) and not a.dry_run:
         raise SystemExit('a run of some icons or gatherers would drop the other entries of its zones: give another --out')
 
     client = Client(a.client)
@@ -149,9 +151,10 @@ def main(argv=None):
     if a.dry_run:
         print(text.split('\n## By zone')[0])
         return 0
-    for z, _, _, made, _ in results:
-        output.write_zone(out_dir, z, made, inputs)
-    path = a.report or (REPORT if out_dir == DEFAULT_OUT else os.path.join(out_dir, 'report.md'))
+    made = {z: rows for z, _, _, rows, _ in results}
+    for z in zones:
+        output.write_zone(out_dir, z, made.get(z, []), inputs)
+    path = a.report or (REPORT if into_ours else os.path.join(out_dir, 'report.md'))
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     with open(path, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(text + '\n')

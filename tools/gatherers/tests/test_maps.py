@@ -1,10 +1,13 @@
+import contextlib
+import io
 import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 
 from tools import zonedata
-from tools.gatherers import maps, output
+from tools.gatherers import cli, maps, output
 from tools.gatherers.dat import MapRecord
 from tools.gatherers.gatherers import Marker
 
@@ -64,6 +67,20 @@ class Files(unittest.TestCase):
                 'gatherer': 'zonelines', 'tier': 'own', 'source': 'dat_rid', 'ref': 'a->8/b', 'map_by': 'map unknown'}])
         output.write_zone(self.dir, 7, made[:1], {})                      # the exit is gone in the next run, and its file with it
         self.assertEqual(os.listdir(os.path.join(self.dir, '7')), ['markers.generated.json'])
+
+    def test_a_run_removes_the_file_of_a_zone_that_has_nothing_any_more(self):
+        os.makedirs(os.path.join(self.dir, '298'))
+        old = os.path.join(self.dir, '298', 'exits.generated.json')
+        open(old, 'w').close()
+        clone = mock.Mock(**{'return_value.zone.return_value': maps.Zone(298, clone=279)})
+        with mock.patch.object(cli, 'Client'), mock.patch.object(cli.maps, 'Atlas', clone), contextlib.redirect_stdout(io.StringIO()):
+            cli.main(['--zones', '298', '--gatherers', 'travel', '--out', self.dir, '--captures'])
+        self.assertFalse(os.path.exists(old))
+
+    def test_a_run_of_some_gatherers_may_not_write_over_zones(self):
+        for out in ('zones', 'zones/', './zones'):
+            with self.assertRaisesRegex(SystemExit, 'give another --out'):
+                cli.main(['--repo', self.dir, '--gatherers', 'travel', '--out', os.path.join(self.dir, out)])
 
     def test_one_entry_a_line(self):
         text = zonedata.text('exits.json', 7, [{'marker': 'a'}, {'marker': 'b'}])

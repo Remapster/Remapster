@@ -93,6 +93,11 @@ class Markers(unittest.TestCase):
         self.repo.zone(7, m1={})
         self.assertEqual(dict(self.repo.atlas().notes), {'markers without a map': ['zone 7: 1']})
 
+    def test_a_marker_on_an_empty_map_is_reported(self):
+        self.repo.hand(7, mark('inn', 4, 4))
+        self.repo.zone(7, m1={'empty': True})
+        self.assertEqual(dict(self.repo.atlas().notes), {'markers on a map that nobody draws, as it is empty': ['zone 7: 1']})
+
     def test_generated_markers_only_where_no_hand_placed_one_is(self):
         self.repo.hand(7, mark('zone_1', 100, 100, 8))
         self.repo.zone(7, m1={})

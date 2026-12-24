@@ -140,7 +140,7 @@ class Atlas:
     def _place(self, zone):
         """Puts the zone's markers on its maps, the hand-placed ones first. Of the generated ones only those that no hand-placed
         one stands for, as the gatherers' report pairs them."""
-        on, without = defaultdict(list), 0
+        on, without, empty = defaultdict(list), 0, 0
         for a in self.hand[zone]:
             if a['map'] is None:
                 without += 1
@@ -148,9 +148,13 @@ class Atlas:
             m = self.maps.get(f'{zone}/{a["map"]}')
             if not m or m.home:
                 raise Stop(f'zone {zone}: {a["marker"]} is on map {a["map"]}, which the zone does not have, or not drawn there')
+            if m.entry.get('empty'):
+                empty += 1
             on[a['map']].append(a)
         if without:
             self.notes['markers without a map'].append(f'zone {zone}: {without}')
+        if empty:
+            self.notes['markers on a map that nobody draws, as it is empty'].append(f'zone {zone}: {empty}')
         made = defaultdict(list)
         for g in zonedata.generated(zone, self.repo):
             made[g['map']].append(g)

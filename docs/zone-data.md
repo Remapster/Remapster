@@ -12,7 +12,7 @@ What stands where in each zone, and where its exits lead. One file per kind of d
 | `zones/<zone>/markers.generated.json` | the same for what is not an exit. No zone has one until there are captures | the gatherers |
 | `zones/<zone>/seen.json` | what the old addon's debug mode saw in the game (`metadata/debug/auto_data.json`) | nobody now |
 | `zones/<zone>/floors.json` | the floor boxes made by hand, where a zone has them | people |
-| `zones/world.json` | the tree of regions, and the name of every zone | people |
+| `zones/world.json` | the tree of regions, and the zones' names | people |
 
 A zone without a map to draw has only these files, and no `zone.json`. A zone that has none of a kind has no such file.
 
@@ -91,12 +91,12 @@ The boxes of zone 5 that only separate its floors have no scale.
 
 ## World
 
-`regions` is the tree the old addon's menu shows. A branch has a `group` (the name of its icon), a `label` and `children`. A leaf is a `zone` with its `name`. `other` has the zones that are not in the tree.
+`regions` is the tree the old addon's menu shows. A branch has a `group` (the name of its icon), a `label` and `children`. A leaf is a `zone` with its `name`, which is `null` where we know none. `other` has the zones that are not in the tree.
 
 `same_as` names the zone whose maps and markers a zone shares: 298 is 279, and 133 is 275. Such a zone has no markers of its own.
 
 ## What was not copied
 
 - `w512_x`, `w1024_y` and the like, which move an icon in a small window of the old addon.
-- What only the old addon draws with: zoom limits, styles, legends, buttons, backgrounds, overlays, sizes and picture numbers.
+- What only the old addon draws with: how see-through an icon is (`alpha`), zoom limits, styles, legends, buttons, backgrounds, overlays, sizes and picture numbers.
 - Markers that are commented out in the old files. The pull request that brought these files lists them.

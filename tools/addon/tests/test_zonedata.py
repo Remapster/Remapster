@@ -48,6 +48,8 @@ class Files(unittest.TestCase):
     def test_every_zone_is_in_the_list_once(self):
         listed = D.world_zones(REPO)
         self.assertLessEqual({z for z, *_ in self.files}, set(listed))
+        with open(D.path('', D.WORLD, REPO), encoding='utf-8') as fh:
+            self.assertEqual(fh.read().count('{"zone": '), len(listed))
         for zone, e in listed.items():
             self.assertLessEqual(set(e), {'zone', 'name', 'same_as'})
             if 'same_as' in e:                                          # it has the markers of the other, and none of its own
