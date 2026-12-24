@@ -1,0 +1,285 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tomb-valley-rocks",
+   "text": "The valley with the exit to King Ranperre's Tomb is closed on both sides by rows of big rocks in the walkable data. Lines across it at (930,705) and (930,618) are meant; the game map shows it open. Rocks along these lines would explain them.",
+   "applies_to": {
+    "box": [
+     912,
+     600,
+     948,
+     712
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "lake-north-shore",
+   "text": "Nobody reaches the ground north of the lake; the rocks at (1125,638) close it in the east. The game map draws it, so it is drawn with its outer wall at half opacity. The data has hills or no ground behind it: between x 957 and 1036 the outer line is placed by eye.",
+   "applies_to": {
+    "box": [
+     912,
+     545,
+     1146,
+     650
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "river-crossings",
+   "text": "The rivers and the lake are holes in the floor, for the water. Each gap between two river pieces is a crossing in the walkable data; those looked at closely are fallen logs. The gaps are drawn about twice as wide as they are, so that they show. At (1176,1200) two logs lie 9 px apart: only the western one is drawn open.",
+   "applies_to": {
+    "box": [
+     1000,
+     745,
+     1280,
+     1565
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "lake-shore-line",
+   "text": "The shore line of the lake and rivers runs where the walkable ground ends, on top of the bank, a few px outside the water's own edge.",
+   "applies_to": {
+    "box": [
+     935,
+     585,
+     1145,
+     785
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "lake-island",
+   "text": "The island in the lake is floor with a shore line. Something tall with branches stands in its middle, cut away in the pictures.",
+   "applies_to": {
+    "box": [
+     1038,
+     655,
+     1073,
+     690
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ponds",
+   "text": "The holes in the floor at (657,785) and (1297,1169) are ponds. They have no line: their edge is yours.",
+   "applies_to": {
+    "box": [
+     645,
+     773,
+     1309,
+     1180
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "plateau-rims",
+   "text": "Ledges are drawn only where the data cannot be walked up; the openings are real. The rest of the rim of the plateau south-west of the outpost can be walked over, so it has no line, though the game map draws it all round: from (1046,1037) by (1078,1072), (1106,1085), (1136,1110), (1125,1138) and (1100,1166) to (1030,1168).",
+   "applies_to": {
+    "box": [
+     938,
+     1030,
+     1140,
+     1172
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "crystal-ridges",
+   "text": "Ridges of pale crystal that nobody walks through: a closed shape with one crest line at (1325,1202), a spike on the hill's south edge at (1277,1285), and the line at (1515,875), with floor nobody reaches behind it.",
+   "applies_to": {
+    "box": [
+     1268,
+     840,
+     1550,
+     1305
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "caves",
+   "text": "Four short tunnels are covered ways, as the game map draws none of them openly: both ways to Carpenters' Landing, the one to King Ranperre's Tomb, and a dead end at (1005,1552) with a standing stone.",
+   "applies_to": {
+    "box": [
+     605,
+     610,
+     1360,
+     1560
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost-house",
+   "text": "The outline at (1105,1042) is a wooden house nobody enters. A wooden watchtower stands beside it at (1112,1032), and a fence.",
+   "applies_to": {
+    "box": [
+     1090,
+     1025,
+     1120,
+     1055
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "davoi-posts",
+   "text": "Two rows of thick wooden posts line the way to Davoi, at about x 859 and 868, y 1498 to 1555. They are too small for walls.",
+   "applies_to": {
+    "box": [
+     854,
+     1495,
+     874,
+     1558
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "spore-hollow-rings",
+   "text": "About a dozen small round things, up to 10 px across, stand in this hollow and are left out of the walls. By the name they may be giant mushrooms; I did not check in 3D.",
+   "applies_to": {
+    "box": [
+     1355,
+     795,
+     1440,
+     860
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "la-theine-arrow",
+   "text": "The exit data gives La Theine Plateau the direction 0 (east), so its arrow and label lie on the floor. The way out leads west, and so does the arrow on the game map: the direction should be 180.",
+   "applies_to": {
+    "box": [
+     500,
+     1320,
+     900,
+     1430
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "drawing.svg": "34ebb3183565e4f07e13ffe4829d81c595384ba4"
+   }
+  }
+ ]
+}
