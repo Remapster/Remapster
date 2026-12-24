@@ -33,19 +33,21 @@ pub enum Art {
 }
 
 /// Everything drawn at screen size besides tiles. A new one when the size or the skin changes, or when its textures are lost;
-/// `version` tells them apart. Version 0 is empty: nothing is wanted yet.
+/// `version` tells them apart. Version 0 asks for nothing.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ArtRequest {
     pub version: u32,
     /// Style rules for the icons, the text, the mask and the frame: this is how a skin colours them.
     pub css: String,
     pub items: Vec<Art>,
-    /// Whole SVG documents, drawn at their own size in pixels. Their sides are powers of two already.
+    /// Whole SVG documents, drawn at their own size in pixels from the top left corner. When a side is not a power of two, the
+    /// picture that comes back is larger and empty there.
     pub mask: String,
     pub frame: String,
 }
 
-/// Where item `n` of the request is on the sheet, in pixels.
+/// Where item `n` of the request is on the sheet, in pixels. Width and height 0: there is nothing to see, such as a space, or
+/// it could not be drawn.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Place {
     pub x: u32,
@@ -67,14 +69,15 @@ pub struct Wanted {
     pub map: Option<MapId>,
     /// Most important first. What is not here any more is not wanted any more.
     pub tiles: Vec<TileKey>,
-    /// How many `Done::Tile` the core had received when it wrote this. A tile of the list that the thread sent later than that
-    /// is on its way; one it sent before is wanted once more, because its texture is gone.
+    /// How many `Done::Tile` the core has taken in since it began. A tile that is listed here but was sent after that number is
+    /// still on its way; one that had arrived by then is lost, by a device reset or because its place was needed, and is drawn
+    /// again. So the core must count every tile, also one it throws away, and a new count is a new `Wanted`.
     pub received: u64,
 }
 
 #[derive(Clone, Debug)]
 pub enum Done {
-    /// Once, at the start.
+    /// Once, at the start. `format` is 0 when the index is missing, damaged or of another format.
     Index(Arc<pack::Index>),
     Art {
         version: u32,
