@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "a74330d89d7b6771b78a1f6a41dd58fd11c3e6c2",
+      "drawing.svg": "0e8acbaa6fc9d23f2f30a217ba903290804f0ea2",
+      "labels.json": "7ec5294d9e3beb4c016d23239e283fec8e70a9b1",
+      "map.svg": "c9bbed7ccee25614b17d0349a2c20699ee04752f"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "wall-24 closes the north end of the timber bridge"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "K-3/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Walls stop short of the ways past three exits"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-7/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "Four lines end in a small fold or hook"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "F-7/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The Drachenfall stencil spills over the south bank"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "C-8/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The creek ends in a wedge at the west mouth of the gorge"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "I-4/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Steps of the height tone show as patches"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  }
+ ]
+}
