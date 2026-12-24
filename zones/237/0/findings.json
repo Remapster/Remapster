@@ -40,6 +40,44 @@
     "L-9": "gun ports, wall bend and leader right, nothing else here"
    },
    "summary": "A clear map, close to the game map: every hall, room, name and the exit is there and can be reached. The two Cannonries are drawn too small for the walls round them, and the ways onto the platform before Cid's Lab are hard to see. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T20:28Z",
+   "reviewed": {
+    "decor.svg": "d718dc7644d31fa97d516bc7d9bf963f2cdf0c5b",
+    "drawing.svg": "12765cc31b36ed2174ee95f26252d23241d02f26",
+    "labels.json": "9764bf3ab41c97d6639a6c2e13b394d39f453959",
+    "map.svg": "96879d3964275cab661cd935fb10df86a18c3429"
+   },
+   "coverage": {
+    "E-7": "unchanged and right, only the hull's curve still shows corners",
+    "F-7": "unchanged: guild door open, pipe circle and hall wall join",
+    "E-8": "unchanged: ring and furnace right, hull still cornered",
+    "F-8": "Cid's Lab now in stronger type, clear of the arches and easy to read",
+    "G-7": "unchanged: Cermet Refinery and Gunpowder Room right",
+    "H-7": "no floor corner shows beside the Windurst consulate any more; corridor open at its end",
+    "G-8": "both ways onto the lab's platform now read as open, the lab's west wall runs from wall to wall",
+    "H-8": "unchanged: exit corridor dashed under the deck, stairs and cannon right",
+    "I-7": "consulates' outlines now clean and round, no floor on the paper",
+    "J-7": "circle and President's Office edge clean, stairs up to the deck unchanged",
+    "I-8": "open deck, consulate steps and cannon unchanged and right",
+    "J-8": "President's Office edge clean, west stairs still join it",
+    "K-7": "Cannonry now as large as the tower, deck walls and ramp sides run into the gold as on the game map",
+    "L-7": "gun ports start at the new edge, outer wall meets the gold, leader right",
+    "K-8": "unchanged: deck east of the President's Office plain",
+    "L-8": "unchanged: both lines of the wall walk straight",
+    "E-9": "unchanged: south room under the ring right, hull still cornered",
+    "F-9": "unchanged: door _6l0 open, south hall wall joins the pipe circle",
+    "G-9": "unchanged: Darksteel Forge and Craftsmen's Eatery right",
+    "H-9": "San d'Oria consulate's edge clean, corridor end open, arrow and exit name right",
+    "I-9": "both southern consulates' outlines clean, steps and leaders right",
+    "J-9": "circle and President's Office edge clean, wall walk and south stairs right",
+    "K-9": "southern Cannonry now as large as the tower, walls and ramp sides meet it",
+    "L-9": "gun ports and outer wall meet the new edge, leader right"
+   },
+   "summary": "A clear map, close to the game map, on which every place can be reached and read. All faults for the cartographer and the decorator are put right and nothing new came with it. Only the hull's cornered curve is left, a blemish for compose."
   }
  ],
  "findings": [
@@ -61,7 +99,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The Cannonry circles are smaller than the towers",
@@ -86,6 +124,13 @@
       "gunports-north",
       "gunports-south"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both circles meet the deck walls, the ramp's sides and the gun ports, and cover the loose bends. 31 px instead of 29 is right, as the bends lie up to 30.4 px out."
     }
    ]
   },
@@ -108,7 +153,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways onto the platform before Cid's Lab look shut",
@@ -134,6 +179,13 @@
       "wall-tfa76e",
       "wall-t833e9"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both openings show about 9 px clear between the line ends, with no dash in them, so they read as ways in."
     }
    ]
   },
@@ -154,7 +206,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No line at the platform's east edge north of the lab's door",
@@ -177,6 +229,13 @@
       "wall-t7e6fa",
       "wall-t238ee"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The lab's west wall now runs to the wall at y 998 and to the one at y 1050; the bare patch is closed off."
     }
    ]
   },
@@ -199,7 +258,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Walls and floor corners show outside the consulates' circles",
@@ -234,6 +293,13 @@
       "wall-11",
       "wall-12"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Only the round line shows at all four consulates and at the President's Office; no floor lies on the paper and the walls by the steps still join."
     }
    ]
   },
@@ -252,7 +318,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Cid's Lab has the faintest lettering of all rooms",
@@ -274,6 +340,13 @@
      "changed": [
       "room.cid"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The name is in the type region, stands clear of the arches and the lifts, and reads as well as the President's Office."
     }
    ]
   },
@@ -304,6 +377,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The hull's west end still has the same corners in map.svg, while decor.svg has smooth arcs. It waits for compose."
     }
    ]
   }
