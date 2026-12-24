@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e846ed1502542d9da22dc11b1b6b082014ba3473",
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -97,7 +115,7 @@
   },
   {
    "id": "west-creek-water",
-   "text": "The brief calls the upper Zeikt Creek and the timber bridge dry on the game map. The game map shows the creek green from the gorge to Zegham Hill, so it is drawn as water. At its west end the gorge water runs 9 px past the water of the data, to meet the open mouth as the game map draws it.",
+   "text": "The brief calls the upper Zeikt Creek and the timber bridge dry on the game map. The game map shows the creek green from the gorge to Zegham Hill, so it is drawn as water. At its west end the gorge water runs 17 px past the water of the data, between its two walls to their ends, as F005 asks and the game map draws it.",
    "applies_to": {
     "box": [
      412,
@@ -147,6 +165,23 @@
    },
    "outputs": {
     "decor.svg": "a74330d89d7b6771b78a1f6a41dd58fd11c3e6c2",
+    "labels.json": "7ec5294d9e3beb4c016d23239e283fec8e70a9b1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e846ed1502542d9da22dc11b1b6b082014ba3473",
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   },
+   "outputs": {
+    "decor.svg": "746884fb2af4e57c3a80d1164f0ff4b2a4ff5376",
     "labels.json": "7ec5294d9e3beb4c016d23239e283fec8e70a9b1"
    }
   }

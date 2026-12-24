@@ -1,6 +1,9 @@
-# North Gustaberg, 106/0, decorator, round r0
+# North Gustaberg, 106/0, decorator, round r1
 
-No remarks and no findings were open.
+## Round r1
+- F004, fixed: the waterfall stands further west and higher, so that its foot lies on the gorge water.
+- F005, fixed: the creek fills the west mouth of the gorge between its two walls.
+- The changes to the floorplan touch nothing of mine; the rest is as in r0.
 
 ## Drawn
 - Water: Zeikt Creek in the gorge and above the fall, and Obere Creek, up to the shore lines of the floorplan.
