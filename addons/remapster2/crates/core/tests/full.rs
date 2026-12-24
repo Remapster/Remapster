@@ -44,7 +44,7 @@ impl Player {
     fn frame(&mut self) -> bool {
         self.now.number += 1;
         let more = self.g.frame(&self.now);
-        self.hits = self.g.core.hits().unwrap_or(std::mem::take(&mut self.hits));
+        self.g.core.hits(&mut self.hits);
         more
     }
 
@@ -804,7 +804,7 @@ fn a_rough_day_with_the_full_map() {
             p.now.at.north = (p.now.at.north + random(60) as f32 - 29.5).clamp(-600.0, 600.0);
             p.g.clock += 1.0 / 60.0;
             p.g.core.frame(p.g.clock, p.g.screen, &p.now, &mut p.g.list);
-            p.hits = p.g.core.hits().unwrap_or(std::mem::take(&mut p.hits));
+            p.g.core.hits(&mut p.hits);
             let whole = random(6) != 0;
             p.g.renderer.draw(&mut p.g.list, if whole { usize::MAX } else { 0 });
             if p.g.list.uploads.is_empty() {
@@ -866,12 +866,12 @@ fn time_of_a_frame() {
                     step(p, i);
                     let start = std::time::Instant::now();
                     p.g.core.frame(p.g.clock, p.g.screen, &p.now, &mut p.g.list);
-                    let (wanted, hits) = (p.g.core.wanted(), p.g.core.hits());
+                    let wanted = p.g.core.wanted();
+                    p.g.core.hits(&mut p.hits);
                     let time = start.elapsed();
                     p.g.clock += 1.0 / 60.0;
                     p.g.renderer.draw(&mut p.g.list, usize::MAX);
                     p.g.wanted = wanted.unwrap_or(std::mem::take(&mut p.g.wanted));
-                    drop(hits);
                     if let Some(d) = p.g.worker.step(&p.g.wanted) {
                         p.g.core.done(d);
                     }

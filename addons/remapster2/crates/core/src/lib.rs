@@ -375,13 +375,15 @@ impl Core {
         Some(self.told.clone())
     }
 
-    /// Where the buttons are, when that changed.
-    pub fn hits(&mut self) -> Option<Hits> {
-        if self.hits == self.told_hits {
-            return None;
+    /// Where the buttons are. True when that changed, and only then `to` is written. It keeps its memory, as exits move in every
+    /// frame of a pan.
+    pub fn hits(&mut self, to: &mut Hits) -> bool {
+        let changed = self.hits != self.told_hits;
+        if changed {
+            self.told_hits.clone_from(&self.hits);
+            to.clone_from(&self.hits);
         }
-        self.told_hits.clone_from(&self.hits);
-        Some(self.hits.clone())
+        changed
     }
 
     /// The pictures for this layout are not there: a new version of the request, so that the tile thread draws them again.

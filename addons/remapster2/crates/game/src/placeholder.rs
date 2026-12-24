@@ -148,11 +148,13 @@ impl Core {
             ..Default::default()
         })
     }
-    pub fn hits(&mut self) -> Option<Hits> {
-        (self.hits != self.told_hits).then(|| {
+    pub fn hits(&mut self, to: &mut Hits) -> bool {
+        let changed = self.hits != self.told_hits;
+        if changed {
             self.told_hits.clone_from(&self.hits);
-            self.hits.clone()
-        })
+            to.clone_from(&self.hits);
+        }
+        changed
     }
     pub fn frame(&mut self, seconds: f64, _screen: [u32; 2], s: &Snapshot, list: &mut DrawList) {
         list.clear();

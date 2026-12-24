@@ -1,7 +1,10 @@
 //! A frame in which nothing new is needed asks for no memory and gives none back. Counting that needs an allocator of its own,
 //! which is unsafe code and so not part of the library.
 mod stand_in;
-use rm_core::state::{Action, Snapshot};
+use rm_core::{
+    input::Hits,
+    state::{Action, Hold, Snapshot},
+};
 use stand_in::*;
 use std::{
     alloc::{GlobalAlloc, Layout, System},
@@ -34,29 +37,30 @@ unsafe impl GlobalAlloc for Counting {
 #[global_allocator]
 static ALLOCATOR: Counting = Counting;
 
-/// Every one of these frames has been seen before, so nothing new is needed. `moving`: the exits on the full map move with it, so
-/// the game gets a new list of what can be clicked, which is a copy.
-fn quiet(g: &mut Game, moving: bool, frames: impl Iterator<Item = Snapshot> + Clone) {
+/// Every one of these frames has been seen before, so nothing new is needed. Returns how often other things could be clicked.
+fn quiet(g: &mut Game, frames: impl Iterator<Item = Snapshot> + Clone) -> usize {
+    let (mut hits, mut changes) = (Hits::default(), 0);
     for now in frames.clone() {
         g.settle(&now);
+        g.core.hits(&mut hits);
     }
-    g.core.hits();
     for (i, now) in frames.enumerate() {
         g.clock += 1.0 / 60.0;
         let before = COUNT.get();
         g.core.frame(g.clock, g.screen, &now, &mut g.list);
         let nothing_new = g.core.wanted().is_none();
+        changes += usize::from(g.core.hits(&mut hits));
         assert_eq!(COUNT.get() - before, 0, "in frame {i}");
-        assert!(moving || g.core.hits().is_none(), "in frame {i}");
         assert!(nothing_new && !g.list.vertices.is_empty());
     }
+    changes
 }
 
 #[test]
 fn a_quiet_frame_allocates_nothing() {
     // Standing still, then turning on the spot.
     let turned = |i: usize| snapshot(1, 40.0, 30.0, i as f32 * 0.05);
-    quiet(&mut Game::new(SKIN), false, (0..100).map(|_| 0).chain(0..200).map(turned));
+    assert_eq!(quiet(&mut Game::new(SKIN), (0..100).map(|_| 0).chain(0..200).map(turned)), 0);
 }
 
 #[test]
@@ -67,19 +71,23 @@ fn nor_does_one_of_the_full_map() {
     g.core.act(Action::ToggleFull);
     // At rest, with the mouse on the map and on a button that says what it does.
     let mouse = [None, Some([800.0, 500.0]), Some([1785.0, 69.0])];
-    quiet(&mut g, false, (0..300).map(move |i| Snapshot { mouse: mouse[i / 100], ..still }));
+    assert_eq!(quiet(&mut g, (0..300).map(move |i| Snapshot { mouse: mouse[i / 100], ..still })), 0);
     // Following a player who walks in circles.
-    for _ in 0..4 {
-        g.core.act(Action::ZoomIn);
-    }
-    for _ in 0..60 {
-        g.frame(&still);
-    }
+    (0..4).for_each(|_| g.core.act(Action::ZoomIn));
+    (0..60).for_each(|_| _ = g.frame(&still));
+    let circle = |i: usize, size: f32| [(i as f32 * 0.05).sin() * size, (i as f32 * 0.05).cos() * size];
     let walked = |i: usize| {
-        let (sin, cos) = (i as f32 * 0.05).sin_cos();
-        snapshot(i as u32, 40.0 + 60.0 * sin, 30.0 + 60.0 * cos, i as f32 * 0.05)
+        let [x, y] = circle(i, 60.0);
+        snapshot(i as u32, 40.0 + x, 30.0 + y, i as f32 * 0.05)
     };
-    quiet(&mut g, true, (0..400).map(walked));
+    assert!(quiet(&mut g, (0..400).map(walked)) > 200, "the exits move with the map");
+    // Dragged in circles.
+    let dragged = |i: usize| {
+        let [x, y] = circle(i, 200.0);
+        Snapshot { number: 400 + i as u32, mouse: Some([900.0 + x, 500.0 + y]), ..still }
+    };
+    g.core.act(Action::Hold(Hold::Map, [900.0, 500.0]));
+    assert!(quiet(&mut g, (0..400).map(dragged)) > 200, "the exits move with the map");
 }
 
 #[test]

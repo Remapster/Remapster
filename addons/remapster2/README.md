@@ -78,7 +78,7 @@ core.act(Action)
 core.device_lost()                                     // every texture is gone: ask for all of it again
 core.frame(seconds: f64, screen: [u32; 2], &Snapshot, &mut DrawList)
 core.wanted() -> Option<Wanted>                        // only when it changed
-core.hits() -> Option<Hits>                            // where the buttons are, only when it changed
+core.hits(&mut Hits) -> bool                           // where the buttons are; true and written only when it changed
 core.full_key() -> Option<Chord>                       // opens and closes the full map; asked once, at the start
 core.on_top() -> bool                                  // over the game's interface or under it; asked before each `frame`
 

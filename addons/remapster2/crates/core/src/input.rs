@@ -37,7 +37,7 @@ pub enum Full {
 ///
 /// It goes from the drawing thread to the launcher's through a `swap::Latest`. When `put` fails, put it again in the next frame:
 /// the core gives it out once for each change.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Debug, Default, PartialEq)]
 pub struct Hits {
     /// The last one is on top.
     pub buttons: Vec<Button>,
@@ -46,6 +46,22 @@ pub struct Hits {
     /// Clicks here are kept from the game: the full map with its border, or the minimap when it is not locked.
     pub ours: Option<Area>,
     pub full: Full,
+}
+
+/// By hand, as a derived `clone_from` would not keep the memory.
+impl Clone for Hits {
+    fn clone(&self) -> Self {
+        let mut new = Self::default();
+        new.clone_from(self);
+        new
+    }
+
+    fn clone_from(&mut self, from: &Self) {
+        let Self { buttons, holds, ours, full } = from;
+        self.buttons.clone_from(buttons);
+        self.holds.clone_from(holds);
+        (self.ours, self.full) = (*ours, *full);
+    }
 }
 
 impl Hits {

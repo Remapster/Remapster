@@ -1,7 +1,7 @@
 //! Plays the tile thread and the renderer with made-up pixels. Each tile's first bytes say which one it is, so a test can ask
 //! what any pixel of the screen shows.
 #![allow(dead_code)] // each test file uses its own part
-use rm_core::{Core, draw::*, pack::MapData, state::*, work::*};
+use rm_core::{Core, draw::*, input, pack::MapData, state::*, work::*};
 use std::collections::BTreeMap;
 
 pub const SKIN: &str = include_str!("../../../../data/skin.toml");
@@ -261,6 +261,12 @@ impl Game {
             _ => self.work.take().into_iter().for_each(|(_, d)| self.core.done(d)),
         }
         uploads || changed || working
+    }
+
+    /// What can be clicked, when that changed.
+    pub fn hits(&mut self) -> Option<input::Hits> {
+        let mut hits = Default::default();
+        self.core.hits(&mut hits).then_some(hits)
     }
 
     /// Frames until nothing is left to do.

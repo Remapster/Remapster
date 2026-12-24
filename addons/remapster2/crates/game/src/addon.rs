@@ -96,7 +96,8 @@ struct Session {
     used: Vec<Vec<u8>>,
     /// What could not be handed over yet.
     wanted: Option<Wanted>,
-    hits: Option<Hits>,
+    hits: Hits,
+    hits_wait: bool,
     list: DrawList,
     /// A bad list has been reported.
     reported: bool,
@@ -324,7 +325,8 @@ impl Launcher {
             spare: their_spare,
             used: Vec::new(),
             wanted: None,
-            hits: None,
+            hits: Hits::default(),
+            hits_wait: false,
             list: DrawList::default(),
             reported: false,
         });
@@ -523,10 +525,8 @@ impl Session {
         if self.wanted.as_mut().is_some_and(|w| self.shared.wanted.put(w)) {
             self.wanted = None;
         }
-        self.hits = self.core.hits().or(self.hits.take());
-        if self.hits.as_mut().is_some_and(|h| self.shared.hits.put(h)) {
-            self.hits = None;
-        }
+        self.hits_wait |= self.core.hits(&mut self.hits);
+        self.hits_wait = self.hits_wait && !self.shared.hits.put(&mut self.hits);
 
         #[cfg(feature = "standin")]
         crate::standin::damage(&mut self.list);
