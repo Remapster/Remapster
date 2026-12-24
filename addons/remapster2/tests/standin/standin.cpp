@@ -80,6 +80,11 @@ static const Key M = {'M', DIK_M}, W = {'W', DIK_W}, ESCAPE = {VK_ESCAPE, DIK_ES
 enum Turn { Down, Again, Up };
 // A key, button or list of keys that the game got in part, or that was changed where it is not ours.
 static bool spoiled = false;
+static void spoil(bool it_is, int line) {
+    if (it_is && !spoiled) printf("      spoiled in line %d\n", line);
+    spoiled |= it_is;
+}
+#define SPOIL(it_is) spoil(it_is, __LINE__)
 
 struct Launcher {
     HMODULE dll = nullptr;
@@ -288,11 +293,13 @@ struct Ashita_ : Launcher {
         return message_kept;
     }
     // The three ways in which the game gets a key, here in any order. W is held all the time and has to arrive.
-    BYTE held[256] = {}; // what the game should find in its keyboard
+    BYTE held[256] = {}; // the keyboard itself
+    bool ours_now[256] = {}; // of those, the ones that the game did not get
     int order = 0;
     bool with_alt = false; // M was pressed with Alt, so the window sees its messages in any case
     // True: the game got nothing of it.
     bool key(Key k, Turn t) {
+        const DWORD now = GetTickCount(); // the list has the time when it happened, not when the game looks
         held[k.code] = t == Up ? 0 : 0x80;
         if (k.code == M.code && t == Down) with_alt = held[ALT.code];
         const int all = k.code == M.code && with_alt ? 2 : 3;
@@ -301,7 +308,7 @@ struct Ashita_ : Launcher {
             case 0: {
                 const bool got = message(k, t != Up);
                 kept += got;
-                spoiled |= got && all == 2;
+                SPOIL(got && all == 2);
                 break;
             }
             case 1: {
@@ -311,25 +318,25 @@ struct Ashita_ : Launcher {
                 memcpy(keys, want, 256);
                 key_state(nullptr, sizeof keys, keys);
                 kept += t == Up || !keys[k.code]; // of a key that is up there is nothing to keep
+                for (int c = 0; c < 256; ++c) if (ours_now[c]) want[c] = 0; // the game sees none that it did not get
                 keys[k.code] = want[k.code];
-                spoiled |= memcmp(keys, want, 256) != 0;
+                SPOIL(memcmp(keys, want, 256) != 0);
                 break;
             }
             case 2: {
-                const DWORD now = GetTickCount();
                 DIDEVICEOBJECTDATA list[3] = {{W.code, 0x80, now, 1}, {k.code, t == Up ? 0ul : 0x80ul, now, 2}, {W.code, 0, now, 3}};
                 DWORD count = 3;
                 key_changes(nullptr, sizeof *list, list, &count, 0, 3);
                 const bool ours = count == 2;
-                spoiled |= count < 2 || list[0].dwSequence != 1 || list[count - 1].dwSequence != 3;
+                SPOIL(count < 2 || list[0].dwSequence != 1 || list[count - 1].dwSequence != 3);
                 kept += ours;
                 break;
             }
         }
         ++order;
         const bool ours = kept == all;
-        spoiled |= !ours && kept > (t == Up);
-        if (ours) held[k.code] = 0;
+        SPOIL(!ours && kept > (t == Up));
+        ours_now[k.code] = ours && t != Up;
         return ours;
     }
     // A change of a gamepad's button. True: the game does not get it.
@@ -337,14 +344,14 @@ struct Ashita_ : Launcher {
         auto b = uint8_t(button);
         auto v = int16_t(value);
         const bool kept = xpad(&b, &v, blocked, false);
-        spoiled |= b != button || v != value;
+        SPOIL(b != button || v != value);
         return kept;
     }
     bool direct_input(int place, int value) {
         auto p = uint32_t(place);
         int32_t v = value;
         const bool kept = pad(&p, &v, false, false);
-        spoiled |= p != place || v != value;
+        SPOIL(p != place || v != value);
         return kept;
     }
     // Ashita resets Direct3D's device itself, past its own.
@@ -799,7 +806,8 @@ static void test_people() {
     const Maps& maps = *set_map(1);
     const int calls = maps.calls;
     int frames = 0;
-    for (; frames < 60; ++frames) frame();
+    // Not for long: everybody is asked for again after two seconds.
+    for (const DWORD start = GetTickCount(); frames < 60 && GetTickCount() - start < 1000; ++frames) frame();
     CHECK(maps.calls - calls == (launcher == Ashita_::self ? frames : 0), "nobody moves: the game is asked for no map but the player's");
 
     table[1] = nullptr;
@@ -902,18 +910,18 @@ static void test_a_full_town() {
 }
 
 static void hold(Key k, bool down) {
-    if (Ashita_::self->key(k, down ? Down : Up)) spoiled = true;
+    SPOIL(Ashita_::self->key(k, down ? Down : Up));
 }
 // A whole press with the modifiers around it. True: the game got nothing of it but the modifiers.
 static bool press(Key k, std::vector<Key> with = {}) {
     auto* launcher = Ashita_::self;
     for (Key m : with) hold(m, true);
     const bool ours = launcher->key(k, Down);
-    spoiled |= launcher->key(k, Again) != ours;
+    SPOIL(launcher->key(k, Again) != ours);
     frame(), frame();
-    spoiled |= launcher->key(k, Again) != ours;
+    SPOIL(launcher->key(k, Again) != ours);
     for (Key m : with) hold(m, false);
-    spoiled |= launcher->key(k, Up) != ours;
+    SPOIL(launcher->key(k, Up) != ours);
     return ours;
 }
 

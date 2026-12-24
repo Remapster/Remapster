@@ -227,8 +227,11 @@ impl Mouse {
             }
             MouseKind::RightUp => {
                 let press = std::mem::take(&mut self.right);
-                let opens =
-                    press == RightPress::Menu && self.nothing_held() && hits.full != Full::Hidden && hits.ours(e.at);
+                let opens = press == RightPress::Menu
+                    && !self.closed
+                    && self.nothing_held()
+                    && hits.full != Full::Hidden
+                    && hits.ours(e.at);
                 let used = !matches!(press, RightPress::None | RightPress::Game);
                 Answer { used, action: opens.then_some(Action::OpenMenu(e.at)) }
             }
@@ -558,6 +561,20 @@ mod tests {
         // A second menu knows nothing of the first.
         assert_eq!(e(&menu, LeftDown, CHOICE), (true, None));
         assert_eq!(e(&menu, LeftUp, CHOICE), (true, Some(Action::ToggleLock)));
+        // Both buttons at once: no second menu while the first one closes, or nobody would see that it was gone.
+        for (at, does) in [(FAR, vec![]), (CHOICE, vec![Action::ToggleLock])] {
+            let mut mouse = Mouse::default();
+            let mut all = |hits: &Hits, events: &[MouseKind]| -> Vec<Action> {
+                let place = |kind: MouseKind| if matches!(kind, RightDown | RightUp) { [40.0; 2] } else { at };
+                events
+                    .iter()
+                    .filter_map(|&kind| mouse.event(hits, MouseEvent { kind, at: place(kind) }).action)
+                    .collect()
+            };
+            assert_eq!(all(&map, &[RightDown, RightUp, RightDown]), [Action::OpenMenu([40.0; 2])]);
+            let closing = all(&menu, &[LeftDown, LeftUp, RightUp]);
+            assert_eq!(closing, if does.is_empty() { vec![Action::CloseMenu] } else { does });
+        }
         // It hid under a finger that is still down.
         assert_eq!(e(&map, RightUp, FAR), (false, None));
         // The details take its place and close as it does.
