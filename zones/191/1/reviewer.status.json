@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "aeab9991eb28db39a4f1be33220399e67f900095",
+      "drawing.svg": "d53a9353d6b12dbc1d90cf28ae0ef49930d45f67",
+      "labels.json": "acb608f4c53372916b2d3e8eaaad523d55ccc7d6",
+      "map.svg": "6c417cfed68e2472e07151e2455f92700b659754"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-3/c4",
+       "severity": "high",
+       "category": "missing",
+       "title": "No line at the 3 yalm drops at five chamber mouths"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "E-10/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No one-way arrow at the two drops without a geyser"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, sent back from the cartographer"
+  }
+ ]
+}
