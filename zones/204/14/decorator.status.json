@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "49ae017dd8c69031ba5a5613eaeb84cde748c4b5",
+    "edges.geojson": "0ee2826ea3e28d1e9cc865d89f7215a0358a8566",
+    "features.geojson": "24d780cf07617392e35ed7812c6bd1346f414fbf",
+    "frame.json": "67a390579b5c17b72d22f28e102c09ee1720c945",
+    "trim.json": "eade9774e7d4004ab9c2b6e0f27cdb264166eaf9",
+    "walkable.geojson": "3fb041cff52c23fcaf4c8484581b9eecba01b425"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine-landmark",
+   "text": "The machine in the middle of the chamber (mesh dupricater, about 10 yalms tall) is drawn as a landmark, although the game map does not draw it: people walk round it, so the outline explains why the middle is not walked on. The shape is its foot in the texture and height maps, simplified, with its front to the east. It has the paper colour, since the game map shows no gold, and no label, since the game map prints no name for it.",
+   "applies_to": {
+    "box": [
+     852,
+     725,
+     872,
+     747
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints only its title, there are no exits, and nothing on a map says where a passage leads (E-04).",
+   "applies_to": {
+    "box": [
+     832,
+     704,
+     982,
+     770
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "no-stairs",
+   "text": "The middle of the chamber lies 0.4 yalm lower than the ring round it. That is one low step that people walk over, not a flight, so no stairs are drawn.",
+   "applies_to": {
+    "box": [
+     846,
+     718,
+     882,
+     754
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "49ae017dd8c69031ba5a5613eaeb84cde748c4b5",
+    "edges.geojson": "0ee2826ea3e28d1e9cc865d89f7215a0358a8566",
+    "features.geojson": "24d780cf07617392e35ed7812c6bd1346f414fbf",
+    "frame.json": "67a390579b5c17b72d22f28e102c09ee1720c945",
+    "trim.json": "eade9774e7d4004ab9c2b6e0f27cdb264166eaf9",
+    "walkable.geojson": "3fb041cff52c23fcaf4c8484581b9eecba01b425"
+   },
+   "outputs": {
+    "decor.svg": "e2eaa9e3c27684bd9b6779924a51ec226eb69181",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
