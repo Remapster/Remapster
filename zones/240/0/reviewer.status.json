@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [
+    "surveyor:upper-river-bridge",
+    "cartographer:rock-passages",
+    "cartographer:islets",
+    "cartographer:upper-river-bridge",
+    "decorator:upper-river-bridge",
+    "reviewer:rock-passages",
+    "reviewer:islets",
+    "reviewer:upper-river-bridge"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "6e1a8d6c94f6ad0c809f7cc87e91447e365078fe",
+      "drawing.svg": "8014d7158b220dcecd6e72a881d24a7c8bd8025f",
+      "labels.json": "acead1faf7b51d2bb902c6ff96539d527fb03e6a",
+      "map.svg": "eb2022833a1872ad65b580db80e3ecce986beb14"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "A-9/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "the islets' lines have full strength"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "C-7/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the guild's leader stops short of its room"
+      },
+      {
+       "id": "F012",
+       "role": "decorator",
+       "cell": "L-4/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the tree at the residential gate is not drawn as the game map draws it"
+      },
+      {
+       "id": "F013",
+       "role": "decorator",
+       "cell": "E-5/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the consulate's inner roof square floats free of its wall"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "M-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "two gold buildings throw a drop's shadow"
+      }
+     ],
+     "remarks": {
+      "cartographer:islets": "58d4771d056c",
+      "cartographer:rock-passages": "b77d8dd66f24",
+      "cartographer:upper-river-bridge": "38407c95c69a",
+      "decorator:upper-river-bridge": "cbb02581f8ef",
+      "reviewer:islets": "58d4771d056c",
+      "reviewer:rock-passages": "b77d8dd66f24",
+      "reviewer:upper-river-bridge": "38407c95c69a",
+      "surveyor:upper-river-bridge": "656c92f02207"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:upper-river-bridge",
+     "cartographer:rock-passages",
+     "cartographer:islets",
+     "cartographer:upper-river-bridge",
+     "decorator:upper-river-bridge",
+     "reviewer:rock-passages",
+     "reviewer:islets",
+     "reviewer:upper-river-bridge"
+    ],
+    "remarks": {
+     "surveyor:upper-river-bridge": "656c92f02207",
+     "cartographer:rock-passages": "b77d8dd66f24",
+     "cartographer:islets": "58d4771d056c",
+     "cartographer:upper-river-bridge": "38407c95c69a",
+     "decorator:upper-river-bridge": "cbb02581f8ef",
+     "reviewer:rock-passages": "b77d8dd66f24",
+     "reviewer:islets": "58d4771d056c",
+     "reviewer:upper-river-bridge": "38407c95c69a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+      "surveyor.feedback.json": "5124e50848c08d46022f82bc56fee66a6886382a",
+      "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "915159201c3c01d1e293b945e7c464b8a95a091e",
+      "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+      "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+      "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+     },
+     "decorator": {
+      "decorator.feedback.json": "25ab77b97544b84d04f2cb77347b7ea04909f89f",
+      "drawing.svg": "8014d7158b220dcecd6e72a881d24a7c8bd8025f",
+      "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+      "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+      "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 4 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 4 r0: open for the roles: 4 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 4 completed: r0: no open medium+"
+  }
+ ]
+}
