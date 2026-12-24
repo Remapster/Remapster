@@ -1,0 +1,112 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "a8ad799b80de04e142e5a55e655e31b7d69cec31",
+      "drawing.svg": "49ce9b7cecd5694b52b95b06afd4c9139b17eb88",
+      "labels.json": "22d2e1f1192a729c7022327c6e3621625886b206",
+      "map.svg": "a63870a90ed95b2ed0ca4021942e7b9536fa6f08"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F020",
+       "role": "decorator",
+       "cell": "F-5/d1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Nothing shows where the exit to Carpenter's Landing is"
+      },
+      {
+       "id": "F021",
+       "role": "compose",
+       "cell": "E-4/b4",
+       "severity": "medium",
+       "category": "design",
+       "title": "Most rooms are bare paper inside, not floor"
+      },
+      {
+       "id": "F022",
+       "role": "compose",
+       "cell": "G-3/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of wall-t7092e is cut off square"
+      },
+      {
+       "id": "F023",
+       "role": "decorator",
+       "cell": "H-8/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Parade Ground is in the smallest type and beside its square"
+      },
+      {
+       "id": "F024",
+       "role": "decorator",
+       "cell": "L-7/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The front of the Cathedral covers most of its porch"
+      },
+      {
+       "id": "F025",
+       "role": "cartographer",
+       "cell": "I-6/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to the Chateau is cut off hard at its end"
+      },
+      {
+       "id": "F026",
+       "role": "cartographer",
+       "cell": "F-6/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The yards of Laborman's Way have the tone of the walks 12 yalms above"
+      },
+      {
+       "id": "F027",
+       "role": "compose",
+       "cell": "M-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The walls at the Residential Area thin out to points"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  }
+ ]
+}
