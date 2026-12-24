@@ -1849,7 +1849,7 @@ def hand_arrows(decor):
         u = J._unit(line[-1] - line[-2])
         tip = pts[np.argmax((pts - line[-1]) @ u)]
         long = ln.length + math.dist(tip, line[-1])
-        head, at = D.arrow_head(*tip, *u, min(1.0, long / (D.HEAD[0] + 1)))
+        head, at = D.arrow_head(*tip, *u, D.head_scale(long))
         while len(line) > 2 and (line[-2] - at) @ u > 0:
             line = line[:-1]
         redraw(el, head, 'rm-f-label')
@@ -2241,8 +2241,9 @@ def fitted_dash(length, tokens, closed=False):
     if length < t['solid_px'] / k:
         return None
     n = max(2, round((length + (0 if closed else gap)) / (dash + gap)))
-    by = length / (n * dash + (n - (0 if closed else 1)) * gap)
-    return dash * by, gap * by
+    gaps = n - (0 if closed else 1)
+    by = length / (n * dash + gaps * gap)
+    return ((length - gaps * gap) / n, gap) if by > 1 else (dash * by, gap * by)        # no gap wider than the pattern's
 
 
 def join_hidden(drawing):
@@ -2553,7 +2554,7 @@ CODE = os.path.dirname(os.path.abspath(__file__))
 @functools.cache
 def shading_code():
     """A hash of the code the shading runs: compose.py, the modules of tools/mapgen it imports at its top and theirs in
-    turn, and relief.py (imported where it is used). Worked out once a process, from the files it loaded."""
+    turn, and relief.py and passage.py (imported where they are used). Worked out once a process, from the files it loaded."""
     todo, seen = ['compose'], set()
     while todo:
         name = todo.pop()
@@ -2564,7 +2565,7 @@ def shading_code():
             tree = ast.parse(fh.read())
         todo += [n for node in tree.body if isinstance(node, ast.ImportFrom) and node.level == 1
                  for n in ([node.module] if node.module else [a.name for a in node.names])]
-    return hashlib.sha256(' '.join(file_hash(os.path.join(CODE, f'{n}.py')) for n in sorted(seen | {'relief'}))
+    return hashlib.sha256(' '.join(file_hash(os.path.join(CODE, f'{n}.py')) for n in sorted(seen | {'relief', 'passage'}))
                           .encode()).hexdigest()[:16]
 
 
@@ -2579,9 +2580,10 @@ def shading_key(bundle, src, frame, tokens, preview, repo='.'):
     return hashlib.sha256('\n'.join(parts).encode()).hexdigest()[:32]
 
 
-def shading(bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo='.'):
+def shading(bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo='.', onward=(Polygon(), ())):
     """((Heights without its rasters, the pixels under_upper changed, tone(), {'edge', 'drops': relief.py's window and PNG or None}),
-    whether they came from the cache). Kept in <cache>/shading/<shading_key>.pkl, the newest SHADED_KEEP of them."""
+    whether they came from the cache). `onward`: passage.open_ways(), where the floor has no edge. Kept in
+    <cache>/shading/<shading_key>.pkl, the newest SHADED_KEEP of them."""
     folder = os.path.join(bundle.cache, SHADED)
     path = os.path.join(folder, f'{shading_key(bundle, src, frame, tokens, preview, repo)}.pkl')
     got = kept_shading(path)
@@ -2591,7 +2593,7 @@ def shading(bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo
     heights, upper_px = heights_of(bundle, drawing, walls, frame, tokens, PREVIEW_PX if preview else None)
     toned = tone(drawing, walls, heights, frame, tokens)
     natural = [ln for el, lns in drawing.lines('walls') if 'rm-m-wall' in cls_of(el) for ln in lns]
-    grey = {'edge': RL.ground_edge(shows(drawing, 'rm-f-floor_field'), floor_all, natural, tokens),
+    grey = {'edge': RL.ground_edge(shows(drawing, 'rm-f-floor_field').union(onward[0]), floor_all.union(onward[0]), [*natural, *onward[1]], tokens),
             'drops': RL.drop_shadow(drawing, heights, frame, tokens)}
     grey = {k: g and (g[0], png_uri(g[1])) for k, g in grey.items()}     # their PNGs, made once
     heights.h = {}                                    # what comes after needs none of the rasters
@@ -2667,6 +2669,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     sandbox: agent-in/out, or decor-in for the drawing and decor-in/out for the decor and labels). With labels=False
     (the walkable drawing step, SPEC 16) no label is drawn, exits included, and the ornament file is left alone."""
     from . import relief as RL
+    from . import passage as PA
     from . import woods as W
     from .sandbox import folder_of
     with_labels = labels
@@ -2696,8 +2699,9 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     sh = tokens['shading']['height']
     walls = walls_index(drawing, frame['s'])
     floor_all = shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
+    exits, exit_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
     (heights, upper_px, (tone_paths, light_paths, tone_info), grey), kept = shading(
-        bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo)
+        bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo, PA.open_ways(exits, exit_sides))
     labels = read_labels(os.path.join(decor_folder, 'labels.json')) if with_labels else []
 
     defs = []
@@ -2717,7 +2721,6 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                         f'<image {image_at(g[0], RL.GRID)} href="{g[1]}"/></mask>')
     if grey['edge']:
         defs.append(f'<clipPath id="rm-clip-natural"><path clip-rule="evenodd" d="{D.poly_d(shows(drawing, "rm-f-floor_field"))}"/></clipPath>')
-    exits, exit_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
     way_sides = [ln for ln, _ in exit_sides]
     shores = strokes_of([el for g, els in [*drawing.groups.items(), *decor.items()] if g not in ('walls', 'stairs') for el in els])
     shores += strokes_of(drawing.groups.get('walls', []), NO_SHORE - {WAY_SIDE}) + way_sides
@@ -2813,12 +2816,14 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                 part.set('mask', 'url(#rm-water-fade)')
     if sea is not None:                           # inside the other: the two fades multiply
         by_id(root, 'water.gen.fill').set('mask', 'url(#rm-sea-fade)')
+    PA.carry_on(root, exits, floor_all, way_near(frame), grey['edge'])
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
     doc = ornaments(bundle, labels, repo, write=not preview) if with_labels else None
     if doc:
         name = zone_namer(repo)
         add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in label_items(doc)))
     hidden = set() if preview else hidden_ids(bundle.map, repo)
+    under = PA.thin_under(root, tokens, hidden)
     trees, tree_symbols = W.fill(root, woods, tokens, zlib.crc32(str(frame['map']).encode()), repo) if woods else ([], [])
     root.find('svg:defs', NS).extend(fragment(''.join(tree_symbols)))
     standing = W.stand(root, trees, tokens, hidden)
@@ -2858,7 +2863,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'rooms_under_gold': under_gold, 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'rooms_under_gold': under_gold, 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:
