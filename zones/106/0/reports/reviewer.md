@@ -1,11 +1,11 @@
-# Review r0, North Gustaberg (106/0)
+# Review r1, North Gustaberg (106/0)
 
-All 59 cells looked at. One medium finding: wall-24 lies across the north end of the timber bridge. Five low ones.
+All 45 cells of this review looked at. F001 to F005 are fixed; F006, low and for compose, stays open. No new findings.
 
 Unsure of:
 
-- **Oldton Movalpolis.** Two exits share one label, as E-05 asks, but only the east one has an arrow. The picture of E-05 shows an arrow from each exit; a label here can carry one only. Not raised, as the decorator cannot draw it.
-- **Zegham Hill** is set in the type door, two sizes below a region. It is clear of the lines in the picture, though `svgq labels` flags its box. Not raised, as the terraces leave no room.
-- **West end of the gorge.** Rim, shore, dashed back of the bank and two tunnels lie close together. Each is right by the data, but a player may find it hard to read.
-- **Drops.** `measure drops` lists some 1,600 beside walked floor without a line. I looked at the tallest and at those seen in the cells, not at each one; those were rocks, posts and slopes beside a drawn cliff.
-- **Tone patches** (for compose) are faint and may not matter at normal size.
+- **Oldton Movalpolis.** Two exits share one label, but only the east one has an arrow; the picture of E-05 shows one from each. A label can carry one only, so it is not raised.
+- **Zegham Hill** is set in the type door, two sizes below a region. `svgq labels` flags its box, but the letters are clear of the lines.
+- **Waterfall.** In its new place the symbol covers some of the north bank at the foot of the gorge. The symbol is taller than the gorge is wide, so it has to cover one bank.
+- **West end of the gorge.** Right by the data, but crowded.
+- **Drops.** The list of about 1,600 without a line was not gone through one by one.

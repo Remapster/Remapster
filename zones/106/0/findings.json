@@ -75,6 +75,65 @@
     "C-14": "the game map has only its compass here, which the style guide lists as not built yet (P-01); right to leave it out"
    },
    "summary": "A clear map: all exits are open, and the cliffs, Zegham Hill's terraces and ramps, creeks, roads and names follow the data and the game map. One wall closes the north end of the timber bridge over the gorge; the rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T00:16Z",
+   "reviewed": {
+    "decor.svg": "746884fb2af4e57c3a80d1164f0ff4b2a4ff5376",
+    "drawing.svg": "e846ed1502542d9da22dc11b1b6b082014ba3473",
+    "labels.json": "7ec5294d9e3beb4c016d23239e283fec8e70a9b1",
+    "map.svg": "d1fd7fd3b281eeb2b6721eb5765ee3cf51718b04"
+   },
+   "coverage": {
+    "I-3": "corner of wall-1, clean",
+    "J-3": "both walls follow the data, the way to the mines is open",
+    "I-4": "wall-1 and road right; the tone edges of F006 still show at c3-c4",
+    "J-4": "wall-4 and road right; tone edges of F006 still show at a2-b3",
+    "K-3": "wall-1 and wall-4 now end on the corners of the way past to Palborough Mines, mouth open",
+    "E-6": "way past to Konschtat Highlands fades, arrow beyond it; clean",
+    "H-5": "corner of wall-1 only, clean",
+    "G-6": "wall-1 at d4 and the Drachenfall leader, clean",
+    "H-6": "wall-1 on the cliff, road.north clean",
+    "I-5": "wall-1 and road right; faint tone edge at c2, F006",
+    "J-5": "wall-4 on the cliff; faint tone edges at a1-b2, F006",
+    "I-6": "ramp at 1150,757 open, ledge-t4fee2 now ends in one clean stroke",
+    "J-6": "ledges smoother than before and still on their drops, way between them open",
+    "K-6": "walls now meet both Oldton ways past, both mouths open; faint tone edges at b3-c4, F006",
+    "L-6": "arrow and label of Oldton Movalpolis clear; clean",
+    "D-7": "wall-22 on the cliff, clean",
+    "C-8": "water now fills the west mouth between wall-45 and wall-46; Dangruf Wadi tunnel dashed and open onto the gorge floor, the north tunnel is a dead end, so its islands need no opening",
+    "D-8": "rim, shores and dashed back of the bank as the two trims show; clean",
+    "E-7": "exit mouth and cliffs right, clean",
+    "F-7": "wall-24 ends cleanly on wall-1, the waterfall's splash lies on the gorge water, clear of wall-2",
+    "E-8": "hill and gorge lines right; reach's slivers are strips of bank under the rim",
+    "F-8": "both ends of the timber bridge are open now, wall-24 starts at its east side; clean",
+    "G-7": "creek with shores and the dashed cave behind the fall right; leader ends beside the brink of the fall and stays clear",
+    "H-7": "creek, plank bridge and road right; clean",
+    "G-8": "hill and two rocks as in the data, road clean",
+    "H-8": "closed hill and road right; clean",
+    "I-7": "terrace ledges closed where the drop is, label clear of the lines in the picture",
+    "J-7": "ramps to the summit and at 1292,950 open, their ends clean strokes now; the sliver at 1337,907 is a corner of rock",
+    "I-8": "ramp at 1108,1020 open, ledge-t0f342 without its hook, ledges still on their drops",
+    "J-8": "ledges closed, smoother than before; creek and road clean",
+    "K-7": "wall-6 and the terrace ledge on their drops; clean",
+    "L-7": "wall-6 on the cliff; faint tone edges at a3-c4, F006",
+    "K-8": "ledge, rock, wall-3 and road right; clean",
+    "L-8": "gate to Port Bastok open, road runs to it; clean",
+    "C-9": "arrow to Dangruf Wadi and Outpost label clear, clean",
+    "D-9": "wall-16 on the cliff, leader over plain paper; clean",
+    "E-9": "hill, rock and road.west right; clean",
+    "F-9": "wall-2 meets wall-17, cliff between low and high land closed as in the heights; clean",
+    "F-10": "walls on both sides on their cliffs; clean",
+    "G-9": "hill with its north ramp open, ledge-t9d25c without its fold; roads clean",
+    "H-9": "closed hill, road and wall-3 right; clean",
+    "G-10": "way south open, road spur right; clean",
+    "H-10": "wall-3 on the cliff; clean",
+    "I-9": "rock, wall-3 and road right; clean",
+    "J-9": "creek with shores, both plank bridges open; clean"
+   },
+   "summary": "The timber bridge is open at both ends, and the walls at the exits, the hill's ledges, the waterfall and the creek's west mouth are put right. Nothing new was found. Only the faint step edges of the height tone are left, for compose."
   }
  ],
  "findings": [
@@ -93,7 +152,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-24 closes the north end of the timber bridge",
@@ -115,6 +174,13 @@
      "changed": [
       "wall-24"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-24 starts at (724,962), the top of the bridge's east side; no line lies across the north mouth any more, and the south end is still open."
     }
    ]
   },
@@ -139,7 +205,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Walls stop short of the ways past three exits",
@@ -168,6 +234,13 @@
       "floor-25",
       "floor-26"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At the Palborough exit and both Oldton exits the walls end on the corners where the way past begins, and all three mouths are open."
     }
    ]
   },
@@ -189,7 +262,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four lines end in a small fold or hook",
@@ -224,6 +297,13 @@
       "ledge-t2c20d",
       "ledge-t25933"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tbb4c1, ledge-t0f342 and ledge-t9d25c run out in one stroke, and wall-24 ends on wall-1. The seven other ledges that were smoothed still follow their drops, and the ramps are open."
     }
    ]
   },
@@ -242,7 +322,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The Drachenfall stencil spills over the south bank",
@@ -264,6 +344,13 @@
      "changed": [
       "drachenfall"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The waterfall's splash lies on the gorge water now, clear of wall-2 and the south bank."
     }
    ]
   },
@@ -282,7 +369,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The creek ends in a wedge at the west mouth of the gorge",
@@ -304,6 +391,13 @@
      "changed": [
       "water.zeikt-gorge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The water fills the west mouth from wall-45 to wall-46 up to their ends, as on the game map."
     }
    ]
   },
@@ -334,6 +428,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The step edges still show faintly in I-4, J-4, J-5, I-5 and L-7, and also in K-6. It is for compose and has not been worked on."
     }
    ]
   }
