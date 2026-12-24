@@ -768,7 +768,7 @@ static void clear_people() { std::fill(table, table + 0x900, nullptr), *own_inde
 static void test_people() {
     CHECK(next_list().empty(), "nobody is in the world yet: no dots");
     add_people();
-    next_list(), next_list();
+    next_list(), next_list(), next_list();
     auto all = next_list();
     for (auto& r : all) if (r.index > 2 && r.index < 1025 || r.index == 1800) printf("      %d %.24s\n", r.index, r.name);
     CHECK(all.size() == SHOWN && list.zone == state.zone, "%zu characters show, of %d", all.size(), SHOWN);
@@ -784,14 +784,15 @@ static void test_people() {
     const size_t lines = launcher->chat.size();
     CHECK(lines == SHOWN + 1 && launcher->said("1 monster none") && lines <= 12, "\"rmap who\" lists them in %zu lines", lines);
 
-    // Up to another floor: they are there at once, on no map until the game has said twice which one it is.
+    // Up to another floor: they are there at once, on no map until the game has said for two lists which one it is.
     characters[1].Movement.LocalPosition.Z = -120;
     all = next_list();
     g = find(all, 1);
     CHECK(g && g->height == 120 && g->map == -1, "somebody goes up: %g, map %d", g ? g->height : 0, g ? g->map : 0);
+    next_list();
     all = next_list();
     g = find(all, 1);
-    CHECK(g && g->map == 9, "and the next list has the other map");
+    CHECK(g && g->map == 9, "and two lists later on the other map");
     set_map(1);
     frame();
     const Maps& maps = *set_map(1);

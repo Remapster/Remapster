@@ -20,6 +20,8 @@ const GLIDE: [f32; 2] = [0.05, 0.5];
 const JUMP: f32 = 25.0;
 /// Farther above or below the player than this, in yalms, is another storey or a hill.
 const HEIGHT: f32 = 6.0;
+/// Whoever is in the air for this many lists, a second, did not just jump.
+const IN_AIR: u8 = 5;
 /// More than are ever near a player, so that a list takes no memory in the middle of the game.
 const ROOM: usize = 1024;
 
@@ -44,6 +46,8 @@ struct Dot {
     look: Icon,
     /// The map that they are on, `None` while nobody knows.
     on: Option<MapId>,
+    /// For so many lists that is an old floor, as the game sees none there.
+    in_air: u8,
     from: World,
     to: World,
     watched: bool,
@@ -101,12 +105,25 @@ impl Dots {
             };
             let walked = before.filter(near);
             // The game also says 0 when no floor is within reach, as during a jump. Without a map 0 it says nothing new.
-            let on = match s.map.map(|map| MapId { zone: crowd.zone, map }) {
-                Some(id) if id.map == 0 && !in_index(id) => walked.and_then(|_| old?.on),
-                on => on,
+            let (on, in_air) = match s.map.map(|map| MapId { zone: crowd.zone, map }) {
+                Some(id) if id.map == 0 && !in_index(id) => {
+                    let old = old.filter(|d| walked.is_some() && d.in_air < IN_AIR);
+                    old.map_or((None, IN_AIR), |d| (d.on, d.in_air + 1))
+                }
+                on => (on, 0),
             };
             let watched = self.watched.iter().any(|w| w.is(&s.name));
-            Dot { index: s.index, name: s.name, layer, look, on, from: walked.unwrap_or(s.at), to: s.at, watched }
+            Dot {
+                index: s.index,
+                name: s.name,
+                layer,
+                look,
+                on,
+                in_air,
+                from: walked.unwrap_or(s.at),
+                to: s.at,
+                watched,
+            }
         }));
         self.all.sort_unstable_by_key(|d| d.index);
         (self.number, self.zone) = (Some(crowd.number), crowd.zone);
@@ -197,4 +214,22 @@ impl Dots {
 fn between(from: World, to: World, t: f32) -> World {
     let mix = |a: f32, b: f32| a + (b - a) * t;
     World { east: mix(from.east, to.east), north: mix(from.north, to.north), height: mix(from.height, to.height) }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::state::Someone;
+
+    #[test]
+    fn a_jump_keeps_the_map_for_a_second_where_no_map_0_is() {
+        let mut dots = Dots::default();
+        let on = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 7].into_iter().zip(1..).map(|(map, number)| {
+            let who = vec![Someone { map: Some(map), ..Default::default() }];
+            dots.take(&Crowd { number, zone: 20, who }, |id| id.map != 0);
+            dots.all[0].on.map(|id| id.map)
+        });
+        let [one, none] = [Some(1), None];
+        assert_eq!(on.collect::<Vec<_>>(), [one, one, one, one, one, one, one, one, none, none, one, Some(7)]);
+    }
 }

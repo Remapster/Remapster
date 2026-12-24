@@ -167,31 +167,45 @@ const STOREY: f32 = 5.0;
 /// Who stands still is asked for again after so many seconds.
 const AGAIN: f64 = 2.0;
 
+/// What the game said about a floor.
+#[derive(Clone, Copy)]
+struct Answer {
+    map: Option<u8>,
+    seconds: f64,
+    /// The number of the list that had them here.
+    list: u32,
+    at: World,
+}
+
 /// What we know about the floor of a character. The game gives a wrong number now and then for a moment, so a number counts when
-/// it comes twice in a row, from two frames.
+/// it comes twice in a row, for two lists.
 #[derive(Clone, Copy, Default)]
 struct Floor {
     /// Whose it is: another character can get the same index. 0 for nobody.
     id: u32,
-    /// The last answer, with the time and where they stood.
-    last: Option<(Option<u8>, f64, World)>,
+    last: Option<Answer>,
     /// Whether the answer before that was the same.
     sure: bool,
 }
 
 impl Floor {
-    fn is_due(&self, seconds: f64, at: World) -> bool {
-        !self.sure || self.last.is_none_or(|(_, then, from)| seconds - then > AGAIN || is_apart(from, at, STEP, STEP))
+    /// Whether to ask, `urgent`: about those who have no dot without an answer, or soon will not.
+    fn is_due(&self, seconds: f64, list: u32, at: World, urgent: bool) -> bool {
+        let Some(last) = self.last else { return urgent };
+        if !self.sure || is_apart(last.at, at, LOST / 2.0, STOREY / 2.0) {
+            return urgent && last.list != list;
+        }
+        !urgent && (seconds - last.seconds > AGAIN || is_apart(last.at, at, STEP, STEP))
     }
 
-    fn hear(&mut self, seconds: f64, at: World, map: Option<u8>) {
-        self.sure = self.last.is_some_and(|(last, _, from)| last == map && !is_apart(from, at, LOST, STOREY));
-        self.last = Some((map, seconds, at));
+    fn hear(&mut self, new: Answer) {
+        self.sure = self.last.is_some_and(|l| l.map == new.map && !is_apart(l.at, new.at, LOST, STOREY));
+        self.last = Some(new);
     }
 
     /// The map of somebody who is here now, `None` while there is a doubt.
     fn map(&self, at: World) -> Option<u8> {
-        self.last.filter(|(_, _, from)| self.sure && !is_apart(*from, at, LOST, STOREY))?.0
+        self.last.filter(|l| self.sure && !is_apart(l.at, at, LOST, STOREY))?.map
     }
 }
 
@@ -264,19 +278,21 @@ impl Watcher {
         }
     }
 
-    /// Asks for the floors of a few, first come, first served. They are in the next list.
+    /// Asks for the floors of a few, the urgent ones first, and all in turn. They are in the next list.
     fn ask_for_floors(&mut self, seconds: f64, game: &mut impl Game, crowd: &Crowd) {
         let mut left = FLOORS;
-        for _ in 0..crowd.who.len() {
-            if left == 0 {
-                return;
-            }
-            self.turn = (self.turn + 1) % crowd.who.len();
-            let someone = &crowd.who[self.turn];
-            let floor = &mut self.floors[usize::from(someone.index)];
-            if floor.is_due(seconds, someone.at) {
-                floor.hear(seconds, someone.at, game.map_at(someone.at));
-                left -= 1;
+        for urgent in [true, false] {
+            for _ in 0..crowd.who.len() {
+                if left == 0 {
+                    return;
+                }
+                self.turn = (self.turn + 1) % crowd.who.len();
+                let Someone { index, at, .. } = crowd.who[self.turn];
+                let floor = &mut self.floors[usize::from(index)];
+                if floor.is_due(seconds, crowd.number, at, urgent) {
+                    floor.hear(Answer { map: game.map_at(at), seconds, list: crowd.number, at });
+                    left -= 1;
+                }
             }
         }
     }
@@ -555,7 +571,7 @@ mod tests {
         let mut l = Look::at(town(20));
         (0..2).for_each(|_| l.list());
         assert!(l.crowd.who.len() == 20 && l.crowd.who.iter().all(|w| w.map.is_none()), "nobody knows yet");
-        l.list();
+        (0..2).for_each(|_| l.list());
         assert!(l.crowd.who.iter().all(|w| w.map == Some(4)), "{:?}", l.crowd.who);
         assert_eq!(l.town.asked.len(), 40, "each is asked for twice");
         l.move_to(5, 0.9, 4.0);
@@ -576,15 +592,24 @@ mod tests {
     }
 
     #[test]
+    fn a_rider_in_a_crowd_keeps_their_dot() {
+        let mut l = Look::at(town(200));
+        (0..12).for_each(|_| l.list());
+        // Everybody walks, one rides at 12 yalms a second.
+        for n in 1..60 {
+            (1..=200).for_each(|i| l.move_to(i, n as f32 * if i == 7 { 2.4 } else { 1.0 }, 4.0));
+            l.list();
+            assert!(l.crowd.who.iter().all(|w| w.map == Some(4)), "{n}");
+        }
+    }
+
+    #[test]
     fn one_wrong_answer_puts_nobody_on_another_floor() {
-        // At the first look, and later for somebody who walks or stands.
+        // At the first look, and later for somebody who stands.
         for first in [true, false] {
             let mut l = Look::at(town(1));
-            if first {
-                l.town.wrong = vec![9];
-            }
             for n in 0..600 {
-                if n == 300 && !first {
+                if n == if first { 0 } else { 300 } {
                     l.town.wrong = vec![9];
                 }
                 l.frame();

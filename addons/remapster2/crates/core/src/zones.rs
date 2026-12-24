@@ -1,12 +1,12 @@
 //! Which map to show, and where a place on it is.
 use crate::{pack::Map, state::World, work::MapId};
 
-/// The zone and the game's number of the map that the player is on, or somebody else.
+/// The zone and the game's number of the map that the player is on.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Floor {
     zone: Option<u16>,
     map: Option<u8>,
-    /// Another number of the map, and the snapshot or list that said so first.
+    /// Another number of the map, and the snapshot that said so first.
     change: Option<(Option<u8>, u32)>,
 }
 
