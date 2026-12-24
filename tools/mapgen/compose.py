@@ -2246,17 +2246,22 @@ def fitted_dash(length, tokens, closed=False):
 
 def join_hidden(drawing):
     """A wall that runs under a bridge and stops there in the open, though it goes on beyond (248, the walkway between the
-    guild houses), is drawn through to the end of the wall ahead of it, of its own class and within UNDER. How many ends."""
+    guild houses), is drawn through to the end of the wall ahead of it, of its own class and within UNDER. Its other end
+    is on a wall, and no other covered end looks back at it: that is a doorway (9/2). How many ends."""
     rows = [(el, [p[:2] for p in ln.coords], ln.is_closed) for el, lns in drawing.lines('walls-hidden') for ln in lns]
     solid = [(set(cls_of(el)), ln) for g in ('walls', 'interiors', 'buildings') for el, lns in drawing.lines(g) for ln in lns]
     if not rows or not solid:
         return 0
     ends = [(cls, np.array(ln.coords[-side][:2])) for cls, ln in solid if not ln.is_closed for side in (0, 1)]
     near, changed = shapely.STRtree([ln for _, ln in solid]), {}
+    met = lambda p: len(near.query(Point(p), 'dwithin', J.SAME)) > 0
+    faces = [(n, side, np.array(pts[-side])) for n, (_, pts, closed) in enumerate(rows) if not closed for side in (0, 1)]
     for n, (el, pts, closed) in enumerate(rows):
         for side in (0, 1) if not closed else ():
             p, u = np.array(pts[-side]), J._out(pts, side)
-            if len(near.query(Point(p), 'dwithin', J.SAME)) or any(m != n and LineString(q).distance(Point(p)) <= J.SAME for m, (_, q, _) in enumerate(rows)):
+            facing = any((m, e) != (n, side) and J.SAME < math.dist(q, p) <= 2 * UNDER and J._unit(q - p) @ u > 0.8 for m, e, q in faces)
+            joined = any(m != n and LineString(q).distance(Point(p)) <= J.SAME for m, (_, q, _) in enumerate(rows))
+            if met(p) or not met(pts[side - 1]) or facing or joined:
                 continue
             ahead = [(math.dist(q, p), tuple(q)) for cls, q in ends if cls & set(cls_of(el)) and J.SAME < math.dist(q, p) <= UNDER
                      and J._unit(q - p) @ u > math.cos(math.radians(30))]

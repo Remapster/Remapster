@@ -919,9 +919,12 @@ class ComposeTests(unittest.TestCase):
         """248, the walkway of the guild houses: the covered piece stopped halfway, 5 px long, and read as a fault. It runs
         on to the wall beyond, and two whole dashes show between the edges of the bridge, from edge to edge."""
         walls = ('<path id="n" class="rm-m-wall_built" d="M100,50 L140,50"/><path id="s" class="rm-m-wall_built" d="M100,53.25 L140,53.25"/>'
-                 '<path id="above" class="rm-m-wall_built" d="M120,40 L120,50"/><path id="below" class="rm-m-wall_built" d="M120,54.75 L120,58"/>')
+                 '<path id="above" class="rm-m-wall_built" d="M120,40 L120,50"/><path id="below" class="rm-m-wall_built" d="M120,54.75 L120,58"/>'
+                 '<path id="posts" class="rm-m-wall_built" d="M150,30 L150,45 M170,30 L170,45 M161,30 L161,36.8"/>')
         hidden = '<g id="walls-hidden"><path id="under" class="rm-m-wall_built" d="M120,50 L120,51.25"/>{}</g>'
-        for more, through in (('', 1), ('<path id="lone" class="rm-m-wall_built" d="M130,50 L130,51.25"/>', 1)):
+        lone = '<path id="lone" class="rm-m-wall_built" d="M130,51 L130,51.25"/>'                   # on no wall
+        door = '<path id="a" class="rm-m-wall_built" d="M150,37 L158,37"/><path id="b" class="rm-m-wall_built" d="M170,37 L162,37"/>'
+        for more, through in (('', 1), (lone, 1), (door, 1)):
             draw = PLAIN.replace('</g>\n</svg>', walls + '</g>' + hidden.format(more) + '</svg>')
             b = self.repo.bundle(draw, {0: street(lambda x, y: 0 * x)})
             root = parse(compose.build(b, self.repo.root))
