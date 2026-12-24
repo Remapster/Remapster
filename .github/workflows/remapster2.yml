@@ -35,7 +35,7 @@ jobs:
       - name: Format, lints and tests
         working-directory: addons/remapster2
         run: |
-          rustup toolchain install --profile minimal --component rustfmt,clippy
+          rustup component add rustfmt clippy
           cargo fmt --all --check
           cargo clippy --locked --workspace --all-targets
           cargo test --locked --workspace
