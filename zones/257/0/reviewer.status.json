@@ -1,0 +1,112 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "6dd4b8748610d650fc341ef471ccc492a9bd97a4",
+      "drawing.svg": "01c63058259cd7a0672439b885ac41c1fcc73989",
+      "labels.json": "6a292449eed3f2ada0a5470434141c6eb7103b91",
+      "map.svg": "e5466181e4fcafa1525d8a9d534f9105f3796cca"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Tones on the ramp and the aqueducts do not follow the height"
+      },
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "K-9/d4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The castle gate across the esplanade is not drawn"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "L-6/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The road to the castle is drawn as strongly as the streets people walk"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The drop shadow beside the ramp lies on the higher side"
+      },
+      {
+       "id": "F013",
+       "role": "decorator",
+       "cell": "G-8/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Four lawns in paper colour hide floor people walk on"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "I-10/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Half-opacity walls make dark knots where they meet"
+      },
+      {
+       "id": "F015",
+       "role": "decorator",
+       "cell": "J-11/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A house line ends free beside the pavilion's corner"
+      },
+      {
+       "id": "F016",
+       "role": "decorator",
+       "cell": "F-11/d3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The names of the library and the auction house read as names of the Mog House building"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 3 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
