@@ -601,6 +601,32 @@ fn another_look_is_made_only_of_files() {
     }
 }
 
+/// Another skin and a picture of the one before, saved at once.
+#[test]
+fn a_new_skin_comes_with_its_own_pictures() {
+    let here = Here::with_chalk("both");
+    let mut run = here.start();
+    run.go();
+    here.write("data/skins/paper/icons/gear.svg", "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'/>");
+    here.write(OWN, "skin = \"chalk\"\n");
+    run.go();
+    let art = |name: &str| rm_core::work::Art::Icon { name: name.into(), size: 32 };
+    let mut drawn = |worker: &mut Worker| {
+        let items = vec![art("arrow"), art("gear")];
+        let version = run.wanted.art.version + 1;
+        run.wanted.art = Arc::new(rm_core::work::ArtRequest { version, css: "".into(), items, ..Default::default() });
+        loop {
+            if let Some(Done::Art { sheet, .. }) = worker.step(&run.wanted, &mut Vec::new) {
+                return sheet.data;
+            }
+        }
+    };
+    let now = drawn(&mut run.worker);
+    let mut fresh = here.start();
+    fresh.go();
+    assert!(now == drawn(&mut fresh.worker));
+}
+
 /// Names that Windows keeps for itself in every folder.
 #[test]
 fn a_character_can_have_the_name_of_a_device() {

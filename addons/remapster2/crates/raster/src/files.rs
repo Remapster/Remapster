@@ -398,8 +398,10 @@ impl Files {
             new[2] = all != self.names;
             self.names = all;
         }
+        let mut now = now;
         if new[0] || new[1] {
             self.choose();
+            now = self.list(); // another skin has other files
         }
         if skin || layout || pictures {
             new[2] |= self.load([skin || pictures, layout], &now);
