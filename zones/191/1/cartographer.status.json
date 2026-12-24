@@ -1,0 +1,192 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "covered-stairways",
+   "text": "The three built stairways lie under rock and are drawn as covered ways (E-08): paper floor, dashed sides. The canyon ways that lead to them, and the way to North Gustaberg, are open to the sky in the 3D view, so they are plain floor with solid walls, although the game map leaves some of them out.",
+   "applies_to": {
+    "box": [
+     560,
+     570,
+     820,
+     1520
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stairs",
+   "text": "Flights in the texture, all inside covered ways: about (794-806, 596-621), (666-678, 786-811), (597-621, 1370-1383), (723-747, 1497-1510). The drawing has plain floor there.",
+   "applies_to": {
+    "box": [
+     560,
+     570,
+     820,
+     1520
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "north-gustaberg-way",
+   "text": "The game map does not draw this way. It is walkable up to the exit and is drawn on purpose.",
+   "applies_to": {
+    "box": [
+     1296,
+     270,
+     1460,
+     420
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pool-holes",
+   "text": "Ten holes in the floor are the hot pools, for the decorator to fill with water. Four large: about (1056,416), (672,928), (736,1248), (1056,1504). Six small: about (922,597), (1242,853), (666,1237), (922,1237), (1114,1493), (1306,1621). Their outlines were read from the texture by eye. The game map draws no pools.",
+   "applies_to": {
+    "box": [
+     600,
+     340,
+     1380,
+     1700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "puddles",
+   "text": "The many small puddles in the brief's water list (about 24 square yalms and less) have no hole: they are shallow, and water placed under the floor there would not show.",
+   "applies_to": {
+    "box": [
+     600,
+     340,
+     1380,
+     1700
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "boulders",
+   "text": "The traced loops inside the chambers are boulders and the rocks beside the pools. No line is drawn for them on purpose, and most of the drops svgq.py finish lists are theirs; the others looked at are the sloping rims of the chambers. The large rocks at the north-west side of the pools can be landmarks.",
+   "applies_to": {
+    "box": [
+     600,
+     340,
+     1380,
+     1700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "side-spurs",
+   "text": "Three short pointed spurs of the canyon wall, at (1110,970), (982,1076) and (1290,1322), are steep floor the data counts as walkable. The game map shows at most a faint bulge there. Kept on purpose.",
+   "applies_to": {
+    "box": [
+     970,
+     960,
+     1310,
+     1335
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "passage-shared",
+   "text": "The three ways to 191/14 end open at (640,1376), (704,1504) and (768,1440). The game map closes the wall at the third one; the data goes on there into a built corridor.",
+   "applies_to": {
+    "box": [
+     632,
+     1360,
+     800,
+     1520
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   },
+   "outputs": {
+    "drawing.svg": "d53a9353d6b12dbc1d90cf28ae0ef49930d45f67"
+   }
+  }
+ ]
+}
