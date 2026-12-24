@@ -1,4 +1,5 @@
 """The packages: which licences count, and that nothing gets out that must not."""
+import json
 import os
 import struct
 import tempfile
@@ -149,6 +150,8 @@ class Package(unittest.TestCase):
 
         maps = 'addons/remapster2/maps/'
         self.refused('holds something', self.files() | {maps + '1-2.json.zst': packed(b'{"a":"data:image/png;base64,AA"}')})
+        lines = json.dumps({'a': ['QUJD' * 19] * 5}).encode()
+        self.refused('holds something', self.files() | {maps + '1-2.json.zst': packed(lines)})
         for more in (b'more', packed(b'{}')):
             self.refused('nothing else', self.files() | {maps + '1-2.json.zst': packed(b'{}') + more})
 

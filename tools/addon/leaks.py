@@ -48,8 +48,8 @@ PLACES = [r'/home/', r'/Users/', r'[a-z]:[\\/]+users[\\/]', r'/root/', r'/wksp/'
 # The same for every file: Python writes none if it is not told.
 ATTRIBUTES = 0o644 << 16
 LARGEST = 64 << 20
-# In a drawing or a list: what leads out of it, and what can hold a picture.
-LEADS_OUT = re.compile(r'data:|base64|@import|://|url\(\s*(?!["\']?#)|[A-Za-z0-9+/]{100,}', re.I)
+# In a drawing or a list: what leads out of it, and what can hold a picture, also when it is broken into lines.
+LEADS_OUT = re.compile(r'data:|base64|@import|://|url\(\s*(?!["\']?#)|[A-Za-z0-9+/]{100,}|([A-Za-z0-9+/]{40,}[\s"\',]+){3}', re.I)
 
 
 def about_this_computer():
@@ -66,9 +66,10 @@ def about_this_computer():
 
 
 def private(names, commit):
-    """Those that the addon's own files do not have. \"Akaden\" is in them, and they are no secret."""
+    """Those that players do not read in the addon anyway. \"Akaden\" is its author, and that is no secret."""
+    read = [f'{SOURCE}/{p}' for p in ('data', 'install', 'windower', 'crates/game/src/ashita.rs')]
     def known(name):
-        return not subprocess.run(['git', 'grep', '-iqwF', '-e', name, commit, '--', SOURCE], cwd=REPO, capture_output=True).returncode
+        return not subprocess.run(['git', 'grep', '-iqwF', '-e', name, commit, '--', *read], cwd=REPO, capture_output=True).returncode
     return {n for n in names if not known(n)}
 
 
