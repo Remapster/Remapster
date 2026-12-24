@@ -1,0 +1,114 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dcc024769b1fef3fe900650743a46bb13f1fa93f",
+    "edges.geojson": "4deef3dd5e2f9a072a5e9f74f12b2144c672f605",
+    "features.geojson": "c865e14221bb0c148e41a31cf4c20344e8e3b0bb",
+    "frame.json": "3f694bfdfe2f01b93fbccc3be5578d1432444fea",
+    "trim.json": "57cec6bd9f39efd99e27f3139607bbe90f774642",
+    "walkable.geojson": "46848373535aa6487eda2a347c3319edff55bc7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hole-no-arrow",
+   "text": "The hole in the upper tunnel has no one-way arrow (E-09), on purpose. The stencil was tried: at its one size, 112 px long, it hides the crossing, and its tail starts on the lower tunnel, which is the wrong level. The models show an open hole about 8 yalms above the lower tunnel's floor; nobody has tried the drop in the game, and the game map does not draw it. If the editors want it marked, a smaller arrow is needed.",
+   "applies_to": {
+    "box": [
+     666,
+     1434,
+     678,
+     1446
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "chamber-machine-drawn",
+   "text": "The stone machine in the middle of the chamber is drawn as a landmark, though the game map does not show it: people walk round it. The outline is simplified, its two arms a little wider than in the data, and the small basin on its east side is left out, as they clog at this size.",
+   "applies_to": {
+    "feature": "chamber-machine"
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "east-ramp",
+   "text": "The upper tunnel falls about 4 yalms between x 738 and 762. Texture and 3D view show a smooth slope with no treads, so no stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     738,
+     1433,
+     768,
+     1446
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title banner, and the map has no exits to other zones.",
+   "applies_to": {
+    "box": [
+     576,
+     1364,
+     800,
+     1516
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dcc024769b1fef3fe900650743a46bb13f1fa93f",
+    "edges.geojson": "4deef3dd5e2f9a072a5e9f74f12b2144c672f605",
+    "features.geojson": "c865e14221bb0c148e41a31cf4c20344e8e3b0bb",
+    "frame.json": "3f694bfdfe2f01b93fbccc3be5578d1432444fea",
+    "trim.json": "57cec6bd9f39efd99e27f3139607bbe90f774642",
+    "walkable.geojson": "46848373535aa6487eda2a347c3319edff55bc7b"
+   },
+   "outputs": {
+    "decor.svg": "aafd1313ed10d7c37778d508313441113825fd23",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
