@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "71/2",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -179,6 +179,56 @@
      "text": "The layer shading.gen.drops in map.svg is still empty: no shadow at the gallery's inner edge or in the pits along their rim."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/c4",
+   "box": [
+    890,
+    800,
+    915,
+    808
+   ],
+   "ids": [
+    "wall-ta73a7",
+    "wall-tc1cb1",
+    "wall-tde557",
+    "wall-t2badd",
+    "wall-7",
+    "wall-t16bda",
+    "wall-t96a19",
+    "wall-t340b9",
+    "wall-t06b4d",
+    "wall-td6b46",
+    "wall-td1427",
+    "wall-t60dc9",
+    "wall-t3d1ff",
+    "wall-t47179",
+    "wall-14",
+    "wall-t8571f"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The eight gates in the pits' side corridors are drawn as wide as the corridor",
+   "text": "Each corridor north and south of a pit has a gate 4.5 yalm wide, about 14 px (doors.md, _jz5 to _jzc; in 3D a barred gate with a pier on each side). The map draws the corridor 21 px wide without a break. 71/1 has the same kind of gate in its corridors and draws its true width with two short pieces of wall (wall-1 to wall-4). Right: the same narrowing here (R-06), dashed under the gallery like the corridor's sides, at y 804, 988, 1060 and 1244 for x 902 and x 1158. Also in: G-8, G-10, I-6, I-8, I-10.",
+   "status": "open"
   }
  ]
 }
