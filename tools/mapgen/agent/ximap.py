@@ -233,6 +233,127 @@ def safe_output():
             pass
 
 
+# ---- long outputs ----------------------------------------------------------------------------------------------------
+
+LONG, SHORT = 8000, 5000        # characters: an output over LONG is shown to a role up to SHORT (about 1,600 tokens)
+FULL = 'scratch/full'           # in a sandbox: where all of it goes
+
+
+OUTPUT = re.compile(r'[/\\]claude[^/\\]*[/\\](?:.*[/\\])?tasks[/\\][^/\\]+\.output$')   # where Claude Code keeps what a command prints
+
+
+def path_of(fd):
+    """The path of an open file, None where the system does not tell."""
+    try:
+        if sys.platform == 'win32':
+            import ctypes
+            import msvcrt
+            name = ctypes.create_unicode_buffer(32768)
+            ask = ctypes.windll.kernel32.GetFinalPathNameByHandleW
+            ask.argtypes = (ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32)
+            return name.value if ask(msvcrt.get_osfhandle(fd), name, len(name), 0) else None
+        if sys.platform == 'darwin':
+            import fcntl
+            return os.fsdecode(fcntl.fcntl(fd, 50, bytes(1024)).split(b'\0')[0])            # F_GETPATH
+        return os.readlink(f'/proc/self/fd/{fd}')
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def read_by_a_role(stdout_fd=1):
+    """The sandbox whose session reads what this command prints as it is, else None: only the file Claude Code keeps a
+    command's output in, or a console, is read by the session. What goes into a pipe or any other file stays whole, and so
+    does everything outside a sandbox."""
+    import stat
+    root = os.environ.get('REMAPSTER_SANDBOX') or HERE
+    if not os.path.isdir(os.path.join(root, 'scratch')) or not os.path.isdir(os.path.join(root, 'out')):
+        return None
+    try:
+        mode = os.fstat(stdout_fd).st_mode
+    except OSError:
+        return None
+    if stat.S_ISFIFO(mode) or stat.S_ISREG(mode) and not OUTPUT.search(path_of(stdout_fd) or ''):
+        return None
+    return root
+
+
+def shorten(text, name, root, command=''):
+    """`text` cut to its first lines when it is long, with what was left out, its last line (the totals) and the file that
+    holds all of it under the command it is from. Each text has a file of its own,
+    `<root>/scratch/full/<name>-<hash>.txt`: a later call never changes what an earlier note points to."""
+    if len(text) <= LONG:
+        return text
+    import hashlib
+    lines = text.rstrip('\n').split('\n')
+    file = f'{name}-{hashlib.sha1(f"{command}{chr(10)}{text}".encode("utf-8", "replace")).hexdigest()[:8]}.txt'
+    path = os.path.join(root, *FULL.split('/'), file)
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8', errors='replace') as fh:
+            fh.write((f'$ {command}\n' if command else '') + text)
+    except OSError:
+        return text
+    n = size = 0
+    while n < len(lines) - 1 and size + len(lines[n]) < SHORT:
+        size += len(lines[n]) + 1
+        n += 1
+    head = lines[:n] or [lines[0][:SHORT] + ' ...']
+    left = lines[max(n, 1):]
+    if not left:                                    # one long line
+        left = [lines[0][SHORT:]]
+    return '\n'.join(head + [f'... {len(left)} more line{"s" * (len(left) != 1)}, {sum(map(len, left)):,} characters. All of it: '
+                             f'{FULL}/{file} (piped into grep, say, the command gives every line)']
+                     + ([lines[-1][:SHORT]] if len(left) > 1 else [])) + '\n'
+
+
+def passages(doc, name, prog):
+    """What a tool's text says of one command: its usage lines and the paragraphs that begin with its name."""
+    out, on = [], False
+    for line in doc.split('\n'):                      # `    svgq lint ...` and the lines under it, further in
+        m = re.match(r'(\s+)(?:python )?' + re.escape(prog) + r'(?:\.py)?\s+([a-z][\w-]*)', line)
+        if m:
+            on, depth = m[2] == name, len(m[1])
+        elif on and (not line.strip() or len(line) - len(line.lstrip()) <= depth):
+            on = False
+        if on:
+            out.append(line)
+    text = ['\n'.join(out)] if out else []
+    for part in re.split(r'\n\s*\n|\n(?=[a-z][\w-]*\s{2,}\S)', doc):
+        if re.match(r'`?' + re.escape(name) + r'(`|[.,]|\s{2,})', part):
+            text.append(part.rstrip())
+    return '\n\n'.join(text)
+
+
+def short_help(p, sub, doc, about, prog):
+    """Give a tool with many commands a short help: a line a command, each command's own part of `doc` under its -h, and
+    all of `doc` with `<prog> help`."""
+    p.description = doc.split('\n\n')[0].strip()
+    p.epilog = about + (f'\n\n{prog} COMMAND -h: how one command works, with its options. {prog} help: the whole text '
+                        f'({len(doc) // 100 / 10:g} thousand characters).')
+    sub.metavar = 'COMMAND'
+    for name, s in sub.choices.items():
+        text = passages(doc, name, prog)
+        if text and not s.epilog:
+            s.epilog, s.formatter_class = text, argparse.RawDescriptionHelpFormatter
+    s = sub.add_parser('help', help='everything about every command')
+    s.set_defaults(whole_text=doc)
+
+
+def short_output(run, name, command=''):
+    """run(), what it prints shortened when a role reads it (`shorten`). `command`: as it was called."""
+    import contextlib
+    import io
+    root = read_by_a_role()
+    if root is None:
+        return run()
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            return run()
+    finally:
+        sys.stdout.write(shorten(out.getvalue(), name, root, command))
+
+
 # ---- where the files are ---------------------------------------------------------------------------------------------
 
 REPLAY = "the surveyor's replay, `mapgen extract build {map}`"

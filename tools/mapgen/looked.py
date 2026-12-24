@@ -9,10 +9,10 @@ compaction does not count either: the compaction took it out of the reviewer's c
 it reached the session. It counts for every cell it shows whole, if those are WIDE at most: about 2 by 2. A wider one, as a
 single cell's picture with its 8 neighbours, counts for the cell in its middle. Where a picture lies is in ximap's sidecar.
 
-**The cells a review needs** (`needed`, kept in run.json when the pictures are cut): every drawn cell in a full review (the
-first and the last of a loop, or when mg cannot say what changed); in the others the changed cells and their neighbours,
-and the places of the open findings (a finding's own cell and the drawn cells in its box), the new remarks and the new
-handoffs.
+**The cells a review needs** (`needed`, kept in run.json when the pictures are cut): every drawn cell in the first review of
+a run, or when there is nothing to compare the map with (sandbox.why_all); in every later one the changed cells and their
+neighbours, and the places of the open findings (a finding's own cell and the drawn cells in its box) and of the editors'
+new remarks. The places of new handoffs are named to the reviewer (`handed`) and not counted (Akaden, 2026-12-23).
 
 **What follows** (`verdict`). With every needed cell opened the review goes on. The first time one is missing, mg sends the
 same session back with the list. After that ENOUGH of them is enough; below it, or without a transcript, the run stops for
@@ -28,7 +28,7 @@ import os
 import re
 import time
 
-from .review import CELL, CELLS, FULL_REVIEWS, ORIGIN, ROLE, cell_box
+from .review import CELL, CELLS, ORIGIN, ROLE, cell_box
 
 ZOOM = 4                                    # px of the picture per px of the map
 WIDE = 6                                    # cells one picture may count for
@@ -100,33 +100,44 @@ def place_of(folder, entry):
     return None
 
 
-def needed(folder, drawn, changed, handoffs=None):
+def needed(folder, drawn, changed):
     """The cells the review in this sandbox needs, sorted; None when nobody knows which are drawn. `changed`: agent-in's
-    changed cells with their neighbours, or 'all'; `handoffs`: the keys (handoff_key) of those that are new, None for
-    every one."""
+    changed cells with their neighbours, or 'all'."""
     if drawn is None:
         return None
-    asked = _json(os.path.join(folder, 'round.json')) or {}
-    if changed == 'all' or asked.get('full', asked.get('review') in FULL_REVIEWS):
+    if changed == 'all':
         return sorted(drawn, key=order)
-    out = set(changed)
+    return sorted(set(changed).union(*places(folder, drawn).values()), key=order)
+
+
+def places(folder, drawn):
+    """{an open finding's id, or a new remark's key: its cells}: what a later review looks at beside the changed cells."""
+    asked, out = _json(os.path.join(folder, 'round.json')) or {}, {}
     for f in (_json(os.path.join(folder, 'findings.json')) or {}).get('findings', []):
         if f.get('status') == 'open' and (f.get('box') or f.get('cell')):
             # its own cell, where something may be missing, and the drawn cells in its box: not the empty paper under a
             # large box (244's F003 made 81 cells of 34; 2026-12-21)
             own = set(box_cells(cell_box(f['cell']))) if f.get('cell') else set()
             inside = set(box_cells(f['box'])) & set(drawn) if f.get('box') else set()
-            out |= own | inside or set(box_cells(f['box']))
-    places = []
+            out[f.get('id')] = own | inside or set(box_cells(f['box']))
     for key in asked.get('new_remarks', []):
         role, _, nid = key.partition(':')
-        places += [n for n in (_json(os.path.join(folder, f'{role}.feedback.json')) or {}).get('remarks', []) if n.get('id') == nid]
-    places += [h for h in asked.get('handoffs', []) if handoffs is None or handoff_key(h) in handoffs]
-    for e in places:
-        box = place_of(folder, e)
-        if box:
-            out |= set(box_cells(box)) & set(drawn)
-    return sorted(out, key=order)
+        for n in (_json(os.path.join(folder, f'{role}.feedback.json')) or {}).get('remarks', []):
+            box = place_of(folder, n) if n.get('id') == nid else None
+            if box:
+                out[key] = set(box_cells(box)) & set(drawn)
+    return out
+
+
+def handed(folder, drawn, need, new=None):
+    """['cartographer:h (box 1, 2, 3, 4)'] of the handoffs whose place has drawn cells this review does not need. `new`: the
+    keys (handoff_key) of those that are new, None for every one."""
+    out = []
+    for h in (_json(os.path.join(folder, 'round.json')) or {}).get('handoffs', []):
+        box = place_of(folder, h) if new is None or handoff_key(h) in new else None
+        if box and set(box_cells(box)) & set(drawn) - set(need):
+            out.append(f'{h.get("from")}:{h.get("id")} (box {", ".join(str(round(v)) for v in box)})')
+    return out
 
 
 def handoff_key(h):

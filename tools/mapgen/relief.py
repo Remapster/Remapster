@@ -223,6 +223,15 @@ def drop_shadow(drawing, heights, frame, tokens):
     return win, np.rint(np.clip(grey, 0, 1) * 255).astype(np.uint8)
 
 
+def off_roads(grey, win, roads, tokens):
+    """The shadow of the drops without what falls on a road, which stays the lightest shade where it is (style guide L-05),
+    between two ledges too; it fades where the road's edge does."""
+    blur = tokens['road']['edge_blur_px'] / 2 * GRID / 2048
+    share = CO.poly_part(roads, GRID, win)[1].astype(float)
+    share = ndimage.gaussian_filter(share, blur) if blur else share
+    return np.rint(grey * (1 - share)).astype(np.uint8)
+
+
 def reach(free, whose, far):
     """Each free pixel within `far` px takes the number of the nearest start (`whose` >= 0), by the way there that stays
     on free pixels; -1 elsewhere."""
