@@ -88,6 +88,82 @@
     "M-14": "coast stops before the shore in the data does, see finding"
    },
    "summary": "The ways, exits, doors and tunnels are open and the outlines follow the data and the game map closely. In the southern valley at J-11 trees stand on the three ramps through the ledges and hide them; this should be put right. The rest is small: trees on wall lines, mountains drawn through each other, the blunt end of the river, the south-east coast and the ladder of the lookout."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T20:20Z",
+   "reviewed": {
+    "decor.svg": "98a558d26e57b9bd42cbc1ea208ec37a7ab540dc",
+    "drawing.svg": "2e69fd8dd441a28d62039b9615c68bd158b0b0ae",
+    "labels.json": "9da11a4b1d0966100fe56cf9c0121c581171d548",
+    "map.svg": "bf53aa2827ce80780ae3914c9c4a59c01ded8bb7"
+   },
+   "coverage": {
+    "D-4": "unchanged, coast whole; clean",
+    "E-4": "label and mountain clear of lines; clean",
+    "D-5": "unchanged, coast whole; clean",
+    "F-4": "unchanged, pool shore whole; clean",
+    "G-4": "conifer-127 now stands on open floor, wall-13 in full view; clean",
+    "F-5": "unchanged; clean",
+    "G-5": "bridge and banks whole, trees off the lines; clean",
+    "H-4": "unchanged, exit and arrow in order; clean",
+    "H-5": "unchanged, banks whole; clean",
+    "I-5": "unchanged; clean",
+    "D-6": "unchanged lookout and coast; clean",
+    "E-6": "hill-26 now stands below mountain-2, clear of the covered way; clean",
+    "D-7": "unchanged; clean",
+    "E-7": "unchanged, hut and tunnels as before; clean",
+    "G-6": "conifer-130 clear of wall-24, hills beside the mountains; clean",
+    "F-7": "way and tunnel mouth open, hill-34 clear of them; clean",
+    "G-7": "pocket bare now, both its walls and the ramp in full view; clean",
+    "H-6": "hill-54 only touches the foot of mountain-6, way east open; clean",
+    "I-6": "banks whole, conifer-140 clear of the shore; clean",
+    "H-7": "west lobe and ledge-27 as before; clean",
+    "I-7": "ramp in ledge-27/28 open to the eye; clean",
+    "J-6": "the river's banks taper and the water fades out between them, as on the game map; clean",
+    "K-6": "hills beside mountain-8, clear of the exit; clean",
+    "J-7": "all three ledges and both ramps in full view, trees on the floor; clean",
+    "K-7": "way to Lufaise Meadows as before; clean",
+    "E-8": "unchanged; clean",
+    "E-9": "unchanged coast; clean",
+    "F-8": "unchanged; clean",
+    "G-8": "conifer-134 off wall-23, its crown on the floor; clean",
+    "F-9": "hill-87 at the foot of mountain-9; clean",
+    "G-9": "foot of conifer-134's trunk comes close to wall-22 but hides nothing; clean",
+    "H-8": "unchanged, trees clear of the walls; clean",
+    "I-8": "unchanged; clean",
+    "H-9": "ramp in ledge-29/30 open to the eye, conifer-138 clear of the wall; clean",
+    "I-9": "unchanged ravine; clean",
+    "J-8": "ramp in ledge-31/32 open to the eye, conifer-147 on open floor below it; clean",
+    "K-8": "covered way as before, hill-64 beside mountain-7; clean",
+    "J-9": "unchanged rope bridge and ravine; clean",
+    "K-9": "the range reads as separate peaks now, only legs meet; clean",
+    "F-10": "unchanged coast and lookout; clean",
+    "G-10": "hill-90 moved to the foot of mountain-13; clean",
+    "F-11": "unchanged; clean",
+    "G-11": "unchanged covered way; clean",
+    "H-10": "covered way as before, hills clear of it; clean",
+    "I-10": "unchanged; clean",
+    "I-11": "unchanged; way past door _0p0 open to the end of the data; clean",
+    "J-10": "north lobe whole, conifer-151 on its floor; clean",
+    "K-10": "way to Tavnazian Safehold as before; clean",
+    "J-11": "all three ramps open to the eye with bare floor on both sides, trees apart; clean",
+    "K-11": "trees no longer overlap, narrow way south open; clean",
+    "L-11": "the beach's north edge in full view; its one tree from the game map is left out for lack of room; clean",
+    "L-12": "the ladder is a small light shape clear of wall-45, the lookout stands free; clean",
+    "M-12": "unchanged coast; clean",
+    "F-12": "unchanged coast; clean",
+    "F-13": "unchanged coast; clean",
+    "G-13": "unchanged coast; clean",
+    "J-12": "unchanged coast; clean",
+    "K-12": "hill-126 beside mountain-14, coast and beach arm as before; clean",
+    "J-13": "unchanged; clean",
+    "H-13": "unchanged coast; clean",
+    "M-13": "coast turns out to the headland as in the texture, sea takes the same edge; clean",
+    "M-14": "headland drawn, the shore goes on and fades out near (1634,1853); clean"
+   },
+   "summary": "All six findings of the last review are put right. The three ramps at J-11 are open to the eye, trees and mountains stand clear of walls and of each other, the river fades out, and the south-east coast follows the data. Nothing new was found."
   }
  ],
  "findings": [
@@ -112,7 +188,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Trees stand on walls",
@@ -146,6 +222,13 @@
       "conifer-149",
       "conifer-157"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The trees named stand with their crowns on the floor and the wall lines run on in full view. conifer-131 and conifer-157 are left out, as well as conifer-145: the pocket at G-7 and the beach are too low for a tree of the stencil's size, which is a good reason."
     }
    ]
   },
@@ -168,7 +251,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Mountains drawn through each other",
@@ -209,6 +292,13 @@
       "hill-107",
       "hill-108"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "mountain-11 and mountain-12 stand side by side and only tips of legs meet; the hills at F-6, H-6 and K-9 stand beside the mountains."
     }
    ]
   },
@@ -231,7 +321,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Trees hide the ramps through the ledges",
@@ -259,6 +349,13 @@
       "conifer-155",
       "conifer-156"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The gaps at (1231,1425), (1296,1392) and (1329,1360) are clear with bare floor on both sides, and the trees of the column stand apart. Leaving out conifer-156 is right, as it had no free place."
     }
    ]
   },
@@ -278,7 +375,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The river ends in two blunt stubs",
@@ -301,6 +398,13 @@
       "wall-3",
       "wall-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both banks taper and the water fades out between them."
     }
    ]
   },
@@ -319,7 +423,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south-east coast cuts off a headland and stops early",
@@ -341,6 +445,13 @@
      "changed": [
       "wall-63"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-63 goes round the headland and on to (1634,1853), on the shore in the texture, and water.sea has the same edge."
     }
    ]
   },
@@ -360,7 +471,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lookout's ladder reads as a wall",
@@ -383,6 +494,13 @@
       "lookout",
       "lookout.ladder"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ladder is a small light shape that ends clear of wall-45, and the lookout stands free."
     }
    ]
   }
