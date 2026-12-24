@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ecc768ffda150b4578dc8d923e92c57fbf746ffd",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -112,6 +130,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "one-way-small",
+   "text": "one-way-1 at the drop from Dragon's Aery (F011) is the stencil at 36 % of its own size, as the junction is only about 20 px wide. At its own size it would cross the walls.",
+   "applies_to": {
+    "box": [
+     1168,
+     1205,
+     1202,
+     1242
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -129,6 +165,23 @@
    },
    "outputs": {
     "decor.svg": "9b3b763eb76447549f99837fd250aabbc8a22c34",
+    "labels.json": "722e056fa6daaaf4ffda99d180a275a8d8a89f32"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ecc768ffda150b4578dc8d923e92c57fbf746ffd",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   },
+   "outputs": {
+    "decor.svg": "da94e0d73707f668e75577c4c441ead257deed7b",
     "labels.json": "722e056fa6daaaf4ffda99d180a275a8d8a89f32"
    }
   }
