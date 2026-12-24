@@ -15,3 +15,10 @@ No findings or feedback were open.
 - Carpenters' Landing: spelled as on the game map, not as in exits.json.
 - The mushrooms and the watchtower are not on the game map. They can go if the map should stay plainer.
 - The arrow to the eastern Carpenters' Landing does not run on in the direction of its tunnel.
+
+## Round r1
+
+No findings or feedback for the decorator. The drawing changed in three places:
+
+- The ways past to La Theine Plateau and Batallia Downs are shorter. Both arrows now start at their new ends, and the labels moved in with them.
+- The west terrace is on the map now. The tree beside it still stands clear of the wall, so it stays. The step the game map draws there is left out, as the cartographer's note says it can be walked over.
