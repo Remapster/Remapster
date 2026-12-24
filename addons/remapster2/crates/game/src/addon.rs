@@ -1,0 +1,424 @@
+//! What both launchers share: the running session, its two sides, and when it draws.
+//!
+//! The launcher's thread owns `LAUNCHER`, the drawing thread owns `DRAWING`, and the tile thread owns its worker. A session is
+//! one start of the map, with a core, a tile thread and slots between the threads of its own. Unloading, an error and a new
+//! start all end it the same way: its number is not `LIVE` any more. The tile thread sees that at its next step, the drawing
+//! thread at the next Present, where it frees the textures and the session.
+use crate::{
+    chat::{self, Line},
+    command::{self, Command},
+    d3d8::Device,
+    guard, hooks,
+    parts::{Core, Folders, Hits, Mouse, MouseEvent, MouseKind},
+    present::{Fail, Renderer},
+    stats, tiles, win,
+};
+use rm_core::{
+    draw::DrawList,
+    state::{Action, Snapshot},
+    swap::{Latest, Receiver, Sender, queue},
+    work::{Done, Wanted},
+};
+use std::{
+    collections::VecDeque,
+    sync::{
+        Arc, Mutex, MutexGuard, TryLockError,
+        atomic::{AtomicU32, Ordering::Relaxed, Ordering::SeqCst},
+    },
+    time::{Duration, Instant},
+};
+
+/// The number of the running session, 0 for none.
+static LIVE: AtomicU32 = AtomicU32::new(0);
+/// Width and height of the back buffer in 16 bits each, for the mouse.
+static SCREEN: AtomicU32 = AtomicU32::new(0);
+static LAUNCHER: Mutex<Option<Launcher>> = Mutex::new(None);
+static DRAWING: Mutex<Option<Drawing>> = Mutex::new(None);
+
+/// The state of the calling thread. `None` when it is in use, which means that our own call came back in through a hook:
+/// nobody else ever takes it, so nobody ever waits. After a panic it is still good enough to be cleaned up.
+pub fn own<T>(state: &Mutex<T>) -> Option<MutexGuard<'_, T>> {
+    match state.try_lock() {
+        Ok(guard) => Some(guard),
+        Err(TryLockError::Poisoned(e)) => Some(e.into_inner()),
+        Err(TryLockError::WouldBlock) => None,
+    }
+}
+
+pub fn is_live(session: u32) -> bool {
+    LIVE.load(Relaxed) == session
+}
+
+/// Ends the session if it is still the running one, and says whether it was.
+pub fn end(session: u32) -> bool {
+    LIVE.compare_exchange(session, 0, SeqCst, Relaxed).is_ok()
+}
+
+/// Ends whatever runs. All it takes is one number, so this also works from inside an error.
+pub fn turn_off() {
+    LIVE.store(0, SeqCst);
+}
+
+/// The slots of a session in which only the newest value counts.
+#[derive(Default)]
+pub struct Shared {
+    snapshot: Latest<Snapshot>,
+    hits: Latest<Hits>,
+    pub wanted: Latest<Wanted>,
+}
+
+/// The drawing thread's side of a session.
+struct Session {
+    number: u32,
+    core: Core,
+    started: Instant,
+    shared: Arc<Shared>,
+    snapshot: Snapshot,
+    seen: u64,
+    actions: Receiver<Action>,
+    done: Receiver<Done>,
+    spare: Sender<Vec<u8>>,
+    /// Memory that found `spare` full.
+    used: Vec<Vec<u8>>,
+    /// What could not be handed over yet.
+    wanted: Option<Wanted>,
+    hits: Option<Hits>,
+    list: DrawList,
+    on_top: bool,
+    /// A bad list has been reported.
+    reported: bool,
+}
+
+// ---- The launcher's thread ----
+
+struct Launcher {
+    folders: Folders,
+    sessions: u32,
+    new: Sender<Box<Session>>,
+    /// A session that could not be handed over yet.
+    waiting: Option<Box<Session>>,
+    link: Option<Link>,
+    snapshots: u32,
+}
+
+/// The launcher's side of a session.
+struct Link {
+    shared: Arc<Shared>,
+    actions: Sender<Action>,
+    /// Actions wait here when the queue is full, so that none is lost.
+    outbox: VecDeque<Action>,
+    mouse: Mouse,
+    hits: Hits,
+    seen: u64,
+}
+
+/// Once per load of the DLL; loading again finds everything as it was.
+pub fn load(folders: Folders) {
+    win::pin();
+    guard::keep_reasons();
+    chat::open();
+    if let (Some(mut launcher), Some(mut drawing)) = (own(&LAUNCHER), own(&DRAWING))
+        && launcher.is_none()
+    {
+        let (new, sessions) = queue(2);
+        *drawing = Some(Drawing { sessions, ..Default::default() });
+        *launcher = Some(Launcher { folders, sessions: 0, new, waiting: None, link: None, snapshots: 0 });
+    }
+}
+
+pub fn start() {
+    if let Some(l) = own(&LAUNCHER).as_deref_mut().and_then(Option::as_mut) {
+        l.start();
+    }
+}
+
+/// The game's state, once per frame of the launcher.
+pub fn state(snapshot: Snapshot) {
+    let mut launcher = own(&LAUNCHER);
+    let Some(l) = launcher.as_deref_mut().and_then(Option::as_mut) else { return };
+    if let Some(session) = l.waiting.take() {
+        l.waiting = l.new.send(session).err();
+    }
+    l.snapshots = l.snapshots.wrapping_add(1);
+    if let Some(link) = &mut l.link {
+        link.shared.snapshot.put(&mut Snapshot { number: l.snapshots, ..snapshot });
+        link.flush();
+    }
+}
+
+/// A mouse event; `at` is where, as parts of the picture's width and height. True when the game must not get it.
+pub fn mouse(at: [f32; 2], kind: MouseKind) -> bool {
+    let mut launcher = own(&LAUNCHER);
+    let link = launcher.as_deref_mut().and_then(Option::as_mut).and_then(|l| l.link.as_mut());
+    let Some(link) = link else { return false };
+    let screen = SCREEN.load(Relaxed);
+    let at = [at[0] * (screen >> 16) as f32, at[1] * (screen & 0xFFFF) as f32];
+    if is_live(0) {
+        link.hits = Hits::default(); // nothing to press any more, but the release of an earlier press is still ours
+    } else {
+        link.shared.hits.take(&mut link.seen, &mut link.hits);
+    }
+    let answer = link.mouse.event(&link.hits, MouseEvent { kind, at });
+    if let Some(action) = answer.action {
+        link.outbox.push_back(action);
+        link.flush();
+    }
+    answer.used
+}
+
+pub fn command(line: &str) {
+    match command::parse(line) {
+        Command::Act(action) => {
+            let mut launcher = own(&LAUNCHER);
+            let Some(l) = launcher.as_deref_mut().and_then(Option::as_mut) else { return };
+            if is_live(0) {
+                if action != Action::Show(true) {
+                    return Line::Launcher.say("The map is off. \"rmap show\" turns it on.");
+                }
+                l.start();
+            }
+            if let Some(link) = &mut l.link {
+                link.outbox.push_back(action);
+                link.flush();
+            }
+        }
+        Command::Stats => {
+            Line::Launcher.say(stats::report());
+            Line::Launcher.say(format!("Resets are seen on {} device(s).", hooks::watched()));
+        }
+        Command::Help => Line::Launcher.say(command::HELP),
+    }
+}
+
+impl Launcher {
+    fn start(&mut self) {
+        if let Err(why) = self.new_session() {
+            turn_off();
+            Line::Launcher.say(why);
+        }
+    }
+
+    fn new_session(&mut self) -> Result<(), String> {
+        let path = self.folders.data.join("skin.toml");
+        let skin =
+            std::fs::read_to_string(&path).map_err(|e| format!("The map cannot read {}: {e}", path.display()))?;
+        let core = Core::new(&skin).map_err(|e| format!("The map stays off, skin.toml has a mistake: {e}"))?;
+        self.sessions += 1;
+        let number = self.sessions;
+        let shared = Arc::new(Shared::default());
+        let (actions, their_actions) = queue(32);
+        let (done, their_done) = queue(4);
+        let (their_spare, spare) = queue(8);
+        LIVE.store(number, SeqCst);
+        let ends = tiles::Ends { shared: shared.clone(), done, spare };
+        let folders = Folders { maps: self.folders.maps.clone(), data: self.folders.data.clone() };
+        tiles::start(number, folders, ends)?;
+        self.link = Some(Link {
+            shared: shared.clone(),
+            actions,
+            outbox: VecDeque::new(),
+            mouse: Mouse::default(),
+            hits: Hits::default(),
+            seen: 0,
+        });
+        let session = Box::new(Session {
+            number,
+            core,
+            started: Instant::now(),
+            shared,
+            snapshot: Snapshot::default(),
+            seen: 0,
+            actions: their_actions,
+            done: their_done,
+            spare: their_spare,
+            used: Vec::new(),
+            wanted: None,
+            hits: None,
+            list: DrawList::default(),
+            on_top: false,
+            reported: false,
+        });
+        self.waiting = self.new.send(session).err();
+        Ok(())
+    }
+}
+
+impl Link {
+    fn flush(&mut self) {
+        while let Some(action) = self.outbox.pop_front() {
+            if let Err(back) = self.actions.send(action) {
+                return self.outbox.push_front(back);
+            }
+        }
+    }
+}
+
+// ---- The drawing thread ----
+
+struct Drawing {
+    sessions: Receiver<Box<Session>>,
+    session: Option<Box<Session>>,
+    renderer: Option<Renderer>,
+    /// The device was lost or reset: nothing works on it until it says that it is ready.
+    lost: bool,
+    /// The map had its turn in this frame.
+    drawn: bool,
+    time: Duration,
+    uploads: bool,
+}
+
+impl Default for Drawing {
+    fn default() -> Self {
+        Self {
+            sessions: queue(1).1,
+            session: None,
+            renderer: None,
+            lost: false,
+            drawn: false,
+            time: Duration::ZERO,
+            uploads: false,
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum Place {
+    /// Over the world, right before the game draws its interface.
+    UnderMenus,
+    /// Over everything the game draws.
+    EndOfScene,
+}
+
+/// The game is at this place of its frame. Draws the map if this is where it belongs, at most once per frame.
+pub fn draw(d: Device, place: Place) {
+    let mut drawing = own(&DRAWING);
+    let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
+    let Some(session) = s.session.as_deref_mut().filter(|x| is_live(x.number)) else { return };
+    if s.drawn || (session.on_top && place == Place::UnderMenus) {
+        return;
+    }
+    s.drawn = true;
+    if s.lost && !d.ready() {
+        return;
+    }
+    s.lost = false;
+    let start = Instant::now();
+    match session.frame(d, &mut s.renderer) {
+        Ok(uploads) => s.uploads = uploads,
+        Err(Fail::List(mistake)) => {
+            if !std::mem::replace(&mut session.reported, true) {
+                Line::Drawing.say(format!("The map skipped a frame because of {mistake}. Please report this."));
+            }
+        }
+        Err(Fail::Hooks(why)) => {
+            turn_off();
+            Line::Drawing.say(why);
+        }
+        Err(Fail::Device(_)) if !d.ready() => {
+            s.free_textures(d);
+            s.lost = true;
+        }
+        Err(Fail::Device(hr)) => {
+            turn_off();
+            Line::Drawing.say(format!("The map is off: Direct3D gave error {:08X}. \"rmap show\" tries again.", hr.0));
+        }
+    }
+    s.time += start.elapsed();
+}
+
+/// The end of the game's frame, also when the map is off.
+pub fn present(d: Device) {
+    let mut drawing = own(&DRAWING);
+    let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
+    let start = Instant::now();
+    if s.session.as_ref().is_some_and(|x| !is_live(x.number)) {
+        s.free_textures(d);
+        s.session = None;
+    }
+    while let Some(new) = s.sessions.receive() {
+        s.free_textures(d);
+        s.session = Some(new);
+    }
+    if let Some(session) = &mut s.session {
+        while let Some(action) = session.actions.receive() {
+            if let Action::OnTop(on) = action {
+                session.on_top = on;
+            }
+            session.core.act(action);
+        }
+        if s.drawn {
+            stats::frame(s.time + start.elapsed(), s.uploads);
+        }
+    }
+    (s.drawn, s.uploads, s.time) = (false, false, Duration::ZERO);
+}
+
+/// The game is about to reset the device, which fails while anything of ours is left on it.
+pub fn before_reset(d: Device) {
+    if let Some(s) = own(&DRAWING).as_deref_mut().and_then(Option::as_mut) {
+        s.lost = true;
+        s.free_textures(d);
+    }
+}
+
+impl Drawing {
+    /// The textures go first: if the core then fails, they are gone all the same.
+    fn free_textures(&mut self, d: Device) {
+        if let Some(renderer) = self.renderer.take() {
+            renderer.release(d);
+            #[cfg(feature = "standin")]
+            crate::standin::panic_if_asked(guard::Entry::Reset);
+            if let Some(session) = &mut self.session {
+                session.core.device_lost();
+            }
+        }
+    }
+}
+
+impl Session {
+    /// Runs the core and draws what it wants. Says whether there were uploads.
+    fn frame(&mut self, d: Device, renderer: &mut Option<Renderer>) -> Result<bool, Fail> {
+        let renderer = match renderer {
+            Some(r) => r,
+            none => none.insert(Renderer::new(d)?),
+        };
+        let [w, h] = renderer.screen;
+        SCREEN.store(w << 16 | h, Relaxed);
+        self.shared.snapshot.take(&mut self.seen, &mut self.snapshot);
+        #[cfg(feature = "standin")]
+        crate::standin::note(&self.snapshot);
+        while let Some(done) = self.done.receive() {
+            self.core.done(done);
+        }
+        self.core.frame(self.started.elapsed().as_secs_f64(), renderer.screen, &self.snapshot, &mut self.list);
+
+        self.wanted = self.core.wanted().or(self.wanted.take());
+        if self.wanted.as_mut().is_some_and(|w| self.shared.wanted.put(w)) {
+            self.wanted = None;
+        }
+        self.hits = self.core.hits().or(self.hits.take());
+        if self.hits.as_mut().is_some_and(|h| self.shared.hits.put(h)) {
+            self.hits = None;
+        }
+
+        #[cfg(feature = "standin")]
+        crate::standin::damage(&mut self.list);
+        let uploads = !self.list.uploads.is_empty();
+        while let Some(upload) = self.list.uploads.first() {
+            let result = renderer.upload(d, upload);
+            if let Err(Fail::Device(_)) = result {
+                return result.map(|()| true); // it stays in the list, for when the device is back
+            }
+            self.used.push(self.list.uploads.remove(0).pixels.data);
+            result?;
+        }
+        while let Some(memory) = self.used.pop() {
+            if let Err(back) = self.spare.send(memory) {
+                self.used.push(back);
+                break;
+            }
+        }
+        renderer.draw(d, &self.list)?;
+        Ok(uploads)
+    }
+}

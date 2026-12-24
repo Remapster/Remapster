@@ -1,0 +1,130 @@
+//! Test hooks for the stand-in game of `tests/standin`, only with the feature `standin`: panics where the game comes in, damaged
+//! draw lists, and counters.
+use crate::guard::Entry;
+use rm_core::{
+    draw::{DrawList, Pixels, Tex, Upload},
+    state::Snapshot,
+};
+use std::{
+    alloc::{GlobalAlloc, Layout, System},
+    cell::Cell,
+    hint::black_box,
+    sync::atomic::{AtomicU32, Ordering::SeqCst},
+};
+
+const NONE: u32 = u32::MAX;
+static PANIC: AtomicU32 = AtomicU32::new(NONE);
+static KIND: AtomicU32 = AtomicU32::new(0);
+static DAMAGE: AtomicU32 = AtomicU32::new(0);
+static THREADS: AtomicU32 = AtomicU32::new(0);
+
+/// The next time the game comes in at `entry`, the DLL panics: 0 plainly, 1 by an index, 2 by an overflow.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_panic(entry: u32, kind: u32) {
+    KIND.store(kind, SeqCst);
+    PANIC.store(entry, SeqCst);
+}
+
+/// Whether the panic that was asked for has happened.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_panicked() -> bool {
+    PANIC.load(SeqCst) == NONE
+}
+
+pub fn panic_if_asked(entry: Entry) {
+    if PANIC.compare_exchange(entry as u32, NONE, SeqCst, SeqCst).is_ok() {
+        match KIND.load(SeqCst) {
+            1 => {
+                black_box([0u8; 4][black_box(4)]);
+            }
+            2 => {
+                black_box(black_box(1u32) - black_box(2));
+            }
+            _ => panic!("asked for by the stand-in game"),
+        }
+    }
+}
+
+/// Damages the next draw list in one of `DAMAGES` ways; 0 is none.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_damage(way: u32) -> u32 {
+    DAMAGE.store(way, SeqCst);
+    DAMAGES
+}
+const DAMAGES: u32 = 9;
+
+pub fn damage(list: &mut DrawList) {
+    let Some(b) = list.batches.last_mut() else { return };
+    let v = list.vertices.last_mut();
+    match (DAMAGE.swap(0, SeqCst), v) {
+        (1, _) => b.first = 1 << 20,
+        (2, _) => (b.first, b.count) = (u32::MAX - 2, u32::MAX),
+        (3, _) => b.count -= 1,
+        (4, _) => b.count = 0,
+        (5, _) => b.tex = Tex::Tile(u16::MAX),
+        (6, Some(v)) => v.x = f32::NAN,
+        (7, Some(v)) => v.y = 1.0e30,
+        (8, _) => list.uploads.push(Upload { to: Tex::Sheet, pixels: Pixels { w: 64, h: 64, data: vec![0; 100] } }),
+        (9, _) => list.uploads.push(Upload { to: Tex::Sheet, pixels: Pixels { w: 60, h: 0, data: vec![] } }),
+        _ => {}
+    }
+}
+
+/// What the drawing thread got from the launcher last: visible, zone, map or -1, east, north, height, heading.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_snapshot(to: &mut [f32; 7]) {
+    *to = std::array::from_fn(|i| f32::from_bits(SNAPSHOT[i].load(SeqCst)));
+}
+static SNAPSHOT: [AtomicU32; 7] = [const { AtomicU32::new(0) }; 7];
+
+pub fn note(s: &Snapshot) {
+    let map = s.map.map_or(-1.0, f32::from);
+    let all = [f32::from(u8::from(s.visible)), s.zone.into(), map, s.at.east, s.at.north, s.at.height, s.heading];
+    for (to, value) in SNAPSHOT.iter().zip(all) {
+        to.store(value.to_bits(), SeqCst);
+    }
+}
+
+/// How many tile threads run.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_threads() -> u32 {
+    THREADS.load(SeqCst)
+}
+
+pub struct CountThread;
+impl CountThread {
+    pub fn new() -> Self {
+        THREADS.fetch_add(1, SeqCst);
+        CountThread
+    }
+}
+impl Drop for CountThread {
+    fn drop(&mut self) {
+        THREADS.fetch_sub(1, SeqCst);
+    }
+}
+
+struct Counting;
+#[global_allocator]
+static ALLOCATOR: Counting = Counting;
+thread_local!(static CALLS: Cell<u32> = const { Cell::new(0) });
+
+/// How often our code has allocated or freed memory on the calling thread.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_allocations() -> u32 {
+    CALLS.get()
+}
+
+// SAFETY: hands everything on to the system's allocator unchanged.
+unsafe impl GlobalAlloc for Counting {
+    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+        CALLS.set(CALLS.get().wrapping_add(1));
+        // SAFETY: the caller's promises are those of `System`.
+        unsafe { System.alloc(layout) }
+    }
+    unsafe fn dealloc(&self, p: *mut u8, layout: Layout) {
+        CALLS.set(CALLS.get().wrapping_add(1));
+        // SAFETY: as above.
+        unsafe { System.dealloc(p, layout) }
+    }
+}
