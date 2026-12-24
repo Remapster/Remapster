@@ -1,25 +1,25 @@
-# Surveyor's report, 127/0 Behemoth's Dominion, round r0
+# Behemoth's Dominion, map 127/0, round r0
 
-There is one trim, `field`, because all walkable floor is on one level and none lies over other floor. The cover passes: 99.7 % of the floor shows.
+## Trims
 
-## What is removed, and why
+One trim, `field`: no walkable floor lies over other walkable floor.
 
-- The rock roof of the two halls and of the ways east to the exit.
-- The high ground over the two ways between the plateau and the west hall, in boxes along the ways.
-- The edge of the cliff over the south-west corner of the plateau. Without this cut the wall line had a gap there.
+- `cut` 3 yalms over the floor: takes away the cave roof over the tunnels and halls, and the high ground round the plateau.
+- `keep` of nine objects: the four walls of crystal the game map draws. The cut alone left only scraps of them.
 
-Each cut takes what is more than 3 yalms over the floor.
+The cover passes: 99.96% of the walkable floor shows. The rest is a sliver under the west end of the crystal in the west hall.
 
-## What stays, and why
+"Floor no picture shows" lists cliff tops only. Four patches are named because they cross over the tunnels to the plateau. Nobody reaches them and they are no bridges.
 
-- The high ground round the plateau. Nobody reaches it, but the game map draws it, and the height map shows the same outlines. One cut over the whole map gave 100 % cover but took all of it away.
-- The four walls of crystal, which the game map draws as pale lens shapes. The one in the west hall hides 1.5 square map units of floor.
+The wall lines were previewed with the default settings, and nothing was changed there.
 
-The four patches in the cover's list "Floor no picture shows" that cross from ground to ground are high ground over the ways, not bridges. The other patches are roofs and hilltops.
+## Feedback and findings
 
-There were no remarks and no findings. The wall lines use the default settings.
+There is no feedback and no open finding. F001 to F003 are about an older drawing.
 
 ## Unsure
 
-- Whether the editors want the high ground drawn, and how it should meet the ways that run under it. The game map shows the high ground and leaves the ways out.
-- Whether the strips of floor behind the crystal should be drawn as floor. Players cannot reach them.
+- The game map draws the high ground round the plateau, hatched. The trim removes it, so its outer edge is neither in the picture nor in the wall lines. A second trim could show it, but it has no floor people walk on.
+- The two northern walls of crystal stand alone in the picture, without the ground they stand on.
+- Behind the crystal in both halls is ground nobody reaches. It shows; whether it is drawn as floor out of reach is for the cartographer.
+- The game map has no measured shift against the data, so its shapes were matched by eye.
