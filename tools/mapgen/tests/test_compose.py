@@ -866,6 +866,12 @@ class ComposeTests(unittest.TestCase):
         self.assertIsNotNone(by_id(root, 'context.side.0'))
         self.assertIsNone(by_id(root, 'context.side.1'))                         # the walled side gets no second line
 
+    def test_a_way_with_walls_drawn_all_round(self):
+        """118: no side is left to draw."""
+        root = self.exit_of(walls='<path id="round" class="rm-m-wall_built" d="M220,60 L300,60 L300,80 L220,80 Z"/>')
+        self.assertIsNone(by_id(root, 'context.side.0'))
+        self.assertIsNotNone(by_id(root, 'round'))
+
     def test_a_covered_way_past_an_exit_is_dashed(self):
         """E-04: what the models say, unless the cartographer says otherwise; without either, what the map had. The walls
         drawn along it are dashed too. The answer stays on the floor of the way."""

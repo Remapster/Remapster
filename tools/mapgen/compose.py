@@ -2005,7 +2005,7 @@ def ways(drawing, floor, walls, frame, tokens):
         line = way.boundary.difference(ground).difference(drawn)
         line = shapely.line_merge(line) if line.geom_type == 'MultiLineString' else line
         for ln in getattr(line, 'geoms', [line]):
-            if ln.geom_type == 'LineString':
+            if ln.geom_type == 'LineString' and ln.length:     # none where drawn walls run along all of it
                 sides += [(part, len(found)) for part in outward(ln, away, win, end) if part.length > 2 * near]
         found.append((way, [el for el, g in shapes if g.intersects(way)]))
     return found, sides, fades
