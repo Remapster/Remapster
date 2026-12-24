@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8c80b534a7de378e9ebdb9346381192e7a96728c",
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basin-floor-hides-water-nw",
+   "text": "The game map fills this basin with green, and water.basin-nw is drawn there, but floor-2 (floor-L0) lies over it, so the preview shows plain floor. Water is cut out of the floor: please take floor-2 away and keep wall-48 and ledge-1.",
+   "applies_to": {
+    "box": [
+     720,
+     655,
+     756,
+     692
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "basin-floor-hides-water-ne",
+   "text": "As at the northwest basin: floor-3 hides water.basin-ne. Please take floor-3 away and keep wall-49 and ledge-2.",
+   "applies_to": {
+    "box": [
+     1036,
+     655,
+     1073,
+     692
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "basin-floor-hides-water-se",
+   "text": "As at the northwest basin: floor-4 hides water.basin-se. Please take floor-4 away and keep wall-50 and ledge-3.",
+   "applies_to": {
+    "box": [
+     1036,
+     1036,
+     1073,
+     1073
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "basin-water-extent",
+   "text": "The pond colour fills each whole basin, as the game map does. The water surface in the data covers only the rim end, about 12 px across, partly on the chamber side of the ledge; the rest of the basin has dry floor at -3.8 yalm in the data. This difference is known.",
+   "applies_to": {
+    "box": [
+     720,
+     655,
+     756,
+     692
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pillars",
+   "text": "The twelve small circles (ten in the great hall, one in the southwest chamber, one in the east chamber) are pillars and pillar stumps seen in the height map. The game map does not draw them; they are added to help people find their way in the large hall.",
+   "applies_to": {
+    "box": [
+     850,
+     704,
+     1072,
+     864
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8c80b534a7de378e9ebdb9346381192e7a96728c",
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   },
+   "outputs": {
+    "decor.svg": "71c4ecee4379718bfcb154177c2ec6775eeec760",
+    "labels.json": "035f43201a2b56ea6fbb0b6c195c17748cc34ce5"
+   }
+  }
+ ]
+}
