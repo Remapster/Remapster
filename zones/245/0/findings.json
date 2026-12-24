@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "245/0",
- "next_id": 30,
+ "next_id": 33,
  "rounds": [
   {
    "loop": 1,
@@ -242,6 +242,69 @@
     "reviewer:every-cell": "followed: map.webp and sheet.webp of all 9 pictures, which show the 26 cells, were opened; each cell has its words. No longer road is asked for"
    },
    "summary": "The map is close to the game map and reads well: every shop, landmark and name is there, all four exits can be reached, and each room opens at its doors. No wall closes a way people walk, and the two stairs down and the walkway's stairs are open. This review raises no finding."
+  },
+  {
+   "loop": 6,
+   "round": 0,
+   "at": "2026-12-24T04:31Z",
+   "reviewed": {
+    "decor.svg": "262a5d396a9a99b390d7ced506a847f2e3da7bd0",
+    "drawing.svg": "e0d105f6504e35f9531fab0a59de20ac032ac651",
+    "labels.json": "ca7851edd04569657751bac9c230158360d9f399",
+    "map.svg": "e5ded83bd3f7a4b0eb1708639b723d7fc0c22300"
+   },
+   "coverage": {
+    "J-4": "residential landing ends open at the exit line, both walls run to it, blue arrow leads on; nothing drawn past it",
+    "I-5": "Upper Jeuno flight has treads and faded dashed sides, open at both ends; crossing corners and the plinth agree with texture and game map",
+    "J-5": "residential flight and landing agree with the height map; the arc stops at both walls of the way and leaves it open; plinth in place",
+    "H-6": "hedge, square wall and outer ring in place; the Chamber's north corner joins; the Holy Owen's leader comes in over the wall and the hedge",
+    "I-6": "fountain, hedge, crystal island, both fenced corners and ring ends in place; the islands reach lists here are the fenced corners; the Holy Owen's leader cuts the hedge's corner at a slant, as on the game map, and still reads well: fine",
+    "J-6": "Port Jeuno flight with dashed sides, rings and the inn's north side agree with the pictures",
+    "K-6": "rings meet the residential arc; the arrow stands outside them as the game map has it; the tip of the faded way just touches the inner ring, no fault",
+    "H-7": "the Chamber is one gold block with a closed front, so the shut doors _6t9 and _6ta and the island are meant (R-06); its leader ends in it",
+    "I-7": "forecourt line, flight to the walkway and the ledge are right, the auction leader ends in the narrow strip; the loose end of wall-21 is the head of the stairs; door _6tb is open",
+    "J-7": "inn, two guest rooms, back door _6tc, passage and door _6tf are all open and joined; the inn's leader ends on its floor",
+    "G-8": "paper only; the street's west edge starts in the corner, as on the game map",
+    "H-8": "stairs to the sunken middle, north bridge, planters and towers agree with the pictures; the loose ends of wall-36 and wall-38 are the stairs' open head; room 462's outline crosses the walkway in solid lines",
+    "G-9": "long straight west edge, tower box and south bridge edge agree; Market Bridge label clear of the wall",
+    "H-9": "flight, middle tower and bar right, _6t4 to _6t7 open; the outlines of rooms 460 and 461 cross the walkway in solid lines and read as walls; the shop leaders cross only lines of their own stacked rooms, the Kshama one also its counter and the dashed passage below: fine",
+    "I-8": "round end of the Meadhouse and Aldo's Room follow the texture, door _6th open; wall-17 only crosses the floor of room 462 as the walkway's edge over it",
+    "J-8": "hall, second passage, _6tg and Aldo's Room joined as the pictures show; labels and leader clear",
+    "I-9": "east end of the stacked shops right; the leaders cross only their own rooms here",
+    "F-10": "one straight west edge as the game map rules it, plain street beside it",
+    "G-10": "stairs, south towers with their bar, awnings and the dashed bay under the walkway are right; loose ends are stair heads; room 465's outline crosses the walkway in solid lines",
+    "F-11": "south gate blocks and the way between them agree with the texture, the bar overhead is thin; the inner lines of the gate towers that the game map draws are missing",
+    "G-11": "flight at the walkway's south end right, wall closed at _6t2 as asked, _6t1 open into the stables; islands here are parts of the stables behind stall lines or furniture",
+    "H-10": "passage under Gems by Kshama and the lower room 463 joined and open at _6tj, dashed only under the upper room; room 465 in place; islands here are these rooms behind doors",
+    "I-10": "three shop leaders only, well apart; the corner of room 463 just reaches in",
+    "E-12": "road's west side fades out at the end, arrow leads on from it, label clear of the road",
+    "F-12": "road past the gate short and faded as rolanberry-road asks; the loose end of wall-54 is where the fading side takes over",
+    "G-12": "stables' south arm follows the floor in the pictures, the stall line ends on the outline without a stub, leader clear"
+   },
+   "remarks": {
+    "surveyor:review-shops": "followed: Meadhouse and stacked shops are all drawn, in place and open at their doors; only their solid lines over the walkway are a finding",
+    "surveyor:review-stables": "followed: the stables have their full shape and an open door _6t1",
+    "surveyor:review-tenshodo": "followed: inn, back door, passage, hall, second passage and Aldo's Room join without a gap",
+    "surveyor:review-fountain": "followed: the fountain stands on its basin in the square",
+    "surveyor:review-arcs": "followed: tower rings and both residential arcs are drawn and meet",
+    "surveyor:review-stairs": "followed: both stairways run on with treads and fade out where they leave the map",
+    "surveyor:review-kshama": "followed: the strip lies inside the shop's outline, behind the counter",
+    "surveyor:inn-room-6td": "answered in the surveyor's handoff inn-door-6td: the data cannot confirm it; the room is drawn open, the editors decide",
+    "surveyor:keep-context": "followed: fountain, arcs and both stairways are kept",
+    "surveyor:five-problems": "followed: none of the five shows on this map any more",
+    "cartographer:tenshodo-hall": "followed: hall reached through _6tc, the passage and _6tf",
+    "cartographer:aldos-room": "followed: joined to the hall through _6tg, the passage and _6th",
+    "cartographer:kshama-counter-strip": "followed: the outline takes in the strip",
+    "cartographer:merchants-house": "followed: wall closed at _6t2, nothing drawn behind it",
+    "cartographer:rolanberry-road": "followed: the road ends just past the gate, faded out before y 1583",
+    "decorator:kshama-counter": "followed: counter drawn between the shop's floor and the strip",
+    "decorator:fountain-basin": "followed: fountain drawn over its basin",
+    "decorator:lower-auction-house": "followed: the leader ends in the narrow strip east of the street, the Chamber has only its own label",
+    "decorator:rolanberry-label": "followed: the arrow leads on from the road's end, the label is clear of it",
+    "decorator:stable-stalls": "followed: both stall lines end on the outline, no stub outside",
+    "reviewer:every-cell": "followed: every block's map and sheet opened, words for each of the 26 cells; no longer road asked for"
+   },
+   "summary": "The map is close to done: all exits, shops, the way to the Tenshodo, the arcs and the names of the game map are there and in place. One clear fault is left: the outlines of the four lower rooms cross the east walkway in solid lines, so it looks walled off in places. The rest is small."
   }
  ],
  "findings": [
@@ -1697,6 +1760,93 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F030",
+   "role": "cartographer",
+   "cell": "H-9/b1",
+   "box": [
+    912,
+    1000,
+    1092,
+    1284
+   ],
+   "ids": [
+    "floor-21",
+    "floor-22",
+    "floor-25",
+    "floor-26"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 6,
+   "raised": 0,
+   "title": "Lower rooms' outlines cross the east walkway in solid lines",
+   "text": "The walkway at +6 runs over the fronts of rooms 460, 461, 462 and 465, but their outlines are solid there, as heavy to the eye as the walkway's own walls. At (1032,1077) to (1040,1099) and at (981,1166) to (988,1189) they seem to close the walkway from side to side. In the 3D view from (1050,1065) at height 7.6, yaw 210, it is open all the way. F-07 and L-05 want a line dashed where an upper floor covers it. Right: only the parts of these four outlines between the walkway's west edge (wall-22 to wall-25) and its east wall (wall-17, wall-18, wall-19) dashed, for example by moving those stretches to walls-hidden; the parts east of the walkway stay as they are, and so do the door openings and the upper rooms' outlines. If a room's outline must stay whole for a check, say so in your reply, and it goes to compose. Also in: H-8, I-8, G-10.",
+   "history": [
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F031",
+   "role": "decorator",
+   "cell": "F-11/c4",
+   "box": [
+    713,
+    1388,
+    830,
+    1509
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 6,
+   "raised": 0,
+   "title": "The south gate lacks the inner lines of its towers",
+   "text": "The game map draws each side of the south gate as a narrow tower with a second long line inside. Our map has two wide empty blocks there, so they do not read as gate towers. L-01 asks for a landmark's outline and inner shapes. Right: one long line inside each block, along its length, placed by the game map moved to fit the data: about (767,1406) to (727,1480) in the west block and about (808,1430) to (771,1500) in the east one, ending on the blocks' own walls. The walls and the way between them stay. Also in: F-12.",
+   "history": [
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F032",
+   "role": "compose",
+   "cell": "J-7/a1",
+   "box": [
+    825,
+    807,
+    1306,
+    1539
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 6,
+   "raised": 0,
+   "title": "The rooms' floor has the colour of the bare paper",
+   "text": "Inside every room away from the walkway (the inn, the hall, Aldo's Room, the shops, the stables) the map shows the paper colour #edd08e, the same as the land outside, while the street has laid floor #f1daa4. The style guide's pictures for R-01 to R-05 show rooms in the floor colour, and R-05 fills a counter with paper so that it stands out from the floor. Here the counter of Gems by Kshama does not stand out, and rooms 460 to 462 and 465 change colour at the walkway's east wall. Right, if the editors agree: laid floor colour inside the room outlines. Also in: J-8, I-8, H-9, H-10, G-11, G-12.",
+   "history": [
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
