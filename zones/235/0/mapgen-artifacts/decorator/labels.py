@@ -1,33 +1,37 @@
 import json
-d=json.load(open('labels.json')) if 0 else json.load(open('out/labels.json'))
-L={l['id']:l for l in d['labels'] if l['id'].startswith('exit')}
-def e(i,off,al,va,note,**k):
-    l=L[i];l['label'].update(offset=off,align=al,valign=va);l['label']['wrap']=k.pop('wrap',420);l['arrow'].update(k.pop('arrow',{}));l['note']='exits: '+note;l.update(k)
-e('exit.zone_line:z6j2',[-47,-186],'right','middle','gamemap: printed at (740, 353), left of the arrow')
-e('exit.zone_line:z6j0',[52,232],'left','middle','gamemap: printed at (1285, 1697), right of the arrow; the arrow starts where the drawn road ends',arrow=dict(gap=188,length=66))
-e('exit.zone_line:z6j4',[-208,124],'center','middle','gamemap: printed at (322, 1600) on two lines over a grid line; here one line between two',arrow=dict(angle=155,gap=128,length=66))
-e('exit.zone_line:z6j6',[367,-194],'left','middle','gamemap: printed at (1540, 638), with a leader to the passage',arrow=dict(gap=33,length=42),leader={'points':[[37,0],[37,-72],[182,-194]],'shape':'straight','start':'none','attach':'left'})
-e('exit.residential:zmra',[116,-10],'left','middle','gamemap: printed once at (1772, 838) for both streets; here one by each arrow',arrow=dict(gap=16,length=84))
-e('exit.residential:zmrc',[116,3],'left','middle','gamemap: printed once at (1772, 838) for both streets; here one by each arrow',arrow=dict(gap=16,length=84))
-out=list(L.values())
-def a(i,t,x,y,text,at,al='left',note='',room=None,leader=None,**k):
-    l={'id':i,'type':t,'anchor':{'map':[x,y]},'label':{'text':text,'offset':[at[0]-x,at[1]-y],'align':al,'valign':'middle',**k},'note':note}
-    if room: l['room']=room
-    if leader is not None: l['leader']={'points':[[p[0]-x,p[1]-y] for p in leader],'shape':'straight','start':'dot'}
-    out.append(l)
-g='gamemap: printed at '
-a('shop.sororo','building',1000,664,'Sororo - Scribe and Notary',(1265,475),note=g+'(1565, 455)',room=277,leader=[(1040,475)])
-a('shop.goldsmiths',"building",1043,1024,"Goldsmiths' Guild",(1410,1500),note=g+'(1570, 1477), on a grid line, so a little lower',room=274,leader=[(1067,1100),(1079,1184),(1374,1500)])
-a('shop.carmelide','building',1208,1066,"Carmelide's Jewelry",(1470,1375),note=g+'(1675, 1373)',room=280,leader=[(1345,1222),(1350,1240),(1350,1375)])
-a('shop.harmodios','building',1450,1257,"Harmodios's Music Shop",(1680,1150),note=g+'(1812, 1150)',room=278,leader=[(1806,1257)],wrap=240)
-a('shop.mjoll','building',648,1360,"Mjoll's\nGeneral Goods",(330,1281),note=g+'(265, 1260)',room=279,leader=[(569,1281)],wrap=235,al='right')
-a('shop.brunhilde','building',716,1303,'Brunhilde the Armourer',(530,1795),al='right',note=g+'(462, 1793)',room=276,leader=[(716,1795)],wrap=300)
-a('shop.dragon','building',770,1250,"Dragon's Claws Weaponry Store",(862,1798),note=g+'(917, 1857), on a grid line, so moved up between two',room=275,leader=[(826,1250),(826,1798)],wrap=330)
-a('auction-house','building',590,1050,'West\nAuction House',(72,741),note=g+'(272, 770), over the cliff line, so moved left of it and a little up, for a clean leader',leader=[],wrap=260)
-a('place.firewater','place',870,927,'Firewater Circle',(962,927.2),al='left',note=g+'(810, 995), over the fountain and a grid line, where no clear floor is large enough; so smaller, east along the street, with a leader into the plaza',leader=[])
-a('place.gold-street','door',1400,1146,'Gold Street',(1383,1145.1),al='center',note=g+'(1470, 1161), over the canal, so smaller and moved up onto the street')
-a('bridge.kulatz','place',700,1230,'Kulatz Bridge',(575,1183),al='center',note=g+'(547, 1197)')
-a('gate.west','place',540,1400,'West Gate',(322,1420),al='center',note=g+'(322, 1443)')
-a('bridge.galkan','region',1049,1400,'Galkan Bridge',(1086,1440),note=g+'(1085, 1475), across the bridge and a grid line, so a size smaller and moved beside it')
-a('water.blackash','water_name',1620,1435,'Blackash River',(1620,1435),al='center',note=g+'(1525, 1425)')
-[l.update(type='door') for l in out if l['id']=='place.firewater'];[l['leader'].update(attach='bottom') for l in out if l['id']=='auction-house'];d['labels']=out;json.dump(d,open('out/labels.json','w'),indent=1)
+ex={e['id']:e for e in json.load(open('exits.json'))['exits'] if e['type']=='exit'}
+def E(id,off,al,va,gap,ln,printed,leader=None,**kw):
+    e=ex['exit.'+id]; e['label'].update(offset=off,align=al,valign=va,**kw); e['arrow'].update(gap=gap,length=ln)
+    e['note']='exits: exits.json; gamemap: printed at '+printed
+    if leader: e['leader']=leader
+E('zone_line:z6j4',[-131,124],'right','middle',72,60,'(322, 1597)',wrap=220)
+E('zone_line:z6j0',[30,226],'left','middle',127,64,'(1282, 1698)')
+E('zone_line:z6j2',[-152,-187],'right','middle',137,70,'(740, 352)')
+E('zone_line:z6j6',[245,-194],'left','middle',35,30,'(1540, 637)',{"points":[[41,0],[41,-92],[105,-92],[205,-194]],"shape":"straight","start":"none","attach":"left"})
+E('residential:zmra',[84,-10],'left','middle',14,56,'(1770, 772), one name for both exits',wrap=500)
+E('residential:zmrc',[84,3],'left','middle',14,56,'(1770, 772), one name for both exits',wrap=500)
+L=[]
+def lab(id,type,text,at,box,al,note,leader=None,**kw):
+    l={"text":text,"offset":[box[0]-at[0],box[1]-at[1]],"align":al,"valign":"middle"}; l.update(kw)
+    e={"id":id,"type":type,"anchor":{"map":list(at)},"label":l,"note":note}
+    if leader: e["leader"]={"points":[[x-at[0],y-at[1]] for x,y in leader],"shape":"straight","start":"dot","attach":"left" if al=="left" else "right"}
+    L.append(e)
+g=lambda x,y,m='':f'gamemap: printed at ({x}, {y})'+m
+lab('place.firewater-circle','door','Firewater Circle',(812,1049),(867,937),'center',g(808,995,'; it does not fit there without crossing the fountain, so it stands in the strip north of it, in a smaller type'))
+lab('place.gold-street','door','Gold Street',(1470,1147),(1472,1145),'center',g(1470,1160,'; moved up off the canal, smaller to stand clear in the street'))
+lab('place.kulatz-bridge','door','Kulatz Bridge',(695,1258),(695,1258),'center',g(546,1197,'; that is water, so it is turned along the bridge, smaller'),rotate=-45)
+lab('place.galkan-bridge','door','Galkan Bridge',(1049,1452),(1049,1452),'center',g(1085,1475,'; it crosses the bridge there, so it is turned along it, smaller'),rotate=90)
+lab('place.west-gate','place','West Gate',(500,1410),(324,1443),'center',g(324,1443))
+lab('water.blackash-river','water_name','Blackash River',(1480,1425),(1525,1425),'center',g(1525,1425))
+lab('shop.sororo','building','Sororo - Scribe and Notary',(1000,660),(1280,470),'left',g(1566,452,'; lowered off the grid line'),[(1190,470)],wrap=700)
+lab('shop.auction','building','West\nAuction House',(588,1075),(390,1165),'right',g(270,770,'; moved south: there it lies on the cliff line and its leader crosses both pipe bridges'),[(455,1165)])
+lab('shop.mjoll','building',"Mjoll's\nGeneral Goods",(676,1385),(425,1254),'right',g(266,1258),[(545,1254)])
+lab('shop.brunhilde','building','Brunhilde the\nArmourer',(730,1335),(600,1794),'right',g(465,1795),[(730,1794)])
+lab('shop.dragon','building',"Dragon's Claws\nWeaponry Store",(795,1280),(825,1794),'left',g(918,1860,'; raised off the grid line'),[(795,1794)])
+lab('shop.music','building',"Harmodios's\nMusic Shop",(1450,1250),(1680,1152),'left',g(1814,1152),[(1484,1216),(1640,1216),(1660,1152)])
+lab('shop.goldsmiths','door',"Goldsmiths'\nGuild",(1050,1020),(1264,989),'left',g(1568,1477,'; that is water: moved to the land north of the street, smaller'),[(1050,983),(1244,983)])
+lab('shop.jewelry','building',"Carmelide's Jewelry",(1216,1068),(1590,979),'left',g(1674,1374,'; that is water: moved to the land north-east'),[(1440,1030),(1440,975.6),(1570,975.6)])
+for l in L:
+    r={'shop.goldsmiths':274,'shop.jewelry':280,'shop.sororo':277,'shop.music':278,'shop.mjoll':279,'shop.brunhilde':276,'shop.dragon':275}.get(l['id'])
+    if r: l['room']=r
+json.dump({"units":"px","labels":list(ex.values())+L},open('out/labels.json','w'),indent=1)

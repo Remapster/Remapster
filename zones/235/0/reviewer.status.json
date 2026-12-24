@@ -4,9 +4,9 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 3,
-   "by": "runner",
-   "at": "2026-12-22",
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [
     "cartographer:auction-hall",
@@ -15,23 +15,15 @@
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-22",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "379428c9077e573f97cb37c29c8584ac2f7dd615",
-      "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5",
-      "labels.json": "34bf029246601989f1980ec98ef7cdba92dbd0b9",
-      "map.svg": "5bc5556b9976818aacd3f9a579dc702d35aecb2d"
+      "decor.svg": "029bcbabfe3a82c692e059088cfa5e0b6f54fa23",
+      "drawing.svg": "72dcf4668b5a07c0a1b64abfffecee2090c7948b",
+      "labels.json": "c76a7a0b9ac9f41ae1c017c840d1ea103896c2cb",
+      "map.svg": "4c322c97d694b116bb1a16665d748a99de469b8f"
      },
-     "sent_back": true,
+     "sent_back": false,
      "findings": [
-      {
-       "id": "F043",
-       "role": "decorator",
-       "cell": "D-4/b4",
-       "severity": "low",
-       "category": "correctness",
-       "title": "Two truss lines stop short of what they rest on"
-      },
       {
        "id": "F044",
        "role": "decorator",
@@ -41,71 +33,44 @@
        "title": "The Firewater Circle label is squeezed between two walls"
       },
       {
-       "id": "F045",
+       "id": "F050",
        "role": "decorator",
-       "cell": "C-10/a3",
-       "severity": "low",
-       "category": "readability",
-       "title": "Three leaders start over their own label's words"
-      },
-      {
-       "id": "F046",
-       "role": "cartographer",
-       "cell": "F-10/b3",
-       "severity": "low",
-       "category": "correctness",
-       "title": "The slots beside the shop stairs reach over the stair's foot"
-      },
-      {
-       "id": "F047",
-       "role": "cartographer",
-       "cell": "D-12/b1",
-       "severity": "medium",
-       "category": "missing",
-       "title": "The cliff round the West Gate has no line"
-      },
-      {
-       "id": "F048",
-       "role": "cartographer",
-       "cell": "C-8/b4",
+       "cell": "H-5/d1",
        "severity": "low",
        "category": "design",
-       "title": "The bank line runs through the truss feet"
-      }
-     ],
-     "remarks": {
-      "cartographer:auction-hall": "a26d63183df6",
-      "decorator:auction-counter": "6165a5dd6512"
-     },
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 1,
-     "at": "2026-12-22",
-     "reviewed": {
-      "decor.svg": "a64be78ac5118d66acae7071b313fe76b55b8dc1",
-      "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b",
-      "labels.json": "61ab228dd3368c9d0adea686adbf4064af915403",
-      "map.svg": "6db58668a7d0bcdc4dd3b7cfa7e817f0e256ae82"
-     },
-     "sent_back": false,
-     "findings": [
+       "title": "Sororo's leader crosses three lines and runs through a ledge corner"
+      },
       {
-       "id": "F049",
+       "id": "F051",
        "role": "decorator",
-       "cell": "H-7/c4",
+       "cell": "F-10/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The Kulatz Bridge label lies across grid line y=1216"
+      },
+      {
+       "id": "F052",
+       "role": "decorator",
+       "cell": "L-10/b1",
        "severity": "low",
        "category": "readability",
-       "title": "Firewater Circle reads as the name of the street to the Residential Area"
+       "title": "The music shop's leader lies exactly on a grid line"
+      },
+      {
+       "id": "F053",
+       "role": "cartographer",
+       "cell": "F-10/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-tcfad3 shows as a second outline round the three round shops"
+      },
+      {
+       "id": "F054",
+       "role": "compose",
+       "cell": "H-12/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The fade at the Bastok Mines exit also wipes out the river bank and the water"
       }
      ],
      "remarks": {
@@ -115,8 +80,8 @@
     }
    ],
    "end": {
-    "at": "2026-12-22",
-    "how": "review 2: no open med+",
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
     "seen": [
      "cartographer:auction-hall",
      "decorator:auction-counter"
@@ -128,25 +93,25 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-      "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
-      "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
      },
      "cartographer": {
       "cartographer.feedback.json": "58db7b2b664a73ea3e29c42b17c6ce5925a81827",
-      "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+      "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
       "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-      "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
-      "trim.json": "6a52377e0e5650f8cdeacca3aec481707e2efb95",
-      "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
      },
      "decorator": {
       "decorator.feedback.json": "8ea7a5b60bcb45438890a536fa8dc194523064dd",
-      "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b",
-      "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+      "drawing.svg": "72dcf4668b5a07c0a1b64abfffecee2090c7948b",
+      "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
       "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-      "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
-      "trim.json": "6a52377e0e5650f8cdeacca3aec481707e2efb95",
-      "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
      }
     }
    }
@@ -154,24 +119,19 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "loop 3 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 4 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 3 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
+   "at": "2026-12-23",
+   "what": "loop 4 r0: open for the roles: 5 low"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 3 review 2: open for the roles: 1 low"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 3 completed: review 2: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

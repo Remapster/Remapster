@@ -1,19 +1,24 @@
-# Bastok Markets, 235/0: survey
+# Surveyor's report, Bastok Markets (235/0), r0
 
-Layers
-- **street**: streets, squares, bridges and every shop's ground floor. All is cut more than 3 yalms over the floor.
-- **upper-shops**: the upper rooms and terraces of the three shops by the West Gate, which lie over their ground floors.
+There were no remarks for me and no open findings. The cover passes: street 99.8%, upper-shops 99.5%, all floor 99.2%.
 
-What was done
-- Roof edges, wall tops and the two market tent tops counted as floor in the data. They are marked as no floor, by mesh name or by box and height. Without that the roofs stayed on.
-- Kept because the game map draws them and they hide no walkable floor: the Metalworks with its chimneys, tanks and wall, the timber trusses, the towers of the Port Bastok bridge, the fountain statue. The tents are kept too; they hide about 13 square map units of paving.
-- Cut although the game map draws it: the West Gate's gatehouse, which hides the way out.
-- The wall line settings are the defaults.
+## Trims
 
-Notes and findings: none for the surveyor this round.
+- **street**: everything more than 3 yalms over the floor is cut. Two lower cuts clear the roof ends of the shops in the east, which stand over floor nobody walks on. Shop awnings and the canopies of the two carts are dropped. Kept, as the game map draws them: the carts, the factory with its chimneys, tanks and furnace yard, the water pipe bridges, and the harbour cliffs.
+- **upper-shops**: the upper rooms of the three round shops and their terraces. They lie over the street-level shops, so they need a trim of their own.
 
-Unsure
-- The round shops' eaves are marked by the name `shp_*` between heights 8.4 and 13. Some planter tops round the higher shops may fall in that range.
-- The upper rooms' wall tops at height 20.1 are marked as no floor: they are 4 yalms over the room floor, and no stair to them was seen.
-- The cliffs are cut near their foot. Their outer edge has to come from the game map.
-- Floor under the sides of the auction house stairs stays hidden. It seems to lie inside the masonry.
+## Not floor
+
+- Ledges and roof edges of the shop fronts, with awnings, signs and planters.
+- Canopy tops of the two carts.
+- Roof edges of the three round shops.
+
+The data calls all of these reachable. They are 3 yalms or more over the street, or over the upper rooms.
+
+## Unsure
+
+- **Terraces of the round shops.** I counted them as floor, as the data does. I saw no door to them.
+- **Auction house.** West of about x 152 the data has no floor. The remark `auction-hall` asks for the hall as floor; its box starts at x 151, so it should fit.
+- **Cliff at the West Gate.** It is cut away in the street trim so that the tunnel to South Gustaberg shows. The cliff edge there must come from the untrimmed view.
+- **Upper rooms.** The cover gives 80 to 86%. What is missing is the top of their ceilings, not floor.
+- **Wall lines.** Default tracing. Some follow the water's edge or the ends of the data, and the tanks, chimneys and furnace yard have almost none.

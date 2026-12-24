@@ -1,4 +1,5 @@
 {
+ "units": "px",
  "labels": [
   {
    "anchor": {
@@ -8,27 +9,33 @@
     ]
    },
    "arrow": {
-    "angle": 155,
-    "gap": 128,
-    "length": 66
+    "angle": 135.0,
+    "gap": 72,
+    "length": 60
    },
    "id": "exit.zone_line:z6j4",
    "label": {
-    "align": "center",
+    "align": "right",
     "offset": [
-     -208,
+     -131,
      124
     ],
     "text": "South Gustaberg",
     "valign": "middle",
-    "wrap": 420
+    "wrap": 220
    },
    "link": {
     "zone": 107
    },
-   "note": "exits: gamemap: printed at (322, 1600) on two lines over a grid line; here one line between two",
+   "source": {
+    "confidence": "high",
+    "key": "rid:z6j4>z2z3",
+    "kind": "generated",
+    "rule": "exit.zone_line"
+   },
    "style": "label.exit.field",
-   "type": "exit"
+   "type": "exit",
+   "note": "exits: exits.json; gamemap: printed at (322, 1597)"
   },
   {
    "anchor": {
@@ -39,26 +46,32 @@
    },
    "arrow": {
     "angle": 90.0,
-    "gap": 188,
-    "length": 66
+    "gap": 127,
+    "length": 64
    },
    "id": "exit.zone_line:z6j0",
    "label": {
     "align": "left",
     "offset": [
-     52,
-     232
+     30,
+     226
     ],
     "text": "Bastok Mines",
     "valign": "middle",
-    "wrap": 420
+    "wrap": 320
    },
    "link": {
     "zone": 234
    },
-   "note": "exits: gamemap: printed at (1285, 1697), right of the arrow; the arrow starts where the drawn road ends",
+   "source": {
+    "confidence": "high",
+    "key": "rid:z6j0>z6i3",
+    "kind": "generated",
+    "rule": "exit.zone_line"
+   },
    "style": "label.exit.city",
-   "type": "exit"
+   "type": "exit",
+   "note": "exits: exits.json; gamemap: printed at (1282, 1698)"
   },
   {
    "anchor": {
@@ -69,26 +82,32 @@
    },
    "arrow": {
     "angle": 270.0,
-    "gap": 92,
-    "length": 84
+    "gap": 137,
+    "length": 70
    },
    "id": "exit.zone_line:z6j2",
    "label": {
     "align": "right",
     "offset": [
-     -47,
-     -186
+     -152,
+     -187
     ],
     "text": "Port Bastok",
     "valign": "middle",
-    "wrap": 420
+    "wrap": 320
    },
    "link": {
     "zone": 236
    },
-   "note": "exits: gamemap: printed at (740, 353), left of the arrow",
+   "source": {
+    "confidence": "high",
+    "key": "rid:z6j2>z6k3",
+    "kind": "generated",
+    "rule": "exit.zone_line"
+   },
    "style": "label.exit.city",
-   "type": "exit"
+   "type": "exit",
+   "note": "exits: exits.json; gamemap: printed at (740, 352)"
   },
   {
    "anchor": {
@@ -99,38 +118,48 @@
    },
    "arrow": {
     "angle": 180.0,
-    "gap": 33,
-    "length": 42
+    "gap": 35,
+    "length": 30
    },
    "id": "exit.zone_line:z6j6",
    "label": {
     "align": "left",
     "offset": [
-     367,
+     245,
      -194
     ],
     "text": "Metalworks",
     "valign": "middle",
-    "wrap": 420
+    "wrap": 320
    },
    "link": {
     "zone": 237
    },
-   "note": "exits: gamemap: printed at (1540, 638), with a leader to the passage",
+   "source": {
+    "confidence": "high",
+    "key": "rid:z6j6>z6l1",
+    "kind": "generated",
+    "rule": "exit.zone_line"
+   },
    "style": "label.exit.city",
    "type": "exit",
+   "note": "exits: exits.json; gamemap: printed at (1540, 637)",
    "leader": {
     "points": [
      [
-      37,
+      41,
       0
      ],
      [
-      37,
-      -72
+      41,
+      -92
      ],
      [
-      182,
+      105,
+      -92
+     ],
+     [
+      205,
       -194
      ]
     ],
@@ -148,25 +177,31 @@
    },
    "arrow": {
     "angle": 0.0,
-    "gap": 16,
-    "length": 84
+    "gap": 14,
+    "length": 56
    },
    "id": "exit.residential:zmra",
    "label": {
     "align": "left",
     "offset": [
-     116,
+     84,
      -10
     ],
     "text": {
      "key": "exit.residential"
     },
     "valign": "middle",
-    "wrap": 420
+    "wrap": 500
    },
-   "note": "exits: gamemap: printed once at (1772, 838) for both streets; here one by each arrow",
+   "source": {
+    "confidence": "high",
+    "key": "rid:zmra",
+    "kind": "generated",
+    "rule": "exit.residential"
+   },
    "style": "label.exit.residential",
-   "type": "exit"
+   "type": "exit",
+   "note": "exits: exits.json; gamemap: printed at (1770, 772), one name for both exits"
   },
   {
    "anchor": {
@@ -177,25 +212,153 @@
    },
    "arrow": {
     "angle": 0.0,
-    "gap": 16,
-    "length": 84
+    "gap": 14,
+    "length": 56
    },
    "id": "exit.residential:zmrc",
    "label": {
     "align": "left",
     "offset": [
-     116,
+     84,
      3
     ],
     "text": {
      "key": "exit.residential"
     },
     "valign": "middle",
-    "wrap": 420
+    "wrap": 500
    },
-   "note": "exits: gamemap: printed once at (1772, 838) for both streets; here one by each arrow",
+   "source": {
+    "confidence": "high",
+    "key": "rid:zmrc",
+    "kind": "generated",
+    "rule": "exit.residential"
+   },
    "style": "label.exit.residential",
-   "type": "exit"
+   "type": "exit",
+   "note": "exits: exits.json; gamemap: printed at (1770, 772), one name for both exits"
+  },
+  {
+   "id": "place.firewater-circle",
+   "type": "door",
+   "anchor": {
+    "map": [
+     812,
+     1049
+    ]
+   },
+   "label": {
+    "text": "Firewater Circle",
+    "offset": [
+     55,
+     -112
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (808, 995); it does not fit there without crossing the fountain, so it stands in the strip north of it, in a smaller type"
+  },
+  {
+   "id": "place.gold-street",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1470,
+     1147
+    ]
+   },
+   "label": {
+    "text": "Gold Street",
+    "offset": [
+     2,
+     -2
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1470, 1160); moved up off the canal, smaller to stand clear in the street"
+  },
+  {
+   "id": "place.kulatz-bridge",
+   "type": "door",
+   "anchor": {
+    "map": [
+     695,
+     1258
+    ]
+   },
+   "label": {
+    "text": "Kulatz Bridge",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle",
+    "rotate": -45
+   },
+   "note": "gamemap: printed at (546, 1197); that is water, so it is turned along the bridge, smaller"
+  },
+  {
+   "id": "place.galkan-bridge",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1049,
+     1452
+    ]
+   },
+   "label": {
+    "text": "Galkan Bridge",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle",
+    "rotate": 90
+   },
+   "note": "gamemap: printed at (1085, 1475); it crosses the bridge there, so it is turned along it, smaller"
+  },
+  {
+   "id": "place.west-gate",
+   "type": "place",
+   "anchor": {
+    "map": [
+     500,
+     1410
+    ]
+   },
+   "label": {
+    "text": "West Gate",
+    "offset": [
+     -176,
+     33
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (324, 1443)"
+  },
+  {
+   "id": "water.blackash-river",
+   "type": "water_name",
+   "anchor": {
+    "map": [
+     1480,
+     1425
+    ]
+   },
+   "label": {
+    "text": "Blackash River",
+    "offset": [
+     45,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1525, 1425)"
   },
   {
    "id": "shop.sororo",
@@ -203,139 +366,62 @@
    "anchor": {
     "map": [
      1000,
-     664
+     660
     ]
    },
    "label": {
     "text": "Sororo - Scribe and Notary",
     "offset": [
-     265,
-     -189
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1565, 455)",
-   "room": 277,
-   "leader": {
-    "points": [
-     [
-      40,
-      -189
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.goldsmiths",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1043,
-     1024
-    ]
-   },
-   "label": {
-    "text": "Goldsmiths' Guild",
-    "offset": [
-     367,
-     476
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1570, 1477), on a grid line, so a little lower",
-   "room": 274,
-   "leader": {
-    "points": [
-     [
-      24,
-      76
-     ],
-     [
-      36,
-      160
-     ],
-     [
-      331,
-      476
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.carmelide",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1208,
-     1066
-    ]
-   },
-   "label": {
-    "text": "Carmelide's Jewelry",
-    "offset": [
-     262,
-     309
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1675, 1373)",
-   "room": 280,
-   "leader": {
-    "points": [
-     [
-      137,
-      156
-     ],
-     [
-      142,
-      174
-     ],
-     [
-      142,
-      309
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.harmodios",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1450,
-     1257
-    ]
-   },
-   "label": {
-    "text": "Harmodios's Music Shop",
-    "offset": [
-     230,
-     -107
+     280,
+     -190
     ],
     "align": "left",
     "valign": "middle",
-    "wrap": 240
+    "wrap": 700
    },
-   "note": "gamemap: printed at (1812, 1150)",
-   "room": 278,
+   "note": "gamemap: printed at (1566, 452); lowered off the grid line",
    "leader": {
     "points": [
      [
-      356,
-      0
+      190,
+      -190
      ]
     ],
     "shape": "straight",
-    "start": "dot"
+    "start": "dot",
+    "attach": "left"
+   },
+   "room": 277
+  },
+  {
+   "id": "shop.auction",
+   "type": "building",
+   "anchor": {
+    "map": [
+     588,
+     1075
+    ]
+   },
+   "label": {
+    "text": "West\nAuction House",
+    "offset": [
+     -198,
+     90
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (270, 770); moved south: there it lies on the cliff line and its leader crosses both pipe bridges",
+   "leader": {
+    "points": [
+     [
+      -133,
+      90
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
    }
   },
   {
@@ -343,253 +429,212 @@
    "type": "building",
    "anchor": {
     "map": [
-     648,
-     1360
+     676,
+     1385
     ]
    },
    "label": {
     "text": "Mjoll's\nGeneral Goods",
     "offset": [
-     -318,
-     -79
+     -251,
+     -131
     ],
     "align": "right",
-    "valign": "middle",
-    "wrap": 235
+    "valign": "middle"
    },
-   "note": "gamemap: printed at (265, 1260)",
-   "room": 279,
+   "note": "gamemap: printed at (266, 1258)",
    "leader": {
     "points": [
      [
-      -79,
-      -79
+      -131,
+      -131
      ]
     ],
     "shape": "straight",
-    "start": "dot"
-   }
+    "start": "dot",
+    "attach": "right"
+   },
+   "room": 279
   },
   {
    "id": "shop.brunhilde",
    "type": "building",
    "anchor": {
     "map": [
-     716,
-     1303
+     730,
+     1335
     ]
    },
    "label": {
-    "text": "Brunhilde the Armourer",
+    "text": "Brunhilde the\nArmourer",
     "offset": [
-     -186,
-     492
+     -130,
+     459
     ],
     "align": "right",
-    "valign": "middle",
-    "wrap": 300
+    "valign": "middle"
    },
-   "note": "gamemap: printed at (462, 1793)",
-   "room": 276,
+   "note": "gamemap: printed at (465, 1795)",
    "leader": {
     "points": [
      [
       0,
-      492
+      459
      ]
     ],
     "shape": "straight",
-    "start": "dot"
-   }
+    "start": "dot",
+    "attach": "right"
+   },
+   "room": 276
   },
   {
    "id": "shop.dragon",
    "type": "building",
    "anchor": {
     "map": [
-     770,
+     795,
+     1280
+    ]
+   },
+   "label": {
+    "text": "Dragon's Claws\nWeaponry Store",
+    "offset": [
+     30,
+     514
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (918, 1860); raised off the grid line",
+   "leader": {
+    "points": [
+     [
+      0,
+      514
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "left"
+   },
+   "room": 275
+  },
+  {
+   "id": "shop.music",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1450,
      1250
     ]
    },
    "label": {
-    "text": "Dragon's Claws Weaponry Store",
+    "text": "Harmodios's\nMusic Shop",
     "offset": [
-     92,
-     548
+     230,
+     -98
     ],
     "align": "left",
-    "valign": "middle",
-    "wrap": 330
+    "valign": "middle"
    },
-   "note": "gamemap: printed at (917, 1857), on a grid line, so moved up between two",
-   "room": 275,
+   "note": "gamemap: printed at (1814, 1152)",
    "leader": {
     "points": [
      [
-      56,
-      0
+      34,
+      -34
      ],
      [
-      56,
-      548
+      190,
+      -34
+     ],
+     [
+      210,
+      -98
      ]
     ],
     "shape": "straight",
-    "start": "dot"
-   }
+    "start": "dot",
+    "attach": "left"
+   },
+   "room": 278
   },
   {
-   "id": "auction-house",
+   "id": "shop.goldsmiths",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1050,
+     1020
+    ]
+   },
+   "label": {
+    "text": "Goldsmiths'\nGuild",
+    "offset": [
+     214,
+     -31
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1568, 1477); that is water: moved to the land north of the street, smaller",
+   "leader": {
+    "points": [
+     [
+      0,
+      -37
+     ],
+     [
+      194,
+      -37
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "left"
+   },
+   "room": 274
+  },
+  {
+   "id": "shop.jewelry",
    "type": "building",
    "anchor": {
     "map": [
-     590,
-     1050
+     1216,
+     1068
     ]
    },
    "label": {
-    "text": "West\nAuction House",
+    "text": "Carmelide's Jewelry",
     "offset": [
-     -518,
-     -309
+     374,
+     -89
     ],
     "align": "left",
-    "valign": "middle",
-    "wrap": 260
+    "valign": "middle"
    },
-   "note": "gamemap: printed at (272, 770), over the cliff line, so moved left of it and a little up, for a clean leader",
+   "note": "gamemap: printed at (1674, 1374); that is water: moved to the land north-east",
    "leader": {
-    "points": [],
+    "points": [
+     [
+      224,
+      -38
+     ],
+     [
+      224,
+      -92.39999999999998
+     ],
+     [
+      354,
+      -92.39999999999998
+     ]
+    ],
     "shape": "straight",
     "start": "dot",
-    "attach": "bottom"
-   }
-  },
-  {
-   "id": "place.firewater",
-   "type": "door",
-   "anchor": {
-    "map": [
-     870,
-     927
-    ]
+    "attach": "left"
    },
-   "label": {
-    "text": "Firewater Circle",
-    "offset": [
-     92,
-     0.20000000000004547
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (810, 995), over the fountain and a grid line, where no clear floor is large enough; so smaller, east along the street, with a leader into the plaza",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "place.gold-street",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1400,
-     1146
-    ]
-   },
-   "label": {
-    "text": "Gold Street",
-    "offset": [
-     -17,
-     -0.900000000000091
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1470, 1161), over the canal, so smaller and moved up onto the street"
-  },
-  {
-   "id": "bridge.kulatz",
-   "type": "place",
-   "anchor": {
-    "map": [
-     700,
-     1230
-    ]
-   },
-   "label": {
-    "text": "Kulatz Bridge",
-    "offset": [
-     -125,
-     -47
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (547, 1197)"
-  },
-  {
-   "id": "gate.west",
-   "type": "place",
-   "anchor": {
-    "map": [
-     540,
-     1400
-    ]
-   },
-   "label": {
-    "text": "West Gate",
-    "offset": [
-     -218,
-     20
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (322, 1443)"
-  },
-  {
-   "id": "bridge.galkan",
-   "type": "region",
-   "anchor": {
-    "map": [
-     1049,
-     1400
-    ]
-   },
-   "label": {
-    "text": "Galkan Bridge",
-    "offset": [
-     37,
-     40
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1085, 1475), across the bridge and a grid line, so a size smaller and moved beside it"
-  },
-  {
-   "id": "water.blackash",
-   "type": "water_name",
-   "anchor": {
-    "map": [
-     1620,
-     1435
-    ]
-   },
-   "label": {
-    "text": "Blackash River",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1525, 1425)"
+   "room": 280
   }
- ],
- "units": "px"
+ ]
 }
