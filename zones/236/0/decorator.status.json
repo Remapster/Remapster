@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f07fc8f2ea7cdcc168588f2ea9c98e35459e494e",
+    "drawing.svg": "d08fa5ec66f4cc564e0454db6fd411c2f1007afc",
+    "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "rooms-not-gold",
-   "text": "The game map fills the shops, warehouses and the agency with gold. Here they are open rooms with floor people walk on, so they have no gold; only the agency's four porches, the ore heaps, the stalls and the two stores by Harbor Way are gold.",
+   "id": "gold-buildings-closed",
    "applies_to": {
     "box": [
      525,
@@ -34,6 +52,7 @@
      925
     ]
    },
+   "text": "gold-buildings (R-06): the agency, both warehouses, the restaurant, Galvin's and the three houses on the eastern terraces are closed gold shapes traced from the game map. Their doors and rooms no longer show, so the open porches asked for in F009 are gone on purpose. The shapes differ from the rooms' floor by up to about 10 px, most at the agency's south side and the restaurant.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +61,24 @@
    "at": "2026-12-23"
   },
   {
-   "id": "leaders-cross-land-edge",
-   "text": "The leaders of Warehouse 1, Warehouse 2, Air Travel Agency and Steaming Sheep Restaurant cross the land edge as well as the street edge. The game map prints these names outside the town with the same leaders, so the land edge cannot be avoided.",
+   "id": "loading-platform-pale",
+   "applies_to": {
+    "box": [
+     1071,
+     646,
+     1112,
+     680
+    ]
+   },
+   "text": "The game map gives the loading platform in the back yard a pale yellow, between its floor and its gold. It is a platform with a stair that people walk on, not a building, so it stays floor.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
    "applies_to": {
     "box": [
      340,
@@ -52,6 +87,8 @@
      860
     ]
    },
+   "id": "leaders-cross-land-edge",
+   "text": "The leaders of Warehouse 1, Warehouse 2, Air Travel Agency and Steaming Sheep Restaurant cross the land edge as well as the street edge. The game map prints these names outside the town with the same leaders, so the land edge cannot be avoided.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +97,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "galvins-moved",
-   "text": "The game map prints Galvin's Travel Gear on the river. Only the river's name may lie on water, so the label stands on the south bank, with its leader straight down from the shop.",
    "applies_to": {
     "box": [
      620,
@@ -70,6 +105,8 @@
      1535
     ]
    },
+   "id": "galvins-moved",
+   "text": "The game map prints Galvin's Travel Gear on the river. Only the river's name may lie on water, so the label stands on the south bank, with its leader straight down from the shop.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "river-ends",
-   "text": "West of x 192 the game map fades the river's south bank out; the short line from there to the frame is carried on by eye. The west shore and the far east shore follow the data.",
    "applies_to": {
     "box": [
      64,
@@ -88,6 +123,8 @@
      1610
     ]
    },
+   "id": "river-ends",
+   "text": "West of x 192 the game map fades the river's south bank out; the short line from there to the frame is carried on by eye. The west shore and the far east shore follow the data.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +133,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "water-wheels",
-   "text": "The two water wheels beside the drawbridge are left out: the game map does not draw them, and between the piers they were only a bundle of lines. The canal's water shows there.",
    "applies_to": {
     "box": [
      1229,
@@ -106,6 +141,8 @@
      1420
     ]
    },
+   "id": "water-wheels",
+   "text": "The two water wheels beside the drawbridge are left out: the game map does not draw them, and between the piers they were only a bundle of lines. The canal's water shows there.",
    "for": [
     "reviewer"
    ],
@@ -130,6 +167,24 @@
    "outputs": {
     "decor.svg": "f38951b348826d277f7714c3b2c488d70f1cdce6",
     "labels.json": "daad2da48850c3513dfb674652fd9578e82f4a98"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f07fc8f2ea7cdcc168588f2ea9c98e35459e494e",
+    "drawing.svg": "d08fa5ec66f4cc564e0454db6fd411c2f1007afc",
+    "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   },
+   "outputs": {
+    "decor.svg": "cdba23e798f23d709d559ec76c08c6de10046455",
+    "labels.json": "2b4d2c6923e6d508edbcbbb1b2d53acc4b36fd1f"
    }
   }
  ]
