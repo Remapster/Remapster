@@ -21,6 +21,7 @@ OUT = 'build/maps-pack'
 FORMAT = 3                    # crates/core/src/pack.rs
 COMPOSED_FORMAT = 1           # tools/mapgen/addon.py
 LEVEL = 19
+AT_ONCE = min(8, os.cpu_count() or 1)
 SUMS = 'SHA256SUMS'
 # The lines that are drawn as walls, and how far from a place its name can get, in map units: closer in it is nearer.
 WALL = re.compile(r'<path class="rm-(?:f-ink|m-wall_built|m-building)" d="([^"]*)"')
@@ -36,8 +37,10 @@ PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'w
 
 def compose(maps, folder):
     """Runs `mg compose-addon` on the maps that have a map.svg. A map it refuses is left out; it says why itself."""
-    r = subprocess.run([sys.executable, '-m', 'tools.mapgen', 'compose-addon', '--out', folder, *(m.key for m in maps)], cwd=REPO)
-    if r.returncode not in (0, 1):
+    # A few at the same time, as each takes seconds.
+    parts = [p for n in range(AT_ONCE) if (p := [m.key for m in maps[n::AT_ONCE]])]
+    runs = [subprocess.Popen([sys.executable, '-m', 'tools.mapgen', 'compose-addon', '--out', folder, *part], cwd=REPO) for part in parts]
+    if any([r.wait() not in (0, 1) for r in runs]):
         raise Stop('mg compose-addon does not run; give the files it made with --composed')
 
 

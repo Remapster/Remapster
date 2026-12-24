@@ -99,10 +99,10 @@ same(frame(), hidden)
 game.me, game.map = me, nil
 same({ frame()[4] }, { -1 })
 
--- The mouse: parts of the interface's size, and only what the DLL used is kept from the game.
+-- The mouse: pixels of the window, and only what the DLL used is kept from the game.
 calls = {}
 assert(events.mouse(1, 640, 180, 0, false) == nil)
-same(calls[1], { 'mouse', 1, 0.5, 0.25, 0 })
+same(calls[1], { 'mouse', 1, 960, 270, 0 })
 used = true
 assert(events.mouse(2, 0, 0, 0, true) == true, 'a release has to arrive also when somebody blocked it')
 calls = {}

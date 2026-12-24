@@ -110,6 +110,20 @@ struct Launcher {
         dll = LoadLibraryA(path());
         if (!dll) { printf("FAIL  %s does not load: %lu\n", path(), GetLastError()); exit(1); }
     }
+    virtual const char* log_path() = 0;
+    // Another thread writes it.
+    bool logged(const char* what) {
+        for (int i = 0; i < 200; ++i, Sleep(10)) {
+            std::string all;
+            if (FILE* f = fopen(log_path(), "rb")) {
+                char part[4096];
+                while (size_t n = fread(part, 1, sizeof part, f)) all.append(part, n);
+                fclose(f);
+            }
+            if (all.find(what) != std::string::npos) return !remove(log_path());
+        }
+        return false;
+    }
     bool said(const char* what) {
         bool found = false;
         for (auto& line : chat) found |= line.find(what) != std::string::npos;
@@ -127,6 +141,7 @@ struct Windower : Launcher {
     bool settled = false;
     HMODULE core = LoadLibraryA("LuaCore.dll");
     const char* path() override { return "windower\\remapster2.dll"; }
+    const char* log_path() override { return "windower\\settings\\error.log"; }
     LuaFunction function(const char* name) {
         for (int i = 0; i < lua.count; ++i)
             if (!strcmp(lua.fields[i].name, name)) return lua.fields[i].value.function;
@@ -154,7 +169,9 @@ struct Windower : Launcher {
     }
     void command(const char* s) override { call("command", {text(s)}); }
     bool mouse_event(int kind, float x, float y, int delta) override {
-        return call("mouse", {number(kind), number(x / pp.BackBufferWidth), number(y / pp.BackBufferHeight), number(delta)}).number;
+        RECT r; // the Lua file makes pixels of the window from Windower's units
+        GetClientRect(window, &r);
+        return call("mouse", {number(kind), number(x * r.right / pp.BackBufferWidth), number(y * r.bottom / pp.BackBufferHeight), number(delta)}).number;
     }
     std::string opens() { Value v = call("opens"); return {v.text, v.length}; }
     bool closes() { return call("closes").number; }
@@ -206,6 +223,7 @@ struct Ashita_ : Launcher {
     static Ashita_* self;
     static const uint32_t ME = 1024;
     const char* path() override { return "ashita\\plugins\\remapster2.dll"; }
+    const char* log_path() override { return "ashita\\config\\remapster2\\error.log"; }
     Ashita_() {
         self = this;
         core.set(&IAshitaCore::GetProperties, []() { return &self->properties; });
@@ -658,6 +676,9 @@ static void test_mouse() {
     CHECK(at(420, 80) == 0xFF0000, "and does something: %06lx", at(420, 80));
     launcher->command("out");
     frame(), frame(), frame();
+    SetWindowPos(window, nullptr, 0, 0, 700, 640, SWP_NOMOVE | SWP_NOZORDER);
+    CHECK(launcher->mouse(1, 402, 62) && launcher->mouse(2, 438, 97) && !launcher->mouse(1, 600, 400) && !launcher->mouse(2, 600, 400), "also after the window changed its size");
+    SetWindowPos(window, nullptr, 0, 0, 1000, 700, SWP_NOMOVE | SWP_NOZORDER);
     CHECK(launcher->mouse(10, 420, 80, 120) && !launcher->mouse(10, 600, 400, 120), "the wheel is ours on the button, the game's elsewhere");
     frame(), frame(), frame();
     CHECK(at(420, 80) == 0xFF0000, "the wheel does something");
@@ -701,6 +722,12 @@ static void test_commands() {
     launcher->command("");
     frame(), frame();
     CHECK(launcher->said("rmap: settings, edit, full"), "help");
+    launcher->command("version");
+    frame();
+    CHECK(launcher->said(launcher == Ashita_::self ? "built by hand, for Ashita v4" : "built by hand, for Windower 4"), "version");
+    launcher->command("stats");
+    frame();
+    CHECK(launcher->said(" handles."), "stats");
 }
 
 // ---- Characters ----
@@ -1268,7 +1295,15 @@ static void test_damaged_lists() {
     }
     frame();
     const size_t lines = launcher->chat.size();
-    CHECK(launcher->said("skipped a frame") && lines == 1, "chat says it, once");
+    CHECK(launcher->logged("skipped a frame") && lines == 0, "it is in the log, and chat says nothing");
+}
+
+static void test_event() {
+    BYTE* flag = in_game<BYTE*>("event_flag");
+    *flag = 1;
+    CHECK(map_gone(), "the map is away while an event runs");
+    *flag = 0;
+    CHECK(map_comes(), "and comes back after it");
 }
 
 // In the order of `Entry` in guard.rs.
@@ -1307,7 +1342,10 @@ static void test_panic(Entry entry, UINT kind) {
     const bool gone = map_gone(5);
     char reason[60];
     sprintf_s(reason, "error in %s: %s", NAMES[entry], kind == 0 ? "asked for" : kind == 1 ? "index out" : "attempt to subtract");
-    CHECK(happened && SUCCEEDED(hr) && gone && same_states && launcher->said(reason), "panic %u in %s: the game goes on, the map is off, chat says why",
+    // On Ashita the panic comes with somebody else's command, and ours then says that the map is off.
+    const size_t lines = launcher->chat.size();
+    CHECK(launcher->said("turned itself off after an error") && lines == (entry == Command && launcher == Ashita_::self ? 2 : 1) && launcher->logged(reason), "panic %u in %s: one line in chat, the rest in the log", kind, NAMES[entry]);
+    CHECK(happened && SUCCEEDED(hr) && gone && same_states, "panic %u in %s: the game goes on, the map is off",
           kind, NAMES[entry]);
     CHECK(soon([] { return threads() == 0; }), "  its thread ends");
     hr = reset(1024, 768);
@@ -1441,6 +1479,7 @@ int main(int argc, char** argv) {
     test_commands();
     test_people();
     test_target();
+    test_event();
     test_a_full_town();
     if (windower) test_binds(*(Windower*)launcher);
     else test_keys(*Ashita_::self), test_pads(*Ashita_::self);
@@ -1456,7 +1495,7 @@ int main(int argc, char** argv) {
     launcher->chat.clear();
     launcher->command("stats");
     frame(), frame();
-    CHECK(launcher->chat.size() == 3, "stats");
+    CHECK(launcher->chat.size() == 4, "stats");
     for (auto& line : launcher->chat) printf("      %s\n", line.c_str());
     finish();
 }
