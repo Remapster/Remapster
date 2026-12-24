@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [
+    "cartographer:auction-hall",
+    "decorator:auction-counter"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "029bcbabfe3a82c692e059088cfa5e0b6f54fa23",
+      "drawing.svg": "72dcf4668b5a07c0a1b64abfffecee2090c7948b",
+      "labels.json": "c76a7a0b9ac9f41ae1c017c840d1ea103896c2cb",
+      "map.svg": "4c322c97d694b116bb1a16665d748a99de469b8f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F044",
+       "role": "decorator",
+       "cell": "G-7/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The Firewater Circle label is squeezed between two walls"
+      },
+      {
+       "id": "F050",
+       "role": "decorator",
+       "cell": "H-5/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Sororo's leader crosses three lines and runs through a ledge corner"
+      },
+      {
+       "id": "F051",
+       "role": "decorator",
+       "cell": "F-10/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The Kulatz Bridge label lies across grid line y=1216"
+      },
+      {
+       "id": "F052",
+       "role": "decorator",
+       "cell": "L-10/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The music shop's leader lies exactly on a grid line"
+      },
+      {
+       "id": "F053",
+       "role": "cartographer",
+       "cell": "F-10/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-tcfad3 shows as a second outline round the three round shops"
+      },
+      {
+       "id": "F054",
+       "role": "compose",
+       "cell": "H-12/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The fade at the Bastok Mines exit also wipes out the river bank and the water"
+      }
+     ],
+     "remarks": {
+      "cartographer:auction-hall": "a26d63183df6",
+      "decorator:auction-counter": "6165a5dd6512"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:auction-hall",
+     "decorator:auction-counter"
+    ],
+    "remarks": {
+     "cartographer:auction-hall": "a26d63183df6",
+     "decorator:auction-counter": "6165a5dd6512"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "58db7b2b664a73ea3e29c42b17c6ce5925a81827",
+      "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "8ea7a5b60bcb45438890a536fa8dc194523064dd",
+      "drawing.svg": "72dcf4668b5a07c0a1b64abfffecee2090c7948b",
+      "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 4 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 4 r0: open for the roles: 5 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 4 completed: r0: no open medium+"
+  }
+ ]
+}
