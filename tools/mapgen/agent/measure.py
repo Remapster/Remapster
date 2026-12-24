@@ -992,9 +992,10 @@ def wide_parts(lab, r):
     if not (lab >= 0).any():
         return np.zeros(lab.shape, bool)
     t = ndimage.distance_transform_cdt(~edge, metric='taxicab')
-    ids = np.unique(lab[lab >= 0])
-    deep = ids[np.asarray(ndimage.maximum(t, lab, ids)) >= r]
-    return np.isin(lab, deep)
+    of = lab >= 0                                 # a flag a part, no sorting: 24 of 47 s of a large map's drops
+    deep = np.zeros(int(lab.max()) + 1, bool)
+    deep[lab[of & (t >= r)]] = True
+    return of & deep[lab]                         # -1 reads the last flag, and `of` drops it
 
 
 def walked_floor(grow):
@@ -1121,7 +1122,10 @@ def drops(a):
     climb = climb_of(a)
     layers = layer_list(a.trim, default_all=False)
     geo, drawn_name = drawn_lines(a.drawing or None) if a.drawing is not None else (None, None)
-    floor = walked_floor(BESIDE * s)
+    from concurrent.futures import ThreadPoolExecutor
+    pool = ThreadPoolExecutor(1)                   # beside the first layer: 6 s on a large map
+    walked = pool.submit(walked_floor, BESIDE * s)
+    pool.shutdown(wait=False)
     traces = trace_lines(a.drawing or None)
     tree = shapely.STRtree([t[2] for t in traces]) if traces else None
     rows, seen, again = [], [], 0
@@ -1142,7 +1146,8 @@ def drops(a):
         if len(layers) > 1:
             seen.append(np.column_stack([pts, hi, lo]))
         if keep.any():
-            rows += layer_drops(px, off[keep] if off is not None else None, a, s, floor, tree, traces, layer)
+            rows += layer_drops(px, off[keep] if off is not None else None, a, s, walked.result(), tree, traces, layer)
+    floor = walked.result()
     rank = lambda x: 2 if not x.get('beside_floor', True) else 1 if 'line_yalm' in x else 0
     rows.sort(key=lambda x: (rank(x), -x['drop'], -x['len_yalm']))
     near = [x for x in rows if x.get('beside_floor')]
