@@ -106,8 +106,8 @@ The label commands (leaders, room, inside, decor-vs-drawing, decor-check, label,
 svglabels.py beside this file; `svgq <command> --help` says more about each. `reach`, `doors` and `diff --cells` are in
 svgreach.py beside this file; its docstring says how they work. They report and never refuse.
 
-An exit label's zone name is read from the addon's metadata/zones (found from $REMAPSTER_REPO, this file's folder
-or the current one); without the repository, exit labels with a zone name are skipped as before.
+An exit label's zone name is read from tools/gatherers/zone_names.json, else the addon's metadata/zones (found from
+$REMAPSTER_REPO, this file's folder or the current one); without the repository, exit labels with a zone name are skipped as before.
 
 Needs numpy, shapely and lxml (reach also pillow and scipy). Exit codes: 0 done; 2 wrong arguments or a wrong id, nothing
 written.
@@ -1286,6 +1286,7 @@ def read_labels(path):
 
 
 ZONES = 'addons/remapster/metadata/zones'
+NAMES = 'tools/gatherers/zone_names.json'            # the names that are misspelled there, corrected
 _NAMES = {}
 
 
@@ -1308,16 +1309,19 @@ def repo_root():
 
 
 def zone_name(zone):
-    """A zone's name from the first line of ZONES/<zone>.json (`// Name`), as compose names it; None when
-    the repository is not found."""
+    """A zone's name from NAMES, else from the first line of ZONES/<zone>.json (`// Name`), as compose names it; None
+    when the repository is not found."""
     if zone in _NAMES:
         return _NAMES[zone]
     root = repo_root()
     if root is None:
         return None
     name = ''
+    if os.path.exists(os.path.join(root, NAMES)):
+        with open(os.path.join(root, NAMES), encoding='utf-8') as fh:
+            name = json.load(fh).get(str(zone), '')
     p = os.path.join(root, ZONES, f'{zone}.json')
-    if os.path.exists(p):
+    if not name and os.path.exists(p):
         with open(p, encoding='utf-8', errors='replace') as fh:
             m = re.search(r'//\s*(.+)', fh.readline())
         name = m.group(1).strip().strip('"\'').replace('"', "'") if m else ''
