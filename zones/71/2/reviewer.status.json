@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "61f98def03b89cff393363248fe9aaabd54153da",
+      "drawing.svg": "7cf1bc1be5e27cce8f0beb9a555d7f6ef3421eb3",
+      "labels.json": "ba4f9361b2c8a368309080968e60823c52dc37f9",
+      "map.svg": "9bc61565d4ab8e8b8ebe31978343f945cc709338"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-7/c2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The sand in the four pits is drawn as laid floor"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-7/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No drop has its shadow"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}

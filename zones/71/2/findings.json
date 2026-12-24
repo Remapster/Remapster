@@ -1,0 +1,114 @@
+{
+ "format": "remapster-findings/2",
+ "map": "71/2",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T19:42Z",
+   "reviewed": {
+    "decor.svg": "61f98def03b89cff393363248fe9aaabd54153da",
+    "drawing.svg": "7cf1bc1be5e27cce8f0beb9a555d7f6ef3421eb3",
+    "labels.json": "ba4f9361b2c8a368309080968e60823c52dc37f9",
+    "map.svg": "9bc61565d4ab8e8b8ebe31978343f945cc709338"
+   },
+   "coverage": {
+    "F-6": "arrow and corner of the north-west gallery as on the game map; the way past the corridor fades out below the arrow",
+    "G-6": "gallery edge, gate passage and stall right; door _jz5 is open under the gallery",
+    "F-7": "corridor joins the stands under the gallery, dashed there; both stair flights open at top and foot",
+    "G-7": "pit, wooden stand and gate ways match the heights; no shadow at the foot of the drops; the pit's sand has the colour of laid floor",
+    "H-6": "corners of the two northern galleries, clean",
+    "I-6": "mirrors G-6; door _jz7 is open, it only has no line of its own on the wall",
+    "H-7": "gallery sides and bridge meet with no gap",
+    "I-7": "pit, machine bay and stand as in the heights, mirrored from G-7; the pit's sand has the colour of laid floor",
+    "J-6": "north-east corner, head of the stairs open to the gallery",
+    "J-7": "both stair flights open at top and foot; the blind alcove under the gallery is rightly left out",
+    "I-8": "passage ends lie 4 px apart but do not join, as in the data; door _jz8 is open; bridge joins both galleries",
+    "J-8": "corners of the two eastern galleries and the stair heads, clean",
+    "F-8": "gallery corners and stair heads, clean",
+    "G-8": "passage ends 4 px apart, not joined, as in the data; doors _jz6 and _jzb open; bridge joins both galleries",
+    "F-9": "both stair flights open at top and foot, no entrance here, as in the data",
+    "G-9": "same drawing as G-7; no shadow at the foot of the drops; the pit's sand has the colour of laid floor",
+    "H-8": "the middle between the four bridges is bare paper as on the game map, all corners closed",
+    "H-9": "bridge and gallery sides join, clean",
+    "I-9": "same drawing as I-7; no shadow at the foot of the drops; the pit's sand has the colour of laid floor",
+    "F-10": "south-west gallery corner and stair head, clean",
+    "G-10": "stall and gate passage as in the north; door _jzc open",
+    "H-10": "lower corners of the two southern galleries, clean",
+    "I-10": "mirrors G-10; door _jza open, passage ends as in the data",
+    "J-9": "both stair flights open at top and foot, clean",
+    "J-10": "south-east gallery corner and stair head, clean"
+   },
+   "summary": "The map follows the game map closely, on the true positions of the data: four equal pits with stands, gallery, stairs and bridges, and one exit label. No wall closes a way and every corner joins. Two things are off: the sand floor of the pits is drawn as laid floor, and the drops have no shadow."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-7/c2",
+   "box": [
+    877,
+    852,
+    928,
+    940
+   ],
+   "ids": [
+    "floor-1",
+    "floor-11",
+    "floor-21",
+    "floor-31"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sand in the four pits is drawn as laid floor",
+   "text": "The middle of each pit is loose, sandy ground: the pit trim's texture shows it plain and speckled, without joints, inside a border of cut stone, and mg view at G-7 shows the same. floor-1, floor-11, floor-21 and floor-31 are rm-f-floor_built throughout, so the pits look like the stands. F-01 wants the floor colour to follow the ground. Right: rm-f-floor_field on the sand only, and laid floor on the stone border and the ramps. In the north-west pit the sand is about x 877 to 928, y 870 to 922, with two arms x 893 to 912 that reach y 852 in the north and y 940 in the south, where the gate lines lie. The other pits mirror it: x becomes 2061 - x in the east, y becomes 2048 - y in the south; check each in the texture. The walls round the pits stay built and where they are, and the edge of the sand needs no wall. Also in: G-9, I-7, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-7/b2",
+   "box": [
+    781,
+    800,
+    998,
+    992
+   ],
+   "ids": [
+    "wall-t909fa",
+    "wall-t6a874",
+    "wall-te9350",
+    "wall-t0765a"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No drop has its shadow",
+   "text": "H-06 wants a soft shadow on the lower ground along the foot of every drop, in dungeons too. The layer shading.gen.drops in map.svg is empty. The gallery at 6 yalm ends above the stands at 0 along wall-t909fa and wall-t6a874, and the stands end above the pit's border at -1.4 along wall-te9350 and wall-t0765a; both drops have their wall line. The height tone does not tell the levels apart either, as the map has little height, so gallery, stands and pits all look level. Right: a shadow on the stands along the gallery's inner edge and a weaker one in the pit along its rim, none across the stairs. Perhaps compose misses the gallery because the brief's heights end at 0. Also in the other three squares: H-7, I-7, J-7, F-9, G-9, H-9, I-9, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
