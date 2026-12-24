@@ -3,21 +3,21 @@
     {
       "anchor": {
         "map": [
-          758.56,
-          848.8
+          788,
+          848
         ]
       },
       "arrow": {
-        "angle": 270.0,
-        "gap": 50,
-        "length": 84
+        "angle": 270,
+        "gap": 10,
+        "length": 100
       },
       "id": "exit.zone_line:z344",
       "label": {
         "align": "left",
         "offset": [
-          -122.56,
-          -208.8
+          -150,
+          -208
         ],
         "text": "Uleguerand Range",
         "valign": "middle",
@@ -26,7 +26,7 @@
       "link": {
         "zone": 5
       },
-      "note": "gamemap: printed at (636, 640) on two lines, the arrow going up from (742, 800). exits.json has the exit; its map number is unresolved and the game's map prints none, so it is left out",
+      "note": "gamemap: printed at (768, 638), with an arrow pointing north. Anchor at the open end of the way under the ledge, where the arrow starts",
       "style": "label.exit",
       "type": "exit"
     },
@@ -39,15 +39,15 @@
       },
       "arrow": {
         "angle": 0.0,
-        "gap": 12,
+        "gap": 8,
         "length": 84
       },
       "id": "exit.zone_line:z340",
       "label": {
         "align": "left",
         "offset": [
-          118,
-          -34
+          114,
+          -40
         ],
         "text": "Beaucedine Glacier",
         "valign": "middle",
@@ -56,28 +56,28 @@
       "link": {
         "zone": 111
       },
-      "note": "gamemap: printed at (1496, 1196) and spelled Beaucedine there (exits.json has Beaucidine). The anchor is the open end of the drawn road, so the arrow leads on from it; the words start past its tip, up off the grid line y=1216",
+      "note": "gamemap: printed at (1628, 1194) as \"Beaucedine Glacier\"; exits.json and the brief spell it \"Beaucidine\". Anchor at the open end of the drawn road, so that the arrow leads on from it (F005)",
       "style": "label.exit",
       "type": "exit"
     },
     {
       "anchor": {
         "map": [
-          514.4,
+          466,
           944
         ]
       },
       "arrow": {
         "angle": 180.0,
-        "gap": 92,
+        "gap": 8,
         "length": 84
       },
       "id": "exit.zone_line:z342",
       "label": {
         "align": "right",
         "offset": [
-          -138,
-          -60
+          -112,
+          -40
         ],
         "text": "Castle Zvahl Baileys",
         "valign": "middle",
@@ -86,7 +86,7 @@
       "link": {
         "zone": 161
       },
-      "note": "exits: the game map prints no label here. Set above its arrow, between the grid lines y=832 and y=960 and inside the frame. The map number is unresolved in exits.json, so it is left out",
+      "note": "exits: Castle Zvahl Baileys (161); the game map prints no name here. Anchor at the open end of the bridge",
       "style": "label.exit",
       "type": "exit"
     }

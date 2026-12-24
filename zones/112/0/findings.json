@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "112/0",
- "next_id": 6,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -98,6 +98,59 @@
     "K-10": "unchanged; free end of a high-ground cliff line"
    },
    "summary": "The map is finished but for one blemish: thin pale streaks in the snow's tone, which are compose's. The four other findings are fixed as asked, and the fixes broke nothing. All three exits are reachable and all labels are clear."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T02:46Z",
+   "reviewed": {
+    "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+    "drawing.svg": "608d4e905dd6d131559ac1943092c26a785db421",
+    "labels.json": "972ae4c48a11b13c26e8b7e7c1e4c2ba378df6b5",
+    "map.svg": "b53445bcb57ae9fdb53c033e919246f996bc71cc"
+   },
+   "coverage": {
+    "H-5": "the cliff bow on the high land follows the game map, clean",
+    "I-5": "covered way with a dashed end; the cliff wall-23 runs over it on the land above, so the island reach reports is none",
+    "H-6": "double ring and both cliff lines sit on the rock and the game map, clean",
+    "I-6": "way north narrows to the tunnel mouth, open; walls on the rock, clean",
+    "J-5": "the cliff's free end lies where the game map ends it, clean",
+    "J-6": "open cut between two covered ways, as on the game map; wall-31 crosses the north-east one on the land above, so the island there is none",
+    "D-7": "bridge open on both ends, way beyond fades, arrow starts at its end; crevasses where the floor breaks off, clean",
+    "E-6": "dashed dead end of the covered way at (627, 821); the far cliffs are not on the game map either",
+    "E-7": "crevasses match the texture and leave ways between them; the outline misses the rock spur at (681, 883), a low finding",
+    "F-6": "arrow points north clear of all lines; cliff ends as on the game map",
+    "G-6": "cliff lines meet at (861, 823) as on the game map, clean",
+    "G-7": "ramp down between two tapering ledges, the high shelf and both mesas are right",
+    "F-7": "ledges and ramp on the data; the way to Uleguerand Range beyond the ledge has no sides and cannot be seen, a finding for compose",
+    "H-7": "shelf, ramp between tapering ledges and the short step at (1002, 911) are on the rock, clean",
+    "I-7": "double mesa as on the game map; the island reach reports at (1152, 855) is a sliver where two lines meet, too small to see",
+    "H-8": "mesa's double line on the rock; loose stones on the snow left out as on the game map, tone even",
+    "I-8": "mesa closes cleanly round its east end, open snow even, no streaks",
+    "J-7": "fork of the way and the covered way east are open and on the data; the cliff wall-33 stops short of the tunnel, a low finding",
+    "K-7": "end of the cliff on the high land tapers, clean",
+    "J-8": "shore and outer cliff on the rock; the gap between wall-33 and wall-34 beside the tunnel's end is a low finding",
+    "K-8": "only the last px of a cliff line, empty otherwise, right",
+    "D-8": "lower half of the two platforms by the bridge, edges on the data, clean",
+    "E-8": "crevasses on the texture with ways between them, south edge on the rock, mouth of the covered way open",
+    "E-9": "dead end of the covered way and the cliff bow as on the game map, clean",
+    "F-8": "long cliff and the double hill line on the rock, join cleanly",
+    "F-9": "only the end of a cliff on the high land, as on the game map",
+    "G-8": "mesa and field edge on the rock; barricades on the snow left out as on the game map",
+    "G-9": "both ways south are open and on the data; the upper cliff keeps its bend at (848, 1098)",
+    "H-9": "field edge on the rock, tone runs on evenly, clean",
+    "I-9": "south edge and the open mouth of the way south on the data, clean",
+    "H-10": "the cliff ring and its branch follow the rock, clean",
+    "I-10": "covered way ends dashed, wall-35 crosses it on the land above, so the island there is none",
+    "J-9": "the road to Beaucedine is open all along, both sides on the rock, clean",
+    "K-9": "the way beyond fades out with thin sides and the arrow leads on from it; the drops listed there are its own sides",
+    "J-10": "two outer cliffs on the rock, clean",
+    "K-10": "end of the outer cliff tapers, clean",
+    "F-10": "start of a cliff bow on the high land as on the game map, clean",
+    "G-10": "crossing of the southern ways open on all sides, covered way follows the data under the land, clean",
+    "G-11": "dead end of the south-west covered way, dashed round, right"
+   },
+   "summary": "The map is close to finished: ways, crevasses, mesas, ledges and covered ways sit on the data and the game map, all three exits can be reached and the labels are clear. One thing stands out: the way beyond the Uleguerand exit is drawn without sides, so its arrow seems to start from nowhere. Two small cliff faults remain."
   }
  ],
  "findings": [
@@ -147,6 +200,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-33 runs as one line round the bend at (848, 1098), on the rock in the texture map, and touches the field's edge only at (857, 1079)"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -165,7 +224,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Pale streaks lie on the open snow",
@@ -184,6 +243,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose has not changed it: the pale streaks still show at (911, 976), (1058, 1040), (1102, 1064) and (1177, 1075)"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -231,6 +297,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-45 follows the step's rock from the ledge's edge to a free end at (1002, 911), and people can walk round it"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -279,6 +351,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-46 carries the cliff on from the tunnel's end to (1344, 983), on its rock"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -326,6 +404,104 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the arrow runs at y 1200 from just past the road's open end, and the words stand clear of it and of the grid line at y 1216"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "F-7/b1",
+   "box": [
+    756,
+    840,
+    792,
+    858
+   ],
+   "ids": [
+    "floor-13"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The way beyond the Uleguerand exit cannot be seen",
+   "text": "floor-13, the way past z344 from (759, 848) to (787, 850), shows only as a faint patch with hard edges. It has no thin sides and no fade: map.svg's context.sides holds the ways past z340 and z342 and none for this one, and the fade mask has pictures for those two only. The arrow at (788, 838) therefore starts from bare paper, and the exit reads as a closed ledge. Right, as E-02 has it and as the other two exits show: thin sides along floor-13, fading out at its east end.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "E-7/d2",
+   "box": [
+    672,
+    866,
+    692,
+    886
+   ],
+   "ids": [
+    "wall-t7e1b3",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The cliff's spur at (681, 883) is drawn as floor",
+   "text": "The rock stands out from the cliff here to a tip at about (681, 883): the height map has it at 38 yalm against 11 on the snow round it, mg view shows solid rock down to the snow, and the game map draws the bulge too. The line runs about 7 px behind it, along (677, 875) and (681, 876), so solid rock lies on the floor side. The walkable data runs in under the rock, which is likely why. Right: the line goes from (674, 871) round the tip near (681, 883) and back to (689, 873), and the floor's edge goes with it.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "J-7/d4",
+   "box": [
+    1322,
+    936,
+    1346,
+    984
+   ],
+   "ids": [
+    "wall-33",
+    "wall-34"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The cliff breaks off between wall-33 and wall-34",
+   "text": "The game map draws one cliff here: from wall-33's west end it bends down over the covered way and runs on into wall-34. The drawing leaves out the part between (1337, 940) and (1329, 978), where the trim's box cut the rock away. The texture map shows the cliff on both sides of that box, and the other cliffs over covered ways, wall-23, wall-31 and wall-35, are drawn across. Right: one line from (1337, 940) by about (1328, 950) and (1325, 962) to wall-34 near (1332, 976), as on the game map. Also in: J-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

@@ -1,30 +1,35 @@
-# Xarcabard, map 1: cartographer, round 1
+# Cartographer's report, Xarcabard (112/0), round r0
 
-There were no notes and no findings to answer.
+There were no remarks and no open findings.
 
 ## What I drew
-- One floor for the whole snowfield, taken from the edge of the walkable floor and simplified. Traced lines keep their ids where one of my lines follows them.
-- Every cliff between the west field, the main field, the north ledge and the platform by the Uleguerand tunnel, with the two ramps open.
-- Tunnels at full length. The ways on past the three exits are in `context`, with their side walls.
-- Tunnel walls are moved apart by 1 to 3 px at the narrowest places, so the way does not close under the line width.
-- The cliffs of the high ground and the mesas, as the game's map has them, without floor.
+
+- The floor follows the walkable floor in the data, with the narrow gaps at the ledges closed. Walls and floor share the same points.
+- Walls along the snowfield, the plateaus, the mesas, the crevasses in the west and the southern loop. Ledges inside the floor follow the rock in the texture map.
+- The outer cliffs of the game map, placed on the rock and the heights.
+- The tunnels as covered ways, and the ways past the three exits.
+
+## Earlier fixes kept
+
+- F001: the upper cliff is one line. It meets the field's edge at (858, 1082) and bends west to (848, 1098).
+- F003: the short step runs from (1017, 919) to (1002, 911).
+- F004: the cliff goes on from (1330, 979) to (1344, 983).
 
 ## Left out on purpose
-- The model's square outer steps, the far mountains, the trim round the tunnels, and the cliff line north of the west field that the game's map also omits.
-- Rocks, crystals, fallen logs and barricades: the floor runs on under them.
-- The high ground the brief lists as "floor past exit z340 / z344". It is the tops of cliffs, not a road, so it is not in `context`.
+
+- Traced lines on the four far mountain rings, the castle's towers, trees and stones.
+- The oblong structures on the field, as on the game map.
+- The cliffs north of (620, 820) and round (550, 1068), which the game map leaves out too.
+
+## What the checks still list
+
+- Loose ends: outer cliffs that end in the open, and ledges that fade out into a slope.
+- Islands: dead ends of tunnels where a cliff on the land above crosses them, and a sliver near (1152, 855) where two cliff lines nearly meet.
+- Drops with no line: of the tallest listed, those along the road past the Beaucedine exit, whose sides compose draws, and those at the structures on the field. I did not look at each of the several hundred lower ones.
 
 ## Unsure
-- The crevasses. The game's map has none. I drew them because they are drops people walk round, the narrow ones as single lines.
-- Whether the blind tunnels should look fainter than the open field.
 
-## Tool trouble
-- `xi crop` stops with FileNotFoundError on every `texture`, `walls` and `walkable` picture here: the texture map is in tiles, and `ximap.when()` asks for the date of `texturemap.field.webp`, which does not exist. I used `scratch/xi2.py`, which runs the same tool and only skips that date. The tool itself is unchanged.
-
-# Round 2
-
-- F001: the upper cliff south-west of the main field is one line again, with its bend at (848, 1100). wall-34 is joined into wall-33.
-- F003: a short line for the step on the north ledge (wall-45). I had missed it in round 1.
-- F004: the cliff goes on past the east tunnel's end (wall-46). I had left it out in round 1 because it looked like a spur of the tunnel.
-- Nothing else in the drawing changed. brief.md only gained my own handoff notes.
-- `scratch/draw.py` built round 1 only. The drawing has been edited by hand since.
+- Whether the structures on the field should show, since people walk round them.
+- Whether the dashed line should run round a tunnel's dead end. The style guide only speaks of open mouths.
+- The Uleguerand mouth is very small on the map and hard to read there.
+- The narrowest crevasses are about 4 px wide, so their two lines nearly touch.
