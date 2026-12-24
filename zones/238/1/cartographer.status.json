@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -156,7 +173,7 @@
   },
   {
    "id": "residential-gate",
-   "text": "The front of the residential gate is a plain line at y 1440, with the parapet at y 1398 as a ledge (1.2 yalm). The two oval huts and the arch the game map draws are left to the decorator. The tunnel up to the zone line at y 1514 is floor of this map; nothing is drawn past it (E-07).",
+   "text": "The front of the residential gate is a plain line at y 1440, with the parapet at y 1398 as a ledge (1.2 yalm); it runs round two small notches and is open only at the stairs, x 1462 to 1482. The two oval huts and the arch the game map draws are left to the decorator. The tunnel up to the zone line at y 1514 is floor of this map; nothing is drawn past it (E-07).",
    "applies_to": {
     "box": [
      1396,
@@ -213,16 +230,36 @@
   },
   {
    "id": "causeway",
-   "text": "The two close lines round Aurastery are a causeway of 2 yalm between the outer pond and the moat, as on the game map. Its south-west part is not reached by the data.",
+   "text": "The two close lines round Aurastery are a causeway of 2 yalm between the outer pond and the moat, as on the game map. Nobody reaches its south-west part, so its lines step back there (F-03): wall-42 and wall-43. The floor stays.",
    "applies_to": {
     "box": [
-     1290,
+     1286,
      672,
      1542,
      870
     ]
    },
    "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ground",
+   "text": "Natural ground (rm-f-floor_field) is on the roads across the land and in the hostel's court. The boundary runs without a line at the ends of the bridges and boardwalks, at the hostel's paved terraces and stairs, and along the parapet of the residential gate. It is a change of ground, no step.",
+   "applies_to": {
+    "box": [
+     768,
+     473,
+     1618,
+     1598
+    ]
+   },
+   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -244,6 +281,21 @@
    },
    "outputs": {
     "drawing.svg": "5868911adf300361f9c45b4c0b0fe6800c34ecf1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+   },
+   "outputs": {
+    "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912"
    }
   }
  ]

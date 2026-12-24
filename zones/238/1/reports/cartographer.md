@@ -1,6 +1,14 @@
-# Windurst Waters 238/1, cartographer, r0
+# Windurst Waters 238/1, cartographer, r1
 
-No open findings and no feedback. The drawing is new, made from the traced lines (`scratch/build.py` writes it).
+## This round
+- F010: the roads across the land, the hostel's court and the platform west of the moat are natural ground. Bridges, boardwalks, stairs and the hostel's paved terraces stay laid floor.
+- F012: the lines of the unreachable south-west causeway at Aurastery step back.
+- F013: the parapet before the residential gate is closed at both notches.
+- The brief changed only by the notes handed on from r0; nothing to draw from it.
+
+## From r0
+
+The drawing was made from the traced lines (`scratch/build.py` writes it).
 
 ## Drawn
 - Odin's Gate and its road, Huntsman's Court with its three inner ponds, all piers and decks, the south boardwalk, the roads in the east, the residential gate, Aurastery with its causeway, the Acolyte Hostel terraces.
@@ -21,6 +29,7 @@ No open findings and no feedback. The drawing is new, made from the traced lines
 - The main height of the tone is set to 3 yalm: the hills, which are not drawn, had put it at 14.1.
 
 ## Unsure
+- The hostel's raised platforms are paving with patches of grass; they are laid floor for now.
 - Whether people can really walk up the grass hills. If so, floor is missing there.
 - Whether the river should bend west in the south, as on the game map.
 

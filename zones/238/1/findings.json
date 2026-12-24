@@ -850,6 +850,29 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All the named ground is now rm-f-floor_field, and floor-1, floor-19, floor-24 and floor-26 are split, the parts meeting edge to edge. Three things go a little past the text. The way south past the passage (floor-20) is natural too, so the road does not change colour at y 1566. The platform west of the moat (x 1267 to 1293, down to y 787) is the same dirt and grass, so the boundary lies at the mouths of the two moat bridges and not across that platform at y 678. The two raised platforms under the hostel's buildings, about (1393, 507) to (1449, 621) and (1466, 507) to (1523, 621), stay laid floor with the paved platform beside them, as their texture is mostly paving; the gold shapes will cover them. At the residential gate the boundary follows the parapet.",
+     "changed": [
+      "floor-1",
+      "floor-41",
+      "floor-42",
+      "floor-19",
+      "floor-43",
+      "floor-20",
+      "floor-22",
+      "floor-24",
+      "floor-44",
+      "floor-25",
+      "floor-26",
+      "floor-45",
+      "floor-46",
+      "floor-47"
+     ]
     }
    ]
   },
@@ -911,6 +934,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-28 is split at (1286, 787) and (1395, 870), wall-t79d44 at (1293, 787) and (1421, 864). The pieces along the causeway, wall-42 and wall-43, have data-unreached=\"1\"; the others keep their full strength. The floor stays.",
+     "changed": [
+      "wall-28",
+      "wall-41",
+      "wall-42",
+      "wall-t79d44",
+      "wall-43"
+     ]
     }
    ]
   },
@@ -944,6 +981,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The height map confirms the step of about 1.2 yalm at y 1411 in both notches. Each pair now meets at the foot of its notch, at (1447, 1411) and (1497, 1411). Only the stairs are open.",
+     "changed": [
+      "ledge-t97ba4",
+      "ledge-t372de",
+      "ledge-t22fbb",
+      "ledge-te9f50"
+     ]
     }
    ]
   },
