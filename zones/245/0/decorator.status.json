@@ -9,12 +9,31 @@
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
-    "drawing.svg": "42e1093e42fae1c8c6825a1ec9bc4de2913d7add",
-    "edges.geojson": "65d84cb79d5ff39de649411777f7e1007f796328",
+    "drawing.svg": "e0d105f6504e35f9531fab0a59de20ac032ac651",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
     "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-    "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
-    "trim.json": "a72524ad6e6f40b66784c18ad5459e74aecdf671",
-    "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
+    "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
    }
   },
   {
@@ -25,14 +44,14 @@
  ],
  "handoff": [
   {
-   "id": "gate-bars-thin",
-   "text": "The crossbars of the gates (gate.north-arch, gate.north-bar, gate.south-bar, gate.outer-bar) and of the walkway (bar.north, bar.middle, bar.south) hang over floor people walk on. They are landmarks of the game map, drawn in the thinner brown rm-s-decoration instead of rm-s-building on purpose: in ink they read as walls that shut the street.",
+   "id": "overhead-bars",
+   "text": "The thin brown lines between the towers, over the walkway and across the south gate are arches overhead, which the game map draws. People walk under them; they are not walls.",
    "applies_to": {
     "box": [
-     713,
      740,
-     1200,
-     1516
+     948,
+     1096,
+     1494
     ]
    },
    "for": [
@@ -43,68 +62,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "no-mog-house-flight",
-   "text": "The flight up to the Mog House (F003, fixed in an earlier run) is plain floor now: the style guide has no stairs and no treads since 2026-12-19. The walkway itself is in the floorplan.",
-   "applies_to": {
-    "box": [
-     1206,
-     540,
-     1308,
-     673
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "chamber-gold",
-   "text": "The gold fills the Chamber inside its ledge line, 2 to 3 px off it, evenly from side to side (F008, F019). It covers the thin outline of room 464. The game map's gold reaches the outer wall; the ledge of floor between the two lines is left as floor.",
-   "applies_to": {
-    "box": [
-     981,
-     808,
-     1086,
-     922
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "arrows-outside-rings",
-   "text": "The arrows to Upper Jeuno and Port Jeuno start outside both rings of the central tower, not at the end of the drawn stairway, so that they cut through no ring line (F027).",
-   "applies_to": {
-    "box": [
-     980,
-     450,
-     1470,
-     790
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "rings-from-data",
-   "text": "The two rings of the tower are 22 px apart, and the two large arcs lie up to about 45 px from the game map's: place and thickness come from the texture map. The arcs start at y 256, where the game map lets them run in under its title banner.",
+   "id": "tower-rings",
+   "text": "The tower rings and the arcs follow the game's data, so they lie up to about 40 px from where the game map prints them. They stop at the street and the ways, where no floor is hidden by them. The gap in the Residential arc is closed by a smooth line.",
    "applies_to": {
     "box": [
      920,
-     250,
-     1700,
-     810
+     232,
+     1710,
+     800
     ]
    },
    "for": [
@@ -115,14 +80,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "walkway-second-line",
-   "text": "The game map draws a second line along the outer side of the upper walkway, down past the South Gate. The floorplan has one wall there; the second line is left out, since it would run through the rooms.",
+   "id": "exit-arrows",
+   "text": "The arrows of Upper Jeuno and Port Jeuno start outside the tower's outer ring, as on the game map and as F027 asked, so they stand away from the ends of their ways.",
    "applies_to": {
     "box": [
-     785,
-     790,
-     1235,
-     1565
+     1000,
+     490,
+     1470,
+     772
     ]
    },
    "for": [
@@ -133,14 +98,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "unnamed-rooms",
-   "text": "Rooms 460, 463 and 465 have no label: neither the game map nor the brief names them.",
+   "id": "indoor-flight",
+   "text": "The flight from the inn down to the Tenshodo hall, about (1277,925), is not drawn: it lies wholly inside a passage behind doors (F-08).",
    "applies_to": {
     "box": [
-     919,
-     1165,
-     1089,
-     1307
+     1257,
+     880,
+     1301,
+     951
     ]
    },
    "for": [
@@ -151,14 +116,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "stacked-shop-leaders",
-   "text": "Othon's Garments (458) and Gems by Kshama (459) lie over other rooms. Their leaders end in the part of the outline that is theirs alone, behind the counter, so nobody takes the name for the room below. svgq leaders reports both as off the baked floor; they are inside the drawn room.",
+   "id": "no-water",
+   "text": "The brief lists water at (612,854) to (1038,1472), west of the street. The game map shows plain ground there, so none is drawn.",
    "applies_to": {
     "box": [
-     980,
-     1076,
-     1110,
-     1244
+     612,
+     854,
+     1038,
+     1472
     ]
    },
    "for": [
@@ -176,16 +141,34 @@
    "what": "mapgen run",
    "inputs": {
     "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
-    "drawing.svg": "42e1093e42fae1c8c6825a1ec9bc4de2913d7add",
-    "edges.geojson": "65d84cb79d5ff39de649411777f7e1007f796328",
+    "drawing.svg": "e0d105f6504e35f9531fab0a59de20ac032ac651",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
     "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-    "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
-    "trim.json": "a72524ad6e6f40b66784c18ad5459e74aecdf671",
-    "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
    },
    "outputs": {
-    "decor.svg": "741b0a82a9f718c15bdbe04549aee2d19c9fe87c",
-    "labels.json": "c637d7ebdaaa84f14d598502be87b351852bc3bf"
+    "decor.svg": "262a5d396a9a99b390d7ced506a847f2e3da7bd0",
+    "labels.json": "ca7851edd04569657751bac9c230158360d9f399"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
+    "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   },
+   "outputs": {
+    "decor.svg": "39d4ff0cd3006469fae6a30154a3c2e8d7d0fdc9",
+    "labels.json": "ca7851edd04569657751bac9c230158360d9f399"
    }
   }
  ]

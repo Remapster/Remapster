@@ -1,20 +1,23 @@
-# Decorator, 245/0, round r0
+# Decorator, map 245/0, r1
 
-## The remarks
-- fountain-basin: the fountain of Holy Owen's Square stands over its basin, an outline with five corners and an inner one, as in the texture map.
-- kshama-counter: a counter runs across Gems by Kshama, from wall to wall, west of the strip. It stands on the front case in the texture map, about 10 px west of the narrow back counter, because the outline of room 460 runs along the back one.
-- lower-auction-house: the narrow room on the east side of the street has an outline, and the leader of Lower Auction House ends inside it. The gold block carries only the Chamber's label.
-- rolanberry-label: the arrow leads on from the end of the road; the label stands left of it, clear of the road.
-- stable-stalls: the lines of stalls.454 end on the room's outline. There are three, one for each partition in the texture map; the remark speaks of two.
+## Findings
+- F031: fixed. One long inner line in each side of the south gate.
+
+The drawing now dashes the fronts of the lower rooms under the walkway; no decor or label had to change for it.
+
+## Remarks
+- fountain-basin: the fountain stands over its basin at (1100,814), a five-sided basin with paper inside, as the texture shows it.
+- kshama-counter: a counter in Gems by Kshama, from (1037,1209) to (1025,1230), where the texture shows it, between the shop floor and the strip.
+- lower-auction-house: the leader runs level at y 930, clear of the Chamber, and ends inside the strip at (1097,930). The strip has a thin outline. The Chamber's gold carries only its own label.
+- rolanberry-label: the arrow starts just past the end of the road and follows its direction; the label stands west of it, clear of the road.
+- stable-stalls: the two stall lines end on the room's outline.
 
 ## Drawn
-The two rings of the central tower, the arcs of the Upper Jeuno and Residential Area towers, the Chamber's gold, the hedge, the crossbars and piers of the gates, the inner lines of the South Gate's towers, the stall at the arcade, and the small square in the North Hall. No water: the game map shows none.
-
-## Labels
-All ten names and four exits of the game map, plus Tenshodo HQ and Aldo's Room from the feedback.
+Tower rings, the Residential arc and the tower wall west of it, the plinth in the crossing, the fountain and hedge, the Chamber's gold, the arches overhead, nine flights of stairs, the awnings before the walkway, three planters.
+Names not printed on the game map: Tenshodo HQ and Aldo's Room, from the brief.
 
 ## Unsure
-- The thin brown of the crossbars: the style guide asks for ink on landmarks (handoff gate-bars-thin).
-- Waag-Deeg's Magic Shop is taken as the lower room (461) and Othon's Garments as the upper (458). The game map gives both one leader; the brief names Othon's as the upper shop.
-- The stall at the arcade follows the game map; the texture map shows only an awning there.
-- The leader of Holy Owen's Square crosses the hedge as well as the street's wall.
+- The arches are thin solid lines across the street. They could be read as steps or low walls.
+- The awnings at (866,1308) to (886,1343) are filled with paper, though people walk under them.
+- Which tower lines are true: they follow the data, not the game map, by up to about 40 px. Between (1130,556) and (1368,697) the arc is my own smooth line.
+- The leader of Gems by Kshama crosses the counter, and the leader of Holy Owen's Square crosses the hedge and the wall. Waag-Deeg's leader crosses the outlines of both stacked rooms.

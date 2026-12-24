@@ -3,7 +3,7 @@
  "trims": [
   {
    "name": "street",
-   "why": "the street at 0, the walkways at +6, the open middle at -6, the stairways, and every room no other room covers",
+   "why": "the street, the walkway and bridges over it, and the shops at street and walkway height",
    "target": [
     {
      "source": "main"
@@ -20,128 +20,162 @@
      "source": "sa461"
     },
     {
-     "source": "sa462",
-     "box": [
-      264.4,
-      251.0,
-      272.6,
-      260.6
-     ]
+     "source": "sa463"
     },
     {
-     "source": "sa465",
+     "source": "sa466"
+    },
+    {
+     "source": "main",
      "box": [
-      230.6,
-      311.4,
-      239.2,
-      320.4
+      249,
+      299,
+      263,
+      319
+     ],
+     "h": [
+      -7,
+      3
      ]
     },
     {
      "source": "main",
      "box": [
-      218.0,
-      326.4,
-      226.2,
-      336.8
+      249,
+      255,
+      256.5,
+      262.5
      ],
      "h": [
-      -0.1,
-      1.2
+      -7,
+      -2
      ]
     },
     {
      "source": "main",
      "box": [
-      225.0,
-      298.2,
-      231.6,
-      303.8
+      225,
+      297,
+      232.5,
+      304
      ],
      "h": [
-      -6.1,
-      -5.4
+      -7,
+      -2
      ]
     },
     {
      "source": "main",
      "box": [
-      249.4,
-      256.0,
-      255.6,
-      261.8
+      260,
+      249,
+      274,
+      262.5
      ],
      "h": [
-      -6.1,
-      -5.7
+      -1,
+      4.4
      ]
     },
     {
      "source": "main",
      "box": [
-      254.6,
-      300.2,
-      262.4,
-      310.4
+      231,
+      305,
+      243,
+      323
      ],
      "h": [
-      -6.0,
-      0.7
+      -1,
+      4.4
      ]
     },
     {
      "source": "main",
      "box": [
-      228.2,
-      309.6,
-      233.6,
-      316.8
+      217,
+      326,
+      228,
+      338
      ],
      "h": [
-      -0.1,
-      4.0
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      262.0,
-      251.8,
-      266.0,
-      258.2
-     ],
-     "h": [
-      -0.1,
-      3.9
+      -1,
+      4.4
      ]
     }
    ],
    "ops": [
     {
      "op": "cut",
-     "above": 2.5,
-     "why": "roofs, upper walls and the towers over the street and the rooms"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      255.0,
-      208.2,
-      271.7,
-      229.7
-     ],
-     "h": [
-      5.4,
-      6.8
-     ],
-     "why": "the cornice round the Chamber of Commerce at +6: a roof ornament over the street, with no stair or door to it"
+     "above": 3,
+     "why": "roofs, tunnel ceilings and upper storeys over the floor"
     },
     {
      "op": "keep",
      "ids": [
-      "0:45"
+      "0:19"
      ],
-     "why": "the fountain in Holy Owen's Square, whole: the game map draws it"
+     "box": [
+      255,
+      120,
+      269,
+      143
+     ],
+     "h": [
+      6,
+      14.6
+     ],
+     "why": "upper half of the Upper Jeuno stairway, treads at 9 to 13; its ceiling starts at 15 (F017)"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:19"
+     ],
+     "box": [
+      266,
+      136,
+      283,
+      157
+     ],
+     "h": [
+      3,
+      10.6
+     ],
+     "why": "middle of the Upper Jeuno stairway, treads at 5 to 9.5; its ceiling starts at 11 (F017)"
+    },
+    {
+     "op": "cut",
+     "box": [
+      322,
+      177,
+      340,
+      192
+     ],
+     "h": 0.4,
+     "why": "ceiling of the Port Jeuno stairway, treads at -1.5 to -5 (F018)"
+    },
+    {
+     "op": "cut",
+     "box": [
+      340,
+      177,
+      354,
+      192
+     ],
+     "h": -3,
+     "why": "ceiling of the Port Jeuno stairway, treads at -5 to -8 (F018)"
+    },
+    {
+     "op": "cut",
+     "box": [
+      354,
+      177,
+      371,
+      192
+     ],
+     "h": -6,
+     "why": "ceiling of the Port Jeuno stairway, treads at -8 to -11 (F018)"
     },
     {
      "op": "keep",
@@ -150,161 +184,144 @@
      ],
      "box": [
       307,
-      183,
-      337,
+      186,
+      338,
       200
      ],
-     "why": "the east half of the central tower's ring, which begins at +15: the game map draws it, no floor under this part"
+     "why": "east part of the central tower's ring, which the game map draws; the part over the street is cut, as it hides floor"
     },
     {
-     "op": "keep",
-     "ids": [
-      "0:23"
-     ],
+     "op": "drop",
      "box": [
-      272,
-      114,
-      303,
-      157
-     ],
-     "why": "the Residential Area arc west of the way to it: the game map draws it",
-     "h": [
-      -12,
-      56
-     ]
-    },
-    {
-     "op": "keep",
-     "ids": [
-      "0:225"
-     ],
-     "box": [
-      330,
-      138,
-      361,
-      178
-     ],
-     "why": "the Residential Area arc east of the way to it: the game map draws it",
-     "h": [
-      -12,
-      56
-     ]
-    },
-    {
-     "op": "keep",
-     "ids": [
-      "0:19"
-     ],
-     "box": [
-      264,
-      132,
-      281,
-      155
+      248,
+      298,
+      274,
+      329
      ],
      "h": [
-      0,
-      11.3
+      -8,
+      3
      ],
-     "why": "the middle of the stairway to Upper Jeuno, which climbs over the cut (F017); its tunnel roof is higher and goes"
+     "why": "the passage and the shop at -5.5 beside and under Gems by Kshama; the lower trim shows them"
     },
     {
-     "op": "keep",
-     "ids": [
-      "0:19"
-     ],
+     "op": "notfloor",
      "box": [
       254,
-      120,
-      266,
-      136
+      207,
+      273,
+      231
      ],
      "h": [
-      0,
-      14.2
+      5,
+      7.2
      ],
-     "why": "the top of the stairway to Upper Jeuno, up to +13 (F017); its tunnel roof is higher and goes"
+     "why": "the cornice over the front of the Chamber of Commerce and Industry"
     },
     {
-     "op": "cut",
-     "h": -1.0,
-     "box": [
-      326,
-      176,
-      345,
-      190
-     ],
-     "why": "the tunnel roof over the Port Jeuno stairway, steps here from -2.5 to -6.5 (F018)"
-    },
-    {
-     "op": "cut",
-     "h": -5.5,
-     "box": [
-      345,
-      176,
-      372,
-      191
-     ],
-     "why": "the tunnel roof over the end of the Port Jeuno stairway, steps here from -6.5 to -10.8 (F018)"
-    },
-    {
-     "op": "notfloor",
+     "op": "drop",
      "ids": [
-      "458:33",
-      "459:57",
-      "0:371",
-      "0:375"
+      "0:248"
      ],
      "h": [
-      9,
-      13.2
+      1.8,
+      6
      ],
-     "why": "the outer skin of the vaulted ceilings of Othon's Garments and Gems by Kshama: roof, and it hides the strip behind the counter"
+     "why": "the red canopies over the stalls by the walkway"
     },
     {
-     "op": "notfloor",
+     "op": "drop",
      "ids": [
-      "460:13",
-      "461:44",
-      "463:37",
-      "0:372",
-      "0:374",
-      "0:376"
+      "466:0",
+      "466:1",
+      "466:2",
+      "466:3",
+      "466:4",
+      "466:5",
+      "466:6",
+      "466:7",
+      "466:8",
+      "466:9",
+      "466:10",
+      "466:11",
+      "466:12",
+      "466:13",
+      "466:14",
+      "466:15",
+      "466:16",
+      "466:17",
+      "466:18",
+      "466:19",
+      "466:20",
+      "466:21",
+      "466:22",
+      "466:23",
+      "466:24",
+      "466:25",
+      "466:26",
+      "466:27",
+      "466:28",
+      "466:29",
+      "466:30",
+      "466:31",
+      "466:32",
+      "466:33",
+      "466:34",
+      "466:35",
+      "466:36",
+      "466:37",
+      "466:38",
+      "466:39",
+      "466:40",
+      "466:41",
+      "466:42",
+      "466:43",
+      "466:44",
+      "466:45",
+      "466:46",
+      "466:47",
+      "466:48",
+      "466:49",
+      "466:50",
+      "466:51",
+      "466:52",
+      "466:53",
+      "466:54",
+      "466:55",
+      "466:56",
+      "466:57",
+      "466:58",
+      "466:59",
+      "466:60",
+      "466:61",
+      "466:62",
+      "466:63",
+      "466:64",
+      "466:65",
+      "466:66",
+      "466:67",
+      "466:68",
+      "466:70",
+      "466:71",
+      "466:72",
+      "466:73",
+      "466:74",
+      "466:75",
+      "466:76",
+      "466:77",
+      "0:369"
      ],
-     "h": [
-      -1,
-      1.4
-     ],
-     "why": "the outer skin of the vaulted ceilings of the three shops at -6: roof, over the edges of their floors"
-    },
-    {
-     "op": "keep",
-     "ids": [
-      "0:371"
-     ],
-     "box": [
-      256,
-      297,
-      265,
-      311
-     ],
-     "h": [
-      5.8,
-      6.4
-     ],
-     "why": "the floor behind the counter of Gems by Kshama to its corners; the lower passage under it pulled the cut down"
+     "why": "the Merchant's House, room and shell, which merchants-house leaves out"
     }
    ]
   },
   {
    "name": "lower",
-   "why": "what lies under the street trim: the shops at -6 under Othon's Garments and Gems by Kshama, the street and rooms under the +6 walkway, and the sunken middle under the two bridges",
+   "why": "what lies under the walkway and the bridges: the lower shops, the sunken middle and the street under the walkway",
    "target": [
     {
      "source": "main",
-     "h": [
-      -7,
-      3.0
-     ]
+     "level": 0
     },
     {
      "source": "sub"
@@ -312,54 +329,212 @@
    ],
    "exclude": [
     {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "main",
+     "box": [
+      205,
+      248,
+      275,
+      360
+     ],
+     "h": [
+      4.4,
+      15
+     ]
+    },
+    {
      "source": "sa458"
     },
     {
      "source": "sa459"
     },
     {
-     "source": "main",
-     "box": [
-      225.0,
-      297.4,
-      232.4,
-      303.8
-     ],
-     "h": [
-      -0.5,
-      1
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      248.8,
-      255.8,
-      256.2,
-      262.2
-     ],
-     "h": [
-      -0.5,
-      1
-     ]
+     "source": "sa466"
     }
    ],
    "ops": [
     {
      "op": "cut",
-     "above": 2.5,
-     "why": "the rooms, the walkway and the bridges over the lower floor"
+     "above": 3,
+     "why": "roofs, bridges, the walkway and the shops above"
     },
     {
      "op": "cut",
-     "h": 5.5,
      "box": [
       205,
-      205,
-      300,
-      352
+      248,
+      280,
+      349
      ],
-     "why": "the rest of the +6 walkway and of the rooms on it, where the cut over the stairs and landings leaves scraps"
+     "h": 5.5,
+     "why": "the walkway at 6, which hides the shop fronts and the street under it; the street trim shows it"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:19"
+     ],
+     "box": [
+      255,
+      120,
+      269,
+      143
+     ],
+     "h": [
+      6,
+      14.6
+     ],
+     "why": "upper half of the Upper Jeuno stairway, treads at 9 to 13; its ceiling starts at 15 (F017)"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:19"
+     ],
+     "box": [
+      266,
+      136,
+      283,
+      157
+     ],
+     "h": [
+      3,
+      10.6
+     ],
+     "why": "middle of the Upper Jeuno stairway, treads at 5 to 9.5; its ceiling starts at 11 (F017)"
+    },
+    {
+     "op": "cut",
+     "box": [
+      322,
+      177,
+      340,
+      192
+     ],
+     "h": 0.4,
+     "why": "ceiling of the Port Jeuno stairway, treads at -1.5 to -5 (F018)"
+    },
+    {
+     "op": "cut",
+     "box": [
+      340,
+      177,
+      354,
+      192
+     ],
+     "h": -3,
+     "why": "ceiling of the Port Jeuno stairway, treads at -5 to -8 (F018)"
+    },
+    {
+     "op": "cut",
+     "box": [
+      354,
+      177,
+      371,
+      192
+     ],
+     "h": -6,
+     "why": "ceiling of the Port Jeuno stairway, treads at -8 to -11 (F018)"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:306"
+     ],
+     "box": [
+      307,
+      186,
+      338,
+      200
+     ],
+     "why": "east part of the central tower's ring, which the game map draws; the part over the street is cut, as it hides floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "466:0",
+      "466:1",
+      "466:2",
+      "466:3",
+      "466:4",
+      "466:5",
+      "466:6",
+      "466:7",
+      "466:8",
+      "466:9",
+      "466:10",
+      "466:11",
+      "466:12",
+      "466:13",
+      "466:14",
+      "466:15",
+      "466:16",
+      "466:17",
+      "466:18",
+      "466:19",
+      "466:20",
+      "466:21",
+      "466:22",
+      "466:23",
+      "466:24",
+      "466:25",
+      "466:26",
+      "466:27",
+      "466:28",
+      "466:29",
+      "466:30",
+      "466:31",
+      "466:32",
+      "466:33",
+      "466:34",
+      "466:35",
+      "466:36",
+      "466:37",
+      "466:38",
+      "466:39",
+      "466:40",
+      "466:41",
+      "466:42",
+      "466:43",
+      "466:44",
+      "466:45",
+      "466:46",
+      "466:47",
+      "466:48",
+      "466:49",
+      "466:50",
+      "466:51",
+      "466:52",
+      "466:53",
+      "466:54",
+      "466:55",
+      "466:56",
+      "466:57",
+      "466:58",
+      "466:59",
+      "466:60",
+      "466:61",
+      "466:62",
+      "466:63",
+      "466:64",
+      "466:65",
+      "466:66",
+      "466:67",
+      "466:68",
+      "466:70",
+      "466:71",
+      "466:72",
+      "466:73",
+      "466:74",
+      "466:75",
+      "466:76",
+      "466:77",
+      "0:369"
+     ],
+     "why": "the Merchant's House, room and shell, which merchants-house leaves out"
     }
    ]
   }
