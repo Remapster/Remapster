@@ -1,6 +1,6 @@
-# Review r0, map 71/2 (The Colosseum)
+# Review r1, map 71/2 (The Colosseum)
 
-The drawing is close to the game map and sits on the data. All 25 cells were looked at. Two findings: the pits' sand as laid floor (cartographer), and no shadow at any drop (compose).
+F001 (the pits' sand) is fixed in all four pits. F002 (no shadow at any drop) is still open and is for compose. Nothing new was found; only the floor of the pits changed.
 
 ## Unsure
 
@@ -12,7 +12,8 @@ The drawing is close to the game map and sits on the data. All 25 cells were loo
 
 ## Checks
 
-- lint: 16 loose ends, all fine: the ends of the stair walls at the way to the stands, and the ends of the wooden stands' sides, which the thin front line meets.
+- lint: 16 slivers, new: the 3 px of stone border left between the sand and the walls of the gate ways. They are true to the texture and show as a thin light edge.
+- lint: 16 loose ends, as before, all fine: the ends of the stair walls at the way to the stands, and the ends of the wooden stands' sides, which the thin front line meets.
 - doors: _jz7 and _jz8 are listed with no line, but both passages are open as wide as the others.
 - reach: 26 islands, all covered by the handoff islands-meant. The reason holds: the gallery's edges cross the ways below, and a fence parts pits and stands.
 - drops, labels, leaders and decor-check: nothing to raise. The 8 drops beside walked floor are the door leaves; those elsewhere that I looked at are machines and stalls.

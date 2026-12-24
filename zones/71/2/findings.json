@@ -41,6 +41,45 @@
     "J-10": "south-east gallery corner and stair head, clean"
    },
    "summary": "The map follows the game map closely, on the true positions of the data: four equal pits with stands, gallery, stairs and bridges, and one exit label. No wall closes a way and every corner joins. Two things are off: the sand floor of the pits is drawn as laid floor, and the drops have no shadow."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T19:47Z",
+   "reviewed": {
+    "decor.svg": "61f98def03b89cff393363248fe9aaabd54153da",
+    "drawing.svg": "3eca694fe6c3ab1537b97d2bf6568d20d6782e73",
+    "labels.json": "ba4f9361b2c8a368309080968e60823c52dc37f9",
+    "map.svg": "2b851ae72ed61cdd82c1a26270041031e1ddd79b"
+   },
+   "coverage": {
+    "F-6": "unchanged, arrow and gallery corner fine",
+    "G-6": "unchanged; door _jz5 open under the gallery; no drop shadow yet (F002)",
+    "F-7": "unchanged, stairs and corridor fine; no drop shadow yet (F002)",
+    "G-7": "the pit's sand now has the natural colour, edges as in the texture, ending at the gate lines; walls untouched",
+    "H-6": "unchanged, clean",
+    "I-6": "unchanged; door _jz7 open",
+    "H-7": "unchanged, bridge and galleries join",
+    "I-7": "sand as in G-7, mirrored and at the right place; walls untouched",
+    "J-6": "unchanged, clean",
+    "J-7": "unchanged, both stair flights open; no drop shadow yet (F002)",
+    "I-8": "unchanged; doors _jz8 and _jz9 open, passages end apart",
+    "J-8": "unchanged, clean",
+    "F-8": "unchanged, clean",
+    "G-8": "unchanged; doors _jz6 and _jzb open, passages end apart",
+    "F-9": "unchanged, both stair flights open; no drop shadow yet (F002)",
+    "G-9": "sand as in G-7, at the right place; walls untouched",
+    "H-8": "unchanged, clean",
+    "H-9": "unchanged, clean",
+    "I-9": "sand as in G-7, mirrored and at the right place; walls untouched",
+    "F-10": "unchanged, clean",
+    "G-10": "unchanged; door _jzc open",
+    "H-10": "unchanged, clean",
+    "I-10": "unchanged; door _jza open",
+    "J-9": "unchanged, both stair flights open; no drop shadow yet (F002)",
+    "J-10": "unchanged, clean"
+   },
+   "summary": "The map follows the game map closely, on the true positions of the data. The four pits now show their sand as natural ground and stand out from the stands. The only thing left is the missing shadow at the drops, which is for compose."
   }
  ],
  "findings": [
@@ -62,7 +101,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sand in the four pits is drawn as laid floor",
@@ -91,6 +130,13 @@
       "floor-49",
       "floor-50"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-47 to floor-50 show the sand of all four pits in the natural colour. The edges are where the texture has them, the stone border and the ramps stay laid floor, and the walls did not move."
     }
    ]
   },
@@ -124,6 +170,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The layer shading.gen.drops in map.svg is still empty: no shadow at the gallery's inner edge or in the pits along their rim."
     }
    ]
   }

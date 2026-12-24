@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "61f98def03b89cff393363248fe9aaabd54153da",
+      "drawing.svg": "3eca694fe6c3ab1537b97d2bf6568d20d6782e73",
+      "labels.json": "ba4f9361b2c8a368309080968e60823c52dc37f9",
+      "map.svg": "2b851ae72ed61cdd82c1a26270041031e1ddd79b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-7/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No drop has its shadow"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+      "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+      "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+     },
+     "cartographer": {
+      "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+      "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+      "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+      "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+      "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+     },
+     "decorator": {
+      "drawing.svg": "3eca694fe6c3ab1537b97d2bf6568d20d6782e73",
+      "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+      "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+      "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+      "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+      "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +113,16 @@
    "by": "reviewer",
    "at": "2026-12-24",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
