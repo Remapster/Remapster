@@ -15,8 +15,9 @@ use rm_core::{
     work::{Done, Files as Loaded, Wanted},
 };
 use std::{
-    collections::{BTreeMap, VecDeque},
-    fs, io,
+    collections::{BTreeMap, BTreeSet, VecDeque},
+    fs,
+    io::{self, Write},
     path::{Path, PathBuf},
     sync::Arc,
     time::{Duration, Instant, SystemTime},
@@ -24,6 +25,10 @@ use std::{
 
 /// Between two looks at the files, and from a player's last change to its writing.
 const EVERY: Duration = Duration::from_secs(1);
+/// The longest text file. Ours are a tenth of it.
+const TEXT_LIMIT: u64 = 256 << 10;
+/// The longest line for chat, in bytes.
+const LINE: usize = 900;
 /// So many files are looked at in a folder.
 const MANY: usize = 1000;
 
@@ -58,10 +63,15 @@ pub struct Files {
     stamps: Stamps,
     /// Files with a mistake, as they were then, and whether that was told.
     wrong: BTreeMap<PathBuf, (Stamp, bool)>,
+    /// Files that are there but could not be read, such as one that another program holds: each look tries again, and none of them
+    /// is written over.
+    unread: BTreeSet<PathBuf>,
 
     /// The skin and the layout that were chosen, and those that are in use: the last ones that could be read.
     chosen: [Name; 2],
     used: [Name; 2],
+    /// Those that are not there, when that was told.
+    missing: [Option<Name>; 2],
     skin: Option<Arc<Skin>>,
     places: Option<Arc<Places>>,
     /// All that there are.
@@ -79,6 +89,8 @@ pub struct Files {
     shared: Settings,
     /// The version and the number of resets of the last `Keep`.
     kept: [u32; 2],
+    /// How often `shared` and `own` came from their files.
+    read: [u32; 2],
     /// The player's last change that is not written yet.
     changed: Option<Instant>,
     /// Texts that cannot be written were told once.
@@ -95,8 +107,10 @@ impl Files {
             looked: None,
             stamps: Stamps::new(),
             wrong: BTreeMap::new(),
+            unread: BTreeSet::new(),
             chosen: Default::default(),
             used: Default::default(),
+            missing: Default::default(),
             skin: None,
             places: None,
             names: Default::default(),
@@ -109,6 +123,7 @@ impl Files {
             own: Settings::default(),
             shared: Settings::default(),
             kept: [0; 2],
+            read: [0; 2],
             changed: None,
             cannot_write: false,
             out: VecDeque::new(),
@@ -147,13 +162,21 @@ impl Files {
         }
     }
 
-    fn say(&mut self, line: String) {
+    /// A line for chat, cut when a file has something endless in it.
+    fn say(&mut self, mut line: String) {
+        if line.len() > LINE {
+            let end = (0..=LINE).rev().find(|n| line.is_char_boundary(*n)).unwrap_or(0);
+            line.truncate(end);
+            line.push_str("...");
+        }
         self.out.push_back(Done::Say(line));
     }
 
     fn tell(&mut self, shared: bool, own: bool) {
         let (Some(skin), Some(places)) = (self.skin.clone(), self.places.clone()) else { return };
         let [skins, layouts] = self.names.clone();
+        self.read[0] += u32::from(shared);
+        self.read[1] += u32::from(own);
         self.out.push_back(Done::Files(Box::new(Loaded {
             skin,
             places,
@@ -163,6 +186,7 @@ impl Files {
             names: self.used,
             shared: shared.then(|| self.shared.clone()),
             own: own.then(|| (self.me, self.own.clone())),
+            read: self.read,
         })));
     }
 
@@ -172,24 +196,37 @@ impl Files {
         let keep = &wanted.keep;
         if keep.version != self.kept[0] {
             let mine = keep.who == self.me;
-            if keep.resets != self.kept[1] {
+            let reset = keep.resets != self.kept[1];
+            if reset {
                 // The file as it was, with the last changes.
                 self.save();
-                self.put_aside(mine.then(|| self.path_of(self.me)).flatten());
-                if keep.shared != self.shared {
-                    self.put_aside(Some(self.shared_path()));
-                }
             }
             self.kept = [keep.version, keep.resets];
-            self.shared = keep.shared.clone();
-            if mine {
+            // A file that was changed since then wins, and the core hears of it.
+            let mut counts = [keep.read[0] == self.read[0], mine && keep.read[1] == self.read[1]];
+            let mut back = [false; 2];
+            if reset {
+                let paths = [(keep.shared != self.shared).then(|| self.shared_path()), self.path_of(self.me)];
+                for (n, path) in paths.into_iter().enumerate() {
+                    if counts[n] && !self.put_aside(path) {
+                        (counts[n], back[n]) = (false, true);
+                    }
+                }
+            }
+            if counts[0] {
+                self.shared = keep.shared.clone();
+            }
+            if counts[1] {
                 self.own = keep.own.clone();
-            } else if let Some(path) = self.path_of(keep.who) {
+            } else if !mine && let Some(path) = self.path_of(keep.who) {
                 // Somebody else plays by now.
                 self.write(&path, &keep.own);
             }
             self.changed = Some(Instant::now());
             self.choose();
+            if back != [false; 2] {
+                self.tell(back[0], back[1]);
+            }
         }
         if wanted.me != self.me && !wanted.me.is_empty() {
             self.save();
@@ -234,9 +271,10 @@ impl Files {
 
     /// Only for a name that can be one of a file. One that is ours or that Windows keeps for itself gets a _ behind it.
     fn path_of(&self, who: Name) -> Option<PathBuf> {
-        let name = settings::folder(who.as_str())?;
-        let taken = ["default", "con", "prn", "aux", "nul"].iter().any(|t| name.as_str().eq_ignore_ascii_case(t));
-        Some(self.settings.join(format!("{}{}.toml", name.as_str(), if taken { "_" } else { "" })))
+        let name = who.as_str();
+        let taken = name.eq_ignore_ascii_case("default") || settings::is_device(name);
+        let file = if taken { format!("{name}_") } else { settings::folder(name)?.text() };
+        Some(self.settings.join(format!("{file}.toml")))
     }
 
     /// The folders of the skin and of the one that has what it leaves out.
@@ -308,13 +346,16 @@ impl Files {
     fn look_again(&mut self) -> [bool; 3] {
         self.looked = Some(Instant::now());
         let now = self.list();
-        let doubt = self.wrong.values().any(|(_, told)| !told);
-        if now == self.stamps && !doubt {
+        let doubts: Vec<_> =
+            self.wrong.iter().filter(|(_, (_, told))| !told).map(|(path, (stamp, _))| (path.clone(), *stamp)).collect();
+        if now == self.stamps && doubts.is_empty() && self.unread.is_empty() {
             return [false; 3];
         }
+        let unread = std::mem::take(&mut self.unread);
         let before = std::mem::replace(&mut self.stamps, now.clone());
-        let other =
-            |path: &Path| now.get(path) != before.get(path) || self.wrong.get(path).is_some_and(|(_, told)| !told);
+        let other = |path: &Path| {
+            now.get(path) != before.get(path) || unread.contains(path) || doubts.iter().any(|(doubt, _)| doubt == path)
+        };
         let (shared_path, own_path) = (self.shared_path(), self.path_of(self.me));
         let [shared, own] = [other(&shared_path), own_path.as_deref().is_some_and(&other)];
         let names = now.keys().ne(before.keys());
@@ -347,6 +388,12 @@ impl Files {
         }
         if skin || layout || pictures {
             new[2] |= self.load([skin || pictures, layout], &now);
+        }
+        // Nobody needs these any more: they are gone, or of another skin.
+        for (path, stamp) in doubts {
+            if self.wrong.get(&path) == Some(&(stamp, false)) {
+                self.wrong.remove(&path);
+            }
         }
         new
     }
@@ -389,6 +436,16 @@ impl Files {
         first
     }
 
+    /// One that is there but cannot be read. `judge` says whether that is told and what counts.
+    fn unreadable(&mut self, path: &Path, now: &Stamps, why: &io::Error, first: bool) -> bool {
+        // One that is too large stays so until it changes.
+        if why.kind() != io::ErrorKind::FileTooLarge {
+            self.unread.insert(path.into());
+        }
+        let says = format!("The map cannot read this file: {why}.");
+        self.judge(path, now, &[Mistake { line: 1, says }], first)
+    }
+
     /// As somebody finds it: the path inside our folder.
     fn shown(&self, path: &Path) -> String {
         let settings = || {
@@ -422,13 +479,16 @@ impl Files {
                 }
                 mistakes
             }
+            Err(e) if e.kind() != io::ErrorKind::NotFound => {
+                return self.unreadable(&path, now, &e, first) && self.stand_in(0);
+            }
             Err(_) if name.is(&Name::new(settings::SKIN)) => vec![], // as it was when this was built
             Err(_) => return self.not_there(0, first),
         };
         if !self.judge(&path, now, &mistakes, first) {
             return false;
         }
-        self.used[0] = name;
+        (self.used[0], self.missing[0]) = (name, None);
         let new = self.skin.as_deref() != Some(&skin);
         if new {
             self.skin = Some(Arc::new(skin));
@@ -442,13 +502,16 @@ impl Files {
         let mut places = Places::standard();
         let mistakes = match text(&path) {
             Ok(text) => places.read(&text).0,
+            Err(e) if e.kind() != io::ErrorKind::NotFound => {
+                return self.unreadable(&path, now, &e, first) && self.stand_in(1);
+            }
             Err(_) if name.is(&Name::new(settings::LAYOUT)) => vec![],
             Err(_) => return self.not_there(1, first),
         };
         if !self.judge(&path, now, &mistakes, first) {
             return false;
         }
-        self.used[1] = name;
+        (self.used[1], self.missing[1]) = (name, None);
         let new = self.places.as_deref() != Some(&places);
         if new {
             self.places = Some(Arc::new(places));
@@ -458,7 +521,7 @@ impl Files {
 
     /// A skin or a layout that was chosen but cannot be read: what was there stays, or else what we ship.
     fn not_there(&mut self, which: usize, first: bool) -> bool {
-        if first {
+        if first && self.missing[which].replace(self.chosen[which]) != Some(self.chosen[which]) {
             let (what, folder) = [("skin", "skins"), ("layout", "layouts")][which];
             let all: Vec<_> = self.names[which].iter().map(Name::text).collect();
             let name = self.chosen[which].text();
@@ -467,6 +530,11 @@ impl Files {
                 all.join(", ")
             ));
         }
+        self.stand_in(which)
+    }
+
+    /// What we ship, when there is nothing yet.
+    fn stand_in(&mut self, which: usize) -> bool {
         let (skin, places) = (self.skin.is_none(), self.places.is_none());
         if which == 0 && skin {
             (self.skin, self.used[0]) = (Some(Arc::new(Skin::paper())), Name::new(settings::SKIN));
@@ -493,9 +561,9 @@ impl Files {
         let ((icons, icon_folders), (fonts, font_folders)) = (inside("icons"), inside("fonts"));
         let mut new = self.icons.folders != icon_folders;
         let gone = |path: &PathBuf| font_folders.iter().any(|f| path.starts_with(f)) && !now.contains_key(path);
-        if new || self.seen.keys().any(gone) || fonts.iter().any(|path| self.is_new(path, now)) {
-            self.load_fonts(&fonts, now, start);
-            new = true;
+        let gone = new || self.seen.keys().any(gone);
+        if gone || fonts.iter().any(|path| self.is_new(path, now)) {
+            new |= self.load_fonts(&fonts, now, gone);
         }
         self.icons.folders = icon_folders;
 
@@ -510,7 +578,13 @@ impl Files {
             if !self.is_new(&path, now) {
                 continue;
             }
-            let Ok(bytes) = pack::read(&path) else { continue }; // still being written: again at the next look
+            let bytes = match read(&path) {
+                Ok(bytes) => bytes,
+                Err(e) => {
+                    self.unreadable(&path, now, &e, start);
+                    continue;
+                }
+            };
             self.seen.insert(path.clone(), now[&path]);
             let cannot = || Some(Mistake { line: 1, says: "The map cannot read this picture.".into() });
             let mistake =
@@ -527,15 +601,25 @@ impl Files {
         new
     }
 
-    fn load_fonts(&mut self, files: &[PathBuf], now: &Stamps, start: bool) {
-        let mut fonts = Database::new();
+    /// `gone`: a font is not there any more. Says whether there are other fonts now.
+    fn load_fonts(&mut self, files: &[PathBuf], now: &Stamps, gone: bool) -> bool {
+        let (mut fonts, mut new, start) = (Database::new(), gone, self.skin.is_none());
         for path in files {
-            self.seen.insert(path.clone(), now[path]);
             let before = fonts.len();
-            pack::read(path).into_iter().for_each(|data| fonts.load_font_data(data));
+            match read(path) {
+                Ok(data) => fonts.load_font_data(data),
+                Err(e) => {
+                    self.unreadable(path, now, &e, start);
+                    continue;
+                }
+            }
+            new |= self.seen.insert(path.clone(), now[path]) != Some(now[path]);
             let bad = || Mistake { line: 1, says: "This is no font that the map can read.".into() };
             let mistakes: Vec<_> = (fonts.len() == before).then(bad).into_iter().collect();
             self.judge(path, now, &mistakes, start);
+        }
+        if !new {
+            return false;
         }
         let mut families: Vec<_> =
             fonts.faces().flat_map(|f| f.families.iter().map(|(name, _)| name.clone())).collect();
@@ -543,6 +627,7 @@ impl Files {
         families.dedup();
         self.families = families;
         self.fonts = svg::fonts(fonts);
+        true
     }
 
     // ---- The settings ----
@@ -556,7 +641,10 @@ impl Files {
                 self.wrong.remove(path);
                 return Settings::default();
             }
-            Err(_) => return before.unwrap_or_default(),
+            Err(e) => {
+                self.unreadable(path, &Stamps::new(), &e, before.is_none());
+                return before.unwrap_or_default();
+            }
         };
         let mut read = Settings::default();
         let mistakes = read.read(&text);
@@ -565,37 +653,59 @@ impl Files {
 
     /// Writes what the player changed, if that is not in the files yet.
     fn save(&mut self) {
+        let (own, shared) = (self.path_of(self.me), self.shared_path());
+        // Somebody else may have written them since the last look.
+        let other = |path: &PathBuf| stamp(path) != self.stamps.get(path).copied();
+        if self.changed.is_some() && (own.as_ref().is_some_and(other) || other(&shared)) {
+            let [shared, own, look] = self.look_again();
+            if shared || own || look {
+                self.tell(shared, own);
+            }
+        }
         if self.changed.take().is_none() {
             return;
         }
-        if let Some(path) = self.path_of(self.me) {
-            self.write(&path, &self.own.clone());
-        }
-        self.write(&self.shared_path(), &self.shared.clone());
+        let mut done = own.is_none_or(|path| self.write(&path, &self.own.clone()));
+        done &= self.write(&shared, &self.shared.clone());
+        // Again in a moment.
+        self.changed = (!done).then(Instant::now);
     }
 
-    fn write(&mut self, path: &Path, settings: &Settings) {
+    /// False when it is still to be written.
+    fn write(&mut self, path: &Path, settings: &Settings) -> bool {
         if self.settings.as_os_str().is_empty() {
-            return; // the preview has none
+            return true; // the preview has none
         }
-        let old = text(path).ok();
+        let old = match text(path) {
+            Ok(old) => Some(old),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => None,
+            // Never over something that nobody has read.
+            Err(_) => return false,
+        };
+        if self.unread.contains(path) {
+            return false;
+        }
         // One that says the same may have comments in it that somebody wrote.
         let same = |old: &String| {
             let mut there = Settings::default();
             there.read(old).is_empty() && there == *settings
         };
         if old.as_ref().is_some_and(same) || old.is_none() && *settings == Settings::default() {
-            return;
+            return true;
         }
+        let copy = beside(path, " with mistakes");
         let write = || -> io::Result<()> {
             if self.wrong.contains_key(path) {
-                fs::copy(path, beside(path, " with mistakes"))?;
+                fs::copy(path, &copy)?;
             }
             let Some(text) = settings.write() else { return fs::remove_file(path) };
             fs::create_dir_all(&self.settings)?;
             // Another file first, so that there is always a whole one, whatever happens to the game.
             let new = path.with_extension("new");
-            fs::write(&new, text)?;
+            let mut file = fs::File::create(&new)?;
+            file.write_all(text.as_bytes())?;
+            file.sync_all()?;
+            drop(file);
             fs::rename(&new, path)
         };
         let result = write();
@@ -606,43 +716,57 @@ impl Files {
                     self.shown(path)
                 ));
             }
-            return;
+            return false;
         }
+        self.cannot_write = false;
         if self.wrong.remove(path).is_some() {
-            let copy = self.shown(&beside(path, " with mistakes"));
+            let copy = self.shown(&copy);
             self.say(format!("{} is written new. The one with the mistakes is now {copy}.", self.shown(path)));
         }
         self.stamps.remove(path);
         self.stamps.extend(stamp(path).map(|s| (path.into(), s)));
+        true
     }
 
-    /// Before a reset: somebody may want it back.
-    fn put_aside(&mut self, path: Option<PathBuf>) {
-        let Some(path) = path.filter(|p| p.is_file()) else { return };
+    /// Before a reset: somebody may want it back. False when it has to stay, and nothing is reset.
+    fn put_aside(&mut self, path: Option<PathBuf>) -> bool {
+        let Some(path) = path.filter(|p| p.is_file()) else { return true };
         let to = beside(&path, " before reset");
-        if fs::rename(&path, &to).is_ok() {
-            self.wrong.remove(&path);
-            self.stamps.remove(&path);
-            let [from, to] = [&path, &to].map(|p| self.shown(p));
-            self.say(format!(
-                "All is as at the start. What you had is now {to}; to get it back, name it {from} again."
-            ));
+        let done = fs::rename(&path, &to);
+        let [from, to] = [&path, &to].map(|p| self.shown(p));
+        if let Err(e) = done {
+            self.say(format!("Nothing is undone, as the map cannot give {from} the name {to}: {e}."));
+            return false;
         }
+        self.wrong.remove(&path);
+        self.stamps.remove(&path);
+        self.say(format!("All is as at the start. What you had is now {to}; to get it back, name it {from} again."));
+        true
     }
 }
 
-/// The same file with something after its name.
+/// The same file with something after its name, and a number when there is one like that already.
 fn beside(path: &Path, more: &str) -> PathBuf {
     let name = path.file_stem().unwrap_or_default().to_string_lossy();
-    path.with_file_name(format!("{name}{more}.toml"))
+    let nth = |n: usize| {
+        path.with_file_name(format!("{name}{more}{}.toml", if n > 1 { format!(" {n}") } else { String::new() }))
+    };
+    (1..MANY).map(nth).find(|p| !p.exists()).unwrap_or_else(|| nth(MANY))
 }
 
 fn text(path: &Path) -> io::Result<String> {
-    let size = fs::metadata(path)?.len();
-    if size > pack::FILE_LIMIT as u64 {
-        return Err(io::Error::other("too large"));
+    Ok(String::from_utf8_lossy(&bytes(path, TEXT_LIMIT)?).into_owned())
+}
+
+fn read(path: &Path) -> io::Result<Vec<u8>> {
+    bytes(path, pack::FILE_LIMIT as u64)
+}
+
+fn bytes(path: &Path, most: u64) -> io::Result<Vec<u8>> {
+    if fs::metadata(path)?.len() > most {
+        return Err(io::Error::new(io::ErrorKind::FileTooLarge, format!("it has more than {} KB", most >> 10)));
     }
-    Ok(String::from_utf8_lossy(&fs::read(path)?).into_owned())
+    fs::read(path)
 }
 
 fn stamp(path: &Path) -> Option<Stamp> {

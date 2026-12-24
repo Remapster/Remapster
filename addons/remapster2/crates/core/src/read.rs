@@ -33,6 +33,9 @@ pub struct Section<'a, 'r> {
     missing: &'r mut Vec<String>,
 }
 
+/// So many names that nobody knows are told of one section.
+const MOST: usize = 20;
+
 /// A name in the file and what it stands for.
 pub type Names<T> = [(&'static str, T)];
 
@@ -88,7 +91,9 @@ impl<'a> Reader<'a> {
 
     /// The mistakes, in the order of their lines, and the names of what the file does not have.
     pub fn end(mut self) -> (Vec<Mistake>, Vec<String>) {
-        for (key, value) in std::mem::take(&mut self.all) {
+        let mut unknowns: Vec<_> = self.all.iter().collect();
+        unknowns.sort_by_key(|(key, _)| key.span().start);
+        for (key, value) in unknowns.into_iter().take(MOST) {
             let name = key.get_ref();
             let kind = if value.get_ref().is_table() { "section" } else { "value" };
             let says = unknown(name, kind, "in this file", &self.known);
@@ -101,7 +106,10 @@ impl<'a> Reader<'a> {
 
 impl Section<'_, '_> {
     fn end(self) {
-        for (key, _) in self.values {
+        // The first ones are enough: a file can have thousands.
+        let mut unknowns: Vec<_> = self.values.iter().map(|(key, _)| key).collect();
+        unknowns.sort_by_key(|key| key.span().start);
+        for key in unknowns.into_iter().take(MOST) {
             let says = unknown(key.get_ref(), "value", &format!("in [{}]", self.name), &self.known);
             self.mistakes.push(Mistake { line: line(self.text, key.span().start), says });
         }
@@ -207,11 +215,18 @@ impl Section<'_, '_> {
         });
     }
 
-    pub fn colour(&mut self, key: &'static str, to: &mut Colour) {
+    /// `least`: how much of it there has to be, of 255.
+    pub fn colour(&mut self, key: &'static str, least: u8, to: &mut Colour) {
         let now = *to;
         self.value(key, to, |value| {
+            let found = value.as_str().and_then(Colour::new);
+            if found.is_some_and(|c| c.0[3] < least) {
+                return Err(format!(
+                    "a colour that can be seen, such as \"{now}\", or with {least:02x} or more behind it"
+                ));
+            }
             let needs = || format!("a colour in quotes: # and six of 0-9 and a-f, such as {key} = \"{now}\"");
-            value.as_str().and_then(Colour::new).ok_or_else(needs)
+            found.ok_or_else(needs)
         });
     }
 }
@@ -381,7 +396,7 @@ mod tests {
         r.section("look", |s| {
             s.number("size", 1.0..=20.0, &mut size);
             s.flag("on", &mut on);
-            s.colour("ink", &mut colour);
+            s.colour("ink", 0, &mut colour);
             s.pair("offset", -5.0..=5.0, &mut pair);
             s.one("shape", &[("circle", 1), ("square", 2)], &mut one);
             s.many("list", &[("a", 1), ("b", 2)], &mut many);

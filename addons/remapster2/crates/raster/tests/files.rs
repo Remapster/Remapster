@@ -131,6 +131,7 @@ impl Run {
             own: self.own.clone(),
             shared: self.shared.clone(),
             resets: before.resets + resets,
+            read: self.files.as_ref().map_or([0; 2], |f| f.read),
         };
         change(&mut keep);
         (self.own, self.shared) = (keep.own.clone(), keep.shared.clone());
@@ -319,6 +320,133 @@ fn settings_are_written_merged_and_reset() {
     assert!(here.read(OWN).unwrap().contains("222"));
     run.worker.finish(&run.wanted);
     assert!(here.read(OWN).unwrap().contains("333"));
+}
+
+/// Such as one that another program holds.
+#[cfg(unix)]
+#[test]
+fn a_file_that_cannot_be_read_is_never_written_over() {
+    use std::os::unix::fs::PermissionsExt;
+    let here = Here::new("locked");
+    here.write(OWN, "[minimap]\nsize = 333\n");
+    let lock = |file: &str, mode| fs::set_permissions(here.0.join(file), fs::Permissions::from_mode(mode)).unwrap();
+    lock(OWN, 0o000);
+    if fs::read(here.0.join(OWN)).is_ok() {
+        return; // root reads everything
+    }
+    let mut run = here.start();
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("settings/Tester.toml") && said[0].contains("cannot read"), "{said:?}");
+    run.keep(0, |k| k.own.locked = Some(false));
+    assert_eq!(run.go().1, [""; 0]);
+    lock(OWN, 0o644);
+    run.takes(&["right again"]);
+    assert_eq!(run.own.size, Some(333.0));
+    assert!(here.read(OWN).unwrap().contains("333"));
+
+    // A skin that is locked at the look after somebody saved it.
+    here.change(SKIN, "buttons = 30", "buttons = 42");
+    lock(SKIN, 0o000);
+    run.refuses(&["skins/paper/skin.toml", "cannot read"]);
+    lock(SKIN, 0o644);
+    run.takes(&["right again"]);
+    assert_eq!(run.now().skin.sizes.buttons, 42.0);
+
+    // A folder where nobody can write: told once, and written as soon as it can be.
+    lock("settings", 0o555);
+    run.keep(0, |k| k.own.size = Some(200.0));
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("cannot write settings/Tester.toml"), "{said:?}");
+    // A reset cannot put the file aside, so there is none.
+    run.keep(1, |k| k.own = Settings::default());
+    let (_, said) = run.go();
+    assert!(said.iter().any(|s| s.contains("Nothing is undone")), "{said:?}");
+    assert_eq!(run.own.size, Some(200.0));
+    lock("settings", 0o755);
+    run.go();
+    assert!(here.read(OWN).unwrap().contains("200"));
+}
+
+#[test]
+fn what_somebody_saves_meanwhile_counts() {
+    let here = Here::new("meanwhile");
+    let mut run = here.start();
+    run.go();
+    run.worker.look_every(Duration::from_secs(100));
+    run.keep(0, |k| k.own.size = Some(200.0));
+    while run.worker.step(&run.wanted, &mut Vec::new).is_some() {}
+    here.write(OWN, "[minimap]\nsize = 222\n");
+    run.worker.finish(&run.wanted);
+    assert!(here.read(OWN).unwrap().contains("222"));
+
+    // The player changes something before the game knows of it.
+    let mut run = here.start();
+    run.go();
+    let old = run.files.as_ref().unwrap().read;
+    here.write(OWN, "[minimap]\nsize = 224\nfades = true\n");
+    run.takes(&[]);
+    run.keep(0, |k| (k.own.size, k.own.fades, k.read) = (Some(100.0), None, old));
+    run.go();
+    assert!(here.read(OWN).unwrap().contains("224"));
+}
+
+#[test]
+fn every_reset_keeps_its_own_copy() {
+    let here = Here::new("resets");
+    let mut run = here.start();
+    run.go();
+    for size in [200.0, 201.0] {
+        run.keep(0, |k| k.own.size = Some(size));
+        run.go();
+        run.keep(1, |k| k.own = Settings::default());
+        run.go();
+    }
+    assert!(here.read("settings/Tester before reset.toml").unwrap().contains("200"));
+    assert!(here.read("settings/Tester before reset 2.toml").unwrap().contains("201"));
+}
+
+#[test]
+fn chat_gets_no_endless_and_no_repeated_lines() {
+    let here = Here::new("chat");
+    here.write(OWN, "skin = \"gone\"\n");
+    let mut run = here.start();
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("no skin \"gone\""), "{said:?}");
+    let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'/>";
+    for n in 1..4 {
+        here.write("data/skins/paper/icons/arrow.svg", &format!("{svg}{}", " ".repeat(n)));
+        assert_eq!(run.go().1, [""; 0]);
+    }
+    let long = format!("<svg xmlns='http://www.w3.org/2000/svg'><path class='fill-{}'/></svg>", "a".repeat(1 << 20));
+    here.write("data/skins/paper/icons/arrow.svg", &long);
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].len() < 1000, "{}", said.len());
+    // As Illustrator writes them.
+    here.write(
+        "data/skins/paper/icons/arrow.svg",
+        &format!("<?xml version='1.0'?>\n<!DOCTYPE svg PUBLIC 'a' 'b'>\n{svg}"),
+    );
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("line 2") && said[0].contains("Take out"), "{said:?}");
+    // Too long to be a layout, and as long as one can be, with nothing right in it.
+    let many: String = (0..30_000).map(|n| format!("k{n} = 1\n")).collect();
+    here.write(LAYOUT, &many);
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("more than 256 KB"), "{said:?}");
+    let start = std::time::Instant::now();
+    here.write(LAYOUT, many[..200_000].rsplit_once("\n").unwrap().0);
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("line 1:") && start.elapsed().as_secs() < 2, "{said:?}");
+}
+
+/// The rings around watched names belong to dots that show.
+#[test]
+fn a_skin_cannot_hide_the_dots() {
+    let here = Here::new("dots");
+    let mut run = here.start();
+    run.go();
+    here.change(SKIN, "monster = \"#d63a2c\"", "monster = \"#d63a2c00\"");
+    run.refuses(&["\"monster\" needs a colour that can be seen"]);
 }
 
 /// Everything on the screen comes from files: with others nothing is left of ours.

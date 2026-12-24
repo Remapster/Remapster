@@ -242,7 +242,11 @@ impl fmt::Display for Chord {
 impl Name {
     pub fn new(text: &str) -> Self {
         let mut name = Self::default();
-        let length = text.len().min(name.0.len());
+        let mut length = text.len().min(name.0.len());
+        // Never half a letter.
+        while !text.is_char_boundary(length) {
+            length -= 1;
+        }
         name.0[..length].copy_from_slice(&text.as_bytes()[..length]);
         name
     }

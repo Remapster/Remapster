@@ -36,6 +36,13 @@ pub fn mistake(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) 
             // It ends with the place, which comes before it here.
             let (at, all) = (e.pos(), e.to_string());
             let what = all.strip_suffix(&format!(" at {at}")).unwrap_or(&all);
+            if text[..text.len().min(4000)].contains("<!DOCTYPE") {
+                let n = 1 + text.lines().position(|l| l.contains("<!DOCTYPE")).unwrap_or(0);
+                return says(
+                    n,
+                    "Take out the part from <!DOCTYPE to the next >, or save the picture as \"Plain SVG\".".into(),
+                );
+            }
             return says(
                 at.row as usize,
                 format!("The picture is broken here: {what}. Save it again as \"Plain SVG\"."),

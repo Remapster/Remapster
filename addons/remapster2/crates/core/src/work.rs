@@ -62,6 +62,8 @@ pub struct Keep {
     pub shared: Settings,
     /// One more each time that somebody went back to the start: the file as it was is kept beside the new one.
     pub resets: u32,
+    /// `Files::read` when this was made. By another one the file says something else by now, and that counts.
+    pub read: [u32; 2],
 }
 
 /// What the files say that people write.
@@ -79,6 +81,8 @@ pub struct Files {
     /// The settings that were read just now: of all characters, and of one of them.
     pub shared: Option<Settings>,
     pub own: Option<(Name, Settings)>,
+    /// How often each of the two was read from its file.
+    pub read: [u32; 2],
 }
 
 /// Where item `n` of the request is on the sheet, in pixels. Width and height 0: there is nothing to see, such as a space, or

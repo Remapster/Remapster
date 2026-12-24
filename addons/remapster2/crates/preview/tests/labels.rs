@@ -29,6 +29,17 @@ fn worker(maps: PathBuf) -> Worker {
     Worker::new(Folders { maps, data: DATA.into(), settings: "".into() })
 }
 
+/// The next piece of work, after the skin and the layout.
+fn next(worker: &mut Worker, wanted: &Wanted) -> Option<Done> {
+    loop {
+        match worker.step(wanted, &mut Vec::new) {
+            Some(Done::Files(_)) => {}
+            Some(Done::Say(line)) => panic!("{line}"),
+            other => return other,
+        }
+    }
+}
+
 struct Pack {
     worker: Worker,
     index: Arc<Index>,
@@ -38,7 +49,7 @@ struct Pack {
 impl Pack {
     fn open() -> Self {
         let mut worker = worker(std::env::var("PACK").expect("PACK names the map pack").into());
-        let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) else { panic!("no index") };
+        let Some(Done::Index(index)) = next(&mut worker, &Wanted::default()) else { panic!("no index") };
         assert_ne!(index.format, 0, "no pack there");
         Self { worker, index, version: 0 }
     }
@@ -52,7 +63,7 @@ impl Pack {
 
     fn data(&mut self, map: MapId) -> Arc<MapData> {
         let wanted = Wanted { data: Some(map), ..Default::default() };
-        let Some(Done::Data(_, data)) = self.worker.step(&wanted, &mut Vec::new) else { panic!("no data") };
+        let Some(Done::Data(_, data)) = next(&mut self.worker, &wanted) else { panic!("no data") };
         data
     }
 
@@ -61,16 +72,14 @@ impl Pack {
         self.version += 1;
         let request = labels.request(self.version, CSS);
         let wanted = Wanted { labels: Arc::new(request.clone()), ..Default::default() };
-        let Some(Done::Labels { sheet, places, .. }) = self.worker.step(&wanted, &mut Vec::new) else {
-            panic!("no labels")
-        };
+        let Some(Done::Labels { sheet, places, .. }) = next(&mut self.worker, &wanted) else { panic!("no labels") };
         labels.drawn([sheet.w as f32, sheet.h as f32], places.clone());
         (labels, request, sheet, places)
     }
 
     fn tile(&mut self, key: TileKey) -> Pixels {
         let wanted = Wanted { tiles: vec![key], received: u64::MAX, ..Default::default() };
-        match self.worker.step(&wanted, &mut Vec::new) {
+        match next(&mut self.worker, &wanted) {
             Some(Done::Tile { pixels, .. }) => pixels,
             other => panic!("{key:?}: {other:?}"),
         }
@@ -202,7 +211,7 @@ fn no_two_names_overlap_on_made_up_maps() {
     };
     let words = ["Lift", "Southern San d'Oria", "Residential", "Area", "Sea of Shumeyo", "To the Pit", "Gygax", "Moat"];
     let mut pack = Pack { worker: worker("no such folder".into()), index: Arc::default(), version: 0 };
-    let _ = pack.worker.step(&Wanted::default(), &mut Vec::new);
+    let _ = next(&mut pack.worker, &Wanted::default());
     let (mut hidden, mut all) = (0, 0);
     for n in 0..12 {
         let mut data = MapData::default();

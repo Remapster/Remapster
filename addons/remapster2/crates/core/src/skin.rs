@@ -252,8 +252,10 @@ impl Skin {
         self.words.resize(Word::ALL.len(), String::new());
         let mut r = Reader::new(text);
         r.section("colours", |s| {
-            for ((name, _), colour) in Tint::ALL.into_iter().zip(&mut self.colours) {
-                s.colour(name, colour);
+            for ((name, tint), colour) in Tint::ALL.into_iter().zip(&mut self.colours) {
+                // Else a skin could hide the dots and leave the rings around those that somebody watches.
+                let dot = matches!(tint, Tint::Party | Tint::Alliance | Tint::Player | Tint::Npc | Tint::Monster);
+                s.colour(name, if dot { 0x80 } else { 0 }, colour);
             }
         });
         r.section("text", |s| {

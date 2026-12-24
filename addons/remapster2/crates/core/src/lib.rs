@@ -241,6 +241,7 @@ impl Core {
             own: self.own.clone(),
             shared: self.shared.clone(),
             resets: self.keep.resets + resets,
+            read: self.files.as_ref().map_or([0; 2], |f| f.read),
         });
     }
 

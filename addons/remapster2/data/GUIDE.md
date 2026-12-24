@@ -24,7 +24,7 @@ Do not change `paper` and `default` themselves: an update of the addon replaces 
 
 ## 1. Make a skin of your own
 
-1. In the folder `skins`, copy the folder `paper` and call the copy `moss`. A name has only a to z, 0 to 9, `-` and `_`, and no spaces.
+1. In the folder `skins`, copy the folder `paper` and call the copy `moss`. A name has at most 24 letters: only a to z, 0 to 9, `-` and `_`, and no spaces.
 2. In the game, type `//rmap skin moss`.
 
 Nothing looks different yet, because it is a copy. All further changes are in the folder `moss`.
@@ -63,7 +63,7 @@ The pictures use the same colours. If you change `ink`, every dark line in every
 
 For pictures of your own:
 
-- Save them from Inkscape as "Plain SVG", from Illustrator as SVG.
+- Save them from Inkscape as "Plain SVG", from Illustrator with "Export As" and SVG. A picture or font has at most 4 MB.
 - Draw on a square, such as 32 by 32 or 64 by 64.
 - Turn text into paths. Blur, filters and photos do not work; colour gradients do.
 - `class="fill-ink"` fills a shape with the colour `ink` of the skin, and `class="stroke-gold"` draws its line in `gold`. A picture with colours of its own works too, but then it does not change with the skin.

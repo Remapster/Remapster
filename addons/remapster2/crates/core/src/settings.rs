@@ -224,7 +224,7 @@ impl Settings {
             .into_iter()
             .for_each(|key| put(format!("open = \"{}\"", key.map_or(String::new(), |k| k.to_string()))));
         if let Some(watched) = &self.watched {
-            let all: Vec<_> = watched.iter().map(|n| quoted(&n.text())).collect();
+            let all: Vec<_> = watched.iter().map(|n| quoted(n.as_str())).filter(|n| n != "\"\"").collect();
             put(format!("watched = [{}]", all.join(", ")));
         }
 
@@ -283,7 +283,15 @@ fn section(out: &mut String, name: &str, lines: &mut Vec<String>) {
 /// The name of a folder or a file of ours: letters, digits, - and _, so that it can never lead anywhere else.
 pub fn folder(name: &str) -> Option<Name> {
     let plain = (1..=24).contains(&name.len()) && name.bytes().all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b));
-    plain.then(|| Name::new(name))
+    (plain && !is_device(name)).then(|| Name::new(name))
+}
+
+/// Windows keeps these for itself in every folder, with any ending.
+pub fn is_device(name: &str) -> bool {
+    let numbered = name.len() == 4 && name.ends_with(|c: char| c.is_ascii_digit());
+    let word = if numbered { &name[..3] } else { name };
+    let all: &[&str] = if numbered { &["com", "lpt"] } else { &["con", "prn", "aux", "nul"] };
+    all.iter().any(|d| word.eq_ignore_ascii_case(d))
 }
 
 fn names(value: &DeValue) -> Result<Vec<Name>, String> {
@@ -343,6 +351,11 @@ mod tests {
             assert_eq!(again, one, "{text}");
         }
         assert_eq!(Settings::default().write(), None);
+        // A name that is cut in the middle of a letter, and one that is no text.
+        let watched = ["aaaaaaaaaaaaaaaaaaaaaaa\u{e4}", "\u{1}", "Lizzy"].map(Name::new).to_vec();
+        let mut again = Settings::default();
+        assert_eq!(again.read(&Settings { watched: Some(watched), ..Default::default() }.write().unwrap()), []);
+        assert_eq!(again.watched.unwrap(), ["aaaaaaaaaaaaaaaaaaaaaaa", "Lizzy"].map(Name::new));
     }
 
     #[test]
@@ -368,7 +381,9 @@ mod tests {
 
     #[test]
     fn a_name_of_a_folder_leads_nowhere_else() {
-        for wrong in ["", "..", "a/b", "a\\b", "c:", "a b", "\u{e4}", "aaaaaaaaaaaaaaaaaaaaaaaaa", "a.toml"] {
+        for wrong in
+            ["", "..", "a/b", "a\\b", "c:", "a b", "\u{e4}", "aaaaaaaaaaaaaaaaaaaaaaaaa", "a.toml", "Com1", "nul"]
+        {
             assert_eq!(folder(wrong), None, "{wrong}");
             let mut s = Settings::default();
             let mistakes = s.read(&format!("skin = {}", quoted(wrong)));
