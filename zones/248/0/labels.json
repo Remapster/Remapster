@@ -31,27 +31,25 @@
    "type": "exit"
   },
   {
-   "id": "guild.weavers",
-   "type": "building",
    "anchor": {
     "map": [
      1074,
      1130
     ]
    },
+   "id": "guild.weavers",
    "label": {
-    "text": "Weavers' Guild Salesroom",
+    "align": "right",
     "offset": [
      -362,
      -234
     ],
-    "align": "right",
+    "text": "Weavers' Guild Salesroom",
     "valign": "middle",
     "wrap": 300
    },
-   "note": "gamemap: printed at (556, 909), on two lines there too",
-   "room": 481,
    "leader": {
+    "attach": "right",
     "points": [
      [
       -234,
@@ -59,65 +57,65 @@
      ]
     ],
     "shape": "elbow",
-    "start": "dot",
-    "attach": "right"
-   }
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (556, 909), on two lines there too",
+   "room": 481,
+   "type": "building"
   },
   {
-   "id": "guild.fishermen",
-   "type": "building",
    "anchor": {
     "map": [
      976,
      1144
     ]
    },
+   "id": "guild.fishermen",
    "label": {
-    "text": "Fishermen's Guild Salesroom",
+    "align": "right",
     "offset": [
      -246,
      -120
     ],
-    "align": "right",
+    "text": "Fishermen's Guild Salesroom",
     "valign": "middle",
     "wrap": 330
    },
-   "note": "gamemap: printed at (591, 1037), on two lines there too",
-   "room": 480,
    "leader": {
+    "attach": "right",
     "points": [
      [
-      -82,
+      -56,
       -120
      ]
     ],
     "shape": "elbow",
-    "start": "dot",
-    "attach": "right"
-   }
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (591, 1037), on two lines there too",
+   "room": 480,
+   "type": "building"
   },
   {
-   "id": "house.mayor",
-   "type": "building",
    "anchor": {
     "map": [
      838,
      1175
     ]
    },
+   "id": "house.mayor",
    "label": {
-    "text": "Mayor's Residence",
+    "align": "right",
     "offset": [
      -222,
      0
     ],
-    "align": "right",
+    "text": "Mayor's Residence",
     "valign": "middle",
     "wrap": 200
    },
-   "note": "gamemap: printed at (512, 1213), on two lines there too; moved up to clear the grid line at y 1216",
-   "room": 484,
    "leader": {
+    "attach": "right",
     "points": [
      [
       -100,
@@ -125,62 +123,63 @@
      ]
     ],
     "shape": "elbow",
-    "start": "dot",
-    "attach": "right"
-   }
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (512, 1213), on two lines there too; moved up to clear the grid line at y 1216",
+   "room": 484,
+   "type": "building"
   },
   {
-   "id": "inn.shepherds-muster",
-   "type": "building",
    "anchor": {
     "map": [
-     1230,
-     1126
+     1210,
+     1114
     ]
    },
+   "id": "inn.shepherds-muster",
    "label": {
-    "text": "Shepherd's Muster",
-    "offset": [
-     154,
-     -132
-    ],
     "align": "left",
+    "offset": [
+     174,
+     -120
+    ],
+    "text": "Shepherd's Muster",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1578, 961); moved down off the grid line at y 960",
-   "room": 482,
    "leader": {
+    "attach": "left",
     "points": [
      [
-      132,
-      -132
+      120,
+      -120
      ]
     ],
     "shape": "elbow",
-    "start": "dot",
-    "attach": "left"
-   }
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (1578, 961); moved down off the grid line at y 960",
+   "room": 482,
+   "type": "building"
   },
   {
-   "id": "shop.sea-travel-agency",
-   "type": "building",
    "anchor": {
     "map": [
      1110,
      1254
     ]
    },
+   "id": "shop.sea-travel-agency",
    "label": {
-    "text": "Sea Travel Agency",
+    "align": "left",
     "offset": [
      234,
      38
     ],
-    "align": "left",
+    "text": "Sea Travel Agency",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1534, 1292)",
    "leader": {
+    "attach": "left",
     "points": [
      [
       38,
@@ -188,29 +187,30 @@
      ]
     ],
     "shape": "elbow",
-    "start": "dot",
-    "attach": "left"
-   }
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (1534, 1292)",
+   "type": "building"
   },
   {
-   "id": "gate.main",
-   "type": "place",
    "anchor": {
     "map": [
      1081,
      886
     ]
    },
+   "id": "gate.main",
    "label": {
-    "text": "Main Gate",
+    "align": "left",
     "offset": [
      99,
      -28
     ],
-    "align": "left",
+    "text": "Main Gate",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1286, 858), in italics and as large as the other names, so a place and not a door"
+   "note": "gamemap: printed at (1286, 858), in italics and as large as the other names, so a place and not a door",
+   "type": "place"
   }
  ],
  "units": "px"

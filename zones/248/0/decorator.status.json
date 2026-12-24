@@ -20,12 +20,31 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f07fc8f2ea7cdcc168588f2ea9c98e35459e494e",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+    "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+    "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "house-round-ends",
-   "text": "The game map fills the inn, the Mayor's Residence and the two guild houses with gold and gives them round ends. They are rooms people enter, so they stay as the floorplan has them, without gold. The round ends of the inn (west, to x 1141) and of the Mayor's Residence (south-east, to 879,1219) hang over lower street and stairs people walk on, so they are not drawn: they would hide that floor.",
+   "id": "gold-houses",
+   "text": "By gold-buildings and R-06 the inn, the Mayor's Residence and the two guild houses are gold shapes traced from the game map. They cover on purpose: the rooms 480, 481, 482 and 484 and their doors, the closed north wing of the inn (floor-13), the roofs and outside stairs of the guild houses, and the lower street under the round ends of the inn (west) and of the Mayor's Residence (south-east).",
    "applies_to": {
     "box": [
      787,
@@ -43,32 +62,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "inn-closed-wing-paper",
-   "text": "The closed north wing of the inn has the paper colour inside, as nobody gets in. The game map shows it gold, as part of the inn.",
-   "applies_to": {
-    "box": [
-     1158,
-     1044,
-     1237,
-     1083
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "guild-counters-left-out",
-   "text": "The counters in the inn and in the Mayor's Residence are drawn, those in the two guild rooms (480, 481) are not: their roofs are floor people walk on, and a paper fill there would hide it.",
+   "id": "guild-houses-one-shape",
+   "text": "The two guild houses and the bridge between them are one gold shape, as the game map fills them without a line between. The short lines across their north ends are inner lines of the game map, not stairs.",
    "applies_to": {
     "box": [
      957,
      1095,
      1094,
-     1203
+     1204
     ]
    },
    "for": [
@@ -79,8 +80,24 @@
    "at": "2026-12-23"
   },
   {
-   "id": "leaders-cross-cliffs",
-   "text": "The leaders of the two guilds, the inn and the Mayor's Residence cross more than one line. Two cliff lines or a cliff and the room's outline stand between each name and its room; the game map draws its leaders across the same lines.",
+   "id": "small-shed-on-cliff",
+   "text": "The small shed in the west stands on the cliff line and covers a piece of it, as on the game map. The texture map shows it turned by 45 degrees and a little farther east; the game map's shape was taken, by gold-buildings.",
+   "applies_to": {
+    "box": [
+     824,
+     1238,
+     839,
+     1255
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
    "applies_to": {
     "box": [
      616,
@@ -89,6 +106,8 @@
      1180
     ]
    },
+   "id": "leaders-cross-cliffs",
+   "text": "The leaders of the two guilds cross both cliff lines and the terrace edge before they reach their house: these lie between each name and its house, and the game map draws its leaders across the same lines. The leaders report also counts the outlines of the rooms 480, 481, 482 and 484, which no longer show under the gold.",
    "for": [
     "reviewer"
    ],
@@ -97,8 +116,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "west-water-left-out",
-   "text": "The data has a strip of water behind the cliff west of the town. The game map shows land there and nobody sees it from the town, so it is not drawn. The sea is drawn past both ends of the shore line to the edge of the map, where neither the game map nor the data has a shore. The soft edge compose adds there leaves a small pale spot at each end of the line, at (524,1383) and (1536,1342).",
    "applies_to": {
     "box": [
      740,
@@ -107,6 +124,8 @@
      1294
     ]
    },
+   "id": "west-water-left-out",
+   "text": "The data has a strip of water behind the cliff west of the town. The game map shows land there and nobody sees it from the town, so it is not drawn. The sea is drawn past both ends of the shore line to the edge of the map, where neither the game map nor the data has a shore. The soft edge compose adds there leaves a small pale spot at each end of the line, at (524,1383) and (1536,1342).",
    "for": [
     "reviewer"
    ],
@@ -131,6 +150,24 @@
    "outputs": {
     "decor.svg": "85116267fb0ec65e62aec9451132635dc512e539",
     "labels.json": "93b1fc3a2a0fc3fba98a8e135d5f723038f1659f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f07fc8f2ea7cdcc168588f2ea9c98e35459e494e",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+    "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+    "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+   },
+   "outputs": {
+    "decor.svg": "01dbe0a81ffd2743bb84e4c52edcb7ff919d0b23",
+    "labels.json": "6c29f9cf83d11871dfbd5ab27cab17f44a33b8ea"
    }
   }
  ]
