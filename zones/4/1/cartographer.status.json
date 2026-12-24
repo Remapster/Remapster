@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -60,13 +77,13 @@
   },
   {
    "id": "pier-size",
-   "text": "The walkways of the pier are 3 px wide in the data. They are drawn 5 px wide, with the thinner water edge line, so that floor shows between the lines. The square walkway is a ring; water shows through its middle (1037,892 to 1045,900).",
+   "text": "The walkways of the pier are 3 px wide in the data. They are drawn 6 to 8 px wide, because built walls (F004) would close them otherwise. The square walkway and the walkway to it have their middle up to 4 px further south and west than in the data, and the outer edge of the square up to 6 px, clear of the shore line. The square is a ring; water shows through its middle (1034,896 to 1043,904), and in the small notch between the round platform and the walkway (1049 to 1060, 890 to 895). The mouth to the ferry is open from 1060 to 1068 at y 906, its middle where it was; the gangway of the ferry should meet it there.",
    "applies_to": {
     "box": [
-     1030,
+     1026,
      885,
      1075,
-     908
+     912
     ]
    },
    "for": [
@@ -278,6 +295,21 @@
    },
    "outputs": {
     "drawing.svg": "a5c83e65b09ab16dd62edeea93fec576ebadc2da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   },
+   "outputs": {
+    "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814"
    }
   }
  ]

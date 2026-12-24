@@ -1,5 +1,10 @@
 # Bibiki Bay, map 4/1
 
+## Round r2
+- F004, fixed: the edges of the pier are built walls, as on 4/2. The pier is wider so that its floor still shows: 8 px at the ferry, 7 px to the square, 6 px round the square. The middle of the square and its walkway lies up to 4 px south and west of its place in the data, the outer edge of the square up to 6 px, clear of the shore line. The mouth to the ferry is open.
+- The decorator's water and the ferry's gangway have to follow the new edges.
+- Nothing else in the drawing changed.
+
 ## Round r1
 - F001, fixed: the terrace on the northern path has the missing north piece of its ledge (ledge-1, from the wall at 912,761 to 913,771). The way up at y 771 to 781 stays open. The handoff entry on the terrace was wrong about its north end and is put right.
 - The brief changed only by taking in the handoff of round r0. Nothing else in the drawing changed.
