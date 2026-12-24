@@ -1,9 +1,11 @@
-# Review r0, map 191/14
+# Review r0 after the zone review, map 191/14
 
-No findings. All four cells were looked at, and the crossing, the lower tunnel and the chamber also in 3D.
+F001 is fixed: a small one-way arrow marks the hole at the crossing. No new findings. Only E-11 changed.
 
 What I am unsure of, for the editors:
 
-- **The hole at the crossing (672, 1440) has no one-way arrow.** E-09 asks for one where a drop works one way only. The models show an open hole about 8 yalm above the lower tunnel, but nobody has tried the drop in the game, and the game map does not draw it. The decorator reports that the arrow, at its one size of 112 px, hides the crossing. I accept that. Without an arrow the small ring can be taken for a pillar. If the drop works, a smaller arrow would be needed.
-- **The two tunnels have nearly the same tone**, though they lie about 8 yalm apart. One step of tone is 15 yalm here, so this follows the rules (H-01). The dashed walls alone show which way is on top.
+- **The drop has not been tried in the game.** The models show an open hole about 8 yalm above the lower tunnel; the game map does not draw it. If people cannot fall through, the arrow (`hole-drop`) must go.
+- **The arrow crosses the upper tunnel's south wall.** The lower tunnel shows only beyond that wall, so its head has to lie there. A player might read it as a way through the wall, or as a drop that leads south only; one lands under the hole and can go either way. I see no better place at this size.
+- **The arrow is 23 % of the stencil's size.** The style guide has no rule for a smaller one; the tunnels are 13 px wide, and the full size would hide the crossing.
+- **The two tunnels have nearly the same tone**, though they lie about 8 yalm apart. One step of tone is 15 yalm here, so this follows the rules (H-01).
 - **The machine in the chamber is drawn though the game map has none.** It is large, and people walk round it, so I think it helps.
