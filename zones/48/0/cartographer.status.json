@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -136,7 +153,7 @@
   },
   {
    "id": "hall-of-binding",
-   "text": "Known: the big hall is an island for reach. Its floor lies about 5 yalm below the walkway and nobody gets down there. The game map draws the hall as a closed box, so it is drawn with its floor; the walkway juts into it and ends at x 1520. Steps between the entry and the first room are a ramp.",
+   "text": "Known: the big hall is an island for reach. Its floor lies about 5 yalm below the walkway and nobody gets down there, so its walls are drawn at half strength (F-03, F011). The walkway juts into it and ends at x 1520; it and the entry rooms are reached and have full lines. The way from the square down to the first room is a ramp.",
    "applies_to": {
     "box": [
      1312,
@@ -207,6 +224,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "gate-ways",
+   "text": "The ways past the three gates are drawn straight and short. In the data each turns a corner there; the side leg is left out on purpose (F013), so that the way fades towards its arrow.",
+   "applies_to": {
+    "box": [
+     667,
+     667,
+     1516,
+     971
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -223,6 +259,21 @@
    },
    "outputs": {
     "drawing.svg": "e15c8585273aebfe723d3bace42df7f147047024"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   },
+   "outputs": {
+    "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8"
    }
   }
  ]
