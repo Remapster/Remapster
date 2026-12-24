@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 156" width="410" height="156">
+<title>Filled with gold on the game map: a gold shape; Its room shown</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-building{fill:#e8c058}
+</style>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="200" height="130" viewBox="40 10 200 130">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="0" width="280" height="150"/>
+<path class="rm-f-building rm-s-building" d="M84 30H196V104A56 24 0 0 1 84 104Z"/>
+<path class="rm-s-building" d="M112 30V122M168 30V122"/>
+</svg>
+<path class="right" d="M2 142l4 5 8-11"/>
+<text class="cap" x="20" y="148">Gold on the game map</text>
+<svg x="210" width="200" height="130" viewBox="40 10 200 130">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-floor_built" x="0" y="0" width="280" height="150"/>
+<path class="rm-s-room" d="M126 120L84 120L84 30L196 30L196 120L154 120"/>
+<path class="rm-s-stair" d="M92 40V62M98 40V62M104 40V62M110 40V62M116 40V62"/>
+</svg>
+<path class="wrong" d="M212 137l10 10M222 137l-10 10"/>
+<text class="cap" x="230" y="148">Not its room</text>
+</svg>
