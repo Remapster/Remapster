@@ -1,0 +1,140 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (forest 0.999; all floor 0.999); marked not floor, in none of these shares: 33.8 m.u.² of reached floor: forest.ops[1] 11.1 (steep hillside over the cave to Carpenters Landing by Maidens Spring: nobody walks on it, and it hides the cave); forest.ops[2] 11.1 (steep hillside over the cave to King Ranperres Tomb: nobody walks on it, and it hides the cave); forest.ops[3] 11.7 (steep hillside over the cave at the south end of Vadout Brook: nobody walks on it, and it hides the cave); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cave-tunnels",
+   "text": "Three short cave tunnels were hidden under the hillside; the trim removes the slope above them. At [156, 187] the exit to Carpenters' Landing, at [196, 163] the exit to King Ranperre's Tomb. The third is at [250, 388], at the south end of Vadout Brook: a dead end with a standing stone and no exit in the data. The wall lines follow the tunnels only in pieces: take their sides from the texture. The game map draws none of them openly, so they are covered ways.",
+   "applies_to": {
+    "feature": "cave tunnels"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cave-east",
+   "text": "The exit to Carpenters' Landing in the east is a short tunnel that ends in a dark chamber. It shows whole in the texture, though the game map draws only an arrow.",
+   "applies_to": {
+    "box": [
+     329,
+     249,
+     336,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pale-ridges",
+   "text": "The long pale shapes at [331, 301], [320, 320] and [380, 219] are ridges of pale rock or crystal (mesh cry_line02_m), standing up from the ground. They are not holes in the texture and not floor.",
+   "applies_to": {
+    "box": [
+     318,
+     215,
+     385,
+     327
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hills-removed",
+   "text": "The hills the game map draws are cut 4 yalms over the floor and show as white gaps in the texture. Nobody reaches their tops. The one patch the cover names, at [243, 270], is such a hill, not a bridge. Take the hills from the game map.",
+   "applies_to": {
+    "box": [
+     104,
+     112,
+     416,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "scraps-outside",
+   "text": "Terrain tiles behind the cliffs, with straight ends, still show round the edge and inside some hills, such as [156, 290], [288, 344] and [245, 208]. Nobody reaches them. The straight wall lines on them are the ends of the tiles, not walls.",
+   "applies_to": {
+    "box": [
+     104,
+     112,
+     416,
+     408
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "davoi-palisade",
+   "text": "The rings in two rows on the way to Davoi are thick wooden posts, cut 4 yalms up, with a gate between the first two at [216, 375].",
+   "applies_to": {
+    "box": [
+     213,
+     374,
+     219,
+     385
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78"
+   }
+  }
+ ]
+}
