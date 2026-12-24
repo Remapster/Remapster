@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7371bf453138ee5412219adaa6471658f3730665",
+    "features.geojson": "dde3f6e4fae3995c569884f6206dc094724f1169",
+    "frame.json": "8655809118c3ac28af861026d6035e8a0e7809a7",
+    "trim.json": "f85f388475ce055ad588d774577a626237ac376b",
+    "walkable.geojson": "7263261e5ea0b5a5eb1744247de72903d131b5dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -161,7 +178,7 @@
   },
   {
    "id": "past-the-exit",
-   "text": "The exit z6l0 is at (1004,1024). Past it the game map draws the corridor to both its ends, so it is drawn whole on floor-L0 with its walls, not on context: there compose faded it into blots. It is open at its north and south ends, where the data ends.",
+   "text": "The exit z6l0 is at (1004,1024). Past it the game map draws the corridor to both its ends, so it is drawn whole on floor-L0 with its walls, not on context: there compose faded it into blots. It is open at its north and south ends, where the data ends. Its two arms run on under the walkways at 14 yalms, so reach takes them for islands.",
    "applies_to": {
     "box": [
      1003,
@@ -170,6 +187,7 @@
      1127
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -180,7 +198,7 @@
   },
   {
    "id": "gold-buildings",
-   "text": "No outlines, by R-06: the three consulates and the Presidential Aide's Office, circles of about 43 px radius round (1101,921), (1203,921), (1101,1127) and (1203,1127); the President's Office, about 81 px round (1344,1024); the two Cannonries, about 23 px round (1452,909) and (1452,1139). The plain floor that sticks out past the outer wall belongs under the gold, and the doors there have no line on purpose.",
+   "text": "No outlines, by R-06: the three consulates and the Presidential Aide's Office, circles of about 43 px radius round (1101,921), (1203,921), (1101,1127) and (1203,1127); the President's Office, about 87 px round (1344,1024); the two Cannonries, about 29 px with their walls (F001), round (1452,909) and (1452,1139). The floor and the walls beside the consulates and the President's Office stop about 39 and 83 px from the centres, so the gold covers them (F004); smaller circles would uncover them. The walls beside the Cannonries are where they were, for the gold to cover their bends. The plain floor past the outer wall belongs under the gold, and the doors there have no line on purpose.",
    "applies_to": {
     "box": [
      1058,
@@ -217,7 +235,7 @@
   },
   {
    "id": "hull",
-   "text": "The game map draws one long rounded line round the west half, about y 893 and y 1152, round to x 620. The data has no floor or wall there that it follows, so it is not in the drawing. If it is wanted, it is an outline of the whole building, for the decorator.",
+   "text": "The game map draws one long rounded line round the west half, about y 893 and y 1152, round to x 620. The data has no floor or wall there that it follows, so it is not in the drawing. It is an outline of the whole building, for the decorator.",
    "applies_to": {
     "box": [
      618,
@@ -265,6 +283,25 @@
    },
    "for": [
     "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "platform-doorways",
+   "text": "The platform before Cid's Lab is entered by two doorways without doors, at (896,998) and (896,1050). The dashed wall of the side rooms below has a gap there on purpose, so that they read as open (F002).",
+   "applies_to": {
+    "box": [
+     888,
+     988,
+     904,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -322,6 +359,21 @@
    },
    "outputs": {
     "drawing.svg": "0803f56501573a52c508cf1b1bbc6b2e323e79c5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7371bf453138ee5412219adaa6471658f3730665",
+    "features.geojson": "dde3f6e4fae3995c569884f6206dc094724f1169",
+    "frame.json": "8655809118c3ac28af861026d6035e8a0e7809a7",
+    "trim.json": "f85f388475ce055ad588d774577a626237ac376b",
+    "walkable.geojson": "7263261e5ea0b5a5eb1744247de72903d131b5dd"
+   },
+   "outputs": {
+    "drawing.svg": "12765cc31b36ed2174ee95f26252d23241d02f26"
    }
   }
  ]
