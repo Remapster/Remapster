@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 1.000, quay 1.000, aqueducts 1.000; all floor 0.998); marked not floor, in none of these shares: 920.1 m.u.² of reached floor: street.ops[3] 736.6 (the tiled roofs of the two coalition halls); street.ops[4] 162.3 (the upper side of the two halls' ceilings); street.ops[5] 10.5 (the cornice of the Peacekeepers' hall under its eaves); street.ops[6] 10.7 (the cornice of the Scouts' hall under its eaves); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "aqueducts-own-trim",
+   "text": "The street trim cuts the aqueducts, their towers and the roofs, because they lie over streets. The game map draws the aqueducts and towers: take them from the aqueducts trim, which removes nothing. Nobody walks on them. The pieces of aqueduct left in the street trim, such as the row of oblongs at y 390 to 408, are cut piers and no floor.",
+   "applies_to": {
+    "box": [
+     265,
+     117,
+     472,
+     410
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bay-under-tower",
+   "text": "The round bay beside the ramp, under the square tower, is walked floor at 11.5 yalm. The street trim shows it; in the aqueducts trim the tower covers it.",
+   "applies_to": {
+    "box": [
+     276,
+     258,
+     290,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "quay-way",
+   "text": "A low quay at -5.9 yalm, and from it a way at -8.1 that runs under the street to the exit to Rala Waterways. The quay trim shows both, the street trim the street over the way. In the quay trim use only this box: its other lines are the bridge's underside and the footings of the town.",
+   "applies_to": {
+    "box": [
+     174,
+     194,
+     191,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "castle-road",
+   "text": "The road to the castle climbs north from the esplanade, from 40 to over 80 yalm. The data has no walked floor on it, but the game map draws it. The street trim keeps its paving north to y 167, and one more piece at x 440 to 453, y 215 to 247. Between the two no paving shows in any trim: follow the game map there. Its side lines are in the aqueducts trim, not in the street trim. The paved strip beside it to the west, x 363 to 380, is the top of an aqueduct and no road.",
+   "applies_to": {
+    "box": [
+     381,
+     153,
+     455,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "coalition-rooms",
+   "text": "Rooms sa589 and sa590 show 0% in the cover. What the data counts as their reached floor is narrow tops of wall panels and furniture, 1.3 to 7.9 yalm up. Their real floor, the planks at 0.7 yalm, belongs to the main zone and shows in the street trim. South of each planked room lies the dark hall beside it, with the door between them near x 190.",
+   "applies_to": {
+    "box": [
+     184,
+     226,
+     212,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hall-roofs",
+   "text": "The data calls the roofs, cornices and ceiling tops of the two coalition halls reached floor (6.7 to 16.2 yalm, levels 1 and 2). They are tiled roofs and the upper side of ceilings, so they are marked as not floor. Draw no upper level there.",
+   "applies_to": {
+    "box": [
+     184,
+     226,
+     212,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "blank-patches",
+   "text": "White patches inside the blocks of houses are places where the models have no ground once the roof is off. They are no floor and no courts.",
+   "applies_to": {
+    "box": [
+     180,
+     180,
+     330,
+     320
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+   },
+   "outputs": {
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202"
+   }
+  }
+ ]
+}
