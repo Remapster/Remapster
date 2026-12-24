@@ -97,8 +97,17 @@ def build(atlas, folder):
         zone['maps'][m.id] = {'file': name, 'name': own, 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y}
     if not drawn:
         raise Stop('no composed map, so no pack')
-    files['index.json'] = text({'format': FORMAT, 'zones': zones, 'names': {z: d['name'] for z, d in sorted(atlas.zones.items()) if d.get('name')}})
+    files['index.json'] = text({'format': FORMAT, 'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()])})
     return files
+
+
+def names(atlas, drawn):
+    """{zone: its name} of all zones we know and those that the drawn maps lead to."""
+    zones = sorted({*atlas.zones, *atlas.old, *(e['zone'] for data in drawn for e in data['exits'])})
+    found = {z: atlas.name(z) for z in zones}
+    if without := [str(z) for z in zones if not found[z]]:
+        atlas.notes['zones without a name'] = without
+    return {z: n for z, n in found.items() if n}
 
 
 def in_order(atlas):

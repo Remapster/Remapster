@@ -15,6 +15,7 @@ import shapely
 from shapely.geometry import Point, shape
 
 from tools.gatherers import report
+from tools.gatherers.cli import zone_name
 from tools.gatherers.maps import ZONES_DIR as OLD_ZONES
 from tools.gatherers.maps import box_transform, load_lenient
 from tools.mapgen import zonefile
@@ -108,6 +109,7 @@ class Atlas:
     """The old and the new maps of all zones, and each old marker on its new map."""
 
     def __init__(self, repo='.'):
+        self.repo = repo
         self.old = {int(n): load_lenient(p) for p in glob.glob(os.path.join(repo, OLD_ZONES, '*.json'))
                     if (n := os.path.basename(p)[:-5]).isdigit()}
         self.zones, self.maps = {}, {}
@@ -127,6 +129,10 @@ class Atlas:
             if left := self.unlinked(zone):
                 self.notes['zones with old floors that no new map answers to'].append(
                     f'zone {zone}: {len(left)} floors with {sum(left.values())} markers: ' + ', '.join(f'{n} ({k})' for n, k in left.items()))
+
+    def name(self, zone):
+        """The zone's name: zone.json's, else what the comments of the old addon's files call it. None: nobody has one."""
+        return self.zones.get(zone, {}).get('name') or zone_name(self.repo, zone) or None
 
     def _check(self):
         """The links hold together: what the rules take for granted."""
