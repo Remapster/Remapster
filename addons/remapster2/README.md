@@ -9,7 +9,7 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `crates/core` | What to draw and what a click does. No unsafe code, no Windows, no files, no threads. |
 | `crates/raster` | Draws map tiles, icons and text from SVG with [resvg](https://github.com/linebender/resvg), and reads the map pack. No unsafe code. |
 | `crates/game` | The DLL: Direct3D 8, the hooks, both launchers, the threads. The only part with unsafe code. |
-| `crates/preview` | Paints what the core wants drawn to a PNG, without the game. |
+| `crates/preview` | Paints what the core wants drawn to a PNG, without the game. `rm-preview` alone lists its options, such as `--full` for the full map. |
 | `windower/` | The Windower addon that loads the DLL. |
 | `data/` | Layout and skin, icons, fonts. |
 | [`tools/addon/`](../../tools/addon/) | Builds the map pack. |
@@ -54,6 +54,8 @@ core.device_lost()                                     // every texture is gone:
 core.frame(seconds: f64, screen: [u32; 2], &Snapshot, &mut DrawList)
 core.wanted() -> Option<Wanted>                        // only when it changed
 core.hits() -> Option<Hits>                            // where the buttons are, only when it changed
+core.on_top() -> bool                                  // draw after the game's own windows: the full map, unless it is pinned
+core.full_key() -> Option<Chord>                       // the key in the skin that opens the full map
 
 // core, on the launcher's thread: answers at once from the last `Hits`
 Mouse::default().event(&Hits, MouseEvent) -> Answer    // { used: bool, action: Option<Action> }

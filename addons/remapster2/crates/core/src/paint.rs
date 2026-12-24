@@ -73,6 +73,10 @@ pub fn quad(list: &mut DrawList, clip: Rect, corners: [[f32; 2]; 4], paint: Pain
 
 /// Keeps the side of a convex shape where `inside` is not negative, and returns how many corners it has then.
 fn cut(shape: &mut [Point; 8], n: usize, inside: impl Fn(&Point) -> f32) -> usize {
+    // Most of them need no cut, and the copy below costs more than all the rest.
+    if shape[..n].iter().all(|p| inside(p) >= 0.0) {
+        return n;
+    }
     let old = *shape;
     let mut kept = 0;
     // Rounding could make a shape that is almost a line cross a side more than twice; what has no room is not missed.

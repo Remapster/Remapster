@@ -86,7 +86,7 @@ impl Icon {
         (Self::Minus, "minus", |_| 24.0),
         (Self::Plus, "plus", |_| 24.0),
         (Self::Knob, "knob", |_| KNOB),
-        (Self::Here, "arrow", |_| 17.0),
+        (Self::Here, "arrow", |_| 22.0),
         (Self::Dot, "dot", |_| 0.0),
     ];
 }
