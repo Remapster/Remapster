@@ -915,7 +915,7 @@ def reach_text(r):
           if meant else
           f'reach: OK: all {len(r["exits"])} exits reachable, {f"floor at all {len(ways_)} ways to other maps, " if ways_ else ""}no island'
           + ('' if r['splits'] is None else ', no wall cuts a data floor piece')
-          + (', no way closed by the ink' if 'shut' in r else ''))]
+          + (', no way closed by the ink of a wall' if 'shut' in r else ''))]
     t += [f'  meant: {x}' for x in meant]
     across = [x for x in shut if x['by'] == 'decoration' and not x.get('meant')]
     if across:

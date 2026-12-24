@@ -65,7 +65,7 @@ class InkTests(unittest.TestCase):
         self.assertIn('  ink: judged by map.svg', text)
         self.assertTrue(self.reach('--no-ink')[0].startswith('reach: OK'))
         self.finished(5)
-        self.assertRegex(self.reach()[0], '^reach: OK: .*no way closed by the ink$')
+        self.assertRegex(self.reach()[0], '^reach: OK: .*no way closed by the ink of a wall$')
 
     def test_without_a_finished_map_the_lines_count_as_wide_as_their_ink(self):
         self.draw(4.2)
