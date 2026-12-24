@@ -618,6 +618,7 @@ class DecorVsDrawingTests(Labels):
         decor = DECOR.replace('</g>', ''.join((
             item('gold', 'landmarks', 'M500,200 L560,200 L560,300 L500,300 Z', fill),
             item('gold-in', 'landmarks', 'M503,350 L560,350 L560,400 L503,400 Z', fill),
+            item('inn', 'landmarks', 'M480,200 L560,200 L560,300 L480,300 Z', 'rm-f-building rm-s-building'),    # R-06
             item('pond', 'water', 'M480,200 L500,200 L500,300 L480,300 Z', 'rm-f-water'),
             item('stall', 'decorations', 'M700,650 L801.5,650', thin),
             item('stall-in', 'decorations', 'M700,700 L800,700', thin),
