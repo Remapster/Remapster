@@ -1,19 +1,24 @@
-# Decorator report, 104/0, round r0
+# Report, decorator, 104/0, round r0
 
-There were no remarks and no findings.
+No findings or feedback were open.
 
-## Drawn
-- Water: Lake Mechieume with its islet, the river and both arms, Maiden's Spring and the eastern pond.
-- Landmark: the outpost house, gold.
-- Decorations: the trail with its eastern branch, 77 trees, 2 mountains and 36 hills on the closed rock, 3 rocks beside the lake.
-- Labels: 6 exits and 6 names. The label and leader checks are clear. `decor-check` names only the outpost house, which lies on its own wall on purpose.
+- **Water:** Lake Mechieume, the rivers and their two springs, and the two ponds, each with a thin edge.
+- **Trail:** follows the path in the texture, with its side branch in the east. The game map draws the same course.
+- **Crossings:** 12 fallen logs over the river, from the texture. The earlier run's F003 asked for such a sign.
+- **Landmarks:** the outpost house and its watchtower, the great conifer on the island, the mushrooms of Spore Hollow, the crystal ridges, the rocks that close the valley of King Ranperre's Tomb and the north shore, the posts on the way to Davoi.
+- **Hills and trees:** stencils where the game map has them, fewer as they are larger. Very narrow hills have none.
+- **Labels:** six exits, Lake Mechieume, Maiden's Spring, Vadout Brook, Tisaret River, Outpost, Spore Hollow.
 
 ## Unsure
-- **trees-fewer**: About 80 trees stand where the game map draws about 135. The stencil is larger than the game map's tree, so in narrow places some are moved by up to 56 px or left out: north of the lake, the way to Batallia Downs, the south valleys. They are drawn at 90 % of their size.
-- **trail-from-texture**: The trail follows the dark road in the texture, which lies up to about 20 px off the game map's trail. It stops at the river crossing, which stays plain floor.
-- **lake-rocks-drawn**: One rock stencil lies on each of the three rows of fallen rocks beside the lake, over the wall line, to show what closes the land. The game map draws none.
-- **outpost-gold**: The outpost house is filled gold because the game map fills it (in red). It lies exactly on wall-900 on purpose. The watchtower is left out: the game map does not draw it.
-- **exits-not-on-game-map**: King Ranperre's Tomb and Davoi are exits in the data that the game map does not name. The game map prints Carpenters' Landing; the label keeps the data's spelling, Carpenter's Landing.
-- **labels-moved**: Lake Mechieume and Maiden's Spring stand beside their water without a leader, after the world guide; the game map prints them further out, with one. Spore Hollow is moved right, off the walls. Outpost is one type smaller than a place.
-- **faint-lines-north-shore**: Faint straight lines in the shading cross the land north of the lake. They come from compose, not from the decor.
-- **south tunnel**: no label, as its use is unknown.
+
+- Lake Mechieume: the print on the game map is too coarse to tell c from e. The spelling is that of the area name in decor.svg.
+- Carpenters' Landing: spelled as on the game map, not as in exits.json.
+- The mushrooms and the watchtower are not on the game map. They can go if the map should stay plainer.
+- The arrow to the eastern Carpenters' Landing does not run on in the direction of its tunnel.
+
+## Round r1
+
+No findings or feedback for the decorator. The drawing changed in three places:
+
+- The ways past to La Theine Plateau and Batallia Downs are shorter. Both arrows now start at their new ends, and the labels moved in with them.
+- The west terrace is on the map now. The tree beside it still stands clear of the wall, so it stays. The step the game map draws there is left out, as the cartographer's note says it can be walked over.

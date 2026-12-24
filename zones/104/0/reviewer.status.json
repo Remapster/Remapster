@@ -4,7 +4,7 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "coordinator",
    "at": "2026-12-23",
    "why": "after the decorator",
@@ -14,66 +14,81 @@
      "round": 0,
      "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "d9efbb4d144869ea669230d037f583bc91d83b73",
-      "drawing.svg": "bef733ad1524ddccea4f265e3edf5c9d6af86ad0",
-      "labels.json": "aa316343c332d7bb9417aecf32d514142dbeb8dc",
-      "map.svg": "54cb36de11da63faa05c341c60acfd9dea2c8af3"
+      "decor.svg": "36a7b7553b172be1592b039a3d21cefc25993995",
+      "drawing.svg": "34ebb3183565e4f07e13ffe4829d81c595384ba4",
+      "labels.json": "5fde6319d4000804b847e7316a661977854e3295",
+      "map.svg": "f93f8fc2ddc408837f4467dd52242e459c4edbf2"
      },
-     "sent_back": false,
+     "sent_back": true,
      "findings": [
       {
-       "id": "F001",
-       "role": "compose",
-       "cell": "H-5/b1",
-       "severity": "low",
-       "category": "wrong",
-       "title": "Straight shading lines cross the land north of the lake"
-      },
-      {
-       "id": "F002",
+       "id": "F004",
        "role": "cartographer",
-       "cell": "J-9/d4",
-       "severity": "low",
-       "category": "readability",
-       "title": "The ridge south-east of the pond reads as a black blot"
+       "cell": "F-8/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The terrace on the west side is cut off the map"
       },
       {
-       "id": "F003",
-       "role": "decorator",
-       "cell": "I-9/d4",
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "L-5/d1",
        "severity": "low",
-       "category": "readability",
-       "title": "The river's crossings look like breaks in the water"
+       "category": "design",
+       "title": "The way past to Batallia Downs has a side line across its end"
       }
      ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "36a7b7553b172be1592b039a3d21cefc25993995",
+      "drawing.svg": "c1249aab6b991ce51f2b510ba63294e9989b14ae",
+      "labels.json": "98d5e645bd5222481cfaa5333a5d49579d1d1bba",
+      "map.svg": "9881bf7c8f13b63507ed4f2133115d2831b47dd1"
+     },
+     "sent_back": false,
+     "findings": [],
      "remarks": {}
     }
    ],
    "end": {
     "at": "2026-12-23",
-    "how": "r0: no open medium+",
+    "how": "r1: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
-      "frame.json": "8147007edeb4c9c7c28091019c3711f2fdd24b18",
-      "walkable.geojson": "62b3f80718e3e677778300bcbe22251b30f1e9bc"
+      "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+      "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
      },
      "cartographer": {
-      "edges.geojson": "e47365c565b61b58395e095c726edc267fe361b6",
+      "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
       "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
-      "frame.json": "8147007edeb4c9c7c28091019c3711f2fdd24b18",
-      "trim.json": "c0717b5f57125e593a879a94cfdecd7357bdc552",
-      "walkable.geojson": "62b3f80718e3e677778300bcbe22251b30f1e9bc"
+      "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+      "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+      "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
      },
      "decorator": {
-      "drawing.svg": "bef733ad1524ddccea4f265e3edf5c9d6af86ad0",
-      "edges.geojson": "e47365c565b61b58395e095c726edc267fe361b6",
+      "drawing.svg": "c1249aab6b991ce51f2b510ba63294e9989b14ae",
+      "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
       "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
-      "frame.json": "8147007edeb4c9c7c28091019c3711f2fdd24b18",
-      "trim.json": "c0717b5f57125e593a879a94cfdecd7357bdc552",
-      "walkable.geojson": "62b3f80718e3e677778300bcbe22251b30f1e9bc"
+      "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+      "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+      "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
      }
     }
    }
@@ -83,17 +98,22 @@
   {
    "by": "coordinator",
    "at": "2026-12-23",
-   "what": "loop 1 started: after the decorator"
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 r0: open for the roles: 2 low"
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 completed: r0: no open medium+"
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
