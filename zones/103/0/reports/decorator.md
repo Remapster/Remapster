@@ -1,18 +1,12 @@
-# Decorator, map 103/0, round r1
+# Decorator, map 103/0, round r0
 
-There were no remarks. Findings of this round:
-- F001: two palms moved clear of the cliff, and their neighbours a little with them.
-- F004: the Selbina arrow starts at the end of the way; the name stands lower, clear of it.
-- The sea follows the cartographer's new coast lines.
+## Remarks
+- selbina-label: done. The arrow into Selbina is gone. The name is centred on the land (x 912) and 15 px lower, with about 20 px of paper between it and the end of the way, and about as much to the coast below.
 
-## Drawn
-- Water: the Sea of Zafmlug with both bays, out to the edge of the map, and the sea at the west beach.
-- Landmarks: the outpost's guard house and its watchtower.
-- Decorations: the seven palm groups of the game map, its dune arcs in the northwest, the roads, and the wrecked boat at Siren Sands (not on the game map).
-- Labels: four exits, Outpost with its leader, Whitebone Sands, Siren Sands, Sea of Zafmlug.
+There were no open findings. Nothing else is changed: water, landmarks, decorations and the other seven labels are as in the last run. I looked at the land and its names again beside the game map.
 
 ## Unsure
-- Selbina: the empty foot of the text box touches a grid line, so `labels` names it; the letters are clear of it.
+- Selbina: the grid line y 1216 now runs through the foot of the letters, so `labels` names it (N-05). Above the line the name would crowd the way again; the game map prints it across the same line.
 - Whitebone Sands stands beside its beach, not on it.
 - The dune arcs lie on a cliff block in the data. The game map may mean open dunes there.
 - The southeast palm group is moved a little so that it keeps clear of the ledge and the cliff.

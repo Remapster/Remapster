@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a3d736f55dad7edec4cdc0e1ad56f207f5f111cf",
+    "drawing.svg": "9c39bf26f218af595ac9bc12e241570c5b0aecce",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "roads-at-data-place",
-   "text": "The three roads follow the texture, not the game map, so they lie a little off its bright lines, and the dunes road runs about 25 px further east. They end in the sand, as in the game. South of the outpost the road runs west along y 1040 and then down towards Selbina, where the game map hides it under palms.",
    "applies_to": {
     "box": [
      908,
@@ -52,6 +69,8 @@
      1104
     ]
    },
+   "id": "roads-at-data-place",
+   "text": "The three roads follow the texture, not the game map, so they lie a little off its bright lines, and the dunes road runs about 25 px further east. They end in the sand, as in the game. South of the outpost the road runs west along y 1040 and then down towards Selbina, where the game map hides it under palms.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "northwest-arcs",
-   "text": "The three arcs inside the closed cliff block are the dune arcs of the game map. The data has a cliff block there, so they are drawn inside it, slightly moved and shortened to fit.",
    "applies_to": {
     "box": [
      519,
@@ -70,6 +87,8 @@
      951
     ]
    },
+   "id": "northwest-arcs",
+   "text": "The three arcs inside the closed cliff block are the dune arcs of the game map. The data has a cliff block there, so they are drawn inside it, slightly moved and shortened to fit.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "outpost-symbols",
-   "text": "The house is the cartographer's outline filled with paper; its landmark lies on that wall on purpose. The small square south of it is the watchtower at its true place: the tower stencil would hide the house. The game map's red square is not gold, so there is no gold.",
    "applies_to": {
     "box": [
      960,
@@ -88,6 +105,8 @@
      961
     ]
    },
+   "id": "outpost-symbols",
+   "text": "The house is the cartographer's outline filled with paper; its landmark lies on that wall on purpose. The small square south of it is the watchtower at its true place: the tower stencil would hide the house. The game map's red square is not gold, so there is no gold.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "region-labels-moved",
-   "text": "The game map prints Whitebone Sands and Siren Sands across the cliffs. Whitebone Sands stands on the bare land west of its beach, as the sand is too narrow for it; Siren Sands stands on its sand.",
    "applies_to": {
     "box": [
      456,
@@ -106,6 +123,8 @@
      1194
     ]
    },
+   "id": "region-labels-moved",
+   "text": "The game map prints Whitebone Sands and Siren Sands across the cliffs. Whitebone Sands stands on the bare land west of its beach, as the sand is too narrow for it; Siren Sands stands on its sand.",
    "for": [
     "reviewer"
    ],
@@ -114,16 +133,16 @@
    "at": "2026-12-23"
   },
   {
-   "id": "selbina-label",
-   "text": "The peninsula leaves little room. The Selbina arrow starts at the end of the drawn way and points southwest, as the way does, and the name stands below the way. `labels` says a grid line runs through it: only the empty foot of its text box reaches y 1216, the letters end about 9 px above the line.",
    "applies_to": {
     "box": [
-     855,
+     840,
      1165,
-     1010,
-     1220
+     985,
+     1245
     ]
    },
+   "id": "selbina-label",
+   "text": "The Selbina exit has no arrow on purpose: the editors' remark selbina-label asks for it, and it goes before E-05. The name stands in the middle of the land south of the way, lower than before, as the remark asks. The grid line y 1216 runs through the foot of the letters, against N-05: between the way and that line there is no room for the name with space above it, and the game map prints it across the same line.",
    "for": [
     "reviewer"
    ],
@@ -132,8 +151,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "west-sea",
-   "text": "The game map shows no sea at the west beach; the data does. It is drawn to the edge of the map and fades out, with no coast line north or south of the two cliffs.",
    "applies_to": {
     "box": [
      0,
@@ -142,6 +159,8 @@
      1054
     ]
    },
+   "id": "west-sea",
+   "text": "The game map shows no sea at the west beach; the data does. It is drawn to the edge of the map and fades out, with no coast line north or south of the two cliffs.",
    "for": [
     "reviewer"
    ],
@@ -183,6 +202,24 @@
    "outputs": {
     "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
     "labels.json": "aaa123408ee58e06520f08ac296a7385e1a4b364"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a3d736f55dad7edec4cdc0e1ad56f207f5f111cf",
+    "drawing.svg": "9c39bf26f218af595ac9bc12e241570c5b0aecce",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   },
+   "outputs": {
+    "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
+    "labels.json": "71058f41997c91462c841135747b592415380816"
    }
   }
  ]
