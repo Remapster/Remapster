@@ -423,9 +423,9 @@ impl Item {
     /// Puts its pictures around its place. `None` when one that it cannot do without is missing.
     fn lay_out(&mut self, sheet: &Sheet, scale: f32) -> Option<()> {
         if self.lines.is_empty() {
-            let icon = sheet.drawn(self.icon).or_else(|| sheet.drawn(EXIT_ART))?;
-            self.covers = icon.around([0.0; 2]);
-            self.sprites.push(sheet.sprite(self.icon, self.covers));
+            let icon = [self.icon, EXIT_ART].into_iter().find(|n| sheet.drawn(*n).is_some())?;
+            self.covers = sheet.drawn(icon)?.around([0.0; 2]);
+            self.sprites.push(sheet.sprite(icon, self.covers));
         }
         let [x, y] = PAD.map(|v| (v * scale).round());
         // What a plate adds on each side. It is the plate that is anchored, not the text on it.

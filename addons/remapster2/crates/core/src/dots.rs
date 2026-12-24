@@ -10,7 +10,6 @@ use crate::{
     state::{Crowd, Group, Kind, Layer, Layers, Name, Snapshot, World},
     view::View,
     work::MapId,
-    zones::Floor,
 };
 
 /// Without a new list for this many seconds, nobody knows where anybody is.
@@ -43,21 +42,22 @@ struct Dot {
     name: Name,
     layer: Layer,
     look: Icon,
-    floor: Floor,
+    /// The map that they are on, `None` while nobody knows.
+    on: Option<MapId>,
     from: World,
     to: World,
     watched: bool,
 }
 
-/// The view that the dots are drawn in.
+/// The view that the dots are drawn in. Always of the map that the player is on: nobody shows on another floor.
 pub struct Scene<'a> {
     pub view: &'a View,
     pub id: MapId,
     pub map: &'a pack::Map,
     pub layers: Layers,
     pub target: Option<u16>,
-    /// How high up the player is, on their own map only: there it says whether somebody is above them.
-    pub height: Option<f32>,
+    /// How high up the player is.
+    pub height: f32,
 }
 
 /// From the bottom to the top.
@@ -87,9 +87,6 @@ impl Dots {
             let old = self.old.binary_search_by_key(&s.index, |d| d.index).ok().map(|n| &self.old[n]);
             // The game uses an index again for somebody else.
             let old = old.filter(|d| d.name == s.name);
-            // The first floor that anybody knows of them counts at once.
-            let mut floor = old.map(|d| d.floor).filter(|f| f.id().is_some()).unwrap_or_default();
-            floor.see(crowd.number, crowd.zone, s.map, &in_index);
             let (layer, look) = match (s.group, s.kind) {
                 (Group::Party, _) => (Layer::Party, Icon::Member),
                 (Group::Alliance, _) => (Layer::Party, Icon::Ally),
@@ -99,9 +96,17 @@ impl Dots {
             };
             let before = old.map(|d| between(d.from, d.to, t));
             // Written so that nan jumps too.
-            let walked = before.filter(|b| (b.east - s.at.east).hypot(b.north - s.at.north) < JUMP);
+            let near = |b: &World| {
+                (b.east - s.at.east).hypot(b.north - s.at.north) < JUMP && (b.height - s.at.height).abs() < JUMP
+            };
+            let walked = before.filter(near);
+            // The game also says 0 when no floor is within reach, as during a jump. Without a map 0 it says nothing new.
+            let on = match s.map.map(|map| MapId { zone: crowd.zone, map }) {
+                Some(id) if id.map == 0 && !in_index(id) => walked.and_then(|_| old?.on),
+                on => on,
+            };
             let watched = self.watched.iter().any(|w| w.is(&s.name));
-            Dot { index: s.index, name: s.name, layer, look, floor, from: walked.unwrap_or(s.at), to: s.at, watched }
+            Dot { index: s.index, name: s.name, layer, look, on, from: walked.unwrap_or(s.at), to: s.at, watched }
         }));
         self.all.sort_unstable_by_key(|d| d.index);
         (self.number, self.zone) = (Some(crowd.number), crowd.zone);
@@ -137,7 +142,7 @@ impl Dots {
     /// Everybody who shows in a view, the target last, with their place on the screen: those on its map whose layer is on.
     fn shown<'a>(&'a self, s: &'a Scene) -> impl Iterator<Item = (&'a Dot, [f32; 2], f32)> {
         let t = self.gone();
-        self.all.iter().filter(|d| d.floor.id() == Some(s.id) && s.layers.has(d.layer)).filter_map(move |d| {
+        self.all.iter().filter(|d| d.on == Some(s.id) && s.layers.has(d.layer)).filter_map(move |d| {
             let at = between(d.from, d.to, t);
             Some((d, s.view.place(s.map.place(at)?), at.height))
         })
@@ -161,7 +166,7 @@ impl Dots {
                     }
                 }
                 p.icon(d.look, at, 0.0, WHITE);
-                let up = s.height.map_or(0.0, |h| height - h);
+                let up = height - s.height;
                 if up.abs() > HEIGHT {
                     let icon = if up > 0.0 { Icon::Above } else { Icon::Below };
                     let [dot, arrow] = [p.size(d.look), p.size(icon)];

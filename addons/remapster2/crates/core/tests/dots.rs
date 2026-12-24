@@ -75,10 +75,10 @@ fn someone(index: u16, kind: Kind, group: Group, east: f32, north: f32) -> Someo
 }
 
 #[test]
-fn a_floor_that_was_not_known_counts_at_once_and_another_when_two_lists_say_it() {
+fn who_is_on_another_floor_or_maybe_there_is_gone_at_once() {
     let mut p = Player::new(false);
     let mut one = someone(1, Kind::Npc, Group::None, 10.0, 0.0);
-    for (map, shows) in [(None, 0), (Some(0), 1), (Some(1), 1), (Some(0), 1), (Some(1), 1), (Some(1), 0)] {
+    for (map, shows) in [(None, 0), (Some(0), 1), (Some(1), 0), (Some(0), 1), (None, 0), (Some(7), 0)] {
         one.map = map;
         p.see(vec![one]);
         p.frames(12);
@@ -275,17 +275,18 @@ fn an_arrow_says_who_is_above_or_below() {
             assert_eq!(beside, Vec::from_iter(mark), "{height}");
         }
     }
-    // On a floor where the player is not, nobody knows what above means.
+}
+
+#[test]
+fn a_map_of_another_floor_shows_nobody() {
     let mut p = Player::new(true);
-    let up = Someone {
-        map: Some(1),
-        at: World { height: 30.0, ..Default::default() },
-        ..someone(1, Kind::Npc, Group::None, 0.0, 0.0)
-    };
+    let who = [0, 1].map(|map| Someone { map: Some(map), ..someone(map.into(), Kind::Player, Group::Party, 0.0, 0.0) });
+    p.now.target = Some(1);
+    p.know(&who);
+    assert_eq!(p.names(), ["dot-party"]);
     p.g.core.act(Action::Go(MapId { zone: 9, map: 1 }));
     p.frames(60);
-    p.know(&[up]);
-    assert_eq!(p.names(), ["dot-npc"]);
+    assert!(p.names().is_empty(), "{:?}", p.names());
 }
 
 #[test]

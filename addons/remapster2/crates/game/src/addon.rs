@@ -290,7 +290,7 @@ pub fn command(line: &str) {
             let view = if full == Some(true) { ViewKind::Full } else { ViewKind::Minimap };
             act(Action::ToggleLayer(view, layer));
         }
-        Command::Who(from) => WHO.store(from, Relaxed),
+        Command::Who(from) => WHO.store(from.max(1), Relaxed),
         Command::Stats => {
             stats::report().into_iter().for_each(|line| Line::Launcher.say(line));
             Line::Launcher.say(format!("Resets are seen on {} device(s).", hooks::watched()));
@@ -571,7 +571,7 @@ impl Session {
     /// Gives the core a new list of characters when it is time for one. See `crowd` for why this belongs at the end of the frame.
     fn look_around(&mut self, d: Device) {
         let start = Instant::now();
-        let mut table = Table::new(d).filter(|_| self.snapshot.visible);
+        let mut table = self.snapshot.visible.then(|| Table::new(d)).flatten();
         let game = table.as_mut().map(|t| (self.snapshot.zone, t));
         if self.watcher.look(self.started.elapsed().as_secs_f64(), game, &mut self.crowd) {
             self.core.crowd(&self.crowd);
@@ -592,7 +592,7 @@ impl Session {
         let [w, h] = renderer.screen;
         SCREEN.store(w << 16 | h, Relaxed);
         self.snapshot.mouse = mouse_place(renderer.screen);
-        self.snapshot.target = Table::new(d).filter(|_| self.snapshot.visible).and_then(|t| t.target());
+        self.snapshot.target = self.snapshot.visible.then(|| Table::new(d)).flatten().and_then(|t| t.target());
         #[cfg(feature = "standin")]
         crate::standin::note(&self.snapshot);
         while let Some(done) = self.done.receive() {

@@ -1,9 +1,10 @@
 //! Reads the characters near the player, and the player's target, from the game's own memory. Only reads. `people` decides who
 //! of them shows, and asks for the floors.
 //!
-//! All of it runs inside our hook on Present. That is the game's own thread in both launchers: the function of the game that runs
-//! one frame moves the characters and calls Present after that. (Windower's Lua has a thread of its own, so nothing there may
-//! read this.) So no character changes or goes away while we read.
+//! All of it runs inside our hooks on Direct3D: the list at Present, the target where the map is drawn. The game calls both on its
+//! own thread, in both launchers: the function that runs one frame of the game moves the characters, then draws, then calls
+//! Present. (Windower's Lua has a thread of its own, so nothing there may read this.) So no character changes or goes away while
+//! we read.
 use crate::{
     client::{self, People},
     d3d8::Device,
@@ -106,11 +107,8 @@ impl Game for Table {
         const { assert!(MONSTROSITY + 2 <= SIZE && FLAGS + 20 <= SIZE && NAME + 28 <= SIZE) };
         let c = self.place(index)?;
         // SAFETY: `place` gave a character, all of these lie within it and are aligned, and each is a number or an array of them.
-        // Its actor is null or an object that the game has made for it; the game's compass looks at the same two bytes of it, for
-        // the same characters, with no other check.
         unsafe {
             let [east, down, north]: [f32; 3] = read(c + AT);
-            let actor: usize = read(c + ACTOR);
             Some(Character {
                 id: read(c + ID),
                 name: read(c + NAME),
@@ -119,12 +117,18 @@ impl Game for Table {
                 made: read(c + MADE),
                 model: read(c + MODEL),
                 flags: read(c + FLAGS),
-                drawn: (actor != 0).then(|| read(actor + ACTOR_HIDDEN)),
+                actor: read(c + ACTOR),
                 status: read(c + STATUS),
                 spawn: read(c + SPAWN),
                 monstrosity: read(c + MONSTROSITY),
             })
         }
+    }
+
+    fn drawn(&self, c: &Character) -> Option<[u8; 2]> {
+        // SAFETY: `is_shown` asks only for a character that the game has in the world with a name to show. Its actor is null or
+        // the object that the game made for it, and the game's compass looks at the same two bytes, with no other check.
+        (c.actor != 0).then(|| unsafe { read(c.actor + ACTOR_HIDDEN) })
     }
 
     fn map_at(&mut self, at: World) -> Option<u8> {

@@ -784,11 +784,11 @@ static void test_people() {
     const size_t lines = launcher->chat.size();
     CHECK(lines == SHOWN + 1 && launcher->said("1 monster none") && lines <= 12, "\"rmap who\" lists them in %zu lines", lines);
 
-    // Up to another floor: the dot moves at once, and its map follows.
+    // Up to another floor: they are there at once, on no map until the game has said twice which one it is.
     characters[1].Movement.LocalPosition.Z = -120;
     all = next_list();
     g = find(all, 1);
-    CHECK(g && g->height == 120 && g->map == 1, "somebody goes up: %g, map %d", g ? g->height : 0, g ? g->map : 0);
+    CHECK(g && g->height == 120 && g->map == -1, "somebody goes up: %g, map %d", g ? g->height : 0, g ? g->map : 0);
     all = next_list();
     g = find(all, 1);
     CHECK(g && g->map == 9, "and the next list has the other map");

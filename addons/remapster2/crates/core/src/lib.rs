@@ -324,7 +324,7 @@ impl Core {
         }
         let (dot, mark) = (self.skin.sizes.dots * layout.scale, self.skin.sizes.markers * layout.scale);
         self.marks.draw(&mut picture, &view, id, layers, |at| layout.holds(at, mark / 2.0));
-        let scene = Scene { view: &view, id, map, layers, target: now.target, height: Some(now.at.height) };
+        let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
         self.dots.draw(&mut picture, &scene, |at| layout.holds(at, dot / 2.0));
         picture.icon(Icon::Arrow, view.middle, arrow, WHITE);
         let frame = Paint { tex: Tex::Frame, part: whole, color: WHITE, mask: None };
@@ -385,9 +385,8 @@ impl Core {
             window.cut(&mut self.hits.buttons);
             let mut picture = Pictures { list, clip: window.map, sheet };
             let here = player.filter(|(home, _)| home == id);
-            if let Some(map) = of(*id) {
-                let height = here.map(|_| now.at.height);
-                let scene = Scene { view, id: *id, map, layers, target: now.target, height };
+            if let Some(map) = of(*id).filter(|_| here.is_some()) {
+                let scene = Scene { view, id: *id, map, layers, target: now.target, height: now.at.height };
                 self.dots.draw(&mut picture, &scene, |at| window.near_map(at));
             }
             if let Some((_, Some(at))) = here {

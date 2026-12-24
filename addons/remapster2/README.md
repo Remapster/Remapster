@@ -68,9 +68,9 @@ The DLL stays loaded until the game closes, also after an unload. To try a new b
 
 | | |
 |---|---|
-| on the map | Everybody whom the game shows near you and who is on the map that you see. A small arrow beside a dot: more than 6 yalms above or below you. |
+| on the map | Everybody whom the game shows near you and who is on your own map. When the full map shows another floor, it has no dots. A small arrow beside a dot: more than 6 yalms above or below you. |
 | on the minimap's rim | Party members and your target, when they are farther away. Nobody else. |
-| gone | Whoever is on another floor, or not in the newest list. All of them, when no list came for a second. |
+| gone | Whoever is on another floor, or may be: a floor counts when the game has said it twice in a row. And whoever is not in the newest list. All of them, when no list came for a second. |
 | a watched name | A ring around a dot that shows without it. No sound, no message, no mark on the rim, no dot of its own. |
 
 The game's own memory says who is there, in the same way for both launchers. A character gets a dot only when the game shows it: `is_shown` in `game/src/people.rs` has each condition with its reason, and in doubt somebody is left out. If a new version of the game keeps its characters elsewhere, chat says so once and there are no dots.
@@ -113,6 +113,6 @@ Worker::new(Folders { maps, data }) -> Worker
 worker.step(&Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done>   // one piece of work; None: nothing to do
 ```
 
-For developers, `rmap who` lists whom the core got from the game: index, kind, group, distance, map and name, ten at a time. `rmap who 11` goes on from the eleventh. It says nothing about who was left out.
+For developers, `rmap who` lists the characters on your map that the core got from the game: index, kind, group, distance, map and name, ten at a time. `rmap who 11` goes on from the eleventh. It says nothing about who was left out, on another floor or hidden.
 
 After an upload the renderer sends the pixels' memory back to the tile thread, where `spare` hands it out again.

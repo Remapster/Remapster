@@ -59,7 +59,7 @@ pub struct Someone {
     pub kind: Kind,
     pub group: Group,
     pub at: World,
-    /// The game's number of the map they are on, `None` when it has none there or that is not known yet.
+    /// The game's number of the map they are on, `None` when it has none there or while there is any doubt: it counts at once.
     pub map: Option<u8>,
     pub name: Name,
 }
