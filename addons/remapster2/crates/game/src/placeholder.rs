@@ -33,6 +33,7 @@ pub struct Core {
     pending: VecDeque<Upload>,
     ready: bool,
     shown: bool,
+    visible: bool,
     zoomed: bool,
     turn: bool,
     on_top: bool,
@@ -40,8 +41,6 @@ pub struct Core {
     labels: Arc<ArtRequest>,
     labels_there: bool,
     full: Full,
-    full_shows: bool,
-    menu: bool,
     held: bool,
     hits: Hits,
     told_hits: Hits,
@@ -62,14 +61,13 @@ impl Core {
             pending: VecDeque::new(),
             ready: false,
             shown: true,
+            visible: false,
             zoomed: false,
             turn: true,
             on_top: false,
             labels: Arc::default(),
             labels_there: false,
             full: Full::Hidden,
-            full_shows: false,
-            menu: false,
             held: false,
             hits: Hits::default(),
             told_hits: Hits::default(),
@@ -95,12 +93,17 @@ impl Core {
     pub fn full_key(&self) -> Option<Chord> {
         Some(Chord { ctrl: false, alt: true, shift: false, key: Key::Letter(b'M') })
     }
-    pub fn on_top(&self) -> bool {
-        if self.full_shows { !self.menu } else { self.on_top }
+    fn full_shows(&self, s: &Snapshot) -> bool {
+        let open = self.full == Full::Pinned || (self.full == Full::Open && !s.menu_open);
+        self.ready && self.shown && s.visible && open
+    }
+    pub fn on_top(&self, s: &Snapshot) -> bool {
+        if self.full_shows(s) { !s.menu_open } else { self.on_top }
     }
     pub fn act(&mut self, a: Action) {
         crate::standin::note_action(a);
         match a {
+            Action::ToggleFull if !(self.visible && self.shown) => {}
             Action::ToggleFull if self.full == Full::Hidden => {
                 self.full = Full::Open;
                 self.ask_for_labels();
@@ -159,8 +162,8 @@ impl Core {
     pub fn frame(&mut self, seconds: f64, _screen: [u32; 2], s: &Snapshot, list: &mut DrawList) {
         list.clear();
         self.hits.clear();
+        self.visible = s.visible;
         self.ready |= list.uploads.is_empty() && self.pending.is_empty() && self.missing.is_empty();
-        self.menu = s.menu_open;
         self.frames += 1;
         if self.ready && self.turn && self.frames.is_multiple_of(40) {
             self.missing.push(key(self.frames / 40)); // another tile now and then, as when the player walks
@@ -168,13 +171,13 @@ impl Core {
         }
         list.uploads.extend(self.pending.drain(..self.pending.len().min(2)));
         let shows = self.ready && self.shown && s.visible;
-        let there = self.labels_there && self.pending.is_empty();
-        self.full_shows = shows && there && (self.full == Full::Pinned || (self.full == Full::Open && !s.menu_open));
         if !shows {
             return;
         }
-        if self.full_shows {
-            self.full_map(s.mouse, list);
+        self.hits.toggles = self.full_shows(s) || !s.menu_open;
+        if self.full_shows(s) {
+            let there = self.labels_there && self.pending.is_empty();
+            self.full_map(if there { Tex::Labels } else { Tex::Sheet }, s.mouse, list);
             return;
         }
         let area = area(BUTTON);
@@ -190,28 +193,21 @@ impl Core {
         quad(list, Tex::Sheet, None, BUTTON, 0.0, if self.zoomed { 0xFFFF_0000 } else { WHITE });
     }
 
-    fn full_map(&mut self, mouse: Option<[f32; 2]>, list: &mut DrawList) {
+    fn full_map(&mut self, tex: Tex, mouse: Option<[f32; 2]>, list: &mut DrawList) {
         self.hits.holds.push((Hold::Map, area(FULL)));
         (self.hits.ours, self.hits.full) = (Some(area(FULL)), self.full);
         for _ in 0..FULL_BATCHES {
-            quad(list, Tex::Labels, None, FULL, 0.0, WHITE);
+            quad(list, tex, None, FULL, 0.0, WHITE);
         }
         let first = list.vertices.len() as u32;
         let side = FULL.w / f32::from(FULL_SQUARES);
         for n in 0..FULL_SQUARES * FULL_SQUARES {
             let (x, y) = (f32::from(n % FULL_SQUARES), f32::from(n / FULL_SQUARES));
-            quad(
-                list,
-                Tex::Labels,
-                None,
-                Rect { x: FULL.x + x * side, y: FULL.y + y * side, w: side, h: side },
-                0.0,
-                WHITE,
-            );
+            quad(list, tex, None, Rect { x: FULL.x + x * side, y: FULL.y + y * side, w: side, h: side }, 0.0, WHITE);
         }
         // All of them in one batch.
         list.batches.truncate(FULL_BATCHES as usize);
-        list.batches.push(Batch { tex: Tex::Labels, mask: None, first, count: list.vertices.len() as u32 - first });
+        list.batches.push(Batch { tex, mask: None, first, count: list.vertices.len() as u32 - first });
         if let Some([x, y]) = mouse.filter(|m| area(FULL).has(*m)) {
             let color = if self.held { 0xFFFF_0000 } else { WHITE };
             quad(list, Tex::Sheet, None, Rect { x: x - 6.0, y: y - 6.0, w: 12.0, h: 12.0 }, 0.0, color);
@@ -260,7 +256,9 @@ impl Worker {
         }
         if wanted.labels.version != self.labels {
             self.labels = wanted.labels.version;
-            let sheet = picture(vec![], 2048, |_, _| 0xFF20_60A0); // the largest that there can be
+            let mut sheet = picture(vec![], 1024, |_, _| 0xFF20_60A0);
+            sheet.h = 512; // as large as real ones get
+            sheet.data.truncate(1024 * 512 * 4);
             return Some(Done::Labels { version: self.labels, sheet, places: vec![] });
         }
         let key = *wanted.tiles.get(usize::try_from(self.sent - wanted.received).ok()?)?;

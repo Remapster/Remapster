@@ -11,7 +11,7 @@ use windows_sys::Win32::{
         Diagnostics::Debug::ReadProcessMemory, LibraryLoader::*, Memory::*, SystemInformation::GetTickCount,
         Threading::*,
     },
-    UI::{Input::KeyboardAndMouse::*, WindowsAndMessaging::GetClientRect},
+    UI::{Input::KeyboardAndMouse::*, WindowsAndMessaging::*},
 };
 
 /// Keeps the DLL in memory until the game closes, whatever a launcher unloads: hooks, a thread or another addon may still
@@ -105,11 +105,28 @@ pub fn milliseconds() -> u32 {
     unsafe { GetTickCount() }
 }
 
+const MODIFIERS: [VIRTUAL_KEY; 3] = [VK_CONTROL, VK_MENU, VK_SHIFT];
+
 /// Whether Ctrl, Alt and Shift are down now. Asked for when it matters: whoever keeps count of their events is wrong after Alt+Tab,
 /// when another window gets the release.
-pub fn modifiers() -> [bool; 3] {
+pub fn modifiers_now() -> [bool; 3] {
     // SAFETY: takes any key code.
-    [VK_CONTROL, VK_MENU, VK_SHIFT].map(|key| unsafe { GetAsyncKeyState(key.into()) } < 0)
+    MODIFIERS.map(|key| unsafe { GetAsyncKeyState(key.into()) } < 0)
+}
+
+/// Whether they were down when the message came about that this thread handles. By now they can be up.
+pub fn modifiers_of_message() -> [bool; 3] {
+    // SAFETY: takes any key code.
+    MODIFIERS.map(|key| unsafe { GetKeyState(key.into()) } < 0)
+}
+
+/// Whether the left button is down now, the right one for who has swapped them.
+pub fn left_button() -> bool {
+    // SAFETY: both take any number. `GetAsyncKeyState` knows the buttons by their place on the mouse.
+    unsafe {
+        let button = if GetSystemMetrics(SM_SWAPBUTTON) != 0 { VK_RBUTTON } else { VK_LBUTTON };
+        GetAsyncKeyState(button.into()) < 0
+    }
 }
 
 /// Writes to a page that may be read-only.
