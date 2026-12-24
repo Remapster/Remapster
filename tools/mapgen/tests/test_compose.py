@@ -1051,6 +1051,63 @@ class ComposeTests(unittest.TestCase):
         line = by_id(root, 'farm')
         self.assertEqual((line.get('class'), line.get('mask')), ('rm-m-decoration', None))
 
+    def test_a_bridge_past_an_exit_fades_only_past_the_bank(self):
+        """235: the bridge to Bastok Mines ends in a wide head at the south bank, and the way goes on from there. Bridge,
+        bank and river keep their strength, though the river's shape runs on under the head; the way past it fades out."""
+        way = '<g id="context"><path id="way" class="rm-f-floor_built" d="M220,64 L248,64 L248,56 L270,56 L270,64 L290,64 L290,74 L270,74 L270,84 L248,84 L248,74 L220,74 Z"/></g>'
+        banks = ('<path id="north" class="rm-m-wall_built" d="M220,64 L248,64 L248,56 L270,56 L270,20"/>'
+                 '<path id="south" class="rm-m-wall_built" d="M220,74 L248,74 L248,84 L270,84 L270,120"/>')
+        river = '<path id="river" class="rm-f-water" d="M220,20 L270,20 L270,120 L220,120 Z"/>'
+        draw = PLAIN.replace('<g id="walls">', way + '<g id="walls">').replace('</g>\n</svg>', banks + '</g>\n</svg>')
+        root, water = self.fade_of(draw, river)
+        fade = by_id(root, 'rm-way-fade').find(f'{{{compose.NS["svg"]}}}image')
+        self.assertEqual([grey_at(fade, *p) for p in ((250, 70), (268, 58), (269.5, 85))], [255] * 3)       # head, corner, bank
+        self.assertTrue(30 < grey_at(fade, 279, 69) < 250)
+        self.assertLess(grey_at(fade, 289, 69), 5)
+        self.assertEqual([water(268, y) for y in (50, 54, 86, 90)], [255] * 4)
+        self.assertLess(water(245, 20.5), 60)                                    # its open end fades as before
+
+    def test_a_ledge_along_a_way_is_not_its_exit(self):
+        """112: the way to the Uleguerand Range runs along a ledge below it, behind a wall. Counted from there it was too
+        short to have sides and a fade."""
+        way = '<g id="context"><path id="way" class="rm-f-floor_built" d="M220,60 L228,60 L228,62 L220,62 Z"/></g>'
+        ledge = '<path id="ledge" class="rm-f-floor_built" d="M220,62 L224,62 L224,70 L220,70 Z"/>'
+        for wall in ('<path id="edge" class="rm-m-wall_built" d="M220,62 L224,62 L224,70"/>', ''):
+            draw = PLAIN.replace('<g id="walls">', way + '<g id="walls">').replace('</g>\n</svg>', wall + '</g>\n</svg>').replace(FLOOR, FLOOR + ledge)
+            draw = draw.replace(RING, '<path id="wall.out" class="rm-m-wall_built" d="M220,60 L220,20 L20,20 L20,120 L220,120 L220,70"/>')
+            root, _ = self.fade_of(draw)
+            self.assertEqual(by_id(root, 'rm-way-fade') is not None, bool(wall))
+            self.assertEqual(any((e.get('id') or '').startswith(('context.side', 'context.covered')) for e in root.iter()), bool(wall))
+
+    def test_a_room_has_a_floor(self):
+        """R-01, F-02: the cartographer draws only its outline, open at its doors; compose lays the floor under all drawn
+        floor, through the door to the street. None where the street's own floor is under the room, and none under gold."""
+        rooms = ('<g id="interiors"><path id="shop" class="rm-m-room" d="M100,20 L80,20 L80,2 L130,2 L130,20 L110,20"/>'
+                 '<path id="below" class="rm-m-room_below" d="M160,20 L150,20 L150,5 L190,5 L190,20 L170,20"/>'
+                 '<path id="stall" class="rm-m-room" d="M50,60 L40,60 L40,30 L90,30 L90,60 L60,60"/>'
+                 '<path id="nook" class="rm-m-detail" d="M60,2 L70,2"/></g>')
+        root, _ = self.fade_of(PLAIN.replace('<g id="walls">', rooms + '<g id="walls">'))
+        first = [e.get('id') for e in by_id(root, 'terrain.gen.walkable-L0')]
+        self.assertEqual(first[:2], ['shop.floor', 'below.floor'])
+        self.assertFalse([i for i in first if i and i.startswith(('stall', 'nook'))])
+        floor = by_id(root, 'shop.floor')
+        self.assertEqual(floor.get('class'), 'rm-f-floor_built')
+        area = SR.area_of([ring for ring in SR.element_rings(floor) if ring[1]])
+        self.assertTrue(area.covers(shapely.box(80.1, 2.1, 129.9, 19.9)))
+        self.assertTrue(area.covers(shapely.box(100.1, 19.9, 109.9, 20.9)))      # through the door
+        self.assertFalse(area.intersects(shapely.box(85, 20.1, 95, 21)))         # not through the wall
+        gold = '<path id="gold" class="rm-f-building rm-m-building" d="M78,0 L132,0 L132,22 L78,22 Z"/>'
+        root, _ = self.fade_of(PLAIN.replace('<g id="walls">', rooms + '<g id="walls">'), POND, landmarks=gold)
+        self.assertIsNone(by_id(root, 'shop.floor'))
+        self.assertIsNotNone(by_id(root, 'below.floor'))
+
+    def test_a_passage_between_two_rooms_is_shut_across_its_ends(self):
+        """245: two walls of unequal reach; joined nearest first, its floor was cut along a diagonal."""
+        el = compose.fragment('<path d="M10,0 L10,20 M20,12 L20,34"/>')[0]
+        self.assertAlmostEqual(compose.room_area(el).area, 210, delta=0.1)
+        many = [shapely.Point(x, y) for x in range(0, 200, 20) for y in (0, 3)]
+        self.assertEqual(sorted(map(sorted, compose.in_pairs(many))), [[i, i + 1] for i in range(0, 20, 2)])
+
     def test_a_scrap_of_context_is_no_way(self):
         root, _ = self.fade_of(PLAIN.replace('<g id="walls">', '<g id="context"><path class="rm-f-floor_built" '
                                              'd="M220,60 L224,60 L224,80 L220,80 Z"/></g><g id="walls">'))
