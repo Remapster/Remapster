@@ -47,6 +47,17 @@ class Pack(unittest.TestCase):
             'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None}],
             'markers': [{'kind': 'inn', 'x': 10, 'y': 20.25}]})
 
+    def test_names_of_zones(self):
+        # zone.json's first, then the old addon's comments. Nothing names 8, where the exit leads
+        self.repo.zone(9, m1={'same_as': '7/1'}, name=None)
+        self.repo.zone(10, name=None)
+        with open(os.path.join(self.repo.root, 'addons/remapster/metadata/world.json'), 'w', encoding='utf-8') as fh:
+            fh.write('[{ "zone": 7, }, // Other\n{ "zone": 10, }, // Dragon\'s Aery\n]')
+        atlas = self.repo.atlas()
+        files = pack.build(atlas, os.path.join(self.repo.root, 'composed'))
+        self.assertEqual(json.loads(files['index.json'])['names'], {'7': 'Z', '10': "Dragon's Aery"})
+        self.assertEqual(atlas.notes['zones without a name'], ['8', '9'])
+
     def test_what_it_does_not_take(self):
         for why, labels, more in (('has no priority', [text('exit', 'rm-mt-new')], {}), ('nothing says where', [text('exit.2')], {}),
                                   ('another frame', [], {'off_x': 0}), ('not format 1', [], {'format': 2})):

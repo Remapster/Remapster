@@ -8,7 +8,7 @@
 pub mod draw;
 mod full;
 pub mod input;
-mod labels;
+pub mod labels;
 mod layout;
 mod names;
 pub mod pack;
@@ -18,7 +18,7 @@ mod skin;
 pub mod state;
 pub mod swap;
 mod tiles;
-mod view;
+pub mod view;
 mod window;
 pub mod work;
 mod zones;

@@ -45,9 +45,9 @@ class Repo:
     def old(self, zone, *floors, **more):
         self.put(f'{OLD_ZONES}/{zone}.json', {'maps': list(floors), **more})
 
-    def zone(self, zone, **maps):
+    def zone(self, zone, name='Z', **maps):
         """maps: m1=3 is map 1, old floor 3; m1={...} are the marks of its entry."""
-        self.put(f'zones/{zone}/zone.json', {'zone': zone, 'name': 'Z', 'type': 'city', 'maps': [
+        self.put(f'zones/{zone}/zone.json', {'zone': zone, 'name': name, 'type': 'city', 'maps': [
             {'id': int(k[1:]), 'name': None, **({'remapster': None, **v} if isinstance(v, dict) else {'remapster': v})} for k, v in maps.items()]})
 
     def drawn(self, zone, i, at, old=1, off=(0, 0), labels=()):

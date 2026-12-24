@@ -34,6 +34,10 @@ pub struct Worker {
     index: Option<Arc<Index>>,
     /// The version of the art that was drawn last.
     art: u32,
+    /// The same for the names.
+    labels: u32,
+    /// The map whose data was sent last, while it is still wanted.
+    data: Option<MapId>,
     /// Maps that were read once: whether they can be drawn.
     good: BTreeMap<MapId, bool>,
     /// The map that is being drawn, by its file.
@@ -50,6 +54,8 @@ impl Worker {
             folders,
             index: None,
             art: 0,
+            labels: 0,
+            data: None,
             good: BTreeMap::new(),
             map: None,
             sent: 0,
@@ -72,6 +78,14 @@ impl Worker {
             self.art = wanted.art.version;
             return Some(art::draw(&wanted.art, &self.folders.data, &self.fonts));
         }
+        // A small file, and the names cannot be asked for without it.
+        if wanted.data != self.data {
+            self.data = wanted.data;
+            if let Some(map) = wanted.data {
+                let read = file(&index, map).map(|file| guarded(|| pack::data(&self.folders.maps, file)));
+                return Some(Done::Data(map, Arc::new(read.and_then(Result::ok).unwrap_or_default())));
+            }
+        }
         while self.on_the_way.len() as u64 > self.sent.saturating_sub(wanted.received) {
             self.on_the_way.pop_front();
         }
@@ -83,10 +97,18 @@ impl Worker {
         {
             return Some(bad);
         }
-        let key = *wanted
+        let next = wanted
             .tiles
             .iter()
-            .find(|key| self.good.get(&key.map) != Some(&false) && valid(key) && !self.on_the_way.contains(key))?;
+            .find(|key| self.good.get(&key.map) != Some(&false) && valid(key) && !self.on_the_way.contains(key));
+        // The map itself comes first, however coarse, then its names, then what makes it sharper.
+        if wanted.labels.version != self.labels && next.is_none_or(|key| key.level > 0) {
+            self.labels = wanted.labels.version;
+            if self.labels != 0 {
+                return Some(art::labels(&wanted.labels, &self.folders.data, &self.fonts));
+            }
+        }
+        let key = *next?;
         if let Some(bad) = self.load(&index, key.map) {
             return Some(bad);
         }
@@ -103,8 +125,7 @@ impl Worker {
 
     /// Makes `map` the current one, unless it cannot be drawn.
     fn load(&mut self, index: &Index, map: MapId) -> Option<Done> {
-        let file = index.zones.get(&map.zone).and_then(|z| z.maps.get(&map.map)).map(|m| &m.file);
-        let Some(file) = file else { return Some(self.bad(map)) };
+        let Some(file) = file(index, map) else { return Some(self.bad(map)) };
         if self.map.as_ref().is_none_or(|(current, _)| current != file) {
             // First, so that two maps are never in memory together.
             self.map = None;
@@ -116,7 +137,7 @@ impl Worker {
                 Ok(tree)
             });
             let Ok(tree) = read else { return Some(self.bad(map)) };
-            self.map = Some((file.clone(), tree));
+            self.map = Some((file.into(), tree));
         }
         self.good.insert(map, true);
         None
@@ -127,6 +148,10 @@ impl Worker {
         self.map = None;
         Done::NoMap(map)
     }
+}
+
+fn file(index: &Index, map: MapId) -> Option<&str> {
+    Some(&index.zones.get(&map.zone)?.maps.get(&map.map)?.file)
 }
 
 fn valid(key: &TileKey) -> bool {
