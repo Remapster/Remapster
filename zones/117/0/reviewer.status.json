@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "96be04435e58d2b6bfc5c3cf33286494ea9d7686",
+      "drawing.svg": "65a0e74da447c647b5a63270bece6cc4cedcfc75",
+      "labels.json": "a3f39e12b56ae4700061dd81e697bb86dda247ce",
+      "map.svg": "50e0991e9a4bd75af38f469a6df8ad9acee17f4d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-5/b3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The road goes dark between the ledges of the channel"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-11/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Mountain feet lie on walls"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+      "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+      "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+     },
+     "cartographer": {
+      "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+      "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+      "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+      "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+      "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+     },
+     "decorator": {
+      "drawing.svg": "65a0e74da447c647b5a63270bece6cc4cedcfc75",
+      "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+      "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+      "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+      "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+      "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}
