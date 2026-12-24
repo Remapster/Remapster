@@ -240,40 +240,11 @@ def write_refs():
         img.crop((x, y, x + w, y + h)).save(os.path.join(out, name + '.jpg'), quality=85)
 
 
-def wobble_path(t, pts, closed=True):
-    """Reference wobble: offset the line and vary its width with smooth noise, return a filled outline path."""
-    wb = t['wobble']
-    rnd = random.Random(1)
-
-    def noise(wavelength):
-        waves = [(rnd.uniform(0.6, 1.6), rnd.uniform(0, 2 * math.pi)) for _ in range(4)]
-        return lambda s: sum(math.sin(2 * math.pi * s / wavelength * f + p) for f, p in waves) / 4 * 2
-
-    off, wid = noise(wb['offset_wavelength_px']), noise(wb['width_wavelength_px'])
-    # resample every 2 px
-    dense, s_acc = [], 0.0
-    seq = pts + [pts[0]] if closed else pts
-    for (x0, y0), (x1, y1) in zip(seq, seq[1:]):
-        seg = math.hypot(x1 - x0, y1 - y0)
-        k = max(1, int(seg / 2))
-        for i in range(k):
-            dense.append((x0 + (x1 - x0) * i / k, y0 + (y1 - y0) * i / k, s_acc + seg * i / k))
-        s_acc += seg
-    left, right = [], []
-    for i, (x, y, s) in enumerate(dense):
-        xa, ya, _ = dense[i - 1]
-        xb, yb, _ = dense[(i + 1) % len(dense)]
-        dx, dy = xb - xa, yb - ya
-        ln = math.hypot(dx, dy) or 1
-        nx, ny = -dy / ln, dx / ln
-        o = wb['offset_amplitude_px'] * off(s)
-        half = (wb['width_min_px'] + (wb['width_max_px'] - wb['width_min_px']) * (wid(s) + 1) / 2) / 2
-        left.append((x + nx * (o + half), y + ny * (o + half)))
-        right.append((x + nx * (o - half), y + ny * (o - half)))
-
-    def d(ps):
-        return 'M' + ' L'.join('%.1f %.1f' % p for p in ps) + ' Z'
-    return d(left) + ' ' + d(right[::-1])
+def wobble_path(t, pts):
+    """A closed natural wall in px, as compose draws it (tools/mapgen/draw.py)."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    from tools.mapgen import draw
+    return draw.wobble_d(pts + pts[:1], {**t, 'units': {**t['units'], 'px_per_map_unit': 1}}, 1, step=2, closed=True)
 
 
 def blob(cx, cy, r, n=48, seed=3, rough=0.18):
@@ -364,7 +335,7 @@ def preview(t, css, symbols, patterns):
     pts2 = [(700, y + 30), (1000, y + 30), (1000, y + 110), (1100, y + 110), (1100, y + 210), (700, y + 210)]
     o.append('<path class="rm-f-floor_built rm-s-wall_built" d="%s" filter="url(#rm-ink-shadow)"/>' % pathd(pts2))
     o.append('<path class="rm-s-step" d="M760 %d L760 %d M780 %d L780 %d M800 %d L800 %d"/>' % ((y + 120, y + 190) * 3))
-    text(1160, y + 90, 'Left: field edge, wobbled, 3-5 px; the ground darkens softly toward it.', 'rm-t-door', 'font-size:24px')
+    text(1160, y + 90, 'Left: field edge, wobbled, 2.75-3 px; the ground darkens softly toward it.', 'rm-t-door', 'font-size:24px')
     text(1160, y + 125, 'Right: town or dungeon wall, straight 3 px, mitred; thin step lines inside.', 'rm-t-door', 'font-size:24px')
     text(1160, y + 160, 'Both carry the soft ink shadow (1, 2) px.', 'rm-t-door', 'font-size:24px')
     y += 260
