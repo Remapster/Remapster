@@ -335,7 +335,7 @@ def preview(t, css, symbols, patterns):
     pts2 = [(700, y + 30), (1000, y + 30), (1000, y + 110), (1100, y + 110), (1100, y + 210), (700, y + 210)]
     o.append('<path class="rm-f-floor_built rm-s-wall_built" d="%s" filter="url(#rm-ink-shadow)"/>' % pathd(pts2))
     o.append('<path class="rm-s-step" d="M760 %d L760 %d M780 %d L780 %d M800 %d L800 %d"/>' % ((y + 120, y + 190) * 3))
-    text(1160, y + 90, 'Left: field edge, wobbled, 2.75-3 px; the ground darkens softly toward it.', 'rm-t-door', 'font-size:24px')
+    text(1160, y + 90, 'Left: field edge, wobbled, 2.25-3 px; the ground darkens softly toward it.', 'rm-t-door', 'font-size:24px')
     text(1160, y + 125, 'Right: town or dungeon wall, straight 3 px, mitred; thin step lines inside.', 'rm-t-door', 'font-size:24px')
     text(1160, y + 160, 'Both carry the soft ink shadow (1, 2) px.', 'rm-t-door', 'font-size:24px')
     y += 260

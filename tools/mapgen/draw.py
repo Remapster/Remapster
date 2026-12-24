@@ -17,6 +17,7 @@ import numpy as np
 from scipy import ndimage
 
 STENCIL_DIR = 'assets/stencils'
+CAP = 7                      # points of the round end of an uneven line
 SYMBOL_RE = re.compile(r'<symbol\b.*?</symbol>', re.S)
 
 
@@ -66,19 +67,18 @@ def noise(rnd, wavelength, period=None):
     return lambda s: sum(math.sin(2 * math.pi * s / wavelength * f + p) for f, p in waves) / 4 * 2
 
 
-def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, taper=(False, False)):
-    """Filled outline (path d) of an open line, its corners rounded, offset and widened by seeded noise. Token values
-    are px at 2048. Its width stays within the tokens' least and most but where an end tapers, and the outline covers
-    the line as drawn, the straight edge of the floor (style guide W-01), to a fraction of a px. A `closed` line (its
-    last point is its first) becomes a band with no seam: an outer and an inner ring, one the other way round. `taper`: whether its
-    start and its end narrow to a point."""
+def wobble_line(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, taper=(False, False)):
+    """(points of its middle, half its width at each) of an open line, its corners rounded, offset and widened by seeded
+    noise; (None, None) for one with no length. Token values are px at 2048. Its width stays within the tokens' least and
+    most but where an end tapers, and it covers the line as drawn, the straight edge of the floor (style guide W-01), to
+    a fraction of a px. `closed`: its last point is its first. `taper`: whether its start and its end narrow to a point."""
     wb, k = tokens['wobble'], tokens['units']['px_per_map_unit']
     rnd = random.Random(seed)
     pts = np.array(coords, float)
     at = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]
     acc = float(at[-1])
     if not acc:
-        return ''
+        return None, None
     off, wid = (noise(rnd, wb[f'{n}_wavelength_px'] / k, acc if closed else None) for n in ('offset', 'width'))
     fine = step / 4                               # the curve is worked out this fine
     n = 4 * max(4 if closed else 1, round(acc / step))
@@ -116,9 +116,32 @@ def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, tape
     keep = np.arange(len(s)) % np.where(turn > 0.1, 1, np.where(turn > 0.04, 2, 4)) == 0
     keep[0] = True
     keep[-1] |= not closed
-    left, right = (middle + side * half[:, None])[keep], (middle - side * half[:, None])[keep]
-    rings = [left, right[::-1]] if closed else [np.concatenate([left, right[::-1]])]
+    return middle[keep], half[keep]
+
+
+def outline_d(middle, half, closed=False, taper=(False, False)):
+    """The filled outline (path d) of a line with this middle and half width (`wobble_line`), its ends round but where
+    they taper. A closed line becomes a band with no seam: an outer and an inner ring, one the other way round."""
+    d = np.roll(middle, -1, 0) - np.roll(middle, 1, 0)
+    if not closed:
+        d[0], d[-1] = middle[1] - middle[0], middle[-1] - middle[-2]
+    side = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(np.hypot(*d.T), 1e-9)[:, None]
+    left, right = middle + side * half[:, None], middle - side * half[:, None]
+    if closed:
+        rings = [left, right[::-1]]
+    else:
+        a = np.linspace(0, math.pi, CAP + 2)[1:-1, None]
+        cap = lambda p, u, r: p + r * (np.cos(a) * u + np.sin(a) * np.array([u[1], -u[0]]))         # from u's side round the end
+        none = np.zeros((0, 2))
+        rings = [np.concatenate([left, none if taper[1] else cap(middle[-1], side[-1], half[-1]),
+                                 right[::-1], none if taper[0] else cap(middle[0], -side[0], half[0])])]
     return ' '.join('M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in ring) + ' Z' for ring in rings)
+
+
+def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, taper=(False, False)):
+    """`wobble_line` as the path d of its outline."""
+    middle, half = wobble_line(coords, tokens, seed, width_scale, step, closed, taper)
+    return '' if middle is None else outline_d(middle, half, closed, taper)
 
 
 def taper_length(tokens, length):
@@ -177,7 +200,7 @@ def tapered(line, tokens, stroke, ends):
             left.append((p.x - dy / ln * w, p.y + dx / ln * w))
             right.append((p.x + dy / ln * w, p.y - dx / ln * w))
         tips.append('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in left + right[::-1]) + ' Z')
-    middle = substring(line, far if ends[0] else 0, line.length - (far if ends[1] else 0))
+    middle = substring(line, far - 0.05 if ends[0] else 0, line.length - (far - 0.05 if ends[1] else 0))      # no seam
     return lines_d([middle]), tips
 
 

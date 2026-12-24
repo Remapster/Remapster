@@ -16,8 +16,11 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
 - roads under the height tone, with a soft edge; the lines of what carries `data-unreached` at half their opacity; the
   two fades of the open sea (SPEC 39);
 - the token wobble on natural `rm-m-wall` lines in fields, and on every such line of an area-layout drawing;
-- the tapered ends of wall lines that end in the open (relief.open_ends);
-- the grid, and the labels with leaders and line breaks: the exit ornaments of zones/<zone>/<id>/ornaments.json plus the
+- the tapered ends of wall lines that end in the open (relief.open_ends), and what all lines need where they meet
+  (`drawn_lines`, joints.py, SPEC 40);
+- a line between treads that lie farther apart than the style guide says (`close_treads`), and the outline of the land as
+  a natural wall (`draw_coast`, `land_edges`);
+- the grid, on top of everything and multiplied, and the labels with leaders and line breaks: the exit ornaments of zones/<zone>/<id>/ornaments.json plus the
   agent's labels, which are written into its `generated` section with the rule `mapgen.agent`. An exit label in
   labels.json (the exit's id, type `exit`; agent-in seeds the missing ones, `exit_labels`) replaces the generated one
   on the map only: the ornament file keeps the generated one. The passage stubs stay.
@@ -70,6 +73,7 @@ from shapely.ops import nearest_points
 
 from . import draw as D
 from . import imgio
+from . import joints as J
 from . import layout as LY
 from . import made as MADE
 from . import osys
@@ -98,9 +102,9 @@ GEN_GROUPS = {
     'steps': ['slopes', 'stairs'],
     'buildings': ['blocks', 'doors', 'landmarks'],
     'decorations': ['stencils', 'decor'],
-    'grid': [],
     'labels': [],
     'ornaments': [],
+    'grid': [],
 }
 # drawing.svg group -> map.svg group (SPEC 11); `walls` goes to walls.gen.L<k> by the floor it bounds
 GROUP_MAP = {'context': 'terrain.gen.context', 'interiors': 'walls.gen.interiors',
@@ -131,6 +135,9 @@ BANK_SIDE, BANK_PART = 16.0, 3.0         # map units: a coast is a man-made bank
 BANK_CORNER, BANK_LONE = 6.0, 50.0       # at a right angle, or over a cut corner this long; a side of BANK_LONE is one by itself
 BANK_REST = 10.0                         # map units: what is shorter than this between banks, or at their end, belongs to them
 SEA_GAP, SEA_PART = 8.0, 1024.0          # map units, and their square (a grid cell): so far a bridge parts the sea, and so large is what it parts
+TREADS = 6.5, 16.0        # px of the 2048 map: two treads of a flight this far apart get a line between them; the guide says 4 to 6
+TREAD_TURN = 25.0         # degrees: how far neighbouring treads may be turned to one another
+LAND_NEAR = 1.5           # map units (6 px): gaps in the outline of the land that count as shut
 COAST_RIM = 4.0           # map units (16 px): water that comes this near the outer line of the grid has a coast, no bank
 SEA_GRID = 1024           # px: the grid of the sea's fades, which are wide and soft
 NO_SHORE = {'rm-m-ripple', 'rm-m-trail', 'rm-m-highlight', 'rm-m-grid', 'rm-m-leader'}      # lines that bound nothing
@@ -1309,15 +1316,8 @@ def hidden_ids(map_key, repo='.'):
     return set(load_settings(map_key, repo).get('hidden', []))
 
 
-def place_drawing(root, drawing, frame, tokens, walls_by_level, open_ends={}):
-    """Copy the drawing's groups into their map.svg groups. Elements with no id get <group>.<n>."""
-    field = frame['params']['theme_kind'] == 'field'
-    for gid, els in drawing.groups.items():
-        for n, el in enumerate(els):
-            if etree.QName(el).localname in ('desc', 'title'):
-                continue
-            if not el.get('id'):
-                el.set('id', f'{gid}.{n}')
+def place_drawing(root, drawing, tokens, walls_by_level, lines):
+    """Copy the drawing's groups into their map.svg groups, the walls as `lines` (`drawn_lines`) has them."""
     for k in drawing.levels:
         dest = by_id(root, f'terrain.gen.walkable-L{k}')
         for el in drawing.groups.get(f'floor-L{k}', []):
@@ -1331,7 +1331,7 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level, open_ends={}):
         for el, lns in walls_by_level.get(('all', k), []):
             if el.getparent() is not None and any(a.get('id') == 'walls-hidden' for a in el.iterancestors()):
                 continue
-            place_wall(root, el, lns, k, frame, tokens, field, drawing.px, open_ends)
+            place_wall(root, el, k, [ln for key, ln in lines.items() if key[0] == id(el)], tokens)
     by_id(root, 'walls.gen.hidden').attrib.update(HIDDEN_DASH)
     ctx = by_id(root, 'terrain.gen.context')
     if len(ctx):                               # the way on past the exits, faint (fills.context); its sides are not
@@ -1678,6 +1678,65 @@ def draw_coast(drawing, decor):
     return out
 
 
+def land_edges(decor, floor, drawing, coast):
+    """The outline of the land where no water lies at it, a cliff say, that the decorator drew as `decoration` lines (236):
+    a natural wall like the coast (style guide S-04). A line is one when the open outside lies along most of it on one
+    side, land shut in by it, the floor, the water and the other lines on its other side, and it is no closed shape.
+    So a line that parts two pieces of land is none, nor is one that stands alone. [(element, its lines)]."""
+    lines = []
+    for top in decor.get('decorations', []):
+        for el in top.iter():
+            if isinstance(el.tag, str) and etree.QName(el).localname in SR.SHAPES and cls_of(el) == ['rm-m-decoration'] \
+                    and not any(a.get('transform') for a in (el, *el.iterancestors())):
+                lns = SR.lines_of(SR.element_rings(el))
+                if lns and not any(ln.is_closed for ln in lns):
+                    lines.append((el, lns))
+    if not lines:
+        return []
+    ink = [ln for _, lns in lines + coast + drawing.lines('walls') for ln in lns]
+    solid = shapely.union_all([floor, water_of(decor), *(ln.buffer(LAND_NEAR / 2) for ln in ink)])
+    outside = shapely.union_all([p for p in polygons(box(-64, -64, 576, 576).difference(solid)) if p.bounds[0] <= -64])
+    inside = shapely.union_all([Polygon(r) for p in polygons(solid) for r in p.interiors])
+    out = []
+    for el, lns in lines:
+        long = sum(ln.length for ln in lns)
+        by = [sum(ln.intersection(g.buffer(LAND_NEAR)).length for ln in lns) / long for g in (outside, inside)]
+        if min(by) > 0.6:
+            el.set('class', 'rm-m-wall')
+            out.append((el, lns))
+    return out
+
+
+def close_treads(decor):
+    """Draws a line halfway between neighbouring treads of a flight that are farther apart than the style guide says
+    (F-08; `TREADS`), as in decor from before 2026-12-23. How many."""
+    treads = [(el, ln) for top in decor.get('stairs', []) for el in top.iter() if isinstance(el.tag, str)
+              and etree.QName(el).localname in SR.SHAPES for ln in SR.lines_of(SR.element_rings(el))
+              if not ln.is_closed and not any(a.get('transform') for a in (el, *el.iterancestors()))]
+    even = lambda ln: np.array([ln.interpolate(i / 8, normalized=True).coords[0] for i in range(9)])
+    pts, pairs = [even(ln) for _, ln in treads], {}
+    for i, a in enumerate(pts):
+        for j in range(i + 1, len(pts)):
+            b = pts[j] if (pts[j][-1] - pts[j][0]) @ (a[-1] - a[0]) >= 0 else pts[j][::-1]
+            u, v = J._unit(a[-1] - a[0]), J._unit(b[-1] - b[0])
+            way = (b - a).mean(0)
+            off = abs(way @ np.array([-u[1], u[0]]))             # px across the treads, and how far one has slid along them
+            if TREADS[0] / 4 <= off <= TREADS[1] / 4 and u @ v >= math.cos(math.radians(TREAD_TURN)) \
+                    and abs(way @ u) < min(treads[i][1].length, treads[j][1].length) / 2:
+                pairs[i, j] = (a + b) / 2
+    n = 0
+    for (i, j), mid in pairs.items():
+        line = LineString(mid)
+        if any(LineString(p).distance(line.interpolate(0.5, normalized=True)) < TREADS[0] / 8 for p in pts):
+            continue                              # another tread lies between the two
+        el = treads[i][0]
+        new = etree.Element(f'{SVG}path', id=f'{el.get("id") or "tread"}.half{n}', d=D.lines_d([line if len(treads[i][1].coords) > 2 or len(treads[j][1].coords) > 2 else LineString([mid[0], mid[-1]])]))
+        new.set('class', 'rm-m-stair')
+        put_after(decor['stairs'], el, new)
+        n += 1
+    return n
+
+
 def coast_ends(walls, tapers, decor):
     """The ids of the lines that end in the open at the shore of the open sea: they fade there with it."""
     sea = open_sea(water_of(decor))
@@ -1913,14 +1972,15 @@ def place_rooms_below(dest):
     below = [el for el in dest if 'rm-m-room_below' in cls_of(el)]
     if not below:
         return
-    upper = shapely.union_all([room_area(el) for el in dest if 'rm-m-detail' in cls_of(el)]).buffer(-ROOM_EDGE)
+    upper = shapely.union_all([room_area(el) for el in dest if 'rm-m-room' in cls_of(el)]).buffer(-ROOM_EDGE)
     for el in below:
         lines = shapely.union_all(SR.lines_of(SR.element_rings(el)))
         parts = []
-        for cls, g in (('rm-m-detail', lines.difference(upper)), ('rm-m-room_below', lines.intersection(upper))):
+        for cls, g in (('rm-m-room', lines.difference(upper)), ('rm-m-room_below', lines.intersection(upper))):
             g = [ln for ln in shapely.get_parts(shapely.line_merge(g)) if ln.length > 0] if g.length else []
             if g:
-                parts.append(f'<path class="{cls}" d="{D.lines_d(g)}"/>')
+                cap = ' style="stroke-linecap:round"' if cls == 'rm-m-room' else ''        # its ends lie inside other lines
+                parts.append(f'<path class="{cls}" d="{D.lines_d(g)}"{cap}/>')
         named(el, ''.join(parts))
 
 
@@ -1955,56 +2015,129 @@ def banks(ln):
     return [([pts[g[0]]] + [pts[i + 1] for i in g], key) for key, g in out]
 
 
-def uneven(el, lns, frame, tokens, open_ends):
-    """Turns the decorator's line `el` into the filled outline of a natural wall (`place_wall`), in its place; its
-    man-made banks into a built wall, `<id>.bank`, which is
-    returned to go after it."""
-    seed = D.wobble_seed(frame, el.get('id') or 'coast')
-    d, straight = [], []
-    for i, ln in enumerate(lns):
-        free, parts = open_ends.get((id(el), i), (False, False)), banks(ln)
-        for n, (pts, built) in enumerate(parts):
-            ends = free[0] and n == 0, free[1] and n == len(parts) - 1
-            if built:
-                line, tips = D.tapered(LineString(pts), tokens, 'wall_built', ends)
-                straight.append(line)
-                d += tips
-            else:
-                d.append(D.wobble_d(pts, tokens, f'{seed}.{i}' + (f'.{n}' if n else ''), closed=len(parts) == 1 and ln.is_closed, taper=ends))
+def redraw(el, d, cls='rm-f-ink', style=None):
+    """Turns a shape into a path."""
     for a in ('points', 'x', 'y', 'width', 'height', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'transform', 'fill-rule'):
         el.attrib.pop(a, None)
     el.tag = f'{SVG}path'
-    el.set('class', 'rm-f-ink')
-    el.set('d', ' '.join(d))
-    if straight:
-        return etree.fromstring(D.path(f'{el.get("id") or "coast"}.bank', 'rm-m-wall_built', ' '.join(straight)).replace('<path', f'<path xmlns="{SVG[1:-1]}"', 1))
+    el.set('class', cls)
+    el.set('d', d)
+    if style:
+        el.set('style', ';'.join(x for x in (el.get('style', '').strip(';'), style) if x))
 
 
-def place_wall(root, el, lns, k, frame, tokens, field, px=False, open_ends={}):
-    """A wall into walls.gen.L<k>, its open ends (`open_ends`: {(id of the element, number of the line): (start, end)}) tapered; natural walls in fields as the token wobble (a filled outline), which keeps the
-    wall's name and area. In the area layout (`px`) the class alone decides, whatever the kind of map (SPEC 25), and a
-    closed shape wobbles with no seam."""
-    dest = by_id(root, f'walls.gen.L{k}')
-    if (field or px) and 'rm-m-wall' in cls_of(el) and lns:
-        seed = D.wobble_seed(frame, el.get('id'))
-        d = ' '.join(D.wobble_d(list(ln.coords), tokens, f'{seed}.{i}', closed=px and ln.is_closed,
-                                taper=open_ends.get((id(el), i), (False, False))) for i, ln in enumerate(lns))
-        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached') if px and el.get(a) is not None)
-        for e in fragment(D.band(el.get('id'), d, names)):
-            dest.append(e)
-    elif any((id(el), i) in open_ends for i in range(len(lns))):
-        kind = next(c for c in cls_of(el) if c.startswith('rm-m-wall'))[len('rm-m-'):]
-        lines, points = [], []
+def straight(lines, tokens):
+    """(path d of the stroke, its style, path d of what is filled, path d of the corners) of the straight `lines` of one
+    element, as joints.plan set their ends: round where they meet another line, tapered in the open, else as their class
+    has it."""
+    main, fill, corners = [], [], []
+    caps = {c for ln in lines if not ln.closed for c in ln.cap}
+    token = tokens['strokes'][lines[0].stroke]['cap']
+    alike = 'round' if caps == {'round'} else token if caps <= {'square', ''} else None
+    for ln in lines:
+        pts = [tuple(p) for p in ln.pts]
+        corners += ln.corners
+        if not ln.closed and alike is None:       # no two caps on one stroke: they are drawn on their own
+            for side in (0, 1):
+                p, r = pts[-side], ln.wide
+                if ln.cap[side] == 'round':
+                    fill.append(f'M{p[0] - r:.3f},{p[1]:.3f} a{r:g},{r:g} 0 1 0 {2 * r:g},0 a{r:g},{r:g} 0 1 0 {-2 * r:g},0 Z')
+                elif ln.cap[side] == 'square' and token == 'square':
+                    pts[-side] = tuple(np.array(p) + J._out(pts, side, 0.5) * r)
+        if any(ln.taper):
+            d, tips = D.tapered(LineString(pts), tokens, ln.stroke, ln.taper)
+            main.append(d)
+            fill += tips
+        else:
+            main.append('M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in (pts[:-1] if ln.closed else pts)) + (' Z' if ln.closed else ''))
+    bends = ' '.join('M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in c) for c in corners)
+    return ' '.join(main), None if alike == token else f'stroke-linecap:{alike or "butt"}', ' '.join(fill), bends
+
+
+def drawn_lines(drawing, decor, coast, land, tapers, frame, tokens):
+    """{(id of an element, number of its line, number of the part): joints.Line} of every line in ink: walls, coasts, the
+    outline of the land, rooms and buildings, brought together where they meet. A coast's part is a stretch of `banks`."""
+    field = frame['params']['theme_kind'] == 'field' or drawing.px
+    out = []
+    for el, lns in drawing.lines('walls'):
+        stroke = next((c[len('rm-m-'):] for c in cls_of(el) if c.startswith('rm-m-wall')), None)
+        if stroke:
+            seed = D.wobble_seed(frame, el.get('id')) if stroke == 'wall' and field else None
+            out += [J.Line((id(el), i, 0), ln.coords, stroke, tokens, seed and f'{seed}.{i}', tapers.get((id(el), i), (False, False)))
+                    for i, ln in enumerate(lns)]
+    for el, lns in coast + land:
+        seed = D.wobble_seed(frame, el.get('id') or 'coast')
         for i, ln in enumerate(lns):
-            line, tips = D.tapered(ln, tokens, kind, open_ends.get((id(el), i), (False, False)))
-            lines.append(line)
-            points += tips
-        names = ''.join(f' {a}={quoteattr(v)}' for a, v in el.attrib.items() if a.startswith('data-'))
-        for e in fragment(f'<g id={quoteattr(el.get("id"))}{names}><path class={quoteattr(el.get("class"))} d="{" ".join(lines)}"/>'
-                          f'<path class="rm-f-ink" d="{" ".join(points)}"/></g>'):
-            dest.append(e)
+            free, parts = tapers.get((id(el), i), (False, False)), banks(ln) if (el, lns) in coast else [(ln.coords, False)]
+            out += [J.Line((id(el), i, n), pts, 'wall_built' if built else 'wall', tokens,
+                           None if built else f'{seed}.{i}' + (f'.{n}' if n else ''), (free[0] and n == 0, free[1] and n == len(parts) - 1))
+                    for n, (pts, built) in enumerate(parts)]
+    shapes = [el for g in ('interiors', 'buildings') for el, _ in drawing.lines(g)]
+    shapes += [e for g in ('landmarks', 'decorations') for top in decor.get(g, []) for e in top.iter()
+               if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES]
+    for el in shapes:
+        stroke = next((c[len('rm-m-'):] for c in cls_of(el) if c in ('rm-m-room', 'rm-m-room_below', 'rm-m-building')), None)
+        if stroke and not any(a.get('transform') for a in (el, *el.iterancestors())):
+            out += [J.Line((id(el), i, 0), ln.coords, stroke, tokens) for i, ln in enumerate(SR.lines_of(SR.element_rings(el)))]
+    done = J.plan(out, tokens)
+    ours = {id(el) for el, _ in coast + land}
+    for el in shapes:                             # rooms and buildings are drawn from their elements
+        mine = [ln for key, ln in done.items() if key[0] == id(el)] if id(el) not in ours else []
+        if not any(ln.moved or 'round' in ln.cap for ln in mine):
+            continue
+        d, style, fill, bends = straight(mine, tokens)
+        redraw(el, d, el.get('class'), style)
+        if 'rm-m-room_below' in cls_of(el):       # place_rooms_below takes it apart
+            continue
+        extra = [(fill, 'rm-f-ink', None), (bends, el.get('class'), 'stroke-linecap:butt')]
+        for n, (d, cls, style) in enumerate(e for e in extra if e[0]):
+            new = etree.Element(f'{SVG}path', id=f'{el.get("id") or "line"}.joint{n or ""}', d=d)
+            new.set('class', ' '.join(c for c in cls.split() if not c.startswith('rm-f-') or c == 'rm-f-ink'))
+            if style:
+                new.set('style', style)
+            if el.getparent() is not None and any(el.getparent() is t for t in (*sum(drawing.groups.values(), []), *sum(decor.values(), []))):
+                el.addnext(new)
+            else:
+                tops = next(t for t in (*drawing.groups.values(), *decor.values()) if any(e is el for e in t))
+                put_after(tops, el, new)
+    return done
+
+
+def uneven(el, lines, tokens):
+    """Turns the decorator's line `el` into the filled outline of a natural wall, in its place; its man-made banks into a
+    built wall, `<id>.bank`, which is returned to go after it."""
+    ways = [ln for ln in lines if ln.uneven is None]
+    d = [D.outline_d(ln.middle, ln.half, ln.closed, ln.taper) for ln in lines if ln.uneven is not None]
+    main, style, fill, bends = straight(ways, tokens) if ways else ('', None, '', '')
+    redraw(el, ' '.join(d + [fill] * bool(fill)))
+    if ways:
+        bank = etree.Element(f'{SVG}path', id=f'{el.get("id") or "coast"}.bank', d=f'{main} {bends}'.strip())
+        bank.set('class', 'rm-m-wall_built')
+        if style:
+            bank.set('style', style)
+        return bank
+
+
+def place_wall(root, el, k, lines, tokens):
+    """A wall into walls.gen.L<k>, its `lines` as joints.plan left them: natural ones as the token wobble (a filled
+    outline), which keeps the wall's name and area, others as strokes, with what they need at their ends."""
+    dest = by_id(root, f'walls.gen.L{k}')
+    names = ''.join(f' {a}={quoteattr(v)}' for a, v in el.attrib.items() if a.startswith('data-'))
+    if lines and all(ln.uneven is not None for ln in lines):
+        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached') if el.get(a) is not None)
+        new = D.band(el.get('id'), ' '.join(D.outline_d(ln.middle, ln.half, ln.closed, ln.taper) for ln in lines), names)
+    elif any(ln.moved or any(ln.taper) or 'round' in ln.cap for ln in lines):
+        d, style, fill, bends = straight([ln for ln in lines if ln.uneven is None], tokens)
+        cls, style = quoteattr(el.get('class')), f' style="{style}"' if style else ''
+        new = f'<g id={quoteattr(el.get("id"))}{names}><path class={cls} d="{d}"{style}/>'
+        new += f'<path class="rm-f-ink" d="{fill}"/>' if fill else ''
+        new += f'<path class={cls} style="stroke-linecap:butt" d="{bends}"/>' if bends else ''
+        new += '</g>'
     else:
         dest.append(copy.deepcopy(el))
+        return
+    for e in fragment(new):
+        dest.append(e)
 
 
 def walls_index(drawing, Y):
@@ -2260,8 +2393,16 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             dest.append(e)
 
     add('paper.gen.fill', '<rect id="paper.fill" class="rm-f-paper" x="0" y="0" width="512" height="512"/>')
+    for gid, els in drawing.groups.items():
+        for n, el in enumerate(els):
+            if etree.QName(el).localname not in ('desc', 'title') and not el.get('id'):
+                el.set('id', f'{gid}.{n}')
+    for el, _ in drawing.lines('interiors'):      # a room's outline, by its older class
+        el.set('class', ' '.join('rm-m-room' if c == 'rm-m-detail' else c for c in cls_of(el)))
+    treads = close_treads(decor)
     coast = draw_coast(drawing, decor)
-    shore = {id(el) for el, _ in coast}
+    land = land_edges(decor, floor_all, drawing, coast)
+    shore = {id(el) for el, _ in coast + land}
     others = [ln for g in ('walls-hidden', 'interiors', 'buildings') for _, lns in drawing.lines(g) for ln in lns] + way_sides
     others += [ln for g, els in decor.items() if g not in ('decorations', 'stairs') for el in els for sub in el.iter()
                if isinstance(sub.tag, str) and id(sub) not in shore and etree.QName(sub).localname in SR.SHAPES
@@ -2269,10 +2410,11 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     beside = [ln for el in decor.get('decorations', []) for sub in el.iter() if isinstance(sub.tag, str) and id(sub) not in shore      # kerbs, garden edges
               and etree.QName(sub).localname in SR.SHAPES and any(c.startswith('rm-m-') for c in cls_of(sub))
               for ln in SR.lines_of(SR.element_rings(sub))]
-    tapers = RL.open_ends(drawing.lines('walls') + coast, others, floor_all, frame, tokens, beside)
-    place_drawing(root, drawing, frame, tokens, walls, tapers)
-    for el, lns in coast:
-        bank = uneven(el, lns, frame, tokens, tapers)
+    tapers = RL.open_ends(drawing.lines('walls') + coast + land, others, floor_all, frame, tokens, beside)
+    lines = drawn_lines(drawing, decor, coast, land, tapers, frame, tokens)
+    place_drawing(root, drawing, tokens, walls, lines)
+    for el, _ in coast + land:
+        bank = uneven(el, [ln for key, ln in lines.items() if key[0] == id(el)], tokens)
         if bank is not None:
             put_after(next(els for els in decor.values() if any(el is e for top in els for e in top.iter())), el, bank)
     place_decor(root, decor)
@@ -2347,7 +2489,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:
