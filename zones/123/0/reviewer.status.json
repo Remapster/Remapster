@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -135,6 +135,24 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "feedback changed since the last loop",
+   "new_remarks": [
+    "decorator:no-palms",
+    "decorator:woods"
+   ],
+   "rounds": [],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator"
+   ]
   }
  ],
  "history": [
@@ -157,6 +175,11 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: feedback changed since the last loop; first the decorator"
   }
  ]
 }

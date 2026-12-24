@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c188c04e0451d1e704f5eda918c7bf235e44e92f",
+    "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+    "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+    "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+    "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+    "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+    "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "rivers-beyond-floor",
-   "text": "The river east of Gemini Falls and the two streams west of Hidden Valley have no surface in the data. They follow the game map, moved slightly to meet the pools. Two covered ways at Gemini Falls cross the river bed, so the river stops beside them.",
    "applies_to": {
     "box": [
      1433,
@@ -52,6 +69,8 @@
      892
     ]
    },
+   "id": "rivers-beyond-floor",
+   "text": "The river east of Gemini Falls and the two streams west of Hidden Valley have no surface in the data. They follow the game map, moved slightly to meet the pools. Two covered ways at Gemini Falls cross the river bed, so the river stops beside them.",
    "for": [
     "reviewer",
     "cartographer"
@@ -61,8 +80,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "exit-labels-moved",
-   "text": "The game map prints one Yhoator Jungle at (1404, 1220) with four arrows. Here each pair of exits within 160 px shares a label; the second arrow of each pair is a shape in decor.svg (arrow.yhoator-2, arrow.yhoator-4), as a label holds only one. Ifrit's Cauldron and Sea Serpent Grotto are exits the game map does not name. Ifrit's Cauldron turns east, because Mount Yuhtunga stands north of it. The label of the two north exits is wrapped, as on the game map, because the new terrace south of Gemini Falls lies where its single line was.",
    "applies_to": {
     "box": [
      1220,
@@ -71,6 +88,8 @@
      1465
     ]
    },
+   "id": "exit-labels-moved",
+   "text": "The game map prints one Yhoator Jungle at (1404, 1220) with four arrows. Here each pair of exits within 160 px shares a label; the second arrow of each pair is a shape in decor.svg (arrow.yhoator-2, arrow.yhoator-4), as a label holds only one. Ifrit's Cauldron and Sea Serpent Grotto are exits the game map does not name. Ifrit's Cauldron turns east, because Mount Yuhtunga stands north of it. The label of the two north exits stands south of the wood by Gemini Falls, so that this wood is whole.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +98,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "outpost-symbol",
-   "text": "The game map marks the outpost with a red square, a colour the classes do not have. A hut stands on the palisade south of the floor instead, so that it hides no floor.",
    "applies_to": {
     "box": [
      880,
@@ -89,6 +106,8 @@
      1460
     ]
    },
+   "id": "outpost-symbol",
+   "text": "The game map marks the outpost with a red square, a colour the classes do not have. A hut stands on the palisade south of the floor instead, so that it hides no floor.",
    "for": [
     "reviewer"
    ],
@@ -97,8 +116,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ledges-one-way",
-   "text": "The three long ledges (ledge-19, ledge-20, ledge-21) fall 12 to 17 yalms. Nothing here says whether people can jump down, so they have no one-way arrow.",
    "applies_to": {
     "box": [
      717,
@@ -107,6 +124,8 @@
      1462
     ]
    },
+   "id": "ledges-one-way",
+   "text": "The three long ledges (ledge-19, ledge-20, ledge-21) fall 12 to 17 yalms. Nothing here says whether people can jump down, so they have no one-way arrow.",
    "for": [
     "reviewer",
     "cartographer"
@@ -116,14 +135,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "hidden-valley-leader",
-   "text": "svgq leaders says the leader of Hidden Valley crosses canopy-s1 and canopy-s2. It measures the square frames of the trees; the drawn crowns stay about 3 px clear.",
+   "id": "palms-left-out",
+   "text": "The game map has eight palms in the maze. They are left out on purpose, as remark no-palms asks, and nothing stands in their place.",
    "applies_to": {
     "box": [
-     534,
-     1420,
-     790,
-     1600
+     710,
+     870,
+     1170,
+     1480
     ]
    },
    "for": [
@@ -167,6 +186,24 @@
    "outputs": {
     "decor.svg": "881eb16dbe03661dc1c899066baea08cb7ccb900",
     "labels.json": "df2dbc927efbc6904218e93107675e6dec2ff1a4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c188c04e0451d1e704f5eda918c7bf235e44e92f",
+    "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+    "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+    "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+    "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+    "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+    "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+   },
+   "outputs": {
+    "decor.svg": "ee5c595405e8bef1e21f54e7bc81c213530b0160",
+    "labels.json": "3a961843f680e7b37c7894217597ac603f0006ef"
    }
   }
  ]

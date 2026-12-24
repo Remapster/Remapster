@@ -8,25 +8,25 @@
     ]
    },
    "arrow": {
-    "angle": 19.3,
+    "angle": 62.0,
     "gap": 4,
-    "length": 38
+    "length": 132
    },
    "id": "exit.zone_line:z3f4",
    "label": {
     "align": "left",
     "offset": [
-     48,
-     19
+     46,
+     149
     ],
     "text": "Yhoator Jungle",
     "valign": "middle",
-    "wrap": 170
+    "wrap": 320
    },
    "link": {
     "zone": 124
    },
-   "note": "exits.json: the exit label compose generates (rid:z3f4>z3g1, z3f6>z3g3); gamemap: printed at (1404, 1220); one name for the exits at y 1008 and 1072, moved up beside their arrows; wrapped as on the game map, to stay clear of the terrace south of Gemini Falls",
+   "note": "exits.json: the exit label compose generates (rid:z3f4>z3g1, z3f6>z3g3); gamemap: printed at (1404, 1220); one name for the exits at y 1008 and 1072, south of the wood by Gemini Falls, nearer to where the game map prints it",
    "style": "label.exit",
    "type": "exit"
   },
@@ -151,41 +151,40 @@
    "type": "exit"
   },
   {
-   "id": "mount-yuhtunga",
-   "type": "relief_name",
    "anchor": {
     "map": [
      1471,
      416
     ]
    },
+   "id": "mount-yuhtunga",
    "label": {
-    "text": "Mount Yuhtunga",
+    "align": "center",
     "offset": [
      0,
      0
     ],
-    "align": "center",
+    "text": "Mount Yuhtunga",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1471, 451), on a grid line; moved up between the lines"
+   "note": "gamemap: printed at (1471, 451), on a grid line; moved up between the lines",
+   "type": "relief_name"
   },
   {
-   "id": "gemini-falls",
-   "type": "water_name",
    "anchor": {
     "map": [
      1458,
      862
     ]
    },
+   "id": "gemini-falls",
    "label": {
-    "text": "Gemini Falls",
+    "align": "left",
     "offset": [
      168,
      -126
     ],
-    "align": "left",
+    "text": "Gemini Falls",
     "valign": "middle"
    },
    "leader": {
@@ -202,24 +201,24 @@
     "shape": "straight",
     "start": "none"
    },
-   "note": "gamemap: printed at (1751, 735)"
+   "note": "gamemap: printed at (1751, 735)",
+   "type": "water_name"
   },
   {
-   "id": "hidden-valley",
-   "type": "region",
    "anchor": {
     "map": [
      735,
      1424
     ]
    },
+   "id": "hidden-valley",
    "label": {
-    "text": "Hidden Valley",
+    "align": "right",
     "offset": [
      -203,
      156
     ],
-    "align": "right",
+    "text": "Hidden Valley",
     "valign": "middle"
    },
    "leader": {
@@ -232,24 +231,24 @@
     "shape": "elbow",
     "start": "none"
    },
-   "note": "gamemap: printed at (391, 1580)"
+   "note": "gamemap: printed at (391, 1580)",
+   "type": "region"
   },
   {
-   "id": "outpost",
-   "type": "building",
    "anchor": {
     "map": [
      897,
      1460
     ]
    },
+   "id": "outpost",
    "label": {
-    "text": "Outpost",
+    "align": "left",
     "offset": [
      46,
      176
     ],
-    "align": "left",
+    "text": "Outpost",
     "valign": "middle"
    },
    "leader": {
@@ -262,7 +261,8 @@
     "shape": "elbow",
     "start": "none"
    },
-   "note": "gamemap: printed at (1018, 1640)"
+   "note": "gamemap: printed at (1018, 1640)",
+   "type": "building"
   }
  ],
  "units": "px"

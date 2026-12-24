@@ -1,22 +1,22 @@
-# Decorator report, 123/0 Yuhtunga Jungle, r1
+# Decorator report, 123/0 Yuhtunga Jungle, r0 of the new run
 
 ## This round
 
-- **F002:** both pools have their thin edge all round. The river and the stream beyond the wall are shapes of their own.
-- **F006:** six more trees south of Hidden Valley, and its leader moved 9 px west. The covered ways leave no room for more without crowding.
-- **New terrace south of Gemini Falls:** it lay under the label Yhoator Jungle of the two north exits. The label is wrapped in two lines and stands west of it; its two arrows are shorter.
+- **no-palms:** all seven palms are out. Nothing stands in their place, so the middle of the maze is plain paper there.
+- **woods:** all single trees are out. The woods are 15 areas (`rm-s-wood`, canopy), traced from the tree belts of the game map, about where the single trees stood. compose fills them and keeps clear of floor, covered ways, water, labels and arrows.
+- **Label Yhoator Jungle of the two north exits:** it lay where the game map has the wood south-west of Gemini Falls. It now stands south of that wood, on one line, nearer to its printed place. Its two arrows are longer.
 
 ## The map as a whole
 
-- **Water:** the pools and streams of Gemini Falls and Hidden Valley follow the data. The river east of the falls and the two western streams follow the game map; the data has no surface there. Connected water has the river colour, single pools the pond colour.
-- **Landmarks:** Mount Yuhtunga is drawn by hand after the game map, a little higher so that the way to Ifrit's Cauldron stays clear. Two arcs mark the falls. A hut marks the outpost.
-- **Trees:** jungle trees follow the forest belts of the game map, moved off floor, covered ways and labels. The belts are thinner where covered ways run. Seven of the eight palms are there; the one at G-9 has no free place in the maze.
-- **Labels:** all names of the game map, and the exits to Sea Serpent Grotto and Ifrit's Cauldron. Mount Yuhtunga moved up off a grid line. The Hidden Valley leader runs straight down, to keep off the tunnels and the pool.
-- **Stairs:** none drawn. I saw no tread lines in the pictures I looked at, but did not search every slope.
+Water, Mount Yuhtunga, the falls, the outpost hut and the other labels are as in the last run.
+
+- **Water:** pools and streams follow the data. The river east of the falls and the two western streams follow the game map; the data has no surface there.
+- **Stairs:** none drawn. In the whole-map texture and height pictures I saw no flight of steps; I did not search every slope close up.
 
 ## Unsure of
 
+- Where covered ways run through a wood it is thin, most of all south of Hidden Valley and in the glades of H-7 and I-6.
+- The game map has one lone tree in the narrow bay at about (963, 752), east of the Kazham valley. It is not drawn: the bay is hardly wider than a tree.
 - Whether people can jump down the long ledges in F-10, F-11 and K-7. They have no one-way arrow.
-- Whether the river may be drawn where covered ways cross its bed.
 - The hut in place of the game map's red square.
-- The leaders of Gemini Falls and Outpost end off the floor on purpose, on the water and the hut; `svgq leaders` names both. It also names the Hidden Valley leader, because it measures the square frames of the trees beside it; in the preview the crowns stay clear of the line, but only by about 3 px.
+- The leaders of Gemini Falls and Outpost end off the floor on purpose, on the water and at the hut; `svgq leaders` names both.
