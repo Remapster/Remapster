@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "71c4ecee4379718bfcb154177c2ec6775eeec760",
+      "drawing.svg": "8c80b534a7de378e9ebdb9346381192e7a96728c",
+      "labels.json": "035f43201a2b56ea6fbb0b6c195c17748cc34ce5",
+      "map.svg": "3a4324dc5d48ecec840dd93dc934b1fc0d6b8acd"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-5/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Floor covers the water of the three basins"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "E-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The two long stairs show no change of tone"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
