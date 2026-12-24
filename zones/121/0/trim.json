@@ -1,0 +1,40 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "forest",
+   "why": "the forest floor, its glades and paths, under the tree crowns",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns and branches over the glades and paths"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:4396"
+     ],
+     "why": "the guard house of the outpost, a building in the open that stands on no walkable floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2899",
+      "0:3563"
+     ],
+     "why": "two fallen roots that lie over the path to Dragon's Aery and over the northern glade and hide the floor under them"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.3
+   }
+  }
+ ]
+}
