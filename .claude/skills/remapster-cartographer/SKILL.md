@@ -72,10 +72,10 @@ Each piece sits in its area group and names its drawing layer:
 |---|---|---|
 | `floor-L0`, `floor-L1`, ... | the floor of each level | `rm-f-floor_built` or `rm-f-floor_field`, by the ground; `rm-f-paper` for a covered way |
 | `context` | floor past the exits and passages | the same |
-| `interiors` | room outlines, with `data-sub-area` | `rm-s-detail`; `rm-s-room_below` for the whole outline of a room under another (R-04) |
+| `interiors` | room outlines, with `data-sub-area` | `rm-s-room`; `rm-s-room_below` for the whole outline of a room under another (R-04) |
 | `walls` | walls, ledges and edges | `rm-s-wall_built` or `rm-s-wall`, by the ground; `rm-s-water_edge`; `rm-s-trail` for the two sides of a covered way, dashed |
 | `walls-hidden` | walls that run on under a bridge; compose dashes them | as for `walls` |
-| `slopes` | in the open, the line over a hill, or at the top of a gradual slope that falls to the south (H-03); id as a ledge's | `rm-s-slope` |
+| `slopes` | in the open, the arch north of a round hillock (H-03); none on long slopes; id as a ledge's | `rm-s-slope` |
 
 - Only `path`, `polygon`, `polyline`, `line`, `rect`, `circle` and `ellipse`, with classes from `tokens.css`. No text, images, transforms or inline styles.
 - Whole px, few points. Lines that meet share the same end point.
@@ -89,8 +89,8 @@ Each piece sits in its area group and names its drawing layer:
 - `traced list` and `traced copy` name the lines that lie more than 1.5 yalm under the floor round them: a room or corridor below, or a wall under a deck. Look at each before you keep it.
 - Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them. Never wall every free floor edge by script. `svgq rm` warns when it removes more than five ids no open finding names.
 - **Bridges**: the piece goes on the upper level, its edges in `walls` (the tracer may miss them), the walls below it in `walls-hidden`.
-- **Rooms**, and floor the brief lists behind a door, go in `interiors`, unless the style guide makes it street. Remove the empty group of a room the brief does not list.
-- **Exits and passages**: the way beyond goes in `context`, its floor only: compose draws the thin sides where no wall stands, and fades the end.
+- **Rooms**, and floor the brief lists behind a door, go in `interiors`, unless the style guide makes it street. A building the game map fills with gold gets no outline (R-06): leave its floor plain and the street walls round it as they are. Remove the empty group of such a room, and of one the brief does not list.
+- **Exits and passages**: the way beyond goes in `context`, its floor only: compose lets the walls go on along it where none stands, dashes them where something lies over the way, and fades the end. If it judges the cover wrong, put `data-covered="yes"` or `"no"` on that floor (E-02).
 - **Not yours**: water, landmarks, decorations and labels are the decorator's; shading is compose's. If you like, set its three heights with `mg tone`: the lowest, the main floor and the highest. Stairs are the decorator's too: leave plain floor, and tell them in your handoff where you saw some. compose leaves out a shape on a `stairs` or `doors` drawing layer, a tread or a door symbol, and your next round names each.
 
 ## For the next roles

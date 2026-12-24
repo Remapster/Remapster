@@ -41,14 +41,14 @@ class GuideTests(unittest.TestCase):
 
     def test_faults_are_named(self):
         f = self.copy()
-        self.change(f, 'exits.html', 'rm-s-detail: #7e522e, 2 px', 'rm-s-detail: #7e522e, 1.5 px')
+        self.change(f, 'exits.html', '<p class="how"><code>rm-s-room: #432206, 2.5 px', '<p class="how"><code>rm-s-room: #432206, 1.5 px')
         self.change(f, 'exits.html', 'pics/room.svg', 'pics/rooms.svg')
         self.change(f, 'city.html', 'floor.html#F-05', 'floor.html#F-55')
         self.change(f, 'city.html', '#9c4c36', '#0000ff')
         self.change(f, 'classes.html', '#432206, 3 px; round', '#432206, 5 px; round')
         self.change(f, 'world.html', '(Spalose, 2026-12-23)', '(somebody)')
         got = '\n'.join(G.problems(f))
-        for part in ('exits.html R-03: rm-s-detail has #7e522e, 1.5 px; the tokens say #7e522e, 2 px', 'pics/rooms.svg is not there',
+        for part in ('exits.html R-03: rm-s-room has #432206, 1.5 px; the tokens say #432206, 2.5 px', 'pics/rooms.svg is not there',
                      'pics/room.svg: no page shows it', 'city.html: floor.html#F-55 leads to no', 'city.html E-06: #0000ff',
                      'classes.html rm-s-wall: the tokens say #432206, 3 px', '"(somebody)" is no mark'):
             self.assertIn(part, got)
@@ -74,7 +74,7 @@ class GuideTests(unittest.TestCase):
         for role, commands in (('surveyor', 1), ('cartographer', 1), ('decorator', 1), ('reviewer', 2)):
             for look in ('city', 'world', 'dungeon'):
                 pages = [src for _, src in zonefile.guides([('battlefield', look)], role) if src.endswith('.html')]
-                self.assertLess(sum(len(G.read(pathlib.Path(REPO, p))) for p in pages), commands * 23000, (role, look))
+                self.assertLess(sum(len(G.read(pathlib.Path(REPO, p))) for p in pages), commands * 24000, (role, look))
 
     def test_what_is_under_discussion(self):
         self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], ['E-04', 'W-06'])

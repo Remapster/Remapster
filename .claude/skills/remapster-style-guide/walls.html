@@ -10,11 +10,12 @@
 <article id="W-01">
 <img src="pics/walls.svg" alt>
 <p><b>Lines follow the ground.</b> Beside brick, tile or planks a wall is built and straight. Beside rock, sand, grass or snow it is natural and uneven. This goes by the ground at each place, whatever the map's type. <i>(Akaden, 2026-12-17 and 2026-12-22)</i>
-<p class="how">Built: <code>rm-s-wall_built: #432206, 3 px</code>. Natural: <code>rm-s-wall: #432206, 3 px</code>, drawn as a plain line; compose makes it uneven. The floor's edge runs exactly along the wall line, so that no corner of it shows on the other side.
+<p class="how">Built: <code>rm-s-wall_built: #432206, 3 px</code>. Natural: <code>rm-s-wall: #432206, 3 px</code>, drawn as a plain line; compose shifts it a little to and fro, rounds its corners and makes it 2.25 to 3 px wide. <i>(Spalose, 2026-12-23)</i> The floor's edge runs exactly along the wall line, so that no corner of it shows on the other side. A closed natural outline of up to 16 px, round a tree trunk or a small rock, is about 1.75 px wide, so that the hole stays open. <i>(Spalose, 2026-12-23)</i>
 </article>
 <article id="W-04">
 <img src="pics/joins.svg" alt>
-<p>Walls reach their corners and join. No wall crosses a way people walk.
+<p>Walls reach their corners and join. A line that meets another ends inside it: nothing pokes out on the far side, and no gap stays. <i>(Spalose, 2026-12-23)</i> Where a thinner or lighter line meets a wall, the wall lies on top. <i>(Spalose, 2026-12-23)</i> No wall crosses a way people walk.
+<p class="how">End the line on the other one. compose closes what is up to 6 px short, cuts what is up to 4 px too long, and leaves openings. It also puts the lighter lines under the walls.
 </article>
 <article id="W-05">
 <img src="pics/ledge.svg" alt>
@@ -35,6 +36,6 @@
 </article>
 <article id="S-04">
 <img src="pics/pond.svg" alt>
-<p>The shore has a line where ground meets water. <i>(Spalose, 2026-12-23)</i> The cartographer draws it. The edges of ponds and basins inside the floor are the decorator's.
+<p>The shore has a line where ground meets water. <i>(Spalose, 2026-12-23)</i> The cartographer draws it. <b>Coast</b> is every line between land and sea, also where nobody can walk: the outline of the whole land. It looks like a natural wall. <i>(Spalose, 2026-12-23)</i> Beside the floor it is a wall, <code>rm-s-wall</code>. The edges of ponds and basins inside the floor are the decorator's.
 </article>
 </main>

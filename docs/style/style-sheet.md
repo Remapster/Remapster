@@ -12,19 +12,21 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 
 | line | width | colour | cap, join | used for |
 |---|---|---|---|---|
-| wall | 3 px (2-4 with wobble) | ink `#432206` | round, round | edges on natural ground, coasts |
+| wall | 3 px (2.25-3 with wobble) | ink `#432206` | round, round | edges on natural ground, the outline of the land |
 | wall_built | 3 px | ink | square, miter | edges on laid floor |
 | step | 2 px | ink | round, round | the outline of a few symbols |
 | stair | 1.5 px, 25 % | ink | butt, round | one line per tread (Spalose, 2026-12-23) |
-| slope | 2 px, 40% | ink | round, round | over a hill, or at the top of a gradual slope that falls to the south, in the open; thin at both ends (Spalose, 2026-12-23) |
-| room_below | 2 px, 75 %, dashes 7 and gaps 5 | ink_deco | butt, round | the lower of two rooms one above the other, only where it lies under the upper one (Spalose, 2026-12-23) |
-| building | 3 px | ink | square, miter | building outlines |
-| water_edge | 2 px at 60% | ink | round, round | water inside the walkable area (ponds, the Bastok river); open sea has no outline of its own, its coast is a wall (**guess**) |
+| slope | 2 px, 40% | ink | round, round | an arch north of a round hillock, in the open, none on long slopes; thin at both ends (Spalose, 2026-12-23) |
+| wood | 1.5 px, 50% | ink_deco | round, round | the outline of a wood, never on a finished map: compose fills it with trees (L-07; Spalose, 2026-12-23) |
+| room | 2.5 px (Spalose, 2026-12-23) | ink | butt, miter | outlines of rooms |
+| room_below | 2.5 px, 75 %, dashes 5 and gaps 3 | ink | butt, round | the lower of two rooms one above the other, only where it lies under the upper one (Spalose, 2026-12-23) |
+| building | 2.5 px (Spalose, 2026-12-23) | ink | square, miter | building outlines |
+| water_edge | 2 px at 60% | ink | round, round | water inside the walkable area (ponds); the coast of a sea, or of a river that runs off the map, is a wall, whoever drew it (Spalose, 2026-12-23), and its man-made banks are `wall_built` |
 | decoration | 2 px | ink_deco `#7e522e` | round, round | tufts, hills, mountain outlines |
-| detail | 2 px (Spalose, 2026-12-23) | ink_deco | round, round | outlines of rooms, sides of the way past an exit, fine lines inside stencils |
-| grid | 2 px at 50% (Spalose, 2026-12-23) | grid `#ae8259` | butt | the lettered grid |
+| detail | 2 px (Spalose, 2026-12-23) | ink_deco | round, round | fine lines inside buildings and stencils |
+| grid | 2 px, multiplied (Spalose, 2026-12-23) | grid_shade `#d9d0bb` | butt | the grid |
 | leader | 2 px | label `#6e4523` | butt | label leader lines |
-| trail | 2 px dashed 7/5, 60% | ink_deco | butt | the two sides of a covered way, and any other covered edge. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a soft band of `road` instead |
+| trail | 2 px dashed 5/3, 60% | ink_deco | butt | the two sides of a covered way, and any other covered edge. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a soft band of `road` instead |
 
 How I measured: dark runs across the lines in fixed boxes. Castle Oztroja's walls are 4 px in 70% of the runs; Southern San d'Oria's walls and building outlines are mostly 3 px; leaders and grid lines are 2 px in 97% of runs. Field coasts (Valkurm Dunes) spread from 2 to 6 px, most often 3-4 px, because they are drawn by hand. Since 2026-12-23 natural walls are one step thinner than measured (Spalose).
 
@@ -34,13 +36,14 @@ Every ink line carries a soft shadow 1 px right and 2 px down, blurred 2 px, at 
 
 Only natural edges wobble: the class `wall`, for edges on rock, sand, grass or snow. Built walls (`wall_built`, on brick, tile or planks), buildings, grid and leaders stay as drawn; the art draws those with a ruler.
 
-- Offset the line sideways by smooth noise: amplitude 1.2 px, wavelength about 24 px.
-- Vary the width between 2 and 4 px with a second, slower noise (wavelength about 60 px).
+- Offset the line sideways by smooth noise: amplitude 0.6 px, wavelength about 48 px, half as far and half as often as before (Spalose, 2026-12-23).
+- Vary the width between 2.25 and 3 px, never outside but at tapered ends, with a second, slower noise (wavelength about 60 px). Spalose, 2026-12-23.
+- Round the corners: even the line out over about 2 px (`corner_px`). It stays within about 1.5 px of the drawn one.
 - Draw the result as a filled outline, not a stroke, since SVG strokes have one width.
 - Seed the noise from the zone and map number so a regenerated map wobbles the same way.
 - Bake it into the path. No SVG displacement filters: they are slow and cannot be edited.
 
-`build.py` has a 40-line reference version (`wobble_path`) that the preview uses. The numbers are **by eye**.
+The preview uses the same code (`draw.wobble_d`). The shift and `corner_px` are **by eye**.
 
 ## Palette
 
@@ -136,7 +139,7 @@ Write capitals into the text itself. rsvg and Inkscape ignore CSS `text-transfor
 
 Where a label stands is in the style guide. Measured on the hand-drawn maps ([ornament survey](../ornaments/survey.md)):
 
-- An exit's label sits about 194 px out from the exit, along its direction, with a thin arrow between.
+- An exit's label sits about 194 px out from the exit, along its direction, with a thin arrow between. Its head is 28 px long and 20 wide, with a notch of 8 (`draw.HEAD`), three quarters of that up to 52 px from tail to tip and whole from 80 px on (`draw.head_scale`; Spalose, 2026-12-23); on the hand-drawn maps heads are 26 to 35 long and 15 to 20 wide. To the Residential Area it is 0.8 times that.
 - The leader of a building's label runs level and bends once into the building.
 - Labels share the ink shadow, and have a soft glow in the paper's colour where they lie mostly on plain paper (`shading.label_glow`); on a tint the paper shows round them as round symbols (`halo`; Spalose, 2026-12-23).
 - Round symbols the paper shows (`halo`): a mask that takes away floor, ground and water, no glow.
@@ -151,13 +154,13 @@ Order, bottom to top, with the ids the generator writes:
 | `water` | both | washes, water edges, ripples, waterfalls, under the floor; faded out where it is open (no floor and no drawn line at its edge) |
 | `terrain` | both | walkable fill, the darker edge of natural ground, snow, sand, lava, vegetation; the light part of the height tone |
 | `shading` | generated | height tone, shadow at drops (multiply, over the fill) |
-| `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
 | `steps` | both | the decorator's stairs |
+| `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
 | `buildings` | both | buildings, towers, huts |
 | `decorations` | both | trees, tufts, rocks, mountains, dunes, cliff ticks |
-| `grid` | generated | grid lines, over the art and under the text, as on the hand-drawn maps |
 | `labels` | both | text ornaments from the map's `ornaments.json` |
 | `ornaments` | both | banner, compass, floor stack, legend, nation header |
+| `grid` | generated | grid lines, multiplied over everything, labels too, so that each is a darker shade of what lies under it (Spalose, 2026-12-23) |
 
 The POC's `walkable` group becomes the walkable fill inside `terrain`; its `walls` and `water` keep their names.
 

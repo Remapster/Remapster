@@ -184,8 +184,24 @@ class PlacingTests(Labels):
             'angle': 0, 'gap': gap, 'length': 80}, 'label': {'text': 'East', 'offset': [140, 0]}}
         beside, straight, past = self.rows(ex([890, 927], 20), ex([900, 700], 12), ex([900, 700], 90))
         self.assertRegex(beside[0], r'arrow that starts 27 px beside its road: it starts at \(910, 927\)')
-        self.assertEqual(straight, [])
+        self.assertEqual([x for x in straight if 'arrowhead' not in x], [])
         self.assertIn('starts 90 px past the end of its road', past[0])
+
+
+    def test_an_arrowhead_on_a_text_or_a_line(self):
+        """The head is 28 px long and 20 wide, its tip 8 px past the arrow's length; the shaft may cross a line."""
+        ex = lambda gap, dx: {'type': 'exit', 'anchor': {'map': [900, 700]}, 'arrow': {'angle': 0, 'gap': gap, 'length': 80},
+                              'label': {'text': 'East', 'offset': [dx, 0], 'align': 'left'}}
+        clear, own = ([x for x in r if 'arrowhead' in x] for r in (self.rows(ex(12, 120))[0], self.rows(ex(12, 90))[0]))
+        self.assertEqual((clear, own), ([], ['has an arrowhead on its own label']))
+        L = Q._labels_mod()
+        whole, head = L.arrow_shape(ex(12, 0))
+        self.assertEqual([round(v) for v in head.bounds], [972, 690, 1000, 710])
+        self.assertEqual(round(whole.bounds[0]), 912)
+        lines = [('walls', 'wall-9', L.LineString([(985, 600), (985, 800)])), ('walls', 'wall-8', L.LineString([(940, 600), (940, 800)]))]
+        self.assertEqual(L.head_hits(ex(12, 0), lines, {}), ['has an arrowhead on walls wall-9'])
+        home = L.arrow_shape({**ex(12, 0), 'style': 'label.exit.residential'})[1]
+        self.assertEqual(round(home.bounds[2] - home.bounds[0], 1), 22.4)
 
 
 class LabelsFullTests(Labels):
@@ -602,6 +618,7 @@ class DecorVsDrawingTests(Labels):
         decor = DECOR.replace('</g>', ''.join((
             item('gold', 'landmarks', 'M500,200 L560,200 L560,300 L500,300 Z', fill),
             item('gold-in', 'landmarks', 'M503,350 L560,350 L560,400 L503,400 Z', fill),
+            item('inn', 'landmarks', 'M480,200 L560,200 L560,300 L480,300 Z', 'rm-f-building rm-s-building'),    # R-06
             item('pond', 'water', 'M480,200 L500,200 L500,300 L480,300 Z', 'rm-f-water'),
             item('stall', 'decorations', 'M700,650 L801.5,650', thin),
             item('stall-in', 'decorations', 'M700,700 L800,700', thin),

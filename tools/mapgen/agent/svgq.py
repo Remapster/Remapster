@@ -1476,11 +1476,12 @@ def kinks(line):
 
 def obstacles(ds, skip=(), soft=()):
     """[(what, name, geometry)] a label must keep clear of: every line of the drawing and decor (not the floor fills,
-    the context or the water, nor the layers in `soft`), and buildings whole."""
+    the context, the water or the outline of a wood, whose trees make way for a label, nor the layers in `soft`), and
+    buildings whole."""
     out = []
     for d in ds:
         for it in d.items:
-            if it.name in skip or FLOOR_LAYER.match(it.layer) or it.layer in ('context', 'water') or it.layer in soft:
+            if it.name in skip or FLOOR_LAYER.match(it.layer) or it.layer in ('context', 'water') or it.layer in soft or 'rm-s-wood' in it.cls:
                 continue
             if 'rm-f-building' in it.cls or it.layer == 'buildings' or (it.tag == 'use' and it.layer != 'doors'):
                 g = it.area if not it.area.is_empty else it.geom
@@ -1569,7 +1570,7 @@ def label_rows(labels, ds, others=()):
                      'outlines': outlines, 'lines': lines,
                      'labels': over, 'leader_walls': lead_walls, 'leader_kinks': kinks(lead) if lead is not None else [],
                      'close': [{'px': d_, 'to': n} for d_, n in close], 'off_frame': frame, 'over_water': wet,
-                     'look': L.placing(lab, lay, r, lead, drawn),
+                     'look': L.placing(lab, lay, r, lead, drawn) + L.head_hits(lab, obs, shapes),
                      'ok': not grid and not walls and not outlines and not close and not frame and not wet})
     return rows
 

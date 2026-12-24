@@ -13,7 +13,11 @@ import random
 import re
 from xml.sax.saxutils import escape, quoteattr
 
+import numpy as np
+from scipy import ndimage
+
 STENCIL_DIR = 'assets/stencils'
+CAP = 7                      # points of the round end of an uneven line
 SYMBOL_RE = re.compile(r'<symbol\b.*?</symbol>', re.S)
 
 
@@ -40,6 +44,11 @@ def path(fid, cls, d, extra=''):
     return f'<path {ident}class="{cls}" fill-rule="evenodd" d="{d}"{extra}/>'
 
 
+def band(fid, d, extra=''):
+    """The outline of an uneven line (`wobble_d`) in ink. Not even-odd: where it lies over itself there is no hole."""
+    return f'<path id={quoteattr(fid)} class="rm-f-ink" d="{d}"{extra}/>'
+
+
 # ---- wobble ---------------------------------------------------------------------------------------------------------
 
 def wobble_seed(frame, fid):
@@ -58,43 +67,81 @@ def noise(rnd, wavelength, period=None):
     return lambda s: sum(math.sin(2 * math.pi * s / wavelength * f + p) for f, p in waves) / 4 * 2
 
 
-def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, taper=(False, False)):
-    """Filled outline (path d) of an open line, offset and widened by seeded noise. Token values are px at 2048. A
-    `closed` line (its last point is its first) becomes a band with no seam: an outer and an inner ring (even-odd).
-    `taper`: whether its start and its end narrow to a point."""
+def wobble_line(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, taper=(False, False)):
+    """(points of its middle, half its width at each) of an open line, its corners rounded, offset and widened by seeded
+    noise; (None, None) for one with no length. Token values are px at 2048. Its width stays within the tokens' least and
+    most but where an end tapers, and it covers the line as drawn, the straight edge of the floor (style guide W-01), to
+    a fraction of a px. `closed`: its last point is its first. `taper`: whether its start and its end narrow to a point."""
     wb, k = tokens['wobble'], tokens['units']['px_per_map_unit']
     rnd = random.Random(seed)
-    pts = list(coords)
-    total = sum(math.dist(a, b) for a, b in zip(pts, pts[1:])) if closed else None
-    off, wid = (noise(rnd, wb[f'{n}_wavelength_px'] / k, total) for n in ('offset', 'width'))
-    dense, acc = [], 0.0
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        seg = math.hypot(x1 - x0, y1 - y0)
-        n = max(1, int(seg / step))
-        for i in range(n):
-            dense.append((x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, acc + seg * i / n))
-        acc += seg
+    pts = np.array(coords, float)
+    at = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]
+    acc = float(at[-1])
+    if not acc:
+        return None, None
+    off, wid = (noise(rnd, wb[f'{n}_wavelength_px'] / k, acc if closed else None) for n in ('offset', 'width'))
+    fine = step / 4                               # the curve is worked out this fine
+    n = 4 * max(4 if closed else 1, round(acc / step))
+    s = np.linspace(0, acc, n + 1)[:n if closed else n + 1]
+    drawn = np.stack([np.interp(s, at, pts[:, i]) for i in (0, 1)], 1)
+
+    def soft(v, wide):
+        """`v` along the line, evened out over `wide`; the ends of an open line stay."""
+        if closed:
+            return ndimage.gaussian_filter1d(v, wide / fine, axis=0, mode='wrap')
+        m = min(int(4 * wide / fine) + 1, len(v) - 1)
+        v = np.concatenate([2 * v[:1] - v[m:0:-1], v, 2 * v[-1:] - v[-2:-m - 2:-1]])
+        return ndimage.gaussian_filter1d(v, wide / fine, axis=0)[m:-m]
+
+    def across(v):
+        """The unit vectors square to a line."""
+        d = np.roll(v, -1, 0) - np.roll(v, 1, 0)
+        if not closed:
+            d[0], d[-1] = v[1] - v[0], v[-1] - v[-2]
+        return np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(np.hypot(*d.T), 1e-9)[:, None]
+
+    share = (np.clip([wid(x) for x in s], -0.95, 0.95) + 1) / 2       # the noise goes past -1 and 1
+    half = (wb['width_min_px'] + (wb['width_max_px'] - wb['width_min_px']) * share) / 2 / k * width_scale
+    if any(taper):
+        half = np.minimum(half, half * [taper_share(tokens, acc, x, taper) for x in s] + tokens['taper']['tip_px'] / 2 / k)
+    wide = wb['corner_px'] / k
+    curve = soft(drawn, wide)
+    side = across(curve)
+    back = ((drawn - curve) * side).sum(1)                             # the way from the curve to the line as drawn
+    far = np.maximum(half - np.minimum(np.abs(back), 0.5 / k), 0)      # at a corner a little less, for what follows
+    o = np.clip(wb['offset_amplitude_px'] / k * np.array([off(x) for x in s]), back - far, back + far)
+    middle = curve + side * soft(o, wide / 2)[:, None]
+    side = across(middle)
+    turn = np.abs(np.roll(side, -1, 0) - side).sum(1)                  # every fourth point is drawn, at a bend more
+    keep = np.arange(len(s)) % np.where(turn > 0.1, 1, np.where(turn > 0.04, 2, 4)) == 0
+    keep[0] = True
+    keep[-1] |= not closed
+    return middle[keep], half[keep]
+
+
+def outline_d(middle, half, closed=False, taper=(False, False)):
+    """The filled outline (path d) of a line with this middle and half width (`wobble_line`), its ends round but where
+    they taper. A closed line becomes a band with no seam: an outer and an inner ring, one the other way round."""
+    d = np.roll(middle, -1, 0) - np.roll(middle, 1, 0)
     if not closed:
-        dense.append((pts[-1][0], pts[-1][1], acc))
-    if len(dense) < 2:
-        return ''
-    left, right = [], []
-    for i, (x, y, s) in enumerate(dense):
-        xa, ya, _ = dense[i - 1 if closed else max(i - 1, 0)]
-        xb, yb, _ = dense[(i + 1) % len(dense) if closed else min(i + 1, len(dense) - 1)]
-        dx, dy = xb - xa, yb - ya
-        ln = math.hypot(dx, dy) or 1.0
-        nx, ny = -dy / ln, dx / ln
-        o = wb['offset_amplitude_px'] / k * off(s)
-        half = (wb['width_min_px'] + (wb['width_max_px'] - wb['width_min_px']) * (wid(s) + 1) / 2) / 2 / k
-        half *= width_scale
-        if any(taper):
-            half = min(half, half * taper_share(tokens, acc, s, taper) + tokens['taper']['tip_px'] / 2 / k)
-        o = min(max(o, -half), half)       # it always covers the line itself, the straight edge of the floor (W-01)
-        left.append((x + nx * (o + half), y + ny * (o + half)))
-        right.append((x + nx * (o - half), y + ny * (o - half)))
-    rings = [left, right[::-1]] if closed else [left + right[::-1]]
-    return ' '.join('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in ring) + ' Z' for ring in rings)
+        d[0], d[-1] = middle[1] - middle[0], middle[-1] - middle[-2]
+    side = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(np.hypot(*d.T), 1e-9)[:, None]
+    left, right = middle + side * half[:, None], middle - side * half[:, None]
+    if closed:
+        rings = [left, right[::-1]]
+    else:
+        a = np.linspace(0, math.pi, CAP + 2)[1:-1, None]
+        cap = lambda p, u, r: p + r * (np.cos(a) * u + np.sin(a) * np.array([u[1], -u[0]]))         # from u's side round the end
+        none = np.zeros((0, 2))
+        rings = [np.concatenate([left, none if taper[1] else cap(middle[-1], side[-1], half[-1]),
+                                 right[::-1], none if taper[0] else cap(middle[0], -side[0], half[0])])]
+    return ' '.join('M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in ring) + ' Z' for ring in rings)
+
+
+def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, taper=(False, False)):
+    """`wobble_line` as the path d of its outline."""
+    middle, half = wobble_line(coords, tokens, seed, width_scale, step, closed, taper)
+    return '' if middle is None else outline_d(middle, half, closed, taper)
 
 
 def taper_length(tokens, length):
@@ -153,7 +200,7 @@ def tapered(line, tokens, stroke, ends):
             left.append((p.x - dy / ln * w, p.y + dx / ln * w))
             right.append((p.x + dy / ln * w, p.y - dx / ln * w))
         tips.append('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in left + right[::-1]) + ' Z')
-    middle = substring(line, far if ends[0] else 0, line.length - (far if ends[1] else 0))
+    middle = substring(line, far - 0.05 if ends[0] else 0, line.length - (far - 0.05 if ends[1] else 0))      # no seam
     return lines_d([middle]), tips
 
 
@@ -178,6 +225,9 @@ TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door
               'floor_link': 'exit'}
 GLYPH_EM = 0.5            # average glyph width, in font sizes
 LEVEL_EM = 0.35           # how far round the text's middle a leader may meet it, in font sizes
+HEAD = (7.0, 5.0, 2.0)      # map units: an arrowhead's length (28 px), width (20) and notch (8), as on the hand-drawn maps
+HEAD_LEAST = 0.75           # the smallest head of a short arrow, as a share of HEAD (21 x 15 px)
+HEAD_LENGTHS = (13.0, 20.0) # map units, tail to tip: up to 52 px an arrow has the smallest head, from 80 px on the whole one
 HOME_ARROW = 12.0           # map units: the longest arrow of an exit to the Residential Area (style guide E-07)
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
            'map.subtitle': 'Map #{n}'}
@@ -305,9 +355,25 @@ def leader_svg(o, lay):
         nx, ny = pts[1] if len(pts) > 1 else end
         ln = math.hypot(nx - x, ny - y) or 1.0
         ux, uy = (nx - x) / ln, (ny - y) / ln
-        head = [(x, y), (x + ux * 2.0 - uy * 1.2, y + uy * 2.0 + ux * 1.2), (x + ux * 2.0 + uy * 1.2, y + uy * 2.0 - ux * 1.2)]
-        out.append('<path class="rm-f-label" d="M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in head) + ' Z"/>')
+        out.append(f'<path class="rm-f-label" d="{arrow_head(x, y, -ux, -uy, head_scale(ln))[0]}"/>')
     return f'<g id={quoteattr(o["id"] + ".leader")}>' + ''.join(out) + '</g>'
+
+
+def head_scale(length):
+    """How large the head of an arrow this long is, tail to tip, as a share of HEAD (style guide E-05): smaller for a
+    short arrow, down to HEAD_LEAST; one shorter than its head keeps a stub of its shaft."""
+    short, long = HEAD_LENGTHS
+    share = HEAD_LEAST + (1 - HEAD_LEAST) * min(max((length - short) / (long - short), 0.0), 1.0)
+    return min(share, length / (HEAD[0] + 1))
+
+
+def arrow_head(x, y, ux, uy, scale=1.0):
+    """(path d of an arrowhead whose tip is at (x, y) and points along the unit vector (ux, uy), where its shaft ends):
+    a chevron, its wing tips swept back past the notch the shaft runs into (`HEAD`, style guide E-05). Map units."""
+    long, wide, notch = (v * scale for v in HEAD)
+    at = lambda back, side: (x - ux * back - uy * side, y - uy * back + ux * side)
+    pts = [(x, y), at(long, wide / 2), at(long - notch, 0), at(long, -wide / 2)]
+    return 'M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in pts) + ' Z', at(long - notch - 0.25, 0)
 
 
 def label_svg(o, frame, tokens, zone_name):
@@ -335,13 +401,13 @@ def label_svg(o, frame, tokens, zone_name):
         home = fill == 'rm-f-label_residential'                  # a small one in the label's blue (style guide E-07)
         g, ln = arrow.get('gap', 0.0), arrow.get('length', 10.0)
         ln = min(ln, HOME_ARROW) if home else ln
-        x0, y0, x1, y1 = x + ux * g, y + uy * g, x + ux * (g + ln), y + uy * (g + ln)
-        hx, hy = -uy, ux
         b = 0.8 if home else 1.0
-        head = [(x1 + ux * 2.0 * b, y1 + uy * 2.0 * b), (x1 + hx * 1.2 * b, y1 + hy * 1.2 * b), (x1 - hx * 1.2 * b, y1 - hy * 1.2 * b)]
+        tip = g + ln + 2.0 * b                                    # the head reaches back from it, over the shaft
+        head, (x1, y1) = arrow_head(x + ux * tip, y + uy * tip, ux, uy, min(b, head_scale(ln + 2.0 * b)))
+        x0, y0 = x + ux * g, y + uy * g
         out.append(f'<g id={quoteattr(o["id"] + ".arrow")}>'
                    f'<path class="rm-m-leader{" rm-c-label_residential" if home else ""}" d="M{x0:.2f},{y0:.2f} L{x1:.2f},{y1:.2f}"/>'
-                   f'<path class="{fill if home else "rm-f-label"}" d="M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in head) + ' Z"/></g>')
+                   f'<path class="{fill if home else "rm-f-label"}" d="{head}"/></g>')
     return ''.join(out)
 
 

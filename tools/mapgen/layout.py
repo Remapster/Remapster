@@ -7,7 +7,7 @@ functions turn what `agent-in` places, and what the checks report, into px.
 The area layout (viewBox 0 0 2048 2048): one top-level <g> per area of the place, holding that area's pieces.
 
     <g id="woodworkers-guild" data-name="Woodworkers' Guild">
-      <rect id="floor-149" data-layer="interiors" class="rm-s-detail" x="1200" y="640" width="96" height="64"/>
+      <rect id="floor-149" data-layer="interiors" class="rm-s-room" x="1200" y="640" width="96" height="64"/>
       <polyline id="wall-388" class="rm-s-wall_built" points="1200,640 1296,640"/>
       <path id="ledge-232" class="rm-s-wall_built" d="M1200,704 L1296,704"/>
     </g>
@@ -34,6 +34,7 @@ XLINK = 'http://www.w3.org/1999/xlink'
 STYLE_ID = 'rm-tokens'
 DRAWING_LAYERS = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'slopes', 'doors', 'decorations']
 DECOR_LAYERS = ['water', 'stairs', 'landmarks', 'decorations']
+TREES = ('canopy', 'tree', 'conifer', 'palm')           # what a wood can be of (L-07)
 DECOR_ALWAYS = ('landmarks', 'decorations')
 # The map draws no door symbols (2026-12-19): pieces on this layer are read into their own group, which compose skips
 # and names in compose.json, never drawn as decorations. Stairs are the decorator's again since 2026-12-23 (F-08).
@@ -338,6 +339,8 @@ def _decor_layer(el, wrong):
         wrong(f'each element in an area names its layer, data-layer="{"|".join(DECOR_LAYERS)}"',
               (el.get('id') or f'<{local(el)}>') + (f' ({layer})' if layer else ''))
         return 'decorations'
+    if 'rm-s-wood' in (el.get('class') or '').split() and (el.get('data-tree') not in TREES or layer != 'decorations'):
+        wrong(f'the outline of a wood is on decorations and names its kind of tree, data-tree="{"|".join(TREES)}"', el.get('id') or f'<{local(el)}>')
     return layer
 
 
@@ -392,7 +395,7 @@ def px_css(css, classes=None):
 
 
 CARTOGRAPHER_CLASSES = ('rm-f-floor_built', 'rm-f-floor_field', 'rm-s-wall_built', 'rm-s-wall', 'rm-s-water_edge',
-                        'rm-s-detail', 'rm-s-room_below', 'rm-s-slope', 'rm-f-paper', 'rm-s-trail')          # paper and trail: a covered way, its sides
+                        'rm-s-room', 'rm-s-detail', 'rm-s-room_below', 'rm-s-slope', 'rm-f-paper', 'rm-s-trail')          # paper and trail: a covered way, its sides
 
 
 def _document(css, body):
