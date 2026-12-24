@@ -1,0 +1,106 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [
+    "cartographer:tanners-one-room",
+    "decorator:auction-label-side",
+    "decorator:no-auction-block",
+    "decorator:raimbroy-on-room-333"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "093f7ecde1b3b33cfb81d7a4e21c875ff1b4519f",
+      "drawing.svg": "fc0ca6908246f66a197066b50e9248a7691659c9",
+      "labels.json": "c11b0702711102b60a9f95994e4cb767a913087e",
+      "map.svg": "bb3e422db70b19c600faad3552b127f8aa1a1cae"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F036",
+       "role": "cartographer",
+       "cell": "E-7/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "floor-4 covers the grass of the west garden and of the planter in Pikeman's Way"
+      },
+      {
+       "id": "F037",
+       "role": "compose",
+       "cell": "D-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Built ledges that end in the open are cut off square"
+      },
+      {
+       "id": "F038",
+       "role": "cartographer",
+       "cell": "F-10/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Floor shows on the outer side of the wall in the four gate posts"
+      },
+      {
+       "id": "F039",
+       "role": "compose",
+       "cell": "E-8/d4",
+       "severity": "medium",
+       "category": "design",
+       "title": "Rooms have no floor colour"
+      },
+      {
+       "id": "F040",
+       "role": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit to West Ronfaure ends in a small hook"
+      },
+      {
+       "id": "F041",
+       "role": "cartographer",
+       "cell": "H-9/a4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The lanes over the arcades are drawn open onto Victory Square, 10.7 yalm below"
+      }
+     ],
+     "remarks": {
+      "cartographer:tanners-one-room": "7ebbbfedd1f0",
+      "decorator:auction-label-side": "ece35dcd5a3f",
+      "decorator:no-auction-block": "8c2dd7f5f2ad",
+      "decorator:raimbroy-on-room-333": "3509bd7b2066"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 4 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 4 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
