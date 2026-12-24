@@ -223,10 +223,12 @@ mod tests {
         assert!(skin.css().contains(".fill-ink{fill:#33261b;fill-opacity:1}"), "{}", skin.css());
         // Whatever class an icon uses must be one the skin gives a colour, or it would come out black.
         for file in std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/icons")).unwrap() {
-            let svg = std::fs::read_to_string(file.unwrap().path()).unwrap();
+            let file = file.unwrap().path();
+            let svg = std::fs::read_to_string(&file).unwrap();
             let classes: Vec<_> =
                 svg.split("class=\"").skip(1).flat_map(|s| s.split('"').next().unwrap().split(' ')).collect();
-            assert!(!classes.is_empty());
+            // White: the lines take their colour from the map.
+            assert!(!classes.is_empty() || file.ends_with("label-line.svg"));
             for class in classes {
                 assert!(skin.css().contains(&format!(".{class}{{")), "{class}");
             }

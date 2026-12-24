@@ -51,3 +51,66 @@ fn a_quiet_frame_allocates_nothing() {
         assert!(nothing_new && !g.list.vertices.is_empty());
     }
 }
+
+#[test]
+fn names_that_were_drawn_once_allocate_nothing() {
+    use rm_core::{
+        draw::{DrawList, Rect},
+        labels::Labels,
+        pack::{Exit, Index, Label, Leader, Line, MapData},
+        view::View,
+        work::{MapId, Place},
+    };
+    let at = |i: u16| [f32::from(i % 6) * 80.0, f32::from(i / 6) * 80.0];
+    let name = |i: u16| Label {
+        id: i.to_string(),
+        class: String::new(),
+        anchor: "start".into(),
+        rotate: 0.0,
+        opacity: 1.0,
+        on_tint: false,
+        style: Default::default(),
+        lines: vec![Line { text: "Name".into(), x: at(i)[0], y: at(i)[1], font_size: None }],
+        priority: 1,
+    };
+    let leader = |i: u16| Leader {
+        label: i.to_string(),
+        points: vec![[256.0; 2], at(i)],
+        colour: "#000000".into(),
+        opacity: 1.0,
+        width: 0.5,
+        start: None,
+    };
+    let exit = |i: u16| Exit {
+        label: i.is_multiple_of(2).then(|| i.to_string()),
+        kind: None,
+        x: 40.0,
+        y: 40.0,
+        zone: i,
+        map: None,
+    };
+    let data = MapData {
+        labels: (0..36).map(name).collect(),
+        leaders: (0..3).map(leader).collect(),
+        exits: (0..9).map(exit).collect(),
+        ..Default::default()
+    };
+    let mut labels = Labels::new(MapId { zone: 1, map: 0 }, &data, &Index::default(), 1.0);
+    let place = Place { w: 30, h: 12, advance: 30.0, ..Default::default() };
+    let places = vec![place; labels.request(1, "").items.len()];
+    labels.drawn([256.0; 2], places);
+    let clip = Rect { x: 0.0, y: 0.0, w: 1000.0, h: 1000.0 };
+    let (mut list, mut buttons) = (DrawList::default(), Vec::new());
+    let mut draw = |i: u16| {
+        let view = View::new([256.0; 2], clip.middle(), 1.0 + f32::from(i % 50) * 0.02, 0.0);
+        list.clear();
+        buttons.clear();
+        // Over the names and icons, so that tooltips come and go.
+        labels.draw(&mut list, &view, clip, Some([f32::from(i) * 5.0, 288.0]), &mut buttons);
+        assert!(!list.vertices.is_empty() && !buttons.is_empty());
+    };
+    (0..200).for_each(&mut draw);
+    let before = COUNT.get();
+    (0..200).for_each(&mut draw);
+    assert_eq!(COUNT.get() - before, 0);
+}
