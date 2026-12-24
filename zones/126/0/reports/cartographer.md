@@ -1,6 +1,6 @@
 # Report: Qufim Island (126/0), round r0
 
-There was no feedback and no open finding, so there are no replies.
+There was no feedback and no open finding, so there were no replies.
 
 ## Drawn
 - The snow fields as one floor, with the four plateaus, the pit, both caves and the three exits open.
@@ -19,5 +19,7 @@ There was no feedback and no open finding, so there are no replies.
 ## Unsure
 - The north-west cave is not on the game map. It has solid walls; the style guide could also be read as asking for a covered way with dashed sides.
 - Two arms of that cave end without an exit in the brief. They are closed.
-- The pit's bottom is floor, as the brief lists it. The game map shows it in the colour of the sea.
 - The far coast in the west and east rests on the game map alone, read by eye.
+
+## Round r1
+- F005, fixed: the floor has a hole at the pit (1008, 944), along its ring, so the water shows there. Nothing else in the drawing changed.

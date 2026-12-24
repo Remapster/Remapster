@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -137,7 +154,7 @@
   },
   {
    "id": "pit",
-   "text": "The ring at (1008, 944) is the edge of a pit about 15 yalm deep that nobody reaches. Its bottom is floor in the drawing, as the brief lists it. The game map fills it with the colour of the sea; the data has no water there.",
+   "text": "The ring at (1008, 944) is the edge of a pit about 15 yalm deep that nobody reaches. The floor has a hole there with the same points as ledge-t20ba0, so that the water in it shows, as on the game map (F005). The brief also lists the pit's bottom as floor nobody walks; the water goes first.",
    "applies_to": {
     "box": [
      996,
@@ -243,6 +260,21 @@
    },
    "outputs": {
     "drawing.svg": "89d48eca6679e87d43d95806cdb286d48691d33d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56"
    }
   }
  ]
