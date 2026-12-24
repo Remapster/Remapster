@@ -1,6 +1,13 @@
-# Cartographer's report, 106/0 North Gustaberg, round r0
+# Cartographer's report, 106/0 North Gustaberg, rounds r0 and r1
 
-There was no feedback and there were no findings.
+## Round r1
+
+- F001: the north mouth of the timber bridge is open; wall-24 starts at the bridge's east side.
+- F002: at the Palborough exit and the two Oldton exits the walls end on the corners of the ways past.
+- F003: the folds at the line ends are gone. I also took small folds out of seven more ledges on Zegham Hill, which no finding named.
+- The brief changed only by the notes from my own handoff, so nothing else moved.
+
+There was no feedback in either round.
 
 ## What I drew
 
