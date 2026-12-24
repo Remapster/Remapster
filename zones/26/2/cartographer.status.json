@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -119,17 +136,18 @@
    "at": "2026-12-24"
   },
   {
-   "id": "ways-to-26-1",
-   "text": "No opening is drawn at the ways to 26/1 the brief lists on the east side of the shaft. Most lie at 25 to 37 yalm, on the rock rim the surveyor marked as not floor; the one at (1128, 1201), 22.4 yalm, is at an arch in the ring's inner wall. The game map shows no way there either. This was judged from the brief and pictures, not from map 26/1's drawing.",
+   "id": "stairs-to-26-1",
+   "text": "The strip inside the shaft, east of Breakaway Bridge, is the way up to map 26/1: plank stairs that start at the arch at about (1130, 1203) and climb north-east along the shaft's wall. The game map does not show them. Their geometry belongs to map 26/1; the shape here was read from mg view of the whole zone. The other ways to 26/1 in the brief lie on the same stairs or on the rock rim above, and need no opening.",
    "applies_to": {
     "box": [
-     1100,
-     1138,
-     1155,
+     1119,
+     1140,
+     1163,
      1212
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -188,6 +206,21 @@
    },
    "outputs": {
     "drawing.svg": "b81f2a246375ce95506bb4a2a459c64c45e81103"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   },
+   "outputs": {
+    "drawing.svg": "c8200fd2ddf515a1b5de977d40e0b377f580e017"
    }
   }
  ]

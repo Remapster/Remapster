@@ -74,6 +74,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Tone set to lowest -6.52, main floor 23.48, highest 113.48 (the minimum of 120 yalm in all asks for the high end). A step below the main floor is now 7.5 yalm. In the preview the fishing cave and its passages are one shade darker than the walkway, and the main floor is plain. The water is not drawn yet, so the cave against its water (H-05) could not be checked here. Floor above the main floor now has steps of 22.5 yalm instead of 15; nothing here lies high enough to change shade."
     }
    ]
   },
@@ -105,6 +112,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The step is gone: wall-tbac63 slants on to (1024, 1068) and meets wall-6 there on the same point, with the floor's edge along it.",
+     "changed": [
+      "wall-tbac63",
+      "wall-6",
+      "floor-7"
+     ]
     }
    ]
   },
@@ -123,6 +142,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The wall is open at the arch, 15 px wide from (1125, 1209) to (1137, 1200), and the way past it is on context as floor-30. One difference from the finding: mg view of the whole zone shows the plank stairs turning north-east at the arch and climbing along the shaft's wall, so the way is drawn like that, to about y 1155, and not to the north-west. Its east side is the ring's own wall line. The rest of the inner edge stays closed.",
+     "changed": [
+      "wall-t812a6",
+      "wall-40",
+      "floor-30",
+      "floor-7"
      ]
     }
    ],
