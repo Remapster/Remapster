@@ -1,35 +1,39 @@
 import json
-nf=lambda why,**k:dict(op="notfloor",**k,why=why)
-lowT=[
- {"source":"sa317","h":[-5,2]},{"source":"sa320","h":[-5,2]},{"source":"sa316","h":[-2.5,2]},
- {"source":"main","box":[247,182,252,208],"h":[-5.5,-4]},
- {"source":"main","box":[326,223,337,232],"h":[-9,-3.5]},
- {"source":"main","box":[267.6,163.3,277.6,170],"h":[-5.5,-3]}]
-under=[
- {"source":"sa317","box":[186,182,198.5,193],"h":[-5,-4]},{"source":"sa320","box":[201.5,182,214.5,193],"h":[-5,-4]},
- {"source":"sa316","box":[202.5,211,215,217],"h":[-2.5,-1]}]+lowT[3:]
-scen=[dict(op="drop",ids=['0:118', '0:119', '0:102', '0:103', '0:104', '0:105', '0:203', '0:204', '0:205', '0:206', '0:207', '0:208', '0:209', '0:210', '0:211', '0:212', '0:213', '0:214', '0:215', '0:216', '0:217', '0:218', '0:219', '0:220', '0:221', '0:222', '0:245', '0:246', '0:247', '0:200', '0:292', '0:293', '0:294', '0:295', '0:296', '0:297', '0:298', '0:299', '0:300', '0:350', '0:351', '0:352', '0:353', '0:354', '0:355', '0:356', '0:357'],why="towers, works and huts across the river and the far south-east cliffs: never reached, and not on the game map")]
-street=[
- nf("the front roofs of the two warehouses",box=[184,187,216,194],h=[6,8.3]),
- nf("tops of the five market tents",ids=["0:115","0:120","0:121","0:136","0:137"]),
- nf("porch roofs of the agency, north and west doors",ids=["0:114"],h=[4.5,15]),
- nf("porch roof of the agency's east door",ids=["0:114"],box=[215,203,227,217.5],h=[0,4.6]),
- nf("porch roof of the agency's south door",ids=["0:114"],box=[198,217.5,226,229],h=[0,4.6]),
- nf("porch roof and awning of the shop at (163, 222)",ids=["0:111","0:153","0:149"],h=[4,6.5]),
- nf("porch roof and awning of the shop at (314, 182)",ids=["0:117","0:151"],h=[7,11.5]),
- nf("porch roof and awning of the shop at (306, 156)",ids=["0:116","0:152"],h=[9,11.6]),
- nf("porch roof and awning of the shop at (340, 187)",ids=["0:123","0:150","0:146"],h=[11,13.6]),
- nf("roof ledges of the restaurant",ids=["0:106"],h=[8.5,13.5]),
- dict(op="cut",above=2.5,why="roofs, porches and tent tops over the floors"),
- dict(op="keep",ids=["0:192","0:193"],why="the two ore heaps the game's map draws; no floor under them"),
- dict(op="keep",ids=["0:170","0:173","0:174","0:175","0:178","0:179","0:180","0:181","0:184","0:185","0:199","0:177","0:183"],why="the cliffs round the town, whose foot the game map draws"),
- dict(op="keep",ids=["0:35","0:36","0:37"],why="the high ground east of Beligen Square, whose edge the game's map draws; no floor under it"),
-]+scen
-lower=[dict(op="cut",h=1.3,why="everything from the upper storeys and Harbor Way up"),
- dict(op="cut",above=2,box=[247,182,252,208],why="the vault of the passage under Harbor Way"),
- dict(op="cut",above=2,box=[326,223,337,232],why="the stair landing over the way to Beligen Square"),
- dict(op="drop",box=[267.6,163.3,277.6,171.3],h=[-3.4,1.3],why="the wooden loading platform and its load, over the yard's floor"),
- dict(op="keep",ids=["0:192","0:193"],why="the two ore heaps the game's map draws; no floor under them")]+scen
-json.dump({"format":"remapster-trim/1","layers":[
- {"name":"street","why":"the port's streets, bridges and shops, with the upper storeys of the warehouses and the agency","target":[{"source":"main"},{"source":"sub"}],"exclude":under,"ops":street},
- {"name":"lower","why":"the lower storeys of the warehouses and the agency, and the ways under Harbor Way, the Beligen stair landing and the loading platform","target":lowT,"ops":lower}]},open("out/trim.json","w"),indent=1)
+tents={"op":"notfloor","names":["tent_b_h","tent_a_h","tent_bin_h"],"why":"market awnings: canopy tops are no floor (F-05)"}
+ship={"op":"scenery","box":[238.5,257.2,262.6,283],"h":[-8.5,-3.0],"why":"the airship at its quay: the cabin (room 315) and a deck without any surface in the data; not floor (F-05), and the game map draws no ship"}
+eaves={"op":"notfloor","names":["wear","ship_com"],"h":[5.5,10],"why":"the eaves and porch roofs of the warehouses and the agency are roofs, not floor"}
+wh=[[185,172,199,193.5],[201,172,215,193.5]]
+P=[ # box, h of the lower floor
+ ("the tunnel under Harbor Way",[247.6,182.6,251.6,207.4],[-5.2,-4.4]),
+ ("the yard under the loading platform",[267.6,163.2,277.8,170.2],[-5.2,-3.7]),
+ ("the street under the landing of the stairs",[326,223.6,336.4,232],[-7.8,-3.8]),
+]
+street={"name":"street","why":"the streets, stairs and squares as people see them from above, with the shops and the upper storeys of the agency and the two warehouses",
+ "target":[{"source":"main"},{"source":"sub"}],
+ "exclude":[{"box":b,"h":h} for _,b,h in P]+[
+  {"source":"sa317","h":[-5,1.9]},{"source":"sa320","h":[-5,1.9]},{"source":"sa316","h":[-2.5,2.4]}],
+ "ops":[
+  {"op":"cut","above":3,"why":"roofs of the shops and the agency, and the beams over the drawbridge's ends"},
+  *[{"op":"cut","h":5.0,"box":b,"why":"warehouse roof and its eaves; the upper storey's floor at 2.3 stays"} for b in wh],
+  {"op":"keep","ids":["0:192","0:193"],"why":"the ore heaps north of the yard, which the game map draws; the cut slices them open"},
+  {"op":"keep","box":[299,253,331,271],"h":[-9,2],"overlap":True,"why":"the stone piers at both ends of the drawbridge: the game map draws them and they hide no floor"},
+  {"op":"keep","box":[299,337,331,355],"h":[-9,2],"overlap":True,"why":"the same piers at the south end"},
+  {"op":"keep","ids":["0:19","0:380"],"why":"the foot of the quay's crane, which the game map draws"},
+  {"op":"keep","names":["tent_a_h","tent_b_h","tent_bin_h"],"why":"the market awnings, which the game map draws; the ground under five of them shows in the lower trim"},
+  tents,eaves,ship]}
+lower={"name":"lower","why":"the floor that lies under other floor: the lower storeys of the agency and the two warehouses, the tunnel under Harbor Way, and the ground under the loading platform, the stairs' landing and the awnings",
+ "target":[{"source":"main"},{"source":"sub"}],
+ "exclude":[{"box":P[0][1],"h":[2,5]},{"box":P[1][1],"h":[-3.6,0]},{"box":P[2][1],"h":[0,4]},
+  {"source":"sa317","h":[1.9,8]},{"source":"sa320","h":[1.9,8]},{"source":"sa316","h":[2.4,10]}],
+ "ops":[
+  {"op":"cut","above":3,"why":"roofs, as in the street trim, and what lies over the tunnel and under-stairs floor: Harbor Way and the landing"},
+  *[{"op":"cut","h":2.2,"box":b,"why":"roof and upper storey of the warehouse"} for b in wh],
+  {"op":"cut","h":2.4,"box":[195.5,204.3,224.5,227.6],"why":"roof, porch roofs and upper storey of the agency"},
+  {"op":"cut","h":-3.0,"box":P[1][1],"why":"the loading platform over the yard"},
+  {"op":"keep","ids":["0:192","0:193"],"why":"the ore heaps north of the yard, which the game map draws; the cut slices them open"},
+  {"op":"keep","box":[299,253,331,271],"h":[-9,2],"overlap":True,"why":"the stone piers at both ends of the drawbridge: the game map draws them and they hide no floor"},
+  {"op":"keep","box":[299,337,331,355],"h":[-9,2],"overlap":True,"why":"the same piers at the south end"},
+  {"op":"keep","ids":["0:19","0:380","0:109","0:110"],"why":"the crane's foot and two awnings, as in the street trim"},
+  {"op":"drop","names":["tent_b_h","tent_bin_h"],"why":"market awnings over the ground"},
+  tents,eaves,ship]}
+json.dump({"format":"remapster-trim/2","trims":[street,lower]},open('out/trim.json','w'),indent=1)

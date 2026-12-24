@@ -1,23 +1,20 @@
-# Port Bastok, 236/0: survey, round 1
+# Surveyor's report, Port Bastok (236/0), round r0
 
-No notes and no open findings came with this round.
+The cover passes: street 99.6%, lower 99.5%, all floor that counts 99.6%. There was no feedback and no open finding, so `replies.json` is not written.
 
-## Layers
+## The trims
 
-- **street**: everything seen from above once the roofs are off, with the upper storeys of the two warehouses and the agency. 99.8% of its target shows.
-- **lower**: floor under other floor: the warehouses' ground floors, the agency's hall, the passage under Harbor Way, the way under the Beligen stair landing and the yard under the loading platform. 99.7% of its target shows.
+- **street**: the town from above. Roofs are cut 3 yalm over the floor. It shows the shops, the upper floor of the Air Travel Agency (room 316) and the upper rooms of the two warehouses (317, 320).
+- **lower**: the same town with the floor under other floor laid open: the agency's hall, the warehouses' stores, the tunnel under Harbor Way, the yard under the loading platform, the street under the stairs' landing, and the ground under five awnings.
 
-All floor: 99.8% visible in some layer. Every room is over 95%.
+Kept because the game map draws them and they hide no floor people walk on: the ore heaps, the drawbridge's stone piers, the foot of the crane. The market awnings are kept in the street trim; the lower trim shows the ground under five of them.
 
-## Choices
-
-- Roofs, porch roofs, awnings and the tops of five tents counted as floor in the data. They are marked `notfloor`, so the cut takes them off.
-- The ore heaps, the cliffs round the town and the high ground east of Beligen Square are kept: the game map draws them.
-- Towers, works and huts across the river are dropped: never reached, not on the game map.
-- The south end of Rye Bridge past the zone line is not counted by the cover, so check it by eye after any change to the drops.
+Not counted as floor: awning tops, the eaves and porch roofs of the agency and warehouses, and the airship at its quay (room 315 and a deck). The data says players reach these.
 
 ## Unsure
 
-- The cut leaves the five market tents as open shells and the west tent in Beligen Square as a frame. The game map draws them whole.
-- The cliff piece over the North Gustaberg tunnel is cut, which leaves a gap in the cliff ring.
-- The slanting edge in the warehouses' ground floors is where two floor meshes meet at one height (-4.65, probed in sa317): no step.
+- **Room 315** (handoff `airship-cabin`). I take it for the cabin of the airship: it stands alone over the water, and the deck beside it has no surface in the data. The brief lists it as a room, and an earlier drawing had it. If the editors want it drawn, remove the `scenery` operation from both trims.
+- **The two awnings on Beligen Square** stay in both trims, so the ground under them shows in neither.
+- **Small gaps from the cut**: a white wedge beside the stairs' landing in the lower trim, and white squares at the drawbridge's piers in both. Neither is a hole in the floor (handoff `stairs-landing`, `drawbridge-ends`).
+- **The cliffs round the town** are cut away in both trims; the untrimmed view has their shape (handoff `cliffs-cut`).
+- **Wall lines**: the defaults are used. A few towers far south of the river get lines of their own, for the cartographer to cut.
