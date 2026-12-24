@@ -1,4 +1,4 @@
-# Cartographer's report, map 43/1, rounds r0 and r1
+# Cartographer's report, map 43/1, rounds r0 to r2
 
 There were no remarks. Round r0 had no findings; round r1 had six, all fixed.
 
@@ -7,6 +7,9 @@ There were no remarks. Round r0 had no findings; round r1 had six, all fixed.
 - F005: the rock faces east and west of the plateau stand between two lines, with paper between.
 - F003: the outer lines of the river's west arm are at half opacity.
 - F006, F007: the river's west line is even, and one line runs where two lay side by side.
+
+**Changed in r2**
+- F008: the ledge under the camp valley's terrace runs on to the plateau's rock. There is no way down to the river bank there.
 
 **Drawn:** the valleys, plateau, rock pillar and high path, with a cliff line at every edge; the river between its two lines; five bridges (one of earth, two of planks, two of rope); two huts.
 
