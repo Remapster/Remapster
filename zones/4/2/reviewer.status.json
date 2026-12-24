@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "a2af5096eb9630121733a5cc3b9e3b77136a47be",
+      "drawing.svg": "aee787c7c634f64362f81de7251bf7484128b19d",
+      "labels.json": "9c6c9f1492efc50da7ca86d0b282b23a3d1d5a59",
+      "map.svg": "787857483d7b90f50fb6728356dddbafbb6f277f"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-7/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The pier does not read as a pier: its half-round deck is missing"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-9/a4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The southern mountain is two small hills, and one runs into a wall"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "format": "remapster-findings/2",
+ "map": "4/2",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T19:42Z",
+   "reviewed": {
+    "decor.svg": "a2af5096eb9630121733a5cc3b9e3b77136a47be",
+    "drawing.svg": "aee787c7c634f64362f81de7251bf7484128b19d",
+    "labels.json": "9c6c9f1492efc50da7ca86d0b282b23a3d1d5a59",
+    "map.svg": "787857483d7b90f50fb6728356dddbafbb6f277f"
+   },
+   "coverage": {
+    "G-6": "coast wall-9 clean, the soft end of the sea is explained by the handoff open-sea",
+    "F-7": "only a corner of the coast, clean",
+    "G-7": "coast, sea stack wall-30 and the game map's islet are there; palm.1 stands on the land; clean",
+    "H-6": "coast ends wall-9 and wall-16 open into the soft sea, as the handoff coast-ends says; sea stack wall-32 is right",
+    "I-6": "coast wall-16 follows the ground, clean",
+    "I-7": "three sea stacks and the coast are right",
+    "H-7": "the foot of the pier has the wrong shape and the pier is hard to make out; door _04t is the pier's open end to the ferry, fine",
+    "J-7": "coast wall-16 as on the game map, clean",
+    "J-8": "coast, headland wall-17 and the outer edge of the east shallows are clean",
+    "K-8": "the bay of the coast is right, clean",
+    "F-8": "coast, sea stack and the north end of the west shallows are right",
+    "G-8": "palms stand where the game map has its northwest group; hollow and caves join, clean",
+    "F-9": "west beach with its shallows and one boulder, clean",
+    "G-9": "both hollows and three caves join, no line crosses a mouth",
+    "H-8": "north beach, three cave mouths and the mountain's name are clean",
+    "I-8": "hollows, caves and the northeast palms join and stand right",
+    "I-9": "east beach and four caves join; palm.15 as on the game map",
+    "H-9": "Mt. Tokopekko stands at its true place; the mountain south of it is two small hills, not one mountain",
+    "E-9": "the coast opens west into the soft sea on purpose (coast-ends, open-sea), clean",
+    "E-10": "sea stack wall-29 is in the data; the coast ends as on the game map",
+    "J-9": "coast and the outer edge of the east shallows are clean; reach names the island here, meant by islet-reached: people come by ferry",
+    "K-9": "only a corner of the coast, clean",
+    "J-10": "coast right down to its south end, palm.18 clear of the shore",
+    "F-10": "coast and the south end of the west shallows are right; the strip of land here is too narrow for the game map's palms",
+    "G-10": "square hollow with its boulders, its caves and palm.9 are clean",
+    "G-11": "the closed bay is as on the game map, clean",
+    "H-10": "south beach, hollows and caves join; the foot of hill.south-2 touches wall-tae26a (see H-9)",
+    "I-10": "hollows, caves and the southeast palms are right; the boulder at the cave mouth leaves room on both sides",
+    "H-11": "south islet and strait are one floor as on the game map; the isle's name is clear",
+    "I-11": "the closed bay is right, clean"
+   },
+   "summary": "The isle is right as a whole: beaches, hollows, caves, coast and sea agree with the data and the game map, and every way is open. Two things need work: the pier, whose half-round deck is lost, and the southern mountain, which is drawn as two small hills."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b4",
+   "box": [
+    981,
+    914,
+    1004,
+    948
+   ],
+   "ids": [
+    "floor-100",
+    "wall-301",
+    "wall-302"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pier does not read as a pier: its half-round deck is missing",
+   "text": "In the texture and the height map the pier starts on the beach with a wide half-round deck, x 984 to 1002 and y 938 to 944, with steps in front of it down to y 947. The map has a narrow flare there instead: wall-301 and wall-302 run slantwise from the neck at y 939 to (983,943) and (999,943). So the deck, the widest part, is lost, and at normal size the two thick lines look like a crooked crack in the beach. This is where players arrive. Right would be the deck in its true width with its curved or stepped shoulders, joined to the neck, and open to the south along the steps. The way the pier is widened further north is fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-9/a4",
+   "box": [
+    957,
+    1180,
+    1026,
+    1243
+   ],
+   "ids": [
+    "hill.south",
+    "hill.south-2"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The southern mountain is two small hills, and one runs into a wall",
+   "text": "The game map draws one mountain with a shaded flank south of Mt. Tokopekko, about 90 px wide and 65 px high, clearly the second landmark of the isle. The map has two plain hills of 40 and 34 px instead. hill.south-2 also stands too far east: in the texture the single hill lies at x 957 to 1011 and y 1182 to 1242, but its right foot runs to about (1019,1240) and touches wall-tae26a of the hollow there. Right would be one mountain with its shaded side, about as wide as the hill in the texture, at that place and clear of the walls. Also in: H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
