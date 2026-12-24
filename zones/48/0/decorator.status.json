@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e15c8585273aebfe723d3bace42df7f147047024",
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shops-are-stalls",
+   "text": "The weapon, garments, magic and item shops are the four stalls of Ulthalam Parade: the 3D view shows a sign at each (sword, shirt, rune, pouch), and the brief's markers for all four lie 14 to 25 px east of the stalls. Their labels name the stalls, so no leader ends on the walkways. Magic Shop and Item Shop stand beside their stalls without a leader.",
+   "applies_to": {
+    "box": [
+     1240,
+     895,
+     1345,
+     1025
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "leaders-two-lines",
+   "text": "Five leaders cross two lines, one more than N-11 allows: Weapon Shop, Garments Shop, Blacksmith and Goldsmith stand inside a square with a raised walkway round it, so any label outside crosses both walkway edges; the Chocobo Stables alcove has its own dashed outline under the walkway. The game map leads Blacksmith, Goldsmith and the stables the same way.",
+   "applies_to": {
+    "box": [
+     840,
+     780,
+     1380,
+     1350
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "culinarian-place",
+   "text": "The brief's culinarian marker (1319,1116) lies on no floor. The game map prints the icon under the doorway at 1267,1061, where the texture shows a counter, so the label names that doorway.",
+   "applies_to": {
+    "box": [
+     1258,
+     1056,
+     1277,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "channels-on-landmarks",
+   "text": "The four shallow fountain channels are on the landmarks drawing layer, not water: the floor under them is unbroken and would hide them.",
+   "applies_to": {
+    "box": [
+     883,
+     627,
+     1223,
+     1549
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bastion-gold-tower",
+   "text": "The gold tower at the walkway junction is the small square of the game map (R-06). In the data its roof is a wider octagon, about 44 px across. People walk through its ground floor.",
+   "applies_to": {
+    "box": [
+     864,
+     864,
+     909,
+     909
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e15c8585273aebfe723d3bace42df7f147047024",
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   },
+   "outputs": {
+    "decor.svg": "1355ff1b790eaa47ac19ae978bde2d937d89ebbb",
+    "labels.json": "d3014199f29e58c690d706733adf49969c81979a"
+   }
+  }
+ ]
+}
