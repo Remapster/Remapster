@@ -188,6 +188,14 @@ pub struct Colours {
     pub arrow: Colour,
     pub text: Colour,
     pub panel: Colour,
+    pub cream: Colour,
+    pub party: Colour,
+    pub alliance: Colour,
+    pub player: Colour,
+    pub npc: Colour,
+    pub monster: Colour,
+    pub target: Colour,
+    pub watched: Colour,
 }
 
 /// Red, green, blue, alpha.
@@ -242,6 +250,14 @@ impl Skin {
             ("arrow", c.arrow),
             ("text", c.text),
             ("panel", c.panel),
+            ("cream", c.cream),
+            ("party", c.party),
+            ("alliance", c.alliance),
+            ("player", c.player),
+            ("npc", c.npc),
+            ("monster", c.monster),
+            ("target", c.target),
+            ("watched", c.watched),
             // For pictures that the core colours itself.
             ("white", Colour([0xFF; 4])),
         ];

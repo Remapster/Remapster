@@ -11,11 +11,12 @@ $PACK -m unittest discover -s tools/addon/tests -t .
 
 In zsh write `${=PACK}`. `./mgpy` does not do: it has no zstd, which Python 3.13 lacks too.
 
-The format is `addons/remapster2/crates/core/src/pack.rs`. The same input gives the same bytes. The build prints the size of each map, and every marker and floor that it leaves out.
+The format is `addons/remapster2/crates/core/src/pack.rs`. The same input gives the same bytes. The build prints the size of each map, and every marker, kind of marker and floor that it leaves out.
 
 | file | what it is |
 |---|---|
 | `rules.py` | which old marker goes to which new map, where exits lead, the checks |
+| `kinds.py` | which kinds of markers the map shows, from [`markers.toml`](../../addons/remapster2/data/markers.toml), and which it leaves out and why |
 | `pack.py` | reads the composed files, writes the pack |
 
 ## Rules
@@ -37,10 +38,18 @@ A *floor* is a map of the old addon (`addons/remapster/metadata/zones/<zone>.jso
 - Generated markers are added where the gatherers' report calls them `new`.
 - A floor that no map answers to is reported with its number of markers.
 
+**Kinds.** `markers.toml` has an entry for each kind that a player sees: its icon, its layer (`travel` or `shops`) and its tooltip. The index takes over the entries that occur in the pack.
+- Travel is what takes you somewhere. The auction house, the guilds and the coalitions of Adoulin count as shops.
+- All other kinds are in `LEFT_OUT` of `kinds.py` with the reason, and the build lists them with their numbers. A kind that is in neither stops the build. So does an icon that does not exist.
+- Six kinds have no definition in the old addon, 122 markers, so it never showed them. All six stay out: `excavating` is gathering, `martello` is something that players repair, `geomantic_reservoir` and `geomagnetic_reservoir` give a geomancer spells, and `unity_arrival` and `voidwatch_arrival` are only the spots where a warp ends.
+- `geomagnetic_fount` was travel in the old addon and stays out too: it charges a key item once and takes nobody anywhere.
+- Where old markers have the kind of something else, an entry with `marker` and `zones` gives them their real one: the Dimensional Portals, the Ethereal Ingresses, the Trail Markings and the ways up in Apollyon. A marker with another layer of its own (one, the Echo Disseminator) is left out.
+- A marker of a way (`zone`, `map_*`, `drop_*`, `land_*`) that leads nowhere is the far end of a one-way passage and is left out.
+
 **Exits**
 - Every label with a `link` is an exit. It replaces the nearest old zone icon to the same zone, and others within 250 px that lead to the same map, since mapgen gives neighbouring exits one label.
 - A label also replaces the icon of a ferry to its zone. An icon beside a label to the same zone is thus always another way there, such as a cavernous maw; the build lists them.
-- All other old markers that lead somewhere are exits with an icon (`kind`). One that is more than a grid cell (32 units) from the drawn floor is left out and listed: an old icon may stand at the end of a passage, but not on empty paper.
+- All other old markers that lead somewhere are exits with an icon (`kind`). Those of the ordinary ways (`zone`, `map_*`, `drop_*`, `land_*`) and the reward chests of Apollyon have no entry in the index's `kinds`; the map has an icon of its own for them. One that is more than a grid cell (32 units) from the drawn floor is left out and listed: an old icon may stand at the end of a passage, but not on empty paper.
 - The target map is the marker's `map`. Without one, it is the only map of the target zone, or the only one with a way back. Where that way back is known, it never contradicts a given `map`.
 
 **Labels.** When two overlap, the higher priority stays: exit 6, region 5, area 4, building 3, water 2, door 1. Exits are first because a click on them leads somewhere, then what covers more ground.

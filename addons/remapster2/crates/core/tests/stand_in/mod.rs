@@ -23,7 +23,7 @@ pub fn index() -> Done {
     );
     Done::Index(
         serde_json::from_str(&format!(
-            r#"{{ "format": 2, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }} }}"#
+            r#"{{ "format": 3, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }} }}"#
         ))
         .map(std::sync::Arc::new)
         .unwrap(),
@@ -42,7 +42,7 @@ fn data(map: MapId) -> MapData {
     };
     let label = r#"{ "id": "a", "class": "x", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "style": {},
         "lines": [{ "text": "Way", "x": 350, "y": 200, "font-size": null }], "priority": 1 }"#;
-    let text = format!(r#"{{ "format": 2, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [] }}"#);
+    let text = format!(r#"{{ "format": 3, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [] }}"#);
     serde_json::from_str(&text).unwrap()
 }
 
