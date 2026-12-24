@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+    "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+    "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-outer-square",
+   "text": "The wide rim round the arena is kept, its top at about 6 yalm. The game map draws it as two squares. The wall lines trace only the inner square, the foot of the wall at the arena floor; the outer edge of the rim, at about u 232 to 280 and v 232 to 280, has no line and must be drawn from the picture. Two short strokes at the east gate (u 280) are parts of that outer edge. Nobody walks on the rim.",
+   "applies_to": {
+    "box": [
+     231,
+     231,
+     281,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rim-slits",
+   "text": "The narrow empty slits along the west and east inner edge of the rim, and the small empty corners beside both gates, are gaps left by the trim, not openings.",
+   "applies_to": {
+    "box": [
+     235,
+     236,
+     277,
+     276
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "six-stands",
+   "text": "Six stands, three on the north wall and three on the south, are the small boxes of the game map: a counter under a stone arch. The arches are kept. The cloth awnings in front of them are cut, because people walk under them; only the feet of their poles show. The game map's boxes cover about the arch and the awning. The wall lines at the stands are broken up.",
+   "applies_to": {
+    "box": [
+     240,
+     235,
+     272,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "fire-stands",
+   "text": "The four faint eight-sided rings at (248, 248), (264, 248), (248, 264) and (264, 264) are the feet of tall fire stands, about 1.6 map units wide; the game map draws them as four dots. The wide bowls on top are cut, since they hide floor. They have no wall line.",
+   "applies_to": {
+    "box": [
+     246,
+     246,
+     266,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gates",
+   "text": "Each corridor joins the arena through a gate with an open doorway about 4 yalm high. The west door stands open in the models, the east one is shut; the trim removes its two leaves, because the walkable floor goes on behind it. Draw both as openings. The arches over the gates and the vaults over the corridors are cut: they hide the floor.",
+   "applies_to": {
+    "box": [
+     232,
+     252,
+     280,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "west-end-exit",
+   "text": "The game map writes 'Aht Urhgan Whitegate' with an arrow at the west end of the west corridor, but the data has no zone line there and the brief lists no exit. In the models a shut double door closes that end, so the wall lines close it too. Whether to open the end and label it is to be decided with the game map; the trim shows the floor up to the door either way. The east end is open on the game map, without a label; in the models a shut double door closes it as well.",
+   "applies_to": {
+    "box": [
+     212,
+     252,
+     236,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed and not on the game map: the ruined upper walls and the towers standing round the arena, with no walkable floor. Of the shapes the game map draws, only the bowls of the fire stands and the awnings of the six stands are cut.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+    "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+    "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+   },
+   "outputs": {
+    "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56"
+   }
+  }
+ ]
+}

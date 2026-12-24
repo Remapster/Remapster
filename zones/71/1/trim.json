@@ -1,0 +1,134 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the arena floor and its two side corridors, one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults over the two side corridors, and the awnings and arches of the six stands"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:0",
+      "0:1",
+      "0:115",
+      "0:116",
+      "0:684",
+      "0:686",
+      "0:5741",
+      "0:5742",
+      "0:5743",
+      "0:5744",
+      "0:5808",
+      "0:5809",
+      "0:5810",
+      "0:5828",
+      "0:152",
+      "0:153",
+      "0:154",
+      "0:155",
+      "0:156",
+      "0:157",
+      "0:158",
+      "0:159",
+      "0:683",
+      "0:685",
+      "0:725",
+      "0:726",
+      "0:727",
+      "0:728",
+      "0:729",
+      "0:730",
+      "0:731",
+      "0:732",
+      "0:733",
+      "0:734",
+      "0:735",
+      "0:736"
+     ],
+     "why": "the wide rim round the arena (its top at 6 yalm), which the game map draws as the outer square; it lies beside the floor, not over it. The pieces over the two gates are not kept: they hide the corridor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:745",
+      "0:746",
+      "0:747",
+      "0:748",
+      "0:749",
+      "0:750"
+     ],
+     "why": "the stone arches of the six stands, which the game map draws; they stand over floor nobody walks on"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5679",
+      "0:5680"
+     ],
+     "why": "the two leaves of the shut door in the east corridor; floor goes on behind it"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:171",
+      "0:682",
+      "0:5982",
+      "0:5983"
+     ],
+     "box": [
+      231,
+      249,
+      281,
+      253.2
+     ],
+     "h": [
+      3,
+      16
+     ],
+     "why": "the rim beside both gates, north of the corridors: the gate pieces again, without what lies over the corridor floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:171",
+      "0:682",
+      "0:5982",
+      "0:5983"
+     ],
+     "box": [
+      231,
+      258.8,
+      281,
+      263
+     ],
+     "h": [
+      3,
+      16
+     ],
+     "why": "the rim beside both gates, south of the corridors: the gate pieces again, without what lies over the corridor floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:737",
+      "0:738",
+      "0:739",
+      "0:740"
+     ],
+     "why": "the feet and poles of the four fire stands, which the game map draws as dots; the wide bowls on top are cut, since they hide floor"
+    }
+   ]
+  }
+ ]
+}
