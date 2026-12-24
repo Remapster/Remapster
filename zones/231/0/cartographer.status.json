@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +60,7 @@
   },
   {
    "id": "chimney-plinths",
-   "text": "Four small gold buildings of the game map stand beside the guild landings, at about 746,343, 688,400, 680,660 and 680,736. The drawing leaves plain floor there: they need their gold shapes to make sense.",
+   "text": "Four small gold buildings of the game map stand beside the guild landings, at about 746,343, 688,400, 680,660 and 680,736. The drawing leaves plain floor there: they need their gold shapes to make sense. Since the lowest height is set to -30, their plinths show as lighter patches in the darker yards: the gold should cover them as far as it can.",
    "applies_to": {
     "box": [
      660,
@@ -157,11 +174,11 @@
   },
   {
    "id": "chateau-end",
-   "text": "The drawbridge is open at its north end, 1203-1229,724: the way to the Chateau d'Oraguille, where the data ends. It is no exit in the brief.",
+   "text": "The drawbridge runs on past its north end (y 724) in a short faint piece, 1203-1229,692-724: the way to the Chateau d'Oraguille, where the data ends. It is no exit in the brief, but the game map names it.",
    "applies_to": {
     "box": [
      1190,
-     715,
+     690,
      1242,
      800
     ]
@@ -225,6 +242,21 @@
    },
    "outputs": {
     "drawing.svg": "49ce9b7cecd5694b52b95b06afd4c9139b17eb88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+   },
+   "outputs": {
+    "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a"
    }
   }
  ]

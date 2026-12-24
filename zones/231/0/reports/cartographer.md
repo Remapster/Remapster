@@ -1,4 +1,12 @@
-# Report: map 231/0, Northern San d'Oria, r0
+# Report: map 231/0, Northern San d'Oria, r1
+
+## Round r1
+- F025: the way to the Chateau runs on 32 px past the gate and fades out (floor-60).
+- F026: the lowest height is set to -30. The yards of Laborman's Way are one shade darker than the walks, and so is the square at Ranperre Gate, which still looks right.
+- Not sure: with this tone two small light patches show at the pillars of Ranperre Gate, and lighter ones at the four chimney plinths in the yards. The gold buildings should cover most of the latter.
+- Nothing else in the drawing changed.
+
+## Round r0
 
 There were no remarks and no open findings. The map is drawn new, by hand on the traced lines, and checked against the game map and the texture and height maps.
 
