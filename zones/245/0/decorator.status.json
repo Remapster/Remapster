@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
+    "drawing.svg": "e0d105f6504e35f9531fab0a59de20ac032ac651",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "overhead-bars",
+   "text": "The thin brown lines between the towers, over the walkway and across the south gate are arches overhead, which the game map draws. People walk under them; they are not walls.",
+   "applies_to": {
+    "box": [
+     740,
+     948,
+     1096,
+     1494
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tower-rings",
+   "text": "The tower rings and the arcs follow the game's data, so they lie up to about 40 px from where the game map prints them. They stop at the street and the ways, where no floor is hidden by them. The gap in the Residential arc is closed by a smooth line.",
+   "applies_to": {
+    "box": [
+     920,
+     232,
+     1710,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-arrows",
+   "text": "The arrows of Upper Jeuno and Port Jeuno start outside the tower's outer ring, as on the game map and as F027 asked, so they stand away from the ends of their ways.",
+   "applies_to": {
+    "box": [
+     1000,
+     490,
+     1470,
+     772
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "indoor-flight",
+   "text": "The flight from the inn down to the Tenshodo hall, about (1277,925), is not drawn: it lies wholly inside a passage behind doors (F-08).",
+   "applies_to": {
+    "box": [
+     1257,
+     880,
+     1301,
+     951
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "no-water",
+   "text": "The brief lists water at (612,854) to (1038,1472), west of the street. The game map shows plain ground there, so none is drawn.",
+   "applies_to": {
+    "box": [
+     612,
+     854,
+     1038,
+     1472
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
+    "drawing.svg": "e0d105f6504e35f9531fab0a59de20ac032ac651",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   },
+   "outputs": {
+    "decor.svg": "262a5d396a9a99b390d7ced506a847f2e3da7bd0",
+    "labels.json": "ca7851edd04569657751bac9c230158360d9f399"
+   }
+  }
+ ]
+}

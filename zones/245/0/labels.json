@@ -1,0 +1,472 @@
+{
+ "units": "px",
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     758.2,
+     1474.2
+    ]
+   },
+   "arrow": {
+    "angle": 120,
+    "gap": 108,
+    "length": 80
+   },
+   "id": "exit.zone_line:z6t0",
+   "label": {
+    "align": "right",
+    "offset": [
+     -118.2,
+     189.8
+    ],
+    "text": "Rolanberry Fields",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 110
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6t0>z327)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1100,
+     592
+    ]
+   },
+   "arrow": {
+    "angle": 225,
+    "gap": 74,
+    "length": 66
+   },
+   "id": "exit.zone_line:z6t2",
+   "label": {
+    "align": "right",
+    "offset": [
+     -145,
+     -91
+    ],
+    "text": "Upper Jeuno",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 244
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6t2>z6s3)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1354,
+     738
+    ]
+   },
+   "arrow": {
+    "angle": 15,
+    "gap": 45,
+    "length": 70
+   },
+   "id": "exit.zone_line:z6t4",
+   "label": {
+    "align": "left",
+    "offset": [
+     132,
+     34
+    ],
+    "text": "Port Jeuno",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 246
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6t4>z6u3)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1292.6,
+     548.6
+    ]
+   },
+   "arrow": {
+    "angle": 300,
+    "gap": 20,
+    "length": 80
+   },
+   "id": "exit.residential:zmru",
+   "label": {
+    "align": "left",
+    "offset": [
+     49.4,
+     -164.6
+    ],
+    "text": {
+     "key": "exit.residential"
+    },
+    "valign": "middle",
+    "wrap": 320
+   },
+   "note": "exits.json: the exit label compose generates (rid:zmru)",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "place.holy-owens-square",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1100,
+     793
+    ]
+   },
+   "label": {
+    "text": "Holy Owen's Square",
+    "offset": [
+     -174,
+     -132
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      -103,
+      -132
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (720, 661)"
+  },
+  {
+   "id": "shop.chamber",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1040,
+     868
+    ]
+   },
+   "label": {
+    "text": "Chamber of\nCommerce and Industry",
+    "offset": [
+     -170,
+     -96
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      -74,
+      -74
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (610, 780)"
+  },
+  {
+   "id": "shop.auction-house",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1097,
+     930
+    ]
+   },
+   "label": {
+    "text": "Lower Auction House",
+    "offset": [
+     -237,
+     0
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      -97,
+      0
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (620, 921)"
+  },
+  {
+   "id": "place.market-bridge",
+   "type": "place",
+   "anchor": {
+    "map": [
+     935,
+     1150
+    ]
+   },
+   "label": {
+    "text": "Market Bridge",
+    "offset": [
+     -55,
+     0
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (792, 1141); moved west, off the street's wall"
+  },
+  {
+   "id": "shop.neptunes-spire",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1250,
+     846
+    ]
+   },
+   "label": {
+    "text": "Neptune's\nSpire Inn",
+    "offset": [
+     166,
+     26
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      60,
+      26
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "room": 455,
+   "note": "gamemap: printed at (1520, 947)"
+  },
+  {
+   "id": "place.tenshodo",
+   "type": "region",
+   "anchor": {
+    "map": [
+     1285,
+     985
+    ]
+   },
+   "label": {
+    "text": "Tenshodo HQ",
+    "offset": [
+     55,
+     25
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "room": 456,
+   "note": "brief: tenshodo-hall"
+  },
+  {
+   "id": "place.aldos-room",
+   "type": "region",
+   "anchor": {
+    "map": [
+     1216,
+     1015
+    ]
+   },
+   "label": {
+    "text": "Aldo's Room",
+    "offset": [
+     84,
+     35
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      34,
+      35
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "room": 457,
+   "note": "brief: aldos-room"
+  },
+  {
+   "id": "shop.merry-minstrel",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1104,
+     1034
+    ]
+   },
+   "label": {
+    "text": "Merry Minstrel\nMeadhouse",
+    "offset": [
+     185,
+     96
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      96,
+      96
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "room": 462,
+   "note": "gamemap: printed at (1430, 1112)"
+  },
+  {
+   "id": "shop.othons-garments",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1074,
+     1122
+    ]
+   },
+   "label": {
+    "text": "Othon's Garments",
+    "offset": [
+     215,
+     134
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      134,
+      134
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "room": 458,
+   "note": "gamemap: printed at (1425, 1241)"
+  },
+  {
+   "id": "shop.waag-deeg",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1050,
+     1114
+    ]
+   },
+   "label": {
+    "text": "Waag-Deeg's Magic Shop",
+    "offset": [
+     257,
+     196
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      100,
+      196
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "room": 461,
+   "note": "gamemap: printed at (1550, 1314)"
+  },
+  {
+   "id": "shop.gems",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1029,
+     1206
+    ]
+   },
+   "label": {
+    "text": "Gems by Kshama",
+    "offset": [
+     260,
+     224
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      224,
+      224
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "room": 459,
+   "note": "gamemap: printed at (1425, 1430)"
+  },
+  {
+   "id": "shop.chocobo-stables",
+   "type": "building",
+   "anchor": {
+    "map": [
+     884,
+     1449
+    ]
+   },
+   "label": {
+    "text": "Chocobo Stables",
+    "offset": [
+     165,
+     128
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      128,
+      128
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "room": 454,
+   "note": "gamemap: printed at (1225, 1614)"
+  }
+ ]
+}
