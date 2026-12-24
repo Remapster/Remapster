@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7cf1bc1be5e27cce8f0beb9a555d7f6ef3421eb3",
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-not-in-data",
+   "text": "The exit label Aht Urhgan Whitegate and its arrow come from the game map. The brief and exits.json list no exit on this map, so the label has no link: the zone id is in no file here and was not guessed.",
+   "applies_to": {
+    "box": [
+     480,
+     720,
+     750,
+     845
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "machine-bays",
+   "text": "The bay beside each pit has the paper colour and one thin line through the middle, as on the game map. The two caged machines that fill it are not drawn as shapes: the game map leaves them out (T-06). Paper shows that nobody walks there.",
+   "applies_to": {
+    "box": [
+     934,
+     875,
+     979,
+     917
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gate-lines",
+   "text": "One thin line crosses each gate way at y 852, 940, 1108 and 1196. The game map draws it; it lies where the stone ramp meets the sand of the pit. It is no stair and no wall: the ramps have no treads (F-08).",
+   "applies_to": {
+    "box": [
+     890,
+     819,
+     915,
+     973
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "title-left-out",
+   "text": "The game map's title The Colosseum and the line ~The Pit~ under it belong to the title banner, which is not built yet (P-01). They are not labels here.",
+   "applies_to": {
+    "box": [
+     560,
+     200,
+     1490,
+     410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7cf1bc1be5e27cce8f0beb9a555d7f6ef3421eb3",
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   },
+   "outputs": {
+    "decor.svg": "61f98def03b89cff393363248fe9aaabd54153da",
+    "labels.json": "ba4f9361b2c8a368309080968e60823c52dc37f9"
+   }
+  }
+ ]
+}
