@@ -25,9 +25,11 @@ use rm_core::{
 };
 use std::{
     collections::VecDeque,
+    ffi::c_void,
+    ptr::null_mut,
     sync::{
         Arc, Mutex, MutexGuard, TryLockError,
-        atomic::{AtomicU8, AtomicU32, AtomicU64, AtomicUsize, Ordering::Relaxed, Ordering::SeqCst},
+        atomic::{AtomicPtr, AtomicU8, AtomicU32, AtomicU64, AtomicUsize, Ordering::Relaxed, Ordering::SeqCst},
     },
     time::{Duration, Instant},
 };
@@ -36,6 +38,8 @@ use std::{
 static LIVE: AtomicU32 = AtomicU32::new(0);
 /// Width and height of the back buffer in 16 bits each, for the mouse.
 static SCREEN: AtomicU32 = AtomicU32::new(0);
+/// The game's window, null until we have drawn. Its size can differ from the picture's, and change.
+static WINDOW: AtomicPtr<c_void> = AtomicPtr::new(null_mut());
 /// Where the player is, for the log.
 static ZONE: AtomicU32 = AtomicU32::new(0);
 /// Where the mouse was last, as two f32: parts of the picture's width and height. The drawing thread looks here right before it
@@ -74,6 +78,11 @@ pub fn is_live(session: u32) -> bool {
 pub fn screen() -> [u32; 2] {
     let screen = SCREEN.load(Relaxed);
     [screen >> 16, screen & 0xFFFF]
+}
+
+/// Width and height of what the game's window shows, for launchers that do not name the window. The picture is stretched to it.
+pub fn window_size() -> [f32; 2] {
+    win::client_size(WINDOW.load(Relaxed)).unwrap_or(screen().map(|n| n as f32))
 }
 
 pub fn zone() -> u32 {
@@ -605,7 +614,10 @@ impl Session {
     fn frame(&mut self, d: Device, renderer: &mut Option<Renderer>) -> Result<bool, Fail> {
         let renderer = match renderer {
             Some(r) => r,
-            none => none.insert(Renderer::new(d)?),
+            none => {
+                WINDOW.store(d.window().unwrap_or(null_mut()), Relaxed);
+                none.insert(Renderer::new(d)?)
+            }
         };
         let [w, h] = renderer.screen;
         SCREEN.store(w << 16 | h, Relaxed);

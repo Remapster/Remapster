@@ -103,9 +103,10 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
     if blocked and (kind == 1 or kind == 3 or kind == 4 or kind == 6 or kind == 10) then
         return
     end
-    -- Windower counts in units of its interface, which can be scaled. The DLL knows the size of the game's picture.
+    -- Windower counts in units of its interface, which can be scaled. It goes by the size that the window had at the start, and the
+    -- DLL knows the one that it has now.
     local size = windower.get_windower_settings()
-    if native.mouse(kind, x / size.ui_x_res, y / size.ui_y_res, delta) then
+    if native.mouse(kind, x * size.x_res / size.ui_x_res, y * size.y_res / size.ui_y_res, delta) then
         return true
     end
 end)

@@ -172,8 +172,7 @@ unsafe extern "C" fn state(l: State) -> c_int {
 /// Windows said that the left button is down when it was pressed. If it does not, it says nothing about a drag either.
 static BUTTON_KNOWN: AtomicBool = AtomicBool::new(false);
 
-/// `mouse(kind, x, y, delta)`: Windower's event, but x and y as parts of the interface's width and height. True when the game
-/// must not get it.
+/// `mouse(kind, x, y, delta)`: Windower's event, but x and y in pixels of the window. True when the game must not get it.
 unsafe extern "C" fn mouse(l: State) -> c_int {
     let used = run(Entry::Mouse, false, || {
         // SAFETY: Lua's own state.
@@ -191,7 +190,8 @@ unsafe extern "C" fn mouse(l: State) -> c_int {
             10 => MouseKind::Wheel(c.number(4) as i32),
             _ => MouseKind::Other,
         };
-        addon::mouse([c.number(2), c.number(3)], kind)
+        let [width, height] = addon::window_size();
+        addon::mouse([c.number(2) / width, c.number(3) / height], kind)
     });
     // SAFETY: Lua's own state.
     unsafe { Call::new(l) }.map_or(0, |c| c.answer(used))

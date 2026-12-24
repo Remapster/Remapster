@@ -169,7 +169,9 @@ struct Windower : Launcher {
     }
     void command(const char* s) override { call("command", {text(s)}); }
     bool mouse_event(int kind, float x, float y, int delta) override {
-        return call("mouse", {number(kind), number(x / pp.BackBufferWidth), number(y / pp.BackBufferHeight), number(delta)}).number;
+        RECT r; // the Lua file makes pixels of the window from Windower's units
+        GetClientRect(window, &r);
+        return call("mouse", {number(kind), number(x * r.right / pp.BackBufferWidth), number(y * r.bottom / pp.BackBufferHeight), number(delta)}).number;
     }
     std::string opens() { Value v = call("opens"); return {v.text, v.length}; }
     bool closes() { return call("closes").number; }
@@ -674,6 +676,9 @@ static void test_mouse() {
     CHECK(at(420, 80) == 0xFF0000, "and does something: %06lx", at(420, 80));
     launcher->command("out");
     frame(), frame(), frame();
+    SetWindowPos(window, nullptr, 0, 0, 700, 640, SWP_NOMOVE | SWP_NOZORDER);
+    CHECK(launcher->mouse(1, 402, 62) && launcher->mouse(2, 438, 97) && !launcher->mouse(1, 600, 400) && !launcher->mouse(2, 600, 400), "also after the window changed its size");
+    SetWindowPos(window, nullptr, 0, 0, 1000, 700, SWP_NOMOVE | SWP_NOZORDER);
     CHECK(launcher->mouse(10, 420, 80, 120) && !launcher->mouse(10, 600, 400, 120), "the wheel is ours on the button, the game's elsewhere");
     frame(), frame(), frame();
     CHECK(at(420, 80) == 0xFF0000, "the wheel does something");
