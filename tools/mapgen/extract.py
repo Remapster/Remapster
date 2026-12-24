@@ -1023,8 +1023,9 @@ def cover_report(bundle, sc, sp, per, trim, summs, rooms=True, left=None):
     report['notfloor_u2'] = round(sp.get('notfloor_reached', 0) * sp['cell_u2'], 1)
     if left:
         report['left_out'] = left
-    text = summary_text(summs, tot, report.get('rooms')) + NF.text(report['notfloor']) + \
-        (LO.text(left) if left else '') + f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}'
+    # the floor no picture shows comes first, not under the hiders and rooms: a pass does not speak for it
+    text = (LO.text(left) + '\n\n' if left else '') + summary_text(summs, tot, report.get('rooms')) + \
+        NF.text(report['notfloor']) + f'\npassed (each layer and all floor at least {GOAL}): {report["passed"]}'
     return text, report
 
 
