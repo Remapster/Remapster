@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (field 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nest-tunnel-f13",
+   "text": "A tunnel leads under the cliff to Crawlers' Nest (z328). The trim cuts the cliff open over it; the blank rectangle beside the tunnel is that cut, not a pit or an edge of the terrain. Draw a covered way that bends from the field to the exit. The wall preview gives it few or no side lines: take them from the texture map.",
+   "applies_to": {
+    "box": [
+     202.5,
+     418.3,
+     206.2,
+     424
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "nest-tunnel-d11",
+   "text": "The same for the second tunnel to Crawlers' Nest (z32a): cliff cut open, blank rectangle is the cut, side lines from the texture map.",
+   "applies_to": {
+    "box": [
+     120,
+     362.2,
+     125.6,
+     365.6
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "The two pieces of level 1 (P6 and P7 in the brief) are the cliff faces over the two tunnels to Crawlers' Nest, not bridges or upper floor. The trim cuts most of them away. Nobody walks there: draw no floor-L1 for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "arched-walls",
+   "text": "Two old stone walls cross the ways to the bridges, at about (290, 155) and (347, 171). Each has three open arches in its middle, and people walk through them. The arches do not show from above, so the wall looks closed and the traced line may run across: leave it open there.",
+   "applies_to": {
+    "box": [
+     283,
+     146,
+     352,
+     180
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bent-wall",
+   "text": "A bent stone wall with small towers stands between the way in from Jeuno and the field, about (316, 161) to (333, 171). Between its two towers, at about (321, 171), is an arched gate with its grille raised: the ground runs through. It does not show from above, so leave the wall open there.",
+   "applies_to": {
+    "box": [
+     315,
+     160,
+     334,
+     174
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "white-shells",
+   "text": "The long white shapes along the east side are large half-buried white shells with openings in them, standing on the ground. Their meshes are named cry_line. They are objects, not water, snow or floor. The game map does not draw them clearly.",
+   "applies_to": {
+    "box": [
+     331,
+     193,
+     372,
+     346
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trees-removed",
+   "text": "All trees are removed: the fruit trees, the broad trees and the cypresses on both sides of the road. They hid about 15% of the floor. Place tree stencils from the game map; the untrimmed view shows where the real ones stand.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "fences-kept",
+   "text": "The short T-shaped pieces south of the arched walls are wooden or stone barricades, and the rows of dots on the field are plants. Both are clutter on open ground and make short stray wall lines.",
+   "applies_to": {
+    "box": [
+     262,
+     170,
+     337,
+     214
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "double-edge",
+   "text": "Along most of the outer edge the preview has two or three lines side by side. The inner one is the foot of the cliff, where the field ends. The outer ones, often stepped, follow high ground nobody reaches and the square ends of the terrain.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bridges-north",
+   "text": "All bridges in the north are kept, also the parts nobody reaches: Lord Bolicevre Bridge, Market Bridge with its three arms and Great Jeuno Bridge. The gatehouse at the start of each still hides about 1 square map unit of floor; the way runs through it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ponds",
+   "text": "The dark patches are the ponds the game map draws: Fountain of Promises at about (147, 299), Fountain of Partings at (136, 349), and two small ones at (172, 300) and (332, 315). The brief's water list misses the large ones, as the data has no water surface there. The floor data leaves them out as holes.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   },
+   "outputs": {
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557"
+   }
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0b8b15f0b7de38195149de033009b89f654d93de",
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f3820dac612504000813aa30bb37f4816f753171",
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sea-from-coast",
+   "text": "The data has no sea. The sea is drawn from the game map, up to the coast lines wall-9 to wall-12, and on past both ends of the coast to the edge of the map.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     2048,
+     2048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bridge-names-on-land",
+   "text": "The game map prints the three bridge names on the sea. They stand on the land beside the foot of each bridge, as only names of waters may lie on water (N-06). The three exit labels in the north do lie on the sea: the bridges end there, and the game map prints them there.",
+   "applies_to": {
+    "box": [
+     800,
+     190,
+     1980,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "field-names-moved",
+   "text": "Ledges and walls run through the places where the game map prints Brutus's Field and Dietmund's Field. Brutus's Field stands in the open ground south-east of there, two types smaller; Dietmund's Field stands just outside the west wall of its field.",
+   "applies_to": {
+    "box": [
+     540,
+     1180,
+     1390,
+     1560
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "jeuno-name",
+   "text": "The game map prints The Grand Duchy of Jeuno; the exit label keeps the name of the zone it leads to, Lower Jeuno (E-04). Its arrow starts at the round platform and points north-east as on the game map, between the two arms of the data.",
+   "applies_to": {
+    "box": [
+     1380,
+     260,
+     1680,
+     515
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shells-thin",
+   "text": "The five shells have the 2 px decoration line, not the 3 px landmark line: they are 6 to 15 px wide and read as walls with the thick one. shell-3 and shell-4 stand over the foot of the cliff in the texture, so they lie on its wall here too.",
+   "applies_to": {
+    "box": [
+     1324,
+     772,
+     1488,
+     1384
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "road-width",
+   "text": "The road is traced from the texture. It is 8 px wide where the game has about 5 to 6, as its soft edge and the light round the trees nearly hide it at the true width.",
+   "applies_to": {
+    "feature": "road.main"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trees-shifted",
+   "text": "The cypresses follow the game map, each on its side of the road, moved up to about 40 px so that the taller stencil clears road and walls. Two trees of the game map are left out, at about (926, 1305) and (895, 970): the strip between road and massif is too narrow for the stencil there.",
+   "applies_to": {
+    "box": [
+     830,
+     690,
+     1300,
+     1690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0b8b15f0b7de38195149de033009b89f654d93de",
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   },
+   "outputs": {
+    "decor.svg": "9c9113f38bf0ac2e9c017c57134a2a054e75b214",
+    "labels.json": "aea75ffdfbb4b9b835db7265b41412213b24659c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f3820dac612504000813aa30bb37f4816f753171",
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   },
+   "outputs": {
+    "decor.svg": "8cb247d77e8232859f22df50cf10147752ca2c5e",
+    "labels.json": "aea75ffdfbb4b9b835db7265b41412213b24659c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+s=open('scratch/build.py').read()
+s=s.replace("            if rd<4 or min(l.distance(b) for _,l in W)<3: continue\n","            fd=min(l.distance(foot) for l in RL)\n            if fd<9 or min(l.distance(b) for _,l in W)<2: continue\n            cover=b.intersection(road).area\n")
+s=s.replace("abs(x-u)<30 and abs(y-v)<40","abs(x-u)<28 and abs(y-v)<36").replace("+20*max(0,8-rd)\n","+12*max(0,6-rd)+2.5*cover\n")
+open('scratch/build.py','w').write(s)
+l=open('scratch/labels.py').read()
+l=l.replace("1462,754","1456,754").replace("'field.brutus',1317,1307","'field.brutus',1315,1303")
+open('scratch/labels.py','w').write(l)

@@ -1,0 +1,47 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the open field, its hills, bridges and fountains",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_rol_w01_h",
+      "_rol_w07_h",
+      "_rol_ueki02_h"
+     ],
+     "why": "fruit trees, broad trees and the cypresses along the road: their crowns hide the ground they stand on"
+    },
+    {
+     "op": "cut",
+     "h": 32.5,
+     "box": [
+      202.5,
+      418.3,
+      206.2,
+      424
+     ],
+     "why": "cliff over the tunnel to Crawlers Nest at F-13 (floor 28 to 31)"
+    },
+    {
+     "op": "cut",
+     "h": 40.5,
+     "box": [
+      120,
+      362.2,
+      125.6,
+      365.6
+     ],
+     "why": "cliff over the tunnel to Crawlers Nest at D-11 (floor 36 to 39)"
+    }
+   ]
+  }
+ ]
+}

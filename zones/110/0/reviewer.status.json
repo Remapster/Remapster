@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "9c9113f38bf0ac2e9c017c57134a2a054e75b214",
+      "drawing.svg": "0b8b15f0b7de38195149de033009b89f654d93de",
+      "labels.json": "aea75ffdfbb4b9b835db7265b41412213b24659c",
+      "map.svg": "5174f04ecf7693cb76f86296ae3e8191a820de10"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-10/a3",
+       "severity": "high",
+       "category": "wrong",
+       "title": "ledge-tf6445 shuts the only way to Fountain of Partings and its exit"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-6/a3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Trees stand on the road and break it"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-11/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Height tone shows square-edged steps on open ground"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "8cb247d77e8232859f22df50cf10147752ca2c5e",
+      "drawing.svg": "f3820dac612504000813aa30bb37f4816f753171",
+      "labels.json": "aea75ffdfbb4b9b835db7265b41412213b24659c",
+      "map.svg": "e3b115b435eb97ff80f3e44424e8bb31aa2d4440"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-11/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Height tone shows square-edged steps on open ground"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+      "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+      "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+     },
+     "cartographer": {
+      "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+      "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+      "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+      "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+      "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+     },
+     "decorator": {
+      "drawing.svg": "f3820dac612504000813aa30bb37f4816f753171",
+      "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+      "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+      "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+      "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+      "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}
