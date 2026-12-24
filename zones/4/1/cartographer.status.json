@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -176,11 +193,11 @@
   },
   {
    "id": "terrace-ledge",
-   "text": "The angled line on the northern path is the edge of a terrace 2 to 7 yalms high. The game map does not draw it. People walk round both of its ends.",
+   "text": "The two lines on the northern path, ledge-1 at the north wall and ledge-ta1ab9 south of it, are the edge of one terrace 2 to 7 yalms high. The game map does not draw it. People walk up and down between the two lines, at y 771 to 781, and round the west end at 882,815. Both have to stay open.",
    "applies_to": {
     "box": [
      878,
-     776,
+     758,
      920,
      820
     ]
@@ -246,6 +263,21 @@
    },
    "outputs": {
     "drawing.svg": "99aa862e06d274417bb7058085c756594e3ced75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   },
+   "outputs": {
+    "drawing.svg": "a5c83e65b09ab16dd62edeea93fec576ebadc2da"
    }
   }
  ]

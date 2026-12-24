@@ -1,5 +1,10 @@
-# Bibiki Bay, map 4/1, round r0
+# Bibiki Bay, map 4/1
 
+## Round r1
+- F001, fixed: the terrace on the northern path has the missing north piece of its ledge (ledge-1, from the wall at 912,761 to 913,771). The way up at y 771 to 781 stays open. The handoff entry on the terrace was wrong about its north end and is put right.
+- The brief changed only by taking in the handoff of round r0. Nothing else in the drawing changed.
+
+## Round r0
 First drawing. There were no remarks and no findings.
 
 ## What is drawn
