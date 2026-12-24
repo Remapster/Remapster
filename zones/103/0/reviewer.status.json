@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "5095a1061b8b0e888fa6db4a8f7cda5a5cbf37fb",
+      "drawing.svg": "88d6e09921713877b2f886cfa115f51c77331962",
+      "labels.json": "ff4d30f455f6e775ae2a08f6e6156e855f75802f",
+      "map.svg": "cc354fcd44e90092a76c1cd8ebe13ede1910756c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "E-6/a4",
+       "severity": "low",
+       "category": "readability",
+       "title": "two palms touch the cliff line"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "D-6/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "straight seam in the height tone"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-9/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the fence reads as a wall that closes the way to Selbina"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-9/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "the way past the exit runs into the S of Selbina"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "I-10/b3",
+       "severity": "medium",
+       "category": "design",
+       "title": "the coast of the sea is drawn as a thin pond edge in straight pieces"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
