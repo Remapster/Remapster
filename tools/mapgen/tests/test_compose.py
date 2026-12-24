@@ -977,9 +977,9 @@ class ComposeTests(unittest.TestCase):
                 '<path id="head" class="rm-f-label" d="M112,100 L110,101.2 L110,98.8 Z"/>'
                 '<path id="other" class="rm-f-label" d="M60,100 L58,101.2 L58,98.8 Z"/></g>')
         root = parse(compose.build(self.repo.bundle(PLAIN, {0: street(lambda x, y: 0 * x)}, decor('').replace('<g id="decorations"/>', deco)), self.repo.root))
-        head, _ = D.arrow_head(112, 100, 1, 0)
+        head, _ = D.arrow_head(112, 100, 1, 0, 0.75)
         self.assertEqual(by_id(root, 'head').get('d'), head)
-        self.assertAlmostEqual(SR.lines_of(SR.element_rings(by_id(root, 'shaft')))[0].length, 7.25, delta=0.02)
+        self.assertAlmostEqual(SR.lines_of(SR.element_rings(by_id(root, 'shaft')))[0].length, 8.5, delta=0.02)
         self.assertEqual(len(SR.element_rings(by_id(root, 'other'))[0][0]), 3)
 
     def test_a_slope_line_is_a_brush_stroke(self):
@@ -1011,7 +1011,8 @@ class ComposeTests(unittest.TestCase):
             root, _ = self.fade_of(PLAIN.replace('<g id="walls">', f'<g id="interiors">{text}</g><g id="walls">'))
             g = by_id(root, 'low')
             got = {}
-            for c in g.iter(f'{{{compose.NS["svg"]}}}path'):
+            under = by_id(root, 'thin.walls.gen.interiors')                      # the dashed parts lie under the walls
+            for c in (*g.iter(f'{{{compose.NS["svg"]}}}path'), *(under.iter(f'{{{compose.NS["svg"]}}}path') if under is not None else ())):
                 got[c.get('class')] = got.get(c.get('class'), 0) + sum(ln.length for ln in SR.lines_of(SR.element_rings(c)))
             self.assertEqual(g.get('data-sub-area'), '7')
             self.assertAlmostEqual(got.get('rm-m-room_below', 0), dashed, delta=0.6)
@@ -1072,7 +1073,7 @@ class ComposeTests(unittest.TestCase):
         self.assertTrue(shaded)
         self.assertEqual({e.get('clip-path') for e in shaded}, {'url(#rm-clip-tone)'})
         self.assertIsNone(by_id(self.fade_of(PLAIN)[0], 'rm-clip-tone'))
-        self.assertEqual((parent_id(root, 'rim'), {c.get('class') for c in by_id(root, 'rim')}), ('walls.gen.L0', {'rm-m-trail'}))
+        self.assertEqual((parent_id(root, 'rim'), {c.get('class') for c in by_id(root, 'rim')}), ('thin.walls.gen.L0', {'rm-m-trail'}))
         self.assertEqual([ln.length for c in by_id(root, 'rim') for ln in SR.lines_of(SR.element_rings(c))], [40, 40])
 
     def test_hide_hook(self):
@@ -1759,8 +1760,8 @@ class LabelTests(unittest.TestCase):
         self.assertIn('class="rm-mt-exit"', s)
         self.assertIn('text-anchor="start"', s)
         self.assertGreaterEqual(s.count('<tspan'), 2)
-        self.assertIn('M100.00,98.00 L100.00,90.75', s)                         # 270 degrees points up the map
-        self.assertIn('d="M100.00,86.00 L102.50,93.00 L100.00,91.00 L97.50,93.00 Z"', s)   # a chevron, notched at the back
+        self.assertIn('M100.00,98.00 L100.00,89.50', s)                         # 270 degrees points up the map
+        self.assertIn('d="M100.00,86.00 L101.88,91.25 L100.00,89.75 L98.12,91.25 Z"', s)   # a chevron, notched at the back; three quarters: the arrow is short
         field = D.label_svg({**o, 'style': 'label.exit.field'}, self.fr, TOKENS, lambda z: '')
         self.assertIn(f'style="fill:{TOKENS["palette"]["label_exit_field"]["value"]}"', field)
 
@@ -1768,7 +1769,7 @@ class LabelTests(unittest.TestCase):
         o = {'id': 'exit:r', 'type': 'exit', 'anchor': {'map': [200, 200]},
              'label': {'text': 'Residential Area', 'wrap': 12, 'offset': [0, 48], 'align': 'center'},
              'arrow': {'angle': 90, 'length': 21, 'gap': 23}}
-        for style, tip, wide, blue in (('label.exit.residential', 236.6, 2.0, 2), ('label.exit', 246, 2.5, 0)):
+        for style, tip, wide, blue in (('label.exit.residential', 236.6, 1.93, 2), ('label.exit', 246, 2.5, 0)):
             svg = D.label_svg({**o, 'style': style}, self.fr, TOKENS, lambda z: '')
             self.assertIn(f'd="M200.00,{tip:.2f} L{200 - wide:.2f},', svg)
             self.assertEqual(svg[svg.index('.arrow'):].count('label_residential'), blue, style)
