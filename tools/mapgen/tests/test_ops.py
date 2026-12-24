@@ -65,7 +65,7 @@ class Doctor(unittest.TestCase):
         self.assertIn('archive --sweep', rows['disk'][1])
         self.assertIn('git does not ignore it', rows['work root'][1])          # build/ of a repository without .gitignore
         self.assertIn('no display', rows['OpenGL'][1])
-        self.assertIn('hardly fits', rows['suggested'][1])                      # 8 GB
+        self.assertIn('cities and dungeons only', rows['suggested'][1])         # 8 GB
         for name in ('git program', 'gh', 'claude', 'uv'):
             self.assertIn('install', rows[name][1], name)
 
@@ -162,12 +162,16 @@ class Doctor(unittest.TestCase):
     def test_memory(self):
         p = os.path.join(self.repo, 'meminfo')
         with open(p, 'w') as fh:
-            fh.write('MemTotal:       62500000 kB\nMemFree: 1 kB\nMemAvailable:   9765625 kB\n')
+            fh.write('MemTotal:       67108864 kB\nMemFree: 1 kB\nMemAvailable:   10485760 kB\n')
         with mock.patch.object(ops.osys, 'WINDOWS', False), mock.patch.object(ops.osys, 'MACOS', False):
             self.assertEqual(ops.osys.memory_gb(p), (64.0, 10.0))
             self.assertEqual(ops.osys.free_gb(p), 10.0)
             self.assertEqual(ops.osys.memory_gb(p + 'x'), (None, None))
         self.assertEqual(ops._memory(64.0, 10.0), ('ok', '64 GB, 10.0 GB free'))
+        self.assertEqual(ops._memory(64.0, 8.0)[0], 'ok')
+        state, text = ops._memory(8.0, 5.0)
+        self.assertEqual(state, 'warning')
+        self.assertIn('under the 8 GB a large outdoor map may need (a city or a dungeon: 4)', text)
         self.assertEqual(ops._memory(None, None)[0], 'warning')
 
     def test_git_bash(self):
@@ -336,34 +340,60 @@ class Doctor(unittest.TestCase):
             self.assertEqual(ops._disk(os.path.join(self.repo, 'not', 'there')), ('ok', '400 GB free for the work root'))
         du.assert_called_once_with(self.repo)                  # the nearest folder that is there
 
+    KEYS = ('maxAgents', 'maxHeavyJobs', 'maxLightJobs')
+    TABLE = {(8, 4): ((1, 1, 1), (1, 1, 1)),            # INSTALL.md's table: (GB, processors): on Linux, on Windows
+             (12, 4): ((1, 1, 1), (1, 1, 1)),
+             (16, 8): ((2, 1, 2), (1, 1, 2)),
+             (20, 6): ((6, 1, 2), (4, 1, 2)),
+             (32, 12): ((8, 2, 2), (8, 2, 2)),
+             (64, 16): ((8, 2, 2), (8, 2, 2))}
+
     def test_suggest(self):
-        self.assertEqual(ops.suggest(64, 16), {'maxAgents': 4, 'maxHeavyJobs': 1, 'maxLightJobs': 2})
-        with open(os.path.join(os.path.dirname(ops.__file__), '..', '..', 'mapgen.settings.json')) as fh:
-            defaults = json.load(fh)
-        self.assertEqual(ops.suggest(64, 16), {k: defaults[k] for k in ('maxAgents', 'maxHeavyJobs', 'maxLightJobs')})
-        cases = {(20, 6): (4, 1, 2),          # Bev's computer, which ran these well (2026-12-22)
-                 (12, 4): (1, 1, 1), (16, 4): (2, 1, 2), (32, 8): (4, 1, 2), (64, 24): (6, 1, 4),
-                 (128, 32): (8, 3, 5), (8, 4): (1, 1, 1), (8, 64): (1, 1, 1)}
+        for (gb, cpus), both in self.TABLE.items():
+            for windows, want in zip((False, True), both):
+                with self.subTest(gb=gb, cpus=cpus, windows=windows):
+                    self.assertEqual(ops.suggest(gb, cpus, windows), dict(zip(self.KEYS, want)))
+        cases = {(64, 4): (6, 1, 2),                    # 2 sessions more than processors, one heavy step under 8 of them
+                 (30, 8): (8, 2, 2), (29, 8): (8, 1, 2), (64, 24): (8, 2, 4), (8, 64): (1, 1, 1)}
         for (gb, cpus), want in cases.items():
             with self.subTest(gb=gb, cpus=cpus):
-                self.assertEqual(ops.suggest(gb, cpus), dict(zip(('maxAgents', 'maxHeavyJobs', 'maxLightJobs'), want)))
+                self.assertEqual(ops.suggest(gb, cpus), dict(zip(self.KEYS, want)))
+
+    def test_the_install_page_has_the_same_table(self):
+        with open(os.path.join(os.path.dirname(ops.__file__), '..', '..', 'docs', 'mapgen', 'INSTALL.md'), encoding='utf-8') as fh:
+            page = fh.read()
+        for (gb, cpus), (linux, windows) in self.TABLE.items():
+            row = next(x for x in page.splitlines() if x.startswith(f'| {gb} GB, {cpus} |'))
+            self.assertIn('| ' + ', '.join(map(str, linux)), row)
+            if gb > 8:                                  # there: "the same, with other programs closed"
+                self.assertIn('| ' + ', '.join(map(str, windows)) + ' |', row)
+
+    def test_the_memory_counts_as_it_is_sold(self):
+        """A computer sold with 32 GB says 31.3 or so: what the system keeps for itself is missing."""
+        for says, sold in ((7.7, 8), (15.5, 16), (20.0, 20), (31.3, 32), (62.7, 63)):
+            with self.subTest(says=says):
+                rows = self.rows(total=says)
+                self.assertIn(f'for {sold} GB and ', rows['suggested'][1])
+                self.assertIn(f'{sold} GB, ', rows['memory'][1])
 
     def test_a_heavy_step_that_hardly_fits(self):
         with mock.patch.object(ops.os, 'cpu_count', return_value=4):
-            for gb, windows, state in ((12, True, 'warning'), (12, False, 'warning'), (14, False, 'ok'),
-                                       (14, True, 'warning'), (16, True, 'ok'), (20, True, 'ok')):
+            for gb, windows, state in ((8, True, 'warning'), (8, False, 'warning'), (11, False, 'warning'), (12, True, 'warning'),
+                                       (12, False, 'ok'), (13, True, 'warning'), (14, True, 'ok'), (16, True, 'ok')):
                 with self.subTest(gb=gb, windows=windows):
                     got = ops._suggested(self.repo, float(gb), windows=windows)
                     self.assertEqual(got[0], state, got)
                     if state == 'warning':
-                        self.assertIn('10 GB, which hardly fits beside ' + ('Windows' if windows else 'the system'), got[1])
+                        self.assertIn(f'8 GB on a large outdoor map, which {"does not fit" if gb == 8 else "hardly fits"} beside '
+                                      + ('Windows' if windows else 'the system'), got[1])
+                        self.assertEqual('cities and dungeons only' in got[1], gb == 8)
 
     def test_suggested_says_what_is_set(self):
         self.settings(maxAgents=2)
         with mock.patch.object(ops.os, 'cpu_count', return_value=16):
             state, text = ops._suggested(self.repo, 64.0)
         self.assertEqual(state, 'ok')
-        self.assertIn('maxAgents 4, maxHeavyJobs 1, maxLightJobs 2 (set: maxAgents 2,', text)
+        self.assertIn('maxAgents 8, maxHeavyJobs 2, maxLightJobs 2 (set: maxAgents 2,', text)
         self.assertEqual(ops._suggested(self.repo, None)[0], 'warning')
 
 

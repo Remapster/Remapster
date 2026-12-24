@@ -1,34 +1,35 @@
-# Lower Jeuno (245/0), survey, round 1
+# Survey of Lower Jeuno (245/0), r0
 
-## Layers
+The cover passes: street 99.6%, lower 99.9%, all reached floor 99.8%. Every room is at 98% or more in one of the trims.
 
-- `street`: the place from above. Street at 0, sunken middle at -6, walkways and bridges at +6, the upper shops (458, 459), all other rooms, the stairways, the ramp and the arcs.
-- `under-walkways`: the floors under those. The +6 walkways are cut away at +5. Shows the lower shops (460, 461), the whole of 462 and 465, the passage from _6ti to _6tj, and the street and sunken floor under the bridges.
+## The trims
 
-The cover passes: street 98.7%, under-walkways 99.4%, all reached floor 99.3%. No room is under 95%.
+- **street**: the highest floor everywhere. It holds the street, the +6 walkway, the open middle at -6, the stairways, the fountain, the arcs, and every room but 460 and 461.
+- **lower**: what the first one covers. It holds rooms 460 and 461, the whole of rooms 462 and 465, the street under the walkway, and the -6 floor under the two bridges.
 
-## Operations
+Two trims are needed because rooms 458 and 459 lie over 461 and 460, and the walkway lies over the street.
 
-- Cuts 3 yalm over the floor, in boxes: gates, arches, roofs.
-- Cuts at fixed heights, three for each stairway: tunnel roofs and the rings over them.
-- One cut at 14.2 yalm in the north: it leaves each arc as a band.
-- Keep: the fountain. Drop: the roofs and shells of five shops.
+Marked as no floor: the cornice of the Chamber of Commerce at +6, and the outer skins of the vaulted ceilings in the five stacked shops. The data counts these as floor players reach. I judged them roofs from the pictures: the cornice and two of the shops seen in 3D, the other three from the same kind of meshes at the same heights.
 
-## Notes from people
+## Remarks
 
-- five-problems: 1. shops, Meadhouse and Stables show, with their floors. 2. The Tenshodo way shows whole: inn, passage and stairs, hall, second passage, Aldo's Room. 3. The fountain is kept. 4. The arcs show, with two gaps where they cross the street and the ramp. 5. Both stairways show to their ends.
-- keep-context: done, with the same two gaps in the arcs. Heights agree: 0, -6, +6.
-- inn-room-6td: not confirmed. The room has walkable floor, but the data does not know locked doors. In the handoff.
-- review-shops: seen in both layers; Meadhouse whole in `under-walkways`.
-- review-stables: seen, floor 99.9% visible.
-- review-tenshodo: seen, all rooms over 97%.
-- review-fountain: seen, whole.
-- review-arcs: seen; two gaps, see above.
-- review-stairs: seen, and heights checked at 19 points along both. F017 and F018 stay fixed.
-- review-kshama: seen; the strip behind the counter is whole.
+- **five-problems**: 1. The Meadhouse and the Stables show whole. 2. The Tenshodo way shows from the inn to Aldo's Room. 3. The fountain is kept whole. 4. The arcs are back, with the gaps named below. 5. Both stairways run to their ends.
+- **keep-context**: done, except for two pieces of the central tower's ring. Its middle hangs over the street, and its east tip hides the Port Jeuno stairway.
+- **inn-room-6td**: not confirmed. The data has the room and its floor, but nothing on whether the door opens. Recorded in handoff.json.
+- **review-shops**: rooms 462 and 465 are whole in lower; 458, 459 and 463 are in street, 460 and 461 in lower.
+- **review-stables**: whole in both trims.
+- **review-tenshodo**: whole in both trims.
+- **review-fountain**: whole in street.
+- **review-arcs**: see keep-context.
+- **review-stairs**: Upper Jeuno climbs to +13, Port Jeuno falls to -10.8, no roof left on either.
+- **review-kshama**: the strip behind the counter shows to both corners.
+
+## Earlier findings
+
+F017 and F018 both came back with the first cut and are fixed again: two keep operations carry the Upper Jeuno stairs, two cuts remove the Port Jeuno tunnel roof. Heights were probed along both.
 
 ## Unsure
 
-- Door _6td: open or locked.
-- The towers along the street show as white gaps with their outline. Their tops could not be kept: they are one mesh with the arches.
-- The two gaps in the arcs must be closed by the drawing.
+- Door _6td, as above.
+- The arcs are strips of tower wall at mixed heights. They give the place of the line, not its look.
+- In lower, the stairs up to the walkway end in ragged edges. They are whole in street.

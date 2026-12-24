@@ -5,88 +5,53 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
-    "drawing.svg": "8fa2e0160357879be2376a8b7718f6d6f959c21c",
-    "edges.geojson": "b094761b8581f43dbe8ffee6bc614886b00e375c",
+    "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025",
+    "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
     "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-    "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
-    "trim.json": "934a3a38fa3192cdf14c5d95f0188dcfa90149f0",
-    "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
+    "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
+    "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
+    "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "bridge-parapet",
-   "text": "The game's map draws a second line along Harbor Bridge at about y 979 (north) and one at y 1072 (south) all the way to x 1500. Neither is drawn by the decorator: the texture shows only short bits at y 984 in the north, and the south one is the ledge already in the drawing.",
+   "id": "clock-tower-block",
+   "text": "The game map draws the D-shaped block in the plaza further west, up to about x 763. There it would close the open way from the crossing to the plaza (x 763, y 1012 to 1036), and the walkable data has floor from x 763 to 782. So nothing is added: the closed line round the hole in the floor (x 782 to 794) stands for the tower.",
    "applies_to": {
     "box": [
-     864,
-     972,
-     1510,
-     1076
+     760,
+     1006,
+     798,
+     1042
     ]
    },
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "gate-east",
-   "text": "The two outlined blocks past the Sauromugue zone line are the gate the game's map draws at x 1349 to 1440. Their shape is taken from the rims in the texture (x 1357 to 1451), so they join the walls of the opening.",
+   "id": "rings-broken",
+   "text": "The curved walls west of the bridge are broken on purpose where the ways to Qufim Island, the Residential Area and Lower Jeuno pass, so that no line crosses a way. In the south the gap also leaves room for the exit arrow.",
    "applies_to": {
     "box": [
-     1355,
-     984,
-     1453,
-     1064
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "dock-wall-tops",
-   "text": "The rectangle round each dock is the top of the brick wall, drawn as an outline because the game's map draws it. It is not floor and has no fill.",
-   "applies_to": {
-    "box": [
-     896,
-     520,
-     1300,
-     1528
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "ring-walls-drawn",
-   "text": "The ring walls of Jeuno are true circles fitted to the game's map. They stop at the edges of the ways to Qufim Island, Lower Jeuno and the Residential Area, where the game's map runs some of them across.",
-   "applies_to": {
-    "box": [
-     430,
-     680,
+     600,
+     820,
      870,
-     1512
+     1220
     ]
    },
    "for": [
@@ -94,29 +59,11 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "agency-label-place",
-   "text": "Air Travel Agency is printed across the rooms on the game's map. Here it stands in three lines between the two agencies it names, so that no letter lies on a wall (F004).",
-   "applies_to": {
-    "box": [
-     1050,
-     850,
-     1145,
-     1205
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "shop-leaders",
-   "text": "The leaders of Duty-Free Shop and Chocobo Stables each cross their room's outline and the street's edge, which is two lines there (y 1062 and the ledge at y 1072). Any way round the ledge would run close beside an agency hall wall (F011).",
+   "id": "leaders-cross-ledge",
+   "text": "The leaders of Duty-Free Shop and Chocobo Stables each cross their room's outline and then both lines of the south edge of Harbor Bridge (the wall at y 1062 and the ledge at y 1072). Both labels stand south of the bridge as the game map prints them, and nearly everywhere the south edge has two lines.",
    "applies_to": {
     "box": [
      860,
@@ -130,26 +77,44 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bridge-north-line",
+   "text": "The game map draws a second line along the north side of Harbor Bridge, about y 978. The data has no floor there (see bridge-strips), so it is not drawn; the outer curved wall ends on the bridge's north wall.",
+   "applies_to": {
+    "box": [
+     829,
+     970,
+     1392,
+     990
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
-    "drawing.svg": "8fa2e0160357879be2376a8b7718f6d6f959c21c",
-    "edges.geojson": "b094761b8581f43dbe8ffee6bc614886b00e375c",
+    "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025",
+    "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
     "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-    "frame.json": "6693eaffa6243b816f1ac9d745972c0d06adb927",
-    "trim.json": "934a3a38fa3192cdf14c5d95f0188dcfa90149f0",
-    "walkable.geojson": "1360d73bf6e3f48cff6607199ca106926ed3da28"
+    "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
+    "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
+    "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
    },
    "outputs": {
-    "decor.svg": "38169c699057d83389cd53bf6ab887ad812b20b4",
-    "labels.json": "9f8e15229a7d4ab4621d9fe6f3fe1385fcc25c65"
+    "decor.svg": "ca1fb33b23e75ff1b6c4f621fcd7ff436a83943e",
+    "labels.json": "915b50587acfb60923d49b1c774fa00b36922540"
    }
   }
  ]

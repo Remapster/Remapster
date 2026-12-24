@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ebd531acba6c57a2487a56da6ef03d3df4d61d84",
+    "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "trim.json": "33f26efc6476b2111f5bd53cbd20916f6642e4ec",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crystal-over-lines",
+   "text": "The four walls of crystal lie on purpose over the lines at their south foot and over the places where the back walls of the halls meet it. decor-check lists them for that. Their shape is from the texture map, so their ends stick out into the rock and are blunter than on the game map.",
+   "applies_to": {
+    "box": [
+     960,
+     974,
+     1374,
+     1162
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rocks-filled",
+   "text": "The four low rocks in the halls have a plain rock fill inside the cartographer's outlines, to show why nobody walks there. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     996,
+     1028,
+     1298,
+     1204
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "high-ground-plain",
+   "text": "The high ground has no hatching and no darker tone, unlike the game map: the style guide has no hatching, and the tones that would fit (snow, sand, rock) are not meant for ground. Its outline and the crystal alone set it off.",
+   "applies_to": {
+    "box": [
+     430,
+     750,
+     914,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ebd531acba6c57a2487a56da6ef03d3df4d61d84",
+    "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "trim.json": "33f26efc6476b2111f5bd53cbd20916f6642e4ec",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   },
+   "outputs": {
+    "decor.svg": "d5f299fd808c9ab657d216a689e75c9238fcd927",
+    "labels.json": "ca2f6978a351ff78e9ec8cbe010e4ed1db655bf7"
+   }
+  }
+ ]
+}

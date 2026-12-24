@@ -1,0 +1,72 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the one level of passages and chambers",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      170,
+      186,
+      242,
+      276
+     ],
+     "why": "the rock ceiling over the western passages and chambers"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      242,
+      186,
+      254,
+      224
+     ],
+     "why": "the rock ceiling over the passage north of the central cave"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      254,
+      186,
+      326,
+      276
+     ],
+     "why": "the rock ceiling over the eastern passages"
+    },
+    {
+     "op": "cut",
+     "h": -11,
+     "box": [
+      242,
+      224,
+      254,
+      249
+     ],
+     "why": "the rock ceiling over the central cave; at a fixed height, since no path reaches its floor and a cut above the floor takes its height from the passages around it"
+    },
+    {
+     "op": "cut",
+     "h": -7,
+     "box": [
+      242,
+      249,
+      254,
+      258
+     ],
+     "why": "the same ceiling where the floor climbs south, from about -12 to -8 at the passage to map 145/1"
+    }
+   ]
+  }
+ ]
+}

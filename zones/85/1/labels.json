@@ -1,0 +1,128 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1377,
+          740
+        ]
+      },
+      "arrow": {
+        "angle": 270,
+        "gap": 8,
+        "length": 64
+      },
+      "id": "exit.zone_line:z2d0",
+      "label": {
+        "align": "left",
+        "offset": [
+          26,
+          -74
+        ],
+        "text": "Jugner Forest [S]",
+        "valign": "middle",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 82
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2d0>z2ab)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "id": "river.peehune",
+      "type": "water_name",
+      "anchor": {
+        "map": [
+          1053,
+          760
+        ]
+      },
+      "label": {
+        "text": "The Peehune",
+        "offset": [
+          52,
+          -78
+        ],
+        "align": "center"
+      },
+      "note": "gamemap: printed at (1105, 690)"
+    },
+    {
+      "id": "river.rofeule",
+      "type": "water_name",
+      "anchor": {
+        "map": [
+          540,
+          940
+        ]
+      },
+      "label": {
+        "text": "The Rofeule",
+        "offset": [
+          -114,
+          -52
+        ],
+        "align": "center"
+      },
+      "note": "gamemap: printed at (426, 888)"
+    },
+    {
+      "id": "place.devils_finger",
+      "type": "place",
+      "anchor": {
+        "map": [
+          1254,
+          1045
+        ]
+      },
+      "label": {
+        "text": "Devil's Finger",
+        "offset": [
+          131.9,
+          -39.4
+        ],
+        "align": "left",
+        "wrap": 119
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "none"
+      },
+      "note": "gamemap: printed at (1790, 1066); moved near and wrapped, because the leader from there crossed two walls (F003)"
+    },
+    {
+      "id": "building.abbey",
+      "type": "building",
+      "anchor": {
+        "map": [
+          1048,
+          1070
+        ]
+      },
+      "label": {
+        "text": "Bellenorgue Abbey",
+        "offset": [
+          186,
+          476
+        ],
+        "align": "center"
+      },
+      "leader": {
+        "points": [
+          [
+            156,
+            453.9
+          ]
+        ],
+        "shape": "straight",
+        "start": "none",
+        "attach": "top"
+      },
+      "note": "gamemap: printed at (1234, 1546)"
+    }
+  ],
+  "units": "px"
+}

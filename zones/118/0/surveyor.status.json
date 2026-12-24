@@ -1,0 +1,140 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (land 0.999, caves 1.000; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "caves-under-heads",
+   "text": "Three ways run under the cliff heads at about -18 yalms, with walkable plateau at about 0 over them; the land trim cannot show them, so they have their own trim, caves. This one starts at the beach in the east and holds the exit to Labyrinth of Onzozo. The level 1 pieces P5, P6 and P8 of the brief are that plateau over the ways: ordinary ground, no bridges.",
+   "applies_to": {
+    "box": [
+     343,
+     194,
+     348,
+     204
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cave-bibiki",
+   "text": "The way under the cliff head that holds the exit to Bibiki Bay. It opens to the beach at its east end, near (203, 306). Seen in the caves trim only.",
+   "applies_to": {
+    "box": [
+     194,
+     303,
+     204,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cave-between-beaches",
+   "text": "A way under the cliff head that joins the two southern beaches: open at both ends, no exit. Seen in the caves trim only.",
+   "applies_to": {
+    "box": [
+     219,
+     303,
+     228,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shakrami-tunnel",
+   "text": "The tunnel to the Maze of Shakrami lies under rock nobody reaches. The land trim cuts that rock away inside a box, so the straight edges of the rock at x 191, y 182 and x 177 are the box, not cliffs. The game map does not draw this tunnel.",
+   "applies_to": {
+    "box": [
+     177,
+     167,
+     192,
+     183
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "palms-removed",
+   "text": "The land trim drops the palms of the dunes and some trees of the hills, whose crowns hid floor. The game map draws no trees, so nothing it shows is lost. The caves trim still has the small plants of the beaches: not walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "sea-edge",
+   "text": "The dark ground in the sea is the sea bed, not floor, and the data flags almost no water there. The wall lines along its outer edge (x 384 to 404 in the east, y 333 to 364 in the south) are the end of the data, not a coast. The beaches have no traced shore line: take it from the game map. In the caves trim the plateau is cut at -10 yalms, so the holes in it are land; use its lines only for the ways and beaches.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "unreached-land",
+   "text": "Ridges, the northern coast strip and the islets show in the land trim but nobody reaches them. They stay in the picture because the game map draws the coast strip and islets.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "trim.json": "6c2058dc167be4054cf12bf287c683eb37134f03"
+   }
+  }
+ ]
+}

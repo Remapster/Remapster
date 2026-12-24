@@ -43,7 +43,7 @@ Each criterion has an id, such as W-05, that stays with it. A new one takes the 
 <article id="W-05">
 <img src="pics/ledge.svg" alt>
 <p>The rule. <i>(Akaden, 2026-12-17)</i>
-<p class="how">Values and how to draw it: <code>rm-s-detail: #7e522e, 1.5 px</code>.
+<p class="how">Values and how to draw it: <code>rm-s-wall: #432206, 3 px</code>.
 </article>
 ```
 
