@@ -7,6 +7,8 @@ import shutil
 import tempfile
 import unittest
 
+import numpy as np
+
 from tools.mapgen.tests.test_ximap import load
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +44,10 @@ class InkTests(unittest.TestCase):
         with open(os.path.join(self.dir, name), 'w', encoding='utf-8') as fh:
             fh.write(text)
 
+    def text(self, name):
+        with open(os.path.join(self.dir, name), encoding='utf-8') as fh:
+            return fh.read()
+
     def draw(self, gap, name='drawing.svg', floors=''):
         self.write(name, DRAWING.format(y0=200 - gap / 2, y1=200 + gap / 2, floors=floors))
 
@@ -70,8 +76,8 @@ class InkTests(unittest.TestCase):
     def test_without_a_finished_map_the_lines_count_as_wide_as_their_ink(self):
         self.draw(4.2)
         text = self.reach()
-        self.assertIn('NOT OK, 1 problem: the ink closes a way', text[0])
-        self.assertTrue(any('judged by the width each line gets' in x and '--preview' in x for x in text))
+        self.assertTrue(any('judged by the width each line gets' in x and '--preview' in x and '1 gap no wider than a line' in x
+                            for x in text), text)               # a line is 3 px wide then: no problem, but not left out
         self.draw(12)
         self.assertTrue(self.reach()[0].startswith('reach: OK'))
 
@@ -92,6 +98,71 @@ class InkTests(unittest.TestCase):
         text = self.reach()
         self.assertTrue(text[0].startswith('reach: OK'), text[0])
         self.assertRegex(text[1], 'something drawn on the floor covers 1 narrow way from side to side: ')
+
+    def test_a_tree_in_a_wide_field_closes_nothing(self):
+        """104 (review of #221): a tree against a wall, open floor on its other side, wider than a tree is."""
+        self.draw(12)
+        tree = '<circle class="rm-m-decoration" fill="#000" cx="{x}" cy="{y}" r="{r}"/>'
+        self.finished(10, tree.format(x=50, y=30, r=6.5) + tree.format(x=100, y=62, r=14))
+        text = self.reach()
+        self.assertTrue(text[0].startswith('reach: OK'), text[0])
+        self.assertFalse(any('to look at' in x for x in text), text[1])
+
+    def test_a_house_one_can_walk_round_closes_nothing(self):
+        """A fountain in the open, and its inside, are no way; a hut from wall to wall across the way is one."""
+        self.draw(60)
+        house = '<path class="rm-m-building" fill="#eee" stroke="#000" stroke-width="1" d="{}"/>'
+        self.finished(60, house=house.format('M95,40 L110,40 L110,58 L95,58 Z'))
+        self.assertTrue(self.reach()[0].startswith('reach: OK'), self.reach()[0])
+        self.finished(60, house=house.format('M68,41 L82,41 L82,59 L68,59 Z'))
+        self.assertIn('NOT OK, 1 problem: the ink closes a way', self.reach()[0])
+
+    def test_a_wall_across_a_wide_way(self):
+        """However wide the way is that a wall closes, it is named; something drawn across a wide one is not."""
+        self.draw(60)
+        self.finished(0)
+        self.assertRegex(self.reach()[0], r'NOT OK, 1 problem: the ink closes a way (5\d|60) px wide at')
+        self.finished(60, '<path class="rm-m-decoration" fill="#000" d="M74,40 L76,40 L76,60 L74,60 Z"/>')
+        text = self.reach()
+        self.assertTrue(text[0].startswith('reach: OK'), text[0])
+        self.assertFalse(any('to look at' in x for x in text))
+
+    def test_a_gap_of_a_few_px_is_no_problem(self):
+        self.draw(3)
+        self.finished(0)
+        self.assertTrue(self.reach()[0].startswith('reach: OK'), self.reach()[0])
+
+    def test_a_ledge_that_shuts_off_an_exit(self):
+        """110's ledge-tf6445 as it was drawn: it met both walls, and the flood stepped through it from corner to corner."""
+        ledge = '<path id="ledge-tf6445" data-layer="walls" class="rm-s-wall" d="M564,1294 L573,1296 L587,1299 {} L620,1325"/>'
+        for x, y in ((575, 1200), (605, 1200), (590, 1420)):                     # two exits north of it, one in the basin
+            self.exits = getattr(self, 'exits', []) + [{
+                'type': 'Feature', 'id': f'exit.z{x}', 'properties': {'kind': 'zone_line', 'rid': f'z{x}', 'dest_zone': 101},
+                'geometry': {'type': 'Polygon', 'coordinates': [[[x - 9, y - 2], [x + 9, y - 2], [x + 9, y + 2], [x - 9, y + 2],
+                                                                 [x - 9, y - 2]]]}}]
+        self.write('features.geojson', json.dumps({'type': 'FeatureCollection', 'units': 'px', 'features': self.exits}))
+        for middle, shut in (('L594,1318 L601,1326 L610,1328', True), ('M601,1326 L610,1328', False)):
+            self.write('drawing.svg', HEAD + '<g id="street" data-name="Street"><path id="floor-1" class="rm-f-floor_field" '
+                       'd="M564,1200 L620,1200 L620,1420 L564,1420 Z"/><path id="wall-1" class="rm-s-wall" d="M564,1200 '
+                       'L564,1420 M620,1200 L620,1420"/>' + ledge.format(middle) + '</g></svg>')
+            text = self.reach('--no-ink')
+            self.assertEqual('exit z590 not reachable' in text[0], shut, text[0])
+            self.assertEqual(any('ledge-tf6445 shuts it' in v for v in text), shut)
+
+    def test_which_way_people_could_drop(self):
+        R = Q.extension('svgreach')
+        self.write('drawing.svg', HEAD + '<g id="street" data-name="Street"><path id="floor-1" class="rm-f-floor_field" '
+                   'd="M100,100 L500,100 L500,300 L100,300 Z"/><path id="ledge-7" data-layer="walls" class="rm-s-wall" '
+                   'd="M300,100 L300,300"/></g></svg>')
+        d = Q.Doc(os.path.join(self.dir, 'drawing.svg'), 'drawing.svg')
+        ras = R.Raster((0, 0, 600, 400), 2.0)
+        lab, high = np.ones((ras.h, ras.w), int), np.zeros((400, 600))
+        lab[:, int((300 - ras.x0) * 2):], high[:, 300:] = 2, 5.9
+        for own, other, way, says in ((1, 2, 'in', 'only drop into it there, 5.9 yalm'), (2, 1, 'out', 'only drop out of it')):
+            got = R.ledges_between(d, lab, ras, {own}, {other}, (high, 1.0), 2.0)
+            self.assertEqual(got, [{'line': 'ledge-7', 'down': way, 'yalm': 5.9}])
+            self.assertIn(says, R.ledge_text(got))
+        self.assertIsNone(R.ledges_between(d, lab, ras, {1}, {2}, None, 2.0)[0]['down'])
 
     def test_the_edge_of_an_upper_floor(self):
         """248's footbridge: more floor lies under it, so the flood sees one wide floor; its end is closed all the same."""
