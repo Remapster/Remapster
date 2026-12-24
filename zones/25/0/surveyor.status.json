@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (field 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "high-ground-removed",
+   "text": "The cut takes away high ground more than 3 yalm over the floor beside it, so the hills round the valleys are white in the pictures. It is ground no path reaches. The game map draws mountains there; they are to be drawn as stencils from the game map. White beside the floor is rock, not a gap. Straight edges of the white are the ends of the terrain blocks, not walls.",
+   "applies_to": {
+    "box": [
+     110,
+     85,
+     470,
+     460
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "beach-cliffs-removed",
+   "text": "The cover lists the high ground round the beach at K-12 and L-12, 4 to 18 yalm high, as crossing from ground to ground. It is the top of the cliffs, not a bridge, and nobody reaches it.",
+   "applies_to": {
+    "box": [
+     330,
+     338,
+     393,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "trees-removed",
+   "text": "The large trees are removed, since their crowns lie over the floor. The game map draws trees on the valley floors: take their places from it.",
+   "applies_to": {
+    "box": [
+     160,
+     115,
+     390,
+     385
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ravine-j9",
+   "text": "The ground the game map hatches in brown is a deep wooded ravine, its bottom at about -24 yalm, with a broken rope bridge over it. The data has no walkable floor in it or on the bridge. The trim keeps both, without the trees.",
+   "applies_to": {
+    "box": [
+     290,
+     265,
+     326,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tunnels",
+   "text": "These ways run under rock, which the trim removes: H-10 to the south, F-7 behind door _0p2, G-7 by the swirling vortex, G-4 to Sacrarium, K-8 and K-10 to Tavnazian Safehold, I-11 behind door _0p0, and those behind doors _0p1 and _0p3. At six mouths the top of the rock arch, about 4 square map units each, counts as walkable too; it is removed so that the way below reads as one.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "west-pieces",
+   "text": "Two pieces of floor on the west coast stand apart from the rest: one behind door _0p3 and one behind door _0p1. Each is open ground with a tunnel to its door. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     121,
+     189,
+     233,
+     350
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "huts",
+   "text": "Small wooden huts at E-7 (map units 169, 234) and J-11 (320, 337) have floor and a door each. Their roofs are cut away.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "lookout",
+   "text": "The brown wooden thing on the beach at L-12 is a lookout with a platform; it covers about 2 square map units of ground below.",
+   "applies_to": {
+    "box": [
+     380,
+     367,
+     385,
+     371
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   },
+   "outputs": {
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3"
+   }
+  }
+ ]
+}
