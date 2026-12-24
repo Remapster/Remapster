@@ -45,8 +45,13 @@ pub fn own<T>(state: &Mutex<T>) -> Option<MutexGuard<'_, T>> {
     }
 }
 
+/// The number of the running session, 0 for none.
+pub fn live() -> u32 {
+    LIVE.load(Relaxed)
+}
+
 pub fn is_live(session: u32) -> bool {
-    LIVE.load(Relaxed) == session
+    live() == session
 }
 
 /// Ends the session if it is still the running one, and says whether it was.
@@ -199,6 +204,7 @@ impl Launcher {
     }
 
     fn new_session(&mut self) -> Result<(), String> {
+        hooks::installed()?;
         let path = self.folders.data.join("skin.toml");
         let skin =
             std::fs::read_to_string(&path).map_err(|e| format!("The map cannot read {}: {e}", path.display()))?;
@@ -303,6 +309,7 @@ pub fn draw(d: Device, place: Place) {
     }
     s.lost = false;
     let start = Instant::now();
+    let number = session.number; // the launcher may start the next one meanwhile, which must not end
     match session.frame(d, &mut s.renderer) {
         Ok(uploads) => s.uploads = uploads,
         Err(Fail::List(mistake)) => {
@@ -311,16 +318,20 @@ pub fn draw(d: Device, place: Place) {
             }
         }
         Err(Fail::Hooks(why)) => {
-            turn_off();
-            Line::Drawing.say(why);
+            if end(number) {
+                Line::Drawing.say(why);
+            }
         }
         Err(Fail::Device(_)) if !d.ready() => {
             s.free_textures(d);
             s.lost = true;
         }
         Err(Fail::Device(hr)) => {
-            turn_off();
-            Line::Drawing.say(format!("The map is off: Direct3D gave error {:08X}. \"rmap show\" tries again.", hr.0));
+            if end(number) {
+                let code = hr.0;
+                Line::Drawing
+                    .say(format!("The map is off: Direct3D gave error {code:08X}. \"rmap show\" tries again."));
+            }
         }
     }
     s.time += start.elapsed();

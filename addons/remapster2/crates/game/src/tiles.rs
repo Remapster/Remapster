@@ -60,6 +60,7 @@ fn work(session: u32, folders: Folders, mut ends: Ends) {
         short = false;
         ends.shared.wanted.take(&mut seen, &mut wanted);
         let Some(mut done) = worker.step(&wanted, &mut || ends.spare.receive().unwrap_or_default()) else {
+            while ends.spare.receive().is_some() {} // a rest is long: the game can use this memory better
             std::thread::sleep(REST);
             continue;
         };

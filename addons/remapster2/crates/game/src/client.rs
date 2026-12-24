@@ -82,7 +82,12 @@ fn find_maps(start: usize, code: &[u8]) -> Option<Maps> {
 /// Looks for the game's function, once. False when this version of the game does not have it as we know it; `current_map` then
 /// always gives `None`.
 pub fn find_map_function() -> bool {
-    MAPS.get_or_init(|| code().and_then(|(start, code)| find_maps(start, &code))).is_some()
+    if MAPS.get().is_none()
+        && let Some((start, code)) = code()
+    {
+        MAPS.get_or_init(|| find_maps(start, &code));
+    }
+    matches!(MAPS.get(), Some(Some(_)))
 }
 static MAPS: OnceLock<Option<Maps>> = OnceLock::new();
 

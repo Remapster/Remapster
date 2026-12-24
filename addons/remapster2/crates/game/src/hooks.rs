@@ -12,7 +12,7 @@ use std::{
     mem::transmute,
     ptr::null_mut,
     sync::{
-        OnceLock,
+        Mutex, OnceLock,
         atomic::{AtomicPtr, AtomicU32, AtomicUsize, Ordering::Relaxed, Ordering::SeqCst},
     },
 };
@@ -148,6 +148,23 @@ static TABLE_BEHIND: OnceLock<Result<usize, &str>> = OnceLock::new();
 /// # Safety
 /// `d` is the game's IDirect3DDevice8, and it lives until the game closes.
 pub unsafe fn install(d: Raw, set: Set) -> Result<(), &'static str> {
+    // SAFETY: the caller's promise.
+    let result = unsafe { try_install(d, set) };
+    if let Some(mut installed) = addon::own(&INSTALLED) {
+        *installed = result;
+    }
+    result
+}
+
+/// How the last `install` went. Without the hooks a session would never draw, and say nothing.
+pub fn installed() -> Result<(), &'static str> {
+    addon::own(&INSTALLED).map_or(Ok(()), |i| *i)
+}
+static INSTALLED: Mutex<Result<(), &str>> = Mutex::new(Err("The map starts as soon as the game draws."));
+
+/// # Safety
+/// As `install`.
+unsafe fn try_install(d: Raw, set: Set) -> Result<(), &'static str> {
     let all: [Hook; 8] =
         hooks!(reset, present, set_render_target, end_scene, draw_primitive, draw_indexed, draw_up, draw_indexed_up);
     let hooks = if set == Set::All { &all[..] } else { &all[..3] };

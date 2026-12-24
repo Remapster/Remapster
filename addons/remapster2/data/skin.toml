@@ -10,9 +10,9 @@ turns = true            # the map turns with you; false keeps north up
 
 # How many pixels one unit of the map takes. The whole map is 512 units wide and has 15 by 15 cells of 32 units.
 [zoom]
-min = 0.75
+min = 0.71
 max = 16
-start = 2.5
+start = 2               # at 1080 this is also the sharpest: one pixel of a tile for each of the screen
 
 [sizes]
 buttons = 30

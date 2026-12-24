@@ -3,10 +3,10 @@ use rm_core::{Core, draw::*, input::Hits, state::*, work::*};
 use stand_in::*;
 
 const MAP: MapId = MapId { zone: 9, map: 0 };
-/// The middle of the minimap of the skin we ship, and its radius. A map unit takes 2.5 pixels.
+/// The middle of the minimap of the skin we ship, and its radius. A map unit takes 2 pixels.
 const MIDDLE: [f32; 2] = [1920.0 - 28.0 - 130.0, 28.0 + 130.0];
 const RADIUS: f32 = 130.0;
-const ZOOM: f32 = 2.5;
+const ZOOM: f32 = 2.0;
 
 fn square() -> String {
     SKIN.replace("shape = \"circle\"", "shape = \"square\"")
@@ -56,7 +56,7 @@ fn every_pixel_shows_its_place_of_the_map_from_the_first_tile_on() {
                 }
             }
             assert_eq!(seen[0], 0);
-            // 2.5 pixels a unit is a map 1280 wide: 1020 is sharp enough.
+            // 2 pixels a unit is a map 1024 wide: 1020 is sharp enough.
             assert_eq!(check(&g, &now, -heading, is_square, ZOOM), [1]);
         }
     }

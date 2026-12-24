@@ -11,9 +11,10 @@ use std::{collections::HashMap, path::Path};
 
 // The sample maps reach 1652 elements, 9 levels, 1.5 KB of style rules and a weight of 4 MB.
 const NODES: u32 = 50_000;
-const DEPTH: u32 = 64;
+const DEPTH: u32 = 16;
 const STYLE: usize = 64 << 10;
 const WEIGHT: usize = 16 << 20;
+const XLINK: &str = "http://www.w3.org/1999/xlink";
 
 /// Our own fonts and never the system's, so that a map looks the same on every PC. Read when the first text needs them.
 pub fn fonts(folder: &Path) -> FontdbResolver {
@@ -55,7 +56,13 @@ pub fn parse(svg: &[u8], css: &str, fonts: &FontdbResolver) -> Result<Tree, Stri
 /// Roughly the memory of the document in bytes once every <use> is replaced by what it shows. A few hundred bytes of nested
 /// ones are enough for millions of shapes, and running out of memory would end the game.
 fn weigh(document: &Document) -> Result<(), String> {
-    let ids: HashMap<_, _> = document.descendants().filter_map(|n| Some((n.attribute("id")?, n))).collect();
+    // Of two elements with the same id usvg takes the first, and of two hrefs the one without a namespace.
+    let mut ids = HashMap::new();
+    for node in document.descendants() {
+        if let Some(id) = node.attribute("id") {
+            ids.entry(id).or_insert(node);
+        }
+    }
     let (mut weight, mut style) = (0, 0);
     let mut left = vec![document.root_element()];
     while let Some(node) = left.pop() {
@@ -67,12 +74,15 @@ fn weigh(document: &Document) -> Result<(), String> {
         left.extend(node.children().filter(|c| c.is_element()));
         match node.tag_name().name() {
             "use" => {
-                let target = node.attributes().find(|a| a.name() == "href").and_then(|a| a.value().strip_prefix('#'));
+                // `attribute("href")` would take the first of any namespace.
+                let href = |space| node.attributes().find(|a| a.name() == "href" && a.namespace() == space);
+                let target = href(None).or_else(|| href(Some(XLINK))).and_then(|a| a.value().strip_prefix('#'));
                 left.extend(target.and_then(|id| ids.get(id)));
             }
             "style" => style += node.text().map_or(0, str::len),
-            // Drawn once per point of a path, which nothing here counts. No map has any.
-            "marker" => return Err("a marker".into()),
+            // A marker is drawn once per point of a path, the others make pictures of their own as large as they like. Nothing
+            // here counts either, and no map has any.
+            name @ ("marker" | "pattern" | "filter") => return Err(format!("a {name}")),
             _ => {}
         }
     }
@@ -112,7 +122,13 @@ mod tests {
         }
         assert_eq!(refused(&billion), "too many shapes");
         assert_eq!(refused(&format!("<style>{}</style>", "a{fill:red}".repeat(6000))), "too many style rules");
-        assert_eq!(refused("<marker id='m'/>"), "a marker");
+        // The first of two with one id counts, and the href without a namespace.
+        assert_eq!(refused(&format!("{}<rect id='u9'/>", billion)), "too many shapes");
+        let twice = format!("<g xmlns:x='{XLINK}'><rect id='r'/><use x:href='#r' href='#a'/></g>");
+        assert_eq!(refused(&format!("<g id='a'>{twice}</g>")), "too many shapes");
+        for name in ["marker", "pattern", "filter"] {
+            assert_eq!(refused(&format!("<{name} id='m'/>")), format!("a {name}"));
+        }
     }
 
     #[test]

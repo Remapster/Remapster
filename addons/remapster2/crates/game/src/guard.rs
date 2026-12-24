@@ -50,13 +50,20 @@ pub fn keep_reasons() {
     }));
 }
 
-/// Runs `f`. After a panic the map is off, chat says why, and the caller goes on with `fallback`.
+/// Runs `f`. After a panic the map is off, chat says why, and the caller goes on with `fallback`. On the drawing thread only the
+/// session that was running before is ended: the launcher may have started the next one meanwhile.
 pub fn run<T>(entry: Entry, fallback: T, f: impl FnOnce() -> T) -> T {
+    let session = addon::live();
     match caught(entry, f) {
         Ok(value) => value,
         Err(why) => {
-            addon::turn_off();
-            entry.line().say(why);
+            let line = entry.line();
+            if !matches!(line, Line::Drawing) {
+                addon::turn_off();
+                line.say(why);
+            } else if addon::end(session) {
+                line.say(why);
+            }
             fallback
         }
     }

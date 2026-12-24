@@ -12,7 +12,7 @@ const SHARPEST: f32 = 2.0 * SHARP * SLACK;
 const KEPT: u8 = 2;
 const KEPT_TILES: usize = 1 + (1 << (2 * KEPT));
 /// Tiles uploaded in one frame.
-const UPLOADS: usize = 2;
+const UPLOADS: usize = 1;
 
 /// What a view shows of a map.
 #[derive(Clone, Copy, Debug)]
@@ -261,7 +261,7 @@ mod tests {
     }
 
     #[test]
-    fn at_most_two_uploads_a_frame_with_those_left_over() {
+    fn one_upload_a_frame_and_none_while_one_is_left_over() {
         let mut t = Tiles::default();
         t.resize(SCREEN, 200.0);
         let (l, mut uploads) = (look([0.5, 0.5], 4000.0), Vec::new());
@@ -270,11 +270,12 @@ mod tests {
             t.done(w, Pixels::default());
         }
         t.look(l, &mut uploads);
-        assert_eq!(uploads.len(), 2);
-        uploads.remove(0);
         t.look(l, &mut uploads);
-        assert_eq!(uploads.len(), 2, "one is left over, so there is room for one");
-        assert!(uploads[0].to != uploads[1].to);
+        assert_eq!(uploads.len(), 1, "the first is left over");
+        let first = uploads.remove(0);
+        t.look(l, &mut uploads);
+        assert_eq!(uploads.len(), 1);
+        assert!(uploads[0].to != first.to);
     }
 
     #[test]
@@ -374,6 +375,6 @@ mod tests {
             t.resize(screen, 200.0);
             t.places.len()
         };
-        assert_eq!((count([1920.0, 1080.0]), count([3840.0, 2160.0])), (62, 149));
+        assert_eq!((count([1920.0, 1080.0]), count([3840.0, 2160.0])), (61, 148));
     }
 }
