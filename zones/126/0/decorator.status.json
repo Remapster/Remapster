@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "89d48eca6679e87d43d95806cdb286d48691d33d",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-water-hidden",
+   "text": "The pit at (1008, 944) holds water: water.webp has 93.7 square yalms in it at height 17.34, the height of the sea beside the south coast, and the game map fills it with the colour of the sea. The brief says there is no water; its own water table lists this piece. The shape water.pit is drawn in decor.svg, but floor-1 runs over the pit and hides it. Please cut the ring ledge-t20ba0 out of floor-1; the water then shows without any change to the decor.",
+   "applies_to": {
+    "box": [
+     996,
+     932,
+     1020,
+     956
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tower-from-above",
+   "text": "The game map draws Delkfutt's Tower from the side, 170 px high. Here it is drawn from above, at its true place and size (radius 43), with the rings and four spires of the texture. The side view would cover the north-west cave, which the game map does not show.",
+   "applies_to": {
+    "box": [
+     686,
+     723,
+     776,
+     813
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "great-wall-doorway",
+   "text": "The great wall is one white shape on the game map. It is drawn in two halves, open from y 759 to 777, so that the way to the tower stays visible.",
+   "applies_to": {
+    "box": [
+     804,
+     686,
+     852,
+     849
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "conduits-over-walls",
+   "text": "The conduits lie over cave walls and coast lines on purpose: in the data they run through the caves above the floor, and in the south cave the floor east of them is not reached. The one in the north-west cave is not on the game map; it is there because it shuts off the floor at the cave's south edge.",
+   "applies_to": {
+    "box": [
+     575,
+     721,
+     645,
+     761
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tower-labels",
+   "text": "Known departures from the label rules. Lower Delkfutt's Tower stands in three lines under its arrow, with the grid line y 832 in the gap between its first and second line: the land there is too narrow for two lines, and too low for three in one row. Delkfutt's Tower stands north of the cave, and its leader crosses both sides of the narrow cave corridor. Nothing stands between Behemoth's Dominion and its arrow (F002).",
+   "applies_to": {
+    "box": [
+     550,
+     495,
+     740,
+     935
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "port-jeuno-on-water",
+   "text": "The label Port Jeuno lies on the sea. On the game map the sea ends north of it, but the style guide colours the sea to the edge of the map (S-05), so there is no land near this exit. The game map prints The Grand Duchy of Jeuno here; the label has the name of the zone the exit leads to.",
+   "applies_to": {
+    "feature": "z3i0"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "89d48eca6679e87d43d95806cdb286d48691d33d",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
+    "labels.json": "3eda373540f606cb23f2f9f8f61fea8570b42534"
+   }
+  }
+ ]
+}

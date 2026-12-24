@@ -1,0 +1,147 @@
+{
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     510.4,
+     656
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 54,
+    "length": 84
+   },
+   "id": "exit.zone_line:z3i2",
+   "label": {
+    "align": "center",
+    "offset": [
+     -78,
+     -130
+    ],
+    "text": "Behemoth's Dominion",
+    "valign": "middle",
+    "wrap": 260
+   },
+   "link": {
+    "zone": 127
+   },
+   "note": "exits.json: the exit label compose generates (rid:z3i2>z3j1). Label moved above its arrow: west of the arrow it would cross the coast",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     792.08,
+     767.96
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 108,
+    "length": 84
+   },
+   "id": "exit.zone_line:z3i4",
+   "label": {
+    "align": "center",
+    "offset": [
+     -147,
+     91
+    ],
+    "text": "Lower Delkfutt's Tower",
+    "valign": "middle",
+    "wrap": 200
+   },
+   "link": {
+    "zone": 184
+   },
+   "note": "exits.json: the exit label compose generates (rid:z3i4>z541). Label moved under its arrow, in three lines: west of the arrow it would cross the coast, and no free land here is wide enough for two lines",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1136,
+     1408
+    ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 46,
+    "length": 84
+   },
+   "id": "exit.zone_line:z3i0",
+   "label": {
+    "align": "center",
+    "offset": [
+     0,
+     162
+    ],
+    "text": "Port Jeuno",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 246
+   },
+   "note": "exits.json: the exit label compose generates (rid:z3i0>z6u5). The game map prints The Grand Duchy of Jeuno here; the exit leads to Port Jeuno",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "id": "place.delkfutts-tower",
+   "type": "building",
+   "anchor": {
+    "map": [
+     700,
+     746
+    ]
+   },
+   "label": {
+    "text": "Delkfutt's Tower",
+    "offset": [
+     -38,
+     -213
+    ],
+    "align": "center",
+    "valign": "middle",
+    "wrap": 200
+   },
+   "leader": {
+    "points": [
+     [
+      0,
+      -100
+     ]
+    ],
+    "shape": "straight",
+    "start": "none"
+   },
+   "note": "gamemap: printed at (576, 642); the cave this map adds lies there, so it stands north of the cave with a leader to the tower"
+  },
+  {
+   "id": "water.sea-of-shumeyo",
+   "type": "water_name",
+   "anchor": {
+    "map": [
+     1410,
+     384
+    ]
+   },
+   "label": {
+    "text": "Sea of Shumeyo",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle",
+    "wrap": 130
+   },
+   "note": "gamemap: printed at (1410, 388)"
+  }
+ ],
+ "units": "px"
+}
