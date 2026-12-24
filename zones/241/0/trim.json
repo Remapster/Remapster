@@ -1,0 +1,206 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the streets, the decks and bridges of the Mithra Groves, the Manustery's roof terrace and the rooms of the shops",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa422"
+    },
+    {
+     "source": "sa423"
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      253,
+      160,
+      289,
+      260
+     ],
+     "h": [
+      -1,
+      3.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      284,
+      91,
+      357,
+      159
+     ],
+     "h": [
+      1,
+      3.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      291,
+      188,
+      357,
+      261
+     ],
+     "h": [
+      1,
+      3.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree canopy, roofs and upper walls over the streets and rooms"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_win_w03l",
+      "_win_w04l",
+      "_win_w05l"
+     ],
+     "why": "the trees on the hills: their trunks and branches stand over the ground and the streets"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "wi_m_dai00",
+      "wi_m_dai01",
+      "wi_ms_dai"
+     ],
+     "why": "the decks of the Mithra Groves, also under the houses on them: the cut took those whose ground below is the nearest floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "wi_g_yane",
+      "wi_g_hisasi",
+      "wi_c_yane00",
+      "wi_c_hisasi00",
+      "wi_c_hisasi01"
+     ],
+     "why": "thatched roofs and eaves of the guilds, the shop and the Chocobo Stables: they hide the ground along the walls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258,
+      353,
+      276,
+      369.5
+     ],
+     "h": [
+      8,
+      16
+     ],
+     "why": "top of the earth arch over the way from Bomingo Round to the south-east: hilltop, nobody gets up there. The cut then opens the way below, which the game map draws open"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      213,
+      404,
+      228,
+      420
+     ],
+     "h": [
+      8,
+      17
+     ],
+     "why": "top of the earth arch over the way between the two guild yards: hilltop, as above"
+    }
+   ]
+  },
+  {
+   "name": "ground",
+   "why": "the ground under the decks of the Mithra Groves, and the two rooms of the Manustery under its roof terrace",
+   "target": [
+    {
+     "source": "sa422"
+    },
+    {
+     "source": "sa423"
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      253,
+      160,
+      289,
+      260
+     ],
+     "h": [
+      -1,
+      3.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      284,
+      91,
+      357,
+      159
+     ],
+     "h": [
+      1,
+      3.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      291,
+      188,
+      357,
+      261
+     ],
+     "h": [
+      1,
+      3.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "decks, bridges, houses and the roof terrace over the ground and the rooms"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_win_w03l",
+      "_win_w04l",
+      "_win_w05l"
+     ],
+     "why": "the trees on the hills"
+    }
+   ]
+  }
+ ]
+}
