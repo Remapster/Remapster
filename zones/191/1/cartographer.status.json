@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,13 +78,32 @@
   },
   {
    "id": "north-gustaberg-way",
-   "text": "The game map does not draw this way. It is walkable up to the exit and is drawn on purpose.",
+   "text": "The game map does not draw this way. It is walkable from the exit and is drawn on purpose. It ends in a drop of about 3 yalm into the chamber at J-3 (ledge-1).",
    "applies_to": {
     "box": [
      1296,
      270,
      1460,
      420
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ledges-at-mouths",
+   "text": "Five canyon ways end in a drop of about 3 yalm, from wall to wall, down into a chamber: ledge-1 (1306,426), ledge-2 (1062,1130), ledge-3 (1194,1062), ledge-4 (618,1306), ledge-5 (810,1510). People can drop down there but not walk back up, so each may get a one-way arrow (E-09) from the canyon way down into the chamber: ledge-1 south-west, ledge-2 south-east, ledge-3 south-east, ledge-4 north-east, ledge-5 east. The brief has geyser markers just below ledge-1, ledge-2 and ledge-3; below ledge-4 and ledge-5 it has none. Whether a geyser carries people up is not in the data I have.",
+   "applies_to": {
+    "box": [
+     600,
+     410,
+     1320,
+     1526
     ]
    },
    "for": [
@@ -170,6 +206,41 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-24"
+  },
+  {
+   "id": "meant-north-exit",
+   "text": "svgq.py reach calls what lies behind the five ledges shut. That is meant (F001): the ledges are real drops of about 3 yalm that go one way, down, and all other chamber mouths are ramps and stay open. The tool needs a box this large, so it would also hide a new island inside it: read what it lists as meant.",
+   "applies_to": {
+    "feature": "z5b2"
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "meant-ledges",
+   "text": "svgq.py reach calls what lies behind the five ledges shut. That is meant (F001): the ledges are real drops of about 3 yalm that go one way, down, and all other chamber mouths are ramps and stay open. The tool needs a box this large, so it would also hide a new island inside it: read what it lists as meant.",
+   "applies_to": {
+    "box": [
+     598,
+     336,
+     1323,
+     1377
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
   }
  ],
  "pending": [
@@ -186,6 +257,21 @@
    },
    "outputs": {
     "drawing.svg": "d53a9353d6b12dbc1d90cf28ae0ef49930d45f67"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   },
+   "outputs": {
+    "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf"
    }
   }
  ]
