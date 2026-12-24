@@ -25,7 +25,7 @@
 <article id="R-04">
 <img src="pics/stacked.svg" alt>
 <p>Rooms one above the other each have their own outline, even where the lines cross. <i>(Akaden, 2026-12-19)</i> The lower one has solid walls like any room; only where they run under the upper room are they dashed, at three quarters of their opacity. <i>(Spalose, 2026-12-23)</i>
-<p class="how">Upper: <code>rm-s-room: #432206, 2.5 px</code>. Lower: its whole outline as <code>rm-s-room_below</code>. compose finds the part under the upper room and dashes it, <code>#432206, 75 %, 2.5 px, dashes 7 and gaps 5</code>.
+<p class="how">Upper: <code>rm-s-room: #432206, 2.5 px</code>. Lower: its whole outline as <code>rm-s-room_below</code>. compose finds the part under the upper room and dashes it, <code>#432206, 75 %, 2.5 px, dashes 5 and gaps 3</code>.
 </article>
 <article id="R-05">
 <img src="pics/counter.svg" alt>
@@ -41,13 +41,13 @@
 </article>
 <article id="E-02">
 <img src="pics/way-past.svg" alt>
-<p>The way past an exit or passage is drawn as far as the game map draws it; where it draws none, a short piece of at least 32 px is enough. It is faint, with thin sides, and fades out to nothing at its open end. <i>(Spalose, 2026-12-23)</i>
-<p class="how">Draw only its floor. compose does the rest.
+<p>The way past an exit or passage is drawn as far as the game map draws it; where it draws none, a short piece of at least 32 px is enough. Its floor goes on from the map's without a seam. Its sides are the walls going on, and are dashed where rock, a building or a gate lies over the way. All of it fades out to nothing at the open end. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Draw only its floor. compose does the rest and sees in the models what lies over it; <code>data-covered="yes"</code> or <code>"no"</code> on the floor goes before that.
 </article>
 <article id="E-08">
 <img src="pics/covered.svg" alt>
-<p><b>A covered way</b>, a tunnel or passage the game map does not show openly, has the colour of the land and two parallel dashed lines as its sides, as the land covers it. <i>(Akaden, 2026-12-23, after Spalose)</i> Its mouths, the two ends, are open, with no line across. It counts as floor.
-<p class="how">Floor: <code>rm-f-paper: #edd08e</code>. Sides: <code>rm-s-trail: #7e522e, 60 %, 2 px, dashes 7 and gaps 5</code>. Two such lines side by side mean a covered way and nothing else.
+<p><b>A covered way</b>, a tunnel or passage the game map does not show openly, has the colour of the land and two thin, brown, dashed lines as its sides. <i>(Akaden and Spalose, 2026-12-23)</i> Its mouths, the two ends, are open, with no line across. It counts as floor.
+<p class="how">Floor: <code>rm-f-paper: #edd08e</code>. Sides: <code>rm-s-trail: #7e522e, 60 %, 2 px, dashes 5 and gaps 3</code>. Two such lines side by side mean a covered way and nothing else.
 </article>
 <article id="E-09">
 <img src="pics/oneway.svg" alt>
