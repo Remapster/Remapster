@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "239/0",
- "next_id": 13,
+ "next_id": 15,
  "rounds": [
   {
    "loop": 1,
@@ -230,6 +230,181 @@
     "J-14": "road open at the zone line; road past it barely shows, see F007"
    },
    "summary": "All ten faults given to the cartographer and the decorator are put right, and the fixes brought no new ones. Every exit can be reached and the names and landmarks of the game's map are there. Only two blemishes for compose stay open: the pale tone round the manors and the roads past the exits, which hardly show."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T04:04Z",
+   "reviewed": {
+    "decor.svg": "911e1bfd9b894be9347c99b88b494f75df21872d",
+    "drawing.svg": "9a35db5ac210e1e34c28a8fc330e382fc2e60810",
+    "labels.json": "7332dda59a052733b3b0e2d3634b583cb4b07e63",
+    "map.svg": "614944e7e325b2e8627be13b60ce55cc48f8d30f"
+   },
+   "coverage": {
+    "E-1": "empty; the game map has only its title banner here, which is not built yet, so it is right to leave it out",
+    "F-2": "land north-west of the lake, shore meets it; the banner of the game map is not built yet",
+    "G-2": "lake and shore as in the height map, clean",
+    "F-3": "shore follows the bank; the two leaders cross only water and shore",
+    "G-3": "House of the Hero gold with bay and turret as on the game map; its leader ends inside it; ledges meet the house; door _6n2 hidden in the gold, right by R-06",
+    "H-2": "north shore and the isle's edge as in the height map, clean",
+    "I-2": "shore and the first islet, which only the game map has; clean",
+    "H-3": "sunk court, its door _6n8 open into the covered way; ledge-1 crosses the way just inside the mouth but stands on a real drop of 1 to 2 yalms on the hill above; the tapered end at (998,330) dies out on level ground",
+    "I-3": "isle's east bank with its ledges as in the data, clean",
+    "J-2": "shore follows the bank, islet whole; clean",
+    "K-2": "land behind the shore, clean",
+    "J-3": "two islets of the game map in the lake, thin lines as S-02 asks",
+    "K-3": "shore and the second islet, clean",
+    "E-3": "names House of the Hero and Toraimarai Canal clear of all lines, leaders start beside them",
+    "E-4": "shore clean; leader of Yoran-Oran's Manor crosses only the shore and the isle's edge",
+    "F-4": "lake, isle's edge and half of the bridge rondel; clean",
+    "G-4": "bridge with its rondel straight and open at both ends; arrow to Toraimarai Canal stays on the isle; its leader crosses one ledge only",
+    "F-5": "yard of Yoran-Oran's Manor open to the bridge, ledges meet as on the game map; wall-tbfd6f tapers off at (791,679) where the bank ends; door _6n1 hidden in the gold, right by R-06",
+    "G-5": "bridge end open, east bank and the corner of the tower ring; rocks beside the ring left out as on the game map",
+    "H-4": "the low path from the street ends at a bank by (1075,530), where it should run on under the bridge (see the finding at I-4); the ledges on the hill and the end of the covered way are right",
+    "I-4": "bridge and rondel right, but the way under the bridge to the court is drawn as water and shut on both sides: finding",
+    "H-5": "Heavens Tower ring round and closed as on the game map, buttresses left out",
+    "I-5": "rondel, bridge and the ring's bay clean",
+    "J-4": "lake and islet clean; the sunk log at (1240,446) is scenery the game map leaves out",
+    "K-4": "shore clean, leader of Zonpa-Zippa's Manor crosses only shore and isle's edge",
+    "J-5": "bridge end open to the yard, mounds and banks as in the height map",
+    "K-5": "Zonpa-Zippa's Manor whole with its east corner, bay and turret; ledges end on it; door _6n3 hidden in the gold, right by R-06",
+    "L-4": "name of Zonpa-Zippa's Manor between the grid lines, leader beside it; clean",
+    "L-5": "shore clean, leader of the Consulate crosses only the shore here",
+    "D-5": "land and shore, clean",
+    "E-5": "Yoran-Oran's Manor whole with its west corner, bay and turret; wall-tbfd6f runs up to it; leader ends inside",
+    "D-6": "bridge straight and open; the shore has a small hook at (500,709): low finding",
+    "E-6": "slope between two ledges as on the game map, road open to the bridge",
+    "B-6": "road past the exit fades out, arrow clear of it and of the grid line; its sides are dashed because a cloth tunnel lies over the way",
+    "C-6": "road to the exit open and as wide as in the texture map, dashed under the cloth tunnel",
+    "B-7": "name of Windurst Waters clear of the road, clean",
+    "C-7": "south side of the road joins the bridge, exit z6n0 open",
+    "F-6": "way between the banks open and as wide as in the texture map, ledges meet",
+    "F-7": "ramp between the two spurs at (739,917) and (766,916) open; both taper where the slope levels out; isle's edge dashed under the tower bridge as F-07 asks",
+    "G-6": "ring and gold tower, clean",
+    "G-7": "tower bridge open to the ring, sides join; the rocks below left out as on the game map",
+    "H-6": "Heavens Tower gold with its name inside, as on the game map; the entrance strip is hidden, right by R-06",
+    "I-6": "ring round and even, clean",
+    "H-7": "dent in the gold at the entrance and the ring's south bay as on the game map; the ends of wall-t243b7 at the entrance meet the gold; two sunk walls thin and solid as the game map has them",
+    "I-7": "ring and lake, clean; the pier outside the ring is left out as on the game map",
+    "J-6": "road, mound and ramp up to the consulate open and as in the height map",
+    "K-6": "Consulate of Jeuno gold with porch and court; doors _6n6 and _6n7 hidden in the gold, right by R-06; ledge end at (1444,733) tapers where the bank dies out",
+    "J-7": "road and banks follow the drops, clean",
+    "K-7": "Shantotto's Manor whole with bay and turret, wall-tdb4e6 meets it; doors _6n4 and _6n5 hidden in the gold, right by R-06; ledge end at (1450,856) tapers off",
+    "L-6": "isle's east bank and the shore, leader crosses the bank only; clean",
+    "M-6": "tip of the shore, clean",
+    "L-7": "shore follows the bank, clean",
+    "D-7": "west shore follows the bank, clean",
+    "E-7": "Koru-Moru's Manor whole with its south corner, bay and turret; the ledge ends on it at (602,903); door _6n0 hidden in the gold, right by R-06",
+    "D-8": "shore clean",
+    "E-8": "isle's bank and the leader of Koru-Moru's Manor, which crosses the bank only, as on the game map",
+    "F-8": "cut through the south bank opens straight onto the bridge, clean",
+    "F-9": "bridge and rondel straight, clean; the ring on the lake bed is left out as on the game map",
+    "I-8": "lake and the tip of the south-east isle, clean",
+    "I-9": "isle's bank and the long ledge round the yard as in the data and on the game map, clean",
+    "J-8": "bridge open at both ends, closed mound with the way south of it left open; ledge ends at (1284,990) and (1310,1010) taper where the ground levels out",
+    "K-8": "south bank of Shantotto's yard as in the height map, clean",
+    "J-9": "ledges and banks of the south-east isle as in the data; ledges join",
+    "K-9": "shore clean",
+    "L-8": "shore and leader of Shantotto's Manor clean",
+    "M-8": "name of Shantotto's Manor clear of all lines, leader beside it",
+    "L-9": "land only, corner of the shore clean",
+    "D-9": "land with the end of Koru-Moru's leader, clear of the name",
+    "E-9": "shore clean, leader crosses it once",
+    "E-10": "land, shore corner clean",
+    "F-10": "bridge and shore clean",
+    "G-10": "bridge opens onto the auction isle, shore meets it; clean",
+    "G-11": "west end of the auction isle, clean",
+    "H-10": "north yard of the auction isle and its ledges as in the data, bridge open",
+    "I-10": "bridge open at both ends, ledge end at (1190,1224) tapers on level ground; shore clean",
+    "H-11": "neck of the isle open, both hooks as on the game map; ledge-2 tapers at (1047,1402) where the terrace runs out",
+    "I-11": "terrace of the auction house, its wall joins ledge-2; clean",
+    "J-10": "shore and the isle's bank clean",
+    "K-10": "shore clean",
+    "J-11": "stairs down from the auction terrace thin and open at both ends; leader of North Auction House ends on the terrace; clean",
+    "B-12": "name Residential Area clear of all lines; north corner of the square clean",
+    "C-12": "north bank of the square as in the height map",
+    "B-13": "way to the Mog House open, stairs thin; both ovals beside the gate drawn, the arch line left out so the way reads as open; the terrace edge tapers off at (314,1598)",
+    "C-13": "square opens to the road, banks clean",
+    "D-12": "north bank of the road, clean",
+    "D-13": "road's bends as in the data, clean",
+    "E-13": "road clean",
+    "F-12": "land, shore corner clean",
+    "G-12": "bridge opens onto the auction isle; shore as in the data",
+    "F-13": "road opens onto the bridge, water on both sides of it",
+    "G-13": "rondel, bridge and shore clean; the west edge of the south islet is the thin line it should be",
+    "H-12": "south bank of the auction isle one line, as on the game map; islet clean",
+    "I-12": "yard before the auction house and its bank clean",
+    "H-13": "two islets nobody reaches with thin lines, water round them; shore clean",
+    "I-13": "shore clean",
+    "J-12": "bridge and rondel open to the isle, creek east of it filled with water as on the game map",
+    "J-13": "bridge opens onto the south road, shore on both sides joins it",
+    "K-13": "creek between two shores, clean",
+    "A-13": "blue arrow to the Residential Area starts just past the way's end, clear of all lines",
+    "B-14": "south end of the gate terrace; ledge-3 tapers off at (314,1738), clean",
+    "M-13": "empty; the game map has only its compass here, which is not built yet, so it is right to leave it out",
+    "M-14": "empty; the game map has only its compass here, which is not built yet, so it is right to leave it out",
+    "C-14": "south bank of the square, clean",
+    "D-14": "south bank of the road, clean",
+    "E-14": "south bank of the road, clean",
+    "F-14": "tip of the south lake's shore, clean",
+    "H-14": "tip of the south lake's shore, clean",
+    "J-14": "road to the exit z6n2 open, banks as in the height map",
+    "K-14": "end of the creek closed; road's east bank joins the dashed side past the exit",
+    "J-15": "way past the exit fades out under the cloth tunnel, arrow starts at its end; name Windurst Woods clear",
+    "K-15": "way past the exit fades, clean"
+   },
+   "summary": "The map reads well: isles, bridges, manors, names and exits follow the data and the game map, and all lines join. One thing misleads: the low way under the north-east bridge, which joins the street to the sunk court and the door to Toraimarai Canal, is drawn as water and shut on both sides. Beside it there is only a small hook in the north-west shore."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-24T04:13Z",
+   "reviewed": {
+    "decor.svg": "05131091c08ddd7ecaf82a6a5362f1b7e5f468e8",
+    "drawing.svg": "b78df2a966f19d75b5137472502c10b27d1ad1d2",
+    "labels.json": "7332dda59a052733b3b0e2d3634b583cb4b07e63",
+    "map.svg": "eb6edb585a1af59cf43621ce1256027fac713365"
+   },
+   "coverage": {
+    "I-4": "the low way now runs on under the bridge to the court; hill foot and shore dashed under the solid bridge, ledges end on the shore",
+    "J-4": "lake and islet unchanged, clean",
+    "I-5": "rondel, bridge and ring's bay clean",
+    "J-5": "bridge mouth open to the yard, clean",
+    "G-4": "bridge open to the isle, canal arrow stays on the isle; clean",
+    "H-4": "the low path now runs on east to the bridge, ledge-t0fb32 ends on the new shore; clean",
+    "G-5": "bridge end, bank and ring's corner clean",
+    "H-5": "ring and gold tower clean",
+    "D-5": "shore clean",
+    "E-5": "Yoran-Oran's Manor whole, bank meets it; clean",
+    "D-6": "the hook is gone, shore and water run in one smooth line",
+    "E-6": "slope and road to the bridge clean",
+    "H-2": "north shore clean",
+    "I-2": "shore and islet clean",
+    "H-3": "sunk court and covered way as before, now reached from the street; clean",
+    "I-3": "ledges of the court's path clean",
+    "F-2": "land and shore corner clean",
+    "G-2": "lake and shore clean",
+    "F-3": "shore clean, two leaders cross it",
+    "G-3": "House of the Hero and its leader unchanged, clean",
+    "J-2": "shore and islet clean",
+    "K-2": "land behind the shore, clean",
+    "J-3": "islets clean",
+    "K-3": "shore and islet clean",
+    "E-3": "names and leader ends clear of the shore, clean",
+    "E-4": "shore and leader of Yoran-Oran's Manor clean",
+    "F-4": "lake, isle's edge and bridge rondel clean",
+    "F-5": "yard open to the bridge, ledges unchanged; clean",
+    "K-4": "shore, isle's edge and leader clean",
+    "L-4": "name and leader of Zonpa-Zippa's Manor clean",
+    "C-6": "road to the exit open, clean",
+    "C-7": "road's south side and exit clean",
+    "D-7": "west shore clean",
+    "E-1": "empty; the game map has only its title banner here, which is not built yet, so it is right to leave it out",
+    "F-6": "way between the banks unchanged, clean",
+    "E-7": "Koru-Moru's Manor, its leader and banks clean"
+   },
+   "summary": "Both open findings are put right: the low way runs on under the north-east bridge, so the court and the door to Toraimarai Canal can be reached, and the north-west shore is smooth. The changes brought no new fault, and nothing is left open."
   }
  ],
  "findings": [
@@ -277,6 +452,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the arrow starts at the end of the passage and its tip stops on the isle, short of wall-10; nothing is left in the lake"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -331,6 +512,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "rooms 404, 402 and 401 now go round to their corners at (1419, 628), (637, 625) and (635, 926), as in the texture map, with their doors open"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -387,6 +574,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the three fills follow the new outlines out to those corners"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -447,6 +640,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "all five manors have a line on both sides of the bay, meeting the turret circle"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -462,7 +661,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "a pale halo of height tone round the manors",
@@ -481,6 +680,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "unchanged: the pale patches still stick out round the manors, clearest at (1335, 655) and (1410, 640); for the owner of compose"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -528,6 +734,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-tbfd6f runs along the step in the height map and ends on the corner of the house's outline"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -547,7 +759,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "the roads past the exits can hardly be seen",
@@ -566,6 +778,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "unchanged: floor-19 and floor-22 still have nearly the tone of the paper; for the owner of compose"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -613,6 +832,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the court now has its south side at y 813, as on the game's map"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -660,6 +885,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-tdb4e6 meets the house's bay at (1460, 939), no gap left"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -707,6 +938,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the arrow is at y 822, 10 px off the grid line, 20 px from the road's end and clear of the name"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -755,6 +992,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-22 is a closed line round the mound and no longer meets wall-tdb4e6; the way between them reads as open"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -804,6 +1047,117 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "both islets have the thin shore line and no longer look like land to walk on"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:31Z",
+     "text": "fresh run",
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "role": "cartographer",
+   "cell": "I-4/a2",
+   "box": [
+    1055,
+    475,
+    1150,
+    565
+   ],
+   "ids": [
+    "wall-te2cc7",
+    "wall-t86e4c",
+    "floor-2",
+    "ledge-t0fb32",
+    "ledge-t24dba"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "the way under the north-east bridge to Toraimarai Canal is missing",
+   "text": "The low path from the street, south past (1040,500) and then east to (1070,528), and the path in the sunk court at (1115,470) are one way: it goes under the bridge. The map ends both at a bank with water between them: wall-t86e4c shuts it from (1075,515) to (1079,550), wall-te2cc7 from (1105,482) to (1139,498). So the court and the door _6n8 to Toraimarai Canal look cut off. How you can tell: the ground there is level in the height map (street trim), about -0.0 to -0.7 yalm from (1070,528) by (1092,523) and (1108,499) to (1112,480), with no drop over the climb; `mg view 239 0 --at 1050,527 --height 6 --yaw 75 --pitch -20 --filter dark` shows it running on under the planks. The game map draws plain land on both sides of the bridge there, and brief.md lists these 217 square yalms (1073,484) to (1139,550) as water with an unsure flag. The canal-passage handoff, which says the court cannot be reached on foot, does not hold. Right: natural floor (floor-L0) joins both paths under the bridge, open at both ends; an outer shore runs from the tip at (1139,498) by about (1118,514) and (1104,535) to the corner at about (1079,556); the foot of the hill from (1105,482) to (1075,515) stays a wall. The bridge keeps its solid edges, and both lower lines are dashed only where they run under it (F-07, walls-hidden). ledge-t0fb32 and ledge-t24dba still need to end on the new shore or taper. Also in: H-4.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right, the ground is level there. floor-2 now joins both paths under the north-east bridge. The outer shore runs from (1139,503) by (1122,516), (1106,528) and (1099,549) to (1090,558) and (1075,558), along the height of -1 yalm, so it lies up to about 11 px outside your points. The bridge floor (floor-12) is on the upper level with solid edges. The shore (wall-20) and the foot of the hill (wall-21) are dashed under it. ledge-t24dba and ledge-t0fb32 end on the new shore. The canal-passage handoff is corrected, and way-under-bridge is new, for the decorator's water. `svgq reach` still names an island at H-3/d3, because it takes the bridge's solid edges for walls across the way below.",
+     "changed": [
+      "floor-2",
+      "floor-12",
+      "wall-te2cc7",
+      "wall-t86e4c",
+      "wall-20",
+      "wall-21",
+      "ledge-t0fb32",
+      "ledge-t24dba"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "natural floor joins both paths under the bridge and nothing solid lies across the way; the bridge keeps its solid edges, hill foot and shore are dashed under it, both ledges end on the new shore, and the water stops there"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "role": "cartographer",
+   "cell": "D-6/b1",
+   "box": [
+    482,
+    692,
+    540,
+    722
+   ],
+   "ids": [
+    "wall-t9aa4d"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "a small hook in the north-west shore",
+   "text": "wall-t9aa4d doubles back between (502,712) and (498,706) and makes a sharp little hook in the shore. The height map and the texture show an even bank there; only a water plant's leaf lies over it. Right: one smooth line from about (486,712) to (533,709), without the points at (502,712) and (498,706) (W-07). The decorator's water-north has the same two points and follows the shore.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The shore runs in one smooth line from (486,712) to (533,709); the points at (502,712) and (498,706) are gone. The decorator's water-north needs the same change.",
+     "changed": [
+      "wall-t9aa4d"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "shore and water run in one smooth line from (486,712) to (533,709), the hook is gone"
     }
    ]
   }

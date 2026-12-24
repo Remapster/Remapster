@@ -1,79 +1,52 @@
-import re,math
-import numpy as np
-from lxml import etree
-from PIL import Image
-from shapely.geometry import LineString,Polygon,Point,box
-from shapely.ops import unary_union
-S='{http://www.w3.org/2000/svg}'
-def subs(d):
-    out=[]
-    for s in d.split('M')[1:]:
-        p=[tuple(map(float,x.split(','))) for x in re.findall(r'-?[\d.]+,-?[\d.]+',s)]
-        if 'Z' in s: p.append(p[0])
-        out.append(p)
-    return out
-el={e.get('id'):e for e in etree.parse('drawing.svg').iter(S+'path')}
-P={k:subs(e.get('d')) for k,e in el.items()}
-def poly(k): return Polygon(P[k][0]).buffer(0)
-floors=[]
-for k,e in el.items():
-    if k.startswith('floor') and e.get('data-layer','').startswith('floor-L'):
-        q=None
-        for r in P[k]:
-            r=Polygon(r).buffer(0); q=r if q is None else q.symmetric_difference(r)
-        floors.append(q)
-F=unary_union(floors)
-lines=unary_union([LineString(p) for k,e in el.items() if k.startswith('wall') for p in P[k]])
-tw=poly('wall-t243b7')
-free=box(380,150,1660,1800).difference(unary_union([F.buffer(2.5),lines.buffer(2.5),tw]))
-im=np.asarray(Image.open('water.webp').convert('RGBA')); sc=im.shape[0]/2048
-print(im.shape,np.unique(im.reshape(-1,4),axis=0)[:6])
-a=im[...,3]>128 
-keep=[]
-for g in free.geoms:
-    x0,y0,x1,y1=[int(v) for v in g.bounds]
-    from shapely import contains_xy
-    X,Y=np.meshgrid(np.arange(x0,x1+1,3),np.arange(y0,y1+1,3)); m=contains_xy(g,X,Y); wet=m.any() and a[Y[m],X[m]].mean()>.5
-    outer=g.area>800000 or g.bounds[0]<=381
-    if g.area>300: print(round(g.area),[round(v) for v in g.bounds],wet,outer)
-    if g.bounds[0]>381 and g.bounds[2]<1659 and g.bounds[1]>151 and g.bounds[3]<1799 and wet and g.area>60: keep.append(g)
-W=unary_union([g.buffer(2.5) for g in keep]).difference(F)
-i1=[(1208,270),(1250,274),(1256,292),(1262,316),(1258,344),(1246,354),(1224,360),(1210,382),(1200,368),(1176,364),(1175,344),(1178,318),(1190,296)]
-i2=[(1322,404),(1336,408),(1348,402),(1374,420),(1384,452),(1364,476),(1348,500),(1326,500),(1310,492),(1314,464),(1308,440),(1309,416)]
-W=W.difference(unary_union([Polygon(i1),Polygon(i2)])).simplify(.5)
-def ring(r): return 'M'+' L'.join(f'{round(x,1):g},{round(y,1):g}' for x,y in list(r.coords)[:-1])+' Z'
-def d(g): return ' '.join(ring(r) for q in getattr(g,'geoms',[g]) if q.area>1 for r in [q.exterior,*q.interiors])
-adds={}
-def add(ar,x): adds.setdefault(ar,[]).append(x)
-def path(i,layer,cls,dd): return f'<path id="{i}" data-layer="{layer}" class="{cls}" fill-rule="evenodd" d="{dd}"/>'
-W=list(getattr(W,'geoms',[W]))
-from shapely.geometry import MultiPolygon
-add('shore',path('water-north-lake','water','WATER',d(MultiPolygon([g for g in W if g.centroid.y<1350]))))
-add('shore',path('water-south-lake','water','WATER',d(MultiPolygon([g for g in W if g.centroid.y>=1350]))))
-for n,i in (('north',i1),('south',i2)):
-    add('shore',path('lake-islet-'+n,'decorations','rm-s-decoration',ring(Polygon(i).exterior)))
-M={401:('manor-isle-west',[P['wall-t66439'][0],[(638,854),(613,862),(609,878),(616,874),(642,866)]],(646,883),'M616,874 L640.9,866.4 M630,912 L651.3,900.2'),
-402:('manor-isle-west',[P['wall-t04a88'][0],[(679,590),(673,582),(690,585),(705,603),(696,609)]],(681,621),'M679,590 L695.4,608 M648,616 L667.6,633'),
-403:('hero-isle',[P['wall-t1fe64'][0],[(959,358),(971,352),(971,385),(959,385)]],(942,384),'M926,358 L924,384 M959,358 L959.5,384'),
-404:('manor-isle-east',[P['wall-tc72ef'][0],[(1362,609),(1355,601),(1370,585),(1386,582),(1381,590)]],(1376,621),'M1381,590 L1363,608 M1408,617 L1388.7,633.7'),
-405:('manor-isle-east',[P['wall-tf502f'][0],[(1415,950),(1441,956),(1443,946),(1416,941)]],(1420.5,923),'M1443,946 L1417,941 M1449,908 L1423.8,905.3'),
-406:('manor-isle-east',[[(1404,744),(1460,744),(1468,753),(1468,774),(1419,774),(1404,766)]],None,None)}
-room={401:26,402:27,403:28,404:29,405:30,406:31}
-nm={401:'koru-moru',402:'yoran-oran',403:'hero-house',404:'zonpa-zippa',405:'shantotto',406:'consulate'}
-for r,(ar,ex,c,bay) in M.items():
-    g=unary_union([Polygon(P[f'floor-{room[r]}'][0]).buffer(0)]+[Polygon(q).buffer(0) for q in ex]).buffer(.6,join_style=2).buffer(-.6,join_style=2)
-    if g.geom_type!='Polygon': print('multi',r,[q.area for q in g.geoms])
-    add(ar,path(nm[r],'landmarks','rm-f-building',d(g.buffer(-1.6,join_style=2).difference(lines.buffer(1.6)))))
-    if c: add(ar,f'<circle id="{nm[r]}-turret" data-layer="landmarks" class="rm-s-building" cx="{c[0]}" cy="{c[1]}" r="18"/>')
-    if bay: add(ar,f'<path id="{nm[r]}-bay" data-layer="landmarks" class="rm-s-decoration rm-c-ink" d="{bay}"/>')
-add('manor-isle-east',path('consulate-court','landmarks','rm-s-decoration','M1464,779 L1438,779 L1438,813 L1464,813'))
-add('manor-isle-east','<path id="consulate-porch" data-layer="decorations" class="rm-s-decoration" d="M1404,770 A34,34 0 0 0 1404,824"/>')
-add('heavens-tower',path('heavens-tower-core','landmarks','rm-f-building',d(tw.difference(box(1012,806,1036,900)).buffer(-1.6,join_style=2))))
-add('heavens-tower','<path id="tower-causeway" data-layer="decorations" class="rm-s-detail" d="M975,888 L988,930 L988,1221 M1073,886 L1060,930 L1060,1224"/>')
-add('residential-road','<path id="residential-facade" data-layer="decorations" class="rm-s-decoration" d="M313,1592 L313,1628 L303,1634 L313,1642 L313,1650 M313,1678 L313,1686 L303,1693 L313,1700 L313,1734"/>')
-import subprocess
-t=subprocess.check_output(['git','show','HEAD:out/decor.svg'],text=True) if 0 else open('decor.svg').read()
-t=''.join(l for l in t.splitlines(True) if 'data-layer=' not in l)
-for ar,xs in adds.items():
-    t=re.sub(rf'(<g id="{ar}"[^>]*>\n)',lambda m:m[1]+'\n'.join(xs)+'\n',t)
-open('out/decor.svg','w').write(t.replace('WATER','rm-f-pond'))
+import re,math,pathlib
+R=pathlib.Path(__file__).resolve().parent.parent
+dr=(R/'drawing.svg').read_text()
+def pts(i):
+    d=re.search(r'id="%s"[^>]*? d="([^"]+)"'%re.escape(i),dr).group(1)
+    return [tuple(map(int,p.split(','))) for p in re.findall(r'\d+,\d+',d)]
+def P(l,z=True): return 'M'+' L'.join('%d,%d'%p for p in l)+(' Z' if z else '')
+isl=lambda *a:' '.join(P(pts(i)) for i in a)
+n=pts('wall-t9aa4d')+pts('wall-tcbda7')[1:]+pts('wall-t9eb13')[1:]+[(1088,1279),(1080,1290),(960,1296),(951,1306)]+pts('wall-t2590c')[::-1]
+s=pts('wall-t2b750')+[(940,1460),(1100,1500),(1270,1440)]+pts('wall-17')[::-1]+pts('wall-td99a3')[::-1]
+out={k:[] for k in ('lakes','west-isle','hero-isle','east-isle','heavens-tower','south-shore','residential')}
+def add(a,x): out[a].append(x)
+add('lakes','<path id="water-north" data-layer="water" class="rm-f-water" fill-rule="evenodd" d="%s %s"/>'%(P(n),isl('wall-18','wall-19')+' M1003,858 L1045,858 L1045,866 L1003,866 Z'))
+add('lakes','<path id="water-south" data-layer="water" class="rm-f-water" fill-rule="evenodd" d="%s %s"/>'%(P(s),isl('wall-t846d5','wall-t0aea4')))
+for i,x in(('sunk-wall-west',989),('sunk-wall-east',1059)):
+    add('lakes','<path id="%s" data-layer="decorations" class="rm-s-slope" d="M%d,891 L%d,%d"/>'%(i,x,x,1227 if x<1000 else 1229))
+def manor(a,i,cx,cy,fx,fy,mir,ov={},b=-28):
+    h=math.hypot(fx,fy);fx/=h;fy/=h
+    lx,ly=(fy,-fx) if not mir else (-fy,fx)
+    def T(u,v):
+        q=(round(cx+u*lx+v*fx),round(cy+u*ly+v*fy)); return ov.get((u,v),q)
+    f=lambda *q:' '.join('L%d,%d'%T(*p) for p in q)
+    sw=0 if not mir else 1
+    m=lambda p:'%d,%d'%T(*p)
+    # terrace, stair wing, round front, raised bay (u left of the front, v to the front)
+    d='M%s A18,18 0 0 %d %s %s %s A19,19 0 0 %d %s %s Z'%(m((18,b)),sw,m((-18,b)),
+      f((-37.5,-27),(-37.5,11),(-32.5,13),(-32.5,39),(-19,39)),'',1-0-(1-sw) if 0 else sw,m((19,39)),f((31.5,39),(31.5,-27),(18,-27)))
+    add(a,'<path id="%s" data-layer="landmarks" class="rm-f-building rm-s-building" d="%s"/>'%(i,re.sub(' +',' ',d)))
+    for k,u in(('left',18),('right',-18)):
+        add(a,'<path id="%s-bay-%s" data-layer="landmarks" class="rm-s-building" d="M%s L%s"/>'%(i,k,m((u,b)),m((u,0))))
+    add(a,'<circle id="%s-turret" data-layer="landmarks" class="rm-s-building" cx="%s" cy="%s" r="18"/>'%(i,cx,cy))
+manor('hero-isle','hero-house',941,384,0,1,0,b=-27)
+manor('west-isle','yoran-oran',681,621,.66,.75,0,b=-31)
+manor('west-isle','koru-moru',646,883,.93,-.35,0,b=-31)
+manor('east-isle','zonpa-zippa',1376,621,-.66,.75,1)
+manor('east-isle','shantotto',1421,923,-.985,-.17,0)
+add('east-isle','<path id="consulate" data-layer="landmarks" class="rm-f-building rm-s-building" d="M1405,743 L1461,743 L1472,755 L1472,832 L1461,844 L1405,844 L1405,821 L1417,811 L1417,777 L1405,767 Z"/>')
+add('east-isle','<path id="consulate-court" data-layer="landmarks" class="rm-s-building" d="M1472,777 L1438,777 L1438,813 L1472,813"/>')
+add('east-isle','<path id="consulate-porch" data-layer="decorations" class="rm-s-detail" d="M1405,769 A32,32 0 0 0 1405,819"/>')
+add('heavens-tower','<path id="heavens-tower-gold" data-layer="landmarks" class="rm-f-building rm-s-building" d="M1002,863 A97.5,97.5 0 1 1 1046,863 Q1024,855 1002,863 Z"/>')
+def st(a,i,ls):
+    for k,l in enumerate(ls,1): add(a,'<path id="%s-%d" data-layer="stairs" class="rm-s-stair" d="M%d,%d L%d,%d"/>'%((i,k)+l))
+st('south-shore','stair-auction',[(1254,y,1266,y) for y in range(1436,1457,5)])
+st('residential','stair-square',[(x,1653,x,1674) for x in(303,307,311)])
+st('residential','stair-way',[(x,1652,x,1676) for x in(258,262,266,270)])
+st('residential','stair-way-far',[(x,1652,x,1676) for x in(209,213,217,221)])
+for i,y0,y1 in(('north',1597,1628),('south',1700,1731)):
+    add('residential','<path id="mound-%s" data-layer="landmarks" class="rm-s-detail" d="M283,%d C262,%d 250,%d 250,%d C250,%d 262,%d 283,%d"/>'%(i,y0,y0,y0+6,(y0+y1)//2,y1-6,y1,y1))
+t=(R/'scratch/decor-base.svg').read_text()
+for a,l in out.items():
+    t,c=re.subn(r'(<g id="%s"[^>]*>\n)'%a,lambda m:m.group(1)+'\n'.join(l)+'\n',t); assert c==1
+(R/'out/decor.svg').write_text(t)

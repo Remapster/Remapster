@@ -3,364 +3,351 @@
   {
    "anchor": {
     "map": [
-     965.32,
-     468.24
+     966,
+     476
     ]
    },
    "arrow": {
-    "angle": 135.0,
-    "gap": 8,
-    "length": 24
+    "angle": 135,
+    "gap": 3,
+    "length": 20
    },
-   "comment": "Arrival map number not resolved yet: check sub.args.n.",
    "id": "exit.zone_line:z6n6",
    "label": {
-    "align": "left",
+    "align": "right",
     "offset": [
-     545,
-     -82
+     -274,
+     -60
     ],
-    "sub": {
-     "args": {
-      "n": 1
-     },
-     "key": "map.link.sub"
-    },
     "text": "Toraimarai Canal",
     "valign": "middle",
-    "wrap": 440
+    "wrap": 400
    },
    "link": {
     "zone": 169
    },
-   "note": "exits.json: the exit label compose generates (rid:z6n6>z4p3); not printed on the gamemap. Moved out to the paper with a leader: the exit lies under the middle of the hero isle",
+   "note": "exits.json: the exit label compose generates (rid:z6n6>z4p3)",
    "style": "label.exit.field",
    "type": "exit",
    "leader": {
     "points": [
      [
-      82,
-      -82
+      -166,
+      -60
      ]
     ],
-    "shape": "straight"
+    "shape": "elbow",
+    "start": "none"
    }
   },
   {
    "anchor": {
     "map": [
-     368.08,
+     268,
      822
     ]
    },
    "arrow": {
-    "angle": 180.0,
-    "gap": 20,
+    "angle": 180,
+    "gap": 12,
     "length": 84
    },
-   "comment": "Arrival map number not resolved yet: check sub.args.n.",
    "id": "exit.zone_line:z6n0",
    "label": {
     "align": "left",
     "offset": [
-     -248.1,
-     100
+     -100,
+     76
     ],
-    "sub": {
-     "args": {
-      "n": 1
-     },
-     "key": "map.link.sub"
-    },
     "text": "Windurst Waters",
     "valign": "middle",
-    "wrap": 320
+    "wrap": 240
    },
    "link": {
     "zone": 238
    },
-   "note": "exits.json: the exit label compose generates (rid:z6n0>z6m5); gamemap: printed at (292, 945)",
+   "note": "exits.json: the exit label compose generates (rid:z6n0>z6m5)",
    "style": "label.exit.city",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     1345.6,
-     1812.76
+     1334,
+     1866
     ]
    },
    "arrow": {
-    "angle": 90.0,
-    "gap": 40,
+    "angle": 90,
+    "gap": 14,
     "length": 84
    },
    "id": "exit.zone_line:z6n2",
    "label": {
     "align": "left",
     "offset": [
-     -330.6,
-     -20.8
+     -250,
+     52
     ],
     "text": "Windurst Woods",
     "valign": "middle",
-    "wrap": 320
+    "wrap": 240
    },
    "link": {
     "zone": 241
    },
-   "note": "exits.json: the exit label compose generates (rid:z6n2>z6p5); gamemap: printed at (1138, 1866)",
+   "note": "exits.json: the exit label compose generates (rid:z6n2>z6p5)",
    "style": "label.exit.city",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     192.48,
-     1664.16
+     192,
+     1664
     ]
    },
    "arrow": {
-    "angle": 180.0,
-    "gap": 20,
-    "length": 84
+    "angle": 180,
+    "gap": 14,
+    "length": 60
    },
    "id": "exit.residential:zmr8",
    "label": {
     "align": "left",
     "offset": [
-     -57.5,
-     -256.2
+     -94,
+     -129
     ],
     "text": {
      "key": "exit.residential"
     },
     "valign": "middle",
-    "wrap": 320
+    "wrap": 240
    },
-   "note": "exits.json: the exit label compose generates (rid:zmr8); gamemap: printed at (262, 1450)",
+   "note": "exits.json: the exit label compose generates (rid:zmr8)",
    "style": "label.exit.residential",
    "type": "exit"
   },
   {
-   "id": "manor.hero",
+   "id": "hero",
    "type": "building",
    "anchor": {
     "map": [
      915,
-     386
+     385
     ]
    },
    "label": {
     "text": "House of the Hero",
     "offset": [
-     -270,
-     -34
+     -263,
+     -33
     ],
     "align": "right",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (458, 352)",
+   "note": "gamemap: printed at (459, 352)",
    "room": 403,
    "leader": {
     "points": [
      [
-      -37,
-      -37.39999999999998
+      -39,
+      -33
      ]
     ],
-    "shape": "straight",
+    "shape": "elbow",
     "start": "dot"
    }
   },
   {
-   "id": "manor.yoran-oran",
+   "id": "yoran-oran",
    "type": "building",
    "anchor": {
     "map": [
-     658,
-     620
+     666,
+     604
     ]
    },
    "label": {
     "text": "Yoran-Oran's Manor",
     "offset": [
-     -168,
-     -108
+     -452,
+     -92
     ],
-    "align": "right",
+    "align": "left",
     "valign": "middle",
-    "wrap": 280
+    "wrap": 290
    },
-   "note": "gamemap: printed at (350, 519)",
+   "note": "gamemap: printed at (349, 518), on two lines",
    "room": 402,
    "leader": {
     "points": [
      [
-      -102,
-      -120
+      -92,
+      -92
      ]
     ],
-    "shape": "straight",
+    "shape": "elbow",
     "start": "dot"
    }
   },
   {
-   "id": "manor.zonpa-zippa",
+   "id": "koru-moru",
    "type": "building",
    "anchor": {
     "map": [
-     1394,
-     642
+     625,
+     891
+    ]
+   },
+   "label": {
+    "text": "Koru-Moru's Manor",
+    "offset": [
+     -357,
+     259
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 280
+   },
+   "note": "gamemap: printed at (398, 1162), on two lines",
+   "room": 401,
+   "leader": {
+    "points": [
+     [
+      0,
+      259
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "zonpa-zippa",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1390,
+     605
     ]
    },
    "label": {
     "text": "Zonpa-Zippa's Manor",
     "offset": [
-     175,
-     -130
+     179,
+     -105
     ],
     "align": "left",
     "valign": "middle",
-    "wrap": 300
+    "wrap": 310
    },
-   "note": "gamemap: printed at (1718, 498)",
+   "note": "gamemap: printed at (1719, 498), on two lines",
    "room": 404,
    "leader": {
     "points": [
      [
-      126,
-      -145.3
+      105,
+      -105
      ]
     ],
-    "shape": "straight",
+    "shape": "elbow",
     "start": "dot"
    }
   },
   {
-   "id": "consulate",
+   "id": "consulate-of-jeuno",
    "type": "building",
    "anchor": {
     "map": [
-     1445,
-     785
+     1427,
+     780
     ]
    },
    "label": {
-    "text": "Consulate\nof Jeuno",
+    "text": "Consulate of Jeuno",
     "offset": [
-     203,
-     -130
+     219,
+     -124
     ],
     "align": "left",
     "valign": "middle",
-    "wrap": 230
+    "wrap": 170
    },
-   "note": "gamemap: printed at (1750, 695)",
+   "note": "gamemap: printed at (1751, 696), on two lines; moved up between two grid lines",
    "room": 406,
    "leader": {
     "points": [
      [
-      90,
-      -111
+      124,
+      -124
      ]
     ],
-    "shape": "straight",
+    "shape": "elbow",
     "start": "dot"
    }
   },
   {
-   "id": "manor.shantotto",
+   "id": "shantotto",
    "type": "building",
    "anchor": {
     "map": [
      1443,
-     930
+     927
     ]
    },
    "label": {
     "text": "Shantotto's Manor",
     "offset": [
      209,
-     100
+     105
     ],
     "align": "left",
     "valign": "middle",
     "wrap": 240
    },
-   "note": "gamemap: printed at (1765, 1041)",
+   "note": "gamemap: printed at (1765, 1042), on two lines",
    "room": 405,
    "leader": {
     "points": [
      [
-      147,
-      120
+      105,
+      105
      ]
     ],
-    "shape": "straight",
+    "shape": "elbow",
     "start": "dot"
    }
   },
   {
-   "id": "manor.koru-moru",
+   "id": "north-auction-house",
    "type": "building",
    "anchor": {
     "map": [
-     645,
-     912
+     1232,
+     1448
     ]
    },
    "label": {
-    "text": "Koru-Moru's Manor",
+    "text": "North Auction House",
     "offset": [
-     -115,
-     240
-    ],
-    "align": "right",
-    "valign": "middle",
-    "wrap": 280
-   },
-   "note": "gamemap: printed at (400, 1161)",
-   "room": 401,
-   "leader": {
-    "points": [
-     [
-      0,
-      234
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "auction-house",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1215,
-     1442
-    ]
-   },
-   "label": {
-    "text": "North\nAuction House",
-    "offset": [
-     240,
-     -34
+     224,
+     -40
     ],
     "align": "left",
     "valign": "middle",
     "wrap": 330
    },
-   "note": "gamemap: printed at (1615, 1408)",
+   "note": "gamemap: printed at (1614, 1407), on two lines",
    "leader": {
     "points": [
      [
-      53,
-      -49.299999999999955
+      40,
+      -40
      ]
     ],
-    "shape": "straight",
+    "shape": "elbow",
     "start": "dot"
    }
   },
@@ -370,7 +357,7 @@
    "anchor": {
     "map": [
      1024,
-     757
+     768
     ]
    },
    "label": {
@@ -381,9 +368,9 @@
     ],
     "align": "center",
     "valign": "middle",
-    "wrap": 170
+    "wrap": 185
    },
-   "note": "gamemap: printed at (1028, 762)"
+   "note": "gamemap: printed at (1027, 763), on two lines"
   }
  ],
  "units": "px"
