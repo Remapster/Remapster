@@ -1,9 +1,14 @@
-# Decorator's report, map 239/0 (Windurst Walls), round r0
+# Decorator's report, map 239/0 (Windurst Walls), round r1
 
-There was no feedback and no open finding.
+There was no feedback and no open finding for the decorator in r0 or r1.
+
+## Changed in r1
+- Water: the north lake follows the new north-west shore, where the hook at (500,709) is gone (F014).
+- The new way under the north-east bridge (F013) is land in the drawing. The lake shows only outside its shore, and nothing of the decor lies on the way.
+- Nothing else changed.
 
 ## Drawn
-- Water: the lake round the isles and the south lake, up to their shore lines, with the four islets left free. The third water of the brief, at (1073,484), is plain ground on the game map and is left out.
+- Water: the lake round the isles and the south lake, up to their shore lines, with the four islets left free. The third water of the brief, at (1073,484), is the land of the way under the north-east bridge and is left out.
 - Gold buildings: the five manors, Heavens Tower and the Consulate of Jeuno. Their shapes come from the height and texture maps, their inner lines from the game map.
 - The consulate's porch, the two ovals by the Residential Area, and the two low walls on the lake bed south of Heavens Tower.
 - Stairs: at the auction terrace, up from the residential square, and two flights in the way to the Mog House. Bridges climb without steps and stay plain.
