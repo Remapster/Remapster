@@ -3,21 +3,16 @@
   {
    "anchor": {
     "map": [
-     820.56,
-     598.92
+     807,
+     597
     ]
-   },
-   "arrow": {
-    "angle": 45.0,
-    "gap": 92,
-    "length": 70
    },
    "id": "exit.zone_line:z6fa",
    "label": {
     "align": "left",
     "offset": [
      128,
-     54
+     30
     ],
     "text": "Carpenter's Landing",
     "valign": "middle",
@@ -28,7 +23,18 @@
    },
    "note": "exits.json: the exit label compose generates (rid:z6fa>z025)",
    "style": "label.exit.field",
-   "type": "exit"
+   "type": "exit",
+   "leader": {
+    "points": [
+     [
+      90,
+      0
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "left"
+   }
   },
   {
    "anchor": {
@@ -556,23 +562,23 @@
   },
   {
    "id": "place.parade",
-   "type": "door",
+   "type": "place",
    "anchor": {
     "map": [
-     1106,
-     988
+     1216,
+     1008
     ]
    },
    "label": {
     "text": "Parade Ground",
     "offset": [
      0,
-     0
+     -28
     ],
     "align": "center",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1222, 1008); moved into the lawn beside it and one type smaller, as the kerbs cross it there"
+   "note": "gamemap: printed at (1222, 1008); a little higher, clear of the road round the fountain"
   },
   {
    "id": "place.ranperre",

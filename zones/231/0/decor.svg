@@ -189,9 +189,9 @@
 <line id="stair.furniture-2" data-layer="stairs" class="rm-s-stair" x1="868" y1="1050" x2="893" y2="1050"/>
 <line id="stair.furniture-3" data-layer="stairs" class="rm-s-stair" x1="868" y1="1054" x2="893" y2="1054"/>
 <polyline id="kerb.north" data-layer="decorations" class="rm-s-detail" points="756,861 756,871 780,871 780,908 794,935 794,948 858,1012 905,1012 918,1000 935,1000 950,1012 968,1012"/>
-<polyline id="kerb.west" data-layer="decorations" class="rm-s-detail" points="692,933 756,933 803,981 786,999"/>
+<polyline id="kerb.market-west" data-layer="decorations" class="rm-s-detail" points="692,933 756,933 803,981 786,999"/>
 <polyline id="kerb.south" data-layer="decorations" class="rm-s-detail" points="806,1010 819,998 858,1037 868,1037 868,1062"/>
-<polyline id="kerb.south-east" data-layer="decorations" class="rm-s-detail" points="893,1050 893,1037 905,1037 918,1024 935,1024 950,1036 994,1036"/>
+<polyline id="kerb.market-south-east" data-layer="decorations" class="rm-s-detail" points="893,1050 893,1037 905,1037 918,1024 935,1024 950,1036 994,1036"/>
 <polyline id="kerb.inn-west" data-layer="decorations" class="rm-s-detail" points="744,1019 766,994 766,986 772,980 779,986"/>
 <polyline id="kerb.inn-south" data-layer="decorations" class="rm-s-detail" points="787,1063 811,1039 817,1040 825,1032 818,1026"/>
 <polygon id="bed.inn-north" data-layer="decorations" class="rm-f-vegetation rm-s-detail" points="779,986 787,985 793,991 786,998 776,991"/>
@@ -220,8 +220,10 @@
 <line id="stair.cathedral-door-2" data-layer="stairs" class="rm-s-stair" x1="1541" y1="891" x2="1566.5" y2="916.5"/>
 <line id="stair.cathedral-door-3" data-layer="stairs" class="rm-s-stair" x1="1544" y1="888" x2="1569.5" y2="913.5"/>
 <line id="stair.cathedral-door-4" data-layer="stairs" class="rm-s-stair" x1="1547" y1="885" x2="1572.5" y2="910.5"/>
-<polyline id="kerb.north-west" data-layer="decorations" class="rm-s-detail" points="994,1012 1126,1012 1149,1034 1166,1018 1191,1005 1191,896"/>
-<polyline id="kerb.north-east" data-layer="decorations" class="rm-s-detail" points="1241,896 1241,1005 1270,1018 1286,1037 1298,1062 1357,1062 1440,979"/>
+<polyline id="kerb.north-west" data-layer="decorations" class="rm-s-detail" points="994,1012 1126,1012 1149,1034 1166,1018 1191,1005"/>
+<polyline id="kerb.bridge-west" data-layer="decorations" class="rm-s-detail" points="1191,960 1191,896"/>
+<polyline id="kerb.north-east" data-layer="decorations" class="rm-s-detail" points="1241,1005 1270,1018 1286,1037 1298,1062 1357,1062 1440,979"/>
+<polyline id="kerb.bridge-east" data-layer="decorations" class="rm-s-detail" points="1241,960 1241,896"/>
 <polyline id="kerb.east" data-layer="decorations" class="rm-s-detail" points="1485,1024 1478,1018 1421,1074 1421,1100 1478,1156"/>
 <polyline id="kerb.west" data-layer="decorations" class="rm-s-detail" points="994,1036 1129,1036 1141,1049 1134,1060 1130,1089 1074,1090"/>
 <polyline id="kerb.south-west" data-layer="decorations" class="rm-s-detail" points="1074,1112 1126,1112 1140,1138 1152,1148 1152,1153 1110,1197"/>
@@ -239,9 +241,11 @@
 <g id="drawbridge" data-name="Drawbridge">
 </g>
 <g id="cathedral" data-name="Cathedral">
-<polygon id="cathedral.west" data-layer="landmarks" class="rm-f-building rm-s-building" points="1528,745 1599,816 1545,871 1536,880 1464,809"/>
+<polygon id="cathedral.west" data-layer="landmarks" class="rm-f-building rm-s-building" points="1528,745 1599,816 1536,880 1464,809"/>
 <polygon id="cathedral.east" data-layer="landmarks" class="rm-f-building rm-s-building" points="1643,855 1716,929 1648,996 1577,923 1586,914"/>
-<polygon id="cathedral.nave" data-layer="landmarks" class="rm-f-building rm-s-building" points="1693,717 1739,763 1588,914 1542,868"/>
+<polygon id="cathedral.pier-west" data-layer="landmarks" class="rm-f-paper rm-s-building" points="1536,880 1549,867 1557,875 1544,888"/>
+<polygon id="cathedral.pier-east" data-layer="landmarks" class="rm-f-paper rm-s-building" points="1582,901 1591,909 1577,923 1569,914"/>
+<polygon id="cathedral.nave" data-layer="landmarks" class="rm-f-building rm-s-building" points="1693,717 1739,763 1592,910 1546,864"/>
 </g>
 <g id="residential-way" data-name="Residential Way">
 <polygon id="bed.way" data-layer="decorations" class="rm-f-vegetation rm-s-detail" points="1629,1206 1633,1203 1643,1214 1640,1218"/>

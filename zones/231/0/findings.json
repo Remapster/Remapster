@@ -1409,6 +1409,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The loose arrow is gone. A leader now ends with a dot in the yard at the door, 807,597, and the label stands east of the channel. It runs level through the door's gap, so it crosses only the stairs' side, which is the channel's near edge, the far edge, and four stair treads. A line to the north-east, as on the game map, would cross the inner stair wall as well. The anchor moved 14 px from the zone line onto the yard's floor; id and link are unchanged.",
+     "changed": [
+      "exit.zone_line:z6fa"
+     ]
     }
    ]
   },
@@ -1506,6 +1516,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Parade Ground is in the type of a place again, on one line across the middle, centred at 1216,980, about 28 px above where the game map prints it. No place in the square holds it clear of the kerbs, even in the next smaller type, so the two straight kerbs beside the road to the drawbridge pause behind the text (y 960 to 1005). The change of floor colour still shows the edge there.",
+     "changed": [
+      "place.parade",
+      "kerb.north-west",
+      "kerb.north-east",
+      "kerb.bridge-west",
+      "kerb.bridge-east"
+     ]
     }
    ]
   },
@@ -1536,6 +1560,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The front of the nave now runs from 1546,864 to 1592,910, on the game map's line, and the landing shows between it and the steps. The two nooks hold the stone piers the texture has on both sides of the landing, as plain paper blocks, so no water and no strip of floor is left. wall-t43347 meets the front. wall-10 ends 7 px short of it; the edge of the west pier closes that gap, and the handoff porch-wall-end tells the cartographer.",
+     "changed": [
+      "cathedral.nave",
+      "cathedral.west",
+      "cathedral.pier-west",
+      "cathedral.pier-east"
+     ]
     }
    ]
   },
