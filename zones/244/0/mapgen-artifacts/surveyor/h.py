@@ -1,0 +1,11 @@
+import json
+def h(i,f,t,b): return {"id":i,"for":f,"text":t,"applies_to":{"box":b}}
+C="cartographer";R="reviewer";D="decorator"
+json.dump([
+h("stables-under-street",[C,R],"The stables room (443, floor at -8 yalms) lies under the street (floor at 0). Only the trim 'stables' shows it; 'street' shows the street over it. Its door _6s6 opens to the sunken yard at about (234, 220). The yard is seen in both trims, the stair up to the street whole only in 'street'.",[212,203,246,243]),
+h("stables-lines-in-street",[C],"In the wall lines of 'street', the lines on the open street at about (212..236, 203..222) are the walls of the stables room below, not walls of the street. The yard's own edges on the west and north are real drops. The yard's east edge has its line only in 'stables'.",[212,203,247,240]),
+h("gates-removed",[C,R,D],"The cut removes the upper parts of the gatehouse on the Batallia road (178..208, 141..175) and of two arches over the street, at about (213, 196) and (230, 258). The road runs under all three, so they would hide walked floor. The white strips beside the road in the gatehouse are the inside of its walls, no floor and no hole. For their shape see the view with --trim none.",[178,141,236,263]),
+h("warehouses-removed",[C,R,D],"The game map draws gold buildings that have no reached floor inside: the long halls at about (258..290, 220..248), (270..300, 247..273) and (196..232, 263..292). The cut removes their roofs, so 'street' shows paper or bare wall tops there. Take their outlines from the view with --trim none.",[196,220,300,292]),
+h("rings-cut",[C,R,D],"The large arcs of the game map round the plaza are the walls of the great towers, up to 130 yalms high. Untrimmed they lie over the residential way, so the cut takes them; only their feet are left as thin bands. No floor people reach is on them. Their lines in the preview are broken pieces.",[244,300,420,480]),
+h("towers-kept",[C,R,D],"Two towers stand off the bridge at about (217, 175) and (255, 218); the game map draws both in gold. 'street' keeps them whole. The second lacks its east corner in the data, also untrimmed; the game map draws it as a square.",[209,167,265,227]),
+],open("out/handoff.json","w"),indent=1)

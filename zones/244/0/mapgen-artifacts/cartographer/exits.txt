@@ -1,0 +1,26 @@
+
+Rooms and exits
+Style guide
+Rooms and exits
+Rooms
+A room is a place people enter and leave by its own door, so floor behind a door is a room. If people walk through it to get on, or the game map draws it as street, it is street: floor with walls. (Spalose, 2026-12-23)
+A building the game map fills with gold is that gold shape, also where people go in or walk over its roof. No room, door gap or stairs show. This goes before R-01, for now. (Spalose, 2026-12-23)
+The opening is the door: there are no door symbols. (Akaden, 2026-12-19) A room has one outline, open at each door, as wide as the door, and nowhere else.
+rm-s-room: #432206, 2.5 px (Spalose, 2026-12-23)
+Rooms one above the other each have their own outline, even where the lines cross. (Akaden, 2026-12-19) The lower one has solid walls like any room; only where they run under the upper room are they dashed, at three quarters of their opacity. (Spalose, 2026-12-23)
+Upper: rm-s-room: #432206, 2.5 px . Lower: its whole outline as rm-s-room_below . compose finds the part under the upper room and dashes it, #432206, 75 %, 2.5 px, dashes 5 and gaps 3 .
+The cartographer leaves rooms empty. The decorator adds something where it helps; counters are optional and have no shading. (Akaden, 2026-12-17) One that nobody can walk on is filled with the paper colour, so that people see they walk round it. (Spalose, 2026-12-23)
+Fill: rm-f-paper: #edd08e . Outline: rm-s-decoration: #7e522e, 2 px .
+Exits, passages and covered ways
+An exit leads to another zone, a passage to another map of the same zone. A covered way stays on its map.
+The wall is open at every exit and passage, and where the floor ends at the edge of the data. Exits, stairways, ramps and passages line up on both maps, and both sides are open.
+The way past an exit or passage is drawn as far as the game map draws it; where it draws none, a short piece of at least 32 px is enough. Its floor is faint. Its sides are the walls going on, and are dashed where rock, a building or a gate lies over the way. All of it fades out to nothing at the open end. (Spalose, 2026-12-23)
+Draw only its floor. compose does the rest and sees in the models what lies over it; data-covered="yes" or "no" on the floor goes before that.
+A covered way , a tunnel or passage the game map does not show openly, has the colour of the land and two parallel dashed lines as its sides, as the land covers it. (Akaden, 2026-12-23, after Spalose) Its mouths, the two ends, are open, with no line across. It counts as floor.
+Floor: rm-f-paper: #edd08e . Sides: rm-s-trail: #7e522e, 60 %, 2 px, dashes 5 and gaps 3 . Two such lines side by side mean a covered way and nothing else.
+A drop or gate that works one way only has a red arrow across its edge. The tail starts on the level people come from; the head lies on the level they get to, with room around it. The arrow is bowed very slightly, as if drawn by hand, and has a soft light border. (Spalose, 2026-12-23)
+The stencil rm-one-way , #9c2f2a , on decorations . It points right; transform="rotate(90 X Y)" turns it down. X, Y is where it crosses the edge. It is the one stencil that may be turned.
+A lift is a plain platform with the label "Elevator". (Spalose, 2026-12-23)
+Several maps of one zone
+One spelling for one place, one style for one kind of thing, one drawing for one landmark. Walls, water, heights and level of detail look as if one hand drew them.
+Floor belongs to one map. Only a strip at a passage is on both.
