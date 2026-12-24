@@ -1,0 +1,34 @@
+# Bastok Mines, 234/0, round r0
+
+There were no remarks and no open findings. I drew the map anew from the traced lines, both trims and the game map.
+
+## What I drew
+- The streets, the Depot side, the Zeruhn yard, Ore Street on both levels, the auction terrace, the stable yard, the South Gate and the Mog Court.
+- Natural ground and uneven walls in the Zeruhn yard; laid floor and straight walls elsewhere. The stable yard is natural ground between built walls.
+- Three timber decks people can climb, which the game map leaves out.
+- The covered way through the Depot, and the gallery over the street that nobody reaches.
+- The cliffs round the town, from the game map.
+
+## Kept from earlier findings
+- F001: the wall by the shed meets it, no notch.
+- F002: the ramp into Ore Street is open at the top and runs on under the stair bar.
+- F003: nothing cuts the north walkway at x 1050.
+- F004: the walkway runs unbroken over the passage at x 1179 to 1214.
+- F005: nothing crosses room 265. It has no outline now (R-06).
+- F006: the channel is closed at its south end by straight lines.
+- F007: the plinth in the Mog Court is one rectangle.
+
+## Left out on purpose
+- All room outlines, 259 to 271: the game map fills every one of these buildings with gold (R-06).
+- The narrow brick copings along the trench: one line stands for each.
+- Crates, posts, door niches and the counter lines of the shops.
+- The way past the top of the lane west of the Depot, which nobody reaches.
+
+## Checks
+- svgq reach, doors and lint still report points. Reach: trench parts between bridges, the fenced mounds, the plinth, the strip behind the stable tower and the three narrow Mog House doors. Doors: the gold buildings. Lint: stair openings and cliffs that end in the open.
+
+## Unsure
+- Whether the channel round the Depot holds water: the data says yes, the game map shows none.
+- Whether the gallery over the street helps or gets in the way of reading the street.
+- Whether the timber decks are worth their lines, as the game map has none.
+- Ground at 8 to 14 yalm (the Depot terrace, the mine mouth) keeps the plain tone; a lighter step there is not possible within the limits of mg tone together with a darker Ore Street.
