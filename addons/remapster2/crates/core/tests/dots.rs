@@ -74,6 +74,18 @@ fn someone(index: u16, kind: Kind, group: Group, east: f32, north: f32) -> Someo
     Someone { index, kind, group, at, map: Some(0), name: Name::new(&format!("Name{index}")) }
 }
 
+#[test]
+fn a_floor_that_was_not_known_counts_at_once_and_another_when_two_lists_say_it() {
+    let mut p = Player::new(false);
+    let mut one = someone(1, Kind::Npc, Group::None, 10.0, 0.0);
+    for (map, shows) in [(None, 0), (Some(0), 1), (Some(1), 1), (Some(0), 1), (Some(1), 1), (Some(1), 0)] {
+        one.map = map;
+        p.see(vec![one]);
+        p.frames(12);
+        assert_eq!(p.names().len(), shows, "{map:?}");
+    }
+}
+
 /// Numbers that look random and are the same in every run.
 fn random(seed: &mut u32, below: u32) -> u32 {
     *seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);

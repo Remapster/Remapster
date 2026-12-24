@@ -87,7 +87,8 @@ impl Dots {
             let old = self.old.binary_search_by_key(&s.index, |d| d.index).ok().map(|n| &self.old[n]);
             // The game uses an index again for somebody else.
             let old = old.filter(|d| d.name == s.name);
-            let mut floor = old.map_or(Floor::default(), |d| d.floor);
+            // The first floor that anybody knows of them counts at once.
+            let mut floor = old.map(|d| d.floor).filter(|f| f.id().is_some()).unwrap_or_default();
             floor.see(crowd.number, crowd.zone, s.map, &in_index);
             let (layer, look) = match (s.group, s.kind) {
                 (Group::Party, _) => (Layer::Party, Icon::Member),
