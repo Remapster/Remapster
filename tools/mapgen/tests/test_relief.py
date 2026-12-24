@@ -9,7 +9,7 @@ from shapely.geometry import LineString, box
 
 from .. import compose, draw, relief
 from .. import svgread as SR
-from .test_compose import FIELD, FLOOR, HEAD, RING, TOKENS, TempRepo, by_id, decor, grid_xy, parse, street
+from .test_compose import FIELD, FLOOR, HEAD, RING, TOKENS, TempRepo, by_id, decor, grey_at, grid_xy, parse, street
 
 PX = relief.GRID / 512
 CUT = 'd="M20,70 L220,70"'
@@ -217,6 +217,22 @@ class Composed(unittest.TestCase):
             self.assertEqual((spur.get('data-name'), spur.get('display')), ('Spur', 'none'))      # all of it is hidden at once
             self.assertEqual({c.get('class') for c in spur}, {'rm-m-wall_built', 'rm-f-ink'})
             self.assertEqual(b.read_json('compose', 'compose.json')['tapered_ends'], 1)
+
+    def test_no_shadow_of_a_drop_on_a_road(self):
+        """117, L-05: a road stays the lightest shade where it is, at the foot of a ledge too; beside it the shadow stays."""
+        lay = lambda y: decor('').replace('<g id="decorations"/>', '<g id="decorations"><path id="road" class="rm-f-road" '
+                                          f'd="M100,{y} L140,{y} L140,{y + 6} L100,{y + 6} Z"/></g>')
+        with TempRepo() as repo:
+            dark = {}
+            for name, dec in (('none', None), ('road', lay(71))):
+                b = repo.bundle(FIELD, {0: street(lambda x, y: np.where(y < 70, 6.0, 0.0))}, decor=dec)
+                root = parse(compose.build(b, repo.root))
+                image = by_id(root, 'rm-drops').find(f'{{{compose.NS["svg"]}}}image')
+                dark[name] = [grey_at(image, *p) for p in ((120, 73), (60, 73), (141, 73))]
+            self.assertGreater(dark['none'][0], 60)
+            self.assertLess(dark['road'][0], 3)
+            self.assertEqual(dark['road'][1], dark['none'][1])
+            self.assertGreater(dark['road'][2], dark['none'][2] * 0.7)
 
     def test_a_road_in_the_open_has_a_soft_edge(self):
         road = decor('').replace('<g id="decorations"/>', '<g id="decorations"><path id="road" class="rm-f-floor_built" '
