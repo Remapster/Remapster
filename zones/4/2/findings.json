@@ -46,6 +46,40 @@
     "I-11": "the closed bay is right, clean"
    },
    "summary": "The isle is right as a whole: beaches, hollows, caves, coast and sea agree with the data and the game map, and every way is open. Two things need work: the pier, whose half-round deck is lost, and the southern mountain, which is drawn as two small hills."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T19:47Z",
+   "reviewed": {
+    "decor.svg": "2eda227c426dc761e682bcbc1a3e095b479e7a8c",
+    "drawing.svg": "f90c8310af25bb1b933ba0b72973c54c285c24b1",
+    "labels.json": "9c6c9f1492efc50da7ca86d0b282b23a3d1d5a59",
+    "map.svg": "7bfbc7843ce8ee62a045180e38bb6cc562921acb"
+   },
+   "coverage": {
+    "G-6": "unchanged, coast clean",
+    "H-6": "unchanged, coast ends open on purpose",
+    "G-7": "wall-22 ends on the moved neck of the pier, coast clean",
+    "H-7": "the pier now has its half-round deck and steps, open to the beach and the ferry; the shore meets it on both sides",
+    "I-6": "unchanged, coast clean",
+    "I-7": "unchanged, sea stacks and coast right",
+    "G-8": "unchanged, palms, hollow and caves clean",
+    "F-9": "unchanged, west beach clean",
+    "G-9": "unchanged, hollows and caves join; the new mountain stays clear of them",
+    "H-8": "unchanged, beach, cave mouths and name clean",
+    "I-8": "unchanged, clean",
+    "H-9": "one shaded southern mountain, in the manner of Mt. Tokopekko and at its true place",
+    "I-9": "unchanged, east beach and caves clean",
+    "F-10": "unchanged, coast clean",
+    "G-10": "only the left foot of the southern mountain is new here, clear of every line",
+    "G-11": "unchanged, closed bay clean",
+    "H-10": "the southern mountain is clear of wall-tae26a now; beach and caves clean",
+    "I-10": "unchanged, clean",
+    "H-11": "unchanged, islet and name clean",
+    "I-11": "unchanged, clean"
+   },
+   "summary": "Both faults of the last review are put right: the pier has its deck, and one shaded mountain stands south of Mt. Tokopekko. Nothing new was found; the isle agrees with the data and the game map, and every way is open."
   }
  ],
  "findings": [
@@ -66,7 +100,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pier does not read as a pier: its half-round deck is missing",
@@ -92,6 +126,13 @@
       "floor-1",
       "wall-22"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the half-round deck stands from x 983 to 1003 with curved shoulders, as in the texture, the steps are in front of it, and it is open to the beach"
     }
    ]
   },
@@ -111,7 +152,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The southern mountain is two small hills, and one runs into a wall",
@@ -135,6 +176,13 @@
       "hill.south.lines",
       "hill.south-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one mountain with a shaded side stands at the place of the hill in the texture, clear of wall-tae26a; its shade is a little lighter than on Mt. Tokopekko, which is fine"
     }
    ]
   }
