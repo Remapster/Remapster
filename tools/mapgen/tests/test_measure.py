@@ -507,7 +507,7 @@ class RoomTests(Folder):
         self.assertIn('wrote floor-1 into room-458', out)
         self.measure('room', 461, '--open-doors', '--into', 'out/drawing.svg', '--area', 'room-458')
         text = self.out_svg()
-        els = re.findall(r'<path id="(floor-\d+)" data-layer="interiors" class="rm-s-detail" data-sub-area="(\d+)" '
+        els = re.findall(r'<path id="(floor-\d+)" data-layer="interiors" class="rm-s-room" data-sub-area="(\d+)" '
                          r'd="([^"]+)"', text)
         self.assertEqual([(i, sa) for i, sa, _ in els], [('floor-1', '458'), ('floor-2', '461')])
         data = self.json('room', 458, '--open-doors')

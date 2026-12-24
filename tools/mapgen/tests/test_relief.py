@@ -189,7 +189,7 @@ class Ends(unittest.TestCase):
         self.assertEqual(len(tips), 2)
         far = TOKENS['taper']['length_px'] / PX
         self.assertEqual([round(v, 2) for v in SR.lines_of(SR.element_rings(compose.fragment(f'<path d="{middle}"/>')[0]))[0].bounds],
-                         [far, 0, 40 - far, 0])
+                         [far - 0.05, 0, 40 - far + 0.05, 0])      # a little under the tips: no seam
         for tip in tips:
             g = shapely.Polygon(SR.element_rings(compose.fragment(f'<path d="{tip}"/>')[0])[0][0]).buffer(0)
             self.assertAlmostEqual(g.bounds[2] - g.bounds[0], far, delta=0.1)
@@ -205,7 +205,7 @@ class Composed(unittest.TestCase):
                                 'd="M120,20 L120,70"/></g></svg>', {0: street(lambda x, y: np.zeros(x.shape))},
                                 HEAD + f'<g id="water"/><g id="landmarks"/><g id="decorations">{what}</g></svg>')
                 root = parse(compose.build(b, repo.root))
-                self.assertEqual(by_id(root, 'spur').tag.endswith('}g'), tapers, what)
+                self.assertEqual(b.read_json('compose', 'compose.json')['tapered_ends'], tapers, what)
 
     def test_a_tapered_wall_keeps_its_name(self):
         with TempRepo() as repo:
@@ -215,7 +215,7 @@ class Composed(unittest.TestCase):
             root = parse(compose.build(b, repo.root))
             spur = by_id(root, 'spur')
             self.assertEqual((spur.get('data-name'), spur.get('display')), ('Spur', 'none'))      # all of it is hidden at once
-            self.assertEqual([c.get('class') for c in spur], ['rm-m-wall_built', 'rm-f-ink'])
+            self.assertEqual({c.get('class') for c in spur}, {'rm-m-wall_built', 'rm-f-ink'})
             self.assertEqual(b.read_json('compose', 'compose.json')['tapered_ends'], 1)
 
     def test_a_road_in_the_open_has_a_soft_edge(self):

@@ -39,7 +39,7 @@ room     one room's floor, from its trim's height map inside the room's box: the
          whose foot is outside the room's heights belongs to a room over or under it: named, never opened.
          --open-doors cuts the outline across each door it meets (the gap as wide as the door box), so the
          outline is open at its doors and nowhere else. --into writes it as one interiors piece (floor-<n>,
-         rm-s-detail, data-sub-area="ROOM"). Rooms stacked one above the other each get their own outline, even
+         rm-s-room, data-sub-area="ROOM"). Rooms stacked one above the other each get their own outline, even
          where the outlines cross: measure each on its own. --box and --h stand in for a room brief.md does not list.
 contour  where the ground passes the height --level (yalm): the foot of a shore at the water's height, the edge of a
          terrace, a hill's foot. Prints each piece of ground over that height in the box (--below: under it) of at
@@ -865,7 +865,7 @@ def room(a):
         lines.append('  open at ' + (', '.join(data.get('open_at', [])) or 'no door: no door meets the outline'))
     lines.append(f'  d="{d}"')
     if a.into:
-        data['into'] = write_into(a, [('path', {'data-layer': 'interiors', 'class': a.cls or 'rm-s-detail',
+        data['into'] = write_into(a, [('path', {'data-layer': 'interiors', 'class': a.cls or 'rm-s-room',
                                                 'data-sub-area': str(sa), 'd': d}, 'floor')])
         lines.append('  ' + into_text(data['into']))
     emit(a, data, lines)
