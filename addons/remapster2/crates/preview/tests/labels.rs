@@ -25,7 +25,7 @@ const CSS: &str = ".fill-ink{fill:#33261b}.stroke-ink{stroke:#33261b}.stroke-gol
                    .stroke-text{stroke:#f4e3bd}.fill-paper{fill:#edd08e}.stroke-paper{stroke:#edd08e}";
 
 fn worker(maps: PathBuf) -> Worker {
-    Worker::new(Folders { maps, data: DATA.into() })
+    Worker::new(Folders { maps, data: DATA.into(), settings: "".into() })
 }
 
 struct Pack {
@@ -100,7 +100,7 @@ fn pictures() {
     for name in set("MAPS", "230-0").split(' ') {
         let (zone, map) = name.split_once('-').unwrap();
         let map = MapId { zone: zone.parse().unwrap(), map: map.parse().unwrap() };
-        let labels = Labels::new(map, &pack.data(map), &pack.index, scale);
+        let labels = Labels::new(map, &pack.data(map), &pack.index, scale, &Skin::paper());
         let (labels, _, sheet, _) = pack.draw(labels);
         for zoom in set("ZOOMS", "1.8").split(' ') {
             let pixels = zoom.parse::<f32>().unwrap() * scale;
@@ -247,7 +247,7 @@ fn no_two_names_overlap_on_made_up_maps() {
         }
         let scale = [2.0 / 3.0, 1.0, 2.0][n % 3];
         let (labels, request, sheet, places) =
-            pack.draw(Labels::new(MapId { zone: 1, map: 0 }, &data, &pack.index, scale));
+            pack.draw(Labels::new(MapId { zone: 1, map: 0 }, &data, &pack.index, scale, &Skin::paper()));
         let counts = check(&labels, &request, &sheet, &places, scale);
         hidden += labels.count() - counts[45].1;
         all += labels.count();
@@ -267,7 +267,7 @@ fn no_two_names_overlap_on_any_map() {
         for scale in [2.0 / 3.0, 1.0, 2.0] {
             let data = pack.data(map);
             let start = Instant::now();
-            let labels = Labels::new(map, &data, &pack.index, scale);
+            let labels = Labels::new(map, &data, &pack.index, scale, &Skin::paper());
             let new = start.elapsed();
             let (mut labels, request, sheet, places) = pack.draw(labels);
             let start = Instant::now();

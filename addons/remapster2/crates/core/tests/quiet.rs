@@ -1,6 +1,7 @@
 //! A frame in which nothing new is needed asks for no memory and gives none back. Counting that needs an allocator of its own,
 //! which is unsafe code and so not part of the library.
 mod stand_in;
+use rm_core::skin::Skin;
 use rm_core::{
     input::Hits,
     state::{Action, Crowd, Hold, Snapshot, Someone},
@@ -174,7 +175,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         exits: (0..9).map(exit).collect(),
         ..Default::default()
     };
-    let mut labels = Labels::new(MapId { zone: 1, map: 0 }, &data, &Index::default(), 1.0);
+    let mut labels = Labels::new(MapId { zone: 1, map: 0 }, &data, &Index::default(), 1.0, &Skin::paper());
     let place = Place { w: 30, h: 12, advance: 30.0, ..Default::default() };
     let places = vec![place; labels.request(1, "").items.len()];
     labels.drawn([256.0; 2], places);

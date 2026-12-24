@@ -49,7 +49,14 @@ pub struct Hits {
     pub choices: Vec<Button>,
     /// Clicks here are kept from the game: the full map with its border, or the minimap when it is not locked.
     pub ours: Option<Area>,
+    /// The panel of the settings, or that of the edit mode. It lies over the rest, and `Action::Nothing` is a button as large as
+    /// it, so nothing under it can be clicked.
+    pub panel: Option<Area>,
+    /// There is something else that Escape closes: that panel, or the edit mode.
+    pub closes: bool,
     pub full: Full,
+    /// Opens and closes the full map, whether or not that would do something now.
+    pub opens: Option<Chord>,
     /// The key that opens and closes the full map would do something that can be seen now. Otherwise it is the game's.
     pub toggles: bool,
 }
@@ -63,21 +70,23 @@ impl Clone for Hits {
     }
 
     fn clone_from(&mut self, from: &Self) {
-        let Self { buttons, holds, menu, choices, ours, full, toggles } = from;
+        let Self { buttons, holds, menu, choices, ours, panel, closes, full, opens, toggles } = from;
         self.buttons.clone_from(buttons);
         self.holds.clone_from(holds);
         self.choices.clone_from(choices);
-        (self.menu, self.ours, self.full, self.toggles) = (*menu, *ours, *full, *toggles);
+        (self.menu, self.ours, self.panel, self.closes) = (*menu, *ours, *panel, *closes);
+        (self.full, self.opens, self.toggles) = (*full, *opens, *toggles);
     }
 }
 
 impl Hits {
-    /// Nothing can be clicked. Keeps its memory.
+    /// Nothing can be clicked. Keeps its memory, and which key it is.
     pub fn clear(&mut self) {
         self.buttons.clear();
         self.holds.clear();
         self.choices.clear();
-        (self.menu, self.ours, self.full, self.toggles) = (None, None, Full::Hidden, false);
+        (self.menu, self.ours, self.panel, self.closes) = (None, None, None, false);
+        (self.full, self.toggles) = (Full::Hidden, false);
     }
 
     /// While the menu is open there is nothing but its choices.
@@ -91,12 +100,16 @@ impl Hits {
     }
 
     fn ours(&self, at: [f32; 2]) -> bool {
-        self.ours.is_some_and(|m| m.has(at))
+        self.ours.is_some_and(|m| m.has(at)) || self.on_panel(at)
     }
 
-    /// Whether Escape and the gamepad's back button do something: close the menu, or the full map if it is not pinned.
+    fn on_panel(&self, at: [f32; 2]) -> bool {
+        self.panel.is_some_and(|p| p.has(at))
+    }
+
+    /// Whether Escape and the gamepad's back button do something: close the menu, the panel, or the full map if it is not pinned.
     pub fn escapes(&self) -> bool {
-        self.menu.is_some() || self.full == Full::Open
+        self.menu.is_some() || self.closes || self.full == Full::Open
     }
 }
 
@@ -186,6 +199,7 @@ impl Mouse {
                 let held = self.press == Press::Hold;
                 if self.press != Press::Game {
                     self.press = match button {
+                        Some(Action::Nothing) => Press::Ours,
                         Some(b) => Press::Button(b),
                         None if let Some(hold) = hits.hold(e.at) => {
                             action = Some(Action::Hold(hold, e.at));
@@ -216,11 +230,14 @@ impl Mouse {
             MouseKind::RightDown => {
                 if self.right != RightPress::Game {
                     let on_map = hits.full != Full::Hidden && hits.ours(e.at);
-                    let free = self.nothing_held();
-                    self.right = match (on_map, free) {
-                        (true, true) => RightPress::Menu,
-                        (true, false) => RightPress::Ours,
-                        (false, _) => RightPress::Game,
+                    self.right = if hits.on_panel(e.at) {
+                        RightPress::Ours
+                    } else if !on_map {
+                        RightPress::Game
+                    } else if self.nothing_held() {
+                        RightPress::Menu
+                    } else {
+                        RightPress::Ours
                     };
                 }
                 Answer { used: self.right != RightPress::Game, action: None }
@@ -231,10 +248,12 @@ impl Mouse {
                     && !self.closed
                     && self.nothing_held()
                     && hits.full != Full::Hidden
-                    && hits.ours(e.at);
+                    && hits.ours(e.at)
+                    && !hits.on_panel(e.at);
                 let used = !matches!(press, RightPress::None | RightPress::Game);
                 Answer { used, action: opens.then_some(Action::OpenMenu(e.at)) }
             }
+            MouseKind::Wheel(_) if hits.on_panel(e.at) => Answer { used: true, action: None },
             MouseKind::Wheel(turn) if turn != 0 && hits.ours(e.at) => {
                 let closer = turn > 0;
                 let action = match hits.full {
@@ -339,9 +358,9 @@ pub struct Keyboard {
 }
 
 impl Keyboard {
-    /// `opens`: the core's `full_key`. `taken`: somebody else gets this press, such as the game's chat line.
-    pub fn event(&mut self, hits: &Hits, opens: Option<Chord>, taken: bool, e: KeyEvent) -> Answer {
-        let key = e.chord.key;
+    /// `taken`: somebody else gets this press, such as the game's chat line.
+    pub fn event(&mut self, hits: &Hits, taken: bool, e: KeyEvent) -> Answer {
+        let (key, opens) = (e.chord.key, hits.opens);
         let source = 1 << e.source as u8;
         let last = self.presses.iter().position(|p| p.key == key);
         if let Some(press) = last.map(|n| &mut self.presses[n]) {
@@ -593,7 +612,7 @@ mod tests {
         for key in [Key::Escape, Key::PadBack] {
             let chord = Chord { ctrl: false, alt: false, shift: false, key };
             let e = KeyEvent { chord, turn: Turn::Pressed, source: Source::Messages, time: 0 };
-            let press = |hits: &Hits, taken| Keyboard::default().event(hits, None, taken, e);
+            let press = |hits: &Hits, taken| Keyboard::default().event(hits, taken, e);
             let pinned = Hits { full: Full::Pinned, ..with_menu() };
             let closes = Answer { used: true, action: Some(Action::Escape) };
             assert_eq!([press(&with_menu(), false), press(&pinned, false)], [closes; 2]);
@@ -646,7 +665,7 @@ mod tests {
     const BACK: Chord = chord(false, Key::PadBack);
 
     fn shows(full: Full) -> Hits {
-        Hits { full, toggles: true, ..Hits::default() }
+        Hits { full, toggles: true, opens: Some(OPENS), ..Hits::default() }
     }
 
     #[test]
@@ -656,15 +675,14 @@ mod tests {
         let press = |full, typing, chord: Chord| {
             let mut k = Keyboard::default();
             let source = Source::Messages;
-            let first = k.event(&shows(full), Some(OPENS), typing, KeyEvent { chord, turn: Pressed, source, time: 0 });
+            let first = k.event(&shows(full), typing, KeyEvent { chord, turn: Pressed, source, time: 0 });
             // By now it may have opened or closed, and the modifiers may be up.
             for full in [Full::Hidden, Full::Open] {
-                let again =
-                    k.event(&shows(full), Some(OPENS), false, KeyEvent { chord, turn: Down, source, time: 500 });
+                let again = k.event(&shows(full), false, KeyEvent { chord, turn: Down, source, time: 500 });
                 assert_eq!(again, Answer { used: first.used, action: None });
             }
             let up = KeyEvent { chord: Chord { alt: false, ..chord }, turn: Up, source, time: 501 };
-            assert_eq!(k.event(&shows(Full::Open), Some(OPENS), true, up), Answer { used: first.used, action: None });
+            assert_eq!(k.event(&shows(Full::Open), true, up), Answer { used: first.used, action: None });
             assert_eq!(first.used, first.action.is_some());
             first.action
         };
@@ -677,7 +695,7 @@ mod tests {
         let mut k = Keyboard::default();
         let cannot = Hits { toggles: false, ..shows(Full::Hidden) };
         let event = KeyEvent { chord: OPENS, turn: Pressed, source: Source::Messages, time: 0 };
-        assert_eq!(k.event(&cannot, Some(OPENS), false, event), Answer::default(), "in a cutscene");
+        assert_eq!(k.event(&cannot, false, event), Answer::default(), "in a cutscene");
         for closes in [ESCAPE, BACK] {
             assert_eq!(press(Full::Open, false, closes), Some(Action::Escape));
             assert_eq!(press(Full::Pinned, false, closes), None);
@@ -686,16 +704,15 @@ mod tests {
         assert_eq!(press(Full::Open, true, ESCAPE), None, "Escape ends the typing");
         let mut k = Keyboard::default();
         let other = KeyEvent { chord: chord(true, Key::F(3)), turn: Pressed, source: Source::Messages, time: 0 };
-        assert_eq!(k.event(&shows(Full::Open), None, false, other), Answer::default());
+        assert_eq!(k.event(&Hits { opens: None, ..shows(Full::Open) }, false, other), Answer::default());
         assert!(k.presses.is_empty());
     }
 
     /// Plays turns of the key that opens the map: whether the game got any, and how often the key acted. A turn has its time.
     fn turns(turns: impl IntoIterator<Item = (Source, Turn, u32)>) -> (bool, usize) {
         let mut k = Keyboard::default();
-        let play = |(source, turn, time)| {
-            k.event(&shows(Full::Hidden), Some(OPENS), false, KeyEvent { chord: OPENS, turn, source, time })
-        };
+        let play =
+            |(source, turn, time)| k.event(&shows(Full::Hidden), false, KeyEvent { chord: OPENS, turn, source, time });
         let answers: Vec<Answer> = turns.into_iter().map(play).collect();
         (answers.iter().any(|a| !a.used), answers.iter().filter(|a| a.action.is_some()).count())
     }

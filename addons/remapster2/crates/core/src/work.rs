@@ -1,5 +1,5 @@
 //! What the core asks of the tile thread, and what comes back. The thread does everything slow: files, unpacking, drawing.
-use crate::{draw::Pixels, pack};
+use crate::{draw::Pixels, pack, places::Places, settings::Settings, skin::Skin, state::Name};
 use std::sync::Arc;
 
 /// A tile is 512 pixels: 510 of the map and a border of one pixel, which shows the map's next pixel, so that filtering never
@@ -32,11 +32,13 @@ pub enum Art {
     Text { text: String, size: f32, style: String },
 }
 
-/// Everything drawn at screen size besides tiles. A new one when the size or the skin changes, or when its textures are lost;
+/// Everything drawn at screen size besides tiles. A new one when the size or the look changes, or when its textures are lost;
 /// `version` tells them apart. Version 0 asks for nothing.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ArtRequest {
     pub version: u32,
+    /// `Files::pictures`: another number when a picture or a font changed.
+    pub files: u32,
     /// Style rules for the icons, the text, the mask and the frame: this is how a skin colours them.
     pub css: String,
     pub items: Vec<Art>,
@@ -44,6 +46,39 @@ pub struct ArtRequest {
     /// picture that comes back is larger and empty there.
     pub mask: String,
     pub frame: String,
+    /// Drawn over the frame: a picture of the skin, and how many pixels of it from the top left corner it fills.
+    pub over_frame: Option<(String, u32)>,
+}
+
+/// A player's settings as they are now, for the tile thread to keep.
+#[derive(Clone, Debug, Default)]
+pub struct Keep {
+    /// Another number for each change. 0: nobody changed anything yet.
+    pub version: u32,
+    /// The character that `own` is of.
+    pub who: Name,
+    pub own: Settings,
+    /// Of all characters.
+    pub shared: Settings,
+    /// One more each time that somebody went back to the start: the file as it was is kept beside the new one.
+    pub resets: u32,
+}
+
+/// What the files say that people write.
+#[derive(Clone, Debug, Default)]
+pub struct Files {
+    pub skin: Arc<Skin>,
+    pub places: Arc<Places>,
+    /// Another number when one of the skin's pictures or fonts changed.
+    pub pictures: u32,
+    /// The names of all skins and layouts that there are, in their order.
+    pub skins: Arc<[Name]>,
+    pub layouts: Arc<[Name]>,
+    /// Which of them these are.
+    pub names: [Name; 2],
+    /// The settings that were read just now: of all characters, and of one of them.
+    pub shared: Option<Settings>,
+    pub own: Option<(Name, Settings)>,
 }
 
 /// Where item `n` of the request is on the sheet, in pixels. Width and height 0: there is nothing to see, such as a space, or
@@ -71,6 +106,10 @@ pub struct Wanted {
     pub labels: Arc<ArtRequest>,
     /// Find out whether this map can be drawn. `None`: none needed.
     pub map: Option<MapId>,
+    /// The player's character, empty before there is one: its settings are wanted.
+    pub me: Name,
+    /// What the player changed.
+    pub keep: Arc<Keep>,
     /// Send this map's data. `None`: none needed, or it is there. The thread sends it once and then not again until another map
     /// or none was wanted, so the core keeps the last one that came, even when it shows another map by then.
     pub data: Option<MapId>,
@@ -84,6 +123,10 @@ pub struct Wanted {
 
 #[derive(Clone, Debug)]
 pub enum Done {
+    /// At the start, for another character, and whenever one of the files changed. Nothing shows before the first one.
+    Files(Box<Files>),
+    /// A line for the player. The launcher part takes it; the core never sees it.
+    Say(String),
     /// Once, at the start. `format` is 0 when the index is missing, damaged or of another format.
     Index(Arc<pack::Index>),
     Art {

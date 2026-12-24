@@ -1,10 +1,15 @@
 //! Plays the tile thread and the renderer with made-up pixels. Each tile's first bytes say which one it is, so a test can ask
 //! what any pixel of the screen shows.
 #![allow(dead_code)] // each test file uses its own part
-use rm_core::{Core, draw::*, input, pack::MapData, state::*, work::*};
-use std::collections::BTreeMap;
+use rm_core::{Core, draw::*, input, pack::MapData, places::Places, skin::Skin, state::*, work::*};
+use std::{collections::BTreeMap, sync::Arc};
 
-pub const SKIN: &str = include_str!("../../../../data/skin.toml");
+/// The layout and the skin that we ship, in one text, so that a test can change a value of either.
+pub const SKIN: &str = concat!(
+    include_str!("../../../../data/layouts/default.toml"),
+    "\n# skin.toml\n",
+    include_str!("../../../../data/skins/paper/skin.toml")
+);
 pub const SCREEN: [u32; 2] = [1920, 1080];
 
 /// Something in a corner, a tiny floor near the middle, and one that is all of the sheet.
@@ -52,6 +57,22 @@ fn data(map: MapId) -> MapData {
     let text =
         format!(r#"{{ "format": 3, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}] }}"#);
     serde_json::from_str(&text).unwrap()
+}
+
+/// What the tile thread reads at the start. `text`: as `SKIN`.
+pub fn files(text: &str) -> Done {
+    let (layout, look) = text.split_once("\n# skin.toml\n").unwrap();
+    let (mut places, mut skin) = (Places::default(), Skin::default());
+    assert_eq!((places.read(layout).0, skin.read(look).0), (vec![], vec![]));
+    let one = |name| -> Arc<[Name]> { [Name::new(name)].into() };
+    Done::Files(Box::new(Files {
+        skin: Arc::new(skin),
+        places: Arc::new(places),
+        skins: one("paper"),
+        layouts: one("default"),
+        names: ["paper", "default"].map(Name::new),
+        ..Default::default()
+    }))
 }
 
 pub fn snapshot(number: u32, east: f32, north: f32, heading: f32) -> Snapshot {
@@ -268,7 +289,8 @@ pub struct Game {
 
 impl Game {
     pub fn new(skin: &str) -> Self {
-        let mut core = Core::new(skin).unwrap();
+        let mut core = Core::new();
+        core.done(files(skin));
         core.done(index());
         Self {
             core,

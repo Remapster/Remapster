@@ -1,0 +1,74 @@
+# What there is on the screen, and where. This is the layout that the addon starts with.
+#
+# Save this file and the game shows the change within a second or two. With a mistake in it the map stays as it was, and chat says
+# which line to change. To make a layout of your own, copy this file and give the copy another name; GUIDE.md, one folder up,
+# says how to choose it. How things look is not here but in the folder skins.
+#
+# Sizes are pixels on a screen 1080 pixels high; they grow and shrink with the screen. What a player changes in the game, such as
+# the size, goes over what is here, and is kept in another file.
+
+[minimap]
+corner = "top-right"    # a corner of the screen, or the middle of an edge: top, right, bottom, left
+offset = [28, 88]       # away from that corner or edge; below 0 the map hangs over the edge of the screen. The game's own bar at
+                        # the top is 46 high, and 69 when the interface is scaled by 1.5; 88 leaves room for the north marker too
+size = 260              # from 60 to 600
+shape = "circle"        # circle or square
+turns = true            # the map turns with you; false keeps north up
+locked = true           # clicks on the map go to the game; false: the map keeps them, and the wheel zooms it
+over-menus = false      # the map lies over the game's own windows; false: under them
+fades = false           # the map is faint while the mouse is not on it
+faded = 0.5             # how strong it is then: 1 is all of it
+
+# What sits on the minimap. A line that is left out is not there, and nobody can switch it on.
+#   315                  an angle on the rim: 0 is the top, 90 the right, 180 the bottom, 270 the left. On a square map it is
+#                        inside the border, in that direction
+#   "top-left"           a corner or an edge of the square around the map, just inside; also top, right, bottom and so on
+#   { at = "top-left", shift = [0, 30], show = false }
+#                        moved from there, right and down; and hidden until somebody switches it on in the settings
+[widgets]
+zoom-in = 315
+zoom-out = 45
+layers = { at = 270, show = false }     # the switches of what shows on the minimap
+lock = 135
+full = 225                              # opens the full map
+settings = { at = 90, show = false }
+north = 0                               # its place is always where north is; it can only be hidden
+position = 180                          # such as (H-8)
+clock = { at = "bottom-left", shift = [0, 30], show = false }
+day = { at = "bottom-right", shift = [0, 30], show = false }        # the day of the week and the moon
+weather = { at = "top-left", show = false }
+
+# How many pixels one unit of the map takes on the minimap. The whole map is 512 units wide and has 15 by 15 cells of 32 units.
+# The map remembers how each player zooms it in each kind of zone; here is how it starts there.
+[zoom]
+min = 0.71
+max = 16
+city = 2                # at 2 the map is as sharp as it gets on a screen 1080 high
+world = 2
+dungeon = 2
+battlefield = 2
+
+# The large map.
+[full]
+open = "alt+m"          # the key that opens and closes it: a letter, a digit or f1 to f12, and before it any of ctrl+, alt+ and
+                        # shift+. With "" only the button and the command open it
+margin = 43             # from the edges of the screen
+header = "top"          # the names of the zone and the map: top or bottom
+strip = "left"          # the switches of the layers, and the floors: left or right
+controls = "bottom-right"   # the corner of the map with the zoom
+
+# What shows at the start: travel, shops, npcs, monsters, players (who are not with you) and party (and alliance).
+[layers]
+minimap = ["travel", "shops", "npcs", "monsters", "party"]
+full = ["travel", "shops", "npcs", "monsters", "party"]
+
+# The menu of a right click on the full map. What is in it depends on what is under the mouse: the map alone, an exit, a marker or
+# a dot. Below a line it always has the last list. The order here is the order there, and what is left out is not shown.
+# Everywhere: centre, copy (the position, such as "(H-8)"), the names of the layers, rotate, lock and settings.
+# For an exit also open, for a marker details and hide (its layer), for a dot watch (or stop watching its name).
+[menu]
+map = ["centre", "copy"]
+exit = ["open"]
+marker = ["details", "hide"]
+dot = ["watch"]
+always = ["travel", "shops", "npcs", "monsters", "players", "party", "rotate", "lock", "settings"]

@@ -8,7 +8,7 @@ from collections import Counter
 from .rules import Stop
 
 TABLE = 'addons/remapster2/data/markers.toml'
-ICONS = 'addons/remapster2/data/icons'
+ICONS = 'addons/remapster2/data/skins/paper/icons'
 LAYERS = ('travel', 'shops')
 # The ordinary ways to another map. As an exit one needs no entry: the map draws exit.svg. Any other marker of these kinds is the
 # far end of a way that goes only here, or one whose target nobody wrote down.

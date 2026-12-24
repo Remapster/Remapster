@@ -4,8 +4,8 @@ use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
     layout::even,
     paint::{Paint, quad},
-    skin::{Choice, Skin},
-    state::{Cell, Layer},
+    skin::{Skin, Word},
+    state::{Cell, Layer, Time, Weather},
     view::View,
     work::{Art, Place},
 };
@@ -19,21 +19,24 @@ pub enum Icon {
     Unlocked,
     /// Opens the full map.
     Expand,
+    Settings,
+    Layers,
     Arrow,
     North,
     /// Turns around the north marker and points outward.
     NorthPoint,
-    /// Lies under the position.
+    /// Lies under the position, the clock and the day.
     Pill,
-
-    // The full map. First what `Pictures::stretch` makes larger: only the corners keep their size.
-    /// The window with its border.
+    /// The edit mode: around the map, stretched, and at its corners.
+    Outline,
+    Handle,
+    /// The window of the full map with its border. `Pictures::stretch` makes it larger: only the corners keep their size.
     Panel,
-    /// Lies on the map along its edges.
+    /// Lies on the map along its edges, stretched.
     Shade,
-    /// Lies under a tooltip.
+    /// Lies under a note, stretched.
     Tip,
-    /// Lies under the zoom.
+    /// Lies under the zoom, stretched.
     Bar,
     /// Lies under the button that goes back to the player.
     Disc,
@@ -54,16 +57,14 @@ pub enum Icon {
     Here,
     /// Four pixels wide and high, the two in the middle white.
     Dot,
-
-    // The switches of the layers, in the order of `Layer`.
+    /// The switches of the layers, in the order of `Layer`.
     Travel,
     Shops,
     Npcs,
     Monsters,
     Players,
     Party,
-
-    // Who is there.
+    /// Who is there.
     Npc,
     Monster,
     Player,
@@ -81,13 +82,42 @@ pub enum Icon {
     /// On the rim, pointing outward: a member of the party who is farther away, and the target.
     Edge,
     EdgeTarget,
-
-    // The menu.
-    /// Lies under it, stretched, and under the entry with the mouse on it.
+    /// Lies under the menu, stretched, and under the entry with the mouse on it.
     Menu,
     MenuRow,
-    /// Beside a switch that is on. As large as the icons of the entries.
+    /// Beside a switch that is on.
     Check,
+    /// In the menu and on the panel: what an entry is.
+    RowCentre,
+    RowCopy,
+    RowOpen,
+    RowDetails,
+    RowHide,
+    RowWatch,
+    /// In the order of `Layer`.
+    RowTravel,
+    RowShops,
+    RowNpcs,
+    RowMonsters,
+    RowPlayers,
+    RowParty,
+    RowRotate,
+    RowLock,
+    RowSettings,
+    RowClose,
+    RowSkin,
+    RowLayout,
+    RowShape,
+    RowSize,
+    RowOver,
+    RowFade,
+    RowEdit,
+    RowShare,
+    RowReset,
+    Left,
+    Right,
+    SwitchOn,
+    SwitchOff,
 }
 
 /// On a screen 1080 high.
@@ -95,158 +125,180 @@ type Size = fn(&Skin) -> f32;
 
 impl Icon {
     /// The file and the size.
-    const ALL: [(Self, &str, Size); 46] = [
+    const ALL: [(Self, &str, Size); 79] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons),
         (Self::Lock, "lock", |s| s.sizes.buttons),
         (Self::Unlocked, "unlocked", |s| s.sizes.buttons),
         (Self::Expand, "expand", |s| s.sizes.buttons),
+        (Self::Settings, "settings", |s| s.sizes.buttons),
+        (Self::Layers, "layers", |s| s.sizes.buttons),
         (Self::Arrow, "arrow", |s| s.sizes.arrow),
         (Self::North, "north", |s| s.sizes.north),
         (Self::NorthPoint, "north-point", |s| s.sizes.north),
-        (Self::Pill, "pill", |s| s.sizes.text * PILL),
-        (Self::Panel, "panel", |_| 32.0),
-        (Self::Shade, "shade", |_| 64.0),
-        (Self::Tip, "tip", |_| 16.0),
-        (Self::Bar, "disc", |_| BAR),
-        (Self::Disc, "disc", |_| DISC),
-        (Self::Ring, "ring", |_| DISC),
-        (Self::Chosen, "chosen", |_| TOOL),
-        (Self::Floor, "floor", |_| TOOL),
-        (Self::Back, "back", |_| 32.0),
-        (Self::Pin, "pin", |_| 32.0),
-        (Self::Close, "close", |_| 32.0),
-        (Self::Centre, "centre", |_| 34.0),
-        (Self::Minus, "minus", |_| 24.0),
-        (Self::Plus, "plus", |_| 24.0),
-        (Self::Knob, "knob", |_| KNOB),
-        (Self::Here, "arrow", |_| 22.0),
+        (Self::Pill, "pill", |s| s.text.size.position * s.sizes.pill),
+        (Self::Outline, "outline", |_| 32.0),
+        (Self::Handle, "handle", |s| s.sizes.handles),
+        (Self::Panel, "panel", |s| s.window.panel),
+        (Self::Shade, "shade", |s| s.window.shade),
+        (Self::Tip, "tip", |s| s.window.tip),
+        (Self::Bar, "disc", |s| s.window.bar),
+        (Self::Disc, "disc", |s| s.window.disc),
+        (Self::Ring, "ring", |s| s.window.disc),
+        (Self::Chosen, "chosen", |s| s.window.tool),
+        (Self::Floor, "floor", |s| s.window.tool),
+        (Self::Back, "back", |s| s.window.icons),
+        (Self::Pin, "pin", |s| s.window.icons),
+        (Self::Close, "close", |s| s.window.icons),
+        (Self::Centre, "centre", |s| s.window.centre),
+        (Self::Minus, "minus", |s| s.window.steps),
+        (Self::Plus, "plus", |s| s.window.steps),
+        (Self::Knob, "knob", |s| s.window.knob),
+        (Self::Here, "arrow", |s| s.window.here),
         (Self::Dot, "dot", |_| 0.0),
-        (Self::Travel, "layer-travel", |_| LAYER),
-        (Self::Shops, "layer-shops", |_| LAYER),
-        (Self::Npcs, "layer-npcs", |_| LAYER),
-        (Self::Monsters, "layer-monsters", |_| LAYER),
-        (Self::Players, "layer-players", |_| LAYER),
-        (Self::Party, "layer-party", |_| LAYER),
+        (Self::Travel, "layer-travel", |s| s.window.icons),
+        (Self::Shops, "layer-shops", |s| s.window.icons),
+        (Self::Npcs, "layer-npcs", |s| s.window.icons),
+        (Self::Monsters, "layer-monsters", |s| s.window.icons),
+        (Self::Players, "layer-players", |s| s.window.icons),
+        (Self::Party, "layer-party", |s| s.window.icons),
         (Self::Npc, "dot-npc", |s| s.sizes.dots),
         (Self::Monster, "dot-monster", |s| s.sizes.dots),
         (Self::Player, "dot-player", |s| s.sizes.dots),
-        (Self::Ally, "dot-alliance", |s| s.sizes.dots * MEMBER),
-        (Self::Member, "dot-party", |s| s.sizes.dots * MEMBER),
-        (Self::Above, "above", |s| s.sizes.dots * HEIGHT),
-        (Self::Below, "below", |s| s.sizes.dots * HEIGHT),
-        (Self::Target, "target", |s| s.sizes.dots * AROUND),
-        (Self::Watched, "watched", |s| s.sizes.dots * AROUND),
-        (Self::Edge, "edge", |s| s.sizes.dots * EDGE),
-        (Self::EdgeTarget, "edge-target", |s| s.sizes.dots * EDGE),
-        (Self::Menu, "menu", |_| 20.0),
-        (Self::MenuRow, "menu-row", |_| 12.0),
+        (Self::Ally, "dot-alliance", |s| s.sizes.dots * s.sizes.party),
+        (Self::Member, "dot-party", |s| s.sizes.dots * s.sizes.party),
+        (Self::Above, "above", |s| s.sizes.dots * s.sizes.floors),
+        (Self::Below, "below", |s| s.sizes.dots * s.sizes.floors),
+        (Self::Target, "target", |s| s.sizes.dots * s.sizes.around),
+        (Self::Watched, "watched", |s| s.sizes.dots * s.sizes.around),
+        (Self::Edge, "edge", |s| s.sizes.dots * s.sizes.edge),
+        (Self::EdgeTarget, "edge-target", |s| s.sizes.dots * s.sizes.edge),
+        (Self::Menu, "menu", |s| s.menu.corners),
+        (Self::MenuRow, "menu-row", |s| s.menu.row_corners),
         (Self::Check, "check", |s| s.menu.icons),
+        (Self::RowCentre, "centre", |s| s.menu.icons),
+        (Self::RowCopy, "copy", |s| s.menu.icons),
+        (Self::RowOpen, "open-map", |s| s.menu.icons),
+        (Self::RowDetails, "details", |s| s.menu.icons),
+        (Self::RowHide, "eye-closed", |s| s.menu.icons),
+        (Self::RowWatch, "eye", |s| s.menu.icons),
+        (Self::RowTravel, "layer-travel", |s| s.menu.icons),
+        (Self::RowShops, "layer-shops", |s| s.menu.icons),
+        (Self::RowNpcs, "layer-npcs", |s| s.menu.icons),
+        (Self::RowMonsters, "layer-monsters", |s| s.menu.icons),
+        (Self::RowPlayers, "layer-players", |s| s.menu.icons),
+        (Self::RowParty, "layer-party", |s| s.menu.icons),
+        (Self::RowRotate, "rotate", |s| s.menu.icons),
+        (Self::RowLock, "padlock", |s| s.menu.icons),
+        (Self::RowSettings, "gear", |s| s.menu.icons),
+        (Self::RowClose, "close", |s| s.menu.icons),
+        (Self::RowSkin, "skin", |s| s.menu.icons),
+        (Self::RowLayout, "layout", |s| s.menu.icons),
+        (Self::RowShape, "shape", |s| s.menu.icons),
+        (Self::RowSize, "size", |s| s.menu.icons),
+        (Self::RowOver, "over", |s| s.menu.icons),
+        (Self::RowFade, "fade", |s| s.menu.icons),
+        (Self::RowEdit, "edit", |s| s.menu.icons),
+        (Self::RowShare, "save-all", |s| s.menu.icons),
+        (Self::RowReset, "reset", |s| s.menu.icons),
+        (Self::Left, "left", |s| s.menu.icons),
+        (Self::Right, "right", |s| s.menu.icons),
+        (Self::SwitchOn, "switch-on", |s| s.menu.icons),
+        (Self::SwitchOff, "switch-off", |s| s.menu.icons),
     ];
 }
 
-/// The width of what lies under the position, as a multiple of the text's size: room for "(O-15)". Its height is that of the
-/// drawing in `pill.svg`.
-pub const PILL: f32 = 4.5;
-pub const PILL_HEIGHT: f32 = 24.4 / 64.0;
-/// Sizes in the full map, on a screen 1080 high.
-pub const TOOL: f32 = 42.0;
-pub const BAR: f32 = 34.0;
-pub const DISC: f32 = 46.0;
-pub const KNOB: f32 = 18.0;
-pub const DIGITS_SIZE: f32 = 22.0;
-pub const WORDS_SIZE: f32 = 17.0;
-
-const LAYER: f32 = 32.0;
-/// As multiples of a dot's size: of somebody in the party, the arrow beside a dot, what lies around it, and what stands on the
-/// rim.
-const MEMBER: f32 = 1.2;
-const HEIGHT: f32 = 0.9;
-const AROUND: f32 = 2.0;
-pub const EDGE: f32 = 1.6;
+/// Pictures with a number: the day's element, the moon, and the weather by the game's own numbers.
+const DAYS: [&str; Time::DAYS] =
+    ["day-fire", "day-earth", "day-water", "day-wind", "day-ice", "day-lightning", "day-light", "day-dark"];
+const MOONS: [&str; Time::MOONS] = ["moon-0", "moon-1", "moon-2", "moon-3", "moon-4", "moon-5", "moon-6", "moon-7"];
+#[rustfmt::skip]
+const WEATHERS: [(&str, Word); Weather::COUNT] = [
+    ("weather-clear", Word::Clear), ("weather-sunny", Word::Sunny), ("weather-clouds", Word::Clouds), ("weather-fog", Word::Fog),
+    ("weather-heat", Word::Heat), ("weather-heat-strong", Word::Heat), ("weather-rain", Word::Rain), ("weather-rain-strong", Word::Rain),
+    ("weather-dust", Word::Dust), ("weather-dust-strong", Word::Dust), ("weather-wind", Word::Gust), ("weather-wind-strong", Word::Gust),
+    ("weather-snow", Word::Snow), ("weather-snow-strong", Word::Snow), ("weather-thunder", Word::Thunder),
+    ("weather-thunder-strong", Word::Thunder), ("weather-aurora", Word::Aurora), ("weather-aurora-strong", Word::Aurora),
+    ("weather-gloom", Word::Gloom), ("weather-gloom-strong", Word::Gloom),
+];
+const DAY: usize = Icon::ALL.len();
+const MOON: usize = DAY + DAYS.len();
+const WEATHER: usize = MOON + MOONS.len();
 
 /// "(A-" and so on, then "1)" and so on: two of them make a position.
-pub const COLUMNS: usize = Icon::ALL.len();
+pub const COLUMNS: usize = WEATHER + WEATHERS.len();
 pub const ROWS: usize = COLUMNS + Cell::GRID;
-/// "0" to "9".
-const DIGITS: usize = ROWS + Cell::GRID;
-const WORDS: usize = DIGITS + 10;
-
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Word {
-    Back,
-    Pin,
-    Unpin,
-    Close,
-    Centre,
-    NoMap,
-    // In the order of `Layer`.
-    Travel,
-    Shops,
-    Npcs,
-    Monsters,
-    Players,
-    Party,
-}
-#[rustfmt::skip]
-const ALL_WORDS: [&str; 12] = [
-    "Back", "Keep open", "Unpin", "Close", "Back to you", "No map yet",
-    "Travel", "Shops", "NPCs", "Monsters", "Other players", "Party and alliance",
-];
+/// "0" to "9" and ":", for the clock.
+const CLOCK: usize = ROWS + Cell::GRID;
+/// "0" to "9", for the floors.
+const DIGITS: usize = CLOCK + 11;
+/// All words, for the notes and then for the menu.
+const NOTES: usize = DIGITS + 10;
+const ENTRIES: usize = NOTES + Word::ALL.len();
 /// One letter each, for what nobody knows before the game runs, such as a name: everything of ASCII that can be seen, from the
 /// space on.
-const LETTERS: usize = WORDS + ALL_WORDS.len();
+const LETTERS: usize = ENTRIES + Word::ALL.len();
 const ASCII: std::ops::RangeInclusive<u8> = b' '..=b'~';
-/// The icons of the menu's entries, and then their texts.
-const CHOICES: usize = LETTERS + (*ASCII.end() - *ASCII.start()) as usize + 1;
-const CHOICE_TEXTS: usize = CHOICES + Choice::ALL.len();
 /// The pictures of markers and exits come last.
-pub const MARKS: usize = CHOICE_TEXTS + Choice::ALL.len();
+pub const MARKS: usize = LETTERS + (*ASCII.end() - *ASCII.start()) as usize + 1;
 
 impl Icon {
-    pub fn of_layer(layer: Layer) -> (Self, Word) {
+    /// The switch of a layer on the full map, and the same in a menu.
+    pub fn of_layer(layer: Layer) -> [Self; 2] {
         match layer {
-            Layer::Travel => (Self::Travel, Word::Travel),
-            Layer::Shops => (Self::Shops, Word::Shops),
-            Layer::Npcs => (Self::Npcs, Word::Npcs),
-            Layer::Monsters => (Self::Monsters, Word::Monsters),
-            Layer::Players => (Self::Players, Word::Players),
-            Layer::Party => (Self::Party, Word::Party),
+            Layer::Travel => [Self::Travel, Self::RowTravel],
+            Layer::Shops => [Self::Shops, Self::RowShops],
+            Layer::Npcs => [Self::Npcs, Self::RowNpcs],
+            Layer::Monsters => [Self::Monsters, Self::RowMonsters],
+            Layer::Players => [Self::Players, Self::RowPlayers],
+            Layer::Party => [Self::Party, Self::RowParty],
         }
     }
 }
 
+pub fn weather_name(weather: Weather) -> Word {
+    WEATHERS[weather.number()].1
+}
+
 /// Everything on the sheet. `scale`: pixels per pixel of a screen 1080 high. `marks`: the names of the markers' pictures.
 pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
-    let icons = Icon::ALL.map(|(icon, name, size)| {
-        let size = if icon == Icon::Dot { 4 } else { (even(size(skin) * scale) as u32).max(1) };
-        Art::Icon { name: name.into(), size }
-    });
-    let text = |text: String, size: f32, weight: u32| Art::Text {
+    let px = |size: f32| (even(size * scale) as u32).max(1);
+    let icon = |name: &str, size: u32| Art::Icon { name: name.into(), size };
+    let icons =
+        Icon::ALL.iter().map(|(one, name, size)| icon(name, if *one == Icon::Dot { 4 } else { px(size(skin)) }));
+    let sizes = &skin.text.size;
+    let in_pill = px(sizes.position * skin.sizes.in_pill);
+    let numbered = DAYS.iter().chain(&MOONS).map(|name| icon(name, in_pill));
+    let weathers = WEATHERS.iter().map(|(name, _)| icon(name, px(skin.sizes.weather)));
+
+    let [normal, strong] = [sizes.weight, sizes.strong].map(|weight| skin.style(weight));
+    let text = |text: String, size: f32, style: &String| Art::Text {
         text,
         size: (size * scale).max(1.0),
-        style: format!(r#"class="fill-text" font-weight="{weight}""#),
+        style: style.clone(),
     };
-    let columns = (0..Cell::GRID).map(|n| text(format!("({}-", (b'A' + n as u8) as char), skin.sizes.text, 600));
-    let rows = (0..Cell::GRID).map(|n| text(format!("{})", n + 1), skin.sizes.text, 600));
-    let digits = (0..10).map(|n| text(n.to_string(), DIGITS_SIZE, 500));
-    let words = ALL_WORDS.iter().map(|w| text(w.to_string(), WORDS_SIZE, 500));
-    let letters = ASCII.map(|c| text(char::from(c).to_string(), skin.menu.text, 500));
-    let size = (even(skin.menu.icons * scale) as u32).max(1);
-    let looks = || Choice::ALL.iter().map(|c| skin.menu.look(*c));
-    let icons_of_choices = looks().map(|look| Art::Icon { name: look.icon.clone(), size });
-    let choices = looks().map(|look| text(look.text.clone(), skin.menu.text, 500));
-    let size = (even(skin.sizes.markers * scale) as u32).max(1);
-    let marks = marks.iter().map(|name| Art::Icon { name: name.clone(), size });
+    let position = |t: String| text(t, sizes.position, &strong);
+    let columns = (0..Cell::GRID).map(|n| position(format!("({}-", (b'A' + n as u8) as char)));
+    let rows = (0..Cell::GRID).map(|n| position(format!("{})", n + 1)));
+    let clock = "0123456789:".chars().map(|c| position(c.into()));
+    let digits = (0..10).map(|n| text(n.to_string(), sizes.numbers, &normal));
+    let words = |size: f32| {
+        let text = &text;
+        let normal = &normal;
+        Word::ALL.into_iter().map(move |(_, word)| text(skin.word(word).into(), size, normal))
+    };
+    let letters = ASCII.map(|c| text(char::from(c).to_string(), sizes.menu, &normal));
+    let marks = marks.iter().map(|name| icon(name, px(skin.sizes.markers)));
     icons
-        .into_iter()
+        .chain(numbered)
+        .chain(weathers)
         .chain(columns)
         .chain(rows)
+        .chain(clock)
         .chain(digits)
-        .chain(words)
+        .chain(words(sizes.tips))
+        .chain(words(sizes.menu))
         .chain(letters)
-        .chain(icons_of_choices)
-        .chain(choices)
         .chain(marks)
         .collect()
 }
@@ -350,26 +402,42 @@ impl Pictures<'_> {
         self.texts(&digits[first..], middle, size, WHITE);
     }
 
+    /// The time of day, such as "7:05".
+    pub fn clock(&mut self, time: Time, middle: [f32; 2], size: f32) {
+        let [hour, minute] = [time.minute / 60, time.minute % 60].map(usize::from);
+        let all = [hour / 10, hour % 10, 10, minute / 10, minute % 10].map(|n| CLOCK + n);
+        self.texts(&all[usize::from(hour < 10)..], middle, size, WHITE);
+    }
+
+    /// The day's element and the moon, beside each other.
+    pub fn day(&mut self, time: Time, middle: [f32; 2]) {
+        for (picture, side) in [(DAY + usize::from(time.day), -0.6), (MOON + usize::from(time.moon), 0.6)] {
+            let p = self.sheet.places[picture];
+            let x = (middle[0] + side * p.w as f32).round();
+            self.turned(p, [x, middle[1]], 0.0, WHITE);
+        }
+    }
+
+    pub fn weather(&mut self, weather: Weather, middle: [f32; 2]) {
+        self.turned(self.sheet.places[WEATHER + weather.number()], middle, 0.0, WHITE);
+    }
+
+    /// For a note.
     pub fn word(&mut self, word: Word, middle: [f32; 2], size: f32, color: Argb) {
-        self.texts(&[WORDS + word as usize], middle, size, color);
+        self.texts(&[NOTES + word as usize], middle, size, color);
     }
 
     pub fn width(&self, word: Word) -> f32 {
-        self.sheet.places[WORDS + word as usize].advance
+        self.sheet.places[NOTES + word as usize].advance
     }
 
-    /// Of an entry of the menu.
-    pub fn choice_icon(&mut self, choice: Choice, middle: [f32; 2], color: Argb) {
-        self.turned(self.sheet.places[CHOICES + choice as usize], middle, 0.0, color);
+    /// In a menu, with the start of its base line at `start`. Returns where it ends.
+    pub fn entry(&mut self, word: Word, start: [f32; 2], color: Argb) -> f32 {
+        self.text(ENTRIES + word as usize, start, color)
     }
 
-    /// Its text, with the start of its base line at `start`. Returns where it ends.
-    pub fn choice_text(&mut self, choice: Choice, start: [f32; 2], color: Argb) -> f32 {
-        self.text(CHOICE_TEXTS + choice as usize, start, color)
-    }
-
-    pub fn choice_width(&self, choice: Choice) -> f32 {
-        self.sheet.places[CHOICE_TEXTS + choice as usize].advance
+    pub fn entry_width(&self, word: Word) -> f32 {
+        self.sheet.places[ENTRIES + word as usize].advance
     }
 
     /// Writes letter by letter, in the size of the menu's text, with the start of the base line at `start`. What is not ASCII is
@@ -430,24 +498,23 @@ mod tests {
         for (n, (icon, ..)) in Icon::ALL.iter().enumerate() {
             assert_eq!(*icon as usize, n);
         }
-        let skin = Skin::parse(include_str!("../../../data/skin.toml")).unwrap();
+        let skin = Skin::paper();
         let items = items(&skin, 1.0, &[]);
         let text = |n: usize| match &items[n] {
-            Art::Text { text, .. } => text.as_str(),
-            Art::Icon { .. } => panic!("{n} is no text"),
+            Art::Text { text, .. } | Art::Icon { name: text, .. } => text.as_str(),
         };
-        assert_eq!([text(COLUMNS), text(ROWS + 14), text(DIGITS + 7)], ["(A-", "15)", "7"]);
-        assert_eq!([text(WORDS + Word::Back as usize), text(WORDS + Word::NoMap as usize)], ["Back", "No map yet"]);
+        assert_eq!([text(DAY), text(MOON), text(WEATHER + 19)], ["day-fire", "moon-0", "weather-gloom-strong"]);
+        assert_eq!([text(COLUMNS), text(ROWS + 14), text(CLOCK + 10), text(DIGITS + 7)], ["(A-", "15)", ":", "7"]);
+        assert_eq!([NOTES, ENTRIES].map(|n| text(n + Word::NoMap as usize)), ["No map yet"; 2]);
         assert_eq!([text(letter('A')), text(letter('~')), text(letter('\u{e4}'))], ["A", "~", "?"]);
-        assert_eq!(
-            [text(CHOICE_TEXTS), text(MARKS - 1)],
-            [Choice::Centre, Choice::Lock].map(|c| &skin.menu.look(c).text)
-        );
         assert_eq!(items.len(), MARKS);
-        assert_eq!(ALL_WORDS[Word::Party as usize], "Party and alliance");
+        for (_, word) in Word::ALL {
+            assert_eq!(text(ENTRIES + word as usize), skin.word(word));
+        }
         for layer in Layer::ALL {
-            let (icon, _) = Icon::of_layer(layer);
-            assert_eq!(Icon::ALL[icon as usize].1, format!("layer-{}", layer.name()));
+            for icon in Icon::of_layer(layer) {
+                assert_eq!(Icon::ALL[icon as usize].1, format!("layer-{}", layer.name()));
+            }
         }
     }
 }

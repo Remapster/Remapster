@@ -1,7 +1,7 @@
 //! The worker as the addon uses it, with a small map pack made here.
 use rm_core::{
     draw::Pixels,
-    pack::MapData,
+    pack::{Index, MapData},
     work::{Art, ArtRequest, Done, MapId, Place, TILE, TileKey, Wanted},
 };
 use rm_raster::{Folders, Worker};
@@ -60,9 +60,8 @@ impl Pack {
     /// Past the index.
     fn worker(&self) -> Worker {
         let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
-        let mut worker = Worker::new(Folders { maps: self.0.clone(), data });
-        let Some(Done::Index(index)) = step(&mut worker, &Wanted::default()) else { panic!("the index comes first") };
-        assert_eq!(index.format, 3);
+        let mut worker = Worker::new(Folders { maps: self.0.clone(), data, settings: PathBuf::new() });
+        assert_eq!(index(&mut worker).format, 3);
         worker
     }
 }
@@ -70,6 +69,19 @@ impl Pack {
 impl Drop for Pack {
     fn drop(&mut self) {
         let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+/// The files come first, with what is to be said about them, and then the index.
+fn index(worker: &mut Worker) -> Arc<Index> {
+    let mut files = false;
+    loop {
+        match step(worker, &Wanted::default()) {
+            Some(Done::Files(_)) => files = true,
+            Some(Done::Say(_)) => {}
+            Some(Done::Index(index)) if files => return index,
+            other => panic!("no index: {other:?}"),
+        }
     }
 }
 
@@ -139,10 +151,10 @@ fn a_map_without_wanted_tiles_is_checked_too() {
 #[test]
 fn a_missing_or_newer_index_has_format_0() {
     let pack = Pack::new("index", &[]);
-    for index in [&b""[..], &compress_to_vec(&br#"{"format":4,"names":{},"zones":{}}"#[..], Fastest)] {
-        fs::write(pack.0.join("index.json.zst"), index).unwrap();
-        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new() });
-        assert!(matches!(step(&mut worker, &Wanted::default()), Some(Done::Index(i)) if i.format == 0));
+    for file in [&b""[..], &compress_to_vec(&br#"{"format":4,"names":{},"zones":{}}"#[..], Fastest)] {
+        fs::write(pack.0.join("index.json.zst"), file).unwrap();
+        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new(), settings: PathBuf::new() });
+        assert_eq!(index(&mut worker).format, 0);
         assert!(step(&mut worker, &Wanted::default()).is_none());
     }
 }
@@ -152,13 +164,12 @@ fn a_box_that_makes_no_sense_is_left_out_and_the_map_stays() {
     let read = |bounds: &str| {
         let pack = Pack::new("box", &[]);
         let map = format!(r#"{{ "file": "a", "name": null, "scale": 1, "off_x": 0, "off_y": 0{bounds} }}"#);
-        let index = format!(
+        let file = format!(
             r#"{{ "format": 3, "names": {{}}, "zones": {{ "9": {{ "type": "city", "maps": {{ "0": {map} }} }} }} }}"#
         );
-        fs::write(pack.0.join("index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
-        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new() });
-        let Some(Done::Index(index)) = step(&mut worker, &Wanted::default()) else { panic!("no index") };
-        index.zones[&9].maps[&0].drawn
+        fs::write(pack.0.join("index.json.zst"), compress_to_vec(file.as_bytes(), Fastest)).unwrap();
+        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new(), settings: PathBuf::new() });
+        index(&mut worker).zones[&9].maps[&0].drawn
     };
     assert_eq!(read(r#", "box": [0, 12.5, 512, 300]"#), Some([0.0, 12.5, 512.0, 300.0]));
     assert_eq!(read(""), None);
@@ -388,6 +399,7 @@ fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<Place>, Pixels, Pixels) {
         mask: "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='64'><rect width='100' height='64' fill='#fff'/></svg>"
             .into(),
         frame: "not a document".into(),
+        ..Default::default()
     };
     let pack = Pack::new("art", &[]);
     let mut worker = pack.worker();

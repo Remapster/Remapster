@@ -1,6 +1,6 @@
 //! What a launcher tells the core. Each launcher part turns its own conventions into these.
 
-use crate::{pack::UNITS, work::MapId};
+use crate::{pack::UNITS, places::Widget, work::MapId};
 use std::fmt;
 
 /// A position in the world, in yalms. The launcher parts know which of the game's axes is which; nobody else does.
@@ -12,7 +12,7 @@ pub struct World {
     pub height: f32,
 }
 
-/// The newest state of the game; an older one is worth nothing. Time and weather join it in the step that draws them.
+/// The newest state of the game; an older one is worth nothing.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Snapshot {
     /// Another number for every snapshot. The same one is often drawn twice, and a player standing still gives equal ones, but
@@ -32,6 +32,49 @@ pub struct Snapshot {
     pub mouse: Option<[f32; 2]>,
     /// The index of the player's target, while the game shows that it is one.
     pub target: Option<u16>,
+    /// The player's character, whose settings count. Empty while the launcher does not know.
+    pub me: Name,
+    /// `None`: not known.
+    pub time: Option<Time>,
+    pub weather: Option<Weather>,
+}
+
+/// The game's own time.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Time {
+    /// Of the day, up to 1439.
+    pub minute: u16,
+    /// 0 is Firesday, in the order of the days.
+    pub day: u8,
+    /// 0 is the new moon, 4 the full moon.
+    pub moon: u8,
+}
+
+/// By the game's own numbers, from 0, which is clear, to 19, which is darkness.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Weather(u8);
+
+impl Time {
+    pub const DAYS: usize = 8;
+    pub const MOONS: usize = 8;
+
+    /// `None` when one of them makes no sense.
+    pub fn new(minute: u16, day: u8, moon: u8) -> Option<Self> {
+        let good = minute < 1440 && usize::from(day) < Self::DAYS && usize::from(moon) < Self::MOONS;
+        good.then_some(Self { minute, day, moon })
+    }
+}
+
+impl Weather {
+    pub const COUNT: usize = 20;
+
+    pub fn new(number: u8) -> Option<Self> {
+        (usize::from(number) < Self::COUNT).then_some(Self(number))
+    }
+
+    pub fn number(self) -> usize {
+        self.0.into()
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -109,6 +152,13 @@ pub enum Hold {
     Map,
     /// The knob of the full map's zoom.
     Zoom,
+    // In the edit mode.
+    /// The whole minimap.
+    Move,
+    /// Its corner: whether it is the right one, and the lower one.
+    Corner(bool, bool),
+    /// What sits on it.
+    Widget(Widget),
 }
 
 /// A cell of a map's grid, as the game writes it: column 7 and row 7 are "(H-8)".
@@ -160,6 +210,21 @@ impl fmt::Display for Cell {
     }
 }
 
+/// As a skin or a command writes it: "alt+m".
+impl fmt::Display for Chord {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        for (_, name) in [(self.ctrl, "ctrl+"), (self.alt, "alt+"), (self.shift, "shift+")].iter().filter(|(on, _)| *on)
+        {
+            f.write_str(name)?;
+        }
+        match self.key {
+            Key::Letter(c) => write!(f, "{}", char::from(c).to_ascii_lowercase()),
+            Key::F(n) => write!(f, "f{n}"),
+            Key::Escape | Key::PadBack => f.write_str("escape"),
+        }
+    }
+}
+
 impl Name {
     pub fn new(text: &str) -> Self {
         let mut name = Self::default();
@@ -178,8 +243,16 @@ impl Name {
     }
 
     pub fn text(&self) -> String {
-        let bytes = self.0.split(|b| *b == 0).next().unwrap_or_default();
-        String::from_utf8_lossy(bytes).into_owned()
+        String::from_utf8_lossy(self.bytes()).into_owned()
+    }
+
+    /// The same, but empty when it is no text.
+    pub fn as_str(&self) -> &str {
+        std::str::from_utf8(self.bytes()).unwrap_or_default()
+    }
+
+    fn bytes(&self) -> &[u8] {
+        self.0.split(|b| *b == 0).next().unwrap_or_default()
     }
 }
 
@@ -287,6 +360,35 @@ pub enum Action {
     CentreOn([f32; 2]),
     /// Puts the cell's name on the clipboard. The launcher part does it.
     Copy(Cell),
+
+    /// The ground of a panel was clicked, which does nothing.
+    Nothing,
+    /// The menu of the minimap's layers, or away with it.
+    OpenLayers,
+    /// The panel of the settings, or away with it.
+    Settings,
+    /// Begins the edit mode, or ends it and keeps what was changed.
+    Edit,
+    /// Puts everything back to where it was when the edit mode began.
+    Undo,
+    ToggleShape,
+    /// Whether the minimap is over the game's menus.
+    ToggleOver,
+    ToggleFade,
+    /// The next size, larger or smaller.
+    Size(bool),
+    ToggleWidget(Widget),
+    /// The next skin or layout, or the one before.
+    NextSkin(bool),
+    NextLayout(bool),
+    UseSkin(Name),
+    UseLayout(Name),
+    /// All that this character changed is forgotten.
+    Reset,
+    /// What all characters share, too.
+    ResetAll,
+    /// What this character has is from now on what all of them start with.
+    Share,
 }
 
 #[cfg(test)]

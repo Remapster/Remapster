@@ -6,7 +6,8 @@ use crate::{
     draw::WHITE,
     layout::Layout,
     pack,
-    sheet::{EDGE, Icon, Pictures},
+    settings::WATCHED,
+    sheet::{Icon, Pictures},
     state::{Crowd, Group, Kind, Layer, Layers, Name, Snapshot, World},
     view::View,
     work::MapId,
@@ -143,9 +144,25 @@ impl Dots {
     /// An empty name is all of them.
     pub fn watch(&mut self, name: Name, on: bool) {
         self.watched.retain(|w| !w.is(&name) && !(name.is_empty() && !on));
-        if on && !name.is_empty() {
+        if on && !name.is_empty() && self.watched.len() < WATCHED {
             self.watched.push(name);
         }
+        self.mark();
+    }
+
+    pub fn watched(&self) -> &[Name] {
+        &self.watched
+    }
+
+    /// Watches these names and no others.
+    pub fn watch_only(&mut self, names: &[Name]) {
+        self.watched.clear();
+        self.watched.extend(names);
+        self.mark();
+    }
+
+    /// Finds out whose dot has the ring.
+    fn mark(&mut self) {
         for dot in &mut self.all {
             dot.watched = self.watched.iter().any(|w| w.is(&dot.name));
         }
@@ -203,7 +220,7 @@ impl Dots {
 
     /// The marks just inside the minimap's rim, for the party and the target when their dots would show but are farther away.
     /// `north`: where its marker is.
-    pub fn draw_edges(&self, p: &mut Pictures, s: &Scene, layout: &Layout, dot: f32, north: [f32; 2]) {
+    pub fn draw_edges(&self, p: &mut Pictures, s: &Scene, layout: &Layout, dot: f32, north: Option<[f32; 2]>) {
         for (d, at, _) in self.shown(s) {
             let icon = match d.look {
                 _ if s.target == Some(d.index) => Icon::EdgeTarget,
@@ -213,7 +230,7 @@ impl Dots {
             if !layout.holds(at, dot / 2.0) {
                 let [x, y] = [at[0] - s.view.middle[0], at[1] - s.view.middle[1]];
                 let angle = x.atan2(-y);
-                p.icon(icon, layout.edge_spot(angle, dot * EDGE, north), angle, WHITE);
+                p.icon(icon, layout.edge_spot(angle, p.size(icon), north), angle, WHITE);
             }
         }
     }
