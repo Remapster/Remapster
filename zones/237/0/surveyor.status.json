@@ -1,0 +1,234 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (upper 0.989, gallery 0.997, ground 0.988; all floor 0.985); marked not floor, in none of these shares: 1640.2 m.u.² of reached floor: upper.ops[2] 722.9 (the tiled roofs of the two northern consulates; their floor is at 16 to 17); upper.ops[3] 722.9 (the tiled roofs of the southern consulate and the Presidential Aide's Office; their floor is at 16 to 17); upper.ops[4] 97.2 (the roof of the northern Cannonry; its floor is at 18 to 19); upper.ops[5] 97.2 (the roof of the southern Cannonry; its floor is at 18 to 19); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "dde3f6e4fae3995c569884f6206dc094724f1169",
+    "frame.json": "8655809118c3ac28af861026d6035e8a0e7809a7",
+    "walkable.geojson": "7263261e5ea0b5a5eb1744247de72903d131b5dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "three-trims",
+   "text": "Three trims stack in the west. ground: the halls at -2, the hall at 0 and the sunken room at -8. gallery: the ring at 4 to 6 yalms. upper: the walkways and workshops at 10 to 14, and all of the east. East of x 260 only upper has floor that counts.",
+   "applies_to": {
+    "box": [
+     158,
+     219,
+     372,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "furnace",
+   "text": "The furnace (the rings the game map draws round Cid's Lab) is removed in the gallery trim, because its base covers floor at 4 yalms. Take its outline from the upper trim. The stepped inner edge of the gallery floor is only where the model's floor stops under the furnace: it is no wall.",
+   "applies_to": {
+    "box": [
+     164,
+     244,
+     189,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gallery-below",
+   "text": "Where the gallery trim has no gallery floor it also shows the halls below, already in the ground trim. Its loose slivers at (231-240, 227-243) are cut remains of the Gunpowder Room, not floor.",
+   "applies_to": {
+    "box": [
+     158,
+     224,
+     260,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sunken-room",
+   "text": "The sunken room at -8 lies under the hall floor at 0. The ground trim cuts that hall open to show it, so the round gap in the hall floor there is not real: the gallery trim has the hall floor whole. Room 310 is 94.9% visible; its own beams hide the rest.",
+   "applies_to": {
+    "box": [
+     226,
+     250,
+     241,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "domes",
+   "text": "The four domes over the consulates and the Presidential Aide's Office, the dome of the President's Office and the two Cannonry roofs are removed: the rooms under them show in upper. The data calls the four domes and the two Cannonry roofs walkable; they are tiled roofs, marked notfloor. The game map fills these buildings with gold.",
+   "applies_to": {
+    "box": [
+     264,
+     219,
+     370,
+     293
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "towers",
+   "text": "The great tower, its chimney and the wall in front of the deck are removed in every trim: they cover the halls and walkways.",
+   "applies_to": {
+    "box": [
+     163,
+     223,
+     253,
+     289
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "cannon",
+   "text": "The great cannon is kept whole in the upper trim with the brick casing behind it, as the game map draws it. No floor that counts lies under it. The casing hides part of the entrance corridor at 0, which the ground trim shows.",
+   "applies_to": {
+    "box": [
+     253,
+     244,
+     284,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "black-slabs",
+   "text": "The black bars and discs over the Cermet Refinery and the Darksteel Forge are the closed ends of pipes and shafts, not holes or water. The ground trim shows the two rooms without them.",
+   "applies_to": {
+    "box": [
+     197,
+     224,
+     224,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rooms-under-95",
+   "text": "Rooms under 95%: 302 (78%, the walls and fittings of the Darksteel Forge), 305, 306 and 309 (85 to 86%, small patches along the walls and furniture of the President's Office), 307 and 311 (92 to 93%, the rims of the Cannonries), 299 (94%, the counter side of the Craftsmen's Eatery). Their shapes can still be read.",
+   "applies_to": {
+    "box": [
+     205,
+     221,
+     370,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "parapet",
+   "text": "At x 367 to 368 the raised wall walk at 20.8 yalms hides a strip of deck floor at 17, about 0.8 map units wide. The deck runs to the foot of the wall. The same holds, narrower, at the north and south walls.",
+   "applies_to": {
+    "box": [
+     335,
+     225,
+     369,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "hills",
+   "text": "The high ground round the zone (36 to 60 yalms) is in no trim: nobody reaches it and the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "dde3f6e4fae3995c569884f6206dc094724f1169",
+    "frame.json": "8655809118c3ac28af861026d6035e8a0e7809a7",
+    "walkable.geojson": "7263261e5ea0b5a5eb1744247de72903d131b5dd"
+   },
+   "outputs": {
+    "trim.json": "f85f388475ce055ad588d774577a626237ac376b"
+   }
+  }
+ ]
+}
