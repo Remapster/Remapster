@@ -18,14 +18,14 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 | stair | 1.5 px, 25 % | ink | butt, round | one line per tread (Spalose, 2026-12-23) |
 | slope | 2 px, 40% | ink | round, round | an arch north of a round hillock, in the open, none on long slopes; thin at both ends (Spalose, 2026-12-23) |
 | room | 2.5 px (Spalose, 2026-12-23) | ink | butt, miter | outlines of rooms |
-| room_below | 2.5 px, 75 %, dashes 7 and gaps 5 | ink | butt, round | the lower of two rooms one above the other, only where it lies under the upper one (Spalose, 2026-12-23) |
+| room_below | 2.5 px, 75 %, dashes 5 and gaps 3 | ink | butt, round | the lower of two rooms one above the other, only where it lies under the upper one (Spalose, 2026-12-23) |
 | building | 2.5 px (Spalose, 2026-12-23) | ink | square, miter | building outlines |
 | water_edge | 2 px at 60% | ink | round, round | water inside the walkable area (ponds); the coast of a sea, or of a river that runs off the map, is a wall, whoever drew it (Spalose, 2026-12-23), and its man-made banks are `wall_built` |
 | decoration | 2 px | ink_deco `#7e522e` | round, round | tufts, hills, mountain outlines |
-| detail | 2 px (Spalose, 2026-12-23) | ink_deco | round, round | sides of the way past an exit, fine lines inside buildings and stencils |
+| detail | 2 px (Spalose, 2026-12-23) | ink_deco | round, round | fine lines inside buildings and stencils |
 | grid | 2 px, multiplied (Spalose, 2026-12-23) | grid_shade `#d9d0bb` | butt | the grid |
 | leader | 2 px | label `#6e4523` | butt | label leader lines |
-| trail | 2 px dashed 7/5, 60% | ink_deco | butt | the two sides of a covered way, and any other covered edge. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a soft band of `road` instead |
+| trail | 2 px dashed 5/3, 60% | ink_deco | butt | the two sides of a covered way, and any other covered edge. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a soft band of `road` instead |
 
 How I measured: dark runs across the lines in fixed boxes. Castle Oztroja's walls are 4 px in 70% of the runs; Southern San d'Oria's walls and building outlines are mostly 3 px; leaders and grid lines are 2 px in 97% of runs. Field coasts (Valkurm Dunes) spread from 2 to 6 px, most often 3-4 px, because they are drawn by hand. Since 2026-12-23 natural walls are one step thinner than measured (Spalose).
 

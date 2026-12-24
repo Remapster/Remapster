@@ -43,7 +43,7 @@
 </article>
 <article id="F-08">
 <img src="pics/stairs.svg" alt>
-<p>Stairs are thin lines across the climb, at a quarter of the opacity of the walls. The decorator finds them in the texture and the height map and draws them. A slope without lines across it in the texture is a ramp, and stays plain floor. <i>(Spalose, 2026-12-23)</i>
+<p>Stairs are thin lines across the climb, at a quarter of the opacity of the walls. The decorator finds them in the texture and the height map and draws them. A slope without lines across it in the texture is a ramp, and stays plain floor. No stairs are drawn wholly inside a room or building. <i>(Spalose, 2026-12-23)</i>
 <p class="how">One <code>rm-s-stair: #432206, 25 %, 1.5 px</code> per line, on <code>stairs</code>, 4 to 6 px apart, so a long flight has fewer than steps.
 </article>
 <article id="L-02">
@@ -60,7 +60,7 @@
 </article>
 <article id="L-05">
 <img src="pics/road.svg" alt>
-<p>Dashes mean one thing: something else covers the line: a bridge or upper floor (<a href="floor.html#F-07">F-07</a>), an upper room (<a href="exits.html#R-04">R-04</a>), or land (<a href="exits.html#E-08">E-08</a>). <i>(Spalose, 2026-12-23)</i> Nothing else is dashed. <i>(Akaden, 2026-12-17)</i> A covered edge with no class of its own is <code>rm-s-trail</code>. <i>(Spalose, 2026-12-23)</i>
+<p>Dashes mean one thing: something else covers the line: a bridge or upper floor (<a href="floor.html#F-07">F-07</a>), an upper room (<a href="exits.html#R-04">R-04</a>), or land (<a href="exits.html#E-08">E-08</a>). <i>(Spalose, 2026-12-23)</i> Nothing else is dashed. <i>(Akaden, 2026-12-17)</i> A covered edge with no class of its own is <code>rm-s-trail</code>. compose fits the dashes, so that a short line shows two. <i>(Spalose, 2026-12-23)</i>
 <p>A road in the open is a soft, solid, light band, the lightest shade of the map, without outline or dashes. Most are footpaths and trails, not paved, so its edges are very soft. Its colour is brighter than laid floor. It gets lighter with the ground, so that it stays the lightest shade where it is. It is as wide as in the game. <i>(Spalose, 2026-12-23)</i>
 <p class="how">Road: a filled shape on <code>decorations</code>, <code>rm-f-road: #f5e1b1</code>; compose makes its edge soft and lightens it with the ground. Roads that the community asks for come later; a map without them is complete.
 </article>
