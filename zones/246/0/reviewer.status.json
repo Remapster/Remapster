@@ -4,7 +4,7 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 5,
+   "loop": 6,
    "by": "coordinator",
    "at": "2026-12-23",
    "why": "after the decorator",
@@ -20,22 +20,67 @@
      "round": 0,
      "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "ca1fb33b23e75ff1b6c4f621fcd7ff436a83943e",
-      "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025",
-      "labels.json": "915b50587acfb60923d49b1c774fa00b36922540",
-      "map.svg": "b0548e9aca3d8e4759096e018358c0e49e2861d3"
+      "decor.svg": "e4a359f49f4f4f01136ecc0e1d95e44cf92373ef",
+      "drawing.svg": "e4214037d8139dd90712fd3a286fe591a0898ff0",
+      "labels.json": "a05a068c8083e79bdb14e2926635260450311a11",
+      "map.svg": "ef2a024b77d7bd307b98533fa9388e5014e6185b"
      },
-     "sent_back": false,
+     "sent_back": true,
      "findings": [
       {
-       "id": "F021",
+       "id": "F022",
        "role": "decorator",
-       "cell": "D-8/b3",
+       "cell": "J-8/b3",
        "severity": "low",
-       "category": "design",
-       "title": "The arrow of the Residential Area starts 92 px past the end of its road"
+       "category": "readability",
+       "title": "The Chocobo Stables leader leaves the room through its corner"
+      },
+      {
+       "id": "F023",
+       "role": "decorator",
+       "cell": "K-8/b1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The two gate towers at the east end of the bridge have no outer side"
+      },
+      {
+       "id": "F024",
+       "role": "cartographer",
+       "cell": "K-8/a4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The bridge's outer south line stops at the gate"
       }
      ],
+     "remarks": {
+      "cartographer:airship-decks": "7447dc4a9e7b",
+      "cartographer:terminal-rooms": "8f6389053ce1",
+      "decorator:terminal-counters": "672eb99d551b",
+      "surveyor:airship-decks": "7447dc4a9e7b",
+      "surveyor:terminal-rooms": "9ada59381711"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "7d9dcabd7f4c7d840b81fd40b663ef4e2faee692",
+      "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+      "labels.json": "3778bf96281e22520408641ff64e459baa19e112",
+      "map.svg": "77e04b8bd011b52b5ba6a1493e13203b7adae2c3"
+     },
+     "sent_back": false,
+     "findings": [],
      "remarks": {
       "cartographer:airship-decks": "7447dc4a9e7b",
       "cartographer:terminal-rooms": "8f6389053ce1",
@@ -47,7 +92,7 @@
    ],
    "end": {
     "at": "2026-12-23",
-    "how": "r0: no open medium+",
+    "how": "r1: no open medium+",
     "seen": [
      "surveyor:airship-decks",
      "surveyor:terminal-rooms",
@@ -65,26 +110,26 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
+      "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
       "surveyor.feedback.json": "21d1d0ef0675a3c02010c17e12bee98835878262",
-      "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+      "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
      },
      "cartographer": {
       "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
-      "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
+      "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
-      "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
-      "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+      "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+      "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+      "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
      },
      "decorator": {
       "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
-      "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025",
-      "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
+      "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+      "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
       "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-      "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
-      "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
-      "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+      "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+      "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+      "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
      }
     }
    }
@@ -94,17 +139,22 @@
   {
    "by": "coordinator",
    "at": "2026-12-23",
-   "what": "loop 5 started: after the decorator"
+   "what": "loop 6 started: after the decorator"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 5 r0: open for the roles: 1 low"
+   "what": "loop 6 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 5 completed: r0: no open medium+"
+   "what": "loop 6 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 6 completed: r1: no open medium+"
   }
  ]
 }

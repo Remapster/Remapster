@@ -9,12 +9,31 @@
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
-    "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025",
-    "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
+    "drawing.svg": "e4214037d8139dd90712fd3a286fe591a0898ff0",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
     "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-    "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
-    "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
-    "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
    }
   },
   {
@@ -25,33 +44,14 @@
  ],
  "handoff": [
   {
-   "id": "clock-tower-block",
-   "text": "The game map draws the D-shaped block in the plaza further west, up to about x 763. There it would close the open way from the crossing to the plaza (x 763, y 1012 to 1036), and the walkable data has floor from x 763 to 782. So nothing is added: the closed line round the hole in the floor (x 782 to 794) stands for the tower.",
+   "id": "dock-water-only",
+   "text": "Water is drawn only in the four docks. The brief's table says the game map shows plain ground there, but it tints the four docks blue-grey and nothing else; the empty space round the port stays land colour, as on the game map. compose fades the open ends.",
    "applies_to": {
     "box": [
-     760,
-     1006,
-     798,
-     1042
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "rings-broken",
-   "text": "The curved walls west of the bridge are broken on purpose where the ways to Qufim Island, the Residential Area and Lower Jeuno pass, so that no line crosses a way. In the south the gap also leaves room for the exit arrow.",
-   "applies_to": {
-    "box": [
-     600,
-     820,
-     870,
-     1220
+     896,
+     520,
+     1300,
+     1528
     ]
    },
    "for": [
@@ -62,12 +62,66 @@
    "at": "2026-12-23"
   },
   {
-   "id": "leaders-cross-ledge",
-   "text": "The leaders of Duty-Free Shop and Chocobo Stables each cross their room's outline and then both lines of the south edge of Harbor Bridge (the wall at y 1062 and the ledge at y 1072). Both labels stand south of the bridge as the game map prints them, and nearly everywhere the south edge has two lines.",
+   "id": "tower-rings",
+   "text": "The arcs round the clock tower follow the game map, as fitted circles. The data has only parts of these walls, and its western one lies further west (about x 331 to 421). The arcs stop at the walls of the ways they meet. The arrow to Lower Jeuno crosses two arcs, as on the game map.",
    "applies_to": {
     "box": [
-     860,
-     1030,
+     410,
+     680,
+     870,
+     1515
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "terminal-counters",
+   "text": "terminal-counters: each of the eight rooms has four counters: two closed bays on the dock side and two corner counters on the hall side. The space behind them is filled with the paper colour. The brief lists only the bays as floor nobody reaches; the corner counters shut off their corners too in the 3D view.",
+   "applies_to": {
+    "box": [
+     940,
+     834,
+     1254,
+     1214
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "agency-names",
+   "text": "Air Travel Agency stands wrapped and in the door size between the two halls it names, north and south. Where the game map prints it, it would cross the walls of both halls (F004).",
+   "applies_to": {
+    "box": [
+     1046,
+     850,
+     1150,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shop-leaders",
+   "text": "The leaders of Duty-Free Shop and Chocobo Stables cross the outline of their room and the south side of the bridge, which is a double line there. Every way south crosses both lines.",
+   "applies_to": {
+    "box": [
+     870,
+     1020,
      1290,
      1080
     ]
@@ -80,14 +134,32 @@
    "at": "2026-12-23"
   },
   {
-   "id": "bridge-north-line",
-   "text": "The game map draws a second line along the north side of Harbor Bridge, about y 978. The data has no floor there (see bridge-strips), so it is not drawn; the outer curved wall ends on the bridge's north wall.",
+   "id": "canopies-dais",
+   "text": "The small squares on the four boarding platforms are the canopies, and the one in the tower hall is the low stone in its middle. The game map draws all five; they are drawn in its size at their true place.",
    "applies_to": {
     "box": [
-     829,
-     970,
-     1392,
-     990
+     720,
+     640,
+     1270,
+     1406
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gate-towers",
+   "text": "The outer sides of the two gate towers (F023) run on the line of the bridge's sides, as the finding gives them. The real towers stand out about 2 px further, which is left out so that each side stays one line.",
+   "applies_to": {
+    "box": [
+     1357,
+     980,
+     1452,
+     1066
     ]
    },
    "for": [
@@ -105,16 +177,34 @@
    "what": "mapgen run",
    "inputs": {
     "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
-    "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025",
-    "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
+    "drawing.svg": "e4214037d8139dd90712fd3a286fe591a0898ff0",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
     "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-    "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
-    "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
-    "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
    },
    "outputs": {
-    "decor.svg": "ca1fb33b23e75ff1b6c4f621fcd7ff436a83943e",
-    "labels.json": "915b50587acfb60923d49b1c774fa00b36922540"
+    "decor.svg": "e4a359f49f4f4f01136ecc0e1d95e44cf92373ef",
+    "labels.json": "a05a068c8083e79bdb14e2926635260450311a11"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   },
+   "outputs": {
+    "decor.svg": "7d9dcabd7f4c7d840b81fd40b663ef4e2faee692",
+    "labels.json": "3778bf96281e22520408641ff64e459baa19e112"
    }
   }
  ]

@@ -9,11 +9,29 @@
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
     "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
-    "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
     "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-    "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
-    "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
-    "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
    }
   },
   {
@@ -24,52 +42,14 @@
  ],
  "handoff": [
   {
-   "id": "dock-rim-one-line",
-   "text": "Round each dock pit one line stands for both the high rim (-4) and the narrow ledge at -12.5 under it: the ledge is about 2 yalm wide and nobody reaches it. The drops the checks list there (1 to 2 yalm on the rim) are lamp feet and low trim, not edges.",
-   "applies_to": {
-    "box": [
-     896,
-     524,
-     1300,
-     1524
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "way-under-the-rim",
-   "text": "Between the terminal rooms and each dock the corridor (-10) runs under the quay (-4): the quay is floor-L1 there with its outer edge solid, and the corridor walls under it are dashed. People walk under that solid line; over the ramp to the walkway the line is left open. The quay itself is an island nobody reaches.",
-   "applies_to": {
-    "box": [
-     960,
-     786,
-     1236,
-     1262
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "platforms-open",
-   "text": "The gangway platform of each dock is open towards its pit on purpose: that is where the airship docks. The airships are left out by airship-decks.",
+   "id": "terminal-rooms-street",
+   "text": "terminal-rooms: the eight terminal rooms (470, 471, 472, 473, 495, 496, 497, 498) are floor-L0 with real walls, each shared wall drawn once, all 16 doors open 7 px. There is no outline of them in interiors on purpose.",
    "applies_to": {
     "box": [
      940,
-     630,
-     1160,
-     1420
+     834,
+     1254,
+     1214
     ]
    },
    "for": [
@@ -81,14 +61,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "two-storeys-bridge",
-   "text": "The street under Harbor Bridge (-8) lies under the deck (0): its walls are dashed. Two open stairs lead down, the north one from its east end, the south one from its west end. Rooms 468 and 469 lie under the street too, as thin outlines; the edge each shares with the lower street is drawn once.",
+   "id": "airships-left-out",
+   "text": "airship-decks: no cabin or deck of the four airships is drawn. The outer face of each boarding platform is open on purpose: the boarding gate (_6us, _6ut, _6uu, _6uv) is as wide as that face.",
    "applies_to": {
     "box": [
-     988,
-     986,
-     1252,
-     1062
+     896,
+     520,
+     1300,
+     1528
     ]
    },
    "for": [
@@ -100,14 +80,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "bridge-strips",
-   "text": "Closed strips nobody walks: the two raised strips at the west end of the bridge and the ledge along its south side. The game map draws a second line along the north side as well; the data has no floor there, so it is not drawn.",
+   "id": "dock-tops",
+   "text": "The band round each dock is the top of the dock wall at -4 yalm. No way up was found, so its outer line has data-unreached (F-03). It is floor-L1: the cross hall to the dock runs under it, dashed there, and the band's inner edge is left open over that way so that it does not look shut.",
    "applies_to": {
     "box": [
-     828,
-     984,
-     1394,
-     1090
+     896,
+     520,
+     1300,
+     1528
     ]
    },
    "for": [
@@ -119,33 +99,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "lower-jeuno-road",
-   "text": "The way past the Lower Jeuno exit follows the paved corridor to y 1160, where the texture map ends it, as on the game map. The older drawing carried it on to the south-west (F003, F013); the dark band there is the foot of a wall about 12 yalm lower, not the road.",
+   "id": "stairs-seen",
+   "text": "Stairs, all left as plain floor. Each agency hall has three: a short flight from the hall to the landing (x 949 to 970, y 936 to 943 in the north-west one), a flight along y 943 to 960 (about x 975 to 1008) and one along y 963 to 982 (about x 978 to 1008); the other three halls mirror it. Two short flights from the terminal rooms to each dock way (y 819 to 839 north, y 1209 to 1229 south). The two flights from the bridge down to the passage lie in the two long openings: north one x 1069 to 1123, high end east; south one x 1072 to 1126, high end west. Both curved ways of the tower are stairs over their whole length, and so is the way west from x 659 to 711. A low step crosses the hall at x 782.",
    "applies_to": {
     "box": [
-     706,
-     1094,
-     746,
-     1164
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "west-landmarks",
-   "text": "Left for you from the game map: the long curved walls round the west plaza and south-west of it, the D-shaped block between crossing and plaza (the drawing has only the hole in the floor, x 782 to 794), the square in the middle of the crossing (736,1024), and the small squares on the gangway platforms.",
-   "applies_to": {
-    "box": [
-     480,
-     740,
-     870,
-     1500
+     580,
+     690,
+     1300,
+     1300
     ]
    },
    "for": [
@@ -156,14 +117,108 @@
    "at": "2026-12-23"
   },
   {
-   "id": "gatehouse-doors",
-   "text": "The four small doors _ou5 in the Qufim gatehouse stand at the pillars of its side walls, with no floor behind them in the data: the walls stay closed there.",
+   "id": "shops-below",
+   "text": "Rooms 468 and 469 and the passage between them lie 8 yalm under the street. The rooms have the class rm-s-room_below, but compose dashes only under another room, so they come out solid, as on the game map; the street over them can be walked. The passage walls are dashed. The passage opens to the north stairs at x 1050 to 1069 and to the south stairs at x 1126 to 1146, under the solid edge of the street. A small niche of room 468 (x 1181 to 1194, y 976 to 986) is left out, because it lies under the hall stairs, and the room's north side is set at y 990, clear of the street wall.",
    "applies_to": {
     "box": [
-     634,
-     706,
+     985,
+     970,
+     1280,
+     1065
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tower-pillar",
+   "text": "The closed shape in the eight-sided hall is a solid pillar as high as the hall, not a room. The game map draws it larger.",
+   "applies_to": {
+    "box": [
+     776,
+     1008,
+     798,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "raised-strips",
+   "text": "The two closed boxes at the west end of the street are raised strips behind a rim of 1.8 yalm that nobody walks on; the game map draws them too. The strip along the south side of the bridge (y 1062 to 1072) is a wall top nobody reaches, and gives the double line of the game map. It runs on beside the gate and fades with the way past the exit (F024). Its floor stops at x 1444, 8 px short of the faint floor, on purpose: where the two touch, compose draws the sides of the exit wrong.",
+   "applies_to": {
+    "box": [
+     826,
+     982,
+     1524,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "jeuno-way-end",
+   "text": "The way to Lower Jeuno ends faintly at y 1170, where the game map ends it (E-02). The stairs run on in the data to about (660, 1284). The dark band further south-west in the texture is the tower's ring wall, no road, so none is drawn there.",
+   "applies_to": {
+    "box": [
+     560,
+     1090,
+     790,
+     1490
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "qufim-gates",
+   "text": "The four _ou5 doors stand in niches along the side walls of the hall before the Qufim exit. No floor lies behind them, so the walls are closed there.",
+   "applies_to": {
+    "box": [
+     630,
+     704,
      712,
      776
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gate-towers",
+   "text": "No wall stands on the outer side of the two gate towers in this drawing (north y 985, south y 1062, x 1357 to 1452): F023 gives these lines to the decorator. Until they are drawn, the strip's floor has no line on its north side there.",
+   "applies_to": {
+    "box": [
+     1357,
+     983,
+     1452,
+     1074
     ]
    },
    "for": [
@@ -182,14 +237,30 @@
    "what": "mapgen run",
    "inputs": {
     "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
-    "edges.geojson": "51ceef3ed8795d1f08600804244033183676253d",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
     "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-    "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
-    "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20",
-    "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
    },
    "outputs": {
-    "drawing.svg": "20c1a0d764b3478cb39058a9ab12c85f934bf025"
+    "drawing.svg": "e4214037d8139dd90712fd3a286fe591a0898ff0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   },
+   "outputs": {
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582"
    }
   }
  ]

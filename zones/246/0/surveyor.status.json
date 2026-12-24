@@ -6,12 +6,12 @@
   {
    "by": "surveyor",
    "at": "2026-12-23",
-   "what": "extract cover passed (port 0.994, bridge 0.981; all floor 0.995); marked not floor, in none of these shares: 404.4 m.u.² of reached floor: port.ops[15] 130.6 (cloth canopies over the four gangway platforms, no floor); port.ops[16] 67.2 (cornice under the vault of terminal rooms 470 and 495, over their walls; the room's floor is at -8); port.ops[17] 70 (cornice under the vault of terminal rooms 473 and 498, over their walls; the room's floor is at -8); port.ops[18] 69.4 (cornice under the vault of terminal rooms 496 and 471, over their walls; the room's floor is at -8); port.ops[19] 67.2 (cornice under the vault of terminal rooms 497 and 472, over their walls; the room's floor is at -8); agent-out took trim.json into zones/",
+   "what": "extract cover passed (street 0.997, lower 0.981; all floor 0.994); marked not floor, in none of these shares: 337.4 m.u.² of reached floor: street.ops[17] 32 (canopy top over the boarding platform); street.ops[18] 32 (canopy top over the boarding platform); street.ops[19] 31.8 (canopy top over the boarding platform); street.ops[20] 31.8 (canopy top over the boarding platform); street.ops[21] 106.8 (ceiling mouldings of the terminal rooms, on no way (terminal-rooms)); street.ops[22] 102.8 (ceiling mouldings of the terminal rooms, on no way (terminal-rooms)); lower.ops[16] 32 (canopy top over the boarding platform); lower.ops[17] 32 (canopy top over the boarding platform); lower.ops[18] 31.8 (canopy top over the boarding platform); lower.ops[19] 31.8 (canopy top over the boarding platform); agent-out took trim.json into zones/",
    "inputs": {
     "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-    "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
     "surveyor.feedback.json": "21d1d0ef0675a3c02010c17e12bee98835878262",
-    "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
    }
   },
   {
@@ -23,61 +23,61 @@
  "handoff": [
   {
    "id": "two-trims",
-   "text": "Two trims. port: the lower storey (halls, terminal rooms, docks, the street under Harbor Bridge at -8 and rooms 468 and 469), with the bridge deck cut open over them. bridge: the deck at height 0 whole, with both stairs down. The wide gap in the deck in port is only my cut: take the deck from bridge.",
-   "applies_to": {
-    "box": [
-     207,
-     245,
-     349,
-     267
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "lines-under-deck",
-   "text": "In the wall lines of bridge, the outlines of rooms 468 and 469 and of the street at -8 show through the deck. They belong to the lower storey; the deck has no wall there. A lower city_deepest_line_yalm (6.5) did not remove them.",
-   "applies_to": {
-    "box": [
-     247,
-     248,
-     313,
-     265
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "airships-out",
-   "text": "The four docked airships are out of both trims by airship-decks: cabins 474 to 477 and their decks (the decks are only collision, nothing is drawn there). The four pits are open and empty.",
+   "text": "street shows Harbor Bridge, the stair halls, the terminal rooms, the docks and the tops of the dock walls. lower shows what lies under them: the passage and the two shops under Harbor Bridge (-8), the ways from the terminal rooms to the docks (-10 to -8) and the ledges under the dock walls (-12.5). Take these from lower.",
    "applies_to": {
     "box": [
      224,
-     131,
+     130,
      325,
-     381
+     382
     ]
    },
    "for": [
     "cartographer",
-    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
    "at": "2026-12-23"
   },
   {
-   "id": "terminal-rooms-open",
-   "text": "By terminal-rooms the eight rooms 470 to 473 and 495 to 498 are open from above in both trims, floor at -8. The cut is at -5.5, so their counters (top at -6.9) stay in the picture. The cornice under the vault (about -4) is marked as no floor. The pink and black halves of some floors are two floor surfaces at one height, no edge.",
+   "id": "dock-walls",
+   "text": "The tops of the dock walls (-4, partly -5 to -1.5) count as floor in the data, but they look like roofs: brick walls below, canvas fixed on top, no stair or ramp seen. I found no way up, but checked by eye only. The game map draws them as a band round each dock, so street keeps them and I did not mark them as no floor. Players walk on the walkway at -12 along one side of each dock.",
+   "applies_to": {
+    "box": [
+     224,
+     130,
+     325,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "way-to-docks",
+   "text": "Between the terminal rooms and each dock runs a low way: two short stairs, a cross hall, one opening to the dock. In street the roof at -4 covers it; lower shows it. The four ways are near (248,204), (300,204), (248,308), (300,308).",
+   "applies_to": {
+    "box": [
+     240,
+     198,
+     309,
+     314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "terminal-rooms",
+   "text": "terminal-rooms: the eight rooms are uncovered, 98% of each visible in street. The mouldings round their ceilings (-4 to -2) are marked as no floor and removed. The pink and dark halves of some floors are only how the picture mixes surfaces or textures, not a wall.",
    "applies_to": {
     "box": [
      236,
@@ -94,14 +94,50 @@
    "at": "2026-12-23"
   },
   {
-   "id": "dock-rim",
-   "text": "Round each pit the high rim (-4) lies over a narrow ledge at -12.5. In port the rim is cut there and shows as thin white dashes and broken lines: no gap in the floor. In bridge the rim is whole.",
+   "id": "airships",
+   "text": "airship-decks: cabins 474 to 477 and the airship decks are out of the count and out of both pictures. The decks at -11.5 have no model, but are still in the walkable data as part of the floor behind the terminal doors: do not draw them. The boarding platform on the walkway stays. The game map draws no airship.",
    "applies_to": {
     "box": [
      224,
-     131,
+     130,
      325,
-     381
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bridge-shops",
+   "text": "Sub-area 469 (west) and 468 (east) lie 8 yalms under the street and open onto the passage between them. In lower the two stairs down from the bridge are kept for orientation; they cover about 10 square map units of passage floor at their feet.",
+   "applies_to": {
+    "box": [
+     247,
+     245,
+     319,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "curved-stairs-no-lines",
+   "text": "The wall lines miss most of the two curved stairways: north to the Qufim exit, about (163,191) to (186,248), and south to Lower Jeuno, about (179,263) to (187,290). Both have solid walls on both sides (seen in 3D in the north one). Three other tracing settings brought no lines there. Draw their sides from the picture.",
+   "applies_to": {
+    "box": [
+     158,
+     170,
+     190,
+     292
     ]
    },
    "for": [
@@ -111,34 +147,52 @@
    "at": "2026-12-23"
   },
   {
-   "id": "corridor-under-rim",
-   "text": "Between terminal rooms and docks the corridor (-10) runs under the rim (-4). port shows the corridor, bridge the rim over it.",
+   "id": "outer-walls-removed",
+   "text": "The game map draws wide arcs of the walls of Lower Jeuno in the west. street removes most of the broad ring at about x 96 to 175, and the northern half of the arc that meets the bridge near (210,250), because they are roofs over the way to the Residential Area and the stairs to Qufim. Parts of the southern arcs remain. The arcs can be seen with --trim none.",
    "applies_to": {
     "box": [
-     240,
-     197,
-     309,
-     315
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "removed-shapes",
-   "text": "Taken away in both trims, no floor people reach, hiding floor or standing over it: the gatehouse over the deck at x 339 to 363 (top at 15 to 20), the roofs and terraces of the halls on both sides of the bridge, the long roofs beside the deck, the glass domes over the docks, the cloth canopies over the bridge stairs and the gangway platforms, and the upper parts of the tower and its rings in the west. The game map draws the rings as arcs; only their low parts show in my pictures, the whole of them with --trim none.",
-   "applies_to": {
-    "box": [
-     80,
-     150,
-     365,
+     70,
+     155,
+     220,
      375
     ]
    },
    "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "roofs-removed",
+   "text": "Also removed: the awnings on Harbor Bridge, the canopies over the boarding platforms (the game map draws each as a small square), the canvas over the docks, the gate tops at the east end and the roof terraces south of the bridge. The gate tops, awnings and terraces are listed under 'Floor no picture shows'; the data says nobody reaches them.",
+   "applies_to": {
+    "box": [
+     205,
+     130,
+     365,
+     382
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "small-furniture",
+   "text": "A few barrels, crates and counters on the docks and in the passage still count as floor in the data (patches of 1 to 7 square yalms). They are no raised floor.",
+   "applies_to": {
+    "box": [
+     224,
+     130,
+     325,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
@@ -152,12 +206,12 @@
    "what": "mapgen run",
    "inputs": {
     "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
-    "frame.json": "6fa2ccce0acb2e669af8b0883853d77049e4231a",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
     "surveyor.feedback.json": "21d1d0ef0675a3c02010c17e12bee98835878262",
-    "walkable.geojson": "53112732aadcff3448cb991bcdf15d5014d8bea5"
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
    },
    "outputs": {
-    "trim.json": "b52d71f81c7a9ab45dd5dc2ab33da461b1e2bf20"
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda"
    }
   }
  ]
