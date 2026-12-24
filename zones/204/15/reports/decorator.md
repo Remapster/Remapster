@@ -1,6 +1,9 @@
-# Decorator's report, map 204/15 (Fei'Yin), round r0
+# Decorator's report, map 204/15 (Fei'Yin), round r1
 
-No feedback and no findings were open.
+No feedback and no findings were open for the decorator.
+
+## This round
+The cartographer took away the floor in the three basins, so the green water now shows in the preview. Nothing in the decor or the labels had to change. The three handoff entries about that floor are gone; the other two still hold.
 
 ## Drawn
 - **Water**: a green pond colour in the three basins (northwest, northeast, southeast), as on the game map.
@@ -9,9 +12,6 @@ No feedback and no findings were open.
 - **Exit label**: "Cloister of Frost" now stands east of the way past the exit, with its arrow starting where the drawn floor fades out. The way bends east there.
 
 The game map prints no place names and draws no landmark besides the green basins, so there are no other labels.
-
-## Not finished
-- **The water does not show in the preview.** `floor-2`, `floor-3` and `floor-4` lie over the basins and hide it. The three `basin-floor-hides-water` entries in the handoff ask the cartographer to take them away.
 
 ## Unsure
 - In the data the water surface covers only the rim end of each basin. I filled the whole basin, as the game map does.
