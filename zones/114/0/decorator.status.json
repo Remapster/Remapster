@@ -20,27 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "65b1bf7d624238db17572110d9120345aa167ccb",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "pond-under-floor",
-   "text": "floor-1 runs over the pond of the Oasis of Garidav without a hole, so compose hides the water. The brief lists this water (1793.7 square yalms) and the game map draws a green pond here. The note 'oasis' speaks of wall-t84e51 and wall-tcb8e9, but neither is in drawing.svg. Please cut the pond out of floor-1; its outline is pond.garidav in decor.svg. The edge line is mine and is drawn there already.",
-   "applies_to": {
-    "box": [
-     786,
-     1159,
-     824,
-     1211
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-24"
-  },
   {
    "id": "oasis-label-moved",
    "text": "The game map prints The Oasis of Garidav far to the south-east with a long leader. That leader would cross the south exit's arrow, a boulder and the cliff, so the name stands beside the pond, wrapped and one type smaller.",
@@ -61,7 +61,7 @@
   },
   {
    "id": "cloister-label-tight",
-   "text": "The box of the label Cloister of Tremors touches the cliff wall-8 at its lower right corner, and the end of the dune arch. The letters themselves are clear of both. No other place near the tunnel's end holds two lines.",
+   "text": "The box of the label Cloister of Tremors touches the cliff wall-8 at its lower right corner, comes within 1 px of the wall end wall-33, and touches the end of the dune arch. The letters themselves are clear of all three. No other place near the tunnel's end holds two lines.",
    "applies_to": {
     "box": [
      1046,
@@ -106,6 +106,23 @@
    },
    "outputs": {
     "decor.svg": "195d342960a226d8d36f3aa7ef5ce329208890bf",
+    "labels.json": "73db7aaace318faffd3b6268a877cb4efec5d1ef"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "65b1bf7d624238db17572110d9120345aa167ccb",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   },
+   "outputs": {
+    "decor.svg": "f08add35864343a72dded099c20f4eb4e41a01e2",
     "labels.json": "73db7aaace318faffd3b6268a877cb4efec5d1ef"
    }
   }
