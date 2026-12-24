@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "da895f04f96f3bf7ebb7521e8f9fe077ac7cef7d",
+    "edges.geojson": "d7603b996fcf414e3c4545dc44526288f4bd0190",
+    "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
+    "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+    "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70",
+    "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-place",
+   "text": "The arrow and name of the exit stand about 120 px west of where the game map prints them, because the way out really ends at x 830; the game map draws only the hook at its mouth.",
+   "applies_to": {
+    "box": [
+     800,
+     1560,
+     1150,
+     1728
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "windmills-stalls-palms",
+   "text": "The two windmills with their pipes, the two small stalls and the palms are not on the game map. They stand in the 3D model: the windmills at (896,842), 6 px from its true place at (891,838) to stay clear of the tent, and (775,923), the stalls at (1345,829) and (1404,838). The palms mark real groups of palms, one or two for each group, moved a little to stay clear of lines and the label.",
+   "applies_to": {
+    "box": [
+     630,
+     660,
+     1460,
+     1155
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "no-stairs",
+   "text": "There are no stairs: the climb from the basin at -8 to the south end at about 1.5 yalm is an even sand slope with no lines across it.",
+   "applies_to": {
+    "box": [
+     704,
+     1090,
+     960,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "icons-left-out",
+   "text": "The four icons of the game map (sword, bag, shirt, gavel) are markers and are not drawn.",
+   "applies_to": {
+    "box": [
+     620,
+     600,
+     1380,
+     900
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "da895f04f96f3bf7ebb7521e8f9fe077ac7cef7d",
+    "edges.geojson": "d7603b996fcf414e3c4545dc44526288f4bd0190",
+    "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
+    "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+    "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70",
+    "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
+   },
+   "outputs": {
+    "decor.svg": "f9ae6ced0202baff52d4f633631d705db6f2d725",
+    "labels.json": "d29679ceb0767fbfb3d6ab9daaff363185c36d41"
+   }
+  }
+ ]
+}
