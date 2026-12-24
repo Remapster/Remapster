@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "191/14",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -22,5 +22,41 @@
    "summary": "A small, clear map: a round chamber with its machine, the upper tunnel running east, and the lower tunnel crossing under it. All three passages to map 191/1 are open, and walls, floors and the crossing agree with the heights, the texture and the game map. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-11",
+   "box": [
+    664,
+    1433,
+    680,
+    1447
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "Nothing shows that the hole drops into the lower tunnel",
+   "text": "ledge-1 is a hole in the floor of the upper tunnel. The height map has about 4 at its rim and -3.4 to -4 inside it, the floor of the lower tunnel; mg view at (684, 1440), yaw 270, shows it open. It is the only link on this map between the upper tunnel and the lower one, which leads to the two stairs and one-way drops of 191/1 (one-way.west, one-way.south-west). Drawn as a small ring it reads as a post, and a player does not see how the two tunnels join. E-09 asks for the red arrow at a one-way drop, as on 191/1. Right: one rm-one-way across the edge of the hole, tail on the upper tunnel's floor east of it, head on the lower tunnel, small enough to stay readable in tunnels 13 px wide. The ring and the walls stay as they are.",
+   "status": "open"
+  }
+ ]
 }
