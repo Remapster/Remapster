@@ -4,7 +4,7 @@ use stand_in::*;
 
 const MAP: MapId = MapId { zone: 9, map: 0 };
 /// The middle of the minimap of the skin we ship, and its radius. A map unit takes 2 pixels.
-const MIDDLE: [f32; 2] = [1920.0 - 28.0 - 130.0, 28.0 + 130.0];
+const MIDDLE: [f32; 2] = [1920.0 - 28.0 - 130.0, 88.0 + 130.0];
 const RADIUS: f32 = 130.0;
 const ZOOM: f32 = 2.0;
 
@@ -84,7 +84,7 @@ fn north_stays_up_when_the_map_does_not_turn_and_the_arrow_turns_instead() {
 #[test]
 fn draws_in_order_and_nothing_leaves_the_view_or_the_screen() {
     // The view hangs over the right edge and the top.
-    for (skin, over) in [(SKIN.to_string(), 0.0), (square().replace("[28, 28]", "[-90, -60]"), 1.0)] {
+    for (skin, over) in [(SKIN.to_string(), 0.0), (square().replace("[28, 88]", "[-90, -60]"), 1.0)] {
         let mut g = Game::new(&skin);
         for i in 0..80 {
             g.settle(&snapshot(1, 100.0, i as f32 * 3.0, i as f32 * 0.1));
@@ -97,7 +97,7 @@ fn draws_in_order_and_nothing_leaves_the_view_or_the_screen() {
             let mut order = order;
             order.dedup();
             assert_eq!(order, ["Mask", "tile", "Sheet", "Frame", "Sheet"]);
-            let (left, top) = (1920.0 - 260.0 - 28.0 + over * 118.0, 28.0 - over * 88.0);
+            let (left, top) = (1920.0 - 260.0 - 28.0 + over * 118.0, 88.0 - over * 148.0);
             for b in &g.list.batches {
                 let map = matches!(b.tex, Tex::Tile(_) | Tex::Mask);
                 assert_eq!(b.mask.is_some(), matches!(b.tex, Tex::Tile(_)));

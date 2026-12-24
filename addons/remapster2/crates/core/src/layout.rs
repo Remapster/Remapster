@@ -48,6 +48,8 @@ pub struct Layout {
     pub button: f32,
     pub north: f32,
     pub position: Option<[f32; 2]>,
+    /// The width of what lies under the position.
+    pill: f32,
     shape: Shape,
     radius: f32,
 }
@@ -84,6 +86,7 @@ impl Layout {
             button: even(skin.sizes.buttons * scale),
             north: even(skin.sizes.north * scale),
             position: None,
+            pill: skin.sizes.text * scale * PILL,
             shape: m.shape,
             radius: m.radius * scale,
         };
@@ -93,8 +96,8 @@ impl Layout {
         {
             layout.buttons.extend(place.map(|p| (action, layout.spot(p, [layout.button; 2]))));
         }
-        let pill = skin.sizes.text * scale * PILL;
-        layout.position = places.position.map(|p| layout.spot(p, [pill, pill * PILL_HEIGHT]));
+        let pill = [layout.pill, layout.pill * PILL_HEIGHT];
+        layout.position = places.position.map(|p| layout.spot(p, pill));
         Some(layout)
     }
 
@@ -117,6 +120,37 @@ impl Layout {
             }
         };
         [(cx + x).round(), (cy + y).round()]
+    }
+
+    /// Where the north marker goes: on the rim, and where a button or the position is in its way, farther in along the same
+    /// line. So it is always seen, always in the right direction, and it slides around them as the map turns.
+    pub fn north_spot(&self, angle: f32) -> [f32; 2] {
+        let [cx, cy] = self.view.middle();
+        let [x, y] = self.spot(skin::Place::Rim(angle), [self.north; 2]);
+        let (rim, (dx, dy)) = ((x - cx).hypot(y - cy), (angle.sin(), -angle.cos()));
+        let away = self.north / 2.0 + 2.0 * self.scale;
+        let mut far = rim;
+        let mut keep_off = |middle: [f32; 2], half: [f32; 2], round: f32| {
+            // The marker is as good as a point when what is in its way is larger by the marker's half: here a box with round
+            // corners. The line from the middle reaches it where it first comes this near.
+            let near = |r: f32| {
+                let x = ((dx * r + cx - middle[0]).abs() - (half[0] - round)).max(0.0);
+                let y = ((dy * r + cy - middle[1]).abs() - (half[1] - round)).max(0.0);
+                x.hypot(y) < round + away
+            };
+            // In steps of a pixel, from the middle out, up to the rim.
+            if let Some(r) = (0..=rim as u32).map(|r| r as f32).find(|r| near(*r)) {
+                far = far.min(r);
+            }
+        };
+        for (_, middle) in &self.buttons {
+            keep_off(*middle, [self.button / 2.0; 2], self.button / 2.0);
+        }
+        if let Some(middle) = self.position {
+            let half = [self.pill / 2.0, self.pill * PILL_HEIGHT / 2.0];
+            keep_off(middle, half, half[1]);
+        }
+        [cx + dx * far, cy + dy * far].map(f32::round)
     }
 
     pub fn map_area(&self) -> Area {
@@ -233,10 +267,10 @@ mod tests {
     #[test]
     fn sizes_and_offsets_grow_with_the_screen() {
         let at = |corner: &str, screen| layout(&[("\"top-right\"", corner)], screen).view;
-        assert_eq!(at("\"top-right\"", [1920, 1080]), Rect { x: 1920.0 - 260.0 - 28.0, y: 28.0, w: 260.0, h: 260.0 });
-        assert_eq!(at("\"top-right\"", [3840, 2160]), Rect { x: 3840.0 - 520.0 - 56.0, y: 56.0, w: 520.0, h: 520.0 });
-        assert_eq!(at("\"bottom-left\"", [1920, 1080]), Rect { x: 28.0, y: 1080.0 - 260.0 - 28.0, w: 260.0, h: 260.0 });
-        assert_eq!(at("\"left\"", [1920, 1080]).y, 410.0 + 28.0);
+        assert_eq!(at("\"top-right\"", [1920, 1080]), Rect { x: 1920.0 - 260.0 - 28.0, y: 88.0, w: 260.0, h: 260.0 });
+        assert_eq!(at("\"top-right\"", [3840, 2160]), Rect { x: 3840.0 - 520.0 - 56.0, y: 176.0, w: 520.0, h: 520.0 });
+        assert_eq!(at("\"bottom-left\"", [1920, 1080]), Rect { x: 28.0, y: 1080.0 - 260.0 - 88.0, w: 260.0, h: 260.0 });
+        assert_eq!(at("\"left\"", [1920, 1080]).y, 410.0 + 88.0);
     }
 
     #[test]
@@ -255,6 +289,34 @@ mod tests {
         assert_eq!(spot("\"square\"", "lock = 180"), [0.0, 109.0]);
         assert_eq!(spot("\"square\"", "lock = \"right\""), [109.0, 0.0]);
         assert_eq!(layout(&[("lock = 135", "")], [1920, 1080]).buttons.len(), 2);
+    }
+
+    #[test]
+    fn the_north_marker_is_never_behind_anything_and_moves_smoothly() {
+        for shape in ["\"circle\"", "\"square\""] {
+            for screen in [[1920, 1080], [3840, 2160]] {
+                let l = layout(&[("\"circle\"", shape)], screen);
+                let (n, [cx, cy]) = (l.north / 2.0, l.view.middle());
+                let mut before = l.north_spot(-0.01);
+                for step in 0..3600 {
+                    let angle = (step as f32 / 10.0).to_radians();
+                    let at = l.north_spot(angle);
+                    for (_, b) in &l.buttons {
+                        assert!((at[0] - b[0]).hypot(at[1] - b[1]) >= n + l.button / 2.0, "{shape} {step}");
+                    }
+                    let p = l.position.unwrap();
+                    let (x, y) =
+                        ((at[0] - p[0]).abs() - l.pill / 2.0, (at[1] - p[1]).abs() - l.pill * PILL_HEIGHT / 2.0);
+                    assert!(x.max(0.0).hypot(y.max(0.0)) >= n - 5.0 * l.scale, "{shape} {step}: behind the position");
+                    // Still that way from the middle, and no jump.
+                    let (x, y) = (at[0] - cx, at[1] - cy);
+                    assert!((x * angle.cos() + y * angle.sin()).abs() < 1.5, "{shape} {step}");
+                    let jump = (at[0] - before[0]).hypot(at[1] - before[1]);
+                    assert!(jump < 16.0 * l.scale, "{shape} {step}: a jump of {jump}");
+                    before = at;
+                }
+            }
+        }
     }
 
     #[test]

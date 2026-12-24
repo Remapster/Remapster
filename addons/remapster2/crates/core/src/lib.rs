@@ -200,7 +200,7 @@ impl Core {
         let whole = Rect { x: 0.0, y: 0.0, w: 1.0, h: 1.0 };
         let frame = Paint { tex: Tex::Frame, part: whole, color: WHITE, mask: None };
         quad(picture.list, layout.screen, layout.frame.corners(), frame);
-        let north = layout.spot(skin::Place::Rim(turn), [layout.north; 2]);
+        let north = layout.north_spot(turn);
         picture.icon(Icon::NorthPoint, north, turn);
         picture.icon(Icon::North, north, 0.0);
         for (hit, (does, middle)) in self.hits.buttons.iter_mut().zip(&layout.buttons) {

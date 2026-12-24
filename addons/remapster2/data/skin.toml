@@ -2,7 +2,8 @@
 
 [minimap]
 corner = "top-right"    # a corner, or the middle of an edge: top, right, bottom, left
-offset = [28, 28]       # away from that corner or edge; below 0 the map hangs over the edge of the screen
+offset = [28, 88]       # away from that corner or edge; below 0 the map hangs over the edge of the screen. The game's own bar at
+                        # the top is 46 high, and 69 when the interface is scaled by 1.5; 88 leaves room for the north marker too
 size = 260
 shape = "circle"        # circle or square
 radius = 12             # how round the corners of a square are
