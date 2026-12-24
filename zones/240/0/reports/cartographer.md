@@ -1,27 +1,30 @@
-# Port Windurst, map 240/0, round 1
+# Port Windurst, map 240/0: cartographer, round r0
 
-## Notes
-- **rock-passages**: done. Both passages have the land colour and thin side lines, as on the game's map. The game's map also has a very faint line at the mouths; left out, as no line should cross a way.
-- **islets**: done. The game's map has five, all five also in the data; no islet was found that only the game's map has. The one by the west cape is moved a little east to stand clear.
-- **F002 (keep)**: the ground behind the third warehouse is drawn, with the cliff line round it.
+The map is drawn from scratch: streets, piers, the half ring, both river banks, the whole coast, islets, docks and the lighthouse island.
 
-## Moved or left out on purpose
-- Shores follow the foot of the cliff at the water, so rock rims count as floor, as on the game's map.
-- The nooks in the Orastery's two pools are smoothed to plain arcs.
-- Left out: the straight ends of the terrain, crates, supports under the half ring, counters, and a scrap of the airship's gangway (1726 to 1740, 1013 to 1027).
-- The ground strips under the Orastery's terrace, beside the hall, have no outline of their own: they lie under the terrace.
-- Rafts, jetties and the lighthouse have no floor: the game's map draws them as land.
+## Remarks
+
+- **rock-passages**: done. Both passages have the land colour and thin side lines, with open mouths. The lines are dashed, by E-08 (2026-12-23); the game map draws them solid.
+- **islets**: done. All five islets of the game map are drawn. All five are also in the data, so their shape comes from there.
+- **upper-river-bridge**: done. A plain bar at x 1114 to 1190, y 579 to 598, with two side lines and open ends.
+
+## Kept from earlier runs
+
+- F002: the cliff runs round behind the third warehouse, with floor between.
+- F005: a clear strip runs between the consulate's garden wall and the cliff.
+- F006: the quay sides above the river bridge are straight from y 730 to 758.
+- F009: the east cape ends in a rounded tip at y 1351, below the grid line.
+
+## On purpose
+
+- Buildings the game map fills with gold have no room outline and no door gap (R-06). The door check therefore calls them shut.
+- The ways to Windurst Waters and Windurst Woods are open ravines, so their sides are solid; the one to West Sarutabaruta is a tunnel, so its sides are dashed.
+- Nothing is drawn past the residential exit.
+- One islet and one cliff are moved a few px, to stay clear of the lines beside them.
+- The airship, its walkway and the hilltop west of the harbour are left out as floor.
 
 ## Unsure
-- The end of the airship pier is open for door _6os; the game's map closes it.
-- The inner sides of the Orastery's stairs end at y 888, where the heights become level; the earlier drawing ran them to y 904.
-- `reach` reports the east exits as cut off. That comes from the passages having no floor.
 
-## Round 2
-- F005: garden wall corner moved in, the way behind the consulate shows.
-- F006: quay sides above the river bridge are straight built lines.
-- F009: the east cape has a rounded tip below the grid line.
-
-## Round 3
-- **upper-river-bridge**: done. The bridge is a plain bar from bank to bank at the model's place, with a line on each side and open ends. The river's bank lines stop at its edges, as on the game's map, so nothing dashed runs under it.
-- The third warehouse's retraced line (now wall-tf77cc) is the same wall: the drawing keeps wall-taea34 as it was. The other new traced lines are already covered by the drawn cliff (wall-t1abaf) or by the drawn edges of the narrow decks beside the ships (wall-tb49bb, wall-ta5e4f).
+- Dashed or solid sides for the two passages: the remark says "thin lines" as on the game map, E-08 says dashed.
+- The niches beside the west gate are floor in the data; the game map shows them in the land colour. They are drawn as floor with lighter lines.
+- The south-west shore goes on to the edge of the data at y 1728; the game map fades it at about y 1472, where its compass stands.
