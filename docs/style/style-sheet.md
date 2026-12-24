@@ -139,7 +139,7 @@ Write capitals into the text itself. rsvg and Inkscape ignore CSS `text-transfor
 
 Where a label stands is in the style guide. Measured on the hand-drawn maps ([ornament survey](../ornaments/survey.md)):
 
-- An exit's label sits about 194 px out from the exit, along its direction, with a thin arrow between. Its head is 28 px long and 20 wide, with a notch of 8 (`draw.HEAD`); on the hand-drawn maps heads are 26 to 35 long and 15 to 20 wide. To the Residential Area it is 0.8 times that.
+- An exit's label sits about 194 px out from the exit, along its direction, with a thin arrow between. Its head is 28 px long and 20 wide, with a notch of 8 (`draw.HEAD`), three quarters of that up to 52 px from tail to tip and whole from 80 px on (`draw.head_scale`; Spalose, 2026-12-23); on the hand-drawn maps heads are 26 to 35 long and 15 to 20 wide. To the Residential Area it is 0.8 times that.
 - The leader of a building's label runs level and bends once into the building.
 - Labels share the ink shadow, and have a soft glow in the paper's colour where they lie mostly on plain paper (`shading.label_glow`); on a tint the paper shows round them as round symbols (`halo`; Spalose, 2026-12-23).
 - Round symbols the paper shows (`halo`): a mask that takes away floor, ground and water, no glow.
@@ -154,8 +154,8 @@ Order, bottom to top, with the ids the generator writes:
 | `water` | both | washes, water edges, ripples, waterfalls, under the floor; faded out where it is open (no floor and no drawn line at its edge) |
 | `terrain` | both | walkable fill, the darker edge of natural ground, snow, sand, lava, vegetation; the light part of the height tone |
 | `shading` | generated | height tone, shadow at drops (multiply, over the fill) |
-| `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
 | `steps` | both | the decorator's stairs |
+| `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
 | `buildings` | both | buildings, towers, huts |
 | `decorations` | both | trees, tufts, rocks, mountains, dunes, cliff ticks |
 | `labels` | both | text ornaments from the map's `ornaments.json` |
