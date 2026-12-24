@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "191/1",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -274,6 +274,43 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-3",
+   "box": [
+    1290,
+    411,
+    1319,
+    436
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "Three one-way drops have no red arrow, two of the same kind have one",
+   "text": "ledge-1, ledge-2 and ledge-3 each run right across a way, from wall to wall, with no arrow. They read as walls that close it; at ledge-1 that is the whole way in from North Gustaberg. In the height map all three are drops of about 4 yalms, from the corridor at about 0 to the canyon floor at about -4, the same as ledge-4 and ledge-5, which have one-way.west and one-way.south-west. E-09 asks for the arrow at each. Right: the same stencil at the middle of each ledge, tail in the corridor, head on the canyon floor. ledge-1 at about (1306, 426), pointing south-west. ledge-2 at about (1062, 1130), pointing south-east. ledge-3 at about (1194, 1062), pointing south-east. The ledges themselves stay. Also in: H-9, I-8.",
+   "status": "open"
   }
  ]
 }
