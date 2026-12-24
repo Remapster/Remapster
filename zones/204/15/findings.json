@@ -1,0 +1,478 @@
+{
+ "format": "remapster-findings/2",
+ "map": "204/15",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T20:17Z",
+   "reviewed": {
+    "decor.svg": "71c4ecee4379718bfcb154177c2ec6775eeec760",
+    "drawing.svg": "8c80b534a7de378e9ebdb9346381192e7a96728c",
+    "labels.json": "035f43201a2b56ea6fbb0b6c195c17748cc34ce5",
+    "map.svg": "3a4324dc5d48ecec840dd93dc934b1fc0d6b8acd"
+   },
+   "coverage": {
+    "G-2": "empty, rightly: the game map has only the right end of its title banner here, which the style guide lists as not built yet (P-01)",
+    "H-4": "north chamber closed and round, as on the game map",
+    "G-5": "corridor bend and the west side of the northwest round chamber are right",
+    "H-5": "ways between the three round chambers open; the wall between the basin and the round chamber to its northeast is right; floor-3 hides the basin's water",
+    "F-5": "chamber and corridor right; floor-2 hides the green water of the northwest basin",
+    "F-6": "both corridors open to the chamber, the round dead-end chamber and four cells with open doors are right",
+    "I-5": "round chamber opens to the corridor; the way past the exit is open, follows the bend in the data and fades out",
+    "J-5": "the arrow starts just past the faded end of the way and points at Cloister of Frost; the label is clear of every line",
+    "I-6": "the U bend of the exit corridor is closed on both sides and even in width",
+    "G-6": "hall outline right; the circles are real pillars in the 3D view, small and lighter than the walls",
+    "H-6": "hall and its way to the southeast corridor right; three pillars, two of them broken off, fit the data",
+    "G-7": "hall opens to the west and south corridors as on the game map; six cells with open doors",
+    "H-7": "corridors, junctions and six cells right, every door open",
+    "E-7": "stairs drawn thin and faint over the whole climb; both walls join and the passage to 204/1 is open and fades out",
+    "F-7": "corridors and six cells right, every door open",
+    "E-8": "corridor opens into the southwest chamber, its one pillar is real",
+    "F-8": "both corridors leave the chamber as on the game map; four cells with open doors",
+    "I-7": "east chamber round and closed, two corridors open into it, the pillar in its middle is real",
+    "G-8": "the two bends stay apart with land between, as on the game map; six cells with open doors are right",
+    "H-8": "southeast chamber and its three corridors right; floor-4 hides the green water of the southeast basin",
+    "G-9": "stairs thin and faint, walls join round the bend; the floor's tone does not change with the climb",
+    "H-9": "the passage to 204/1 is open and fades out, as on the game map"
+   },
+   "summary": "The map matches the game map and the data: every way, door, passage and the exit is open, walls join, and the one label is clear. The three green basins of the game map show as plain floor, because floor lies over their water. The two stairs do not get lighter as they climb."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T20:23Z",
+   "reviewed": {
+    "decor.svg": "71c4ecee4379718bfcb154177c2ec6775eeec760",
+    "drawing.svg": "b77244031ed51bc4c987cfad5efe401d8fff9f84",
+    "labels.json": "035f43201a2b56ea6fbb0b6c195c17748cc34ce5",
+    "map.svg": "71f3183a4ad6563402ea9f796130c87abf0359ad"
+   },
+   "coverage": {
+    "F-5": "the northwest basin now shows its green water, walls and ledge whole",
+    "G-5": "unchanged and right",
+    "H-4": "unchanged and right",
+    "H-5": "the northeast basin now shows its green water, apart from the round chamber beside it",
+    "I-5": "unchanged; the way past the exit is open and fades out",
+    "F-6": "unchanged and right",
+    "E-7": "walls, stairs and passage right; the stairs still have one tone from foot to top",
+    "G-6": "unchanged and right",
+    "H-6": "unchanged and right",
+    "G-7": "unchanged and right",
+    "H-7": "unchanged and right",
+    "I-6": "unchanged and right",
+    "I-7": "unchanged and right",
+    "G-8": "unchanged; the two bends stay apart, six cells with open doors",
+    "H-8": "the southeast basin now shows its green water, walls and ledge whole",
+    "G-9": "stairs and walls right; the tone still does not change with the climb",
+    "H-9": "unchanged; the passage is open and fades out"
+   },
+   "summary": "The map matches the game map and the data: every way, door, passage and the exit is open, and the three basins now show their green water. One low point is left, for compose: the two long stairs keep one tone from foot to top."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T20:32Z",
+   "reviewed": {
+    "decor.svg": "913d1c310f61c07d41bfddcb3aa772af4cc2970a",
+    "drawing.svg": "5f9cd6e7063ad816ed9aec0b730ff6d5a8933a77",
+    "labels.json": "035f43201a2b56ea6fbb0b6c195c17748cc34ce5",
+    "map.svg": "4cd80f7c6ec10ca6d8cc6d0a7d201f32ac6cb3a9"
+   },
+   "coverage": {
+    "H-4": "the north chamber is a clean circle now",
+    "G-5": "west side of the round chamber is a true arc and meets the corridor",
+    "H-5": "all chamber arcs join their corridors; the northeast basin reaches into the hall with a round end, its green fills the new outline",
+    "F-5": "chamber round, the northwest basin has its round inner end and green to the outline, no gap where the walls meet",
+    "F-6": "chamber and the round dead-end chamber are true arcs, openings and four cells as before",
+    "I-5": "the round chamber is a true arc and opens to the corridor; the exit way fades out as before",
+    "J-5": "unchanged; arrow and label clear",
+    "I-6": "unchanged and right",
+    "G-6": "bays of the great hall are round, no pillar circles left, corridor mouth open",
+    "H-6": "east bay round, straight diagonal sides kept, no pillar circles left",
+    "G-7": "south bays round, both corridor mouths open, six cells as before",
+    "H-7": "the hall's southeast bay is round; corridors and cells as before",
+    "E-7": "unchanged; the stairs still keep one tone (F003)",
+    "F-7": "unchanged and right",
+    "E-8": "the southwest chamber is round, its pillar circle is gone, corridor open",
+    "F-8": "the chamber's east side is round, both corridors open, cells as before",
+    "I-7": "the east chamber is a true circle, its pillar circle is gone, both corridors open",
+    "G-8": "unchanged and right",
+    "H-8": "the southeast chamber is round; the basin reaches into it with a round end and the green fills the new outline",
+    "G-9": "unchanged; the stairs still keep one tone (F003)",
+    "H-9": "unchanged; the passage is open and fades out"
+   },
+   "summary": "The round chambers and hall bays are true arcs now, the three basins reach into their halls with a round end, and the pillar circles are gone. Every way, door, passage and the exit is still open. Only the flat tone of the two long stairs is left, for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-5/d4",
+   "box": [
+    1036,
+    656,
+    1072,
+    692
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Floor covers the water of the three basins",
+   "text": "The game map fills the three small basins off the chambers with green, and the decorator drew that water (water.basin-nw, water.basin-ne, water.basin-se). floor-2, floor-3 and floor-4 have exactly the same outlines and lie over it, so all three show as plain dead-end floor. Right: the green water shows in each basin, as on the game map. Take away floor-2, floor-3 and floor-4; keep wall-48, wall-49, wall-50 and ledge-1, ledge-2, ledge-3 as they are. Here it is floor-3. Also in: F-5 (floor-2), H-8 (floor-4).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Took away floor-2, floor-3 and floor-4. The walls and ledges of the three basins are as they were. My preview has no water in it, so I saw the basins empty, not green.",
+     "changed": [
+      "floor-2",
+      "floor-3",
+      "floor-4"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2, floor-3 and floor-4 are gone; all three basins show the pond green in F-5, H-5 and H-8, and their walls and ledges are whole"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "E-7/b2",
+   "box": [
+    600,
+    856,
+    640,
+    936
+   ],
+   "ids": [
+    "floor-1",
+    "floor-5",
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "withdrawn",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two long stairs show no change of tone",
+   "text": "Both stairs climb about 16 yalm, from height 0 to the passages to 204/1, but their floor has the same colour (#f1daa4) from the foot to the passage. So the stair lines show that there are steps, but not which end is up. H-02 has a long climb go from shade to shade, higher floor lighter. `mg tone` gives one step of tone as 15 yalm here, with no height set. Right: the floor gets lighter towards (640,864) and (960,1120), and the flat main floor keeps its plain colour; a lower value for the highest of the three heights should do it. Also in: G-9, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "question",
+     "text": "Not fixed: the stairs still show no change of tone. I set main floor 0 and highest 30 (mg tone raises anything lower to 30), and the colour stayed #f1daa4 from foot to passage. compose gives one tone to all floor that no wall parts, and the stairs open into the corridors. Cutting the stairs into floor pieces of their own changed nothing either. In trials they got lighter, by one faint step (#f3e0b2), only with a wall across the foot, which would shut the way, or on floor-L1, where only the west stairs and none of the measured points of the south stairs changed, and which the brief rules out. I kept neither. Can compose treat a long climb as an area of its own (H-02), or do the editors want the stairs on floor-L1?"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "It was with the wrong role. The stairs still have one tone, but the cartographer set the heights as far as mg tone allows and nothing changed; a false wall or floor-L1 would be wrong. Its points are carried into the new finding for compose, 'Long stairs get no change of tone'."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "E-7/b2",
+   "box": [
+    600,
+    856,
+    640,
+    936
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Long stairs get no change of tone",
+   "text": "Follows F002, which was with the wrong role. Both long stairs climb about 16 yalm to the passages to 204/1, but their floor is #f1daa4 from foot to top, the same as the main floor. H-02 has a long climb go from shade to shade along its length. The cartographer set the main floor to 0 and the highest to 30, which gives a step of 7.5 yalm, and the colour did not change. The cartographer reports that compose gives one tone to all floor that no wall parts, and these stairs open into the corridors. Right: compose shades a long climb along its length also where it opens into flat floor, lighter towards (640,864) and (960,1120). For the editors: should compose do this, or may the stairs stay in one tone? Also in: G-9, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the floor is #f1daa4 at the foot and the top of both stairs, the same as in the great hall. It waits for compose or a word of the editors."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All eight chambers and the round bays of the great hall are arcs of radius 28 now (A28 28), and the floor's edge runs along the same arcs. Their ends stay on whole px, so the line lies up to about 1 px off the true circle near some openings. Corridors, openings and the hall's straight diagonal sides are as they were. So that no chamber is split mid-circle, wall-9 went into wall-te5674, and wall-33 and wall-34 into wall-tf498a; a short piece of wall-t1ab36 went to wall-te5674. I drew from the finding's text; 204/1 and 204/14 are not in my folder.",
+     "changed": [
+      "wall-t1ab36",
+      "wall-te5674",
+      "wall-tf498a",
+      "wall-34",
+      "wall-t12213",
+      "wall-11",
+      "wall-t6ab2c",
+      "wall-9",
+      "wall-t48e36",
+      "wall-26",
+      "wall-28",
+      "wall-t0b5d3",
+      "wall-33",
+      "wall-36",
+      "wall-37",
+      "wall-40",
+      "wall-ta0f4d",
+      "wall-tac599",
+      "wall-t09da6",
+      "floor-1",
+      "wall-ta450a",
+      "wall-td721f",
+      "wall-35",
+      "wall-t09c09",
+      "wall-t51c5b",
+      "wall-tdbc30"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight chambers and the bays of the great hall are drawn as arcs and look round; the floor's edge follows them, and every corridor still opens into its chamber."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    994,
+    994,
+    1054,
+    1054
+   ],
+   "ids": [
+    "wall-te5674",
+    "wall-tf498a",
+    "wall-10",
+    "wall-34",
+    "wall-33",
+    "wall-t0b5d3",
+    "wall-t12213",
+    "wall-11",
+    "wall-t6ab2c",
+    "wall-t48e36",
+    "wall-26",
+    "wall-36",
+    "wall-37",
+    "wall-40",
+    "wall-ta0f4d",
+    "wall-tac599",
+    "wall-t09da6",
+    "wall-ta450a",
+    "wall-td721f",
+    "wall-35",
+    "wall-t09c09",
+    "wall-t51c5b",
+    "wall-tdbc30"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The round chambers are angular here, round on 204/1 and 204/14",
+   "text": "Every chamber on this map is drawn as a polygon of straight pieces 10 to 13 px long, so its corners show at normal size. The same kind of chamber, with the same radius of 28 px, is a true circle on 204/1 (arcs, A28 28) and on 204/14, and the game map of 204/15 draws circles too. A player who walks from one map to the next sees two hands (Z-01). Right: the chamber parts of these walls as arcs of radius 28 about the chambers' centres, as on 204/1, with the floor's edge along them. The centres are (1024, 576), (960, 640), (1088, 640), (768, 704), (800, 800), (704, 1024), (1024, 1024) and (1152, 896). The round bays of the great hall (F-6 to H-7) need the same: on 204/1 the bays of the large halls are arcs. Corridors, openings and the straight sides of the great hall stay as they are. Also in: F-5, F-6, G-6, G-7, H-4, H-5, H-6, I-5, I-7, F-8.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each basin now has a rounded inner end, an arc of radius 6 that reaches about 8 px into the hall, as the rim does in the data. wall-48, wall-49 and wall-50 are closed outlines that run round it, and the hall's floor stops at them. They take the place of ledge-1, ledge-2 and ledge-3, which are gone. The decorator's three fills have to follow the new outlines; the paths are in the handoff. I could not compare with wall-42 of 204/1, which is not in my folder.",
+     "changed": [
+      "wall-48",
+      "wall-49",
+      "wall-50",
+      "ledge-1",
+      "ledge-2",
+      "ledge-3",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three basins have a round inner end that reaches about 8 px into the hall, with the wall line round it, and the green fills the new outline. The walls meet it without a gap."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1034,
+    1034,
+    1070,
+    1070
+   ],
+   "ids": [
+    "wall-48",
+    "wall-49",
+    "wall-50"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The sunken basins stop at the chamber wall, on 204/1 they reach into the hall",
+   "text": "The three green basins (northwest at 748, 684; northeast at 1044, 684; southeast at 1044, 1044) end in a straight line on the chamber's wall. On 204/1 all eight have a rounded inner end that reaches about 8 px into the hall, with the wall line round it. The data has the same model on both maps, with that inner end (compare the walkable floor and the texture at 1044, 1044 on both maps). One drawing for one landmark (Z-01): draw the inner end here as on 204/1, for example its wall-42 with the hall's wall round the tip. The decorator's fills water.basin-nw, water.basin-ne and water.basin-se then have to follow the new outline.",
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Took out all twelve pillar circles. The game map shows none, and the zone's maps should have one level of detail.",
+     "changed": [
+      "pillar.hall-1",
+      "pillar.hall-2",
+      "pillar.hall-3",
+      "pillar.hall-4",
+      "pillar.hall-5",
+      "pillar.hall-6",
+      "pillar.hall-7",
+      "pillar.hall-8",
+      "pillar.hall-9",
+      "pillar.hall-10",
+      "pillar.southwest",
+      "pillar.east"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All twelve pillar circles are gone, in the great hall, the southwest chamber and the east chamber."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-6",
+   "box": [
+    890,
+    730,
+    1036,
+    838
+   ],
+   "ids": [
+    "pillar.hall-1",
+    "pillar.hall-2",
+    "pillar.hall-3",
+    "pillar.hall-4",
+    "pillar.hall-5",
+    "pillar.hall-6",
+    "pillar.hall-7",
+    "pillar.hall-8",
+    "pillar.hall-9",
+    "pillar.hall-10",
+    "pillar.southwest",
+    "pillar.east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Pillars are drawn here and on no other map of the zone",
+   "text": "This map has twelve small circles for pillars. The large halls of 204/1 have the same pillars and stumps in the data (3D at 1088, 896 and 1152, 896 in I-7, and at 856, 1232 in G-10), and none is drawn there. No game map of the zone shows any. The two maps should have one level of detail (Z-01), and what is shown comes from the game map (M-03), so the simplest is to leave out these twelve circles. Also in: E-8, H-6, I-7.",
+   "status": "fixed"
+  }
+ ]
+}

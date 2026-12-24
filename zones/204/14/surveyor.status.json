@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (chamber 1.000; all floor 1.000); marked not floor, in none of these shares: 38.9 m.u.² of reached floor: chamber.ops[1] 38.9 (the tops of the low wall round the chamber and corridor, 3.5 yalms and more over the floor with no way up, and flat faces on the machine and the roof); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "24d780cf07617392e35ed7812c6bd1346f414fbf",
+    "frame.json": "67a390579b5c17b72d22f28e102c09ee1720c945",
+    "walkable.geojson": "3fb041cff52c23fcaf4c8484581b9eecba01b425"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine",
+   "applies_to": {
+    "box": [
+     213,
+     181,
+     218,
+     187
+    ]
+   },
+   "text": "The dark outline in the middle of the chamber is the foot of a machine (mesh dupricater), about 10 yalms tall, 4 by 4.4 map units, its front to the east. It is cut at 18 yalms, so the picture shows only its hollow foot. People walk round it, and the floor goes on under it. The game map does not draw it. The traced line round it is the machine, not a wall of the chamber.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "chamber-wall",
+   "applies_to": {
+    "box": [
+     208,
+     176,
+     224,
+     192
+    ]
+   },
+   "text": "The preview traces the round wall only in pieces: the wall leans outwards and the chamber is very small. Close it by the texture: the wall stands at the inner edge of the narrow outer strips, with a rounded pillar between each two bays. The strips outside that edge are the floors of low niches at the foot of the wall, about 1 yalm high; nobody walks into them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "wall-tops",
+   "applies_to": {
+    "box": [
+     208,
+     176,
+     224,
+     192
+    ]
+   },
+   "text": "The pieces of level 1 (P2, P3, P6 to P12) are the tops of the low wall round the chamber, about 4 yalms over the floor with no way up. P34 is a flat face on the machine and crosses nothing. None is a bridge or a floor, so they are marked notfloor and nothing needs drawing on floor-L1.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "passage-east",
+   "applies_to": {
+    "box": [
+     228,
+     180,
+     232,
+     188
+    ]
+   },
+   "text": "The corridor ends in the east at the passage to map 204/1. Its door, _5of, is removed from the trim, so the way shows open. A traced line across the east end at u 230 is the edge of the data, not a wall: leave it open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gamemap-shapes",
+   "text": "The game map draws a plain circle and a short corridor to the east, and the trim removes neither. Removed are the dome, the corridor's ceiling, the wall tops, the upper part of the machine and the door: none is on the game map, and no floor people walk on lies on them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "24d780cf07617392e35ed7812c6bd1346f414fbf",
+    "frame.json": "67a390579b5c17b72d22f28e102c09ee1720c945",
+    "walkable.geojson": "3fb041cff52c23fcaf4c8484581b9eecba01b425"
+   },
+   "outputs": {
+    "trim.json": "eade9774e7d4004ab9c2b6e0f27cdb264166eaf9"
+   }
+  }
+ ]
+}

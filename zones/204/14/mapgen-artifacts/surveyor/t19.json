@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "chamber", "why": "the round chamber, its corridor and the doorway to map 204/1",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "h": 19, "why": "the dome, the corridor's ceiling, the wall tops and the upper part of the machine and the door; the floor lies at 15.6 to 16.0 everywhere"},
+           {"op": "notfloor", "box": [208, 176, 231, 192], "h": [17.2, 32], "why": "the tops of the low wall round the chamber and corridor, 3.5 yalms and more over the floor with no way up, and flat faces on the machine and the roof"}]}]}

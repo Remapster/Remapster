@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0ee2826ea3e28d1e9cc865d89f7215a0358a8566",
+    "features.geojson": "24d780cf07617392e35ed7812c6bd1346f414fbf",
+    "frame.json": "67a390579b5c17b72d22f28e102c09ee1720c945",
+    "trim.json": "eade9774e7d4004ab9c2b6e0f27cdb264166eaf9",
+    "walkable.geojson": "3fb041cff52c23fcaf4c8484581b9eecba01b425"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine",
+   "text": "The machine (mesh dupricater) in the middle of the chamber has no wall line: the floor runs on under it. The game map does not draw it. The two drops that svgq finish names at (866, 733) and (866, 739) are its foot. Its front is to the east. Whether it becomes a landmark is the decorator's choice.",
+   "applies_to": {
+    "box": [
+     852,
+     724,
+     872,
+     748
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "round-wall",
+   "text": "The chamber wall is one plain circle of 28 px radius, as on the game map. The pillars between the bays, about 1.5 yalms deep, and the low niches outside the wall are left out on purpose. The low step round the sunken middle, 0.4 yalm, has no line.",
+   "applies_to": {
+    "box": [
+     832,
+     704,
+     896,
+     768
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "neck",
+   "text": "The doorway between chamber and corridor is about 6.5 px wide in the data. Its wall lines stand 10 px apart so that about 7 px stay clear between the 3 px strokes.",
+   "applies_to": {
+    "box": [
+     888,
+     726,
+     898,
+     746
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "passage-east",
+   "text": "The walls step in by 2 px at door _5of and go on at the width of the passage to map 204/1. The clear way is 9 px, the width of the door. The floor past x 922 is context, drawn to x 980, where the way beyond meets a side way to the south. The game map draws a line across the way near x 938; it is left out, since people walk through.",
+   "applies_to": {
+    "box": [
+     914,
+     726,
+     982,
+     746
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "The game map draws the chamber and corridor a few px south and east of the data, and the corridor longer and with more steps. The drawing follows the data.",
+   "applies_to": {
+    "box": [
+     832,
+     704,
+     982,
+     770
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0ee2826ea3e28d1e9cc865d89f7215a0358a8566",
+    "features.geojson": "24d780cf07617392e35ed7812c6bd1346f414fbf",
+    "frame.json": "67a390579b5c17b72d22f28e102c09ee1720c945",
+    "trim.json": "eade9774e7d4004ab9c2b6e0f27cdb264166eaf9",
+    "walkable.geojson": "3fb041cff52c23fcaf4c8484581b9eecba01b425"
+   },
+   "outputs": {
+    "drawing.svg": "49ae017dd8c69031ba5a5613eaeb84cde748c4b5"
+   }
+  }
+ ]
+}

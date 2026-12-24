@@ -1,0 +1,191 @@
+{
+ "format": "remapster-findings/2",
+ "map": "204",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T20:26Z",
+   "reviewed": {
+    "204/1": "f19581358a2b60f2b27c764f40ee5867fbdf6b63",
+    "204/14": "2f232c97a8a200ff3dd2c9b587835ee82a7a61c0",
+    "204/15": "71f3183a4ad6563402ea9f796130c87abf0359ad"
+   },
+   "summary": "The three maps fit together: all three passages lie at the same place on both sides and are open, exit names agree, and no floor is missing or drawn on two maps. 204/15 looks drawn by another hand than 204/1 and 204/14: its round chambers are angular, its basins end differently, and it alone has pillars.",
+   "taken": 1,
+   "sent": {
+    "204/15": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T20:32Z",
+   "reviewed": {
+    "204/1": "f19581358a2b60f2b27c764f40ee5867fbdf6b63",
+    "204/14": "2f232c97a8a200ff3dd2c9b587835ee82a7a61c0",
+    "204/15": "4cd80f7c6ec10ca6d8cc6d0a7d201f32ac6cb3a9"
+   },
+   "summary": "The three maps now look drawn by one hand: the chambers of 204/15 are round, its basins reach into the halls as on 204/1, and its pillars are gone. All three passages still line up and are open on both sides. Nothing is open.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "204/15",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    994,
+    994,
+    1054,
+    1054
+   ],
+   "ids": [
+    "wall-te5674",
+    "wall-tf498a",
+    "wall-10",
+    "wall-34",
+    "wall-33",
+    "wall-t0b5d3",
+    "wall-t12213",
+    "wall-11",
+    "wall-t6ab2c",
+    "wall-t48e36",
+    "wall-26",
+    "wall-36",
+    "wall-37",
+    "wall-40",
+    "wall-ta0f4d",
+    "wall-tac599",
+    "wall-t09da6",
+    "wall-ta450a",
+    "wall-td721f",
+    "wall-35",
+    "wall-t09c09",
+    "wall-t51c5b",
+    "wall-tdbc30"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The round chambers are angular here, round on 204/1 and 204/14",
+   "text": "Every chamber on this map is drawn as a polygon of straight pieces 10 to 13 px long, so its corners show at normal size. The same kind of chamber, with the same radius of 28 px, is a true circle on 204/1 (arcs, A28 28) and on 204/14, and the game map of 204/15 draws circles too. A player who walks from one map to the next sees two hands (Z-01). Right: the chamber parts of these walls as arcs of radius 28 about the chambers' centres, as on 204/1, with the floor's edge along them. The centres are (1024, 576), (960, 640), (1088, 640), (768, 704), (800, 800), (704, 1024), (1024, 1024) and (1152, 896). The round bays of the great hall (F-6 to H-7) need the same: on 204/1 the bays of the large halls are arcs. Corridors, openings and the straight sides of the great hall stay as they are. Also in: F-5, F-6, G-6, G-7, H-4, H-5, H-6, I-5, I-7, F-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All eight chambers and the bays of the great hall are round, as on 204/1 and 204/14; every corridor still opens into its chamber."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "204/15",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1034,
+    1034,
+    1070,
+    1070
+   ],
+   "ids": [
+    "wall-48",
+    "wall-49",
+    "wall-50"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sunken basins stop at the chamber wall, on 204/1 they reach into the hall",
+   "text": "The three green basins (northwest at 748, 684; northeast at 1044, 684; southeast at 1044, 1044) end in a straight line on the chamber's wall. On 204/1 all eight have a rounded inner end that reaches about 8 px into the hall, with the wall line round it. The data has the same model on both maps, with that inner end (compare the walkable floor and the texture at 1044, 1044 on both maps). One drawing for one landmark (Z-01): draw the inner end here as on 204/1, for example its wall-42 with the hall's wall round the tip. The decorator's fills water.basin-nw, water.basin-ne and water.basin-se then have to follow the new outline.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three basins have a round inner end that reaches into the hall, with the wall line round it and the green up to it. The end is a little rounder than the cut corners on 204/1; at normal size they look the same."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "204/15",
+   "role": "decorator",
+   "cell": "G-6",
+   "box": [
+    890,
+    730,
+    1036,
+    838
+   ],
+   "ids": [
+    "pillar.hall-1",
+    "pillar.hall-2",
+    "pillar.hall-3",
+    "pillar.hall-4",
+    "pillar.hall-5",
+    "pillar.hall-6",
+    "pillar.hall-7",
+    "pillar.hall-8",
+    "pillar.hall-9",
+    "pillar.hall-10",
+    "pillar.southwest",
+    "pillar.east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Pillars are drawn here and on no other map of the zone",
+   "text": "This map has twelve small circles for pillars. The large halls of 204/1 have the same pillars and stumps in the data (3D at 1088, 896 and 1152, 896 in I-7, and at 856, 1232 in G-10), and none is drawn there. No game map of the zone shows any. The two maps should have one level of detail (Z-01), and what is shown comes from the game map (M-03), so the simplest is to leave out these twelve circles. Also in: E-8, H-6, I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "None of the twelve circles is left; the halls are plain floor, as on 204/1."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "204/1",
+  "204/14",
+  "204/15"
+ ]
+}
