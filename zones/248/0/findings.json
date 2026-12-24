@@ -46,6 +46,53 @@
     "N-13": "the game map's shapes here are its compass, which the style guide lists as not built yet; right to leave out, nothing missing"
    },
    "summary": "The map is sound: every way, stair, door and exit agrees with the data and the game map, and all names and landmarks of the game map are in place. What is left is small: a paper fill hides the floor of the inn's closed wing, and at both ends of the shore line the sea shows a pale spot and the line is cut off square."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T04:22Z",
+   "reviewed": {
+    "decor.svg": "01dbe0a81ffd2743bb84e4c52edcb7ff919d0b23",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "labels.json": "6c29f9cf83d11871dfbd5ab27cab17f44a33b8ea",
+    "map.svg": "e2fdfb0bf5ce1b72e1b0c4840e6038da42efb216"
+   },
+   "coverage": {
+    "H-6": "road runs out north under a soft fade, cliff lines taper to points, arrow starts past the road end",
+    "I-6": "east side of the road and its outer cliff fade and taper as they should",
+    "H-7": "road widens to the gate, west fence piece joins the wall, opening clear",
+    "I-7": "guard house is a gold shape, east fence piece ends on it; Main Gate label stands clear",
+    "F-8": "land outside the cliff; palm and the name lines clear, upper cliff joins the terrace corner",
+    "G-8": "cliff lines smooth; the two guild leaders cross them, as on the game map",
+    "F-9": "Mayors Residence is gold with the notch and square west end of the game map; its leader ends inside it",
+    "G-9": "round end of the Residence matches the game map, west stairs run between their ledges, ways open",
+    "H-8": "stairs below the gate faint and across the climb, terrace edges smooth; the weavers leader crosses the cliffs as on the game map",
+    "H-9": "guild houses and bridge are one gold shape as on the game map; street stairs run on both sides of the bridge",
+    "I-8": "inn is one gold shape with its north wing, round west end over the stair edge, stairs beside it open",
+    "I-9": "south wing round and gold, shed of the pen gold, both stairs clear between their ledges",
+    "J-8": "square east end of the inn as on the game map, floor runs round it to the cliff, leader ends in the gold",
+    "J-9": "terrace edge smooth and closed, inn wall clear of it, palm stands on the land outside",
+    "D-11": "shore line and sea now fade out together, no pale spot and no square end",
+    "E-11": "shore line smooth, sea meets it cleanly",
+    "F-10": "small shed is gold and sits on the cliff line as on the game map, shore smooth",
+    "G-10": "both short quay stairs lie between their ledges and stay open, quay edge meets the cliff",
+    "F-11": "shore line smooth, plain sea below",
+    "H-10": "harbour edge closed, boat on the water with paper inside, pier open to the quay",
+    "I-10": "Sea Travel Agency gold with its side pieces; doors _6wx and _6wy are gates in a thin rope fence that needs no line",
+    "H-11": "pier fades out on the way to the ferry, no ferry hold drawn, as wanted",
+    "I-11": "shore line leaves the quay cleanly, plain sea",
+    "J-10": "palms on the land, agency leader level and clear of the shore",
+    "K-10": "agency label clear of the shore line, which starts to fade in the east",
+    "J-11": "sea meets the shore line cleanly",
+    "K-11": "sea begins its soft fade toward the end of the shore, no spot",
+    "L-10": "shore line now fades to nothing with the water, no square end; label clear of it",
+    "L-11": "sea fades evenly into the paper past the end of the shore, no pale spot",
+    "N-13": "plain sea; the game map has only its compass there, which is not built yet, so nothing is missing"
+   },
+   "remarks": {
+    "decorator:gold-buildings": "followed"
+   },
+   "summary": "The map is sound. The houses the game map fills with gold are now gold shapes that match it in place and outline, and every way beside them stays open. The shore line and the sea now fade out softly at both ends. No new findings, and the three open ones are fixed."
   }
  ],
  "findings": [
@@ -64,7 +111,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "paper fill hides the floor of the inn's closed wing",
@@ -89,6 +136,13 @@
       "inn-counter",
       "inn"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "inn-closed-wing is gone; the whole inn, north wing included, is one gold shape as on the game map, so no hole shows in the terrace"
     }
    ]
   },
@@ -109,7 +163,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "pale spots in the sea at both ends of the shore line",
@@ -121,6 +175,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "looked at D-11 and L-10, L-11: the sea fades evenly into the paper past both ends of the shore line, with no pale spot left inside the water"
     }
    ]
   },
@@ -140,7 +201,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the shore line is cut off square at both ends",
@@ -152,6 +213,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-4 and wall-6 now fade to nothing at 524,1383 and 1536,1342; neither is cut off square"
     }
    ]
   }
