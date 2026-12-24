@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (land 0.987, gorge 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys-gorge",
+   "text": "The gorge of Zeikt Creek has two storeys. The trim land shows the land above it, at about -50 to -40 yalms; the trim gorge shows the banks at its foot, at about -99, which run on under the overhanging land. Together they show all of it. Water runs between the two lower banks.",
+   "applies_to": {
+    "box": [
+     105,
+     222,
+     217,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "timber-bridge",
+   "text": "The timber bridge at (180, 244) crosses the gorge at the height of the land. The game map draws it. It stands in land; gorge removes it, because the lower banks run under it. The cover report lists a patch at 719,982 px as a crossing nobody reaches with nothing drawn there: it lies beside this bridge, not on it, and no trim can show it.",
+   "applies_to": {
+    "box": [
+     175,
+     240,
+     186,
+     249
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "low-bridge",
+   "text": "The bridge at (144, 252) is another one: it lies at the foot of the gorge, at about -99 yalms, and joins the two lower banks. It is not a way across at the height of the land.",
+   "applies_to": {
+    "box": [
+     141,
+     248,
+     146,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "waterfall-cave",
+   "text": "A cave starts behind the waterfall Drachenfall at (205, 235) and runs to a chamber at (208, 227), at about -98 to -95 yalms. It lies wholly under the high land, so only gorge shows it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     204,
+     224,
+     216,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "dangruf-exit",
+   "text": "The exit to Dangruf Wadi is the south tunnel at the west end of the gorge floor, near (108, 266), not on the land above it. The north tunnel at (108, 252) has no exit in the data and counts as mostly unreached.",
+   "applies_to": {
+    "box": [
+     104,
+     250,
+     113,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cave-mouths",
+   "text": "In land the rock is cut away over four short tunnels: two to Oldton Movalpolis, one to the Palborough Mines, and the gate to Port Bastok, where the arch goes too. The straight-edged white boxes round them are the edges of my cut, not walls. The game map draws no gate or tunnel there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "broken-cliff-lines",
+   "text": "The long cliff from about (205, 236) to (188, 298) divides the low land in the west from the high land in the east, about 40 yalms. Its preview line is broken into short pieces, and so are the lines round the hills at (216, 264) and (252, 282). waist_yalm 0.5 and 2 and reach_yalm 5 gave more loose ends, so the settings stay at their defaults. Join these lines by eye from the heights.",
+   "applies_to": {
+    "box": [
+     185,
+     232,
+     265,
+     305
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "terrain-edges",
+   "text": "The straight, square lines far outside the floor in the preview are the ends of the terrain blocks, not walls of the way.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   },
+   "outputs": {
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64"
+   }
+  }
+ ]
+}

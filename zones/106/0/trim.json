@@ -1,0 +1,87 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "land",
+   "why": "the whole land with its banks, bridges and the river ledges, seen from above",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      337,
+      179.5,
+      343.5,
+      183.5
+     ],
+     "why": "the rock roof over the cave mouth to Oldton Movalpolis, west"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      361,
+      187.5,
+      367.5,
+      191.5
+     ],
+     "why": "the rock roof over the cave mouth to Oldton Movalpolis, east"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      345,
+      91.5,
+      351.5,
+      95.5
+     ],
+     "why": "the rock roof over the cave mouth to the Palborough Mines"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      377.5,
+      265.5,
+      382,
+      273
+     ],
+     "why": "the gate arch and rock over the way to Port Bastok"
+    }
+   ]
+  },
+  {
+   "name": "gorge",
+   "why": "the banks at the foot of the gorge, the low bridge at (144, 252), the cave behind the waterfall and the side tunnels at the west end",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      105,
+      222,
+      217,
+      270
+     ],
+     "h": [
+      -101,
+      -90
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the overhanging banks, the timber bridge at (180, 244), the cave roof behind the waterfall and the land above the gorge floor"
+    }
+   ]
+  }
+ ]
+}
