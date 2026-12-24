@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "234/0",
- "next_id": 15,
+ "next_id": 16,
  "rounds": [
   {
    "loop": 1,
@@ -188,6 +188,67 @@
     "J-10": "stable's south room closed, its leader short and through one corner and the cliff only; clean"
    },
    "summary": "The town reads well and follows the game map: all exits are open, every place that is walked can be reached, all shop doors are open and every name is there. Ore Street's ramp, stair, bridges and walkways fit both height layers. Five small blemishes are left: the ramp's two towers, one tone for both levels of Ore Street, and the Ore Street, South Gate and South Auction House labels."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-24T03:41Z",
+   "reviewed": {
+    "decor.svg": "03ad84046c031a94f018f5ed43e7f04bfc783e8f",
+    "drawing.svg": "2f187f0001c69f109bde73efded45640f149b975",
+    "labels.json": "4479813f60490436e6506eb70e538de8a5fe2f9d",
+    "map.svg": "40658a49e366740e7382387c61ac37b6faccd90d"
+   },
+   "coverage": {
+    "D-3": "only the tapered tip of the north-west cliff line wall-34",
+    "D-4": "cliff line wall-34 runs down as on the game map, tapers at its open end",
+    "F-4": "Bastok Markets exit open, short way fades, arrow starts at its end",
+    "F-5": "exit square with its ramp shading from low to main in steps, walls join, block north of the Depot in gold",
+    "G-5": "corner of the square and gold block-north, both clean",
+    "D-5": "cliff wall-34 only, soft and uneven as it should be",
+    "E-5": "cliff wall-34 goes on to the exit square, follows the game map",
+    "D-6": "north edge of the Zeruhn yard and the top of timber deck P10 with its stair lines",
+    "E-6": "knob north of the yard, its ledge wall-tcd0f4 tapers into the yard as on the game map; shed starts at the right",
+    "H-5": "inn row in gold in the shape of the game map; door _6i0 rightly hidden by R-06",
+    "I-5": "roof line of the gold row steps down as on the game map",
+    "H-6": "ramp, towers, bridge and trench fit both height layers, ways past both towers open; the Deegis and Boytz leaders cross the trench lines on the game map's own course, accepted",
+    "I-6": "trench bend dashed under the walkway, stairwell hidden under gold, passage dashed",
+    "F-6": "ramp foot shaded in steps, gold block and shed as on the game map, dashes only under the gallery",
+    "G-6": "gallery over the street at half opacity as F-03 asks; deck P8 open at its stair",
+    "F-7": "soft change from yard earth to paving, Depot front and channel edge join",
+    "G-7": "dry channel has a line on each side, matches the game map",
+    "J-6": "walkway whole, trench under its bridge dashed; Ore Street name clear on the gold",
+    "K-6": "walkway ends at the guild, gold shapes as on the game map",
+    "J-7": "trench, bridge and landing fit the heights; doors _6i6 and _6is are hidden in gold by R-06",
+    "K-7": "sunken yard and guild clear, leader short; door _6ia rightly not shown",
+    "C-7": "Zeruhn Mines arrow starts where the short faint way ends, label clear",
+    "D-7": "way up to Zeruhn Mines open; the bank between the upper ground and the ramp has no line",
+    "E-7": "yard floor, gold mound north, ledge tapers at the ramp foot",
+    "D-8": "yard edge meets the mound's fence, clean",
+    "E-8": "both gold mounds as on the game map, closed on purpose; timber deck P9 open at its stair",
+    "H-7": "armour block and lane into Ore Street open at the south, terrace edge follows the heights",
+    "I-7": "lower street dead ends and cellar block fit the heights; covered trench corner dashed",
+    "H-8": "auction terrace with gold roof, steps faint and open; the auction leader crosses the terrace edge on the game map's course, accepted",
+    "I-8": "east half of the auction house mirrors the west, steps open",
+    "F-8": "Depot whole in gold with its dashed covered way, both mouths open, name clear",
+    "G-8": "yard east of the Depot closed by its parapet as on the game map; the auction leader does not touch it",
+    "F-9": "lane ends where the reached floor ends, annex joins the cliff line",
+    "G-9": "yard corner and cliff join the street wall; the auction leader crosses two lines here",
+    "J-8": "gold shop block and square edge follow the game map",
+    "K-8": "Mog Court entry open, plinth a clean rectangle, low steps faint",
+    "J-9": "stable yard, gold stable and round tower as on the game map, passage beside it a dead end in the data too",
+    "K-9": "south wall of the Mog Court and cliff lines join",
+    "L-8": "three narrow Mog House doors open, blue arrow and name clear; the gold row ends at x 1504 where the game map fades it",
+    "L-9": "court corner and cliff wall-40 as on the game map",
+    "M-9": "only the tapered end of cliff wall-40",
+    "E-9": "south rim of the yard, natural line; South Auction House name stands clear below",
+    "H-9": "gate terrace steps faint, square open, west wall joins the cliff",
+    "I-9": "steps turn the corner as in the texture; stable yard open at the north",
+    "H-10": "South Gate open between two gold towers, name clear of the road, arrow starts below it",
+    "I-10": "south wall, stable and cliff wall-39 as on the game map",
+    "J-10": "stable leader crosses its own outline and the cliff line only, name clear"
+   },
+   "summary": "The town reads well and follows the game map: exits are open, Ore Street's ramp, trench, bridges and walkways fit both height layers, and every building and name is there. One fault is left: the steep bank between the ground before the Zeruhn Mines and the ramp up to it has no line, so the map shows a step across that people cannot take."
   }
  ],
  "findings": [
@@ -875,6 +936,37 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "role": "cartographer",
+   "cell": "D-7/d3",
+   "box": [
+    528,
+    896,
+    558,
+    940
+   ],
+   "ids": [
+    "wall-t986b7",
+    "floor-7"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The bank beside the ramp to Zeruhn Mines has no line",
+   "text": "The ground before the mine (about 8.2 yalm) falls to the ramp beside it over a steep dark rock bank: 7.8 to 4.9 at y 908, 7.8 to 3.9 at y 916, 7.8 to 2.9 at y 926 (measure.py profile, trim street), each within 2 yalm. The texture shows the rock, the walkable floor has gaps along it, and the game map draws a line there. The map shows one open floor, so a player would think they can step across. Right (W-05): one natural line along the bank, about 538,906 to 544,917 to 548,927, joining wall-t986b7 near 554,934. Leave the ground north of about y 902 open: there the bank is low and people walk round it onto the ramp.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

@@ -1,0 +1,56 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "03ad84046c031a94f018f5ed43e7f04bfc783e8f",
+      "drawing.svg": "2f187f0001c69f109bde73efded45640f149b975",
+      "labels.json": "4479813f60490436e6506eb70e538de8a5fe2f9d",
+      "map.svg": "40658a49e366740e7382387c61ac37b6faccd90d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F015",
+       "role": "cartographer",
+       "cell": "D-7/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The bank beside the ramp to Zeruhn Mines has no line"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}
