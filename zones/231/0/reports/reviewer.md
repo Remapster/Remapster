@@ -1,9 +1,10 @@
-# Review 1, map 231/0
+# Review r1 of 231/0, Northern San d'Oria
 
-Nothing worse than low. Unsure of:
+All five findings for the cartographer and the decorator are fixed. Nothing open is for them; four findings for compose are left, one medium (F021) and three low.
 
-- Parade Ground: the preview has no Crimson Pro and falls back to a wider font, so the kerb through the last letter may not show in the real one. Judged low for that reason.
-- The south court of Laborman's Way is entered only under the gallery bar, whose edges are solid as on the game's map. reach calls it an island; the lower texture shows the way and the stair.
-- The north end of the drawbridge is open for the chateau gate; the game's map closes it with a line. Left as the cartographer explains.
-- Cathedral: the outlines of rooms 359 to 361 over the gold are dense where cellar, hall and upper room cross. Right by the rules for stacked rooms.
-- The drops report lists mostly upper-layer roofs, tree crowns and wall tops. The tallest entries and those near the streets were compared with the pictures; the lower ones were not gone through one by one.
+Unsure of:
+
+- **Rooms without floor colour (F021).** The style guide's sheet shows floor in a room, the role guides ask for an outline only. An editor should say which is meant.
+- **Tone.** Setting the lowest height to -30 makes the yards read as lower, but brings small patches of another tone at the Blacksmiths' Guild and Ranperre Gate. I think the gain is worth it.
+- **Parade Ground.** The two kerbs beside the road pause behind the label. I accept it; an editor may prefer whole kerbs and a smaller name.
+- **Watchtower.** The data leads that exit to West Ronfaure; the label has the game map's name.

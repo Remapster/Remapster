@@ -1,21 +1,29 @@
-# Northern San d'Oria, 231/0: survey, round 1
+# Northern San d'Oria (231/0), surveyor, r0
 
-## Layers
-- `street`: streets, squares, the galleries and guild halls of Laborman's Way, ground floors. One cut, 3 yalms over the floor.
-- `lower`: the court of Laborman's Way under its galleries, workshops 349 and 352 (-12), the cathedral's cellar 360. Needed because walked floor lies over all of these. A second cut at -3.5 clears what stands above them elsewhere.
-- `upper`: the cathedral's floors at 6.5 to 11 and room 361, which lie over the nave's entrance hall and room 360.
+The cover passes: 98.6 % of all floor shows in some trim (street 98.7 %, lower 98.8 %, gallery 98.7 % of their targets).
 
-## Marked as no floor
-- The ceiling over room 361 (about 17).
-- The moat's bed under the bridge to the Residential Area (-8) and the channel's bed under the blacksmiths' hall (-20): water.
+## Trims
 
-## Cover
-Passes: street 99.1%, lower 98.7%, upper 99.0%, all floor 98.0%. The last is close to the limit. What is missing is mostly thin: floor under the consulates' entrances and the furniture shop, wall tops, and chimney and roof ledges on the guilds. Rooms 350 (94.2%) and 351 (94.8%) are the only ones under 95%.
+- **street**: the street, the Parade Ground, the plank walks of Laborman's Way, the ground floor of the Cathedral and the rooms on this level. Roofs go 3 yalms over the floor; the Cathedral is cut at 3.5.
+- **lower**: Laborman's Way cut at -4.3, for the stone yards under the plank walks and the two lower guild halls; the Cathedral cut at -1, for its basement.
+- **gallery**: the Cathedral cut at 14.5, for the gallery, the stairs to it and the room at the top.
 
-## Notes and findings
-None open. The history in findings.json is about an older drawing.
+Three are needed because the Cathedral has three storeys of floor above one another. Outside their own part, lower and gallery look like street.
+
+Marked as not floor: the ceiling panels of the Cathedral's top room, and its cornices, statues and roofs over 12 yalms.
+
+## Not shown
+
+- Ground under the raised floors of the Consulate of Windurst and Justi's Furniture, and water under the bridge to the Residential Area and under the blacksmiths' lower hall.
+- Roof and wall tops the data counts as floor, but where nothing is drawn.
+- The Cathedral's roof, which the game map draws as a gold cross: floor lies under it.
+
+## Remarks and findings
+
+None were open.
 
 ## Unsure
-- The moat's bed is water (seen in 3D, below the railings). The channel's bed under the blacksmiths' hall was not seen in 3D: it is taken as water from its height (-20) and the brief.
-- `lower` and `upper` still show parts of the rest of the town, which bring wall lines nobody needs.
-- Whether the ledges on the guild roofs that the data counts as floor can be reached. They are left in the count.
+
+- Rooms 350 and 351 show at 94 and 95 %; a wall covers a strip at their edge.
+- In the lower trim, stairs of Laborman's Way are cut off at -4.3. They are whole in the street trim.
+- Whether the Cathedral's basement and gallery should both be drawn over its ground floor, or some of it only as rooms, is left to the cartographer.

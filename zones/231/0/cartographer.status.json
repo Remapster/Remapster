@@ -5,31 +5,105 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
     "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-    "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
-    "trim.json": "72c581bce400710d82255c1618f5a0aaf112bac6",
-    "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "south-court-way",
-   "text": "The south court of Laborman's Way (height -12) is entered from the north court under the gallery bar at y 602 to 627; the stair from the walk at -6 also comes down under that bar, at its east end. The bar's two edges are solid lines, as on the game's map, so reach lists the court as an island. It is not cut off.",
+   "id": "cathedral-gold",
+   "text": "The Cathedral is gold on the game map, so rooms 359 and 360 have no outline (R-06). Only plain floor lies under it, and the two walls of the approach end open at 1552,880 and 1582,901: the gold shape must cover that floor and meet both ends. Its doors _6fa, _6fb and _6fc show no opening on purpose.",
    "applies_to": {
     "box": [
-     666,
+     1460,
+     700,
+     1760,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "chimney-plinths",
+   "text": "Four small gold buildings of the game map stand beside the guild landings, at about 746,343, 688,400, 680,660 and 680,736. The drawing leaves plain floor there: they need their gold shapes to make sense. Since the lowest height is set to -30, their plinths show as lighter patches in the darker yards: the gold should cover them as far as it can.",
+   "applies_to": {
+    "box": [
+     660,
+     320,
+     770,
+     760
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "guild-lower-halls",
+   "text": "Rooms 349 and 352 lie at -12, partly under the street at 0 to -4. The part under the street is dashed on walls-hidden, so that no solid line crosses the way. The solid street wall runs over their doors _6f1 and _6f4: the doors are below it and open into the dashed hall, so the report of a wall through them is expected.",
+   "applies_to": {
+    "box": [
+     590,
+     330,
+     690,
+     780
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "yard-under-walk",
+   "text": "The south yard of Laborman's Way (-12) is reached from the north yard under the plank walk at y 602-627, between the dashed lines. svgq reach calls it an island because the walk's edges are closed above it.",
+   "applies_to": {
+    "box": [
+     664,
      600,
-     808,
+     810,
      770
     ]
    },
@@ -39,33 +113,14 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "guild-stack",
-   "text": "The guild workshops 349 and 352 lie at -12 under the galleries and halls: their outlines cross the hall and gallery walls above, and doors _6f1 and _6f4 open on the lower storey only. The dashed lines are the sides of the passages from the courts to the lower halls.",
+   "id": "landing-door",
+   "text": "The exit to Carpenter's Landing is a door at yard level (-12) in the wall under the stairs, seen in 3D. The gap at 813,597 is that door, not a way onto the stairs. Nothing is drawn past it, as the stairs lie over it.",
    "applies_to": {
     "box": [
-     573,
-     281,
-     722,
-     778
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "landing-exit",
-   "text": "The exit to Carpenter's Landing is a small door at court height under the stair: the stair's side wall is open there from (818,590) to (808,600). Nothing is drawn beyond it, the stair lies over it.",
-   "applies_to": {
-    "box": [
-     800,
+     795,
      580,
      830,
      612
@@ -77,17 +132,74 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "statue-plinths",
-   "text": "The two closed diamonds beside the carpenters' stairs are raised statue plinths, and the two yards west of the channel in the south court hold statues too. The game's map fills them gold. They need a landmark to make sense.",
+   "id": "inn-inner-door",
+   "text": "Door _6fd is inside the Phoenix Perch Inn, between its hall and a bedroom. The inn has one outline with both, as on the game map, so that door has no gap.",
    "applies_to": {
     "box": [
-     666,
-     320,
-     762,
-     756
+     700,
+     995,
+     810,
+     1086
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "moat-railing",
+   "text": "The outer line of the moat follows its railing, as on the game map. The data's water runs on past it in boxes: end the water at the line. The black water south-west of the bridge at 1408-1510,1184-1280 is not on the game map and has no line.",
+   "applies_to": {
+    "box": [
+     1011,
+     570,
+     1800,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "chateau-end",
+   "text": "The drawbridge runs on past its north end (y 724) in a short faint piece, 1203-1229,692-724: the way to the Chateau d'Oraguille, where the data ends. It is no exit in the brief, but the game map names it.",
+   "applies_to": {
+    "box": [
+     1190,
+     690,
+     1242,
+     800
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs seen: 576-598,947-998; 627-666,912-934; 576-600,858-896; 666-691,499-523 and 562-588; 691-738,525-563; 640-664,653-680 and 717-743; the same pair turned at the Carpenters' Guild, about 665,382 and 718,335; 758-800,612-651; 757-803,742-785; 803-845,540-582; 801-845,582-627; inn 786-806,990-1010; furniture shop 868-893,1046-1056; approach to the Cathedral about 1462,993; consulate doors.",
+   "applies_to": {
+    "box": [
+     560,
+     280,
+     1500,
+     1210
     ]
    },
    "for": [
@@ -95,129 +207,56 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "cathedral-wings",
-   "text": "The outer lines round the cathedral are the building's outside, as on the game's map. Between them and the hall is solid building, not water and not floor: it wants the building fill. Room 360 is the cellar and room 361 the upper room, both over or under the nave. The galleries at 6.5 are left out, they lie over the hall.",
+   "id": "kerbs",
+   "text": "The kerbs between lawn and road, which the game map draws, are not in walls: the floor colour changes there. The fountain and the flower beds have plain floor under them.",
    "applies_to": {
     "box": [
-     1467,
-     720,
-     1738,
-     995
+     690,
+     860,
+     1500,
+     1310
     ]
    },
    "for": [
-    "decorator",
-    "reviewer"
+    "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "moat-shores",
-   "text": "The far shores of the moat, the pool and the channel run along the outer walls in the texture, not along the edge of the data's water, which is a box past them. Clip the water to the walls.",
-   "applies_to": {
-    "box": [
-     819,
-     384,
-     1792,
-     1190
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "lawns",
-   "text": "The game's map draws faint lines round the lawns, paths and the fountain's square. They are kerbs far under the climb, so the floorplan leaves them out. The fountain has floor under it.",
-   "applies_to": {
-    "box": [
-     691,
-     896,
-     1485,
-     1303
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "chateau-gate",
-   "text": "The north end of the drawbridge is a gate to Chateau d'Oraguille that the brief does not list as an exit. Its end at y 723 is left open.",
-   "applies_to": {
-    "box": [
-     1190,
-     723,
-     1242,
-     896
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "residential-end",
-   "text": "The Residential Way ends open at the zone line. The data's floor beyond it is left out on purpose: nothing goes past a residential exit.",
-   "applies_to": {
-    "box": [
-     1614,
-     1194,
-     1728,
-     1408
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "inn-back-room",
-   "text": "Door _6fd is inside room 353, between the inn's front and back room. The room has one outline, so no line stands at that door.",
-   "applies_to": {
-    "sub_area": "353"
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
     "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-    "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
-    "trim.json": "72c581bce400710d82255c1618f5a0aaf112bac6",
-    "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
    },
    "outputs": {
-    "drawing.svg": "c337c4491ce8dfbe2f631d78bda2dc567cf96bf9"
+    "drawing.svg": "49ce9b7cecd5694b52b95b06afd4c9139b17eb88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+   },
+   "outputs": {
+    "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a"
    }
   }
  ]

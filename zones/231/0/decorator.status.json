@@ -5,51 +5,51 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "c337c4491ce8dfbe2f631d78bda2dc567cf96bf9",
-    "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
+    "drawing.svg": "49ce9b7cecd5694b52b95b06afd4c9139b17eb88",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
     "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-    "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
-    "trim.json": "72c581bce400710d82255c1618f5a0aaf112bac6",
-    "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "cathedral-gold-over-hall",
-   "text": "The game's map fills the whole cathedral cross gold, the walked hall too, and so does the decor. The fill covers the floorplan's walls and the outlines of rooms 359 to 361, so the decor repeats those same lines on top; the entrance stays open. If the cathedral's lines move, these repeats must move with them. decor-check lists the fills on walls for this reason.",
-   "applies_to": {
-    "box": [
-     1467,
-     720,
-     1738,
-     995
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "chateau-no-zone-line",
-   "text": "The Chateau d'Oraguille label and its arrow come from the game's map. exits.json has no zone line there; the link to zone 233 comes from the zone marker at (1218, 728) in features.geojson.",
+   "id": "chateau-label",
+   "text": "The game map prints Chateau d'Oraguille with an arrow at the drawbridge's north end, but the brief has no exit there. The label exit.chateau is mine, from the game map, without a link.",
    "applies_to": {
     "box": [
      1100,
-     460,
+     470,
      1332,
-     725
+     730
     ]
    },
    "for": [
@@ -57,17 +57,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "landing-leader",
-   "text": "Carpenter's Landing has a leader and no arrow, as on the game's map, because the door is under the stair. The spelling is the zone's name; the game's map prints Carpenters' Landing. The generated '(Map #1)' line is left out: exits.json says its number is not resolved.",
+   "id": "watchtower-name",
+   "text": "exit.zone_line:z6f8 leads to West Ronfaure in the data; the game map prints Watchtower there in red. The label has the game map's name, as the earlier fix F006 had it, and tells it apart from the other exit to West Ronfaure. The link is unchanged.",
    "applies_to": {
     "box": [
-     818,
-     340,
-     1412,
-     602
+     60,
+     850,
+     460,
+     905
     ]
    },
    "for": [
@@ -75,16 +75,71 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "preview-font-wider",
-   "text": "The preview's letters are wider than the boxes svgq labels measures. In the preview Parade Ground reaches the wall and the kerb beside it; by the measured box it is clear of both.",
+   "id": "guild-leaders",
+   "text": "The outlines of rooms 350 and 351 stand inside the guild's street wall on every outer side, so a leader from outside crosses both the wall and the outline. Both leaders do so at a single spot.",
    "applies_to": {
     "box": [
-     1000,
-     970,
-     1192,
+     560,
+     280,
+     705,
+     730
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ranperre-box",
+   "text": "place.ranperre is reported as crossing the square's south-east wall. Only the empty lower right corner of its box does: the second line, Gate, is short, and the letters stand clear.",
+   "applies_to": {
+    "box": [
+     425,
+     960,
+     550,
+     1035
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "porch-wall-end",
+   "text": "The front of the Cathedral moved back to the game map's line (F024). wall-10 ends at 1552,880, 7 px short of it: running it on to 1557,875 would meet the front. Until then the edge of cathedral.pier-west closes the gap. The piers' fills touch the walls on purpose, as they stand against them.",
+   "applies_to": {
+    "box": [
+     1530,
+     860,
+     1600,
+     930
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "parade-kerbs",
+   "text": "The two kerbs beside the road to the drawbridge pause between y 960 and 1005 on purpose, to keep the label Parade Ground clear in its full size (F023).",
+   "applies_to": {
+    "box": [
+     1105,
+     955,
+     1330,
      1010
     ]
    },
@@ -93,61 +148,42 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "archway-dashed",
-   "text": "The two dashed lines across the garden path stand for the wall the game's map draws over it. The path runs through under it, so they are dashed, not solid.",
-   "applies_to": {
-    "box": [
-     970,
-     1009,
-     989,
-     1064
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "guild-side-wings",
-   "text": "The thin open outlines north of both guild halls are building parts the game's map draws. The data has no floor in them.",
-   "applies_to": {
-    "box": [
-     590,
-     268,
-     724,
-     670
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "c337c4491ce8dfbe2f631d78bda2dc567cf96bf9",
-    "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
+    "drawing.svg": "49ce9b7cecd5694b52b95b06afd4c9139b17eb88",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
     "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-    "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
-    "trim.json": "72c581bce400710d82255c1618f5a0aaf112bac6",
-    "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
    },
    "outputs": {
-    "decor.svg": "6b273ada032416dcdbab2f8cf99944a07880f812",
-    "labels.json": "1b08885b0f4859752473b196967f08160a65f043"
+    "decor.svg": "a8ad799b80de04e142e5a55e655e31b7d69cec31",
+    "labels.json": "22d2e1f1192a729c7022327c6e3621625886b206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+   },
+   "outputs": {
+    "decor.svg": "861943aec5b3fecee8df8a1097959d424f3a38be",
+    "labels.json": "8ab9b769d71b8c5e345eddcf98913399cf61c122"
    }
   }
  ]
