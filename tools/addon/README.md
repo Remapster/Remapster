@@ -43,7 +43,7 @@ A *floor* is a map of the old addon (`addons/remapster/metadata/zones/<zone>.jso
 - Travel is what takes you somewhere. The auction house, the guilds and the coalitions of Adoulin count as shops.
 - All other kinds are in `LEFT_OUT` of `kinds.py` with the reason, and the build lists them with their numbers. A kind that is in neither stops the build. So does an icon that does not exist.
 - Six kinds have no definition in the old addon, 122 markers, so it never showed them. All six stay out: `excavating` is gathering, `martello` is something that players repair, `geomantic_reservoir` and `geomagnetic_reservoir` give a geomancer spells, and `unity_arrival` and `voidwatch_arrival` are only the spots where a warp ends.
-- `geomagnetic_fount` was travel in the old addon and stays out too: it charges a key item once and takes nobody anywhere.
+- `geomagnetic_fount` is travel: a Proto-Waypoint sends you there, one way.
 - Where old markers have the kind of something else, an entry with `marker` and `zones` gives them their real one: the Dimensional Portals, the Ethereal Ingresses, the Trail Markings and the ways up in Apollyon. A marker with another layer of its own (one, the Echo Disseminator) is left out.
 - A marker of a way (`zone`, `map_*`, `drop_*`, `land_*`) that leads nowhere is the far end of a one-way passage and is left out.
 

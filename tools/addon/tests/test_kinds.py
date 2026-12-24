@@ -78,6 +78,11 @@ class AllZones(unittest.TestCase):
             for zone in e.get('zones', ()):
                 self.assertTrue(any(z == zone and kind and re.sub(r'_\d+$', '_N', kind) == key for z, _, kind in self.all), (key, zone))
 
+    def test_the_geomagnetic_founts(self):
+        founts = {z for z, a, kind in self.all if kind == 'geomagnetic_fount'}
+        self.assertEqual(founts, {5, 7, 11, 29, 100, 102, 104, 106, 108, 109, 115, 117, 119, 142, 143, 147, 149, 150, 151, 153, 159, 162, 176, 208})
+        self.assertEqual(self.kinds.shown['geomagnetic_fount'], {'icon': 'fount', 'layer': 'travel', 'name': 'Geomagnetic Fount'})
+
     def test_a_marker_with_a_name_of_its_own_keeps_it(self):
         named = {(a['tooltip'], self.kinds.shown[kind]['name'].replace('#', '')) for _, a, kind in self.all if kind and 'tooltip' in a}
         self.assertGreater(len(named), 10)

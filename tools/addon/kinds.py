@@ -23,8 +23,6 @@ LEFT_OUT = {kind: why for why, kinds in {
     'services that are neither travel nor a shop': 'colosseum field_manual gobbiebox grounds_tome inn moogle_nomad pit synergyfurnace',
     # It gives a geomancer spells; the old files spell it in two ways.
     'gives spells, takes nobody anywhere': 'geomagnetic_reservoir geomantic_reservoir',
-    # It charges a key item for the way to Adoulin, once.
-    'charges a key item, takes nobody anywhere': 'geomagnetic_fount',
     # From somewhere else: a player who stands here has nothing to look for.
     'only the spot where a warp ends': 'unity_arrival voidwatch_arrival',
 }.items() for kind in kinds.split()}
