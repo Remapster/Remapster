@@ -281,6 +281,78 @@
     "M-13": "only the compass of the game map lies here; it is not built yet (P-01), so the empty cell is right"
    },
    "summary": "The map has the game map's whole composition, and its walls, gold buildings, stairs, beds and labels are in place; both exits are reached. One fault misleads: the outlines of the embassy rooms, 9 yalms under the plaza, are solid lines on the open plaza, and one of them runs across the only way in from Upper Jeuno. The other findings are small blemishes."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-24T04:28Z",
+   "reviewed": {
+    "decor.svg": "be9e50e65cf7458776c717a771ed1742f3a4e942",
+    "drawing.svg": "5899f42bc90bcdde280f82714991d3e08965d0b6",
+    "labels.json": "a6be457c10a78ed961e07a08103ce037f1fe8f31",
+    "map.svg": "9792b891ad0229b2747c13a513e9bbe785eb3ab2"
+   },
+   "coverage": {
+    "H-4": "palace gold and rings unchanged; clean",
+    "I-4": "both outer rings and the palace corner; clean",
+    "H-5": "palace court, beds and way south unchanged; both lines of the arc still end on its east wall",
+    "I-5": "the arc is a smooth curve now; pillar and palace edge right",
+    "J-4": "both outer rings, unchanged; clean",
+    "J-5": "inner ring, and the arc now bends evenly through the corner; clean",
+    "F-5": "inner ring and north-west platform unchanged; clean",
+    "G-5": "pillar and platform unchanged; clean",
+    "F-6": "both west platforms unchanged; clean",
+    "G-6": "the oval's outer edge and rim are curves now, floor under them to the line; gold room closed by R-06",
+    "K-5": "both outer rings, unchanged; clean",
+    "J-6": "both lines of the arc read as curves; the joints left are too slight to see at map size",
+    "K-6": "inner ring and the arc, both smooth; clean",
+    "H-6": "hall north unchanged, _6r9 open; the oval's notches keep their corners and still meet the hall",
+    "I-6": "the oval's outer lines are smooth and keep their distance; gold east room rightly shut (R-06)",
+    "H-7": "gallery, sunk floor and the way south unchanged; clean",
+    "I-7": "south-east of the oval smooth, floor under it to the line; clean",
+    "K-7": "both lines of the arc smooth and evenly apart; clean",
+    "L-6": "outer rings unchanged; clean",
+    "L-7": "outer rings unchanged; clean",
+    "F-7": "west platform unchanged; clean",
+    "G-7": "south-west of the oval smooth now; pillar at its texture place; clean",
+    "F-8": "auction house unchanged, its leader ends in the gold; clean",
+    "G-8": "street, bed and stairs unchanged; the free end of wall-t234f1 is where people turn round it",
+    "J-7": "east platform unchanged, the arc smooth beside it; clean",
+    "J-8": "east platform unchanged; clean",
+    "K-8": "the arc's outermost bend is an even curve now; clean",
+    "H-8": "unchanged; the g of Quadrangle 1.8 px from the stairs stays accepted, the street is too narrow for more",
+    "I-8": "room 436 is dashed under the plaza now, so the street runs on openly past it",
+    "H-9": "lower court unchanged, all four ways open; clean",
+    "I-9": "rooms 435 and 436 and their passage dashed, door gaps kept; the plaza reads as open and the bridge as before; wall-tb0e7e ends free at the stair head",
+    "L-8": "outer rings unchanged; clean",
+    "K-9": "the arc smooth, the Windurst leader crosses it once; clean",
+    "L-9": "outer rings unchanged; clean",
+    "E-9": "slanted platform unchanged; clean",
+    "D-10": "outer rings unchanged; clean",
+    "E-10": "inner ring unchanged; clean",
+    "F-9": "lower auction court and slanted platform unchanged; clean",
+    "F-10": "the San d'Oria leader crosses the platform near its south-east end, cleanly, much as on the game map",
+    "G-9": "room 433 and its passage dashed, the San d'Oria dot stands clear in the room; its leader cuts across the beds at a slant and lies along none of their edges",
+    "G-10": "room 434 dashed under the plaza and solid only at its corner past the edge (floor-22); what reach lists there is that lower room under the plaza wall",
+    "J-9": "platform end, the arc smooth, the Windurst leader across it as on the game map",
+    "J-10": "both lines of the arc smooth, crossed once each by the Residential Area leader; clean",
+    "K-10": "inner ring and leaders unchanged; the arc smooth in the corner; clean",
+    "H-10": "room 431 dashed, so the way in from Upper Jeuno is open; the Bastok leader crosses that outline once and stays clear of the notch",
+    "I-10": "room 432 dashed, solid only at its corner past the plaza's edge (floor-21); lifts and blue arrow unchanged",
+    "H-11": "the arrow's tip still touches wall-16 (F014); the rest of the exit hall is right; Upper Jeuno on the grid line stays accepted",
+    "I-11": "the arc runs smoothly to the exit hall; clean",
+    "L-10": "outer ring, Windurst leader and label unchanged and clear; clean",
+    "K-11": "outer rings and the Residential Area leader unchanged; clean",
+    "E-11": "the San d'Oria leader bends just before the inner ring and crosses each ring once; clean",
+    "F-11": "inner ring with both western leaders, far apart; clean",
+    "F-12": "the Bastok leader's new course crosses the outer ring once; clean",
+    "G-12": "outer rings unchanged; the p of Upper Jeuno just past the grid line stays accepted",
+    "H-12": "outer rings unchanged; the J of Upper Jeuno just past the grid line stays accepted",
+    "J-11": "the arc's corner smooth, inner ring unchanged; clean",
+    "I-12": "outer rings unchanged; clean",
+    "J-12": "outer ring unchanged; clean"
+   },
+   "summary": "The three findings for the roles are fixed. The sunk embassy rooms are dashed under the plaza, so the way in from Upper Jeuno and the whole plaza read as open; the arc and the oval are smooth, and the embassy leaders end clearly in their rooms. Nothing new came up. Only the Upper Jeuno arrow, for compose, still touches the exit hall's south wall."
   }
  ],
  "findings": [
@@ -901,7 +973,7 @@
    ],
    "severity": "high",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Outlines of the sunk embassy rooms read as walls across the open plaza",
@@ -933,6 +1005,13 @@
       "floor-21",
       "floor-22"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six rooms and the three passages are dashed wherever the plaza covers them (wall-17 to wall-25), with their shape and door gaps kept; only the corners of rooms 432 and 434 past the plaza's edge are solid. The way in from Upper Jeuno and the east and west plaza read as open."
     }
    ]
   },
@@ -956,7 +1035,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The arc and the oval bend in visible corners beside the smooth outer rings",
@@ -985,6 +1064,13 @@
       "floor-1",
       "floor-2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both lines of the arc and the oval's outer edge and rim read as smooth curves beside the outer rings, with the same course and ends. The notches and the inner line keep their corners."
     }
    ]
   },
@@ -1004,7 +1090,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Two embassy leaders end or run against their room's outline",
@@ -1027,6 +1113,13 @@
       "embassy-sandoria",
       "embassy-bastok"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The San d'Oria dot stands clear in room 433 at (930, 1184), and the Bastok leader crosses the outline of room 431 once at (1043, 1287), away from the notch. Where svgq leaders still says the San d'Oria leader runs along the beds and the platform, it only crosses them at a slant."
     }
    ]
   },
@@ -1058,6 +1151,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the arrow's tip at y 1424 still meets wall-16 at y 1426, and its wings lie on the dashed sides of the way. It is for compose, so no role can fix it."
     }
    ]
   }

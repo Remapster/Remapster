@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -65,8 +65,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "be9e50e65cf7458776c717a771ed1742f3a4e942",
+      "drawing.svg": "5899f42bc90bcdde280f82714991d3e08965d0b6",
+      "labels.json": "a6be457c10a78ed961e07a08103ce037f1fe8f31",
+      "map.svg": "9792b891ad0229b2747c13a513e9bbe785eb3ab2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "H-11/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The Upper Jeuno arrow touches the exit hall's south wall"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+      "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+     },
+     "cartographer": {
+      "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+      "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+      "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+      "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+     },
+     "decorator": {
+      "drawing.svg": "5899f42bc90bcdde280f82714991d3e08965d0b6",
+      "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+      "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+      "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+      "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -79,6 +129,16 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 3 r0: open for the roles: 1 high, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }
