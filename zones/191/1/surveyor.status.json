@@ -1,0 +1,134 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (wadi 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, wadi, shows all walkable floor. The map has one level and no floor over other floor. The grey rock cut away is cave ceiling and hilltop nobody reaches; the game map draws none of it, and no shape the game map draws was removed.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "covered-stairway-west",
+   "text": "The built stairway tunnel between the chamber at E-7 and the way at F-4 lies wholly under rock and has straight, built sides. The game map draws it only as two faint lines: a covered way (E-08). It is walkable from end to end.",
+   "applies_to": {
+    "box": [
+     160,
+     138,
+     206,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "passages-to-14",
+   "text": "Three ways end where the data is cut, at the passages to 191/14: near (160, 344), (176, 376) and (192, 360). They are open ends, not walls. The first two are short built stairways, also under rock.",
+   "applies_to": {
+    "box": [
+     136,
+     324,
+     210,
+     384
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "north-gustaberg-way",
+   "text": "The tunnel in the north-east to North Gustaberg is walkable up to the exit at (355, 72), but the game map does not draw it. The floor east of the exit is the way past it.",
+   "applies_to": {
+    "box": [
+     324,
+     64,
+     384,
+     104
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stray-ground-pieces",
+   "text": "Five loose pieces of ground show in the pictures and are not part of the map: corners of chamber pieces behind the rock at (228, 180), (332, 236), (316, 260), and two bends of tunnel that lead nowhere at (308, 363) and (308, 388). Nobody reaches them, the game map does not draw them and the wall lines leave them out. Do not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "hot-pools",
+   "text": "The green pools are not in the brief's water list. Four large ones: about (264, 104), (168, 233), (184, 312), (264, 376). Six small ones: about (230, 149), (310, 213), (167, 309), (230, 309), (278, 373), (326, 405). A rock stands at the north-west side of each. The traced loop goes round pool and rock together, so the line between water and rock must come from the texture. The game map draws neither pools nor rocks.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rock-loops",
+   "text": "The many small loops inside the chambers are boulders and rocks standing on the floor. They are no walls of the chambers, and the game map draws none of them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   },
+   "outputs": {
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871"
+   }
+  }
+ ]
+}

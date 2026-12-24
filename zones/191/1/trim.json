@@ -1,0 +1,30 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "wadi",
+   "why": "the canyon floor, its caves and tunnels: one level, no floor over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings and overhangs over the caves and tunnels"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "ro_rob_fl1",
+      "ro_rob_fl2"
+     ],
+     "why": "the rocks beside the hot pools, part of the pool ground pieces; nobody walks under them, and the cut left white holes there"
+    }
+   ]
+  }
+ ]
+}
