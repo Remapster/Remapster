@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -57,8 +57,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "0d3bc1b5de2b7c4b13c7d2b19ae573d59a3cd49d",
+      "drawing.svg": "a5c83e65b09ab16dd62edeea93fec576ebadc2da",
+      "labels.json": "aa99b37f06be254f61bc6150824c250023b03764",
+      "map.svg": "dfb8346ecde94786bd13958a92aeb07b48d7f93d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The pier's east edge is drawn as a full wall"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast fades while the hill line beside it stays dark"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     },
+     "cartographer": {
+      "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     },
+     "decorator": {
+      "drawing.svg": "a5c83e65b09ab16dd62edeea93fec576ebadc2da",
+      "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -71,6 +129,16 @@
    "by": "reviewer",
    "at": "2026-12-24",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

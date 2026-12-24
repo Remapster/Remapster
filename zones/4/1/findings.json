@@ -37,6 +37,28 @@
     "H-11": "the coast wall-12 pales toward its end as in I-7: see that finding"
    },
    "summary": "The map follows the game map well: the paths, docks, tunnels, headlands and sea are all there, and every spot can be reached. One piece of ledge is missing at the north end of the terrace in G-6. The rest are blemishes in how compose draws the pier's east edge and the far coast."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T19:50Z",
+   "reviewed": {
+    "decor.svg": "0d3bc1b5de2b7c4b13c7d2b19ae573d59a3cd49d",
+    "drawing.svg": "a5c83e65b09ab16dd62edeea93fec576ebadc2da",
+    "labels.json": "aa99b37f06be254f61bc6150824c250023b03764",
+    "map.svg": "dfb8346ecde94786bd13958a92aeb07b48d7f93d"
+   },
+   "coverage": {
+    "F-6": "unchanged, tunnel and walls clean",
+    "G-6": "ledge-1 joins the north wall and ends at 913,771; the way between it and ledge-ta1ab9 is open",
+    "H-6": "unchanged, walls and leader clean",
+    "F-7": "unchanged, both ways round the rock open",
+    "G-7": "unchanged, walls and coast join",
+    "H-7": "the pier's east edge is still a full wall (F002), the rest is clean",
+    "I-7": "the coast still pales beside the dark hill line (F003), the rest is clean",
+    "J-7": "the coast is still very pale (F003), the rest is clean"
+   },
+   "summary": "The missing piece of the terrace's ledge in G-6 is drawn and right; nothing else on the map changed. Two low blemishes in how compose draws the pier's east edge and the far coast stay open."
   }
  ],
  "findings": [
@@ -55,7 +77,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north piece of the terrace's ledge has no line",
@@ -77,6 +99,13 @@
      "changed": [
       "ledge-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 runs from the north wall to 913,771, where the floor in the data has its gap, and the way from y 771 to 781 stays open"
     }
    ]
   },
@@ -107,6 +136,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "map.svg still shows wall-t6b3e1 as a dark, full-width wall, while the west side is a thin water edge"
     }
    ]
   },
@@ -138,6 +174,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-13 is still pale from about 1190,914 on, beside the dark wall-22; the end of wall-12 in H-11 did not change either"
     }
    ]
   }
