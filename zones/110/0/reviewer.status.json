@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "9c9113f38bf0ac2e9c017c57134a2a054e75b214",
+      "drawing.svg": "0b8b15f0b7de38195149de033009b89f654d93de",
+      "labels.json": "aea75ffdfbb4b9b835db7265b41412213b24659c",
+      "map.svg": "5174f04ecf7693cb76f86296ae3e8191a820de10"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-10/a3",
+       "severity": "high",
+       "category": "wrong",
+       "title": "ledge-tf6445 shuts the only way to Fountain of Partings and its exit"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-6/a3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Trees stand on the road and break it"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-11/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Height tone shows square-edged steps on open ground"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 low, sent back from the cartographer"
+  }
+ ]
+}
