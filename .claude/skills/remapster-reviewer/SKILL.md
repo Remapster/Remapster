@@ -37,13 +37,13 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 
 1. Read `round.json`, the feedback, the brief, the open findings and `gone.md` where there is one.
 2. Look at the whole map once, as a player who wants to find a way.
-3. Go through the cells. In r0 and r7, and in the first review of your session, every drawn cell. In the others, also in the one after a zone review, the changed cells (their neighbours are in the list), the spot of every open finding, and of every new remark and handoff. `START.md` lists them.
+3. Go through the cells. In the first review of a run, every drawn cell. In every later one, also in the one after a zone review, only the cells where the finished map changed since your last review, those next to them, and the spots of the open findings and new remarks. `START.md` lists them and says why each is there, or why every cell counts again. It also names the places of new handoffs: look there, or at any other cell, when you want to; mg does not ask for it.
    - `cells.py pictures` names a few larger pictures, 2 by 2 cells each, that show them all. Read `map.webp` of every one. When the map raises a question, open `sheet.webp` beside it (heights, texture, the game map) before you judge; mg counts only the map. If it says a picture FAILED, `./mgpy skill/cells.py blocks H-8` tries that one again; the others stay.
    - Read one picture per turn, and write its cells' words in `out/review-delta.json` at once. A picture you read before your context was compacted no longer counts: mg sends you back for it.
    - `./mgpy skill/cells.py --cells H-8` cuts `views/cells/H-8/`, the cell with its 8 neighbours (judge the middle one), with `roles.webp`, who drew what. `./mgpy skill/cells.py before H-8` draws the map as the last review saw it.
    - mg counts the pictures you Read, not what you list. A picture of the map counts for the cells it shows whole at zoom 4 or closer, up to six; a wider one only for its middle cell.
 4. Write each fault down as you see it, and a few words on every cell.
-5. Run reach, doors, labels, leaders and drops (`svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine.
+5. Run reach, doors, labels, leaders and drops (`svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine. A problem reach lists as meant has a handoff that says why: judge the reason.
 
 | to | command |
 |---|---|

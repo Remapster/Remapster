@@ -308,7 +308,7 @@ def cmd_list(a):
         out.append(r)
     totals = total(out)
     text = []
-    for r in out:
+    for r in sorted(out, key=lambda r: (r['status'] != 'unused', -r['length'])):    # what is not drawn first, the longest first
         b = Q.fmt_box(r['bounds']) if r['bounds'] else '-'
         by = f'  ({", ".join(r["carried_by"])})' if r['carried_by'] and r['carried_by'] != [r['id']] else ''
         if r['status'] == 'unused' and (r['old_pieces'] or r['joined_gone_in']):

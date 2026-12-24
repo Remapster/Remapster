@@ -1,0 +1,319 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the open land with its bridges, the rooms in the three towers and the gate tunnel to Windurst; the ground over the tower stairs stays",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      243.2,
+      100.2,
+      244.8,
+      107.9
+     ],
+     "h": [
+      25.25,
+      36.95
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      332.1,
+      235.2,
+      339.8,
+      236.8
+     ],
+     "h": [
+      1.25,
+      12.95
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      307.2,
+      348.1,
+      308.8,
+      355.8
+     ],
+     "h": [
+      5.25,
+      16.95
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_sal_w01_h",
+      "_sal_w02_h",
+      "_sal_w03_h",
+      "_sal_w04_h",
+      "_sal_w05_h",
+      "_win_w04l"
+     ],
+     "why": "trees, palms and grass over the field, and the treetops over the gate tunnel to Windurst"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240.8,
+      104.05,
+      247.2,
+      111.6
+     ],
+     "h": [
+      37.85,
+      43.25
+     ],
+     "why": "buttresses of the north tower (Outer Horutoto Ruins, H-3) and the housing of its stairs: stone one could stand on, no floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      328.4,
+      232.8,
+      335.95,
+      239.2
+     ],
+     "h": [
+      13.85,
+      19.25
+     ],
+     "why": "buttresses of the east tower (Inner Horutoto Ruins, J-7) and the housing of its stairs: stone one could stand on, no floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304.8,
+      344.4,
+      311.2,
+      351.95
+     ],
+     "h": [
+      17.85,
+      23.25
+     ],
+     "why": "buttresses of the south tower (Outer Horutoto Ruins, J-11) and the housing of its stairs: stone one could stand on, no floor"
+    },
+    {
+     "op": "cut",
+     "h": 38.5,
+     "box": [
+      240.8,
+      104.05,
+      247.2,
+      111.6
+     ],
+     "why": "the north tower (Outer Horutoto Ruins, H-3) above its foot: the room inside, its doorway and the top of its stairs are floor at field height"
+    },
+    {
+     "op": "cut",
+     "h": 14.5,
+     "box": [
+      328.4,
+      232.8,
+      335.95,
+      239.2
+     ],
+     "why": "the east tower (Inner Horutoto Ruins, J-7) above its foot: the room inside, its doorway and the top of its stairs are floor at field height"
+    },
+    {
+     "op": "cut",
+     "h": 18.5,
+     "box": [
+      304.8,
+      344.4,
+      311.2,
+      351.95
+     ],
+     "why": "the south tower (Outer Horutoto Ruins, J-11) above its foot: the room inside, its doorway and the top of its stairs are floor at field height"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      222,
+      358.9,
+      232,
+      362.9
+     ],
+     "why": "vault of the gate tunnel to Windurst Woods, over the way people walk"
+    }
+   ]
+  },
+  {
+   "name": "stairs",
+   "why": "the stairways from the three tower rooms down to the Horutoto Ruins, which run under the field",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      243.2,
+      100.2,
+      244.8,
+      107.9
+     ],
+     "h": [
+      25.25,
+      36.95
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      332.1,
+      235.2,
+      339.8,
+      236.8
+     ],
+     "h": [
+      1.25,
+      12.95
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      307.2,
+      348.1,
+      308.8,
+      355.8
+     ],
+     "h": [
+      5.25,
+      16.95
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_sal_w01_h",
+      "_sal_w02_h",
+      "_sal_w03_h",
+      "_sal_w04_h",
+      "_sal_w05_h",
+      "_win_w04l"
+     ],
+     "why": "trees, palms and grass over the field, and the treetops over the gate tunnel to Windurst"
+    },
+    {
+     "op": "cut",
+     "h": 38.5,
+     "box": [
+      240.8,
+      104.05,
+      247.2,
+      111.6
+     ],
+     "why": "the north tower (Outer Horutoto Ruins, H-3) above its foot: the room inside, its doorway and the top of its stairs are floor at field height"
+    },
+    {
+     "op": "cut",
+     "h": 14.5,
+     "box": [
+      328.4,
+      232.8,
+      335.95,
+      239.2
+     ],
+     "why": "the east tower (Inner Horutoto Ruins, J-7) above its foot: the room inside, its doorway and the top of its stairs are floor at field height"
+    },
+    {
+     "op": "cut",
+     "h": 18.5,
+     "box": [
+      304.8,
+      344.4,
+      311.2,
+      351.95
+     ],
+     "why": "the south tower (Outer Horutoto Ruins, J-11) above its foot: the room inside, its doorway and the top of its stairs are floor at field height"
+    },
+    {
+     "op": "cut",
+     "h": 31.5,
+     "box": [
+      242.8,
+      99.8,
+      245.2,
+      105.3
+     ],
+     "why": "the ground and the ceiling over the lower stairs of the north tower (Outer Horutoto Ruins, H-3)"
+    },
+    {
+     "op": "cut",
+     "h": 34.5,
+     "box": [
+      242.8,
+      105.3,
+      245.2,
+      106.6
+     ],
+     "why": "the ceiling over the upper stairs of the north tower (Outer Horutoto Ruins, H-3)"
+    },
+    {
+     "op": "cut",
+     "h": 7.5,
+     "box": [
+      334.7,
+      234.8,
+      340.2,
+      237.2
+     ],
+     "why": "the ground and the ceiling over the lower stairs of the east tower (Inner Horutoto Ruins, J-7)"
+    },
+    {
+     "op": "cut",
+     "h": 10.5,
+     "box": [
+      333.4,
+      234.8,
+      334.7,
+      237.2
+     ],
+     "why": "the ceiling over the upper stairs of the east tower (Inner Horutoto Ruins, J-7)"
+    },
+    {
+     "op": "cut",
+     "h": 11.5,
+     "box": [
+      306.8,
+      350.7,
+      309.2,
+      356.2
+     ],
+     "why": "the ground and the ceiling over the lower stairs of the south tower (Outer Horutoto Ruins, J-11)"
+    },
+    {
+     "op": "cut",
+     "h": 14.5,
+     "box": [
+      306.8,
+      349.4,
+      309.2,
+      350.7
+     ],
+     "why": "the ceiling over the upper stairs of the south tower (Outer Horutoto Ruins, J-11)"
+    }
+   ]
+  }
+ ]
+}

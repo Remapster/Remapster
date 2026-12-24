@@ -160,11 +160,27 @@ class TestNeeded(unittest.TestCase):
             json.dump(doc, fh)
 
     def test_a_review_in_between(self):
-        """The changed cells, the open findings (also where nothing is drawn), the new remarks and handoffs."""
-        self.assertEqual(L.needed(self.tmp.name, self.drawn, ['B-2']), ['B-2', 'C-3', 'D-4', 'O-15'])
-        self.assertEqual(L.needed(self.tmp.name, self.drawn, [], handoffs=set()), ['D-4', 'O-15'])
-        self.assertEqual(L.needed(self.tmp.name, self.drawn, [], handoffs={L.handoff_key(self.hand)}),
-                         ['C-3', 'D-4', 'O-15'])
+        """The changed cells, the open findings (also where nothing is drawn) and the new remarks. A new handoff's place
+        is named, and does not count (Akaden, 2026-12-23)."""
+        need = L.needed(self.tmp.name, self.drawn, ['B-2'])
+        self.assertEqual(need, ['B-2', 'D-4', 'O-15'])
+        self.assertEqual(L.places(self.tmp.name, self.drawn), {'F001': {'O-15'}, 'decorator:here': {'D-4'}})
+        named = ['cartographer:h (box 320, 320, 330, 330)']
+        self.assertEqual(L.handed(self.tmp.name, self.drawn, need), named)
+        self.assertEqual(L.handed(self.tmp.name, self.drawn, need, {L.handoff_key(self.hand)}), named)
+        self.assertEqual(L.handed(self.tmp.name, self.drawn, need, set()), [])                # not a new one
+        self.assertEqual(L.handed(self.tmp.name, self.drawn, [*need, 'C-3']), [])             # read anyway
+
+    def test_the_message_says_why(self):
+        e = {'cells_needed': ['B-2', 'C-3', 'D-4'], 'cells_drawn': 6, 'cells_changed': ['B-2', 'C-3'], 'cells_near': ['C-3'],
+             'cells_places': {'F001': ['D-4']}, 'cells_handed': ['cartographer:h (box 1, 2, 3, 4)']}
+        text = '\n'.join(SN._needed(e))
+        for part in ('Cells this review needs (3 of 6): B-2, C-3, D-4.', 'the map changed in B-2; next to those: C-3; open '
+                     'findings and new remarks: F001 (D-4).', 'Open any other cell', 'cartographer:h (box 1, 2, 3, 4)'):
+            self.assertIn(part, text)
+        text = '\n'.join(SN._needed({'cells_needed': ['B-2'], 'cells_changed': 'all', 'cells_all': 'the frame changed'}))
+        self.assertIn('Every drawn cell counts again: the frame changed.', text)
+        self.assertNotIn('Why these', text)
 
     def test_a_large_box_counts_only_its_drawn_cells(self):
         """Run fixes 3 (244's F003 made 81 needed cells of 34): an open finding's own cell and the drawn cells in its box;
@@ -179,9 +195,8 @@ class TestNeeded(unittest.TestCase):
     def test_a_full_review(self):
         every = ['A-1', 'B-2', 'C-3', 'D-4', 'E-5', 'F-6']
         self.assertEqual(L.needed(self.tmp.name, self.drawn, 'all'), every)
-        for k in (0, 7):
-            self.put('round.json', {'loop': 1, 'review': k})
-            self.assertEqual(L.needed(self.tmp.name, self.drawn, []), every)
+        self.put('round.json', {'loop': 1, 'review': 7})                      # the last of a loop is one like the others
+        self.assertEqual(L.needed(self.tmp.name, self.drawn, ['B-2']), ['B-2', 'O-15'])
         self.assertIsNone(L.needed(self.tmp.name, None, 'all'))               # the cut failed: not "nothing to see"
 
     def test_the_cells_the_game_map_draws_are_named(self):
@@ -305,7 +320,7 @@ class TestSentBack(Base):
 
     def test_the_last_review_sent_back(self):
         """It does not use up one of the 8, nor end the loop early."""
-        with mock.patch.object(R, 'REVIEWS', 2), mock.patch.object(L, 'FULL_REVIEWS', (0, 1)):
+        with mock.patch.object(R, 'REVIEWS', 2):
             self.review(1, [MED])
             self.opens(1, *TEN[:5])
             self.review(2)

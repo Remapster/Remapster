@@ -500,6 +500,11 @@ class Item:
     area_id = None
 
 
+def for_addon(el):
+    """Whether it is one of map.svg's hidden groups, the same shapes again for the addon (SPEC 41): nothing to look at."""
+    return el.get('data-for') == 'addon'
+
+
 class Doc:
     """An SVG read in px: its items in document order, and its area groups."""
 
@@ -521,14 +526,14 @@ class Doc:
         self.areas = [] if self.layered else [g.get('id') for g in tops if g.get('id')]
         self.items, self.by_id = [], {}
         for el in self.root.iter():
-            if isinstance(el.tag, str) and el.get('id'):
+            if isinstance(el.tag, str) and el.get('id') and not any(for_addon(a) for a in (el, *el.iterancestors())):
                 self.by_id.setdefault(el.get('id'), el)
         self._walk(self.root, (self.k, 0.0, 0.0, self.k, 0.0, 0.0), None, None, None)
 
     def _walk(self, node, m, area, layer, parent):
         for el in node:
             tag = local(el)
-            if tag in (None, 'defs', 'desc', 'title', 'metadata', 'style', 'symbol'):
+            if tag in (None, 'defs', 'desc', 'title', 'metadata', 'style', 'symbol') or for_addon(el):
                 continue
             mm = compose(m, transform_matrix(el.get('transform'))) if el.get('transform') else m
             lay = el.get('data-layer') or layer
@@ -1765,6 +1770,19 @@ def floor_layers(path):
     return []
 
 
+FINISH_PART = 1500         # characters of each check that found something, in finish as a role reads it
+
+
+def first_lines(lines, most, command):
+    """The first lines, up to `most` characters, and how to get the rest."""
+    size = 0
+    for n, line in enumerate(lines):
+        size += len(line) + 1
+        if size > most and n and len(lines) - n > 2:
+            return lines[:n] + [f'... {len(lines) - n} more lines: {command}']
+    return lines
+
+
 def cmd_finish(a):
     """lint, reach, doors and the drops of every layer, as each runs alone; the verdicts first."""
     path = drawing(a).path                        # out/drawing.svg when there is one, as lint
@@ -1809,18 +1827,31 @@ def cmd_finish(a):
     head = f'finish: NOT OK, {len(bad)} of {len(verdicts)} checks to look at' if bad else \
         f'finish: OK: all {len(verdicts)} checks clear'
     text = [head] + [f'  {v}' for v in verdicts]
-    for name, lines in parts:
-        text += ['', f'== {name} =='] + lines
+    x = helper('ximap')
+    root = x.read_by_a_role() if x and not a.json else None
+    for (name, lines), v in zip(parts, verdicts):
+        if root is not None and v not in bad:      # a clear check adds only what is meant and what to look at
+            said = [ln for ln in lines[1:] if name == 'reach' and ln.startswith(('  meant: ', '  to look at'))]
+            text += ['', f'== {name} ==', *said] if said else []
+            continue
+        text += ['', f'== {name} =='] + (lines if root is None else first_lines(
+            lines[lines[:1] == [v]:], FINISH_PART, f'./mgpy {"measure" if name == "drops" else "svgq"}.py ' + (
+                f'drops 0 0 {SIZE} {SIZE} --trim all --drawing' if name == 'drops' else name)))
     emit(a, {'ok': not bad, 'verdicts': verdicts, 'checks': {n: ls for n, ls in parts}}, text)
 
 
 # ---- the command line ------------------------------------------------------------------------------------------------------
 
+HELP = """Every position is px of the 2048 px map, x east, y south. Without -f the commands read out/drawing.svg and
+out/decor.svg, else the placed ones; -f FILE names others, --json prints JSON. rm, set, add, label, traced copy and cut to
+split-hidden edit files in out/ only."""
+
+
 def parser():
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument('-f', '--file', action='append', help='an SVG to read (repeatable); default the placed ones')
     common.add_argument('--json', action='store_true', help='print JSON')
-    p = argparse.ArgumentParser(prog='svgq', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(prog='svgq', formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('list', parents=[common], help='the elements in a box')
     s.add_argument('--box', type=float, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'))
@@ -1875,6 +1906,9 @@ def parser():
     s.add_argument('--walkable', help='a walkable.geojson: the walls that cut a data floor piece (default beside the '
                    'drawing; in a sandbox rooms.geojson, the rooms\' floors only)')
     s.add_argument('--no-walkable', action='store_true', help='do not look for data floor cuts')
+    s.add_argument('--map', help='the finished map to look at for ways its ink closes (default preview/map.svg when it is '
+                   'newer than the drawing, else the map.svg beside it)')
+    s.add_argument('--no-ink', action='store_true', help='do not look for ways the ink closes')
     s = sub.add_parser('doors', parents=[common], help='each door: the lines at it and its opening (svgreach.py)')
     s.add_argument('--box', type=float, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'), help='only doors in this box')
     s.add_argument('--band', type=float, help='px either side of the doorway to look (default 1 yalm)')
@@ -1916,6 +1950,14 @@ def parser():
     if mod is not None:
         mod.add_parsers(sub, common)
     add_helpers(sub, common)
+    x = helper('ximap')
+    if x is None:                                # not in every sandbox
+        p.description = __doc__
+    else:
+        x.short_help(p, sub, __doc__, HELP, 'svgq')
+        for name in ('reach', 'doors'):
+            s, mod = sub.choices[name], helper('svgreach')
+            s.epilog = '\n\n'.join(t for t in (x.passages(__doc__, name, 'svgq'), mod and x.passages(mod.__doc__, name, 'svgq')) if t)
     return p
 
 
@@ -1984,6 +2026,9 @@ def extension(name):
     return mod
 
 
+WHOLE = ('show', 'path', 'floor', 'finish')     # asked for by id, or shapes, or short by itself: never cut
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -1991,8 +2036,17 @@ def main(argv=None):
         except (AttributeError, ValueError):
             pass
     a = parser().parse_args(argv)
+    if a.cmd == 'help':
+        print(a.whole_text)
+        return 0
     try:
-        (COMMANDS.get(a.cmd) or (run_helper if a.cmd in HELPERS else _labels_mod().COMMANDS[a.cmd]))(a)
+        run = COMMANDS.get(a.cmd) or (run_helper if a.cmd in HELPERS else _labels_mod().COMMANDS[a.cmd])
+        x = None if getattr(a, 'json', False) or a.cmd in WHOLE else helper('ximap')
+        if x is None:
+            run(a)
+        else:
+            x.short_output(lambda: run(a), f'svgq-{a.cmd}',
+                           ' '.join(['svgq', *(sys.argv[1:] if argv is None else map(str, argv))]))
     except Wrong as e:
         print(f'svgq {a.cmd}: {e}', file=sys.stderr)
         return 2
