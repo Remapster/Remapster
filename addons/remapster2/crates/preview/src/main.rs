@@ -19,7 +19,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --pin            and pins it
   --go ZONE-MAP    and goes to another map; several times for several maps
   --mouse X,Y      where the mouse is, in pixels
-  --crowd COUNT    made-up characters around the player; the first four are the party, and the seventh is the target
+  --crowd COUNT    made-up characters around the player; the first four are the party, and the eighth is the target
   --watch NAME     watches a name; those of the crowd are Name0, Name1 and so on
   --layer NAME     switches a layer on or off, in both views";
 
@@ -77,7 +77,7 @@ fn run() -> Result<(), String> {
         at: World { east: number(east)?, north: number(north)?, height: 0.0 },
         heading: number(heading)?.to_radians(),
         mouse,
-        target: Some(6),
+        target: Some(7),
         ..Default::default()
     };
 
