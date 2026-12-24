@@ -416,6 +416,11 @@ def main(argv=None):
     if a.stage != 'gallery':                      # each map by its one name; what is no key (`add`, F012) stays
         named = a.maps[:1] if a.stage in ('drawsheet', 'accept') else a.maps
         a.maps = [zonefile.told(m) if zonefile.is_key(m) else m for m in named] + a.maps[len(named):]
+        if a.stage in ('run', 'wait', 'next', 'setup', 'fresh', 'review'):        # before anything is made for it
+            for m in a.maps:
+                why = zonefile.no_such(m) if zonefile.is_key(m) else None
+                if why:
+                    raise SystemExit(why)
         from . import movenames
         for m in a.maps:
             if zonefile.is_key(m) and movenames.waits(Bundle(m)):
@@ -501,6 +506,8 @@ def main(argv=None):
         return 1 if bad else 0
     if a.stage == 'stale':
         from . import notes, review
+        if not a.maps:
+            p.error('stale <map> ...: give at least one map key')
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'up to date'))

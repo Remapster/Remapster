@@ -137,7 +137,8 @@ class TestReachWays(unittest.TestCase):
         self.assertEqual([i['cell'][:3] for i in r['islands']], ['E-2'])
         r = R.reach(d, [], others=[self.WEST, self.EAST])
         self.assertEqual(r['islands'], [])
-        self.assertEqual(R.reach_text(r)[0], 'reach: OK: all 0 exits reachable, floor at all 2 ways to other maps, no island')
+        self.assertEqual(R.reach_text(r)[0], 'reach: OK: all 0 exits reachable, floor at all 2 ways to other maps, no island, '
+                                               'no way closed by the ink of a wall')
 
     def test_a_way_with_no_floor_is_named(self):
         r = R.reach(self.drawing(self.TWO), [], others=[self.WEST, self.EAST, ('9/4', 500.0, 300.0, 10.0)])

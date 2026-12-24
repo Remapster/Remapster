@@ -992,9 +992,10 @@ def wide_parts(lab, r):
     if not (lab >= 0).any():
         return np.zeros(lab.shape, bool)
     t = ndimage.distance_transform_cdt(~edge, metric='taxicab')
-    ids = np.unique(lab[lab >= 0])
-    deep = ids[np.asarray(ndimage.maximum(t, lab, ids)) >= r]
-    return np.isin(lab, deep)
+    of = lab >= 0                                 # a flag a part, no sorting: 24 of 47 s of a large map's drops
+    deep = np.zeros(int(lab.max()) + 1, bool)
+    deep[lab[of & (t >= r)]] = True
+    return of & deep[lab]                         # -1 reads the last flag, and `of` drops it
 
 
 def walked_floor(grow):
@@ -1121,7 +1122,10 @@ def drops(a):
     climb = climb_of(a)
     layers = layer_list(a.trim, default_all=False)
     geo, drawn_name = drawn_lines(a.drawing or None) if a.drawing is not None else (None, None)
-    floor = walked_floor(BESIDE * s)
+    from concurrent.futures import ThreadPoolExecutor
+    pool = ThreadPoolExecutor(1)                   # beside the first layer: 6 s on a large map
+    walked = pool.submit(walked_floor, BESIDE * s)
+    pool.shutdown(wait=False)
     traces = trace_lines(a.drawing or None)
     tree = shapely.STRtree([t[2] for t in traces]) if traces else None
     rows, seen, again = [], [], 0
@@ -1142,7 +1146,8 @@ def drops(a):
         if len(layers) > 1:
             seen.append(np.column_stack([pts, hi, lo]))
         if keep.any():
-            rows += layer_drops(px, off[keep] if off is not None else None, a, s, floor, tree, traces, layer)
+            rows += layer_drops(px, off[keep] if off is not None else None, a, s, walked.result(), tree, traces, layer)
+    floor = walked.result()
     rank = lambda x: 2 if not x.get('beside_floor', True) else 1 if 'line_yalm' in x else 0
     rows.sort(key=lambda x: (rank(x), -x['drop'], -x['len_yalm']))
     near = [x for x in rows if x.get('beside_floor')]
@@ -1391,6 +1396,10 @@ def profile(a):
 
 # ---- the command line ----------------------------------------------------------------------------------------------------
 
+HELP = """Coordinates are px of the 2048 px map, as in drawing.svg (u east, v south); heights and lengths are in yalm. --trim
+names the trim (default the one that shows the most floor), --into writes the result into an SVG in out/."""
+
+
 def parser():
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument('--json', action='store_true', help='print JSON')
@@ -1405,7 +1414,7 @@ def parser():
     into.add_argument('--area', help='--into: the area group it goes in')
     into.add_argument('--id', help='--into: its id (default auto: the next free one)')
     into.add_argument('--class', dest='cls', help='--into: its class (default by kind)')
-    p = argparse.ArgumentParser(prog='measure', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(prog='measure', formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='what', required=True)
     s = sub.add_parser('outline', parents=[boxed, layer, climb, common, into], help='the floors in a box as straight runs')
     s.add_argument('--tol', type=float, default=0.5, help='simplify the runs at this many yalm (0.5)')
@@ -1459,6 +1468,7 @@ def parser():
     g.add_argument('--ids', nargs='+', help='the elements whose points to fit, in order')
     g.add_argument('--points', nargs='+', help='"X,Y X,Y ..."')
     s.add_argument('-f', '--file', action='append', help='--ids: the SVGs (default the drawing and the decor)')
+    ximap.short_help(p, sub, __doc__, HELP, 'measure')
     return p
 
 
@@ -1469,6 +1479,9 @@ COMMANDS = {'outline': outline, 'contour': contour, 'room': room, 'line': line, 
 def main(argv=None):
     ximap.safe_output()                           # ° and ² on a Windows console that lacks them
     a = parser().parse_args(argv)
+    if a.what == 'help':
+        print(a.whole_text)
+        return 0
     try:
         if a.what in ('outline', 'contour', 'line', 'drops'):
             a.trim = a.trim or (None if a.what == 'drops' else all_layers()[0])
@@ -1479,7 +1492,11 @@ def main(argv=None):
             raise Wrong(f'{a.what}: the box is u0 v0 u1 v1 with u1 > u0 and v1 > v0')
         if getattr(a, 'into', None) is None and getattr(a, 'area', None):
             raise Wrong('--area goes with --into')
-        COMMANDS[a.what](a)
+        if getattr(a, 'json', False) or a.what in ('grid', 'profile'):      # a table, or JSON: no use in part
+            COMMANDS[a.what](a)
+        else:
+            ximap.short_output(lambda: COMMANDS[a.what](a), f'measure-{a.what}',
+                                ' '.join(['measure', *(sys.argv[1:] if argv is None else map(str, argv))]))
     except (Wrong, ximap.Wrong, ximap.Missing) as e:
         print(f'measure {a.what}: {e}', file=sys.stderr)
         return 2
