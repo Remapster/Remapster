@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "26/1",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -213,6 +213,101 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-6/a4",
+   "box": [
+    1218,
+    811,
+    1254,
+    828
+   ],
+   "ids": [
+    "floor-10",
+    "floor-28",
+    "wall-28",
+    "wall-29",
+    "floor-16",
+    "floor-29",
+    "wall-30",
+    "wall-31",
+    "floor-21",
+    "floor-26",
+    "wall-32",
+    "wall-33",
+    "floor-22",
+    "floor-27",
+    "wall-34",
+    "wall-35",
+    "floor-23",
+    "wall-22",
+    "wall-23",
+    "floor-24",
+    "wall-24",
+    "wall-25",
+    "floor-25",
+    "wall-26",
+    "wall-27"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The short ways behind doors are drawn as passages here and as rooms on 26/2",
+   "text": "The same wooden doors with the same short way of about 24 px behind them stand in the halls of 26/1 and 26/2. 26/2 draws each as a small room: a solid outline, open only at the door (its floor-24 to floor-29). This map draws them with two dashed sides and an open, fading end, the way a passage or exit is drawn, so a player reads seven ways on that do not exist: no exit and no passage is listed at any of them, and the floor in the data ends after about 24 px. Floor behind a door is a room (R-01), its outline is open at the door and nowhere else (R-03), and one kind of thing has one style on all maps of a zone (Z-01). Right: draw each as on 26/2, one closed room outline as deep as the floor in the data, open at its door, with no floor past its end. They are at the doors _0q8 (1252, 819), _0qf (1252, 1229), _0q9 (1350, 830), _0qd (1398, 1158), and behind the two shops _0qc (1501, 877), _0qb (1451, 915) and _0qg (1363, 1320). The shops' own outlines (floor-19, floor-20) stay, with their gaps at these doors. Also in: J-10, K-6, K-9, K-7, L-7, K-10.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-6/c4",
+   "box": [
+    1270,
+    790,
+    1306,
+    812
+   ],
+   "ids": [
+    "table-1",
+    "table-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Two tables are drawn here, the same tables on 26/2 are not",
+   "text": "table-1 and table-2 are loose wooden tables in the north hall. 26/2 has two of the same kind in its south-west hall, at about (734, 1302) and (741, 1327) on that map, and leaves them out, with all other furniture. The game map shows none on either. The level of detail is to look like one hand (Z-01), and small free-standing things are left out (W-08). Right: leave these two out, as 26/2 does.",
+   "status": "open"
   }
  ]
 }
