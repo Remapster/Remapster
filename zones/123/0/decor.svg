@@ -1,0 +1,288 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:7 5}
+.rm-s-grid{fill:none;stroke:#ae8259;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:0.5}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="covered-ways" data-name="Covered ways">
+</g>
+<g id="ways-on" data-name="Ways past the exits">
+<path id="arrow.yhoator-2" data-layer="decorations" class="rm-s-leader" d="M1228,1071 L1274.3,1059.0"/>
+<path id="arrow.yhoator-2.head" data-layer="decorations" class="rm-f-label" d="M1282,1057 L1275.5,1063.7 L1273.1,1054.4 Z"/>
+<path id="arrow.yhoator-4" data-layer="decorations" class="rm-s-leader" d="M1222,1452 L1287.1,1414.0"/>
+<path id="arrow.yhoator-4.head" data-layer="decorations" class="rm-f-label" d="M1294,1410 L1289.5,1418.2 L1284.7,1409.9 Z"/>
+</g>
+<g id="kazham-valley" data-name="Valley south of Kazham">
+<use id="canopy-1" data-layer="decorations" href="#rm-canopy" x="761.5" y="546.7" width="57.0" height="53.2" transform="translate(1580 0) scale(-1 1)"/>
+<use id="canopy-3" data-layer="decorations" href="#rm-canopy" x="776.4" y="584.3" width="55.2" height="51.5"/>
+<use id="canopy-4" data-layer="decorations" href="#rm-canopy" x="996.4" y="606.3" width="55.2" height="51.5" transform="translate(2048 0) scale(-1 1)"/>
+<use id="canopy-5" data-layer="decorations" href="#rm-canopy" x="948.5" y="604.7" width="57.0" height="53.2"/>
+<use id="canopy-6" data-layer="decorations" href="#rm-canopy" x="812.5" y="606.7" width="57.0" height="53.2"/>
+<use id="canopy-7" data-layer="decorations" href="#rm-canopy" x="1048.5" y="611.7" width="57.0" height="53.2" transform="translate(2154 0) scale(-1 1)"/>
+<use id="canopy-8" data-layer="decorations" href="#rm-canopy" x="754.4" y="614.3" width="55.2" height="51.5"/>
+<use id="canopy-9" data-layer="decorations" href="#rm-canopy" x="1120.4" y="637.3" width="55.2" height="51.5" transform="translate(2296 0) scale(-1 1)"/>
+<use id="canopy-10" data-layer="decorations" href="#rm-canopy" x="1070.0" y="638.0" width="60.0" height="56.0"/>
+<use id="canopy-11" data-layer="decorations" href="#rm-canopy" x="977.4" y="643.3" width="55.2" height="51.5" transform="translate(2010 0) scale(-1 1)"/>
+<use id="canopy-12" data-layer="decorations" href="#rm-canopy" x="1019.2" y="638.8" width="63.6" height="59.4" transform="translate(2102 0) scale(-1 1)"/>
+<use id="canopy-14" data-layer="decorations" href="#rm-canopy" x="948.0" y="664.0" width="60.0" height="56.0" transform="translate(1956 0) scale(-1 1)"/>
+<use id="canopy-15" data-layer="decorations" href="#rm-canopy" x="1093.4" y="680.3" width="55.2" height="51.5" transform="translate(2242 0) scale(-1 1)"/>
+<use id="canopy-16" data-layer="decorations" href="#rm-canopy" x="1053.4" y="680.3" width="55.2" height="51.5" transform="translate(2162 0) scale(-1 1)"/>
+<use id="canopy-19" data-layer="decorations" href="#rm-canopy" x="1072.4" y="710.3" width="55.2" height="51.5" transform="translate(2200 0) scale(-1 1)"/>
+<use id="canopy-20" data-layer="decorations" href="#rm-canopy" x="777.0" y="708.0" width="60.0" height="56.0" transform="translate(1614 0) scale(-1 1)"/>
+<use id="canopy-22" data-layer="decorations" href="#rm-canopy" x="754.4" y="741.3" width="55.2" height="51.5"/>
+<use id="canopy-24" data-layer="decorations" href="#rm-canopy" x="799.2" y="736.8" width="63.6" height="59.4" transform="translate(1662 0) scale(-1 1)"/>
+<use id="canopy-27" data-layer="decorations" href="#rm-canopy" x="1079.4" y="775.3" width="55.2" height="51.5"/>
+<use id="canopy-29" data-layer="decorations" href="#rm-canopy" x="784.2" y="769.8" width="63.6" height="59.4"/>
+<use id="canopy-30" data-layer="decorations" href="#rm-canopy" x="999.4" y="790.3" width="55.2" height="51.5"/>
+<use id="canopy-31" data-layer="decorations" href="#rm-canopy" x="759.5" y="801.7" width="57.0" height="53.2"/>
+<use id="canopy-32" data-layer="decorations" href="#rm-canopy" x="1194.4" y="803.3" width="55.2" height="51.5"/>
+<use id="canopy-35" data-layer="decorations" href="#rm-canopy" x="777.2" y="830.8" width="63.6" height="59.4"/>
+<use id="canopy-40" data-layer="decorations" href="#rm-canopy" x="1174.4" y="844.3" width="55.2" height="51.5" transform="translate(2404 0) scale(-1 1)"/>
+</g>
+<g id="maze-e7" data-name="Maze, E-7">
+</g>
+<g id="maze-f7" data-name="Maze, F-7">
+</g>
+<g id="west-valley" data-name="West valley">
+<use id="canopy-2" data-layer="decorations" href="#rm-canopy" x="732.5" y="571.7" width="57.0" height="53.2" transform="translate(1522 0) scale(-1 1)"/>
+<use id="canopy-18" data-layer="decorations" href="#rm-canopy" x="737.5" y="705.7" width="57.0" height="53.2"/>
+<use id="canopy-34" data-layer="decorations" href="#rm-canopy" x="616.0" y="805.0" width="60.0" height="56.0"/>
+<use id="canopy-36" data-layer="decorations" href="#rm-canopy" x="494.4" y="839.3" width="55.2" height="51.5"/>
+<use id="canopy-37" data-layer="decorations" href="#rm-canopy" x="588.0" y="835.0" width="60.0" height="56.0"/>
+<use id="canopy-38" data-layer="decorations" href="#rm-canopy" x="548.0" y="837.0" width="60.0" height="56.0" transform="translate(1156 0) scale(-1 1)"/>
+<use id="canopy-39" data-layer="decorations" href="#rm-canopy" x="733.4" y="844.3" width="55.2" height="51.5"/>
+<use id="canopy-42" data-layer="decorations" href="#rm-canopy" x="467.5" y="867.7" width="57.0" height="53.2"/>
+<use id="canopy-43" data-layer="decorations" href="#rm-canopy" x="518.4" y="869.3" width="55.2" height="51.5"/>
+<use id="canopy-44" data-layer="decorations" href="#rm-canopy" x="568.4" y="874.3" width="55.2" height="51.5"/>
+<use id="palm-47" data-layer="decorations" href="#rm-palm" x="718.0" y="879.0" width="48.0" height="52.0"/>
+<use id="canopy-49" data-layer="decorations" href="#rm-canopy" x="538.0" y="900.0" width="60.0" height="56.0"/>
+<use id="canopy-55" data-layer="decorations" href="#rm-canopy" x="514.0" y="934.0" width="60.0" height="56.0" transform="translate(1088 0) scale(-1 1)"/>
+<use id="canopy-56" data-layer="decorations" href="#rm-canopy" x="417.2" y="930.8" width="63.6" height="59.4"/>
+<use id="canopy-59" data-layer="decorations" href="#rm-canopy" x="470.2" y="935.8" width="63.6" height="59.4"/>
+<use id="canopy-60" data-layer="decorations" href="#rm-canopy" x="561.2" y="936.8" width="63.6" height="59.4"/>
+<use id="canopy-63" data-layer="decorations" href="#rm-canopy" x="446.4" y="970.3" width="55.2" height="51.5" transform="translate(948 0) scale(-1 1)"/>
+<use id="canopy-66" data-layer="decorations" href="#rm-canopy" x="499.0" y="969.0" width="60.0" height="56.0"/>
+<use id="canopy-67" data-layer="decorations" href="#rm-canopy" x="539.0" y="970.0" width="60.0" height="56.0"/>
+<use id="canopy-68" data-layer="decorations" href="#rm-canopy" x="401.0" y="972.0" width="60.0" height="56.0" transform="translate(862 0) scale(-1 1)"/>
+<use id="canopy-69" data-layer="decorations" href="#rm-canopy" x="693.4" y="979.3" width="55.2" height="51.5"/>
+<use id="palm-70" data-layer="decorations" href="#rm-palm" x="762.0" y="1000.0" width="48.0" height="52.0" transform="translate(1572 0) scale(-1 1)"/>
+<use id="canopy-71" data-layer="decorations" href="#rm-canopy" x="659.0" y="998.0" width="60.0" height="56.0"/>
+<use id="canopy-73" data-layer="decorations" href="#rm-canopy" x="427.4" y="1008.3" width="55.2" height="51.5"/>
+<use id="canopy-74" data-layer="decorations" href="#rm-canopy" x="711.4" y="1012.3" width="55.2" height="51.5" transform="translate(1478 0) scale(-1 1)"/>
+<use id="canopy-75" data-layer="decorations" href="#rm-canopy" x="449.4" y="1038.3" width="55.2" height="51.5" transform="translate(954 0) scale(-1 1)"/>
+<use id="canopy-76" data-layer="decorations" href="#rm-canopy" x="682.0" y="1036.0" width="60.0" height="56.0"/>
+<use id="canopy-79" data-layer="decorations" href="#rm-canopy" x="475.0" y="1066.0" width="60.0" height="56.0"/>
+<use id="canopy-90" data-layer="decorations" href="#rm-canopy" x="499.4" y="1100.3" width="55.2" height="51.5"/>
+<use id="canopy-92" data-layer="decorations" href="#rm-canopy" x="450.5" y="1105.7" width="57.0" height="53.2"/>
+<use id="canopy-99" data-layer="decorations" href="#rm-canopy" x="476.0" y="1134.0" width="60.0" height="56.0"/>
+<use id="canopy-104" data-layer="decorations" href="#rm-canopy" x="494.4" y="1170.3" width="55.2" height="51.5"/>
+<use id="canopy-105" data-layer="decorations" href="#rm-canopy" x="732.4" y="1171.3" width="55.2" height="51.5"/>
+</g>
+<g id="maze-centre" data-name="Maze, G-8 to H-10">
+<use id="palm-61" data-layer="decorations" href="#rm-palm" x="874.0" y="947.0" width="48.0" height="52.0"/>
+<use id="palm-62" data-layer="decorations" href="#rm-palm" x="787.0" y="957.0" width="48.0" height="52.0" transform="translate(1622 0) scale(-1 1)"/>
+<use id="palm-65" data-layer="decorations" href="#rm-palm" x="986.0" y="972.0" width="48.0" height="52.0" transform="translate(2020 0) scale(-1 1)"/>
+<use id="palm-85" data-layer="decorations" href="#rm-palm" x="888.9" y="1086.0" width="44.2" height="47.8"/>
+<use id="canopy-116" data-layer="decorations" href="#rm-canopy" x="970.4" y="1247.3" width="55.2" height="51.5"/>
+<use id="canopy-121" data-layer="decorations" href="#rm-canopy" x="941.4" y="1271.3" width="55.2" height="51.5" transform="translate(1938 0) scale(-1 1)"/>
+<use id="canopy-123" data-layer="decorations" href="#rm-canopy" x="829.0" y="1295.0" width="60.0" height="56.0"/>
+<use id="canopy-124" data-layer="decorations" href="#rm-canopy" x="1024.0" y="1298.0" width="60.0" height="56.0"/>
+</g>
+<g id="south-valley" data-name="South valley">
+<path id="water.hidden-north" data-layer="water" class="rm-f-water" d="M488,1301 L542,1314 L573,1328 L591,1334 L616,1348 L630,1353 L641,1354 L650,1358 L677,1377 L711,1393 L710,1397 L712,1411 L722,1417 L731,1412 L733,1407 L729,1400 L731,1393 L742,1393 L745,1402 L752,1404 L759,1395 L761,1389 L752,1383 L727,1389 L719,1386 L719,1384 L704,1376 L683,1367 L661,1351 L650,1345 L621,1337 L595,1322 L577,1317 L546,1302 L531,1299 L494,1297 L488,1297 Z"/>
+<path id="water.hidden-north.edge" data-layer="water" class="rm-s-water_edge" d="M492,1302 L542,1314 L573,1328 L591,1334 L616,1348 L630,1353 L641,1354 L650,1358 L677,1377 L711,1393 L710,1397 L712,1411 L722,1417 L731,1412 L733,1407 L729,1400 L731,1393 L742,1393 L745,1402 L752,1404 L759,1395 L761,1389 L752,1383 L727,1389 L719,1386 L719,1384 L704,1376 L683,1367 L661,1351 L650,1345 L621,1337 L595,1322 L577,1317 L546,1302 L531,1299 L494,1297 L492,1297"/>
+<path id="water.hidden-south" data-layer="water" class="rm-f-water" d="M561,1461 L574,1474 L580,1478 L587,1480 L594,1479 L628,1467 L649,1452 L663,1447 L677,1446 L707,1448 L713,1458 L725,1456 L731,1446 L732,1436 L724,1428 L713,1436 L672,1434 L655,1437 L643,1442 L622,1456 L587,1469 L578,1467 L563,1459 Z"/>
+<path id="water.hidden-south.edge" data-layer="water" class="rm-s-water_edge" d="M567,1468 L574,1474 L580,1478 L587,1480 L594,1479 L628,1467 L649,1452 L663,1447 L677,1446 L707,1448 L713,1458 L725,1456 L731,1446 L732,1436 L724,1428 L713,1436 L672,1434 L655,1437 L643,1442 L622,1456 L587,1469 L578,1467 L568,1461"/>
+<path id="pool.hidden-east" data-layer="water" class="rm-f-pond" d="M807,1428 L816,1433 L825,1431 L839,1433 L840,1428 L836,1425 L827,1423 L819,1412 L815,1413 Z"/>
+<path id="pool.hidden-east.edge" data-layer="water" class="rm-s-water_edge" d="M807,1428 L816,1433 L825,1431 L839,1433 L840,1428 L836,1425 L827,1423 L819,1412 L815,1413 Z"/>
+<path id="pool.hidden-ledge" data-layer="water" class="rm-f-pond" d="M844,1426 L846,1431 L850,1430 L853,1427 L851,1422 Z"/>
+<path id="pool.hidden-ledge.edge" data-layer="water" class="rm-s-water_edge" d="M844,1426 L846,1431 L850,1430 L853,1427 L851,1422 Z"/>
+<path id="pool.hidden-south" data-layer="water" class="rm-f-pond" d="M807,1453 L812,1459 L819,1459 L825,1453 L824,1448 L817,1447 Z"/>
+<path id="pool.hidden-south.edge" data-layer="water" class="rm-s-water_edge" d="M807,1453 L812,1459 L819,1459 L825,1453 L824,1448 L817,1447 Z"/>
+<use id="outpost" data-layer="landmarks" href="#rm-hut" x="881" y="1429" width="32" height="28"/>
+<use id="canopy-107" data-layer="decorations" href="#rm-canopy" x="702.4" y="1198.3" width="55.2" height="51.5"/>
+<use id="canopy-110" data-layer="decorations" href="#rm-canopy" x="449.0" y="1229.0" width="60.0" height="56.0" transform="translate(958 0) scale(-1 1)"/>
+<use id="canopy-111" data-layer="decorations" href="#rm-canopy" x="536.0" y="1230.0" width="60.0" height="56.0"/>
+<use id="canopy-112" data-layer="decorations" href="#rm-canopy" x="490.2" y="1227.8" width="63.6" height="59.4"/>
+<use id="canopy-113" data-layer="decorations" href="#rm-canopy" x="589.4" y="1238.3" width="55.2" height="51.5"/>
+<use id="canopy-114" data-layer="decorations" href="#rm-canopy" x="626.4" y="1240.3" width="55.2" height="51.5" transform="translate(1308 0) scale(-1 1)"/>
+<use id="canopy-117" data-layer="decorations" href="#rm-canopy" x="427.0" y="1261.0" width="60.0" height="56.0"/>
+<use id="canopy-118" data-layer="decorations" href="#rm-canopy" x="564.4" y="1266.3" width="55.2" height="51.5"/>
+<use id="canopy-122" data-layer="decorations" href="#rm-canopy" x="615.4" y="1276.3" width="55.2" height="51.5" transform="translate(1286 0) scale(-1 1)"/>
+<use id="canopy-128" data-layer="decorations" href="#rm-canopy" x="567.4" y="1345.3" width="55.2" height="51.5"/>
+<use id="canopy-129" data-layer="decorations" href="#rm-canopy" x="533.4" y="1362.3" width="55.2" height="51.5" transform="translate(1122 0) scale(-1 1)"/>
+<use id="canopy-133" data-layer="decorations" href="#rm-canopy" x="905.0" y="1459.0" width="60.0" height="56.0" transform="translate(1870 0) scale(-1 1)"/>
+<use id="canopy-134" data-layer="decorations" href="#rm-canopy" x="815.4" y="1479.3" width="55.2" height="51.5"/>
+<use id="canopy-135" data-layer="decorations" href="#rm-canopy" x="595.4" y="1494.3" width="55.2" height="51.5" transform="translate(1246 0) scale(-1 1)"/>
+<use id="canopy-137" data-layer="decorations" href="#rm-canopy" x="925.0" y="1497.0" width="60.0" height="56.0" transform="translate(1910 0) scale(-1 1)"/>
+<use id="canopy-141" data-layer="decorations" href="#rm-canopy" x="788.4" y="1504.3" width="55.2" height="51.5"/>
+<use id="canopy-145" data-layer="decorations" href="#rm-canopy" x="813.5" y="1530.7" width="57.0" height="53.2" transform="translate(1684 0) scale(-1 1)"/>
+</g>
+<g id="glade-i6" data-name="Glade in I-6">
+</g>
+<g id="maze-i7" data-name="Maze, I-7">
+</g>
+<g id="glade-h7" data-name="Glade in H-7">
+</g>
+<g id="gemini-falls" data-name="Gemini Falls">
+<path id="water.gemini" data-layer="water" class="rm-f-water" d="M1393,883 L1394,888 L1417,884 L1424,886 L1432,884 L1433,886 L1463,884 L1479,879 L1522,859 L1547,852 L1567,851 L1616,853 L1660,848 L1682,815 L1616,819 L1543,818 L1521,820 L1501,823 L1433,842 L1433,845 L1430,845 L1415,852 L1413,868 L1415,874 L1412,879 Z"/>
+<path id="water.gemini.edge" data-layer="water" class="rm-s-water_edge" d="M1655,817 L1616,819 L1543,818 L1521,820 L1501,823 L1433,842 L1433,845 L1430,845 L1415,852 L1413,868 L1415,874 L1412,879 L1393,883 L1394,888 L1417,884 L1424,886 L1432,884 L1433,886 L1463,884 L1479,879 L1522,859 L1547,852 L1567,851 L1616,853 L1655,849"/>
+<path id="water.gemini-stream-1" data-layer="water" class="rm-f-water" d="M1360,872 L1361,878 L1366,877 L1369,880 L1379,881 L1387,886 L1387,879 L1383,874 L1375,874 L1370,871 Z"/>
+<path id="water.gemini-stream-1.edge" data-layer="water" class="rm-s-water_edge" d="M1360,872 L1361,878 L1366,877 L1369,880 L1379,881 L1387,886 L1387,879 L1383,874 L1375,874 L1370,871 Z"/>
+<path id="water.gemini-stream-2" data-layer="water" class="rm-f-water" d="M1336,885 L1337,889 L1351,886 L1355,879 L1353,874 L1348,880 L1341,881 Z"/>
+<path id="water.gemini-stream-2.edge" data-layer="water" class="rm-s-water_edge" d="M1336,885 L1337,889 L1351,886 L1355,879 L1353,874 L1348,880 L1341,881 Z"/>
+<path id="pool.gemini-west" data-layer="water" class="rm-f-pond" d="M1323,882 L1326,886 L1331,886 L1333,882 L1328,878 Z"/>
+<path id="pool.gemini-west.edge" data-layer="water" class="rm-s-water_edge" d="M1323,882 L1326,886 L1331,886 L1333,882 L1328,878 Z"/>
+<path id="pool.gemini-north" data-layer="water" class="rm-f-pond" d="M1383,851 L1385,857 L1391,858 L1400,853 L1401,849 L1398,845 L1388,846 Z"/>
+<path id="pool.gemini-north.edge" data-layer="water" class="rm-s-water_edge" d="M1383,851 L1385,857 L1391,858 L1400,853 L1401,849 L1398,845 L1388,846 Z"/>
+<path id="pool.gemini-south" data-layer="water" class="rm-f-pond" d="M1479,974 L1482,983 L1486,986 L1491,983 L1491,972 L1485,967 L1480,968 Z"/>
+<path id="pool.gemini-south.edge" data-layer="water" class="rm-s-water_edge" d="M1479,974 L1482,983 L1486,986 L1491,983 L1491,972 L1485,967 L1480,968 Z"/>
+<path id="falls.gemini-1" data-layer="landmarks" class="rm-s-water_edge" d="M1445,855 L1442,861 L1443,868 L1446,875"/>
+<path id="falls.gemini-2" data-layer="landmarks" class="rm-s-water_edge" d="M1452,855 L1449,861 L1450,868 L1453,876"/>
+<path id="mount-yuhtunga.body" data-layer="landmarks" class="rm-f-paper" d="M1471,486 L1452,510 L1418,518 L1390,542 L1360,570 L1322,602 L1290,626 L1248,654 L1284,646 L1320,658 L1356,642 L1392,668 L1424,646 L1456,670 L1490,646 L1522,648 L1536,614 L1600,598 L1640,598 L1668,608 L1692,608 L1668,572 L1628,520 L1604,546 L1582,570 L1560,546 L1530,526 L1506,504 Z"/>
+<path id="mount-yuhtunga.face-1" data-layer="landmarks" class="rm-f-rock" d="M1471,486 L1484,522 L1476,552 L1492,582 L1484,626 L1506,602 L1520,632 L1528,600 L1546,614 L1538,582 L1520,552 L1506,516 Z"/>
+<path id="mount-yuhtunga.face-2" data-layer="landmarks" class="rm-f-rock" d="M1628,520 L1634,546 L1626,572 L1642,596 L1652,582 L1668,600 L1656,562 Z"/>
+<path id="mount-yuhtunga.face-3" data-layer="landmarks" class="rm-f-rock" d="M1418,518 L1424,546 L1410,574 L1420,614 L1436,588 L1446,620 L1448,576 L1436,546 Z"/>
+<path id="mount-yuhtunga.face-4" data-layer="landmarks" class="rm-f-rock" d="M1360,570 L1364,592 L1352,616 L1366,638 L1378,614 L1390,630 L1384,596 Z"/>
+<path id="mount-yuhtunga.lines" data-layer="landmarks" class="rm-f-ink_deco" d="M1470.0,485.4 L1461.9,498.2 L1450.9,507.8 L1440.3,510.7 L1430.0,512.8 L1416.9,516.6 L1408.9,524.3 L1397.0,533.1 L1388.7,539.4 L1380.0,551.7 L1369.9,560.6 L1358.0,569.4 L1351.0,577.3 L1339.9,583.1 L1330.1,593.5 L1322.8,602.9 L1310.6,610.5 L1299.2,618.4 L1289.7,623.4 L1279.7,632.3 L1269.4,640.7 L1255.4,647.3 L1248.2,653.6 L1236.0,662.0 L1236.0,662.0 L1248.4,653.9 L1255.8,647.9 L1270.0,641.5 L1280.5,633.3 L1290.7,624.7 L1300.2,620.1 L1311.9,612.4 L1324.5,604.9 L1332.3,595.4 L1341.9,585.7 L1353.2,580.2 L1360.5,572.4 L1372.5,563.9 L1383.3,554.8 L1392.3,542.7 L1399.9,536.9 L1411.7,527.7 L1418.9,520.1 L1430.9,516.3 L1441.1,513.9 L1452.4,510.3 L1463.9,499.9 L1472.0,486.6 Z M1470.3,486.9 L1480.6,494.7 L1494.7,498.6 L1504.7,505.4 L1513.1,514.2 L1518.9,518.7 L1530.2,527.5 L1539.9,532.1 L1548.7,541.4 L1558.2,548.9 L1568.2,552.9 L1572.2,562.7 L1583.4,569.9 L1589.7,580.8 L1600.0,592.0 L1600.0,592.0 L1590.1,580.5 L1584.1,569.2 L1573.4,561.6 L1569.7,551.4 L1559.6,546.6 L1550.9,539.1 L1542.2,529.2 L1532.5,524.0 L1521.9,514.9 L1516.1,510.8 L1507.2,502.2 L1496.1,495.4 L1481.8,492.1 L1471.7,485.1 Z M1627.1,519.5 L1620.9,529.4 L1608.9,534.4 L1603.6,545.6 L1595.4,551.9 L1587.4,561.3 L1579.6,567.8 L1571.2,576.4 L1564.6,586.4 L1556.0,592.0 L1556.0,592.0 L1565.2,586.9 L1572.3,577.4 L1581.1,569.5 L1589.4,563.5 L1597.9,554.6 L1607.1,548.3 L1611.5,537.0 L1622.8,531.5 L1628.9,520.5 Z M1627.2,520.6 L1633.2,529.7 L1640.9,539.0 L1648.7,545.4 L1655.3,561.4 L1665.9,572.2 L1680.1,582.9 L1690.6,592.6 L1697.3,599.7 L1704.9,611.0 L1712.0,618.0 L1712.0,618.0 L1705.5,610.6 L1698.4,598.9 L1692.1,591.2 L1681.9,580.9 L1668.2,569.7 L1658.8,559.3 L1652.3,543.1 L1643.4,536.5 L1635.4,528.0 L1628.8,519.4 Z M1470.1,486.3 L1473.2,496.8 L1477.8,509.1 L1480.5,521.7 L1478.8,537.7 L1473.4,550.8 L1478.2,562.9 L1482.3,573.5 L1488.1,587.9 L1488.1,602.5 L1485.6,615.4 L1482.0,632.0 L1482.0,632.0 L1486.1,615.5 L1489.2,602.6 L1489.7,587.6 L1484.4,572.7 L1480.8,562.0 L1476.7,551.0 L1482.5,538.7 L1484.1,521.5 L1480.7,508.2 L1475.4,496.0 L1471.9,485.7 Z M1465.3,497.7 L1460.8,509.3 L1456.6,520.6 L1451.7,530.7 L1442.8,536.9 L1440.5,546.0 L1435.3,554.5 L1428.4,565.9 L1423.6,577.9 L1415.0,587.3 L1409.6,600.9 L1404.0,610.0 L1404.0,610.0 L1410.0,601.1 L1415.8,587.8 L1424.8,578.7 L1430.1,566.8 L1437.3,555.8 L1443.1,547.2 L1445.4,538.9 L1454.2,532.7 L1459.1,521.6 L1462.8,510.0 L1466.7,498.3 Z M1417.2,518.2 L1421.1,533.5 L1422.5,544.7 L1415.2,556.6 L1412.0,567.9 L1406.5,578.9 L1409.1,592.7 L1413.9,604.4 L1416.0,618.0 L1416.0,618.0 L1414.6,604.2 L1410.4,592.4 L1408.5,579.2 L1414.4,568.9 L1418.2,558.0 L1425.4,545.4 L1423.3,533.0 L1418.8,517.8 Z M1499.4,512.3 L1505.1,524.4 L1512.8,537.5 L1518.8,552.0 L1522.4,561.9 L1528.0,570.9 L1533.6,578.6 L1537.9,593.4 L1539.6,603.0 L1544.0,616.0 L1544.0,616.0 L1540.1,602.8 L1538.8,593.2 L1535.0,578.1 L1529.7,569.9 L1524.7,560.8 L1521.5,550.9 L1515.0,536.4 L1506.8,523.5 L1500.6,511.7 Z M1359.2,570.1 L1359.6,583.0 L1360.8,592.4 L1354.1,603.5 L1351.1,616.8 L1353.1,627.9 L1356.0,638.0 L1356.0,638.0 L1354.0,627.8 L1352.9,616.9 L1356.5,604.5 L1364.2,593.3 L1362.2,582.7 L1360.8,569.9 Z M1391.4,547.8 L1386.8,558.4 L1381.3,571.6 L1377.2,582.2 L1387.2,593.5 L1392.0,608.0 L1392.0,608.0 L1388.0,593.1 L1378.9,581.8 L1383.8,572.7 L1388.9,559.3 L1392.6,548.2 Z M1321.3,602.2 L1323.0,612.0 L1325.2,620.6 L1319.8,633.0 L1312.0,642.0 L1312.0,642.0 L1320.7,633.6 L1327.4,621.0 L1325.5,611.4 L1322.7,601.8 Z M1627.2,520.2 L1629.7,533.6 L1634.1,545.8 L1627.7,560.8 L1621.6,576.0 L1627.8,587.4 L1630.0,595.4 L1636.0,606.0 L1636.0,606.0 L1630.7,595.1 L1629.2,586.9 L1623.9,576.1 L1630.4,561.9 L1637.3,546.0 L1632.0,532.9 L1628.8,519.8 Z M1455.3,555.9 L1452.8,567.8 L1451.2,576.8 L1446.9,589.5 L1451.7,602.2 L1457.1,611.9 L1460.0,622.0 L1460.0,622.0 L1457.8,611.6 L1453.1,601.6 L1449.2,589.5 L1454.1,577.6 L1455.0,568.1 L1456.7,556.1 Z M1651.4,558.1 L1653.0,570.0 L1657.9,581.8 L1664.4,591.2 L1674.0,604.0 L1674.0,604.0 L1665.1,590.7 L1659.6,581.0 L1655.1,569.4 L1652.6,557.9 Z M1511.5,571.8 L1505.4,587.6 L1503.7,603.8 L1506.6,613.2 L1512.0,626.0 L1512.0,626.0 L1507.5,612.9 L1505.5,603.7 L1507.5,588.1 L1512.5,572.2 Z"/>
+<use id="canopy-13" data-layer="decorations" href="#rm-canopy" x="1254.4" y="651.3" width="55.2" height="51.5"/>
+<use id="canopy-17" data-layer="decorations" href="#rm-canopy" x="1233.4" y="680.3" width="55.2" height="51.5" transform="translate(2522 0) scale(-1 1)"/>
+<use id="canopy-21" data-layer="decorations" href="#rm-canopy" x="1234.4" y="740.3" width="55.2" height="51.5"/>
+<use id="canopy-23" data-layer="decorations" href="#rm-canopy" x="1287.5" y="739.7" width="57.0" height="53.2" transform="translate(2632 0) scale(-1 1)"/>
+<use id="canopy-25" data-layer="decorations" href="#rm-canopy" x="1312.0" y="766.0" width="60.0" height="56.0" transform="translate(2684 0) scale(-1 1)"/>
+<use id="canopy-26" data-layer="decorations" href="#rm-canopy" x="1260.2" y="766.8" width="63.6" height="59.4"/>
+<use id="canopy-28" data-layer="decorations" href="#rm-canopy" x="1218.0" y="772.0" width="60.0" height="56.0"/>
+<use id="canopy-33" data-layer="decorations" href="#rm-canopy" x="1242.0" y="803.0" width="60.0" height="56.0"/>
+<use id="canopy-41" data-layer="decorations" href="#rm-canopy" x="1596.4" y="850.3" width="55.2" height="51.5"/>
+<use id="canopy-45" data-layer="decorations" href="#rm-canopy" x="1527.5" y="873.7" width="57.0" height="53.2"/>
+<use id="canopy-46" data-layer="decorations" href="#rm-canopy" x="1624.0" y="872.0" width="60.0" height="56.0" transform="translate(3308 0) scale(-1 1)"/>
+<use id="canopy-48" data-layer="decorations" href="#rm-canopy" x="1578.4" y="881.3" width="55.2" height="51.5"/>
+<use id="canopy-50" data-layer="decorations" href="#rm-canopy" x="1550.4" y="906.3" width="55.2" height="51.5" transform="translate(3156 0) scale(-1 1)"/>
+<use id="canopy-51" data-layer="decorations" href="#rm-canopy" x="1600.4" y="912.3" width="55.2" height="51.5"/>
+<use id="canopy-54" data-layer="decorations" href="#rm-canopy" x="1573.4" y="937.3" width="55.2" height="51.5" transform="translate(3202 0) scale(-1 1)"/>
+<use id="canopy-57" data-layer="decorations" href="#rm-canopy" x="1621.4" y="941.3" width="55.2" height="51.5" transform="translate(3298 0) scale(-1 1)"/>
+<use id="canopy-58" data-layer="decorations" href="#rm-canopy" x="1527.4" y="942.3" width="55.2" height="51.5" transform="translate(3110 0) scale(-1 1)"/>
+<use id="canopy-64" data-layer="decorations" href="#rm-canopy" x="1603.4" y="971.3" width="55.2" height="51.5" transform="translate(3262 0) scale(-1 1)"/>
+<use id="canopy-72" data-layer="decorations" href="#rm-canopy" x="1572.5" y="1004.7" width="57.0" height="53.2"/>
+<use id="canopy-77" data-layer="decorations" href="#rm-canopy" x="1604.4" y="1043.3" width="55.2" height="51.5" transform="translate(3264 0) scale(-1 1)"/>
+<use id="canopy-80" data-layer="decorations" href="#rm-canopy" x="1572.4" y="1070.3" width="55.2" height="51.5"/>
+<use id="canopy-83" data-layer="decorations" href="#rm-canopy" x="1384.4" y="1080.3" width="55.2" height="51.5"/>
+<use id="canopy-84" data-layer="decorations" href="#rm-canopy" x="1330.4" y="1081.3" width="55.2" height="51.5"/>
+<use id="canopy-86" data-layer="decorations" href="#rm-canopy" x="1528.4" y="1082.3" width="55.2" height="51.5"/>
+<use id="canopy-87" data-layer="decorations" href="#rm-canopy" x="1287.4" y="1082.3" width="55.2" height="51.5"/>
+<use id="canopy-88" data-layer="decorations" href="#rm-canopy" x="1479.4" y="1083.3" width="55.2" height="51.5" transform="translate(3014 0) scale(-1 1)"/>
+<use id="canopy-89" data-layer="decorations" href="#rm-canopy" x="1435.4" y="1083.3" width="55.2" height="51.5" transform="translate(2926 0) scale(-1 1)"/>
+<use id="canopy-91" data-layer="decorations" href="#rm-canopy" x="1556.4" y="1105.3" width="55.2" height="51.5" transform="translate(3168 0) scale(-1 1)"/>
+<use id="canopy-93" data-layer="decorations" href="#rm-canopy" x="1359.4" y="1108.3" width="55.2" height="51.5"/>
+<use id="canopy-96" data-layer="decorations" href="#rm-canopy" x="1407.4" y="1110.3" width="55.2" height="51.5" transform="translate(2870 0) scale(-1 1)"/>
+<use id="canopy-97" data-layer="decorations" href="#rm-canopy" x="1506.4" y="1112.3" width="55.2" height="51.5" transform="translate(3068 0) scale(-1 1)"/>
+<use id="canopy-98" data-layer="decorations" href="#rm-canopy" x="1454.4" y="1113.3" width="55.2" height="51.5"/>
+<use id="canopy-142" data-layer="decorations" href="#rm-canopy" x="1216.0" y="1500.0" width="60.0" height="56.0" transform="translate(2492 0) scale(-1 1)"/>
+</g>
+<g id="maze-i8" data-name="Maze, I-8">
+<use id="canopy-52" data-layer="decorations" href="#rm-canopy" x="1167.4" y="919.3" width="55.2" height="51.5"/>
+<use id="canopy-53" data-layer="decorations" href="#rm-canopy" x="1201.4" y="936.3" width="55.2" height="51.5"/>
+<use id="canopy-78" data-layer="decorations" href="#rm-canopy" x="1052.4" y="1067.3" width="55.2" height="51.5" transform="translate(2160 0) scale(-1 1)"/>
+<use id="canopy-81" data-layer="decorations" href="#rm-canopy" x="1146.4" y="1075.3" width="55.2" height="51.5"/>
+<use id="canopy-82" data-layer="decorations" href="#rm-canopy" x="1097.4" y="1078.3" width="55.2" height="51.5"/>
+<use id="canopy-94" data-layer="decorations" href="#rm-canopy" x="1118.0" y="1104.0" width="60.0" height="56.0"/>
+<use id="canopy-95" data-layer="decorations" href="#rm-canopy" x="1079.4" y="1109.3" width="55.2" height="51.5" transform="translate(2214 0) scale(-1 1)"/>
+<use id="canopy-100" data-layer="decorations" href="#rm-canopy" x="1142.4" y="1139.3" width="55.2" height="51.5"/>
+<use id="canopy-101" data-layer="decorations" href="#rm-canopy" x="1096.4" y="1142.3" width="55.2" height="51.5"/>
+<use id="canopy-102" data-layer="decorations" href="#rm-canopy" x="1168.4" y="1166.3" width="55.2" height="51.5"/>
+<use id="canopy-103" data-layer="decorations" href="#rm-canopy" x="1122.5" y="1168.7" width="57.0" height="53.2" transform="translate(2302 0) scale(-1 1)"/>
+<use id="canopy-106" data-layer="decorations" href="#rm-canopy" x="1078.4" y="1176.3" width="55.2" height="51.5" transform="translate(2212 0) scale(-1 1)"/>
+<use id="canopy-108" data-layer="decorations" href="#rm-canopy" x="1142.2" y="1196.8" width="63.6" height="59.4"/>
+<use id="canopy-109" data-layer="decorations" href="#rm-canopy" x="1096.4" y="1207.3" width="55.2" height="51.5" transform="translate(2248 0) scale(-1 1)"/>
+<use id="canopy-115" data-layer="decorations" href="#rm-canopy" x="1123.4" y="1241.3" width="55.2" height="51.5"/>
+<use id="canopy-119" data-layer="decorations" href="#rm-canopy" x="1098.4" y="1266.3" width="55.2" height="51.5"/>
+<use id="canopy-120" data-layer="decorations" href="#rm-canopy" x="1044.4" y="1269.3" width="55.2" height="51.5" transform="translate(2144 0) scale(-1 1)"/>
+<use id="canopy-125" data-layer="decorations" href="#rm-canopy" x="1069.5" y="1301.7" width="57.0" height="53.2" transform="translate(2196 0) scale(-1 1)"/>
+</g>
+<g id="maze-h11" data-name="Maze, H-11">
+<use id="canopy-126" data-layer="decorations" href="#rm-canopy" x="1047.4" y="1332.3" width="55.2" height="51.5" transform="translate(2150 0) scale(-1 1)"/>
+<use id="canopy-127" data-layer="decorations" href="#rm-canopy" x="1143.4" y="1335.3" width="55.2" height="51.5"/>
+<use id="canopy-130" data-layer="decorations" href="#rm-canopy" x="1158.4" y="1371.3" width="55.2" height="51.5"/>
+<use id="palm-131" data-layer="decorations" href="#rm-palm" x="1111.0" y="1399.0" width="48.0" height="52.0"/>
+<use id="canopy-132" data-layer="decorations" href="#rm-canopy" x="1196.4" y="1463.3" width="55.2" height="51.5" transform="translate(2448 0) scale(-1 1)"/>
+<use id="canopy-136" data-layer="decorations" href="#rm-canopy" x="1121.4" y="1498.3" width="55.2" height="51.5"/>
+<use id="canopy-138" data-layer="decorations" href="#rm-canopy" x="1170.0" y="1499.0" width="60.0" height="56.0" transform="translate(2400 0) scale(-1 1)"/>
+<use id="canopy-139" data-layer="decorations" href="#rm-canopy" x="1074.0" y="1500.0" width="60.0" height="56.0"/>
+<use id="canopy-140" data-layer="decorations" href="#rm-canopy" x="976.2" y="1496.8" width="63.6" height="59.4"/>
+<use id="canopy-143" data-layer="decorations" href="#rm-canopy" x="1143.0" y="1527.0" width="60.0" height="56.0"/>
+<use id="canopy-144" data-layer="decorations" href="#rm-canopy" x="1003.4" y="1531.3" width="55.2" height="51.5"/>
+<use id="canopy-146" data-layer="decorations" href="#rm-canopy" x="1191.2" y="1524.8" width="63.6" height="59.4"/>
+<use id="canopy-147" data-layer="decorations" href="#rm-canopy" x="1096.2" y="1525.8" width="63.6" height="59.4"/>
+<use id="canopy-148" data-layer="decorations" href="#rm-canopy" x="1038.2" y="1530.8" width="63.6" height="59.4"/>
+</g>
+<g id="maze-corner" data-name="Maze corner nobody reaches">
+</g>
+</svg>

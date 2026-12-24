@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c2409f742965ddd76193da9cab6038a3cfd4e0f5",
+    "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+    "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+    "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+    "trim.json": "d3401fc62fc4cf32de8b9cecfd3527b5df42c49c",
+    "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rivers-beyond-floor",
+   "text": "The river east of Gemini Falls and the two streams west of Hidden Valley have no surface in the data. They follow the game map, moved slightly to meet the pools. Two covered ways at Gemini Falls cross the river bed, so the river stops beside them.",
+   "applies_to": {
+    "box": [
+     1433,
+     812,
+     1684,
+     892
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-labels-moved",
+   "text": "The game map prints one Yhoator Jungle at (1404, 1220) with four arrows. Here each pair of exits within 160 px shares a label; the second arrow of each pair is a shape in decor.svg (arrow.yhoator-2, arrow.yhoator-4), as a label holds only one. Ifrit's Cauldron and Sea Serpent Grotto are exits the game map does not name. Ifrit's Cauldron turns east, because Mount Yuhtunga stands north of it.",
+   "applies_to": {
+    "box": [
+     1220,
+     620,
+     1820,
+     1465
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost-symbol",
+   "text": "The game map marks the outpost with a red square, a colour the classes do not have. A hut stands on the palisade south of the floor instead, so that it hides no floor.",
+   "applies_to": {
+    "box": [
+     880,
+     1405,
+     914,
+     1460
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ledges-one-way",
+   "text": "The three long ledges (ledge-19, ledge-20, ledge-21) fall 12 to 17 yalms. Nothing here says whether people can jump down, so they have no one-way arrow.",
+   "applies_to": {
+    "box": [
+     717,
+     846,
+     1400,
+     1462
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c2409f742965ddd76193da9cab6038a3cfd4e0f5",
+    "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+    "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+    "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+    "trim.json": "d3401fc62fc4cf32de8b9cecfd3527b5df42c49c",
+    "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+   },
+   "outputs": {
+    "decor.svg": "00bc83fc83a6104ddd074b52925eb0b7cdeb3a91",
+    "labels.json": "6b5a786d58d8da623c688e4584dc32fb2a0aa651"
+   }
+  }
+ ]
+}
