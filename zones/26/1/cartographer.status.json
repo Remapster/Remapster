@@ -1,0 +1,254 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b88c8a8a573f9b0094ae64a128da8470f8af1916",
+    "features.geojson": "4457990420ebe0bd15a6aa7fa281ee1c796e98d6",
+    "frame.json": "32a6b5fc1a94be90a4235c05c7154c0adf338f68",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passage-foot",
+   "text": "The way on to maps 26/2 and 26/3 is an arch at the foot of the shaft stairs, at 22 yalms, 14 below the ring. The ring floor lies over it, so the ring's edge stays solid there and the way's two sides are dashed (F-07); it has no context floor, as the ring would hide it. It needs its label or marker at the foot to make sense.",
+   "applies_to": {
+    "box": [
+     1048,
+     1050,
+     1090,
+     1100
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "shaft-openings",
+   "text": "The brief lists passages to 26/2 at 36 yalms at (969,1056), (1038,1082), (1069,1069), (1073,1065) and (1087,1013). In 3D these are arches from the ring onto bare rock ledges over the shaft, no way on that I could see. The ring's edge is drawn closed there on purpose.",
+   "applies_to": {
+    "box": [
+     950,
+     1000,
+     1096,
+     1092
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "shop-gates",
+   "text": "Doors _0qh, _0qi and _0qj stand inside the south shop: they are waist-high gates in the railing between its wooden floor (40 yalms) and lower part (36). No line and no passage is drawn for them, also not for the way to 26/0 at (1346,1260).",
+   "applies_to": {
+    "box": [
+     1324,
+     1250,
+     1390,
+     1300
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "shop-levels",
+   "text": "Each shop has a wooden floor at 40 yalms and a lower part at 36, with the slope or stairs between them along the outer wall. No ledge is drawn inside the rooms (W-05 is for outside rooms).",
+   "applies_to": {
+    "box": [
+     1420,
+     850,
+     1502,
+     916
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "low-way-under",
+   "text": "The low way is walked from the ramp in the north hall to the one in the south hall. The hall floor lies over it at both corners, so the solid edges there are the upper floor's and svgq reach reports the low way as an island. It is no mistake.",
+   "applies_to": {
+    "box": [
+     1236,
+     900,
+     1320,
+     1148
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rock-by-ramps",
+   "text": "The small empty shape at the foot of each ramp is steep rock, no floor; the game map draws a line there too.",
+   "applies_to": {
+    "box": [
+     1288,
+     904,
+     1320,
+     936
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ramp-ends",
+   "text": "The west edge of each ramp ends in the open where the ramp meets the hall floor: the loose ends lint names are meant.",
+   "applies_to": {
+    "box": [
+     1288,
+     828,
+     1300,
+     842
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Wooden stairs in the shaft: two flights, about (1062-1086, 978-1006) and (1066-1090, 1032-1064), with bare rock between them.",
+   "applies_to": {
+    "box": [
+     1052,
+     970,
+     1094,
+     1070
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "boulders",
+   "text": "The six closed rings are boulders, as on the game map: two in the low room, two in each east hall.",
+   "applies_to": {
+    "box": [
+     1255,
+     855,
+     1382,
+     1202
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "southwest-way",
+   "text": "The way southwest from the ring ends in the dark where the data ends, and the game map lets it fade out too. The brief lists no exit there, so I do not know where it leads.",
+   "applies_to": {
+    "box": [
+     880,
+     1094,
+     960,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "back-doors",
+   "text": "The short dashed ways behind doors lead nowhere in the data: four at the halls, three at the shops.",
+   "applies_to": {
+    "box": [
+     1220,
+     796,
+     1534,
+     1352
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b88c8a8a573f9b0094ae64a128da8470f8af1916",
+    "features.geojson": "4457990420ebe0bd15a6aa7fa281ee1c796e98d6",
+    "frame.json": "32a6b5fc1a94be90a4235c05c7154c0adf338f68",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
+   },
+   "outputs": {
+    "drawing.svg": "c2e8bca88232f8e42212b114d5275bf99e22dbba"
+   }
+  }
+ ]
+}
