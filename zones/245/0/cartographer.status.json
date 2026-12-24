@@ -1,0 +1,232 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "b92f4ebcc057ae02389a69fd331ab1053bba4394",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gold-chamber",
+   "text": "The Chamber of Commerce and Industry (room 464) is filled with gold on the game map, so it has no outline and no door gaps (R-06). Its plain floor is the block (1024,814), (1081,847), (1040,919), (983,886); the street wall runs closed along its front, across _6t9 and _6ta. The gold shape goes on exactly this block.",
+   "applies_to": {
+    "box": [
+     983,
+     814,
+     1094,
+     919
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "merchants-house",
+   "text": "Remark merchants-house: the game map shows this house, our map leaves it out on purpose. The wall is closed at _6t2.",
+   "applies_to": {
+    "box": [
+     886,
+     1348,
+     956,
+     1408
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "towers",
+   "text": "Six solid towers stand in or beside the street, drawn as plain blocks with paper inside. The game map joins the northern pair and the southern pair with a bar over the street, and the middle east tower with a bar over the walkway. The bars lie overhead, so they are not in the drawing.",
+   "applies_to": {
+    "box": [
+     829,
+     928,
+     1096,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "south-gate",
+   "text": "The two long closed blocks beside the way out are the south gate: fenced off, with the gate towers standing on them. Their paper inside is on purpose. The road ends at about y 1570 (remark rolanberry-road).",
+   "applies_to": {
+    "box": [
+     713,
+     1384,
+     834,
+     1515
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "fenced-corners",
+   "text": "Two small fenced corners at the north end of the square are floor nobody reaches. The game map draws them too.",
+   "applies_to": {
+    "box": [
+     1120,
+     749,
+     1214,
+     815
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "walkway-over-shops",
+   "text": "The walkway at +6 runs over the fronts of rooms 460, 461, 462 and 465. Their outlines cross it on purpose; the short dashed pairs are the ways in from the street below. compose dashes a lower room only under an upper room, not under the walkway. svgq reach calls such rooms islands for this reason.",
+   "applies_to": {
+    "box": [
+     916,
+     1000,
+     1120,
+     1308
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "under-walkway",
+   "text": "The dashed bay is street floor under the walkway (P9 and P12).",
+   "applies_to": {
+    "box": [
+     868,
+     1296,
+     915,
+     1355
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bars-p13-p17",
+   "text": "P13 and P17 (and P22, P25, P52) are strips of the walkway's own edge, not bars over the street. They are inside the walkway's floor. The two real bridges are P10 and P11.",
+   "applies_to": {
+    "box": [
+     910,
+     1140,
+     990,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen in the pictures, plain floor in the drawing. Between street and walkway: about (1152,867), (1038,1064), (953,1211), (865,1364). Down to the sunken middle: (1024,1013) and (902,1225), each running on under its bridge. On the ways to Upper Jeuno and Port Jeuno, on the lower part of the residential ramp, and in the passage from the inn to the Tenshodo hall, about (1277,925).",
+   "applies_to": {
+    "box": [
+     850,
+     540,
+     1350,
+     1380
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "landmarks",
+   "text": "The game map also draws these, none is in the drawing: the rings of the central tower and the arc of the Residential Area (see tower-ring and residential-arc from the surveyor), the crystal at (1216,681), the fountain at (1101,814), the hedge round the west side of the square, and the stalls about (866,1308) to (895,1350).",
+   "applies_to": {
+    "box": [
+     1024,
+     224,
+     1704,
+     820
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b92f4ebcc057ae02389a69fd331ab1053bba4394",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   },
+   "outputs": {
+    "drawing.svg": "e0d105f6504e35f9531fab0a59de20ac032ac651"
+   }
+  }
+ ]
+}
