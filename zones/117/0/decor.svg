@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:7 5}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="canyon" data-name="Tahrongi Canyon">
+<use id="rock-north-1" data-layer="decorations" href="#rm-hill" x="988.6" y="559.4" width="38.9" height="36.7"/>
+<use id="rock-north-2" data-layer="decorations" href="#rm-hill" x="971.9" y="591.6" width="34.2" height="32.3"/>
+<use id="rock-north-3" data-layer="decorations" href="#rm-hill" x="1008.0" y="588.0" width="36.0" height="34.0" transform="translate(2052 0) scale(-1 1)"/>
+<use id="rock-north-4" data-layer="decorations" href="#rm-hill" x="988.1" y="618.4" width="37.8" height="35.7"/>
+<use id="rock-northwest-1" data-layer="decorations" href="#rm-hill" x="756.0" y="716.0" width="36.0" height="34.0"/>
+<use id="rock-northwest-2" data-layer="decorations" href="#rm-hill" x="781.4" y="719.6" width="33.1" height="31.3" transform="translate(1596 0) scale(-1 1)"/>
+<use id="rock-west-1" data-layer="decorations" href="#rm-mountain" x="808.0" y="761.8" width="108.0" height="72.0"/>
+<use id="rock-west-low-1" data-layer="decorations" href="#rm-hill" x="750.0" y="820.0" width="36.0" height="34.0"/>
+<use id="rock-west-low-2" data-layer="decorations" href="#rm-hill" x="775.1" y="845.4" width="37.8" height="35.7" transform="translate(1588 0) scale(-1 1)"/>
+<use id="rock-mid-1" data-layer="decorations" href="#rm-hill" x="1044.9" y="842.1" width="38.2" height="36.0"/>
+<use id="rock-mid-2" data-layer="decorations" href="#rm-hill" x="1037.9" y="883.6" width="34.2" height="32.3" transform="translate(2110 0) scale(-1 1)"/>
+<use id="rock-mid-3" data-layer="decorations" href="#rm-hill" x="1048.0" y="913.0" width="36.0" height="34.0"/>
+<use id="rock-mid-4" data-layer="decorations" href="#rm-hill" x="1104.1" y="879.4" width="37.8" height="35.7"/>
+<use id="rock-mid-5" data-layer="decorations" href="#rm-hill" x="1141.4" y="890.6" width="33.1" height="31.3" transform="translate(2316 0) scale(-1 1)"/>
+<use id="rock-mid-6" data-layer="decorations" href="#rm-hill" x="1085.9" y="912.6" width="34.2" height="32.3"/>
+<use id="rock-mid-7" data-layer="decorations" href="#rm-hill" x="1118.0" y="916.0" width="36.0" height="34.0"/>
+<use id="rock-southwest-1" data-layer="decorations" href="#rm-mountain" x="681.0" y="1008.8" width="108.0" height="72.0"/>
+<use id="rock-southwest-2" data-layer="decorations" href="#rm-hill" x="781.4" y="1072.6" width="33.1" height="31.3" transform="translate(1596 0) scale(-1 1)"/>
+<use id="rock-southwest-3" data-layer="decorations" href="#rm-hill" x="684.0" y="1090.0" width="36.0" height="34.0"/>
+<use id="rock-southwest-4" data-layer="decorations" href="#rm-hill" x="723.1" y="1084.4" width="37.8" height="35.7" transform="translate(1484 0) scale(-1 1)"/>
+<use id="rock-southwest-5" data-layer="decorations" href="#rm-hill" x="719.0" y="1126.0" width="36.0" height="34.0"/>
+</g>
+<g id="ahropahgo-pass" data-name="Ahropahgo Pass">
+<use id="pass-north-1" data-layer="decorations" href="#rm-mountain" x="979.0" y="1159.8" width="108.0" height="72.0"/>
+<use id="pass-north-2" data-layer="decorations" href="#rm-hill" x="1176.9" y="1299.6" width="34.2" height="32.3"/>
+<use id="pass-north-3" data-layer="decorations" href="#rm-hill" x="1217.1" y="1300.4" width="37.8" height="35.7" transform="translate(2472 0) scale(-1 1)"/>
+<use id="pass-north-4" data-layer="decorations" href="#rm-hill" x="1264.0" y="1272.0" width="36.0" height="34.0"/>
+<use id="pass-north-5" data-layer="decorations" href="#rm-hill" x="1194.9" y="1359.6" width="34.2" height="32.3"/>
+<use id="pass-north-6" data-layer="decorations" href="#rm-hill" x="1226.9" y="1346.1" width="38.2" height="36.0" transform="translate(2492 0) scale(-1 1)"/>
+<use id="pass-north-7" data-layer="decorations" href="#rm-hill" x="1222.0" y="1390.0" width="36.0" height="34.0"/>
+<use id="pass-north-8" data-layer="decorations" href="#rm-hill" x="1260.4" y="1326.6" width="33.1" height="31.3"/>
+<use id="pass-north-9" data-layer="decorations" href="#rm-hill" x="948.0" y="1358.0" width="36.0" height="34.0"/>
+<use id="pass-north-10" data-layer="decorations" href="#rm-hill" x="983.1" y="1358.4" width="37.8" height="35.7" transform="translate(2004 0) scale(-1 1)"/>
+<use id="pass-north-11" data-layer="decorations" href="#rm-hill" x="1019.4" y="1348.6" width="33.1" height="31.3"/>
+<use id="pass-west-1" data-layer="decorations" href="#rm-mountain" x="838.0" y="1243.8" width="108.0" height="72.0" transform="translate(1784 0) scale(-1 1)"/>
+<use id="pass-west-2" data-layer="decorations" href="#rm-hill" x="843.1" y="1326.4" width="37.8" height="35.7"/>
+<use id="pass-west-3" data-layer="decorations" href="#rm-hill" x="905.9" y="1325.6" width="34.2" height="32.3" transform="translate(1846 0) scale(-1 1)"/>
+<use id="pass-west-4" data-layer="decorations" href="#rm-hill" x="874.0" y="1358.0" width="36.0" height="34.0"/>
+<use id="pass-south-1" data-layer="decorations" href="#rm-mountain" x="1025.0" y="1393.9" width="114.0" height="76.0"/>
+<use id="pass-south-2" data-layer="decorations" href="#rm-hill" x="1140.0" y="1404.0" width="36.0" height="34.0"/>
+<use id="pass-south-3" data-layer="decorations" href="#rm-hill" x="1164.9" y="1436.1" width="38.2" height="36.0" transform="translate(2368 0) scale(-1 1)"/>
+<use id="pass-south-4" data-layer="decorations" href="#rm-hill" x="1018.9" y="1459.6" width="34.2" height="32.3"/>
+<use id="pass-south-5" data-layer="decorations" href="#rm-hill" x="1130.9" y="1461.6" width="34.2" height="32.3"/>
+<use id="pass-south-6" data-layer="decorations" href="#rm-hill" x="1106.4" y="1482.6" width="33.1" height="31.3" transform="translate(2246 0) scale(-1 1)"/>
+</g>
+<g id="channel" data-name="Dry Channel">
+<path id="road-a" data-layer="decorations" class="rm-f-road" d="M842 588 L841 628 L845 646 L852 658 L865 661 L871 666 L876 682 L884 680 L879 660 L869 653 L858 650 L853 642 L851 628 L852 588 Z"/>
+<path id="road-b" data-layer="decorations" class="rm-f-road" d="M874 704 L880 720 L896 724 L910 726 L912 718 L898 716 L886 712 L882 702 L881 689 L873 689 Z"/>
+<path id="road-c" data-layer="decorations" class="rm-f-road" d="M951 724 L963 726 L970 733 L972 748 L970 788 L972 806 L970 824 L972 841 L980 841 L980 824 L982 806 L980 788 L980 748 L978 729 L967 718 L953 714 L919 714 L919 724 Z"/>
+<path id="road-d" data-layer="decorations" class="rm-f-road" d="M973 866 L967 873 L952 878 L941 889 L937 904 L924 908 L910 908 L891 910 L878 920 L876 940 L876 968 L884 968 L884 940 L886 924 L895 918 L910 916 L926 916 L945 912 L949 893 L956 886 L973 881 L981 870 L983 849 L975 849 Z"/>
+<path id="road-e" data-layer="decorations" class="rm-f-road" d="M876 995 L884 1009 L900 1012 L907 1021 L909 1037 L925 1043 L950 1045 L970 1043 L989 1044 L1000 1050 L1004 1061 L1004 1073 L1003 1085 L1005 1100 L1003 1118 L997 1127 L984 1131 L972 1131 L972 1139 L986 1141 L1003 1135 L1011 1122 L1015 1100 L1013 1085 L1014 1073 L1012 1059 L1008 1044 L991 1036 L970 1033 L950 1035 L927 1035 L917 1031 L915 1017 L904 1004 L890 1001 L886 993 L886 977 L878 977 Z"/>
+<path id="road-east" data-layer="decorations" class="rm-f-road" d="M1009 1076 L1045 1074 L1070 1077 L1100 1076 L1130 1078 L1203 1075 L1203 1067 L1130 1068 L1100 1066 L1070 1067 L1045 1064 L1009 1068 Z"/>
+</g>
+<g id="crag-of-mea" data-name="Crag of Mea">
+<path id="crag" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1168 588 L1173 600 L1176 609 L1177 628 L1187 623 L1186 636 L1179 646 L1181 654 L1196 661 L1205 671 L1214 672 L1218 660 L1224 651 L1232 639 L1238 652 L1237 666 L1229 684 L1225 704 L1224 744 L1227 752 L1232 750 L1233 740 L1237 756 L1239 778 L1236 789 L1228 791 L1220 786 L1215 776 L1175 776 L1174 788 L1168 793 L1162 788 L1161 776 L1121 776 L1116 786 L1108 791 L1100 789 L1097 778 L1099 756 L1103 740 L1104 750 L1109 752 L1112 744 L1111 704 L1107 684 L1099 666 L1098 652 L1104 639 L1112 651 L1118 660 L1122 672 L1131 671 L1140 661 L1155 654 L1157 646 L1150 636 L1149 623 L1159 628 L1160 609 L1163 600 Z"/>
+<path id="crag-west" data-layer="landmarks" class="rm-s-building" d="M1131 671 L1130 700 L1130 730 L1127 748 L1121 756"/>
+<path id="crag-east" data-layer="landmarks" class="rm-s-building" d="M1205 671 L1206 700 L1206 730 L1209 748 L1215 756"/>
+</g>
+<g id="tunnel-west" data-name="Western Tunnel">
+</g>
+<g id="tunnel-maze" data-name="Tunnel to the Maze of Shakrami">
+</g>
+<g id="exit-meriphataud" data-name="To Meriphataud Mountains">
+</g>
+<g id="exit-sarutabaruta" data-name="To East Sarutabaruta">
+</g>
+<g id="exit-buburimu" data-name="To Buburimu Peninsula">
+</g>
+<g id="exit-maze-of-shakrami" data-name="To Maze of Shakrami">
+</g>
+</svg>
