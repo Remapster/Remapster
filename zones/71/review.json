@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "71",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -17,6 +17,17 @@
     "71/1": 2,
     "71/2": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T19:57Z",
+   "reviewed": {
+    "71/1": "486d124a02fe291a95a575863145424fc26f4dc7",
+    "71/2": "bf318cb6253b07afb04b7293b47454dba099f80f"
+   },
+   "summary": "The two maps now look as if one hand drew them: the same exit, gallery and stands, drawn alike. All six findings are fixed. One small difference is new: the gate in the east corridor of 71/1 lost its piers while those on 71/2 got theirs.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -33,7 +44,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The exit to Aht Urhgan Whitegate has no label and no arrow",
@@ -45,6 +56,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The label reads \"Aht Urhgan\" over \"Whitegate\", spelled and broken as on 71/2, where the game map of 71/1 prints it. The arrow points west from the end of the drawn way."
     }
    ]
   },
@@ -65,7 +83,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-t813b1 closes the exit to Aht Urhgan Whitegate",
@@ -77,6 +95,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "No wall crosses at x 856. The way runs on to x 816 with dashed sides and fades out, as at the exit of 71/2."
     }
    ]
   },
@@ -99,7 +124,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The gallery round the arena is bare paper; on 71/2 it is floor",
@@ -111,6 +136,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The gallery is laid floor all the way round, its edges are unbroken over both corridors, and the corridor sides are dashed under it, as on 71/2."
     }
    ]
   },
@@ -135,7 +167,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The six stands are drawn as walls; on 71/2 the same stands are decoration",
@@ -147,6 +179,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The six wall outlines are gone and the arena's wall runs on behind the stands."
     }
    ]
   },
@@ -171,7 +210,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The six stands need the drawing they have on 71/2",
@@ -183,6 +222,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The six stands have the paper fill, the thin brown outline and the open side of those on 71/2, and are 16 px deep where those are 15 to 17."
     }
    ]
   },
@@ -217,7 +263,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The eight gates in the pits' side corridors are drawn as wide as the corridor",
@@ -226,6 +272,45 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All eight gates have a pier on each side, dashed under the gallery, and leave about 15 px open."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "71/1",
+   "role": "cartographer",
+   "cell": "I-8/a3",
+   "box": [
+    1101,
+    1011,
+    1120,
+    1037
+   ],
+   "ids": [
+    "wall-t7e3e3.2",
+    "wall-t7e3e3.3"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The gate in the east corridor has lost its piers; the gates on 71/2 now have them",
+   "text": "The gate _jz4 at (1114, 1024) is 4.5 yalm wide, about 14 px (doors.md). Its two piers (wall-3, wall-4) were left out when the gallery was laid over the corridor, so the corridor now runs through 22 px wide. In the same round the eight gates on 71/2, of the same size but barred, were given piers under the gallery (wall-19 to wall-34 there). Right, as on 71/2 (R-06, Z-01): on walls-hidden, a small corner on each side at x 1114 that leaves about 15 px open. There each corner is one line, such as M895,804 L892,804 L892,800: a 3 px pier that also carries the first 4 px of the corridor's side towards the outer edge, and the side line goes on 4 px past the pier, so that the dashes make no dark spot. The west corridor is not part of this finding: the data lists no door there, and the entrance of 71/2 has no piers either.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
