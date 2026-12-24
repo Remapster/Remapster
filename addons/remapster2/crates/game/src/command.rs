@@ -3,15 +3,27 @@ use rm_core::state::Action;
 
 pub enum Command {
     Act(Action),
+    /// The number of a gamepad's back button.
+    Pad(u8),
     Stats,
     Help,
 }
 
-pub const HELP: &str = "rmap: show, hide, in, out, rotate, lock, top, under, stats";
+pub const HELP: &str = "rmap: full, pin, center, back, in, out, rotate, lock, show, hide, top, under, stats";
+/// Where gamepads work.
+pub const PAD_HELP: &str = "rmap pad 9: which button of a gamepad without XInput closes the full map";
 
 /// What comes after the command's name.
 pub fn parse(line: &str) -> Command {
-    match line.trim().to_ascii_lowercase().as_str() {
+    let line = line.trim().to_ascii_lowercase();
+    if let Some(n) = line.strip_prefix("pad ").and_then(|n| n.trim().parse().ok()) {
+        return Command::Pad(n);
+    }
+    match line.as_str() {
+        "full" => Command::Act(Action::ToggleFull),
+        "pin" => Command::Act(Action::TogglePin),
+        "center" | "centre" => Command::Act(Action::Centre),
+        "back" => Command::Act(Action::Back),
         "show" => Command::Act(Action::Show(true)),
         "hide" => Command::Act(Action::Show(false)),
         "in" => Command::Act(Action::ZoomIn),

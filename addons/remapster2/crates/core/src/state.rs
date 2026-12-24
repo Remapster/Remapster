@@ -57,6 +57,26 @@ pub enum Key {
     /// F1 to F12.
     F(u8),
     Escape,
+    /// The back button of a gamepad: Back, View, Create, Select or minus.
+    PadBack,
+}
+
+impl Key {
+    /// From the code of DirectInput, which goes by the key's place on the keyboard, whatever is printed there. Only what a
+    /// `Chord` can name.
+    pub fn from_scan_code(code: u8) -> Option<Key> {
+        const ROWS: [(u8, &[u8]); 4] =
+            [(0x02, b"1234567890"), (0x10, b"QWERTYUIOP"), (0x1E, b"ASDFGHJKL"), (0x2C, b"ZXCVBNM")];
+        match code {
+            0x01 => Some(Key::Escape),
+            0x3B..=0x44 => Some(Key::F(code - 0x3A)),
+            0x57 | 0x58 => Some(Key::F(code - 0x4C)),
+            _ => ROWS
+                .iter()
+                .find_map(|(first, row)| row.get(usize::from(code.checked_sub(*first)?)))
+                .map(|k| Key::Letter(*k)),
+        }
+    }
 }
 
 /// What the player asked for, by mouse or command. Kept in order and never dropped, unlike a snapshot.
@@ -98,4 +118,28 @@ pub enum Action {
     Hold(Hold, [f32; 2]),
     /// And came up again, here.
     Drop([f32; 2]),
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_key_has_one_scan_code() {
+        // The codes of dinput.h.
+        for (code, key) in [
+            (0x0B, Key::Letter(b'0')),
+            (0x1E, Key::Letter(b'A')),
+            (0x32, Key::Letter(b'M')),
+            (0x44, Key::F(10)),
+            (0x57, Key::F(11)),
+        ] {
+            assert_eq!(Key::from_scan_code(code), Some(key));
+        }
+        let letters = (b'A'..=b'Z').chain(b'0'..=b'9').map(Key::Letter);
+        for key in letters.chain((1..=12).map(Key::F)).chain([Key::Escape]) {
+            assert_eq!((0..=255).filter(|c| Key::from_scan_code(*c) == Some(key)).count(), 1, "{key:?}");
+        }
+        assert_eq!((0..=255).filter_map(Key::from_scan_code).count(), 26 + 10 + 12 + 1);
+    }
 }

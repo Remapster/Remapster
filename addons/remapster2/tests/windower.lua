@@ -1,11 +1,11 @@
 -- Runs windower/remapster2.lua with a made-up Windower and DLL: `lua5.1 tests/windower.lua`, from addons/remapster2.
 local events, chat, calls, handlers = {}, {}, {}, {}
 local game = {
-    info = { logged_in = true, zone = 245 },
+    info = { logged_in = true, zone = 245, menu_open = false },
     me = { x = 1, y = 2, z = -3, facing = 0.5, status = 0 },
     map = 1,
 }
-local lines, start_answers, used = {}, { false, true }, false
+local lines, start_answers, used, typing = {}, { false, true }, false, false
 
 local function record(name, answer)
     handlers[name] = function(...)
@@ -16,6 +16,7 @@ end
 record('start', function() return table.remove(start_answers, 1) end)
 record('state')
 record('mouse', function() return used end)
+record('key', function() return used end)
 record('command')
 record('stop')
 handlers.line = function() return table.remove(lines, 1) end
@@ -33,6 +34,7 @@ local environment = setmetatable({
         add_to_chat = function(_, line) chat[#chat + 1] = line end,
         register_event = function(name, f) events[name] = f end,
         get_windower_settings = function() return { ui_x_res = 1280, ui_y_res = 720, x_res = 1920, y_res = 1080 } end,
+        chat = { is_open = function() return typing end },
         ffxi = {
             get_info = function() return game.info end,
             get_mob_by_target = function(who) assert(who == 'me') return game.me end,
@@ -68,7 +70,10 @@ assert(#chat == 0)
 frame()
 same(calls[1], { 'start' })
 frame()
-same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5 })
+same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5, false })
+game.info.menu_open = true
+frame()
+same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5, true })
 clock = clock + 1.1
 frame()
 same(calls[1], { 'start' })
@@ -101,6 +106,17 @@ used = true
 assert(events.mouse(2, 0, 0, 0, true) == true, 'a release has to arrive also when somebody blocked it')
 calls = {}
 assert(events.mouse(1, 0, 0, 0, true) == nil and #calls == 0)
+
+-- Keys: the same, with whether they go to the chat line.
+calls = {}
+assert(events.keyboard(50, true, 0, false) == true)
+used, typing = false, true
+assert(events.keyboard(50, false, 0, false) == nil)
+assert(events.keyboard(50, true, 0, true) == nil and #calls == 2, 'somebody else keeps this press')
+events.keyboard(50, false, 0, true)
+same(calls[1], { 'key', 50, true, false })
+same(calls[2], { 'key', 50, false, true })
+same(calls[3], { 'key', 50, false, true })
 
 lines = { 'one', 'two' }
 frame()

@@ -3,13 +3,16 @@
 use crate::guard::Entry;
 use rm_core::{
     draw::{DrawList, Pixels, Tex, Upload},
-    state::Snapshot,
+    state::{Action, Snapshot},
 };
 use std::{
     alloc::{GlobalAlloc, Layout, System},
     cell::Cell,
     hint::black_box,
-    sync::atomic::{AtomicU32, Ordering::SeqCst},
+    sync::{
+        Mutex,
+        atomic::{AtomicU32, Ordering::SeqCst},
+    },
 };
 
 const NONE: u32 = u32::MAX;
@@ -70,16 +73,44 @@ pub fn damage(list: &mut DrawList) {
     }
 }
 
-/// What the drawing thread got from the launcher last: visible, zone, map or -1, east, north, height, heading.
+/// What the drawing thread got from the launcher last: visible, zone, map or -1, east, north, height, heading, menu open, and the
+/// mouse or -1.
 #[unsafe(no_mangle)]
-pub extern "system" fn standin_snapshot(to: &mut [f32; 7]) {
+pub extern "system" fn standin_snapshot(to: &mut [f32; 10]) {
     *to = std::array::from_fn(|i| f32::from_bits(SNAPSHOT[i].load(SeqCst)));
 }
-static SNAPSHOT: [AtomicU32; 7] = [const { AtomicU32::new(0) }; 7];
+static SNAPSHOT: [AtomicU32; 10] = [const { AtomicU32::new(0) }; 10];
+static FRAMES: AtomicU32 = AtomicU32::new(0);
+
+/// How often the core was asked for a frame.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_frames() -> u32 {
+    FRAMES.load(SeqCst)
+}
+
+/// The last thing that the core was asked to do, as text, cut to what fits.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_action(to: &mut [u8; 100]) {
+    *to = [0; 100];
+    let action = ACTION.lock().map(|a| a.map_or(String::new(), |a| format!("{a:?}"))).unwrap_or_default();
+    let length = action.len().min(to.len() - 1);
+    to[..length].copy_from_slice(&action.as_bytes()[..length]);
+}
+static ACTION: Mutex<Option<Action>> = Mutex::new(None);
+
+pub fn note_action(action: Action) {
+    if let Ok(mut last) = ACTION.lock() {
+        *last = Some(action);
+    }
+}
 
 pub fn note(s: &Snapshot) {
+    FRAMES.fetch_add(1, SeqCst);
     let map = s.map.map_or(-1.0, f32::from);
-    let all = [f32::from(u8::from(s.visible)), s.zone.into(), map, s.at.east, s.at.north, s.at.height, s.heading];
+    let yes = |b: bool| f32::from(u8::from(b));
+    let [x, y] = s.mouse.unwrap_or([-1.0; 2]);
+    let all =
+        [yes(s.visible), s.zone.into(), map, s.at.east, s.at.north, s.at.height, s.heading, yes(s.menu_open), x, y];
     for (to, value) in SNAPSHOT.iter().zip(all) {
         to.store(value.to_bits(), SeqCst);
     }
