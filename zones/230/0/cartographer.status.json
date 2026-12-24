@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c5dbb40e70d95f31b225b43942a9d89fe9474bef",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -249,6 +267,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "lane-balconies",
+   "text": "The lanes over both arcades end on a balcony about 10.7 yalm above Victory Square. No way leads down: draw no stairs there. The east one is at x 1325-1335.",
+   "applies_to": {
+    "box": [
+     964,
+     1178,
+     984,
+     1206
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -266,6 +303,22 @@
    },
    "outputs": {
     "drawing.svg": "fc0ca6908246f66a197066b50e9248a7691659c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c5dbb40e70d95f31b225b43942a9d89fe9474bef",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   },
+   "outputs": {
+    "drawing.svg": "cf608627e47358d9551bb6e1966a8d0e217e6dec"
    }
   }
  ]

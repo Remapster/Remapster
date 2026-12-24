@@ -1,6 +1,14 @@
-# Southern San d'Oria, 230/0, cartographer, r0
+# Southern San d'Oria, 230/0, cartographer, r1
 
 The map is drawn new from the traced lines, with straight lines and few points. `scratch/build.py` holds every shape and writes `out/drawing.svg`.
+
+## Round r1
+
+- **F041**: fixed. Both lanes over the arcades end on a closed balcony above Victory Square. In r0 I had taken them for stairs down to the square.
+- **F036**: fixed. The west garden and the planter strip show the natural ground colour.
+- **F038**: fixed. The floor follows the wall round the four gate posts.
+
+Nothing else was changed.
 
 ## The remark
 
@@ -26,7 +34,7 @@ The map is drawn new from the traced lines, with straight lines and few points. 
 
 ## The checks
 
-- `reach`: all four exits are reachable. It still lists small islands: corners beside room outlines, and the buttresses at the gates.
+- `reach`: all four exits are reachable. It still lists small islands: corners beside room outlines.
 - `lint`: the loose ends are ledges and stair walls that end in the open.
 - `doors`: "no line" is mostly the second door of a pair, 3 to 4 px behind the opening, the manor's inner doors, the stable door and the tavern's ground door.
 - `drops`: most of what is left is tree crowns, stalls, posts and furniture. I looked through the street list, not at every row of the walkways list.
