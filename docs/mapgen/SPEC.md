@@ -1676,6 +1676,8 @@ Added 2026-12-24. Akaden wants the addon to draw the maps from their SVG on the 
 
 It stops with a message, and makes the other maps, when a map was composed before it had vector versions (compose it again), when a picture or a filter is left (one that somebody put into an `.art` layer, say), and when something points at an id that is not there.
 
+**compose checks it at once** (2026-12-24, asked for by Akaden). After each `map.svg` that is not a preview, `compose` runs the same code (`addon.build`) on it and saves none of what it makes. A problem is a warning: a line under compose's own in `mg compose` and `mg run`, and `addon_problem` in `compose.json` (null for a good map). `map.svg` is written and compose succeeds, as with `contract_missing`: a failed compose sends the roles round again (section 22.7), and none of them can take a picture out of an `.art` layer. `mg compose-addon` still checks for itself, because `map.svg` can be edited by hand after compose.
+
 The tools that read `map.svg` skip the hidden groups: `svgq`, `joints.faults`, the `roles` picture, the watch page, and the reviewer's copy with everything made from it (`sandbox.without_hand_work`). A new tool that looks at the shapes calls `vectors.without` first.
 
 **Finished maps** have no vector versions until they are composed again, and are not out of date for it (`made.NEW_LOOK`, section 39). `map.svg` grows by about 30%.
