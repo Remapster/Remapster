@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -65,8 +65,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "da94e0d73707f668e75577c4c441ead257deed7b",
+      "drawing.svg": "ecc768ffda150b4578dc8d923e92c57fbf746ffd",
+      "labels.json": "722e056fa6daaaf4ffda99d180a275a8d8a89f32",
+      "map.svg": "bb2b0dc6de5012f56a02d2463abc05e07c231574"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "J-12/c1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The northern exit to The Boyahda Tree has no arrow"
+      },
+      {
+       "id": "F013",
+       "role": "decorator",
+       "cell": "E-8/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The top of trunk-2 nearly fills the narrow way"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+     },
+     "cartographer": {
+      "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+      "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+     },
+     "decorator": {
+      "drawing.svg": "ecc768ffda150b4578dc8d923e92c57fbf746ffd",
+      "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+      "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -79,6 +137,16 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 2 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

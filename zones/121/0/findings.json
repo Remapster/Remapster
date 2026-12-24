@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "121/0",
- "next_id": 13,
+ "next_id": 14,
  "rounds": [
   {
    "loop": 1,
@@ -230,6 +230,43 @@
     "K-13": "Only the bank in the corner of the cell, clean."
    },
    "summary": "The ways, glades, trees and names are right, the drawn floor matches the walkable floor, and four of the five exits read correctly. The main fault is at Dragon's Aery: the way from that exit ends on a bank above the junction, a drop with no way back up, and the map shows it as level floor. The rest is a missing second arrow for The Boyahda Tree and one trunk that narrows a way."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-24T03:06Z",
+   "reviewed": {
+    "decor.svg": "da94e0d73707f668e75577c4c441ead257deed7b",
+    "drawing.svg": "ecc768ffda150b4578dc8d923e92c57fbf746ffd",
+    "labels.json": "722e056fa6daaaf4ffda99d180a275a8d8a89f32",
+    "map.svg": "bb2b0dc6de5012f56a02d2463abc05e07c231574"
+   },
+   "coverage": {
+    "H-8": "As before: the big glade and trunk-10 in its ring are right.",
+    "I-8": "Only the banks of the north-east glades, clean.",
+    "H-9": "The ways round the outpost are open; the leader crosses one wall only.",
+    "I-9": "The head of one-way-1 lies on the junction's floor, clear of the walls; the ways and the name Outpost are clean.",
+    "J-8": "The narrow way is open; the way at (1341, 1032) ends open with the data's floor.",
+    "J-9": "The ways to the north-east glades and east of the junction are open, clean.",
+    "F-9": "The narrow way round the bend is open, clean.",
+    "G-9": "The narrow way to the outpost shows floor all along.",
+    "F-10": "The way south-east ends open at (733, 1272) with the data's floor.",
+    "G-10": "trunk-18 now ends inside the land, and the way past pit-3 is free over its full width.",
+    "K-9": "tree-11 leaves the mouth of the way open, clean.",
+    "J-10": "Floor runs round the island on all sides; its west bank did not change here.",
+    "K-10": "The narrow way to the eastern glade is open, clean.",
+    "F-11": "The way to the glade is open, tree-14 stands on land.",
+    "G-11": "trunk-25 leaves about 5 px beside its top and the way south of the island reads as open; the rest is clean.",
+    "E-8": "Looked at again: the top of trunk-2 nearly fills the narrow way at (588, 966), which I missed in r0.",
+    "H-10": "Name and arrow of Dragon's Aery stand clear of the walls, as before.",
+    "I-10": "ledge-3 closes the bank from wall to wall, one-way-1 crosses it onto the junction, and the way past pit-4 stays open.",
+    "H-11": "Both southern ways are open, clean.",
+    "I-11": "The glade is open to the south-west, clean.",
+    "J-11": "The faint way past the northern exit fades out here; tree-18 stands on land.",
+    "K-11": "The way south is open, clean.",
+    "J-12": "The northern exit to The Boyahda Tree is open but still has no arrow (F012)."
+   },
+   "summary": "The drop at Dragon's Aery now has its line and its one-way arrow, and the way past pit-3 is free. All ways, exits and names read well. Two blemishes are left: the top of trunk-2 narrows one way, and the northern exit to The Boyahda Tree has no arrow of its own."
   }
  ],
  "findings": [
@@ -684,7 +721,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The top of trunk-18 narrows the way past pit-3",
@@ -706,6 +743,13 @@
      "changed": [
       "trunk-18"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The top of trunk-18 ends at y 1286 on the land side of the wall, and the floor between pit-3 and the wall is free over its full width."
     }
    ]
   },
@@ -726,7 +770,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The drop at the end of the way from Dragon's Aery has no line",
@@ -751,6 +795,13 @@
       "wall-t97ae8",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-3 runs along the bank from the north wall at (1174, 1221) to the south wall at (1184, 1239), with floor on both sides. The way past pit-4 stays open. That reach now calls this exit cut off is right."
     }
    ]
   },
@@ -769,7 +820,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The one-way drop from Dragon's Aery has no arrow",
@@ -791,6 +842,13 @@
      "changed": [
       "one-way-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-1 crosses ledge-3 with its tail on the bank and its head on the junction, clear of walls and pit-4. It is drawn at 36 % of its size, which is fine here, as it would cross the walls at full size."
     }
    ]
   },
@@ -818,6 +876,43 @@
     {
      "loop": 2,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the northern exit still has no arrow. It needs a label that can hold two arrows, so it is for the editors."
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "role": "decorator",
+   "cell": "E-8/a1",
+   "box": [
+    578,
+    958,
+    600,
+    992
+   ],
+   "ids": [
+    "trunk-2"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The top of trunk-2 nearly fills the narrow way",
+   "text": "The top of trunk-2 reaches up to (590, 966), over the wall wall-t9bc7b and into the narrow way between that wall and wall-3. Only about 2 px of floor stay free beside it, while the walkable floor is open there. It is the same fault as F009, and I missed it in r0. Draw trunk-2 shorter, as you did trunk-18, so that its top ends on the land side of the wall near y 975; its foot stays where it is.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

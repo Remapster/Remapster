@@ -1,24 +1,16 @@
-# Review r0 of The Sanctuary of Zi'Tah, map 121/0
+# Review r1 of The Sanctuary of Zi'Tah, map 121/0
 
-All 46 cells were looked at. The drawn floor was compared with the walkable floor of the data: nothing over 40 square px is missing, and what is extra are the short ways past the exits and a few px at (708, 976).
-
-## Raised
-
-- High, cartographer: no line at the drop where the way from Dragon's Aery meets the junction.
-- Medium, decorator: no one-way arrow on that drop.
-- Low, decorator: the top of trunk-18 narrows the way past pit-3.
-- Low, compose, for the editors: the northern exit to The Boyahda Tree has no arrow of its own.
+F009, F010 and F011 are fixed. F012 stays open for the editors. One new low finding: the top of trunk-2 nearly fills a narrow way in E-8. It was there in r0 and I missed it; I then measured the free floor beside every trunk, and no other one needs a change. trunk-19 leaves about 1 px to the north of its ring, but the way round its other sides is wide open.
 
 ## Not sure of
 
-- Dragon's Aery: that people cannot get back up is read from the data: the bank is higher than the 1.0 yalm climb, and the walkable floor is split along it. The game map shows no drop there, and I could not try it in the game. Someone who knows the zone should confirm that the way is one-way.
-- Once the ledge is drawn, reach will report this exit as cut off. That is then right.
-- The four pits are bays of the wall, not the free circles of the game map. The ways past them are open, so I raised nothing. The editors may want them to look rounder.
-- The three ways that end open at (1052, 904), (1341, 1032) and (733, 1272) follow the data. The game map does not show where they lead.
+- Dragon's Aery: that the drop is one-way is read from the data (a bank of 1.5 to 3 yalms, with the walkable floor split along it). Nobody has tried it in the game. Someone who knows the zone should confirm it.
+- The one-way arrow is drawn at 36 % of its own size. The style guide has stencils in their own size, but at that size it would cross the walls on both sides. I accepted it; the editors may want a rule for small places.
+- F012: a shared exit label holds one arrow only, so the northern exit to The Boyahda Tree has none.
+- The four pits are bays of the wall, not the free circles of the game map.
 
 ## Tool messages that are no fault
 
-- The cut-off spot at (960, 1215) is the guard house, which nobody enters.
-- The seven loose ends are ledge-2 and the three open ways.
-- Most trunks touch a wall because they stand at the edge of the floor.
-- Of the drops with no line I looked at those round the pits and at Dragon's Aery. The rest is the slope of the banks as far as the pictures show it; I did not check each.
+- reach calls the exit to Dragon's Aery cut off: right, because of the drop. The cut-off spot at (960, 1215) is the guard house.
+- The seven loose ends are ledge-2 and the three ways that end open with the data's floor.
+- drops still lists about 1,400 spots with no line. As in r0, I did not check each one.
