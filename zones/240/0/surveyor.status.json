@@ -1,0 +1,224 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.998, terrace 1.000; all floor 0.989); marked not floor, in none of these shares: 7077 m.u.² of reached floor: street.ops[7] 7073.8 (hilltop west of the harbour: a cliff parts it from the street, nobody can reach it; it stays in the picture as land); street.ops[8] 324 (roof and gable ledges of the warehouse by the Fishermen's Guild); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+    "surveyor.feedback.json": "5124e50848c08d46022f82bc56fee66a6886382a",
+    "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "upper-river-bridge",
+   "text": "Remark upper-river-bridge: the upper bridge over the Blacktea River (mesh 0:177, deck at 12 yalms, nobody reaches it) is kept and shows in both trims. Draw it as a bridge, not as open water. In the terrace trim its ends run on over the land on both sides.",
+   "applies_to": {
+    "box": [
+     278.5,
+     144.75,
+     297.5,
+     149.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "land-in-terrace",
+   "text": "The street trim cuts the high land away, so both capes and the west shore show there as water inside a thin cliff line. They are land: take their shape from the terrace trim, which removes only trees and the Orastery's roof.",
+   "applies_to": {
+    "box": [
+     15,
+     55,
+     512,
+     500
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "covered-ways",
+   "text": "The two covered rock passages (x 192 to 222 and x 318 to 352) are open in the street trim; the terrace trim shows the land over them.",
+   "applies_to": {
+    "box": [
+     190,
+     160,
+     355,
+     215
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tile-edges",
+   "text": "Long straight wall lines at y 176, x 208 and x 336 in the street trim, and round the outer land in the terrace trim, are edges of the water and land tiles in the data, no walls.",
+   "applies_to": {
+    "box": [
+     15,
+     100,
+     512,
+     500
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "orastery-terrace",
+   "text": "The street trim shows the Orastery's hall and its back passage, cut at 7.6 yalms; the terrace over them, with the outside stairs up to it, is in the terrace trim. The diagonal light and dark halves of the hall floor, and a dark corner in the Air Travel Agency, are baked shading, no edge.",
+   "applies_to": {
+    "box": [
+     136,
+     197,
+     165,
+     241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shop-ships",
+   "text": "The Fishermen's Guild and the three shops on the piers are ships. The street trim cuts awnings and upper decks at 6.15 yalms to show the small cabins; the dark hold beside each cabin is no floor. Their whole shape is in the terrace trim.",
+   "applies_to": {
+    "box": [
+     88,
+     229,
+     286,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "airship-cabin",
+   "text": "Room 416 is the cabin of the airship (seen in 3D: a closed box over the water). It is no floor by F-05 and the game map does not draw it, so it is marked as scenery and shows in no street picture. Draw no room there, although the brief lists one.",
+   "applies_to": {
+    "box": [
+     436,
+     237,
+     451.5,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "airship-gangway",
+   "text": "The data has 97 square map units of walkable floor at 2.6 to 3.4 yalms beyond the airship pier, but no geometry is drawn there, with or without trims; the street trim's wall lines still outline it. The game map does not show it either. Probably the way on board the airship.",
+   "applies_to": {
+    "box": [
+     424,
+     244,
+     444,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "west-hill",
+   "text": "The hilltop west of the harbour is walkable in the data, but a cliff parts it from the street. It is marked as not floor: draw it as land.",
+   "applies_to": {
+    "box": [
+     15,
+     145,
+     128,
+     433
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Shapes of the game map that the street trim removes: roofs of the three warehouses, the Orastery, the Air Travel Agency and the consulate, and the top of the lighthouse. They stand over floor or are cut by height; all but the Orastery's roof are whole in the terrace trim.",
+   "applies_to": {
+    "box": [
+     90,
+     150,
+     430,
+     490
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+    "surveyor.feedback.json": "5124e50848c08d46022f82bc56fee66a6886382a",
+    "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+   },
+   "outputs": {
+    "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8"
+   }
+  }
+ ]
+}
