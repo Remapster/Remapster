@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a5c83e65b09ab16dd62edeea93fec576ebadc2da",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
   }
  ],
  "handoff": [
@@ -90,19 +103,6 @@
    },
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-24"
-  },
-  {
-   "id": "pier-edge-uneven",
-   "text": "In the finished map the east side of the pier, wall-t6b3e1, comes out as a full dark wall, while the other sides of the pier are thin water edges. All have the class rm-s-water_edge in the drawing. Perhaps compose joins it to the ledge it meets at 1073,887.",
-   "applies_to": {
-    "feature": "wall-t6b3e1"
-   },
-   "for": [
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",

@@ -1,4 +1,10 @@
-# Report, round r0, map 4/1
+# Report, map 4/1
+
+## Round r1
+
+The floorplan has one new line, ledge-1 on the northern path. It touches nothing of the decor or the labels, so both are as they were. The handoff on the pier's east side is taken out: F002 now covers it, for compose.
+
+## Round r0
 
 No remarks and no findings to answer.
 
@@ -14,4 +20,4 @@ Unsure of:
 - the ferry and the sea rocks, which the game map does not show;
 - Bibiki Bay stands about 70 px above its printed place, which lies on a grid line.
 - The small rock at 784 to 822, 845 to 886 has hills on the game map and none here: the stencil does not fit in it.
-- The east side of the pier comes out darker than its other sides; handed on to the cartographer.
+- The east side of the pier comes out darker than its other sides; F002 covers it.
