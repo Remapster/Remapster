@@ -1,0 +1,189 @@
+"""Builds the map pack of addons/remapster2 (README.md) from what git has. The format is crates/core/src/pack.rs."""
+import argparse
+import glob
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+import zstandard
+
+from .rules import NEAR, PX, Atlas, Stop, is_exit
+
+REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
+OUT = 'build/maps-pack'
+FORMAT = 1                    # crates/core/src/pack.rs
+COMPOSED_FORMAT = 1           # tools/mapgen/addon.py
+LEVEL = 19
+SUMS = 'SHA256SUMS'
+# The label that stays when two overlap: ways out first, since a click on them leads somewhere, then what covers more ground.
+PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'water': 2, 'door': 1}
+
+
+def compose(maps, folder):
+    """Runs `mg compose-addon` on the maps that have a map.svg. A map it refuses is left out; it says why itself."""
+    r = subprocess.run([sys.executable, '-m', 'tools.mapgen', 'compose-addon', '--out', folder, *(m.key for m in maps)], cwd=REPO)
+    if r.returncode not in (0, 1):
+        raise Stop('mg compose-addon does not run; give the files it made with --composed')
+
+
+def read_composed(folder, m):
+    """(svg, data) of a map from compose-addon's folder, None when it has none."""
+    name = os.path.join(folder, f'{m.zone}-{m.id}')
+    if not (os.path.exists(f'{name}.svg') and os.path.exists(f'{name}.json')):
+        return None
+    with open(f'{name}.svg', encoding='utf-8') as svg, open(f'{name}.json', encoding='utf-8') as data:
+        svg, data = svg.read(), json.load(data)
+    head = re.search(r'<svg[^>]* data-format="(\d+)"', svg)
+    if data['format'] != COMPOSED_FORMAT or not head or int(head[1]) != COMPOSED_FORMAT:
+        raise Stop(f'{name}: not format {COMPOSED_FORMAT} of compose-addon')
+    if (data['map'], data['scale'], data['off_x'], data['off_y']) != (m.key, m.frame.scale, m.frame.off_x, m.frame.off_y):
+        raise Stop(f'{name}: made with another frame than zones/{m.key}/frame.json has')
+    return svg, data
+
+
+def map_data(atlas, m, composed):
+    """MapData of a map."""
+    committed = m.read('labels.json')
+    if committed['units'] != 'px':
+        raise Stop(f'{m.key}: labels.json is in {committed["units"]}, not px')
+    ids = {a['id'] for a in committed['labels']}
+    shown, labels, strange = {}, [], 0
+    for a in composed['labels']:
+        own = a['id'].removeprefix('agent:')     # compose puts it before an id without a colon
+        cls = a['class'].removeprefix('rm-mt-')
+        if cls not in PRIORITY:
+            raise Stop(f'{m.key}: the label {a["id"]} has the class {a["class"]}, which has no priority')
+        if own not in ids:
+            if cls.startswith('exit'):
+                raise Stop(f'{m.key}: the exit {a["id"]} is not in labels.json, so nothing says where it leads')
+            strange += 1
+        shown[own] = a['id']
+        labels.append({**a, 'priority': PRIORITY[cls]})
+    if strange:
+        atlas.notes['maps composed from another version than git has'].append(f'{m.key}: {strange} labels are not in labels.json')
+    return {'format': FORMAT, 'labels': labels, 'leaders': composed['leaders'],
+            'exits': [placed(e) for e in atlas.exits(m, committed['labels'], shown)],
+            'markers': [placed({'kind': p.doc['marker'], 'x': p.x, 'y': p.y}) for p in m.markers if not is_exit(p.doc)]}
+
+
+def placed(d):
+    return {**d, 'x': round(d['x'], 2), 'y': round(d['y'], 2)}
+
+
+def build(atlas, folder):
+    """{file name: its bytes, not packed yet} of the pack."""
+    files, zones, drawn = {}, {}, {}
+    for m in in_order(atlas):
+        got = read_composed(folder, m) if m.frame else None
+        if got:
+            name = f'{m.zone}-{m.id}'
+            files[f'{name}.svg'] = got[0].encode()
+            drawn[m.key] = name, map_data(atlas, m, got[1])
+            files[f'{name}.json'] = text(drawn[m.key][1])
+    for m in in_order(atlas):
+        home = atlas.maps[m.home] if m.home else m
+        if home.key not in drawn:
+            continue
+        name, data = drawn[home.key]
+        if home.zone != m.zone and any(e['zone'] == home.zone for e in data['exits']):
+            raise Stop(f'{m.key} shows the drawing of {home.key}, whose exits within zone {home.zone} would leave zone {m.zone}')
+        zone = zones.setdefault(m.zone, {'type': atlas.zones[m.zone]['type'], 'maps': {}})
+        # zone.json gives the only map of a zone the zone's name, and that one the launcher knows
+        own = m.entry['name'] if m.entry['name'] != atlas.zones[m.zone]['name'] else None
+        zone['maps'][m.id] = {'file': name, 'name': own, 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y}
+    if not drawn:
+        raise Stop('no composed map, so no pack')
+    files['index.json'] = text({'format': FORMAT, 'zones': zones})
+    return files
+
+
+def in_order(atlas):
+    return sorted(atlas.maps.values(), key=lambda m: (m.zone, m.id))
+
+
+def text(data):
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode()
+
+
+def write(files, out):
+    """Packs the files into `out`, in place of the pack that is there. Returns {name in the pack: size}."""
+    out = os.path.realpath(out)
+    if out.startswith(REPO + os.sep) and not out.startswith(os.path.join(REPO, 'build') + os.sep):
+        raise Stop(f'{out}: the pack is never committed, so inside the repository it goes under build/')
+    os.makedirs(out, exist_ok=True)
+    there = os.listdir(out)
+    if strange := [n for n in there if n != SUMS and not n.endswith('.zst')]:
+        raise Stop(f'{out} is not a map pack: it has {strange[0]}')
+    for n in there:
+        os.remove(os.path.join(out, n))
+    packer = zstandard.ZstdCompressor(level=LEVEL, write_checksum=True)
+    sizes, sums = {}, []
+    for name in sorted(files):
+        data = packer.compress(files[name])
+        sizes[f'{name}.zst'] = len(data)
+        sums.append(f'{hashlib.sha256(data).hexdigest()}  {name}.zst\n')
+        with open(os.path.join(out, f'{name}.zst'), 'wb') as fh:
+            fh.write(data)
+    with open(os.path.join(out, SUMS), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.writelines(sums)
+    return sizes
+
+
+def check_frame(atlas):
+    """Stops when a travel marker is not on the floor of its map. Returns how many were looked at, and the farthest."""
+    off = atlas.off_floor()
+    if off and off[-1][0] > NEAR * PX:
+        raise Stop('{1}: {2} is {0:.0f} px off the drawn floor: the old and the new map have not the same frame'.format(*off[-1]))
+    return len(off), off[-1] if off else None
+
+
+def summary(atlas, files, sizes):
+    """The lines to print."""
+    for m in in_order(atlas):
+        name = f'{m.zone}-{m.id}'
+        if f'{name}.svg' in files:
+            data = json.loads(files[f'{name}.json'])
+            size = sizes[f'{name}.svg.zst'] + sizes[f'{name}.json.zst']
+            yield (f'{m.key}: {size / 1024:.0f} KB ({len(files[f"{name}.svg"]) / 1024:.0f} KB unpacked), {len(data["labels"])} labels, '
+                   f'{len(data["exits"])} exits, {len(data["markers"])} markers')
+    for what, where in atlas.notes.items():
+        yield f'{what}: {len(where)}'
+        yield from (f'  {w}' for w in where)
+    count, worst = check_frame(atlas)
+    if worst:
+        yield f'{count} travel markers are on the floor of their map, the farthest {worst[0]:.1f} px off it ({worst[2]} on {worst[1]})'
+    maps = json.loads(files['index.json'])['zones']
+    entries = [x['file'] for z in maps.values() for x in z['maps'].values()]
+    without = sum(1 for m in atlas.maps.values() if m.frame) - len(set(entries))
+    yield (f'{len(set(entries))} maps for {len(entries)} of the game\'s {len(atlas.maps)}, in {len(maps)} zones; '
+           f'{without} finished maps without composed files are left out')
+    yield f'{sum(sizes.values()) / 1e6:.1f} MB, {sum(map(len, files.values())) / 1e6:.1f} MB unpacked'
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog='python -m tools.addon.pack', description=__doc__)
+    p.add_argument('--composed', help='a folder with the files of `mg compose-addon`; without it, that runs on every finished map')
+    p.add_argument('--out', default=os.path.join(REPO, OUT), help=f'the folder of the pack (default: {OUT})')
+    a = p.parse_args(argv)
+    atlas = Atlas(REPO)
+    check_frame(atlas)
+    if a.composed:
+        files = build(atlas, a.composed)
+        known = {f'{m.zone}-{m.id}' for m in atlas.maps.values() if m.frame}
+        strange = sorted({os.path.basename(f)[:-4] for f in glob.glob(os.path.join(a.composed, '*.svg'))} - known)
+        if strange:
+            print(f'composed, but not a finished map in zones/, so left out: {", ".join(strange)}')
+    else:
+        with tempfile.TemporaryDirectory() as folder:
+            compose([m for m in in_order(atlas) if os.path.exists(os.path.join(m.folder, 'map.svg'))], folder)
+            files = build(atlas, folder)
+    sizes = write(files, a.out)
+    print('\n'.join(summary(atlas, files, sizes)))
+
+
+if __name__ == '__main__':
+    main()

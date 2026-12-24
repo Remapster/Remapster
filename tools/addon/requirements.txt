@@ -1,0 +1,4 @@
+# The packages of the map pack's builder: those of mapgen, and zstd, which Python 3.13 does not have yet (its own
+# compression.zstd came with 3.14). Pinned, since another version can pack the same data to other bytes.
+-r ../mapgen/requirements.txt
+zstandard==0.26.0
