@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "24612074c5ead17de2039e124695b60e3c5a0aab",
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hilltops-no-outline",
+   "text": "The game map draws outlines of the rock heights round the town. They are left out in the decor too: the brief lists the hilltops under Not floor and asks for no outline.",
+   "applies_to": {
+    "box": [
+     740,
+     800,
+     1280,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-label-west",
+   "text": "The label Buburimu Peninsula and its arrow stand at the west end of the drawn road, after E-05. The game map prints the name east of the road, with the arrow on the road.",
+   "applies_to": {
+    "box": [
+     450,
+     640,
+     1050,
+     900
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "blacksmiths-leader",
+   "text": "The leader of Blacksmiths' Guild Salesroom crosses the outline of room 489 and one street wall. The room lies under the upper terrace, so the leader has to cross the terrace's edge as well; the game map's leader takes the same way.",
+   "applies_to": {
+    "box": [
+     755,
+     1160,
+     860,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "sailors-stay-one-leader",
+   "text": "The game map gives Sailors' Stay two leaders, one to each storey. The label format holds one; it ends in the upper storey. Both storeys are one outline.",
+   "applies_to": {
+    "box": [
+     1052,
+     976,
+     1108,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "boat-moved",
+   "text": "The boat in the dock is drawn about 1 px east of its place and slightly narrower, so that its outline keeps off the coast.",
+   "applies_to": {
+    "box": [
+     974,
+     1160,
+     998,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "24612074c5ead17de2039e124695b60e3c5a0aab",
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   },
+   "outputs": {
+    "decor.svg": "59e5205698a6a384f2c72bfa5e142ba995e671ed",
+    "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff"
+   }
+  }
+ ]
+}
