@@ -1,4 +1,8 @@
-# Decorator, map 71/2, r1
+# Decorator, map 71/2, r2
+
+## Round r2
+
+The eight gates under the gallery now have their piers (F003, the cartographer's). Nothing of the decor touches them, so the decor and the label stay as they were. No findings or feedback for the decorator.
 
 ## Round r1
 
