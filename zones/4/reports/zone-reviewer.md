@@ -1,11 +1,10 @@
-# Zone review r0, zone 4 (Bibiki Bay)
+# Zone review r1, zone 4 (Bibiki Bay)
 
-Looked at: 4/1 and 4/2 whole beside the game map; both landings, the beaches and the south of both maps closer; the north and south beaches of 4/2 in 3D.
-
-No floor joins the two maps, and `passages.json` is empty. The ferry is the way between them, so I compared its two landings. Three findings: the shore of 4/2 (medium), the ferry missing on 4/2 (medium), the edges of the docks on 4/1 (low).
+Looked at: both maps whole beside the game map, and both landings and the beaches of 4/2 closer. F001, F002 and F003 are fixed. One new finding, low: the ferry's stern line and corners on 4/2 differ from those on 4/1. The text has the paths to take over.
 
 Unsure:
 
-- **South beach of 4/2** (H-10, about y 1335 to 1353): the map draws the beach and the islet south of it as one floor, as the game map does. The walkable floor is two pieces with shallow water between. I raised no finding, as the game map is clear. I could not test whether people can wade across. If not, the strip should be water.
-- **The ferry**: the game map draws it on neither map. I asked for it on 4/2 because 4/1 has it and the style guide calls a ship at a quay a landmark. Leaving it out on both would be just as consistent; that is for the editors.
-- **Covered ways of 4/1** in the northwest and southwest: they have no label. The game map and `exits.json` name nothing there, so I left them.
+- **South beach of 4/2** (H-10, about y 1335 to 1353): it is still drawn as one floor with the islet south of it, as on the game map. The walkable floor is two pieces with shallow water between. I could not test whether people can wade across. If not, the strip should be water.
+- **Rift markers on 4/2**: the cartographer says two voidwatch rift markers, at (798, 1132) and (1216, 1111), now lie in the water about 8 px off the shore. I have not checked them: my data has no markers. The shore follows the walkable floor and the game map there, so I left it.
+- **The ferry**: the game map draws it on neither map. Both maps have it now; the editors may prefer it on neither.
+- **Covered ways of 4/1** in the northwest and southwest have no label. The game map and `exits.json` name nothing there.
