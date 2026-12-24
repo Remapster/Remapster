@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (canyon 0.997; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+    "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+    "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crag-of-mea",
+   "text": "The Crag of Mea is a landmark the game map draws. Its edge and four corners hang 13 yalms and more over ground people walk on, so the trim cuts them 5 yalms over the floor. What stays is its body, its foot, the long spine in the north and three small pavilions. The four white holes at the corners are the feet of the corners, solid, no floor. The straight sides of the body in the picture are the cut, not its shape: the foot is the wall. Its top is walkable in the data, but no path reaches it. For its full look see the game map.",
+   "applies_to": {
+    "box": [
+     270,
+     146,
+     314,
+     202
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-maze",
+   "text": "The way to the Maze of Shakrami is a tunnel in the rock. The trim cuts its roof, so it shows as a dark strip from its mouth at about (345.5, 149.5) to its end in the north at (356, 136), where the data ends open. Treat it as a covered way. The game map does not draw it. The cliff over its mouth went with the roof: the white gap and its straight edges beside the mouth are the cut, no walls and no floor.",
+   "applies_to": {
+    "box": [
+     345,
+     135,
+     360,
+     150
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-west",
+   "text": "A second tunnel, from its mouth at about (166.5, 169.5) to a small chamber at (156, 173.5). The data gives no exit there, so it reads as a dead end. The game map does not draw it. Its roof is cut, with the cliff beside its mouth: the white gap and straight edges there are the cut.",
+   "applies_to": {
+    "box": [
+     154,
+     169,
+     167,
+     177
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rock-tops",
+   "text": "The picture shows a rim of land about 5 map units wide around the floor, not only floor. The thin brown strips southwest of (212, 300) and around (235, 375) are distant scenery (meshes back_3_m to back_5_m), no floor people reach. Take the floor from walkable.geojson, not from the brown of the picture.",
+   "applies_to": {
+    "box": [
+     176,
+     286,
+     256,
+     396
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "road-lines",
+   "text": "Several wall lines on the open ground follow the pale road the game map draws. There is walkable floor on both sides and the ground is uneven: at (242, 197) to (245, 197) it goes from -35 to -25 yalms within about 10 yalms. Some lines may be real ledges, some only steep slopes: check each against the heights.",
+   "applies_to": {
+    "box": [
+     208,
+     140,
+     258,
+     290
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+    "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+    "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+   },
+   "outputs": {
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd"
+   }
+  }
+ ]
+}
