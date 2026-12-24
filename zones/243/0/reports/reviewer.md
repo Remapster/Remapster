@@ -1,11 +1,9 @@
-# Review 2, Ru'Lude Gardens (243/0)
+# Review r1 of 243/0, Ru'Lude Gardens
 
-F010 is fixed: the Residential Area label stands where the game's map prints it, with a leader to the lifts. I found nothing new.
+F011, F012 and F013 are fixed, and nothing new came up. The map would guide a player. Only F014 is open, low, for compose: the Upper Jeuno arrow touches the exit hall's south wall.
 
-What I am unsure of:
+## Unsure of
 
-- **The label's place.** F008 once moved this label close to the lifts, and F010 moved it away again so that no wall line runs through it. The leader makes clear what it names.
-- **Lines across the palace corridor.** The solid lines at y 706 and y 942 are the edges of the upper floor. This follows the rule for bridges, and the ground floor runs on below. A player who does not know the place could still take them for walls.
-- **Upper Jeuno on the grid line.** The line at y 1472 runs behind the foot of the name. It reads well, and there is no better place between the frame and the ring, so I left it.
-- **Leaders.** All five cross more lines than the report allows. They follow the game map's own leaders and are easy to trace, so I raised none of them.
-- **Two small slanted bridges**, near (1182, 1215) and (902, 1400), are in the data but not on our map. The game's map leaves them out too, and nobody can reach them.
+- **Sunk embassy rooms.** They are dashed now where the plaza covers them (F-07, L-05). R-04 speaks only of a room under another room; the editors may want to say there what holds under a plaza.
+- **Height tone.** The plaza (0), the lower court (-9) and the hall's upper floor (5) have the same tone. By H-01 a map with little height hardly changes colour, so I raised no finding, but set heights might make the levels easier to tell apart.
+- **Accepted.** Upper Jeuno's descenders cross the grid line y 1472, as there is no room above it. The g of Quadrangle stands 1.8 px from the court stairs, as the street is too narrow for more. The leaders cross more than the one line of N-11, as those of the game map do. The pillars stand where the texture has them (M-03).

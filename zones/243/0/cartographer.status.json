@@ -5,32 +5,106 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
     "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
-    "trim.json": "1e724da10d04a463ebdd49cbc1b8bdd86b5cede1",
-    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "gold-palace",
+   "text": "The game map fills the palace with gold, so by R-06 rooms 440 and 441, the hall between them and doors _6rc, _6rd and _6re have no outline or gap. Only plain floor lies there, open at its edges until the gold is on it. The gold goes north of the wall at y 615 and takes in the side towers: x 949 to 1099, y 552 to 615. The game map lets the two side blocks reach down to y 624.",
+   "applies_to": {
+    "box": [
+     949,
+     552,
+     1099,
+     624
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gold-hall-rooms",
+   "text": "Rooms 438 and 439 are gold on the game map (R-06): no outline, and no gap for doors _6ra and _6rb in the walls at x 947 and x 1101. Plain floor marks them: x 902 to 944, y 800 to 845, and x 1104 to 1146, y 790 to 842.",
+   "applies_to": {
+    "box": [
+     902,
+     790,
+     1146,
+     845
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gold-auction-lifts",
+   "text": "The game map also has gold on the counter strip in the west of the auction house and on the south part of the lift platform. The floor there is plain. The game map's auction gold reaches x 752 to 784, but the floor ends at the wall at x 774 between the two niches.",
+   "applies_to": {
+    "box": [
+     752,
+     991,
+     1206,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
    "id": "sunk-rooms",
-   "text": "Rooms 431 to 436, with the three passages between them, lie 9 yalms under the plaza paving. Their thin outlines cross plaza floor and one wall corner on purpose; no plaza wall belongs there. The passages have an outline and no sub-area.",
+   "text": "Rooms 431 to 436 and three back passages lie about 9 yalms under the flat plaza. Their outlines are dashed on walls-hidden (wall-17 to wall-25), as finding F011 asked, with the gaps at their doors kept. Only the corners of rooms 432 and 434 past the plaza's edge are solid, on interiors (floor-21, floor-22). Because of this, svgq room finds no outline for rooms 431, 433, 435 and 436, and only the corner for 432 and 434: anchor labels on the rooms' floor in rooms.geojson.",
    "applies_to": {
     "box": [
      884,
      1052,
      1164,
-     1304
+     1300
     ]
    },
    "for": [
@@ -39,17 +113,35 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "gates-to-embassies",
-   "text": "The three short curved lines at the edge of the Quadrangle are the plaza's edge over the gates to rooms 431, 433 and 435. A player walks in under them; the dashed lines are the side walls below. They do not shut the way.",
+   "id": "upper-edges",
+   "text": "Lines across the way at y 707 and y 941, and at x 973 and x 1075 beside the hall, are edges of the upper floor (F-07). People walk through under them: corridor, hall floor, side rooms and palace court join at -2 to -4.",
    "applies_to": {
     "box": [
-     944,
-     1112,
-     1108,
-     1248
+     947,
+     707,
+     1101,
+     941
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bridge",
+   "text": "The plaza crosses the lower way as a bridge at x 1101 to 1142, y 1178 to 1206. The way under it joins the lower court to the lifts; its sides are dashed there.",
+   "applies_to": {
+    "box": [
+     1101,
+     1171,
+     1142,
+     1206
     ]
    },
    "for": [
@@ -58,17 +150,35 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "underpass",
-   "text": "The way from the Quadrangle to the eastern stairs and the lifts runs under the plaza strip here (dashed). The solid lines across it at x 1101 and x 1142 are the strip's own edges.",
+   "id": "hall-ring-open",
+   "text": "The game map draws the oval round the hall whole. Here its lines end at the hall in the north and south, so that none crosses the way people walk. Its three lines and the walk's floor follow finding F003. Its outer edge and rim are curves (F012); the notches and the inner line keep their corners.",
    "applies_to": {
     "box": [
-     1098,
-     1168,
-     1146,
-     1210
+     865,
+     707,
+     1183,
+     950
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "unreached-scenery",
+   "text": "Outer ring, arc, oval and the four large platforms are lines at half opacity (F-03), as nobody gets there. The small square pillars are not drawn: they are landmarks for the decorator, best placed from the texture, as the game map has some of them elsewhere. Two small dumbbell platforms, near (1245, 1215) and (890, 1400), are left out because the game map has none.",
+   "applies_to": {
+    "box": [
+     476,
+     476,
+     1572,
+     1572
     ]
    },
    "for": [
@@ -77,129 +187,35 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "palace-upper-floor",
-   "text": "The upper floor of the hall (5 yalms) is drawn over the ground floor (-2): audience room to the north, gallery round the opening, balcony to the south. The lines across the corridor at y 706 and y 942, and at x 973 and x 1075 beside the side chambers, are edges of the upper floor. The ground floor runs on below, north to the palace and out to rooms 438 and 439.",
+   "id": "arch-left-out",
+   "text": "The thin garden arch over the south arm of the lower court (brief piece P22, 1.5 yalms deep, y 1204 to 1209) is not drawn: nobody walks on it and the game map does not show it.",
    "applies_to": {
     "box": [
-     944,
-     700,
-     1104,
-     946
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "balcony-width",
-   "text": "The balcony is drawn as wide as the corridor (1009 to 1039). In the data it has a narrow neck (1018 to 1030) and a wider end (1005 to 1043); that left small boxes and doubled lines.",
-   "applies_to": {
-    "box": [
-     1003,
-     905,
-     1045,
-     944
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "ring-walk",
-   "text": "The oval ring round the hall is an island nobody reaches, drawn as floor. Its outer and middle lines are smooth ellipses, up to about 3 px off the faceted model; the small blocks that stick out of it are left out.",
-   "applies_to": {
-    "box": [
-     862,
-     710,
-     1186,
-     954
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "surroundings",
-   "text": "The two great circles, the arc, the platforms and the small towers are structures outside the walked floor. They are drawn as outlines without floor, as on the game's map, at their true places, so some sit a little off the game's map.",
-   "applies_to": {
-    "box": [
-     470,
-     470,
-     1578,
-     1578
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "south-frame",
-   "text": "The frame round the south exit is open at the bottom so that the way to Upper Jeuno does not look shut. The game's map closes it.",
-   "applies_to": {
-    "box": [
-     986,
-     1340,
-     1062,
-     1430
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "plaza-corner",
-   "text": "The box at the south-west corner has no floor on purpose: its slab lies 9 yalms under the plaza.",
-   "applies_to": {
-    "box": [
-     872,
-     1243,
-     908,
-     1282
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "beds-and-basin",
-   "text": "Not in the drawing, and needed for the place to make sense: the planted beds of the palace court (they leave a cross of paving), the planters round the plaza, the basin in the middle of the Quadrangle (1012-1037, 1152-1178), and the auction house front with its counter and round step (752-806, 992-1107).",
-   "applies_to": {
-    "box": [
-     748,
-     612,
+     1018,
      1204,
-     1312
+     1056,
+     1209
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen: between auction house and street (858-896, 1024-1062); two flights at the lower auction court (858-882, 1069-1083 and 1089-1101); street to east plaza (1062-1100, 1024-1062); street to west plaza (909-948, 1101-1138); street to lower court (1012-1037, 1060-1110); east plaza to lifts (1168-1198, 1102-1178); above the lifts (1165-1198, 1216-1228); corridor at (1011-1037, 703-715) and (1011-1037, 934-944). The flight in the hall (1011-1037, 826-870) lies inside a building.",
+   "applies_to": {
+    "box": [
+     852,
+     700,
+     1200,
+     1230
     ]
    },
    "for": [
@@ -207,23 +223,74 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
+  },
+  {
+   "id": "planters",
+   "text": "Planters and the court fountain stand on plain floor: beds in the palace court (965-1083, 615-685) and round the plaza, fountain at (1010-1038, 1151-1178).",
+   "applies_to": {
+    "box": [
+     874,
+     615,
+     1200,
+     1309
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "two-pits",
+   "text": "The two long boxes beside the hall's stair are shafts about 5 yalms deep that nobody enters; they have no floor on purpose.",
+   "applies_to": {
+    "box": [
+     998,
+     826,
+     1050,
+     870
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "edges.geojson": "28b4971abc26048fafeeffce4e6e71be2a4172df",
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
     "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
-    "frame.json": "69bb54170fef9771fbe72dd7f740545a194032d0",
-    "trim.json": "1e724da10d04a463ebdd49cbc1b8bdd86b5cede1",
-    "walkable.geojson": "7a5461d6b35943fe8e0b25c44126ee7b560a102d"
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
    },
    "outputs": {
-    "drawing.svg": "f184f24a60b287c4caf60f89f08b5951a892069d"
+    "drawing.svg": "953f64feff5433ed6020f854de92ed863fa30f57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   },
+   "outputs": {
+    "drawing.svg": "5899f42bc90bcdde280f82714991d3e08965d0b6"
    }
   }
  ]
