@@ -9,6 +9,9 @@ use rm_core::{
     work::TILE,
 };
 
+/// More than the frames that a driver lets wait for the graphics card, which are three at the most.
+const STAGINGS: usize = 4;
+
 pub enum Fail {
     /// The list has a mistake: ours, not the device's.
     List(&'static str),
@@ -30,9 +33,11 @@ pub struct Renderer {
     labels: Option<Texture>,
     mask: Option<Texture>,
     frame: Option<Texture>,
-    /// Every tile goes through this one. A new one each time costs several times as much, most of it for fresh memory, and
-    /// managed textures would keep a second copy of every tile in the game's 2 GB.
-    staging: Staging,
+    /// Every tile goes through one of these, in turn. A new one each time costs several times as much, most of it for fresh
+    /// memory, and managed textures would keep a second copy of every tile in the game's 2 GB. With a single one the next write
+    /// waits until the graphics card has read the last tile: up to 3.4 ms when they come in frames that follow each other.
+    staging: Vec<Staging>,
+    turn: usize,
     /// The same for all other pictures, in the size of the last one. After a start that is the names, which come again for every
     /// map.
     other: Option<Staging>,
@@ -127,7 +132,8 @@ impl Renderer {
             labels: None,
             mask: None,
             frame: None,
-            staging,
+            staging: vec![staging],
+            turn: 0,
             other: None,
             ours,
             games,
@@ -182,7 +188,15 @@ impl Renderer {
             self.other = None;
             self.other = Some(d.staging(w, h)?);
         }
-        let staging = self.other.as_ref().filter(|_| !tile).unwrap_or(&self.staging);
+        if tile {
+            self.turn = (self.turn + 1) % STAGINGS;
+            if self.turn >= self.staging.len() {
+                // With too little memory for another one, those that are there have to do.
+                self.staging.extend(d.staging(TILE, TILE).ok());
+                self.turn = self.staging.len() - 1;
+            }
+        }
+        let staging = self.other.as_ref().filter(|_| !tile).unwrap_or(&self.staging[self.turn]);
         staging.write(&upload.pixels.data)?;
         if let Some(texture) = self.texture(upload.to) {
             d.copy(staging, texture)?;

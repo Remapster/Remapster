@@ -63,9 +63,11 @@ pub struct Core {
     window: Option<Window>,
     css: String,
     art: Arc<ArtRequest>,
-    /// There when the pictures of `art` are uploaded or about to be.
+    /// There when all pictures of `art` are uploaded or about to be.
     sheet: Option<Sheet>,
+    /// The pictures of `art` that are finished but not uploaded yet, one for each frame, and then their sheet.
     art_uploads: Vec<Upload>,
+    next_sheet: Option<Sheet>,
     names: Names,
     tiles: Tiles,
     /// The textures were lost since the last frame.
@@ -103,6 +105,7 @@ impl Core {
             art: Arc::default(),
             sheet: None,
             art_uploads: Vec::new(),
+            next_sheet: None,
             names: Names::default(),
             tiles: Tiles::default(),
             lost: false,
@@ -126,9 +129,9 @@ impl Core {
                 // An older one is for another screen size or for textures that are gone.
                 if version == self.art.version {
                     let size = [sheet.w as f32, sheet.h as f32];
-                    self.sheet = Some(Sheet { tex: Tex::Sheet, size, places });
+                    self.next_sheet = Some(Sheet { tex: Tex::Sheet, size, places });
                     self.art_uploads.extend(
-                        [(Tex::Sheet, sheet), (Tex::Mask, mask), (Tex::Frame, frame)]
+                        [(Tex::Frame, frame), (Tex::Mask, mask), (Tex::Sheet, sheet)]
                             .map(|(to, pixels)| Upload { to, pixels }),
                     );
                 }
@@ -242,7 +245,12 @@ impl Core {
             self.tiles.forget_places();
             self.ask_for_art();
         }
-        list.uploads.append(&mut self.art_uploads);
+        if let Some(upload) = self.art_uploads.pop() {
+            list.uploads.push(upload);
+        }
+        if self.art_uploads.is_empty() {
+            self.sheet = self.next_sheet.take().or(self.sheet.take());
+        }
         self.names.upload(&mut list.uploads);
 
         (self.visible, self.menu_open) = (now.visible, now.menu_open);
@@ -398,7 +406,7 @@ impl Core {
 
     /// The pictures for this layout are not there: a new version of the request, so that the tile thread draws them again.
     fn ask_for_art(&mut self) {
-        self.sheet = None;
+        (self.sheet, self.next_sheet) = (None, None);
         self.art_uploads.clear();
         self.names.forget();
         let version = self.art.version + 1;

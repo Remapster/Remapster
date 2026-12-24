@@ -204,6 +204,21 @@ class Exits(unittest.TestCase):
         self.repo.old(7, floor(mark('zone_1', 400, 400, 8, 1), mark('zone_2', 500, 400, 8, 2)))
         self.assertEqual(len(self.exits([label('both', 400, 400, 8)])), 2)
 
+    def test_a_label_takes_the_place_of_a_ferry(self):
+        self.repo.old(7, floor(mark('ferry', 400, 400, 8), mark('maw_past_left', 400, 440, 8)))
+        self.repo.old(8, floor())
+        self.repo.zone(7, m1=1)
+        self.repo.zone(8, m0=1)
+        self.assertEqual(self.exits([label('exit.ferry:there', 540, 400, 8)]),
+                         [('exit.ferry:there', None, 135, 8, 0), (None, 'maw_past_left', 100, 8, 0)])
+
+    def test_an_exit_far_from_the_drawn_floor_is_left_out(self):
+        # units: the floor ends at 100, so one icon is 30 beside it and the other 34
+        self.repo.old(7, floor(mark('ferry', 520, 200, 8), mark('ferry', 536, 200, 9)))
+        self.repo.zone(7, m1=1)
+        self.repo.drawn(7, 1, square(0, 0, 100, 100))
+        self.assertEqual(self.exits([]), [(None, 'ferry', 130, 8, None)])
+
     def test_a_label_far_from_its_zone_line_still_stands_for_it(self):
         # as Port Bastok: the label and the old icon at the end of the road, the generated marker on the line
         self.repo.old(7, floor(mark('zone', 400, 1600, 8)))
