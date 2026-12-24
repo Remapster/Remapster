@@ -1,6 +1,6 @@
-# Bibiki Bay 4/2, round r1
+# Bibiki Bay 4/2, round r2
 
-No feedback was open. F001 is fixed: the pier has its half-round deck, in its true width and open to the south at the steps. Nothing else changed, but for the shore line and beach floor that meet the pier.
+No feedback was open. F003 is fixed: the shores of the north, west and east beach follow the edge of the walkable floor, and the pier stands in the water. The south beach, the walls and the caves are unchanged.
 
 - Drawn: four beaches with the south islet, the hollows, 17 caves between them as covered ways, the pier, and the coast on both sides of the sea.
 - The walls follow the traced lines, simplified. The coast is taken from the height map, since hardly any of it was traced.
@@ -10,8 +10,9 @@ No feedback was open. F001 is fixed: the pier has its half-round deck, in its tr
 
 ## Unsure
 
-- The shallows and the strait are drawn as floor. The walking data stops at the waterline, but the game map paints them gold and three rift markers stand in them. If people cannot wade there, the south islet is cut off.
-- The line at the outer side of the shallows follows the rule for shores (S-04). The game map draws none there.
+- The strait is drawn as floor. The walking data stops at the waterline, but the game map paints beach and islet as one gold shape and a rift marker stands in the strait. If people cannot wade there, the south islet is cut off.
+- Two rift markers, at (798,1132) and (1216,1111), now lie in the shallow water off the west and east beach. They suggest that people can wade there.
+- At the ends of the west and east beach a strip of sand 3 to 5 px wide along the cliff foot is left out: two lines would run into one there.
 - The boulders on the sand are not on the game map.
 - Door _04s, at (1704,42), lies far from all floor of this map, so nothing is drawn for it.
-- svgq lists drops with no line. The tallest 60 were read, not all: they are the pier's true edge, rocks and bushes, and the overhanging rock beside walls already drawn.
+- svgq lists drops with no line. The tallest 60 were read in round r0, not all: they are the pier's true edge, rocks and bushes, and the overhanging rock beside walls already drawn.
