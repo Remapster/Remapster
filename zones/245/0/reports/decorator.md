@@ -1,4 +1,9 @@
-# Decorator, map 245/0, r0
+# Decorator, map 245/0, r1
+
+## Findings
+- F031: fixed. One long inner line in each side of the south gate.
+
+The drawing now dashes the fronts of the lower rooms under the walkway; no decor or label had to change for it.
 
 ## Remarks
 - fountain-basin: the fountain stands over its basin at (1100,814), a five-sided basin with paper inside, as the texture shows it.
