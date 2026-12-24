@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "104/0",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -77,6 +77,81 @@
     "J-12": "end of the Tisaret River closed, label clear"
    },
    "summary": "The map is complete and can be used: all six exits are open and named, the walls join, and the lake, ponds, rivers, trails and names of the game map are there. Reach reports the exit to King Ranperre's Tomb as cut off, but the walkable data has that valley closed by fallen rocks too. Only blemishes are left: straight shading lines north of the lake, a ridge drawn as a blot, and river crossings that do not show what they are."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T03:18Z",
+   "reviewed": {
+    "decor.svg": "36a7b7553b172be1592b039a3d21cefc25993995",
+    "drawing.svg": "34ebb3183565e4f07e13ffe4829d81c595384ba4",
+    "labels.json": "5fde6319d4000804b847e7316a661977854e3295",
+    "map.svg": "f93f8fc2ddc408837f4467dd52242e459c4edbf2"
+   },
+   "coverage": {
+    "F-5": "the tunnel to King Ranperre's Tomb is a covered way with open mouths, the arrow starts at its end; walls follow the data",
+    "G-5": "walls follow the foot of the slope; the rocks explain the closed valley",
+    "H-4": "the shore nobody reaches is drawn at half opacity, as the game map has it",
+    "I-4": "only the leader of Lake Mechieume, clear of everything",
+    "H-5": "lake, shore and island agree with the data; the island is an island for reach too, as nobody gets there",
+    "I-5": "the rock explains the closed shore; the leader ends in the lake, crosses the outer wall once",
+    "J-4": "clean, the lake's name is readable",
+    "K-4": "clean, the wall follows the cliff foot",
+    "J-5": "walls and road follow data and game map",
+    "K-5": "clean, the road runs in the hollow way of the data",
+    "L-4": "way to Batallia Downs open; the far edge of floor-3 shows a faint line",
+    "L-5": "as L-4: the south side of the way past bends down and out, the way stays open",
+    "E-6": "the tunnel to Carpenters' Landing is a covered way, open at both ends; the spring stands right",
+    "F-6": "the valley's two walls follow the data",
+    "F-7": "clean; the road begins at the right place",
+    "G-6": "wall and shore follow the data, trees clear of the wall",
+    "H-6": "hill outline right; the log shows the crossing of the river",
+    "G-7": "hill and road as in data and game map",
+    "H-7": "hill clean, road passes south of it",
+    "I-6": "clean; hill and lake shore follow the data",
+    "J-6": "clean; road and hill outline right",
+    "I-7": "two logs over the river match the texture; hills right",
+    "J-7": "clean; the road branches where the game map has it",
+    "K-6": "mushrooms of the hollow stand as in the texture; Spore Hollow is clear of the hills' lines, its box only touches one",
+    "L-6": "the lobe, its rock and the hill are right",
+    "K-7": "clean; the rock at the tree is in the data",
+    "L-7": "crystals explain the line that closes the corner; reach's island here is that floor, meant",
+    "E-8": "the valley's north end follows the walkable data",
+    "F-8": "the terrace west of x 784 is missing, wall-t3813d runs along its inner step",
+    "E-9": "clean; west wall at the foot of the rock",
+    "F-9": "ledges stand where the data has a break, the gaps can be walked",
+    "G-8": "hill, mountain and road right",
+    "H-8": "clean; hill outline right",
+    "G-9": "ledge gaps are walkable in the data; trees off the road",
+    "H-9": "ledge-2 and the rim lines stand where the data breaks; the rest of the rim can be walked, so no line is needed",
+    "I-8": "outpost, knoll, road and log bridge right; the leader is clear; reach's island is the closed house",
+    "J-8": "the tunnel to Carpenters' Landing is a covered way, open; the arrow stands 8 px beside it as on the game map, which is fine",
+    "I-9": "river fork and logs match the texture; no line on the walkable part of the plateau rim, as meant",
+    "J-9": "pond in its pocket; the ridge is a barrier in the data and the crystal explains it",
+    "K-8": "arrow clear of both labels, wall and tunnel end right",
+    "K-9": "the lobe and its hill follow the data",
+    "L-9": "clean, the lobe's east end",
+    "D-10": "way past La Theine's exit, open",
+    "E-10": "clean, wall follows the data",
+    "D-11": "the south side of the way past turns up across its end, see the finding at L-5",
+    "E-11": "exit to La Theine Plateau open, road ends before it as on the game map",
+    "F-10": "road and wall right",
+    "G-10": "outline of the hill right",
+    "F-11": "clean",
+    "G-11": "clean, the valley to Davoi is open",
+    "H-10": "ledges where the data breaks, river gap is rock in the bed",
+    "I-10": "clean",
+    "H-11": "logs and river right",
+    "I-11": "clean",
+    "J-10": "spike and crystal at the hill's edge as in the data; trees in the game map's group",
+    "K-10": "clean",
+    "J-11": "two logs over the river; the plain gap is a bank of earth",
+    "K-11": "clean",
+    "G-12": "posts line the open way to Davoi",
+    "H-12": "dead-end tunnel is a covered way; river ends at the wall",
+    "J-12": "river ends at the wall, its name is clear"
+   },
+   "summary": "The map is easy to read: all six exits are open and named, the walls join, and the lake, rivers, roads and names of the game map are there. One piece of walkable ground is missing: the terrace on the west side at F-8. The ways past two exits also have a faint side line across their open end."
   }
  ],
  "findings": [
@@ -192,6 +267,67 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "F-8/c3",
+   "box": [
+    755,
+    1006,
+    792,
+    1070
+   ],
+   "ids": [
+    "wall-t3813d",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The terrace on the west side is cut off the map",
+   "text": "Between y 1008 and 1068 wall-t3813d runs at x 781 to 786, along the step between the low ground and a terrace. The terrace itself, about 25 px wide and 60 px long, at 7 to 8 yalms, is missing. The walkable data has it as floor without a break to the ground east of it, and the texture shows grass there up to the rock at about x 757. The game map draws it as ground too, with its outer edge farther west and the step as a line inside. Right is the outer wall along the foot of the rock, from about 757,1002 down x 757 to 760 and back east along y 1068 to the present wall at about 790,1068, with the floor out to it. At the step, about x 784, a ledge belongs only where the walkable data has a break; a low line as on the game map is allowed. Please check the exact edge in the walkable data.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "L-5/d1",
+   "box": [
+    1530,
+    560,
+    1580,
+    622
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The way past to Batallia Downs has a side line across its end",
+   "text": "The thin north side of the way turns at 1576,569 and runs down the east end to about y 598, between the road and the arrow. It reads as a faint wall across the exit. The end should be open and fade out to nothing. A floor-3 that ends straight east, with only its north and south edges as sides, would do it. Also in: D-11, where the south side of floor-2 turns up across the way to La Theine Plateau from 536,1385 to 521,1359.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
