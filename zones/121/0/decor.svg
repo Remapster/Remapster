@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:7 5}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="forest" data-name="Forest floor">
+</g>
+<g id="north-arm" data-name="Northern arm">
+<use id="tree-1" data-layer="decorations" href="#rm-conifer" x="701.0" y="673.2" width="30.1" height="52.6" transform="translate(1432 0) scale(-1 1)"/>
+<use id="tree-2" data-layer="decorations" href="#rm-conifer" x="733.0" y="763.8" width="33.9" height="59.4"/>
+</g>
+<g id="west-woods" data-name="Western woods">
+<path id="pit-1" data-layer="landmarks" class="rm-s-building" d="M653 1033C649 1030 642 1033 642 1038C642 1041 644 1044 646 1044"/>
+<use id="tree-3" data-layer="decorations" href="#rm-conifer" x="580.5" y="831.6" width="31.0" height="54.3" transform="translate(1192 0) scale(-1 1)"/>
+<use id="tree-4" data-layer="decorations" href="#rm-conifer" x="767.4" y="861.8" width="33.3" height="58.2"/>
+<path id="trunk-1" data-layer="decorations" class="rm-f-tree" d="M584 951L587 946L588 928L592 927L593 946L596 951L591 952Z"/>
+<path id="trunk-2" data-layer="decorations" class="rm-f-tree" d="M582 987L585 982L586 967L590 966L591 982L594 987L589 988Z"/>
+<use id="tree-5" data-layer="decorations" href="#rm-conifer" x="803.0" y="957.0" width="32" height="56" transform="translate(1638 0) scale(-1 1)"/>
+<path id="trunk-5" data-layer="decorations" class="rm-f-tree" d="M840 1040L843 1035L844 1017L848 1016L849 1035L852 1040L847 1041Z"/>
+<use id="tree-6" data-layer="decorations" href="#rm-conifer" x="676.0" y="993.2" width="30.1" height="52.6"/>
+<path id="trunk-3" data-layer="decorations" class="rm-f-tree" d="M712 1072L715 1067L716 1050L720 1049L721 1067L724 1072L719 1073Z"/>
+<path id="trunk-6" data-layer="decorations" class="rm-f-tree" d="M839 1075L842 1070L843 1055L847 1054L848 1070L851 1075L846 1076Z"/>
+<path id="trunk-4" data-layer="decorations" class="rm-f-tree" d="M717 1108L720 1103L721 1087L725 1086L726 1103L729 1108L724 1109Z"/>
+<use id="tree-7" data-layer="decorations" href="#rm-conifer" x="608.0" y="1110.8" width="33.9" height="59.4" transform="translate(1250 0) scale(-1 1)"/>
+<path id="trunk-7" data-layer="decorations" class="rm-f-tree" d="M806 1171L809 1166L810 1158L814 1157L815 1166L818 1171L813 1172Z"/>
+<path id="trunk-8" data-layer="decorations" class="rm-f-tree" d="M680 1201L683 1196L684 1180L688 1179L689 1196L692 1201L687 1202Z"/>
+<path id="trunk-9" data-layer="decorations" class="rm-f-tree" d="M679 1235L682 1230L683 1218L687 1217L688 1230L691 1235L686 1236Z"/>
+</g>
+<g id="outpost-woods" data-name="Outpost woods">
+<path id="pit-2" data-layer="landmarks" class="rm-s-building" d="M909 1029C905 1029 903 1032 905 1036"/>
+<use id="tree-9" data-layer="decorations" href="#rm-conifer" x="987.4" y="925.8" width="33.3" height="58.2" transform="translate(2008 0) scale(-1 1)"/>
+<use id="tree-8" data-layer="decorations" href="#rm-conifer" x="930.5" y="953.6" width="31.0" height="54.3"/>
+<path id="trunk-10" data-layer="decorations" class="rm-f-tree" d="M1005 1050L1008 1045L1009 1030L1013 1029L1014 1045L1017 1050L1012 1051Z"/>
+<path id="trunk-11" data-layer="decorations" class="rm-f-tree" d="M972 1137L975 1132L976 1115L980 1114L981 1132L984 1137L979 1138Z"/>
+<path id="trunk-12" data-layer="decorations" class="rm-f-tree" d="M1000 1169L1003 1164L1004 1148L1008 1147L1009 1164L1012 1169L1007 1170Z"/>
+<path id="trunk-13" data-layer="decorations" class="rm-f-tree" d="M934 1174L937 1169L938 1151L942 1150L943 1169L946 1174L941 1175Z"/>
+<path id="trunk-16" data-layer="decorations" class="rm-f-tree" d="M1038 1199L1041 1194L1042 1178L1046 1177L1047 1194L1050 1199L1045 1200Z"/>
+<path id="trunk-17" data-layer="decorations" class="rm-f-tree" d="M1070 1205L1073 1200L1074 1182L1078 1181L1079 1200L1082 1205L1077 1206Z"/>
+<path id="trunk-14" data-layer="decorations" class="rm-f-tree" d="M908 1208L911 1203L912 1188L916 1187L917 1203L920 1208L915 1209Z"/>
+<path id="trunk-15" data-layer="decorations" class="rm-f-tree" d="M935 1240L938 1235L939 1218L943 1217L944 1235L947 1240L942 1241Z"/>
+</g>
+<g id="east-woods" data-name="Eastern woods">
+<path id="pit-4" data-layer="landmarks" class="rm-s-building" d="M1205 1233C1210 1230 1206 1224 1200 1226"/>
+<use id="tree-10" data-layer="decorations" href="#rm-conifer" x="1180.0" y="1144.0" width="32" height="56"/>
+<use id="tree-11" data-layer="decorations" href="#rm-conifer" x="1331.0" y="1171.2" width="30.1" height="52.6" transform="translate(2692 0) scale(-1 1)"/>
+<path id="trunk-30" data-layer="decorations" class="rm-f-tree" d="M1224 1265L1227 1260L1228 1245L1232 1244L1233 1260L1236 1265L1231 1266Z"/>
+<use id="tree-12" data-layer="decorations" href="#rm-conifer" x="1276.0" y="1243.8" width="33.9" height="59.4"/>
+<path id="trunk-28" data-layer="decorations" class="rm-f-tree" d="M1164 1329L1167 1324L1168 1308L1172 1307L1173 1324L1176 1329L1171 1330Z"/>
+<path id="trunk-29" data-layer="decorations" class="rm-f-tree" d="M1222 1332L1225 1327L1226 1309L1230 1308L1231 1327L1234 1332L1229 1333Z"/>
+<path id="trunk-31" data-layer="decorations" class="rm-f-tree" d="M1293 1363L1296 1358L1297 1341L1301 1340L1302 1358L1305 1363L1300 1364Z"/>
+</g>
+<g id="south-woods" data-name="Southern woods">
+<path id="pit-3" data-layer="landmarks" class="rm-s-building" d="M907 1252C903 1251 899 1256 902 1261"/>
+<path id="trunk-18" data-layer="decorations" class="rm-f-tree" d="M903 1297L906 1292L907 1277L911 1276L912 1292L915 1297L910 1298Z"/>
+<use id="tree-13" data-layer="decorations" href="#rm-conifer" x="835.5" y="1247.6" width="31.0" height="54.3" transform="translate(1702 0) scale(-1 1)"/>
+<path id="trunk-19" data-layer="decorations" class="rm-f-tree" d="M845 1332L848 1327L849 1310L853 1309L854 1327L857 1332L852 1333Z"/>
+<path id="trunk-21" data-layer="decorations" class="rm-f-tree" d="M941 1367L944 1362L945 1344L949 1343L950 1362L953 1367L948 1368Z"/>
+<path id="trunk-20" data-layer="decorations" class="rm-f-tree" d="M876 1370L879 1365L880 1349L884 1348L885 1365L888 1370L883 1371Z"/>
+<use id="tree-14" data-layer="decorations" href="#rm-conifer" x="769.4" y="1334.8" width="33.3" height="58.2"/>
+<path id="trunk-22" data-layer="decorations" class="rm-f-tree" d="M909 1395L912 1390L913 1375L917 1374L918 1390L921 1395L916 1396Z"/>
+<use id="tree-17" data-layer="decorations" href="#rm-conifer" x="1115.0" y="1340.8" width="33.9" height="59.4" transform="translate(2264 0) scale(-1 1)"/>
+<use id="tree-15" data-layer="decorations" href="#rm-conifer" x="974.0" y="1358.0" width="32" height="56" transform="translate(1980 0) scale(-1 1)"/>
+<use id="tree-16" data-layer="decorations" href="#rm-conifer" x="1052.0" y="1371.2" width="30.1" height="52.6"/>
+<path id="trunk-23" data-layer="decorations" class="rm-f-tree" d="M840 1425L843 1420L844 1403L848 1402L849 1420L852 1425L847 1426Z"/>
+<path id="trunk-24" data-layer="decorations" class="rm-f-tree" d="M939 1433L942 1428L943 1412L947 1411L948 1428L951 1433L946 1434Z"/>
+<path id="trunk-25" data-layer="decorations" class="rm-f-tree" d="M845 1460L848 1455L849 1437L853 1436L854 1455L857 1460L852 1461Z"/>
+<path id="trunk-26" data-layer="decorations" class="rm-f-tree" d="M966 1460L969 1455L970 1440L974 1439L975 1455L978 1460L973 1461Z"/>
+<path id="trunk-27" data-layer="decorations" class="rm-f-tree" d="M1031 1460L1034 1455L1035 1438L1039 1437L1040 1455L1043 1460L1038 1461Z"/>
+</g>
+<g id="east-glade" data-name="Eastern glade">
+</g>
+<g id="northeast-glades" data-name="North-east glades">
+</g>
+<g id="southeast-glades" data-name="South-east glades">
+<use id="tree-18" data-layer="decorations" href="#rm-conifer" x="1313.5" y="1402.6" width="31.0" height="54.3"/>
+<use id="tree-19" data-layer="decorations" href="#rm-conifer" x="1380.4" y="1404.8" width="33.3" height="58.2" transform="translate(2794 0) scale(-1 1)"/>
+<path id="trunk-32" data-layer="decorations" class="rm-f-tree" d="M1350 1490L1353 1485L1354 1469L1358 1468L1359 1485L1362 1490L1357 1491Z"/>
+<path id="trunk-34" data-layer="decorations" class="rm-f-tree" d="M1388 1521L1391 1516L1392 1501L1396 1500L1397 1516L1400 1521L1395 1522Z"/>
+<path id="trunk-33" data-layer="decorations" class="rm-f-tree" d="M1355 1528L1358 1523L1359 1505L1363 1504L1364 1523L1367 1528L1362 1529Z"/>
+<use id="tree-20" data-layer="decorations" href="#rm-conifer" x="1247.0" y="1497.0" width="32" height="56"/>
+<path id="trunk-35" data-layer="decorations" class="rm-f-tree" d="M1351 1555L1354 1550L1355 1533L1359 1532L1360 1550L1363 1555L1358 1556Z"/>
+<path id="trunk-38" data-layer="decorations" class="rm-f-tree" d="M1287 1560L1290 1555L1291 1540L1295 1539L1296 1555L1299 1560L1294 1561Z"/>
+<path id="trunk-36" data-layer="decorations" class="rm-f-tree" d="M1352 1585L1355 1580L1356 1564L1360 1563L1361 1580L1364 1585L1359 1586Z"/>
+<path id="trunk-37" data-layer="decorations" class="rm-f-tree" d="M1324 1585L1327 1580L1328 1562L1332 1561L1333 1580L1336 1585L1331 1586Z"/>
+<path id="trunk-39" data-layer="decorations" class="rm-f-tree" d="M1287 1593L1290 1588L1291 1581L1295 1580L1296 1588L1299 1593L1294 1594Z"/>
+<path id="trunk-40" data-layer="decorations" class="rm-f-tree" d="M1319 1620L1322 1615L1323 1599L1327 1598L1328 1615L1331 1620L1326 1621Z"/>
+</g>
+</svg>

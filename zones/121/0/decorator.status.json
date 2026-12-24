@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fd172d61229e4e81ff4579ddfad0f76855c668c8",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "boyahda-one-label",
+   "text": "The two exits to The Boyahda Tree at (1295, 1485) and (1427, 1553) lie within 160 px, so they share one label, beside the eastern exit. A label holds one arrow only, so the northern exit has its faint way out but no arrow.",
+   "applies_to": {
+    "box": [
+     1280,
+     1445,
+     1865,
+     1585
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "dragons-aery-short-arrow",
+   "text": "The land beside the exit to Dragon's Aery is only just wide enough for the name on one line, and wrapped it does not fit. The arrow is short so that its head stays clear of the wall and the text.",
+   "applies_to": {
+    "box": [
+     935,
+     1225,
+     1195,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost-label-moved",
+   "text": "The game map prints Outpost at (1254, 1057). The north-east glades, which it leaves out, lie there, so the label stands further south-west, with a leader.",
+   "applies_to": {
+    "box": [
+     965,
+     1095,
+     1225,
+     1205
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trees-moved",
+   "text": "tree-11 and tree-15 stand about 20 px off their trunk holes, on land, so that their crowns leave the narrow ways open (F007). All other trees and trunks stand at theirs.",
+   "applies_to": {
+    "box": [
+     970,
+     1165,
+     1365,
+     1415
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pits-as-rings",
+   "text": "The four pits are plain rings, as on the game map: a short line on the bank side closes the bay of the wall. No crystals and no water: the game map shows none there, and the ways past stay open (F004). The three small pools are left out, as the floor runs over them.",
+   "applies_to": {
+    "box": [
+     636,
+     1010,
+     1215,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fd172d61229e4e81ff4579ddfad0f76855c668c8",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   },
+   "outputs": {
+    "decor.svg": "9b3b763eb76447549f99837fd250aabbc8a22c34",
+    "labels.json": "722e056fa6daaaf4ffda99d180a275a8d8a89f32"
+   }
+  }
+ ]
+}
