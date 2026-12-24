@@ -111,23 +111,23 @@
   },
   {
    "id": "place.coronal_esplanade",
-   "type": "place",
+   "type": "door",
    "anchor": {
     "map": [
-     1385,
-     1190
+     1330,
+     1180
     ]
    },
    "label": {
     "text": "Coronal Esplanade",
     "offset": [
-     0,
-     -2
+     2,
+     5
     ],
     "align": "center",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1352, 1184)"
+   "note": "gamemap: printed at (1352, 1184); two types smaller, to fit west of the castle gate"
   },
   {
    "id": "shop.peacekeepers",
@@ -189,21 +189,27 @@
    "type": "door",
    "anchor": {
     "map": [
-     806,
-     1337
+     818,
+     1318
     ]
    },
    "label": {
     "text": "Celennia Memorial Library",
     "offset": [
-     50,
-     77
+     38,
+     96
     ],
     "align": "center",
     "valign": "middle",
     "wrap": 150
    },
-   "note": "gamemap: printed at (955, 1797); moved beside its building, off the sea"
+   "note": "gamemap: printed at (955, 1797); moved beside its building, off the sea",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "top"
+   }
   },
   {
    "id": "shop.cafe",
@@ -231,21 +237,27 @@
    "type": "door",
    "anchor": {
     "map": [
-     1050,
-     1352
+     1044,
+     1346
     ]
    },
    "label": {
     "text": "Eastern Auction House",
     "offset": [
-     -31,
-     70
+     -20,
+     79
     ],
     "align": "center",
     "valign": "middle",
     "wrap": 100
    },
-   "note": "gamemap: printed at (1332, 1438); moved beside its building: printed over the aqueduct and the hill"
+   "note": "gamemap: printed at (1332, 1438); moved beside its building: printed over the aqueduct and the hill",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "top"
+   }
   },
   {
    "id": "region.castle",

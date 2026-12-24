@@ -1,6 +1,12 @@
-# Decorator report, 257/0, r0
+# Decorator report, 257/0, r1
 
-No remarks and no open findings. Two earlier ones are kept:
+This round:
+- F013: the lawns and the octagon garden are outlines without a fill; only the fountain's planter and the octagon's middle keep the paper colour.
+- F016: the library's and the auction house's names have leaders that end on their buildings. The library's house line is left out.
+- F015: the house line ends on the pavilion's wall.
+- The new castle gate shortens the esplanade, so Coronal Esplanade is moved west of it, in the door type.
+
+No remarks. Two earlier findings are kept:
 - F001: the arrow to Rala Waterways starts on the quay and ends inside the covered way, clear of the street past it. The label has no leader.
 - F002: the square tower leaves the ramp's round bay open; its side is dashed over the mouth.
 
