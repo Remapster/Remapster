@@ -7,7 +7,7 @@ There was no feedback and no open finding. The map is drawn new from the traced 
 - F003: the oval round the hall has an unbroken outer edge, rim line and inner edge on both sides, with the walk filled.
 - F004: both west niches of the auction house are walled.
 - F005: the corridor from the Quadrangle to the palace has no line across it at y 1008.
-- F006: the sunk rooms show as room outlines only.
+- F006: the sunk rooms show as outlines only, now dashed (F011).
 - F007: the walls north of room 431 are joined runs.
 
 ## On purpose
@@ -22,3 +22,9 @@ There was no feedback and no open finding. The map is drawn new from the traced 
 - Whether the gold palace and rooms 438 and 439 should show their doors after all.
 - Whether the oval should cross the way, as on the game map.
 - On the east and west sides the oval's three lines are only about 6 px apart, because the walk is narrow there.
+
+## Round r1
+
+- F011: the outlines of rooms 431 to 436 and their back passages are dashed wherever the plaza lies over them. They moved from `interiors` to `walls-hidden`, the only way found to get them dashed. Two corners past the plaza's edge stay solid.
+- F012: the arc and the oval's outer edge and rim are curves now, with the same course and ends.
+- Unsure: `svgq room` no longer finds the outlines of the sunk rooms, as it looks for them on `interiors`.

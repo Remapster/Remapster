@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -81,7 +98,7 @@
   },
   {
    "id": "sunk-rooms",
-   "text": "Rooms 431 to 436 and three back passages lie about 9 yalms under the flat plaza. Only their outlines show, as finding F006 asked; they are no walls on the plaza, and rooms 432 and 434 stick out past its edge. The dashed lines lead from the lower court under the plaza edge to doors _6r0, _6r3 and _6r6.",
+   "text": "Rooms 431 to 436 and three back passages lie about 9 yalms under the flat plaza. Their outlines are dashed on walls-hidden (wall-17 to wall-25), as finding F011 asked, with the gaps at their doors kept. Only the corners of rooms 432 and 434 past the plaza's edge are solid, on interiors (floor-21, floor-22). Because of this, svgq room finds no outline for rooms 431, 433, 435 and 436, and only the corner for 432 and 434: anchor labels on the rooms' floor in rooms.geojson.",
    "applies_to": {
     "box": [
      884,
@@ -137,7 +154,7 @@
   },
   {
    "id": "hall-ring-open",
-   "text": "The game map draws the oval round the hall whole. Here its lines end at the hall in the north and south, so that none crosses the way people walk. Its three lines and the walk's floor follow finding F003.",
+   "text": "The game map draws the oval round the hall whole. Here its lines end at the hall in the north and south, so that none crosses the way people walk. Its three lines and the walk's floor follow finding F003. Its outer edge and rim are curves (F012); the notches and the inner line keep their corners.",
    "applies_to": {
     "box": [
      865,
@@ -259,6 +276,21 @@
    },
    "outputs": {
     "drawing.svg": "953f64feff5433ed6020f854de92ed863fa30f57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   },
+   "outputs": {
+    "drawing.svg": "5899f42bc90bcdde280f82714991d3e08965d0b6"
    }
   }
  ]
