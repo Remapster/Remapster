@@ -7,6 +7,8 @@
 
 pub mod draw;
 pub mod input;
+#[expect(dead_code, reason = "the full map comes next")]
+mod labels;
 mod layout;
 pub mod pack;
 mod paint;
@@ -23,7 +25,7 @@ use input::{Area, Button, Hits};
 use layout::{COLUMNS, Icon, Layout, ROWS};
 use paint::{Paint, quad};
 use skin::Skin;
-use state::{Action, Snapshot};
+use state::{Action, Chord, Key, Snapshot};
 use std::{collections::BTreeSet, sync::Arc};
 use tiles::{Look, Tiles};
 use view::{View, Zoom};
@@ -47,6 +49,7 @@ pub struct Core {
     turns: bool,
     locked: bool,
     show: bool,
+    on_top: bool,
     clock: f64,
 
     screen: [u32; 2],
@@ -79,6 +82,7 @@ impl Core {
             turns: skin.minimap.turns,
             locked: true,
             show: true,
+            on_top: false,
             clock: 0.0,
             screen: [0; 2],
             layout: None,
@@ -116,6 +120,7 @@ impl Core {
                 self.received += 1;
                 self.tiles.done(key, pixels);
             }
+            Done::Labels { .. } | Done::Data(..) => {}
             Done::NoMap(map) => {
                 self.broken.insert(map);
             }
@@ -129,9 +134,19 @@ impl Core {
             Action::ToggleRotate => self.turns = !self.turns,
             Action::ToggleLock => self.locked = !self.locked,
             Action::Show(show) => self.show = show,
-            // When in the game's frame the list is drawn is the renderer's business.
-            Action::OnTop(_) => {}
+            Action::OnTop(on) => self.on_top = on,
+            _ => {}
         }
+    }
+
+    /// Whether the next frame's list belongs over everything the game draws, or under its menus. The renderer asks before `frame`.
+    pub fn on_top(&self) -> bool {
+        self.on_top
+    }
+
+    /// Opens and closes the full map.
+    pub fn full_key(&self) -> Option<Chord> {
+        Some(Chord { ctrl: false, alt: true, shift: false, key: Key::Letter(b'M') })
     }
 
     /// Every texture is gone: asks for all of it again.
@@ -142,7 +157,7 @@ impl Core {
     /// Fills the list for one frame. `seconds` is any clock that goes forward.
     pub fn frame(&mut self, seconds: f64, screen: [u32; 2], now: &Snapshot, list: &mut DrawList) {
         list.clear();
-        self.hits = Hits::default();
+        self.hits.clear();
         // After a pause the zoom goes on from where it was.
         let passed = (seconds - self.clock).clamp(0.0, 0.1);
         let passed = if passed.is_nan() { 0.0 } else { passed as f32 };
@@ -203,7 +218,7 @@ impl Core {
         let north = layout.north_spot(turn);
         picture.icon(Icon::NorthPoint, north, turn);
         picture.icon(Icon::North, north, 0.0);
-        for (hit, (does, middle)) in self.hits.buttons.iter_mut().zip(&layout.buttons) {
+        for (does, middle) in &layout.buttons {
             let icon = match does {
                 Action::ZoomIn => Icon::ZoomIn,
                 Action::ZoomOut => Icon::ZoomOut,
@@ -211,14 +226,14 @@ impl Core {
                 _ => Icon::Unlocked,
             };
             picture.icon(icon, *middle, 0.0);
-            let area = Area { middle: *middle, half: layout.button / 2.0, round: true };
-            *hit = Some(Button { does: *does, area });
+            let area = Area { middle: *middle, half: [layout.button / 2.0; 2], round: true };
+            self.hits.buttons.push(Button { does: *does, area });
         }
         if let (Some(middle), Some([column, row])) = (layout.position, zones::cell(map, now.at)) {
             picture.icon(Icon::Pill, middle, 0.0);
             picture.position(middle, self.skin.sizes.text * layout.scale, [COLUMNS + column, ROWS + row]);
         }
-        self.hits.map = (!self.locked).then(|| layout.map_area());
+        self.hits.ours = (!self.locked).then(|| layout.map_area());
     }
 
     /// What the tile thread should do, when that changed.
@@ -231,15 +246,23 @@ impl Core {
         {
             return None;
         }
-        *told = Wanted { art: self.art.clone(), map, tiles: self.tiles.wanted.clone(), received: self.received };
+        *told = Wanted {
+            art: self.art.clone(),
+            map,
+            tiles: self.tiles.wanted.clone(),
+            received: self.received,
+            ..Default::default()
+        };
         Some(told.clone())
     }
 
     /// Where the buttons are, when that changed.
     pub fn hits(&mut self) -> Option<Hits> {
-        let changed = self.hits != self.told_hits;
-        self.told_hits = self.hits;
-        changed.then_some(self.hits)
+        if self.hits == self.told_hits {
+            return None;
+        }
+        self.told_hits.clone_from(&self.hits);
+        Some(self.hits.clone())
     }
 
     /// The pictures for this layout are not there: a new version of the request, so that the tile thread draws them again.

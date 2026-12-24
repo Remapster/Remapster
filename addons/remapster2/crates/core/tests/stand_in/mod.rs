@@ -14,13 +14,17 @@ pub fn index() -> Done {
         r#"{{ "9": {{ "type": "dungeon", "maps": {{ "0": {map}, "1": {map} }} }}, "10": {{ "type": "city", "maps": {{ "0": {map} }} }} }}"#
     );
     Done::Index(
-        serde_json::from_str(&format!(r#"{{ "format": 1, "zones": {zones} }}"#)).map(std::sync::Arc::new).unwrap(),
+        serde_json::from_str(&format!(
+            r#"{{ "format": 2, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno" }} }}"#
+        ))
+        .map(std::sync::Arc::new)
+        .unwrap(),
     )
 }
 
 pub fn snapshot(number: u32, east: f32, north: f32, heading: f32) -> Snapshot {
     let at = World { east, north, height: 0.0 };
-    Snapshot { number, visible: true, zone: 9, map: Some(0), at, heading }
+    Snapshot { number, visible: true, zone: 9, map: Some(0), at, heading, ..Default::default() }
 }
 
 /// Makes one thing at a time from the newest list, as the real one does.

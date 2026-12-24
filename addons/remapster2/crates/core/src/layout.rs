@@ -154,7 +154,7 @@ impl Layout {
     }
 
     pub fn map_area(&self) -> Area {
-        Area { middle: self.view.middle(), half: self.view.w / 2.0, round: self.shape == Shape::Circle }
+        Area { middle: self.view.middle(), half: [self.view.w / 2.0; 2], round: self.shape == Shape::Circle }
     }
 
     pub fn art(&self, skin: &Skin, version: u32) -> ArtRequest {

@@ -171,7 +171,7 @@ fn without_a_map_there_is_nothing_to_see_or_click() {
     let ready = || {
         let mut g = Game::new(SKIN);
         g.settle(&now);
-        assert!(g.core.hits().unwrap().buttons.iter().all(Option::is_some));
+        assert!(g.core.hits().unwrap().buttons.len() == 3);
         g
     };
     assert!(hidden(&mut ready(), &Snapshot { visible: false, ..now }), "zoning");
@@ -198,14 +198,14 @@ fn the_lock_decides_about_the_map_and_never_about_the_buttons() {
     let (mut g, now) = (Game::new(SKIN), snapshot(1, 0.0, 0.0, 0.0));
     g.settle(&now);
     let locked = g.core.hits().unwrap();
-    assert!(locked.map.is_none(), "it starts locked");
+    assert!(locked.ours.is_none(), "it starts locked");
     let icons = g.list.vertices.clone();
     g.core.act(Action::ToggleLock);
     g.settle(&now);
     let open = g.core.hits().unwrap();
     assert_eq!(open.buttons, locked.buttons);
-    let map = open.map.unwrap();
-    assert!((map.middle, map.half, map.round) == (MIDDLE, RADIUS, true));
+    let map = open.ours.unwrap();
+    assert!((map.middle, map.half, map.round) == (MIDDLE, [RADIUS; 2], true));
     assert_ne!(g.list.vertices, icons, "the lock shows another picture");
 }
 

@@ -42,7 +42,8 @@ impl Pack {
         let maps: Vec<String> = (0..files.len())
             .map(|i| format!(r#""{i}":{{"file":"1-{i}","name":null,"scale":0.4,"off_x":0,"off_y":0}}"#))
             .collect();
-        let index = format!(r#"{{"format":1,"zones":{{"1":{{"type":"city","maps":{{{}}}}}}}}}"#, maps.join(","));
+        let index =
+            format!(r#"{{"format":2,"names":{{}},"zones":{{"1":{{"type":"city","maps":{{{}}}}}}}}}"#, maps.join(","));
         fs::write(folder.join("index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
         let pack = Self(folder);
         for (i, file) in files.iter().enumerate() {
@@ -60,7 +61,7 @@ impl Pack {
         let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
         let mut worker = Worker::new(Folders { maps: self.0.clone(), data });
         let Some(Done::Index(index)) = step(&mut worker, &Wanted::default()) else { panic!("the index comes first") };
-        assert_eq!(index.format, 1);
+        assert_eq!(index.format, 2);
         worker
     }
 }
@@ -137,7 +138,7 @@ fn a_map_without_wanted_tiles_is_checked_too() {
 #[test]
 fn a_missing_or_newer_index_has_format_0() {
     let pack = Pack::new("index", &[]);
-    for index in [&b""[..], &compress_to_vec(&br#"{"format":2,"zones":{}}"#[..], Fastest)] {
+    for index in [&b""[..], &compress_to_vec(&br#"{"format":3,"names":{},"zones":{}}"#[..], Fastest)] {
         fs::write(pack.0.join("index.json.zst"), index).unwrap();
         let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new() });
         assert!(matches!(step(&mut worker, &Wanted::default()), Some(Done::Index(i)) if i.format == 0));

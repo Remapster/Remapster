@@ -22,6 +22,8 @@ pub enum Tex {
     Tile(u16),
     /// Icons and text, all in one.
     Sheet,
+    /// The names on the full map, and what goes with them.
+    Labels,
     /// The shape of a map view: white, premultiplied, so its alpha cuts the map.
     Mask,
     /// The border around a map view.

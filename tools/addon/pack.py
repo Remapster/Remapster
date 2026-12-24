@@ -15,7 +15,7 @@ from .rules import NEAR, PX, Atlas, Stop, is_exit
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = 'build/maps-pack'
-FORMAT = 1                    # crates/core/src/pack.rs
+FORMAT = 2                    # crates/core/src/pack.rs
 COMPOSED_FORMAT = 1           # tools/mapgen/addon.py
 LEVEL = 19
 SUMS = 'SHA256SUMS'
@@ -97,7 +97,7 @@ def build(atlas, folder):
         zone['maps'][m.id] = {'file': name, 'name': own, 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y}
     if not drawn:
         raise Stop('no composed map, so no pack')
-    files['index.json'] = text({'format': FORMAT, 'zones': zones})
+    files['index.json'] = text({'format': FORMAT, 'zones': zones, 'names': {z: d['name'] for z, d in sorted(atlas.zones.items()) if d.get('name')}})
     return files
 
 

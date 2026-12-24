@@ -11,7 +11,7 @@
 use serde::Deserialize;
 use std::collections::BTreeMap;
 
-pub const FORMAT: u32 = 1;
+pub const FORMAT: u32 = 2;
 /// The width and height of a map in map units.
 pub const UNITS: f32 = 512.0;
 
@@ -19,6 +19,8 @@ pub const UNITS: f32 = 512.0;
 pub struct Index {
     pub format: u32,
     pub zones: BTreeMap<u16, Zone>,
+    /// Of every zone that has a name in the repository, also those without a map here: exits lead to them.
+    pub names: BTreeMap<u16, String>,
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]

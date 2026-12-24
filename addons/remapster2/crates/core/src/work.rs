@@ -65,8 +65,12 @@ pub struct Place {
 #[derive(Clone, Debug, Default)]
 pub struct Wanted {
     pub art: Arc<ArtRequest>,
-    /// Load this map's data. `None`: none needed.
+    /// The names of the map that the full map shows; also drawn on a sheet. Its mask and frame are empty.
+    pub labels: Arc<ArtRequest>,
+    /// Find out whether this map can be drawn. `None`: none needed.
     pub map: Option<MapId>,
+    /// Send this map's data. `None`: none needed, or it is there.
+    pub data: Option<MapId>,
     /// Most important first. What is not here any more is not wanted any more.
     pub tiles: Vec<TileKey>,
     /// How many `Done::Tile` the core has taken in since it began. A tile that is listed here but was sent after that number is
@@ -86,6 +90,13 @@ pub enum Done {
         mask: Pixels,
         frame: Pixels,
     },
+    Labels {
+        version: u32,
+        sheet: Pixels,
+        places: Vec<Place>,
+    },
+    /// Empty when the file is missing or damaged: the map can still be shown.
+    Data(MapId, Arc<pack::MapData>),
     Tile {
         key: TileKey,
         pixels: Pixels,

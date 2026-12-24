@@ -109,7 +109,7 @@ impl Core {
             Action::ZoomIn => self.zoomed = true,
             Action::ZoomOut => self.zoomed = false,
             Action::ToggleRotate => self.turn = !self.turn,
-            Action::ToggleLock | Action::OnTop(_) => {}
+            _ => {}
         }
     }
     pub fn done(&mut self, done: Done) {
@@ -134,6 +134,7 @@ impl Core {
             map: None,
             tiles: self.missing.clone(),
             received: self.received,
+            ..Default::default()
         })
     }
     pub fn hits(&mut self) -> Option<Hits> {

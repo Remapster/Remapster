@@ -40,10 +40,10 @@ class Pack(unittest.TestCase):
         files = self.build()
         self.assertEqual(sorted(files), ['7-1.json', '7-1.svg', 'index.json'])
         one = {'file': '7-1', 'name': None, 'scale': 0.8, 'off_x': -3, 'off_y': 4}
-        self.assertEqual(json.loads(files['index.json']), {'format': 1, 'zones': {
+        self.assertEqual(json.loads(files['index.json']), {'format': 2, 'names': {'7': 'Z', '9': 'Z'}, 'zones': {
             '7': {'type': 'city', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'maps': {'1': one}}}})
         self.assertEqual(json.loads(files['7-1.json']), {
-            'format': 1, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
+            'format': 2, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
             'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None}],
             'markers': [{'kind': 'inn', 'x': 10, 'y': 20.25}]})
 

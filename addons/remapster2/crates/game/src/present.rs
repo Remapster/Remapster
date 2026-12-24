@@ -27,6 +27,7 @@ pub struct Renderer {
     pub screen: [u32; 2],
     tiles: Vec<Option<Texture>>,
     sheet: Option<Texture>,
+    labels: Option<Texture>,
     mask: Option<Texture>,
     frame: Option<Texture>,
     /// Every tile goes through this one. A new one each time costs several times as much, most of it for fresh memory, and
@@ -120,6 +121,7 @@ impl Renderer {
             screen,
             tiles: Vec::new(),
             sheet: None,
+            labels: None,
             mask: None,
             frame: None,
             staging,
@@ -145,6 +147,7 @@ impl Renderer {
                 &mut self.tiles[n]
             }
             Tex::Sheet => &mut self.sheet,
+            Tex::Labels => &mut self.labels,
             Tex::Mask => &mut self.mask,
             Tex::Frame => &mut self.frame,
         }
@@ -154,6 +157,7 @@ impl Renderer {
         match tex {
             Tex::Tile(n) => self.tiles.get(usize::from(n))?.as_ref(),
             Tex::Sheet => self.sheet.as_ref(),
+            Tex::Labels => self.labels.as_ref(),
             Tex::Mask => self.mask.as_ref(),
             Tex::Frame => self.frame.as_ref(),
         }

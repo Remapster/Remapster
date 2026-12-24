@@ -43,6 +43,7 @@ fn run() -> Result<(), String> {
         map: Some(map.parse().map_err(|_| USAGE)?),
         at: World { east: number(east)?, north: number(north)?, height: 0.0 },
         heading: number(heading)?.to_radians(),
+        ..Default::default()
     };
 
     let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
