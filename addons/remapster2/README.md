@@ -61,6 +61,17 @@ An XInput gamepad needs no setup. Any other one sends its buttons as numbers, an
 
 The DLL stays loaded until the game closes, also after an unload. To try a new build, restart the game.
 
+## Dots and markers
+
+| | |
+|---|---|
+| on the map | Everybody whom the game shows near you and who is on the map that you see. A small arrow beside a dot: more than 6 yalms above or below you. |
+| on the minimap's rim | Party members and your target, when they are farther away. Nobody else. |
+| gone | Whoever is on another floor, or not in the newest list. All of them, when no list came for a second. |
+| a watched name | A ring around a dot that shows without it. No sound, no message, no mark on the rim, no dot of its own. |
+
+The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in `data/skin.toml` says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
+
 ## Threads
 
 | thread | does | never |
@@ -78,6 +89,7 @@ They share nothing but the slots of `core/src/swap.rs`, whose locks are only eve
 Core::new(skin: &str) -> Result<Core, String>          // the text of data/skin.toml; an error names the line
 core.done(Done)                                        // what the tile thread finished
 core.act(Action)
+core.crowd(&Crowd)                                     // each new list of the characters that the game shows, before `frame`
 core.device_lost()                                     // every texture is gone: ask for all of it again
 core.frame(seconds: f64, screen: [u32; 2], &Snapshot, &mut DrawList)
 core.wanted() -> Option<Wanted>                        // only when it changed
