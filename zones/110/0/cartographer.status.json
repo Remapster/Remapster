@@ -1,0 +1,269 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "coast",
+   "text": "wall-9 to wall-12 are the coast, drawn from the game map: the data has no sea here. The sea lies north and east of these lines. The bridges cross it. Fill the water up to the lines.",
+   "applies_to": {
+    "box": [
+     72,
+     455,
+     1660,
+     1950
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ponds",
+   "text": "Four holes in floor-1 are the ponds: Fountain of Promises, Fountain of Partings and two small ones. They have no line of their own: the water and its thin edge are the decorator's.",
+   "applies_to": {
+    "box": [
+     524,
+     1160,
+     1340,
+     1426
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "massifs",
+   "text": "The four closed walls inside the fields are rock massifs nobody can climb. The game map fills them with rows of hills: hill stencils belong there.",
+   "applies_to": {
+    "box": [
+     711,
+     744,
+     1500,
+     1306
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shells",
+   "text": "The long white shapes in the east are half-buried shells. I drew no wall round them and left plain floor under them. The game map shows them as thin pointed outlines: they are landmarks.",
+   "applies_to": {
+    "box": [
+     1324,
+     772,
+     1488,
+     1384
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "huts",
+   "text": "Two small wooden huts stand on the floor, at about (801, 1410) and (1185, 1632). I left plain floor there: landmarks, if wanted.",
+   "applies_to": {
+    "box": [
+     790,
+     1400,
+     1195,
+     1640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stone-walls",
+   "text": "Three old stone walls that the game map does not show. The gap in the two straight ones is the three open arches. The gap in the bent one is the gate between its towers, drawn 13 px wide, wider than the real gate, so that it reads.",
+   "applies_to": {
+    "box": [
+     1132,
+     584,
+     1408,
+     720
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "barricades",
+   "text": "About 14 free-standing ruined walls, T-shaped from above, and the low field walls along the road are left out on purpose (W-08). The game map has none of them.",
+   "applies_to": {
+    "box": [
+     1048,
+     680,
+     1348,
+     856
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ledge-gaps",
+   "text": "The ledges across the fields end in the open. Between their ends the bank is a ramp of about 6 yalms that people can walk up. I put no slope line there: each would be only about 30 px long and look like a stray mark (H-03).",
+   "applies_to": {
+    "box": [
+     560,
+     960,
+     1280,
+     1680
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "market-bridge",
+   "text": "The game map draws Market Bridge as one straight line to the north-east. The data has a round platform with two arms, north-west and east. I drew the data's shape. The Lower Jeuno label should stand clear of the arms.",
+   "applies_to": {
+    "box": [
+     1380,
+     275,
+     1580,
+     515
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "great-jeuno-bridge",
+   "text": "The data's bridge ends at about (1640, 568). From there it runs on straight and fades, for about the length the game map draws. It lies flatter than on the game map.",
+   "applies_to": {
+    "box": [
+     1500,
+     490,
+     1795,
+     642
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-labels",
+   "text": "The exit labels start from points inside the valleys, so some arrows and texts lie on the bridges, the coast or each other. The far ends of the ways are at about (1086, 332), (1467, 416), (1790, 500) and (991, 1856).",
+   "applies_to": {
+    "box": [
+     440,
+     280,
+     1800,
+     1860
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "nest-tunnels",
+   "text": "The two dashed covered ways lead to Crawlers' Nest. Past the end of each tunnel, 32 px or a little more are added as the way on (E-02): the data has no floor there.",
+   "applies_to": {
+    "box": [
+     440,
+     1440,
+     830,
+     1735
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   },
+   "outputs": {
+    "drawing.svg": "0b8b15f0b7de38195149de033009b89f654d93de"
+   }
+  }
+ ]
+}
