@@ -1,19 +1,23 @@
-//! Writes a picture of a map as the minimap shows it. For now it lists the tiles by itself; the core will.
+//! Writes a picture of the whole screen as the addon draws it, without the game.
 use rm_core::{
-    draw::{Batch, DrawList, Pixels, Tex, Upload, Vertex, WHITE},
-    pack::UNITS,
-    state::World,
-    work::{Done, LEVELS, MapId, TILE, TILE_MAP, TileKey, Wanted},
+    Core,
+    draw::{DrawList, Pixels},
+    state::{Action, Snapshot, World},
+    work::Wanted,
 };
 use rm_preview::{Painter, write_png};
 use rm_raster::{Folders, Worker};
 use std::path::Path;
 
-const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM SIZE OUT.png
-  EAST NORTH   the place in the middle, in yalms
-  HEADING      what points up, in degrees: 0 north, 90 east
-  ZOOM         screen pixels per map unit; a map is 512 units wide
-  SIZE         width and height of the picture in pixels";
+const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIGHT OUT.png [SKIN.toml]
+  PACK         folder of the map pack
+  EAST NORTH   where the player stands, in yalms
+  HEADING      where the player looks, in degrees: 0 north, 90 east
+  ZOOM         clicks on zoom in; below 0 on zoom out
+  SKIN.toml    instead of data/skin.toml";
+
+/// What the game would show behind the map.
+const BACKGROUND: [u8; 4] = [0x50, 0x64, 0x5A, 0xFF];
 
 fn main() {
     if let Err(e) = run() {
@@ -24,59 +28,48 @@ fn main() {
 
 fn run() -> Result<(), String> {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
-    let [pack, map, east, north, heading, zoom, size, out] = &arguments[..] else { return Err(USAGE.into()) };
+    let ([pack, map, east, north, heading, zoom, screen, out], skin) = match &arguments[..] {
+        [a @ .., skin] if a.len() == 8 => (a.try_into().map_err(|_| USAGE)?, Some(skin)),
+        a => (<&[String; 8]>::try_from(a).map_err(|_| USAGE)?, None),
+    };
     let number = |text: &String| text.parse::<f32>().map_err(|_| format!("not a number: {text}\n{USAGE}"));
     let (zone, map) = map.split_once('-').ok_or(USAGE)?;
-    let id = MapId { zone: zone.parse().map_err(|_| USAGE)?, map: map.parse().map_err(|_| USAGE)? };
-    let (zoom, size) = (number(zoom)?, size.parse::<u16>().map_err(|_| USAGE)?.max(1));
-    if zoom.is_nan() || zoom <= 0.0 {
-        return Err(USAGE.into());
-    }
+    let (w, h) = screen.split_once('x').ok_or(USAGE)?;
+    let screen = [w.parse::<u16>().map_err(|_| USAGE)?.into(), h.parse::<u16>().map_err(|_| USAGE)?.into()];
+    let mut now = Snapshot {
+        number: 0,
+        visible: true,
+        zone: zone.parse().map_err(|_| USAGE)?,
+        map: Some(map.parse().map_err(|_| USAGE)?),
+        at: World { east: number(east)?, north: number(north)?, height: 0.0 },
+        heading: number(heading)?.to_radians(),
+    };
 
     let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
-    let mut worker = Worker::new(Folders { maps: pack.into(), data });
-    let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) else {
-        return Err("no memory".into());
-    };
-    let map = index.zones.get(&id.zone).and_then(|z| z.maps.get(&id.map)).ok_or("the pack does not have this map")?;
-    let middle = map.units(World { east: number(east)?, north: number(north)?, height: 0.0 });
-
-    // The coarsest level that is as sharp as the screen.
-    let level = (0..LEVELS).find(|n| (TILE_MAP << n) as f32 >= UNITS * zoom).unwrap_or(LEVELS - 1);
-    let tile = UNITS / (1 << level) as f32;
-    let (half, (sin, cos)) = (f32::from(size) / 2.0, number(heading)?.to_radians().sin_cos());
-    let screen = |x: f32, y: f32| {
-        let (dx, dy) = ((x - middle[0]) * zoom, (y - middle[1]) * zoom);
-        [half + dx * cos + dy * sin, half - dx * sin + dy * cos]
-    };
-    // Every tile that may touch the picture, however it is turned.
-    let reach = half * std::f32::consts::SQRT_2 / zoom;
-    let range = |at: f32| {
-        let last = (1 << level) - 1;
-        (((at - reach) / tile).floor().max(0.0) as u8)..=(((at + reach) / tile).floor().min(last as f32) as u8)
-    };
-    let tiles: Vec<_> =
-        range(middle[1]).flat_map(|y| range(middle[0]).map(move |x| TileKey { map: id, level, x, y })).collect();
-
-    let wanted = Wanted { tiles, ..Default::default() };
-    let mut list = DrawList::default();
-    while let Some(done) = worker.step(&wanted, &mut Vec::new) {
-        let Done::Tile { key, pixels } = done else { return Err("this map cannot be drawn".into()) };
-        let (to, first) = (Tex::Tile(list.uploads.len() as u16), list.vertices.len() as u32);
-        list.uploads.push(Upload { to, pixels });
-        let corner = |x: u8, y: u8| {
-            let [px, py] = screen((key.x + x) as f32 * tile, (key.y + y) as f32 * tile);
-            // Without the border.
-            let inside = |n: u8| (1.0 + f32::from(n) * TILE_MAP as f32) / TILE as f32;
-            Vertex { x: px, y: py, u: inside(x), v: inside(y), color: WHITE }
-        };
-        let [a, b, c, d] = [corner(0, 0), corner(1, 0), corner(0, 1), corner(1, 1)];
-        list.vertices.extend([a, b, c, c, b, d]);
-        list.batches.push(Batch { tex: to, mask: None, first, count: 6 });
+    let skin = std::fs::read_to_string(skin.map_or(data.join("skin.toml"), Into::into)).map_err(|e| e.to_string())?;
+    let mut core = Core::new(&skin)?;
+    let clicks = number(zoom)? as i32;
+    for _ in 0..clicks.unsigned_abs() {
+        core.act(if clicks > 0 { Action::ZoomIn } else { Action::ZoomOut });
     }
 
-    let size = u32::from(size);
-    let mut picture = Pixels { w: size, h: size, data: vec![0; (size * size * 4) as usize] };
-    Painter::default().paint(&list, &mut picture)?;
+    let mut worker = Worker::new(Folders { maps: pack.into(), data });
+    let (mut list, mut painter, mut wanted) = (DrawList::default(), Painter::default(), Wanted::default());
+    let mut picture = Pixels { w: screen[0], h: screen[1], data: Vec::new() };
+    // Until the zoom has settled and nothing is left to do; the frames are 1/30 s apart.
+    let mut quiet = 0;
+    while quiet < 60 {
+        now.number += 1;
+        picture.data = BACKGROUND.repeat((screen[0] * screen[1]) as usize);
+        core.frame(now.number as f64 / 30.0, screen, &now, &mut list);
+        painter.paint(&list, &mut picture)?;
+        list.uploads.clear();
+        wanted = core.wanted().unwrap_or(wanted);
+        quiet += 1;
+        if let Some(done) = worker.step(&wanted, &mut Vec::new) {
+            core.done(done);
+            quiet = 0;
+        }
+    }
     write_png(&picture, Path::new(out))
 }
