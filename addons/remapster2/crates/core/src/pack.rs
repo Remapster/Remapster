@@ -101,6 +101,8 @@ pub struct LeaderStart {
 pub struct Exit {
     /// The label that stands for it, when it has one.
     pub label: Option<String>,
+    /// Its icon, a kind as in `Marker`, when no label stands for it: a home point, a lift, a cavernous maw.
+    pub kind: Option<String>,
     pub x: f32,
     pub y: f32,
     pub zone: u16,
