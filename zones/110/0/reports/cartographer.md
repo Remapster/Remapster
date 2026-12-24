@@ -1,6 +1,9 @@
-# Rolanberry Fields (110/0), cartographer, round r0
+# Rolanberry Fields (110/0), cartographer, rounds r0 and r1
 
-There were no findings and no feedback to answer.
+## Round r1
+- **F001, fixed**: ledge-tf6445 ran from wall to wall and shut the way to Fountain of Partings and its exit. It now leaves a gap of about 16 px at the west wall, where the bank is grass.
+- My r0 report said all 6 exits can be reached. That was wrong: I relied on `reach`, which says OK even with this way shut. I now flood the floor over the drawn lines myself: it is one piece.
+- The only change in the brief is my own handoff, handed on.
 
 ## What I did
 - **Outer edge**: follows the foot of the cliffs, taken from the slope of the height map and simplified. The traced lines had two or three lines side by side there; only the inner one is kept. Where a piece follows a traced line it has that line's id.
@@ -17,8 +20,8 @@ There were no findings and no feedback to answer.
 - floor-L1: the surveyor says nobody walks there.
 
 ## Checks
-- `reach`: all 6 exits can be reached.
-- `lint` names 30 loose ends: ledge ends in the open, the sides of the wall openings and the two outer ends of the coast. All are meant.
+- Flood of the floor over all drawn walls and ledges: one piece, with ways at least 14 px wide. `reach` misses such cuts on this map.
+- `lint` names 31 loose ends: ledge ends in the open, the sides of the wall openings and the two outer ends of the coast. All are meant.
 - `drops` still lists thousands. I looked at the longer ones inside the drawn floor: they are ruined walls, low field walls, shells and the two huts. The tall ones I looked at lie in and behind the cliffs. I did not go through the whole list one by one.
 
 ## Unsure
