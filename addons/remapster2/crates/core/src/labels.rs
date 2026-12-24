@@ -150,6 +150,19 @@ struct Exit {
     known: bool,
 }
 
+/// An exit or a marker that was clicked.
+pub struct Found {
+    /// Its place, in map units.
+    pub at: [f32; 2],
+    /// What can be seen of it on the screen.
+    pub covers: Rect,
+    pub title: String,
+    /// What a click on an exit does.
+    pub does: Option<Action>,
+    /// Shows it and hides it. A name on the map has none.
+    pub layer: Option<Layer>,
+}
+
 struct Tip {
     text: usize,
     covers: Rect,
@@ -391,6 +404,21 @@ impl Labels {
             let shift = [into(r.x, r.w, clip.x, clip.w), into(r.y, r.h, clip.y, clip.h)];
             tip.sprites.iter().for_each(|s| s.draw(list, [at[0] + shift[0], at[1] + shift[1]], clip, s.color));
         }
+    }
+
+    /// The exit or the marker under the mouse, the one on top.
+    pub fn at(&self, view: &View, clip: Rect, mouse: [f32; 2]) -> Option<Found> {
+        let item = self.items.iter().rfind(|i| i.from <= view.pixels_per_unit && i.lit(view, clip, mouse))?;
+        let of = |n: usize| match &self.art[n] {
+            Art::Text { text, .. } => text.as_str(),
+            Art::Icon { .. } => "",
+        };
+        let title = match &item.tip {
+            Some(tip) => of(tip.text).to_string(),
+            None => item.lines.iter().map(|l| of(l.text)).collect::<Vec<_>>().join(" "),
+        };
+        let (does, layer) = (item.exit.as_ref().map(|e| e.does), item.layer);
+        Some(Found { at: item.of, covers: moved(item.covers, item.origin(view)).and(clip), title, does, layer })
     }
 
     /// How many names and icons there are.

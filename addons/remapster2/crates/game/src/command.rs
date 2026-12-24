@@ -30,6 +30,8 @@ pub fn parse(line: &str) -> Command {
     match (word.to_ascii_lowercase().as_str(), rest) {
         ("full", "") => Command::Act(Action::ToggleFull),
         ("close", "") => Command::Act(Action::CloseFull),
+        // What the Lua side binds to the Escape key, while that does something here.
+        ("escape", "") => Command::Act(Action::Escape),
         ("pin", "") => Command::Act(Action::TogglePin),
         ("center" | "centre", "") => Command::Act(Action::Centre),
         ("back", "") => Command::Act(Action::Back),
@@ -68,6 +70,7 @@ mod tests {
     #[test]
     fn words_in_any_case() {
         assert_eq!(parse("  FULL "), Command::Act(Action::ToggleFull));
+        assert_eq!(parse("escape"), Command::Act(Action::Escape));
         assert_eq!(parse("Pad  7"), Command::Pad(7));
         assert_eq!(parse("stats"), Command::Stats);
         assert_eq!((parse("who"), parse("who 11")), (Command::Who(1), Command::Who(11)));

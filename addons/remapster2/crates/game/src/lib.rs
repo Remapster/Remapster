@@ -12,6 +12,8 @@ mod ashita;
 mod chat;
 #[allow(unsafe_code)]
 mod client;
+#[allow(unsafe_code)]
+mod clipboard;
 mod command;
 #[allow(unsafe_code)]
 mod crowd;

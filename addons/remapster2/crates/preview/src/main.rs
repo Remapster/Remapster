@@ -19,6 +19,8 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --pin            and pins it
   --go ZONE-MAP    and goes to another map; several times for several maps
   --mouse X,Y      where the mouse is, in pixels
+  --menu X,Y       opens the menu for what is there on the full map
+  --details        and then shows the details of that marker
   --crowd COUNT    made-up characters around the player; the first four are the party, and the eighth is the target
   --watch NAME     watches a name; those of the crowd are Name0, Name1 and so on
   --layer NAME     switches a layer on or off, in both views";
@@ -38,7 +40,14 @@ fn map_id(text: &str) -> Result<MapId, String> {
     Ok(MapId { zone: zone.parse().map_err(|_| USAGE)?, map: map.parse().map_err(|_| USAGE)? })
 }
 
+fn place(text: &str) -> Result<[f32; 2], String> {
+    let (x, y) = text.split_once(',').ok_or(USAGE)?;
+    Ok([x.parse().map_err(|_| USAGE)?, y.parse().map_err(|_| USAGE)?])
+}
+
 fn run() -> Result<(), String> {
+    // The menu closes with whatever comes after it.
+    let mut last = Vec::new();
     let (mut arguments, mut then, mut mouse, mut count) = (Vec::new(), Vec::new(), None, 0);
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
@@ -46,11 +55,9 @@ fn run() -> Result<(), String> {
             "--full" => then.push(Action::ToggleFull),
             "--pin" => then.push(Action::TogglePin),
             "--go" => then.push(Action::Go(map_id(&all.next().ok_or(USAGE)?)?)),
-            "--mouse" => {
-                let at = all.next().ok_or(USAGE)?;
-                let (x, y) = at.split_once(',').ok_or(USAGE)?;
-                mouse = Some([x.parse().map_err(|_| USAGE)?, y.parse().map_err(|_| USAGE)?]);
-            }
+            "--mouse" => mouse = Some(place(&all.next().ok_or(USAGE)?)?),
+            "--menu" => last.push(Action::OpenMenu(place(&all.next().ok_or(USAGE)?)?)),
+            "--details" => last.push(Action::Details),
             "--crowd" => count = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?,
             "--watch" => then.push(Action::Watch(Name::new(&all.next().ok_or(USAGE)?), true)),
             "--layer" => {
@@ -87,6 +94,7 @@ fn run() -> Result<(), String> {
     let clicks = number(zoom)? as i32;
     let click = if clicks > 0 { Action::ZoomIn } else { Action::ZoomOut };
     then.extend((0..clicks.unsigned_abs()).map(|_| click));
+    then.append(&mut last);
 
     let who: Vec<_> = (0..count).map(|i| someone(i, &now)).collect();
     let mut worker = Worker::new(Folders { maps: pack.into(), data });

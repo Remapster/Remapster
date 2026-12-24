@@ -4,7 +4,7 @@ use crate::{
     state::{Chord, Key, Layer, Layers},
 };
 use serde::{Deserialize, Deserializer, de::Error};
-use std::fmt::Write;
+use std::{collections::BTreeMap, fmt::Write};
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -13,6 +13,7 @@ pub struct Skin {
     pub zoom: Zoom,
     pub full: Full,
     pub layers: Shown,
+    pub menu: Menu,
     pub sizes: Sizes,
     pub places: Places,
     pub colours: Colours,
@@ -78,6 +79,156 @@ pub struct Shown {
     pub minimap: Layers,
     #[serde(deserialize_with = "layers")]
     pub full: Layers,
+}
+
+/// The menu of the full map: which entries it has for each thing that can be clicked, in their order, and always at its end.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Menu {
+    #[serde(deserialize_with = "entries::<_, 0>")]
+    pub map: Vec<Entry>,
+    #[serde(deserialize_with = "entries::<_, 1>")]
+    pub exit: Vec<Entry>,
+    #[serde(deserialize_with = "entries::<_, 2>")]
+    pub marker: Vec<Entry>,
+    #[serde(deserialize_with = "entries::<_, 3>")]
+    pub dot: Vec<Entry>,
+    #[serde(deserialize_with = "entries::<_, 4>")]
+    pub always: Vec<Entry>,
+    #[serde(deserialize_with = "within::<_, 8, 28>")]
+    pub text: f32,
+    #[serde(deserialize_with = "within::<_, 16, 44>")]
+    pub row: f32,
+    #[serde(deserialize_with = "within::<_, 8, 40>")]
+    pub icons: f32,
+    choices: Choices,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Entry {
+    Centre,
+    Copy,
+    Open,
+    Details,
+    Hide,
+    Watch,
+    Layer(Layer),
+    Rotate,
+    Lock,
+}
+
+/// What an entry is called: some have two texts.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Choice {
+    Centre,
+    Copy,
+    Open,
+    Details,
+    HideTravel,
+    HideShops,
+    Watch,
+    Unwatch,
+    // In the order of `Layer`.
+    Travel,
+    Shops,
+    Npcs,
+    Monsters,
+    Players,
+    Party,
+    Rotate,
+    Lock,
+}
+
+/// A file in `data/icons`, without its ending, and a text.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ChoiceLook {
+    pub icon: String,
+    pub text: String,
+}
+
+/// In the order of `Choice`.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(try_from = "BTreeMap<String, ChoiceLook>")]
+struct Choices([ChoiceLook; Choice::ALL.len()]);
+
+impl TryFrom<BTreeMap<String, ChoiceLook>> for Choices {
+    type Error = String;
+    fn try_from(mut all: BTreeMap<String, ChoiceLook>) -> Result<Self, String> {
+        let mut looks = [const { ChoiceLook { icon: String::new(), text: String::new() } }; Choice::ALL.len()];
+        for (choice, look) in Choice::ALL.into_iter().zip(&mut looks) {
+            let name = choice.name();
+            *look = all.remove(name).ok_or_else(|| format!("menu.choices has no \"{name}\""))?;
+        }
+        all.keys().next().map_or(Ok(Self(looks)), |name| Err(format!("\"{name}\" is no choice of the menu")))
+    }
+}
+
+impl Choice {
+    pub const ALL: [Self; 16] = [
+        Self::Centre,
+        Self::Copy,
+        Self::Open,
+        Self::Details,
+        Self::HideTravel,
+        Self::HideShops,
+        Self::Watch,
+        Self::Unwatch,
+        Self::Travel,
+        Self::Shops,
+        Self::Npcs,
+        Self::Monsters,
+        Self::Players,
+        Self::Party,
+        Self::Rotate,
+        Self::Lock,
+    ];
+
+    fn name(self) -> &'static str {
+        const NAMES: [&str; 8] = ["centre", "copy", "open", "details", "hide-travel", "hide-shops", "watch", "unwatch"];
+        match self {
+            Self::Rotate => "rotate",
+            Self::Lock => "lock",
+            _ => NAMES.get(self as usize).copied().unwrap_or_else(|| Layer::ALL[self as usize - NAMES.len()].name()),
+        }
+    }
+
+    pub fn of_layer(layer: Layer) -> Self {
+        Self::ALL[Self::Travel as usize + layer as usize]
+    }
+}
+
+impl Menu {
+    pub fn look(&self, choice: Choice) -> &ChoiceLook {
+        &self.choices.0[choice as usize]
+    }
+}
+
+/// The lists by their number in `Menu`. Some entries mean something for one thing only.
+fn entries<'de, D: Deserializer<'de>, const LIST: usize>(d: D) -> Result<Vec<Entry>, D::Error> {
+    const ANYWHERE: [(&str, Entry); 4] =
+        [("centre", Entry::Centre), ("copy", Entry::Copy), ("rotate", Entry::Rotate), ("lock", Entry::Lock)];
+    let own: &[(&str, Entry)] = match LIST {
+        1 => &[("open", Entry::Open)],
+        2 => &[("details", Entry::Details), ("hide", Entry::Hide)],
+        3 => &[("watch", Entry::Watch)],
+        _ => &[],
+    };
+    let mut all = Vec::new();
+    for name in Vec::<String>::deserialize(d)? {
+        let known = own.iter().chain(&ANYWHERE).find(|(n, _)| *n == name).map(|(_, entry)| *entry);
+        let entry = known.or_else(|| Layer::ALL.into_iter().find(|l| l.name() == name).map(Entry::Layer));
+        let entry = entry.ok_or_else(|| {
+            let names = own.iter().chain(&ANYWHERE).map(|(n, _)| *n).chain(Layer::ALL.map(Layer::name));
+            let names = names.collect::<Vec<_>>().join(", ");
+            D::Error::custom(format!("\"{name}\" is no entry of this list: there are {names}"))
+        })?;
+        if all.contains(&entry) {
+            return Err(D::Error::custom(format!("\"{name}\" is there twice")));
+        }
+        all.push(entry);
+    }
+    Ok(all)
 }
 
 fn layers<'de, D: Deserializer<'de>>(d: D) -> Result<Layers, D::Error> {
@@ -349,6 +500,11 @@ mod tests {
             ("lock =", "lock = \"rim\"", "lock =", "rim"),
             ("start =", "start = 100", "[zoom]", "start"),
             ("start =", "start = nan", "[zoom]", "start"),
+            ("map =", "map = [\"open\"]", "map =", "no entry"),
+            ("dot =", "dot = [\"watch\", \"watch\"]", "dot =", "twice"),
+            ("row =", "row = 60", "row =", "between"),
+            ("unwatch =", "", "[menu.choices]", "unwatch"),
+            ("unwatch =", "unwatsh = { icon = \"a\", text = \"b\" }", "[menu.choices]", "unwatch"),
             ("open =", "open = \"alt+mm\"", "open =", "alt+mm"),
             ("open =", "open = \"alt+escape\"", "open =", "key"),
             ("open =", "open = \"\"", "open =", "key"),

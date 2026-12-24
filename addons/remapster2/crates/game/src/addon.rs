@@ -6,7 +6,7 @@
 //! thread at the next Present, where it frees the textures and the session.
 use crate::{
     chat::{self, Line},
-    client,
+    client, clipboard,
     command::{self, Command},
     crowd::Table,
     d3d8::Device,
@@ -251,11 +251,11 @@ pub fn keyboard(keys: &mut [u8; 256], typing: impl Fn() -> bool) {
 pub const MODIFIERS: [[u8; 2]; 3] = [[0x1D, 0x9D], [0x38, 0xB8], [0x2A, 0x36]];
 
 /// For a launcher that wants to know the keys before they are pressed: what opens and closes the full map now, and whether
-/// Escape closes it.
+/// Escape closes it or its menu.
 pub fn keys() -> (Option<Chord>, bool) {
     with_link(|link| {
         link.look();
-        (link.opens.filter(|_| link.hits.toggles), link.hits.full == Full::Open)
+        (link.opens.filter(|_| link.hits.toggles), link.hits.escapes())
     })
     .unwrap_or_default()
 }
@@ -416,6 +416,10 @@ impl Link {
     /// Passes on what the player asked for. True when the game must not get the event.
     fn act(&mut self, answer: Answer) -> bool {
         if let Some(action) = answer.action {
+            if let Action::Copy(cell) = action {
+                clipboard::copy(cell.to_string());
+            }
+            // The core also gets that one, as every action closes the menu.
             self.outbox.push_back(action);
             self.flush();
         }

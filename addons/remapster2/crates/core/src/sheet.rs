@@ -4,11 +4,10 @@ use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
     layout::even,
     paint::{Paint, quad},
-    skin::Skin,
-    state::Layer,
+    skin::{Choice, Skin},
+    state::{Cell, Layer},
     view::View,
     work::{Art, Place},
-    zones::GRID,
 };
 
 /// The pictures of the sheet, in the order of the request. The texts come after them.
@@ -82,6 +81,13 @@ pub enum Icon {
     /// On the rim, pointing outward: a member of the party who is farther away, and the target.
     Edge,
     EdgeTarget,
+
+    // The menu.
+    /// Lies under it, stretched, and under the entry with the mouse on it.
+    Menu,
+    MenuRow,
+    /// Beside a switch that is on. As large as the icons of the entries.
+    Check,
 }
 
 /// On a screen 1080 high.
@@ -89,7 +95,7 @@ type Size = fn(&Skin) -> f32;
 
 impl Icon {
     /// The file and the size.
-    const ALL: [(Self, &str, Size); 43] = [
+    const ALL: [(Self, &str, Size); 46] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons),
         (Self::Lock, "lock", |s| s.sizes.buttons),
@@ -133,6 +139,9 @@ impl Icon {
         (Self::Watched, "watched", |s| s.sizes.dots * AROUND),
         (Self::Edge, "edge", |s| s.sizes.dots * EDGE),
         (Self::EdgeTarget, "edge-target", |s| s.sizes.dots * EDGE),
+        (Self::Menu, "menu", |_| 20.0),
+        (Self::MenuRow, "menu-row", |_| 12.0),
+        (Self::Check, "check", |s| s.menu.icons),
     ];
 }
 
@@ -158,9 +167,9 @@ pub const EDGE: f32 = 1.6;
 
 /// "(A-" and so on, then "1)" and so on: two of them make a position.
 pub const COLUMNS: usize = Icon::ALL.len();
-pub const ROWS: usize = COLUMNS + GRID;
+pub const ROWS: usize = COLUMNS + Cell::GRID;
 /// "0" to "9".
-const DIGITS: usize = ROWS + GRID;
+const DIGITS: usize = ROWS + Cell::GRID;
 const WORDS: usize = DIGITS + 10;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -184,8 +193,15 @@ const ALL_WORDS: [&str; 12] = [
     "Back", "Keep open", "Unpin", "Close", "Back to you", "No map yet",
     "Travel", "Shops", "NPCs", "Monsters", "Other players", "Party and alliance",
 ];
+/// One letter each, for what nobody knows before the game runs, such as a name: everything of ASCII that can be seen, from the
+/// space on.
+const LETTERS: usize = WORDS + ALL_WORDS.len();
+const ASCII: std::ops::RangeInclusive<u8> = b' '..=b'~';
+/// The icons of the menu's entries, and then their texts.
+const CHOICES: usize = LETTERS + (*ASCII.end() - *ASCII.start()) as usize + 1;
+const CHOICE_TEXTS: usize = CHOICES + Choice::ALL.len();
 /// The pictures of markers and exits come last.
-pub const MARKS: usize = WORDS + ALL_WORDS.len();
+pub const MARKS: usize = CHOICE_TEXTS + Choice::ALL.len();
 
 impl Icon {
     pub fn of_layer(layer: Layer) -> (Self, Word) {
@@ -211,13 +227,28 @@ pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
         size: (size * scale).max(1.0),
         style: format!(r#"class="fill-text" font-weight="{weight}""#),
     };
-    let columns = (0..GRID).map(|n| text(format!("({}-", (b'A' + n as u8) as char), skin.sizes.text, 600));
-    let rows = (0..GRID).map(|n| text(format!("{})", n + 1), skin.sizes.text, 600));
+    let columns = (0..Cell::GRID).map(|n| text(format!("({}-", (b'A' + n as u8) as char), skin.sizes.text, 600));
+    let rows = (0..Cell::GRID).map(|n| text(format!("{})", n + 1), skin.sizes.text, 600));
     let digits = (0..10).map(|n| text(n.to_string(), DIGITS_SIZE, 500));
     let words = ALL_WORDS.iter().map(|w| text(w.to_string(), WORDS_SIZE, 500));
+    let letters = ASCII.map(|c| text(char::from(c).to_string(), skin.menu.text, 500));
+    let size = (even(skin.menu.icons * scale) as u32).max(1);
+    let looks = || Choice::ALL.iter().map(|c| skin.menu.look(*c));
+    let icons_of_choices = looks().map(|look| Art::Icon { name: look.icon.clone(), size });
+    let choices = looks().map(|look| text(look.text.clone(), skin.menu.text, 500));
     let size = (even(skin.sizes.markers * scale) as u32).max(1);
     let marks = marks.iter().map(|name| Art::Icon { name: name.clone(), size });
-    icons.into_iter().chain(columns).chain(rows).chain(digits).chain(words).chain(marks).collect()
+    icons
+        .into_iter()
+        .chain(columns)
+        .chain(rows)
+        .chain(digits)
+        .chain(words)
+        .chain(letters)
+        .chain(icons_of_choices)
+        .chain(choices)
+        .chain(marks)
+        .collect()
 }
 
 /// A texture with small pictures, and where each is on it.
@@ -308,7 +339,8 @@ impl Pictures<'_> {
     }
 
     /// The cell on the map.
-    pub fn position(&mut self, middle: [f32; 2], size: f32, [column, row]: [usize; 2]) {
+    pub fn position(&mut self, middle: [f32; 2], size: f32, cell: Cell) {
+        let [column, row] = [cell.column, cell.row].map(usize::from);
         self.texts(&[COLUMNS + column, ROWS + row], middle, size, WHITE);
     }
 
@@ -324,6 +356,34 @@ impl Pictures<'_> {
 
     pub fn width(&self, word: Word) -> f32 {
         self.sheet.places[WORDS + word as usize].advance
+    }
+
+    /// Of an entry of the menu.
+    pub fn choice_icon(&mut self, choice: Choice, middle: [f32; 2], color: Argb) {
+        self.turned(self.sheet.places[CHOICES + choice as usize], middle, 0.0, color);
+    }
+
+    /// Its text, with the start of its base line at `start`. Returns where it ends.
+    pub fn choice_text(&mut self, choice: Choice, start: [f32; 2], color: Argb) -> f32 {
+        self.text(CHOICE_TEXTS + choice as usize, start, color)
+    }
+
+    pub fn choice_width(&self, choice: Choice) -> f32 {
+        self.sheet.places[CHOICE_TEXTS + choice as usize].advance
+    }
+
+    /// Writes letter by letter, in the size of the menu's text, with the start of the base line at `start`. What is not ASCII is
+    /// a question mark.
+    pub fn write(&mut self, text: &str, mut start: [f32; 2], color: Argb) {
+        for c in text.chars() {
+            self.text(letter(c), start, color);
+            // Each letter is on whole pixels, but what that takes away does not add up.
+            start[0] += self.sheet.places[letter(c)].advance;
+        }
+    }
+
+    pub fn written(&self, text: &str) -> f32 {
+        text.chars().map(|c| self.sheet.places[letter(c)].advance).sum()
     }
 
     /// Texts one after another, their middle at `middle`.
@@ -356,6 +416,11 @@ impl Pictures<'_> {
     }
 }
 
+fn letter(c: char) -> usize {
+    let c = u8::try_from(c).ok().filter(|c| ASCII.contains(c)).unwrap_or(b'?');
+    LETTERS + usize::from(c - ASCII.start())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -373,6 +438,11 @@ mod tests {
         };
         assert_eq!([text(COLUMNS), text(ROWS + 14), text(DIGITS + 7)], ["(A-", "15)", "7"]);
         assert_eq!([text(WORDS + Word::Back as usize), text(WORDS + Word::NoMap as usize)], ["Back", "No map yet"]);
+        assert_eq!([text(letter('A')), text(letter('~')), text(letter('\u{e4}'))], ["A", "~", "?"]);
+        assert_eq!(
+            [text(CHOICE_TEXTS), text(MARKS - 1)],
+            [Choice::Centre, Choice::Lock].map(|c| &skin.menu.look(c).text)
+        );
         assert_eq!(items.len(), MARKS);
         assert_eq!(ALL_WORDS[Word::Party as usize], "Party and alliance");
         for layer in Layer::ALL {

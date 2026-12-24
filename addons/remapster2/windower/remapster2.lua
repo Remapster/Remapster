@@ -78,7 +78,7 @@ windower.register_event('prerender', function()
         native.state(false)
     end
     bind('full', native.opens())
-    bind('close', native.closes() and '%escape' or nil)
+    bind('escape', native.closes() and '%escape' or nil)
 
     local line = native.line()
     while line do
@@ -98,9 +98,9 @@ end)
 
 -- True keeps an event from the game.
 windower.register_event('mouse', function(kind, x, y, delta, blocked)
-    -- Somebody else keeps this press or turn, so it is not for us either. A release has to reach whoever got the press. 3 is the
-    -- second press of a double click.
-    if blocked and (kind == 1 or kind == 3 or kind == 10) then
+    -- Somebody else keeps this press or turn, so it is not for us either. A release has to reach whoever got the press. 1 is the
+    -- left button and 4 the right one, 3 and 6 are the second press of a double click, and 10 is the wheel.
+    if blocked and (kind == 1 or kind == 3 or kind == 4 or kind == 6 or kind == 10) then
         return
     end
     -- Windower counts in units of its interface, which can be scaled. The DLL knows the size of the game's picture.
@@ -123,6 +123,6 @@ end)
 windower.register_event('unload', function()
     down = {}
     bind('full', nil)
-    bind('close', nil)
+    bind('escape', nil)
     native.stop()
 end)

@@ -106,7 +106,10 @@ same(calls[1], { 'mouse', 1, 0.5, 0.25, 0 })
 used = true
 assert(events.mouse(2, 0, 0, 0, true) == true, 'a release has to arrive also when somebody blocked it')
 calls = {}
-assert(events.mouse(1, 0, 0, 0, true) == nil and events.mouse(3, 0, 0, 0, true) == nil and #calls == 0)
+for _, kind in ipairs({ 1, 3, 4, 6, 10 }) do
+    assert(events.mouse(kind, 0, 0, 0, true) == nil and #calls == 0)
+end
+assert(events.mouse(5, 0, 0, 0, true) == true, 'the right button too')
 
 -- Keys: bound when the DLL asks for them, unbound when it does not any more, and nothing is sent in between.
 assert(#sent == 0)
@@ -117,14 +120,14 @@ local function sends(opens, closes, ...)
     same(sent, { ... })
 end
 sends('%!m', false, 'bind %!m rmap full')
-sends('%!m', true, 'bind %escape rmap close')
+sends('%!m', true, 'bind %escape rmap escape')
 sends('%!m', false, 'unbind %escape')
 -- A press belongs to one side: nothing is bound or unbound while its key is down. Other keys do not matter.
 events.keyboard(17, true)
 events.keyboard(1, true)
 sends('%!m', true)
 events.keyboard(1, false)
-sends('%!m', true, 'bind %escape rmap close')
+sends('%!m', true, 'bind %escape rmap escape')
 events.keyboard(1, true)
 sends('%!m', false)
 events.keyboard(15, true)
@@ -136,7 +139,7 @@ events.keyboard(50, true)
 sends(nil, false)
 events.keyboard(50, false)
 sends(nil, false, 'unbind %!m')
-sends('%^f5', true, 'bind %^f5 rmap full', 'bind %escape rmap close')
+sends('%^f5', true, 'bind %^f5 rmap full', 'bind %escape rmap escape')
 events.keyboard(63, true)
 sends('%!m', true)
 events.keyboard(63, false)

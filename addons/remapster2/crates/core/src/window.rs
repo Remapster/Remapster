@@ -6,11 +6,10 @@ use crate::{
     pack::Zone,
     sheet::{BAR, DIGITS_SIZE, DISC, Icon, KNOB, Pictures, Sheet, TOOL, WORDS_SIZE, Word, faint},
     skin::Skin,
-    state::{Action, Hold, Layer, Layers, ViewKind},
+    state::{Action, Cell, Hold, Layer, Layers, ViewKind},
     tiles::Reach,
     view::View,
     work::MapId,
-    zones::GRID,
 };
 
 // Sizes on a screen 1080 high.
@@ -31,9 +30,7 @@ const LEAST: f32 = 420.0;
 const LEAST_HIGH: f32 = 100.0;
 /// Between two switches of layers.
 const SWITCH_GAP: f32 = 7.0;
-/// The first line of the grid and the width of its lines, in map units.
-const GRID_START: f32 = 16.0;
-const GRID_CELL: f32 = 32.0;
+/// The width of the grid's lines, in map units.
 const GRID_LINE: f32 = 0.5;
 
 pub struct Window {
@@ -146,9 +143,9 @@ impl Window {
 
     /// The map's grid goes on to the window's edges, so that nobody sees where the map ends.
     pub fn grid(&self, p: &mut Pictures, view: &View) {
-        let (m, last) = (self.map, GRID_START + GRID_CELL * GRID as f32);
-        let ([left, top], [right, bottom]) = (view.place([GRID_START; 2]), view.place([last; 2]));
-        let (width, cell) = (GRID_LINE * view.pixels_per_unit, GRID_CELL * view.pixels_per_unit);
+        let (m, last) = (self.map, Cell::START + Cell::SIDE * Cell::GRID as f32);
+        let ([left, top], [right, bottom]) = (view.place([Cell::START; 2]), view.place([last; 2]));
+        let (width, cell) = (GRID_LINE * view.pixels_per_unit, Cell::SIDE * view.pixels_per_unit);
         for (upright, from, to, first, start, end) in [
             (true, m.x, m.x + m.w, left, [m.y, top], [bottom, m.y + m.h]),
             (false, m.y, m.y + m.h, top, [m.x, left], [right, m.x + m.w]),
@@ -156,7 +153,7 @@ impl Window {
             let lines = |at: f32| ((at - first) / cell).ceil() as i32;
             for n in lines(from)..=lines(to) {
                 let at = first + n as f32 * cell;
-                if (0..=GRID as i32).contains(&n) {
+                if (0..=Cell::GRID as i32).contains(&n) {
                     // The map has the middle of this one.
                     p.line(at, width, start, upright, self.grid);
                     p.line(at, width, end, upright, self.grid);

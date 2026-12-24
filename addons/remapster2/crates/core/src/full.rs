@@ -64,6 +64,8 @@ struct Step {
 struct Fixed {
     units: [f32; 2],
     screen: [f32; 2],
+    /// It is on its way to the middle of the window.
+    glides: bool,
 }
 
 /// The player, for one frame. `None` for a place that is not known.
@@ -249,8 +251,23 @@ impl Full {
     fn fix(&mut self, screen: [f32; 2]) {
         if let Some((map, view)) = self.shown {
             self.look = Look::Place(map, view.at);
-            self.fixed = Some(Fixed { units: view.units(screen), screen });
+            self.fixed = Some(Fixed { units: view.units(screen), screen, glides: false });
             self.joining = false;
+        }
+    }
+
+    /// What shows now.
+    pub fn shown(&self) -> Option<(MapId, View)> {
+        self.shown
+    }
+
+    /// This place of the map that shows glides to the middle of the window. It does not follow the player any more.
+    pub fn centre_on(&mut self, units: [f32; 2]) {
+        self.release();
+        if let Some((_, view)) = self.shown.filter(|_| finite(units)) {
+            self.fix(view.place(units));
+            self.fixed.iter_mut().for_each(|f| f.glides = true);
+            self.chosen = true;
         }
     }
 
@@ -360,6 +377,13 @@ impl Full {
                 self.joined(last, to, seconds, zoom)
             }
             Look::Place(_, at) => {
+                if let Some(f) = self.fixed.as_mut().filter(|f| f.glides) {
+                    let left = (-view::SPEED * seconds).exp();
+                    f.screen = [0, 1].map(|i| middle[i] + (f.screen[i] - middle[i]) * left);
+                    if [0, 1].iter().all(|i| (f.screen[*i] - middle[*i]).abs() < 0.5) {
+                        (f.screen, f.glides) = (middle, false);
+                    }
+                }
                 let at = if opens { framed(window, zoom, drawn, None) } else { at };
                 let at = match self.fixed {
                     Some(f) => [0, 1].map(|i| f.units[i] - (f.screen[i] - middle[i]) / zoom),
@@ -372,7 +396,7 @@ impl Full {
                 at
             }
         };
-        if !self.holding() && self.zoom.now() == self.zoom.target() {
+        if !self.holding() && self.zoom.now() == self.zoom.target() && !self.fixed.is_some_and(|f| f.glides) {
             self.fixed = None;
         }
         self.shown = Some((map, View::new(at, middle, zoom, 0.0)));
