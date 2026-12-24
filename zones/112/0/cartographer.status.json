@@ -1,0 +1,134 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "uleguerand-mouth",
+   "text": "The way to Uleguerand Range (z344) runs under a ledge people also walk on: it goes in at about (752, 862), under the ledge to (752, 852), then east. The ledge is drawn over it with solid edges, so its two lines cross the way on purpose; the way's east side under it is dashed. It is only about 10 px long.",
+   "applies_to": {
+    "box": [
+     744,
+     840,
+     790,
+     866
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnels",
+   "text": "The covered ways are the tunnels the game map does not show openly: paper colour, dashed sides. The ends at (1137, 652), (1330, 718), (1327, 978), (1135, 1267), (847, 1363), (627, 821) and (659, 1099) are dead ends in the data, so the dashed line runs round them. The tunnels at (1264, 832) and (945, 1216) are open at both ends.",
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cliffs-over-tunnels",
+   "text": "Three cliff lines on the land above cross a covered way, at (1138, 694), (1320, 785) and (1135, 1257). The cliff lies over the tunnel and does not block it. The reach check reports the parts behind them as islands for this reason.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outer-cliffs",
+   "text": "The lines in the group outer-cliffs stand on high land nobody reaches. They follow the game map and the rock, so their ends in the open are meant. The cliffs north of (620, 820) and round (550, 1068) are left out, as on the game map.",
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "field-objects",
+   "text": "The oblong structures with stones round them, such as (858, 1040), (895, 1070), (957, 1055), (987, 992), (912, 1118) and (1052, 1090), are left out of the walls and are plain floor, as on the game map. People walk round them. They are about 15 by 35 px.",
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "crevasses",
+   "text": "The long narrow shapes between x 550 and x 705 are crevasses, not walls or rocks. The game map leaves them out. People cross where the floor runs on between them; the way to the castle passes at (560, 944).",
+   "applies_to": {
+    "box": [
+     545,
+     850,
+     710,
+     1085
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "castle-bridge",
+   "text": "The bridge to Castle Zvahl Baileys is laid floor with straight edges. The game map draws neither bridge nor castle. The towers beside it are scenery and are not drawn.",
+   "applies_to": {
+    "box": [
+     466,
+     930,
+     536,
+     958
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "beaucedine-road",
+   "text": "The road past z340 is drawn as the way beyond as far as the data has it, to (1440, 1200). It bends south after the zone line, so its open end is at y 1200, not at y 1168.",
+   "applies_to": {
+    "box": [
+     1344,
+     1155,
+     1440,
+     1210
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "drawing.svg": "608d4e905dd6d131559ac1943092c26a785db421"
+   }
+  }
+ ]
+}
