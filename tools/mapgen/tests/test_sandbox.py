@@ -1,5 +1,7 @@
 """Build step 6: brief, agent-in (manifest, pins, the grep), agent-out and the viewer, on a synthetic map."""
+import contextlib
 import glob
+import io
 import json
 import os
 import re
@@ -313,7 +315,8 @@ class BriefTests(Sandbox):
             {'id': 'deck', 'text': 'the deck at (100, 50) hides a room'},
             {'id': 'stall', 'for': ['decorator'], 'text': 'a stall'}, {'id': 'cost', 'for': ['owner'], 'text': 'slow'}])
         N.record_run(self.b, 'cartographer', 'run', [
-            {'id': 'trim', 'for': ['surveyor'], 'text': 'cut the roof', 'units': 'px'},
+            {'id': 'trim', 'for': ['surveyor'], 'text': 'cut the roof', 'units': 'px', 'meant': True},
+            {'id': 'isle', 'text': 'nobody gets there', 'units': 'px', 'meant': True, 'applies_to': {'box': [4, 8, 40, 80]}},
             {'id': 'look', 'for': ['reviewer', 'decorator'], 'text': 'the nook', 'units': 'px'}])
         N.record_run(self.b, 'decorator', 'run', [{'id': 'wall', 'text': 'a wall crosses the gate', 'units': 'px'}])
         doc = F.new('1')
@@ -334,6 +337,8 @@ class BriefTests(Sandbox):
         self.assertIn('the deck at (400, 200) hides a room', handed)                # in px
         self.assertIn('- **stall** (surveyor for the decorator; ', handed)
         self.assertIn('- **look** (cartographer for the decorator; ', handed)
+        self.assertRegex(handed, r'- \*\*isle\*\* \(cartographer; box \[4(\.0)?, 8(\.0)?, 40(\.0)?, 80(\.0)?\]; meant; ')
+        self.assertTrue(N.handoffs_to_reviewer(self.b)[0]['meant'])            # svgq reach reads both
         for x in ('cost', 'trim', 'wall'):
             self.assertNotIn(f'**{x}**', text)
         self.assertIn('- F002 (cartographer, H-8/b3, open): No ledge. / cartographer, question: Which one? / '
@@ -728,6 +733,13 @@ class AgentOutTests(Sandbox):
         with open(self.path('out', 'handoff.json'), 'w') as fh:
             json.dump([{'id': 'x', 'text': 'the wall Spalose asked for', 'by': 'Spalose'}], fh)   # an editor's name is no leak
         self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        with open(self.path('out', 'handoff.json'), 'w') as fh:
+            json.dump([{'id': f'm{i}', 'text': 'a wall', 'meant': v} for i, v in enumerate(('yes', None, 1, False, True))], fh)
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):                                      # a slip in the mark refuses nothing
+            self.assertEqual(sandbox.take_out(self.b, self.repo.root), ['drawing.svg'])
+        self.assertEqual(said.getvalue().count('taken as not meant'), 3)
+        self.assertEqual([e.get('meant') for e in N.handoff(self.b, 'cartographer')], [None, None, None, False, True])
         with open(self.path('out', 'handoff.json'), 'w') as fh:
             json.dump([{'id': 'x', 'text': 'a wall', 'for': 'artist'}], fh)
         with self.assertRaises(SystemExit) as e:
