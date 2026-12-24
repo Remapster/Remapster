@@ -2,7 +2,7 @@
 use rm_core::{
     Core,
     draw::{DrawList, Pixels},
-    state::{Action, Snapshot, World},
+    state::{Action, Crowd, Group, Kind, Layer, Name, Snapshot, Someone, ViewKind, World},
     work::{MapId, Wanted},
 };
 use rm_preview::{Painter, write_png};
@@ -18,7 +18,10 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --full           opens the full map; ZOOM is then its zoom
   --pin            and pins it
   --go ZONE-MAP    and goes to another map; several times for several maps
-  --mouse X,Y      where the mouse is, in pixels";
+  --mouse X,Y      where the mouse is, in pixels
+  --crowd COUNT    made-up characters around the player; the first four are the party, and the seventh is the target
+  --watch NAME     watches a name; those of the crowd are Name0, Name1 and so on
+  --layer NAME     switches a layer on or off, in both views";
 
 /// What the game would show behind the map.
 const BACKGROUND: [u8; 4] = [0x50, 0x64, 0x5A, 0xFF];
@@ -36,7 +39,7 @@ fn map_id(text: &str) -> Result<MapId, String> {
 }
 
 fn run() -> Result<(), String> {
-    let (mut arguments, mut then, mut mouse) = (Vec::new(), Vec::new(), None);
+    let (mut arguments, mut then, mut mouse, mut count) = (Vec::new(), Vec::new(), None, 0);
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
@@ -47,6 +50,12 @@ fn run() -> Result<(), String> {
                 let at = all.next().ok_or(USAGE)?;
                 let (x, y) = at.split_once(',').ok_or(USAGE)?;
                 mouse = Some([x.parse().map_err(|_| USAGE)?, y.parse().map_err(|_| USAGE)?]);
+            }
+            "--crowd" => count = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?,
+            "--watch" => then.push(Action::Watch(Name::new(&all.next().ok_or(USAGE)?), true)),
+            "--layer" => {
+                let layer = Layer::from_name(&all.next().ok_or(USAGE)?).ok_or(USAGE)?;
+                then.extend([ViewKind::Minimap, ViewKind::Full].map(|view| Action::ToggleLayer(view, layer)));
             }
             option if option.starts_with("--") => return Err(USAGE.into()),
             _ => arguments.push(argument),
@@ -68,6 +77,7 @@ fn run() -> Result<(), String> {
         at: World { east: number(east)?, north: number(north)?, height: 0.0 },
         heading: number(heading)?.to_radians(),
         mouse,
+        target: Some(6),
         ..Default::default()
     };
 
@@ -78,6 +88,7 @@ fn run() -> Result<(), String> {
     let click = if clicks > 0 { Action::ZoomIn } else { Action::ZoomOut };
     then.extend((0..clicks.unsigned_abs()).map(|_| click));
 
+    let who: Vec<_> = (0..count).map(|i| someone(i, &now)).collect();
     let mut worker = Worker::new(Folders { maps: pack.into(), data });
     let (mut list, mut painter, mut wanted) = (DrawList::default(), Painter::default(), Wanted::default());
     // Painting takes long, and only the last frame is looked at. The others give the painter their uploads.
@@ -87,6 +98,7 @@ fn run() -> Result<(), String> {
     let (mut quiet, mut then) = (0, then.into_iter());
     while quiet < 60 {
         now.number += 1;
+        core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone() });
         core.frame(now.number as f64 / 30.0, screen, &now, &mut list);
         painter.paint(&list, &mut nothing)?;
         list.uploads.clear();
@@ -105,4 +117,29 @@ fn run() -> Result<(), String> {
     let mut picture = Pixels { w: screen[0], h: screen[1], data: BACKGROUND.repeat((screen[0] * screen[1]) as usize) };
     painter.paint(&list, &mut picture)?;
     write_png(&picture, Path::new(out))
+}
+
+/// Within 50 yalms of the player, on their map.
+fn someone(i: u16, now: &Snapshot) -> Someone {
+    let (angle, far) = (f32::from(i) * 2.4, 8.0 + f32::from(i * 7 % 42));
+    let World { east, north, height } = now.at;
+    let kind = [Kind::Player, Kind::Npc, Kind::Monster][usize::from(i % 3)];
+    let group = match i {
+        0..=3 => Group::Party,
+        4..=5 => Group::Alliance,
+        _ => Group::None,
+    };
+    let at = World {
+        east: east + far * angle.sin(),
+        north: north + far * angle.cos(),
+        height: height
+            + if i % 7 == 3 {
+                10.0
+            } else if i % 7 == 5 {
+                -10.0
+            } else {
+                0.0
+            },
+    };
+    Someone { index: i, kind, group, at, map: now.map, name: Name::new(&format!("Name{i}")) }
 }

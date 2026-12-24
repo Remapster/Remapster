@@ -19,11 +19,18 @@ start = 2               # at 1080 this is also the sharpest: one pixel of a tile
 open = "alt+m"          # the key that opens and closes the full map: a letter, a digit or f1 to f12, and before it any of ctrl+,
                         # alt+ and shift+. Without this line only the button and the command open it
 
+# What shows at the start: travel, shops, npcs, monsters, players (who are not with you) and party (and alliance).
+[layers]
+minimap = ["travel", "shops", "npcs", "monsters", "party"]
+full = ["travel", "shops", "npcs", "monsters", "party"]
+
 [sizes]
 buttons = 30
 arrow = 30
 north = 30
 text = 14
+markers = 20            # on the minimap
+dots = 11
 
 # An angle goes around the rim: 0 is the top, 90 the right. A name, such as "top-left" or "bottom", is a corner or an edge of
 # the square around the map. What is left out is not shown.

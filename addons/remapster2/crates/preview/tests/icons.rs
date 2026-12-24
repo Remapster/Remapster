@@ -19,17 +19,17 @@ const GROUNDS: [[u8; 4]; 3] = [[0x8E, 0xD0, 0xED, 0xFF], [0x7A, 0xB0, 0xBF, 0xFF
 /// How many of its pixels each pixel of an icon takes in the large picture beside it.
 const LARGE: usize = 4;
 const COLUMNS: usize = 10;
-/// All at 1080 lines. The marks of a dot are drawn around one, as in the game.
+/// At 1080 lines, as `sheet.rs` of the core has them. The marks of a dot are drawn around one, as in the game.
 const DOTS: [(&str, f32); 9] = [
-    ("dot-party", 12.0),
-    ("dot-alliance", 12.0),
+    ("dot-party", 14.0),
+    ("dot-alliance", 14.0),
     ("dot-player", 12.0),
     ("dot-npc", 12.0),
     ("dot-monster", 12.0),
-    ("edge", 16.0),
-    ("edge-target", 16.0),
-    ("above", 9.0),
-    ("below", 9.0),
+    ("edge", 18.0),
+    ("edge-target", 18.0),
+    ("above", 10.0),
+    ("below", 10.0),
 ];
 
 /// Icons on top of each other, each with its size and its place from the middle.
@@ -46,10 +46,10 @@ fn cells() -> Vec<Cell> {
         for (mark, size) in [("target", 22.0), ("watched", 22.0)] {
             cells.push([one(mark, size), one(dot, 12.0)].concat());
         }
-        cells.push([one(dot, 12.0), vec![("above".into(), 9.0, [7.0, -6.0])]].concat());
-        cells.push([one(dot, 12.0), vec![("below".into(), 9.0, [7.0, 6.0])]].concat());
+        cells.push([one(dot, 12.0), vec![("above".into(), 10.0, [11.0, -3.0])]].concat());
+        cells.push([one(dot, 12.0), vec![("below".into(), 10.0, [11.0, 3.0])]].concat());
     }
-    cells.push([one("target", 22.0), one("watched", 22.0), one("dot-party", 12.0)].concat());
+    cells.push([one("watched", 22.0), one("target", 22.0), one("dot-party", 14.0)].concat());
     for layer in ["travel", "shops", "npcs", "monsters", "players", "party"] {
         cells.push(one(&format!("layer-{layer}"), 32.0));
     }

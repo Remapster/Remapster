@@ -23,7 +23,9 @@ pub fn index() -> Done {
     );
     Done::Index(
         serde_json::from_str(&format!(
-            r#"{{ "format": 3, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }} }}"#
+            r#"{{ "format": 3, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
+                "kinds": {{ "homepoint_1": {{ "icon": "home", "layer": "travel", "name": "Home Point #1" }},
+                    "inn": {{ "icon": "bed", "layer": "shops", "name": "Inn" }} }} }}"#
         ))
         .map(std::sync::Arc::new)
         .unwrap(),
@@ -42,7 +44,13 @@ fn data(map: MapId) -> MapData {
     };
     let label = r#"{ "id": "a", "class": "x", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "style": {},
         "lines": [{ "text": "Way", "x": 350, "y": 200, "font-size": null }], "priority": 1 }"#;
-    let text = format!(r#"{{ "format": 3, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [] }}"#);
+    let mark = |kind: &str, x: f32| format!(r#"{{ "kind": "{kind}", "x": {x}, "y": 300 }}"#);
+    let markers = match (map.zone, map.map) {
+        (9, 0) => [mark("homepoint_1", 240.0), mark("inn", 280.0), mark("unheard_of", 256.0)].join(","),
+        _ => String::new(),
+    };
+    let text =
+        format!(r#"{{ "format": 3, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}] }}"#);
     serde_json::from_str(&text).unwrap()
 }
 
@@ -209,6 +217,28 @@ fn tiles(list: &DrawList) -> impl Iterator<Item = &Batch> {
     list.batches.iter().filter(|b| matches!(b.tex, Tex::Tile(_)))
 }
 
+/// The icons that were drawn from one of the two sheets, in their order, with the middle of what shows of each.
+pub fn icons(list: &DrawList, request: &ArtRequest, tex: Tex) -> Vec<(String, [f32; 2])> {
+    let (pixels, places) = sheet(request);
+    let mut all = Vec::new();
+    for b in list.batches.iter().filter(|b| b.tex == tex) {
+        let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
+        // Each is a fan of triangles around its first corner.
+        for fan in corners.as_chunks::<3>().0.chunk_by(|a, b| a[0] == b[0] && a[2] == b[1]) {
+            let middle = |f: fn(&Vertex) -> f32| {
+                let all = fan.iter().flatten().map(f);
+                (all.clone().fold(f32::INFINITY, f32::min) + all.fold(f32::NEG_INFINITY, f32::max)) / 2.0
+            };
+            let u = middle(|v| v.u) * pixels.w as f32;
+            let n = places.iter().position(|p| (p.x as f32..(p.x + p.w) as f32).contains(&u)).unwrap();
+            if let Art::Icon { name, .. } = &request.items[n] {
+                all.push((name.clone(), [middle(|v| v.x), middle(|v| v.y)]));
+            }
+        }
+    }
+    all
+}
+
 /// The texture place of a point in a triangle.
 fn inside(t: &[Vertex], [x, y]: [f32; 2]) -> Option<[f32; 2]> {
     let area = |a: [f32; 2], b: [f32; 2], c: [f32; 2]| (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
@@ -286,4 +316,24 @@ impl Game {
         }
         panic!("never done: {:?}", self.wanted.tiles);
     }
+}
+
+/// This many characters of all kinds within 50 yalms, on both floors of zone 9, who walk as the seconds pass.
+pub fn crowd(count: u16, seconds: f32) -> Vec<Someone> {
+    let one = |i: u16| {
+        let (angle, far) = (f32::from(i) * 2.4 + seconds * 0.1, f32::from(i * 7 % 50));
+        Someone {
+            index: 1000 - i,
+            kind: [Kind::Player, Kind::Npc, Kind::Monster][usize::from(i % 3)],
+            group: match i {
+                0..=4 => Group::Party,
+                5..=16 => Group::Alliance,
+                _ => Group::None,
+            },
+            at: World { east: far * angle.sin(), north: far * angle.cos(), height: f32::from(i % 5) * 5.0 - 10.0 },
+            map: Some(u8::from((i + (seconds / 3.0) as u16) % 4 == 3)),
+            name: Name::new(&format!("Somebody{i}")),
+        }
+    };
+    (0..count).map(one).collect()
 }

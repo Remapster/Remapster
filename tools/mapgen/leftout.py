@@ -11,13 +11,15 @@ as not floor (`notfloor` ops, scenery boxes), is put together in patches, and th
 are
 - floor the bake reaches (before any mark), or
 - a crossing nobody reaches: it lies over water or other floor, and meets solid ground at two ends or more.
-Those the trim marks come last: it gives a reason for each. The other patches nobody reaches are roofs, hilltops and
-ledges: they are only counted. It is a report. Nothing passes or fails by it.
+Those the trim marks come last: it gives a reason for each. The other patches nobody reaches are a list of their own
+(`unreached`), with place and size: most are roofs, hilltops and ledges, but a whole cave or terrace is one too, and
+while they were only counted, 123's were missed (2026-12-23). It is a report. Nothing passes or fails by it.
 """
 import numpy as np
 
 MIN_U2 = 20.0       # map units²: smaller patches are not named
 MOST = 10           # patches named; the rest is a count
+SHORT = 40          # of those nobody reaches, how many more `text` gives by place and size alone
 HEADROOM = 2.0      # yalm: what lies less than this under a floor is its own thickness or a step
 CLIMB = 1.0         # yalm between neighbouring cells of one patch, as the bake's climb
 END_GAP = 2.0       # yalm: contacts with the ground closer than this are one end of a crossing
@@ -129,19 +131,19 @@ def _ends(sp, idx, ground, yalm):
 
 
 def patches(sp, seen, yalm, h_all=None, tol=0.0):
-    """(the patches to name, largest first, those the trim marks after the others; {'n', 'area_u2'} of the others nobody
-    reaches). `seen`: which spans a layer shows; `yalm`: map units a yalm; `h_all`: the heights of the scene untrimmed,
+    """(the patches to name, largest first, those the trim marks after the others; the others nobody reaches, largest
+    first). `seen`: which spans a layer shows; `yalm`: map units a yalm; `h_all`: the heights of the scene untrimmed,
     `tol` yalm exact. A patch: px, box_px, area_u2, h, reached, marked (as not floor, by the trim), undrawn (nothing is
-    drawn there, trimmed or not: no trim can show it), under ('water', 'other floor' or 'nothing', the most of it) and
+    drawn there, trimmed or not: no trim can show it), roofed (untrimmed, something is drawn HEADROOM or more over most
+    of it: a cave, a room, or a hill under trees), under ('water', 'other floor' or 'nothing', the most of it) and
     under_h."""
     a = sp['cell_u2']
     off = sp['notfloor'] | sp['vehicle']
     inside = (sp['u'] >= 0) & (sp['u'] < 512) & (sp['v'] >= 0) & (sp['v'] < 512)
     dry = np.flatnonzero(~sp['water'] & inside)
     out = dry[(~seen | off)[dry]]
-    rest = {'n': 0, 'area_u2': 0.0}
     if not len(out):
-        return [], rest
+        return [], []
     went = sp['reached'] | sp.get('was_reached', False)
     kind, low = _under(sp, out)
     under, under_h = np.zeros(len(sp['u']), np.int8), np.full(len(sp['u']), np.nan)
@@ -159,64 +161,95 @@ def patches(sp, seen, yalm, h_all=None, tol=0.0):
             near[dry] |= _beside(sp, dry, p, 2 * step)
         ground = np.flatnonzero(near)
         ground = ground[_under(sp, ground)[0] == 0]
-    named = []
+    named, others = [], []
     for p, r in found:
-        if not r and not (under[p[0]] and _ends(sp, p, ground, yalm) >= 2):
-            rest = {'n': rest['n'] + 1, 'area_u2': round(rest['area_u2'] + len(p) * a, 1)}
-            continue
+        crosses = not r and under[p[0]] and _ends(sp, p, ground, yalm) >= 2
         u, v, h = sp['u'][p], sp['v'][p], sp['h'][p]
         mid = p[np.argmin((u - u.mean()) ** 2 + (v - v.mean()) ** 2)]       # on the patch, also when it is bent
         most = int(np.bincount(under[p], minlength=3).argmax())
         lows = under_h[p][under[p] == most]
-        blank = False
+        blank = roofed = False
         if h_all is not None:
             k = h_all.shape[0] / 512
             top = h_all[np.floor(v * k).astype(int), np.floor(u * k).astype(int)]
             blank = bool((~(top >= h - tol)).mean() > 0.5)
-        named.append({'px': [round(float(sp['u'][mid]) * 4), round(float(sp['v'][mid]) * 4)],
-                      'box_px': [round(float(x) * 4) for x in (u.min(), v.min(), u.max(), v.max())],
-                      'area_u2': round(len(p) * a, 1), 'h': [round(float(h.min()), 1), round(float(h.max()), 1)],
-                      'reached': r, 'marked': bool(off[p[0]]),
-                      'undrawn': blank, 'under': ('nothing', 'water', 'other floor')[most],
-                      'under_h': round(float(np.median(lows)), 1) if most else None})
-    named.sort(key=lambda x: (x['marked'], -x['area_u2'], x['px']))
-    return named, rest
+            roofed = bool((top >= h + HEADROOM).mean() > 0.5)
+        rows = named if r or crosses else others
+        rows.append({'px': [round(float(sp['u'][mid]) * 4), round(float(sp['v'][mid]) * 4)],
+                     'box_px': [round(float(x) * 4) for x in (u.min(), v.min(), u.max(), v.max())],
+                     'area_u2': round(len(p) * a, 1), 'h': [round(float(h.min()), 1), round(float(h.max()), 1)],
+                     'reached': r, 'marked': bool(off[p[0]]),
+                     'undrawn': blank, 'roofed': roofed, 'under': ('nothing', 'water', 'other floor')[most],
+                     'under_h': round(float(np.median(lows)), 1) if most else None})
+    for rows in (named, others):
+        rows.sort(key=lambda x: (x['marked'], -x['area_u2'], x['px']))
+    return named, others
 
 
 def report(sp, seen, yalm, h_all=None, tol=0.0):
-    """The cover report's `left_out`: {patches: [the first MOST], more, more_u2, other, other_u2}."""
-    named, rest = patches(sp, seen, yalm, h_all, tol)
-    return {'patches': named[:MOST], 'more': len(named) - len(named[:MOST]),
-            'more_u2': round(sum(x['area_u2'] for x in named[MOST:]), 1), 'other': rest['n'], 'other_u2': rest['area_u2']}
+    """The cover report's `left_out`: {patches: [the first MOST], more, more_u2; other, other_u2: count and area of the
+    others nobody reaches, unreached: [those of them a trim can show and does not mark]}."""
+    named, others = patches(sp, seen, yalm, h_all, tol)
+    return {'patches': named[:MOST], 'more': len(named) - len(named[:MOST]), 'more_u2': _area(named[MOST:]),
+            'other': len(others), 'other_u2': _area(others),
+            'unreached': [x for x in others if not x['marked'] and not x['undrawn']]}
+
+
+def _area(rows):
+    return round(sum(x['area_u2'] for x in rows), 1)
+
+
+def _line(x, area, why):
+    """One patch as a line; `why` it is listed."""
+    under = x['under'] + (f' at {x["under_h"]:g}' if x['under_h'] is not None else '')
+    lo, hi = x['h']
+    return (f'at {x["px"][0]},{x["px"][1]} px (box {x["box_px"]}): {area(x["area_u2"])}, height '
+            f'{f"{lo:g}" if lo == hi else f"{lo:g} to {hi:g}"}, under it {under}; {why}'
+            + ('; marked as not floor' if x['marked'] else '')
+            + ('; nothing is drawn there even untrimmed, so no trim can show it' if x['undrawn'] else ''))
+
+
+def _unit(per_yalm):
+    return lambda a: f'{a / per_yalm ** 2:.1f} yalm²' if per_yalm else f'{a:g} m.u.²'
 
 
 def lines(rep, per_yalm=None):
     """The patches as lines, without a title; [] when there are none. Areas in map units², or with `per_yalm` (map units
-    a yalm) in yalm²."""
-    def area(a):
-        return f'{a / per_yalm ** 2:.1f} yalm²' if per_yalm else f'{a:g} m.u.²'
-    out = []
-    for x in rep.get('patches', []):
-        under = x['under'] + (f' at {x["under_h"]:g}' if x['under_h'] is not None else '')
-        lo, hi = x['h']
-        out.append(f'at {x["px"][0]},{x["px"][1]} px (box {x["box_px"]}): {area(x["area_u2"])}, height '
-                   f'{f"{lo:g}" if lo == hi else f"{lo:g} to {hi:g}"}, under it {under}; '
-                   + ('the data says players reach it' if x['reached'] else 'nobody reaches it, but it crosses from ground to ground')
-                   + ('; marked as not floor' if x['marked'] else '')
-                   + ('; nothing is drawn there even untrimmed, so no trim can show it' if x['undrawn'] else ''))
+    a yalm) in yalm². For the brief too, so without `unreached`: its warnings have the floor no path reaches."""
+    area = _unit(per_yalm)
+    out = [_line(x, area, 'the data says players reach it' if x['reached'] else
+                 'nobody reaches it, but it crosses from ground to ground') for x in rep.get('patches', [])]
     if rep.get('more'):
         out.append(f'and {rep["more"]} smaller, {area(rep["more_u2"])} in all')
     return out
 
 
 def text(rep):
-    """For `extract cover`."""
-    ls = lines(rep)
-    head = f'\n{TITLE} (patches of {MIN_U2:g} m.u.² or more that no trim shows or the trim marks as not floor; a ' \
-           'report, it fails nothing; what the trim marks comes last)'
-    other = f'  not named: {rep["other"]} patches ({rep["other_u2"]:g} m.u.²) nobody reaches that cross nothing: ' \
-            'roofs, hilltops, ledges' if rep['other'] else ''
-    if not ls:
-        return '\n'.join([f'{head}: none'] + ([other] if other else []))
-    return '\n'.join([f'{head}. Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in '
-                      'handoff.json why not:'] + [f'  {x}' for x in ls] + ([other] if other else []))
+    """For `extract cover`, which begins with it: the share below counts none of the floor nobody reaches."""
+    area, named, un = _unit(None), rep['patches'], rep.get('unreached', [])
+    first, small = un[:MOST], un[MOST:MOST + SHORT]
+    n = len(named) + rep['more']
+    if not n and not rep['other']:
+        return f'{TITLE}: none of {MIN_U2:g} m.u.² or more'
+    out = [f'{TITLE}: {n + rep["other"]} places of {MIN_U2:g} m.u.² or more, '
+           f'{area(round(_area(named) + rep["more_u2"] + rep["other_u2"], 1))} in all. The cover may pass all the same: '
+           'this is a report, it fails nothing']
+    if n:
+        out += [f'{n} that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is '
+                'one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:']
+        out += [f'  {x}' for x in lines(rep)]
+    if rep['other']:
+        out.append(f'{rep["other"]} that nobody reaches, {area(rep["other_u2"])}, which no share counts. Most are roofs, '
+                   'hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the '
+                   'game map; what it draws needs a trim that shows it:' if un else
+                   f'{rep["other"]} that nobody reaches, {area(rep["other_u2"])}: the trim marks them as not floor, or '
+                   'nothing is drawn there')
+        out += ['  ' + _line(x, area, 'something is drawn over it (a cave, a room, or trees)' if x['roofed'] else
+                             'open to the sky untrimmed') for x in first]
+        if small:
+            out.append('  smaller, place in px and m.u.²: ' + '; '.join(
+                f'{x["px"][0]},{x["px"][1]} {x["area_u2"]:g}' for x in small))
+        if un and rep['other'] > len(first) + len(small):
+            out.append(f'  and {rep["other"] - len(first) - len(small)} more, which are smaller still, marked as not '
+                       'floor or not drawn at all')
+    return '\n'.join(out)

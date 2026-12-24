@@ -8,6 +8,7 @@
 //! ```
 //! Every file is one zstd frame with its checksum, so a damaged file is found when it is unpacked.
 //! Map places are map units: 0 to 512 across the map, x right, y down.
+use crate::state::Layer;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 
@@ -147,6 +148,24 @@ pub struct Marker {
     pub kind: String,
     pub x: f32,
     pub y: f32,
+}
+
+impl From<MarkerLayer> for Layer {
+    fn from(layer: MarkerLayer) -> Self {
+        match layer {
+            MarkerLayer::Travel => Self::Travel,
+            MarkerLayer::Shops => Self::Shops,
+        }
+    }
+}
+
+impl Exit {
+    /// The picture that stands for it when it has none of its own: an arrow for a way to walk or a boat, else a spiral for
+    /// something that takes one there from the middle of the map.
+    pub fn walks(&self) -> bool {
+        let starts = |kind: &str| ["zone", "map", "land", "drop", "ferry"].iter().any(|start| kind.starts_with(start));
+        self.kind.as_deref().is_none_or(starts)
+    }
 }
 
 impl Map {

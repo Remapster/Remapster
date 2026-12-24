@@ -76,8 +76,8 @@ class InkTests(unittest.TestCase):
     def test_without_a_finished_map_the_lines_count_as_wide_as_their_ink(self):
         self.draw(4.2)
         text = self.reach()
-        self.assertTrue(any('judged by the width each line gets' in x and '--preview' in x and '1 gap no wider than a line' in x
-                            for x in text), text)               # a line is 3 px wide then: no problem, but not left out
+        self.assertTrue(any('judged by the width each line gets' in x and '--preview' in x for x in text), text)
+        self.assertIn('the ink closes a gap of 4 px or less', text[1])       # a line is 3 px wide then
         self.draw(12)
         self.assertTrue(self.reach()[0].startswith('reach: OK'))
 
@@ -127,10 +127,41 @@ class InkTests(unittest.TestCase):
         self.assertTrue(text[0].startswith('reach: OK'), text[0])
         self.assertFalse(any('to look at' in x for x in text))
 
-    def test_a_gap_of_a_few_px_is_no_problem(self):
+    def test_a_narrow_gap_that_is_the_only_way(self):
+        """Review of #221, point C: two halls joined by a gap of 3 px, shut on the finished map. No problem, but named."""
         self.draw(3)
         self.finished(0)
-        self.assertTrue(self.reach()[0].startswith('reach: OK'), self.reach()[0])
+        text = self.reach()
+        self.assertTrue(text[0].startswith('reach: OK'), text[0])
+        self.assertIn('no way over 4 px wide closed', text[0])
+        self.assertRegex(text[1], r'^  to look at, no problem by itself: the ink closes a gap of 4 px or less, .* \(300,200\), \d{5} px² of floor$')
+        self.finished(3)
+        self.assertFalse(any('to look at' in x for x in self.reach()))
+
+    def test_a_building_that_shuts_off_little(self):
+        """241, 235: over more than 20 px a building counts when a lot of floor is behind it, not for a strip or a court."""
+        self.draw(60)
+        house = '<path class="rm-m-building" fill="#eee" stroke="#000" stroke-width="1" d="M{x},41 L{x1},41 L{x1},59 L{x},59 Z"/>'
+        self.finished(60, house=house.format(x=68, x1=82))
+        self.assertIn('NOT OK, 1 problem', self.reach()[0])
+        # the same way with a small yard behind it: 60 by 40 px
+        self.write('drawing.svg', self.text('drawing.svg').replace('L500,100 L500,300 L100,300 Z', 'L300,100 L300,170 L340,170 L340,230 L300,230 L300,300 L100,300 Z'))
+        text = self.reach()
+        self.assertTrue(text[0].startswith('reach: OK'), text[0])
+        self.assertTrue(any('a building closes more than 20 px' in x and '(3' in x for x in text), text)
+
+    def test_floor_shut_off_in_two_places_is_one_problem(self):
+        """238/1: one round building at the head of a way was three problems. A mark must cover every place of it."""
+        self.draw(12)
+        two = lambda s, y: s.replace('300,300"/>', f'300,{y - 6} M300,{y + 6} L300,300"/>')
+        self.write('drawing.svg', two(self.text('drawing.svg'), 270))
+        self.finished(0)
+        text = self.reach()
+        self.assertRegex(text[0], r'NOT OK, 1 problem: the ink closes a way 1\d px wide at \S+ \(300,200\), and the same floor at \S+ \(300,270\)')
+        os.makedirs(os.path.join(self.dir, 'out'), exist_ok=True)
+        for box, ok in (([290, 190, 310, 210], False), ([290, 190, 310, 280], True)):
+            self.write('out/handoff.json', json.dumps({'handoffs': [{'id': 'gate', 'meant': True, 'applies_to': {'box': box}}]}))
+            self.assertEqual(self.reach()[0].startswith('reach: OK'), ok, self.reach()[0])
 
     def test_a_ledge_that_shuts_off_an_exit(self):
         """110's ledge-tf6445 as it was drawn: it met both walls, and the flood stepped through it from corner to corner."""

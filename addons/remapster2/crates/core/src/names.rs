@@ -40,10 +40,10 @@ impl Names {
     }
 
     /// What is wanted now. The names are drawn before the full map opens, so that they are there when it does; the labels are
-    /// only drawn once their map was shown there.
-    pub fn want(&mut self, subject: Subject, index: &Index, scale: f32, css: &str) {
+    /// only drawn once their map was shown there, so `full` says whether it shows.
+    pub fn want(&mut self, subject: Subject, full: bool, index: &Index, scale: f32, css: &str) {
         let id = subject.1.map(|map| MapId { zone: subject.0, map });
-        let data = self.data.as_ref().filter(|(of, _)| Some(*of) == id);
+        let data = self.data.as_ref().filter(|(of, _)| full && Some(*of) == id);
         if self.subject == Some(subject) && (self.labelled || data.is_none()) {
             return;
         }
@@ -76,6 +76,10 @@ impl Names {
         let (zone, map) = self.subject?;
         let id = map.map(|map| MapId { zone, map });
         id.filter(|id| self.data.as_ref().is_none_or(|(of, _)| of != id))
+    }
+
+    pub fn data_of(&self, map: MapId) -> Option<&MapData> {
+        self.data.as_ref().filter(|(of, _)| *of == map).map(|(_, data)| &**data)
     }
 
     /// Also one that nobody waits for any more: the tile thread sends each only once for each time it is asked.
