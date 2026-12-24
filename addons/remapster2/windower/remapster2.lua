@@ -1,5 +1,5 @@
 -- Remapster 2 for Windower 4. The map is drawn by remapster2.dll, next to this file. This side only hands over what the
--- game's state is, the mouse and commands, and prints what the DLL has to say.
+-- game's state is, the mouse, keys and commands, and prints what the DLL has to say.
 _addon.name = 'remapster2'
 _addon.author = 'Akaden'
 _addon.version = '0.1.0'
@@ -38,7 +38,8 @@ windower.register_event('prerender', function()
     local info = windower.ffxi.get_info()
     local me = info.logged_in and not zoning and windower.ffxi.get_mob_by_target('me')
     if me then
-        native.state(me.status ~= CUTSCENE, info.zone, windower.ffxi.get_map_data() or -1, me.x, me.y, me.z, me.facing)
+        native.state(me.status ~= CUTSCENE, info.zone, windower.ffxi.get_map_data() or -1, me.x, me.y, me.z, me.facing,
+            info.menu_open)
     else
         native.state(false)
     end
@@ -68,6 +69,16 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
     -- Windower counts in units of its interface, which can be scaled. The DLL knows the size of the game's picture.
     local size = windower.get_windower_settings()
     if native.mouse(kind, x / size.ui_x_res, y / size.ui_y_res, delta) then
+        return true
+    end
+end)
+
+windower.register_event('keyboard', function(code, down, _, blocked)
+    -- As with the mouse.
+    if blocked and down then
+        return
+    end
+    if native.key(code, down, windower.chat.is_open()) then
         return true
     end
 end)

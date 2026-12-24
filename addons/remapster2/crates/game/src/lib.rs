@@ -20,10 +20,7 @@ mod hooks;
 /// What the DLL runs.
 #[cfg(not(feature = "standin"))]
 mod parts {
-    pub use rm_core::{
-        Core,
-        input::{Hits, Mouse, MouseEvent, MouseKind},
-    };
+    pub use rm_core::Core;
     pub use rm_raster::{Folders, Worker};
 }
 // The stand-in's tests know the picture of these.
