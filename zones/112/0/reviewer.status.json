@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+      "drawing.svg": "608d4e905dd6d131559ac1943092c26a785db421",
+      "labels.json": "972ae4c48a11b13c26e8b7e7c1e4c2ba378df6b5",
+      "map.svg": "b53445bcb57ae9fdb53c033e919246f996bc71cc"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "F-7/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The way beyond the Uleguerand exit cannot be seen"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "E-7/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The cliff's spur at (681, 883) is drawn as floor"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "J-7/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The cliff breaks off between wall-33 and wall-34"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+      "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+      "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+     },
+     "cartographer": {
+      "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+      "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+      "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+      "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+      "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+     },
+     "decorator": {
+      "drawing.svg": "608d4e905dd6d131559ac1943092c26a785db421",
+      "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+      "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+      "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+      "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+      "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}
