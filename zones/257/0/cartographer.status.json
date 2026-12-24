@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "aqueduct-level",
-   "text": "The western aqueduct spans the street to the ramp and the court north of it. It is a bridge: solid sides, the street's walls dashed under it. Its floor is on floor-L0 and not floor-L1, because with any of it on floor-L1 compose gives the whole town one tone, or patches of tone on the aqueduct. So svgq reach reports the ramp, the esplanade and the castle road as an island: that is false, people walk under the aqueduct from (1050,1180) to (1160,1180).",
+   "text": "The western aqueduct spans the street to the ramp and the court north of it. It is a bridge: solid sides, the street's walls dashed under it. Its floor is on floor-L0 and not floor-L1, because with any of it on floor-L1 compose gives the whole town one tone, or patches of tone on the aqueduct. So svgq reach reports the ramp and the esplanade as an island: that is false, people walk under the aqueduct from (1050,1180) to (1160,1180).",
    "applies_to": {
     "box": [
      1040,
@@ -118,7 +135,7 @@
   },
   {
    "id": "castle-road",
-   "text": "The road to the castle has the course of the models, which goes further north than the game map's (y 620 instead of 811). The models show its paving at x 1530 to 1578 and at x 1760 to 1811, y 860 to 988; the stretch along y 620 to 668 between them follows from its side line at y 667, and the open end from the game map. Nobody walks on it.",
+   "text": "The road to the castle has the course of the models, which goes further north than the game map's (y 620 instead of 811). The models show its paving at x 1530 to 1578 and at x 1760 to 1811, y 860 to 988; the stretch along y 620 to 668 between them follows from its side line at y 667, and the open end from the game map. Nobody walks on it: it is an island behind the gate at x 1443, and its lines are at half opacity (F-03).",
    "applies_to": {
     "box": [
      1530,
@@ -171,6 +188,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "castle-gate",
+   "text": "The wall across the esplanade at x 1443 is the castle gate, a high iron fence with two stone posts. The models leave a gateway open between the posts, about y 1182 to 1203, but the walked floor stops at the gate over its whole width, so the wall has no opening. The label Coronal Esplanade has to stay west of it, between x 1200 and 1440.",
+   "applies_to": {
+    "box": [
+     1430,
+     1140,
+     1460,
+     1246
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -187,6 +223,21 @@
    },
    "outputs": {
     "drawing.svg": "01c63058259cd7a0672439b885ac41c1fcc73989"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+   },
+   "outputs": {
+    "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781"
    }
   }
  ]
