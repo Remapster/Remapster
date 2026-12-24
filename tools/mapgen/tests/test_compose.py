@@ -468,6 +468,38 @@ class ComposeTests(unittest.TestCase):
             at = full[2 * 184 + 36:2 * 184 + 44, 72:80].mean()       # 80 px of the map in from its north edge, near the shore
             self.assertEqual(at < 250, wide, at)
 
+    def light_of(self, heights, drawing=FIELD):
+        """What the light of the height tone is at a map point of a map in the open (0 to 255), over its grain."""
+        b = self.repo.bundle(drawing, {0: street(heights)}, theme='field')
+        root = parse(compose.build(b, self.repo.root))
+        im = by_id(root, 'rm-tone-light').find(f'{{{compose.NS["svg"]}}}image')
+        a, x0, y0 = image_of(im)[..., 0].astype(float), float(im.get('x')), float(im.get('y'))
+        def at(x, y):
+            r, c = int((y - y0) * 2) // 4 * 4, int((x - x0) * 2) // 4 * 4
+            return a[r:r + 4, c:c + 4].mean()
+        return at
+
+    def test_a_slope_in_the_open_has_no_steps(self):
+        """106: the light follows the height evenly over the main floor."""
+        at = self.light_of(lambda x, y: np.clip((x - 40) / 160 * 60, 0, 60))
+        row = [at(x, 70) for x in range(130, 196, 4)]                       # over the main floor, the middle of the slope
+        steps = np.diff(row)
+        self.assertGreater(row[-1] - row[0], 60)
+        self.assertGreater(steps.min(), 0.2 * steps.mean())                      # no level stretch
+        self.assertLess(steps.max(), 2 * steps.mean())                           # and no jump
+
+    def test_the_light_does_not_cross_a_wall(self):
+        """106: evened out, but the ground below a cliff stays as dark as it was right up to the wall."""
+        a = np.zeros((60, 80))
+        a[:, 40:] = 1
+        apart = np.zeros(a.shape, bool)
+        apart[:, 40] = True
+        got = compose.evened(a, apart, 8)
+        self.assertEqual((got[:, :40].max(), got[:, 41:].min()), (0, 1))
+        open_ = compose.evened(a, np.zeros(a.shape, bool), 4)
+        self.assertTrue(0.4 < open_[30, 39] < 0.6 and open_[30, 30] < 0.05 and open_[30, 50] > 0.95, open_[30, 28:52])
+        self.assertAlmostEqual(float(open_.mean()), float(a.mean()), places=4)
+
     def test_a_long_fade_has_no_rings(self):
         ramp = np.tile(np.linspace(0.6, 0.7, 400), (64, 1))
         for share, most in ((0.5, 0.35), (0.3, 0.45)):         # what a colour channel of the water makes of it, in whole levels
@@ -536,7 +568,7 @@ class ComposeTests(unittest.TestCase):
         b = self.repo.bundle(FIELD, {0: street(lambda x, y: np.where(y < 70, 6.0, 0.0))}, theme='field')
         root = parse(compose.build(b, self.repo.root))
         self.assertEqual(by_id(root, 'cliff').get('class'), 'rm-f-ink')          # wobbled natural wall
-        self.assertGreater(len(by_id(root, 'rm-tone-light')), 1)                 # isobands
+        self.assertEqual([e.tag.rpartition('}')[2] for e in by_id(root, 'rm-tone-light')], ['image'])        # no steps
         self.assertIsNone(by_id(root, 'hillshade'))
         self.assertEqual([el.get('id') for el in by_id(root, 'shading.gen')], ['shading.gen.tone', 'shading.gen.drops'])
 
