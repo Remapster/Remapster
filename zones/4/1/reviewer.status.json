@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "0d3bc1b5de2b7c4b13c7d2b19ae573d59a3cd49d",
+      "drawing.svg": "99aa862e06d274417bb7058085c756594e3ced75",
+      "labels.json": "aa99b37f06be254f61bc6150824c250023b03764",
+      "map.svg": "82e029fe3a0b21831e1e7f3f449a4c767a8fe573"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-6/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The north piece of the terrace's ledge has no line"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The pier's east edge is drawn as a full wall"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast fades while the hill line beside it stays dark"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}
