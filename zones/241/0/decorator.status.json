@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e3aeef481b9a8d600739d5137ba6ef79275196e1",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "vashai-leader-two-lines",
+   "text": "The leader of Vashai's Residence crosses two lines: the edge of its deck and the bank of the grove. The house stands on a deck inside the bank, so any way out crosses both; the game map draws it the same way.",
+   "applies_to": {
+    "box": [
+     1395,
+     840,
+     1530,
+     915
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "weavers-two-houses",
+   "text": "The Weavers' Guild has two houses and one name, as on the game map. A label can have one leader, so the branch to the east house is a line in decor.svg (weavers.leader, weavers.leader.dot) that joins the label's leader at (690, 1705). The crossing the leader check reports there is this join.",
+   "applies_to": {
+    "box": [
+     590,
+     1555,
+     900,
+     1710
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bomingo-terrace-lines",
+   "text": "The double lines round Bomingo Round are the slope of one yalm down to the plaza, as the game map draws them. People walk over them; they are no walls.",
+   "applies_to": {
+    "box": [
+     865,
+     1278,
+     1070,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "farm-label-moved",
+   "text": "Dhalmel Farm stands above the farm, not where the game map prints it: there the shores, the farm's wall and a grid line run through it.",
+   "applies_to": {
+    "box": [
+     880,
+     650,
+     1090,
+     700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "no-palms",
+   "text": "The palms of the data are left out on purpose, as the game map has none and one covered a road before (F008).",
+   "applies_to": {
+    "box": [
+     1070,
+     1240,
+     1130,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e3aeef481b9a8d600739d5137ba6ef79275196e1",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+   },
+   "outputs": {
+    "decor.svg": "7e102b873f8212cc4a54dae1db73fa0db6ee9b76",
+    "labels.json": "ce2fb76c71e95bfd53ce34f3f22c8706c53c9d2d"
+   }
+  }
+ ]
+}

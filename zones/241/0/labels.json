@@ -1,0 +1,440 @@
+{
+ "units": "px",
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     1470,
+     1280
+    ]
+   },
+   "arrow": {
+    "angle": 0,
+    "gap": 14,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6p0",
+   "label": {
+    "align": "left",
+    "offset": [
+     130,
+     0
+    ],
+    "text": "East Sarutabaruta",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 116
+   },
+   "style": "label.exit.field",
+   "type": "exit",
+   "note": "exits.json: rid:z6p0>z381"
+  },
+  {
+   "anchor": {
+    "map": [
+     832,
+     650
+    ]
+   },
+   "arrow": {
+    "angle": 270,
+    "gap": 14,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6p4",
+   "label": {
+    "align": "center",
+    "offset": [
+     -50,
+     -150
+    ],
+    "text": "Windurst Walls",
+    "valign": "middle",
+    "wrap": 440
+   },
+   "link": {
+    "zone": 239
+   },
+   "style": "label.exit.city",
+   "type": "exit",
+   "note": "exits.json: rid:z6p4>z6n3"
+  },
+  {
+   "anchor": {
+    "map": [
+     512,
+     1472
+    ]
+   },
+   "arrow": {
+    "angle": 180,
+    "gap": 12,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6p2",
+   "label": {
+    "align": "center",
+    "offset": [
+     -220,
+     74
+    ],
+    "text": "Port Windurst",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 240
+   },
+   "style": "label.exit.city",
+   "type": "exit",
+   "note": "exits.json: rid:z6p2>z6o5"
+  },
+  {
+   "anchor": {
+    "map": [
+     560.88,
+     1023.96
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 14,
+    "length": 84
+   },
+   "id": "exit.residential:zmrk",
+   "label": {
+    "align": "right",
+    "offset": [
+     -120,
+     0
+    ],
+    "text": {
+     "key": "exit.residential"
+    },
+    "valign": "middle",
+    "wrap": 320
+   },
+   "style": "label.exit.residential",
+   "type": "exit",
+   "note": "exits.json: rid:zmrk"
+  },
+  {
+   "id": "place.farm",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1000,
+     765
+    ]
+   },
+   "label": {
+    "text": "Dhalmel Farm",
+    "offset": [
+     -15,
+     -93
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (985, 838); moved up beside the farm: there the shores, a grid line and a wall ran through it"
+  },
+  {
+   "id": "region.groves",
+   "type": "region",
+   "anchor": {
+    "map": [
+     1300,
+     680
+    ]
+   },
+   "label": {
+    "text": "Mithra Groves",
+    "offset": [
+     30,
+     -2
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1460, 678)"
+  },
+  {
+   "id": "house.vashai",
+   "type": "region",
+   "anchor": {
+    "map": [
+     1400,
+     850
+    ]
+   },
+   "label": {
+    "text": "Vashai's Residence",
+    "offset": [
+     125,
+     60
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 170
+   },
+   "note": "gamemap: printed at (1625, 910); region type: a house on the groves, printed in the italics of the regions",
+   "leader": {
+    "points": [
+     [
+      60,
+      60
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "building.manustery",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1038,
+     1210
+    ]
+   },
+   "label": {
+    "text": "Manustery",
+    "offset": [
+     137,
+     -63
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1280, 1147)",
+   "leader": {
+    "points": [
+     [
+      40,
+      -55
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "place.leviathan",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1400,
+     1255
+    ]
+   },
+   "label": {
+    "text": "Leviathan's Gate",
+    "offset": [
+     25,
+     -85
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 200
+   },
+   "note": "gamemap: printed at (1540, 1215); moved up clear of the arrow and the grid line"
+  },
+  {
+   "id": "place.bomingo",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1040,
+     1370
+    ]
+   },
+   "label": {
+    "text": "Bomingo Round",
+    "offset": [
+     64,
+     24
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 170
+   },
+   "note": "gamemap: printed at (1100, 1402); moved right off the wall"
+  },
+  {
+   "id": "building.consulate",
+   "type": "building",
+   "anchor": {
+    "map": [
+     826,
+     1262
+    ]
+   },
+   "label": {
+    "text": "Consulate\nof San d'Oria",
+    "offset": [
+     -151,
+     -97
+    ],
+    "align": "right",
+    "valign": "middle",
+    "wrap": 300
+   },
+   "note": "gamemap: printed at (535, 1165)",
+   "leader": {
+    "points": [
+     [
+      -75,
+      -75
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.weavers",
+   "type": "building",
+   "anchor": {
+    "map": [
+     782,
+     1560
+    ]
+   },
+   "label": {
+    "text": "Weavers' Guild",
+    "offset": [
+     -192,
+     140
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (433, 1700)",
+   "leader": {
+    "points": [
+     [
+      -92,
+      145
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.boneworkers",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1003,
+     1612
+    ]
+   },
+   "label": {
+    "text": "Boneworkers' Guild",
+    "offset": [
+     -188,
+     153
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (604, 1765)",
+   "leader": {
+    "points": [
+     [
+      -73,
+      158
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.nchaa",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1083,
+     1668
+    ]
+   },
+   "label": {
+    "text": "Nchaa's Good Goods",
+    "offset": [
+     -183,
+     165
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (672, 1833)",
+   "leader": {
+    "points": [
+     [
+      -95,
+      170
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "building.auction",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1245,
+     1600
+    ]
+   },
+   "label": {
+    "text": "South Auction House",
+    "offset": [
+     -70,
+     107
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 330
+   },
+   "note": "gamemap: printed at (1333, 1707)"
+  },
+  {
+   "id": "building.stables",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1490,
+     1475
+    ]
+   },
+   "label": {
+    "text": "Chocobo Stables",
+    "offset": [
+     195,
+     -53
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 200
+   },
+   "note": "gamemap: printed at (1785, 1422)",
+   "leader": {
+    "points": [
+     [
+      90,
+      -65
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  }
+ ]
+}
