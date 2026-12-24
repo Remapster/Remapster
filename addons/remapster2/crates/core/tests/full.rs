@@ -509,7 +509,10 @@ fn what_can_be_clicked_in_each_state() {
         for (i, b) in p.hits.buttons.iter().enumerate() {
             let r = rect(b.area);
             let inside = r.x >= ours.x && r.y >= ours.y && r.x + r.w <= ours.x + ours.w && r.y + r.h <= ours.y + ours.h;
-            assert!(inside && r.w >= 25.0 && r.h >= 25.0, "{b:?}");
+            // The exits on the map are smaller than the window's own.
+            let exit = matches!(b.does, Action::Go(_) | Action::GoZone(_)) && r.x > p.window().x;
+            let least = if exit { 15.0 } else { 25.0 };
+            assert!(inside && r.w >= least && r.h >= least, "{b:?}");
             // Nothing lies on another button.
             for other in &p.hits.buttons[i + 1..] {
                 assert!(!b.area.has(other.area.middle), "{b:?} {other:?}");
@@ -517,16 +520,96 @@ fn what_can_be_clicked_in_each_state() {
         }
         assert_eq!(p.hits.holds.iter().map(|h| h.0).collect::<Vec<_>>(), [Hold::Map, Hold::Zoom]);
     };
-    // The floor that shows needs no button.
-    check(&p, &[Action::Go(UPSTAIRS)]);
+    // The floor that shows needs no button. The last two are the map's exits.
+    let here = [Action::Go(UPSTAIRS), Action::Go(JEUNO), Action::GoZone(11)];
+    check(&p, &here);
     p.after(Action::Go(UPSTAIRS));
     check(&p, &[Action::Go(HERE), Action::Back, Action::Centre]);
     p.after(Action::Go(JEUNO));
-    check(&p, &[Action::Back, Action::Centre]);
+    check(&p, &[Action::Back, Action::Centre, Action::Go(HERE)]);
     p.after(Action::Centre);
-    check(&p, &[Action::Go(UPSTAIRS)]);
+    check(&p, &here);
     p.drag(Hold::Map, p.middle(), [50.0, 0.0]);
-    check(&p, &[Action::Go(UPSTAIRS), Action::Centre]);
+    check(&p, &[&here[..], &[Action::Centre]].concat());
+}
+
+#[test]
+fn an_exit_is_only_where_it_can_be_seen() {
+    let mut p = Player::new(SCREEN, 0.0, 0.0);
+    (0..4).for_each(|_| p.act(Action::ZoomIn));
+    p.settle();
+    let exit = |p: &Player| p.hits.buttons.iter().find(|b| b.does == Action::Go(JEUNO)).map(|b| rect(b.area));
+    let whole = exit(&p).unwrap();
+    let (mut cut, mut gone) = (0, 0);
+    let m = p.middle();
+    p.act(Action::Hold(Hold::Map, m));
+    // Over the whole window and past its edges: behind the strip, the header, the centre button and the slider.
+    for i in 0..60 * 35 {
+        p.now.mouse = Some([m[0] - 1300.0 + 40.0 * (i % 60) as f32, m[1] - 400.0 + 40.0 * (i / 60) as f32]);
+        p.frame();
+        let Some(e) = exit(&p) else {
+            gone += 1;
+            continue;
+        };
+        let w = p.window();
+        assert!(e.x >= w.x && e.y >= w.y && e.x + e.w <= w.x + w.w && e.y + e.h <= w.y + w.h, "{e:?}");
+        cut += usize::from(e.w < whole.w - 0.5 || e.h < whole.h - 0.5);
+        for b in p.hits.buttons.iter().filter(|b| matches!(b.does, Action::Centre | Action::ZoomIn)) {
+            for (x, y) in [(0.01, 0.01), (0.99, 0.01), (0.01, 0.99), (0.99, 0.99), (0.5, 0.5)] {
+                assert!(!b.area.has([e.x + x * e.w, e.y + y * e.h]), "{e:?} lies on {b:?}");
+            }
+        }
+    }
+    assert!(cut > 20 && gone > 20, "{cut} {gone}");
+}
+
+#[test]
+fn an_icon_says_where_it_leads_over_everything_on_the_map() {
+    let mut p = Player::new(SCREEN, 0.0, 0.0);
+    (0..3).for_each(|_| p.act(Action::ZoomIn));
+    p.settle();
+    let icon = p.hits.buttons.iter().find(|b| b.does == Action::GoZone(11)).unwrap().area.middle;
+    // What comes last, below the header with its names: a tooltip, or the window's own controls.
+    let said = |p: &Player| {
+        let last = p.g.list.batches.last().unwrap();
+        let v = &p.g.list.vertices[last.first as usize..];
+        last.tex == Tex::Labels && v.iter().any(|v| v.y > p.window().y)
+    };
+    assert!(!said(&p));
+    p.now.mouse = Some(icon);
+    p.settle();
+    assert!(said(&p));
+    // Not while the map is dragged, and not when a control lies there.
+    p.act(Action::Hold(Hold::Map, icon));
+    p.frame();
+    assert!(!said(&p));
+    let slider = p.hits.holds[1].1.middle;
+    p.now.mouse = Some(slider);
+    p.frame();
+    p.act(Action::Drop(slider));
+    p.settle();
+    assert!(!said(&p) && !p.does(Action::GoZone(11)));
+}
+
+#[test]
+fn the_exits_come_for_the_last_map_however_fast_it_changes() {
+    // The tile thread is busy while the map changes, so what it brings is often for a map that is gone, or here again.
+    for slow in 1..8 {
+        let mut p = Player::new(SCREEN, 0.0, 0.0);
+        p.g.slow = slow;
+        for every in 1..12 {
+            for maps in [&[JEUNO, HERE][..], &[JEUNO, HERE, JEUNO], &[UPSTAIRS, HERE], &[JEUNO, UPSTAIRS, JEUNO, HERE]]
+            {
+                for map in maps {
+                    p.act(Action::Go(*map));
+                    (0..every).for_each(|_| _ = p.frame());
+                }
+                p.settle();
+                let exit = if maps.last() == Some(&HERE) { Action::Go(JEUNO) } else { Action::Go(HERE) };
+                assert!(p.does(exit), "no exits after {maps:?}, {slow} {every}");
+            }
+        }
+    }
 }
 
 /// The names that were asked for last: the zone's and the map's.

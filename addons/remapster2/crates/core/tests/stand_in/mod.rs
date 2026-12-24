@@ -1,7 +1,7 @@
 //! Plays the tile thread and the renderer with made-up pixels. Each tile's first bytes say which one it is, so a test can ask
 //! what any pixel of the screen shows.
 #![allow(dead_code)] // each test file uses its own part
-use rm_core::{Core, draw::*, state::*, work::*};
+use rm_core::{Core, draw::*, pack::MapData, state::*, work::*};
 use std::collections::BTreeMap;
 
 pub const SKIN: &str = include_str!("../../../../data/skin.toml");
@@ -20,6 +20,22 @@ pub fn index() -> Done {
         .map(std::sync::Arc::new)
         .unwrap(),
     )
+}
+
+/// From 9-0 a named way leads to 10-0 and an icon to zone 11, and from 10-0 a named way back to 9-0.
+fn data(map: MapId) -> MapData {
+    let way = |label: &str, x: f32, zone: u16, map: &str| {
+        format!(r#"{{ "label": {label}, "kind": null, "x": {x}, "y": 200, "zone": {zone}, "map": {map} }}"#)
+    };
+    let exits = match (map.zone, map.map) {
+        (9, 0) => way(r#""a""#, 350.0, 10, "0") + "," + &way("null", 300.0, 11, "null"),
+        (10, _) => way(r#""a""#, 350.0, 9, "0"),
+        _ => String::new(),
+    };
+    let label = r#"{ "id": "a", "class": "x", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "style": {},
+        "lines": [{ "text": "Way", "x": 350, "y": 200, "font-size": null }], "priority": 1 }"#;
+    let text = format!(r#"{{ "format": 2, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [] }}"#);
+    serde_json::from_str(&text).unwrap()
 }
 
 pub fn snapshot(number: u32, east: f32, north: f32, heading: f32) -> Snapshot {
@@ -47,7 +63,7 @@ impl Worker {
         if self.data != wanted.data {
             self.data = wanted.data;
             if let Some(map) = wanted.data {
-                return Some(Done::Data(map, Default::default()));
+                return Some(Done::Data(map, std::sync::Arc::new(data(map))));
             }
         }
         if self.labels != wanted.labels.version {
@@ -207,6 +223,9 @@ pub struct Game {
     pub list: DrawList,
     pub clock: f64,
     pub screen: [u32; 2],
+    /// How many frames each piece of work takes. The tile thread only looks at what is wanted when it has finished one.
+    pub slow: u32,
+    work: Option<(u32, Done)>,
 }
 
 impl Game {
@@ -221,10 +240,12 @@ impl Game {
             list: DrawList::default(),
             clock: 100.0,
             screen: SCREEN,
+            slow: 0,
+            work: None,
         }
     }
 
-    /// One frame, and one piece of work after it. True while there is more to do.
+    /// One frame, and some work after it. True while there is more to do.
     pub fn frame(&mut self, now: &Snapshot) -> bool {
         self.clock += 1.0 / 60.0;
         self.core.frame(self.clock, self.screen, now, &mut self.list);
@@ -233,9 +254,12 @@ impl Game {
         let new = self.core.wanted();
         let changed = new.is_some();
         self.wanted = new.unwrap_or(std::mem::take(&mut self.wanted));
-        let done = self.worker.step(&self.wanted);
-        let working = done.is_some();
-        done.into_iter().for_each(|d| self.core.done(d));
+        self.work = self.work.take().or_else(|| Some((self.slow, self.worker.step(&self.wanted)?)));
+        let working = self.work.is_some();
+        match &mut self.work {
+            Some((left @ 1.., _)) => *left -= 1,
+            _ => self.work.take().into_iter().for_each(|(_, d)| self.core.done(d)),
+        }
         uploads || changed || working
     }
 
