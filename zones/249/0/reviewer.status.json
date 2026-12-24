@@ -1,0 +1,56 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "59e5205698a6a384f2c72bfa5e142ba995e671ed",
+      "drawing.svg": "24612074c5ead17de2039e124695b60e3c5a0aab",
+      "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff",
+      "map.svg": "e61fd7f0adbd521b746d09339883d1ca63ab3c34"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-8/a4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "Rooms under the terraces are drawn solid, as walls across the terraces"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 1 high, sent back from the cartographer"
+  }
+ ]
+}

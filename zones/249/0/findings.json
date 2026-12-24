@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "249/0",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -42,7 +42,83 @@
     "J-13": "Only the edge of the bay's south-east corner reaches in here; it is closed. Nothing else belongs here."
    },
    "summary": "The map is complete and right: every way, room, door, landmark and name of the game map is there, and the walls and shores follow the data. A player finds the road from the exit through the gate to the terraces, shops, tent and pier without a wrong turn. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T04:24Z",
+   "reviewed": {
+    "decor.svg": "59e5205698a6a384f2c72bfa5e142ba995e671ed",
+    "drawing.svg": "24612074c5ead17de2039e124695b60e3c5a0aab",
+    "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff",
+    "map.svg": "e61fd7f0adbd521b746d09339883d1ca63ab3c34"
+   },
+   "coverage": {
+    "G-5": "the way past the exit fades out to the west, the arrow starts where it ends; clean",
+    "H-5": "the bend of the road past the exit, dashed under the rock and fading; clean",
+    "H-6": "the road past the exit runs straight north, both sides dashed; clean",
+    "G-7": "only the Goldsmiths' leader over bare land; the hilltop outlines are rightly left out",
+    "H-7": "zone line open, the Main Gate as two short lines as on the game map, road walls right",
+    "G-8": "room 488 opens on the terrace, west stairway and leaders right; room 490 stands solid under the terrace's corner, see the finding on covered rooms (the island the reach tool names is that overlap)",
+    "H-8": "wooden bridge solid with the road's walls dashed under it, both flights in place; the inn's lower storey is solid under the terrace, see the finding; the islands the reach tool names lie inside the inn's outline",
+    "I-8": "north bay and east stairway follow the data; the inn's lower storey and its stair are solid under the terrace, see the finding",
+    "H-9": "square, dock, boat, jetty and rowing boats as on the game map; the free end of wall-10 is the slipway's side running out into the yard",
+    "I-9": "the tent is gold as on the game map, so its doors _6xu and _6xv rightly have no opening and its edges no ledge; crates stand on the low steps the drops tool names",
+    "F-9": "room 487 opens at _6x5 and has its leader; room 489 stands solid on the upper terrace that lies over it, see the finding on covered rooms",
+    "G-9": "four flights in place and the free end of wall-te1295 is the top of its flight, as on the game map; rooms 489, 490 and the Warehouse stand solid on terraces that lie over them, see the finding",
+    "F-10": "coast and leaders right; the upper terrace ends in a point here as in the data",
+    "G-10": "quay and coast follow the data, the Warehouse's leader leaves by its arch and crosses only the shore",
+    "H-10": "landing stage and pier as in the data; the pier's end stays open for the ferry gate _6xw, which is right",
+    "I-10": "coast follows the data and meets the square's east wall; the agency's leader passes over land only",
+    "F-11": "west coast one uneven line with water up to it, the Warehouse's leader runs clear of it; clean",
+    "J-10": "the coast turns south as on the game map, the agency's label and leader lie clear on land; clean",
+    "J-11": "east coast one uneven line with water up to it; clean",
+    "F-12": "west coast reaches the south shore's corner; the rock off it is left out as on the game map",
+    "G-12": "south shore, water up to it; the rocks are left out as on the game map",
+    "F-13": "start of the south shore, joined at the corner; clean",
+    "G-13": "the shore falls away south-east as on the game map; clean",
+    "H-13": "south shore along the bay in one line; rocks left out as on the game map; clean",
+    "I-12": "open water and the south shore's east end; the rocks are left out as on the game map",
+    "J-12": "east coast reaches the south shore's corner; clean",
+    "I-13": "the shore climbs north-east out of the bay as in the data; clean",
+    "J-13": "only the corner of the coast, joined; clean"
+   },
+   "summary": "The ways, doors, landmarks, names and shores of Mhaura are all there and in the right place, and the exit reads well. One fault stands out: the rooms that lie under the terraces have solid outlines, so they look like buildings that close the terraces, above all the inn on the way from the wooden bridge to the east stairway."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-8/a4",
+   "box": [
+    1072,
+    1037,
+    1105,
+    1101
+   ],
+   "ids": [
+    "floor-17",
+    "floor-15",
+    "floor-18",
+    "floor-16"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Rooms under the terraces are drawn solid, as walls across the terraces",
+   "text": "Four rooms lie wholly or partly under a terrace people walk on, but their outlines are solid there, so each reads as a building standing on the terrace. Worst is the inn's lower storey (floor-17, floor at 8) under the east terrace (at 16): its east side, about x 1102, runs from the terrace's north wall at y 1037 to its south edge at y 1101, so the way from the wooden bridge to the east stairway looks shut there, though the walkable data and the street trim show open floor right across. Room 489 (floor-15, floor at 16) does the same on the upper west terrace (at 24), x 808 to 856. The Warehouse (floor-18, floor at 4) stands on the terrace at 16, right in front of door _6x4, so the Blacksmiths' seem to be entered through it. Room 490 (floor-16, floor at 8) stands on the corner of the terrace at 16, west of wall-5 and south of wall-3. The style guide has what lies below run on under an upper floor with its walls dashed there (F-07, L-05). Right: the parts of these outlines that lie under a terrace are dashed as covered lines, the parts under bare rock and the terraces' own walls stay solid, and the door openings stay as they are. Keep all four rooms and their places. Also in: H-8, H-9, I-9, F-9, G-8, G-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }
