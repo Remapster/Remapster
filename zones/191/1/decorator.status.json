@@ -56,6 +56,25 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "73ca3c2560f7a021a2dee7df224f2ebfcde86fff",
+    "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -70,8 +89,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "north-gustaberg-label",
-   "text": "The game map has no name at the way to North Gustaberg. Its label comes from the exits, and stands at its arrow. South Gustaberg stands above its arrow, where the game map prints it.",
    "applies_to": {
     "box": [
      1410,
@@ -80,6 +97,8 @@
      330
     ]
    },
+   "id": "north-gustaberg-label",
+   "text": "The game map has no name at the way to North Gustaberg. Its label comes from the exits, and stands at its arrow. South Gustaberg stands above its arrow, where the game map prints it.",
    "for": [
     "reviewer"
    ],
@@ -89,7 +108,7 @@
   },
   {
    "id": "geysers-not-drawn",
-   "text": "The brief has three geysers as markers, at (1299,431), (1207,1073) and (1077,1135). They are not drawn: the game map shows none, and markers are not part of the drawing.",
+   "text": "The brief has three geysers as markers, at (1299,431), (1207,1073) and (1077,1135). They are not drawn: the game map shows none, and markers are not part of the drawing. They do carry players up (remark geyser-ways).",
    "for": [
     "reviewer"
    ],
@@ -98,8 +117,8 @@
    "at": "2026-12-24"
   },
   {
-   "id": "arrows-at-geysers",
-   "text": "All five ledges have a one-way arrow now. F002 asked for none at ledge-1, ledge-2 and ledge-3, because of the geyser markers at their foot; F004 asks for them, and is the later one. Whether the geysers carry people up is not in the data here.",
+   "id": "no-arrows-at-geysers",
+   "text": "ledge-1 (J-3/c4), ledge-2 (H-9/d2) and ledge-3 (I-8/d4) have no one-way arrow on purpose: geysers carry players up there, so the ways go both up and down (remark geyser-ways). This replaces F004. Only ledge-4 (E-10/b3) and ledge-5 (F-12/d2) have one. Without an arrow, the three ledges are drawn like walls and can read as closed ways, at ledge-1 the whole way in from North Gustaberg. I know of no sign in the style guide for a drop that goes both ways, so I added none. The cartographer's handoffs that call all five ledges one way, down, are out of date for these three.",
    "for": [
     "reviewer",
     "cartographer"
@@ -159,6 +178,24 @@
    "outputs": {
     "decor.svg": "03963d5a86702bc095489388949659efa7b4d103",
     "labels.json": "acb608f4c53372916b2d3e8eaaad523d55ccc7d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "73ca3c2560f7a021a2dee7df224f2ebfcde86fff",
+    "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   },
+   "outputs": {
+    "decor.svg": "085b081c144a55766f293349bf99d4ad298626a6",
+    "labels.json": "f31112ceddc9e60c734ff434a2d5024718f17359"
    }
   }
  ]
