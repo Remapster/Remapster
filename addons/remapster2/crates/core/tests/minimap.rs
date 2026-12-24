@@ -166,7 +166,10 @@ fn without_a_map_there_is_nothing_to_see_or_click() {
     let now = snapshot(1, 0.0, 0.0, 0.0);
     let hidden = |g: &mut Game, now: &Snapshot| {
         g.frame(now);
-        g.list.vertices.is_empty() && g.list.batches.is_empty() && g.hits() == Some(Hits::default())
+        g.list.vertices.is_empty() && g.list.batches.is_empty() && {
+            let hits = g.hits().unwrap();
+            hits == Hits { toggles: hits.toggles, ..Default::default() } // the full map can open without a map too
+        }
     };
     let ready = || {
         let mut g = Game::new(SKIN);

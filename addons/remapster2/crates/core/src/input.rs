@@ -46,6 +46,8 @@ pub struct Hits {
     /// Clicks here are kept from the game: the full map with its border, or the minimap when it is not locked.
     pub ours: Option<Area>,
     pub full: Full,
+    /// The key that opens and closes the full map would do something that can be seen now. Otherwise it is the game's.
+    pub toggles: bool,
 }
 
 /// By hand, as a derived `clone_from` would not keep the memory.
@@ -57,10 +59,10 @@ impl Clone for Hits {
     }
 
     fn clone_from(&mut self, from: &Self) {
-        let Self { buttons, holds, ours, full } = from;
+        let Self { buttons, holds, ours, full, toggles } = from;
         self.buttons.clone_from(buttons);
         self.holds.clone_from(holds);
-        (self.ours, self.full) = (*ours, *full);
+        (self.ours, self.full, self.toggles) = (*ours, *full, *toggles);
     }
 }
 
@@ -69,7 +71,7 @@ impl Hits {
     pub fn clear(&mut self) {
         self.buttons.clear();
         self.holds.clear();
-        (self.ours, self.full) = (None, Full::Hidden);
+        (self.ours, self.full, self.toggles) = (None, Full::Hidden, false);
     }
 
     fn button(&self, at: [f32; 2]) -> Option<Action> {
@@ -94,7 +96,10 @@ pub struct MouseEvent {
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum MouseKind {
-    Move,
+    /// With whether the left button is down.
+    Move {
+        down: bool,
+    },
     /// Also the second press of a double click.
     LeftDown,
     LeftUp,
@@ -141,6 +146,7 @@ impl Mouse {
             MouseKind::LeftDown => {
                 // A second press without a release: the release was lost, for example outside the window. The game may still
                 // think its button is down, so it gets this one too. A press of ours it never knew about.
+                let held = self.press == Press::Hold;
                 if self.press != Press::Game {
                     self.press = match button {
                         Some(b) => Press::Button(b),
@@ -151,6 +157,10 @@ impl Mouse {
                         None if hits.ours(e.at) => Press::Ours,
                         None => Press::Game,
                     };
+                    // A new hold ends the last one itself.
+                    if held && action.is_none() {
+                        action = Some(Action::Drop(e.at));
+                    }
                 }
                 Answer { used: self.press != Press::Game, action }
             }
@@ -169,8 +179,13 @@ impl Mouse {
                 };
                 Answer { used: true, action: Some(action) }
             }
+            // The release was lost. Should it only be late, it is still ours.
+            MouseKind::Move { down: false } if self.press == Press::Hold => {
+                self.press = Press::Ours;
+                Answer { used: false, action: Some(Action::Drop(e.at)) }
+            }
             // The game's cursor has to follow the mouse, so moves pass, even during a press of ours.
-            MouseKind::Move | MouseKind::Wheel(_) | MouseKind::Other => Answer::default(),
+            MouseKind::Move { .. } | MouseKind::Wheel(_) | MouseKind::Other => Answer::default(),
         }
     }
 }
@@ -178,7 +193,7 @@ impl Mouse {
 /// Who tells about a key. One press can come from two of them, not at the same moment, and has to get the same answer from both.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Source {
-    /// Window messages, or the launcher's own event.
+    /// Window messages.
     Messages,
     /// What the game reads from the keyboard itself.
     Keyboard,
@@ -228,8 +243,8 @@ pub struct Keyboard {
 }
 
 impl Keyboard {
-    /// `opens`: the core's `full_key`. `typing`: the game's chat line or another text field has the keys.
-    pub fn event(&mut self, hits: &Hits, opens: Option<Chord>, typing: bool, e: KeyEvent) -> Answer {
+    /// `opens`: the core's `full_key`. `taken`: somebody else gets this press, such as the game's chat line.
+    pub fn event(&mut self, hits: &Hits, opens: Option<Chord>, taken: bool, e: KeyEvent) -> Answer {
         let key = e.chord.key;
         let source = 1 << e.source as u8;
         let last = self.presses.iter().position(|p| p.key == key);
@@ -259,9 +274,9 @@ impl Keyboard {
         if e.turn == Turn::Up || !(matches!(key, Key::Escape | Key::PadBack) || opens.is_some_and(|o| o.key == key)) {
             return Answer::default();
         }
-        let action = if typing {
+        let action = if taken {
             None
-        } else if opens == Some(e.chord) {
+        } else if opens == Some(e.chord) && hits.toggles {
             Some(Action::ToggleFull)
         } else if matches!(key, Key::Escape | Key::PadBack) && hits.full == Full::Open {
             Some(Action::CloseFull)
@@ -281,7 +296,8 @@ impl Keyboard {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use MouseKind::*;
+    use MouseKind::{LeftDown, LeftUp, Other, Wheel};
+    const MOVE: MouseKind = MouseKind::Move { down: true };
 
     fn area(x: f32, y: f32, half: f32) -> Area {
         Area { middle: [x, y], half: [half; 2], round: true }
@@ -320,13 +336,13 @@ mod tests {
             let h = hits(locked);
             assert_eq!(play(&h, &[(LeftDown, ZOOM), (LeftUp, ZOOM)]), (vec![], vec![Action::ZoomIn]));
             assert_eq!(
-                play(&h, &[(LeftDown, LOCK), (Move, LOCK), (LeftUp, LOCK)]),
-                (vec![Move], vec![Action::ToggleLock])
+                play(&h, &[(LeftDown, LOCK), (MOVE, LOCK), (LeftUp, LOCK)]),
+                (vec![MOVE], vec![Action::ToggleLock])
             );
             // Left it and came back; let go elsewhere; let go on another button.
             assert_eq!(
-                play(&h, &[(LeftDown, ZOOM), (Move, WORLD), (Move, ZOOM), (LeftUp, ZOOM)]),
-                (vec![Move; 2], vec![])
+                play(&h, &[(LeftDown, ZOOM), (MOVE, WORLD), (MOVE, ZOOM), (LeftUp, ZOOM)]),
+                (vec![MOVE; 2], vec![])
             );
             assert_eq!(play(&h, &[(LeftDown, ZOOM), (LeftUp, WORLD)]), (vec![], vec![]));
             assert_eq!(play(&h, &[(LeftDown, ZOOM), (LeftUp, LOCK)]), (vec![], vec![]));
@@ -351,6 +367,7 @@ mod tests {
             holds: vec![(Hold::Map, area(80.0)), (Hold::Zoom, area(10.0))],
             ours: Some(area(90.0)),
             full: Full::Open,
+            toggles: true,
         }
     }
 
@@ -359,8 +376,8 @@ mod tests {
         let (map, knob, border, button) = ([40.0; 2], [108.0; 2], [185.0; 2], [100.0; 2]);
         let hold = Action::Hold;
         assert_eq!(
-            play(&full(), &[(LeftDown, map), (Move, WORLD), (LeftUp, WORLD)]),
-            (vec![Move], vec![hold(Hold::Map, map), Action::Drop(WORLD)])
+            play(&full(), &[(LeftDown, map), (MOVE, WORLD), (LeftUp, WORLD)]),
+            (vec![MOVE], vec![hold(Hold::Map, map), Action::Drop(WORLD)])
         );
         let presses = [(LeftDown, knob), (LeftUp, map), (LeftDown, border), (LeftUp, map)];
         assert_eq!(play(&full(), &presses), (vec![], vec![hold(Hold::Zoom, knob), Action::Drop(map)]));
@@ -368,6 +385,20 @@ mod tests {
         assert_eq!(
             play(&full(), &[(Wheel(120), map), (Wheel(-120), knob)]),
             (vec![], vec![Action::ZoomAt { closer: true, at: map }, Action::ZoomAt { closer: false, at: knob }])
+        );
+        // The release was lost outside the window: the next move ends it, or else the next press, whatever that is on.
+        let up = MouseKind::Move { down: false };
+        assert_eq!(
+            play(&full(), &[(LeftDown, map), (up, WORLD), (MOVE, map), (LeftUp, map)]),
+            (vec![up, MOVE], vec![hold(Hold::Map, map), Action::Drop(WORLD)])
+        );
+        assert_eq!(
+            play(&full(), &[(LeftDown, map), (LeftDown, WORLD), (LeftUp, WORLD)]),
+            (vec![LeftDown, LeftUp], vec![hold(Hold::Map, map), Action::Drop(WORLD)])
+        );
+        assert_eq!(
+            play(&full(), &[(LeftDown, map), (LeftDown, button), (LeftUp, button)]),
+            (vec![], vec![hold(Hold::Map, map), Action::Drop(button), Action::Back])
         );
         // Closed by a key while it is held: the core still hears of the end.
         let mut m = Mouse::default();
@@ -384,7 +415,7 @@ mod tests {
     const BACK: Chord = chord(false, Key::PadBack);
 
     fn shows(full: Full) -> Hits {
-        Hits { full, ..Hits::default() }
+        Hits { full, toggles: true, ..Hits::default() }
     }
 
     #[test]
@@ -412,6 +443,10 @@ mod tests {
             assert_eq!(press(full, false, chord(false, Key::Letter(b'M'))), None, "without Alt");
             assert_eq!(press(full, false, Chord { ctrl: true, ..OPENS }), None, "with one more");
         }
+        let mut k = Keyboard::default();
+        let cannot = Hits { toggles: false, ..shows(Full::Hidden) };
+        let event = KeyEvent { chord: OPENS, turn: Pressed, source: Source::Messages, time: 0 };
+        assert_eq!(k.event(&cannot, Some(OPENS), false, event), Answer::default(), "in a cutscene");
         for closes in [ESCAPE, BACK] {
             assert_eq!(press(Full::Open, false, closes), Some(Action::CloseFull));
             assert_eq!(press(Full::Pinned, false, closes), None);
@@ -428,7 +463,7 @@ mod tests {
     fn turns(turns: impl IntoIterator<Item = (Source, Turn, u32)>) -> (bool, usize) {
         let mut k = Keyboard::default();
         let play = |(source, turn, time)| {
-            k.event(&Hits::default(), Some(OPENS), false, KeyEvent { chord: OPENS, turn, source, time })
+            k.event(&shows(Full::Hidden), Some(OPENS), false, KeyEvent { chord: OPENS, turn, source, time })
         };
         let answers: Vec<Answer> = turns.into_iter().map(play).collect();
         (answers.iter().any(|a| !a.used), answers.iter().filter(|a| a.action.is_some()).count())
@@ -534,7 +569,8 @@ mod tests {
                 if random(4) == 0 {
                     at = places[random(places.len() as u64) as usize];
                 }
-                let kind = [Move, Move, LeftDown, LeftUp, LeftUp, Wheel(1), Wheel(-1), Other][random(8) as usize];
+                let moved = MouseKind::Move { down };
+                let kind = [moved, moved, LeftDown, LeftUp, LeftUp, Wheel(1), Wheel(-1), Other][random(8) as usize];
                 let button = hits.button(at);
                 let a = mouse.event(&hits, MouseEvent { kind, at });
                 if button != held {
@@ -562,7 +598,7 @@ mod tests {
                         let want = hits.ours(at).then_some(if turn > 0 { Action::ZoomIn } else { Action::ZoomOut });
                         assert_eq!((a.used, a.action), (want.is_some(), want));
                     }
-                    Move | Other => assert_eq!(a, Answer::default(), "always the game's"),
+                    MouseKind::Move { .. } | Other => assert_eq!(a, Answer::default(), "always the game's"),
                 }
             }
         }

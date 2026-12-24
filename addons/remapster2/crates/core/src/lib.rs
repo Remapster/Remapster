@@ -155,7 +155,9 @@ impl Core {
             Action::ToggleLock => self.locked = !self.locked,
             Action::Show(show) => self.show = show,
             Action::OnTop(on) => self.on_top = on,
-            Action::ToggleFull => self.full.toggle(),
+            // Nothing opens for later while everything hides.
+            Action::ToggleFull if self.can_show() => self.full.toggle(),
+            Action::ToggleFull => {}
             Action::CloseFull => self.full.close(),
             Action::TogglePin => self.full.toggle_pin(),
             Action::Centre => self.full.centre(),
@@ -190,15 +192,21 @@ impl Core {
         self.home().filter(|home| home.zone == zone).or_else(|| maps.into_iter().find(|id| self.can_draw(*id)))
     }
 
-    /// Whether the full map is what shows now, as far as the last snapshot says.
-    fn full_visible(&self) -> bool {
-        self.visible && self.show && self.window.is_some() && self.full.visible(self.menu_open)
+    /// Whether the full map has a place now, as far as the last snapshot says.
+    fn can_show(&self) -> bool {
+        self.visible && self.show && self.window.is_some()
     }
 
-    /// Whether the next frame's list belongs over everything the game draws, or under its menus. The renderer asks before `frame`.
-    /// The full map lies over all of it, but under a menu that is open.
-    pub fn on_top(&self) -> bool {
-        if self.full_visible() { !self.menu_open } else { self.on_top }
+    /// Whether the full map is what shows now.
+    fn full_visible(&self) -> bool {
+        self.can_show() && self.full.visible(self.menu_open)
+    }
+
+    /// Whether the next frame's list belongs over everything the game draws, or under its menus. The renderer asks before `frame`,
+    /// with the snapshot that `frame` will get. The full map lies over all of it, but under a menu that is open.
+    pub fn on_top(&self, now: &Snapshot) -> bool {
+        let full = now.visible && self.show && self.window.is_some() && self.full.visible(now.menu_open);
+        if full { !now.menu_open } else { self.on_top }
     }
 
     /// Opens and closes the full map. `None`: the skin names no key.
@@ -242,6 +250,8 @@ impl Core {
             let index = &self.index;
             self.floor.see(now, |id| index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map)));
         }
+        // While a menu hides it, or before it opens, the key would change nothing that can be seen.
+        self.hits.toggles = self.can_show() && (!now.menu_open || self.full_visible());
         if self.full_visible() {
             self.full_map(passed, now, list);
         } else {

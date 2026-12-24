@@ -455,25 +455,29 @@ fn the_knob_goes_with_the_mouse_from_end_to_end() {
 #[test]
 fn the_pin_and_the_games_menus_decide_what_shows_and_where() {
     let mut p = Player::closed(SCREEN, 0.0, 0.0);
-    assert!(!p.g.core.on_top() && !p.is_open());
+    assert!(!p.g.core.on_top(&p.now) && !p.is_open());
     // Asked after the click and before the first frame.
     p.act(Action::ToggleFull);
-    assert!(p.g.core.on_top(), "over everything from its first frame on");
+    assert!(p.g.core.on_top(&p.now), "over everything from its first frame on");
     p.settle();
     assert_eq!(p.hits.full, Full::Open);
+    assert!(p.hits.toggles);
     p.now.menu_open = true;
+    assert!(!p.g.core.on_top(&p.now), "already before the first frame with the menu");
     p.settle();
     assert!(p.hits.full == Full::Hidden && p.does(Action::ToggleFull), "the minimap shows instead");
-    assert!(!p.g.core.on_top());
+    assert!(!p.hits.toggles, "the key would change nothing that can be seen");
+    assert!(!p.g.core.on_top(&p.now));
     p.now.menu_open = false;
     p.settle();
-    assert!(p.hits.full == Full::Open && p.g.core.on_top());
+    assert!(p.hits.full == Full::Open && p.g.core.on_top(&p.now));
 
     p.after(Action::TogglePin);
-    assert!(p.hits.full == Full::Pinned && p.g.core.on_top());
+    assert!(p.hits.full == Full::Pinned && p.g.core.on_top(&p.now));
     p.now.menu_open = true;
     p.settle();
-    assert!(p.hits.full == Full::Pinned && !p.g.core.on_top(), "under the menu");
+    assert!(p.hits.full == Full::Pinned && !p.g.core.on_top(&p.now), "under the menu");
+    assert!(p.hits.toggles);
     p.now.menu_open = false;
     p.settle();
     // Closed and opened again it is not pinned any more: Escape closes it.
@@ -486,14 +490,41 @@ fn the_pin_and_the_games_menus_decide_what_shows_and_where() {
 
     // The minimap keeps its own place.
     p.after(Action::OnTop(true));
-    assert!(p.g.core.on_top());
+    assert!(p.g.core.on_top(&p.now));
     p.after(Action::ToggleFull).after(Action::TogglePin);
     p.now.menu_open = true;
     p.settle();
-    assert!(!p.g.core.on_top());
+    assert!(!p.g.core.on_top(&p.now));
     p.now.visible = false;
     p.frame();
     assert!(p.hits == Hits::default() && p.g.list.vertices.is_empty(), "everything hides while zoning");
+}
+
+#[test]
+fn nothing_opens_while_everything_hides() {
+    let mut p = Player::closed(SCREEN, 0.0, 0.0);
+    assert!(p.hits.toggles);
+    for by_command in [false, true] {
+        p.now.visible = by_command;
+        p.act(Action::Show(!by_command));
+        p.settle();
+        assert!(!p.hits.toggles);
+        p.after(Action::ToggleFull);
+        p.now.visible = true;
+        p.after(Action::Show(true));
+        assert!(!p.is_open() && p.hits.toggles, "it does not come later");
+    }
+    p.now.zone = 11; // without a map
+    p.settle();
+    assert!(p.hits.toggles);
+    assert!(p.after(Action::ToggleFull).is_open());
+    // Open, it comes back after a cutscene, and stays when the key is pressed in it.
+    p.now.visible = false;
+    p.settle();
+    p.after(Action::ToggleFull);
+    p.now.visible = true;
+    p.settle();
+    assert!(p.is_open());
 }
 
 #[test]
@@ -825,6 +856,7 @@ fn a_rough_day_with_the_full_map() {
         }
         on_the_way.into_iter().for_each(|d| p.g.core.done(d));
         p.now = snapshot(p.now.number, 0.0, 0.0, 0.0);
+        p.settle();
         p.act(Action::CloseFull);
         p.after(Action::ToggleFull).after(Action::Centre).check();
         assert_eq!(p.view().0, HERE);
