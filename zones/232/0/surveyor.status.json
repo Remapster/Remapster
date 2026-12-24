@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.998, cargo 0.997; all floor 0.995); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+    "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+    "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gallery-over-cargo",
+   "text": "Two trims. `street` shows the gallery (floor at 14 yalms) over the north half of Cargo Rooms A and B; `cargo` takes the gallery away and shows both rooms whole, with their north doors on the dock (4) and south doors on the auction square (8). Outside this box the two trims show the same floor. Take the gallery's lines from `street` and the rooms' outlines from `cargo`: what `street` shows of the rooms is cut through their roofs.",
+   "applies_to": {
+    "box": [
+     249,
+     282,
+     286,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gallery-way-cut",
+   "text": "In `cargo` the curved stair from the dock up to the gallery ends short of the gallery, because its upper end is cut with it. Draw the stair from `street`.",
+   "applies_to": {
+    "box": [
+     282,
+     278,
+     292,
+     298
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "airship-removed",
+   "text": "The airship at the pier is taken out: its cabin (room 369) and a deck that players reach in the data but that has no drawn surface. It is no floor by the style guide, and the game map draws no ship. The pier ends at about x 275; the floor in walkable.geojson east of it is the ship. Door _6gs, 21 yalms wide, lies on this ship floor east of the pier: probably the ship's boarding gate, not a door in a wall.",
+   "applies_to": {
+    "box": [
+     275,
+     152,
+     302,
+     177
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "auction-terrace",
+   "text": "The auction house has an upper terrace at 13 yalms, reached by the stairs at both sides, over the square at 8. It is real floor and shows in both trims. It covers a small recess with the door under the sign (about 6.5 square map units, floor 8.8), which no trim shows.",
+   "applies_to": {
+    "box": [
+     255,
+     325,
+     280,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "east-wall-ledge",
+   "text": "The strip about 2 map units wide running north from the east landing is a ledge along the hall's east wall at 4 yalms. The data has it reached up to about y 224 and not beyond, though the picture shows it to about y 132. It is counted as floor.",
+   "applies_to": {
+    "box": [
+     312,
+     132,
+     317,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "water-partly-black",
+   "text": "The black areas in the harbour are the game's water surface, at -6 yalms. It covers only part of the basin; where the picture is blank between the quays the data has no water. The game map colours the whole basin.",
+   "applies_to": {
+    "box": [
+     243,
+     160,
+     320,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "far-north-pieces",
+   "text": "The row of pieces at y 54 to 68 is cut-through far walls and towers with no walkable floor. The wall preview traces them; they are not part of the town.",
+   "applies_to": {
+    "box": [
+     170,
+     54,
+     425,
+     70
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "roofs-removed",
+   "text": "Removed in both trims: the roof of the airship hall with its beams, and the roofs of the squares, ramps and rooms. The game map draws none of them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+    "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+    "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+   },
+   "outputs": {
+    "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946"
+   }
+  }
+ ]
+}

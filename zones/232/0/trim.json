@@ -1,0 +1,187 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the docks, squares and ramps, the gallery over the cargo rooms, and the agency, pub and magic shop",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      252,
+      282.5,
+      282,
+      286
+     ],
+     "h": [
+      13.5,
+      15.5
+     ]
+    },
+    {
+     "source": "sa364"
+    },
+    {
+     "source": "sa365"
+    },
+    {
+     "source": "sa366"
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      262,
+      325.8,
+      272,
+      329
+     ],
+     "h": [
+      12.8,
+      13.3
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      252,
+      282.5,
+      282,
+      286.6
+     ],
+     "h": [
+      3.5,
+      10.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs of the airship hall, the town and the rooms"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      275.3,
+      150,
+      302,
+      177
+     ],
+     "h": [
+      0,
+      6
+     ],
+     "why": "airship at its pier: the cabin (room 369) and its deck, which has collision but no drawn surface"
+    },
+    {
+     "op": "drop",
+     "box": [
+      282.5,
+      152.5,
+      293.5,
+      167
+     ],
+     "h": [
+      -1,
+      30
+     ],
+     "why": "the airship cabin (room 369): it floats with no hull drawn round it, and the game map draws no ship"
+    }
+   ]
+  },
+  {
+   "name": "cargo",
+   "why": "Cargo Rooms A and B and the dock at their doors, which lie under the gallery",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      262,
+      325.8,
+      272,
+      329
+     ],
+     "h": [
+      12.8,
+      13.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the gallery, roofs and ceilings over the cargo rooms"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      275.3,
+      150,
+      302,
+      177
+     ],
+     "h": [
+      0,
+      6
+     ],
+     "why": "airship at its pier: the cabin (room 369) and its deck, which has collision but no drawn surface"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:26",
+      "0:27"
+     ],
+     "why": "dark shading shells of the zone inside the cargo rooms; the rooms' own floor and walls (367, 368) lie under them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      282.5,
+      152.5,
+      293.5,
+      167
+     ],
+     "h": [
+      -1,
+      30
+     ],
+     "why": "the airship cabin (room 369): it floats with no hull drawn round it, and the game map draws no ship"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      249,
+      282,
+      286,
+      298.5
+     ],
+     "h": [
+      5.5,
+      18
+     ]
+    }
+   ]
+  }
+ ]
+}
