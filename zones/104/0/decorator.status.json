@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "34ebb3183565e4f07e13ffe4829d81c595384ba4",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-spelling",
+   "text": "The exit labels to zone 2 read Carpenters' Landing, as the game map prints it twice. exits.json has Carpenter's Landing. The other maps should use the same spelling.",
+   "applies_to": {
+    "box": [
+     415,
+     486,
+     1682,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "la-theine-direction",
+   "text": "The arrow to La Theine Plateau points west (180), as on the game map. The exit data says 0 (east), which would lay it over the floor.",
+   "applies_to": {
+    "box": [
+     232,
+     1330,
+     580,
+     1447
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-arrows",
+   "text": "The arrow to the eastern Carpenters' Landing starts just beside the end of its tunnel and points more to the east than the tunnel runs, as on the game map: straight on it would hit the hills and the label Outpost.",
+   "applies_to": {
+    "box": [
+     1350,
+     1025,
+     1682,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "log-bridges",
+   "text": "Each short brown bar over a gap in the river is a fallen log people cross on, placed from the texture. At (1041,1305), (1071,1209), (1223,1264), (1265,1452) and (1041,1498) rocks or a bank of earth fill the river bed instead, so the gap stays plain floor. The second log at (1187,1200) is left out, as the drawing has no opening there.",
+   "applies_to": {
+    "box": [
+     1000,
+     745,
+     1280,
+     1565
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "davoi-and-tomb",
+   "text": "The game map does not print Davoi or King Ranperre's Tomb. Both names come from exits.json.",
+   "applies_to": {
+    "box": [
+     680,
+     450,
+     967,
+     1725
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "spore-hollow-label",
+   "text": "The game map prints Spore Hollow across two walls. It now stands between the hills just north of the hollow, in the next smaller type, which is the largest that fits there.",
+   "applies_to": {
+    "box": [
+     1312,
+     750,
+     1455,
+     790
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tree-count",
+   "text": "The game map has about 120 small trees. The stencil is twice as large, so about half of them are drawn, in the same groups; none stands on the trail or in the water.",
+   "applies_to": {
+    "box": [
+     576,
+     529,
+     1547,
+     1562
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "34ebb3183565e4f07e13ffe4829d81c595384ba4",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "decor.svg": "36a7b7553b172be1592b039a3d21cefc25993995",
+    "labels.json": "5fde6319d4000804b847e7316a661977854e3295"
+   }
+  }
+ ]
+}
