@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "narrow-ways",
+   "text": "The narrow ways are 5 to 8 px wide in the data. They are drawn 8 to 11 px wide, most about 10, so that floor shows between the two walls. The walls there lie up to 3 px outside the walkable floor on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "crystal-pits",
+   "text": "The four round pits at (656, 1040), (912, 1040), (912, 1264) and (1200, 1232) are bays of the wall: the first joins the bank to the west, the next two to the north-west, the last to the north-east. The way past runs on the other side and over the fallen trunks. Keep anything placed at a pit on its bank side, so that the way stays open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pit-1",
+   "text": "The eastern part of this pit, under the fallen trunk, is drawn as floor, as the way runs over the trunk there.",
+   "applies_to": {
+    "box": [
+     646,
+     1028,
+     674,
+     1054
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "small-pools",
+   "text": "The three small pools at (712, 972), (880, 1160) and (1004, 1352) lie in narrow ways that run through. Floor is drawn over them, so water placed there would be hidden; I suggest none.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "north-arm-ledges",
+   "text": "ledge-1 and ledge-2 are the steep banks between the low ground and a higher strip along each side. The game map draws only the outer line. ledge-1 stands a few px inside its place, so that floor shows on both sides. ledge-2 ends in the open where the bank gets too narrow to show.",
+   "applies_to": {
+    "box": [
+     714,
+     570,
+     820,
+     782
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "high-banks",
+   "text": "The raised banks between the ways, most of the brief's list of floor nobody walks, are left as land outside the walls, as on the game map. The same goes for the high ground beside the exits to Meriphataud Mountains and Dragon's Aery.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "open-stubs",
+   "text": "Three ways end open at (1052, 904), (1341, 1032) and (733, 1272). The data's floor ends there and lists no exit. The game map does not show them running on; do not label them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-ways",
+   "text": "Past the exits to Dragon's Aery and to The Boyahda Tree the data has only a few px of floor, which then turn a corner. The faint way past is drawn straight on instead, in the direction of the exit.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "more-glades",
+   "text": "The north-east glades and the eastern glade at (1470, 1220) are walkable floor that the game map leaves out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trunk-rings",
+   "text": "The closed rings at (1010, 1043), (850, 1325) and (882, 1363) are thick tree trunks standing in the floor. A tree belongs on each.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "guard-house",
+   "text": "wall-t75576 is the outline of the guard house of the outpost. Nobody can enter it, so the floor inside is cut off on purpose. The low fences round it are left out.",
+   "applies_to": {
+    "box": [
+     950,
+     1207,
+     970,
+     1223
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   },
+   "outputs": {
+    "drawing.svg": "fd172d61229e4e81ff4579ddfad0f76855c668c8"
+   }
+  }
+ ]
+}
