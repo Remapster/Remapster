@@ -1,10 +1,10 @@
-# Bibiki Bay 4/2, round r0
+# Bibiki Bay 4/2, round r1
 
-No feedback and no findings were open.
+No feedback was open. F001 is fixed: the pier has its half-round deck, in its true width and open to the south at the steps. Nothing else changed, but for the shore line and beach floor that meet the pier.
 
 - Drawn: four beaches with the south islet, the hollows, 17 caves between them as covered ways, the pier, and the coast on both sides of the sea.
 - The walls follow the traced lines, simplified. The coast is taken from the height map, since hardly any of it was traced.
-- Moved on purpose: the pier is wider than in the data, so that its floor shows.
+- Moved on purpose: the neck of the pier is wider than in the data, so that its floor shows.
 - Left out: the ferry, bushes, small rocks and the straight ends of the terrain. Mt. Tokopekko and the hill south of it are the decorator's.
 - Where the terrain stops short in the south, the coast is closed by hand after the game map.
 

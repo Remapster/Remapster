@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -82,7 +99,7 @@
   },
   {
    "id": "pier",
-   "text": "The pier is about 3 px wide in the data and drawn about 8 px wide, its bend wider too, so that its floor shows between the lines. Its north end is open to the ferry. The head of the pier has a few steps down to the beach on its south side, y 943 to 946. The ferry itself, about (980,883) to (1015,916), is no floor.",
+   "text": "The neck of the pier is about 3 px wide in the data and drawn about 8 px wide, its bend wider too, so that its floor shows between the lines. The half-round deck at its foot has its true width. Its north end is open to the ferry. A few steps lead from the deck down to the beach on its south side, x 986 to 1000 and y 944 to 947: only floor is drawn there. The ferry itself, about (980,883) to (1015,916), is no floor.",
    "applies_to": {
     "box": [
      980,
@@ -171,6 +188,21 @@
    },
    "outputs": {
     "drawing.svg": "aee787c7c634f64362f81de7251bf7484128b19d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   },
+   "outputs": {
+    "drawing.svg": "f90c8310af25bb1b933ba0b72973c54c285c24b1"
    }
   }
  ]
