@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cdf063b571e621a8adfa9ef4f766a3b2b45846e0",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "65b1bf7d624238db17572110d9120345aa167ccb",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "oasis-label-moved",
+   "text": "The game map prints The Oasis of Garidav far to the south-east with a long leader. That leader would cross the south exit's arrow, a boulder and the cliff, so the name stands beside the pond, wrapped and one type smaller.",
+   "applies_to": {
+    "box": [
+     833,
+     1098,
+     967,
+     1165
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "cloister-label-tight",
+   "text": "The box of the label Cloister of Tremors touches the cliff wall-8 at its lower right corner, comes within 1 px of the wall end wall-33, and touches the end of the dune arch. The letters themselves are clear of all three. No other place near the tunnel's end holds two lines.",
+   "applies_to": {
+    "box": [
+     1046,
+     1127,
+     1230,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "exits-not-on-game-map",
+   "text": "The game map names only the two exits to Western Altepa Desert. Korroloka Tunnel, the three to Quicksand Caves and Cloister of Tremors come from exits.json.",
+   "applies_to": {
+    "sub_area": "desert"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cdf063b571e621a8adfa9ef4f766a3b2b45846e0",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   },
+   "outputs": {
+    "decor.svg": "195d342960a226d8d36f3aa7ef5ce329208890bf",
+    "labels.json": "73db7aaace318faffd3b6268a877cb4efec5d1ef"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "65b1bf7d624238db17572110d9120345aa167ccb",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   },
+   "outputs": {
+    "decor.svg": "f08add35864343a72dded099c20f4eb4e41a01e2",
+    "labels.json": "73db7aaace318faffd3b6268a877cb4efec5d1ef"
+   }
+  }
+ ]
+}
