@@ -1,4 +1,11 @@
-# Lower Jeuno, 245/0, r0
+# Lower Jeuno, 245/0
+
+## Round r1
+
+- **F030**: fixed. The outlines of rooms 460, 461, 462 and 465 are dashed where the walkway covers them (eight lines on `walls-hidden`) and solid east of it. The doors are as open as before, and nothing else in the drawing changed.
+- The new brief only repeats this drawing's own handoff.
+
+## Round r0
 
 Drawn anew: the drawing came with empty groups only. Few traced lines are used as they were. The town runs at 60 degrees, so I measured the street along that axis in the height maps and drew long straight lines on it. For that reason `svgq diff --traced` calls most traced lines dropped.
 
@@ -36,7 +43,6 @@ Drawn anew: the drawing came with empty groups only. Few traced lines are used a
 
 ## Unsure
 
-- The outlines of the lower rooms cross the walkway as solid lines. By F-07 they could be dashed there; compose dashes them only under an upper room.
 - The guest room behind _6td is drawn open like its neighbour, though its door may never open.
 - The residential ramp is drawn as wide as the data has it; the game map shows it narrower.
 - Whether the south gate's two blocks should be floor. Part of them is floor nobody reaches.

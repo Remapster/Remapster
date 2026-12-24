@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "b92f4ebcc057ae02389a69fd331ab1053bba4394",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -120,7 +138,7 @@
   },
   {
    "id": "walkway-over-shops",
-   "text": "The walkway at +6 runs over the fronts of rooms 460, 461, 462 and 465. Their outlines cross it on purpose; the short dashed pairs are the ways in from the street below. compose dashes a lower room only under an upper room, not under the walkway. svgq reach calls such rooms islands for this reason.",
+   "text": "The walkway at +6 runs over the fronts of rooms 460, 461, 462 and 465. Under it their outlines are dashed, on walls-hidden (F030); east of it they are solid, on interiors. So each of these four rooms is one outline in two layers, and its interiors piece alone is open to the west: the room's floor goes on to the dashed front. The short dashed pairs are the ways in from the street below. svgq reach still calls parts of these rooms islands, as the walkway's east wall crosses over them.",
    "applies_to": {
     "box": [
      916,
@@ -226,6 +244,22 @@
    },
    "outputs": {
     "drawing.svg": "e0d105f6504e35f9531fab0a59de20ac032ac651"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b92f4ebcc057ae02389a69fd331ab1053bba4394",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   },
+   "outputs": {
+    "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee"
    }
   }
  ]
