@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (land 0.997, sea-caves 1.000; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sea-caves-under-land",
+   "text": "Three low ways run through rock under the headlands, at the level of the beaches (-20 to -15.2 yalm); the ground people walk on lies over them at about 0. The trim land shows the ground above, the trim sea-caves the ways. They are the pieces P6, P8 and P5 of the brief seen from below: (195-203, 304-307) goes to Bibiki Bay, (221-227, 304-307) joins the two southern bays, (344-347, 195-204) goes to the Labyrinth of Onzozo. In land their floor is hidden on purpose.",
+   "applies_to": {
+    "box": [
+     194,
+     303,
+     228,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "onzozo-way",
+   "text": "The way to the Labyrinth of Onzozo starts at the beach at (346, 203) and runs north under the headland to (346, 195). Only the trim sea-caves shows it.",
+   "applies_to": {
+    "box": [
+     343,
+     194,
+     348,
+     205
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shakrami-way",
+   "text": "The way to the Maze of Shakrami is a cave, from (190.5, 182) to (180, 168), under mountains nobody reaches. The trim land takes the rock off it in the box (176.5, 167, 191, 182.3). The straight edges of that hole in the mountains are the edge of the box, no wall. The game map does not draw this way.",
+   "applies_to": {
+    "box": [
+     176,
+     166,
+     192,
+     183
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "sea-caves-flat-cut",
+   "text": "sea-caves is cut flat at -15 yalm, so all higher land is missing in it and its outline there is where the cut meets the rock. Take from it only the three ways and, if useful, the foot of the cliffs along the beaches; everything else comes from land.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "plants-removed",
+   "text": "The trim land drops all palms, trees and bushes, as their leaves hid ground people walk on. The lighthouse, the outpost and the rocks stay. For where trees stand, use the game map and the logging points of the brief, not the pictures.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "sea-edge-lines",
+   "text": "The wall lines along the outer, straight edge of the sea in the east and south, and those on the ridges in the west and north away from the floor, are where the data ends or lie on mountains nobody reaches. They are no edges of the floor.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423"
+   }
+  }
+ ]
+}
