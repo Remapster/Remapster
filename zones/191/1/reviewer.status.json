@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -173,6 +173,21 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "Akaden",
+   "at": "2026-12-24",
+   "why": "Akaden: the geysers carry players up, so the three one-way arrows there are wrong",
+   "new_remarks": [
+    "decorator:geyser-ways"
+   ],
+   "rounds": [],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -210,6 +225,11 @@
    "by": "reviewer",
    "at": "2026-12-24",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "Akaden",
+   "at": "2026-12-24",
+   "what": "loop 3 started: Akaden: the geysers carry players up, so the three one-way arrows there are wrong; first the decorator"
   }
  ]
 }
