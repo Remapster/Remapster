@@ -1,0 +1,328 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7371bf453138ee5412219adaa6471658f3730665",
+    "features.geojson": "dde3f6e4fae3995c569884f6206dc094724f1169",
+    "frame.json": "8655809118c3ac28af861026d6035e8a0e7809a7",
+    "trim.json": "f85f388475ce055ad588d774577a626237ac376b",
+    "walkable.geojson": "7263261e5ea0b5a5eb1744247de72903d131b5dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ring-gallery",
+   "text": "The ring gallery at 4 yalms round the furnace, its raised blocks at 6 and the wall walk at 13 to 14 round it. No way up from the hall is drawn because none was found: people walk under it, through three arches, to the corridor at -2. Its lines have full strength, as on the game map.",
+   "applies_to": {
+    "box": [
+     636,
+     935,
+     765,
+     1113
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "furnace",
+   "text": "wall-t5a8da is only the foot of the furnace. The floor runs on under it. The inner rings and the small square the game map draws in it are a landmark for the decorator; the traced line wall-t8cf05 in walls.svg gives the next ring.",
+   "applies_to": {
+    "box": [
+     656,
+     979,
+     754,
+     1069
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "arches",
+   "text": "The gallery's front is open at its three arches, near (755,992), (762,1024) and (755,1056). The arches are in the wall below the gallery's edge: they lead under it, not up to it.",
+   "applies_to": {
+    "box": [
+     740,
+     985,
+     766,
+     1063
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "doors-under-floor",
+   "text": "The terrace edge at 10 yalms and the hall wall under it are one line. It is open at the doors _6l3 and _6l2, 12 yalms below the terrace, so that the way into the two rooms shows. The block's edge over door _6l0 is open for the same reason.",
+   "applies_to": {
+    "box": [
+     665,
+     944,
+     836,
+     1104
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rooms-under-walks",
+   "text": "The outlines of rooms 293, 294, 301 and 302 in interiors hold the part that shows and follow the upper floor's edge there. The rest of each room is dashed, in walls-hidden: compose does not dash a room under a floor that is no room. What reach calls islands here are these rooms.",
+   "applies_to": {
+    "box": [
+     651,
+     906,
+     884,
+     1134
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "three-storeys",
+   "text": "Three storeys lie over each other: Cid's Lab at 10 (solid), the entrance hall at 0 (dashed under the lab and the walkways) and the sunken room 310 at -8 with its way down from the main hall (dashed).",
+   "applies_to": {
+    "box": [
+     856,
+     996,
+     1012,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gunpowder-room",
+   "text": "One open room; reach splits it at its narrow neck in the north.",
+   "applies_to": {
+    "box": [
+     923,
+     906,
+     987,
+     974
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "past-the-exit",
+   "text": "The exit z6l0 is at (1004,1024). Past it the game map draws the corridor to both its ends, so it is drawn whole on floor-L0 with its walls, not on context: there compose faded it into blots. It is open at its north and south ends, where the data ends.",
+   "applies_to": {
+    "box": [
+     1003,
+     921,
+     1038,
+     1127
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gold-buildings",
+   "text": "No outlines, by R-06: the three consulates and the Presidential Aide's Office, circles of about 43 px radius round (1101,921), (1203,921), (1101,1127) and (1203,1127); the President's Office, about 81 px round (1344,1024); the two Cannonries, about 23 px round (1452,909) and (1452,1139). The plain floor that sticks out past the outer wall belongs under the gold, and the doors there have no line on purpose.",
+   "applies_to": {
+    "box": [
+     1058,
+     878,
+     1480,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "cannon",
+   "text": "The great cannon and its brick casing are left out: a landmark, about (1037,1007) to (1132,1041). The floor runs on under it.",
+   "applies_to": {
+    "box": [
+     1036,
+     1005,
+     1134,
+     1043
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "hull",
+   "text": "The game map draws one long rounded line round the west half, about y 893 and y 1152, round to x 620. The data has no floor or wall there that it follows, so it is not in the drawing. If it is wanted, it is an outline of the whole building, for the decorator.",
+   "applies_to": {
+    "box": [
+     618,
+     890,
+     1012,
+     1155
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "lifts",
+   "text": "The two lifts, at (845,985) and (845,1063), run from the hall at -2 to the walkways at 10. They are open to the west below and to the east above.",
+   "applies_to": {
+    "box": [
+     834,
+     974,
+     884,
+     1074
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen, all left as plain floor: (883-898, 973-986) and its mirror (883-898, 1062-1075), under the walkways; (972-998, 973-998) and (972-998, 1050-1075), up to the deck; before the consulates (1089-1113, 950-967), (1191-1215, 950-967) and their mirrors at y 1081-1098; before the President's Office (1240-1272, 1006-1042); (1320-1342, 909-937) and (1320-1342, 1111-1139), up to the deck at 17; the ramps at the Cannonries.",
+   "applies_to": {
+    "box": [
+     883,
+     909,
+     1440,
+     1139
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "banner-walls",
+   "text": "The two short lines at x 1054 are free-standing banner walls, drawn because the game map draws them.",
+   "applies_to": {
+    "box": [
+     1050,
+     970,
+     1060,
+     1078
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pipes",
+   "text": "The circles at (806,934) and (806,1114) are big pipes with no floor inside. Smaller pipes come through the terraces near (858,934) and (845,1114); they are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     790,
+     918,
+     870,
+     1130
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7371bf453138ee5412219adaa6471658f3730665",
+    "features.geojson": "dde3f6e4fae3995c569884f6206dc094724f1169",
+    "frame.json": "8655809118c3ac28af861026d6035e8a0e7809a7",
+    "trim.json": "f85f388475ce055ad588d774577a626237ac376b",
+    "walkable.geojson": "7263261e5ea0b5a5eb1744247de72903d131b5dd"
+   },
+   "outputs": {
+    "drawing.svg": "0803f56501573a52c508cf1b1bbc6b2e323e79c5"
+   }
+  }
+ ]
+}
