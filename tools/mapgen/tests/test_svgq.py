@@ -395,7 +395,7 @@ class LabelTests(Folder):
             np.testing.assert_allclose(np.array(ours.exterior.coords), np.array(theirs.exterior.coords) * 4,
                                        atol=1e-6, err_msg=json.dumps(lab))
         exit_ = {'type': 'exit', 'anchor': {'map': [0, 0]}, 'label': {'text': {'key': 'zone.name', 'args': {'zone': 2}}}}
-        self.assertEqual(Q.label_layout(exit_)['lines'], ["Carpenter's Landing"])     # read from the addon's metadata
+        self.assertEqual(Q.label_layout(exit_)['lines'], ["Carpenters' Landing"])     # corrected (zone_names.json)
         root, names = Q.repo_root, dict(Q._NAMES)
         try:                                       # a sandbox: no repository, so the exit's text is unknown
             Q.repo_root, Q._NAMES = (lambda: None), {}

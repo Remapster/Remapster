@@ -481,6 +481,14 @@ class Texts(Zone):
         from tools.gatherers.cli import zone_name
         here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
         self.assertEqual([zone_name(here, z) for z in (173, 9, 172, 99999)], ['Korroloka Tunnel', "Pso'Xja", 'Zeruhn Mines', ''])
+        # what the addon's files misspell is corrected on our side, and zone.json has it so
+        with open(os.path.join(here, 'tools', 'gatherers', 'zone_names.json'), encoding='utf-8') as fh:
+            ours = json.load(fh)
+        for z, name in ours.items():
+            with open(os.path.join(here, 'zones', z, 'zone.json'), encoding='utf-8') as fh:
+                doc = json.load(fh)
+            self.assertEqual((zone_name(here, int(z)), doc['name']), (name, name))
+            self.assertLessEqual({m['name'] for m in doc['maps']}, {name, None})
         self.zone_says(1)
         with open(os.path.join(self.root, 'addons', 'remapster', 'metadata', 'world.json'), 'w') as fh:
             fh.write('{ "children": [\n  { "zone": 90, }, // Another\n  { "zone": 900, }, // Made-up Tunnel\n] }\n')
