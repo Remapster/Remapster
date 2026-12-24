@@ -394,6 +394,7 @@ dependencies = [
 name = "rm-preview"
 version = "0.1.0"
 dependencies = [
+ "png",
  "rm-core",
  "rm-raster",
 ]
@@ -402,9 +403,11 @@ dependencies = [
 name = "rm-raster"
 version = "0.1.0"
 dependencies = [
+ "png",
  "resvg",
  "rm-core",
  "ruzstd",
+ "serde_json",
 ]
 
 [[package]]
