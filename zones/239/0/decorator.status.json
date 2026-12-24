@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9a35db5ac210e1e34c28a8fc330e382fc2e60810",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "canal-arrow",
+   "text": "The exit to Toraimarai Canal lies at (965,468), where the passage bends. brief.md gives its direction as 135 degrees, south-west, and the arrow follows that, as F001 asked. The faint floor past it (floor-4) goes on south-east, as the texture map shows, so arrow and floor point different ways. An arrow to the south-east would lie on the ledge ledge-tad641.",
+   "applies_to": {
+    "box": [
+     940,
+     460,
+     995,
+     505
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "canal-passage-sides",
+   "text": "The dashed sides of the passage, wall-2 and wall-3, cut across its bends. In the texture map (inside trim) the west side runs straight from (1026,389) to about (952,471), and the lower part is a parallel way about 28 px wide. Small, and only if the drawing is changed there anyway.",
+   "applies_to": {
+    "box": [
+     950,
+     385,
+     1048,
+     500
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "sunk-walls",
+   "text": "The two faint lines from Heavens Tower south to the shore, at x 989 and 1059, are two low walls on the lake bed. The game map draws them. They are no bridge and no covered way, so they are thin, solid lines and have no floor. The game map bends them outwards at the tower; in the data they are straight.",
+   "applies_to": {
+    "box": [
+     980,
+     885,
+     1068,
+     1232
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "canal-label",
+   "text": "The game map does not name Toraimarai Canal. The name comes from exits.json. It has no room on the isle, so it stands west of the lake with a leader, which crosses the shore, the isle's edge and one ledge.",
+   "applies_to": {
+    "box": [
+     380,
+     395,
+     970,
+     480
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "residential-arch",
+   "text": "Left out: the half round and the line across the way at about (290,1664), which the game map draws for the gate arch. A line there would read as a closed way. The two ovals beside it are drawn: the street wall is their front, a thin line their back.",
+   "applies_to": {
+    "box": [
+     245,
+     1590,
+     315,
+     1740
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9a35db5ac210e1e34c28a8fc330e382fc2e60810",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   },
+   "outputs": {
+    "decor.svg": "911e1bfd9b894be9347c99b88b494f75df21872d",
+    "labels.json": "7332dda59a052733b3b0e2d3634b583cb4b07e63"
+   }
+  }
+ ]
+}
