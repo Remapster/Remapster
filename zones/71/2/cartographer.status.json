@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -243,6 +260,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-24"
+  },
+  {
+   "id": "pit-sand",
+   "text": "The middle of each pit is sand, drawn as natural ground; the stone border and the ramps round it are laid floor. The sand's edge is a change of ground with no drop to speak of (0.6 yalm), so it has no line, and the pits' walls stay built (F001).",
+   "applies_to": {
+    "box": [
+     877,
+     852,
+     1184,
+     1196
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
   }
  ],
  "pending": [
@@ -259,6 +295,21 @@
    },
    "outputs": {
     "drawing.svg": "7cf1bc1be5e27cce8f0beb9a555d7f6ef3421eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   },
+   "outputs": {
+    "drawing.svg": "3eca694fe6c3ab1537b97d2bf6568d20d6782e73"
    }
   }
  ]

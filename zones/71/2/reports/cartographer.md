@@ -1,6 +1,8 @@
-# Cartographer's report, map 71/2, round r0
+# Cartographer's report, map 71/2, round r1
 
-There were no remarks and no findings.
+## This round
+- F001, fixed: the sand in the four pits is natural ground, the stone border and ramps stay laid floor. Nothing else changed.
+- The brief changed only by the notes handed to the decorator; they ask nothing of the drawing.
 
 ## Drawn
 - Four squares of one shape, mirrored: pit with two gate ways, stands, bay of the machines, wooden stand, stairs, gallery round it.
@@ -15,6 +17,7 @@ There were no remarks and no findings.
 
 ## Checks
 - `svgq finish` reports loose ends: the feet and tops of the stairs' walls and the low ends of the wooden stands. They end in the open on purpose.
+- It reports 16 slivers: the 3 px of stone border beside the sand in the gate ways. They are the border's true width.
 - It reports islands: see `islands-meant` in the handoff.
 - It reports no line at the doors _jz7 and _jz8. All eight gates stand in dashed ways under the gallery, drawn at the passage's width (21 px); the doors are 14 px wide.
 
