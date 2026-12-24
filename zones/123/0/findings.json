@@ -1,0 +1,250 @@
+{
+ "format": "remapster-findings/2",
+ "map": "123/0",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T00:15Z",
+   "reviewed": {
+    "decor.svg": "00bc83fc83a6104ddd074b52925eb0b7cdeb3a91",
+    "drawing.svg": "c2409f742965ddd76193da9cab6038a3cfd4e0f5",
+    "labels.json": "6b5a786d58d8da623c688e4584dc32fb2a0aa651",
+    "map.svg": "8abddec50d3d44b6409624dc77968e2b7dcd1300"
+   },
+   "coverage": {
+    "F-5": "trees as on the game map; the west end of the unreached covered way is closed and light, clean",
+    "G-5": "Kazham exit open, its way past fades out, walls join it; clean",
+    "G-6": "valley walls whole, the unreached covered way stops at the shut gate; clean",
+    "I-5": "covered way leaves the clearing north-east, mouth open, trees clear of it; clean",
+    "J-5": "covered way ends closed as a dead end, foot of Mount Yuhtunga tapers; clean",
+    "I-6": "clearing whole, both covered ways open into it; the tiny reach island at the north mouth is a sliver between wall-38 and wall-114, not visible",
+    "H-6": "covered way under the clearing follows the tunnel; the open hole at (1013, 754) has no line",
+    "G-7": "valley's south mouth opens into the covered way, clearing walls join; clean",
+    "H-7": "three covered ways open into the clearing, one runs on under it; holes at (978, 916) and (974, 904) have no line",
+    "K-6": "both covered ways from Gemini Falls run clean, the eastern one ends closed as in the data",
+    "J-7": "west mouth open, ledge-21 follows the cliff with its shadow, small pool at its foot; clean",
+    "K-7": "falls, pools, ramp and the four covered ways at their places, mouths open; the pool's north side has no edge line",
+    "E-7": "maze part whole, east covered way opens; clean",
+    "F-7": "dead-end covered ways closed, mouths open, palm beside them; clean",
+    "E-8": "covered way reaches the valley, tunnel under it dashed, valley wall runs on over it as told; clean",
+    "F-8": "covered way between the two maze parts joins at both ends, trees and palms clear; clean",
+    "I-7": "basin, bridge and trunk as in the data; the opening from the basin to the way to Gemini Falls is there in 3D, so the cut-off reach reports is none; the loose ends of ledge-5 and wall-171 are where the ground slopes down",
+    "I-8": "two covered ways lead to the two Yhoator Jungle exits, both open; clean",
+    "J-8": "both arrows start past the roads' ends and point at the one shared label; clean",
+    "L-7": "river fades east, covered way beside it whole, trees as on the game map; clean",
+    "L-8": "pool and covered way at the south-east corner fit, mouth open; the missing terrace of K-8 reaches in here",
+    "K-8": "the lower ground is right, but the terrace the game map draws south of it is missing",
+    "D-8": "trees as on the game map, dead end of the tunnel closed at the valley corner; clean",
+    "D-9": "valley's west wall and the tunnel's end behind it fit the data; clean",
+    "E-9": "tunnels under the valley follow the data, ledge-15 and ledge-16 are the ramp's sides; six open holes have no line",
+    "H-8": "maze corner nobody reaches drawn lighter, trunks and covered ways fit, reach's islands are the insides of trunks; clean",
+    "H-9": "gully with its two ledges and trunks as in the data, covered ways open; clean",
+    "G-9": "maze ways open, bridge over the basin right; the basin's west rim has a gap where a trunk stands",
+    "G-8": "maze and basin fit, trunks closed, except the trunk at the basin's west end, which is not drawn; the free end of ledge-4 is where the ground slopes down",
+    "F-9": "covered ways join, the one from the basin runs under the maze wall as told; clean",
+    "E-10": "covered way to the next valley whole, river's end as on the game map; clean",
+    "F-10": "ledge-19 meets both walls, ramp and its tunnel come out at its foot; clean",
+    "G-10": "maze's south end and its covered ways open; clean",
+    "H-10": "covered way from the maze to the outpost valley whole; clean",
+    "G-11": "outpost, platform and ramp at their places; a cave behind ledge-20 is missing, and seven holes have no line",
+    "H-11": "tunnel runs on under wall-37 as in the data, maze part whole; clean",
+    "I-10": "covered way to the exit whole, trees clear of it; clean",
+    "I-11": "way north and way east leave the maze part open; clean",
+    "E-11": "river and covered way side by side without crossing, both as on the game map or in the data; clean",
+    "F-11": "pools, cliffs and mouths fit; the north-west corner of the northern pool has no edge line; the Hidden Valley leader ends on the valley's floor and crosses only wall-33",
+    "E-12": "covered loop whole; the trees of the game map are thin here",
+    "F-12": "covered way ends closed as in the data; the wood south of Hidden Valley is missing",
+    "H-12": "maze's south part and the covered way into it fit, trees clear; clean",
+    "I-12": "way out of the maze part north open, trees as on the game map; clean"
+   },
+   "summary": "The ways, exits, covered ways, walls and names are right, and a player who knows the game map finds their way at once. Missing are the terrace south of Gemini Falls, a cave behind the cliff at the outpost valley, and the lines round the open holes over the tunnels. The rest are blemishes."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-6/b2",
+   "box": [
+    1008,
+    749,
+    1018,
+    759
+   ],
+   "ids": [
+    "floor-57",
+    "floor-56"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Open holes in the ground over the tunnels have no line",
+   "text": "At (1013, 754) the ground has an open hole about 6 px wide that falls about 11 yalms into the tunnel under it (surface trim: ground about 0, inside -11.2; a 3D view shows the rocky hole). The map shows unbroken ground there. The walkable floor of level 1 has the same kind of hole, 16 to 37 square yalms each, at: H-7 (978, 916), (974, 904); E-8/E-9 (597, 1074), (587, 1102), (616, 1138), (628, 1134), (620, 1170), (631, 1166); G-10/G-11 (939, 1390), (914, 1396), (910, 1384), (942, 1416), (946, 1428), and (878, 1387), (882, 1400) over the cave behind ledge-20. They are over the 9 square yalms under which a hole is left out (W-08), and each is a drop people cannot walk up (W-05). Right: a small closed ledge round each hole, on the edge of the hole in walkable.geojson, with the tunnel's dashed sides left as they are. Where two holes lie within a few px of each other, look at both in 3D first: some may be one opening.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "K-7/c1",
+   "box": [
+    1412,
+    842,
+    1440,
+    856
+   ],
+   "ids": [
+    "water.gemini",
+    "water.gemini.edge",
+    "water.hidden-north",
+    "water.hidden-north.edge"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The big pool at Gemini Falls has no edge along its north side",
+   "text": "From (1414, 853) over (1431, 846) to (1437, 850) the water meets the floor with no line, while its west and south sides have one. The shape water.gemini runs on under the floor there (to (1433, 842)), so the floor covers its edge line. Right: the edge follows the hole in the floor, at about (1414, 853), (1431, 846), (1437, 850), so the thin line shows all round the pool. The same at Hidden Valley: water.hidden-north has no edge at its north-west corner, from about (711, 1392) to (718, 1385). Also in: F-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "K-8/c2",
+   "box": [
+    1417,
+    998,
+    1495,
+    1043
+   ],
+   "ids": [
+    "wall-46"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The terrace south of Gemini Falls is not drawn",
+   "text": "The game map draws the Gemini Falls area on to about y 1042, with a line across it at about y 1000 and a round part south of that line. Our map stops at wall-46, about y 1014. The data has floor there: the brief's warning lists 3622 square yalms at (1417, 998) to (1495, 1043), height -5 to 3, that no path reaches, and a 3D view from (1450, 985), yaw 180, pitch -35, height 25 shows flat grass on top of the cliff, with a bank round it. Both trims have it cut away, so the height map is empty there. Right: a part nobody can reach (F-03), as was done for the maze corner in H-8: plain ground with its own outline marked data-unreached, reaching to about y 1042, shaped after the game map and the 3D view. wall-46 stays as the cliff between the two at full strength. Also in: L-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "G-9/a1",
+   "box": [
+    815,
+    1086,
+    826,
+    1103
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The trunk at the west end of the G-8 basin is not drawn",
+   "text": "ledge-1 ends at (819, 1091) and ledge-2 starts at (821, 1097), and the rim of the basin stands open between them, though the ground falls about 10 yalms there. Both trims and walkable.geojson have a giant trunk on that spot, a hole of about 46 square yalms at (816, 1088) to (823, 1098). Every other trunk of the maze has its ring. Right: a closed ring like wall-76 round the hole, with ledge-1 and ledge-2 ending on it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "surveyor",
+   "cell": "G-11/a2",
+   "box": [
+    850,
+    1376,
+    893,
+    1427
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cave behind the cliff at the outpost valley shows in neither trim",
+   "text": "The brief's warning lists 925 square yalms at (850, 1376) to (893, 1427), height -14 to -9, that no path reaches. It is a cave under the outpost valley. Seen in 3D from the low ground at (830, 1388), yaw 90, height -12, its mouth opens in the cliff at about (854, 1393), a few yalms above the low ground; from (866, 1392), height -11, the cave runs on to the east. Two open holes in the valley floor lead down into it, at (878, 1387) and (882, 1400), and both trims show only its floor through them. The map shows nothing of it. Right: the tunnels trim takes off the open ground over this box too, so that the cartographer can draw the cave as a covered way under the ground, with its mouth at ledge-20.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "F-12/a2",
+   "box": [
+    655,
+    1470,
+    790,
+    1560
+   ],
+   "ids": [
+    "canopy-135",
+    "hidden-valley"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The wood south of Hidden Valley is almost bare",
+   "text": "The game map has a dense group of trees south of Hidden Valley, at about (604, 1470) to (834, 1564). Our map has only canopy-135 at its west end and three trees at its east end; the middle is empty. Right: a few more trees where the covered ways leave room, such as about (715, 1545) and (760, 1510), clear of the dashed lines. If a tree and the leader of Hidden Valley get in each other's way, the leader moves. Also in: E-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "00bc83fc83a6104ddd074b52925eb0b7cdeb3a91",
+      "drawing.svg": "c2409f742965ddd76193da9cab6038a3cfd4e0f5",
+      "labels.json": "6b5a786d58d8da623c688e4584dc32fb2a0aa651",
+      "map.svg": "8abddec50d3d44b6409624dc77968e2b7dcd1300"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-6/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Open holes in the ground over the tunnels have no line"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "K-7/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The big pool at Gemini Falls has no edge along its north side"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-8/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The terrace south of Gemini Falls is not drawn"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-9/a1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The trunk at the west end of the G-8 basin is not drawn"
+      },
+      {
+       "id": "F005",
+       "role": "surveyor",
+       "cell": "G-11/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The cave behind the cliff at the outpost valley shows in neither trim"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "F-12/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The wood south of Hidden Valley is almost bare"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 3 medium, 3 low, sent back from the surveyor"
+  }
+ ]
+}
