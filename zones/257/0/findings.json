@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "257/0",
- "next_id": 17,
+ "next_id": 18,
  "rounds": [
   {
    "loop": 1,
@@ -321,6 +321,81 @@
     "H-14": "The coast runs on south-east without a break. Clean."
    },
    "summary": "Every way people walk is open and drawn where the data has it, and all three exits are open; names and gold buildings of the game map are there. Two things mislead: the closed castle gate across the esplanade is missing, so the unreachable castle road reads as a way on, and four lawns people walk on are filled as if they were not floor. The names of the library and the auction house stand against the wrong gold building. The rest is small."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-24T05:11Z",
+   "reviewed": {
+    "decor.svg": "b142fb075e555a5a09bf873ca26135cbb717e9af",
+    "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781",
+    "labels.json": "ad9d1d12e7cd381da9aae8d384ee6959576b65bc",
+    "map.svg": "ffef84ddfce5648aa9e6d0e11b71057d8de9fe79"
+   },
+   "coverage": {
+    "K-4": "The aqueduct's closed end, as before. Clean.",
+    "L-4": "The aqueduct's bend round its dome, as before. Clean.",
+    "K-5": "Aqueduct into the square tower, as before. Clean.",
+    "L-5": "The castle road now steps back like the aqueduct beside it; its bend is whole.",
+    "M-4": "The aqueduct's eastern end, as before. Clean.",
+    "N-4": "The aqueduct fades out, as before. Clean.",
+    "M-5": "The castle road's north side, both lines at half opacity now. Clean.",
+    "N-5": "The road's corner joins at half opacity. Clean.",
+    "K-6": "The aqueduct below its tower, as before. Clean.",
+    "L-6": "Aqueduct and castle road have the same faint lines now, with a clear strip between. Clean.",
+    "K-7": "The houses' back edge still makes a dark knot on the aqueduct at (1451,876): F014. The rest is clean.",
+    "L-7": "Aqueduct and road side by side, both stepped back. Clean.",
+    "N-6": "The castle road's eastern leg at half opacity, sides whole. Clean.",
+    "N-7": "The same leg further south. Clean.",
+    "E-7": "Quay wall and the coalition's name, as before. Clean.",
+    "F-7": "The way to Rala Waterways, as before: its arrow touches the dashed sides of a 14 px way, which is fine. Clean.",
+    "E-8": "Bridge head and north tower, as before. Clean.",
+    "F-8": "The coalition's lawn is an outline on street floor now. Clean.",
+    "G-7": "Lanes and coalition hall, as before. Clean.",
+    "H-7": "The café's name beside its building, as before. Clean.",
+    "G-8": "The square's lawn is an outline on street floor; only the planter round the fountain is paper, as in the data.",
+    "H-8": "The fountain's planter follows the hole in the walkable floor, but its east side lies 1 px beside the lawn's: raised, low.",
+    "I-7": "The ramp's head is open and clean; notched tone steps (F007) and the shadow on the aqueduct (F012) are as they were.",
+    "J-7": "Item shop, side walk and garden, as before. Clean.",
+    "I-8": "Tower, bay and ramp, as before; the tone steps (F007) and the shadow (F012) are still there.",
+    "J-8": "Houses between ramp and garden lane, as before. The tone edge near y 1014 on the ramp belongs to F007.",
+    "K-8": "Houses and aqueduct, as before. Clean.",
+    "L-8": "Castle road at half opacity; where the terrace's line meets it at (1578,988) there is a dark knot more: F014.",
+    "K-9": "The gate stands across the esplanade and joins its north wall; the street's name keeps west of it. Dark knots at the aqueduct's foot: F014.",
+    "L-9": "The forecourt behind the gate steps back and no longer reads as a way on. Knots at (1518,1117), (1530,1117) and (1578,1117): F014.",
+    "M-8": "The terrace beside the castle road, now as faint as the road. Clean.",
+    "M-9": "The terrace's foot and the castle's name, as before. Clean.",
+    "N-8": "The castle road turns east at half opacity, floor without a seam. Clean.",
+    "O-8": "Road and sides fade out together. Clean.",
+    "E-9": "South tower and quay wall, as before. Clean.",
+    "F-9": "The Scouts' lawn is an outline on street floor now; hall and leader as before. Clean.",
+    "F-10": "The library's name now has a leader that ends on the gold. Clean.",
+    "G-9": "Block with basins, lawn corner without a fill. Clean.",
+    "H-9": "Court and street under the aqueduct, as before. Clean.",
+    "G-10": "One house line beside the library is gone to make room for its leader; nothing is lost for finding the way. Clean.",
+    "H-10": "Lane and auction house, as before. Clean.",
+    "I-9": "The ramp's foot opens west under the aqueduct, as before. The shadow on the aqueduct is still there: F012.",
+    "J-9": "The street's name is two types smaller now, but still reads well and lies clear of walls, grid line and gate; a larger type does not fit there. Clean.",
+    "I-10": "Aqueduct and first cross arch, as before, with the dark knots of F014.",
+    "J-10": "Basins and garden ways, as before. Clean.",
+    "K-10": "The gate joins the south wall too; west of it all is as before. Clean.",
+    "L-10": "The forecourt's south wall is faint now, as nobody gets there; it meets the town's edge. Clean.",
+    "K-11": "The octagon is an outline on walked floor. Clean.",
+    "L-11": "The town's edge, as before. Clean.",
+    "F-11": "A straight leader ties the library's name to its circle and crosses nothing else. Clean.",
+    "F-12": "Sea and the town's edge, as before. Clean.",
+    "G-11": "The Mog House building and the library's name, which its leader now ties to the circle. Clean.",
+    "H-11": "The auction house's name has a leader that ends on its gold and crosses its lower edge only. Clean.",
+    "G-12": "The blue arrow, as before. Clean.",
+    "H-12": "Town edge and turned tower, as before. Clean.",
+    "I-11": "Second cross arch, as before, with the dark knots of F014.",
+    "J-11": "The octagon shows the walked floor and only its small middle is paper; the house line ends on the pavilion's wall. Clean.",
+    "I-12": "Turned tower and aqueduct, as before. Clean.",
+    "J-12": "South tower and town edge, as before. Clean.",
+    "K-12": "Town corner and aqueduct, as before. Clean.",
+    "L-12": "The aqueduct fades out, as before. Clean."
+   },
+   "summary": "The map is ready for the editors. The castle gate now closes the esplanade and the road behind it steps back, the lawns show the floor people walk on, and every name is tied to its own building. What is left is low: one doubled line at the fountain for the decorator, and tone, shadow and line joins for compose."
   }
  ],
  "findings": [
@@ -719,6 +794,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so in this drawing, in part. On both lanes of the ramp the tone changes along a notched, slanted edge: at (1141 to 1197, 937), near y 1050 on the west lane and near y 1014 on the east one. Each change of shade should be one straight line across the lane. The aqueducts at 32 yalm still have the plain tone of the street at 0. The portico is no longer a point, as the gold shop covers it."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the tone on both lanes of the ramp still changes along notched, slanted edges near y 937, 1014 and 1050, and the aqueducts at 32 yalm still have the plain tone of the street at 0."
     }
    ]
   },
@@ -839,7 +921,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The castle gate across the esplanade is not drawn",
@@ -863,6 +945,13 @@
       "wall-13",
       "wall-18"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-44 stands across the esplanade at x 1443 and joins the walls on both sides. The gateway between the posts is open in the models, but the walkable floor stops there over the whole width, so a wall without an opening is right. The street's name keeps west of it."
     }
    ]
   },
@@ -882,7 +971,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The road to the castle is drawn as strongly as the streets people walk",
@@ -907,6 +996,13 @@
       "wall-45",
       "wall-46"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The forecourt and the whole castle road have lines at half opacity, like the aqueducts; course and floor are as they were."
     }
    ]
   },
@@ -939,6 +1035,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the soft shadow still lies on the aqueduct, west of x 1141 from about y 860 to 1165, though the ramp east of it is the lower side."
     }
    ]
   },
@@ -960,7 +1063,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Four lawns in paper colour hide floor people walk on",
@@ -987,6 +1090,13 @@
       "fountain-planter",
       "garden.octagon-middle"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four outlines are without a fill and the walked floor shows inside. Paper is left only on the planter round the fountain and the small middle of the octagon, where the walkable floor has holes."
     }
    ]
   },
@@ -1023,6 +1133,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged at the cross arches and the aqueducts. The castle road's faint lines add more knots, at (1530,1117), (1578,988), (1578,1117) and (1578,1230)."
     }
    ]
   },
@@ -1041,7 +1158,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "A house line ends free beside the pavilion's corner",
@@ -1063,6 +1180,13 @@
      "changed": [
       "houses.tail"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The line runs on to x 1312 and ends on the pavilion's wall."
     }
    ]
   },
@@ -1082,7 +1206,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The names of the library and the auction house read as names of the Mog House building",
@@ -1106,6 +1230,44 @@
       "shop.auction",
       "houses.library"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each name has a short, straight leader that ends on the gold of its own building and crosses only that building's edge. Neither reads as the Mog House building's name any more."
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "role": "decorator",
+   "cell": "H-8/a3",
+   "box": [
+    974,
+    1034,
+    982,
+    1071
+   ],
+   "ids": [
+    "fountain-planter",
+    "lawn.square"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The planter's east side doubles the lawn's line",
+   "text": "fountain-planter runs down x 977 from y 1037 to 1068, 1 px beside the east side of lawn.square at x 978. The two lines lie over each other and make one that is thicker than the rest of the outline there. Right: both share x 978, so that one even line is left.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
