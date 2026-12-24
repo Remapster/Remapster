@@ -69,7 +69,7 @@ from lxml import etree
 from PIL import Image, ImageDraw
 from scipy import ndimage
 from shapely.geometry import LineString, Point, Polygon, box
-from shapely.ops import nearest_points
+from shapely.ops import nearest_points, substring
 
 from . import draw as D
 from . import imgio
@@ -136,7 +136,9 @@ BANK_CORNER, BANK_LONE = 6.0, 50.0       # at a right angle, or over a cut corne
 BANK_REST = 10.0                         # map units: what is shorter than this between banks, or at their end, belongs to them
 SEA_GAP, SEA_PART = 8.0, 1024.0          # map units, and their square (a grid cell): so far a bridge parts the sea, and so large is what it parts
 TREADS = 6.5, 16.0        # px of the 2048 map: two treads of a flight this far apart get a line between them; the guide says 4 to 6
-TREAD_TURN = 25.0         # degrees: how far neighbouring treads may be turned to one another
+TREAD_TURN = 35.0         # degrees: how far neighbouring treads may be turned to one another
+INDOORS = 0.75            # map units (3 px): a flight that comes out of its room no farther lies in it
+UNDER = 6.0               # map units (24 px): how far a wall under a bridge is drawn on to where it goes on beyond
 LAND_NEAR = 1.5           # map units (6 px): gaps in the outline of the land that count as shut
 COAST_RIM = 4.0           # map units (16 px): water that comes this near the outer line of the grid has a coast, no bank
 SEA_GRID = 1024           # px: the grid of the sea's fades, which are wide and soft
@@ -147,12 +149,15 @@ ROOM_EDGE = 0.25          # map units: a lower room's wall this close to the edg
 LABEL_GRID = 1024         # px: the picture of what lies under the labels
 PAPER_NEAR = 3            # levels of luminance of 255: ground this little darker than the paper counts as paper
 HALO_GRID = 2048          # px: the mask of the paper round the symbols
-HOME_NEAR = 6.0           # yalm: a way that starts this near an exit to the Residential Area is its way (style guide E-07)
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_GRID = 1024         # px: the grid of the smooth tone in the open
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
 PREVIEW_PX = 4096         # px: a preview's picture, and the most its shading is worked out at (a large field's is 8192)
-HIDDEN_DASH = {'stroke-dasharray': '1 1.5', 'stroke-opacity': '0.8'}   # square caps add 0.75 to each dash
+HIDDEN_OPACITY = '0.8'     # of the walls under a bridge
+COVERED_OPACITY = '0.75'   # of the sides of a covered way past an exit, as the lower room's (style guide E-04, R-04)
+WAY_SNAP = 2.5             # map units (10 px): the side of a way past an exit goes on from the end of a wall this near
+WAY_BLEND = 6.0            # map units: over this length it moves over to where that wall ends
+HAND_HEAD = 5.0            # map units: a hand-drawn arrowhead is no longer than this
 
 
 def load_tokens(repo='.'):
@@ -1332,7 +1337,22 @@ def place_drawing(root, drawing, tokens, walls_by_level, lines):
             if el.getparent() is not None and any(a.get('id') == 'walls-hidden' for a in el.iterancestors()):
                 continue
             place_wall(root, el, k, [ln for key, ln in lines.items() if key[0] == id(el)], tokens)
-    by_id(root, 'walls.gen.hidden').attrib.update(HIDDEN_DASH)
+    hidden = by_id(root, 'walls.gen.hidden')
+    ink = shapely.union_all([ln for _, lns in drawing.lines('walls') for ln in lns]).buffer(0.3) if len(hidden) else Polygon()       # to just inside their strokes
+    for el in list(hidden):
+        el.set('stroke-opacity', HIDDEN_OPACITY)
+        laid = SR.lines_of(SR.element_rings(el, 24))
+        if any(ln.is_closed for ln in laid):
+            continue
+        parts = [p for ln in laid for p in between(ln, ink, tokens['dashes']['solid_px'] / tokens['units']['px_per_map_unit'])]
+        if parts:
+            redraw(el, D.lines_d(parts), el.get('class'))
+        else:
+            hidden.remove(el)
+    for el in drawing.groups.get('walls-covered', []):       # the line of a natural wall, its middle, can be dashed; its outline cannot
+        mine = [ln for key, ln in lines.items() if key[0] == id(el)]
+        d = ' '.join('M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in (ln.pts if ln.middle is None else ln.middle)) for ln in mine)
+        hidden.append(fragment(f'<path id={quoteattr(el.get("id"))} class={quoteattr(el.get("class"))} stroke-opacity="{COVERED_OPACITY}" d="{d}"/>')[0])
     ctx = by_id(root, 'terrain.gen.context')
     if len(ctx):                               # the way on past the exits, faint (fills.context); its sides are not
         fills = etree.Element(f'{SVG}g', id='context.fills', opacity=str(tokens['fills'].get('context', {}).get('opacity', 1)))
@@ -1534,30 +1554,6 @@ def halo(root, tokens, labels=(), hidden=()):
     return len(uses)
 
 
-def home_sides(sides, drawing, bundle, frame, tokens):
-    """The sides of the ways to the Residential Area out of `sides` (`ways`), as SVG: as thick as the wall they join
-    (style guide E-07). ([the other sides], text)."""
-    try:
-        homes = [f['geometry'] for f in bundle.read_features('geometry', 'features.geojson')
-                 if f['properties'].get('role') == 'residential'] if sides else []
-    except FileNotFoundError:
-        homes = []
-    walls = [(cls_of(el), ln) for el, lns in drawing.lines('walls') for ln in lns
-             if {'rm-m-wall', 'rm-m-wall_built'} & set(cls_of(el))]
-    if not homes or not walls:
-        return sides, ''
-    near, rest, out = shapely.union_all(homes).buffer(HOME_NEAR * frame['s']), [], []
-    for ln in sides:
-        if not ln.intersects(near):
-            rest.append(ln)
-            continue
-        built = 'rm-m-wall_built' in min(walls, key=lambda w: w[1].distance(ln))[0]
-        name = f'context.home.{len(out)}'
-        out.append(D.path(name, 'rm-m-wall_built', D.lines_d([ln])) if built else
-                   D.band(name, D.wobble_d(list(ln.coords), tokens, D.wobble_seed(frame, name))))
-    return rest, ''.join(out)
-
-
 def fade_unreached(root, tokens):
     """The lines round what nobody can reach (`data-unreached` on a piece or a shape), at `unreached.opacity` of their
     own (style guide F-03, S-02). The floor inside keeps its colour. How many."""
@@ -1707,32 +1703,156 @@ def land_edges(decor, floor, drawing, coast):
     return out
 
 
+def tread_lines(decor):
+    """[(element, LineString)] of the decor's stairs, one for each tread."""
+    return [(el, ln) for top in decor.get('stairs', []) for el in top.iter() if isinstance(el.tag, str)
+            and etree.QName(el).localname in SR.SHAPES for ln in SR.lines_of(SR.element_rings(el))
+            if not ln.is_closed and not any(a.get('transform') for a in (el, *el.iterancestors()))]
+
+
+def neighbours(a, b):
+    """(how far two treads lie apart, the second one turned to run like the first) when they can be neighbours in a flight,
+    else None. Bent ones count by what lies between them along their length, not by their ends."""
+    even = lambda ln: np.array([ln.interpolate(i / 8, normalized=True).coords[0] for i in range(9)])
+    p, q = even(a), even(b)
+    if (q[-1] - q[0]) @ (p[-1] - p[0]) < 0:
+        b, q = b.reverse(), q[::-1]
+    u, v = J._unit(p[-1] - p[0]), J._unit(q[-1] - q[0])
+    off = float(np.median(np.r_[shapely.distance(shapely.points(p), b), shapely.distance(shapely.points(q), a)]))
+    if off > TREADS[1] / 4 or u @ v < math.cos(math.radians(TREAD_TURN)) \
+            or abs((q - p).mean(0) @ u) >= min(a.length, b.length) / 2:
+        return None
+    return off, b
+
+
+def bends(line):
+    """Where a line bends: [(point, turn in degrees, share of the way along it)]."""
+    p = np.array(line.simplify(0.02).coords)
+    d = np.diff(p, axis=0)
+    a = np.degrees(np.arctan2(d[:, 1], d[:, 0]))
+    at = np.r_[0, np.cumsum(np.hypot(*d.T))]
+    return [(p[i], (a[i] - a[i - 1] + 180) % 360 - 180, at[i] / at[-1]) for i in range(1, len(p) - 1)]
+
+
+def halfway(a, b):
+    """The line in the middle between two treads that run the same way, bend for bend: a bend of one goes with the bend of
+    the other that turns alike and lies near, and the new line bends halfway between the two, so it is as far from both
+    along its whole length, at the corners too. A bend with no such partner goes with the nearest point of the other."""
+    one, two = bends(a), bends(b)
+    far = 3 * max(np.median([b.distance(Point(p)) for p, _, _ in one] or [0]), np.median([a.distance(Point(p)) for p, _, _ in two] or [0]), 0.5)
+    pairs, last = [], 0
+    for p, turn, m in one:
+        near = [(math.dist(p, q), n) for n, (q, t, _) in enumerate(two[last:], last) if abs(t - turn) < 30 and math.dist(p, q) <= far]
+        if near:
+            _, n = min(near)
+            pairs.append((m, two[n][2], p, two[n][0]))
+            last = n + 1
+    met = [(x, y) for x, y, _, _ in pairs]
+    for mine, other, flip in ((one, b, False), (two, a, True)):
+        for p, _, m in mine:
+            if all(abs(m - pair[flip]) > 1e-9 for pair in met):
+                share = other.project(Point(p), normalized=True)
+                q = np.array(other.interpolate(share, normalized=True).coords[0])
+                pairs.append((share, m, q, p) if flip else (m, share, p, q))
+    pairs.sort(key=lambda r: r[0] + r[1])
+    kept = []                                     # both go forward: what would step back is left out
+    for r in pairs:
+        if not kept or r[0] >= kept[-1][0] and r[1] >= kept[-1][1]:
+            kept.append(r)
+    ends = [[np.array(ln.coords[i]) for ln in (a, b)] for i in (0, -1)]
+    pts = [(p + q) / 2 for p, q in [ends[0], *((p, q) for _, _, p, q in kept), ends[1]]]
+    return LineString(pts).simplify(0.02)
+
+
 def close_treads(decor):
     """Draws a line halfway between neighbouring treads of a flight that are farther apart than the style guide says
     (F-08; `TREADS`), as in decor from before 2026-12-23. How many."""
-    treads = [(el, ln) for top in decor.get('stairs', []) for el in top.iter() if isinstance(el.tag, str)
-              and etree.QName(el).localname in SR.SHAPES for ln in SR.lines_of(SR.element_rings(el))
-              if not ln.is_closed and not any(a.get('transform') for a in (el, *el.iterancestors()))]
-    even = lambda ln: np.array([ln.interpolate(i / 8, normalized=True).coords[0] for i in range(9)])
-    pts, pairs = [even(ln) for _, ln in treads], {}
-    for i, a in enumerate(pts):
-        for j in range(i + 1, len(pts)):
-            b = pts[j] if (pts[j][-1] - pts[j][0]) @ (a[-1] - a[0]) >= 0 else pts[j][::-1]
-            u, v = J._unit(a[-1] - a[0]), J._unit(b[-1] - b[0])
-            way = (b - a).mean(0)
-            off = abs(way @ np.array([-u[1], u[0]]))             # px across the treads, and how far one has slid along them
-            if TREADS[0] / 4 <= off <= TREADS[1] / 4 and u @ v >= math.cos(math.radians(TREAD_TURN)) \
-                    and abs(way @ u) < min(treads[i][1].length, treads[j][1].length) / 2:
-                pairs[i, j] = (a + b) / 2
+    treads, pairs = tread_lines(decor), {}
+    for i, (_, a) in enumerate(treads):
+        for j in range(i + 1, len(treads)):
+            if a.distance(treads[j][1]) <= TREADS[1] / 4:
+                got = neighbours(a, treads[j][1])
+                if got and got[0] >= TREADS[0] / 4:
+                    pairs[i, j] = halfway(a, got[1])
     n = 0
-    for (i, j), mid in pairs.items():
-        line = LineString(mid)
-        if any(LineString(p).distance(line.interpolate(0.5, normalized=True)) < TREADS[0] / 8 for p in pts):
+    for (i, j), line in pairs.items():
+        if any(ln.distance(line.interpolate(0.5, normalized=True)) < TREADS[0] / 8 for _, ln in treads):
             continue                              # another tread lies between the two
         el = treads[i][0]
-        new = etree.Element(f'{SVG}path', id=f'{el.get("id") or "tread"}.half{n}', d=D.lines_d([line if len(treads[i][1].coords) > 2 or len(treads[j][1].coords) > 2 else LineString([mid[0], mid[-1]])]))
+        new = etree.Element(f'{SVG}path', id=f'{el.get("id") or "tread"}.half{n}', d=D.lines_d([line]))
         new.set('class', 'rm-m-stair')
         put_after(decor['stairs'], el, new)
+        n += 1
+    return n
+
+
+def indoor_stairs(drawing, decor):
+    """Takes out the flights that lie wholly in one room or building (style guide F-08): one that leads in or out stays.
+    How many treads."""
+    shapes = lambda els: [sub for el in els for sub in el.iter() if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES]
+    homes = [room_area(el) for el in shapes(drawing.groups.get('interiors', []))]
+    homes += [SR.area_of([r for r in SR.element_rings(el) if r[1]], True)
+              for el in shapes(drawing.groups.get('buildings', [])) + [e for e in shapes(decor.get('landmarks', [])) if 'rm-f-building' in cls_of(e)]]
+    homes = [h.buffer(INDOORS) for h in homes if h.area]
+    treads = tread_lines(decor)
+    if not homes or not treads:
+        return 0
+    flight = list(range(len(treads)))             # of each tread, the lowest number of its flight
+    for i, (_, a) in enumerate(treads):
+        for j in range(i):
+            if flight[i] != flight[j] and a.distance(treads[j][1]) <= TREADS[1] / 4 and neighbours(a, treads[j][1]):
+                lo, hi = sorted((flight[i], flight[j]))
+                flight = [lo if f == hi else f for f in flight]
+    gone = set()
+    for f in set(flight):
+        mine = [n for n, g in enumerate(flight) if g == f]
+        whole = shapely.union_all([treads[n][1] for n in mine])
+        if any(h.covers(whole) for h in homes):
+            gone |= set(mine)
+    for el in {id(el): el for n, (el, _) in enumerate(treads) if n in gone}.values():
+        left = [ln for n, (e, ln) in enumerate(treads) if e is el and n not in gone]
+        if left:
+            redraw(el, D.lines_d(left), el.get('class'))
+        else:
+            drop(decor['stairs'], el)
+    return len(gone)
+
+
+def drop(tops, el):
+    """Takes out `el`, which is one of the elements `tops` of a group or inside one."""
+    if any(top is el for top in tops):
+        tops[:] = [top for top in tops if top is not el]
+    elif el.getparent() is not None:
+        el.getparent().remove(el)
+
+
+def hand_arrows(decor):
+    """Gives an arrow the decorator drew by hand, for a second exit of one label say, the head of every exit's arrow (style
+    guide E-05): a small filled triangle in the labels' ink at the end of a leader. How many."""
+    items = [el for top in decor.get('decorations', []) for el in top.iter() if isinstance(el.tag, str)
+             and etree.QName(el).localname in SR.SHAPES and not any(a.get('transform') for a in (el, *el.iterancestors()))]
+    shafts = [(el, ln) for el in items if 'rm-m-leader' in cls_of(el) for ln in SR.lines_of(SR.element_rings(el))[:1] if not ln.is_closed]
+    n = 0
+    for el in items:
+        rings = SR.element_rings(el)
+        pts = np.array(rings[0][0]) if len(rings) == 1 and rings[0][1] and cls_of(el) == ['rm-f-label'] else np.zeros((0, 2))
+        pts = pts[:-1] if len(pts) > 1 and (pts[0] == pts[-1]).all() else pts
+        if len(pts) not in (3, 4) or max(np.ptp(pts, axis=0)) > HAND_HEAD:
+            continue
+        near = [(ln.distance(Polygon(pts)), side, shaft, ln) for shaft, ln in shafts for side in (0, 1)
+                if Point(ln.coords[-side]).distance(Polygon(pts)) < 0.5]
+        if not near:
+            continue
+        _, side, shaft, ln = min(near, key=lambda r: r[0])
+        line = np.array(ln.coords)[::-1] if not side else np.array(ln.coords)          # toward the head
+        u = J._unit(line[-1] - line[-2])
+        tip = pts[np.argmax((pts - line[-1]) @ u)]
+        long = ln.length + math.dist(tip, line[-1])
+        head, at = D.arrow_head(*tip, *u, min(1.0, long / (D.HEAD[0] + 1)))
+        while len(line) > 2 and (line[-2] - at) @ u > 0:
+            line = line[:-1]
+        redraw(el, head, 'rm-f-label')
+        redraw(shaft, D.lines_d([LineString([*line[:-1], at])]), shaft.get('class'))
         n += 1
     return n
 
@@ -1852,16 +1972,16 @@ WAY_GRID = 2048              # px: the grid the ways past the exits are measured
 
 
 def ways(drawing, floor, walls, frame, tokens):
-    """The ways past the exits (the `context` shapes that go on from the floor): (their sides as lines, where no wall
-    is drawn along them; [(window, greys)] of the masks that fade each out at its far end). The far end is the farthest
-    from the floor along the way, so it may bend; the fade takes the last `fills.context.fade_px` px of the 2048 map,
-    or half of a shorter way."""
-    near = max(0.5 * frame['s'], LINE_NEAR)
+    """The ways past the exits (the `context` shapes that go on from the floor): ([(polygon, its elements)], their sides as
+    [(line from the exit outward, number of its way)], where no wall is drawn along them, [(window, greys)] of the masks
+    that fade each out at its far end). The far end is the farthest from the floor along the way, so it may bend; the
+    fade takes the last `fills.context.fade_px` px of the 2048 map, or half of a shorter way."""
+    near = way_near(frame)
     drawn = shapely.union_all(walls).buffer(near) if walls else Polygon()
-    ground, sides, fades = floor.buffer(near), [], []
-    shapes = [SR.area_of([r for r in SR.element_rings(sub) if r[1]], True) for el in drawing.groups.get('context', [])
+    ground, found, sides, fades = floor.buffer(near), [], [], []
+    shapes = [(sub, SR.area_of([r for r in SR.element_rings(sub) if r[1]], True)) for el in drawing.groups.get('context', [])
               for sub in el.iter() if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES]
-    for way in polygons(shapely.union_all(shapes)) if shapes else ():
+    for way in polygons(shapely.union_all([g for _, g in shapes])) if shapes else ():
         if way.disjoint(ground) or way.difference(ground).area < near * WAY_LEAST:
             continue
         win = geom_window(way, WAY_GRID, int(WAY_RIM * WAY_GRID / 512) + 1)
@@ -1876,6 +1996,7 @@ def ways(drawing, floor, walls, frame, tokens):
         end = length - across / 2                                  # the end lies askew: all of it is faded out
         over = min(tokens['fills']['context'].get('fade_px', 64) * WAY_GRID / 2048, end / 2)
         ok = np.isfinite(far)
+        away = nearest(np.where(ok, far, 0), ok, ndimage.distance_transform_edt(~ok) <= WAY_RIM * WAY_GRID / 512)
         grey = np.where(ok, np.clip((end - np.where(ok, far, 0)) / over, 0, 1), 1)
         rim = ndimage.distance_transform_edt(~ok) <= WAY_RIM * WAY_GRID / 512
         grey = nearest(grey, ok, rim & ~at)                        # on the lines beside it, not on the floor's
@@ -1883,9 +2004,138 @@ def ways(drawing, floor, walls, frame, tokens):
         fades.append((win, np.rint(grey * 255).astype(np.uint8)))
         line = way.boundary.difference(ground).difference(drawn)
         line = shapely.line_merge(line) if line.geom_type == 'MultiLineString' else line
-        sides += [run_on(ln, near) for ln in getattr(line, 'geoms', [line])
-                  if ln.geom_type == 'LineString' and ln.length > 2 * near]
-    return sides, fades
+        for ln in getattr(line, 'geoms', [line]):
+            if ln.geom_type == 'LineString':
+                sides += [(part, len(found)) for part in outward(ln, away, win, end) if part.length > 2 * near]
+        found.append((way, [el for el, g in shapes if g.intersects(way)]))
+    return found, sides, fades
+
+
+def way_near(frame):
+    return max(0.5 * frame['s'], LINE_NEAR)
+
+
+def outward(line, away, win, end):
+    """The parts of a way's outline that show, each from the exit outward: not the far edge, which is faded out. `away`:
+    how far the pixels of the window `win` lie from the exit; from `end` on nothing shows."""
+    n = max(int(line.length * 4), 2)
+    m = np.linspace(0, line.length, n + 1)
+    p = shapely.get_coordinates(line.interpolate(m)) * WAY_GRID / 512
+    far = away[np.clip(p[:, 1].astype(int) - win[0].start, 0, away.shape[0] - 1), np.clip(p[:, 0].astype(int) - win[1].start, 0, away.shape[1] - 1)]
+    out = []
+    for shows_, run in itertools.groupby(range(n + 1), key=lambda i: far[i] < end):
+        run = list(run)
+        if shows_ and len(run) > 1:
+            part = substring(line, m[run[0]], m[run[-1]])
+            out.append(part if far[run[0]] <= far[run[-1]] else part.reverse())
+    return out
+
+
+def covered_exits(bundle, found, drawing, frame, previous=None, water=None):
+    """Whether each way past an exit runs underground, under an overhang or through a building (style guide E-04):
+    `data-covered` ("yes" or "no") on its floor where the cartographer put it, a covered way (E-08) by its class, else what
+    the models say (`overhead.py`), else what the map had before. A bridge, a way that lies mostly on the drawn `water`, is
+    open: the models would take its own deck for a roof. The answer goes on the floor, for the next compose."""
+    from . import overhead as OV
+    given = [next((el.get('data-covered') for el in els if el.get('data-covered') in ('yes', 'no')), None) for _, els in found]
+    given = [g or ('no' if water is not None and way.intersection(water).area > way.area / 2 else None) for g, (way, _) in zip(given, found)]
+    todo = [i for i, (_, els) in enumerate(found) if given[i] is None and not any('rm-f-paper' in cls_of(el) for el in els)]
+    ground = shapely.union_all(list(drawing.floors.values())).buffer(way_near(frame)) if drawing.floors else Polygon()
+    share = dict(zip(todo, OV.shares(bundle, [(found[i][0], ground) for i in todo], drawing.floors, way_near(frame))))
+    had = {}
+    if any(v is None for v in share.values()) and previous is not None and os.path.exists(previous):
+        had = {el.get('id'): el.get('data-covered') for el in etree.parse(previous, etree.XMLParser(huge_tree=True)).getroot().iter()
+               if isinstance(el.tag, str) and el.get('data-covered')}
+    out = []
+    for i, (_, els) in enumerate(found):
+        if given[i] is None and i in share:
+            is_ = share[i] > OV.SHARE if share[i] is not None else any(had.get(el.get('id')) == 'yes' for el in els)
+        else:
+            is_ = given[i] == 'yes'
+        out.append(is_)
+        for el in els if i in share else ():
+            el.set('data-covered', 'yes' if is_ else 'no')
+    return out
+
+
+def way_walls(drawing, found, sides, covered, frame, field):
+    """Makes the sides of the ways past the exits the walls going on (style guide E-04), in the drawing itself: a side
+    goes on from the end of the wall beside it, as one line with it, so there is no step. A bridge in
+    the open is built, whatever the walls. On a covered way the sides, and
+    the walls already drawn along them, go into the group `walls-covered`, to be dashed. Returns the new elements of
+    `walls`."""
+    near, floor = way_near(frame), shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
+    ground, lines, changed = floor.buffer(near), [], set()       # lines: [element or None, points, class, whether covered, closed]
+    kinds = ('rm-m-wall', 'rm-m-wall_built', 'rm-m-trail')
+    for el, lns in drawing.lines('walls'):
+        kind = next((c for c in cls_of(el) if c in kinds), None)
+        lines += [[el, [p[:2] for p in ln.coords], kind, False, ln.is_closed] for ln in lns]
+    for (way, _), under in zip(found, covered):
+        if not under:
+            continue
+        zone = way.buffer(near).difference(ground)
+        for row in list(lines):
+            if row[2] not in kinds[:2] or row[3] or not (g := LineString(row[1])).intersects(zone):
+                continue
+            along = [p for p in shapely.get_parts(shapely.line_merge(g.intersection(zone))) if p.geom_type == 'LineString' and p.length > max(4 * near, 3)]
+            if along:
+                rest = g.difference(shapely.union_all(along).buffer(1e-6))
+                lines += [[None, list(p.coords), row[2], True, False] for p in along]
+                lines += [[row[0], list(p.coords), row[2], False, False] for p in shapely.get_parts(shapely.line_merge(rest)) if p.length > 0.05]
+                lines = [r for r in lines if r is not row]
+                changed.add(row[0])
+    for line, n in sides:
+        under, paper = covered[n], any('rm-f-paper' in cls_of(el) for el in found[n][1])
+        want, start = kinds if paper or under else kinds[:2], np.array(line.coords[0])
+        bridge = field and any('rm-f-floor_built' in cls_of(el) for el in found[n][1])
+        near_ends = [(math.dist(r[1][-e], start), i, e) for i, r in enumerate(lines) if r[2] in want and not r[4] for e in (0, 1)]
+        far, i, e = min(near_ends, default=(9e9, None, None))
+        if far > WAY_SNAP:
+            beside = [(LineString(r[1]).distance(Point(start)), i) for i, r in enumerate(lines) if r[2] in want]
+            far, i = min(beside, default=(9e9, None))
+            e = None
+        kind = kinds[1] if bridge else lines[i][2] if i is not None and far <= 4 * WAY_SNAP else kinds[2] if paper else \
+            kinds[0] if field or any('rm-f-floor_field' in cls_of(el) for el in found[n][1]) else kinds[1]
+        pts = np.array([p[:2] for p in line.coords])
+        if far <= WAY_SNAP:                       # to the end of the wall, or onto its side
+            to = np.array(lines[i][1][-e] if e is not None else nearest_points(LineString(lines[i][1]), Point(start))[0].coords[0])
+            pts = lean(line, to)
+        else:
+            pts = np.array(run_on(line, near).coords)
+        pts = [tuple(p) for p in pts]
+        if e is not None and far <= WAY_SNAP and lines[i][2] == kind and (kind == kinds[2] or lines[i][3] == under):
+            row = lines[i]
+            row[1] = row[1] + pts[1:] if e else pts[:0:-1] + row[1]
+            changed.add(row[0])
+        else:
+            lines.append([None, pts, kind, under, False])
+    new, dashed = [], drawing.groups.setdefault('walls-covered', [])
+    d = lambda pts, closed: 'M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in (pts[:-1] if closed else pts)) + (' Z' if closed else '')
+    for el in changed - {None}:
+        mine = [r for r in lines if r[0] is el]
+        if mine:
+            redraw(el, ' '.join(d(r[1], r[4]) for r in mine), el.get('class'))
+        else:
+            drop(drawing.groups['walls'], el)
+    for r in lines:
+        if r[0] is None:
+            to = dashed if r[3] and r[2] != kinds[2] else new
+            el = etree.Element(f'{SVG}path', id=f'context.{"side" if to is new else "covered"}.{len(to)}', d=d(r[1], False))
+            el.set('class', r[2])
+            to.append(el)
+    drawing.groups.setdefault('walls', []).extend(new)
+    return new
+
+
+def lean(line, to):
+    """The points of a line that starts at `to`: over WAY_BLEND, at most half of it, it moves over from there."""
+    by, reach = np.array(to) - line.coords[0], min(WAY_BLEND, line.length / 2)
+    at = [0.0, *(line.project(Point(p)) for p in line.coords[1:-1]), line.length]
+    if math.hypot(*by) > 0.1:                     # some points more where it moves
+        at = sorted({*at, *np.linspace(0, reach, 5)})
+    pts = shapely.get_coordinates(line.interpolate(np.array(at)))
+    share = np.clip(1 - np.array(at) / reach, 0, 1)
+    return pts + share[:, None] * by
 
 
 def run_on(line, by):
@@ -1982,6 +2232,88 @@ def rooms_under_gold(drawing, decor):
     return out
 
 
+def fitted_dash(length, tokens, closed=False):
+    """(dash, gap) in map units for a line this long: the pattern of `dashes`, stretched or squeezed so that it begins and
+    ends on a dash and shows two whole ones at least (style guide R-04); None for one too short even for that."""
+    t, k = tokens['dashes'], tokens['units']['px_per_map_unit']
+    dash, gap = (v / k for v in t['px'])
+    if length < t['solid_px'] / k:
+        return None
+    n = max(2, round((length + (0 if closed else gap)) / (dash + gap)))
+    by = length / (n * dash + (n - (0 if closed else 1)) * gap)
+    return dash * by, gap * by
+
+
+def join_hidden(drawing):
+    """A wall that runs under a bridge and stops there in the open, though it goes on beyond (248, the walkway between the
+    guild houses), is drawn through to the end of the wall ahead of it, of its own class and within UNDER. How many ends."""
+    rows = [(el, [p[:2] for p in ln.coords], ln.is_closed) for el, lns in drawing.lines('walls-hidden') for ln in lns]
+    solid = [(set(cls_of(el)), ln) for g in ('walls', 'interiors', 'buildings') for el, lns in drawing.lines(g) for ln in lns]
+    if not rows or not solid:
+        return 0
+    ends = [(cls, np.array(ln.coords[-side][:2])) for cls, ln in solid if not ln.is_closed for side in (0, 1)]
+    near, changed = shapely.STRtree([ln for _, ln in solid]), {}
+    for n, (el, pts, closed) in enumerate(rows):
+        for side in (0, 1) if not closed else ():
+            p, u = np.array(pts[-side]), J._out(pts, side)
+            if len(near.query(Point(p), 'dwithin', J.SAME)) or any(m != n and LineString(q).distance(Point(p)) <= J.SAME for m, (_, q, _) in enumerate(rows)):
+                continue
+            ahead = [(math.dist(q, p), tuple(q)) for cls, q in ends if cls & set(cls_of(el)) and J.SAME < math.dist(q, p) <= UNDER
+                     and J._unit(q - p) @ u > math.cos(math.radians(30))]
+            if ahead:
+                pts = pts + [min(ahead)[1]] if side else [min(ahead)[1]] + pts
+                rows[n], changed[id(el)] = (el, pts, closed), changed.get(id(el), 0) + 1
+    for el in {id(el): el for el, _, _ in rows if id(el) in changed}.values():
+        redraw(el, ' '.join('M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in pts) for e, pts, _ in rows if e is el), el.get('class'))
+    return sum(changed.values())
+
+
+def between(line, ink, least):
+    """The parts of a dashed line that show between the solid lines it goes under; a scrap shorter than `least` beside a
+    longer part is only the last bit up to the wall it joins, and left out."""
+    if line.is_closed or not line.intersects(ink):
+        return [line]
+    parts = [ln for ln in shapely.get_parts(shapely.line_merge(line.difference(ink))) if ln.geom_type == 'LineString' and ln.length > 0.25]
+    return [ln for ln in parts if ln.length >= least] or parts
+
+
+def fit_dashes(root, tokens):
+    """Gives every dashed line of the finished map its dashes, line by line (`fitted_dash`): the walls under a bridge, the
+    lower of two rooms, covered exits and the sides of covered ways. How many lines."""
+    n = 0
+    hidden = by_id(root, 'walls.gen.hidden')
+    for el in [e for e in root.iter() if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES]:
+        up = list(el.iterancestors())
+        if any(a.tag == f'{SVG}defs' for a in up):
+            continue
+        under = any(a is hidden for a in up)
+        cls = [c for c in cls_of(el) if c.startswith('rm-m-')]
+        if not cls or not (under or {'rm-m-room_below', 'rm-m-trail'} & set(cls)):
+            continue
+        lines = [ln for ln in SR.lines_of(SR.element_rings(el, 24)) if ln.length > 0]
+        inner = ''
+        for ln in lines:
+            fit = fitted_dash(ln.length, tokens, ln.is_closed)
+            style = f'stroke-dasharray:{fit[0]:.4f} {fit[1]:.4f};stroke-linecap:butt' if fit else 'stroke-dasharray:none'
+            pts = ln.coords[:-1] if ln.is_closed else ln.coords
+            inner += (f'<path class="{" ".join(cls)}" style="{style}" d="M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in pts)
+                      + (' Z' if ln.is_closed else '') + '"/>')
+        keep = {a: v for a, v in el.attrib.items() if a in ('id', 'opacity', 'stroke-opacity', 'mask', 'transform', 'style') or a.startswith('data-')}
+        new = fragment(f'<g>{inner}</g>')[0]
+        for a, v in keep.items():
+            new.set(a, v)
+        fills = [c for c in cls_of(el) if c.startswith('rm-f-')]
+        if fills:                                 # its fill stays below
+            twin = copy.deepcopy(el)
+            twin.attrib.pop('id', None)
+            twin.set('class', ' '.join(fills))
+            new.insert(0, twin)
+        new.tail = el.tail
+        el.getparent().replace(el, new)
+        n += len(lines)
+    return n
+
+
 def place_rooms_below(dest):
     """The lower of two rooms one above the other (style guide R-04): its outline is solid like any room's and dashed
     only where it runs inside an upper room. The cartographer gives the whole outline the class `room_below`."""
@@ -2075,7 +2407,7 @@ def drawn_lines(drawing, decor, coast, land, tapers, frame, tokens):
     outline of the land, rooms and buildings, brought together where they meet. A coast's part is a stretch of `banks`."""
     field = frame['params']['theme_kind'] == 'field' or drawing.px
     out = []
-    for el, lns in drawing.lines('walls'):
+    for el, lns in drawing.lines('walls') + drawing.lines('walls-covered'):
         stroke = next((c[len('rm-m-'):] for c in cls_of(el) if c.startswith('rm-m-wall')), None)
         if stroke:
             seed = D.wobble_seed(frame, el.get('id')) if stroke == 'wall' and field else None
@@ -2377,7 +2709,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                         f'<image {image_at(g[0], RL.GRID)} href="{g[1]}"/></mask>')
     if grey['edge']:
         defs.append(f'<clipPath id="rm-clip-natural"><path clip-rule="evenodd" d="{D.poly_d(shows(drawing, "rm-f-floor_field"))}"/></clipPath>')
-    way_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
+    exits, exit_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
+    way_sides = [ln for ln, _ in exit_sides]
     shores = strokes_of([el for g, els in [*drawing.groups.items(), *decor.items()] if g not in ('walls', 'stairs') for el in els])
     shores += strokes_of(drawing.groups.get('walls', []), NO_SHORE - {WAY_SIDE}) + way_sides
     fine = min(heights.size, 2048)                # px: the grid of its mask, no finer than the map itself, which keeps the picture small
@@ -2415,12 +2748,23 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                 el.set('id', f'{gid}.{n}')
     for el, _ in drawing.lines('interiors'):      # a room's outline, by its older class
         el.set('class', ' '.join('rm-m-room' if c == 'rm-m-detail' else c for c in cls_of(el)))
+    indoors, through = indoor_stairs(drawing, decor), join_hidden(drawing)
     under_gold = rooms_under_gold(drawing, decor)
+    zone_svg = os.path.join(bundle.zone, 'map.svg')
+    exits_covered = covered_exits(bundle, exits, drawing, frame, previous or zone_svg, water_of(decor))
+    before = {id(el): k for k in levels for el, _ in walls.get(('all', k), [])}
+    way_walls(drawing, exits, exit_sides, exits_covered, frame, frame['params']['theme_kind'] == 'field')
+    grown = {k: g.buffer(0.5 * frame['s']) for k, g in drawing.floors.items()} if len(drawing.floors) > 1 else None
+    walls = {('all', k): [] for k in levels}
+    for el, lns in drawing.lines('walls'):        # with the sides of the ways
+        walls[('all', before[id(el)] if id(el) in before else wall_level(lns, drawing.floors, frame['s'], grown))].append((el, lns))
+    arrows = hand_arrows(decor)
     treads = close_treads(decor)
     coast = draw_coast(drawing, decor)
     land = land_edges(decor, floor_all, drawing, coast)
     shore = {id(el) for el, _ in coast + land}
-    others = [ln for g in ('walls-hidden', 'interiors', 'buildings') for _, lns in drawing.lines(g) for ln in lns] + way_sides
+    others = [ln for g in ('walls-hidden', 'interiors', 'buildings') for _, lns in drawing.lines(g) for ln in lns]
+    others += [ln for _, lns in drawing.lines('walls-covered') for ln in lns]
     others += [ln for g, els in decor.items() if g not in ('decorations', 'stairs') for el in els for sub in el.iter()
                if isinstance(sub.tag, str) and id(sub) not in shore and etree.QName(sub).localname in SR.SHAPES
                and (g != 'water' or any(c.startswith('rm-m-') for c in cls_of(sub))) for ln in SR.lines_of(SR.element_rings(sub))]
@@ -2437,15 +2781,13 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     place_decor(root, decor)
     unreached = fade_unreached(root, tokens)
     roads = place_roads(root, tokens, frame['params']['theme_kind'] == 'field')
+    dashed = fit_dashes(root, tokens)
     if grey['edge']:
         add('terrain.gen.edge', '<rect id="ground.edge" class="rm-f-floor_edge" x="0" y="0" width="512" height="512" '
             'mask="url(#rm-edge)" clip-path="url(#rm-clip-natural)"/>')
     if grey['drops']:
         add('shading.gen.drops', f'<rect id="drops" x="0" y="0" width="512" height="512" '
             f'fill="{colour_of(tokens, tokens["shading"]["drops"]["colour"])}" mask="url(#rm-drops)" clip-path="url(#rm-clip-floor)"/>')
-    if way_sides:
-        thin, thick = home_sides(way_sides, drawing, bundle, frame, tokens)
-        add('terrain.gen.context', (D.path('context.sides', 'rm-m-detail', D.lines_d(thin)) if thin else '') + thick)
     if way_fade:
         for gid in ('terrain.gen.context', 'walls.gen'):
             by_id(root, gid).set('mask', 'url(#rm-way-fade)')
@@ -2475,7 +2817,6 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     glow_labels(root, tokens, tinted)
 
     copied, missing = {'art': [], 'layers': [], 'defs': [], 'namedview': False}, []
-    zone_svg = os.path.join(bundle.zone, 'map.svg')
     if not preview:
         prev = previous if previous is not None else (zone_svg if os.path.exists(zone_svg) else None)
         if prev:
@@ -2506,7 +2847,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'rooms_under_gold': under_gold, 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'treads_indoors': indoors, 'drawn_through': through, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'rooms_under_gold': under_gold, 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:
