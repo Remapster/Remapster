@@ -30,7 +30,7 @@
   "cut": {
     "input": "e86b2c60fa08dd3d",
     "patch": null,
-    "version": 1,
+    "version": 2,
     "whole": true
   },
   "format": "remapster-mapframe/1",
@@ -41,27 +41,35 @@
   },
   "levels": [
     {
-      "area_u2": 24810.3,
+      "area_u2": 24813.9,
       "h": [
         -2.04,
         13.76
       ],
       "level": 0,
-      "pieces": 40
+      "pieces": 42
     },
     {
-      "area_u2": 751.8,
+      "area_u2": 930.9,
       "h": [
         3.66,
-        6.96
+        13.96
       ],
       "level": 1,
-      "pieces": 33
+      "pieces": 52
+    },
+    {
+      "area_u2": 64.3,
+      "h": [
+        12.66,
+        12.66
+      ],
+      "level": 2,
+      "pieces": 2
     }
   ],
   "map": "50/0",
   "map_id": 0,
-  "notfloor": "a4944af8d0c3",
   "params": {
     "agent_height": 2.0,
     "art_style": "line",
@@ -102,5 +110,6 @@
     "tool:gordianxi-mit",
     "tool:recast"
   ],
+  "type": "city",
   "zone": 50
 }
