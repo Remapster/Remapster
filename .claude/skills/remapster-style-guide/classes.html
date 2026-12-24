@@ -16,7 +16,7 @@
 <div class="cards">
 <article id="rm-s-wall">
 <svg viewBox="0 0 150 56"><path class="rm-s-wall" d="M14 34C40 10 60 24 80 32S120 30 136 20"/></svg>
-<p>Walls and edges on natural ground, and the coast. Drawn plain; the finished map makes it uneven, with soft bends, 2.75 to 3 px wide. <a href="walls.html#W-01">W-01</a></p>
+<p>Walls and edges on natural ground, and the coast. Drawn plain; the finished map makes it uneven, with soft bends, 2.25 to 3 px wide. <a href="walls.html#W-01">W-01</a></p>
 <p class="how">#432206, 3 px; round corners</p>
 <pre>&lt;path class="rm-s-wall" d="M100 200 L300 200"/&gt;</pre>
 </article>
@@ -29,12 +29,18 @@
 <article id="rm-s-building">
 <svg viewBox="0 0 150 56"><path class="rm-s-building" d="M14 38H60V18H136"/></svg>
 <p>Outline and inner shapes of a landmark or building. <a href="water.html#L-01">L-01</a></p>
-<p class="how">#432206, 3 px; sharp corners</p>
+<p class="how">#432206, 2.5 px; sharp corners</p>
 <pre>&lt;path class="rm-s-building" d="M100 200 L300 200"/&gt;</pre>
+</article>
+<article id="rm-s-room">
+<svg viewBox="0 0 150 56"><path class="rm-s-room" d="M14 38H60V18H136"/></svg>
+<p>The outline of a room. <a href="exits.html#R-03">R-03</a></p>
+<p class="how">#432206, 2.5 px; sharp corners</p>
+<pre>&lt;path class="rm-s-room" d="M100 200 L300 200"/&gt;</pre>
 </article>
 <article id="rm-s-detail">
 <svg viewBox="0 0 150 56"><path class="rm-s-detail" d="M14 38H60V18H136"/></svg>
-<p>The thin outline of a room, the sides of the way past an exit, fine lines inside symbols. <a href="exits.html#R-03">R-03</a></p>
+<p>The sides of the way past an exit, fine lines inside buildings and symbols. <a href="exits.html#E-02">E-02</a></p>
 <p class="how">#7e522e, 2 px; round corners</p>
 <pre>&lt;path class="rm-s-detail" d="M100 200 L300 200"/&gt;</pre>
 </article>
@@ -69,21 +75,21 @@
 <pre>&lt;path class="rm-s-leader" d="M100 200 L300 200"/&gt;</pre>
 </article>
 <article id="rm-s-grid">
-<svg viewBox="0 0 150 56"><path class="rm-s-grid" d="M14 28H136"/></svg>
-<p>The grid over the map. <a href="labels.html#N-05">N-05</a></p>
-<p class="how">#ae8259, 50 %, 2 px; sharp corners</p>
+<svg viewBox="0 0 150 56"><path class="rm-s-grid" style="mix-blend-mode:multiply" d="M14 28H136"/></svg>
+<p>The grid, on top of everything, a darker shade of what lies under it. <a href="labels.html#N-05">N-05</a></p>
+<p class="how">#d9d0bb, 2 px; sharp corners; multiplied</p>
 <pre>&lt;path class="rm-s-grid" d="M100 200 L300 200"/&gt;</pre>
 </article>
 <article id="rm-s-stair">
-<svg viewBox="0 0 150 56"><rect class="rm-f-floor_built" width="150" height="56"/><path class="rm-s-stair" d="M30 8V48"/><path class="rm-s-stair" d="M40 8V48"/><path class="rm-s-stair" d="M50 8V48"/><path class="rm-s-stair" d="M60 8V48"/><path class="rm-s-stair" d="M70 8V48"/><path class="rm-s-stair" d="M80 8V48"/><path class="rm-s-stair" d="M90 8V48"/><path class="rm-s-stair" d="M100 8V48"/><path class="rm-s-stair" d="M110 8V48"/><path class="rm-s-stair" d="M120 8V48"/></svg>
+<svg viewBox="0 0 150 56"><rect class="rm-f-floor_built" width="150" height="56"/><path class="rm-s-stair" d="M30 8V48"/><path class="rm-s-stair" d="M35 8V48"/><path class="rm-s-stair" d="M40 8V48"/><path class="rm-s-stair" d="M45 8V48"/><path class="rm-s-stair" d="M50 8V48"/><path class="rm-s-stair" d="M55 8V48"/><path class="rm-s-stair" d="M60 8V48"/><path class="rm-s-stair" d="M65 8V48"/><path class="rm-s-stair" d="M70 8V48"/><path class="rm-s-stair" d="M75 8V48"/><path class="rm-s-stair" d="M80 8V48"/><path class="rm-s-stair" d="M85 8V48"/><path class="rm-s-stair" d="M90 8V48"/><path class="rm-s-stair" d="M95 8V48"/><path class="rm-s-stair" d="M100 8V48"/><path class="rm-s-stair" d="M105 8V48"/><path class="rm-s-stair" d="M110 8V48"/><path class="rm-s-stair" d="M115 8V48"/><path class="rm-s-stair" d="M120 8V48"/></svg>
 <p>One line per tread of a stairway, on the decor's <code>stairs</code>. <a href="floor.html#F-08">F-08</a></p>
 <p class="how">#432206, 25 %, 1.5 px; round corners</p>
 <pre>&lt;path class="rm-s-stair" data-layer="stairs" d="M100 200 L100 240"/&gt;</pre>
 </article>
 <article id="rm-s-room_below">
 <svg viewBox="0 0 150 56"><path class="rm-s-room_below" d="M14 46V10H136V46"/></svg>
-<p>The whole outline of the lower of two rooms one above the other. compose dashes only what lies under the upper room; the rest it draws as <code>rm-s-detail</code>. <a href="exits.html#R-04">R-04</a></p>
-<p class="how">#7e522e, 75 %, 2 px, dashes 7 and gaps 5; round corners</p>
+<p>The whole outline of the lower of two rooms one above the other. compose dashes only what lies under the upper room; the rest it draws as <code>rm-s-room</code>. <a href="exits.html#R-04">R-04</a></p>
+<p class="how">#432206, 75 %, 2.5 px, dashes 7 and gaps 5; round corners</p>
 <pre>&lt;path class="rm-s-room_below" d="M100 200 L300 200"/&gt;</pre>
 </article>
 <article id="rm-s-step">
@@ -254,6 +260,12 @@
 <p>Grid letters. <a href="labels.html#P-01">P-01</a></p>
 <p class="how">#ae8259</p>
 <pre>&lt;rect class="rm-f-grid" x="100" y="100" width="80" height="60"/&gt;</pre>
+</article>
+<article id="rm-f-grid_shade">
+<svg viewBox="0 0 150 56"><rect class="rm-f-grid_shade" x="14" y="10" width="122" height="36"/></svg>
+<p>Grid lines, multiplied: the class <a href="#rm-s-grid">rm-s-grid</a> has it.</p>
+<p class="how">#d9d0bb</p>
+<pre>&lt;rect class="rm-f-grid_shade" x="100" y="100" width="80" height="60"/&gt;</pre>
 </article>
 <article id="rm-f-compass">
 <svg viewBox="0 0 150 56"><rect class="rm-f-compass" x="14" y="10" width="122" height="36"/></svg>

@@ -337,23 +337,77 @@ class ComposeTests(unittest.TestCase):
                 D.wobble_d(list(line.coords), TOKENS, seed))])
             self.assertLess(line.difference(band.buffer(0.02)).length, 0.3, seed)      # a hair at its ends
 
-    def test_natural_walls_are_2_75_to_3_px_wide_and_round(self):
+    def test_natural_walls_are_2_25_to_3_px_wide_and_round(self):
         """Style guide W-01: at every point, whatever the shape, but not at tapered ends; no sharp corner; near the line."""
         zigzag = [(20 + 3 * i, 20 + 3 * (i % 2)) for i in range(20)]
         lines = {'zigzag': zigzag, 'bend': [(20, 20), (60, 20), (60, 50), (61, 50.2), (61, 90), (30, 60)], 'spur': [(20, 20), (40, 20), (39.8, 20), (60, 24)],
                  'rock': [(50, 50), (56, 51), (57, 56), (51, 57), (50, 50)]}
+        seen = []
         for name, line in lines.items():
             for seed in 'abcdef':
                 closed = name == 'rock'
-                rings = [np.array(p) * 4 for p, _ in SR.path_rings(D.wobble_d(line, TOKENS, seed, closed=closed))]
-                a, b = (rings[0], rings[1][::-1]) if closed else (rings[0][:len(rings[0]) // 2], rings[0][len(rings[0]) // 2:][::-1])
-                wide = np.hypot(*(a - b).T)
-                self.assertTrue(wide.min() >= 2.75 and wide.max() <= 3, (name, seed, wide.min(), wide.max()))
-                mid = (a + b) / 2
+                mid, half = D.wobble_line(line, TOKENS, seed, closed=closed)
+                wide, mid = half * 8, mid * 4
+                self.assertTrue(wide.min() >= 2.25 - 1e-9 and wide.max() <= 3 + 1e-9, (name, seed, wide.min(), wide.max()))
+                seen += [wide.min(), wide.max()]
                 turn = np.diff(np.unwrap(np.arctan2(*np.diff(mid, axis=0).T[::-1])))
                 self.assertLess(np.abs(turn).max(), 1.2, (name, seed))        # drawn: up to a full turn back
                 far = [LineString(line).distance(shapely.Point(p / 4)) * 4 for p in mid]
                 self.assertLess(max(far), 1.7, (name, seed))
+        self.assertTrue(min(seen) < 2.3 and max(seen) > 2.95, seen)              # and all of that range is used
+
+    def test_the_shift_is_calm(self):
+        """Spalose, fifth round: half as far and half as often as it was, 1.2 px over 24 px, inland and at coasts alike."""
+        line = [(0, 0), (400, 0)]
+        for seed in 'abcd':
+            y = D.wobble_line(line, TOKENS, seed)[0][:, 1] * 4
+            self.assertLess(np.abs(y).max(), 1.3, seed)
+            self.assertLess((np.diff(np.sign(y)) != 0).sum(), 2 * 1600 / 30, seed)        # crossings of the line as drawn
+
+    def test_the_grid_lies_on_top_and_multiplies(self):
+        root = parse(compose.build(self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}), self.repo.root))
+        tops = [g.get('id') for g in root if g.tag == f'{compose.SVG}g']
+        self.assertEqual(tops[-1], 'grid')
+        self.assertEqual(tops, [la['id'] for la in TOKENS['layers']])
+        css = ''.join(root.itertext('{*}style'))
+        self.assertIn('#grid{mix-blend-mode:multiply}', css)
+
+    def test_treads_get_one_between_them_once(self):
+        """F-08, fifth round: a flight drawn at 8 px gets a line halfway; one at 5 px, and a flight composed again, none."""
+        tread = lambda x, y0=40, y1=60: f'<path class="rm-m-stair" d="M{x},{y0} L{x},{y1}"/>'
+        wide, close = ''.join(tread(40 + 2 * i) for i in range(6)), ''.join(tread(80 + 1.25 * i) for i in range(6))
+        far = tread(120) + tread(126) + tread(140, 70, 90) + tread(142, 95, 115)            # too far, or not beside one another
+        for text, n in ((wide, 5), (close, 0), (far, 0), (wide + close + far, 5)):
+            b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=decor(text))
+            root = parse(compose.build(b, self.repo.root))
+            self.assertEqual(b.read_json('compose', 'compose.json')['treads_added'], n)
+            xs = sorted(ln.coords[0][0] for e in by_id(root, 'steps.gen.stairs').iter() if e.get('class') == 'rm-m-stair'
+                        for ln in SR.lines_of(SR.element_rings(e)))
+            self.assertEqual(len(xs), text.count('<path') + n)
+            if text == wide:
+                self.assertEqual(xs, [40 + i for i in range(11)])
+
+    def test_only_the_outline_of_the_land_becomes_a_wall(self):
+        """236: decoration round land with the open outside beyond it is a natural wall; what parts two pieces of land,
+        a closed shape and a line that stands alone stay."""
+        lines = ('<path id="rim" class="rm-m-decoration" d="M220,30 L300,20 L330,70 L300,125 L220,110"/>'
+                 '<path id="between" class="rm-m-decoration" d="M220,70 L330,70"/><path id="lone" class="rm-m-decoration" d="M400,200 L400,300"/>'
+                 '<path id="shape" class="rm-m-decoration" d="M60,200 L90,200 L90,230 L60,230 Z"/><path id="mark" class="rm-m-decoration" d="M60,60 L100,60"/>')
+        dec = decor('').replace('<g id="decorations"/>', f'<g id="decorations">{lines}</g>')
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=dec)
+        root = parse(compose.build(b, self.repo.root))
+        self.assertEqual({i: by_id(root, i).get('class') for i in ('rim', 'between', 'lone', 'shape', 'mark')},
+                         {'rim': 'rm-f-ink', **dict.fromkeys(('between', 'lone', 'shape', 'mark'), 'rm-m-decoration')})
+        self.assertEqual(b.read_json('compose', 'compose.json')['land_edges'], 1)
+
+    def test_rooms_and_buildings_are_ink_and_2_5_px(self):
+        for name in ('room', 'room_below', 'building'):
+            self.assertEqual((TOKENS['strokes'][name]['width_px'], TOKENS['strokes'][name]['colour']), (2.5, 'ink'), name)
+        self.assertEqual(TOKENS['strokes']['detail']['colour'], 'ink_deco')
+        room = PLAIN.replace('<g id="walls">', '<g id="interiors"><path id="old" class="rm-m-detail" d="M60,40 L60,30 L90,30 L90,40"/>'
+                             '<path id="new" class="rm-m-room" d="M160,40 L160,30 L190,30 L190,40"/></g><g id="walls">')
+        root = parse(compose.build(self.repo.bundle(room, {0: street(lambda x, y: np.zeros_like(x))}), self.repo.root))
+        self.assertEqual([by_id(root, i).get('class') for i in ('old', 'new')], ['rm-m-room', 'rm-m-room'])
 
     def test_a_road_lies_under_the_tone_in_the_open(self):
         decor = HEAD + ('<g id="decorations"><path id="road" class="rm-f-floor_built" d="M30,60 L200,60 L200,66 L30,66 Z"/>'
@@ -401,7 +455,7 @@ class ComposeTests(unittest.TestCase):
         root = parse(compose.build(b, self.repo.root))
         cls = {i: by_id(root, i).get('class') for i in ('coast', 'path', 'bank', 'mast', 'pool')}
         self.assertEqual(cls, {'coast': 'rm-f-ink', 'path': 'rm-m-decoration', 'bank': 'rm-m-water_edge', 'mast': 'rm-m-decoration', 'pool': 'rm-m-water_edge'})
-        self.assertNotIn('water_edge', by_id(root, 'quay').get('class'))
+        self.assertFalse([e for e in by_id(root, 'quay').iter() if 'water_edge' in e.get('class', '')])
         self.assertEqual(parent_id(root, 'coast'), 'decorations.gen.decor')
         self.assertEqual((by_id(root, 'isle').get('class'), by_id(root, 'isle.coast').get('class')), ('rm-f-paper', 'rm-f-ink'))
         self.assertEqual((by_id(root, 'isle').get('opacity'), by_id(root, 'isle.coast').get('opacity')), (None, '0.5'))
@@ -846,7 +900,7 @@ class ComposeTests(unittest.TestCase):
             self.assertEqual(g.get('data-sub-area'), '7')
             self.assertAlmostEqual(got.get('rm-m-room_below', 0), dashed, delta=0.6)
             self.assertAlmostEqual(sum(got.values()), 184, delta=0.1)            # nothing is lost
-        self.assertEqual(list(got), ['rm-m-detail'])
+        self.assertEqual(list(got), ['rm-m-room'])
 
     def test_paper_shines_through_round_symbols(self):
         """L-06: a mask of half strength on floor, water, tones and fills, on no line."""
