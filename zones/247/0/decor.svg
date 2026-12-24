@@ -1,24 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
 <defs><style id="rm-tokens">
-.rm-s-wall{fill:none;stroke:#432206;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rm-s-building{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
 .rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.rm-s-grid{fill:none;stroke:#ae8259;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
-.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
 .rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
 .rm-f-paper{fill:#edd08e}
 .rm-f-floor_built{fill:#f1daa4}
-.rm-f-floor_field{fill:#f0d396}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
 .rm-f-ink{fill:#432206}
 .rm-f-ink_deco{fill:#7e522e}
 .rm-f-water{fill:#8f8c62;fill-opacity:0.5}
-.rm-f-water_city{fill:#8f8c62;fill-opacity:0.35}
 .rm-f-water_line{fill:#5f6a4c}
 .rm-f-pond{fill:#879a52;fill-opacity:0.5}
 .rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
@@ -32,6 +37,7 @@
 .rm-f-lava{fill:#b5482a;fill-opacity:0.7}
 .rm-f-crystal{fill:#a9bcc4}
 .rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
 .rm-f-compass{fill:#895d2c}
 .rm-f-compass_light{fill:#c9a46a}
 .rm-f-label{fill:#6e4523}
@@ -39,13 +45,14 @@
 .rm-f-label_exit_field{fill:#9c4c36}
 .rm-f-label_residential{fill:#5d5477}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
-.rm-c-floor_field{stroke:#f0d396}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
 .rm-c-ink{stroke:#432206}
 .rm-c-ink_deco{stroke:#7e522e}
 .rm-c-water{stroke:#8f8c62}
-.rm-c-water_city{stroke:#8f8c62}
 .rm-c-water_line{stroke:#5f6a4c}
 .rm-c-pond{stroke:#879a52}
 .rm-c-vegetation{stroke:#8dae7a}
@@ -59,6 +66,7 @@
 .rm-c-lava{stroke:#b5482a}
 .rm-c-crystal{stroke:#a9bcc4}
 .rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
 .rm-c-compass{stroke:#895d2c}
 .rm-c-compass_light{stroke:#c9a46a}
 .rm-c-label{stroke:#6e4523}
@@ -66,18 +74,41 @@
 .rm-c-label_exit_field{stroke:#9c4c36}
 .rm-c-label_residential{stroke:#5d5477}
 .rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
 </style></defs>
-<g id="town" data-name="Rabao">
-  <path id="spring.water" data-layer="water" class="rm-f-pond" d="M858,863 L834,872 L805,882 L793,907 L792,934 L798,954 L816,985 L832,1001 L844,1013 L871,1020 L895,1013 L907,999 L913,977 L920,941 L930,926 L943,936 L959,948 L980,952 L997,945 L1004,930 L1002,907 L991,894 L972,886 L944,888 L921,900 L908,906 L902,901 L884,868 Z"/>
-  <path id="spring.edge" data-layer="decorations" class="rm-s-water_edge" d="M858,865 L835,874 L806,884 L795,907 L794,934 L800,953 L818,984 L833,1000 L845,1011 L871,1018 L894,1011 L905,998 L911,977 L918,940 L930,924 L944,934 L960,946 L980,950 L996,944 L1002,930 L1000,908 L990,896 L972,888 L945,890 L922,902 L908,908 L900,902 L883,870 Z"/>
-  <polygon id="tent.nw" data-layer="landmarks" class="rm-f-building rm-s-building" points="777,709 799,716 808,738 797,756 782,763 761,764 748,743 755,720"/>
-  <polygon id="tent.w" data-layer="landmarks" class="rm-f-building rm-s-building" points="742,825 763,837 763,858 755,872 739,884 717,875 709,853 720,832"/>
-  <polygon id="tent.centre" data-layer="landmarks" class="rm-f-building rm-s-building" points="861,775 885,780 897,800 891,822 870,829 850,824 840,812 842,788"/>
-  <polygon id="tent.east-1" data-layer="landmarks" class="rm-f-building rm-s-building" points="1278,928 1298,923 1313,928 1330,941 1326,964 1306,976 1282,971 1271,951"/>
-  <polygon id="tent.east-2" data-layer="landmarks" class="rm-f-building rm-s-building" points="1368,926 1379,909 1393,901 1415,900 1427,921 1421,943 1400,954 1378,947"/>
-  <polygon id="windmill.n" data-layer="decorations" class="rm-s-decoration" points="886,832 898,834 896,845 885,844"/>
-  <polygon id="windmill.w" data-layer="decorations" class="rm-s-decoration" points="770,915 782,918 779,929 767,926"/>
+<g id="rabao" data-name="Rabao">
+<path id="water.spring" data-layer="water" class="rm-f-pond" d="M903,908 L890,882 L882,870 L869,865 L857,865 L835,874 L806,884 L800,894 L795,907 L794,934 L800,953 L818,983 L833,1000 L844,1010 L870,1017 L880,1017 L894,1010 L904,998 L904,987 L910,977 L916,948 L927,923 L948,941 L960,947 L974,953 L985,953 L1001,943 L1004,938 L1005,913 L1000,901 L988,889 L973,884 L960,884 L934,891 L921,897 L909,908 Z"/>
+<path id="water.spring.edge" data-layer="water" class="rm-s-water_edge" d="M903,908 L890,882 L882,870 L869,865 L857,865 L835,874 L806,884 L800,894 L795,907 L794,934 L800,953 L818,983 L833,1000 L844,1010 L870,1017 L880,1017 L894,1010 L904,998 L904,987 L910,977 L916,948 L927,923 L948,941 L960,947 L974,953 L985,953 L1001,943 L1004,938 L1005,913 L1000,901 L988,889 L973,884 L960,884 L934,891 L921,897 L909,908 Z"/>
+<polygon id="tent.north" data-layer="landmarks" class="rm-f-building rm-s-building" points="776,710 798,717 808,738 796,756 781,763 761,764 749,743 755,721"/>
+<polygon id="tent.middle" data-layer="landmarks" class="rm-f-building rm-s-building" points="862,776 886,780 898,800 892,822 871,828 850,821 840,811 842,789"/>
+<polygon id="tent.west" data-layer="landmarks" class="rm-f-building rm-s-building" points="742,825 763,837 764,858 756,872 739,885 718,876 710,854 720,832"/>
+<polygon id="tent.south-east" data-layer="landmarks" class="rm-f-building rm-s-building" points="1278,928 1299,923 1313,927 1329,941 1326,964 1306,976 1282,971 1271,951"/>
+<polygon id="tent.east" data-layer="landmarks" class="rm-f-building rm-s-building" points="1381,907 1394,901 1415,900 1427,921 1421,943 1400,954 1378,947 1368,926"/>
+<polyline id="windmill.north.pipe" data-layer="decorations" class="rm-s-decoration" points="894,850 885,870 869,893"/>
+<path id="windmill.north.sails" data-layer="landmarks" class="rm-s-building" d="M896,828 L896,856 M882,842 L910,842"/>
+<polygon id="windmill.north" data-layer="landmarks" class="rm-f-paper rm-s-building" points="891,835 903,837 901,849 889,847"/>
+<polyline id="windmill.west.pipe" data-layer="decorations" class="rm-s-decoration" points="781,924 800,929 818,935"/>
+<path id="windmill.west.sails" data-layer="landmarks" class="rm-s-building" d="M775,909 L775,937 M761,923 L789,923"/>
+<polygon id="windmill.west" data-layer="landmarks" class="rm-f-paper rm-s-building" points="771,915 782,918 779,930 768,927"/>
+<polygon id="stall.west" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="1337,824 1339,835 1353,832 1352,825"/>
+<polygon id="stall.east" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="1397,836 1403,846 1411,840 1405,831"/>
+<use id="palm-1" data-layer="decorations" href="#rm-palm" x="1240" y="662" width="48" height="52"/>
+<use id="palm-2" data-layer="decorations" href="#rm-palm" x="1269" y="695" width="44" height="48" transform="translate(2582 0) scale(-1 1)"/>
+<use id="palm-3" data-layer="decorations" href="#rm-palm" x="1284" y="738" width="51" height="55"/>
+<use id="palm-4" data-layer="decorations" href="#rm-palm" x="962" y="818" width="44" height="48" transform="translate(1968 0) scale(-1 1)"/>
+<use id="palm-5" data-layer="decorations" href="#rm-palm" x="773" y="821" width="45" height="49"/>
+<use id="palm-6" data-layer="decorations" href="#rm-palm" x="919" y="818" width="50" height="55"/>
+<use id="palm-7" data-layer="decorations" href="#rm-palm" x="1412" y="827" width="45" height="49"/>
+<use id="palm-8" data-layer="decorations" href="#rm-palm" x="676" y="894" width="48" height="52" transform="translate(1400 0) scale(-1 1)"/>
+<use id="palm-9" data-layer="decorations" href="#rm-palm" x="706" y="916" width="44" height="48"/>
+<use id="palm-10" data-layer="decorations" href="#rm-palm" x="1327" y="941" width="45" height="49" transform="translate(2700 0) scale(-1 1)"/>
+<use id="palm-11" data-layer="decorations" href="#rm-palm" x="631" y="946" width="48" height="52"/>
+<use id="palm-12" data-layer="decorations" href="#rm-palm" x="919" y="970" width="46" height="49"/>
+<use id="palm-13" data-layer="decorations" href="#rm-palm" x="765" y="972" width="50" height="55" transform="translate(1580 0) scale(-1 1)"/>
+<use id="palm-14" data-layer="decorations" href="#rm-palm" x="951" y="978" width="50" height="55" transform="translate(1952 0) scale(-1 1)"/>
+<use id="palm-15" data-layer="decorations" href="#rm-palm" x="824" y="1080" width="48" height="52"/>
+<use id="palm-16" data-layer="decorations" href="#rm-palm" x="856" y="1104" width="44" height="48" transform="translate(1756 0) scale(-1 1)"/>
 </g>
-<g id="exit-tunnel" data-name="Way to Western Altepa Desert">
+<g id="way-out" data-name="Way out">
 </g>
 </svg>

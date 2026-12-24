@@ -1,21 +1,26 @@
-# Rabao (247/0), round r0
+# Rabao, round r0
 
-No feedback and no findings were open.
+There were no remarks and no open findings.
 
 ## Drawn
-- One natural floor for the town, with a hole for Rabao Spring, and the cliff round it from the traced lines. The gaps the surveyor named are closed, and the corner at the edge of two of its boxes is smoothed.
-- The top of the cliff as a second line, where the game map has it, and eight low ledges on the floor.
-- The covered way to Western Altepa Desert, in the colour of the land with thin sides, to the zone line and about 80 px past it.
+- The floor of both basins, closed by the lowest step of the cliff, in the natural line. This is the inner line of the game map.
+- The upper steps of the cliff as second lines behind it, each joined to the cliff at both ends.
+- The way out: open at the hook, then a covered way to the zone line, then a short faint piece.
+- The four plank fences between the two basins. The game map does not show them.
 
-## Left out on purpose
-- Tents, windmill towers, the spring's water and its edge: the decorator's (see the handoff).
-- The fences between the two halves of the town: the game map draws the way open.
-- The high ground behind the cliffs.
-- The low step at (716,1258), about 6 px from the cliff: the two lines ran into one.
-- The game map's second line south of the town, near (836,1419): the tunnel runs there. Also a few of its inner lines that carry no drop.
-- The tunnel past y 1580, about 100 px more of floor in the data.
+## Moved or left out on purpose
+- The traced lines often follow the second step of the cliff. They were moved to the lowest step, where the floor ends.
+- The lines round tents, the two windmills at the spring, trees and stalls are left out.
+- The north side of the tunnel is moved by up to 5 px, so that it stays clear of the cliff.
+- The spring is a hole in the floor without a line; the decorator draws it.
+
+## The two withdrawn findings of the earlier run
+- F001: the step at (953,1168) is now one unbroken line.
+- F002: the south-west corner has its second line. So has the south cliff, from (800,1402) to (855,1412); its last part would cross the tunnel and is left out.
 
 ## Unsure
-- The surveyor's note says the tunnel past its first bend need not be drawn. I drew it because the exit and its marker lie there.
-- Where exactly people step up to the strips behind the ledges: the free ends are where the heights show the lowest step, not tested in the game.
-- Whether the fences block the way in the game. The data counts the floor on both sides as reached.
+- Whether the fences should be drawn, as the game map leaves them out.
+- The game map has a small second line at about (957,680) that the heights do not show. It is left out.
+
+## Checks
+- The way out can be reached. The four loose ends that lint names are the ends of the fences. The drops without a line that I looked at are props, tents and trees.

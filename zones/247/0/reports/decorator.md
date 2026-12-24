@@ -1,15 +1,15 @@
-# Rabao, map 247/0, round r0
+# Rabao, round r0
 
 There were no remarks and no findings.
 
-- **Water**: Rabao Spring, a large and a small pool joined by a neck, along the shore of the floorplan. The fill reaches 2 px under the floor; the edge line lies on the shore.
-- **Landmarks**: the five tents, filled gold as on the game map, with their corners taken from the texture map.
-- **Decorations**: the two windmill towers, as thin outlines. The game map does not draw them, but they block the way.
-- **Labels**: "Rabao Spring" where the game map prints it. "Western Altepa Desert" stands beside the arrow at the end of the drawn covered way.
-- **Left out**: palms, fences, windmill pipes and the four icon signs. The game map draws no palms, fences or pipes, and the signs are markers.
+## Drawn
+- Rabao Spring in the green of ponds, on the shore the cartographer cut out of the floor, with a thin edge.
+- The five gold tents, at their true corners from the texture.
+- Not on the game map, added from the 3D model: two windmills with their pipes into the spring, two small stalls in the east basin, and 16 palms where groups of palms stand.
+- Labels: "Rabao Spring" where the game map prints it, and the exit "Western Altepa Desert" in two lines right of its arrow, as on the game map.
+- No stairs: the climb to the south is an even sand slope.
 
 ## Unsure
-
-- Whether the windmills should show at all, as the game map leaves them out.
-- The exit label is further south-west than on the game map, because the floorplan follows the covered way further.
-- The pond has the pond colour, `rm-f-pond`, not the lighter city wash: the common guide names it for springs, the city guide gives water in a city the lighter one.
+- The exit's arrow and label stand about 120 px west of the game map's, at the real end of the way out.
+- The north windmill stands 6 px south-east of its true place, clear of the tent. The windmills are shown as a small square with crossed sails, a sign rather than their true outline from above. The stalls are very small. Either can go if it does not help.
+- The palms are fewer than in the game, and some are moved a little to stay clear of lines and of the label.

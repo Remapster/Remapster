@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "street", "why": "the open town in its basin, its tents, the spring and the cliff round it",
+   "target": [{"source": "main"}],
+   "exclude": [{"box": [200, 352, 237, 421], "h": [-20.5, 4.6]}],
+   "ops": [{"op": "drop", "names": ["_ri_w17_h", "_ri_w17b_h", "_ri_w06_h", "_ri_w06c_h", "_ri_w16_h"], "why": "palms and plants that hide small patches of the ground"}]},
+  {"name": "way-out", "why": "the tunnel to Western Altepa Desert, which runs under the south cliff top",
+   "target": [{"source": "main", "box": [200, 352, 237, 421], "h": [-20.5, 4.6]}],
+   "ops": [{"op": "cut", "above": 2.5, "why": "the cliff top and the tunnel's own roof over its floor"}]}]}
