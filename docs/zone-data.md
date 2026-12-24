@@ -1,0 +1,102 @@
+# Zone data
+
+What stands where in each zone, and where its exits lead. One file per kind of data in `zones/<zone>/`, one entry per line.
+
+**These are the files to edit.** They began as a copy of the old addon's data (`addons/remapster/metadata`), made on 2026-12-24. The old addon still reads its own files and does not see changes made here. The new addon reads these, by way of the [map pack](../tools/addon/README.md).
+
+| file | what is in it | who writes it |
+|---|---|---|
+| `zones/<zone>/markers.json` | everything placed by hand that is not an exit, also the kinds the new addon leaves out (gathering, chests, monsters, quests) | people |
+| `zones/<zone>/exits.json` | the exits placed by hand, and where they lead | people |
+| `zones/<zone>/exits.generated.json` | the exits that [`tools/gatherers`](../tools/gatherers/README.md) finds in the game's files | the gatherers; a new run replaces it, so never edit it |
+| `zones/<zone>/markers.generated.json` | the same for what is not an exit. No zone has one until there are captures | the gatherers |
+| `zones/<zone>/seen.json` | what the old addon's debug mode saw in the game (`metadata/debug/auto_data.json`) | nobody now |
+| `zones/<zone>/floors.json` | the floor boxes made by hand, where a zone has them | people |
+| `zones/world.json` | the tree of regions, and the zones' names | people |
+
+A zone without a map to draw has only these files, and no `zone.json`. A zone that has none of a kind has no such file.
+
+## Positions
+
+`x` is east, `y` is north and `z` is the height, in yalms, as the old files call them. The height is the game's own value, so a smaller one is higher up.
+
+`map` is the game's number of the map, as in `zones/<zone>/<map>/`. Old floor numbers are never in `map`; they are called `old_floor`.
+
+`position` says how good a position is:
+
+| `position` | what it means | fields |
+|---|---|---|
+| `exact` | it was read in the game or from its files | `x`, `y`, `z` |
+| `calculated` | it comes from a pixel on the old picture, so it is where somebody put the icon. Nobody knows the height | `x`, `y` |
+| `not converted` | no map of the game answers to the old floor, or it is not clear which of two does. `map` is `null` | `old_floor`, and `old_x` and `old_y` in px of the old 2048 px picture |
+
+The exact positions in `markers.json` have `"source": "community"`. They come from a community mapping effort of about ten years ago, by way of an import tool that averaged spots closer than 10 px (commit `82caa73e`). In the old files they are comments beside the markers.
+
+When you place a marker from a position you read in the game, write `exact` with all three values. When you measure it on a map, write `calculated` and leave `z` out.
+
+From the world to a map, in map units (512 to a side, 4 px each), with the `record` in the map's `frame.json`:
+
+```
+u = scale / 5 * x - off_x
+v = -scale / 5 * y - off_y
+```
+
+## Markers and exits
+
+```json
+{"marker": "coffer", "map": 1, "x": 190.735, "y": -30.485, "z": -0.191, "position": "exact", "source": "community"}
+{"marker": "map_a", "map": 1, "x": 300.312, "y": -60.938, "position": "calculated", "to": {"zone": 9, "old_floor": 2}, "way": "Elevator to"}
+```
+
+| field | what it is |
+|---|---|
+| `marker` | the kind. How the new addon shows it is in [`markers.toml`](../addons/remapster2/data/markers.toml) |
+| `map`, `x`, `y`, `z`, `position`, `source`, `old_floor`, `old_x`, `old_y` | see Positions |
+| `tooltip` | what a player reads, when that is not the name of the kind |
+| `layer` | the old addon's layer, when that is not the one of the kind |
+| `note` | something worth knowing that the other fields do not say, for us and not for players |
+| `to` | exits only: `zone`, and `map` when the map there is known. `old_floor` stands in its place when no map of the game answers to that floor. With neither, the old file did not say |
+| `way` | exits only: how one gets there, as the old addon shows it before the name: `Elevator to`, `Iron Gate (Lamian Fang Key) to` |
+| `color` | exits only: the color the old addon draws the icon in, `#rrggbb` |
+
+## Generated exits
+
+The fields above, always `exact`, and where each comes from:
+
+| field | what it is |
+|---|---|
+| `gatherer`, `tier`, `source` | which gatherer made it, from which source ([tiers](../tools/gatherers/README.md#data-sources-and-tiers)) |
+| `ref` | the game's name of the thing there, for an exit `<its zone line>-><zone>/<the line there>` |
+| `entity` | the game's id, index and name, for what is an entity |
+| `map_by` | how the map was chosen, or why there is none (`map` is `null`) |
+
+The head of the file has the `generator` and its `inputs`.
+
+An exit is often in both files. The hand-placed one counts; the map pack adds a generated one only where no hand-placed one stands for it.
+
+## Seen
+
+`marker`, `map`, `x`, `y`, `z`, and `old_floor` where no map answers to it. Some were recorded while the player changed zones and are in the wrong zone: 15 positions occur in several.
+
+## Floors
+
+An entry is a floor of the old addon: `old_floor`, `map` (the game's, or `null`), an optional `note` and its `boxes`. A box has its corners `x1`, `x2`, `y1`, `y2`, `z1`, `z2` in the world, and `scale`, `x_offset`, `y_offset`, which put the world on the old picture, in map units:
+
+```
+u = 2 * (scale * x + x_offset)
+v = 2 * (-scale * y + y_offset)
+```
+
+The boxes of zone 5 that only separate its floors have no scale.
+
+## World
+
+`regions` is the tree the old addon's menu shows. A branch has a `group` (the name of its icon), a `label` and `children`. A leaf is a `zone` with its `name`, which is `null` where we know none. `other` has the zones that are not in the tree.
+
+`same_as` names the zone whose maps and markers a zone shares: 298 is 279, and 133 is 275. Such a zone has no markers of its own.
+
+## What was not copied
+
+- `w512_x`, `w1024_y` and the like, which move an icon in a small window of the old addon.
+- What only the old addon draws with: how see-through an icon is (`alpha`), zoom limits, styles, legends, buttons, backgrounds, overlays, sizes and picture numbers.
+- Markers that are commented out in the old files. The pull request that brought these files lists them.
