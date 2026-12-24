@@ -62,7 +62,11 @@ pub fn run<T>(entry: Entry, fallback: T, f: impl FnOnce() -> T) -> T {
             let line = entry.line();
             if !matches!(line, Line::Drawing) {
                 addon::turn_off();
-                report::off(line, why);
+                // The launcher comes again with each frame and each move of the mouse, and may fail each time. The player hears of
+                // it once, or when it was something that they asked for.
+                if session != 0 || matches!(entry, Entry::Load | Entry::Start | Entry::Stop | Entry::Command) {
+                    report::off(line, why);
+                }
             } else if addon::end(session) {
                 report::off(line, why);
             }

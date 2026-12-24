@@ -63,7 +63,7 @@ pub struct Memory {
     pub handles: u32,
 }
 
-/// Goes through all of it, a few milliseconds, so not on the drawing thread.
+/// Goes through all of it, which takes a few milliseconds. So only when somebody asks, or after an error.
 pub fn memory() -> Memory {
     let mut m = Memory { used: 0, largest_free: 0, handles: 0 };
     let mut about = MEMORY_BASIC_INFORMATION::default();

@@ -3,7 +3,6 @@ it needs."""
 import argparse
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -87,13 +86,17 @@ def write_zip(path, files, when):
             z.writestr(info, files[name], compresslevel=9)
 
 
+def clean_commit():
+    if changed := git('status', '--porcelain').decode():
+        raise Stop(f'only a clean checkout of a commit can be packed. Not committed:\n{changed}')
+    return git('rev-parse', 'HEAD').decode().strip()
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog='tools/package.sh', description='Builds the zips for Windower and Ashita from the commit that is checked out.')
     p.add_argument('--out', default=os.path.join(REPO, 'build/packages'), help='the folder for them (default: build/packages)')
     out = os.path.realpath(p.parse_args(argv).out)
-    if changed := git('status', '--porcelain').decode():
-        raise Stop(f'only a clean checkout of a commit can be packed. Not committed:\n{changed}')
-    commit = git('rev-parse', 'HEAD').decode().strip()
+    commit = clean_commit()
     with open(os.path.join(WORKSPACE, 'Cargo.toml'), encoding='utf-8') as fh:
         number = re.search(r'(?m)^version = "([\d.]+)"', fh.read())[1]
     version = f'{number}+{commit[:9]}'
@@ -106,19 +109,28 @@ def main(argv=None):
     maps, count = build_maps()
     lua = of_commit(commit, 'windower')['windower/remapster2.lua']
 
+    if clean_commit() != commit:
+        raise Stop('the checkout changed while it was built')
+
+    names, folders = leaks.about_this_computer()
+    known, find = leaks.committed(commit), leaks.finder(leaks.private(names, commit), folders)
     os.makedirs(out, exist_ok=True)
-    known, find = leaks.committed(commit), leaks.finder(*leaks.about_this_computer())
     print(f'Remapster {number}, commit {commit[:9]}, {count} maps')
-    for launcher in ('windower', 'ashita'):
-        files = contents(launcher, version, dll, maps, data, legal, of_commit(commit, 'install'), lua)
-        with tempfile.TemporaryDirectory(dir=out) as folder:
-            new = os.path.join(folder, 'new.zip')
+    # Both are good, or there is none: they get their names, and with that somebody who could pass them on, at the end.
+    with tempfile.TemporaryDirectory(dir=out) as folder:
+        said = []
+        for launcher in ('windower', 'ashita'):
+            files = contents(launcher, version, dll, maps, data, legal, of_commit(commit, 'install'), lua)
+            name = f'remapster2-{version.replace("+", "-")}-{launcher}.zip'
+            new = os.path.join(folder, name)
             write_zip(new, files, when)
-            leaks.check(new, version, known, find)   # before it has a name that somebody could pass on
-            path = os.path.join(out, f'remapster2-{version.replace("+", "-")}-{launcher}.zip')
-            shutil.move(new, path)
-        size, whole = os.path.getsize(path), sum(map(len, files.values()))
-        print(f'{path}: {size / 1e6:.1f} MB, {whole / 1e6:.1f} MB unpacked, {len(files)} files, nothing in them that must not leave')
+            leaks.check(new, version, known, find)
+            size, whole = os.path.getsize(new), sum(map(len, files.values()))
+            said.append(f'{os.path.join(out, name)}: {size / 1e6:.1f} MB, {whole / 1e6:.1f} MB unpacked, {len(files)} files, '
+                        'nothing in them that must not leave')
+        for name in os.listdir(folder):
+            os.replace(os.path.join(folder, name), os.path.join(out, name))
+    print('\n'.join(said))
 
 
 if __name__ == '__main__':

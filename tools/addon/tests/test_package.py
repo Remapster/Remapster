@@ -52,9 +52,15 @@ class Licences(unittest.TestCase):
             write('COPYRIGHT', 'see the others')
             write('LICENSE-APACHE', 'apache')
             with self.assertRaises(Stop):
-                licences.texts(folder, 'x', ['MIT'])
+                licences.texts(folder, 'x', 'MIT OR Apache-2.0', ['MIT'])
             write('LICENSE-MIT', 'mit\n')
-            self.assertEqual(licences.texts(folder, 'x', ['MIT']), ['see the others', 'mit'])
+            self.assertEqual(licences.texts(folder, 'x', 'MIT OR Apache-2.0', ['MIT']), ['see the others', 'mit'])
+            # One that the crate does not speak of is there for a reason. Of an AND each needs its text.
+            with self.assertRaises(Stop):
+                licences.texts(folder, 'x', 'MIT AND Unicode-3.0', ['MIT', 'Unicode-3.0'])
+            write('LICENSE-UNICODE', 'unicode')
+            self.assertEqual(licences.texts(folder, 'x', 'MIT/Apache-2.0', ['MIT']), ['see the others', 'mit', 'unicode'])
+            self.assertEqual(len(licences.texts(folder, 'x', 'MIT AND Unicode-3.0', ['MIT', 'Unicode-3.0'])), 4)
 
 
 class Package(unittest.TestCase):
@@ -108,10 +114,14 @@ class Package(unittest.TestCase):
         for text in ['made by JoSmith', 'at big-computer', '/data/work/checkout/x', '/home/somebody/x', r'C:\Users\x', '/wksp/9/x', 'x.pdb']:
             self.refused(said, self.files(library=dll(text.encode())))
             self.refused(said, self.files(library=dll(b'x' + text.encode('utf-16-le'))))
-            self.refused(said, self.files() | {'addons/remapster2/licences/LICENCES.txt': text.encode()})
+            self.refused(said, self.files() | {'addons/remapster2/maps/SHA256SUMS': text.encode()})
             self.refused(said, self.files() | {'addons/remapster2/maps/1-2.json.zst': packed(f'{{"a":"{text}"}}'.replace('\\', '/').encode())})
-        # Only whole words count as names.
-        self.check(self.files() | {'addons/remapster2/licences/LICENCES.txt': b'jojoba, banjo'})
+        # Only whole words count as names, and in the licences none, but folders do.
+        self.check(self.files() | {'addons/remapster2/maps/SHA256SUMS': b'jojoba, banjo'})
+        licence = 'addons/remapster2/licences/LICENCES.txt'
+        self.check(self.files() | {licence: b'Copyright Jo Smith'})
+        self.refused(said, self.files() | {licence: b'/home/jo/x'})
+        self.assertEqual(leaks.private({'Akaden', 'Nobody Has This Name'}, 'HEAD'), {'Nobody Has This Name'})
         self.refused('names a file with debug information', self.files(library=dll(debug=2)))
         self.check(self.files(library=dll(debug=16)))
 
@@ -129,10 +139,18 @@ class Package(unittest.TestCase):
 
     def test_no_picture_inside_a_map(self):
         for inside, why in [('<image href="#a"/>', '<image>'), ('<use href="other.svg#a"/>', 'leads somewhere else'),
-                            ('<rect fill="url(data:image/png;base64,AA)"/>', 'leads somewhere else'), ('<metadata>x</metadata>', '<metadata>'),
+                            ('<rect fill="url(data:image/png;base64,AA)"/>', 'leads somewhere else'),
+                            ('<style>path{fill:url(DATA:image/png;base64,AA)}</style>', 'leads somewhere else'),
+                            ("<style>@import 'x.css';</style>", 'leads somewhere else'), ('<title>' + 'iVBORw0KGgo' * 12 + '</title>', 'holds something'),
+                            ('<style>path{fill:url(x.svg#a)}</style>', 'leads somewhere else'), ('<metadata>x</metadata>', '<metadata>'),
                             ('<!-- by somebody -->', 'comment')]:
             svg = SVG.replace(b'</svg>', inside.encode() + b'</svg>')
             self.refused(why, self.files() | {'addons/remapster2/maps/1-2.svg.zst': packed(svg)})
+
+        maps = 'addons/remapster2/maps/'
+        self.refused('holds something', self.files() | {maps + '1-2.json.zst': packed(b'{"a":"data:image/png;base64,AA"}')})
+        for more in (b'more', packed(b'{}')):
+            self.refused('nothing else', self.files() | {maps + '1-2.json.zst': packed(b'{}') + more})
 
     def test_the_right_library(self):
         self.refused('hooks for tests', self.files(library=dll(b'standin_panic')))

@@ -48,6 +48,8 @@ PLACES = [r'/home/', r'/Users/', r'[a-z]:[\\/]+users[\\/]', r'/root/', r'/wksp/'
 # The same for every file: Python writes none if it is not told.
 ATTRIBUTES = 0o644 << 16
 LARGEST = 64 << 20
+# In a drawing or a list: what leads out of it, and what can hold a picture.
+LEADS_OUT = re.compile(r'data:|base64|@import|://|url\(\s*(?!["\']?#)|[A-Za-z0-9+/]{100,}', re.I)
 
 
 def about_this_computer():
@@ -63,19 +65,41 @@ def about_this_computer():
     return {n for n in names if len(n) > 2} - {'root', 'runner', 'localhost', 'the'}, {f for f in folders if len(f) > 4}
 
 
+def private(names, commit):
+    """Those that the addon's own files do not have. \"Akaden\" is in them, and they are no secret."""
+    def known(name):
+        return not subprocess.run(['git', 'grep', '-iqwF', '-e', name, commit, '--', SOURCE], cwd=REPO, capture_output=True).returncode
+    return {n for n in names if not known(n)}
+
+
 def finder(names, folders):
     """A function: bytes -> the first thing in them that gives the computer away, or None. Also finds it in UTF-16, as Windows
-    writes text."""
+    writes text. `with_names`: False for the licences, where somebody else can have the same name."""
     words = [rf'(?<![a-z0-9]){re.escape(n)}(?![a-z0-9])' for n in sorted(names)]
-    words += [re.escape(f) for f in sorted(folders)] + PLACES
-    pattern = re.compile('|'.join(words), re.I)
+    places = [re.escape(f) for f in sorted(folders)] + PLACES
+    patterns = [re.compile('|'.join(w), re.I) for w in (places, words + places)]
 
-    def find(data):
+    def find(data, with_names=True):
+        pattern = patterns[with_names]
         for text in (data.decode('latin-1'), data.decode('utf-8', 'ignore'), data[::2].decode('latin-1'), data[1::2].decode('latin-1')):
             if found := pattern.search(text):
                 return text[max(found.start() - 30, 0):found.end() + 30]
         return None
     return find
+
+
+def check_text(text):
+    if found := LEADS_OUT.search(re.sub(r' xmlns(:\w+)?="http://www\.w3\.org/[\w/]+"', '', text)):
+        raise Stop(f'leads somewhere else, or holds something: {text[found.start():found.end() + 30][:60]!r}')
+
+
+def unpack(data):
+    """What a zstd file has in it, and nothing may come after that."""
+    reader = zstandard.ZstdDecompressor().decompressobj()
+    found = reader.decompress(data)
+    if not reader.eof or reader.unused_data or len(found) > LARGEST:
+        raise Stop('is not one zstd file and nothing else')
+    return found
 
 
 def check_svg(data):
@@ -86,7 +110,7 @@ def check_svg(data):
         if node.tag.removeprefix(SVG) not in SHAPES:
             raise Stop(f'has a <{node.tag.removeprefix(SVG)}>')
         for name, value in node.attrib.items():
-            if name.split('}')[-1] == 'href' and not value.startswith('#') or 'data:' in value or '://' in value:
+            if name.split('}')[-1] == 'href' and not value.startswith('#'):
                 raise Stop(f'leads somewhere else: {value[:60]}')
 
 
@@ -129,8 +153,8 @@ def git_hash(data):
 
 def check(path, version, known, find):
     """Raises Stop at the first thing that must not be in the package. `known`: of `committed`."""
-    def look(what, data):
-        if found := find(data):
+    def look(what, data, with_names=True):
+        if found := find(data, with_names):
             raise Stop(f'{what} says something about the computer: {found!r}')
 
     with open(path, 'rb') as fh:
@@ -151,12 +175,14 @@ def check(path, version, known, find):
                 seen.add(name)
                 data = z.read(info)
                 if name.endswith('.zst'):
-                    data = zstandard.ZstdDecompressor().decompress(data, max_output_size=LARGEST)
+                    data = unpack(data)
                 if any(data.startswith(p) for p in PICTURES):
                     raise Stop('is a picture')
                 if kind != 'dll' and 'font' not in kind:
                     data.decode('utf-8')
-                look('it', data)
+                look('it', data, name.split('/')[-2:-1] != ['licences'])
+                if kind == 'json' or kind.endswith('svg'):
+                    check_text(data.decode('utf-8'))
                 if kind.startswith('committed'):
                     source = 'data/' + name.split('/data/')[1]
                     if known.get(source) != git_hash(data):
@@ -187,7 +213,8 @@ def main(paths):
         if not found:
             raise Stop(f'{path}: not the name of a package')
         commit = found[2]
-        count = check(path, f'{found[1]}+{commit}', committed(commit), finder(*about_this_computer()))
+        names, folders = about_this_computer()
+        count = check(path, f'{found[1]}+{commit}', committed(commit), finder(private(names, commit), folders))
         print(f'{os.path.basename(path)}: {count} files, nothing in them that must not leave')
 
 

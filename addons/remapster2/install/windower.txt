@@ -1,7 +1,7 @@
 Remapster 2 for Windower 4, test version VERSION
 
 A minimap and a full map for FFXI, drawn from new maps. Not every zone has its new map yet.
-There the minimap stays away.
+There the minimap stays away. It needs Windows 10 or later.
 
 
 INSTALL
@@ -9,7 +9,8 @@ INSTALL
 2. Unpack this zip into your Windower folder, the one with Windower.exe in it. Afterwards there is
    a folder addons\remapster2 in it.
 3. Start the game with Windower and log in.
-4. Type into the chat:  //lua load remapster2
+4. If the old Remapster runs, turn it off first:  //lua unload remapster
+5. Type into the chat:  //lua load remapster2
    The minimap appears at the top right.
 
 To load it at each start, open scripts\init.txt in your Windower folder with a text editor and add

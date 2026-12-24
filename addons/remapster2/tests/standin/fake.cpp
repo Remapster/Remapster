@@ -101,7 +101,7 @@ __asm__(R"(
     .byte 0x66, 0x3D, 0x04, 0x00, 0x72, 0x7E, 0x66, 0x3D, 0x14, 0x00, 0x73, 0x78, 0xC3
 )");
 
-// Whether an event runs: a flag, a script, and two numbers that agree.
+// Whether an event of the character's own runs: a flag, a script, and two numbers that agree. Nothing runs this code.
 extern "C" {
 __declspec(dllexport) BYTE event_flag;
 __declspec(dllexport) void* event_script;

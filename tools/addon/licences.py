@@ -53,14 +53,17 @@ def choose(expression):
     return found
 
 
-def texts(folder, name, licences):
-    """The licence texts to pass on with a crate, from its folder."""
+def texts(folder, name, expression, licences):
+    """The licence texts to pass on with a crate, from its folder: all but those of licences that it offers and we do not take."""
     files = sorted(f for f in os.listdir(folder) if FILE.match(f) and os.path.isfile(os.path.join(folder, f)))
-    other = [n for licence, n in NAMED.items() if licence not in licences]
-    ours = [f for f in files if not any(re.search(rf'(?<![a-z]){n}(?![a-z])', f.lower()) for n in other)]
-    # One that says only where the others are does not count.
-    if not [f for f in ours if not re.match('copying|copyright|notice', f, re.I)]:
-        raise Stop(f'{name}: no text of {" and ".join(licences)} in {folder}')
+    def is_of(f, licence):
+        return licence in NAMED and re.search(rf'(?<![a-z]){NAMED[licence]}(?![a-z])', f.lower())
+    offered = set(re.split(r'[\s()/]+', expression))
+    ours = [f for f in files if not any(is_of(f, x) for x in offered - set(licences))]
+    # A file with a plain name can be the text of one of them. One that says only where the others are does not count.
+    plain = [f for f in ours if re.fullmatch(r'licen[cs]e(\.\w+)?', f, re.I)]
+    if len([x for x in licences if not any(is_of(f, x) for f in ours)]) > min(len(plain), 1):
+        raise Stop(f'{name}: no text for each of {" and ".join(licences)} in {folder}')
     found = []
     for f in ours:
         with open(os.path.join(folder, f), encoding='utf-8') as fh:
@@ -93,7 +96,7 @@ def collect(workspace, fonts):
         licences = choose(expression)
         if not licences:
             raise Stop(f'{name} {version}: {expression!r} has nothing that fits')
-        for text in texts(folder, name, licences):
+        for text in texts(folder, name, expression, licences):
             same.setdefault(text, []).append(f'{name} {version} ({" and ".join(licences)})')
     for name, text in fonts:
         same.setdefault(text.strip(), []).append(f'the font {name}')

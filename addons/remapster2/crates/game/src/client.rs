@@ -65,7 +65,8 @@ struct Found {
     maps: Option<Maps>,
     people: Option<People>,
     sky: Option<Sky>,
-    in_event: Option<usize>,
+    /// The address of a byte.
+    event: Option<usize>,
 }
 static FOUND: OnceLock<Found> = OnceLock::new();
 
@@ -78,7 +79,7 @@ fn found() -> Option<&'static Found> {
             maps: find_maps(start, &code),
             people: find_people(&code),
             sky: find_sky(start, &code),
-            in_event: find_in_event(start, &code),
+            event: find_event(&code),
         });
     }
     FOUND.get()
@@ -180,26 +181,22 @@ pub unsafe fn sky() -> (Option<Time>, Option<Weather>) {
 
 // ---- Events ----
 
-/// All of the game's function that says whether an event runs: a flag is set, there is a script, and two numbers agree. It
-/// calls nothing.
+/// The game's function that asks whether an event of the character's own runs. It begins with the flag that is set as long as any
+/// event runs, and that is all we take from it: for an event that comes with the arrival in a zone the rest of it says no.
 const IN_EVENT: &str = "A0 ?? ?? ?? ?? 84 C0 74 1A A1 ?? ?? ?? ?? 85 C0 74 11 66 A1 ?? ?? ?? ?? 66 3B 05 ?? ?? ?? ?? 0F 94 C0 \
                         C3 32 C0 C3";
 
-fn find_in_event(start: usize, code: &[u8]) -> Option<usize> {
+fn find_event(code: &[u8]) -> Option<usize> {
     let [at] = find(code, IN_EVENT)[..] else { return None };
-    Some(start + at)
+    number(code, at + 1)
 }
 
-/// Whether an event of the game runs: a cutscene, a talk, or a question such as the one about a story at the arrival in a city,
-/// which the character's status does not tell. False when this version of the game has the function elsewhere.
+/// Whether an event of the game runs: a cutscene, a talk, or a question such as the one about a story at the arrival in a city.
+/// The character's status does not tell all of them. False when this version of the game has the flag elsewhere.
 pub fn in_event() -> bool {
-    let Some(at) = FOUND.get().and_then(|f| f.in_event) else { return false };
-    // SAFETY: every byte of the function is the one that we know, besides the addresses. It has no arguments and only reads
-    // numbers that lie in the game itself, which stays loaded.
-    unsafe {
-        let in_event: unsafe extern "C" fn() -> bool = transmute(at);
-        in_event()
-    }
+    let Some(flag) = FOUND.get().and_then(|f| f.event) else { return false };
+    // SAFETY: the game's own code reads this byte from this address, which lies in the game itself, and that stays loaded.
+    unsafe { (flag as *const u8).read_volatile() != 0 }
 }
 
 // ---- The characters ----

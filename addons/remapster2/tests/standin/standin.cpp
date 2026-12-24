@@ -1294,14 +1294,10 @@ static void test_damaged_lists() {
 }
 
 static void test_event() {
-    struct { BYTE* flag; void** script; unsigned short* number; } event = {in_game<BYTE*>("event_flag"), in_game<void**>("event_script"), in_game<unsigned short*>("event_number")};
-    *event.flag = 1;
-    CHECK(whole_frames(5) && map_there(), "a flag alone is no event");
-    *event.script = &event, event.number[1] = 3;
-    CHECK(whole_frames(5) && map_there(), "nor is another event's");
-    event.number[0] = 3;
+    BYTE* flag = in_game<BYTE*>("event_flag");
+    *flag = 1;
     CHECK(map_gone(), "the map is away while an event runs");
-    *event.flag = 0;
+    *flag = 0;
     CHECK(map_comes(), "and comes back after it");
 }
 
