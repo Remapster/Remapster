@@ -1,4 +1,14 @@
-# Yuhtunga Jungle, 123/0, round r0
+# Yuhtunga Jungle, 123/0, round r1
+
+## This round
+- F001: a small ledge round each of the 16 open holes over the tunnels and the cave. Twelve were checked in 3D, every close pair among them; the other four by their heights only.
+- F003: the terrace south of Gemini Falls, as a part nobody reaches.
+- F004: the trunk at the west end of the G-8 basin.
+- No finding asked for it, but the new pictures show it: the cave under the outpost valley (F005), as a covered way nobody reaches.
+- The changed wall lines touch nothing else, as the drawing uses none of them.
+- Unsure: at normal size the hole rings look much like the trunk rings of the maze.
+
+# Round r0
 
 No remarks and no findings were open. This is the first drawing.
 
@@ -7,7 +17,7 @@ No remarks and no findings were open. This is the first drawing.
 - The winding tunnels as covered ways, also where they run under open ground.
 - Three high ledges: F-10, the south valley and K-7. Two basins with a root or log over them (G-8, I-7) and a gully (H-9).
 - The ways past the seven exits. The one to Kazham stops where the game map stops.
-- Two parts nobody reaches, with lighter lines.
+- Two parts nobody reaches, with lighter lines (four since r1).
 
 ## Moved or left out on purpose
 - The outlines are my own lines, made by a script from the walkable floor. No traced id is kept.
