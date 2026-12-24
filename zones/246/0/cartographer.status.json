@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -138,12 +156,12 @@
   },
   {
    "id": "raised-strips",
-   "text": "The two closed boxes at the west end of the street are raised strips behind a rim of 1.8 yalm that nobody walks on; the game map draws them too. The strip along the south side of the bridge (y 1062 to 1072) is a wall top nobody reaches, and gives the double line of the game map.",
+   "text": "The two closed boxes at the west end of the street are raised strips behind a rim of 1.8 yalm that nobody walks on; the game map draws them too. The strip along the south side of the bridge (y 1062 to 1072) is a wall top nobody reaches, and gives the double line of the game map. It runs on beside the gate and fades with the way past the exit (F024). Its floor stops at x 1444, 8 px short of the faint floor, on purpose: where the two touch, compose draws the sides of the exit wrong.",
    "applies_to": {
     "box": [
      826,
      982,
-     1360,
+     1524,
      1076
     ]
    },
@@ -191,6 +209,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "gate-towers",
+   "text": "No wall stands on the outer side of the two gate towers in this drawing (north y 985, south y 1062, x 1357 to 1452): F023 gives these lines to the decorator. Until they are drawn, the strip's floor has no line on its north side there.",
+   "applies_to": {
+    "box": [
+     1357,
+     983,
+     1452,
+     1074
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -208,6 +245,22 @@
    },
    "outputs": {
     "drawing.svg": "e4214037d8139dd90712fd3a286fe591a0898ff0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   },
+   "outputs": {
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582"
    }
   }
  ]

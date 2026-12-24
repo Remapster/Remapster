@@ -1,6 +1,11 @@
-# Port Jeuno (246/0), cartographer, round r0
+# Port Jeuno (246/0), cartographer, round r1
 
 The whole map is drawn new: Harbor Bridge with its two stairs, the passage and two shops below, four agency halls, eight terminal rooms, four docks, the tower and the ways to the exits.
+
+## Round r1
+
+- F024: fixed. The outer south line of the bridge goes on past the gate and fades with the way past the exit, together with the inner line. Nothing else in the drawing changed.
+- F023 is the decorator's: the outer sides of the two gate towers are not in this drawing.
 
 ## Remarks
 
