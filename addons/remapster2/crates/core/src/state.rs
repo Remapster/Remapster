@@ -13,6 +13,9 @@ pub struct World {
 /// step that draws them.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Snapshot {
+    /// Another number for every snapshot. The same one is often drawn twice, and a player standing still gives equal ones, but
+    /// a new map number counts only when two snapshots say it.
+    pub number: u32,
     /// False while zoning, in a cutscene and when logged out: everything hides.
     pub visible: bool,
     pub zone: u16,
