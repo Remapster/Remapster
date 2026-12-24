@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f2d39a34d6ee6cff19f62ede10fcfd42588309a2",
+    "edges.geojson": "ff98a791858cdcfe1792784ddd2aa8dd98f5d0cb",
+    "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+    "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+    "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56",
+    "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exit-label",
+   "text": "The game map prints 'Aht Urhgan Whitegate' with an arrow west of the west corridor. It is left out on purpose: T-06 gives an arena without an exit no exit label, the brief lists no exit, and in the models a shut double door closes the corridor. If the reviewer wants the label, the west end has to be opened first (cartographer), and the label then goes where the game map prints it, about x 380 to 710, y 960 to 1090.",
+   "applies_to": {
+    "box": [
+     376,
+     950,
+     944,
+     1094
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "fire-stand-dots",
+   "text": "The four fire stands are solid dots of 8 px, as the game map draws them. Their feet in the data are about 6.4 px wide; the dots are a little larger so that they show beside the 3 px walls.",
+   "applies_to": {
+    "box": [
+     984,
+     984,
+     1064,
+     1064
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stand-fill",
+   "text": "The six stands have the paper colour inside, so that they do not read as floor. Their outlines are the cartographer's walls, so the decor adds no second line. The game map's tint in them is darker than its floor but close to its land, so they are not taken as gold (L-01).",
+   "applies_to": {
+    "box": [
+     963,
+     945,
+     1085,
+     1103
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f2d39a34d6ee6cff19f62ede10fcfd42588309a2",
+    "edges.geojson": "ff98a791858cdcfe1792784ddd2aa8dd98f5d0cb",
+    "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+    "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+    "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56",
+    "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+   },
+   "outputs": {
+    "decor.svg": "3df84e61ac87c6c9b1c7d55f61fd43dc1b639d92",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
