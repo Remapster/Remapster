@@ -1,4 +1,9 @@
-# Report of the decorator, map 50/0, round r0
+# Report of the decorator, map 50/0, round r1
+
+## Round r1
+- F009: the three gold fronts are one shape each, with inner lines.
+- F010: the leader of Commissions Agency leaves its room away from the corner.
+- F011: the two gold halls share the line of the walk's wall.
 
 ## The remarks
 - decorator:ferry-labels: followed. Nashmau stands off the north pier, Mhaura off the south pier, each with an arrow. Which port has which comes from the zone numbers of the ferry markers (53 and 249).
