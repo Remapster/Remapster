@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aa893897b7efdc2d45d4d44d41423490fbc07caa",
+    "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crystals-half-opacity",
+   "text": "The two walls of crystal north of the plateau (crystal-north-west, crystal-north-east) have half-opacity lines on purpose: they stand on high ground nobody reaches, like the cliff lines they join. The two in the halls are at full strength, as they close walkable floor. All four follow the texture map; the game map draws the bands with fading ends and a little further east in the halls.",
+   "applies_to": {
+    "box": [
+     436,
+     828,
+     804,
+     884
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "crystals-cover-wall-ends",
+   "text": "decor-check names the two north crystals on wall-5, wall-6, wall-7 and wall-8. This is intended: the paper fill covers the short ends of these cliff lines, so that they stop at the crystal.",
+   "applies_to": {
+    "box": [
+     436,
+     828,
+     804,
+     884
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rock-fills",
+   "text": "rock-1 to rock-4 fill the four boulder loops in the halls with the rock colour, to show why nobody walks there. The game map leaves the boulders out. decor-check may name them on their own ledge lines: the fill ends under the line on purpose.",
+   "applies_to": {
+    "box": [
+     994,
+     1028,
+     1300,
+     1206
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hatching-left-out",
+   "text": "The game map hatches the high ground and the plateau's rim. The style guide allows no hatching (L-04), so only the cliff lines show it.",
+   "applies_to": {
+    "box": [
+     426,
+     744,
+     920,
+     1284
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "aa893897b7efdc2d45d4d44d41423490fbc07caa",
+    "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   },
+   "outputs": {
+    "decor.svg": "45f7f2990de4a8e24cc1ce74d483d156636373ff",
+    "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3"
+   }
+  }
+ ]
+}
