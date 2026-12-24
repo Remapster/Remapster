@@ -39,7 +39,8 @@ AHEAD = 40.0                                 # degrees: how far off a line's own
 def ground_edge(natural, floor, walls, tokens):
     """(window, greys) on GRID of how much of `floor_edge` lies on natural ground: all of it at a natural wall on the rim
     of the floor, softly down to none over ground_edge.width_px, or way_share of the way's width there. `natural`: the
-    natural ground that shows; `floor`: all floor; `walls`: the natural walls. None when no such wall bounds any."""
+    natural ground that shows; `floor`: all floor, with the ways past the exits, so that it has no edge toward them;
+    `walls`: the natural walls. None when no such wall bounds any."""
     t = tokens['ground_edge']
     near = shapely.union_all(walls).buffer(ON_WALL) if walls else Polygon()
     rim = floor.boundary.intersection(near) if not (floor.is_empty or natural.is_empty) else LineString()
