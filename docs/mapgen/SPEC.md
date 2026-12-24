@@ -113,7 +113,7 @@ zones/
       labels.json                  the agent's labels (ornament entries)
       ornaments.json               the map's ornament file (docs/ornaments/format.md), for the maps that have one
       settings.json                people's settings for this map (parameters, the hide hook), for the maps that have one
-      map.svg                      the composed map, committed after review
+      map.svg                      the composed map, committed after review; with hidden shapes for the addon (section 41)
       mapgen-artifacts/            the roles' own scripts and data files, and the record of the last run (section 34)
 
 <work root>/cache/245/0/           (section 24; not in git)
@@ -1646,6 +1646,32 @@ Added 2026-12-23, after Spalose's fifth round: a line that meets another ends in
 3. **How an end is drawn.** On another line's middle, or as far before that as it is wider, with a round end no wider than that line. Ends that meet at one point get one round joint and the same width there; two straight lines of one class get a corner like the bend of one line. A straight line is made longer or shorter, never turned. Ends beside a door stay square, open ends taper as before (section 39).
 
 `joints.faults` checks a finished `map.svg` on its own, from the ink of its lines alone: `./mgpy -m tools.mapgen.joints zones/236/0/map.svg` names each end that pokes out (`poke`), stops short (`gap`) or leaves a corner without ink (`notch`). Where a room's line lies on a wall at a door it can name a jamb that is right.
+
+## 41. The vector versions and the addon's files: `vectors.py`, `addon.py`
+
+Added 2026-12-24. Akaden wants the addon to draw the maps from their SVG on the player's computer, sharp at every zoom. What makes that slow is not the lines but what compose puts in as a picture, a mask or a blur: the shades of the ground, the fades of water and of the ways past exits, the paper round symbols, the soft edges of roads. So compose writes each of those a second time, as plain shapes.
+
+**In `map.svg`.** The shapes are a group `<id>.vec` with `data-for="addon"` and `display="none"`, right after what they stand for, which has `data-for="png"` and is otherwise untouched. No renderer draws a hidden group, so the picture of the map does not change. `<rm:mapgen vectors="1">` says that the map has them. Previews have none.
+
+1. **From compose's own values.** `vectors.add` gets the shades before they are rounded to 8 bits and get their grain. Nothing is traced from a picture.
+2. **Bands side by side.** A shade is cut into bands of one opacity, about 2 levels of 255 apart (`STEP`), and a pixel lies in one band only. Bands on top of each other were tried first: each rounds to 8 bits, and together they gave the map a tint. The edge between two bands is simplified as one (`coverage_simplify`, 1.6 px), so no gap opens there.
+3. **Fades.** Water that fades out, and the paper round symbols on the ground, are bands of paper on top. Walls, coasts and fills that fade are cut into 16 steps (`FADE`) themselves, because something else may lie under them.
+4. **What an editor hid** gets no shapes, and what an editor drew in `.art` is never cut or marked.
+
+`mg compose-addon <map or map.svg> [--out DIR]` makes the addon's two files, by default in `addon/` of the work root. It needs only `map.svg`: no game data, cache or run. Nothing of it is committed.
+
+- **`<zone>-<id>.svg`**: the map with the shapes in place of the pictures, without its labels, leaders, metadata, and whatever nothing uses. The arrows of the exits stay, as they show a direction on the map, and so does all `.art`.
+- **`<zone>-<id>.json`**: what the addon draws itself, upright however the map is turned.
+  - `labels`: each with its lines and their places, `anchor`, `rotate`, `opacity`, `style` (font, size, colour) and `on_tint`: whether paper goes round it (N-09) or a glow. That paper is not in the SVG.
+  - `leaders`: the label it belongs to, its points from the place to the label, colour, width, opacity, and the mark at its start. A line the decorator drew by hand as a leader is an ordinary line and stays in the SVG.
+  - `scale`, `off_x`, `off_y`: a position in the game falls on `u = scale * x - off_x`, `v = -scale * n - off_y`, in map units, of which the map has 512 (`size`). They come from the map's own metadata. Which height belongs to which map of a zone is not in `map.svg` but in `frame.json`.
+- **`format`** in the JSON and `data-format` on the SVG are one number (`addon.FORMAT`). It goes up when the addon has to read the files another way, so an older addon can refuse them.
+
+It stops with a message, and makes the other maps, when a map was composed before it had vector versions (compose it again), when a picture or a filter is left (one that somebody put into an `.art` layer, say), and when something points at an id that is not there.
+
+The tools that read `map.svg` skip the hidden groups: `svgq`, `joints.faults`, the `roles` picture, the watch page, and the reviewer's copy with everything made from it (`sandbox.without_hand_work`). A new tool that looks at the shapes calls `vectors.without` first.
+
+**Finished maps** have no vector versions until they are composed again, and are not out of date for it (`made.NEW_LOOK`, section 39). `map.svg` grows by about 30%.
 
 ## Review responses
 
