@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "1355ff1b790eaa47ac19ae978bde2d937d89ebbb",
+      "drawing.svg": "e15c8585273aebfe723d3bace42df7f147047024",
+      "labels.json": "d3014199f29e58c690d706733adf49969c81979a",
+      "map.svg": "996a1e7c4d76507172ad4761492ccc3fe19ed007"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "H-7/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "the drawbridges are filled like obstacles on walked floor"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "L-5/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "the unreachable hall floor is drawn at full strength"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "L-6/a1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "the shadow in the Hall of Binding lies on the walkway, not below it"
+      },
+      {
+       "id": "F013",
+       "role": "cartographer",
+       "cell": "G-5/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "the ways past the three gates bend away from their arrows"
+      },
+      {
+       "id": "F014",
+       "role": "decorator",
+       "cell": "K-7/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "the gate towers are not drawn as the game map has them"
+      },
+      {
+       "id": "F015",
+       "role": "decorator",
+       "cell": "L-9/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Victory Gate runs close beside Galeserpent Square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  }
+ ]
+}
