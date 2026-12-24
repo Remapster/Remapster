@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d7603b996fcf414e3c4545dc44526288f4bd0190",
+    "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
+    "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+    "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70",
+    "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spring-hole",
+   "text": "Rabao Spring is a hole in floor-1, cut along the traced shore (wall-t1ed78, wall-tf88f3). It has no line in the drawing: the water and its thin edge are the decorator's. Use the points of the hole in floor-1 for the water.",
+   "applies_to": {
+    "box": [
+     790,
+     860,
+     1010,
+     1022
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tents",
+   "text": "The five round tents are gold on the game map. Plain floor lies under them and they have no outline here; the short traced lines round them are poles and ropes and are left out on purpose.",
+   "applies_to": {
+    "box": [
+     708,
+     704,
+     1432,
+     984
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "fences",
+   "text": "Four plank fences, about 4 yalms high, screen the way between the two basins (wall-td1e13, wall-1, wall-t749e4, wall-t8cf69). The game map does not draw them; they are drawn because players must walk round them. Their free ends are real: the way winds between them. The rope gate with the auction sign between the west pair, from (1147,831) to (1144,860), can be walked under and has no line.",
+   "applies_to": {
+    "box": [
+     1134,
+     778,
+     1244,
+     900
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "second-cliff-line",
+   "text": "The cliff falls in two or three steps. The floor ends at the lowest one; the ledge lines behind it are the upper steps, as on the game map. The bare land between them is on purpose, though the data counts parts of it as walkable.",
+   "applies_to": {
+    "box": [
+     555,
+     615,
+     1495,
+     1440
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "way-out-tunnel",
+   "text": "The way to Western Altepa Desert is a covered way from the mouth, the line (941,1419) to (947,1449), to the zone line at y 1498. The game map draws only the hook at the mouth and an arrow south of it. The north side is moved up to 5 px south between x 844 and 896 to stay clear of the cliff. The upper cliff step south of (855,1412) crosses the tunnel and is left out.",
+   "applies_to": {
+    "box": [
+     800,
+     1385,
+     980,
+     1565
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "windmills",
+   "text": "Two tall wooden windmills stand at the spring, at about (891,838) and (775,923), each with a pipe into the water. The game map does not show them. They have no outline here; they could be landmarks.",
+   "applies_to": {
+    "box": [
+     760,
+     828,
+     904,
+     936
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d7603b996fcf414e3c4545dc44526288f4bd0190",
+    "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
+    "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+    "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70",
+    "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
+   },
+   "outputs": {
+    "drawing.svg": "da895f04f96f3bf7ebb7521e8f9fe077ac7cef7d"
+   }
+  }
+ ]
+}
