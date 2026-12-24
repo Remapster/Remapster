@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aee787c7c634f64362f81de7251bf7484128b19d",
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "open-sea",
+   "text": "North and west of the coast ends the game map lets the sea fade out within some 40 px. Here it opens wide and goes on to the edge of the map (S-05). The land beside it has no coast there in the data or on the game map, so the sea ends softly, without a line.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     2048,
+     760
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "isle-name",
+   "text": "The game map prints Purgonorgo Isle under its title. That spot is sea here, so the name stands below the isle.",
+   "applies_to": {
+    "box": [
+     900,
+     1405,
+     1160,
+     1465
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "mountain-name",
+   "text": "The game map prints Mt. Tokopekko east of the coast with a long leader. The name fits at the mountain itself, so it stands there without a leader (N-08).",
+   "applies_to": {
+    "box": [
+     925,
+     1030,
+     1125,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "aee787c7c634f64362f81de7251bf7484128b19d",
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   },
+   "outputs": {
+    "decor.svg": "a2af5096eb9630121733a5cc3b9e3b77136a47be",
+    "labels.json": "9c6c9f1492efc50da7ca86d0b282b23a3d1d5a59"
+   }
+  }
+ ]
+}
