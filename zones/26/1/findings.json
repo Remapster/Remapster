@@ -66,6 +66,34 @@
     "K-11": "only the square end of the way behind _0qg"
    },
    "summary": "The low way now reads as lower than the halls and streets, and the ways behind the hall doors are laid floor with straight sides. What is left is a blemish: the seven short ways behind doors end square instead of fading out, and four of them change colour just behind the door."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T19:50Z",
+   "reviewed": {
+    "decor.svg": "6e8d3e5c282a4c61c93273d26cd68c7dfb5eae46",
+    "drawing.svg": "ced40058a186ee8bf88123029b49b449933c6145",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "71a7b8faf458c5183cfe54524087c04f0da6a7c1"
+   },
+   "coverage": {
+    "I-7": "unchanged, clean",
+    "J-6": "room behind _0q8 has one solid outline, open at the door; both tables are gone, the hall reads clean",
+    "J-7": "unchanged, clean",
+    "K-6": "room behind _0q9 closed on three sides and open at the door, clean",
+    "K-7": "room behind _0qb joins the shop outline at its door; hall, boulders and shop unchanged",
+    "L-7": "room behind _0qc joins the shop outline at its door, clean",
+    "J-8": "unchanged, low way one shade darker, clean",
+    "I-9": "unchanged, clean",
+    "J-9": "unchanged; ramp, dashes and ledges clean",
+    "K-8": "unchanged, clean",
+    "K-9": "room behind _0qd closed on three sides and open at the door, clean",
+    "J-10": "room behind _0qf is right; the washing place with its pump stays, built in and right in 3D",
+    "K-10": "room behind _0qg joins the shop outline at its door, shop unchanged",
+    "K-11": "only the end line of the room behind _0qg on the cell's edge, clean"
+   },
+   "summary": "The seven short ways behind doors are small rooms now, closed all round but for the door, so nobody takes them for ways on. The two loose tables are gone. Nothing else changed, and I find no new fault."
   }
  ],
  "findings": [
@@ -199,7 +227,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The short plank ways behind doors do not fade out, and four change colour behind the door",
@@ -211,6 +239,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ways it was about are gone: all seven are rooms now (F004), of one even laid floor up to a closed end, so there is no fade to miss and no step in colour. Nothing is left for compose to do on this map."
     }
    ]
   },
@@ -264,6 +299,13 @@
       "wall-34",
       "wall-35"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All seven are single solid outlines, 24 to 25 px deep as the floor in the data, open only at their doors (8 of 8 px each), with no floor past the end. The outlines of the two shops are unchanged. Only the data of this map is here, so the likeness to 26/2 is judged by the text of the finding."
     }
    ],
    "role": "cartographer",
@@ -305,7 +347,7 @@
    "category": "design",
    "title": "The short ways behind doors are drawn as passages here and as rooms on 26/2",
    "text": "The same wooden doors with the same short way of about 24 px behind them stand in the halls of 26/1 and 26/2. 26/2 draws each as a small room: a solid outline, open only at the door (its floor-24 to floor-29). This map draws them with two dashed sides and an open, fading end, the way a passage or exit is drawn, so a player reads seven ways on that do not exist: no exit and no passage is listed at any of them, and the floor in the data ends after about 24 px. Floor behind a door is a room (R-01), its outline is open at the door and nowhere else (R-03), and one kind of thing has one style on all maps of a zone (Z-01). Right: draw each as on 26/2, one closed room outline as deep as the floor in the data, open at its door, with no floor past its end. They are at the doors _0q8 (1252, 819), _0qf (1252, 1229), _0q9 (1350, 830), _0qd (1398, 1158), and behind the two shops _0qc (1501, 877), _0qb (1451, 915) and _0qg (1363, 1320). The shops' own outlines (floor-19, floor-20) stay, with their gaps at these doors. Also in: J-10, K-6, K-9, K-7, L-7, K-10.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -334,6 +376,13 @@
       "table-1",
       "table-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "table-1 and table-2 are gone and the north hall is plain floor. The washing place in the south hall was not part of this finding and is built in, so it may stay."
     }
    ],
    "role": "decorator",
@@ -352,7 +401,7 @@
    "category": "design",
    "title": "Two tables are drawn here, the same tables on 26/2 are not",
    "text": "table-1 and table-2 are loose wooden tables in the north hall. 26/2 has two of the same kind in its south-west hall, at about (734, 1302) and (741, 1327) on that map, and leaves them out, with all other furniture. The game map shows none on either. The level of detail is to look like one hand (Z-01), and small free-standing things are left out (W-08). Right: leave these two out, as 26/2 does.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
