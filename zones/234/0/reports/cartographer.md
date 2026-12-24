@@ -32,3 +32,8 @@ There were no remarks and no open findings. I drew the map anew from the traced 
 - Whether the gallery over the street helps or gets in the way of reading the street.
 - Whether the timber decks are worth their lines, as the game map has none.
 - Ground at 8 to 14 yalm (the Depot terrace, the mine mouth) keeps the plain tone; a lighter step there is not possible within the limits of mg tone together with a darker Ore Street.
+
+# Round r1
+
+- F015: fixed. The bank beside the ramp to the Zeruhn Mines has a natural line, wall-43, from 534,903 to the cliff at 554,934. The ground north of it stays open, as people walk round there.
+- brief.md changed only by my own handoff notes; nothing else in the drawing changed.
