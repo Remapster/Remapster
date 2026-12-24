@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b715920a0ff082e295f8d24c7e9a61fd34904569",
+    "edges.geojson": "73191e3527823e400bd93526a1ab76a698db32d1",
+    "features.geojson": "a6bc90272b6ed78eedfee7b4a19a7e356bf66e98",
+    "frame.json": "2a1e875e0805e36b4f297fe63499c5a7266f6ae7",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "eda2d9803c2c3fe5324b8b8a5402c36cd288b34e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-exit-label",
+   "text": "The arrow and name for Sealion's Den stand at the south end of the tunnel, where the drawn way ends, not at the zone line at v 1158. The game map prints no name for this exit; the text comes from exits.json.",
+   "applies_to": {
+    "box": [
+     900,
+     1280,
+     1150,
+     1450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "plank-deck-plain",
+   "text": "The planks of the west ramp have no lines on purpose: lines across the climb would read as stairs, and the game map draws none there.",
+   "applies_to": {
+    "box": [
+     960,
+     1000,
+     984,
+     1038
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "north-door-line",
+   "text": "The game map draws a faint line across the north tunnel at the door _0q1. It is left out: the opening is the door (R-03 has no door symbols).",
+   "applies_to": {
+    "box": [
+     1100,
+     868,
+     1128,
+     886
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b715920a0ff082e295f8d24c7e9a61fd34904569",
+    "edges.geojson": "73191e3527823e400bd93526a1ab76a698db32d1",
+    "features.geojson": "a6bc90272b6ed78eedfee7b4a19a7e356bf66e98",
+    "frame.json": "2a1e875e0805e36b4f297fe63499c5a7266f6ae7",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "eda2d9803c2c3fe5324b8b8a5402c36cd288b34e"
+   },
+   "outputs": {
+    "decor.svg": "7d903da6c21897375bef1f00dbbddbf36ccd60dc",
+    "labels.json": "b2220c97dcccb5e1339a9cd924d38a1b47d992a6"
+   }
+  }
+ ]
+}
