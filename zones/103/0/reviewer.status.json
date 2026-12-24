@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -125,6 +125,21 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "Bev",
+   "at": "2026-12-23",
+   "why": "the Selbina label was moved after the last review",
+   "new_remarks": [
+    "decorator:selbina-label"
+   ],
+   "rounds": [],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -147,6 +162,11 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-23",
+   "what": "loop 2 started: the Selbina label was moved after the last review; first the decorator"
   }
  ]
 }
