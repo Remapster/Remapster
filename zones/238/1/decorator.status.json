@@ -20,27 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "court-circle",
-   "text": "The game map has a faint circle in the middle of Huntsman's Court, under the name. It is left out (L-02): the texture has only a faint pattern in the paving there, and the name fits the court only in the place the circle takes. The name is in the door type, as larger ones do not fit between the ponds.",
-   "applies_to": {
-    "box": [
-     755,
-     1020,
-     910,
-     1130
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
   {
    "id": "river-end",
    "text": "The game map draws the Blacktea River on past the end of our data at y 1568. Water and banks go on for some 80 px, following the turn of the game map's river; that part is drawn after the game map, not after the data. The label stands just past its end.",
@@ -130,6 +130,23 @@
    "outputs": {
     "decor.svg": "3bce22fb7fe471a716447cf37acc5e762b9ca626",
     "labels.json": "fd83a88502c984e2cadd95ab18827ca408e8f461"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+   },
+   "outputs": {
+    "decor.svg": "6149dc2fce7f977c5e235c7648d753a502b1df41",
+    "labels.json": "5b6f99c272ba2d63c9008511c56560af1bebae75"
    }
   }
  ]

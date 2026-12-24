@@ -266,24 +266,33 @@
   },
   {
    "id": "place.court",
-   "type": "door",
+   "type": "place",
    "anchor": {
     "map": [
-     832,
-     1064
+     772,
+     1048
     ]
    },
    "label": {
     "text": "Huntsman's Court",
     "offset": [
-     0,
-     -10
+     -272,
+     -136
     ],
-    "align": "center",
-    "valign": "middle",
-    "wrap": 150
+    "align": "right",
+    "valign": "middle"
    },
-   "note": "gamemap: printed at (838, 1075); two sizes smaller, so that it stays inside the court"
+   "note": "gamemap: printed at (838, 1075); moved west with a leader, clear of the circle in the court",
+   "leader": {
+    "points": [
+     [
+      -136,
+      -136
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
   },
   {
    "id": "building.aurastery",
