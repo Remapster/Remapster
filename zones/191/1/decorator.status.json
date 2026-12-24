@@ -1,0 +1,84 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d53a9353d6b12dbc1d90cf28ae0ef49930d45f67",
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pools-not-on-game-map",
+   "text": "The ten hot pools and the rocks beside the four large ones come from the texture; the game map draws neither. They fill the holes the cartographer left in the floor. The small puddles, the loose boulders and the rocks beside the small pools are left out: they are tiny, and the floor lies over the puddles.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "north-gustaberg-label",
+   "text": "The game map has no name at the way to North Gustaberg. Its label comes from the exits, and stands at its arrow. South Gustaberg stands above its arrow, where the game map prints it.",
+   "applies_to": {
+    "box": [
+     1410,
+     240,
+     1880,
+     330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "geysers-not-drawn",
+   "text": "The brief has three geysers as markers, at (1299,431), (1207,1073) and (1077,1135). They are not drawn: the game map shows none, and markers are not part of the drawing.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d53a9353d6b12dbc1d90cf28ae0ef49930d45f67",
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   },
+   "outputs": {
+    "decor.svg": "aeab9991eb28db39a4f1be33220399e67f900095",
+    "labels.json": "acb608f4c53372916b2d3e8eaaad523d55ccc7d6"
+   }
+  }
+ ]
+}
