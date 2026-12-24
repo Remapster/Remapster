@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "01c63058259cd7a0672439b885ac41c1fcc73989",
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "labels-on-sea",
+   "text": "Western Adoulin, Rala Waterways and the two coalitions' names stand on the sea: the town's west side has no land beside it, and the game map prints three of them there too (it does not print Rala Waterways). The other names were moved onto land.",
+   "applies_to": {
+    "box": [
+     100,
+     780,
+     700,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "labels-moved",
+   "text": "Peacekeepers' Coalition, Scouts' Coalition, Cafe des Larmes, Celennia Memorial Library and Eastern Auction House stand next to their buildings and not where the game map prints them: from there the leaders crossed the way to Rala Waterways, several streets or the aqueduct.",
+   "applies_to": {
+    "box": [
+     320,
+     850,
+     1070,
+     1470
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ferry-gold",
+   "text": "The ferry building is gold on the game map, but its icon hides most of it. The shape follows the roof in the aqueducts trim (901 to 979, 632 to 694). It covers most of the ferry hall's walked floor, as R-06 asks.",
+   "applies_to": {
+    "box": [
+     901,
+     605,
+     979,
+     694
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bay-open-under-tower",
+   "text": "The square tower's fill leaves out the round bay, and its side is dashed over the mouth, so that the walked floor shows (F002).",
+   "applies_to": {
+    "box": [
+     1069,
+     1017,
+     1158,
+     1087
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pool-by-tower",
+   "text": "The game map fills this square like the sea. The trims show only a black shaft, about 17 yalm below the street, and the water data has nothing here. Drawn as water after the game map.",
+   "applies_to": {
+    "box": [
+     1037,
+     1034,
+     1068,
+     1071
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "coast-gap",
+   "text": "The coast has no line from (944,1498) to (944,1562). The residential arrow runs there, so the decorator left it open too; the sea ends at x 944.",
+   "applies_to": {
+    "box": [
+     930,
+     1498,
+     960,
+     1562
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "01c63058259cd7a0672439b885ac41c1fcc73989",
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+   },
+   "outputs": {
+    "decor.svg": "6dd4b8748610d650fc341ef471ccc492a9bd97a4",
+    "labels.json": "6a292449eed3f2ada0a5470434141c6eb7103b91"
+   }
+  }
+ ]
+}
