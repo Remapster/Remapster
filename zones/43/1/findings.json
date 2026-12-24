@@ -107,6 +107,29 @@
     "J-11": "unchanged, clean"
    },
    "summary": "The cartographer's six fixes hold: both rope bridges are open, the rock faces beside the plateau read as on the game map, and the river's lines are even. One gap remains, which I missed in r0: the ledge under the plateau stops short of the rock and shows a way down that is not there. The solid bars across the plank bridges still wait for compose."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-24T20:27Z",
+   "reviewed": {
+    "decor.svg": "6244e589c03ca418655b7625290865a3212a623e",
+    "drawing.svg": "107bf02dfa5e35eb82aa9b7df325a3787fe23f67",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c17038e9cfeadb6f0d7cafbf0b938954d8727be8"
+   },
+   "coverage": {
+    "G-7": "unchanged, clean",
+    "H-7": "unchanged, clean",
+    "G-8": "terrace ledge whole from the river to the rock; the bars on the plank bridge are still F004",
+    "H-8": "the ledge now ends on the plateau's rock, no gap left; clean",
+    "I-7": "unchanged, clean",
+    "I-8": "unchanged, clean",
+    "G-9": "unchanged, clean",
+    "H-9": "unchanged, clean",
+    "I-9": "unchanged, clean; the plank bridge's bars are F004"
+   },
+   "summary": "The map is ready as far as the roles go: every way is open, no false way is left, and it reads like the game map with more on it. Only the solid bars across the two plank bridges remain, and they wait for compose."
   }
  ],
  "findings": [
@@ -311,6 +334,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "map.svg still gives all four short pieces stroke-dasharray:none, so they still show as bars across both plank bridges; it is for compose, no role can mend it"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: all four short pieces still have stroke-dasharray:none in map.svg and show as bars across both plank bridges; it waits for compose"
     }
    ]
   },
@@ -488,7 +518,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The ledge stops short of the rock and shows a way down that is not there",
@@ -510,6 +540,13 @@
      "changed": [
       "ledge-tfa91e.1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tfa91e.1 runs on to wall-t20e72.1 at (979,978) and ends in it, so the way down that is not there is gone"
     }
    ]
   }
