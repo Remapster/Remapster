@@ -1,9 +1,16 @@
-# Windurst Walls 239/0, round r0
+# Windurst Walls 239/0, round r1
 
-Drawn new from the traced lines, the height map and the game map.
+## This round
+- F013: the low way under the north-east bridge is drawn, so the sunk court and the canal passage join the streets. In r0 I had taken this dark ground for water.
+- F014: the hook in the north-west shore is gone.
+- `svgq reach` still counts the court as an island: it takes the bridge's solid edges for walls across the way below.
+
+## The drawing as a whole
+
+Drawn in r0 from the traced lines, the height map and the game map.
 
 - Isles: the shore, and inside it the ledges of about 1 yalm and more that the game map stresses, placed by the height map.
-- Bridges are laid floor with straight edges. The tower bridge is on the upper level; the bank under it is on `walls-hidden`.
+- Bridges are laid floor with straight edges. The tower bridge and the north-east bridge are on the upper level; the lines under them are on `walls-hidden`.
 - Manors and consulate: no outlines (R-06). Their empty room groups are gone.
 - Passage to Toraimarai Canal: a covered way (E-08), which the game map leaves out.
 - Roads to Windurst Waters and Windurst Woods go on past their exits in `context`. Nothing is drawn past the residential exit.

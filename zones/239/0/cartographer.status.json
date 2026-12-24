@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -54,7 +71,7 @@
   },
   {
    "id": "canal-passage",
-   "text": "The passage to Toraimarai Canal runs under the hill from the door in the sunk court (1036,398) to the exit at (965,468). It is a covered way: paper floor, dashed sides. The solid ledges that cross it are on the hill above. The game map leaves it out. The court cannot be reached from the streets of this map on foot.",
+   "text": "The passage to Toraimarai Canal runs under the hill from the door in the sunk court (1036,398) to the exit at (965,468). It is a covered way: paper floor, dashed sides. The solid ledges that cross it are on the hill above. The game map leaves it out. People reach the court on foot by the low way that goes south past (1040,500), east past (1070,528), under the north-east bridge at (1103,510) and north past (1115,470).",
    "applies_to": {
     "box": [
      950,
@@ -131,6 +148,43 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "way-under-bridge",
+   "text": "The ground under and beside the west end of the north-east bridge is land at about 0 to -1 yalm, not water: the only way on foot to the sunk court and the canal passage. Keep the water outside the shore from (1139,503) by (1122,516), (1106,528) and (1099,549) to (1075,558). The bridge lies over it on the upper level; the shore and the foot of the hill are dashed under it.",
+   "applies_to": {
+    "box": [
+     1055,
+     475,
+     1150,
+     565
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "north-west-shore",
+   "text": "The hook in the shore at (500,709) is gone: water-north follows the new line from (486,712) to (533,709).",
+   "applies_to": {
+    "box": [
+     482,
+     692,
+     540,
+     722
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -147,6 +201,21 @@
    },
    "outputs": {
     "drawing.svg": "9a35db5ac210e1e34c28a8fc330e382fc2e60810"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   },
+   "outputs": {
+    "drawing.svg": "b78df2a966f19d75b5137472502c10b27d1ad1d2"
    }
   }
  ]

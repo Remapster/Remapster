@@ -1037,6 +1037,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right, the ground is level there. floor-2 now joins both paths under the north-east bridge. The outer shore runs from (1139,503) by (1122,516), (1106,528) and (1099,549) to (1090,558) and (1075,558), along the height of -1 yalm, so it lies up to about 11 px outside your points. The bridge floor (floor-12) is on the upper level with solid edges. The shore (wall-20) and the foot of the hill (wall-21) are dashed under it. ledge-t24dba and ledge-t0fb32 end on the new shore. The canal-passage handoff is corrected, and way-under-bridge is new, for the decorator's water. `svgq reach` still names an island at H-3/d3, because it takes the bridge's solid edges for walls across the way below.",
+     "changed": [
+      "floor-2",
+      "floor-12",
+      "wall-te2cc7",
+      "wall-t86e4c",
+      "wall-20",
+      "wall-21",
+      "ledge-t0fb32",
+      "ledge-t24dba"
+     ]
     }
    ]
   },
@@ -1067,6 +1084,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The shore runs in one smooth line from (486,712) to (533,709); the points at (502,712) and (498,706) are gone. The decorator's water-north needs the same change.",
+     "changed": [
+      "wall-t9aa4d"
+     ]
     }
    ]
   }
