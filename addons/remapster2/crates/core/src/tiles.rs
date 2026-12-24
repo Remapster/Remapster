@@ -4,10 +4,12 @@ use crate::{
     work::{LEVELS, MapId, TILE, TILE_MAP, TileKey},
 };
 
-/// Map pixels per screen pixel. A level is kept until it is `SLACK` past these, so that it does not flip back and forth.
+/// Map pixels per screen pixel, at least; at most twice that. A level is kept until it is `SLACK` past these, so that it does not
+/// flip back and forth. Thin lines of a much finer level would shimmer in a view that turns. One that stands still can have
+/// it sharper: so much that a whole map on a screen 720 high, the smallest that is common, is not drawn from level 0.
 const SHARP: f32 = 0.7;
-const SLACK: f32 = 1.05;
-const SHARPEST: f32 = 2.0 * SHARP * SLACK;
+const SHARP_STILL: f32 = 0.835;
+const SLACK: f32 = 1.01;
 /// This whole level of the current map is kept, as is level 0: a sharp enough stand-in anywhere.
 const KEPT: u8 = 2;
 const KEPT_TILES: usize = 1 + (1 << (2 * KEPT));
@@ -22,8 +24,16 @@ pub struct Look {
     pub at: [f32; 2],
     /// The width of the whole map on the screen in pixels.
     pub across: f32,
-    /// How far from its middle the view shows anything, in pixels. A circle, so that turning needs no other tiles.
-    pub reach: f32,
+    pub reach: Reach,
+}
+
+/// How far from its middle a view shows anything, in pixels.
+#[derive(Clone, Copy, Debug)]
+pub enum Reach {
+    /// Every way as far, so that turning needs no other tiles.
+    Round(f32),
+    /// Half the width and height of a view that never turns.
+    Box([f32; 2]),
 }
 
 /// A tile's place at some level, `far` tiles from the middle of the view.
@@ -51,24 +61,41 @@ pub struct Tiles {
     pub level: u8,
     pub cells: Vec<Cell>,
     kept: Vec<Cell>,
+    /// What the minimap showed last. Its tiles stay while the full map is open, so that closing that shows them at once.
+    home: Vec<TileKey>,
     /// Finished, but not uploaded yet.
     waiting: Vec<(TileKey, Pixels)>,
     /// Most important first.
     pub wanted: Vec<TileKey>,
 }
 
-/// How many tiles a rectangle can touch at most, however it lies on them.
-fn touched(w: f32, h: f32) -> usize {
-    let side = |pixels: f32| (pixels * SHARPEST / TILE_MAP as f32) as usize + 2;
-    side(w) * side(h)
+impl Reach {
+    fn sharp(self) -> f32 {
+        match self {
+            Self::Round(_) => SHARP,
+            Self::Box(_) => SHARP_STILL,
+        }
+    }
+
+    /// How many tiles the view can touch at most, however it lies on them.
+    fn touched(self) -> usize {
+        let half = match self {
+            Self::Round(r) => [r; 2],
+            Self::Box(half) => half,
+        };
+        let sharpest = 2.0 * self.sharp() * SLACK;
+        half.map(|half| (2.0 * half * sharpest / TILE_MAP as f32) as usize + 2).iter().product()
+    }
 }
 
 impl Tiles {
-    /// Sets the number of textures: enough for a map view as large as the screen or, turned, as large as `reach` says, for what
-    /// is always kept, and a quarter more so that a step back finds its tiles. That is 60 MB at 1080p and 147 MB at 4K.
-    pub fn resize(&mut self, screen: [f32; 2], reach: f32) {
-        let seen = touched(screen[0], screen[1]).max(touched(2.0 * reach, 2.0 * reach));
-        self.places.resize(seen + seen / 4 + UPLOADS + KEPT_TILES, Place::default());
+    /// Sets the number of textures: enough for the larger of the minimap and the full map, for what the minimap showed before the
+    /// other opened and for what is always kept, and a quarter more so that a step back finds its tiles. That is 66 MB at
+    /// 1080p and 158 MB at 4K.
+    pub fn resize(&mut self, minimap: Reach, full: Reach) {
+        let home = minimap.touched();
+        let seen = full.touched().max(home);
+        self.places.resize(seen + seen / 4 + home + 1 + UPLOADS + KEPT_TILES, Place::default());
     }
 
     /// Every texture is gone. What waits for its upload is not.
@@ -97,17 +124,27 @@ impl Tiles {
         }
     }
 
+    /// `look` for the minimap.
+    pub fn look_home(&mut self, look: Look, uploads: &mut Vec<Upload>) {
+        self.home.clear();
+        self.look(look, uploads);
+        let key = |level: u8, c: &Cell| TileKey { map: look.map, level, x: c.x, y: c.y };
+        self.home.push(TileKey { map: look.map, level: 0, x: 0, y: 0 });
+        self.home.extend(self.cells.iter().map(|c| key(self.level, c)));
+    }
+
     /// Finds out what the view needs, uploads what has come, and leaves in `wanted` what is still missing.
     pub fn look(&mut self, look: Look, uploads: &mut Vec<Upload>) {
         self.frame += 1;
         self.map = Some(look.map);
-        self.level = level(look.across, self.level);
+        self.level = level(look.across, self.level, look.reach.sharp());
         cells_near(&mut self.cells, self.level, look, look.reach);
-        cells_near(&mut self.kept, KEPT, look, f32::INFINITY);
+        cells_near(&mut self.kept, KEPT, look, Reach::Round(f32::INFINITY));
 
         // What this frame could show is used before a new tile takes a place, so that none of it is thrown out.
         for p in &mut self.places {
-            if p.tile.is_some_and(|t| t.map == look.map && (t.level == 0 || t.level == KEPT)) {
+            if p.tile.is_some_and(|t| t.map == look.map && (t.level == 0 || t.level == KEPT) || self.home.contains(&t))
+            {
                 p.used = self.frame;
             }
         }
@@ -175,27 +212,31 @@ impl Tiles {
 }
 
 /// The first level that is sharp enough, unless the one in use still will do.
-fn level(across: f32, now: u8) -> u8 {
+fn level(across: f32, now: u8, least: f32) -> u8 {
     let sharp = |level: u8| (TILE_MAP << level) as f32 / across;
-    if (SHARP / SLACK..=SHARPEST).contains(&sharp(now)) {
+    if (least / SLACK..=2.0 * least * SLACK).contains(&sharp(now)) {
         return now;
     }
-    (0..LEVELS).find(|l| sharp(*l) >= SHARP).unwrap_or(LEVELS - 1)
+    (0..LEVELS).find(|l| sharp(*l) >= least).unwrap_or(LEVELS - 1)
 }
 
-/// Fills `cells` with those of a level less than `reach` screen pixels from the middle of the view, nearest first.
-fn cells_near(cells: &mut Vec<Cell>, level: u8, look: Look, reach: f32) {
+/// Fills `cells` with those of a level that are within `reach` of the middle of the view, nearest first.
+fn cells_near(cells: &mut Vec<Cell>, level: u8, look: Look, reach: Reach) {
     cells.clear();
     let side = 1i32 << level;
     let [ax, ay] = look.at.map(|v| v * side as f32);
-    let reach = reach / look.across * side as f32;
+    let ([wide, high], round) = match reach {
+        Reach::Round(r) => ([r; 2], r),
+        Reach::Box(half) => (half, f32::INFINITY),
+    };
+    let [wide, high, round] = [wide, high, round].map(|r| r / look.across * side as f32);
     // A number too large for i32 becomes the nearest one there is.
-    let range = |a: f32| ((a - reach).floor() as i32).max(0)..=((a + reach).floor() as i32).min(side - 1);
+    let range = |a: f32, reach: f32| ((a - reach).floor() as i32).max(0)..=((a + reach).floor() as i32).min(side - 1);
     let away = |a: f32, n: i32| (n as f32 - a).max(a - (n + 1) as f32).max(0.0);
-    for y in range(ay) {
-        for x in range(ax) {
+    for y in range(ay, high) {
+        for x in range(ax, wide) {
             let far = away(ax, x).hypot(away(ay, y));
-            if far < reach {
+            if far < round {
                 cells.push(Cell { x: x as u8, y: y as u8, far });
             }
         }
@@ -211,7 +252,7 @@ mod tests {
     const SCREEN: [f32; 2] = [1920.0, 1080.0];
 
     fn look(at: [f32; 2], across: f32) -> Look {
-        Look { map: MAP, at, across, reach: 200.0 }
+        Look { map: MAP, at, across, reach: Reach::Round(200.0) }
     }
 
     /// Frames in which everything wanted comes and is uploaded, until nothing is wanted.
@@ -230,25 +271,26 @@ mod tests {
 
     #[test]
     fn the_level_is_sharp_enough_and_does_not_flip() {
-        for i in 0..2000 {
-            let across = 300.0 * 1.003f32.powi(i);
-            let l = level(across, 0);
+        for i in 0..4000 {
+            let across = 300.0 * 1.003f32.powi(i / 2);
+            let least = [SHARP, SHARP_STILL][i as usize % 2];
+            let l = level(across, 0, least);
             let sharp = (TILE_MAP << l) as f32 / across;
-            assert!(l == LEVELS - 1 || sharp >= SHARP / SLACK, "{across}: {sharp}");
-            assert!(l == 0 || sharp <= SHARPEST, "{across}: {sharp}");
+            assert!(l == LEVELS - 1 || sharp >= least / SLACK, "{across}: {sharp}");
+            assert!(l == 0 || sharp <= 2.0 * least * SLACK, "{across}: {sharp}");
         }
         // At the change from one level to the next, a hair more or less changes nothing.
         let edge = 1020.0 / SHARP;
-        let up = level(edge * 1.06, 1);
+        let up = level(edge * 1.02, 1, SHARP);
         assert_eq!(up, 2);
-        assert_eq!(level(edge * 0.99, up), 2);
-        assert_eq!(level(edge * 1.01, 1), 1);
+        assert_eq!(level(edge * 0.995, up, SHARP), 2);
+        assert_eq!(level(edge * 1.005, 1, SHARP), 1);
     }
 
     #[test]
     fn wants_the_whole_map_first_then_the_kept_level_then_the_view() {
         let mut t = Tiles::default();
-        t.resize(SCREEN, 200.0);
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
         t.look(look([0.3, 0.6], 8000.0), &mut Vec::new());
         assert_eq!(t.level, 4);
         let levels: Vec<_> = t.wanted.iter().map(|w| w.level).collect();
@@ -263,7 +305,7 @@ mod tests {
     #[test]
     fn one_upload_a_frame_and_none_while_one_is_left_over() {
         let mut t = Tiles::default();
-        t.resize(SCREEN, 200.0);
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
         let (l, mut uploads) = (look([0.5, 0.5], 4000.0), Vec::new());
         t.look(l, &mut uploads);
         for w in t.wanted.clone() {
@@ -281,7 +323,7 @@ mod tests {
     #[test]
     fn a_coarser_tile_stands_in_until_the_right_one_comes() {
         let mut t = Tiles::default();
-        t.resize(SCREEN, 200.0);
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
         let l = look([0.7, 0.2], 16000.0);
         t.look(l, &mut Vec::new());
         assert_eq!((t.level, t.picture(t.cells[0])), (5, None));
@@ -306,7 +348,7 @@ mod tests {
     #[test]
     fn a_tile_of_another_floor_is_dropped() {
         let mut t = Tiles::default();
-        t.resize(SCREEN, 200.0);
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
         t.look(look([0.5, 0.5], 4000.0), &mut Vec::new());
         let old = t.wanted[0];
         t.done(old, Pixels::default());
@@ -324,11 +366,13 @@ mod tests {
         // The largest view a skin allows, at the sharpest, all over the map.
         for (screen, reach) in [([1920.0, 1080.0], 425.0), ([640.0, 480.0], 189.0), ([3840.0, 2160.0], 849.0)] {
             let mut t = Tiles::default();
-            t.resize(screen, reach);
+            let all = Reach::Box(screen.map(|s| s / 2.0));
+            t.resize(Reach::Round(reach), all);
             let places = t.places.len();
             for i in 0..60 {
                 let f = i as f32;
                 let at = [0.5 + 0.45 * (f * 0.7).sin(), 0.5 + 0.45 * (f * 1.1).cos()];
+                let reach = if i % 2 == 0 { Reach::Round(reach) } else { all };
                 let l = Look { map: MAP, at, across: 4000.0 * 1.09f32.powi(i % 30), reach };
                 settle(&mut t, l);
                 for c in &t.cells {
@@ -345,7 +389,7 @@ mod tests {
     #[test]
     fn nothing_the_view_shows_is_thrown_out_even_when_places_run_short() {
         let mut t = Tiles::default();
-        t.resize(SCREEN, 200.0);
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
         // Room for what is kept and one more, but the view needs several.
         t.places.truncate(KEPT_TILES + 1);
         let mut there: Vec<TileKey> = vec![];
@@ -369,12 +413,47 @@ mod tests {
     }
 
     #[test]
+    fn a_box_needs_the_tiles_it_touches_and_no_others() {
+        let l = Look { reach: Reach::Box([600.0, 100.0]), ..look([0.5, 0.5], 4080.0) };
+        let mut cells = vec![];
+        cells_near(&mut cells, 3, l, l.reach);
+        // 600 pixels are 1.18 tiles either way from the corner of four, 100 are 0.2.
+        let mut seen: Vec<_> = cells.iter().map(|c| (c.y, c.x)).collect();
+        seen.sort();
+        assert_eq!(seen, [(3, 2), (3, 3), (3, 4), (3, 5), (4, 2), (4, 3), (4, 4), (4, 5)]);
+    }
+
+    /// The full map of another zone, dragged all over, and then the minimap again: not one frame of it is blurred.
+    #[test]
+    fn the_minimap_finds_its_tiles_after_the_full_map() {
+        let (full, round) = (Reach::Box([883.0, 466.0]), Reach::Round(130.0));
+        let mut t = Tiles::default();
+        t.resize(round, full);
+        let home = Look { reach: round, ..look([0.3, 0.6], 1024.0) };
+        for _ in 0..200 {
+            t.look_home(home, &mut Vec::new());
+            t.wanted.clone().into_iter().for_each(|w| t.done(w, Pixels::default()));
+        }
+        assert!(t.wanted.is_empty());
+        for i in 0..60 {
+            let at = [0.5 + 0.4 * (i as f32).sin(), 0.5 + 0.4 * (i as f32 * 1.7).cos()];
+            settle(&mut t, Look { map: MapId { zone: 10, map: 0 }, at, across: 6000.0, reach: full });
+        }
+        t.look_home(home, &mut Vec::new());
+        assert_eq!(t.level, 1);
+        for c in &t.cells {
+            assert!(t.place_of(TileKey { map: MAP, level: 1, x: c.x, y: c.y }).is_some());
+        }
+    }
+
+    #[test]
     fn the_number_of_textures_fits_the_budget() {
-        let count = |screen| {
+        let count = |minimap, full| {
             let mut t = Tiles::default();
-            t.resize(screen, 200.0);
+            t.resize(Reach::Round(minimap), Reach::Box(full));
             t.places.len()
         };
-        assert_eq!((count([1920.0, 1080.0]), count([3840.0, 2160.0])), (61, 148));
+        // The skin we ship, at 1080p and at 4K.
+        assert_eq!((count(130.0, [883.0, 466.0]), count(260.0, [1766.0, 932.0])), (66, 158));
     }
 }

@@ -171,7 +171,7 @@ fn without_a_map_there_is_nothing_to_see_or_click() {
     let ready = || {
         let mut g = Game::new(SKIN);
         g.settle(&now);
-        assert!(g.core.hits().unwrap().buttons.len() == 3);
+        assert!(g.core.hits().unwrap().buttons.len() == 4);
         g
     };
     assert!(hidden(&mut ready(), &Snapshot { visible: false, ..now }), "zoning");

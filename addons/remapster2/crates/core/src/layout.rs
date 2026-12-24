@@ -2,30 +2,11 @@
 use crate::{
     draw::Rect,
     input::Area,
+    sheet::{self, PILL, PILL_HEIGHT},
     skin::{self, Shape, Skin},
     state::Action,
-    work::{Art, ArtRequest},
-    zones::GRID,
+    work::ArtRequest,
 };
-
-/// The pictures of the sheet, in the order of the request. The texts come after them: `COLUMNS`, then `ROWS`.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Icon {
-    ZoomIn,
-    ZoomOut,
-    Lock,
-    Unlocked,
-    Arrow,
-    North,
-    /// Turns around the north marker and points outward.
-    NorthPoint,
-    /// Lies under the position.
-    Pill,
-}
-/// "(A-" and so on.
-pub const COLUMNS: usize = Icon::Pill as usize + 1;
-/// "1)" and so on.
-pub const ROWS: usize = COLUMNS + GRID;
 
 /// The border's farthest reach from the view's edge, with its shadow.
 const RIM: f32 = 8.0;
@@ -91,9 +72,12 @@ impl Layout {
             radius: m.radius * scale,
         };
         let places = &skin.places;
-        for (action, place) in
-            [(Action::ZoomIn, places.zoom_in), (Action::ZoomOut, places.zoom_out), (Action::ToggleLock, places.lock)]
-        {
+        for (action, place) in [
+            (Action::ZoomIn, places.zoom_in),
+            (Action::ZoomOut, places.zoom_out),
+            (Action::ToggleLock, places.lock),
+            (Action::ToggleFull, places.full),
+        ] {
             layout.buttons.extend(place.map(|p| (action, layout.spot(p, [layout.button; 2]))));
         }
         let pill = [layout.pill, layout.pill * PILL_HEIGHT];
@@ -158,40 +142,10 @@ impl Layout {
     }
 
     pub fn art(&self, skin: &Skin, version: u32) -> ArtRequest {
-        let icon = |i: Icon| {
-            let (name, size) = match i {
-                Icon::ZoomIn => ("zoom-in", self.button),
-                Icon::ZoomOut => ("zoom-out", self.button),
-                Icon::Lock => ("lock", self.button),
-                Icon::Unlocked => ("unlocked", self.button),
-                Icon::Arrow => ("arrow", even(skin.sizes.arrow * self.scale)),
-                Icon::North => ("north", self.north),
-                Icon::NorthPoint => ("north-point", self.north),
-                Icon::Pill => ("pill", even(skin.sizes.text * self.scale * PILL)),
-            };
-            Art::Icon { name: name.into(), size: (size as u32).max(1) }
-        };
-        let text = |text: String| Art::Text {
-            text,
-            size: (skin.sizes.text * self.scale).max(1.0),
-            style: r#"class="fill-text" font-weight="600""#.into(),
-        };
-        let icons = [
-            Icon::ZoomIn,
-            Icon::ZoomOut,
-            Icon::Lock,
-            Icon::Unlocked,
-            Icon::Arrow,
-            Icon::North,
-            Icon::NorthPoint,
-            Icon::Pill,
-        ];
-        let columns = (0..GRID).map(|n| text(format!("({}-", (b'A' + n as u8) as char)));
-        let rows = (0..GRID).map(|n| text(format!("{})", n + 1)));
         ArtRequest {
             version,
             css: skin.css(),
-            items: icons.map(icon).into_iter().chain(columns).chain(rows).collect(),
+            items: sheet::items(skin, self.scale),
             mask: self.document(self.mask, &self.outline(1.0, r##"fill="#fff""##)),
             frame: self.document(self.frame, &self.rim()),
         }
@@ -237,11 +191,8 @@ impl Layout {
     }
 }
 
-/// The pill's width as a multiple of the text's size: room for "(O-15)". Its height is that of the drawing in `pill.svg`.
-const PILL: f32 = 4.5;
-const PILL_HEIGHT: f32 = 24.4 / 64.0;
-
-fn even(size: f32) -> f32 {
+/// So that its middle is on a whole pixel.
+pub fn even(size: f32) -> f32 {
     (size / 2.0).round() * 2.0
 }
 
@@ -288,7 +239,7 @@ mod tests {
         assert_eq!(spot("\"square\"", "lock = 135"), [109.0, 109.0]);
         assert_eq!(spot("\"square\"", "lock = 180"), [0.0, 109.0]);
         assert_eq!(spot("\"square\"", "lock = \"right\""), [109.0, 0.0]);
-        assert_eq!(layout(&[("lock = 135", "")], [1920, 1080]).buttons.len(), 2);
+        assert_eq!(layout(&[("lock = 135", "")], [1920, 1080]).buttons.len(), 3);
     }
 
     #[test]

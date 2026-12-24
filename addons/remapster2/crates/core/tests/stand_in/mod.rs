@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 pub const SKIN: &str = include_str!("../../../../data/skin.toml");
 pub const SCREEN: [u32; 2] = [1920, 1080];
 
-/// Two zones: 9 with the maps 0 and 1, 10 with the map 0. The world's origin is the middle of each map.
+/// Two zones: 9 with the maps 0 and 1, 10 with the map 0. The world's origin is the middle of each map. Zone 11 has a name only.
 pub fn index() -> Done {
     let map = r#"{ "file": "a", "name": null, "scale": 0.5, "off_x": -256, "off_y": -256 }"#;
     let zones = format!(
@@ -15,7 +15,7 @@ pub fn index() -> Done {
     );
     Done::Index(
         serde_json::from_str(&format!(
-            r#"{{ "format": 2, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno" }} }}"#
+            r#"{{ "format": 2, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }} }}"#
         ))
         .map(std::sync::Arc::new)
         .unwrap(),
@@ -31,6 +31,8 @@ pub fn snapshot(number: u32, east: f32, north: f32, heading: f32) -> Snapshot {
 #[derive(Default)]
 pub struct Worker {
     art: u32,
+    labels: u32,
+    data: Option<MapId>,
     /// Tiles sent, by their number, that the core may not have received yet.
     sent: Vec<(u64, TileKey)>,
     count: u64,
@@ -42,6 +44,17 @@ impl Worker {
             self.art = wanted.art.version;
             return Some(art(&wanted.art));
         }
+        if self.data != wanted.data {
+            self.data = wanted.data;
+            if let Some(map) = wanted.data {
+                return Some(Done::Data(map, Default::default()));
+            }
+        }
+        if self.labels != wanted.labels.version {
+            self.labels = wanted.labels.version;
+            let (sheet, places) = sheet(&wanted.labels);
+            return Some(Done::Labels { version: self.labels, sheet, places });
+        }
         self.sent.retain(|(n, _)| *n > wanted.received);
         let key = *wanted.tiles.iter().find(|t| !self.sent.iter().any(|(_, s)| s == *t))?;
         self.count += 1;
@@ -52,12 +65,27 @@ impl Worker {
     }
 }
 
+fn blank(w: u32, h: u32) -> Pixels {
+    Pixels { w, h, data: vec![0; (w * h * 4) as usize] }
+}
+
 fn art(request: &ArtRequest) -> Done {
-    let blank = |w: u32, h: u32| Pixels { w, h, data: vec![0; (w * h * 4) as usize] };
     let document = |svg: &str| {
         let side = svg.split("width=\"").nth(1).unwrap().split('"').next().unwrap().parse().unwrap();
         blank(side, side)
     };
+    let (sheet, places) = sheet(request);
+    Done::Art {
+        version: request.version,
+        sheet,
+        places,
+        mask: document(&request.mask),
+        frame: document(&request.frame),
+    }
+}
+
+/// Everything in one row.
+fn sheet(request: &ArtRequest) -> (Pixels, Vec<Place>) {
     let (mut places, mut x, mut h) = (Vec::new(), 0, 1);
     for item in &request.items {
         let mut p = match item {
@@ -72,14 +100,7 @@ fn art(request: &ArtRequest) -> Done {
         h = p.h.max(h);
         places.push(p);
     }
-    let sheet = blank(x.next_power_of_two(), h.next_power_of_two());
-    Done::Art {
-        version: request.version,
-        sheet,
-        places,
-        mask: document(&request.mask),
-        frame: document(&request.frame),
-    }
+    (blank(x.next_power_of_two(), h.next_power_of_two()), places)
 }
 
 #[derive(Default)]
@@ -114,20 +135,54 @@ impl Renderer {
 
     /// The map, the level and the map units that the tiles show at a place of the screen.
     pub fn shown(&self, list: &DrawList, at: [f32; 2]) -> Option<(MapId, u8, [f32; 2])> {
-        list.batches.iter().filter(|b| matches!(b.tex, Tex::Tile(_))).find_map(|b| {
+        tiles(list).find_map(|b| {
             let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
-            let [u, v] = corners.chunks(3).find_map(|t| inside(t, at))?;
-            let k = &self.textures[&b.tex].data;
-            assert_eq!(k[5], 1);
-            let map = MapId { zone: k[0].into(), map: k[1] };
-            let units = |uv: f32, tile: u8| {
-                let pixel = uv * TILE as f32 - 1.0;
-                assert!((-0.01..=TILE_MAP as f32 + 0.01).contains(&pixel), "shows the border: {pixel}");
-                (f32::from(tile) + pixel / TILE_MAP as f32) * 512.0 / (1u32 << k[2]) as f32
-            };
-            Some((map, k[2], [units(u, k[3]), units(v, k[4])]))
+            let uv = corners.chunks(3).find_map(|t| inside(t, at))?;
+            Some(self.units(b.tex, uv))
         })
     }
+
+    /// The map that a view which does not turn shows, the map units at the screen's top left corner, and the pixels for a map
+    /// unit. All tiles have to agree.
+    pub fn view(&self, list: &DrawList) -> Option<(MapId, [f32; 2], f32)> {
+        let mut all = None;
+        for b in tiles(list) {
+            let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
+            let far = |a: &&Vertex, b: &&Vertex| (a.x + a.y).total_cmp(&(b.x + b.y));
+            let (a, z) = (corners.iter().min_by(far).unwrap(), corners.iter().max_by(far).unwrap());
+            if z.x - a.x < 20.0 || z.y - a.y < 20.0 {
+                continue; // too small to measure
+            }
+            let ((map, _, from), (_, _, to)) = (self.units(b.tex, [a.u, a.v]), self.units(b.tex, [z.u, z.v]));
+            let scale = (z.x - a.x) / (to[0] - from[0]);
+            let corner = [from[0] - a.x / scale, from[1] - a.y / scale];
+            let (first, at, size) = *all.get_or_insert((map, corner, scale));
+            assert_eq!(map, first);
+            assert!((scale / size - 1.0).abs() < 1e-3, "{scale} and {size}");
+            assert!((0..2).all(|i| (corner[i] - at[i]).abs() < 0.5), "{corner:?} and {at:?}");
+        }
+        all
+    }
+
+    /// Whether the coarsest tile of a map is in one of the textures.
+    pub fn has_all_of(&self, map: MapId) -> bool {
+        self.textures.values().any(|t| t.w == TILE && t.data[..6] == [map.zone as u8, map.map, 0, 0, 0, 1])
+    }
+
+    fn units(&self, tex: Tex, [u, v]: [f32; 2]) -> (MapId, u8, [f32; 2]) {
+        let k = &self.textures[&tex].data;
+        assert_eq!(k[5], 1);
+        let units = |uv: f32, tile: u8| {
+            let pixel = uv * TILE as f32 - 1.0;
+            assert!((-0.1..=TILE_MAP as f32 + 0.1).contains(&pixel), "shows the border: {pixel}");
+            (f32::from(tile) + pixel / TILE_MAP as f32) * 512.0 / (1u32 << k[2]) as f32
+        };
+        (MapId { zone: k[0].into(), map: k[1] }, k[2], [units(u, k[3]), units(v, k[4])])
+    }
+}
+
+fn tiles(list: &DrawList) -> impl Iterator<Item = &Batch> {
+    list.batches.iter().filter(|b| matches!(b.tex, Tex::Tile(_)))
 }
 
 /// The texture place of a point in a triangle.
