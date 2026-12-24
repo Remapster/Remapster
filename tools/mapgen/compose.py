@@ -1966,6 +1966,22 @@ def room_area(el):
     return shapely.union_all([SR.area_of([r for r in rings if r[1]]), *shut])
 
 
+def rooms_under_gold(drawing, decor):
+    """Takes the rooms out of the drawing of which more than half lies under the decorator's gold: a building the game
+    map fills with gold is one gold shape, its room not shown (style guide R-06). Gold with no outline of its own is the
+    fill of a room, in older drawings, and leaves it. Their ids."""
+    gold = [SR.area_of([r for r in SR.element_rings(sub) if r[1]], True) for el in decor.get('landmarks', []) for sub in el.iter()
+            if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES and {'rm-f-building', 'rm-m-building'} <= set(cls_of(sub))]
+    gold, out = shapely.union_all(gold), []
+    for el in list(drawing.groups.get('interiors', [])) if not gold.is_empty else ():
+        room = shapely.union_all([room_area(sub) for sub in el.iter()
+                                  if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES])
+        if room.area and room.intersection(gold).area > room.area / 2:
+            drawing.groups['interiors'].remove(el)
+            out.append(el.get('id'))
+    return out
+
+
 def place_rooms_below(dest):
     """The lower of two rooms one above the other (style guide R-04): its outline is solid like any room's and dashed
     only where it runs inside an upper room. The cartographer gives the whole outline the class `room_below`."""
@@ -2399,6 +2415,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                 el.set('id', f'{gid}.{n}')
     for el, _ in drawing.lines('interiors'):      # a room's outline, by its older class
         el.set('class', ' '.join('rm-m-room' if c == 'rm-m-detail' else c for c in cls_of(el)))
+    under_gold = rooms_under_gold(drawing, decor)
     treads = close_treads(decor)
     coast = draw_coast(drawing, decor)
     land = land_edges(decor, floor_all, drawing, coast)
@@ -2489,7 +2506,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'rooms_under_gold': under_gold, 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:
