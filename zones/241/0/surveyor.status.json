@@ -5,40 +5,41 @@
  "history": [
   {
    "by": "surveyor",
-   "at": "2026-12-22",
-   "what": "extract cover passed (street 0.999, lower 0.999; all floor 0.999); marked not floor, in none of these shares: 931.4 m.u.² of reached floor: street.ops[0] 528.8 (eaves and thatch of the four guild shops and the Chocobo Stables: roofs, nobody walks there); street.ops[1] 32.1 (palm crowns); street.ops[2] 195.4 (top of the rock arch over the road from Bomingo Round to the south); street.ops[3] 164.8 (top of the rock arch over the road between the Weavers' and Boneworkers' yards); street.ops[4] 4.9 (heads of the four banner posts on the Manustery's west wall); street.ops[5] 5.5 (lintel over the Consulate's doors); agent-out took trim.json into zones/",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.998, ground 1.000; all floor 0.998); marked not floor, in none of these shares: 353.6 m.u.² of reached floor: street.ops[4] 191.1 (top of the earth arch over the way from Bomingo Round to the south-east: hilltop, nobody gets up there. The cut then opens the way below, which the game map draws open); street.ops[5] 162.5 (top of the earth arch over the way between the two guild yards: hilltop, as above); agent-out took trim.json into zones/",
    "inputs": {
     "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-    "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
-    "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "two-layers",
-   "text": "Layer street is the town as walked: streets, the Mithra Groves' decks, the Manustery's upper terrace, six of the eight rooms. Layer lower shows only what lies under other floor: the ground 2 to 4 yalms under the grove decks and bridges, and rooms 422 and 423. Use lower only for these; elsewhere it repeats the streets and cuts the shops low, so take those walls from street.",
+   "id": "two-trims",
+   "text": "street is the main picture: streets, decks and bridges, the Manustery's roof terrace and six rooms. ground shows what lies under the decks and bridges of the Mithra Groves, and the two rooms of the Manustery (sa422, sa423) under its roof terrace. Outside those places ground repeats the street with holes and straight cut edges, for instance at the Chocobo Stables: take nothing from it there.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "manustery-rooms",
-   "text": "Rooms 422 (south) and 423 (north) lie under the walkable terrace (about 8.2 yalm). They show in layer lower; in street the terrace covers them.",
+   "id": "manustery-storeys",
+   "text": "The Manustery has two storeys: rooms at 2.8 yalm (trim ground) and a terrace at 8.3 yalm on top (trim street). The orange round roof on its north half, which the game map draws as a circle, is cut away in both trims, as are the walls round it: under it the picture shows the ground at 2.5.",
    "applies_to": {
     "box": [
      236,
-     270,
+     271,
      268,
-     318
+     317
     ]
    },
    "for": [
@@ -46,129 +47,100 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "rock-arch-east",
-   "text": "The road from Bomingo Round to the south-east runs under a rock arch here. The arch top is removed in street, so the road is open to view. White strips beside it are the cut rock, not floor.",
-   "applies_to": {
-    "box": [
-     257,
-     352,
-     276,
-     369
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "rock-arch-south",
-   "text": "The road between the two southern guild yards runs under a rock arch here. The arch top is removed in street. White strips beside it are the cut rock, not floor.",
-   "applies_to": {
-    "box": [
-     214,
-     405,
-     230,
-     420
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
    "id": "grove-houses",
-   "text": "The game map draws a long house and a round hut on the decks of each of the four groves, and a round hut by the Dhalmel Farm. Their roofs and upper walls are removed because they hide the deck beside them. The deck shows on through the houses, but nobody can go in: the holes in floor-L1 give the footprints. The untrimmed view shows the roofs.",
+   "text": "The game map draws the long houses and round huts of the Mithra Groves in gold. The trims remove their roofs and walls and show the plain deck they stand on. The street wall lines keep the outline of the long houses' floor.",
+   "applies_to": {
+    "box": [
+     260,
+     88,
+     360,
+     262
+    ]
+   },
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
    "id": "shop-roofs",
-   "text": "The game map draws the roofs of the four guild shops, the Consulate and the Chocobo Stables. They are removed, eaves too, so that rooms and porches show. The dark oval ends inside the guild shops are ground nobody reaches, not part of the rooms.",
-   "applies_to": {
-    "box": [
-     183,
-     300,
-     384,
-     430
-    ]
-   },
+   "text": "The oval thatched roofs of the four guild and shop houses, the roofs of the Chocobo Stables and the Consulate's roof are removed to show the rooms and the ground along the walls. The oval ring left round each guild room is the foot of its wall. The game map draws these buildings as gold shapes.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "earth-arches",
+   "text": "Two earth arches cross the street, at (268, 361) and (221, 412). Their tops are hilltop and marked as no floor, and the trim opens the way below, as the game map draws it open. The brief's pieces P14 and P21 are these tops: no bars or bridges to draw. White gaps along the banks there are cut cliff faces, no holes in the floor.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "manustery-tent",
-   "text": "The game map draws a circle on the Manustery's north half: a striped tent roof high over the terrace, part of the building's own mesh. The cut removes it.",
-   "applies_to": {
-    "box": [
-     248,
-     272,
-     262,
-     286
-    ]
-   },
+   "id": "hill-lines",
+   "text": "The wall lines on the hilltops round the four groves, and the straight ones at the edge of the data near (246, 145), belong to no place people walk. The hills count as reached in the data, but the game map leaves them as bare land.",
    "for": [
-    "reviewer"
+    "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "torn-floor-424",
-   "text": "The dark shards on the floor of room 424 are two floors at the same height showing through each other. The floor is whole.",
+   "id": "weaver-floor-marks",
+   "text": "The dark jagged marks on the floor of room sa424 are two floor surfaces at the same height showing through each other: the floor is flat and whole.",
    "applies_to": {
-    "box": [
-     219,
-     376,
-     235,
-     391
-    ]
+    "sub_area": "sa424"
    },
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "hills",
-   "text": "The data counts the hilltops round the roads as floor, so they show as grass on street and ring lines are traced on them. They look unreachable in play. Lines along the straight edges of the ground, as near (250,128), are where the data ends, not walls. Trees and palms are removed in both layers.",
+   "id": "tents",
+   "text": "The two round tents on Bomingo Round, near (270, 333) and (252, 359), stand in the street trim; the top of the southern one is cut off, so the two look different there. The game map draws both as small gold circles.",
+   "applies_to": {
+    "box": [
+     246,
+     328,
+     276,
+     364
+    ]
+   },
    "for": [
-    "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-    "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
-    "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
    },
    "outputs": {
-    "trim.json": "81d67537b5bb702494aa59143d64bb4bd44e9119"
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562"
    }
   }
  ]

@@ -1,17 +1,18 @@
-# Windurst Woods 241/0, round 1
+# Windurst Woods, 241/0: survey, round r0
 
-## Layers
-- `street`: the town from above. Cut 3 yalms over the floor; trees, palms and shop eaves dropped. The ground under the decks and the two Manustery rooms are excluded: `lower` shows them.
-- `lower`: the ground under the Mithra Groves' decks and bridges, and rooms 422 and 423 under the Manustery's terrace. The decks stand less than 3 yalms over the ground, so they are dropped by name.
+## The trims
+- **street**: everything more than 3 yalms over the floor is cut (tree canopy, roofs, upper walls). Dropped as well: the trees' trunks and branches, and the thatched roofs and eaves of the guilds, the shop and the Chocobo Stables. The decks of the Mithra Groves are kept, also where houses stood on them.
+- **ground**: cut at 1.5 yalms over the lower floor. It shows the ground under the decks and bridges, and the two rooms of the Manustery under its roof terrace. That floor lies under other floor, so it needs its own trim.
+- Marked as no floor: the tops of two earth arches at (268, 361) and (221, 412). The game map draws the ways below them open.
 
-## Not floor
-Shop and stable roofs and eaves, palm crowns, the tops of two rock arches over roads, four banner posts, the Consulate's door lintel.
+## Cover
+Passes: street 99.8 %, ground 100 %, all reached floor 99.8 %. Every room shows at 95 % or more; the lowest is the Chocobo Stables (sa421) at 95.1 %.
+What no picture shows is mostly roofs, eaves and hilltops, by their heights and places. The larger patches were judged from the list and the top views, not each looked at in 3D.
 
-## Notes and findings
-No notes. No open findings.
+## Feedback and findings
+No feedback and no open findings. F001 to F014 are about older drawings.
 
-## Unsure
-- The two arch tops join hills that the data counts as reached floor. I took them as scenery: the roads under them matter more, and nothing seems to lead up there.
-- The other hilltops are left as floor; I found no way up, but did not prove there is none.
-- Whether players can get down to the ground under the grove decks. The data says so, hence `lower`.
-- Default wall settings; no others were tried.
+## Unsure of
+- The data says players reach the ground under the decks. I did not find where they get down; the game map draws only the decks.
+- The hills count as reached floor in the data. I left them in rather than mark them by many boxes: they hide nothing, but they add stray wall lines on the hilltops.
+- The arch tops also count as reached in the data. I took them for hilltop, by their look and the game map.

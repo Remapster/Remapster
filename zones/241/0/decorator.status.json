@@ -5,33 +5,51 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "7318c78f14e92278b7ca68712bd6717e18fef34b",
-    "edges.geojson": "4554d1e23733aba6110a6ae4db72cc34cc77d1b6",
+    "drawing.svg": "e3aeef481b9a8d600739d5137ba6ef79275196e1",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
     "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-    "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
-    "trim.json": "81d67537b5bb702494aa59143d64bb4bd44e9119",
-    "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "918da5d05f639b674942fefb3b6f4231c7dfe453",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "farm-label-over-lake",
-   "text": "Dhalmel Farm lies over the two shore lines of the lake (water edges, not walls), as the game's map prints it over the water. Where the game prints it, it would cross the farm's west wall; inside the farm no spot is free of the lake.",
+   "id": "vashai-leader-two-lines",
+   "text": "The leader of Vashai's Residence crosses two lines: the edge of its deck and the bank of the grove. The house stands on a deck inside the bank, so any way out crosses both; the game map draws it the same way.",
    "applies_to": {
     "box": [
-     954,
-     885,
-     1072,
-     958
+     1395,
+     840,
+     1530,
+     915
     ]
    },
    "for": [
@@ -39,17 +57,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "weavers-two-leaders",
-   "text": "Weavers' Guild is one name with leaders to two buildings, as on the game's map. A label holds one leader, so the second (to room 424) is the shape weavers-e.leader in decor.svg; the level part of both is shared.",
+   "id": "weavers-two-houses",
+   "text": "The Weavers' Guild has two houses and one name, as on the game map. A label can have one leader, so the branch to the east house is a line in decor.svg (weavers.leader, weavers.leader.dot) that joins the label's leader at (690, 1705). The crossing the leader check reports there is this join.",
    "applies_to": {
     "box": [
-     684,
-     1535,
-     905,
-     1712
+     590,
+     1555,
+     900,
+     1710
     ]
    },
    "for": [
@@ -57,35 +75,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "arches-dashed",
-   "text": "The dashed lines across two roads are the edges of the rock arches overhead, not walls: the roads run on under them.",
+   "id": "bomingo-terrace-lines",
+   "text": "The double lines round Bomingo Round are the slope of one yalm down to the plaza, as the game map draws them. People walk over them; they are no walls.",
    "applies_to": {
     "box": [
-     856,
-     1408,
-     1104,
-     1680
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "terrace-lines",
-   "text": "The thin double lines round Bomingo Round follow the game's map. In the data the ground slopes down there without an edge; nothing blocks the way.",
-   "applies_to": {
-    "box": [
-     838,
+     865,
      1278,
-     1072,
-     1414
+     1070,
+     1420
     ]
    },
    "for": [
@@ -93,17 +93,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "gold-over-floor",
-   "text": "The gold fills cover the walkable terrace of the Manustery, the rooms of the shops and the stables' yard, because the game's map fills the whole buildings there. The rooms' own thin outlines do not show under them.",
+   "id": "farm-label-moved",
+   "text": "Dhalmel Farm stands above the farm, not where the game map prints it: there the shores, the farm's wall and a grid line run through it.",
    "applies_to": {
     "box": [
-     745,
-     1085,
-     1526,
-     1715
+     880,
+     650,
+     1090,
+     700
     ]
    },
    "for": [
@@ -111,17 +111,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "fountain-on-floor",
-   "text": "The fountain's green disc is a landmark over the floor: the brief lists no water there, but the game's map draws it.",
+   "id": "no-palms",
+   "text": "The palms of the data are left out on purpose, as the game map has none and one covered a road before (F008).",
    "applies_to": {
     "box": [
-     932,
-     1316,
-     1012,
-     1396
+     1070,
+     1240,
+     1130,
+     1310
     ]
    },
    "for": [
@@ -129,25 +129,42 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "7318c78f14e92278b7ca68712bd6717e18fef34b",
-    "edges.geojson": "4554d1e23733aba6110a6ae4db72cc34cc77d1b6",
+    "drawing.svg": "e3aeef481b9a8d600739d5137ba6ef79275196e1",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
     "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-    "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
-    "trim.json": "81d67537b5bb702494aa59143d64bb4bd44e9119",
-    "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
    },
    "outputs": {
-    "decor.svg": "f06b3c2c551a06c5b579e279d54f2e5112be0737",
-    "labels.json": "7308cab705874881f383f1678c766d1e89d0ee3d"
+    "decor.svg": "7e102b873f8212cc4a54dae1db73fa0db6ee9b76",
+    "labels.json": "ce2fb76c71e95bfd53ce34f3f22c8706c53c9d2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "918da5d05f639b674942fefb3b6f4231c7dfe453",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+   },
+   "outputs": {
+    "decor.svg": "991404dda5cb6317f906541541d9ec07a64f2429",
+    "labels.json": "b3471a4d47eefd1113d8e1629818030f40e6ad82"
    }
   }
  ]
