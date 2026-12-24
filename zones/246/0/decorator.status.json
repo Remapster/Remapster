@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
+    "drawing.svg": "e4214037d8139dd90712fd3a286fe591a0898ff0",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "dock-water-only",
+   "text": "Water is drawn only in the four docks. The brief's table says the game map shows plain ground there, but it tints the four docks blue-grey and nothing else; the empty space round the port stays land colour, as on the game map. compose fades the open ends.",
+   "applies_to": {
+    "box": [
+     896,
+     520,
+     1300,
+     1528
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tower-rings",
+   "text": "The arcs round the clock tower follow the game map, as fitted circles. The data has only parts of these walls, and its western one lies further west (about x 331 to 421). The arcs stop at the walls of the ways they meet. The arrow to Lower Jeuno crosses two arcs, as on the game map.",
+   "applies_to": {
+    "box": [
+     410,
+     680,
+     870,
+     1515
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "terminal-counters",
+   "text": "terminal-counters: each of the eight rooms has four counters: two closed bays on the dock side and two corner counters on the hall side. The space behind them is filled with the paper colour. The brief lists only the bays as floor nobody reaches; the corner counters shut off their corners too in the 3D view.",
+   "applies_to": {
+    "box": [
+     940,
+     834,
+     1254,
+     1214
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "agency-names",
+   "text": "Air Travel Agency stands wrapped and in the door size between the two halls it names, north and south. Where the game map prints it, it would cross the walls of both halls (F004).",
+   "applies_to": {
+    "box": [
+     1046,
+     850,
+     1150,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shop-leaders",
+   "text": "The leaders of Duty-Free Shop and Chocobo Stables cross the outline of their room and the south side of the bridge, which is a double line there. Every way south crosses both lines.",
+   "applies_to": {
+    "box": [
+     870,
+     1020,
+     1290,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "canopies-dais",
+   "text": "The small squares on the four boarding platforms are the canopies, and the one in the tower hall is the low stone in its middle. The game map draws all five; they are drawn in its size at their true place.",
+   "applies_to": {
+    "box": [
+     720,
+     640,
+     1270,
+     1406
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9f2fb2cd1ced65a682211190d936043792945c99",
+    "drawing.svg": "e4214037d8139dd90712fd3a286fe591a0898ff0",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   },
+   "outputs": {
+    "decor.svg": "e4a359f49f4f4f01136ecc0e1d95e44cf92373ef",
+    "labels.json": "a05a068c8083e79bdb14e2926635260450311a11"
+   }
+  }
+ ]
+}
