@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 170" width="610" height="170">
-<title>Right: On plain paper: a soft glow; Right: On ground or water: paper shines through</title>
+<title>Right: On paper or lighter: a soft glow; Right: Darker, as ground or water: paper shines through</title>
 <style>
 .back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
 .rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
 .rm-f-floor_field{fill:#eac883}
 .rm-f-water{fill:#8f8c62;fill-opacity:0.5}
 .rm-t-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-t-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:36px;fill:#6e4523;fill-opacity:0.75;font-weight:500;font-style:italic}
 .rm-t-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:32px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
 .rm-t-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
 </style>
@@ -13,18 +15,18 @@
 <defs><filter id="lg" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="126"><feGaussianBlur stdDeviation="3"/></filter>
 <mask id="lm" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="126"><rect width="300" height="126" fill="#fff"/><g filter="url(#lg)" opacity=".5"><text class="rm-t-region" x="150" y="46" text-anchor="middle" style="fill:#000;fill-opacity:1;stroke:#000;stroke-width:10;stroke-linejoin:round">Old Meadow</text><text class="rm-t-water" x="150" y="96" text-anchor="middle" style="fill:#000;fill-opacity:1;stroke:#000;stroke-width:10;stroke-linejoin:round">Lake Blue</text></g></mask></defs>
 <svg x="0" width="300" height="126" viewBox="0 0 300 126">
-<rect class="rm-f-paper" width="300" height="126"/>
-<g filter="url(#lg)" style="mix-blend-mode:screen;opacity:.52"><text class="rm-t-exit" x="150" y="76" text-anchor="middle" style="fill:#edd08e;fill-opacity:1;stroke:#edd08e;stroke-width:7">North Road</text></g>
-<text class="rm-t-exit" x="150" y="76" text-anchor="middle">North Road</text>
+<rect class="rm-f-paper" width="300" height="126"/><rect class="rm-f-floor_built" y="66" width="300" height="60"/>
+<g filter="url(#lg)" style="mix-blend-mode:screen;opacity:.52"><text class="rm-t-exit" x="150" y="46" text-anchor="middle" style="fill:#edd08e;fill-opacity:1;stroke:#edd08e;stroke-width:7">North Road</text><text class="rm-t-area" x="150" y="106" text-anchor="middle" style="fill:#edd08e;fill-opacity:1;stroke:#edd08e;stroke-width:7">Market Square</text></g>
+<text class="rm-t-exit" x="150" y="46" text-anchor="middle">North Road</text><text class="rm-t-area" x="150" y="106" text-anchor="middle">Market Square</text>
 </svg>
 <path class="right" d="M2 141l4.5 5 8-11"/>
-<text class="cap" x="19" y="146">On plain paper: a soft glow</text>
+<text class="cap" x="19" y="146">On paper or lighter: a soft glow</text>
 <svg x="310" width="300" height="126" viewBox="0 0 300 126">
 <rect class="rm-f-paper" width="300" height="126"/>
 <g mask="url(#lm)"><rect class="rm-f-floor_field" width="300" height="66"/><rect class="rm-f-water" y="66" width="300" height="60"/></g>
 <text class="rm-t-region" x="150" y="46" text-anchor="middle">Old Meadow</text><text class="rm-t-water" x="150" y="96" text-anchor="middle">Lake Blue</text>
 </svg>
 <path class="right" d="M312 141l4.5 5 8-11"/>
-<text class="cap" x="329" y="146">On ground, floor or water:</text>
+<text class="cap" x="329" y="146">Darker, as ground or water:</text>
 <text class="cap" x="329" y="164">paper shines through</text>
 </svg>
