@@ -1,0 +1,228 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs",
+   "text": "Seven flights, all plain floor in the drawing. The side that is higher is in brackets: x 973-998, y 960-985 (west); x 947-974, y 998-1048 (south); x 998-1050, y 1062-1086 (south); x 832-882, y 1101-1127 (west); x 898-914, y 1140-1187 (north); x 934-960, y 1179-1204 (north); x 1156-1177, y 1050-1098 (north).",
+   "applies_to": {
+    "box": [
+     832,
+     960,
+     1177,
+     1204
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "yard-stairs",
+   "text": "Wide flight from the boat yard (4 yalms) up east to the square (8 yalms), x 1088-1113, y 1159-1203. Plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     1088,
+     1158,
+     1118,
+     1204
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hilltops-left-out",
+   "text": "The game map draws outlines of the rock heights round the town, east, north and west. They are left out on purpose: the brief lists these hilltops under Not floor and asks for no outline.",
+   "applies_to": {
+    "box": [
+     740,
+     800,
+     1280,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "warehouse-room",
+   "text": "The Warehouse is drawn as a room without a room number, open at its arch on the quay at (870, 1203). It lies at 4 yalms under the terrace at 16. Its west wall is drawn about 8 px further in than in the data, so that it does not close the door of room 489 (_6x4) one level up.",
+   "applies_to": {
+    "box": [
+     857,
+     1160,
+     886,
+     1205
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rooms-under-terraces",
+   "text": "Rooms 489, 490 and the lower storey of 491 lie in the rock under the terraces, so their outlines cross the terrace walls and floor. The stair of 491 passes under the terrace wall at (1102, 1037). Their positions are those of the data.",
+   "applies_to": {
+    "box": [
+     804,
+     976,
+     1106,
+     1195
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "travel-agency-gold",
+   "text": "The Sea Travel Agency is gold on the game map: no outline and no door openings for _6xu and _6xv, only plain floor for the gold shape.",
+   "applies_to": {
+    "box": [
+     1124,
+     1140,
+     1176,
+     1172
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "jetty-open",
+   "text": "The slipway from the boat yard runs down to the jetty with a step of about 0.6 yalm, so the edge is open between y 1161 and 1177. The game map has a line there, and the data does not count the jetty as reached.",
+   "applies_to": {
+    "box": [
+     996,
+     1156,
+     1040,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pier-end-open",
+   "text": "The pier ends at y 1274 and is open there, for the ferry gate _6xw. The game map closes it with a line. The data's floor beyond is the way onto the ferry and is not drawn.",
+   "applies_to": {
+    "box": [
+     1040,
+     1264,
+     1060,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "harbour-basin",
+   "text": "The harbour is closed by the coast all round, as on the game map: water belongs inside it, also under the jetty and pier. The rocks near its south shore have no outline, as the game map shows none.",
+   "applies_to": {
+    "box": [
+     794,
+     1158,
+     1229,
+     1641
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "main-gate",
+   "text": "The Main Gate stands across the road at y 902-921. The game map marks it with a short line on each side. No wall is drawn for it.",
+   "applies_to": {
+    "box": [
+     998,
+     900,
+     1050,
+     922
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   },
+   "outputs": {
+    "drawing.svg": "24612074c5ead17de2039e124695b60e3c5a0aab"
+   }
+  }
+ ]
+}
