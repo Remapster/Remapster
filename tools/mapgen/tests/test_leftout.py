@@ -48,17 +48,17 @@ class PatchTests(unittest.TestCase):
         self.assertEqual((got['area_u2'], got['h'], got['under'], got['under_h']), (80.0, [10.0, 10.0], 'water', 0.0))
         self.assertEqual((got['reached'], got['box_px']), (False, [401, 473, 479, 487]))
         self.assertTrue(400 < got['px'][0] < 480 and 472 < got['px'][1] < 488, got['px'])
-        self.assertEqual(rest['n'], 2)                                       # the banks: ground, counted only
+        self.assertEqual(len(rest), 2)                                       # the banks: ground, in the other list
 
     def test_a_shown_one_is_not(self):
         sp = river(BRIDGE)
         got, rest = self.named(sp, np.ones(len(sp['u']), bool))
-        self.assertEqual((got, rest['n']), ([], 0))
+        self.assertEqual((got, rest), ([], []))
 
-    def test_a_roof_or_a_jetty_nobody_reaches_is_only_counted(self):
+    def test_a_roof_or_a_jetty_nobody_reaches_is_in_the_other_list(self):
         for deck in (slab(102, 118, 118, 122, 10), slab(100, 118, 115, 122, 10)):      # no end on a bank, and one
             got, rest = self.named(river(deck))
-            self.assertEqual((got, rest['n']), ([], 3))
+            self.assertEqual((got, len(rest)), ([], 3))
 
     def test_floor_people_walk_on_is_named_whatever_its_form(self):
         """173/2: the rock bridge no layer aimed at. Also when the trim marks it, and with nothing under it."""
@@ -75,7 +75,7 @@ class PatchTests(unittest.TestCase):
 
     def test_small_ones_are_left_out(self):
         got, rest = self.named(join(slab(0, 0, 4, 4, 0, reached=True)))
-        self.assertEqual((got, rest['n']), ([], 0))
+        self.assertEqual((got, rest), ([], []))
 
     def test_a_room_has_the_street_under_it(self):
         (got,), _ = self.named(join(slab(0, 0, 9, 9, 6, reached=True, source='sa7'), slab(0, 0, 4, 4, 0)))
@@ -92,6 +92,40 @@ class PatchTests(unittest.TestCase):
         ls = LO.lines(rep)
         self.assertEqual((len(ls), ls[-1]), (11, 'and 3 smaller, 90 m.u.² in all'))
         self.assertIn('none', LO.text(LO.report(join(slab(0, 0, 9, 9, 0)), np.ones(324, bool), 1.0)))
+
+    def test_a_cave_nobody_reaches_has_its_place_and_size(self):
+        """123: the cover passed and only counted the cave and the terrace no trim showed."""
+        cave, terrace = slab(20, 20, 26, 26, -12), slab(100, 100, 112, 112, 3)
+        roof = slab(200, 200, 230, 230, 9, marked=True)
+        sp = join(slab(0, 200, 40, 240, 0, reached=True), cave, terrace, roof)
+        h_all = np.full((512, 512), 3.0)                                     # ground over the cave
+        h_all[200:230, 200:230] = 9
+        rep = LO.report(sp, sp['reached'], 1.0, h_all, X.TOL)
+        self.assertEqual((rep['patches'], rep['other'], rep['other_u2']), ([], 3, 1080.0))
+        self.assertEqual([(x['area_u2'], x['roofed'], x['h']) for x in rep['unreached']],
+                         [(144.0, False, [3.0, 3.0]), (36.0, True, [-12.0, -12.0])])
+        ls = LO.text(rep).split('\n')
+        self.assertIn('3 places of 20 m.u.² or more, 1080 m.u.² in all', ls[0])
+        self.assertRegex(ls[2], r'at 42\d,42\d px \(box \[401, 401, 447, 447\]\): 144 m.u.², height 3, .*open to the sky')
+        self.assertRegex(ls[3], r'at 9\d,9\d px .*: 36 m.u.², height -12, .*something is drawn over it')
+        self.assertIn('and 1 more, which are smaller still, marked', ls[4])  # the trim gave its reason for the roof
+        self.assertEqual(LO.lines(rep), [])                                  # the brief has it in its warnings
+
+    def test_the_unreached_after_ten_have_place_and_size_only(self):
+        sp = join(*[slab(9 * k, 0, 9 * k + 6, 5, 0) for k in range(56)])
+        rep = LO.report(sp, np.zeros(len(sp['u']), bool), 1.0)
+        n = rep['other']
+        self.assertEqual(len(rep['unreached']), n)
+        ls = LO.text(rep).split('\n')
+        self.assertEqual(sum('box [' in x for x in ls), LO.MOST)
+        self.assertEqual(ls[-2].count(';') + 1, LO.SHORT)
+        self.assertIn(f'and {n - LO.MOST - LO.SHORT} more', ls[-1])
+
+    def test_unreached_floor_nothing_is_drawn_at_is_only_counted(self):
+        sp = join(slab(20, 20, 30, 30, 0))                                   # 243: 807 m.u.² of collision without a mesh
+        rep = LO.report(sp, np.zeros(len(sp['u']), bool), 1.0, np.full((512, 512), np.nan), X.TOL)
+        self.assertEqual((rep['unreached'], rep['other']), ([], 1))
+        self.assertIn('or nothing is drawn there', LO.text(rep))
 
 
 @unittest.skipUnless(HAVE_GL, 'needs a GL context')
@@ -127,7 +161,7 @@ class ReportTests(unittest.TestCase):
             text, rep = X.cover_report(None, None, reached, per, {'trims': []}, [summ], rooms=False, left=le)
             self.assertTrue(rep['passed'])
             self.assertTrue(text.endswith('passed (each layer and all floor at least 0.98): True'))
-            self.assertEqual((LO.TITLE in text, 'left_out' in rep), (le is not None,) * 2)
+            self.assertEqual((text.startswith(LO.TITLE), 'left_out' in rep), (le is not None,) * 2)      # first
 
     def test_the_brief_has_the_list(self):
         sp = river(BRIDGE)
