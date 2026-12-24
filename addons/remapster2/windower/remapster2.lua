@@ -73,7 +73,7 @@ windower.register_event('prerender', function()
     local me = info.logged_in and not zoning and windower.ffxi.get_mob_by_target('me')
     if me then
         native.state(me.status ~= CUTSCENE, info.zone, windower.ffxi.get_map_data() or -1, me.x, me.y, me.z, me.facing,
-            info.menu_open, me.name, info.time, info.day, info.moon_phase, info.weather)
+            info.menu_open, me.name, info.time, info.day, info.moon, info.moon_phase, info.weather)
     else
         native.state(false)
     end

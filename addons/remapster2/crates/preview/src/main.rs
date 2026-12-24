@@ -65,7 +65,7 @@ fn run() -> Result<(), String> {
             "--data" => data = all.next().ok_or(USAGE)?.into(),
             "--skin" => then.push(Action::UseSkin(Name::new(&all.next().ok_or(USAGE)?))),
             "--layout" => then.push(Action::UseLayout(Name::new(&all.next().ok_or(USAGE)?))),
-            "--at" => time = Time::new(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?, 6, 3),
+            "--at" => time = Time::new(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?, 6, 20),
             "--weather" => weather = Weather::new(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?),
             "--settings" => last.push(Action::Settings),
             "--edit" => last.push(Action::Edit),

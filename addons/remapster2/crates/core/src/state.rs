@@ -58,17 +58,24 @@ impl Time {
     pub const DAYS: usize = 8;
     pub const MOONS: usize = 8;
 
-    /// `phase`: of the moon, by the game's twelve, of which it draws every new one. `None` when one of them makes no sense.
-    pub fn new(minute: u16, day: u8, phase: u8) -> Option<Self> {
+    /// `age`: the days since the new moon, of 84. `None` when one of them makes no sense.
+    pub fn new(minute: u16, day: u8, age: u8) -> Option<Self> {
+        // The game has twelve names for the phases, for a week each. "New Moon" begins four days before the moon is new.
         const MOON: [u8; 12] = [0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7];
-        let moon = *MOON.get(usize::from(phase))?;
-        (minute < 1440 && usize::from(day) < Self::DAYS).then_some(Self { minute, day, moon })
+        let moon = MOON[usize::from(age.checked_add(4)? / 7 % 12)];
+        (minute < 1440 && usize::from(day) < Self::DAYS && age < 84).then_some(Self { minute, day, moon })
     }
 
     /// From the game's clock, which counts the seconds of ours. A day of the game has 3456 of them.
     pub fn from_clock(seconds: u32) -> Option<Self> {
         let (day, second) = (seconds / 3456, seconds % 3456);
-        Self::new((second * 5 / 12) as u16, (day % 8) as u8, (day / 7 % 12) as u8)
+        Self::new((second * 5 / 12) as u16, (day % 8) as u8, (day % 84) as u8)
+    }
+
+    /// The days since the new moon, from how much of it is lit, in percent, and the weeks since it was new.
+    pub fn age(lit: u8, weeks: u8) -> Option<u8> {
+        let days = (f32::from(lit) * 0.42).round() as u8;
+        (lit <= 100 && weeks < 12).then(|| if weeks < 6 { days } else { (84 - days) % 84 })
     }
 }
 
@@ -410,6 +417,27 @@ mod tests {
         for [x, y] in [[15.9, 100.0], [100.0, 496.0], [f32::NAN, 100.0], [100.0, f32::INFINITY]] {
             assert_eq!(name(x, y), None);
         }
+    }
+
+    #[test]
+    fn the_moon_is_the_one_that_the_game_names() {
+        // What the game writes: the name of the phase, and how much of it is lit.
+        let moon = |lit, weeks| Time::new(0, 0, Time::age(lit, weeks)?).map(|t| t.moon);
+        let names = [
+            ("New Moon", 0, [(10, 11), (0, 0), (5, 0)]),
+            ("Waxing Crescent", 1, [(7, 0), (24, 1), (38, 2)]),
+            ("First Quarter Moon", 2, [(40, 2), (50, 3), (55, 3)]),
+            ("Waxing Gibbous", 3, [(57, 3), (71, 4), (88, 5)]),
+            ("Full Moon", 4, [(90, 5), (100, 6), (95, 6)]),
+            ("Waning Gibbous", 5, [(93, 6), (76, 7), (62, 8)]),
+            ("Last Quarter Moon", 6, [(60, 8), (50, 9), (45, 9)]),
+            ("Waning Crescent", 7, [(43, 9), (26, 10), (12, 11)]),
+        ];
+        for (name, picture, seen) in names {
+            assert_eq!(seen.map(|(lit, weeks)| moon(lit, weeks)), [Some(picture); 3], "{name}");
+        }
+        assert_eq!([moon(101, 0), moon(50, 12)], [None; 2]);
+        assert_eq!(Time::from_clock(40 * 3456).map(|t| t.moon), Some(4));
     }
 
     #[test]

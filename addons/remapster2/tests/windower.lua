@@ -1,7 +1,7 @@
 -- Runs windower/remapster2.lua with a made-up Windower and DLL: `lua5.1 tests/windower.lua`, from addons/remapster2.
 local events, chat, calls, handlers = {}, {}, {}, {}
 local game = {
-    info = { logged_in = true, zone = 245, menu_open = false, time = 754, day = 6, moon_phase = 5, weather = 7 },
+    info = { logged_in = true, zone = 245, menu_open = false, time = 754, day = 6, moon = 95, moon_phase = 5, weather = 7 },
     me = { x = 1, y = 2, z = -3, facing = 0.5, status = 0, name = 'Tester' },
     map = 1,
 }
@@ -71,10 +71,10 @@ assert(#chat == 0)
 frame()
 same(calls[1], { 'start' })
 frame()
-same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5, false, 'Tester', 754, 6, 5, 7 })
+same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5, false, 'Tester', 754, 6, 95, 5, 7 })
 game.info.menu_open = true
 frame()
-same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5, true, 'Tester', 754, 6, 5, 7 })
+same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5, true, 'Tester', 754, 6, 95, 5, 7 })
 clock = clock + 1.1
 frame()
 same(calls[1], { 'start' })

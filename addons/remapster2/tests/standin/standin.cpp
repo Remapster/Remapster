@@ -149,7 +149,7 @@ struct Windower : Launcher {
         if (!settled) settled = call("start").number;
         const State& s = state;
         call("state", {truth(s.visible), number(s.zone), number(s.map), number(s.east), number(s.north), number(-s.height), number(s.facing), truth(s.menu_open),
-                       text("Tester"), number(754), number(6), number(5), number(7)});
+                       text("Tester"), number(754), number(6), number(71), number(4), number(7)});
         for (Value v = call("line"); v.kind == Value::Text; v = call("line")) chat.push_back(v.text);
     }
     void command(const char* s) override { call("command", {text(s)}); }
@@ -1413,8 +1413,8 @@ int main(int argc, char** argv) {
     make(true);
     auto set_device = in_game<void (*)(void*)>("set_device");
     set_map(1);
-    // Day 38 of the game: Lightsday, and the moon's phase is the fifth.
-    *in_game<unsigned*>("ahead") = 38 * 3456 + 754 * 12 / 5 + 1 - 1000;
+    // Day 30 of the game: Lightsday, and 71 percent of the moon are lit.
+    *in_game<unsigned*>("ahead") = 30 * 3456 + 754 * 12 / 5 + 1 - 1000;
     *in_game<unsigned short*>("weather") = 7;
     const bool unknown = argc > 2 && !strcmp(argv[2], "unknown");
     if (unknown) in_game<void (*)()>("change_game")();

@@ -137,8 +137,8 @@ unsafe extern "C" fn start(l: State) -> c_int {
     unsafe { Call::new(l) }.map_or(0, |c| c.answer(settled))
 }
 
-/// `state(visible, zone, map or -1, x, y, z, facing, menu open, name, minute of the day, day, phase of the moon, weather)`, in
-/// Windower's own numbers.
+/// `state(visible, zone, map or -1, x, y, z, facing, menu open, name, minute of the day, day, how much of the moon is
+/// lit, the weeks since it was new, weather)`, in Windower's own numbers.
 unsafe extern "C" fn state(l: State) -> c_int {
     run(Entry::State, (), || {
         // SAFETY: Lua's own state.
@@ -156,8 +156,10 @@ unsafe extern "C" fn state(l: State) -> c_int {
             heading,
             menu_open: c.truth(8),
             me: c.name(9),
-            time: c.small(11).zip(c.small(12)).and_then(|(day, phase)| Time::new(c.number(10) as u16, day, phase)),
-            weather: c.small(13).and_then(Weather::new),
+            time: c
+                .small(11)
+                .and_then(|day| Time::new(c.number(10) as u16, day, Time::age(c.small(12)?, c.small(13)?)?)),
+            weather: c.small(14).and_then(Weather::new),
             ..Default::default()
         });
     });
