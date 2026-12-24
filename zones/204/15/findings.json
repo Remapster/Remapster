@@ -215,6 +215,41 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All eight chambers and the round bays of the great hall are arcs of radius 28 now (A28 28), and the floor's edge runs along the same arcs. Their ends stay on whole px, so the line lies up to about 1 px off the true circle near some openings. Corridors, openings and the hall's straight diagonal sides are as they were. So that no chamber is split mid-circle, wall-9 went into wall-te5674, and wall-33 and wall-34 into wall-tf498a; a short piece of wall-t1ab36 went to wall-te5674. I drew from the finding's text; 204/1 and 204/14 are not in my folder.",
+     "changed": [
+      "wall-t1ab36",
+      "wall-te5674",
+      "wall-tf498a",
+      "wall-34",
+      "wall-t12213",
+      "wall-11",
+      "wall-t6ab2c",
+      "wall-9",
+      "wall-t48e36",
+      "wall-26",
+      "wall-28",
+      "wall-t0b5d3",
+      "wall-33",
+      "wall-36",
+      "wall-37",
+      "wall-40",
+      "wall-ta0f4d",
+      "wall-tac599",
+      "wall-t09da6",
+      "floor-1",
+      "wall-ta450a",
+      "wall-td721f",
+      "wall-35",
+      "wall-t09c09",
+      "wall-t51c5b",
+      "wall-tdbc30"
+     ]
     }
    ],
    "role": "cartographer",
@@ -271,6 +306,22 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each basin now has a rounded inner end, an arc of radius 6 that reaches about 8 px into the hall, as the rim does in the data. wall-48, wall-49 and wall-50 are closed outlines that run round it, and the hall's floor stops at them. They take the place of ledge-1, ledge-2 and ledge-3, which are gone. The decorator's three fills have to follow the new outlines; the paths are in the handoff. I could not compare with wall-42 of 204/1, which is not in my folder.",
+     "changed": [
+      "wall-48",
+      "wall-49",
+      "wall-50",
+      "ledge-1",
+      "ledge-2",
+      "ledge-3",
+      "floor-1"
      ]
     }
    ],

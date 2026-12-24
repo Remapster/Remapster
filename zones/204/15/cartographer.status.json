@@ -36,12 +36,29 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "basins",
-   "text": "Three low basins (floor -3.8 yalm, about 3 yalm under the chamber) with a small water surface each; the game map draws them green. A ledge closes each at its chamber: people cannot walk back up. The water is the decorator's. The far end, a grating, is drawn blunt; at the rim the data's basin reaches up to 4 px further into the chamber than the ledge, which lies on the chamber's round wall. No floor is drawn in it, so that the decorator's water shows.",
+   "text": "Low basin (floor -3.8 yalm, about 3 yalm under the chamber) with a small water surface; the game map draws it green. There are three of them. Its outline wall-48 is closed on purpose: the rounded inner end, about 8 px into the hall, is the rim, a drop people cannot walk back up. No floor is drawn in it, so that the water shows. Changed in r2: water.basin-nw has to follow the new outline, d=\"M752,680 L739,662 L733,661 L725,669 L725,675 L744,688 A6 6 0 1 0 752,680 Z\".",
    "applies_to": {
     "box": [
      720,
@@ -60,7 +77,7 @@
   },
   {
    "id": "basin-ne",
-   "text": "As the basin at the northwest chamber. It belongs to the great hall. The floor data joins its far end to the round chamber northeast of it; the surveyor saw a closed wall there, so about 6 px of land stay between them on purpose. No floor is drawn in it, so that the decorator's water shows.",
+   "text": "Low basin with water, as at the northwest chamber. It belongs to the great hall. The floor data joins its far end to the round chamber northeast of it; the surveyor saw a closed wall there, so land stays between them on purpose. Its outline wall-49 is closed on purpose: the rounded inner end, about 8 px into the hall, is the rim, a drop people cannot walk back up. No floor is drawn in it, so that the water shows. Changed in r2: water.basin-ne has to follow the new outline, d=\"M1040,680 L1053,662 L1059,661 L1067,669 L1067,675 L1048,688 A6 6 0 1 1 1040,680 Z\".",
    "applies_to": {
     "box": [
      1036,
@@ -79,7 +96,7 @@
   },
   {
    "id": "basin-se",
-   "text": "As the basin at the northwest chamber: a low basin with water behind a ledge, reached by no walk. No floor is drawn in it, so that the decorator's water shows.",
+   "text": "Low basin with water, as at the northwest chamber. Its outline wall-50 is closed on purpose: the rounded inner end, about 8 px into the hall, is the rim, a drop people cannot walk back up. No floor is drawn in it, so that the water shows. Changed in r2: water.basin-se has to follow the new outline, d=\"M1040,1048 L1053,1066 L1059,1067 L1067,1059 L1067,1053 L1048,1040 A6 6 0 1 0 1040,1048 Z\".",
    "applies_to": {
     "box": [
      1036,
@@ -238,6 +255,21 @@
    },
    "outputs": {
     "drawing.svg": "b77244031ed51bc4c987cfad5efe401d8fff9f84"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   },
+   "outputs": {
+    "drawing.svg": "5f9cd6e7063ad816ed9aec0b730ff6d5a8933a77"
    }
   }
  ]
