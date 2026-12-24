@@ -1,6 +1,7 @@
 """made.py: a stage's inputs recorded by content. Committing map.svg after check, decor.svg after compose, trim.json
 after its replay or frame.json after refs never makes anything out of date (`review.composed`,
 `mapgen next`, ximap's OUT OF DATE); changing a file's content does. Real git, made-up files."""
+import io
 import json
 import os
 import shutil
@@ -74,6 +75,14 @@ class Data(Base):
             self.write('walkable.py', 'newer\n', code)
             self.assertEqual(MADE.data_late(self.b), ['changed walkable.py'])
 
+    def test_stale_needs_a_map(self):
+        from tools.mapgen import cli
+        with mock.patch.object(cli, 'write_readme'), mock.patch('sys.stderr', io.StringIO()) as said:
+            with self.assertRaises(SystemExit) as end:
+                cli.main(['stale'])
+        self.assertEqual(end.exception.code, 2)
+        self.assertIn('give at least one map key', said.getvalue())
+
     def test_no_git_says_nothing(self):
         self.write('walkable.geojson', '{}\n')
         self.assertEqual(MADE.data_late(self.b), [])
@@ -129,6 +138,72 @@ class Unchanged(Base):
         self.change('n = 9\n', f'Another zone\n\n{MADE.ONLY} 105', 600)
         self.assertEqual(self.late(), ['changed frame.py'])                # the change before it is still there
 
+    def branches(self, ours, theirs, text=None, message='Merge'):
+        """Two branches that both change the file, each a (text, message), and their merge: git's own, or with `text` in it."""
+        self.git('checkout', '-q', '-B', 'side')
+        self.change(*theirs, 60)
+        self.git('checkout', '-q', '-')
+        self.change(*ours, 120)
+        try:
+            self.git('merge', '-q', '--no-commit', 'side')
+        except subprocess.CalledProcessError:
+            self.assertIsNotNone(text, 'a conflict')
+        for n in ('frame.py', 'compose.py') if text else ():
+            self.write(n, text, self.code)
+        self.git('add', '-A')
+        self.git('commit', '-q', '-m', message, later=180)
+
+    def merged(self, *args, **kw):
+        """What of the code is late after `branches`, for data made before both."""
+        self.change('a = 1\n\n\nb = 1\n', 'the file they start from', 30)
+        with mock.patch.object(MADE, '__file__', os.path.join(self.code, 'made.py')):
+            MADE.record(self.b, 'data', MADE.data_files(self.b))
+        self.branches(*args, **kw)
+        return self.late()
+
+    A, B, BOTH = 'a = 2\n\n\nb = 1\n', 'a = 1\n\n\nb = 2\n', 'a = 2\n\n\nb = 2\n'
+
+    def test_a_merge_that_joins_is_no_change(self):
+        for lines, late in (((MADE.SAME, f'{MADE.ONLY} 105'), False), ((MADE.SAME, f'{MADE.ONLY} 900'), True),
+                            ((f'{MADE.ONLY} 900', MADE.SAME), True), ((MADE.SAME, 'no line'), True)):
+            with self.subTest(lines=lines):
+                self.assertEqual(self.merged((self.A, f'x\n\n{lines[0]}'), (self.B, f'y\n\n{lines[1]}')),
+                                 ['changed frame.py'] if late else [])
+                with open(os.path.join(self.code, 'frame.py'), encoding='utf-8') as fh:
+                    self.assertEqual(fh.read(), self.BOTH)
+
+    def test_a_merge_solved_by_hand_is_a_change(self):
+        same = f'x\n\n{MADE.SAME}'
+        clash = 'a = 3\n\n\nb = 1\n'
+        for theirs, text in ((clash, 'a = 4\n\n\nb = 1\n'), (self.B, self.BOTH + 'c = 1\n')):   # a conflict; more than git joins
+            for line, late in (('', True), (MADE.SAME, False), (f'{MADE.ONLY} 105', False), (f'{MADE.ONLY} 900', True)):
+                with self.subTest(text=text, line=line):
+                    self.assertEqual(self.merged((self.A, same), (theirs, same), text=text, message=f'Merge\n\n{line}'),
+                                     ['changed frame.py'] if late else [])
+
+    def test_data_made_on_one_branch_lacks_the_other(self):
+        self.change('a = 1\n\n\nb = 1\n', 'the file they start from', 30)
+        self.branches((self.A, 'a real change'), (self.B, f'y\n\n{MADE.SAME}'))
+        for text, late in ((self.B, True), (self.A, False), (self.BOTH, False)):          # as the code was when it was made
+            with self.subTest(text=text):
+                for t in (text, self.BOTH):
+                    self.write('frame.py', t, self.code)
+                    if t == text:
+                        with mock.patch.object(MADE, '__file__', os.path.join(self.code, 'made.py')):
+                            MADE.record(self.b, 'data', MADE.data_files(self.b))
+                self.assertEqual(self.late(), ['changed frame.py'] if late else [])
+
+    def test_a_merge_and_the_composed_map(self):
+        place, paths = types.SimpleNamespace(base=self.root), ['code/compose.py']
+        self.change('a = 1\n\n\nb = 1\n', 'the file they start from', 30)
+        was = XR.code_time(place, paths)
+        self.branches((self.A, f'x\n\n{MADE.SAME}'), (self.B, f'y\n\n{MADE.NEW_LOOK}'))
+        self.assertEqual(XR.code_time(place, paths, (MADE.NEW_LOOK,)), was)
+        self.assertGreater(XR.code_time(place, paths), was)
+        self.branches(('a = 5\n\n\nb = 2\n', f'x\n\n{MADE.SAME}'), ('a = 6\n\n\nb = 2\n', f'y\n\n{MADE.SAME}'), text='a = 7\n')
+        now = XR.code_time(place, paths, (MADE.NEW_LOOK,))
+        self.assertGreater(now, was)
+
     def test_the_composed_map(self):
         place = types.SimpleNamespace(base=self.root)
         was = XR.code_time(place, ['code/compose.py'])
@@ -136,10 +211,10 @@ class Unchanged(Base):
         self.change('moved = 1\n', f'Files move\n\n{MADE.SAME}', 3600)
         self.assertEqual(XR.code_time(place, ['code/compose.py']), was)
         self.change('look = 2\n', f'Darker ground\n\n{MADE.NEW_LOOK}\n\nCo-Authored-By: x <x@x>', 5400)
-        self.assertEqual(XR.code_time(place, ['code/compose.py'], MADE.COMPOSE_CHANGES), was)      # finished maps stay
+        self.assertEqual(XR.code_time(place, ['code/compose.py'], (MADE.NEW_LOOK,)), was)      # finished maps stay
         self.assertGreater(XR.code_time(place, ['code/compose.py']), was)
         self.change('y = 2\n', 'a real change', 7200)
-        self.assertGreater(XR.code_time(place, ['code/compose.py'], MADE.COMPOSE_CHANGES), was)
+        self.assertGreater(XR.code_time(place, ['code/compose.py'], (MADE.NEW_LOOK,)), was)
 
     def test_a_new_look_says_nothing_about_the_data(self):
         self.change('look = 2\n', f'Darker ground\n\n{MADE.NEW_LOOK}', 60)
