@@ -1,0 +1,300 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sea-coast",
+   "text": "The coast lines southwest and southeast of the two bays, and the south side of the Selbina peninsula, lie past the end of the data. The first two follow the game map; the peninsula's south side only joins the two cliff ends the data has, so it is flatter and further north than on the game map. They are there to bound the Sea of Zafmlug, whose water is open at the bottom and left of the map.",
+   "applies_to": {
+    "box": [
+     60,
+     1240,
+     1520,
+     1990
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "west-beach-sea",
+   "text": "The west beach has sea on its west side, between the two cliff lines. The data ends at x 64 and the game map shows no sea here, so there is no closing line: let the water fade out to the west.",
+   "applies_to": {
+    "box": [
+     64,
+     704,
+     256,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "west-beach",
+   "text": "The west beach and the dashed tunnels are real floor that the game map leaves out.",
+   "applies_to": {
+    "box": [
+     176,
+     736,
+     440,
+     1040
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "dune-ridges",
+   "text": "Five rock steps cross the open sand, about 3 to 4 yalms of steep face each. They are drawn as ledges though the game map has none, and the walkable data runs over them. Their open ends are meant: people walk round there. The thin faint lines between them are the tops of slopes that can be walked (H-03).",
+   "applies_to": {
+    "box": [
+     560,
+     810,
+     1250,
+     1110
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "blind-tunnels",
+   "text": "The two short tunnels at Whitebone Sands and Siren Sands end blind in the data; their dashed line runs round the closed end on purpose. No exit is listed there.",
+   "applies_to": {
+    "box": [
+     606,
+     1126,
+     1218,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rock-islands",
+   "text": "The small closed outlines in the sand are single rocks about 5 yalms high; the large one in the northwest is a cliff block. All are paper inside, as nobody gets on top.",
+   "applies_to": {
+    "box": [
+     490,
+     765,
+     1590,
+     1185
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost-house",
+   "text": "The small square is the guard house of the outpost, closed as the data lists no room in it. The watchtower at about 971,955 is not drawn: it wants a landmark.",
+   "applies_to": {
+    "box": [
+     948,
+     926,
+     982,
+     962
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "selbina-fence",
+   "text": "A thin fence crosses the way to Selbina from about 897,1097 to 937,1085, with an open gate at about 915,1089. It is left out on purpose, so that the way reads as open (W-08).",
+   "applies_to": {
+    "box": [
+     894,
+     1082,
+     940,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "la-theine-cut",
+   "text": "The exit line to La Theine Plateau lies at y 694. The sand north of it, which turns east in the data, is past the exit: only the short way the game map draws is there, in context.",
+   "applies_to": {
+    "box": [
+     1455,
+     640,
+     1550,
+     696
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gustav-label",
+   "text": "The label of the Gustav Tunnel exit starts out across the wall and the sand of the main dunes. It fits better in the bare land south of the tunnel.",
+   "applies_to": {
+    "box": [
+     208,
+     972,
+     560,
+     1030
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "wreck",
+   "text": "A wrecked boat lies on the sand at about 1053,1144; it is plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     1046,
+     1138,
+     1060,
+     1150
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   },
+   "outputs": {
+    "drawing.svg": "88d6e09921713877b2f886cfa115f51c77331962"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   },
+   "outputs": {
+    "drawing.svg": "7c3ac23f9fb26bb008cd2c7203dd279f25d2594b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   },
+   "outputs": {
+    "drawing.svg": "9c39bf26f218af595ac9bc12e241570c5b0aecce"
+   }
+  }
+ ]
+}
