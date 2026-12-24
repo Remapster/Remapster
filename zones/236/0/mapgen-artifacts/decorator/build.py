@@ -151,8 +151,8 @@ st('residential-square','gateway',[[(1259,1489),(1301,1489)],[(1259,1497),(1301,
 st('room-316','agency-north',[[(825,y),(839,y)] for y in(834,842,850)])
 st('room-316','agency-east',[[(x,849),(x,865)] for x in(869,877,885)])
 for r,x in((317,746),(320,810)): st(f'room-{r}',f'warehouse-{r}',[[(x,y),(x+10,y)] for y in(725,735,745,754)])
-s=open('decor.svg').read()
+s=re.sub(r'(?m)^<(path|circle|use)[^>]*/>\n','',open('decor.svg').read())
 for a,l in G.items():
     l=[q.replace('data-layer="water-top"','data-layer="landmarks"') for q in l]
     s,n=re.subn(rf'(<g id="{a}"[^>]*>\n)',lambda m:m[1]+'\n'.join(l)+'\n',s); assert n==1,a
-open('out/decor.svg','w').write(s)
+open('scratch/base.svg','w').write(s)
