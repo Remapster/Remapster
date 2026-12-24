@@ -1,5 +1,6 @@
 //! The DLL for both launchers: Direct3D 8, the hooks, the threads. Empty on anything but 32-bit Windows, so that the tests of
-//! the workspace run on Linux; the tests of this crate are the stand-in game in `tests/standin`.
+//! the workspace run on Linux. The tests of this crate are the stand-in game in `tests/standin`, and `tests/pure.rs` for the
+//! modules that need no Windows.
 //!
 //! Unsafe code is allowed in the modules marked here and nowhere else.
 #![cfg(all(windows, target_arch = "x86"))]
@@ -12,6 +13,8 @@ mod chat;
 #[allow(unsafe_code)]
 mod client;
 mod command;
+#[allow(unsafe_code)]
+mod crowd;
 #[allow(unsafe_code)]
 mod d3d8;
 mod guard;
@@ -27,6 +30,7 @@ mod parts {
 #[cfg(feature = "standin")]
 #[path = "placeholder.rs"]
 mod parts;
+mod people;
 mod present;
 #[cfg(feature = "standin")]
 #[allow(unsafe_code)]

@@ -6,17 +6,20 @@
 //! thread at the next Present, where it frees the textures and the session.
 use crate::{
     chat::{self, Line},
+    client,
     command::{self, Command},
+    crowd::Table,
     d3d8::Device,
     guard, hooks,
     parts::{Core, Folders},
+    people::{self, Watcher},
     present::{Fail, Renderer},
     stats, tiles, win,
 };
 use rm_core::{
     draw::DrawList,
     input::{Answer, Full, Hits, KeyEvent, Keyboard, Mouse, MouseEvent, MouseKind, Source, Turn},
-    state::{Action, Chord, Key, Snapshot},
+    state::{Action, Chord, Crowd, Key, Snapshot, ViewKind},
     swap::{Latest, Receiver, Sender, queue},
     work::{Done, Wanted},
 };
@@ -24,7 +27,7 @@ use std::{
     collections::VecDeque,
     sync::{
         Arc, Mutex, MutexGuard, TryLockError,
-        atomic::{AtomicU8, AtomicU32, AtomicU64, Ordering::Relaxed, Ordering::SeqCst},
+        atomic::{AtomicU8, AtomicU32, AtomicU64, AtomicUsize, Ordering::Relaxed, Ordering::SeqCst},
     },
     time::{Duration, Instant},
 };
@@ -41,6 +44,8 @@ const NOWHERE: u64 = u64::MAX;
 /// Which button of a DirectInput gamepad is its back button, counted from 1 as Windows does. 0: this launcher tells nothing
 /// about gamepads.
 static PAD_BACK: AtomicU8 = AtomicU8::new(0);
+/// Somebody asked for the list of characters, from this one on; 0 for nobody.
+static WHO: AtomicUsize = AtomicUsize::new(0);
 static LAUNCHER: Mutex<Option<Launcher>> = Mutex::new(None);
 static DRAWING: Mutex<Option<Drawing>> = Mutex::new(None);
 
@@ -99,6 +104,9 @@ struct Session {
     hits: Hits,
     hits_wait: bool,
     list: DrawList,
+    watcher: Watcher,
+    /// The newest list of characters. It stays here, as whoever reads them and the core are on the same thread.
+    crowd: Crowd,
     /// A bad list has been reported.
     reported: bool,
 }
@@ -148,6 +156,14 @@ pub fn load(folders: Folders) {
 pub fn start() {
     if let Some(l) = own(&LAUNCHER).as_deref_mut().and_then(Option::as_mut) {
         l.start();
+    }
+}
+
+/// Finds out where the game keeps its characters, so that the drawing thread knows. Chat says it once when nobody knows.
+pub fn look_for_people() {
+    // A dot also needs to know its map.
+    if !(client::knows_people() && client::knows_maps()) {
+        Line::Launcher.say("The map shows no dots of characters: it does not know this version of the game.");
     }
 }
 
@@ -265,22 +281,18 @@ pub fn is_pad_back(button: u32) -> bool {
 
 pub fn command(line: &str) {
     match command::parse(line) {
-        Command::Act(action) => {
-            let mut launcher = own(&LAUNCHER);
-            let Some(l) = launcher.as_deref_mut().and_then(Option::as_mut) else { return };
-            if is_live(0) {
-                if action != Action::Show(true) {
-                    return Line::Launcher.say("The map is off. \"rmap show\" turns it on.");
-                }
-                l.start();
-            }
-            if let Some(link) = &mut l.link {
-                link.outbox.push_back(action);
-                link.flush();
-            }
+        Command::Act(action) => act(action),
+        Command::Layer(layer) => {
+            let full = with_link(|link| {
+                link.look();
+                link.hits.full != Full::Hidden
+            });
+            let view = if full == Some(true) { ViewKind::Full } else { ViewKind::Minimap };
+            act(Action::ToggleLayer(view, layer));
         }
+        Command::Who(from) => WHO.store(from, Relaxed),
         Command::Stats => {
-            Line::Launcher.say(stats::report());
+            stats::report().into_iter().for_each(|line| Line::Launcher.say(line));
             Line::Launcher.say(format!("Resets are seen on {} device(s).", hooks::watched()));
         }
         Command::Pad(n @ 1..=128) if PAD_BACK.load(Relaxed) != 0 => {
@@ -288,11 +300,26 @@ pub fn command(line: &str) {
             Line::Launcher.say(format!("Button {n} of a gamepad without XInput closes the full map."));
         }
         Command::Pad(_) | Command::Help => {
-            Line::Launcher.say(command::HELP);
+            command::HELP.into_iter().for_each(|line| Line::Launcher.say(line));
             if PAD_BACK.load(Relaxed) != 0 {
                 Line::Launcher.say(command::PAD_HELP);
             }
         }
+    }
+}
+
+fn act(action: Action) {
+    let mut launcher = own(&LAUNCHER);
+    let Some(l) = launcher.as_deref_mut().and_then(Option::as_mut) else { return };
+    if is_live(0) {
+        if action != Action::Show(true) {
+            return Line::Launcher.say("The map is off. \"rmap show\" turns it on.");
+        }
+        l.start();
+    }
+    if let Some(link) = &mut l.link {
+        link.outbox.push_back(action);
+        link.flush();
     }
 }
 
@@ -351,6 +378,8 @@ impl Launcher {
             hits: Hits::default(),
             hits_wait: false,
             list: DrawList::default(),
+            watcher: Watcher::default(),
+            crowd: Crowd { who: Vec::with_capacity(1024), ..Default::default() }, // as many as the core has room for
             reported: false,
         });
         self.waiting = self.new.send(session).err();
@@ -508,6 +537,7 @@ pub fn present(d: Device) {
         while let Some(action) = session.actions.receive() {
             session.core.act(action);
         }
+        session.look_around(d);
         if s.drawn {
             stats::frame(s.time + start.elapsed(), s.uploads);
         }
@@ -538,6 +568,21 @@ impl Drawing {
 }
 
 impl Session {
+    /// Gives the core a new list of characters when it is time for one. See `crowd` for why this belongs at the end of the frame.
+    fn look_around(&mut self, d: Device) {
+        let start = Instant::now();
+        let mut table = Table::new(d).filter(|_| self.snapshot.visible);
+        let game = table.as_mut().map(|t| (self.snapshot.zone, t));
+        if self.watcher.look(self.started.elapsed().as_secs_f64(), game, &mut self.crowd) {
+            self.core.crowd(&self.crowd);
+        }
+        stats::crowd(start.elapsed());
+        match WHO.swap(0, Relaxed) {
+            0 => {}
+            from => people::report(&self.crowd, &self.snapshot, from).for_each(|line| Line::Drawing.say(line)),
+        }
+    }
+
     /// Runs the core and draws what it wants. Says whether there were uploads.
     fn frame(&mut self, d: Device, renderer: &mut Option<Renderer>) -> Result<bool, Fail> {
         let renderer = match renderer {
@@ -547,6 +592,7 @@ impl Session {
         let [w, h] = renderer.screen;
         SCREEN.store(w << 16 | h, Relaxed);
         self.snapshot.mouse = mouse_place(renderer.screen);
+        self.snapshot.target = Table::new(d).filter(|_| self.snapshot.visible).and_then(|t| t.target());
         #[cfg(feature = "standin")]
         crate::standin::note(&self.snapshot);
         while let Some(done) = self.done.receive() {

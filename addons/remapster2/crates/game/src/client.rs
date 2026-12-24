@@ -1,7 +1,7 @@
-//! What the game itself has to tell us and no launcher does: its Direct3D device (for Windower) and the player's map (for
-//! Ashita). Both are found by signatures in its code. Each must lead to exactly one place: after an update of the game a guess
-//! could be anything.
-use crate::{d3d8::Raw, win};
+//! What the game itself has to tell us: its Direct3D device (for Windower), the map at a position, and where its characters and
+//! the player's target are. All are found by signatures in its code, the same ones for both launchers. Each must lead to exactly
+//! one place: after an update of the game a guess could be anything.
+use crate::{d3d8::Raw, people::PLACES, win};
 use std::{ffi::c_void, mem::transmute, sync::OnceLock};
 
 /// The game's code: where it starts, and a copy to search. `None` while the game is not loaded.
@@ -58,7 +58,37 @@ pub fn device() -> Result<Option<Raw>, &'static str> {
     Ok(object.and_then(|o| win::read(o + DEVICE)).filter(|p| *p != 0).map(|p| p as Raw))
 }
 
-// ---- The player's map ----
+// ---- What the game knows about places and characters ----
+
+struct Found {
+    maps: Option<Maps>,
+    people: Option<People>,
+}
+static FOUND: OnceLock<Found> = OnceLock::new();
+
+/// Looks for all of it, once. The game is loaded by now, or it will be looked for again.
+fn found() -> Option<&'static Found> {
+    if FOUND.get().is_none()
+        && let Some((start, code)) = code()
+    {
+        FOUND.get_or_init(|| Found { maps: find_maps(start, &code), people: find_people(&code) });
+    }
+    FOUND.get()
+}
+
+/// False when this version of the game does not have the function as we know it; `current_map` then always gives `None`. Searches
+/// at its first call, so not on the drawing thread.
+pub fn knows_maps() -> bool {
+    found().is_some_and(|f| f.maps.is_some())
+}
+
+/// False when this version of the game does not have its characters where we know them; `people` then always gives `None`.
+/// Searches at its first call, so not on the drawing thread.
+pub fn knows_people() -> bool {
+    found().is_some_and(|f| f.people.is_some())
+}
+
+// ---- The map at a position ----
 
 /// Loads the game's map object from a global and asks it for the map at a position.
 const ASK_FOR_MAP: &str = "8B 74 24 14 8B 44 24 10 8B 7C 24 0C 8B 0D ?? ?? ?? ?? 56 50 57 E8 ?? ?? ?? ??";
@@ -79,25 +109,13 @@ fn find_maps(start: usize, code: &[u8]) -> Option<Maps> {
     code.get(map_at..)?.starts_with(&MAP_AT).then_some(Maps { object: number(code, ask + 14)?, map_at: start + map_at })
 }
 
-/// Looks for the game's function, once. False when this version of the game does not have it as we know it; `current_map` then
-/// always gives `None`.
-pub fn find_map_function() -> bool {
-    if MAPS.get().is_none()
-        && let Some((start, code)) = code()
-    {
-        MAPS.get_or_init(|| find_maps(start, &code));
-    }
-    matches!(MAPS.get(), Some(Some(_)))
-}
-static MAPS: OnceLock<Option<Maps>> = OnceLock::new();
-
 /// The number of the map at a position, the same that Windower's `get_map_data` gives. 0 is a map's number, and also what the
 /// game says when there is no floor in reach. `down` is the height as the game keeps it, growing downward.
 ///
 /// # Safety
 /// Only on the game's own thread, while the player is in a zone.
 pub unsafe fn current_map(east: f32, down: f32, north: f32) -> Option<u8> {
-    let maps = (*MAPS.get()?)?;
+    let maps = FOUND.get()?.maps?;
     // SAFETY: the game's own code reads its map object from this address, and the game stays loaded.
     let object = unsafe { (maps.object as *const *mut c_void).read_volatile() };
     if object.is_null() {
@@ -110,4 +128,62 @@ pub unsafe fn current_map(east: f32, down: f32, north: f32) -> Option<u8> {
         map_at(object, east, down, north)
     };
     u8::try_from(map).ok()
+}
+
+// ---- The characters ----
+
+/// Addresses of the game's globals. `crowd` reads them.
+#[derive(Clone, Copy)]
+pub struct People {
+    /// 16 bits: the player's own index.
+    pub me: usize,
+    /// `PLACES` pointers to characters, null where nobody is.
+    pub table: usize,
+    /// A pointer to the object with the player's target.
+    pub target: usize,
+}
+
+/// The game's compass goes through all characters and leaves out those that it does not show: the player, null, whom its rule
+/// refuses, who has a hidden model or no type yet. It then loads the position.
+const COMPASS: &str = "0F BF 0D ?? ?? ?? ?? 3B C1 0F 84 ?? ?? ?? ?? 8B 2C 85 ?? ?? ?? ?? 85 ED 89 6C 24 2C 0F 84 ?? ?? ?? ?? \
+                       6A 00 8B CD E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 8B 85 A0 00 00 00 85 C0 74 1F 8A 88 B2 00 00 00 84 C9 \
+                       0F 88 ?? ?? ?? ?? 85 C0 74 0D F6 80 B3 00 00 00 01 0F 85 ?? ?? ?? ?? 8B 9D D0 01 00 00 85 DB 0F 84 ?? ?? \
+                       ?? ?? D9 45 04 D9 45 08 D9 45 0C";
+/// Where the loop goes on: the next index, compared with `PLACES`.
+const NEXT: [u8; 6] = [0x40, 0x3D, 0x00, 0x09, 0x00, 0x00];
+/// How the compass's rule begins: with the character's type.
+const RULE: [u8; 12] = [0x8A, 0x81, 0xEE, 0x00, 0x00, 0x00, 0x53, 0x84, 0xC0, 0x56, 0x74, 0x1B];
+const _: () = assert!(u32::from_le_bytes([NEXT[2], NEXT[3], NEXT[4], NEXT[5]]) as usize == PLACES);
+
+/// Asks the target object for the character that is the target, and looks at its flags.
+const TARGET: &str =
+    "8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B F8 85 FF 0F 84 ?? ?? ?? ?? 8B 97 28 01 00 00 C1 EA 03 80 E2 01";
+/// The function that it calls: gives the pointer at 8.
+const ITS_CHARACTER: [u8; 4] = [0x8B, 0x41, 0x08, 0xC3];
+/// Whether a sub target is being chosen, at 0x52, and the second entry, at 0x28.
+const SUB_TARGET: &str = "56 8B F1 80 7E 52 01 75 ?? 57 8D 7E 28 8B CF E8 ?? ?? ?? ??";
+/// The function that it calls: whether an entry is active, at 0x20.
+const IS_ACTIVE: [u8; 6] = [0x8A, 0x41, 0x20, 0x84, 0xC0, 0x75];
+
+fn find_people(code: &[u8]) -> Option<People> {
+    let goes_to = |distance: usize, start: &[u8]| {
+        target(code, distance).and_then(|at| code.get(at..)).is_some_and(|code| code.starts_with(start))
+    };
+    let [compass] = find(code, COMPASS)[..] else { return None };
+    let [with_target] = find(code, TARGET)[..] else { return None };
+    let [sub_target] = find(code, SUB_TARGET)[..] else { return None };
+    let as_we_know_them = goes_to(compass + 11, &NEXT)
+        && goes_to(compass + 39, &RULE)
+        && goes_to(with_target + 7, &ITS_CHARACTER)
+        && goes_to(sub_target + 16, &IS_ACTIVE);
+    as_we_know_them.then_some(People {
+        me: number(code, compass + 3)?,
+        table: number(code, compass + 18)?,
+        target: number(code, with_target + 2)?,
+    })
+}
+
+/// Where the characters are, once `knows_people` has said that it knows.
+pub fn people() -> Option<People> {
+    FOUND.get()?.people
 }

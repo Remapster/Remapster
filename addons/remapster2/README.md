@@ -53,6 +53,9 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `rotate` | the minimap turns with you, or north stays up |
 | `lock` | the minimap lets clicks through to the game, or keeps them |
 | `top`, `under` | draws the minimap over the game's interface or under it |
+| `layer monsters` | shows or hides one of `travel`, `shops`, `npcs`, `monsters`, `players` and `party`: in the full map while it is open, else in the minimap |
+| `watch Leaping Lizzy` | puts a ring around the dots with that name, in capitals or not, with quotes or without |
+| `unwatch Leaping Lizzy`, `unwatch` | takes it away from that name, or from all of them |
 | `show`, `hide` | turns the map on and off |
 | `stats` | the time that the map takes on the game's drawing thread |
 | `pad 9` | only on Ashita, see below |
@@ -70,17 +73,21 @@ The DLL stays loaded until the game closes, also after an unload. To try a new b
 | gone | Whoever is on another floor, or not in the newest list. All of them, when no list came for a second. |
 | a watched name | A ring around a dot that shows without it. No sound, no message, no mark on the rim, no dot of its own. |
 
+The game's own memory says who is there, in the same way for both launchers. A character gets a dot only when the game shows it: `is_shown` in `game/src/people.rs` has each condition with its reason, and in doubt somebody is left out. If a new version of the game keeps its characters elsewhere, chat says so once and there are no dots.
+
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in `data/skin.toml` says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
 ## Threads
 
 | thread | does | never |
 |---|---|---|
-| the game's drawing thread | runs the core, uploads finished tiles, draws | reads files, allocates in a quiet frame, waits |
+| the game's drawing thread | reads the characters and the target, runs the core, uploads finished tiles, draws | reads files, allocates in a quiet frame, waits |
 | the launcher's thread | hands over the newest `Snapshot`, answers mouse and key events, prints chat | draws, waits |
 | the tile thread, lowest priority | files, unpacking, resvg | touches Direct3D |
 
-They share nothing but the slots of `core/src/swap.rs`, whose locks are only ever tried.
+The game moves its characters on the thread that draws, before it calls Present. So they are read in our hook on Present, where none can change or go away. Windower runs Lua on a thread of its own, which must not read them.
+
+The threads share nothing but the slots of `core/src/swap.rs`, whose locks are only ever tried.
 
 ## How the parts fit
 
@@ -105,5 +112,7 @@ Keyboard::default().event(&Hits, opens: Option<Chord>, taken: bool, KeyEvent) ->
 Worker::new(Folders { maps, data }) -> Worker
 worker.step(&Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done>   // one piece of work; None: nothing to do
 ```
+
+For developers, `rmap who` lists whom the core got from the game: index, kind, group, distance, map and name, ten at a time. `rmap who 11` goes on from the eleventh. It says nothing about who was left out.
 
 After an upload the renderer sends the pixels' memory back to the tile thread, where `spare` hands it out again.

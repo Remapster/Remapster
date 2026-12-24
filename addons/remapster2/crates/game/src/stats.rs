@@ -15,13 +15,23 @@ static QUIET: Times<300> = Times::new();
 /// Frames with uploads, which are rare: the last ones, however long ago.
 static UPLOAD: Times<60> = Times::new();
 
+/// Of the first, the time that it took to look at the characters.
+static CROWD: Times<300> = Times::new();
+
 /// Our time in one frame.
 pub fn frame(time: Duration, uploads: bool) {
     if uploads { UPLOAD.push(time) } else { QUIET.push(time) }
 }
 
-pub fn report() -> String {
-    format!("Time on the drawing thread: {}; frames with uploads: {}", QUIET.text(), UPLOAD.text())
+pub fn crowd(time: Duration) {
+    CROWD.push(time);
+}
+
+pub fn report() -> [String; 2] {
+    [
+        format!("Time on the drawing thread: {}; frames with uploads: {}", QUIET.text(), UPLOAD.text()),
+        format!("Of that, reading the characters: {}", CROWD.text()),
+    ]
 }
 
 impl<const N: usize> Times<N> {
@@ -42,6 +52,6 @@ impl<const N: usize> Times<N> {
         }
         v.sort_unstable();
         let at = |percent: usize| f64::from(v[(v.len() - 1) * percent / 100]) / 1000.0;
-        format!("median {:.1} us, 99% under {:.1} us, {} frames", at(50), at(99), v.len())
+        format!("median {:.1} us, 99% under {:.1} us, most {:.1} us, {} frames", at(50), at(99), at(100), v.len())
     }
 }

@@ -1,6 +1,6 @@
 //! Whom the map may show as a dot, and the list of them for the core. Nothing here reads memory or asks Windows, so its tests run
 //! everywhere: `cargo test -p rm-game`, through `tests/pure.rs`. `crowd` has the reading.
-use rm_core::state::{Crowd, Group, Kind, Name, Someone, World};
+use rm_core::state::{Crowd, Group, Kind, Name, Snapshot, Someone, World};
 
 /// How many places the game's table of characters has.
 pub const PLACES: usize = 0x900;
@@ -258,6 +258,33 @@ fn name(from: &[u8; 28]) -> Name {
     name
 }
 
+/// For `rmap who`: at most ten of the list, from the one with this number on, counted from 1.
+pub fn report(crowd: &Crowd, now: &Snapshot, from: usize) -> impl Iterator<Item = String> {
+    const ROWS: usize = 10;
+    let skip = from.saturating_sub(1).min(crowd.who.len());
+    let last = (skip + ROWS).min(crowd.who.len());
+    let target = now.target.map_or("none".into(), |t| t.to_string());
+    let head =
+        format!("Dots {} to {last} of {}, zone {}, target {target}:", from.min(last), crowd.who.len(), crowd.zone);
+    let rows = crowd.who[skip..last].iter().map(move |s| {
+        let far = (s.at.east - now.at.east).hypot(s.at.north - now.at.north);
+        let map = s.map.map_or("-".into(), |m| m.to_string());
+        let kind = match s.kind {
+            Kind::Player => "player",
+            Kind::Npc => "npc",
+            Kind::Monster => "monster",
+        };
+        let group = match s.group {
+            Group::None => "none",
+            Group::Party => "party",
+            Group::Alliance => "alliance",
+        };
+        let name = String::from_utf8_lossy(&s.name.0);
+        format!("{} {kind} {group} {far:.1} map {map} \"{}\"", s.index, name.trim_end_matches('\0'))
+    });
+    std::iter::once(head).chain(rows)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -491,5 +518,29 @@ mod tests {
         let mut old = named("Bee");
         old[4..8].copy_from_slice(b"rest");
         assert_eq!(name(&old), Name::new("Bee"));
+    }
+
+    #[test]
+    fn who_is_there_in_ten_lines() {
+        let one = Someone {
+            index: 376,
+            kind: Kind::Monster,
+            at: World { east: 3.0, north: 4.0, height: 90.0 },
+            map: Some(4),
+            name: Name::new("Goblin Bounty Hunter"),
+            ..Default::default()
+        };
+        let crowd = Crowd { number: 1, zone: 100, who: vec![one; 13] };
+        let now = Snapshot { target: Some(376), ..Default::default() };
+        let lines = |from| report(&crowd, &now, from).collect::<Vec<_>>();
+        assert_eq!((lines(1).len(), lines(11).len(), lines(0).len(), lines(99).len()), (11, 4, 11, 1));
+        assert_eq!(
+            lines(11)[..2],
+            ["Dots 11 to 13 of 13, zone 100, target 376:", "376 monster none 5.0 map 4 \"Goblin Bounty Hunter\"",]
+        );
+        assert_eq!(
+            report(&Crowd::default(), &Snapshot::default(), 1).collect::<Vec<_>>(),
+            ["Dots 0 to 0 of 0, zone 0, target none:"]
+        );
     }
 }

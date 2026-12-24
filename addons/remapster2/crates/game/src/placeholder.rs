@@ -3,7 +3,7 @@
 use rm_core::{
     draw::{Argb, Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
     input::{Area, Button, Full, Hits},
-    state::{Action, Chord, Hold, Key, Snapshot},
+    state::{Action, Chord, Crowd, Hold, Key, Snapshot},
     work::{ArtRequest, Done, MapId, TILE, TileKey, Wanted},
 };
 use rm_raster as _;
@@ -121,6 +121,9 @@ impl Core {
             Action::ToggleRotate => self.turn = !self.turn,
             _ => {}
         }
+    }
+    pub fn crowd(&mut self, crowd: &Crowd) {
+        crate::standin::note_crowd(crowd);
     }
     pub fn done(&mut self, done: Done) {
         match done {

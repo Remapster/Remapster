@@ -112,6 +112,7 @@ unsafe extern "C" fn start(l: State) -> c_int {
             Ok(()) => addon::start(),
             Err(why) => Line::Launcher.say(why),
         }
+        addon::look_for_people();
         true
     });
     // SAFETY: Lua's own state.
