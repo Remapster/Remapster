@@ -291,6 +291,18 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added the red one-way arrow at all three drops, tail on the canyon way and head on the chamber floor: one-way.north-east crosses ledge-1 and points south, a little west; one-way.middle crosses ledge-2 and points south-east; one-way.east crosses ledge-3 and points south-east, more east than south. The angles and the crossing points, 1 to 6 px from the ones you gave, are chosen so that the arrow stays clear of the walls of the narrow ways. one-way.middle is the stencil mirrored, for the same reason. The height map shows the drop at all three. This replaces what F002 said of these three, no arrow because of the geyser markers. The ledges are not changed.",
+     "changed": [
+      "one-way.north-east",
+      "one-way.middle",
+      "one-way.east"
+     ]
     }
    ],
    "role": "decorator",
