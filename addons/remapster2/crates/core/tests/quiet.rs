@@ -134,7 +134,9 @@ fn names_that_were_drawn_once_allocate_nothing() {
         list.clear();
         buttons.clear();
         // Over the names and icons, so that tooltips come and go.
-        labels.draw(&mut list, &view, clip, Some([f32::from(i) * 5.0, 288.0]), &mut buttons);
+        let mouse = [f32::from(i) * 5.0, 288.0];
+        labels.draw(&mut list, &view, clip, Some(mouse), &mut buttons);
+        labels.draw_tip(&mut list, &view, clip, mouse);
         assert!(!list.vertices.is_empty() && !buttons.is_empty());
     };
     (0..200).for_each(&mut draw);

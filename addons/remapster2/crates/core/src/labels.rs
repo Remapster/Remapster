@@ -234,7 +234,7 @@ impl Labels {
     }
 
     /// Puts what fits at this zoom on the list, cut at `clip`, and the exits that can be clicked in `buttons`. The one under the
-    /// mouse is drawn brighter and says where it leads. The map is not turned.
+    /// mouse is drawn brighter. The map is not turned.
     pub fn draw(
         &self,
         list: &mut DrawList,
@@ -246,16 +246,14 @@ impl Labels {
         let shown = || self.items.iter().filter(|i| i.from <= view.pixels_per_unit);
         // First, so that no line lies over a name.
         shown().filter_map(|i| i.leader.as_ref()).for_each(|l| l.draw(list, view, clip, self.line));
-        let mut tip = None;
         for item in shown() {
             let at = item.origin(view);
             let area = moved(item.covers, at).and(clip);
             // The glow and what is only just outside need no care: `quad` cuts them.
-            let lit = item.exit.is_some() && area.w > 0.0 && mouse.is_some_and(|m| to_area(area).has(m));
             for s in &item.sprites {
                 s.draw(list, at, clip, s.color);
             }
-            if lit {
+            if mouse.is_some_and(|m| item.lit(view, clip, m)) {
                 // No alpha: its light is added to what is there.
                 item.sprites.iter().for_each(|s| s.draw(list, at, clip, faded(WHITE, 0.6) & 0x00FF_FFFF));
             }
@@ -264,10 +262,16 @@ impl Labels {
                 && area.h > 0.0
             {
                 buttons.push(Button { does: exit.does, area: to_area(area) });
-                tip = if lit { exit.tip.as_ref().map(|t| (t, at)) } else { tip };
             }
         }
-        if let Some((tip, at)) = tip {
+    }
+
+    /// Says where the exit under the mouse leads, when only an icon stands for it. Apart from `draw`, as it lies over what the
+    /// window puts on the map.
+    pub fn draw_tip(&self, list: &mut DrawList, view: &View, clip: Rect, mouse: [f32; 2]) {
+        let under = self.items.iter().rfind(|i| i.from <= view.pixels_per_unit && i.lit(view, clip, mouse));
+        if let Some((item, tip)) = under.and_then(|i| Some((i, i.exit.as_ref()?.tip.as_ref()?))) {
+            let at = item.origin(view);
             let r = moved(tip.covers, at);
             // Into the window, where there is room for it.
             let into = |v: f32, size: f32, from: f32, room: f32| v.min(from + room - size).max(from).round() - v;
@@ -306,6 +310,12 @@ impl Item {
     /// Its place on the screen: a whole pixel, so that its text is as sharp as it was drawn.
     fn origin(&self, view: &View) -> [f32; 2] {
         view.place(self.at).map(f32::round)
+    }
+
+    /// Whether it is an exit, and the mouse is on what can be seen of it.
+    fn lit(&self, view: &View, clip: Rect, mouse: [f32; 2]) -> bool {
+        let area = moved(self.covers, self.origin(view)).and(clip);
+        self.exit.is_some() && area.w > 0.0 && to_area(area).has(mouse)
     }
 
     /// Puts its pictures around its place. `None` when one that it cannot do without is missing.
@@ -679,6 +689,7 @@ mod tests {
     fn draw(labels: &Labels, zoom: f32, mouse: Option<[f32; 2]>) -> (DrawList, Vec<Button>) {
         let (mut list, mut buttons) = (DrawList::default(), Vec::new());
         labels.draw(&mut list, &view(zoom), CLIP, mouse, &mut buttons);
+        mouse.into_iter().for_each(|m| labels.draw_tip(&mut list, &view(zoom), CLIP, m));
         (list, buttons)
     }
 

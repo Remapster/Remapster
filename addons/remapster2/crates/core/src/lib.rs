@@ -318,6 +318,7 @@ impl Core {
         }
         let Some(sheet) = &self.sheet else { return };
 
+        let mut on_map = None;
         let mut picture = Pictures { list, clip: window.map, sheet };
         window.ground(&mut picture);
         // Without the first tile the rest would lie on an empty sheet.
@@ -329,8 +330,8 @@ impl Core {
             if let Some((_, Some(at))) = player.filter(|(home, _)| home == id) {
                 picture.icon(Icon::Arrow, view.place(at), heading(now), WHITE);
             }
-            let mouse = now.mouse.filter(|m| !self.full.holding() && window.open_map(*m));
-            self.names.labels.draw(picture.list, view, window.map, mouse, &mut self.hits.buttons);
+            on_map = now.mouse.filter(|m| !self.full.holding() && window.open_map(*m));
+            self.names.labels.draw(picture.list, view, window.map, on_map, &mut self.hits.buttons);
             window.cut(&mut self.hits.buttons);
         } else {
             window.shade(&mut picture);
@@ -343,6 +344,9 @@ impl Core {
             mouse: now.mouse,
         };
         window.draw(list, sheet, &content, &mut self.hits);
+        if let (Some((_, view)), Some(mouse)) = (&shown, on_map) {
+            self.names.labels.draw_tip(list, view, window.map, mouse);
+        }
         let (start, clip) = window.title();
         self.names.draw(list, subject, start, clip, window.scale);
     }
