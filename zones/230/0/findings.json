@@ -387,6 +387,57 @@
     "decorator:raimbroy-on-room-333": "followed: the label has room 333 and its leader ends inside that outline at 698,945"
    },
    "summary": "The map follows the data and the game map closely, and the four remarks are followed. One place misleads: the two upper lanes over the arcades are drawn open onto Victory Square, though they end on balconies 10.7 yalm above it. The grass of the west garden is hidden under laid floor; the rest is small, or a question for compose."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-24T03:35Z",
+   "reviewed": {
+    "decor.svg": "69c6e5b54701de502c4c65d973b95cd7e81f6dea",
+    "drawing.svg": "cf608627e47358d9551bb6e1966a8d0e217e6dec",
+    "labels.json": "c11b0702711102b60a9f95994e4cb767a913087e",
+    "map.svg": "1d8ec9a0cda8509f7bb7c50b2a67f693e5ac5e09"
+   },
+   "coverage": {
+    "C-5": "Garden corner and the manor's name, unchanged and clean.",
+    "C-6": "Garden path, stairs and street unchanged after the groups moved; the planter strip starts at the east edge in the ground colour.",
+    "D-6": "The planter in Pikeman's Way now shows natural ground inside its edge; walkway and room 337 as before.",
+    "C-7": "Garden corner; Pikeman's Way stands 16 px clear of the street's wall.",
+    "D-7": "The planter's south tip meets the wall in the ground colour; room 341 and its walkway unchanged. ledge-t74739 still ends square (F037).",
+    "E-6": "Passages and the grocery's leader unchanged; no line lost when the groups moved.",
+    "E-7": "The garden is natural ground now, the paved strip at its west side stays laid with the lawn's edge between them; the tree stands clear of that edge.",
+    "F-6": "Room 338, its walkway and the street unchanged.",
+    "F-7": "The covered loop, the bars and their dashed walls are all still there and in the right order.",
+    "G-6": "Room 342 and the walkway unchanged and clean.",
+    "G-7": "Room 343, its walkway and the stairs unchanged and clean.",
+    "D-8": "Tanners' Guild, its double stair and the walkway bar unchanged; still as remark tanners-one-room asks.",
+    "E-8": "Ramps, treads and both walkways unchanged; the planter strip floor-7 still shows its ground colour. Rooms still have no floor colour (F039).",
+    "D-9": "The guild's south corner and its leader, unchanged.",
+    "E-9": "Room 330 and Westgate's name, unchanged.",
+    "F-8": "Rooms 330, 333 and 336 with their walkways, and the lane's mouth, unchanged after the groups moved.",
+    "G-8": "Flight, stall and street wall unchanged.",
+    "F-9": "Westgate's lawn, steps and wall unchanged.",
+    "G-9": "The arcade bar with its three dashed ways, and the lane joining it, unchanged.",
+    "H-8": "Steps and lawn unchanged; the name over the top treads stays accepted.",
+    "I-8": "Victory Square's name and the ledges unchanged; the ledges still end square (F037).",
+    "H-9": "The lane now ends on a balcony with a closed ledge round it, reaching into the square to y 1181, as the game map draws it; no way down is suggested any more.",
+    "I-9": "Auction platform, counter and flights unchanged.",
+    "J-8": "East half of the square, unchanged.",
+    "K-8": "Room 332 and the flight to the sunken street, unchanged.",
+    "J-9": "The east lane ends on the same closed balcony as the west one, x 1325-1335 to y 1181.",
+    "K-9": "Arcade bar and dashed ways unchanged; the lane joins it as before.",
+    "F-10": "The floor now follows the wall round both gate posts, no pale patch is left; the exit is still open. The faded way keeps its small hook (F040).",
+    "G-10": "Gate post clean; the tree moved up and stands clear of the wall; lawn and treads unchanged.",
+    "L-9": "Eastgate's lawn, steps and wall unchanged, the names clear.",
+    "K-10": "Gate post clean; the moved tree stands inside the lawn, clear of the wall.",
+    "L-10": "Both gate posts are clean and the exit is open; the faded way has the same small hook as in the west (F040).",
+    "H-10": "West ramp and the auction house's leader unchanged.",
+    "H-11": "Corner of the stables' square and the leader on bare paper, unchanged.",
+    "I-10": "The hall and the square's north wall unchanged, no filled block.",
+    "J-10": "East ramp unchanged, open at both ends.",
+    "J-11": "Lawn, tree and the square's corner unchanged."
+   },
+   "summary": "All three findings for the cartographer are fixed: the lanes over the arcades end on closed balconies, the west garden and the planter show their grass, and the gate posts are clean. Nothing was lost when the groups moved. What stays open are three points for compose."
   }
  ],
  "findings": [
@@ -2196,7 +2247,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "floor-4 covers the grass of the west garden and of the planter in Pikeman's Way",
@@ -2220,6 +2271,13 @@
       "floor-5",
       "floor-6"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-5 and floor-6 now lie over floor-4 and show the natural ground colour; the paved strip at the garden's west side is still laid"
     }
    ]
   },
@@ -2254,6 +2312,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed it: ledge-t74739 and the ledges on Victory Square still end square"
     }
    ]
   },
@@ -2274,7 +2339,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Floor shows on the outer side of the wall in the four gate posts",
@@ -2297,6 +2362,13 @@
       "floor-13",
       "floor-19"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-13 and floor-19 follow the wall round all four gate posts, no pale patch is left"
     }
    ]
   },
@@ -2328,6 +2400,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the rooms still show bare paper inside; it waits for compose or a word from the editors"
     }
    ]
   },
@@ -2358,6 +2437,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the hook is still there at 744,1271, and the way past the exit to East Ronfaure has the same one at about 1560,1271"
     }
    ]
   },
@@ -2383,7 +2469,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The lanes over the arcades are drawn open onto Victory Square, 10.7 yalm below",
@@ -2410,6 +2496,13 @@
       "ledge-43",
       "wall-44"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both lanes end on a balcony on floor-L1 with a closed ledge round it, and the square's wall runs on dashed below; no way down is suggested"
     }
    ]
   }

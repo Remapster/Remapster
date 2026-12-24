@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 4,
@@ -91,8 +91,91 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "69c6e5b54701de502c4c65d973b95cd7e81f6dea",
+      "drawing.svg": "cf608627e47358d9551bb6e1966a8d0e217e6dec",
+      "labels.json": "c11b0702711102b60a9f95994e4cb767a913087e",
+      "map.svg": "1d8ec9a0cda8509f7bb7c50b2a67f693e5ac5e09"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F037",
+       "role": "compose",
+       "cell": "D-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Built ledges that end in the open are cut off square"
+      },
+      {
+       "id": "F039",
+       "role": "compose",
+       "cell": "E-8/d4",
+       "severity": "medium",
+       "category": "design",
+       "title": "Rooms have no floor colour"
+      },
+      {
+       "id": "F040",
+       "role": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit to West Ronfaure ends in a small hook"
+      }
+     ],
+     "remarks": {
+      "cartographer:tanners-one-room": "7ebbbfedd1f0",
+      "decorator:auction-label-side": "ece35dcd5a3f",
+      "decorator:no-auction-block": "8c2dd7f5f2ad",
+      "decorator:raimbroy-on-room-333": "3509bd7b2066"
+     }
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:tanners-one-room",
+     "decorator:auction-label-side",
+     "decorator:no-auction-block",
+     "decorator:raimbroy-on-room-333"
+    ],
+    "remarks": {
+     "cartographer:tanners-one-room": "7ebbbfedd1f0",
+     "decorator:auction-label-side": "ece35dcd5a3f",
+     "decorator:no-auction-block": "8c2dd7f5f2ad",
+     "decorator:raimbroy-on-room-333": "3509bd7b2066"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+      "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c5dbb40e70d95f31b225b43942a9d89fe9474bef",
+      "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+     },
+     "decorator": {
+      "decorator.feedback.json": "a5dd97639f9948409d880db4b6e13d7db493c0f2",
+      "drawing.svg": "cf608627e47358d9551bb6e1966a8d0e217e6dec",
+      "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+      "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+      "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -105,6 +188,16 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 4 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }
