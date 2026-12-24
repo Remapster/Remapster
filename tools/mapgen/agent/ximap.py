@@ -986,7 +986,7 @@ class Svg:
         out = []
         for layer, el in self.pieces:
             if layer == 'walls-hidden':
-                g = ET.Element(f'{{{SVG}}}g', {'stroke-dasharray': f'{4 * u:g} {6 * u:g}', 'stroke-opacity': '0.8'})
+                g = ET.Element(f'{{{SVG}}}g', {'stroke-dasharray': f'{2 * u:g} {6 * u:g}', 'stroke-opacity': '0.8'})
                 g.append(el)
                 el = g
             out.append(el)

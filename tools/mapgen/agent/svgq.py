@@ -500,6 +500,11 @@ class Item:
     area_id = None
 
 
+def for_addon(el):
+    """Whether it is one of map.svg's hidden groups, the same shapes again for the addon (SPEC 41): nothing to look at."""
+    return el.get('data-for') == 'addon'
+
+
 class Doc:
     """An SVG read in px: its items in document order, and its area groups."""
 
@@ -521,14 +526,14 @@ class Doc:
         self.areas = [] if self.layered else [g.get('id') for g in tops if g.get('id')]
         self.items, self.by_id = [], {}
         for el in self.root.iter():
-            if isinstance(el.tag, str) and el.get('id'):
+            if isinstance(el.tag, str) and el.get('id') and not any(for_addon(a) for a in (el, *el.iterancestors())):
                 self.by_id.setdefault(el.get('id'), el)
         self._walk(self.root, (self.k, 0.0, 0.0, self.k, 0.0, 0.0), None, None, None)
 
     def _walk(self, node, m, area, layer, parent):
         for el in node:
             tag = local(el)
-            if tag in (None, 'defs', 'desc', 'title', 'metadata', 'style', 'symbol'):
+            if tag in (None, 'defs', 'desc', 'title', 'metadata', 'style', 'symbol') or for_addon(el):
                 continue
             mm = compose(m, transform_matrix(el.get('transform'))) if el.get('transform') else m
             lay = el.get('data-layer') or layer
@@ -1476,11 +1481,12 @@ def kinks(line):
 
 def obstacles(ds, skip=(), soft=()):
     """[(what, name, geometry)] a label must keep clear of: every line of the drawing and decor (not the floor fills,
-    the context or the water, nor the layers in `soft`), and buildings whole."""
+    the context, the water or the outline of a wood, whose trees make way for a label, nor the layers in `soft`), and
+    buildings whole."""
     out = []
     for d in ds:
         for it in d.items:
-            if it.name in skip or FLOOR_LAYER.match(it.layer) or it.layer in ('context', 'water') or it.layer in soft:
+            if it.name in skip or FLOOR_LAYER.match(it.layer) or it.layer in ('context', 'water') or it.layer in soft or 'rm-s-wood' in it.cls:
                 continue
             if 'rm-f-building' in it.cls or it.layer == 'buildings' or (it.tag == 'use' and it.layer != 'doors'):
                 g = it.area if not it.area.is_empty else it.geom

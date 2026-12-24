@@ -113,7 +113,11 @@ def maker_of(gid):
     None for a group that only holds others; labels.gen is mixed (`role_svg`)."""
     if gid.endswith('.art'):
         return 'by hand'
-    if gid in (*compose.DECOR_MAP.values(), 'water.gen.edge', 'terrain.gen.roads'):
+    if gid.startswith('thin.'):                   # its lighter lines, under the walls (passage.thin_under)
+        return maker_of(gid[5:])
+    if gid == 'walls.gen.thin':
+        return None
+    if gid in (*compose.DECOR_MAP.values(), 'water.gen.edge', 'terrain.gen.roads', 'decorations.gen.stencils.standing'):
         return 'decorator'
     if gid in compose.GROUP_MAP.values() or gid.startswith(('terrain.gen.walkable-L', 'walls.gen.L')):
         return 'cartographer'
@@ -131,7 +135,7 @@ def role_svg(svg, labels):
     """map.svg with every group tinted by its maker, as text. `labels` is the decorator's labels.json; the other texts
     (the exits with their arrows) are compose's."""
     from lxml import etree
-    root = etree.parse(svg, etree.XMLParser(huge_tree=True)).getroot()
+    root = compose.V.without(etree.parse(svg, etree.XMLParser(huge_tree=True)).getroot())
     ns = compose.SVG
     own = {compose.agent_ornament(lab)['id'] for lab in labels}
     own |= {f'{i}.{part}' for i in own for part in ('leader', 'arrow')}

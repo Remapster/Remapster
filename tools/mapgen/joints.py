@@ -52,6 +52,13 @@ class Line:
         return LineString(self.pts if self.middle is None else np.r_[self.middle, self.middle[:1]] if self.closed else self.middle)
 
 
+def thinner(ln, tokens):
+    """How much thinner a natural line is drawn: the outline of a tiny hole, a tree trunk say, would else be all ink (W-01)."""
+    wb, k = tokens['wobble'], tokens['units']['px_per_map_unit']
+    size = np.ptp(np.array(ln.pts), axis=0).max() * k
+    return wb['tiny_width_px'] * 2 / (wb['width_min_px'] + wb['width_max_px']) if ln.closed and size <= wb['tiny_px'] else 1.0
+
+
 def _unit(v):
     return v / max(float(np.hypot(*v)), 1e-9)
 
@@ -209,7 +216,7 @@ def plan(lines, tokens):
                 _put(lines[n], s, p)              # along its own way only: a straight line keeps its direction
     for ln in lines:
         if ln.uneven is not None:
-            ln.middle, ln.half = D.wobble_line(ln.pts, tokens, ln.uneven, closed=ln.closed, taper=ln.taper)
+            ln.middle, ln.half = D.wobble_line(ln.pts, tokens, ln.uneven, thinner(ln, tokens), closed=ln.closed, taper=ln.taper)
         if ln.middle is None:
             ln.uneven = None
     for p, group in joined:
@@ -339,7 +346,7 @@ def faults(svg):
             if not isinstance(el.tag, str) or etree.QName(el).localname not in SR.SHAPES or any(a.get('transform') for a in (el, *el.iterancestors())):
                 continue
             up = [a.get('id') or '' for a in (el, *el.iterancestors())]
-            if any(a.startswith(('decorations.gen.stencils', 'defs')) or a.endswith('.art') for a in up):
+            if any(a.startswith(('decorations.gen.stencils', 'defs')) or a.endswith(('.art', '.vec')) for a in up):       # .vec: vectors.py
                 continue
             classes = (el.get('class') or '').split()
             own = next((a for a in up if a), '')
