@@ -1,0 +1,265 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the street and the square, the plank walks and stairs of Laborman's Way, the ground floor of the Cathedral and the rooms on this level",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      140,
+      65,
+      209,
+      209
+     ],
+     "h": [
+      -20.5,
+      -4.3
+     ]
+    },
+    {
+     "source": "sa349"
+    },
+    {
+     "source": "sa352"
+    },
+    {
+     "source": "main",
+     "box": [
+      365,
+      180,
+      435,
+      236
+     ],
+     "h": [
+      -9,
+      -1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      365,
+      180,
+      435,
+      236
+     ],
+     "h": [
+      3,
+      30
+     ]
+    },
+    {
+     "source": "sa360"
+    },
+    {
+     "source": "sa361"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, gate tops and upper storeys over the street and the rooms"
+    },
+    {
+     "op": "cut",
+     "h": 3.5,
+     "box": [
+      365,
+      180,
+      435,
+      236
+     ],
+     "why": "the Cathedral's gallery, upper room and roof, over its ground floor"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "what lies under the street: the stone yards of Laborman's Way under the plank walks, the lower halls and back passages of the two guilds, and the Cathedral's basement; round these the map is as in the street trim",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -4.3,
+     "box": [
+      140,
+      65,
+      225,
+      209
+     ],
+     "why": "the plank walks, landings and guild fronts over the stone yards and the lower guild halls"
+    },
+    {
+     "op": "cut",
+     "h": -1,
+     "box": [
+      365,
+      180,
+      435,
+      236
+     ],
+     "why": "the Cathedral from its ground floor up, over the basement"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs over the rest, as in the street trim"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      140,
+      65,
+      225,
+      209
+     ],
+     "h": [
+      -4.3,
+      40
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      365,
+      180,
+      435,
+      236
+     ],
+     "h": [
+      -1,
+      40
+     ]
+    },
+    {
+     "source": "sa350"
+    },
+    {
+     "source": "sa351"
+    },
+    {
+     "source": "sa355"
+    },
+    {
+     "source": "sa359"
+    },
+    {
+     "source": "sa361"
+    }
+   ]
+  },
+  {
+   "name": "gallery",
+   "why": "the Cathedral's upper storey: the gallery, the stairs to it and the room at the top; round it the map is as in the street trim",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 14.5,
+     "box": [
+      365,
+      180,
+      435,
+      236
+     ],
+     "why": "the ceiling and roofs over the gallery and the upper room"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs over the rest, as in the street trim"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "361:8",
+      "361:21",
+      "0:1675"
+     ],
+     "why": "the ceiling panels of the Cathedral's top room, 6 yalms over its floor: nobody gets on top of them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      365,
+      180,
+      435,
+      236
+     ],
+     "h": [
+      12,
+      40
+     ],
+     "why": "cornices, capitals, statues and roofs of the Cathedral, over its highest floor (11)"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      140,
+      65,
+      209,
+      209
+     ],
+     "h": [
+      -20.5,
+      -4.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      365,
+      180,
+      435,
+      236
+     ],
+     "h": [
+      -9,
+      3
+     ]
+    },
+    {
+     "source": "sa349"
+    },
+    {
+     "source": "sa352"
+    },
+    {
+     "source": "sa359"
+    },
+    {
+     "source": "sa360"
+    }
+   ]
+  }
+ ]
+}
