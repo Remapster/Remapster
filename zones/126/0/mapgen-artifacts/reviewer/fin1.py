@@ -1,21 +1,27 @@
 import json
-p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The three faults for the roles are fixed: the way north-west of the pit is open, the arrow to Behemoth's Dominion has only its own label near it, and the coast runs unbroken. The other narrow ways are wider too, and the changes broke nothing. Only the stepped slope shading, a low finding for compose, stays open."
-d['new']=[]
-d['changes']=[
-{"id":"F001","status":"fixed","why":"At zoom 7 a clear strip of floor runs all along the way, about 9 px wide at (976, 904). The bend at (977, 1028), the way at (902, 1003) and the mouth of the south cave are open as well."},
-{"id":"F002","status":"fixed","why":"Delkfutt's Tower now stands in two lines above the tower, clear of the cave's sides. Nothing stands between the exit arrow and Behemoth's Dominion."},
-{"id":"F003","status":"fixed","why":"The shore is one unbroken line through (817, 1004); at zoom 8 the notch is gone."},
-{"id":"F004","status":"open","why":"The stepped lines still show on the snow fields from zoom 4. compose has not changed them; it is for the editors."}]
-json.dump(d,open(p,'w'),indent=1)
-open('out/report.md','w').write("""# Review r1, map 126/0 Qufim Island
+b='out/'
+d=json.load(open(b+'review-delta.json'))
+d["summary"]="Both findings are fixed: the pit in H-7 shows its water as on the game map, and the label Lower Delkfutt's Tower is clear of the grid line. The changes broke nothing near them. No finding is open; the ways, walls, landmarks and exits are sound."
+d["new"]=[]
+d["changes"]=[
+{"id":"F005","status":"fixed","why":"At zoom 8 the pit is filled with the colour of the sea, up to the unbroken ring of ledge-t20ba0, as on the game map. No floor shows inside it, and the ways round it are as open as before."},
+{"id":"F006","status":"fixed","why":"At zoom 8 Lower ends at about y 825 and Delkfutt's begins at about 840, so the grid line y 832 runs through the empty gap. The word keeps about 5 px from the tower's ring and lies clear of the arrow."}]
+json.dump(d,open(b+'review-delta.json','w'),indent=1,ensure_ascii=False)
+open(b+'report.md','w').write("""# Review r1 of map 126/0 (Qufim Island)
 
-F001, F002 and F003 are fixed. There are no new findings. F004 (low, compose) stays open for the editors.
+The 22 cells of this review looked at. F005 (water in the pit) and F006 (label on the grid line) are both fixed. Nothing new, nothing open.
 
-What I am unsure of:
+## What I am unsure of, for the editors
 
-- **Slope shading (F004).** The stepped lines hardly show at normal size. Whether they matter is for the editors.
-- **Delkfutt's Tower.** The west cave runs between the name and the tower. The name is about 40 px above the tower's crown and reads as the tower's, so I accepted it without a leader.
-- **The exit label Lower Delkfutt's Tower.** The label check still flags it for the grid line y 832 and for touching the tower. The letters are clear of both, so I raised no finding. An editor may see it more strictly.
-- **Widened ways.** At the narrow spots the walls now stand a few px outside the data's floor, so that the ways read as open. I think that is right at this scale.
+- **The tower's leader** crosses both sides of the cave corridor, two lines where N-11 allows one. From the free land north of the tower no leader gets past the cave, and it reads clearly.
+- **Lower Delkfutt's Tower's arrow** starts on the far side of the tower from its entrance, because the way in ends under the tower.
+- **The sea stacks** have lines at full strength. S-02 halves the lines of islets that only the game map has; these are in the data too, so I took them as coast (S-04).
+- **The coast west and east** is from the game map alone, as the data has no ground there.
+- **Drops:** of the 431 the check lists beside walked floor, I looked at the tallest in r0, not at all.
+
+## What the checks still print
+
+- The label check gives Lower Delkfutt's Tower as on the grid line, the coast and the tower. It measures the box round all three lines; the letters themselves touch none of them.
+- The two islands in F-6 are the feet of the great wall's buttresses, hidden under it. The pit is no longer listed.
+- The loose ends are the coast's ends and ledges that end open on the game map too.
 """)

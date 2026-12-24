@@ -2,8 +2,8 @@
  "format": "remapster-trim/2",
  "trims": [
   {
-   "name": "island",
-   "why": "the whole island and its two caves: one level of floor",
+   "name": "field",
+   "why": "every floor people walk on: the snow fields, the ways between the plateaus and the three caves, one floor without storeys",
    "target": [
     {
      "source": "main",
@@ -14,32 +14,40 @@
     {
      "op": "cut",
      "above": 3,
-     "why": "the rock over the two caves (roof and floor are one object), the entrance building and great wall in front of the tower, and overhanging cliff tops: all over walked floor"
-    },
-    {
-     "op": "keep",
-     "names": [
-      "del_01"
-     ],
-     "why": "Delkfutt's Tower, which the game map draws; it stands behind the walked floor"
-    },
-    {
-     "op": "keep",
-     "names": [
-      "cry_line01_m",
-      "cry_line02_m",
-      "cry_line03_m"
-     ],
-     "why": "the pale conduits on the snow, over the sea and in the caves; the game map draws them, and in the caves they close off floor nobody reaches"
+     "why": "the rock over the caves, the great wall and the roof of the way to Delkfutt's Tower; also the plateaus, whose overhanging rims break the wall lines when they stay"
     },
     {
      "op": "keep",
      "ids": [
-      "0:69"
+      "0:308",
+      "0:309",
+      "0:310",
+      "0:311"
      ],
-     "why": "the easternmost sea stack, which the game map draws; no walked floor below it"
+     "why": "Delkfutt's Tower, which the game map draws; it hides only the last steps of its entrance"
     }
    ]
+  },
+  {
+   "name": "land",
+   "why": "the same fields with everything standing: the plateaus and their ledges, the great wall, the tower and the conduits, as the game map draws them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      216,
+      192,
+      288,
+      256
+     ]
+    }
+   ],
+   "ops": [],
+   "tracing": {
+    "shortest_line_yalm": 40,
+    "city_shortest_line_yalm": 8
+   }
   }
  ]
 }

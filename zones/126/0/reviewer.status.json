@@ -4,7 +4,7 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "coordinator",
    "at": "2026-12-23",
    "why": "after the decorator",
@@ -14,44 +14,28 @@
      "round": 0,
      "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "040271f9d24fd596fc625b5eb4288a1c66b7c673",
-      "drawing.svg": "75a47f9c4800b382fecd8a88d478f176e2f55e08",
-      "labels.json": "c5d27cd1d71a88d67c3144e4ba2e7f46830c1138",
-      "map.svg": "e692b8feff1ca964eaf206d1b7307ad8387744e0"
+      "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
+      "drawing.svg": "89d48eca6679e87d43d95806cdb286d48691d33d",
+      "labels.json": "3eda373540f606cb23f2f9f8f61fea8570b42534",
+      "map.svg": "95a9cb14cc1e1c660cadc234244efd0f192707e4"
      },
      "sent_back": true,
      "findings": [
       {
-       "id": "F001",
+       "id": "F005",
        "role": "cartographer",
-       "cell": "H-7/a3",
-       "severity": "high",
-       "category": "wrong",
-       "title": "Two plateau walls touch and shut the way north-west of the pit"
-      },
-      {
-       "id": "F002",
-       "role": "decorator",
-       "cell": "D-5/a2",
+       "cell": "H-7/b4",
        "severity": "medium",
-       "category": "readability",
-       "title": "Delkfutt's Tower stands between the Behemoth's Dominion label and its arrow"
+       "category": "missing",
+       "title": "Floor lies over the water in the pit"
       },
       {
-       "id": "F003",
-       "role": "cartographer",
-       "cell": "F-8/d2",
+       "id": "F006",
+       "role": "decorator",
+       "cell": "E-6/c4",
        "severity": "low",
        "category": "readability",
-       "title": "Notch in the coast where two walls meet"
-      },
-      {
-       "id": "F004",
-       "role": "compose",
-       "cell": "G-6/b3",
-       "severity": "low",
-       "category": "design",
-       "title": "Slope shading shows stepped contour lines on the snow"
+       "title": "The word Lower stands on the grid line"
       }
      ],
      "remarks": {},
@@ -70,22 +54,13 @@
      "round": 1,
      "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "233e873206fda85bea85d561c273067703e4dcab",
-      "drawing.svg": "8def87abc285f6a91d1e57f7adb36572e4208814",
-      "labels.json": "1aafe0aa60adf16994114400742c929e53b279de",
-      "map.svg": "f65b6420abdccab2d26b9774242ce56603b4fcdb"
+      "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
+      "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56",
+      "labels.json": "bf0ab1c1e4870c0e91e92171fcc1bbfdabc71e7c",
+      "map.svg": "484a67f8ed7bdc23e93a4932c9e50a7a2b1f730d"
      },
      "sent_back": false,
-     "findings": [
-      {
-       "id": "F004",
-       "role": "compose",
-       "cell": "G-6/b3",
-       "severity": "low",
-       "category": "design",
-       "title": "Slope shading shows stepped contour lines on the snow"
-      }
-     ],
+     "findings": [],
      "remarks": {}
     }
    ],
@@ -104,15 +79,15 @@
       "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
       "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
       "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
-      "trim.json": "b67170f2015622d05b77c39ce66972d01431736d",
+      "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
       "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
      },
      "decorator": {
-      "drawing.svg": "8def87abc285f6a91d1e57f7adb36572e4208814",
+      "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56",
       "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
       "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
       "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
-      "trim.json": "b67170f2015622d05b77c39ce66972d01431736d",
+      "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
       "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
      }
     }
@@ -123,22 +98,22 @@
   {
    "by": "coordinator",
    "at": "2026-12-23",
-   "what": "loop 1 started: after the decorator"
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 r1: open for the roles: none"
+   "what": "loop 2 r1: open for the roles: none"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 completed: r1: no open medium+"
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
