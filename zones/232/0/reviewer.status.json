@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "00d18ab02fc304f11c5f4f254d3bba812a64aeae",
+      "drawing.svg": "ed3f5ccaf27bb69e0712ba949991213b8a20da15",
+      "labels.json": "68c81ce2f8539ee547fa8956fca3758ac1a44720",
+      "map.svg": "e3400b9bc506036e36774d8a2966bad1c0879221"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "J-5/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The harbour's water fades out before its east edge"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+      "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+      "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+     },
+     "cartographer": {
+      "edges.geojson": "e6f35ef743cc4049e8933c6ae469b21fb5c1612c",
+      "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+      "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+      "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946",
+      "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+     },
+     "decorator": {
+      "drawing.svg": "ed3f5ccaf27bb69e0712ba949991213b8a20da15",
+      "edges.geojson": "e6f35ef743cc4049e8933c6ae469b21fb5c1612c",
+      "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+      "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+      "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946",
+      "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 completed: r0: no open medium+"
+  }
+ ]
+}

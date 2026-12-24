@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "232/0",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -97,6 +97,51 @@
     "I-11": "empty paper, right; the wall at its top edge lies under the grid line"
    },
    "summary": "A clear and faithful map of Port San d'Oria: every place can be reached, all 11 doors and both exits are open, and floors, levels, water and names agree with the data and the game's map. Three low blemishes are left: the blocked strip north of the agency is not marked, the pub and the cargo rooms are drawn weaker than on the game's map, and two walls hide under grid lines."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-24T03:39Z",
+   "reviewed": {
+    "decor.svg": "00d18ab02fc304f11c5f4f254d3bba812a64aeae",
+    "drawing.svg": "ed3f5ccaf27bb69e0712ba949991213b8a20da15",
+    "labels.json": "68c81ce2f8539ee547fa8956fca3758ac1a44720",
+    "map.svg": "e3400b9bc506036e36774d8a2966bad1c0879221"
+   },
+   "coverage": {
+    "G-3": "north end of the pier and the west jetty follow the data, stairs faint, walls join; water fades at the west and north",
+    "H-3": "pier and east jetty follow the data, stairs faint, the jetty joins the pier openly",
+    "G-4": "west side of the pier straight and unbroken, water beside it even",
+    "H-4": "east side of the pier straight, first pillar has the paper colour and leaves the way open; the hollow frame at y 516 to 534 is left out rightly",
+    "G-5": "west side of the pier and the wider avenue follow the data, stairs faint; the water has a soft edge to the south-west as on the game map",
+    "H-5": "the airship pier and its two flights follow the data; the darker tone is the shadow of the drops, none of it a patch",
+    "G-6": "the square west of the agency has the right outline and one even tone, crates left out rightly",
+    "H-6": "the agency is gold as on the game map, so the four doors reported as no line are hidden rightly; both blocked strips are marked, yard and avenue open",
+    "I-5": "the pier ends closed as on the game map, the ship is left out rightly, so door _6gs needs no opening; the water starts to fade in the east part, see J-5",
+    "J-5": "the hall's wall tapers where the game map lets it fade; the water fades out before it reaches the wall; the label is clear of lines",
+    "J-6": "the hall's east wall stands straight at the water, nothing beyond it, as on the game map",
+    "G-7": "the pub is one outline open at its door, its porch joins it; avenue stairs faint; the pub's leader ends on its floor",
+    "H-7": "south edge of the agency yard and the quay follow the data, water even",
+    "G-8": "the west wall of the dock is unbroken, both cargo leaders run level and 40 px apart, pillar clear of the wall",
+    "H-8": "the dock's jetty is open to the dock with faint stairs, the quay is closed on both sides of it, pillars and leaders stay apart",
+    "J-7": "the sill at 4 yalms begins where the data has it reached and is closed at its north end; wall and water agree with the game map",
+    "I-8": "the east landing at 1 yalm has its ledge towards the sill; the way down to it shows no steps in the texture, so it is a ramp and rightly plain; the 6 px gap lint names is the open end of the sill",
+    "J-8": "landing, sill and the corridor's bend follow the data, corridor stairs faint; the magic shop has the shape of its floor, its leader ends on it",
+    "F-9": "the small square and the stairs to the gate hall follow the data, walls join at every bend",
+    "G-9": "both corridors from the west square are open at each end, their walls run in few straight strokes; pillar in the dock's corner clear of the wall",
+    "F-10": "the gate hall is open at the exit to Northern San d'Oria, the way past it fades and the arrow starts at its end",
+    "G-10": "the corridor to the auction square is open and even, stairs faint",
+    "H-9": "the gallery lies over Cargo Room B, whose walls are dashed below it and solid beyond; the north door gap is there, the no line of door _6g2 comes from the shifted wall line; darker dock floor is the shadow of the drop",
+    "I-9": "curved stairs, landing at 16 and the short flight to the gallery agree with the data; the ledge at y 1167 ends rightly at the flight's foot; Cargo Room A open at its north door; its leader crosses two lines, as on the game map",
+    "H-10": "south door of Cargo Room B open to the square; the terrace, its ledge and west stairs follow the data, the ledge ends at the foot of the stairs",
+    "I-10": "south door of Cargo Room A open, corridor to the east open, terrace and east stairs follow the data; the auction house leader ends on the terrace",
+    "J-9": "the ways to the dock, the magic shop, the auction square and the gate hall all open into the small square; stairs faint and across the climb",
+    "J-10": "the gate hall follows the data, its corners join, the way in from the stairs is open",
+    "K-10": "open at the exit to the Residential Area, only a very short way past it, blue arrow clear of lines",
+    "H-11": "only the auction house leader, straight and clear, and the square's south wall at the top edge",
+    "I-11": "empty paper below the square's south wall, as on the game map"
+   },
+   "summary": "A faithful, readable map of Port San d'Oria. Walls, levels, stairs, rooms and names agree with the data and the game map, both exits can be reached and every door in a wall or room outline is open. One low blemish is left: the harbour's water fades out before it reaches its east edge."
   }
  ],
  "findings": [
@@ -249,6 +294,36 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "J-5/b3",
+   "box": [
+    1200,
+    384,
+    1254,
+    690
+   ],
+   "ids": [
+    "water.docks"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The harbour's water fades out before its east edge",
+   "text": "The game map colours the harbour evenly up to about x 1250, from y 384 down, and its water touches the hall's east wall (wall-tda7c3) along the whole of that wall. Here water.docks ends at x 1254, so the fade that compose adds starts at about x 1195: north of y 640 the last 50 px are nearly bare paper, and the top of the wall, y 640 to 690, stands on paper with no water beside it. On the west and north sides the shape already runs past the game map's edge for this reason (handoff water-extent). Right would be the same on the east side: north of the wall's end at y 640, take the shape about 36 px past x 1254, so that the fade ends near the game map's edge; beside the wall it stays at x 1254. If the label Airship Docks (from x 1272) then lies on water, the label moves east. Also in: J-3, J-4, I-5.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
