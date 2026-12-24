@@ -1,0 +1,218 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.997, lower 0.981; all floor 0.994); marked not floor, in none of these shares: 337.4 m.u.² of reached floor: street.ops[17] 32 (canopy top over the boarding platform); street.ops[18] 32 (canopy top over the boarding platform); street.ops[19] 31.8 (canopy top over the boarding platform); street.ops[20] 31.8 (canopy top over the boarding platform); street.ops[21] 106.8 (ceiling mouldings of the terminal rooms, on no way (terminal-rooms)); street.ops[22] 102.8 (ceiling mouldings of the terminal rooms, on no way (terminal-rooms)); lower.ops[16] 32 (canopy top over the boarding platform); lower.ops[17] 32 (canopy top over the boarding platform); lower.ops[18] 31.8 (canopy top over the boarding platform); lower.ops[19] 31.8 (canopy top over the boarding platform); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "surveyor.feedback.json": "21d1d0ef0675a3c02010c17e12bee98835878262",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "street shows Harbor Bridge, the stair halls, the terminal rooms, the docks and the tops of the dock walls. lower shows what lies under them: the passage and the two shops under Harbor Bridge (-8), the ways from the terminal rooms to the docks (-10 to -8) and the ledges under the dock walls (-12.5). Take these from lower.",
+   "applies_to": {
+    "box": [
+     224,
+     130,
+     325,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "dock-walls",
+   "text": "The tops of the dock walls (-4, partly -5 to -1.5) count as floor in the data, but they look like roofs: brick walls below, canvas fixed on top, no stair or ramp seen. I found no way up, but checked by eye only. The game map draws them as a band round each dock, so street keeps them and I did not mark them as no floor. Players walk on the walkway at -12 along one side of each dock.",
+   "applies_to": {
+    "box": [
+     224,
+     130,
+     325,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "way-to-docks",
+   "text": "Between the terminal rooms and each dock runs a low way: two short stairs, a cross hall, one opening to the dock. In street the roof at -4 covers it; lower shows it. The four ways are near (248,204), (300,204), (248,308), (300,308).",
+   "applies_to": {
+    "box": [
+     240,
+     198,
+     309,
+     314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "terminal-rooms",
+   "text": "terminal-rooms: the eight rooms are uncovered, 98% of each visible in street. The mouldings round their ceilings (-4 to -2) are marked as no floor and removed. The pink and dark halves of some floors are only how the picture mixes surfaces or textures, not a wall.",
+   "applies_to": {
+    "box": [
+     236,
+     209,
+     313,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "airships",
+   "text": "airship-decks: cabins 474 to 477 and the airship decks are out of the count and out of both pictures. The decks at -11.5 have no model, but are still in the walkable data as part of the floor behind the terminal doors: do not draw them. The boarding platform on the walkway stays. The game map draws no airship.",
+   "applies_to": {
+    "box": [
+     224,
+     130,
+     325,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bridge-shops",
+   "text": "Sub-area 469 (west) and 468 (east) lie 8 yalms under the street and open onto the passage between them. In lower the two stairs down from the bridge are kept for orientation; they cover about 10 square map units of passage floor at their feet.",
+   "applies_to": {
+    "box": [
+     247,
+     245,
+     319,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "curved-stairs-no-lines",
+   "text": "The wall lines miss most of the two curved stairways: north to the Qufim exit, about (163,191) to (186,248), and south to Lower Jeuno, about (179,263) to (187,290). Both have solid walls on both sides (seen in 3D in the north one). Three other tracing settings brought no lines there. Draw their sides from the picture.",
+   "applies_to": {
+    "box": [
+     158,
+     170,
+     190,
+     292
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outer-walls-removed",
+   "text": "The game map draws wide arcs of the walls of Lower Jeuno in the west. street removes most of the broad ring at about x 96 to 175, and the northern half of the arc that meets the bridge near (210,250), because they are roofs over the way to the Residential Area and the stairs to Qufim. Parts of the southern arcs remain. The arcs can be seen with --trim none.",
+   "applies_to": {
+    "box": [
+     70,
+     155,
+     220,
+     375
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "roofs-removed",
+   "text": "Also removed: the awnings on Harbor Bridge, the canopies over the boarding platforms (the game map draws each as a small square), the canvas over the docks, the gate tops at the east end and the roof terraces south of the bridge. The gate tops, awnings and terraces are listed under 'Floor no picture shows'; the data says nobody reaches them.",
+   "applies_to": {
+    "box": [
+     205,
+     130,
+     365,
+     382
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "small-furniture",
+   "text": "A few barrels, crates and counters on the docks and in the passage still count as floor in the data (patches of 1 to 7 square yalms). They are no raised floor.",
+   "applies_to": {
+    "box": [
+     224,
+     130,
+     325,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "surveyor.feedback.json": "21d1d0ef0675a3c02010c17e12bee98835878262",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   },
+   "outputs": {
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda"
+   }
+  }
+ ]
+}
