@@ -249,6 +249,27 @@
     "J-10": "stable leader crosses its own outline and the cliff line only, name clear"
    },
    "summary": "The town reads well and follows the game map: exits are open, Ore Street's ramp, trench, bridges and walkways fit both height layers, and every building and name is there. One fault is left: the steep bank between the ground before the Zeruhn Mines and the ramp up to it has no line, so the map shows a step across that people cannot take."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-24T03:45Z",
+   "reviewed": {
+    "decor.svg": "03ad84046c031a94f018f5ed43e7f04bfc783e8f",
+    "drawing.svg": "cfdc6890b24b24e40bb6ec201041bbb22189fae8",
+    "labels.json": "4479813f60490436e6506eb70e538de8a5fe2f9d",
+    "map.svg": "5723bb58b286939fa36919055366c08d28ec3acb"
+   },
+   "coverage": {
+    "D-6": "yard edge and timber deck P10, no change seen",
+    "E-6": "knob north of the yard and shed, no change seen",
+    "C-7": "Zeruhn Mines arrow and faint way as before, clean",
+    "D-7": "wall-43 now draws the bank beside the mine ramp, tapers at its free north end and joins wall-t986b7; way round it open",
+    "E-7": "yard floor, gold mound and the ledge at the ramp foot, no change seen",
+    "D-8": "yard edge meets the mound's fence, clean",
+    "E-8": "gold mounds and timber deck P9 as before, clean"
+   },
+   "summary": "The one open fault is fixed: the bank beside the ramp to the Zeruhn Mines now has its line, and the way round it onto the ramp stays open. Nothing else in the drawing changed, and nothing new is wrong. The map reads well and follows the game map."
   }
  ],
  "findings": [
@@ -955,7 +976,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The bank beside the ramp to Zeruhn Mines has no line",
@@ -977,6 +998,13 @@
      "changed": [
       "wall-43"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-43 runs along the bank from 534,903 to 554,934 as one natural line, where the heights fall and the game map draws it. It joins wall-t986b7, and its north end tapers in the open, so the way onto the ramp is free."
     }
    ]
   }
