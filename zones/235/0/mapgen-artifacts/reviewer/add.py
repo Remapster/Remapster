@@ -1,0 +1,8 @@
+import json,sys,os
+p='out/review-delta.json'
+d=json.load(open(p)) if os.path.exists(p) else {"format":"remapster-review-delta/1","summary":"","remarks":{},"coverage":{},"new":[],"changes":[]}
+i=json.load(sys.stdin)
+d['coverage'].update(i.get('c',{})); d['new']+=i.get('n',[])
+d['remarks'].update(i.get('r',{}))
+if 's' in i:d['summary']=i['s']
+json.dump(d,open(p,'w'),indent=1); print(len(d['coverage']),len(d['new']))
