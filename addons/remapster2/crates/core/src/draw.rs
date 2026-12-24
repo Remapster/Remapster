@@ -1,0 +1,81 @@
+//! What the core tells the renderer: uploads first, then textured triangles in order. The renderer knows nothing else.
+//!
+//! Screen positions are back-buffer pixels: x right, y down, pixel (0, 0) covers 0..1. The renderer applies Direct3D's half
+//! pixel. All pixels and colours are premultiplied, and there is one blend: source + (1 - source alpha) * destination.
+//! Nothing has to be clipped: the core never sends a triangle that leaves its view or the screen.
+
+/// A colour as 0xAARRGGBB, premultiplied. Multiplies the texture.
+pub type Argb = u32;
+pub const WHITE: Argb = 0xFFFF_FFFF;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Rect {
+    pub x: f32,
+    pub y: f32,
+    pub w: f32,
+    pub h: f32,
+}
+
+/// A place for one texture. A tile place is used again for other tiles; `Tile` numbers are 0 to `Core`'s tile limit.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum Tex {
+    Tile(u16),
+    /// Icons and text, all in one.
+    Sheet,
+    /// The shape of a map view: white, premultiplied, so its alpha cuts the map.
+    Mask,
+    /// The border around a map view.
+    Frame,
+}
+
+/// Pixels for the renderer or a picture: rows from the top without gaps, 4 bytes each in the order B, G, R, A, premultiplied.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Pixels {
+    pub w: u32,
+    pub h: u32,
+    pub data: Vec<u8>,
+}
+
+/// Fill a whole texture. The renderer makes it when it does not have it yet or when its size changed. Sides are powers of two.
+#[derive(Clone, Debug)]
+pub struct Upload {
+    pub to: Tex,
+    pub pixels: Pixels,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[repr(C)]
+pub struct Vertex {
+    pub x: f32,
+    pub y: f32,
+    pub u: f32,
+    pub v: f32,
+    pub color: Argb,
+}
+
+/// Triangles drawn with one texture, three vertices each, in either direction (no culling).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Batch {
+    pub tex: Tex,
+    /// Cut by `Tex::Mask`, laid over this part of the screen: the mask's texture coordinates come from the screen position.
+    pub mask: Option<Rect>,
+    /// Into `DrawList::vertices`.
+    pub first: u32,
+    pub count: u32,
+}
+
+/// Kept and refilled every frame, so that a quiet frame allocates nothing.
+#[derive(Clone, Debug, Default)]
+pub struct DrawList {
+    pub uploads: Vec<Upload>,
+    pub vertices: Vec<Vertex>,
+    pub batches: Vec<Batch>,
+}
+
+impl DrawList {
+    pub fn clear(&mut self) {
+        self.uploads.clear();
+        self.vertices.clear();
+        self.batches.clear();
+    }
+}

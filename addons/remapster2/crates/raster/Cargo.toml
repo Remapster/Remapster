@@ -1,0 +1,13 @@
+[package]
+name = "rm-raster"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rm-core.workspace = true
+resvg.workspace = true
+ruzstd.workspace = true
+
+[lints]
+workspace = true

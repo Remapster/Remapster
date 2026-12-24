@@ -1,0 +1,16 @@
+[package]
+name = "rm-game"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "remapster2"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rm-core.workspace = true
+rm-raster.workspace = true
+
+[lints]
+workspace = true
