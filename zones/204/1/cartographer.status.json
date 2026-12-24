@@ -1,0 +1,286 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "286e2c0999cb16908e519cf0992f4f8604253f7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basins-seven",
+   "text": "Closed outlines without floor at the corners of the halls: sunken basins about 4 yalms under the floor, with a grate behind them, which nobody reaches. The game map fills seven of them green, as water. The outline is there and no floor lies in it, so the water can fill it whole. The seven: at (917-948, 917-948), (1036-1067, 917-948), (917-948, 1036-1067), (1036-1067, 1036-1067), (725-756, 1228-1259), (908-939, 1228-1259), (725-756, 1301-1332).",
+   "applies_to": {
+    "box": [
+     725,
+     917,
+     1067,
+     1332
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "basin-eighth",
+   "text": "The eighth basin is in the data, the same as the other seven, but not on the game map. Drawn like them on purpose; give it the same water. If it is not wanted, its outline and the hall's round it must go together.",
+   "applies_to": {
+    "box": [
+     780,
+     844,
+     811,
+     875
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "basin-tails",
+   "text": "The last 8 px of each basin, a flared end behind the grate, are left out on purpose, as on the game map.",
+   "applies_to": {
+    "box": [
+     725,
+     844,
+     1070,
+     1332
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "fountain",
+   "text": "The fountain stands in the middle of the great hall at (992, 992), a ring of about 18 px radius with four points; the floor runs on under it. Without the landmark the hall looks empty. The game map draws its ring green, with a wider thin ring round it.",
+   "applies_to": {
+    "box": [
+     972,
+     972,
+     1012,
+     1012
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stair-room-north",
+   "text": "The two lines in the round room are the sides of a stair block. The way up starts open in the west at x 1336 (floor 24) and reaches the door at x 1374 (floor 28.5). Stairs climb from x 1336 to 1358, between y 826 and 838. The short lines at x 1374 are the sides of the 4 yalm door; lint calls them stubs.",
+   "applies_to": {
+    "box": [
+     1334,
+     824,
+     1376,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stair-room-south",
+   "text": "The same stair block and door as in the northern stair room: stairs from x 1336 to 1358, between y 1146 and 1158.",
+   "applies_to": {
+    "box": [
+     1334,
+     1144,
+     1376,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ramps",
+   "text": "Long sloping ways with treads in the floor texture, where the game map has thin lines at the ends: (1088-1127, 729-768), (1113-1152, 1024-1063), (1122-1172, 985-999), (1152-1216, 1241-1255), (832-871, 1280-1319), and past the exit (729-743, 1408-1467). Plain floor in the drawing. They are up to 2 px wider on each side in the data; drawn as wide as the corridors on purpose.",
+   "applies_to": {
+    "box": [
+     832,
+     729,
+     1216,
+     1319
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ledges-left-out",
+   "text": "The brief's level 1 pieces are ledges on leaning walls, so there is no floor-L1. The drops that measure lists are these wall feet, the posts, the fountain and the basin tails.",
+   "applies_to": {
+    "box": [
+     640,
+     720,
+     1480,
+     1570
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "corridor-ribs",
+   "text": "The even teeth along corridors and round halls are left out (W-07). Halls are true circles of 28 px radius, corridors 14 px wide.",
+   "applies_to": {
+    "box": [
+     640,
+     720,
+     1480,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "west-end-open",
+   "text": "The game map closes the corridor's west end. The brief has a passage to 204/14 here, so it is drawn open and runs on.",
+   "applies_to": {
+    "box": [
+     887,
+     729,
+     945,
+     743
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "exit-corridors",
+   "text": "The corridors east of the stair rooms and of the middle notch are floor of this map up to the zone lines at x 1417, 1416 and 1448. The game map does not show them.",
+   "applies_to": {
+    "box": [
+     1372,
+     800,
+     1480,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "south-end",
+   "text": "Floor from the zone line at y 1408 on is context, as far as the game map draws it (y 1467). The data runs on to y 1576; that part is left out on purpose.",
+   "applies_to": {
+    "box": [
+     704,
+     1408,
+     748,
+     1576
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "cells",
+   "text": "Twelve small rooms behind doors, each open at its door, 3.8 yalms wide. They have no room id in the data.",
+   "applies_to": {
+    "box": [
+     711,
+     1031,
+     1018,
+     1174
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "286e2c0999cb16908e519cf0992f4f8604253f7f"
+   },
+   "outputs": {
+    "drawing.svg": "03dd2e7b13c027d125d63f2d49d4d9a766a5f52c"
+   }
+  }
+ ]
+}
