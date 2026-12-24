@@ -1,0 +1,10 @@
+import json
+H=[
+("victory-square-label",["reviewer"],"Victory Square stands where the game map prints it, in the next smaller type, through the 36 px gap between the two pairs of ledges. The measured box is 1.2 px from the ledge ends (under 3) and lies over the top treads of the lawn steps. No other place inside the square is free.",dict(box=[1056,986,1248,1030])),
+("raimbroy-leader-crossings",["reviewer"],"Remark raimbroy-on-room-333: the anchor is inside room 333. The room lies within the ring of streets, so no leader reaches it across one line only. This one follows the game map's route across the garden: garden wall, walkway ledge, garden wall, the room's outline.",dict(box=[470,546,722,1007])),
+("auction-leader",["reviewer"],"Remarks auction-label-side and no-auction-block: no filled block. The leader starts just inside the hall's south-west corner at (1060,1281), so that it touches the hall, and passes about 1 px from (1046,1292), the point the remark gives, which lies on the ramp. It crosses the hall's outline and the ramp's outer wall. The bend is at (912,1668), the text left of it.",dict(box=[600,1204,1272,1712])),
+("tanners-gold-strip",["reviewer"],"The game map tints a narrow strip along the back of the walkway at the Tanners' Guild almost like its gold. It is not drawn: the texture shows walkable planks there, and remark tanners-one-room asks for one simple shape with one edge line.",dict(box=[512,957,605,1050])),
+("residential-arch",["reviewer"],"The game map draws a thin line across the way from Lion Square to the Residential Area. It is an arch over an open way, so it is left out: a line there would read as a wall.",dict(box=[1624,688,1654,720])),
+("stables-back",["reviewer"],"The outline south of the stables, x 1094-1175, y 1420-1470, is the back of the building as the game map draws it, in paper colour, as nobody walks there. The gold shape is the front.",dict(box=[1088,1370,1194,1472])),
+]
+json.dump([dict(id=a,**{'for':b},text=c,applies_to=d) for a,b,c,d in H],open('out/handoff.json','w'),indent=1)

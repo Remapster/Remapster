@@ -1,0 +1,1 @@
+./mgpy scratch/gen.py && ./mgpy scratch/lab.py; ./mgpy svgq.py decor-check|head -5; ./mgpy svgq.py labels; ./mgpy svgq.py leaders | grep -E '^leaders|crosses|along|beside'; ./mg compose 230 --preview --role decorator | tail -1
