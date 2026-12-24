@@ -1,7 +1,11 @@
 //! Reading the files of the map pack. They may be damaged in any way, so nothing they claim about themselves is believed.
 use rm_core::pack::{FORMAT, Index, MapData, UNITS};
 use ruzstd::decoding::StreamingDecoder;
-use std::{fs::File, io::Read, path::Path};
+use std::{
+    fs::File,
+    io::Read,
+    path::{Path, PathBuf},
+};
 
 /// The largest of the 68 sample maps is 1.1 MB.
 pub const FILE_LIMIT: usize = 4 << 20;
@@ -23,14 +27,20 @@ pub fn index(maps: &Path) -> Result<Index, String> {
     Ok(index)
 }
 
+/// A file that the pack names, which can only be one in the folder itself.
+pub fn named(folder: &Path, name: &str, ending: &str) -> Result<PathBuf, String> {
+    let plain = !name.is_empty() && name.bytes().all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b));
+    if plain { Ok(folder.join(format!("{name}{ending}"))) } else { Err(format!("{name:?} is no name of a file")) }
+}
+
 pub fn svg(maps: &Path, file: &str) -> Result<Vec<u8>, String> {
-    unpack(&read(&maps.join(format!("{file}.svg.zst")))?)
+    unpack(&read(&named(maps, file, ".svg.zst")?)?)
 }
 
 /// The labels and exits of a map. The core works with what they say as it is, so all of it is checked here.
 pub fn data(maps: &Path, file: &str) -> Result<MapData, String> {
     let data: MapData =
-        serde_json::from_slice(&unpack(&read(&maps.join(format!("{file}.json.zst")))?)?).map_err(|e| e.to_string())?;
+        serde_json::from_slice(&unpack(&read(&named(maps, file, ".json.zst")?)?)?).map_err(|e| e.to_string())?;
     if data.format != FORMAT {
         return Err(format!("format {} instead of {FORMAT}", data.format));
     }
@@ -120,6 +130,15 @@ mod tests {
         packed[4] &= !4;
         packed.truncate(end - 4);
         assert_eq!(unpack(&packed).unwrap_err(), "wrong checksum");
+    }
+
+    #[test]
+    fn a_name_cannot_lead_out_of_the_folder() {
+        let named = |name| named(Path::new("maps"), name, ".svg").map(|p| p.to_str().unwrap().replace('\\', "/"));
+        assert_eq!(named("layer-npcs_2").unwrap(), "maps/layer-npcs_2.svg");
+        for bad in ["", "..", "../a", "/a", "C:a", "a/b", "a\\b", "a.b", "a\0"] {
+            assert!(named(bad).is_err(), "{bad:?}");
+        }
     }
 
     #[test]

@@ -459,7 +459,8 @@ impl Item {
         for glow in &mut glows {
             glow.color = faded(WHITE, GLOW_STRENGTH);
         }
-        if self.exit.as_ref().is_some_and(|e| !e.known) {
+        // An icon is too small to be pale.
+        if !self.lines.is_empty() && self.exit.as_ref().is_some_and(|e| !e.known) {
             for (sprites, share) in [&mut self.sprites, &mut texts].into_iter().zip(QUIET) {
                 sprites.iter_mut().for_each(|s| s.color = faded(s.color, share));
             }

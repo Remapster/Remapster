@@ -154,11 +154,10 @@ impl Dots {
                 if here != look || !holds(at) {
                     continue;
                 }
-                if d.watched {
-                    p.icon(Icon::Watched, at, 0.0, WHITE);
-                }
-                if is_target(d) {
-                    p.icon(Icon::Target, at, 0.0, WHITE);
+                for (icon, on) in [(Icon::Target, is_target(d)), (Icon::Watched, d.watched)] {
+                    if on {
+                        p.icon(icon, at, 0.0, WHITE);
+                    }
                 }
                 p.icon(d.look, at, 0.0, WHITE);
                 let up = s.height.map_or(0.0, |h| height - h);
