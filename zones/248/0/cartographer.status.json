@@ -1,0 +1,218 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1203e5896db76713fd81bf77cf929bfddb3cc406",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "3e28d097b9fc4547d94532e73bce6b48968c6607",
+    "trim.json": "d4fa60507178c85bafd4bd6b2f81e074bfe7dbfb",
+    "walkable.geojson": "145536b4d940f4de1682c4665faf567d7426d2ac"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1203e5896db76713fd81bf77cf929bfddb3cc406",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "3e28d097b9fc4547d94532e73bce6b48968c6607",
+    "trim.json": "d4fa60507178c85bafd4bd6b2f81e074bfe7dbfb",
+    "walkable.geojson": "145536b4d940f4de1682c4665faf567d7426d2ac"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "house-outlines",
+   "text": "The four houses, the gatehouse, the shed and the Sea Travel Agency have no outer wall in the drawing: the game map draws them as filled landmarks, so their outlines are the decorator's. Take them from the roofs trim and the traced lines wall-t2232e (inn), wall-t83689 (Mayor's Residence), wall-t1c7cc or wall-t8f72e (gatehouse), wall-td1684 (shed), wall-tffdcb (agency). The inn and the Mayor's Residence have round ends that hang over the lower street. Keep an opening or a clear door side at doors _6w0 and _6w3.",
+   "applies_to": {
+    "box": [
+     784,
+     868,
+     1240,
+     1272
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "guild-roof-edges",
+   "text": "The roofs of the two guild houses are floor people walk on, so they are drawn on floor-L1 with their edges as walls, together with the footbridge. The stair at the north side leads onto each roof through the gap in the roof's north edge. The roof edge is also left open above the shop doors _6w1 and _6w2, so that the door reads; there is no gap in the real parapet. The room outlines lie just inside the roof edge. A filled building should follow the same roof edge.",
+   "applies_to": {
+    "box": [
+     950,
+     1090,
+     1100,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "dashed-ledges",
+   "text": "The dashed line under the south end of each guild house is the terrace ledge (6.5 down to 2.5 yalm), which runs on below the overhanging roof.",
+   "applies_to": {
+    "box": [
+     955,
+     1185,
+     1095,
+     1206
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cliff-tops",
+   "text": "The outer lines beside the gate road and above the town are the tops of the cliffs, taken from the texture map and the game map; no line is traced there. The ground between the two lines is hill nobody reaches, so it has no floor. North of y 818, where the road starts to fade, they go on as thin lines to y 736, like the road's own sides.",
+   "applies_to": {
+    "box": [
+     797,
+     730,
+     1262,
+     1096
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gate-fence",
+   "text": "The two short straight lines at y 885 are the wooden fence of the Main Gate, open in the middle. The east one ends at the wall of the gatehouse, which the decorator draws.",
+   "applies_to": {
+    "box": [
+     1045,
+     868,
+     1148,
+     900
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "agency-ropes",
+   "text": "Doors _6wx and _6wy stand in the gaps between low rope fences and the Sea Travel Agency at y 1242. The game map draws no rope there and the ropes are thin, so the drawing has no line. The doors check reports no line at both: that is on purpose.",
+   "applies_to": {
+    "box": [
+     1060,
+     1236,
+     1160,
+     1272
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pier-end",
+   "text": "The pier's planks end at y 1343, at door _6ww. The game map closes the pier there; the drawing leaves it open and lets the way onto the ferry fade out to y 1382, because the data has floor there that people reach. The ferry itself is not on the game map.",
+   "applies_to": {
+    "box": [
+     1072,
+     1312,
+     1092,
+     1386
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "natural-ground",
+   "text": "The type is city, but the ground is pale rock and worn stone between rock ledges, so the floor and nearly all walls are of the natural kind. Built lines are only at the fence, the pier, the guild roofs and the footbridge.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1203e5896db76713fd81bf77cf929bfddb3cc406",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "3e28d097b9fc4547d94532e73bce6b48968c6607",
+    "trim.json": "d4fa60507178c85bafd4bd6b2f81e074bfe7dbfb",
+    "walkable.geojson": "145536b4d940f4de1682c4665faf567d7426d2ac"
+   },
+   "outputs": {
+    "drawing.svg": "60317c2ef674173ab250d8e63e6e9493c3b60f55"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1203e5896db76713fd81bf77cf929bfddb3cc406",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "3e28d097b9fc4547d94532e73bce6b48968c6607",
+    "trim.json": "d4fa60507178c85bafd4bd6b2f81e074bfe7dbfb",
+    "walkable.geojson": "145536b4d940f4de1682c4665faf567d7426d2ac"
+   },
+   "outputs": {
+    "drawing.svg": "7fb04f2e1c1c55ac3c706ecdffebc7d644756f5e"
+   }
+  }
+ ]
+}

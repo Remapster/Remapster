@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (fort 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-south-of-pond",
+   "text": "A cliff with no wall line. The way from the south ends at a fence about 2.7 yalms up; the yard of the pond below it is at -4.1. In the picture the two read as one floor, and the walkable data joins them, but nobody can walk up there. Draw a ledge across, from about (310.2, 264) to (314.2, 264) in map units, joined to the walls on both sides. Three other tracing settings (waist 0.6, cliff drop 0.7, reach 3) do not bring the line either.",
+   "applies_to": {
+    "box": [
+     309.5,
+     263,
+     315,
+     265.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rock-pillar",
+   "text": "A rock pillar at the south shore of the pond, cut off near its foot by the trim: the small round hole. It stands about 8.5 yalms over the yard (top at 4.4) and stands where the leader of the label Devil's Finger starts on the game map, so it is probably that landmark (my reading, no data names it).",
+   "applies_to": {
+    "box": [
+     312,
+     259.5,
+     315,
+     262.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "abbey",
+   "text": "Bellenorgue Abbey, the gold building of the game map: walls and main roof are kept. Its porch, lean-to and towers are cut because they hide floor people walk on, so the roof has a small hole in the south, where a tower stood, and small gaps at the north door. The building is whole there: draw a closed shape. The bent bridge at (268, 257) is the way up to its mound.",
+   "applies_to": {
+    "box": [
+     256,
+     259,
+     268,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "huts",
+   "text": "The huts in the yards have their roofs cut away; the wall lines are the outer walls of the houses. What looks like floor inside is the ground under the house: no floor in the data, nobody gets in. The open sheds beside them have their plank roofs cut too. Two such roofs, at (193.5, 224) and (335, 305), are named in the cover as floor no picture shows; they are roofs, not bridges. The game map draws neither huts nor sheds.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "west-part-other-map",
+   "text": "The game map draws a branch in the west (Maison de Beaulaurand, and the way from there to the gate at (194, 280)). This map's data has none of it: it belongs to map 85/0. Its floor stops at the passages near (136, 272) and (194, 280). The wall lines at the gate run together to a point at about (190, 280): that is no wall, the way goes on through the gate.",
+   "applies_to": {
+    "box": [
+     118,
+     268,
+     197,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "river-bed",
+   "text": "The dark channels are the river. People can walk in the shallow edges, which is why the floor there is in many small pieces. Overhanging banks are cut away; the wall lines step in and out there and are doubled in places. One line along each shore is meant. Lines across the river under the bridges are the sides of the bridges.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-road",
+   "text": "The road past the gate to Jugner Forest [S] turns north-east in the data, to about (365, 176). The game map draws it straight north. It has no wall lines past (336, 200), beyond the zone line.",
+   "applies_to": {
+    "box": [
+     322,
+     174,
+     368,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "dark-hollows",
+   "text": "Black hollows at the ends of four dead ends, at (151, 252), (249, 309), (398, 281) and (283, 183): pits whose bottom is about 12 yalms down. No floor. The game map has gold spots at the first three and nothing at the last.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "removed-by-trim",
+   "text": "Shapes of the game map that the trim removes: the towers, porch and lean-to of the abbey, and the upper part of the rock pillar at the pond. They hide floor or stand over it. Bridges, gates and all else the game map draws stay. Trees, bushes and grass are gone too; the game map draws none.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   },
+   "outputs": {
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b"
+   }
+  }
+ ]
+}

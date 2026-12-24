@@ -1,23 +1,23 @@
-# Port Jeuno, map 246/0: cartographer, round 1
+# Port Jeuno, map 246/0, round r0
 
-The whole map is drawn new from the traced lines and the pictures.
+The folder held no earlier drawing, so the floorplan is new, drawn from the traced lines, the heights and the game map.
 
-## Notes
-- airship-decks: followed. No cabins or decks; the pits are open, and each gangway platform is open towards its pit.
-- terminal-rooms: followed. All eight rooms (470 to 473, 495 to 498) are filled floor on level 0 with solid walls, open 8 px at each of their 16 doors.
+## Remarks
+- **airship-decks**: followed. No cabin or deck is drawn, the four pits are open, and each platform is open towards its pit.
+- **terminal-rooms**: followed. Rooms 470 to 473 and 495 to 498 are filled floor with built walls, open at all 16 doors. Each shared wall is drawn once.
 
-## Earlier findings
-- F001, F002, F003, F006, F008, F009, F010, F012, F017, F018 and F019 are kept.
-- F013: not repeated. It took the ring wall for the road. The road now ends where the brief ends it (y 1284).
+## Findings of earlier runs
+Looked at again in the new drawing: F001, F002, F006, F008, F009, F010, F012, F017, F018 and F019 hold.
+F003 and F013 hold only in part: the way past the Lower Jeuno exit is drawn to y 1160, where the paving ends in the texture map. The stretch further south-west is not drawn, as the heights show the foot of a wall there, not a road.
 
 ## Moved or left out on purpose
-- The four docks share one shape, and so do the four halls. Traced lines were moved 1 to 4 px for that.
-- The gap of 4 px between the corner stairs and the bridge is one wall now, at y 986 and y 1062.
-- The niches of the dock walls, the pillars of the tower and the gatehouse, and the counters are left out.
-- The rectangles round the docks and the ring walls of the game's map are not floor and are left out.
-- At the bridge to the Residential Area the full width is drawn. The game's map shows the narrower strip between the kerbs.
+- The rim round each pit and the narrow ledge under it are one line.
+- The stair halls reach to the street wall: the gap of 4 px between two walls is one line.
+- Niches, posts, planters and lamp feet along the walls are left out.
+- The residential bridge ends at the exit.
 
 ## Unsure
-- The Lower Jeuno road south of y 1160: no picture shows it. Its shape is the Qufim way turned over.
-- The Qufim passage past y 697: the last 11 px follow the game's map only.
-- Whether players can step on the ledge round the pits.
+- The solid quay edge over each corridor (y 810 and y 1238) may read as a wall across the way.
+- How far the bridge should run past the Sauromugue exit: drawn to x 1520, where the game map fades it.
+- The brief lists floor past the Lower Jeuno exit down to y 1284; the pictures do not show it.
+- The four doors `_ou5` in the Qufim gatehouse are left closed: they stand at pillars and the data has no floor behind them.

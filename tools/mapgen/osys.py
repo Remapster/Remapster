@@ -268,8 +268,8 @@ def machine_dir():
 
 
 def memory_gb(path='/proc/meminfo'):
-    """(all, free) memory in GB: free is what a new process can have. Either is None where the system does not say.
-    Windows asks GlobalMemoryStatusEx, macOS says only all of it."""
+    """(all, free) memory in GB of 1024 ** 3 bytes, as it is sold: free is what a new process can have. Either is None where
+    the system does not say. Windows asks GlobalMemoryStatusEx, macOS says only all of it."""
     if WINDOWS:
         import ctypes
 
@@ -278,7 +278,7 @@ def memory_gb(path='/proc/meminfo'):
                        [(k, ctypes.c_ulonglong) for k in ('total', 'free', 'pagefile', 'freepagefile', 'virtual',
                                                           'freevirtual', 'freeextended')]
         m = Status(dwLength=ctypes.sizeof(Status))
-        return (m.total / 1000 ** 3, m.free / 1000 ** 3) if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)) \
+        return (m.total / 1024 ** 3, m.free / 1024 ** 3) if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)) \
             else (None, None)
     got = {}
     try:
@@ -286,13 +286,13 @@ def memory_gb(path='/proc/meminfo'):
             for line in fh:
                 key, _, rest = line.partition(':')
                 if key in ('MemTotal', 'MemAvailable'):
-                    got[key] = int(rest.split()[0]) * 1024 / 1000 ** 3
+                    got[key] = int(rest.split()[0]) * 1024 / 1024 ** 3
     except (OSError, ValueError, IndexError):
         pass
     if 'MemTotal' not in got and MACOS:
         with contextlib.suppress(OSError, ValueError, subprocess.SubprocessError):
             got['MemTotal'] = int(subprocess.run(['sysctl', '-n', 'hw.memsize'], capture_output=True, text=True,
-                                                 timeout=10).stdout) / 1000 ** 3
+                                                 timeout=10).stdout) / 1024 ** 3
     return got.get('MemTotal'), got.get('MemAvailable')
 
 

@@ -110,6 +110,17 @@ class StartTests(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_GL, 'needs moderngl and a headless EGL context')
 class CoverageTests(unittest.TestCase):
+    def test_status_is_as_its_words(self):
+        words = np.array(['hidden', '', 'bare', 'visible', 'outside', 'empty', 'hidden'])
+        st = X.Status(np.array([X.Status.WORDS.index(w) for w in words], np.int8))
+        self.assertEqual((len(st), st.tolist(), st[2], st[-1]), (7, words.tolist(), 'bare', 'hidden'))
+        for w in X.Status.WORDS:
+            np.testing.assert_array_equal(st == w, words == w)
+            np.testing.assert_array_equal(st != w, words != w)
+        for at in (words != '', np.array([6, 0]), slice(1, 4)):
+            np.testing.assert_array_equal(np.asarray(st[at]), words[at])
+        np.testing.assert_array_equal(np.unique(st), np.unique(words))
+
     def test_roof_hides_floor_until_cut_or_dropped(self):
         floor = quad(0, 0, 512, 512, 0.0)
         roof = quad(100, 300, 200, 400, 6.0)

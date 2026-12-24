@@ -1,0 +1,416 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the streets, quays and pier, with the four houses opened to their rooms",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      239.3,
+      276.8,
+      273.3,
+      301.3
+     ],
+     "h": [
+      11.6,
+      12.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      245,
+      110,
+      290.5,
+      244
+     ],
+     "h": [
+      15.2,
+      27
+     ],
+     "why": "hilltop nobody can reach: cliffs and grass either side of the gate road; the road is 14.5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      184,
+      244,
+      268,
+      276
+     ],
+     "h": [
+      12.5,
+      27
+     ],
+     "why": "hilltop nobody can reach: grass terraces and hills north-west of the town; the street below is 10.6"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      196,
+      276,
+      237,
+      281
+     ],
+     "h": [
+      12.5,
+      27
+     ],
+     "why": "hilltop nobody can reach: edge of the grass terrace over the Mayor's yard"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      184,
+      276,
+      199,
+      302
+     ],
+     "h": [
+      12.5,
+      27
+     ],
+     "why": "hilltop nobody can reach: cliff west of the Mayor's Residence"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      184,
+      302,
+      211,
+      342
+     ],
+     "h": [
+      5,
+      27
+     ],
+     "why": "hilltop nobody can reach: headland west of the harbour"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      276,
+      240,
+      290.5,
+      261
+     ],
+     "h": [
+      15.7,
+      27
+     ],
+     "why": "hilltop nobody can reach: palm terrace between gate square and inn"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      290.5,
+      190,
+      321,
+      257
+     ],
+     "h": [
+      16,
+      27
+     ],
+     "why": "hilltop nobody can reach: hill north of the inn; its yard is 14.6"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310,
+      257,
+      321,
+      300
+     ],
+     "h": [
+      16,
+      27
+     ],
+     "why": "hilltop nobody can reach: hill east of the inn"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      289,
+      286,
+      310,
+      300
+     ],
+     "h": [
+      16,
+      27
+     ],
+     "why": "hilltop nobody can reach: hill south of the inn's yard"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      290.5,
+      300,
+      321,
+      342
+     ],
+     "h": [
+      5,
+      27
+     ],
+     "why": "hilltop nobody can reach: headland east of the harbour; the quay is 2.5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      284.5,
+      260.5,
+      309.8,
+      283.2
+     ],
+     "h": [
+      19.6,
+      20.6
+     ],
+     "why": "roof of the inn, no stair leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      196.5,
+      283,
+      220.5,
+      305.5
+     ],
+     "h": [
+      15.6,
+      16.6
+     ],
+     "why": "roof of the Mayor's Residence, no stair leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273,
+      309.3,
+      282,
+      317.5
+     ],
+     "h": [
+      5.3,
+      7
+     ],
+     "why": "roof and canopies of the Sea Travel Agency hut"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      302.5,
+      282.5,
+      306.3,
+      284.6
+     ],
+     "h": [
+      17.9,
+      18.8
+     ],
+     "why": "porch roof of the inn"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207,
+      284,
+      210.6,
+      288
+     ],
+     "h": [
+      13.9,
+      15.6
+     ],
+     "why": "porch roof of the Mayor's Residence"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237.8,
+      280,
+      239.5,
+      283.8
+     ],
+     "h": [
+      10,
+      11.7
+     ],
+     "why": "porch roof of the west guild house"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273.2,
+      280,
+      274.9,
+      283.8
+     ],
+     "h": [
+      10,
+      11.7
+     ],
+     "why": "porch roof of the east guild house"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_sel_w01_m",
+      "_sel_w01b_m",
+      "_sel_w05_h"
+     ],
+     "why": "palm crowns over the ground"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs and upper walls of the houses, and the footbridge between the guild roofs"
+    },
+    {
+     "op": "cut",
+     "h": 10.3,
+     "box": [
+      238,
+      277,
+      274.7,
+      301.5
+     ],
+     "why": "roof left over the two guild rooms (floor 7.3), where the cut above follows the head of the roof stairs"
+    },
+    {
+     "op": "cut",
+     "h": 18.3,
+     "box": [
+      284.5,
+      260.5,
+      309.8,
+      284.6
+     ],
+     "why": "roof left over the inn's room (floor 15.3)"
+    },
+    {
+     "op": "cut",
+     "h": 14.3,
+     "box": [
+      196.5,
+      283,
+      220.5,
+      305.5
+     ],
+     "why": "roof left over the Mayor's room (floor 11.3)"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      253,
+      337.5,
+      268.3,
+      350.5
+     ],
+     "h": [
+      -1,
+      7
+     ],
+     "why": "cabin of the ferry at the pier: a ship, not on the game map"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:0",
+      "0:1",
+      "0:2",
+      "0:3",
+      "0:4",
+      "0:5",
+      "0:6",
+      "0:7",
+      "0:8",
+      "0:9",
+      "0:10",
+      "0:11",
+      "0:12",
+      "0:13",
+      "0:14",
+      "0:15",
+      "0:16",
+      "0:17",
+      "0:18",
+      "0:19",
+      "0:20",
+      "0:21",
+      "0:22",
+      "0:23",
+      "0:24",
+      "0:25",
+      "0:26",
+      "0:27",
+      "0:217",
+      "0:218"
+     ],
+     "why": "the ground, cliffs and terraces: the cut is for buildings only, and the game map draws both edges of the cliffs"
+    }
+   ]
+  },
+  {
+   "name": "roofs",
+   "why": "the roofs of the two guild houses, which people walk on, their stairs and the footbridge between them",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      239.3,
+      276.8,
+      273.3,
+      301.3
+     ],
+     "h": [
+      11.6,
+      12.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      239.2,
+      273.6,
+      249.4,
+      277
+     ],
+     "h": [
+      6.4,
+      12.1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      263.2,
+      273.6,
+      273.7,
+      277
+     ],
+     "h": [
+      6.4,
+      12.1
+     ]
+    }
+   ],
+   "ops": []
+  }
+ ]
+}

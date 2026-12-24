@@ -1,0 +1,45 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "island",
+   "why": "the whole island and its two caves: one level of floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the two caves (roof and floor are one object), the entrance building and great wall in front of the tower, and overhanging cliff tops: all over walked floor"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "del_01"
+     ],
+     "why": "Delkfutt's Tower, which the game map draws; it stands behind the walked floor"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "cry_line01_m",
+      "cry_line02_m",
+      "cry_line03_m"
+     ],
+     "why": "the pale conduits on the snow, over the sea and in the caves; the game map draws them, and in the caves they close off floor nobody reaches"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:69"
+     ],
+     "why": "the easternmost sea stack, which the game map draws; no walked floor below it"
+    }
+   ]
+  }
+ ]
+}

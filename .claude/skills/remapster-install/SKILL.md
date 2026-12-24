@@ -67,7 +67,7 @@ Run `./mg doctor`. The first call takes a minute or two: it fetches Python and t
 
 One found: use it and say which; if its path names a private server, say that too and ask whether there is another. Several: ask which one they play with. None: ask where it is. Not installed: mapgen cannot draw without it. It takes about 15 GB and comes from PlayOnline; the person installs and updates it. Do everything else meanwhile.
 
-**A place for the work folder**: where mapgen keeps its working files. It needs 20 GB to begin with and grows with each map, by up to 1 GB. If no `workDir` is set but an earlier work folder is there (mapgen's `README.md` and `cache/` are in it), take it again and say so. Otherwise suggest a new, empty folder of its own on the local disk with the most room: `C:\rw` or `D:\rw` on Windows (long paths break there), `~/remapster-work` on Linux. Not in OneDrive or another synced folder, on a network drive or a USB stick. When the disk is over 80% full, say that too: once the disk is 90% full, mapgen deletes the archived working files of its oldest runs, never a finished map (`workDirCapacity`, INSTALL.md, step 5, sets a limit on the work folder instead; set it only when they want one).
+**A place for the work folder**: where mapgen keeps its working files. It needs 20 GB to begin with and grows with each map: by 0.2 to 0.8 GB for a city or a dungeon, and by up to 3 GB for a large outdoor map, until the run is archived. If no `workDir` is set but an earlier work folder is there (mapgen's `README.md` and `cache/` are in it), take it again and say so. Otherwise suggest a new, empty folder of its own on the local disk with the most room: `C:\rw` or `D:\rw` on Windows (long paths break there), `~/remapster-work` on Linux. Not in OneDrive or another synced folder, on a network drive or a USB stick. When the disk is over 80% full, say that too: once the disk is 90% full, mapgen deletes the archived working files of its oldest runs, never a finished map (`workDirCapacity`, INSTALL.md, step 5, sets a limit on the work folder instead; set it only when they want one).
 
 ## 4. Ask
 
@@ -76,7 +76,7 @@ Ask in one go what is still open, each with your suggestion first; Claude Code's
 1. **Name.** Suggest what git or the GitHub account says. The runs on this computer go into the maps' history under this name. A name, no email address.
 2. **Commits.** The name and email that git writes into each change, which everybody with access to the repository can see. If git has them (`git config user.name`, `user.email`), don't ask, say which. Otherwise suggest the name above and GitHub's own no-reply address, which keeps the real one private: `gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'`.
 3. **Work folder.** Your suggestion, and the free space there.
-4. **How much at once.** The doctor's three numbers, with the reason in a sentence, such as: "With 32 GB and 12 processors, 4 sessions, 1 heavy and 2 light steps fit at once; a heavy step alone can take 10 GB." Offer fewer (2, 1 and 1) for somebody who wants to play or work on the computer meanwhile; a heavy step still takes its 10 GB for some minutes. More than suggested may use up the memory; it is their choice.
+4. **How much at once.** The doctor's three numbers, with the reason in a sentence, such as: "With 32 GB and 12 processors, 8 sessions, 2 heavy and 2 light steps should fit at once; a heavy step can take 7 GB on a large outdoor map." The numbers are worked out from one Linux computer; on Windows say that nobody has tried them yet. Say too that they only matter for several maps at once: one map is drawn by one session at a time, so more bring it nothing. Offer fewer (2, 1 and 1) for somebody who wants to play or work on the computer meanwhile; a heavy step still takes 2 to 7 GB for up to 5 minutes. More than suggested may use up the memory; it is their choice.
 5. **Virus scanner**, only on Windows, and only when the work folder is not set yet. The default is to change nothing: offer that answer first, and recommend neither. Say what it means: "Windows checks every file mapgen writes, thousands of small ones, and that slows it down a lot. I can tell Windows to leave out the work folder, and only that. It is faster then, but whatever lands in that folder is no longer checked for viruses. It needs an administrator, and can be undone at any time." No clear yes means no.
 
 ## 5. Write it down
@@ -96,7 +96,7 @@ Ask in one go what is still open, each with your suggestion first; Claude Code's
 ## 6. Install and check
 
 1. `./mg install`: the fonts, the picture tool and Recast, for this user, without an administrator. A minute on Linux, about four on Windows the first time. If a part fails, run it again.
-2. `./mg doctor`. Each line that is not `ok` says how to mend it. Mend every `missing` line, and the warnings that can be mended. Tell the person the ones that stay (little free memory, say), in a sentence.
+2. `./mg doctor`. Each line that is not `ok` says how to mend it. Mend every `missing` line, and the warnings that can be mended. Tell the person the ones that stay, in a sentence. Little free memory, say: a city or a dungeon needs 4 GB free, a large outdoor map 8, so close other programs before one.
 
 Go on when no line is `missing`.
 

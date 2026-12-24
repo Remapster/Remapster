@@ -15,7 +15,6 @@
 .rm-f-paper{fill:#edd08e}
 .rm-f-floor_built{fill:#f1daa4}
 .rm-f-floor_field{fill:#f0d396}
-.rm-f-edge_glow{fill:#926332;fill-opacity:0.8}
 .rm-f-ink{fill:#432206}
 .rm-f-ink_deco{fill:#7e522e}
 .rm-f-water{fill:#8f8c62;fill-opacity:0.5}
@@ -26,7 +25,6 @@
 .rm-f-tree{fill:#805c2e;fill-opacity:0.85}
 .rm-f-palm{fill:#4e2208}
 .rm-f-canopy{fill:#d1ac64}
-.rm-f-mountain_wash{fill:#856438;fill-opacity:0.5}
 .rm-f-rock{fill:#c9ad7c}
 .rm-f-building{fill:#e8c058}
 .rm-f-snow{fill:#f6ecd4}
@@ -44,7 +42,6 @@
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
 .rm-c-floor_field{stroke:#f0d396}
-.rm-c-edge_glow{stroke:#926332}
 .rm-c-ink{stroke:#432206}
 .rm-c-ink_deco{stroke:#7e522e}
 .rm-c-water{stroke:#8f8c62}
@@ -55,7 +52,6 @@
 .rm-c-tree{stroke:#805c2e}
 .rm-c-palm{stroke:#4e2208}
 .rm-c-canopy{stroke:#d1ac64}
-.rm-c-mountain_wash{stroke:#856438}
 .rm-c-rock{stroke:#c9ad7c}
 .rm-c-building{stroke:#e8c058}
 .rm-c-snow{stroke:#f6ecd4}
@@ -71,39 +67,47 @@
 .rm-c-label_residential{stroke:#5d5477}
 .rm-c-one_way{stroke:#9c2f2a}
 </style></defs>
-<g id="north-hall" data-name="Tower Hall">
-<path id="ring.residential-west" data-layer="landmarks" class="rm-s-decoration" d="M1080.0,317.0 A350,350 0 0 0 1242.0,612.2"/>
-<path id="ring.residential-east" data-layer="landmarks" class="rm-s-decoration" d="M1262.8,624.5 A350,350 0 0 0 1668.7,573.0"/>
-<path id="ring.upper" data-layer="landmarks" class="rm-s-decoration" d="M932.0,317.0 A498,498 0 0 0 1057.9,647.9"/>
-<path id="ring.tower-outer-west" data-layer="landmarks" class="rm-s-decoration" d="M1123.5,486.0 A189,189 0 0 0 1123.1,773.6"/>
-<path id="ring.tower-outer-east" data-layer="landmarks" class="rm-s-decoration" d="M1246.2,819.0 A189,189 0 0 0 1431.3,667.0"/>
-<path id="ring.tower-inner-west" data-layer="landmarks" class="rm-s-decoration" d="M1140.5,513.7 A157,157 0 0 0 1158.3,760.2"/>
-<path id="ring.tower-inner-east" data-layer="landmarks" class="rm-s-decoration" d="M1177.3,771.2 A157,157 0 0 0 1398.9,665.6"/>
-<polygon id="hall.block" data-layer="landmarks" class="rm-s-building" points="1186.0,713.0 1205.0,724.0 1201.0,735.0 1195.0,737.0 1180.0,728.0 1179.0,722.0"/>
-<polygon id="hall.plinth" data-layer="landmarks" class="rm-s-building" points="1213.1,671.1 1226.9,679.1 1218.9,692.9 1205.1,684.9"/>
+<g id="north-hall" data-name="North Hall">
+<path id="ring.tower-outer-w" data-layer="landmarks" class="rm-s-building" d="M1122,766 A197,197 0 0 1 1082,481"/>
+<path id="ring.tower-outer-e" data-layer="landmarks" class="rm-s-building" d="M1217,801 A197,197 0 0 0 1409,698"/>
+<path id="ring.tower-inner-w" data-layer="landmarks" class="rm-s-building" d="M1133,747 A175,175 0 0 1 1094,502"/>
+<path id="ring.tower-inner-e" data-layer="landmarks" class="rm-s-building" d="M1190,779 A175,175 0 0 0 1385,695"/>
+<path id="ring.upper" data-layer="landmarks" class="rm-s-building" d="M934,256 A432,432 0 0 0 1038,598"/>
+<path id="ring.residential-w" data-layer="landmarks" class="rm-s-building" d="M1032,256 A418,418 0 0 0 1227,636"/>
+<path id="ring.residential-e" data-layer="landmarks" class="rm-s-building" d="M1248,648 A418,418 0 0 0 1690,624"/>
+<path id="hall.square" data-layer="decorations" class="rm-s-decoration" d="M1213,671 L1225,678 L1219,690 L1207,683 Z"/>
 </g>
-<g id="market-bridge" data-name="Market Bridge">
-<polygon id="hedge.square" data-layer="decorations" class="rm-f-vegetation rm-s-decoration" points="1113.0,782.5 1090.5,769.5 1060.0,822.3 1078.2,832.8 1082.2,825.9 1070.9,819.4 1093.4,780.4 1109.0,789.4"/>
-<polygon id="fountain.basin" data-layer="landmarks" class="rm-s-building" points="1094.0,798.0 1114.0,802.0 1116.0,823.0 1096.0,832.0 1082.0,816.0"/>
-<circle id="fountain.jet" data-layer="landmarks" class="rm-s-building" cx="1100" cy="815" r="6"/>
-<polygon id="auction.forecourt" data-layer="landmarks" class="rm-s-decoration" points="1130.0,877.9 1119.6,871.9 1073.6,951.5 1084.0,957.5"/>
-<path id="arch.north" data-layer="landmarks" class="rm-s-decoration" d="M1047.0,947.0 L1071.0,960.0 M1034.0,969.0 L1059.0,981.0 M1092.0,972.0 L1111.2,983.1 M1080.0,993.0 L1099.2,1004.1"/>
-<path id="arch.middle" data-layer="landmarks" class="rm-s-decoration" d="M1001.0,1131.0 L1019.7,1141.8 M989.0,1151.0 L1008.1,1162.0"/>
-<path id="arch.south" data-layer="landmarks" class="rm-s-decoration" d="M869.0,1257.0 L891.0,1267.0 M857.0,1278.0 L878.0,1290.0 M914.0,1281.0 L933.1,1292.1 M901.0,1303.0 L920.4,1314.2"/>
-<polygon id="planter.1" data-layer="decorations" class="rm-s-decoration" points="1027.0,972.5 1024.2,977.3 1018.8,977.3 1016.0,972.5 1018.8,967.7 1024.2,967.7"/>
-<polygon id="planter.2" data-layer="decorations" class="rm-s-decoration" points="983.5,1047.0 980.8,1051.8 975.2,1051.8 972.5,1047.0 975.2,1042.2 980.8,1042.2"/>
-<polygon id="planter.3" data-layer="decorations" class="rm-s-decoration" points="970.5,1068.7 967.8,1073.5 962.2,1073.5 959.5,1068.7 962.2,1063.9 967.8,1063.9"/>
+<g id="plaza" data-name="Holy Owen's Square">
+<path id="gate.north-arch" data-layer="landmarks" class="rm-s-decoration" d="M1157,760 L1176,771"/>
+<path id="fountain" data-layer="landmarks" class="rm-s-building" d="M1093,798 L1114,802 L1116,823 L1097,832 L1083,816 Z"/>
+<path id="fountain.inner" data-layer="landmarks" class="rm-s-decoration" d="M1096,807 L1107,808 L1108,820 L1098,824 L1090,815 Z"/>
+<path id="hedge.square" data-layer="decorations" class="rm-s-detail rm-f-vegetation" d="M1087,771 L1116,787 L1113,792 L1091,780 L1065,824 L1086,836 L1083,841 L1056,826 Z"/>
+<path id="chamber.block" data-layer="landmarks" class="rm-f-building" d="M1034,823 L1078,849 L1043,909 L999,884 Z"/>
 </g>
-<g id="east-walkway" data-name="East Walkway">
+<g id="street" data-name="Market street">
+<path id="auction.room" data-layer="landmarks" class="rm-s-decoration" d="M1130,883 L1121,878 L1072,962"/>
+<path id="pier.north" data-layer="landmarks" class="rm-s-building" d="M1029,938 L1018,956"/>
+<path id="pier.middle" data-layer="landmarks" class="rm-s-building" d="M940,1092 L928,1112"/>
+<path id="pier.south" data-layer="landmarks" class="rm-s-building" d="M850,1247 L839,1266"/>
+<path id="gate.north-bar" data-layer="landmarks" class="rm-s-decoration" d="M1044,947 L1073,964 M1041,963 L1059,974"/>
+<path id="gate.south-bar" data-layer="landmarks" class="rm-s-decoration" d="M865,1256 L894,1274 M862,1273 L880,1284"/>
 </g>
-<g id="chamber" data-name="Chamber of Commerce and Industry">
-<polygon id="chamber.block" data-layer="landmarks" class="rm-f-building" points="1028.9,812.4 1080.4,842.2 1037.9,915.8 986.4,886.0"/>
+<g id="walkway" data-name="Upper Walkway">
+<path id="bar.north" data-layer="landmarks" class="rm-s-decoration" d="M1092,975 L1110,985 M1082,993 L1100,1003"/>
+<path id="bar.middle" data-layer="landmarks" class="rm-s-decoration" d="M1003,1130 L1021,1140 M990,1152 L1008,1162"/>
+<path id="bar.south" data-layer="landmarks" class="rm-s-decoration" d="M913,1285 L931,1295 M903,1303 L920,1313"/>
+<path id="stall.arcade" data-layer="decorations" class="rm-s-decoration" d="M892,1309 L884,1304 L866,1335 L874,1340 M875,1320 L883,1324"/>
 </g>
 <g id="south-gate" data-name="South Gate">
-<path id="gate.front" data-layer="landmarks" class="rm-s-decoration" d="M785.0,1409.0 L802.0,1419.0 M742.0,1484.0 L759.0,1494.0"/>
+<path id="gate.outer-bar" data-layer="landmarks" class="rm-s-decoration" d="M783,1413 L798,1424 M743,1481 L760,1490"/>
+<path id="gate.towers-inner" data-layer="landmarks" class="rm-s-decoration" d="M771,1406 L732,1474 M809,1430 L771,1497"/>
+</g>
+<g id="tenshodo-way" data-name="Way to the Tenshodo">
+</g>
+<g id="gem-passage" data-name="Passage behind Gems by Kshama">
 </g>
 <g id="room-454" data-name="Room 454">
-<path id="stalls.454" data-layer="decorations" class="rm-s-detail" d="M877.0,1461.0 L903.0,1476.0 M864.0,1480.0 L891.5,1495.9"/>
+<path id="stalls.454" data-layer="decorations" class="rm-s-detail" d="M878,1456 L903,1471 M870,1470 L895,1485 M868,1486 L888,1498"/>
 </g>
 <g id="room-455" data-name="Room 455">
 </g>
@@ -112,10 +116,9 @@
 <g id="room-457" data-name="Room 457">
 </g>
 <g id="room-458" data-name="Room 458">
-<polygon id="counter.458" data-layer="decorations" class="rm-f-canopy rm-s-detail" points="1089.8,1112.7 1093.3,1114.7 1075.6,1145.5 1072.1,1143.5"/>
 </g>
 <g id="room-459" data-name="Room 459">
-<polygon id="counter.459" data-layer="decorations" class="rm-f-canopy rm-s-detail" points="1039.7,1202.2 1043.2,1204.2 1025.4,1235.0 1022.0,1233.0"/>
+<path id="counter.459" data-layer="decorations" class="rm-s-detail rm-f-canopy" d="M1028,1194 L1033,1197 L1014,1229 L1009,1226 Z"/>
 </g>
 <g id="room-460" data-name="Room 460">
 </g>
@@ -128,11 +131,5 @@
 <g id="room-464" data-name="Room 464">
 </g>
 <g id="room-465" data-name="Room 465">
-</g>
-<g id="passage-inn" data-name="Passage from the inn">
-</g>
-<g id="passage-aldo" data-name="Passage to Room 457">
-</g>
-<g id="passage-gems" data-name="Passage under Room 459">
 </g>
 </svg>

@@ -1,0 +1,28 @@
+trim: out/trim.json
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+fort | 11254.2 | 0.0 | 0.9713 | 0.0287 | 0.0000 | 0.0000 | 4032.8
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 11254.2 m.u.² (bare 0.0 left out), visible in a layer 0.9713, in no trim's target 0.0000; by bake {'main': 0.9713}; unreached floor visible in a trim 0.8946
+
+fort: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:125 ro_davoi_pu1 10.2 [306.6, 262.2, 317.9, 264.9] floor [-4.3, 3.1] surface [2.2, 13.2]
+  0:34 ro_davoi_ri3 6.1 [305.9, 338.1, 314.6, 351.2] floor [-3.4, -0.6] surface [1.3, 12.3]
+  0:42 ro_davoi_ri3 6.1 [226.1, 261.4, 239.2, 270.1] floor [-3.4, -0.6] surface [1.6, 12.3]
+  0:44 ro_davoi_ri3 6.1 [146.1, 261.4, 159.2, 270.1] floor [-3.4, -0.6] surface [1.6, 12.3]
+  0:45 ro_davoi_ri3 6.1 [257.9, 226.1, 266.6, 239.2] floor [-3.4, -0.6] surface [1.3, 12.3]
+  0:79 ro_davoi_ri3 6.1 [261.4, 194.1, 270.1, 207.2] floor [-3.4, -0.6] surface [1.6, 12.3]
+  0:95 ro_davoi_ri3 6.1 [129.8, 242.1, 138.6, 255.2] floor [-3.4, -0.6] surface [1.3, 12.3]
+  0:43 ro_davoi_ri3 6.0 [179.2, 257.9, 189.9, 266.6] floor [-3.4, -0.6] surface [1.7, 12.2]
+  0:80 ro_davoi_ri3 6.0 [211.2, 257.9, 221.9, 266.6] floor [-3.4, -0.6] surface [1.7, 12.2]
+  0:81 ro_davoi_ri3 6.0 [163.1, 257.9, 173.9, 266.6] floor [-3.4, -0.6] surface [1.7, 12.2]
+  0:1842 davoi_co_c 5.9 [220.9, 285.1, 225.9, 290.4] floor [-4.0, -2.6] surface [0.7, 3.9]
+  0:1427 davoi_h_base 5.5 [367.1, 282.8, 371.6, 288.6] floor [-4.0, -2.0] surface [0.5, 6.0]
+  0:1437 davoi_co_c 5.5 [321.6, 253.2, 325.6, 258.1] floor [-3.6, -2.4] surface [0.9, 4.1]
+  0:1442 davoi_h_base 5.4 [188.2, 187.2, 194.6, 192.9] floor [-4.0, -3.4] surface [0.3, 5.8]
+  0:1596 davoi_co_c 5.4 [352.4, 296.1, 356.6, 299.1] floor [-4.0, -2.5] surface [1.0, 4.1]
+Floor no picture shows (patches of 20 m.u.² or more that no trim shows or the trim marks as not floor; a report, it fails nothing; what the trim marks comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1339,1219 px (box [1333, 1198, 1357, 1230]): 20.2 m.u.², height -4 to -3, under it nothing; the data says players reach it
+  not named: 9 patches (217.6 m.u.²) nobody reaches that cross nothing: roofs, hilltops, ledges
+passed (each layer and all floor at least 0.98): False
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again
