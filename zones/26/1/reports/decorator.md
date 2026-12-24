@@ -1,6 +1,9 @@
-# Decorator, map 26/1, round r0
+# Decorator, map 26/1, round r1
 
-There were no remarks and no findings.
+There were no remarks and no findings for the decorator in r0 or r1.
+
+## Round r1
+The cartographer redrew the four plank ways behind the hall doors and set the heights of the tone. Nothing of the decor touches these changes, so the decor and labels are as in r0. The descriptions below still hold.
 
 ## Drawn
 - Stairs: the two wooden flights in the shaft, 7 and 8 treads, fanned with the bend.
