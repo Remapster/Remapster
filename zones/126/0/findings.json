@@ -206,6 +206,42 @@
     "I-11": "exit to Port Jeuno open, the way fades and the arrow follows; the label on the sea is right, the sea runs to the map's edge there"
    },
    "summary": "The map is close to done: coast, plateaus, both caves, the tower, the great wall, conduits and sea stacks are where the data and the game map have them, and all three exits are open. One landmark is lost: the pit in H-7 shows floor where the game map has water. Beside that, only one word of a label stands on a grid line."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-24T03:12Z",
+   "reviewed": {
+    "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
+    "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56",
+    "labels.json": "bf0ab1c1e4870c0e91e92171fcc1bbfdabc71e7c",
+    "map.svg": "484a67f8ed7bdc23e93a4932c9e50a7a2b1f730d"
+   },
+   "coverage": {
+    "D-5": "way to Behemoth's Dominion open and fading past the exit, the arrow follows it",
+    "C-6": "coast unbroken, nothing touched by the label's move",
+    "D-6": "coast unbroken, nothing touched by the label's move",
+    "E-5": "cave corridor open; the tower's leader crosses it squarely, as every way from the free land in the north must",
+    "F-5": "cave chamber and closed dead end as in the data",
+    "E-6": "the word Lower now stands clear above the grid line and clear of the tower and the arrow",
+    "F-6": "tower and great wall unchanged and whole, the way in open; the two islands are the buttresses' feet",
+    "G-6": "snow field open, walls and conduit unchanged",
+    "H-6": "plateau and coast joined, the way south of the plateau open",
+    "I-6": "coast and ledge unchanged and sound",
+    "D-7": "label still clear of the shore after its move",
+    "E-7": "Delkfutt's begins well below the grid line, nothing runs through the label",
+    "D-8": "coast unbroken, unchanged",
+    "E-8": "coast unbroken, unchanged",
+    "F-7": "label's end clear of ledge and wall; plateau edge joined",
+    "G-7": "both ways round the plateau open, unchanged",
+    "F-8": "shore path, coast and sea stacks unchanged and sound",
+    "G-8": "ways open, the shore joins the plateau",
+    "H-7": "the pit shows water inside its unbroken ring, as on the game map; the ways round it are open",
+    "I-7": "east field and ledge unchanged and sound",
+    "H-8": "the ways into the south field are open, unchanged",
+    "I-8": "the way to the south cave is open, conduit and ledge unchanged"
+   },
+   "summary": "Both findings are fixed: the pit in H-7 shows its water as on the game map, and the label Lower Delkfutt's Tower is clear of the grid line. The changes broke nothing near them. No finding is open; the ways, walls, landmarks and exits are sound."
   }
  ],
  "findings": [
@@ -443,7 +479,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Floor lies over the water in the pit",
@@ -465,6 +501,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 the pit is filled with the colour of the sea, up to the unbroken ring of ledge-t20ba0, as on the game map. No floor shows inside it, and the ways round it are as open as before."
     }
    ]
   },
@@ -483,7 +526,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The word Lower stands on the grid line",
@@ -505,6 +548,13 @@
      "changed": [
       "exit.zone_line:z3i4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 Lower ends at about y 825 and Delkfutt's begins at about 840, so the grid line y 832 runs through the empty gap. The word keeps about 5 px from the tower's ring and lies clear of the arrow."
     }
    ]
   }
