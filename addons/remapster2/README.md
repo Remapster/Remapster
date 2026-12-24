@@ -14,6 +14,25 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `data/` | Layout and skin, icons, fonts. |
 | [`tools/addon/`](../../tools/addon/) | Builds the map pack. |
 
+## Build and install
+
+```sh
+tools/build.sh           # the DLL for both launchers, build/remapster2.dll
+tools/build.sh test      # the tests that need no Windows; pull requests run these
+tools/build.sh standin   # runs the DLL as both launchers in a small stand-in game, under Wine
+```
+
+The script says at its top what each needs. The maps come from [`tools/addon/`](../../tools/addon/README.md).
+
+| | Windower 4 | Ashita v4 |
+|---|---|---|
+| the DLL | `addons/remapster2/remapster2.dll`, next to `windower/remapster2.lua` | `plugins/remapster2.dll` |
+| `data/`, and the map pack as `maps/` | `addons/remapster2/` | `resources/remapster2/` |
+| load it | `//lua load remapster2` | `/load remapster2` |
+| commands | `//rmap` lists them | `/rmap` |
+
+The DLL stays loaded until the game closes, also after an unload. To try a new build, restart the game.
+
 ## Threads
 
 | thread | does | never |
