@@ -1,0 +1,108 @@
+"""No seam at an exit, and the lighter lines under the walls (passage.py); arrow heads by length, and dashes."""
+import io
+import os
+import subprocess
+import unittest
+
+import numpy as np
+from PIL import Image
+
+from tools.mapgen import compose, draw as D, passage as P
+from tools.mapgen.ximap_repo import maker_of
+from tools.mapgen.tests.test_compose import HAVE_RSVG, HEAD, TOKENS, TempRepo, by_id, decor, parse, street
+
+FIELD = '<path id="floor.street" class="rm-f-floor_field" d="M20,20 L220,20 L220,120 L20,120 Z"/>'
+SIDES = '<path id="wall.out" class="rm-m-wall" d="M220,60 L220,20 L20,20 L20,120 L220,120 L220,80"/>'
+WAY = '<g id="context"><path class="rm-f-floor_field" d="M220,60 L300,60 L300,80 L220,80 Z"/></g>'
+OPEN = f'{HEAD}<g id="floor-L0">{FIELD}</g>{WAY}<g id="walls">{SIDES}</g></svg>'
+
+
+@unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+class PassageTests(unittest.TestCase):
+    def setUp(self):
+        self.repo = self.enterContext(TempRepo())
+
+    def map(self, drawing=OPEN, things='', landmarks='', heights=lambda x, y: 0 * x):
+        dec = decor('').replace('<g id="decorations"/>', f'<g id="decorations">{things}</g>')
+        b = self.repo.bundle(drawing, {0: street(heights)}, dec.replace('<g id="landmarks"/>', f'<g id="landmarks">{landmarks}</g>'), theme='field')
+        root = parse(compose.build(b, self.repo.root))
+        png = subprocess.run(['rsvg-convert', '-w', '2048', '-h', '2048', os.path.join(b.zone, 'map.svg')], stdout=subprocess.PIPE, check=True).stdout
+        return root, np.asarray(Image.open(io.BytesIO(png)).convert('L')).astype(int)
+
+    def across(self, im, y):
+        """The greatest step between neighbouring pixels along the way, from the floor over the seam at u = 220."""
+        k = 4
+        line = im[int(y * k), int(214 * k):int(228 * k)]
+        return np.abs(np.diff(line)).max()
+
+    def test_the_floor_runs_on_past_an_exit_without_a_seam(self):
+        """E-02: its colour, its darker edge, its tone and a road, each fading out with the way."""
+        road = '<path id="road" class="rm-f-road" d="M120,66 L220,66 L220,74 L120,74 Z"/>'
+        slope = lambda x, y: (x - 20) / 10.0
+        for name, args in (('plain', {}), ('road', {'things': road}), ('higher', {'heights': slope})):
+            root, im = self.map(**args)
+            self.assertIsNotNone(by_id(root, 'context.shade.0'), name)
+            for y in (62.5, 64, 70, 76):
+                self.assertLessEqual(self.across(im, y), 3, (name, y))
+        k = 4
+        self.assertAlmostEqual(im[int(70 * k), int(299 * k)], im[int(200 * k), int(408 * k)], delta=2)       # nothing at its end
+
+    def test_lighter_lines_lie_under_the_walls(self):
+        """W-04: whoever drew them; what lies on a building's gold stays there, its outline on top."""
+        fine = ('<path id="fine" class="rm-m-detail" d="M100,10 L100,30"/><path id="tunnel" class="rm-m-trail" d="M60,110 L60,130"/>'
+                '<path id="red" class="rm-m-decoration rm-c-one_way" d="M140,10 L140,30"/><g opacity="0.5"><path id="faint" class="rm-m-decoration" d="M80,110 L80,130"/></g>')
+        house = ('<path id="house" class="rm-f-building rm-m-building" d="M150,60 L190,60 L190,90 L150,90 Z"/>'
+                 '<path id="roof" class="rm-m-detail" d="M150,70 L190,70"/><path id="half" class="rm-m-detail" d="M170,80 L200,80"/>')
+        root, im = self.map(things=fine, landmarks=house)
+        layers = [g.get('id') for g in root if compose.is_layer(g)]
+        self.assertEqual(layers.index('walls'), layers.index('steps') + 1)
+        self.assertEqual([g.get('id') for g in by_id(root, 'walls.gen')][:2], ['walls.gen.thin', 'walls.gen.hidden'])
+        under = lambda i: any(a.get('id') == 'walls.gen.thin' for a in by_id(root, i).iterancestors())
+        self.assertEqual([i for i in ('fine', 'tunnel', 'red', 'faint', 'roof', 'half') if under(i)], ['fine', 'tunnel', 'faint', 'half'])
+        self.assertEqual(by_id(root, 'faint').getparent().get('opacity'), '0.5')
+        self.assertEqual([maker_of(g.get('id')) for g in by_id(root, 'walls.gen.thin')], ['decorator', 'decorator'])
+        k = 4
+        at = lambda u, v: im[int(v * k), int(u * k)]
+        for u, v in ((100, 20), (80, 120), (60, 120), (150, 70), (190, 70), (190, 80)):
+            around = im[int(v * k) - 2:int(v * k) + 3, int(u * k) - 2:int(u * k) + 3]
+            around = around[1:-1] if v in (20, 120) else around[2]     # across the wall
+            self.assertLess(around.min(), 80, (u, v))                 # ink; the thin lines are 94 and lighter
+        gold = at(160, 65)
+        self.assertLess(at(170, 70), gold - 30)
+        self.assertLess(at(180, 80), gold - 30)                      # the part on the gold is still seen
+        self.assertLess(at(196, 80), at(196, 85) - 30)               # and the one beside it
+
+    def test_the_edge_of_a_fill(self):
+        """W-04: it goes on over a wall that runs in under the fill, and lies under one that only touches it; the dashed side of
+        a covered way lies under both."""
+        shape = lambda i, cls, y: f'<path id="{i}" class="rm-f-paper {cls}" d="M{100 if i != "side" else 60},{y} l20,0 l0,20 l-20,0 Z"/>'
+        band = '<path class="rm-f-paper" d="M140,110 L160,110 L160,130 L140,130 Z"/><path id="dashed" class="rm-m-trail" d="M140,110 L140,130"/>'
+        root, _ = self.map(things=shape('over', 'rm-m-decoration', 110) + shape('side', 'rm-m-decoration', 120.3) + band)
+        self.assertEqual([any(e.get('clip-path') for e in by_id(root, i).iter()) for i in ('over', 'side', 'dashed')], [False, True, True])
+
+    def test_nothing_hidden_comes_back(self):
+        house = ('<path id="house" class="rm-f-building rm-m-building" d="M150,60 L190,60 L190,90 L150,90 Z"/>'
+                 '<path id="roof" class="rm-m-detail" d="M150,70 L190,70"/>')
+        self.repo.settings(hidden=['house', 'fence'])
+        root, im = self.map(landmarks=house, things='<g id="fence"><path class="rm-m-detail" d="M100,60 L110,60"/></g>')
+        self.assertGreater(im[240 - 2:240 + 3, 420].min(), 150)
+        k = 4
+        self.assertGreater(im[int(80 * k), int(150 * k)], im[int(20 * k), int(120 * k)] + 60)
+
+
+class ArrowTests(unittest.TestCase):
+    def test_a_short_arrow_has_a_smaller_head(self):
+        """E-05, Spalose, eighth round: 75 % up to 52 px, whole from 80 px on, evenly between; shorter ones keep a stub."""
+        self.assertEqual([round(D.head_scale(px / 4), 3) for px in (46, 50, 52, 66, 80, 134)], [0.75, 0.75, 0.75, 0.875, 1, 1])
+        self.assertAlmostEqual(D.head_scale(4.0), 0.5)
+
+    def test_dashes_get_longer_and_gaps_no_wider(self):
+        k = TOKENS['units']['px_per_map_unit']
+        for px in np.arange(6, 200, 0.7):
+            dash, gap = (v * k for v in compose.fitted_dash(px / k, TOKENS))
+            self.assertLessEqual(gap, TOKENS['dashes']['px'][1] + 1e-9, px)
+            self.assertLessEqual(dash, 7.01, px)
+
+
+if __name__ == '__main__':
+    unittest.main()
