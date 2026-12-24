@@ -1,0 +1,273 @@
+//! `data/skin.toml`: where the map is and how it looks. The file explains its own values.
+use crate::draw::Argb;
+use serde::{Deserialize, Deserializer, de::Error};
+use std::fmt::Write;
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Skin {
+    pub minimap: Minimap,
+    pub zoom: Zoom,
+    pub sizes: Sizes,
+    pub places: Places,
+    pub colours: Colours,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Minimap {
+    pub corner: Edge,
+    #[serde(deserialize_with = "offset")]
+    pub offset: [f32; 2],
+    #[serde(deserialize_with = "within::<_, 60, 600>")]
+    pub size: f32,
+    pub shape: Shape,
+    #[serde(deserialize_with = "within::<_, 0, 300>")]
+    pub radius: f32,
+    pub turns: bool,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
+#[serde(rename_all = "kebab-case")]
+pub enum Shape {
+    Circle,
+    Square,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize)]
+#[serde(deny_unknown_fields, try_from = "ZoomFile")]
+pub struct Zoom {
+    pub min: f32,
+    pub max: f32,
+    pub start: f32,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ZoomFile {
+    min: f32,
+    max: f32,
+    start: f32,
+}
+
+impl TryFrom<ZoomFile> for Zoom {
+    type Error = &'static str;
+    fn try_from(ZoomFile { min, max, start }: ZoomFile) -> Result<Self, &'static str> {
+        // Written so that nan fails too.
+        let right = 0.1 <= min && min <= start && start <= max && max <= 64.0;
+        if right { Ok(Self { min, max, start }) } else { Err("zoom needs 0.1 <= min <= start <= max <= 64") }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Sizes {
+    #[serde(deserialize_with = "within::<_, 8, 100>")]
+    pub buttons: f32,
+    #[serde(deserialize_with = "within::<_, 8, 100>")]
+    pub arrow: f32,
+    #[serde(deserialize_with = "within::<_, 8, 100>")]
+    pub north: f32,
+    #[serde(deserialize_with = "within::<_, 6, 40>")]
+    pub text: f32,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "kebab-case")]
+pub struct Places {
+    pub zoom_in: Option<Place>,
+    pub zoom_out: Option<Place>,
+    pub lock: Option<Place>,
+    pub position: Option<Place>,
+}
+
+/// Where something sits on a map view.
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
+#[serde(try_from = "PlaceFile")]
+pub enum Place {
+    /// On the rim, in radians: 0 is up, growing clockwise.
+    Rim(f32),
+    /// Inside the square around the view.
+    Edge(Edge),
+}
+
+#[derive(Deserialize)]
+#[serde(untagged, expecting = "expected an angle in degrees or the name of a corner or an edge")]
+enum PlaceFile {
+    Angle(f32),
+    Name(String),
+}
+
+impl TryFrom<PlaceFile> for Place {
+    type Error = String;
+    fn try_from(p: PlaceFile) -> Result<Self, String> {
+        match p {
+            PlaceFile::Angle(a) if a.is_finite() => Ok(Self::Rim((a % 360.0).to_radians())),
+            PlaceFile::Angle(a) => Err(format!("{a} is not an angle")),
+            PlaceFile::Name(n) => Edge::try_from(n).map(Self::Edge),
+        }
+    }
+}
+
+/// A corner or the middle of an edge: -1 is left or top, 0 the middle, 1 right or bottom.
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
+#[serde(try_from = "String")]
+pub struct Edge {
+    pub x: i8,
+    pub y: i8,
+}
+
+impl TryFrom<String> for Edge {
+    type Error = String;
+    fn try_from(name: String) -> Result<Self, String> {
+        let (x, y) = match name.as_str() {
+            "top-left" => (-1, -1),
+            "top" => (0, -1),
+            "top-right" => (1, -1),
+            "right" => (1, 0),
+            "bottom-right" => (1, 1),
+            "bottom" => (0, 1),
+            "bottom-left" => (-1, 1),
+            "left" => (-1, 0),
+            _ => return Err(format!("\"{name}\" is not a corner or an edge, such as top-left or bottom")),
+        };
+        Ok(Self { x, y })
+    }
+}
+
+#[derive(Clone, Copy, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Colours {
+    pub paper: Colour,
+    pub button: Colour,
+    pub ink: Colour,
+    pub gold: Colour,
+    pub arrow: Colour,
+    pub text: Colour,
+}
+
+/// Red, green, blue, alpha.
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
+#[serde(try_from = "String")]
+pub struct Colour([u8; 4]);
+
+impl TryFrom<String> for Colour {
+    type Error = String;
+    fn try_from(text: String) -> Result<Self, String> {
+        let hex =
+            text.strip_prefix('#').filter(|h| matches!(h.len(), 6 | 8) && h.bytes().all(|b| b.is_ascii_hexdigit()));
+        let n = hex.and_then(|h| u32::from_str_radix(h, 16).ok().map(|n| if h.len() == 6 { n << 8 | 0xFF } else { n }));
+        n.map(|n| Self(n.to_be_bytes())).ok_or_else(|| format!("\"{text}\" is not a colour such as #33261b"))
+    }
+}
+
+impl Colour {
+    pub fn premultiplied(self) -> Argb {
+        let [r, g, b, a] = self.0;
+        let by_alpha = |c: u8| ((u32::from(c) * u32::from(a) + 127) / 255) as u8;
+        Argb::from_be_bytes([a, by_alpha(r), by_alpha(g), by_alpha(b)])
+    }
+}
+
+impl Skin {
+    /// An error is one line for the chat and names the line of the file.
+    pub fn parse(text: &str) -> Result<Self, String> {
+        toml::from_str(text).map_err(|e| {
+            let line = e.span().map_or(1, |s| 1 + text.bytes().take(s.start).filter(|b| *b == b'\n').count());
+            format!("skin.toml, line {line}: {}", e.message().replace('\n', " "))
+        })
+    }
+
+    /// One class to fill and one to draw lines with, for each colour.
+    pub fn css(&self) -> String {
+        let c = &self.colours;
+        let all = [
+            ("paper", c.paper),
+            ("button", c.button),
+            ("ink", c.ink),
+            ("gold", c.gold),
+            ("arrow", c.arrow),
+            ("text", c.text),
+        ];
+        let mut css = String::new();
+        for (name, Colour([r, g, b, a])) in all {
+            let (rgb, alpha) = (format!("#{r:02x}{g:02x}{b:02x}"), f32::from(a) / 255.0);
+            let _ = writeln!(css, ".fill-{name}{{fill:{rgb};fill-opacity:{alpha}}}");
+            let _ = writeln!(css, ".stroke-{name}{{stroke:{rgb};stroke-opacity:{alpha}}}");
+        }
+        css
+    }
+}
+
+fn within<'de, D: Deserializer<'de>, const MIN: u16, const MAX: u16>(d: D) -> Result<f32, D::Error> {
+    let v = f32::deserialize(d)?;
+    let right = (f32::from(MIN)..=f32::from(MAX)).contains(&v);
+    if right { Ok(v) } else { Err(D::Error::custom(format!("{v} is not between {MIN} and {MAX}"))) }
+}
+
+fn offset<'de, D: Deserializer<'de>>(d: D) -> Result<[f32; 2], D::Error> {
+    let v = <[f32; 2]>::deserialize(d)?;
+    let right = v.iter().all(|v| v.abs() <= 4000.0);
+    if right { Ok(v) } else { Err(D::Error::custom("an offset is at most 4000 either way")) }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    const SKIN: &str = include_str!("../../../data/skin.toml");
+
+    #[test]
+    fn the_skin_we_ship_is_right_and_colours_the_icons() {
+        let skin = Skin::parse(SKIN).unwrap();
+        assert_eq!(skin.places.zoom_in, Some(Place::Rim(315f32.to_radians())));
+        assert!(skin.css().contains(".fill-ink{fill:#33261b;fill-opacity:1}"), "{}", skin.css());
+        // Whatever class an icon uses must be one the skin gives a colour, or it would come out black.
+        for file in std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/icons")).unwrap() {
+            let svg = std::fs::read_to_string(file.unwrap().path()).unwrap();
+            let classes: Vec<_> =
+                svg.split("class=\"").skip(1).flat_map(|s| s.split('"').next().unwrap().split(' ')).collect();
+            assert!(!classes.is_empty());
+            for class in classes {
+                assert!(skin.css().contains(&format!(".{class}{{")), "{class}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_mistake_names_its_line() {
+        let line_of = |start: &str| 1 + SKIN.lines().position(|l| l.starts_with(start)).unwrap();
+        // The line to change, what it becomes, and a word the error must have. An error in [zoom] as a whole names its head.
+        for (at, new, named, says) in [
+            ("size =", "size = 9000", "size =", "between"),
+            ("size =", "size = nan", "size =", "between"),
+            ("size =", "size = \"big\"", "size =", "string"),
+            ("size =", "size = ", "size =", ""),
+            ("size =", "sise = 200", "sise =", "sise"),
+            ("corner =", "corner = \"up\"", "corner =", "corner"),
+            ("shape =", "shape = \"star\"", "shape =", "star"),
+            ("offset =", "offset = [0, inf]", "offset =", "offset"),
+            ("zoom-in =", "zoom-in = true", "zoom-in =", "angle"),
+            ("lock =", "lock = \"rim\"", "lock =", "rim"),
+            ("start =", "start = 100", "[zoom]", "start"),
+            ("start =", "start = nan", "[zoom]", "start"),
+            ("ink =", "ink = \"#33261\"", "ink =", "#33261"),
+            ("ink =", "ink = \"#+3261b\"", "ink =", "colour"),
+        ] {
+            let i = line_of(at) - 1;
+            let bad: Vec<_> = SKIN.lines().enumerate().map(|(n, l)| if n == i { new } else { l }).collect();
+            let bad = bad.join("\n");
+            let line = 1 + bad.lines().position(|l| l.starts_with(named.trim_end())).unwrap();
+            let e = Skin::parse(&bad).unwrap_err();
+            assert!(e.starts_with(&format!("skin.toml, line {line}: ")) && e.contains(says), "{new}: {e}");
+            assert!(!e.contains('\n'), "{e}");
+        }
+    }
+
+    #[test]
+    fn colours_are_premultiplied_for_the_renderer() {
+        let c = |s: &str| Colour::try_from(s.to_string()).unwrap().premultiplied();
+        assert_eq!(c("#ff8000"), 0xFFFF_8000);
+        assert_eq!(c("#ff800080"), 0x8080_4000);
+        assert_eq!(c("#ffffff00"), 0);
+    }
+}

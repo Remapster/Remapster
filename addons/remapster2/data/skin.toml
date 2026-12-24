@@ -1,0 +1,38 @@
+# The look of the map. Sizes are pixels on a screen 1080 pixels high; they grow and shrink with the screen.
+
+[minimap]
+corner = "top-right"    # a corner, or the middle of an edge: top, right, bottom, left
+offset = [28, 28]       # away from that corner or edge; below 0 the map hangs over the edge of the screen
+size = 260
+shape = "circle"        # circle or square
+radius = 12             # how round the corners of a square are
+turns = true            # the map turns with you; false keeps north up
+
+# How many pixels one unit of the map takes. The whole map is 512 units wide and has 15 by 15 cells of 32 units.
+[zoom]
+min = 0.75
+max = 16
+start = 2.5
+
+[sizes]
+buttons = 30
+arrow = 30
+north = 30
+text = 13
+
+# An angle goes around the rim: 0 is the top, 90 the right. A name, such as "top-left" or "bottom", is a corner or an edge of
+# the square around the map. What is left out is not shown.
+[places]
+zoom-in = 315
+zoom-out = 45
+lock = 135
+position = 180
+
+# "#rrggbb", or "#rrggbbaa" to let the game shine through. The icons take them by class: fill-ink, stroke-gold and so on.
+[colours]
+paper = "#edd08e"       # the maps' own, for where the map ends or is not drawn yet
+button = "#f2dcab"
+ink = "#33261b"
+gold = "#dcb372"
+arrow = "#f0a63c"
+text = "#f4e3bd"
