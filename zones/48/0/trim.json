@@ -1,0 +1,60 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "walkways",
+   "why": "the squares with the raised walkways and the decks that cross over the gate tunnels",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, towers and tunnel vaults over the walkways and squares"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:42",
+      "0:43",
+      "0:44",
+      "0:92",
+      "0:93",
+      "0:154",
+      "0:155",
+      "0:624"
+     ],
+     "why": "the three towers of Chocobo Alley and Galeserpent Square, gold buildings on the game map; no floor inside"
+    }
+   ]
+  },
+  {
+   "name": "street",
+   "why": "the street floor, open under the decks and the bridge wall",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "decks, roofs and tunnel vaults over the street"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "roof_f1_h"
+     ],
+     "why": "stall awnings 3 yalm over the street, which the cut just spares"
+    }
+   ]
+  }
+ ]
+}

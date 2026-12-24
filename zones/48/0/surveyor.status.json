@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (walkways 1.000, street 0.997; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "The street trim shows all of level 0, which includes the raised walkways round the squares. The walkways trim adds the decks over the street: take the floor-L1 decks from it. Its dark strips between the squares are the vaults over the covered streets; their floor is in the street trim.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "west-tower-room",
+   "text": "The game map draws a gold tower where the walkways meet west of the Bastion. Both trims remove it, because people walk through its ground floor at 6 yalm; the white slits round that floor are its cut walls.",
+   "applies_to": {
+    "box": [
+     214,
+     214,
+     230,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gold-towers",
+   "text": "The two towers of Chocobo Alley, gold on the game map, stand in the walkways trim only. In the street trim their places are white holes with remains of walls: no floor there.",
+   "applies_to": {
+    "box": [
+     230,
+     290,
+     252,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gold-tower-galeserpent",
+   "text": "The tower of Galeserpent Square, gold on the game map, stands in the walkways trim only. In the street trim its place is a white hole: no floor there.",
+   "applies_to": {
+    "box": [
+     304,
+     294,
+     320,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "springserpent-roof",
+   "text": "The red shape in Springserpent Square, gold on the game map, is a cloth canopy on poles over a fountain, with open floor under it. It stands in the walkways trim. The street trim removes it to show the fountain, the floor and the channels under it; take its outline from the walkways trim.",
+   "applies_to": {
+    "box": [
+     226,
+     360,
+     248,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "awnings-and-carts",
+   "text": "The street trim removes the stall awnings and the tops of the carts, some of which the game map draws in Ulthalam Parade and Galeserpent Square. They hide street floor and stand whole in the walkways trim.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "unreached-patch",
+   "text": "The cover lists a patch at 18.4 yalm over the gate tunnel north of Galeserpent Square. The models have nothing there and the game map draws no bridge, so no trim keeps it.",
+   "applies_to": {
+    "box": [
+     301,
+     277,
+     306,
+     282
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "lines-by-trim",
+   "text": "The preview of the street trim has no wall lines along the way past the North Gate, the way to the Residential Area, and the inner bank of the moat. The walkways trim has them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   },
+   "outputs": {
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619"
+   }
+  }
+ ]
+}
