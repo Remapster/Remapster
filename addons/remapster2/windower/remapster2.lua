@@ -31,8 +31,11 @@ local zoning = false
 -- Windower keeps a key from the game only when it is bound. So each key is bound just while it does something here: `bound` has
 -- the key of each command.
 local bound = {}
+-- The key that went down last, while it is down. Of a key that is held, the game would see the rest of the press as soon as it is
+-- not bound any more: Escape would close the map and then clear the target. So unbinding waits for its release.
+local held
 local function bind(command, key)
-    if key == bound[command] then
+    if key == bound[command] or bound[command] and held then
         return
     end
     if bound[command] then
@@ -92,11 +95,21 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
     end
 end)
 
+local MODIFIERS = { [29] = true, [42] = true, [54] = true, [56] = true, [157] = true, [184] = true }
+windower.register_event('keyboard', function(code, down)
+    if down and not MODIFIERS[code] then
+        held = code
+    elseif code == held then
+        held = nil
+    end
+end)
+
 windower.register_event('addon command', function(...)
     native.command(table.concat({ ... }, ' '))
 end)
 
 windower.register_event('unload', function()
+    held = nil
     bind('full', nil)
     bind('close', nil)
     native.stop()

@@ -119,9 +119,20 @@ end
 sends('%!m', false, 'bind %!m rmap full')
 sends('%!m', true, 'bind %escape rmap close')
 sends('%!m', false, 'unbind %escape')
+-- A key that is bound stays so until it comes up, also when another one was lost before it.
+sends('%!m', true, 'bind %escape rmap close')
+events.keyboard(17, true)
+events.keyboard(56, true)
+events.keyboard(1, true)
+sends('%!m', false)
+events.keyboard(56, false)
+sends('%!m', false)
+events.keyboard(1, false)
+sends('%!m', false, 'unbind %escape')
 sends(nil, false, 'unbind %!m')
 sends('%^f5', true, 'bind %^f5 rmap full', 'bind %escape rmap close')
 sends('%!m', true, 'unbind %^f5', 'bind %!m rmap full')
+events.keyboard(1, true)
 sent = {}
 
 lines = { 'one', 'two' }
