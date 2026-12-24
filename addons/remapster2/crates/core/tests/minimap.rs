@@ -183,6 +183,9 @@ fn without_a_map_there_is_nothing_to_see_or_click() {
     assert!(hidden(&mut g, &now), "a damaged map");
     assert!(g.wanted.tiles.is_empty() && g.wanted.map.is_none());
     let mut g = ready();
+    g.core.done(Done::Index(Default::default()));
+    assert!(hidden(&mut g, &now), "a missing or damaged pack");
+    let mut g = ready();
     g.core.act(Action::Show(false));
     assert!(hidden(&mut g, &now), "switched off");
     g.core.act(Action::Show(true));
@@ -391,4 +394,33 @@ fn a_bad_number_does_no_lasting_harm() {
     }
     g.settle(&now);
     check(&g, &now, 0.0, false, ZOOM * 2.0);
+}
+
+#[test]
+fn every_tile_that_arrives_is_counted_also_one_that_is_dropped() {
+    let (mut g, now) = (Game::new(SKIN), snapshot(1, 0.0, 0.0, 0.0));
+    g.settle(&now);
+    let before = g.wanted.received;
+    assert!(before > 0 && g.core.wanted().is_none());
+    let key = TileKey { map: MapId { zone: 77, map: 0 }, level: 0, x: 0, y: 0 };
+    g.core.done(Done::Tile { key, pixels: Pixels::default() });
+    assert_eq!(g.core.wanted().unwrap().received, before + 1);
+    assert!(g.core.wanted().is_none());
+}
+
+#[test]
+fn a_picture_that_could_not_be_drawn_is_left_out() {
+    let (mut g, now) = (Game::new(SKIN), snapshot(1, 0.0, 0.0, 0.0));
+    g.settle(&now);
+    let whole = g.list.vertices.len();
+    g.renderer.lose_everything();
+    g.core.device_lost();
+    g.core.frame(g.clock, g.screen, &now, &mut g.list);
+    let request = g.core.wanted().unwrap();
+    let Some(Done::Art { version, sheet, mut places, mask, frame }) = g.worker.step(&request) else { panic!() };
+    places[0] = Place::default(); // zoom in
+    g.core.done(Done::Art { version, sheet, places, mask, frame });
+    g.wanted = request;
+    g.settle(&now);
+    assert_eq!(g.list.vertices.len(), whole - 6);
 }

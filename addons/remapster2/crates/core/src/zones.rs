@@ -13,11 +13,17 @@ pub struct Floor {
 impl Floor {
     /// A new zone counts at once. A new map in the same zone counts when a second snapshot says it too: the game gives a wrong
     /// number now and then for a moment.
-    pub fn see(&mut self, s: &Snapshot) {
+    ///
+    /// The game says 0 for map 0, but also when there is no floor within reach, as during a jump. When the pack has no
+    /// map 0 for the zone, it is taken for the second, and the map that is shown stays.
+    pub fn see(&mut self, s: &Snapshot, in_index: impl Fn(MapId) -> bool) {
+        let there = |map: Option<u8>| map.is_some_and(|map| in_index(MapId { zone: s.zone, map }));
         if self.zone != Some(s.zone) {
             *self = Self { zone: Some(s.zone), map: s.map, change: None };
         } else if s.map == self.map {
             self.change = None;
+        } else if s.map == Some(0) && !there(s.map) && there(self.map) {
+            // Says nothing about the floor, also nothing against a change that was seen once.
         } else {
             match self.change {
                 Some((map, first)) if map == s.map => {
@@ -49,8 +55,10 @@ pub const GRID: usize = 15;
 mod tests {
     use super::*;
 
+    /// Zone 20 has the maps 1 and 2 only, the others have every map.
     fn see(f: &mut Floor, number: u32, zone: u16, map: Option<u8>) -> Option<(u16, u8)> {
-        f.see(&Snapshot { number, zone, map, ..Default::default() });
+        let in_index = |m: MapId| m.zone != 20 || [1, 2].contains(&m.map);
+        f.see(&Snapshot { number, zone, map, ..Default::default() }, in_index);
         f.id().map(|m| (m.zone, m.map))
     }
 
@@ -70,6 +78,27 @@ mod tests {
         // No map is a change like any other.
         assert_eq!(see(&mut f, 8, 9, None), Some((9, 1)));
         assert_eq!(see(&mut f, 9, 9, None), None);
+    }
+
+    #[test]
+    fn a_jump_keeps_the_map_in_a_zone_without_a_map_0() {
+        let mut f = Floor::default();
+        see(&mut f, 1, 20, Some(1));
+        for n in 2..9 {
+            assert_eq!(see(&mut f, n, 20, Some(0)), Some((20, 1)));
+        }
+        // Down on another floor, with a second jump before it is seen again.
+        see(&mut f, 9, 20, Some(2));
+        see(&mut f, 10, 20, Some(0));
+        assert_eq!(see(&mut f, 11, 20, Some(2)), Some((20, 2)));
+        // A floor whose map is not drawn yet is a floor all the same.
+        see(&mut f, 12, 20, Some(3));
+        assert_eq!(see(&mut f, 13, 20, Some(3)), Some((20, 3)));
+        // Where there is a map 0, 0 means that one; and in a new zone nothing is shown yet that could stay.
+        see(&mut f, 14, 9, Some(1));
+        see(&mut f, 15, 9, Some(0));
+        assert_eq!(see(&mut f, 16, 9, Some(0)), Some((9, 0)));
+        assert_eq!(see(&mut f, 17, 20, Some(0)), Some((20, 0)));
     }
 
     #[test]

@@ -27,7 +27,7 @@ use state::{Action, Snapshot};
 use std::{collections::BTreeSet, sync::Arc};
 use tiles::{Look, Tiles};
 use view::{View, Zoom};
-use work::{ArtRequest, Done, MapId, Place, TileKey, Wanted};
+use work::{ArtRequest, Done, MapId, Place, Wanted};
 use zones::Floor;
 
 /// The sheet's size and where each picture is on it.
@@ -59,9 +59,10 @@ pub struct Core {
     /// The textures were lost since the last frame.
     lost: bool,
 
+    /// Tiles taken in, also those that were dropped.
     received: u64,
     /// What `wanted` and `hits` gave out last.
-    told: (u32, Option<MapId>, Vec<TileKey>),
+    told: Wanted,
     told_hits: Hits,
     hits: Hits,
 }
@@ -87,7 +88,7 @@ impl Core {
             tiles: Tiles::default(),
             lost: false,
             received: 0,
-            told: (0, None, Vec::new()),
+            told: Wanted::default(),
             told_hits: Hits::default(),
             hits: Hits::default(),
             skin,
@@ -165,9 +166,10 @@ impl Core {
         if !now.visible {
             return;
         }
-        self.floor.see(now);
+        let in_index = |id: MapId| self.index.zones.get(&id.zone)?.maps.get(&id.map);
+        self.floor.see(now, |id| in_index(id).is_some());
         let shown = self.floor.id().filter(|id| !self.broken.contains(id));
-        let map = shown.and_then(|id| Some((id, self.index.zones.get(&id.zone)?.maps.get(&id.map)?)));
+        let map = shown.and_then(|id| Some((id, in_index(id)?)));
         let (Some(layout), Some((id, map))) = (&self.layout, map) else {
             self.tiles.stop();
             return;
@@ -221,14 +223,16 @@ impl Core {
 
     /// What the tile thread should do, when that changed.
     pub fn wanted(&mut self) -> Option<Wanted> {
-        let map = self.tiles.map();
-        let (version, told_map, tiles) = &mut self.told;
-        if *version == self.art.version && *told_map == map && *tiles == self.tiles.wanted {
+        let (told, map) = (&mut self.told, self.tiles.map());
+        if told.art.version == self.art.version
+            && told.map == map
+            && told.tiles == self.tiles.wanted
+            && told.received == self.received
+        {
             return None;
         }
-        (*version, *told_map) = (self.art.version, map);
-        tiles.clone_from(&self.tiles.wanted);
-        Some(Wanted { art: self.art.clone(), map, tiles: tiles.clone(), received: self.received })
+        *told = Wanted { art: self.art.clone(), map, tiles: self.tiles.wanted.clone(), received: self.received };
+        Some(told.clone())
     }
 
     /// Where the buttons are, when that changed.
@@ -295,6 +299,9 @@ impl Pictures<'_> {
     }
 
     fn put(&mut self, p: Place, corners: [[f32; 2]; 4]) {
+        if p.w == 0 {
+            return; // could not be drawn
+        }
         let [w, h] = self.sheet.size;
         let part = Rect { x: p.x as f32 / w, y: p.y as f32 / h, w: p.w as f32 / w, h: p.h as f32 / h };
         quad(self.list, self.screen, corners, Paint { tex: Tex::Sheet, part, color: WHITE, mask: None });
