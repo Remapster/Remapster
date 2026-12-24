@@ -1,18 +1,21 @@
 import json
-C=["cartographer"];R=["cartographer","reviewer"]
+C=["cartographer"];R=["reviewer"];CR=C+R
 def e(i,f,t,b=None):
     d={"id":i,"for":f,"text":t}
-    if b: d["applies_to"]={"box":b}
+    if b:d["applies_to"]={"box":b}
     return d
-H=[
-e("three-levels",["cartographer","reviewer","decorator"],"gardens is the map as walked from above: the plaza (0), the quadrangle (-9), and the palace ground floor (-2) with rooms 438 to 441. gallery is the palace's upper floor (5 to 7.8), over that ground floor and reached by the stairs in the hall. embassies is the lower level (-9): the quadrangle again, rooms 431 to 436 with their back passages, and the underpass."),
-e("embassies-under-paving",R,"Rooms 431 to 436 lie 9 yalms under flat garden paving. In gardens and gallery the tracer still gives lines along these rooms' walls; they are not walls of the plaza. Take the rooms' outlines from embassies.",[221,263,291,326]),
-e("underpass",R,"The way from the quadrangle to the eastern stairs and the Mog House lifts runs under the plaza here. The floor below shows only in embassies; gardens shows the plaza over it.",[275,293,286,302.5]),
-e("behind-counters",R,"Behind the counters of rooms 431, 433 and 435 the walkable data has a strip of floor, but it lies on the black stand-in box round the room and the room's model has nothing there. It is marked notfloor, and the picture is empty there. The same boxes reach a little past the room walls, so a thin rim round the rooms is empty too. Draw each room as its model shows it."),
-e("room-431-share",R,"Room 431 is 94% visible. The rest is the empty rim of the stand-in box along its walls and two hanging lamps. No part of the room is hidden by a roof.",[252,310,268,326]),
-e("embassies-leftovers",C,"In embassies the picture also holds undersides of paving, bases of the palace and cut wall rings outside the target: the slabs at (266-300, 253-275), the dark base at (245-268, 192-222), and everything north of y 250. They are not floor of this layer. Follow gardens there.",[180,130,310,275]),
-e("gallery-context",C,"In gallery only the palace's upper floor is the subject: the hall gallery round the stairs, the audience room to the north, and the balcony to the south. The rest is there for context, with roofs and trees still on, and belongs to gardens.",[235,170,277,240]),
-e("stair-head",C,"The pale stub with slanting ends at the head of the palace stairs in gardens is the underside of the gallery landing (4), not a wall.",[251,203,261,208]),
-e("removed-from-game-map",["reviewer"],"Shapes the game's map draws that the trim takes away in gardens: the upper part of the oval ring wall round the palace (it crosses the walk north and south; its lower part still shows the oval, with gaps at both ways through), the roof of the palace's north block, the roof over the auction counter, the entrance tower's roof in the south and the roof over the Mog House lifts. Each hid floor or the inside of the building. The outer ring, the arc and the free-standing towers are kept."),
-e("trees-removed",["cartographer","decorator"],"The garden trees are dropped in gardens so that the planted beds show; small shrubs remain. gallery still shows the trees.")]
-json.dump(H,open('out/handoff.json','w'),indent=1)
+h=[
+e("two-trims",CR,"plaza is the main picture: the plaza at 0, its courts at -9, the audience hall's upper floor at 5 and the palace. below shows what lies under it: the six embassy rooms at -9 and the hall's lower floor at -2. Outside those places both trims show the same ground. White gaps round the embassy rooms in below are where the plaza was cut, not holes in the street."),
+e("sunk-embassies",CR,"Rooms 431 to 436 and the three back passages between them lie about 9 yalms under the flat plaza. Take their outlines from below; their walls are no walls on the plaza. The plaza wall lines show some of their edges.",[221,263,291,326]),
+e("way-under-bridge",CR,"The plaza crosses a walkway here as an arched bridge (top 0 to 2.6). The way under it, at -9, joins the sunk court to the lift side in the east. below shows it.",[276,294,286,302]),
+e("hall-two-floors",CR,"The audience hall has a gallery and throne room at 5 to 8 (plaza) over a floor at -2 (below). The way to the palace runs under the throne room.",[243,176,269,236]),
+e("black-boxes",CR,"Black boxes (meshes dammy_01 to dammy_11) stood round the rooms and hid their floors; they are dropped. Three strips of about 30 to 39 square map units beside rooms 431, 433 and 435 had only such a box as floor. The cover lists them as shown nowhere: at (1046,1295), (894,1194) and (1156,1130) px. They lie outside the drawn walls of the rooms: draw no floor there."),
+e("room-431-433-door",CR,"Rooms 431 (94%) and 433 (94%) are not fully visible, mainly because the low arch of the entrance covers the floor at the door. The room goes on to its door.",[223,289,268,324]),
+e("ring-over-ways",CR,"The game map draws the oval ring round the hall whole. The trims cut it where it passes over the way at the north (v 176 to 186) and south (v 229 to 239), and cut its top deck, as floor lies under it. Its sides stand.",[216,174,296,240]),
+e("palace-roof",R,"The roofs of the palace, the hall and rooms 438 and 439 are removed, as floor lies under them. The game map fills the palace and those two rooms with gold.",[225,138,288,212]),
+e("exit-hall-roof",CR,"The roof over the exit to Upper Jeuno is removed because floor lies under it. Its outer edge stands, as the game map draws the box.",[247,336,266,357]),
+e("auction-roof",R,"The auction house roof is removed: it covers the counter and the floor.",[186,247,204,278]),
+e("trees",CR,"Trees and shrubs are dropped so that the planted beds show. The beds are planters."),
+e("kept-scenery",CR,"The outer ring, the arc and the free-standing platforms are kept whole, as the game map draws them. Nobody walks on them. In the wall preview of plaza some of them have few or no lines: take their outline from the picture."),
+]
+json.dump(h,open('out/handoff.json','w'),indent=1)

@@ -1,16 +1,16 @@
-# Review 2, map 235/0
+# Review r0 of 235/0, Bastok Markets
 
-All six findings of review 1 are fixed. One new low finding, on the Firewater Circle label.
+All 89 cells looked at. Both editor remarks are followed.
 
-Unsure of:
+Findings: one medium for compose (the fade at the Bastok Mines exit), five low ones: Sororo's leader, the Kulatz Bridge label, the music shop's leader, the doubled outline of the round shops, and F044, opened again.
 
-- Firewater Circle: the decorator is right that my south strip was too low (about 22 px). The new place is clear of lines but on another street. I asked only for a longer leader, not for another move.
-- West Gate cliff: its shape follows the game's map. The data shows the cliff only as a thin line, so it cannot confirm each bend.
-- Port Bastok road: handoff port-bastok-road-long still asks to cut it at y 440. I leave it: the brief asks for the whole length, and it fades at its end.
+What the tools flag and I hold to be right:
+- The 14 doors without a line: all rooms are gold buildings (R-06).
+- The loose wall ends: sides of stairs, and four free walls on Gold Street that the game map draws.
+- The drops with no line: mostly roofs, wall tops and shop ledges, which are no floor.
 
-Reports looked at and found fine:
-
-- reach: the same islands as in review 1 (fountain, closed shop ends, chimney feet, raised block, auction house body, an upper shop room whose door is open).
-- lint: the three new loose ends (wall-23, wall-25, wall-26) stop at the South Gustaberg road on purpose. The rest are stair sides and parapets; the two gaps are the doors _6j9 and _6jb.
-- drops: awnings, trees and roofs in the layer upper-shops, not floor.
-- leaders: Brunhilde's crosses the upper room of its own shop, as its handoff says; those of the Goldsmiths and Carmelide touch a wall's corner only.
+What I am unsure of:
+- Goldsmiths' Guild has the small, faint door type, while all other shops have the building type. I see no room for a larger one between the Residential Area label and the shore. The editors may want it elsewhere.
+- The four free walls on Gold Street end square. W-10 wants a point on an end in the open, full width at an opening. I read them as the sides of openings.
+- The paved strip round the back of the auction house is floor in the data, but low parapets near (634,950) and (648,1148) close it off. Nothing on the map shows that people cannot walk there.
+- The game map's bank line runs on east of the river's south-east corner. I left it out of the findings, as it has land on both sides.

@@ -4,7 +4,7 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "coordinator",
    "at": "2026-12-23",
    "why": "after the decorator",
@@ -14,10 +14,42 @@
      "round": 0,
      "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "b7658b86e92cdb528db2e8077d3a74b6950c5ad4",
-      "drawing.svg": "eeb071b72958a5c0da0fee0e504dc55463a4d83f",
-      "labels.json": "4e943aa95daf625fed78cec485d1300fee42cec7",
-      "map.svg": "4fbc17b8e305fe1354827a38486b300888edc955"
+      "decor.svg": "59e5205698a6a384f2c72bfa5e142ba995e671ed",
+      "drawing.svg": "24612074c5ead17de2039e124695b60e3c5a0aab",
+      "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff",
+      "map.svg": "e61fd7f0adbd521b746d09339883d1ca63ab3c34"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-8/a4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "Rooms under the terraces are drawn solid, as walls across the terraces"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "52854575068b9aef5c29460cd0084f319e08dd7c",
+      "drawing.svg": "be547a02eec2e8e5d4dec4b185950d3bc5963291",
+      "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff",
+      "map.svg": "6618398b90e7c111ee3f43470f79ef3adc1b4ae8"
      },
      "sent_back": false,
      "findings": [],
@@ -26,28 +58,28 @@
    ],
    "end": {
     "at": "2026-12-23",
-    "how": "r0: no open medium+",
+    "how": "r1: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
-      "frame.json": "25960d2c70bd38b254183f2552cd2c47cae73b8e",
+      "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
       "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
      },
      "cartographer": {
       "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
       "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
-      "frame.json": "25960d2c70bd38b254183f2552cd2c47cae73b8e",
-      "trim.json": "8f7c9a39657557cfc0130f1f924daade34c89ffe",
+      "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+      "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
       "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
      },
      "decorator": {
-      "drawing.svg": "eeb071b72958a5c0da0fee0e504dc55463a4d83f",
+      "drawing.svg": "be547a02eec2e8e5d4dec4b185950d3bc5963291",
       "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
       "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
-      "frame.json": "25960d2c70bd38b254183f2552cd2c47cae73b8e",
-      "trim.json": "8f7c9a39657557cfc0130f1f924daade34c89ffe",
+      "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+      "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
       "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
      }
     }
@@ -58,17 +90,22 @@
   {
    "by": "coordinator",
    "at": "2026-12-23",
-   "what": "loop 1 started: after the decorator"
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 r0: open for the roles: none"
+   "what": "loop 2 r0: open for the roles: 1 high, sent back from the cartographer"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 completed: r0: no open medium+"
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

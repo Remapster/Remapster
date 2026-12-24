@@ -1,355 +1,369 @@
 {
-  "labels": [
-    {
-      "anchor": {
-        "map": [
-          831.4,
-          515.8
-        ]
-      },
-      "arrow": {
-        "angle": 270.0,
-        "gap": 128,
-        "length": 66
-      },
-      "id": "exit.zone_line:z6m0",
-      "label": {
-        "align": "left",
-        "offset": [
-          60,
-          -132
-        ],
-        "text": "West Sarutabaruta",
-        "valign": "middle",
-        "wrap": 320
-      },
-      "link": {
-        "zone": 115
-      },
-      "note": "exits.json: the exit label compose generates (rid:z6m0>z371); gamemap: printed at (1040, 395), right of the arrow",
-      "style": "label.exit.field",
-      "type": "exit"
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     831.4,
+     515.8
+    ]
+   },
+   "arrow": {
+    "angle": 270.0,
+    "gap": 62,
+    "length": 80
+   },
+   "id": "exit.zone_line:z6m0",
+   "label": {
+    "align": "left",
+    "offset": [
+     42,
+     -136
+    ],
+    "text": "West Sarutabaruta",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 115
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6m0>z371)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1601,
+     1191
+    ]
+   },
+   "arrow": {
+    "angle": 70.0,
+    "gap": 10,
+    "length": 60
+   },
+   "id": "exit.zone_line:z6m4",
+   "label": {
+    "align": "left",
+    "offset": [
+     40,
+     -39
+    ],
+    "text": "Windurst Walls",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 239
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6m4>z6n1)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1471.76,
+     1517.08
+    ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 8,
+    "length": 56
+   },
+   "id": "exit.residential:zmr6",
+   "label": {
+    "align": "left",
+    "offset": [
+     36,
+     33
+    ],
+    "text": {
+     "key": "exit.residential"
     },
-    {
-      "anchor": {
-        "map": [
-          1472.36,
-          1118.84
-        ]
-      },
-      "arrow": {
-        "angle": 0.0,
-        "gap": 92,
-        "length": 84
-      },
-      "id": "exit.zone_line:z6m4",
-      "label": {
-        "align": "left",
-        "offset": [
-          192,
-          33
-        ],
-        "text": "Windurst Walls",
-        "valign": "middle",
-        "wrap": 320
-      },
-      "link": {
-        "zone": 239
-      },
-      "note": "exits.json: the exit label compose generates (rid:z6m4>z6n1); gamemap: printed at (1700, 1228); moved up to stay between the grid lines y=1088 and y=1216, beside the arrow",
-      "style": "label.exit.city",
-      "type": "exit"
-    },
-    {
-      "anchor": {
-        "map": [
-          1471.76,
-          1517.08
-        ]
-      },
-      "arrow": {
-        "angle": 90.0,
-        "gap": 92,
-        "length": 84
-      },
-      "id": "exit.residential:zmr6",
-      "label": {
-        "align": "left",
-        "offset": [
-          68,
-          147
-        ],
-        "text": {
-          "key": "exit.residential"
-        },
-        "valign": "middle",
-        "wrap": 320
-      },
-      "note": "exits.json: the exit label compose generates (rid:zmr6); gamemap: printed at (1595, 1630), right of the arrow; moved down to sit between the grid lines y=1600 and y=1728",
-      "style": "label.exit.residential",
-      "type": "exit"
-    },
-    {
-      "id": "shop.catalyst",
-      "type": "building",
-      "room": 383,
-      "anchor": {
-        "map": [
-          1001,
-          1094
-        ]
-      },
-      "label": {
-        "text": "Ensasa's Catalyst Shop",
-        "offset": [
-          21,
-          -472.4
-        ],
-        "align": "center",
-        "wrap": 240
-      },
-      "note": "gamemap: printed at (980, 684), across the grid line y=704 and the floor edge at y 672; moved up into the row above, wholly above y 664 (F004)",
-      "leader": {
-        "points": [
-          [
-            59,
-            -59
-          ],
-          [
-            59,
-            -432
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "optistery",
-      "type": "building",
-      "room": 395,
-      "anchor": {
-        "map": [
-          776,
-          960
-        ]
-      },
-      "label": {
-        "text": "Optistery",
-        "offset": [
-          -256,
-          -111.5
-        ],
-        "align": "center"
-      },
-      "note": "gamemap: printed at (520, 825), across the grid line y=832; moved down into the row below. The leader must cross the pond to reach the building, as on the game map",
-      "leader": {
-        "points": [],
-        "shape": "elbow",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "guild.culinarians",
-      "type": "building",
-      "room": 380,
-      "anchor": {
-        "map": [
-          565,
-          1105
-        ]
-      },
-      "label": {
-        "text": "Culinarians' Guild",
-        "offset": [
-          -301,
-          -103
-        ],
-        "align": "center"
-      },
-      "note": "gamemap: printed at (264, 1002)",
-      "leader": {
-        "points": [],
-        "shape": "elbow",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "tavern",
-      "type": "building",
-      "room": 384,
-      "anchor": {
-        "map": [
-          745,
-          1230
-        ]
-      },
-      "label": {
-        "text": "Timbre Timbers Tavern",
-        "offset": [
-          -485,
-          -56
-        ],
-        "align": "center",
-        "wrap": 260
-      },
-      "note": "gamemap: printed at (260, 1180); moved up off the grid line y=1216. The leader crosses the pond and the boardwalk, as on the game map",
-      "leader": {
-        "points": [
-          [
-            -100,
-            -53
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "hostelry",
-      "type": "building",
-      "room": 385,
-      "anchor": {
-        "map": [
-          727,
-          1322
-        ]
-      },
-      "label": {
-        "text": "Rarab Tail Hostelry",
-        "offset": [
-          -527,
-          64
-        ],
-        "align": "center",
-        "wrap": 240
-      },
-      "note": "gamemap: printed at (200, 1360), across the grid line y=1344; moved down into the row below. The leader crosses the pond, as on the game map",
-      "leader": {
-        "points": [
-          [
-            -37,
-            64
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "court.huntsmans",
-      "type": "region",
-      "anchor": {
-        "map": [
-          840,
-          1075
-        ]
-      },
-      "label": {
-        "text": "Huntsman's Court",
-        "offset": [
-          23,
-          -22
-        ],
-        "align": "center",
-        "wrap": 200
-      },
-      "note": "gamemap: printed at (845, 1078), where it crosses the court's walls and the grid line y=1088; moved up into the court, one size smaller (region) to fit"
-    },
-    {
-      "id": "gate.odins",
-      "type": "place",
-      "anchor": {
-        "map": [
-          830,
-          565
-        ]
-      },
-      "label": {
-        "text": "Odin's Gate",
-        "offset": [
-          -116,
-          43.6
-        ],
-        "align": "center",
-        "wrap": 120
-      },
-      "note": "gamemap: printed at (678, 578), across the grid line y=576; moved down into the row below, beside the gate"
-    },
-    {
-      "id": "hostel.acolyte",
-      "type": "region",
-      "anchor": {
-        "map": [
-          1450,
-          575
-        ]
-      },
-      "label": {
-        "text": "Acolyte Hostel",
-        "offset": [
-          -48,
-          60
-        ],
-        "align": "center",
-        "wrap": 119
-      },
-      "note": "gamemap: printed at (1545, 565), across the hostel blocks and their walls; moved into the yard just south of them, one size smaller (region) to fit between the walls"
-    },
-    {
-      "id": "aurastery",
-      "type": "building",
-      "room": 399,
-      "anchor": {
-        "map": [
-          1495,
-          790
-        ]
-      },
-      "label": {
-        "text": "Aurastery",
-        "offset": [
-          311,
-          -140
-        ],
-        "align": "center"
-      },
-      "note": "gamemap: printed at (1806, 688), across the grid line y=704; moved up into the middle of its row. The leader crosses the pond and the inner pool square at right angles, as the game map leads it across the pond",
-      "leader": {
-        "points": [
-          [
-            105,
-            0
-          ],
-          [
-            105,
-            -140
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      }
-    },
-    {
-      "id": "river.blacktea",
-      "type": "water_name",
-      "anchor": {
-        "map": [
-          1280,
-          1300
-        ]
-      },
-      "label": {
-        "text": "Blacktea River",
-        "offset": [
-          -82,
-          20
-        ],
-        "align": "center",
-        "rotate": 90
-      },
-      "note": "gamemap: printed at (1340, 1760), south of the drawn floor where no water is drawn; moved up beside the river ponds it names"
-    }
-  ],
-  "units": "px"
+    "valign": "middle",
+    "wrap": 320
+   },
+   "note": "exits.json: the exit label compose generates (rid:zmr6)",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "place.odins-gate",
+   "type": "place",
+   "anchor": {
+    "map": [
+     824,
+     600
+    ]
+   },
+   "label": {
+    "text": "Odin's Gate",
+    "offset": [
+     -74,
+     40
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (676, 578); one line, to stay between the grid lines"
+  },
+  {
+   "id": "shop.ensasa",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1008,
+     1097
+    ]
+   },
+   "label": {
+    "text": "Ensasa's Catalyst Shop",
+    "offset": [
+     -108,
+     -460
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 260
+   },
+   "note": "gamemap: printed at (1010, 682)",
+   "leader": {
+    "points": [
+     [
+      50,
+      -47
+     ],
+     [
+      50,
+      -420
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "building.optistery",
+   "type": "building",
+   "anchor": {
+    "map": [
+     779,
+     945
+    ]
+   },
+   "label": {
+    "text": "Optistery",
+    "offset": [
+     -150,
+     -136
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (520, 822)",
+   "leader": {
+    "points": [
+     [
+      -116,
+      -136
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.culinarians",
+   "type": "building",
+   "anchor": {
+    "map": [
+     626,
+     1084
+    ]
+   },
+   "label": {
+    "text": "Culinarians' Guild",
+    "offset": [
+     -156,
+     -62
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (275, 1004)",
+   "leader": {
+    "points": [
+     [
+      -62,
+      -62
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.tavern",
+   "type": "building",
+   "anchor": {
+    "map": [
+     735,
+     1226
+    ]
+   },
+   "label": {
+    "text": "Timbre Timbers Tavern",
+    "offset": [
+     -235,
+     -42
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (250, 1182)",
+   "leader": {
+    "points": [
+     [
+      -130,
+      -42
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.hostelry",
+   "type": "building",
+   "anchor": {
+    "map": [
+     695,
+     1312
+    ]
+   },
+   "label": {
+    "text": "Rarab Tail Hostelry",
+    "offset": [
+     -200,
+     90
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (220, 1368)",
+   "leader": {
+    "points": [
+     [
+      -90,
+      90
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "place.court",
+   "type": "place",
+   "anchor": {
+    "map": [
+     772,
+     1048
+    ]
+   },
+   "label": {
+    "text": "Huntsman's Court",
+    "offset": [
+     -272,
+     -136
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (838, 1075); moved west with a leader, clear of the circle in the court",
+   "leader": {
+    "points": [
+     [
+      -136,
+      -136
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "building.aurastery",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1492,
+     760
+    ]
+   },
+   "label": {
+    "text": "Aurastery",
+    "offset": [
+     203,
+     -77
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1790, 683)",
+   "leader": {
+    "points": [
+     [
+      114,
+      -77
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "building.hostel",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1495,
+     565
+    ]
+   },
+   "label": {
+    "text": "Acolyte Hostel",
+    "offset": [
+     80,
+     -30
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1545, 568); moved east, off the two gold buildings"
+  },
+  {
+   "id": "water.blacktea",
+   "type": "water_name",
+   "anchor": {
+    "map": [
+     1352,
+     1645
+    ]
+   },
+   "label": {
+    "text": "Blacktea River",
+    "offset": [
+     -10,
+     60
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1400, 1765); one line"
+  }
+ ],
+ "units": "px"
 }

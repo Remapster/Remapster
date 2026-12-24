@@ -8,12 +8,30 @@
    "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "bef733ad1524ddccea4f265e3edf5c9d6af86ad0",
-    "edges.geojson": "e47365c565b61b58395e095c726edc267fe361b6",
+    "drawing.svg": "34ebb3183565e4f07e13ffe4829d81c595384ba4",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
     "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
-    "frame.json": "8147007edeb4c9c7c28091019c3711f2fdd24b18",
-    "trim.json": "c0717b5f57125e593a879a94cfdecd7357bdc552",
-    "walkable.geojson": "62b3f80718e3e677778300bcbe22251b30f1e9bc"
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c1249aab6b991ce51f2b510ba63294e9989b14ae",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
    }
   },
   {
@@ -24,14 +42,14 @@
  ],
  "handoff": [
   {
-   "id": "trees-fewer",
-   "text": "About 80 trees stand where the game map draws about 135. The stencil is larger than the game map's tree, so in narrow places some are moved by up to 56 px or left out: north of the lake, the way to Batallia Downs, the south valleys. They are drawn at 90 % of their size.",
+   "id": "exit-spelling",
+   "text": "The exit labels to zone 2 read Carpenters' Landing, as the game map prints it twice. exits.json has Carpenter's Landing. The other maps should use the same spelling.",
    "applies_to": {
     "box": [
-     640,
-     530,
-     1550,
-     1560
+     415,
+     486,
+     1682,
+     1084
     ]
    },
    "for": [
@@ -42,14 +60,33 @@
    "at": "2026-12-23"
   },
   {
-   "id": "trail-from-texture",
-   "text": "The trail follows the dark road in the texture, which lies up to about 20 px off the game map's trail. It stops at the river crossing, which stays plain floor.",
+   "id": "la-theine-direction",
+   "text": "The arrow to La Theine Plateau points west (180), as on the game map. The exit data says 0 (east), which would lay it over the floor.",
    "applies_to": {
     "box": [
-     660,
-     585,
-     1465,
-     1365
+     232,
+     1330,
+     580,
+     1447
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-arrows",
+   "text": "The arrow to the eastern Carpenters' Landing starts just beside the end of its tunnel and points more to the east than the tunnel runs, as on the game map: straight on it would hit the hills and the label Outpost.",
+   "applies_to": {
+    "box": [
+     1350,
+     1025,
+     1682,
+     1084
     ]
    },
    "for": [
@@ -60,14 +97,33 @@
    "at": "2026-12-23"
   },
   {
-   "id": "lake-rocks-drawn",
-   "text": "One rock stencil lies on each of the three rows of fallen rocks beside the lake, over the wall line, to show what closes the land. The game map draws none.",
+   "id": "log-bridges",
+   "text": "Each short brown bar over a gap in the river is a fallen log people cross on, placed from the texture. At (1041,1305), (1071,1209), (1223,1264), (1265,1452) and (1041,1498) rocks or a bank of earth fill the river bed instead, so the gap stays plain floor. The second log at (1187,1200) is left out, as the drawing has no opening there.",
    "applies_to": {
     "box": [
-     905,
-     600,
-     1150,
-     715
+     1000,
+     745,
+     1280,
+     1565
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "davoi-and-tomb",
+   "text": "The game map does not print Davoi or King Ranperre's Tomb. Both names come from exits.json.",
+   "applies_to": {
+    "box": [
+     680,
+     450,
+     967,
+     1725
     ]
    },
    "for": [
@@ -78,14 +134,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "outpost-gold",
-   "text": "The outpost house is filled gold because the game map fills it (in red). It lies exactly on wall-900 on purpose. The watchtower is left out: the game map does not draw it.",
+   "id": "spore-hollow-label",
+   "text": "The game map prints Spore Hollow across two walls. It now stands between the hills just north of the hollow, in the next smaller type, which is the largest that fits there.",
    "applies_to": {
     "box": [
-     1092,
-     1024,
-     1120,
-     1052
+     1312,
+     750,
+     1455,
+     790
     ]
    },
    "for": [
@@ -96,50 +152,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "exits-not-on-game-map",
-   "text": "King Ranperre's Tomb and Davoi are exits in the data that the game map does not name. The game map prints Carpenters' Landing; the label keeps the data's spelling, Carpenter's Landing.",
+   "id": "tree-count",
+   "text": "The game map has about 120 small trees. The stencil is twice as large, so about half of them are drawn, in the same groups; none stands on the trail or in the water.",
    "applies_to": {
     "box": [
-     560,
-     440,
-     930,
-     1730
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "labels-moved",
-   "text": "Lake Mechieume and Maiden's Spring stand beside their water without a leader, after the world guide; the game map prints them further out, with one. Spore Hollow is moved right, off the walls. Outpost is one type smaller than a place.",
-   "applies_to": {
-    "box": [
-     420,
-     500,
-     1620,
-     1090
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "faint-lines-north-shore",
-   "text": "Faint straight lines in the shading cross the land north of the lake. They come from compose, not from the decor.",
-   "applies_to": {
-    "box": [
-     916,
-     540,
-     1145,
-     650
+     576,
+     529,
+     1547,
+     1562
     ]
    },
    "for": [
@@ -156,16 +176,33 @@
    "at": "2026-12-23",
    "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "bef733ad1524ddccea4f265e3edf5c9d6af86ad0",
-    "edges.geojson": "e47365c565b61b58395e095c726edc267fe361b6",
+    "drawing.svg": "34ebb3183565e4f07e13ffe4829d81c595384ba4",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
     "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
-    "frame.json": "8147007edeb4c9c7c28091019c3711f2fdd24b18",
-    "trim.json": "c0717b5f57125e593a879a94cfdecd7357bdc552",
-    "walkable.geojson": "62b3f80718e3e677778300bcbe22251b30f1e9bc"
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
    },
    "outputs": {
-    "decor.svg": "d9efbb4d144869ea669230d037f583bc91d83b73",
-    "labels.json": "aa316343c332d7bb9417aecf32d514142dbeb8dc"
+    "decor.svg": "36a7b7553b172be1592b039a3d21cefc25993995",
+    "labels.json": "5fde6319d4000804b847e7316a661977854e3295"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c1249aab6b991ce51f2b510ba63294e9989b14ae",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "decor.svg": "36a7b7553b172be1592b039a3d21cefc25993995",
+    "labels.json": "98d5e645bd5222481cfaa5333a5d49579d1d1bba"
    }
   }
  ]

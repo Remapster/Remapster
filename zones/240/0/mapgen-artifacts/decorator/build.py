@@ -1,78 +1,79 @@
-import re,xml.etree.ElementTree as ET
-from shapely.geometry import *
-from shapely.ops import unary_union,polygonize
-t=ET.parse('drawing.svg');W=[];F=[]
-def subs(d):
-    out=[]
-    for s in re.split('(?=M)',d):
-        n=[float(v) for v in re.findall(r'-?[\d.]+',s)]
-        if n:
-            p=list(zip(n[::2],n[1::2])); out.append(p+[p[0]] if 'Z' in s else p)
-    return out
-P={}
-for e in t.iter():
-    d=e.get('d'); 
-    if not d: continue
-    P[e.get('id')]=subs(d); l=e.get('data-layer')
-    if l=='walls' and e.get('id') not in('wall-12','wall-t45181','wall-13','wall-14','wall-28','wall-29'): W+=[LineString(s) for s in subs(d)]
-    if e.get('id').startswith('floor') and l!='interiors':
-        r=[Polygon(s) for s in subs(d)]; g=r[0]
-        for x in r[1:]: g=g.symmetric_difference(x)
-        F.append(g)
-floor=unary_union(F)
-extra=[[(1984,882),(1984,1549)],[(1805,1983),(1805,1984),(420,1984),(420,1900),(450,1800),(440,1700),(400,1620),(350,1590),(341,1576)],[(1693,988),(1706,974)],[(1248,192),(1312,192)],[(1114,758),(1190,758)],[(1584,733),(1598,731)],[(269,885),(333,886)]]
-net=unary_union(W+[LineString(x) for x in extra]+[floor.boundary])
-faces=[f for f in polygonize(net)]
-seeds={'blacktea-river':[(1150,500),(1152,700)],'orastery':[(510,930),(690,930)],'shores':[(1000,1500),(1690,742),(905,950),(1150,900),(1500,900),(466,890)]}
-def ring(c): return 'M'+' L'.join(f'{x:g},{y:g}' for x,y in list(c)[:-1])+' Z'
-res=[]
-for a,ss in seeds.items():
-    g=unary_union([f for f in faces if any(f.contains(Point(s)) for s in ss)]).difference(floor)
-    for s in ss: print(a,s,g.contains(Point(s)))
-    g=g.buffer(0); print(a,g.area,g.bounds)
-    d=' '.join(' '.join(ring(r.coords) for r in [q.exterior,*q.interiors]) for q in getattr(g,'geoms',[g]) if q.area>4)
-    i={'blacktea-river':'water.river','orastery':'water.basins','shores':'water.bay'}[a]
-    res.append((a,f'<path id="{i}" data-layer="water" class="rm-f-water_city" fill-rule="evenodd" d="{d}"/>'))
-L='data-layer="landmarks"';G='rm-f-building';S='rm-s-building'
-LW=unary_union(W).buffer(1.5,cap_style=2,join_style=2)
-def add(a,i,c,d,l='landmarks',tag=None):
-    if i.endswith('.fill'):
-        g=Polygon(subs(d)[0]).buffer(0).difference(LW)
-        d=' '.join(' '.join(ring([(round(x,1),round(y,1)) for x,y in r.coords]) for r in [q.exterior,*q.interiors]) for q in getattr(g,'geoms',[g]) if q.area>8)
-        c+='" fill-rule="evenodd'
-    res.append((a,f'<path id="{i}" data-layer="{l}" class="{c}" d="{d}"/>'))
-def pd(i,k=0): return 'M'+' L'.join(f'{x:g},{y:g}' for x,y in P[i][k])
-add('warehouse-3','warehouse3.fill',G,'M407,753 L455,753 L455,837 L407,837 Z')
-add('warehouse-3','warehouse3.porch',S,'M424,838 L424,847 L438,847 L438,838')
-for n,x in((1,838),(2,896)):
-    add('warehouses',f'warehouse{n}.fill',G,f'M{x},627 L{x+51 if n==1 else x+50},627 L{x+51 if n==1 else x+50},715 L{x},715 Z')
-    add('warehouses',f'warehouse{n}.porch',S,f'M{x+18},716 L{x+18},725 L{x+32},725 L{x+32},716')
-add('consulate','consulate.fill',G,pd('wall-t383f3')+' Z')
-add('consulate','consulate.roof','rm-s-detail','M690,651 L718,679 L689,706 L662,680 Z')
-add('orastery','orastery.fill',G,'M548,858 L559,858 L559,818 L574,817 L578,805 L588,795 L602,792 L615,795 L625,805 L629,817 L644,818 L644,858 L656,858 L656,903 L653,922 L647,935 L639,946 L628,955 L615,960 L602,962 L588,960 L575,955 L564,946 L556,935 L551,922 L548,903 Z')
-res.append(('orastery',f'<circle id="orastery.tower" {L} class="{S}" cx="602" cy="865" r="22"/>'))
-from shapely.ops import substring
-dash=[]
-for q in P['wall-t3dbee']:
-    ln=LineString(q); n=max(1,round((ln.length-7)/12)); st=(ln.length-7)/n
-    dash+=[substring(ln,k*st,k*st+7) for k in range(n+1)]
-add('orastery','orastery.hall-wall','rm-s-decoration',' '.join('M'+' L'.join(f'{x:.1f},{y:.1f}' for x,y in z.coords) for z in dash))
-add('orastery','orastery.hall-passage','rm-s-detail','M641,892 L641,904 L627,906 L627,914 L620,927 L608,934 L608,949 L605,949 M598,949 L596,949 L596,934 L584,927 L577,914 L576,906 L562,904 L562,892')
-def hull(area,n,o,bow,cabin):
-    q=[p for p in P[o][0]]
-    add(area,f'{n}.fill',G,'M'+' L'.join(f'{x:g},{y:g}' for x,y in q)+' Z')
-    add(area,f'{n}.cabin','rm-s-detail',cabin); add(area,f'{n}.spars','rm-s-decoration',bow)
-hull('fishermens-guild','ship.guild','wall-teecb2','M416,1072 L416,1106 M416,951 L416,940','M402,982 L402,975 C402,957 430,957 430,975 L430,1035 C430,1057 402,1057 402,1035 L402,1000')
-for n,o,y in(('kususu','wall-t8f550',955),('hohbiba','wall-tf1cfb',1083)):
-    hull('ship-pier','ship.'+n,o,f'M1098,{y} L1138,{y} M978,{y} L967,{y}',f'M1008,{y+13} C980,{y+12} 980,{y-14} 1008,{y-14} L1048,{y-14} C1078,{y-12} 1078,{y+12} 1048,{y+13} L1025,{y+13}')
-hull('ship-pier','ship.guruna','wall-tb2084','M937,1221 L897,1221 M1057,1221 L1068,1221','M1010,1209 L986,1209 C957,1211 957,1233 986,1235 L1027,1235 C1053,1234 1053,1210 1027,1209')
-add('air-travel-agency','agency.fill',G,'M1587,842 L1608,821 L1612,811 L1619,804 L1628,802 L1638,794 L1684,840 L1640,886 L1637,898 L1631,904 L1621,907 L1611,915 L1565,872 L1565,864 Z')
-res.append(('air-travel-agency',f'<circle id="agency.kiosk" {L} class="{G} {S}" cx="1725" cy="881" r="13"/>'))
-add('air-travel-agency','airship.cabin',S,pd('floor-9')+' Z')
-add('mog-plaza','gate.towers',S,'M1527,446 C1527,398 1558,398 1558,446 M1629,446 C1629,398 1660,398 1660,446')
-add('mog-plaza','gate.edges','rm-s-decoration','M1504,446 L1506,420 M1683,446 L1685,420')
-res.append(('lighthouse',f'<circle id="lighthouse.tower" {L} class="{S}" cx="1456" cy="1881" r="16"/>'))
-for k,x in enumerate((1139,1166)): res.append(('blacktea-river',f'<use id="waterfall.{k+1}" data-layer="decorations" href="#rm-waterfall" x="{x-12}" y="633" width="24" height="40"/>'))
-s=open('scratch/skeleton.svg').read()
-for a,x in res: s=re.sub(rf'(<g id="{a}"[^>]*>\n(?:<(?!/g).*\n)*)(?=</g>)',lambda m:m[1]+x+'\n',s)
-open('out/decor.svg','w').write(s)
+import re,os
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+draw=open(R+'/drawing.svg').read()
+def pts(i,rev=False):
+    d=re.search(r'id="%s"[^>]* d="([^"]+)"'%i,draw).group(1)
+    assert not re.search('[AC]',d) , i
+    p=re.findall(r'(-?\d+),(-?\d+)',d)
+    p=[(int(a),int(b)) for a,b in p]
+    return p[::-1] if rev else p
+# --- water: one shape; it runs on under quays, bridges and piers
+coast_sw=[(243,1728),(236,1741),(219,1747),(205,1762),(184,1764),(168,1778),(147,1781),(129,1796),(104,1799),(86,1812),(64,1815),(0,1826)]
+w=coast_sw[::-1]+pts('wall-t79170',True)[1:]
+w+=[(345,900),(448,900),(448,871)]+pts('wall-t77cd5')
+w+=[(928,870),(945,876),(984,876),(1004,858),(1004,803),(1034,774),(1114,781),(1114,730)]
+w+=pts('wall-11',True)[1:]+pts('wall-tea925')
+w+=pts('wall-t67679',True)+pts('wall-t761ca')
+w+=[(1190,781)]+pts('wall-15')+pts('wall-t12f98',True)[1:]
+w+=[(1670,938)]+pts('wall-t0bb7e',True)[1:]+pts('wall-t9c429')[1:]
+w+=[(2048,905),(2048,1532)]+pts('wall-tad0cc')+[(1815,2048),(0,2048)]
+P=lambda p,z='Z':'M'+' L'.join('%d,%d'%q for q in p)+(' '+z if z else '')
+G={k:[] for k in re.findall(r'<g id="([^"]+)"',open(R+'/decor.svg').read())}
+def add(a,s):G[a].append(s)
+GB='rm-f-building rm-s-building';PB='rm-f-paper rm-s-building'
+def path(a,i,l,c,d):add(a,f'<path id="{i}" data-layer="{l}" class="{c}" d="{d}"/>')
+def lines(a,i,segs):
+    for n,(x,y,X,Y) in enumerate(segs,1):path(a,f'{i}-{n}','stairs','rm-s-stair',f'M{x},{y} L{X},{Y}')
+path('coast','water.bay','water','rm-f-water',P(w))
+path('coast','coast.southwest','decorations','rm-s-decoration',P(coast_sw,''))
+def dof(i):return re.search(r'id="%s"[^>]* d="([^"]+)"'%i,draw).group(1)
+L='landmarks'
+for a,i,k in(('fishmonger-landing','warehouse-3','wall-t0b1fc'),('warehouses','warehouse-1','wall-t4ad39'),('warehouses','warehouse-2','wall-ta4152'),('fishmonger-landing','consulate','wall-t383f3'),('air-travel-agency','air-travel','wall-t2dd74')):
+    path(a,i,L,GB,dof(k))
+path('fishmonger-landing','consulate.roof',L,'rm-s-building','M692,657 L716,680 L690,705 L666,681 Z')
+for a,i,x,y in(('fishmonger-landing','warehouse-3.steps',424,837),('warehouses','warehouse-1.steps',858,715),('warehouses','warehouse-2.steps',914,715)):
+    path(a,i,'decorations','rm-s-decoration',f'M{x},{y} L{x},{y+11} M{x+13},{y} L{x+13},{y+11}')
+    lines(a,i+'.tread',[(x,y+6,x+13,y+6),(x,y+11,x+13,y+11)])
+# consulate steps
+F='fishmonger-landing'
+path(F,'consulate.landing','decorations','rm-s-decoration','M651,709 L642,718 L652,728 L661,719')
+for n,o in enumerate((0,5,10),1):
+    path(F,f'consulate.steps-w{n}','stairs','rm-s-stair',f'M{637+o},691 Q{638+o},{703-o//5} {645+o*3//5},{712-o*3//5}')
+    path(F,f'consulate.steps-e{n}','stairs','rm-s-stair',f'M{658+o*3//5},{725-o*3//5} Q{667+o//5},{731-o} 679,{732-o}')
+# Orastery
+O='orastery'
+path(O,'orastery.fill',L,'rm-f-building','M547,858 L560,858 L560,819 L574,817 L578,805 L588,795 L602,792 L615,795 L625,805 L629,817 L643,819 L643,858 L657,858 L657,907 A55,55 0 0 1 547,907 Z')
+path(O,'orastery.terrace',L,'rm-s-building',dof('wall-tab0db'))
+path(O,'orastery.hall',L,'rm-s-building',dof('wall-tce9d9'))
+add(O,f'<circle id="orastery.dome-n" data-layer="{L}" class="{GB}" cx="602" cy="845" r="25"/>')
+add(O,f'<circle id="orastery.dome-s" data-layer="{L}" class="{GB}" cx="602" cy="866" r="24"/>')
+path(O,'orastery.way-w',L,'rm-s-trail','M596,908 L596,960')
+path(O,'orastery.way-e',L,'rm-s-trail','M608,908 L608,960')
+# Air Travel Agency
+A='air-travel-agency'
+lines(A,'air-travel.stair',[(1646+k,803+k,1653+k,796+k) for k in (0,4,8,11,15,19,22)])
+add(A,f'<circle id="stall" data-layer="{L}" class="{GB}" cx="1726" cy="881" r="13"/>')
+for i,x in(('root-w',1529),('root-e',1629)):
+    r=x+(29 if x==1529 else 30)
+    path(A,i,L,PB,f'M{x},428 L{x},458 L{x+7},466 L{r-8},466 L{r},458 L{r},428 C{r},404 {x},404 {x},428 Z')
+lines(A,'residential.stair-n',[(1583,y,1604,y) for y in(373,378,383)])
+lines(A,'residential.stair-m',[(1585,y,1602,y) for y in(422,427,432)])
+lines(A,'residential.stair-s',[(1584,y,1603,y) for y in(467,471,475)])
+# ships: (along, across) -> px
+def ship(a,i,f):
+    q=lambda *p:' '.join('%g,%g'%f(*z) for z in p)
+    hull=f"M{q((977,0))} C{q((977,-12),(984,-19),(996,-19))} L{q((1062,-19))} C{q((1079,-18),(1087,-9),(1097,0))} C{q((1087,9),(1079,18),(1062,19))} L{q((996,19))} C{q((984,19),(977,12),(977,0))} Z"
+    aw=f"M{q((1004,-15))} L{q((1054,-15))} C{q((1074,-15),(1074,15),(1054,15))} L{q((1004,15))} C{q((984,15),(984,-15),(1004,-15))} Z"
+    path(a,i+'.spars',L,'rm-s-building',f"M{q((966,0))} L{q((977,0))} M{q((1097,0))} L{q((1139,0))}")
+    path(a,i,L,GB,hull); path(a,i+'.awning',L,'rm-s-building',aw)
+ship('warehouses','ship.kususu',lambda u,v:(u,953+v))
+ship('warehouses','ship.hohbiba',lambda u,v:(u,1081+v))
+ship('warehouses','ship.guruna',lambda u,v:(2035-u,1223+v))
+ship(F,'ship.guild',lambda u,v:(416+v,u-24))
+path('docks','pole-1',L,'rm-s-building','M370,1222 L442,1294');path('docks','pole-2',L,'rm-s-building','M370,1318 L442,1390')
+path('lighthouse','lighthouse.base',L,PB,'M1441,1844 L1471,1844 L1493,1866 L1493,1897 L1471,1919 L1441,1919 L1419,1897 L1419,1866 Z')
+add('lighthouse',f'<circle id="lighthouse.tower" data-layer="{L}" class="{PB}" cx="1456" cy="1881" r="15"/>')
+s=open(R+'/decor.svg').read()
+for k,v in G.items():
+    s=re.sub(r'(<g id="%s"[^>]*>\n)'%re.escape(k),lambda m:m.group(1)+''.join(x+'\n' for x in v),s)
+open(R+'/out/decor.svg','w').write(s)

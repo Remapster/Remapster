@@ -5,69 +5,88 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-21",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "86b4a865198dc568f8ac0364ae2553325872d28b",
-    "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
+    "drawing.svg": "9a35db5ac210e1e34c28a8fc330e382fc2e60810",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
     "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
-    "frame.json": "9970faed97dbbadcaced2b31e95f107e2c9b029b",
-    "trim.json": "afa1e2ca56bfe92855a2d8dfcd0bf8fcacea07c5",
-    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   },
   {
    "by": "decorator",
-   "at": "2026-12-21",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "1865facd47199e8e4c1691c57cb0ebefc95c1c24",
-    "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
+    "drawing.svg": "b78df2a966f19d75b5137472502c10b27d1ad1d2",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
     "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
-    "frame.json": "9970faed97dbbadcaced2b31e95f107e2c9b029b",
-    "trim.json": "afa1e2ca56bfe92855a2d8dfcd0bf8fcacea07c5",
-    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lake-islets",
-   "text": "The two islets in the north-east lake are on the game's map but not in the data, where the water is open. They are drawn as the game's map has them, as a thin outline with no water inside.",
+   "id": "canal-arrow",
+   "text": "The exit to Toraimarai Canal lies at (965,468), where the passage bends. brief.md gives its direction as 135 degrees, south-west, and the arrow follows that, as F001 asked. The faint floor past it (floor-4) goes on south-east, as the texture map shows, so arrow and floor point different ways. An arrow to the south-east would lie on the ledge ledge-tad641.",
    "applies_to": {
     "box": [
-     1170,
-     265,
-     1390,
+     940,
+     460,
+     995,
      505
     ]
    },
    "for": [
+    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   },
   {
-   "id": "canal-exit-label",
-   "text": "The game's map does not name the exit to Toraimarai Canal. Its label stands on the paper to the east with a long leader, because the exit lies under the middle of the hero isle. The last part of the leader runs along the middle of the passage on purpose. The short arrow starts at the end of the passage and stays on the isle.",
+   "id": "canal-passage-sides",
+   "text": "The dashed sides of the passage, wall-2 and wall-3, cut across its bends. In the texture map (inside trim) the west side runs straight from (1026,389) to about (952,471), and the lower part is a parallel way about 28 px wide. Small, and only if the drawing is changed there anyway.",
    "applies_to": {
     "box": [
-     870,
-     340,
-     1920,
-     570
+     950,
+     385,
+     1048,
+     500
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "sunk-walls",
+   "text": "The two faint lines from Heavens Tower south to the shore, at x 989 and 1059, are two low walls on the lake bed. The game map draws them. They are no bridge and no covered way, so they are thin, solid lines and have no floor. The game map bends them outwards at the tower; in the data they are straight.",
+   "applies_to": {
+    "box": [
+     980,
+     885,
+     1068,
+     1232
     ]
    },
    "for": [
@@ -75,17 +94,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   },
   {
-   "id": "manor-leaders",
-   "text": "The leaders cross the lake shore and the isle's edge besides the room's outline, as on the game's map: the manors stand on isles, and the names are printed outside the lake.",
+   "id": "canal-label",
+   "text": "The game map does not name Toraimarai Canal. The name comes from exits.json. It has no room on the isle, so it stands west of the lake with a leader, which crosses the shore, the isle's edge and one ledge.",
    "applies_to": {
     "box": [
-     290,
-     335,
-     1900,
-     1195
+     380,
+     395,
+     970,
+     480
     ]
    },
    "for": [
@@ -93,17 +112,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   },
   {
-   "id": "waters-label-grid",
-   "text": "The label Windurst Waters is taller than one grid row with its map line. The grid line at y 960 passes through the gap between the name and the map line and touches no letters.",
+   "id": "residential-arch",
+   "text": "Left out: the half round and the line across the way at about (290,1664), which the game map draws for the gate arch. A line there would read as a closed way. The two ovals beside it are drawn: the street wall is their front, a thin line their back.",
    "applies_to": {
     "box": [
-     118,
-     850,
-     356,
-     1004
+     245,
+     1590,
+     315,
+     1740
     ]
    },
    "for": [
@@ -111,60 +130,42 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "manor-fills",
-   "text": "Each manor's gold fill covers its room, roof terrace and outside stair, the building as the game's map fills it. The circle is the roof turret. The two thin lines beside it are the sides of the raised bay.",
-   "applies_to": {
-    "box": [
-     600,
-     335,
-     1470,
-     960
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "86b4a865198dc568f8ac0364ae2553325872d28b",
-    "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
+    "drawing.svg": "9a35db5ac210e1e34c28a8fc330e382fc2e60810",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
     "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
-    "frame.json": "9970faed97dbbadcaced2b31e95f107e2c9b029b",
-    "trim.json": "afa1e2ca56bfe92855a2d8dfcd0bf8fcacea07c5",
-    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
    },
    "outputs": {
-    "decor.svg": "72787d69d2f155b0239db295e4c30b5ded494e6b",
-    "labels.json": "d367bb3837802bbeb9529808e3c50af102ae1783"
+    "decor.svg": "911e1bfd9b894be9347c99b88b494f75df21872d",
+    "labels.json": "7332dda59a052733b3b0e2d3634b583cb4b07e63"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "1865facd47199e8e4c1691c57cb0ebefc95c1c24",
-    "edges.geojson": "6a31b9ae6a6d471a809dd9f29c0eecdbcbdb9f2a",
+    "drawing.svg": "b78df2a966f19d75b5137472502c10b27d1ad1d2",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
     "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
-    "frame.json": "9970faed97dbbadcaced2b31e95f107e2c9b029b",
-    "trim.json": "afa1e2ca56bfe92855a2d8dfcd0bf8fcacea07c5",
-    "walkable.geojson": "44f7a3586d423b52a110b57aafd7f5882f36bdf2"
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
    },
    "outputs": {
-    "decor.svg": "9deee312d8ad92823b62dc216be606c4a353366a",
-    "labels.json": "88d237b8f70c10a63fb8463d62ed41c7ed4bc3a3"
+    "decor.svg": "05131091c08ddd7ecaf82a6a5362f1b7e5f468e8",
+    "labels.json": "7332dda59a052733b3b0e2d3634b583cb4b07e63"
    }
   }
  ]

@@ -3,7 +3,7 @@
  "trims": [
   {
    "name": "street",
-   "why": "the streets, squares and passages, and the ground storeys of the rooms",
+   "why": "the streets and squares, and the ground floor of the shops and houses",
    "target": [
     {
      "source": "main",
@@ -18,565 +18,320 @@
     {
      "source": "main",
      "box": [
-      124,
-      191,
-      141,
-      224
+      126.0,
+      239.0,
+      152.0,
+      263.5
      ],
      "h": [
-      8.5,
-      20
+      8.6,
+      9.3
      ]
     },
     {
      "source": "main",
      "box": [
-      124,
-      238,
-      152,
-      264
+      188.0,
+      236.0,
+      203.5,
+      251.0
      ],
      "h": [
-      8.5,
-      20
+      8.6,
+      9.3
      ]
     },
     {
      "source": "main",
      "box": [
-      166,
-      236,
-      205,
-      266
+      181.0,
+      207.5,
+      190.0,
+      227.5
      ],
      "h": [
-      8.5,
-      20
+      10.6,
+      13.1
      ]
     },
     {
      "source": "main",
      "box": [
-      189.6,
-      194,
-      222,
-      226
+      356.0,
+      176.0,
+      371.6,
+      191.6
      ],
      "h": [
-      8.5,
-      20
+      5.2,
+      7.4
      ]
     },
     {
-     "source": "sub",
-     "box": [
-      108,
-      180,
-      150,
-      285
-     ],
-     "h": [
-      8.5,
-      15
-     ]
-    },
-    {
-     "source": "sub",
-     "box": [
-      150,
-      232,
-      194,
-      285
-     ],
-     "h": [
-      8.5,
-      15
-     ]
-    },
-    {
-     "source": "sub",
-     "box": [
-      190,
-      180,
-      236,
-      224
-     ],
-     "h": [
-      12.5,
-      17
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      396,
-      214,
-      418,
-      262
-     ],
-     "h": [
-      5,
-      14
-     ]
-    },
-    {
-     "source": "sub",
-     "box": [
-      404,
-      210,
-      432,
-      271
-     ],
-     "h": [
-      6.4,
-      11
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      358,
-      214,
-      365,
-      249
-     ],
-     "h": [
-      2.5,
-      9
-     ]
-    },
-    {
-     "source": "sub",
-     "box": [
-      341,
-      217,
-      361,
-      247
-     ],
-     "h": [
-      2.5,
-      7
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      354,
-      176,
-      372,
-      192
-     ],
-     "h": [
-      5,
-      8
-     ]
-    },
-    {
-     "source": "sa329",
-     "h": [
-      5,
-      10
-     ]
+     "source": "sa327"
     }
    ],
    "ops": [
     {
      "op": "cut",
-     "above": 2.5,
-     "why": "roofs, balconies, tree crowns and upper storeys over the streets and rooms"
-    },
-    {
-     "op": "drop",
-     "box": [
-      230,
-      0,
-      345,
-      160
-     ],
-     "h": [
-      -30,
-      120
-     ],
-     "why": "the far view of the castle north of the gate: nobody walks there and the game's map does not draw it"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      131.5,
-      243.8,
-      138.4,
-      250.8
-     ],
-     "h": [
-      11.5,
-      15.5
-     ],
-     "why": "the top of the canopy west of the Tanners' Guild door, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      139.6,
-      252,
-      148,
-      260
-     ],
-     "h": [
-      11.5,
-      15.5
-     ],
-     "why": "the top of the canopy east of the Tanners' Guild door, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      126,
-      214,
-      130,
-      221
-     ],
-     "h": [
-      11.5,
-      15.5
-     ],
-     "why": "the top of the canopy over the door of house 341, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      168,
-      249,
-      180,
-      254.2
-     ],
-     "h": [
-      11.5,
-      16
-     ],
-     "why": "the top of the canopy over the door of house 333, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      170,
-      260,
-      175.2,
-      263.4
-     ],
-     "h": [
-      11.5,
-      15.5
-     ],
-     "why": "the top of the canopy over the door of house 330, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      185,
-      260,
-      192,
-      263.4
-     ],
-     "h": [
-      11.5,
-      15.5
-     ],
-     "why": "the top of the canopy over the door of house 336, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      191.8,
-      196.4,
-      199,
-      200.4
-     ],
-     "h": [
-      15.5,
-      19.5
-     ],
-     "why": "the top of the canopy over the door of house 338, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      207.5,
-      201.5,
-      214,
-      208.5
-     ],
-     "h": [
-      15.5,
-      19.5
-     ],
-     "why": "the top of the canopy over the door of house 342, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      215.5,
-      215.8,
-      219.8,
-      222.6
-     ],
-     "h": [
-      15.5,
-      19.5
-     ],
-     "why": "the top of the canopy over the door of house 343, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      410.8,
-      235,
-      414.2,
-      242
-     ],
-     "h": [
-      9.7,
-      13.4
-     ],
-     "why": "the top of the canopy over the door of house 339, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      404.3,
-      223,
-      410.5,
-      229.3
-     ],
-     "h": [
-      9.7,
-      13.4
-     ],
-     "why": "the top of the canopy over the door of house 340, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      358.2,
-      219,
-      363.6,
-      229.8
-     ],
-     "h": [
-      5.7,
-      10.2
-     ],
-     "why": "the top of the canopy over the door of house 331, over the balcony"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      358.2,
-      238.2,
-      363.6,
-      245
-     ],
-     "h": [
-      5.7,
-      10.2
-     ],
-     "why": "the top of the canopy over the door of house 332, over the balcony"
-    },
-    {
-     "op": "drop",
-     "ids": [
-      "0:1119",
-      "327:116"
-     ],
-     "box": [
-      130.5,
-      257,
-      138,
-      266
-     ],
-     "h": [
-      8,
-      14.5
-     ],
-     "why": "the last piece of the upper Tanners' Guild room's floor, over the stair of the lower room"
-    },
-    {
-     "op": "drop",
-     "ids": [
-      "0:56",
-      "329:59",
-      "0:245",
-      "0:1112"
-     ],
-     "box": [
-      363,
-      173.5,
-      371.5,
-      184
-     ],
-     "h": [
-      4.4,
-      14
-     ],
-     "why": "the last pieces of the tavern's upper floor, over its ground storey"
+     "above": 2,
+     "why": "roofs, upper storeys and raised walkways over the streets and the ground floors"
     }
    ]
   },
   {
-   "name": "upper",
-   "why": "the balconies and bridges over the streets, and the upper storeys of the rooms",
+   "name": "walkways",
+   "why": "the raised walkways along the house fronts, the tavern's balcony and the upper storeys they lead to",
    "target": [
     {
      "source": "main",
      "level": 1
     },
     {
+     "source": "main",
+     "level": 2
+    },
+    {
+     "source": "main",
+     "level": 3
+    },
+    {
+     "source": "main",
+     "box": [
+      126.0,
+      239.0,
+      152.0,
+      263.5
+     ],
+     "h": [
+      8.6,
+      9.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      188.0,
+      236.0,
+      203.5,
+      251.0
+     ],
+     "h": [
+      8.6,
+      9.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      181.0,
+      207.5,
+      190.0,
+      227.5
+     ],
+     "h": [
+      10.6,
+      13.1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      356.0,
+      176.0,
+      371.6,
+      191.6
+     ],
+     "h": [
+      5.2,
+      7.4
+     ]
+    },
+    {
      "source": "sub",
      "level": 1
     },
     {
-     "source": "main",
-     "box": [
-      124,
-      191,
-      222,
-      266
-     ],
-     "h": [
-      8.5,
-      20
-     ]
-    },
-    {
      "source": "sub",
-     "box": [
-      108,
-      180,
-      150,
-      285
-     ],
-     "h": [
-      8.5,
-      15
-     ]
+     "level": 2
     },
     {
-     "source": "sub",
-     "box": [
-      150,
-      232,
-      194,
-      285
-     ],
-     "h": [
-      8.5,
-      15
-     ]
-    },
-    {
-     "source": "sub",
-     "box": [
-      190,
-      180,
-      236,
-      224
-     ],
-     "h": [
-      12.5,
-      17
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      396,
-      214,
-      418,
-      262
-     ],
-     "h": [
-      5,
-      14
-     ]
-    },
-    {
-     "source": "sub",
-     "box": [
-      404,
-      210,
-      432,
-      271
-     ],
-     "h": [
-      6.4,
-      11
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      358,
-      214,
-      365,
-      249
-     ],
-     "h": [
-      2.5,
-      9
-     ]
-    },
-    {
-     "source": "sub",
-     "box": [
-      341,
-      217,
-      361,
-      247
-     ],
-     "h": [
-      2.5,
-      7
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      354,
-      176,
-      372,
-      192
-     ],
-     "h": [
-      5,
-      8
-     ]
-    },
-    {
-     "source": "sa329",
-     "h": [
-      5,
-      10
-     ]
+     "source": "sa327"
     }
    ],
    "ops": [
     {
      "op": "cut",
-     "above": 2.5,
-     "why": "roofs and canopies over the balconies and upper storeys, and the tree crowns"
+     "above": 2,
+     "why": "roofs over the walkways and the upper storeys"
     },
     {
-     "op": "drop",
+     "op": "notfloor",
      "box": [
-      230,
-      0,
-      345,
-      160
+      215.7,
+      216.0,
+      221.0,
+      223.0
      ],
      "h": [
-      -30,
-      120
+      16,
+      19.5
      ],
-     "why": "the far view of the castle north of the gate: nobody walks there and the game's map does not draw it"
+     "why": "the porch roof over the upper door of room 343: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207.5,
+      201.5,
+      213.8,
+      208.5
+     ],
+     "h": [
+      16.1,
+      19.5
+     ],
+     "why": "the porch roof over the upper door of room 342: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      191.7,
+      196.3,
+      198.7,
+      200.4
+     ],
+     "h": [
+      16.1,
+      19.5
+     ],
+     "why": "the porch roof over the upper door of room 338: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      410.9,
+      234.5,
+      415.0,
+      241.8
+     ],
+     "h": [
+      10.1,
+      13.4
+     ],
+     "why": "the porch roof over the upper door of room 339: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      404.3,
+      223.0,
+      410.5,
+      229.4
+     ],
+     "h": [
+      10.1,
+      13.4
+     ],
+     "why": "the porch roof over the upper door of room 340: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      125.8,
+      214.1,
+      130.0,
+      221.1
+     ],
+     "h": [
+      12.1,
+      15.4
+     ],
+     "why": "the porch roof over the upper door of room 341: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185.4,
+      260.5,
+      191.9,
+      263.2
+     ],
+     "h": [
+      12.1,
+      15.4
+     ],
+     "why": "the porch roof over the upper door of room 336: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      170.6,
+      260.5,
+      175.0,
+      263.2
+     ],
+     "h": [
+      12.1,
+      15.4
+     ],
+     "why": "the porch roof over the upper door of room 330: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      358.2,
+      238.1,
+      363.6,
+      245.1
+     ],
+     "h": [
+      6.1,
+      8.6
+     ],
+     "why": "the porch roof over the upper door of room 332: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      358.2,
+      219.0,
+      362.8,
+      229.9
+     ],
+     "h": [
+      6.1,
+      8.0
+     ],
+     "why": "the porch roof over the upper door of room 331: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      169.0,
+      251.0,
+      177.5,
+      254.5
+     ],
+     "h": [
+      12.1,
+      13.6
+     ],
+     "why": "the porch roof over the upper door of room 333: a roof, it hides the walkway under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      131.5,
+      241.5,
+      148.0,
+      260.0
+     ],
+     "h": [
+      11.9,
+      13.3
+     ],
+     "why": "the porch roof of the Tanners' Guild and the wall ledges over its walkway: no way leads up to them"
     }
    ]
   }

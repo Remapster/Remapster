@@ -1,17 +1,23 @@
-# Surveyor's report, 121/0, The Sanctuary of Zi'Tah
+# Surveyor's report, 121/0 The Sanctuary of Zi'Tah, r0
 
 ## The trim
-One trim, `forest`. The map has one level and no floor lies over other floor. Untrimmed, the tree crowns hide nearly all of it.
 
-- `cut` above 4 yalms: takes away crowns, trunks and high roots.
-- `tracing.waist_yalm` 0.5 (default 1): many banks beside the paths are low. In the preview the lines went from 362 to 287, their length from 8422 to 10304 px, and the loose ends from 666 to 535. 0.4 gave little more length and more short pieces (15 against 10).
+One trim, `forest`. The map has one level, and no floor worth a trim of its own lies over other floor.
 
-The cover passes: 99.94 % of the floor shows, and no patch of 20 square map units or more is missing. What stays hidden is slivers under roots and at the mouths of the tunnels, so I added no operation for them.
+- `cut` above 3 yalms: takes away the tree crowns that hide the whole map from above.
+- `keep` the guard house of the outpost (0:4396): a building in the open, on no walkable floor.
+- `drop` two fallen roots (0:2899, 0:3563): they hid floor on the way to Dragon's Aery and in the northern arm.
+- `tracing.waist_yalm` 0.3: the banks here are low and soft. Against the default, 355 lines became 234, their length grew from 8038 to 10401 px, and loose ends fell from 657 to 416. The guide suggests 0.4 to 0.6; at 0.5 more of the banks in the north and west stayed open.
+
+The cover passes: 99.99 % of the walkable floor shows. "Floor no picture shows" lists none.
 
 ## Remarks and findings
-None in this round.
+
+There is no feedback and no open finding. The findings F001 to F008 are from an earlier run.
 
 ## Unsure
-- The wall lines still have gaps, most in the northern arm towards Ro'Maeve. The cartographer must close them from the walkable floor.
-- The game map does not draw the north-eastern arm and the eastern clearing. The data has walkable floor there, so the trim shows both.
-- The dark rings may be shallow puddles; their mesh name says so, but the brief lists no water there. I left them as floor.
+
+- The high ground south of the way to Dragon's Aery counts as walkable, but I did not see how one gets up. I left it in.
+- The wall lines of the northern arm stay broken. No setting I tried closed them.
+- The four deep pits are named springs in the data, which flags no water there. Whether they are drawn as water is for the decorator and the reviewer.
+- The wider test of `waist_yalm` was by eye on the whole map, not line by line.

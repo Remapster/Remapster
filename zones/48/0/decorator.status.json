@@ -5,33 +5,51 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "024d8cf19bce59f442a8aff1d80021fcb77d349e",
+    "drawing.svg": "e15c8585273aebfe723d3bace42df7f147047024",
     "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
     "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
-    "frame.json": "46591cf1c65c21cd488917d62877cd30af2f9cf0",
-    "trim.json": "06ef7b473280ec5ec65f40981eee6301ec9337bc",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
     "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "shop-names",
-   "text": "The game map marks shops by icon only; their names come from the brief's markers. Weapon, Garments, Magic and Item Shop have a marker but no icon on the game map: their leaders end on the walkway beside the marker. The Magic Shop and Item Shop names stand inside Ulthalam Parade only because there is no room south of its wall.",
+   "id": "shops-are-stalls",
+   "text": "The weapon, garments, magic and item shops are the four stalls of Ulthalam Parade: the 3D view shows a sign at each (sword, shirt, rune, pouch), and the brief's markers for all four lie 14 to 25 px east of the stalls. Their labels name the stalls, so no leader ends on the walkways. Magic Shop and Item Shop stand beside their stalls without a leader.",
    "applies_to": {
     "box": [
-     1149,
-     767,
-     1550,
-     1050
+     1240,
+     895,
+     1345,
+     1025
     ]
    },
    "for": [
@@ -39,35 +57,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "culinarian-balcony",
-   "text": "The culinarian marker of the brief is at (1319, 1116), but the game map prints that icon at (1262, 1079), over the balcony at (1267, 1061). The leader ends on that balcony.",
-   "applies_to": {
-    "box": [
-     1255,
-     1050,
-     1460,
-     1125
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "two-line-leaders",
-   "text": "The leaders of Blacksmith and Goldsmith cross both edges of the square's walkway, as the game map's own leaders do, to reach the house they name. Chocobo Stables ends at the closed niche under the west walkway.",
+   "id": "leaders-two-lines",
+   "text": "Five leaders cross two lines, one more than N-11 allows: Weapon Shop, Garments Shop, Blacksmith and Goldsmith stand inside a square with a raised walkway round it, so any label outside crosses both walkway edges; the Chocobo Stables alcove has its own dashed outline under the walkway. The game map leads Blacksmith, Goldsmith and the stables the same way.",
    "applies_to": {
     "box": [
      840,
-     1050,
-     1250,
-     1370
+     780,
+     1380,
+     1350
     ]
    },
    "for": [
@@ -75,16 +75,34 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "channels-over-floor",
-   "text": "The four fountain channels are water on the landmarks layer on purpose: the floor runs on under them and would hide the water layer.",
+   "id": "culinarian-place",
+   "text": "The brief's culinarian marker (1319,1116) lies on no floor. The game map prints the icon under the doorway at 1267,1061, where the texture shows a counter, so the label names that doorway.",
    "applies_to": {
     "box": [
-     885,
+     1258,
+     1056,
+     1277,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "channels-on-landmarks",
+   "text": "The four shallow fountain channels are on the landmarks drawing layer, not water: the floor under them is unbroken and would hide them.",
+   "applies_to": {
+    "box": [
+     883,
      627,
-     1245,
+     1223,
      1549
     ]
    },
@@ -93,17 +111,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "victory-gate-moved",
-   "text": "North Gate, West Gate and Victory Gate stand beside the place where the game map prints them, because the drawn exit roads run there. The Whitegate arrow starts at the end of the drawn road and points east, as on the game map, though the road's last stretch runs south.",
+   "id": "bastion-gold-tower",
+   "text": "The gold tower at the walkway junction is the small square of the game map (R-06). In the data its roof is a wider octagon, about 44 px across. People walk through its ground floor.",
    "applies_to": {
     "box": [
-     640,
-     620,
-     1850,
-     1080
+     864,
+     864,
+     909,
+     909
     ]
    },
    "for": [
@@ -111,17 +129,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "bhaflau-map-number",
-   "text": "The line '(Map #1)' under Bhaflau Thickets came with the exit label, whose comment says the arrival map number is not resolved. No file here confirms it.",
+   "id": "gate-towers-on-walls",
+   "text": "decor-check lists the six gate towers because their boxes lie on the notches of the street wall. That is on purpose (F014): each box draws its own outline along the wall it covers.",
    "applies_to": {
     "box": [
-     711,
-     455,
-     1009,
-     543
+     720,
+     720,
+     1473,
+     998
     ]
    },
    "for": [
@@ -129,25 +147,42 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "024d8cf19bce59f442a8aff1d80021fcb77d349e",
+    "drawing.svg": "e15c8585273aebfe723d3bace42df7f147047024",
     "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
     "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
-    "frame.json": "46591cf1c65c21cd488917d62877cd30af2f9cf0",
-    "trim.json": "06ef7b473280ec5ec65f40981eee6301ec9337bc",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
     "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
    },
    "outputs": {
-    "decor.svg": "c2bf9b059a00574dfd1277b03f01f4db3b73ecc0",
-    "labels.json": "3c26d626be4525e77f19d6b2bcb25a58c2516c15"
+    "decor.svg": "1355ff1b790eaa47ac19ae978bde2d937d89ebbb",
+    "labels.json": "d3014199f29e58c690d706733adf49969c81979a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   },
+   "outputs": {
+    "decor.svg": "46dc0a41ca41d0d6099b6ab83d5bf3d47f3a5f8e",
+    "labels.json": "ae0fd9828907815b1f37fc9d656e06ad463af219"
    }
   }
  ]

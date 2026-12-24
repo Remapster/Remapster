@@ -1,23 +1,27 @@
-# Report, decorator, map 246/0, round r0
+# Port Jeuno, decorator, rounds r0 and r1
 
-## The remark
-- **terminal-counters**: followed. All eight terminal rooms (470, 473, 495, 498 in the north, 471, 472, 496, 497 in the south) have their four counters, one line along the middle of each counter top, measured on the texture and height maps. None stands in a door.
+## Round r1
+- **F023**: fixed. Both gate towers at the east end of the bridge have their outer side and read as closed blocks.
+- **F022**: fixed. The leader of Chocobo Stables leaves the room 12 px from its corner.
+- The changed drawing (the bridge's outer south line) touches nothing else of the decor.
+
+## Remark
+- **terminal-counters**: done. All eight terminal rooms (470, 473, 495, 498, 471, 472, 496, 497) have their four counters, traced from the texture map and checked in 3D in room 470. The space behind the counters has the paper colour.
 
 ## Drawn
-- Water in the four dock pits, running out a little past the quays as on the game map.
-- The curved walls west of the bridge, the square in the crossing, and the small square on each gangway platform.
-- The three partitions in the stables (room 468).
-- Labels: the four exits, Harbor Bridge, Air Travel Agency (twice), the four docks, Duty-Free Shop, Chocobo Stables.
+- Water in the four docks, as the game map tints them.
+- The clock tower's arcs, the stone in the tower hall and the four boarding canopies.
+- Stairs: three flights in each agency hall, the short flights to the docks and on the dock walkways, both flights from the bridge, the curved ways north and south, the way west and the low step in the eight-sided hall.
+- All names of the game map and the four exits.
 
-## Fixed earlier and kept
-- F004: each Air Travel Agency label is wrapped, one type smaller, between the two blocks it names. No letter touches a line.
-- F005: no line runs through Lower Jeuno; the leader and the curved walls pass clear of it.
-- F011: Duty-Free Shop stands where the game map prints it, far from the agency block.
-- F016: Kazham stands just west of the grid line x 1216.
+## Earlier findings kept
+- F004: Air Travel Agency stands clear of all room walls.
+- F005: no arc or leader runs through Lower Jeuno.
+- F011: Duty-Free Shop stands clear of the agency block and the dock, and its leader crosses no hall.
+- F016: Kazham stands left of the grid line.
 
 ## Unsure
-- The D-shaped block in the plaza is larger on the game map; drawn that way it would close the way in (handoff clock-tower-block).
-- Both shop leaders cross one line more than the guide allows, because the south edge of the bridge has two lines (handoff leaders-cross-ledge).
-- The brief says the game map shows no water in the pits, but it has a pale blue-green tint there, and the water data agrees. It is drawn as water.
-- Air Travel Agency is paler than the other names, as its smaller type has that colour.
-- The arrow to the Residential Area starts 92 px past the end of the bridge, as on the game map, which leaves room for the marker there.
+- Whether the sea round the port should be coloured. The game map does not, so I did not.
+- Air Travel Agency is small and pale in the door size; a larger one does not fit between the halls.
+- The leaders of the two shops cross the bridge's double south line, one line more than the style guide allows.
+- Lower Jeuno stands about 80 px from its arrow, so that it keeps clear of the arcs.

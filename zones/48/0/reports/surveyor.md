@@ -1,14 +1,22 @@
-# Al Zahbi (48/0): trim notes
+# Al Zahbi, map 48/0: surveyor's report, r0
 
-No notes or findings came with this round.
+## Trims
 
-## Layers
-- `street` (level 0): the squares, tunnels and walkways. Everything more than 3 yalm over the floor is cut; also off are the lean-to roofs over crates and three footbridges. The fountain pillars are kept.
-- `bridges` (level 1): the decks over the tunnel mouths, the wall top between the gates, the footbridges. They lie over level 0 floor, so they need their own picture. House roofs are kept here.
+- **walkways**: the squares, the raised walkways round them and the 23 decks of level 1 over the street. Roofs, upper walls and tower tops go. The two towers of Chocobo Alley and the one of Galeserpent Square are kept, as the game map draws them in gold and they hide no floor of level 1.
+- **street**: all of level 0, open under the decks, in the covered streets and in the Hall of Binding. The stall awnings go too, as they hide street floor.
 
-Cover: street 99.7%, bridges 99.95%, all floor 99.7%. The tracing settings are the defaults.
+Two trims are needed because the decks lie over street floor that people walk on.
 
-## Unsure
-- The house roofs are off in `street`, though the game's map draws the houses: each covers a small walkable recess.
-- Crate tops about 1 to 1.4 yalm high count as floor in the data. They are left so; they are too small to matter for the cover.
-- The scenery (hills, far towers, broken walls) is not marked: the cut already takes it out of both pictures.
+## Check
+
+The cover passes: walkways 99.95 %, street over 99.6 %. What stays hidden is thin strips along gate posts and parapets. The wall lines of both trims were previewed; no tracing setting was changed.
+
+## Remarks and findings
+
+No remarks and no open findings. The findings in `findings.json` are about older drawings.
+
+## Unsure of
+
+- The tower west of the Bastion is gold on the game map, but people walk through its ground floor at 6 yalm. Both trims remove it, so that this floor shows. The reviewer may prefer the gold shape.
+- The canopy in Springserpent Square is gold on the game map, but it is cloth on poles with floor under it. It stands in the walkways trim and is gone in the street trim.
+- The cover names one patch no picture shows, at (1216, 1117) px and 18.4 yalm. The models have nothing there and nobody reaches it, so it was left out.

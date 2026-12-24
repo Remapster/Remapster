@@ -8,11 +8,11 @@
    "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "7b41ef32c0ea4ff3a43b6142d6d617f166744488",
+    "edges.geojson": "d7603b996fcf414e3c4545dc44526288f4bd0190",
     "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
-    "frame.json": "a4247091bf2a766438645104ab9e7d4b47612a08",
-    "trim.json": "6422fe3d96205581c6def2d059a288e23cdd8df2",
-    "walkable.geojson": "9f9d2b5fb38a61b39c0cdaa752eef464ad3bc280"
+    "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+    "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70",
+    "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
    }
   },
   {
@@ -23,13 +23,13 @@
  ],
  "handoff": [
   {
-   "id": "spring-shore",
-   "text": "The floor has a hole in the shape of Rabao Spring, along the traced shore. No edge line is drawn there: the pond and its edge are the decorator's, as it lies inside the floor. Let the pond reach a little under the floor.",
+   "id": "spring-hole",
+   "text": "Rabao Spring is a hole in floor-1, cut along the traced shore (wall-t1ed78, wall-tf88f3). It has no line in the drawing: the water and its thin edge are the decorator's. Use the points of the hole in floor-1 for the water.",
    "applies_to": {
     "box": [
      790,
      860,
-     1006,
+     1010,
      1022
     ]
    },
@@ -43,32 +43,13 @@
   },
   {
    "id": "tents",
-   "text": "The five red tents are landmarks, filled gold on the game map, and not drawn here. The floor runs on under them. In the street trim they are at about (777,739), (739,854), (867,803), (1302,948) and (1400,922), each some 56 px wide with eight sides.",
+   "text": "The five round tents are gold on the game map. Plain floor lies under them and they have no outline here; the short traced lines round them are poles and ropes and are left out on purpose.",
    "applies_to": {
     "box": [
-     700,
+     708,
      704,
      1432,
-     980
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "windmills",
-   "text": "Two wooden windmill towers, about 12 px square, block the way at (774,922) and (891,838). The game map does not draw them, so there is no wall; the decorator may show them.",
-   "applies_to": {
-    "box": [
-     764,
-     828,
-     908,
-     932
+     984
     ]
    },
    "for": [
@@ -81,13 +62,13 @@
   },
   {
    "id": "fences",
-   "text": "Fences stand between the two halves of the town. The game map draws the way open there, so no line is drawn on purpose.",
+   "text": "Four plank fences, about 4 yalms high, screen the way between the two basins (wall-td1e13, wall-1, wall-t749e4, wall-t8cf69). The game map does not draw them; they are drawn because players must walk round them. Their free ends are real: the way winds between them. The rope gate with the auction sign between the west pair, from (1147,831) to (1144,860), can be walked under and has no line.",
    "applies_to": {
     "box": [
-     1136,
-     780,
-     1248,
-     896
+     1134,
+     778,
+     1244,
+     900
     ]
    },
    "for": [
@@ -99,52 +80,52 @@
    "at": "2026-12-23"
   },
   {
-   "id": "cliff-second-line",
-   "text": "The second cliff line behind the floor's edge is the top of the cliff, as the game map draws it. The strip between the two lines is not floor and has the paper's colour on purpose.",
+   "id": "second-cliff-line",
+   "text": "The cliff falls in two or three steps. The floor ends at the lowest one; the ledge lines behind it are the upper steps, as on the game map. The bare land between them is on purpose, though the data counts parts of it as walkable.",
    "applies_to": {
     "box": [
-     556,
-     624,
-     1488,
+     555,
+     615,
+     1495,
      1440
     ]
    },
    "for": [
-    "reviewer",
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
   },
   {
-   "id": "low-ledges",
-   "text": "Lines ledge-1 to ledge-8 are low steps on the floor that the game map draws. Each has a free end on purpose: the step is under 1 yalm for much of its length and people walk up to the strip behind it.",
-   "applies_to": {
-    "box": [
-     700,
-     726,
-     1236,
-     1286
-    ]
-   },
-   "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "tunnel",
-   "text": "The game map stops at the first bend of the way out. The drawing goes on through the covered way to the zone line at (830,1498) and a short piece past it, so that the exit and its marker have floor. The game map prints its arrow and label further east, at about x 950: the label can stand there or below the drawn end at (832,1580).",
+   "id": "way-out-tunnel",
+   "text": "The way to Western Altepa Desert is a covered way from the mouth, the line (941,1419) to (947,1449), to the zone line at y 1498. The game map draws only the hook at the mouth and an arrow south of it. The north side is moved up to 5 px south between x 844 and 896 to stay clear of the cliff. The upper cliff step south of (855,1412) crosses the tunnel and is left out.",
    "applies_to": {
     "box": [
      800,
-     1410,
-     968,
-     1582
+     1385,
+     980,
+     1565
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "windmills",
+   "text": "Two tall wooden windmills stand at the spring, at about (891,838) and (775,923), each with a pipe into the water. The game map does not show them. They have no outline here; they could be landmarks.",
+   "applies_to": {
+    "box": [
+     760,
+     828,
+     904,
+     936
     ]
    },
    "for": [
@@ -162,14 +143,14 @@
    "at": "2026-12-23",
    "what": "mapgen run",
    "inputs": {
-    "edges.geojson": "7b41ef32c0ea4ff3a43b6142d6d617f166744488",
+    "edges.geojson": "d7603b996fcf414e3c4545dc44526288f4bd0190",
     "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
-    "frame.json": "a4247091bf2a766438645104ab9e7d4b47612a08",
-    "trim.json": "6422fe3d96205581c6def2d059a288e23cdd8df2",
-    "walkable.geojson": "9f9d2b5fb38a61b39c0cdaa752eef464ad3bc280"
+    "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+    "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70",
+    "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
    },
    "outputs": {
-    "drawing.svg": "5ce96c04818f78d169d9b65e2dbbaec9a36fd3a2"
+    "drawing.svg": "da895f04f96f3bf7ebb7521e8f9fe077ac7cef7d"
    }
   }
  ]

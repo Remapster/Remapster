@@ -3,30 +3,30 @@
   {
    "anchor": {
     "map": [
-     1340,
-     1040
+     1341,
+     1030
     ]
    },
    "arrow": {
-    "angle": 0,
-    "gap": 18,
-    "length": 80
+    "angle": 15.0,
+    "gap": 22,
+    "length": 84
    },
    "id": "exit.zone_line:z2w8",
    "label": {
     "align": "left",
     "offset": [
-     122,
-     -14
+     134,
+     5
     ],
-    "text": "Carpenter's Landing",
+    "text": "Carpenters' Landing",
     "valign": "middle",
-    "wrap": 320
+    "wrap": 230
    },
    "link": {
     "zone": 2
    },
-   "note": "exits: the exit label compose generates (rid:z2w8>z021); gamemap: printed at (1615, 1030); the arrow points east as there",
+   "note": "gamemap: printed at (1618, 1035); spelling of the game map",
    "style": "label.exit",
    "type": "exit"
   },
@@ -38,25 +38,25 @@
     ]
    },
    "arrow": {
-    "angle": 240,
-    "gap": 54,
-    "length": 58
+    "angle": 250.0,
+    "gap": 46,
+    "length": 100
    },
    "id": "exit.zone_line:z2wa",
    "label": {
-    "align": "right",
+    "align": "center",
     "offset": [
-     -68,
-     -125.6
+     -105,
+     -225
     ],
-    "text": "Carpenter's Landing",
+    "text": "Carpenters' Landing",
     "valign": "middle",
-    "wrap": 320
+    "wrap": 230
    },
    "link": {
     "zone": 2
    },
-   "note": "exits: the exit label compose generates (rid:z2wa>z023); gamemap: printed at (655, 584)",
+   "note": "gamemap: printed at (653, 588); moved up and left, clear of the arrow to King Ranperre's Tomb",
    "style": "label.exit",
    "type": "exit"
   },
@@ -64,29 +64,29 @@
    "anchor": {
     "map": [
      576,
-     1376.08
+     1365
     ]
    },
    "arrow": {
-    "angle": 180,
-    "gap": 52,
+    "angle": 180.0,
+    "gap": 46,
     "length": 84
    },
    "id": "exit.zone_line:z2w0",
    "label": {
     "align": "right",
     "offset": [
-     -156,
-     20
+     -162,
+     33
     ],
     "text": "La Theine Plateau",
     "valign": "middle",
-    "wrap": 320
+    "wrap": 230
    },
    "link": {
     "zone": 102
    },
-   "note": "exits: the exit label compose generates (rid:z2w0>z2u3); gamemap: printed at (290, 1354); the road leaves west, so the arrow points west",
+   "note": "gamemap: printed at (293, 1355); the arrow turned west, as on the game map",
    "style": "label.exit",
    "type": "exit"
   },
@@ -98,25 +98,25 @@
     ]
    },
    "arrow": {
-    "angle": 12,
-    "gap": 46,
+    "angle": 8.0,
+    "gap": 48,
     "length": 84
    },
    "id": "exit.zone_line:z2w2",
    "label": {
     "align": "left",
     "offset": [
-     150,
-     26
+     148,
+     48
     ],
     "text": "Batallia Downs",
     "valign": "middle",
-    "wrap": 320
+    "wrap": 200
    },
    "link": {
     "zone": 105
    },
-   "note": "exits: the exit label compose generates (rid:z2w2>z2x1); gamemap: printed at (1770, 572)",
+   "note": "gamemap: printed at (1775, 580)",
    "style": "label.exit",
    "type": "exit"
   },
@@ -128,25 +128,25 @@
     ]
    },
    "arrow": {
-    "angle": 90,
-    "gap": 74,
-    "length": 84
+    "angle": 90.0,
+    "gap": 78,
+    "length": 72
    },
    "id": "exit.zone_line:z2w6",
    "label": {
     "align": "center",
     "offset": [
      0,
-     170
+     196
     ],
     "text": "Davoi",
-    "valign": "top",
+    "valign": "middle",
     "wrap": 320
    },
    "link": {
     "zone": 149
    },
-   "note": "exits: the exit label compose generates (rid:z2w6>z451); not printed on the game map",
+   "note": "exits.json: not printed on the game map",
    "style": "label.exit",
    "type": "exit"
   },
@@ -158,16 +158,16 @@
     ]
    },
    "arrow": {
-    "angle": 250,
-    "gap": 46,
-    "length": 52
+    "angle": 250.0,
+    "gap": 42,
+    "length": 62
    },
    "id": "exit.zone_line:z2w4",
    "label": {
     "align": "center",
     "offset": [
-     -46,
-     -151.4
+     41,
+     -155.5
     ],
     "text": "King Ranperre's Tomb",
     "valign": "middle",
@@ -176,7 +176,7 @@
    "link": {
     "zone": 190
    },
-   "note": "exits: the exit label compose generates (rid:z2w4>z5a5); not printed on the game map",
+   "note": "exits.json: not printed on the game map",
    "style": "label.exit",
    "type": "exit"
   },
@@ -185,130 +185,144 @@
    "type": "water_name",
    "anchor": {
     "map": [
-     1040,
-     592
+     1085,
+     625
     ]
    },
    "label": {
     "text": "Lake Mechieume",
     "offset": [
-     0,
-     -72
+     160,
+     -143
     ],
-    "align": "center",
-    "valign": "middle"
+    "align": "left"
    },
-   "note": "gamemap: printed at (1420, 476); moved beside the lake, where it needs no leader"
+   "leader": {
+    "points": [
+     [
+      105,
+      -143
+     ]
+    ],
+    "shape": "elbow",
+    "start": "none"
+   },
+   "note": "gamemap: printed at (1418, 478)"
   },
   {
    "id": "water.maidens-spring",
    "type": "water_name",
    "anchor": {
     "map": [
-     657,
-     786
+     655,
+     787
     ]
    },
    "label": {
     "text": "Maiden's Spring",
     "offset": [
-     -42,
-     16
+     -130,
+     75
     ],
-    "align": "right",
-    "valign": "middle"
+    "align": "right"
    },
-   "note": "gamemap: printed at (362, 855); moved up beside the spring, where it needs no leader"
+   "leader": {
+    "points": [
+     [
+      -80,
+      75
+     ]
+    ],
+    "shape": "elbow",
+    "start": "none"
+   },
+   "note": "gamemap: printed at (363, 858)"
   },
   {
    "id": "water.vadout-brook",
    "type": "water_name",
    "anchor": {
     "map": [
-     1041,
-     1552
+     1046,
+     1560
     ]
    },
    "label": {
     "text": "Vadout Brook",
     "offset": [
-     26,
-     78
+     20,
+     68
     ],
-    "align": "center",
-    "valign": "middle"
+    "align": "center"
    },
-   "note": "gamemap: printed at (1067, 1630)"
+   "note": "gamemap: printed at (1067, 1632)"
   },
   {
    "id": "water.tisaret-river",
    "type": "water_name",
    "anchor": {
     "map": [
-     1264,
-     1486
+     1266,
+     1496
     ]
    },
    "label": {
     "text": "Tisaret River",
     "offset": [
-     124,
-     54
+     60,
+     42
     ],
-    "align": "center",
-    "valign": "middle"
+    "align": "center"
    },
-   "note": "gamemap: printed at (1388, 1540)"
+   "note": "gamemap: printed at (1387, 1538)"
   },
   {
-   "id": "region.spore-hollow",
-   "type": "region",
+   "id": "building.outpost",
+   "type": "building",
    "anchor": {
     "map": [
-     1450,
-     850
-    ]
-   },
-   "label": {
-    "text": "Spore Hollow",
-    "offset": [
-     4,
-     -49
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1480, 805); moved right, off the walls"
-  },
-  {
-   "id": "place.outpost",
-   "type": "region",
-   "anchor": {
-    "map": [
-     1115,
-     1051
+     1118,
+     1052
     ]
    },
    "label": {
     "text": "Outpost",
     "offset": [
-     160,
-     18
+     141,
+     15
     ],
-    "align": "left",
-    "valign": "middle"
+    "align": "left"
    },
-   "note": "gamemap: printed at (1362, 1073); one type smaller, to keep clear of the grid line and the tunnel",
    "leader": {
     "points": [
      [
-      18,
-      18
+      15,
+      15
      ]
     ],
     "shape": "elbow",
-    "start": "dot"
-   }
+    "start": "none"
+   },
+   "note": "gamemap: printed at (1362, 1072); moved west, clear of the exit arrow"
+  },
+  {
+   "id": "region.spore-hollow",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1390,
+     790
+    ]
+   },
+   "label": {
+    "text": "Spore Hollow",
+    "offset": [
+     -7,
+     -24
+    ],
+    "align": "center"
+   },
+   "note": "gamemap: printed at (1480, 803), across two walls; type door, as the next larger does not fit between the hills just north of the hollow"
   }
  ],
  "units": "px"

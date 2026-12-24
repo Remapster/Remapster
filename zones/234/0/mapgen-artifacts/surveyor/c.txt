@@ -1,0 +1,67 @@
+trim: out/trim.json
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+street | 15741.7 | 0.0 | 0.9963 | 0.0037 | 0.0001 | 0.0000 | 3936.4
+lower | 15614.0 | 0.2 | 0.9967 | 0.0033 | 0.0001 | 0.0000 | 3718.7
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 18141.2 m.u.² (bare 0.2 left out), visible in a layer 0.9947, in no trim's target 0.0003; by bake {'main': 0.998, 'sa259': 1.0, 'sa260': 0.966, 'sa261': 0.9882, 'sa262': 0.9377, 'sa263': 0.949, 'sa264': 0.9453, 'sa265': 0.9377, 'sa266': 0.9881, 'sa267': 0.9263, 'sa268': 0.9459, 'sa269': 0.9849, 'sa270': 0.9221, 'sa271': 0.978}; unreached floor visible in a trim 0.7079
+
+street: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  267:50 min_room 5.9 [307.5, 221.9, 316.3, 238.5] floor [0.0, 1.2] surface [3.4, 4.9]
+  0:907 armorin 4.3 [249.7, 196.5, 259.1, 210.5] floor [2.6, 4.0] surface [5.5, 5.5]
+  0:700 cube2 4.0 [238.5, 191.7, 240.3, 193.5] floor [3.5, 3.5] surface [6.5, 6.5]
+  0:906 itemin 3.7 [245.9, 211.3, 258.1, 220.7] floor [2.5, 4.0] surface [5.5, 5.5]
+  0:910 room02 3.7 [323.3, 178.7, 332.7, 191.3] floor [0.1, 4.0] surface [5.5, 5.5]
+  271:71 inn_room2 2.5 [246.1, 167.7, 258.1, 174.5] floor [0.1, 1.0] surface [3.0, 4.2]
+  265:61 min_room 2.4 [323.5, 182.9, 332.3, 197.3] floor [0.1, 1.6] surface [3.3, 4.2]
+  0:917 room03 2.0 [307.5, 230.5, 316.7, 241.3] floor [0.0, 3.9] surface [5.5, 5.5]
+  0:642 koya 1.9 [167.7, 271.5, 171.1, 273.1] floor [0.0, 1.3] surface [3.7, 3.9]
+  0:66 7_p2 1.8 [327.3, 197.9, 328.7, 198.7] floor [0.0, 0.1] surface [2.7, 3.0]
+  0:69 9_p1 1.8 [340.1, 197.9, 341.5, 198.7] floor [0.0, 0.0] surface [2.6, 3.0]
+  0:2 3 1.6 [258.1, 209.9, 264.7, 211.9] floor [3.1, 4.0] surface [5.6, 6.5]
+  0:62 2_p1 1.6 [250.5, 174.7, 251.9, 175.3] floor [0.0, 0.1] surface [2.7, 3.0]
+  0:6 8 1.5 [311.3, 220.5, 312.7, 221.3] floor [0.0, 0.0] surface [2.6, 3.0]
+  0:58 3_p2 1.5 [265.3, 215.3, 265.9, 216.7] floor [0.0, 0.1] surface [2.7, 3.0]
+
+lower: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:35 14_h 14.4 [367.9, 260.1, 370.7, 271.1] floor [-0.9, -0.9] surface [1.7, 2.0]
+  260:54 r_1ba03_room 7.0 [347.3, 209.7, 355.9, 220.1] floor [-7.0, -5.5] surface [-4.1, -0.5]
+  0:909 room01 4.0 [252.9, 159.7, 262.3, 178.7] floor [-7.0, -3.1] surface [-1.5, -1.5]
+  264:57 min_room 3.3 [253.3, 161.5, 262.1, 178.7] floor [-7.0, -5.8] surface [-3.8, -2.5]
+  270:0 hin_room 3.1 [323.5, 194.1, 332.3, 202.7] floor [-7.0, -5.5] surface [-3.7, -2.6]
+  0:642 koya 1.9 [167.7, 271.5, 171.1, 273.1] floor [0.0, 1.3] surface [3.7, 3.9]
+  0:912 broom01 1.9 [259.3, 208.1, 268.3, 212.1] floor [-7.0, -3.1] surface [-1.5, -1.5]
+  0:0 1 1.2 [256.9, 179.3, 269.1, 197.5] floor [-7.0, -7.0] surface [-4.4, -4.0]
+  270:0 hin_room 1.2 [323.9, 198.3, 331.7, 203.1] floor [-7.0, -5.5] surface [-3.6, -2.8]
+  0:5 7 1.0 [327.3, 203.3, 328.7, 203.5] floor [-7.0, -7.0] surface [-4.2, -4.0]
+  0:910 room02 1.0 [328.9, 192.9, 331.3, 193.7] floor [-3.1, -2.5] surface [0.0, 0.0]
+  0:722 cube2 0.9 [231.1, 275.7, 233.1, 275.9] floor [8.0, 8.0] surface [12.0, 12.0]
+  0:2 3 0.8 [268.9, 212.1, 269.1, 213.5] floor [-7.0, -7.0] surface [-4.4, -4.0]
+  0:4 6 0.8 [282.5, 215.5, 283.9, 215.9] floor [-7.0, -7.0] surface [-4.3, -4.0]
+  0:832 cube2 0.8 [228.9, 275.7, 230.9, 276.3] floor [8.0, 8.0] surface [12.0, 12.0]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 7 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa270 0.922 FLAG: lower 0.922, lower under 265; hidden most by 270:0 hin_room in lower
+  sa267 0.926 FLAG: street 0.926; hidden most by 267:50 min_room in street
+  sa262 0.938 FLAG: street 0.938; hidden most by 0:907 armorin in street
+  sa265 0.938 FLAG: street 0.938, upper over 270; hidden most by 0:910 room02 in street
+  sa264 0.945 FLAG: lower 0.944, lower under 271; hidden most by 0:909 room01 in lower
+  sa268 0.946 FLAG: lower 0.946, lower under 263; hidden most by 0:912 broom01 in lower
+  sa263 0.949 FLAG: street 0.949, upper over 268; hidden most by 0:906 itemin in street
+  sa260 0.966: lower 0.966
+  sa271 0.978: street 0.978, upper over 264
+  sa269 0.985: lower 0.985
+  sa261 0.988: street 0.988
+  sa266 0.988: street 0.988
+  sa259 1.000: street 1.000
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  street.ops[2] | box [243.5, 172, 350, 224] h [4.3, 8] | 662.7 | roof eaves and door canopies of the Ore Street shops, 5 to 6 yalm over the walkways: no stair or ladder leads up
+Floor no picture shows (patches of 20 m.u.² or more that no trim shows or the trim marks as not floor; a report, it fails nothing; what the trim marks comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1034,1311 px (box [972, 1251, 1088, 1344]): 227.9 m.u.², height 7.6 to 9.2, under it other floor at 1.5; nobody reaches it, but it crosses from ground to ground
+  at 1037,1248 px (box [995, 1235, 1081, 1264]): 101.1 m.u.², height 11.5 to 12.9, under it other floor at 1.5; nobody reaches it, but it crosses from ground to ground
+  at 531,889 px (box [513, 872, 557, 916]): 79 m.u.², height 11.5 to 14.5, under it other floor at 7.9; nobody reaches it, but it crosses from ground to ground
+  at 1184,781 px (box [976, 691, 1396, 796]): 418.8 m.u.², height 4.4 to 6.6, under it nothing; the data says players reach it; marked as not floor
+  at 1049,822 px (box [976, 765, 1065, 892]): 219.9 m.u.², height 4.4 to 6.7, under it nothing; the data says players reach it; marked as not floor
+  not named: 16 patches (1149.9 m.u.²) nobody reaches that cross nothing: roofs, hilltops, ledges
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again

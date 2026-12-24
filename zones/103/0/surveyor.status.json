@@ -1,0 +1,213 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (dunes 1.000; all floor 1.000); marked not floor, in none of these shares: 93.8 m.u.² of reached floor: dunes.ops[1] 22.3 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); dunes.ops[2] 20.3 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); dunes.ops[3] 12.8 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); dunes.ops[4] 12.7 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); dunes.ops[5] 12.5 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); dunes.ops[6] 13.3 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hilltops-in-walkable",
+   "text": "The walkable data counts the grass on top of the cliffs as floor, right to the square ends of the terrain. Seen in 3D it lies above steep cliffs with no way up that I found. Follow the foot of the cliffs beside the sand, not the outline of the walkable data. I marked it as no floor only over six tunnel mouths, where it hid the tunnel.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-west-beach",
+   "text": "Tunnel from the northwest dunes (mouth about 107,196) to the west beach (mouth about 91,219). The game map does not show it: a covered way. Its roof and the hill over its mouths are cut away in the trim.",
+   "applies_to": {
+    "box": [
+     90,
+     195,
+     110,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-konschtat",
+   "text": "Tunnel between the southeast dunes (mouth about 356,293) and the area with the Konschtat Highlands exit (mouth about 372,300). The game map does not show it: a covered way. Roof and hill cut away in the trim.",
+   "applies_to": {
+    "box": [
+     355,
+     290,
+     374,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-gustav",
+   "text": "Tunnel from the west beach (mouth about 58,245) that ends at about 68,250. The exit to Gustav Tunnel (z2v6) lies on it, at 62,252. Roof and hill cut away in the trim.",
+   "applies_to": {
+    "box": [
+     52,
+     243,
+     70,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-stubs",
+   "text": "Two short tunnels off the bays, with mouths at about 163,287 and 291,294. Both end blind in the data, and no exit is listed there. Roofs and the hill over them are cut away: the pale gaps beside them are cut hill, not floor.",
+   "applies_to": {
+    "box": [
+     152,
+     282,
+     164,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-stub-siren",
+   "text": "The second of the short tunnels, east of Siren Sands: see tunnel-stubs.",
+   "applies_to": {
+    "box": [
+     290,
+     290,
+     304,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "west-beach-not-on-game-map",
+   "text": "The beach in the west is real floor, reached by the tunnel, but the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     44,
+     184,
+     96,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "sand-behind-cliffs",
+   "text": "Strips of sand at the ends of the terrain, behind the cliffs, with no way in that I found: 136-144,176-179; 280-288,192-195; 296-304,285-288; 336-360,240-248; 112-116,208-216. They look like leftovers of the terrain blocks, not places.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "siren-shore-line",
+   "text": "The wall preview has no line along the cliff on the east side of the southeast bay, about 292,299 to 303,316. The cliff is there in the picture.",
+   "applies_to": {
+    "box": [
+     284,
+     298,
+     304,
+     320
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost",
+   "text": "The dark block at 242,234 is the guard house of the outpost, with its watchtower at 243,239. Both are kept, as the game map names the outpost.",
+   "applies_to": {
+    "box": [
+     237,
+     232,
+     245,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trees-removed",
+   "text": "All palms, mangroves and shrubs are removed: their crowns hid sand. The game map draws palm groups; take their places from the game map. No floor lies on them.",
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   },
+   "outputs": {
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a"
+   }
+  }
+ ]
+}

@@ -1,17 +1,39 @@
-# Bastok Mines, round 1
+# Bastok Mines, 234/0, round r0
 
-A new drawing. There were no notes and no open findings; F001 to F007 are kept fixed.
+There were no remarks and no open findings. I drew the map anew from the traced lines, both trims and the game map.
 
-## Moved or left out on purpose
-- Traced edges are ruled straight as on the game's map. Furniture, counters, crates, gate posts and the canopies on posts have no lines.
-- The sunken street is drawn at the foot of its leaning walls.
-- The cliffs north, south-west and south-east of the town follow the game's map. The south-east one is moved south, clear of the stable.
-- The town wall north of the inn is 16 px north of the game's map, clear of room 271.
-- The roofs beside Ore Street, the slab under the stable and the strip past the South Gate are left out.
-- The three wooden decks are drawn: the 3D view shows a ramp up to each.
+## What I drew
+- The streets, the Depot side, the Zeruhn yard, Ore Street on both levels, the auction terrace, the stable yard, the South Gate and the Mog Court.
+- Natural ground and uneven walls in the Zeruhn yard; laid floor and straight walls elsewhere. The stable yard is natural ground between built walls.
+- Three timber decks people can climb, which the game map leaves out.
+- The covered way through the Depot, and the gallery over the street that nobody reaches.
+- The cliffs round the town, from the game map.
+
+## Kept from earlier findings
+- F001: the wall by the shed meets it, no notch.
+- F002: the ramp into Ore Street is open at the top and runs on under the stair bar.
+- F003: nothing cuts the north walkway at x 1050.
+- F004: the walkway runs unbroken over the passage at x 1179 to 1214.
+- F005: nothing crosses room 265. It has no outline now (R-06).
+- F006: the channel is closed at its south end by straight lines.
+- F007: the plinth in the Mog Court is one rectangle.
+
+## Left out on purpose
+- All room outlines, 259 to 271: the game map fills every one of these buildings with gold (R-06).
+- The narrow brick copings along the trench: one line stands for each.
+- Crates, posts, door niches and the counter lines of the shops.
+- The way past the top of the lane west of the Depot, which nobody reaches.
+
+## Checks
+- svgq reach, doors and lint still report points. Reach: trench parts between bridges, the fenced mounds, the plinth, the strip behind the stable tower and the three narrow Mog House doors. Doors: the gold buildings. Lint: stair openings and cliffs that end in the open.
 
 ## Unsure
-- The Depot corridor at x 842-909 north of y 947 and the landing at x 728-781 south of y 1092 follow the game's map; the data shows only part of their floor.
-- The stable's outline past y 1229: the game's map ends the building there.
-- The fences round the ore heaps are closed, though the walkable data runs on over the heaps.
-- Doors: svgq reports _6is as walled. It lies across the open lane at x 1305-1331, and nothing is drawn across that lane.
+- Whether the channel round the Depot holds water: the data says yes, the game map shows none.
+- Whether the gallery over the street helps or gets in the way of reading the street.
+- Whether the timber decks are worth their lines, as the game map has none.
+- Ground at 8 to 14 yalm (the Depot terrace, the mine mouth) keeps the plain tone; a lighter step there is not possible within the limits of mg tone together with a darker Ore Street.
+
+# Round r1
+
+- F015: fixed. The bank beside the ramp to the Zeruhn Mines has a natural line, wall-43, from 534,903 to the cliff at 554,934. The ground north of it stays open, as people walk round there.
+- brief.md changed only by my own handoff notes; nothing else in the drawing changed.

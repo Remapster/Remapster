@@ -3,7 +3,7 @@
  "trims": [
   {
    "name": "forest",
-   "why": "the whole forest: one open floor, with nothing built over it but trees and small things",
+   "why": "the whole forest floor, under the trees",
    "target": [
     {
      "source": "main"
@@ -11,109 +11,55 @@
    ],
    "ops": [
     {
-     "op": "drop",
-     "names": [
-      "_jag_w*",
-      "_jag_ten*"
-     ],
-     "why": "tree trunks and canopies over the forest floor"
+     "op": "cut",
+     "above": 4,
+     "why": "tree canopy over the forest floor"
     },
     {
      "op": "notfloor",
      "box": [
-      248,
-      386.5,
-      253,
-      389.5
-     ],
-     "h": [
-      32,
-      54
-     ],
-     "why": "rock face over the mouth of the south tunnel: steep side of the hill, no way to walk (P4)"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      194.5,
-      160,
-      197.5,
-      165
-     ],
-     "h": [
-      16,
-      38
-     ],
-     "why": "rock face over the mouth of the tunnel (z2w4): steep side of the hill, no way to walk (P6)"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      154.5,
-      184,
+      154.7,
+      184.0,
       157.5,
-      189
+      189.3
      ],
      "h": [
-      8,
-      30
+      3.5,
+      33
      ],
-     "why": "rock face over the mouth of the tunnel (z2wa): steep side of the hill, no way to walk (P5)"
+     "why": "steep hillside over the cave to Carpenters Landing by Maidens Spring: nobody walks on it, and it hides the cave"
     },
     {
-     "op": "drop",
-     "names": [
-      "_jag_kabe*"
-     ],
-     "why": "upright pictures of trees standing in rows on the terraces; they are backdrop, no wall"
-    },
-    {
-     "op": "cut",
-     "above": 3,
+     "op": "notfloor",
      "box": [
-      329.8,
-      249.5,
-      335.5,
-      257.5
+      194.7,
+      160.0,
+      197.5,
+      165.3
      ],
-     "why": "rock over the tunnel to Carpenters Landing (z2w8), so the tunnel floor shows"
+     "h": [
+      11.5,
+      41
+     ],
+     "why": "steep hillside over the cave to King Ranperres Tomb: nobody walks on it, and it hides the cave"
     },
     {
-     "op": "cut",
-     "above": 3,
+     "op": "notfloor",
      "box": [
-      154,
-      184,
-      160,
-      190
+      248.0,
+      386.4,
+      253.2,
+      389.4
      ],
-     "why": "rock over the tunnel to Carpenters Landing (z2wa) by Maidens Spring"
-    },
-    {
-     "op": "cut",
-     "above": 3,
-     "box": [
-      194,
-      160,
-      199,
-      166
+     "h": [
+      27.5,
+      57
      ],
-     "why": "rock over the tunnel to King Ranperres Tomb (z2w4)"
-    },
-    {
-     "op": "cut",
-     "above": 3,
-     "box": [
-      247.5,
-      386,
-      254,
-      390
-     ],
-     "why": "rock over the tunnel at the south end of the brook valley"
+     "why": "steep hillside over the cave at the south end of Vadout Brook: nobody walks on it, and it hides the cave"
     }
    ],
    "tracing": {
-    "shortest_line_yalm": 14
+    "shortest_line_yalm": 12
    }
   }
  ]

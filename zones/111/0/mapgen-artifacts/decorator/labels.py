@@ -1,29 +1,18 @@
 import json
-p='out/labels.json'
-d=json.load(open(p)); L={l['id'].split(':')[-1]:l for l in d['labels']}
-def put(k,cx,cy,gap,ln,why,anchor=None,wrap=None,leader=None):
-    l=L[k]
-    if anchor: l['anchor']['map']=list(anchor)
-    x,y=l['anchor']['map']
-    l['label'].update(align='center',valign='middle',offset=[round(cx-x,1),round(cy-y,1)])
-    if wrap: l['label']['wrap']=wrap
-    l['arrow'].update(gap=gap,length=ln)
-    if leader: l['leader']=leader
-    else: l.pop('leader',None)
-    l['note']=l['note'].split('; ')[0]+'; '+why
-put('z332',437,783,18,84,'gamemap: printed at (437, 783); anchor moved to the drawn end of the road',(705,784))
-put('z334',1064,1676,14,34,'gamemap: printed at (1078, 1667); wrapped on two lines as there, anchor moved to the drawn end of the tunnel',(1039,1584),wrap=200)
-put('z330',276,1318,14,62,'not on the game map; west of the tunnel end, between two grid lines',(557,1324))
-put('z336',1248,396,76,36,'not on the game map; north of the gate tunnel, between two grid lines')
-S='not on the game map; '
-put('z33i',622,886,20,34,S+'on the paper beside the west tower, no room inside the floor')
-put('z33e',624,1166,22,116,S+'on the nearest paper west of the tower; the arrow is longer, to reach it')
-put('z33a',963,1405,20,16,S+'on the paper under the south tower, beside the tunnel')
-put('z33c',1158,769.5,26,26,S+'on the paper north of the tower')
-put('z33g',980,752,6,226,S+'on the nearest paper north of the tower; the arrow is longer, to reach it'+'; anchor 18 px west, so that the arrow does not run along a cliff line',(990,1055))
-put('z338',1500,898,55,34,S+'no free place on paper near the tower; over the sea, with a leader; anchor moved to the side of the tower',(1250,1036),leader={'points':[],'shape':'straight','start':'dot'})
-d['labels']=[l for l in d['labels'] if l['id']!='sea.shumeyo']
-d['labels'].append({'id':'sea.shumeyo','type':'water_name','style':'label.sea','anchor':{'map':[1670,1024]},
- 'label':{'text':'SEA\nOF\nSHUMEYO','offset':[0,0],'align':'center','valign':'middle'},
- 'note':'gamemap: printed at (1664, 1003), on three lines; 21 px lower so that no grid line runs through it'})
-json.dump(d,open(p,'w'),indent=2,ensure_ascii=False)
+p='out/labels.json';o=json.load(open(p))
+G='exits.json: the name of the zone it leads to'
+def ex(i,anchor,arrow,off,al,va,note):
+    for l in o['labels']:
+        if l['id']=='exit.zone_line:'+i:
+            l['anchor']['map']=anchor;l['arrow']=dict(zip(('angle','gap','length'),arrow))
+            l['label'].update(offset=off,align=al,valign=va);l['note']=note
+ex('z332',[704,784],(180.0,12,76),[-104,0],'right','middle','gamemap: printed at (436, 783); arrow from the west end of the faint canyon')
+ex('z334',[1038,1587],(90.0,6,46),[0,64],'center','top','gamemap: printed at (1070, 1664) on two lines; one line fits here, under the end of the way')
+ex('z330',[558,1326],(180.0,8,70),[-88,-8],'right','middle',G+'; not printed on the game map')
+ex('z336',[1248,532],(270.0,6,64),[0,-90],'center','bottom',G+'; not printed on the game map')
+for i,a in dict(z338=180.,z33a=90.,z33c=270.,z33e=180.,z33g=270.,z33i=270.).items():
+    for l in o['labels']:
+        if l['id'].endswith(i): l['arrow']={'angle':a,'gap':2,'length':26};l['note']=G+'; not printed on the game map'
+o['labels']=[l for l in o['labels'] if l['id']!='water.sea-of-shumeyo']
+o['labels'].append({"id":"water.sea-of-shumeyo","type":"water_name","anchor":{"map":[1645,1003]},"label":{"text":"Sea\nof\nShumeyo","offset":[0,0],"align":"center","valign":"middle"},"note":"gamemap: printed at (1645, 1003), on three lines"})
+json.dump(o,open(p,'w'),indent=1)

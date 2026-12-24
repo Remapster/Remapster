@@ -1,23 +1,19 @@
-# Notes
+# Bastok Markets 235/0, cartographer, round r0
 
-First drawing of this run, made anew from the traced lines (the script is scratch/build.py).
+A new drawing of the whole map: street, squares, bridges, river banks and the cliff at the West Gate.
 
-- **auction-hall** (note): done. The hall (606-645, 986-1114) is floor joined to the platform, with no counter drawn.
-- Findings of earlier runs: each place was drawn with its fix in mind (doors open in wall and outline, the oval rim, the Goldsmiths' edge, the kerbs, Gold Street's south edge, the approaches at full length, the T of the Bastok Mines bridge).
+## Remark
+- auction-hall: done. The hall behind the counter is floor joined to the auction house. No counter is drawn.
 
-## Moved or left out on purpose
-- The mouths of the Metalworks passage are straight; the traced line zigzags round posts there.
-- Backs of shops 274, 281, 282 and 283 share one line with the terrace edge a few px behind them.
-- Posts, planters, crates, tents, gate posts and the small parapets of the stair pockets by the West Gate (about 1 yalm) are left out.
-- The outer parapet line round the north plaza, which the game map draws, is left out: the pictures show nothing there.
+## On purpose
+- No room outlines and no door gaps. The game map fills these buildings with gold, and R-06 leaves such a building to the decorator's gold shape. `svgq doors` therefore lists all 14 doors as having no line.
+- Behind the hall (west of x 606) the data has no floor, so none is drawn.
+- Jogs under 1.5 yalm in the Metalworks passage are straightened.
+- Four short walls on Gold Street, the double town wall and two blocks without floor are drawn because the game map draws them.
+- The kept findings about walls, drops and banks were followed while drawing. F010 is met only in part: the road to Port Bastok starts at y 400, because E-02 now ends it where the game map does. F001 is replaced by R-06.
 
 ## Unsure
-- The body of the Auction House west of x 606 has no floor in the data. It is filled as on the game map.
-- The two storeys of the West Gate shops give many lines in a small place.
-- The four parapet hooks in Gold Street are just at the 1 yalm climb. They are drawn because the game map has them.
-
-## Round 2
-- F047: the cliff behind the West Gate is drawn. The west bank now follows the cliff to (490, 1365) and no longer the straight edge of the water data.
-- F046: the slots beside the two shop stairs are shorter, and the court before them is floor.
-- F048: the bank line stops at the truss feet.
-- Unsure: how the cliff joins the north gate post. The post itself is not drawn, so the line ends on the gate wall at (516, 1381).
+- Whether R-06 also covers the street-level part of the three round shops. The game map has gold only on the round ends. I drew their terraces as an upper level, without the shops below.
+- How the auction house's gold and the visible hall go together: the remark asks for floor where the game map has gold.
+- The land lines behind the West Gate follow the game map more than the data.
+- The drops check still lists places with no line. In the street trim I read every one beside walked floor: by their position they are shop fronts, planters, kerbs just over 1 yalm, lamps, and the cut-away parts of the auction house. In the upper-shops trim I read only the tallest.

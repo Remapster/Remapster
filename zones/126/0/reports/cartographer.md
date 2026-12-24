@@ -1,36 +1,25 @@
-# Report, map 126/0, round r1
+# Report: Qufim Island (126/0), round r0
 
-## This round
-- F001, fixed: the way north-west of the pit is open in ink. The other narrow ways had the same fault or came close to it, so they are widened too. Walls and floor's edge stand up to 4 px outside the walked floor there.
-- F003, fixed: the shore is one line. Seven more joints of the same kind are joined.
-- `brief.md` changed only by my own handoff; nothing followed from it.
-- `reach` and `lint` name the same islands and free ends as last round, all meant. `drops` lists more spots, because some walls now stand a little outside the floor's edge.
-- Unsure: the clear width is measured in my preview. compose draws the uneven edge anew when a wall changes, so a later change to these walls needs a new look.
+There was no feedback and no open finding, so there were no replies.
 
-# Round r0
+## Drawn
+- The snow fields as one floor, with the four plateaus, the pit, both caves and the three exits open.
+- The coast of the whole land and the 12 sea stacks. Where the data has no ground, the coast follows the game map.
+- The ledges the game map draws on the plateaus, at half strength because nobody reaches them.
 
-First round: no remarks and no findings.
-
-## What I drew
-- The snow fields, from the walked floor, with natural walls. Traced lines keep their ids where a wall follows them; the wall round each high plateau is one closed line under one traced id.
-- The hall to Lower Delkfutt's Tower: built floor and built walls, open at the exit.
-- The two caves as covered ways, open at their mouths and at the exits.
-- The coast, the inner cliffs, the cliffs round the tower and the sea stacks. Away from the walked floor these come from the game map.
+## Kept from earlier runs
+- F001: the way at (976, 904) is open; both walls stand a little back from the floor's edge.
+- F003: the coast is one unbroken line through (817, 1004).
 
 ## Moved or left out on purpose
-- The great wall's scalloped foot is one straight line; the buttress holes are left to the landmark.
-- Posts, ice spikes, small rocks and the low conduit barriers on the snow have no line. `svgq finish` lists many of them as drops.
-- The east inner cliff is moved about 10 px north, clear of the south cave.
-- A sliver of cave floor behind the conduit at (605,743), about 150 square yalms, is left out.
-- Thin strips of steep bank nobody walks, along the coast, are left out or lie under the cliff line.
+- The great wall's scalloped foot is one straight line at x 806. The feet of its buttresses are two diamonds.
+- The traced lines along conduits and round small rocks in the caves are left out.
+- The game map's lobe west of Delkfutt's Tower is left out: the west cave runs there.
 
 ## Unsure
-- The ground round the tower: the game map draws it like the snow fields, the data has no walked floor there. It has cliff lines but no floor fill.
-- Whether the coast should run as far as on the game map.
-- The two cave strips nobody reaches: drawn, but the conduit landmark may cover most of them.
-- The pit is smaller than the game map's pond.
+- The north-west cave is not on the game map. It has solid walls; the style guide could also be read as asking for a covered way with dashed sides.
+- Two arms of that cave end without an exit in the brief. They are closed.
+- The far coast in the west and east rests on the game map alone, read by eye.
 
-## Checks
-- All three exits are reached. `reach` names islands: the two cave strips and the small floor pieces behind the great wall, all meant.
-- `lint` names free ends: all are ends of cliffs or coast, listed in the handoff.
-- The tone heights are left as compose sets them.
+## Round r1
+- F005, fixed: the floor has a hole at the pit (1008, 944), along its ring, so the water shows there. Nothing else in the drawing changed.

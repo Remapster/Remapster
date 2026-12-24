@@ -4,76 +4,172 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 2,
-   "by": "runner",
-   "at": "2026-12-22",
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [],
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-22",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "6b273ada032416dcdbab2f8cf99944a07880f812",
-      "drawing.svg": "c337c4491ce8dfbe2f631d78bda2dc567cf96bf9",
-      "labels.json": "1b08885b0f4859752473b196967f08160a65f043",
-      "map.svg": "16b61d62d797de2db84f6bfa163c4b3ecf62f010"
+      "decor.svg": "a8ad799b80de04e142e5a55e655e31b7d69cec31",
+      "drawing.svg": "49ce9b7cecd5694b52b95b06afd4c9139b17eb88",
+      "labels.json": "22d2e1f1192a729c7022327c6e3621625886b206",
+      "map.svg": "a63870a90ed95b2ed0ca4021942e7b9536fa6f08"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F020",
+       "role": "decorator",
+       "cell": "F-5/d1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Nothing shows where the exit to Carpenter's Landing is"
+      },
+      {
+       "id": "F021",
+       "role": "compose",
+       "cell": "E-4/b4",
+       "severity": "medium",
+       "category": "design",
+       "title": "Most rooms are bare paper inside, not floor"
+      },
+      {
+       "id": "F022",
+       "role": "compose",
+       "cell": "G-3/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of wall-t7092e is cut off square"
+      },
+      {
+       "id": "F023",
+       "role": "decorator",
+       "cell": "H-8/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Parade Ground is in the smallest type and beside its square"
+      },
+      {
+       "id": "F024",
+       "role": "decorator",
+       "cell": "L-7/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The front of the Cathedral covers most of its porch"
+      },
+      {
+       "id": "F025",
+       "role": "cartographer",
+       "cell": "I-6/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to the Chateau is cut off hard at its end"
+      },
+      {
+       "id": "F026",
+       "role": "cartographer",
+       "cell": "F-6/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The yards of Laborman's Way have the tone of the walks 12 yalms above"
+      },
+      {
+       "id": "F027",
+       "role": "compose",
+       "cell": "M-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The walls at the Residential Area thin out to points"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "861943aec5b3fecee8df8a1097959d424f3a38be",
+      "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a",
+      "labels.json": "8ab9b769d71b8c5e345eddcf98913399cf61c122",
+      "map.svg": "e55b33473e90060e9ef8079d80f3d481873a3866"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F017",
-       "role": "decorator",
-       "cell": "E-5/d3",
-       "severity": "low",
-       "category": "missing",
-       "title": "Channel water stops short of two corners by the plinths"
+       "id": "F021",
+       "role": "compose",
+       "cell": "E-4/b4",
+       "severity": "medium",
+       "category": "design",
+       "title": "Most rooms are bare paper inside, not floor"
       },
       {
-       "id": "F018",
-       "role": "cartographer",
-       "cell": "H-6/d4",
+       "id": "F022",
+       "role": "compose",
+       "cell": "G-3/a3",
        "severity": "low",
        "category": "design",
-       "title": "Small niches in the moat's outer wall where the game's map has plain corners"
+       "title": "The free end of wall-t7092e is cut off square"
       },
       {
-       "id": "F019",
-       "role": "decorator",
-       "cell": "I-8/d1",
+       "id": "F027",
+       "role": "compose",
+       "cell": "M-10/b1",
        "severity": "low",
-       "category": "readability",
-       "title": "Parade Ground presses against the kerb"
+       "category": "design",
+       "title": "The walls at the Residential Area thin out to points"
+      },
+      {
+       "id": "F028",
+       "role": "compose",
+       "cell": "E-5/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Patches of another tone in the Blacksmiths' Guild and at Ranperre Gate"
       }
      ],
      "remarks": {}
     }
    ],
    "end": {
-    "at": "2026-12-22",
-    "how": "review 1: no open med+",
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-      "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
-      "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+      "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+      "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
      },
      "cartographer": {
-      "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
+      "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
       "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-      "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
-      "trim.json": "72c581bce400710d82255c1618f5a0aaf112bac6",
-      "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+      "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+      "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+      "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
      },
      "decorator": {
-      "drawing.svg": "c337c4491ce8dfbe2f631d78bda2dc567cf96bf9",
-      "edges.geojson": "a623242eb56880dc8f39ae4765c099824f9dd5a7",
+      "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a",
+      "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
       "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
-      "frame.json": "c15e5511c2b97531a7c839a23e5aa0909a613255",
-      "trim.json": "72c581bce400710d82255c1618f5a0aaf112bac6",
-      "walkable.geojson": "80626adefd30488a41c7df6a4d917989bafc5f42"
+      "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+      "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+      "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
      }
     }
    }
@@ -81,19 +177,24 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "loop 2 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 review 1: open for the roles: 3 low"
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 completed: review 1: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

@@ -1,0 +1,265 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gorge-lines",
+   "text": "Zeikt Creek gorge, from outside in: a full wall line is the rim of the land at about -50 yalms; the thinner line inside it is the shore of the bank at about -99; the dashed line behind the rim is the back of the bank, where the land hangs over it. The water lies between the two shores. The game map draws one line on each side.",
+   "applies_to": {
+    "box": [
+     405,
+     925,
+     830,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "two-gorge-bridges",
+   "text": "The timber bridge at (722, 975) crosses at the height of the land, on floor-L1. The bridge at (572, 1009) lies at the foot of the gorge and joins the lower banks only. Both have planks; the game map draws both.",
+   "applies_to": {
+    "box": [
+     560,
+     955,
+     732,
+     1022
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "waterfall",
+   "text": "The high land is open between (823, 939) and (823, 950): the creek falls there into the gorge (Drachenfall). A waterfall landmark makes the gap read. The creek water runs on through it.",
+   "applies_to": {
+    "box": [
+     812,
+     930,
+     832,
+     958
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "waterfall-cave-dashed",
+   "text": "The dashed lines behind the waterfall are the sides of a covered way: the cave from the foot of the gorge to its chamber at (832, 908). It has no paper floor of its own, because it lies under walked high land and under the creek, and a fill would hide both. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     818,
+     896,
+     864,
+     952
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "west-tunnels",
+   "text": "Two covered ways leave the west end of the gorge floor. The south one is the exit to Dangruf Wadi; the north one is a dead end with no exit, so its outline is closed. They cross the rim line, because they run under the land.",
+   "applies_to": {
+    "box": [
+     405,
+     1000,
+     450,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "creek-bridges",
+   "text": "Three small bridges of the high land, each with two straight lines: (977, 908), (1230, 1104) and (1262, 1168). They have planks. The creek beds between the shore lines are left without floor for the water. The water list calls the west creek dry on the game map, but the game map shows it green.",
+   "applies_to": {
+    "box": [
+     826,
+     870,
+     1275,
+     1198
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "zegham-ramps",
+   "text": "Zegham Hill has three terraces people can walk up. The open ends and the short doubled lines are the ramps between them: (1150, 757), (1108, 1020), (1292, 950) and (1245, 853). They are open on purpose. The game map draws only the outer edge and part of the next one. The land bridge at (1310, 896) joins the top to the rock in the east and ends there.",
+   "applies_to": {
+    "box": [
+     1034,
+     712,
+     1400,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "south-hill-ramp",
+   "text": "The hill at (915, 1165) can be walked up by the ramp at its north side, so it has floor on top and an open ledge. The hills beside it cannot, so they are closed outlines without floor.",
+   "applies_to": {
+    "box": [
+     872,
+     1125,
+     952,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "posts-left-out",
+   "text": "Small wooden posts and fences stand in the east field, and rocks and thin steps at the foot of the hills. They have no lines, being small; the drop lists still name them.",
+   "applies_to": {
+    "box": [
+     1400,
+     880,
+     1580,
+     1035
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost-hut",
+   "text": "The square at (518, 1274) is the outpost, a building nobody can enter. Its marker lies on it.",
+   "applies_to": {
+    "box": [
+     508,
+     1264,
+     530,
+     1285
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   },
+   "outputs": {
+    "drawing.svg": "0e8acbaa6fc9d23f2f30a217ba903290804f0ea2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   },
+   "outputs": {
+    "drawing.svg": "e846ed1502542d9da22dc11b1b6b082014ba3473"
+   }
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "trims": [
   {
    "name": "street",
-   "why": "the open oasis town, its tents and spring, and the high ground round it",
+   "why": "the open town in its basin, its tents, the spring and the cliff round it",
    "target": [
     {
      "source": "main"
@@ -18,8 +18,8 @@
       421
      ],
      "h": [
-      -20.1,
-      4.5
+      -20.5,
+      4.6
      ]
     }
    ],
@@ -27,73 +27,89 @@
     {
      "op": "drop",
      "names": [
-      "_ri_w17*_h",
-      "_ri_w06*_h",
-      "_ri_w16*_h"
+      "_ri_w17_h",
+      "_ri_w17b_h",
+      "_ri_w06_h",
+      "_ri_w06c_h",
+      "_ri_w16_h"
      ],
-     "why": "palms and bushes over the sand people walk on"
+     "why": "palms and plants that hide small patches of the ground"
     },
     {
      "op": "notfloor",
      "box": [
-      128,
-      144,
-      384,
-      284
+      127,
+      143,
+      385,
+      285
      ],
      "h": [
-      -3,
+      -2.0,
       13
      ],
-     "why": "the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (north part, town floor here is under -4)"
+     "why": "the land on top of the cliffs, hilltops outside the basin: over a sheer rock face, and the game map leaves it blank; north part, basin floor there is under -4"
     },
     {
      "op": "notfloor",
      "box": [
-      128,
-      284,
-      172,
-      305
+      232,
+      285,
+      289,
+      316
      ],
      "h": [
-      -3,
+      -0.5,
       13
      ],
-     "why": "the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (its low west corner)"
+     "why": "the land on top of the cliffs, hilltops outside the basin: over a sheer rock face, and the game map leaves it blank; south-east part"
     },
     {
      "op": "notfloor",
      "box": [
-      236,
-      284,
-      288,
-      336
+      242,
+      316,
+      289,
+      340
+     ],
+     "h": [
+      -0.5,
+      13
+     ],
+     "why": "the land on top of the cliffs, hilltops outside the basin: over a sheer rock face, and the game map leaves it blank; south-east part, beside the higher basin floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      127,
+      285,
+      174,
+      306
      ],
      "h": [
       0.5,
       13
      ],
-     "why": "the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (east part)"
+     "why": "the land on top of the cliffs, hilltops outside the basin: over a sheer rock face, and the game map leaves it blank; south-west part"
     },
     {
      "op": "notfloor",
      "box": [
-      160,
-      284,
-      256,
-      368
+      159,
+      285,
+      257,
+      369
      ],
      "h": [
-      5.3,
+      6.0,
       13
      ],
-     "why": "the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (south part, over the tunnel; the way out is under 5)"
+     "why": "the land on top of the cliffs, hilltops outside the basin: over a sheer rock face, and the game map leaves it blank; south part, over the way out, where the basin floor climbs to 4"
     }
    ]
   },
   {
-   "name": "tunnel",
-   "why": "the entrance tunnel to Western Altepa Desert, which runs under the high ground in the south",
+   "name": "way-out",
+   "why": "the tunnel to Western Altepa Desert, which runs under the south cliff top",
    "target": [
     {
      "source": "main",
@@ -104,16 +120,16 @@
       421
      ],
      "h": [
-      -20.1,
-      4.5
+      -20.5,
+      4.6
      ]
     }
    ],
    "ops": [
     {
      "op": "cut",
-     "above": 3,
-     "why": "the hill and the tunnel's own rock roof over its floor"
+     "above": 2.5,
+     "why": "the cliff top and the tunnel's own roof over its floor"
     }
    ]
   }

@@ -1,0 +1,83 @@
+trim: out/trim.json
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+street | 9680.4 | 59.0 | 0.9974 | 0.0025 | 0.0001 | 0.0000 | 4325.5
+lower | 2849.6 | 16.5 | 0.7477 | 0.2463 | 0.0060 | 0.0000 | 1821.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 12454.5 m.u.² (bare 75.5 left out), visible in a layer 0.9406, in no trim's target 0.0000; by bake {'main': 0.9351, 'sa468': 1.0, 'sa469': 0.9812, 'sa470': 0.9816, 'sa471': 0.9823, 'sa472': 0.9835, 'sa473': 0.9836, 'sa495': 0.9818, 'sa496': 0.9834, 'sa497': 0.9837, 'sa498': 0.9826}; unreached floor visible in a trim 0.4948
+
+street: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:76 tuuro01 1.8 [288.5, 277.7, 311.5, 285.7] floor [-8.0, -6.4] surface [-3.9, -3.0]
+  0:140 tuuro01 1.5 [288.5, 225.9, 311.3, 234.3] floor [-8.0, -6.4] surface [-4.0, -3.1]
+  471:23 hikuryo_3 1.0 [249.7, 286.7, 254.1, 294.3] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  472:22 hikuryo_2 1.0 [307.5, 286.7, 311.9, 294.3] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  471:22 hikuryo_2 0.8 [256.3, 286.7, 260.7, 291.3] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  495:21 hikuryo_3 0.8 [249.7, 217.7, 253.7, 225.3] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  496:21 hikuryo_3 0.8 [243.5, 286.7, 247.9, 294.3] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  497:21 hikuryo_3 0.8 [294.3, 286.7, 299.1, 293.5] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  470:22 hikuryo_2 0.7 [236.9, 218.5, 240.9, 225.3] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  470:23 hikuryo_3 0.7 [244.1, 217.7, 247.9, 225.3] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  472:23 hikuryo_3 0.7 [300.9, 286.7, 305.3, 293.5] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  498:21 hikuryo_3 0.7 [300.9, 218.5, 304.9, 225.3] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  473:22 hikuryo_2 0.6 [288.1, 218.5, 292.1, 225.3] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  495:20 hikuryo_2 0.6 [256.3, 220.9, 260.7, 225.3] floor [-8.0, -6.9] surface [-4.4, -4.0]
+  495:25 iriguti3 0.6 [254.5, 209.7, 255.9, 209.9] floor [-7.9, -7.9] surface [-5.0, -3.8]
+
+lower: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:71 tuuro02 79.2 [292.1, 302.5, 308.1, 313.3] floor [-10.1, -7.4] surface [-6.9, -4.3]
+  0:93 tuuro02 79.2 [240.9, 302.5, 256.9, 313.3] floor [-10.1, -7.4] surface [-6.9, -4.3]
+  0:116 tuuro02 79.2 [240.7, 198.7, 256.7, 209.3] floor [-10.1, -7.4] surface [-6.9, -4.3]
+  0:135 tuuro02 79.2 [291.9, 198.7, 307.9, 209.3] floor [-10.1, -7.4] surface [-6.9, -4.3]
+  0:210 hiyoke 25.7 [230.5, 159.7, 235.5, 164.9] floor [-12.1, -10.5] surface [-6.8, -5.1]
+  0:151 hiyoke 25.6 [261.9, 347.1, 266.9, 352.1] floor [-12.1, -10.4] surface [-6.5, -5.1]
+  0:229 hiyoke 25.3 [281.9, 159.9, 286.9, 165.1] floor [-12.1, -10.0] surface [-6.7, -5.1]
+  0:152 hiyoke 25.1 [313.3, 347.1, 318.1, 352.1] floor [-12.1, -12.0] surface [-6.5, -5.1]
+  0:132 dog_in2 15.2 [268.7, 132.5, 269.5, 167.1] floor [-12.5, -12.5] surface [-4.5, -4.5]
+  0:87 dog_in2 15.0 [319.9, 344.9, 320.7, 380.5] floor [-12.5, -12.5] surface [-4.5, -4.5]
+  0:111 dog_in2 15.0 [268.7, 344.9, 269.5, 380.5] floor [-12.5, -12.5] surface [-4.5, -4.5]
+  0:130 dog_in1 14.6 [248.9, 167.3, 269.5, 198.7] floor [-12.5, -6.6] surface [-4.5, -4.5]
+  0:145 dog_in1 12.9 [300.1, 167.3, 320.7, 198.7] floor [-12.6, -6.6] surface [-4.5, -4.5]
+  0:106 dog_in1 12.0 [248.9, 313.3, 269.5, 344.7] floor [-12.5, -10.0] surface [-4.5, -4.5]
+  0:82 dog_in1 11.8 [300.1, 313.3, 320.7, 344.7] floor [-12.5, -10.0] surface [-4.5, -4.5]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 0 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa474 0.000 scenery: in no trim
+  sa475 0.000 scenery: in no trim
+  sa476 0.000 scenery: in no trim
+  sa477 0.000 scenery: in no trim
+  sa469 0.981: lower 0.981
+  sa470 0.982: street 0.982
+  sa471 0.982: street 0.982
+  sa495 0.982: street 0.982
+  sa472 0.983: street 0.983
+  sa496 0.983: street 0.983
+  sa498 0.983: street 0.983
+  sa473 0.984: street 0.984
+  sa497 0.984: street 0.984
+  sa468 1.000: lower 1.000
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  street.ops[12] | box [230, 159.3, 237, 165.5] h [-8.2, -4.3] | 32.0 | canopy top over the boarding platform
+  street.ops[13] | box [281.2, 159.3, 288.2, 165.5] h [-8.2, -4.3] | 32.0 | canopy top over the boarding platform
+  street.ops[14] | box [261.4, 346.5, 267.5, 352.7] h [-8.2, -4.3] | 31.8 | canopy top over the boarding platform
+  street.ops[15] | box [312.6, 346.5, 318.7, 352.7] h [-8.2, -4.3] | 31.8 | canopy top over the boarding platform
+  street.ops[16] | box [236.2, 209.4, 312.7, 225.7] h [-4.3, -1.9] names ["yane_0", "yane_1", "yane_2"] | 106.8 | ceiling mouldings of the terminal rooms, on no way (terminal-rooms)
+  street.ops[17] | box [236.2, 286.2, 312.7, 302.6] h [-4.3, -1.9] names ["yane_0", "yane_1", "yane_2"] | 102.8 | ceiling mouldings of the terminal rooms, on no way (terminal-rooms)
+  lower.ops[10] | box [230, 159.3, 237, 165.5] h [-8.2, -4.3] | 32.0 | canopy top over the boarding platform
+  lower.ops[11] | box [281.2, 159.3, 288.2, 165.5] h [-8.2, -4.3] | 32.0 | canopy top over the boarding platform
+  lower.ops[12] | box [261.4, 346.5, 267.5, 352.7] h [-8.2, -4.3] | 31.8 | canopy top over the boarding platform
+  lower.ops[13] | box [312.6, 346.5, 318.7, 352.7] h [-8.2, -4.3] | 31.8 | canopy top over the boarding platform
+Floor no picture shows (patches of 20 m.u.² or more that no trim shows or the trim marks as not floor; a report, it fails nothing; what the trim marks comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1404,1024 px (box [1365, 1001, 1444, 1047]): 229.9 m.u.², height 15, under it other floor at 0; nobody reaches it, but it crosses from ground to ground
+  at 1000,1089 px (box [949, 1066, 1041, 1113]): 216.9 m.u.², height 1.5 to 6.9, under it other floor at -4; nobody reaches it, but it crosses from ground to ground
+  at 1196,1089 px (box [1154, 1066, 1246, 1113]): 215.9 m.u.², height 1.5 to 6.9, under it other floor at -4; nobody reaches it, but it crosses from ground to ground
+  at 1404,1055 px (box [1357, 1047, 1451, 1064]): 95.8 m.u.², height 18, under it other floor at 0; nobody reaches it, but it crosses from ground to ground
+  at 1404,993 px (box [1357, 985, 1451, 1001]): 93.7 m.u.², height 18 to 20.1, under it other floor at 0; nobody reaches it, but it crosses from ground to ground
+  at 995,1236 px (box [964, 1212, 1026, 1256]): 87.4 m.u.², height -10.5 to -8, under it nothing; the data says players reach it
+  at 1200,812 px (box [1169, 792, 1232, 836]): 87.4 m.u.², height -10.5 to -8, under it nothing; the data says players reach it
+  at 996,812 px (box [964, 792, 1027, 836]): 87.2 m.u.², height -10.5 to -8, under it nothing; the data says players reach it
+  at 1200,1236 px (box [1168, 1212, 1231, 1256]): 87.2 m.u.², height -10.5 to -8, under it nothing; the data says players reach it
+  at 1200,1120 px (box [1153, 1114, 1246, 1126]): 74.3 m.u.², height 0 to 0.6, under it other floor at -8; nobody reaches it, but it crosses from ground to ground
+  and 21 smaller, 1265.9 m.u.² in all
+  not named: 12 patches (525 m.u.²) nobody reaches that cross nothing: roofs, hilltops, ledges
+passed (each layer and all floor at least 0.98): False
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

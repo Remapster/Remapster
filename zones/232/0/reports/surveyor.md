@@ -1,15 +1,23 @@
-# Port San d'Oria, 232/0, round 1
+# Surveyor's report, Port San d'Oria (232/0), round r0
 
-## Layers
-- `street`: the whole port with the gallery at 14 yalms. Roofs more than 3 yalms over the floor are cut.
-- `cargo-rooms`: the same, without the gallery that lies over the north halves of Cargo Rooms A and B, so the rooms and their north doors show whole.
+The cover passes: 99.75 % of the `street` target, 99.74 % of the `cargo` target, 99.5 % of all reached floor. There was no feedback and no open finding.
 
-In both, the plain dark dummy boxes `wear_inbox` (0:26, 0:27) in the cargo rooms are dropped, and the docked airship is left out.
+## Trims
 
-## Notes and findings
-None this round.
+- **street**: the docks, squares and ramps, the gallery over the cargo rooms, the auction terrace, and the agency, pub and magic shop. Roofs are cut 3 yalms over the floor.
+- **cargo**: the same, without the gallery, so that Cargo Rooms A and B show whole. They lie 10 yalms under the gallery, so one trim cannot show both. Two dark shading meshes (0:26, 0:27) that covered part of the rooms' floor are dropped.
+
+In both trims the airship is marked as scenery and its cabin (room 369) is removed: a ship at a quay is no floor, and the game map draws none. Its deck has no drawn surface.
+
+The default wall settings are kept. The preview shows no roof left standing and no walkable floor cut open, apart from the cargo rooms in `street` and the end of the gallery stair in `cargo`; each is whole in the other trim.
+
+## Not shown
+
+- The recess at the auction house door, about 6.5 square map units, under the terrace.
+- Thin edges under door frames and at the stair by the agency.
 
 ## Unsure
-- The airship is counted as scenery, with its cabin sa369, a listed room (171 square yalms). The deck has collision but no geometry, and the game's map draws neither. If the cabin should be on the map, remove the `scenery` op and the last `drop` of each layer; the deck still cannot show.
-- That the deck and cabin are a docked airship is read from the data (deck collision with no geometry, a furnished cabin past the pier's end), not from a picture of the ship.
-- The wall preview has lines along the edges of the water planes in the dock and on the far harbour walls; the handoff says they are no walls.
+
+- The ledge along the hall's east wall: the data has its south part (to about y 224) as reached. I kept it as floor, but the game map may not draw it.
+- Door _6gs lies on the airship's floor. I take it for the ship's boarding gate; I did not see the door itself.
+- That room 369 is the airship's cabin is read from its place, its look and the airship marker, not from a name in the data.

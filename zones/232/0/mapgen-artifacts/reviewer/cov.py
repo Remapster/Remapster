@@ -1,8 +1,5 @@
 import json,sys,os
 p='out/review-delta.json'
-d=json.load(open(p)) if os.path.exists(p) else {"format":"remapster-review-delta/1","summary":"in work","notes":{},"coverage":{},"new":[],"changes":[]}
-a=json.load(sys.stdin)
-d["coverage"].update(a.get("coverage",{})); d["new"]+=a.get("new",[])
-if "summary" in a: d["summary"]=a["summary"]
-json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
-print(len(d["coverage"]),len(d["new"]))
+d=json.load(open(p)) if os.path.exists(p) else {"format":"remapster-review-delta/1","summary":"in progress","remarks":{},"coverage":{},"new":[],"changes":[]}
+d["coverage"].update(json.loads(sys.stdin.read()))
+json.dump(d,open(p,'w'),indent=1)

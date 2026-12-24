@@ -1,14 +1,14 @@
-# Decorator, map 127/0, round r0
+# Report of the decorator, 127/0, round r0
 
-There were no remarks and no findings.
+No feedback and no findings in this round.
 
-- **Water:** none on this map.
-- **Landmarks:** the four walls of crystal: one in each hall, two in the high ground north of the plateau. Shape and place are from the texture map, the pale fill and the thin joints from the game map.
-- **Decorations:** a rock fill in the four low rocks of the halls.
-- **Labels:** "Qufim Island", the only name the game map prints beside the title, stands where the game map has it, with its arrow at the end of the drawn road.
+Drawn:
+- The four walls of crystal, as plain paper-coloured landmarks at their true places: one in each hall, two north of the plateau. Those in the halls cover the open wall ends. Those in the north have half-opacity lines, as nobody gets there.
+- A flat rock fill in the four boulder loops in the halls.
+- The exit label "Qufim Island" where the game map prints it, with its arrow after the end of the road. It is the only name on the game map besides the title.
 
-## Unsure
+Left out: water and stairs (the brief lists no water; there are no lines of treads in the texture), the game map's hatching (L-04), and the fallen trunks, dead plants and small stones on the plateau, which the game map does not draw.
 
-- The pale fill of the crystal is `rm-f-snow`. `rm-f-crystal` is blue-grey, and the guide wants nearly one colour.
-- The high ground is plain. The game map gives it a darker tone and hatching.
-- The joints in the crystal follow the pinched lens shapes of the game map; in the data each wall is one band.
+Unsure of:
+- Whether the two north crystals should be as strong as those in the halls. The game map draws all four alike; S-02 asks for half opacity where nobody can go.
+- Whether the rock fill is wanted, as the game map has no boulders.

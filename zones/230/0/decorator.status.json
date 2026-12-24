@@ -5,51 +5,69 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.feedback.json": "a5dd97639f9948409d880db4b6e13d7db493c0f2",
-    "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
-    "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+    "drawing.svg": "fc0ca6908246f66a197066b50e9248a7691659c9",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-    "trim.json": "f40ae6bd917862c961eb03a62256b27d7fabf48a",
-    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   },
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.feedback.json": "a5dd97639f9948409d880db4b6e13d7db493c0f2",
-    "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
-    "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+    "drawing.svg": "cf608627e47358d9551bb6e1966a8d0e217e6dec",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-    "trim.json": "f40ae6bd917862c961eb03a62256b27d7fabf48a",
-    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "raimbroy-leader-crossings",
-   "text": "Raimbroy's Grocery keeps the place the game map prints it. Room 333 is shut in by the ring of streets, so its leader crosses the garden's walls (three lines) before the room's own outline. Of the one-bend routes tried from the printed text, none crossed fewer. It runs along no line. Note raimbroy-on-room-333: the anchor is on that room's floor.",
+   "id": "victory-square-label",
+   "text": "Victory Square stands where the game map prints it, in the next smaller type, through the 36 px gap between the two pairs of ledges. The measured box is 1.2 px from the ledge ends (under 3) and lies over the top treads of the lawn steps. No other place inside the square is free.",
    "applies_to": {
     "box": [
-     530,
-     540,
+     1056,
+     986,
+     1248,
+     1030
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "raimbroy-leader-crossings",
+   "text": "Remark raimbroy-on-room-333: the anchor is inside room 333. The room lies within the ring of streets, so no leader reaches it across one line only. This one follows the game map's route across the garden: garden wall, walkway ledge, garden wall, the room's outline.",
+   "applies_to": {
+    "box": [
+     470,
+     546,
      722,
      1007
     ]
@@ -59,17 +77,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "auction-house-open",
-   "text": "Note no-auction-block: no filled block, although the game map shades the hall. The leader of the South Auction House starts just inside the hall's south-west corner, where there is no floor, passes about (1046,1290) and follows note auction-label-side, so it crosses both sides of the curved ramp.",
+   "id": "auction-leader",
+   "text": "Remarks auction-label-side and no-auction-block: no filled block. The leader starts just inside the hall's south-west corner at (1060,1281), so that it touches the hall, and passes about 1 px from (1046,1292), the point the remark gives, which lies on the ramp. It crosses the hall's outline and the ramp's outer wall. The bend is at (912,1668), the text left of it.",
    "applies_to": {
     "box": [
-     692,
+     600,
      1204,
      1272,
-     1720
+     1712
     ]
    },
    "for": [
@@ -77,17 +95,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "gate-labels-turned",
-   "text": "Westgate and Eastgate are turned 45 degrees along their squares. The level text of the game map crosses the squares' walls. Turned text long enough to read cannot keep off the grid line at y 1216.",
+   "id": "tanners-gold-strip",
+   "text": "The game map tints a narrow strip along the back of the walkway at the Tanners' Guild almost like its gold. It is not drawn: the texture shows walkable planks there, and remark tanners-one-room asks for one simple shape with one edge line.",
    "applies_to": {
     "box": [
-     735,
-     1098,
-     1569,
-     1326
+     512,
+     957,
+     605,
+     1050
     ]
    },
    "for": [
@@ -95,17 +113,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "tanners-porch-fill",
-   "text": "The game map fills a gold block at the Tanners' Guild entrance. That floor is the way in, so it is a fill with no line across it. The two paler strips beside it are not drawn, as the raised walkway covers their place.",
+   "id": "residential-arch",
+   "text": "The game map draws a thin line across the way from Lion Square to the Residential Area. It is an arch over an open way, so it is left out: a line there would read as a wall.",
    "applies_to": {
     "box": [
-     540,
-     990,
-     570,
-     1025
+     1624,
+     688,
+     1654,
+     720
     ]
    },
    "for": [
@@ -113,17 +131,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "stables-back-open",
-   "text": "The gold Chocobo Stables follow the drawn walls. The game map closes their south side at y 1420; here the line stops where room 328 goes on south, so that the room does not look cut in two.",
+   "id": "stables-back",
+   "text": "The outline south of the stables, x 1094-1175, y 1420-1470, is the back of the building as the game map draws it, in paper colour, as nobody walks there. The gold shape is the front.",
    "applies_to": {
     "box": [
-     1090,
-     1380,
-     1192,
-     1474
+     1088,
+     1370,
+     1194,
+     1472
     ]
    },
    "for": [
@@ -131,80 +149,44 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "fountain-water-hidden",
-   "text": "The fountain of Lion Square is an outline with an inner diamond, as on the game map. Its small basin of water is not drawn: the game map shows none, and the floor drawn there would hide it.",
-   "applies_to": {
-    "box": [
-     1518,
-     788,
-     1554,
-     824
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "no-step-lines",
-   "text": "The game map's lines across the streets, the second line round the terrace north of the auction house, the second line of the gate lawns and the sills of the two gates are steps or thresholds and are left out.",
-   "applies_to": {
-    "box": [
-     735,
-     740,
-     1660,
-     1326
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "decorator.feedback.json": "a5dd97639f9948409d880db4b6e13d7db493c0f2",
-    "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
-    "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+    "drawing.svg": "fc0ca6908246f66a197066b50e9248a7691659c9",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-    "trim.json": "f40ae6bd917862c961eb03a62256b27d7fabf48a",
-    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
    },
    "outputs": {
-    "decor.svg": "f28ebafd55e406c08948ff690f2e3c5599339c4d",
-    "labels.json": "6bd3a21435b8153947eb39e48a636575eafd8951"
+    "decor.svg": "093f7ecde1b3b33cfb81d7a4e21c875ff1b4519f",
+    "labels.json": "c11b0702711102b60a9f95994e4cb767a913087e"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "decorator.feedback.json": "a5dd97639f9948409d880db4b6e13d7db493c0f2",
-    "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
-    "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+    "drawing.svg": "cf608627e47358d9551bb6e1966a8d0e217e6dec",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-    "trim.json": "f40ae6bd917862c961eb03a62256b27d7fabf48a",
-    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
    },
    "outputs": {
-    "decor.svg": "8c17c77182c977e8e2497850993c1923c1d0c87c",
-    "labels.json": "6bd3a21435b8153947eb39e48a636575eafd8951"
+    "decor.svg": "69c6e5b54701de502c4c65d973b95cd7e81f6dea",
+    "labels.json": "c11b0702711102b60a9f95994e4cb767a913087e"
    }
   }
  ]

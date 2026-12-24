@@ -1,16 +1,16 @@
-# Survey of 118/0, Buburimu Peninsula, round r0
+# Survey of Buburimu Peninsula, 118/0, round r0
 
-Two trims. The cover passes: land 99.87%, caves 100%, all reached floor 99.87%.
+No feedback and no open findings. The cover passes: 99.7% of `land`, 100% of `sea-caves`, 99.9% of all reached floor.
 
-- **land**: the whole map from above. Removed: the palms that hid the floor, and the rock over the tunnel to the Maze of Shakrami (F-5/F-6).
-- **caves**: the ways under three cliff heads, with the beaches they open on. The walkable plateau lies over them, so they need a trim of their own. Removed: everything over -10 yalms, and the ceilings of the ways.
+## Trims
 
-Nothing the game map draws is removed. What is still hidden in land is a little floor under leaning rocks, which are left as they are.
+- **land**: the whole open land. Two operations: the rock roof over the cave way to the Maze of Shakrami is cut away (nobody reaches the mountain above it), and palms, trees and bushes are dropped, as their leaves hid ground. Untrimmed, the map passed with 98.3%, but the whole Shakrami way was hidden.
+- **sea-caves**: three low ways under the headlands: to Bibiki Bay, to the Labyrinth of Onzozo, and one between the two southern bays. Walkable ground lies over them, so they need their own trim. One flat cut at -15 yalm, between their floor and their roof.
 
-There was no feedback and there were no findings.
+Settings for the wall lines are the defaults. I tried `waist_yalm` 0.6 and 2 and `shortest_line_yalm` 12 on `land` and compared the counts they print, not the pictures: 0.6 gave more loose ends, 12 lost 1350 px of 9046. 2 gave 629 px more line and fewer loose ends, but by the role guide it drops lines along low banks, so I left it.
 
 ## Unsure
 
-- The game map draws none of the three ways under the cliff heads, nor the tunnel to the Maze of Shakrami. They are walkable floor, so they are shown.
-- The data has no usable water surface at the beaches, so no trim gives a shore line. The cartographer must take it from the game map.
-- The cut over the tunnel is a box and leaves straight edges in the rock round it.
+- The Shakrami cut leaves a hole with straight edges in the mountains. It does not touch reached floor, but lines there need care.
+- The wall lines of `land` have gaps along some cliffs; the cartographer has to close them.
+- About 0.3% of `land` stays hidden: the three sea ways, which `sea-caves` shows, and floor under a few large leaning rocks, which I left standing.

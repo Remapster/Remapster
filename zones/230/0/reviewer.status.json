@@ -4,9 +4,9 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 3,
-   "by": "runner",
-   "at": "2026-12-22",
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [
     "cartographer:tanners-one-room",
@@ -17,30 +17,62 @@
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-22",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "f28ebafd55e406c08948ff690f2e3c5599339c4d",
-      "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
-      "labels.json": "6bd3a21435b8153947eb39e48a636575eafd8951",
-      "map.svg": "f12316252fb6c0cb6c5d0b401a82e7a6d8fad901"
+      "decor.svg": "093f7ecde1b3b33cfb81d7a4e21c875ff1b4519f",
+      "drawing.svg": "fc0ca6908246f66a197066b50e9248a7691659c9",
+      "labels.json": "c11b0702711102b60a9f95994e4cb767a913087e",
+      "map.svg": "bb3e422db70b19c600faad3552b127f8aa1a1cae"
      },
      "sent_back": true,
      "findings": [
       {
-       "id": "F034",
-       "role": "decorator",
-       "cell": "D-6/b4",
+       "id": "F036",
+       "role": "cartographer",
+       "cell": "E-7/b3",
        "severity": "medium",
-       "category": "correctness",
-       "title": "planter-pikeman-w is drawn outside the street wall"
+       "category": "wrong",
+       "title": "floor-4 covers the grass of the west garden and of the planter in Pikeman's Way"
       },
       {
-       "id": "F035",
-       "role": "decorator",
-       "cell": "F-9/c2",
+       "id": "F037",
+       "role": "compose",
+       "cell": "D-7/d2",
        "severity": "low",
-       "category": "correctness",
-       "title": "The gate lawns' edges stop short of the square's wall"
+       "category": "design",
+       "title": "Built ledges that end in the open are cut off square"
+      },
+      {
+       "id": "F038",
+       "role": "cartographer",
+       "cell": "F-10/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Floor shows on the outer side of the wall in the four gate posts"
+      },
+      {
+       "id": "F039",
+       "role": "compose",
+       "cell": "E-8/d4",
+       "severity": "medium",
+       "category": "design",
+       "title": "Rooms have no floor colour"
+      },
+      {
+       "id": "F040",
+       "role": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit to West Ronfaure ends in a small hook"
+      },
+      {
+       "id": "F041",
+       "role": "cartographer",
+       "cell": "H-9/a4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The lanes over the arcades are drawn open onto Victory Square, 10.7 yalm below"
       }
      ],
      "remarks": {
@@ -50,25 +82,52 @@
       "decorator:raimbroy-on-room-333": "3509bd7b2066"
      },
      "redo": [
+      "cartographer",
       "decorator",
       "compose"
      ],
      "done": [
+      "cartographer",
       "decorator",
       "compose"
      ]
     },
     {
      "round": 1,
-     "at": "2026-12-22",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "8c17c77182c977e8e2497850993c1923c1d0c87c",
-      "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
-      "labels.json": "6bd3a21435b8153947eb39e48a636575eafd8951",
-      "map.svg": "830fe177fe36b2997a21777d73d3e611227c45a3"
+      "decor.svg": "69c6e5b54701de502c4c65d973b95cd7e81f6dea",
+      "drawing.svg": "cf608627e47358d9551bb6e1966a8d0e217e6dec",
+      "labels.json": "c11b0702711102b60a9f95994e4cb767a913087e",
+      "map.svg": "1d8ec9a0cda8509f7bb7c50b2a67f693e5ac5e09"
      },
      "sent_back": false,
-     "findings": [],
+     "findings": [
+      {
+       "id": "F037",
+       "role": "compose",
+       "cell": "D-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Built ledges that end in the open are cut off square"
+      },
+      {
+       "id": "F039",
+       "role": "compose",
+       "cell": "E-8/d4",
+       "severity": "medium",
+       "category": "design",
+       "title": "Rooms have no floor colour"
+      },
+      {
+       "id": "F040",
+       "role": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit to West Ronfaure ends in a small hook"
+      }
+     ],
      "remarks": {
       "cartographer:tanners-one-room": "7ebbbfedd1f0",
       "decorator:auction-label-side": "ece35dcd5a3f",
@@ -78,8 +137,8 @@
     }
    ],
    "end": {
-    "at": "2026-12-22",
-    "how": "review 2: no open med+",
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
     "seen": [
      "cartographer:tanners-one-room",
      "decorator:auction-label-side",
@@ -95,25 +154,25 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-      "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-      "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+      "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+      "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
      },
      "cartographer": {
       "cartographer.feedback.json": "c5dbb40e70d95f31b225b43942a9d89fe9474bef",
-      "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+      "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
       "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-      "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-      "trim.json": "f40ae6bd917862c961eb03a62256b27d7fabf48a",
-      "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+      "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
      },
      "decorator": {
       "decorator.feedback.json": "a5dd97639f9948409d880db4b6e13d7db493c0f2",
-      "drawing.svg": "7cd65fd7578a550142527c3e169d91743a759a9f",
-      "edges.geojson": "c2e21bf021abb8ac167d063d051d41f079f7091c",
+      "drawing.svg": "cf608627e47358d9551bb6e1966a8d0e217e6dec",
+      "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
       "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-      "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-      "trim.json": "f40ae6bd917862c961eb03a62256b27d7fabf48a",
-      "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+      "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
      }
     }
    }
@@ -121,24 +180,24 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "loop 3 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 4 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 3 review 1: open for the roles: 1 med, 1 low, sent back from the decorator"
+   "at": "2026-12-23",
+   "what": "loop 4 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 3 review 2: open for the roles: none"
+   "at": "2026-12-23",
+   "what": "loop 4 r1: open for the roles: none"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 3 completed: review 2: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }

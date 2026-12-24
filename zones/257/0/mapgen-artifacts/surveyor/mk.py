@@ -1,11 +1,21 @@
 import json
-S=[{"op":"cut","above":3,"box":[140,147,268,366],"why":"roofs, arches, balconies and tree crowns over the western town and the two coalition halls"},
-{"op":"cut","above":3,"box":[268,254,362,303],"why":"the tower, the aqueduct and the roofs over the esplanade and the stair court"},
-{"op":"cut","above":3,"box":[286,216,362,254],"why":"roofs over the upper street east of the aqueduct"},
-{"op":"cut","above":3,"box":[299,303,362,366],"why":"roofs over the gardens and the fountain court south of the esplanade"}]
-N=[{"op":"notfloor","box":[184,y0,213,y1],"h":[6.5,20],"why":w+"' Coalition: roof tiles, wall tops and the upper side of the ground floor's ceiling; no stair leads up"} for w,y0,y1 in(("Peacekeepers",225,246),("Scouts",280,300))]
-W={"op":"cut","h":-1.5,"box":[177,222,184,227],"why":"the street over the way to Rala Waterways"}
-low=[{"source":"main","level":0,"box":[177,222,184,227],"h":[-9,-2]}]
-json.dump({"format":"remapster-trim/2","trims":[
-{"name":"street","why":"the streets, the bridge, the esplanade and the ground floor of the two coalition halls","target":[{"source":"main"},{"source":"sub"}],"exclude":low,"ops":S+N},
-{"name":"waterway","why":"the same map with the street opened over the short covered way under the street from the quay stairs to the exit to Rala Waterways","target":[{"source":"main","level":0},{"source":"sub"}],"ops":S+[W]}]},open("out/trim.json","w"),indent=1)
+def nf(names,h,why): return {"op":"notfloor","names":names,"h":h,"why":why}
+common=[
+ {"op":"notfloor","names":["ado_gld01r1"],"why":"the tiled roofs of the two coalition halls"},
+ {"op":"notfloor","names":["gld_tenjyou","gld_ceil"],"why":"the upper side of the two halls' ceilings"},
+ {"op":"notfloor","box":[185,226,212,246],"h":[7.4,8.6],"why":"the cornice of the Peacekeepers' hall under its eaves"},
+ {"op":"notfloor","box":[185,280,212,300],"h":[7.4,8.6],"why":"the cornice of the Scouts' hall under its eaves"},
+]
+t={"format":"remapster-trim/2","trims":[
+ {"name":"street","why":"the streets, the two coalition halls' ground floor, the ramp and the esplanade, with roofs and upper storeys off",
+  "target":[{"source":"main","level":0},{"source":"main","box":[177,221,184,228],"h":[-1,1]}],
+  "exclude":[{"source":"main","box":[174,190,192,240],"h":[-9,-3]}],
+  "ops":[{"op":"cut","above":3,"why":"roofs, arcades and upper storeys over the street"},
+   {"op":"drop","names":["ado_gld01r1","gld_tenjyou","gld_ceil"],"why":"roofs and ceilings of the two coalition halls, which the cut leaves in pieces"},
+   {"op":"keep","names":["slop70","slop71"],"why":"the road up to the castle, which the game map draws"}]+common},
+ {"name":"quay","why":"the low quay and the way to Rala Waterways that runs under the street",
+  "target":[{"source":"main","box":[174,190,192,240],"h":[-9,-3]}],
+  "ops":[{"op":"cut","h":-3,"why":"the street over the way"}]},
+ {"name":"aqueducts","why":"nothing removed: the aqueducts and their towers, which the game map draws over the streets",
+  "target":[{"source":"main","box":[300,290,360,306]}],"ops":[]}]}
+json.dump(t,open('out/trim.json','w'),indent=1)

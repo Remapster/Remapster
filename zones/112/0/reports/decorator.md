@@ -1,22 +1,14 @@
-# Xarcabard, map 1, round 1
+# Decorator report, map 112/0 (Xarcabard), r0
 
-No notes from people and no findings this round.
+- Feedback: none. Open findings: none.
+- F005 (kept): the Beaucedine arrow starts at the open end of its road and runs on from it at y 1200.
+- Spelling: exits.json and the brief say "Beaucidine Glacier". The game map prints "Beaucedine Glacier", so the label says that.
+- Uleguerand Range: name where the game map prints it, arrow pointing north from the open end of the way under the ledge.
+- Castle Zvahl Baileys: the game map has no name or arrow here. The name comes from the exit data; the arrow leads on from the bridge.
+- decor.svg is empty on purpose: the game map draws no water, trees or buildings, and its ring at (1024, 768) is in the floorplan. No stairs: the climbs are snow slopes.
 
-- Water: none. The game's map shows none and there is no water.webp.
-- Landmarks: the game's map has no buildings, only cliffs, which the floorplan holds. Added Castle Zvahl round the gate hall, from the texture map.
-- Decorations: nine ice barricades at their measured places, and nine conifers, eight on the high ground and one on the north ledge.
-- Labels: the three exits. Uleguerand Range and Beaucedine Glacier follow the game's map; Castle Zvahl Baileys is not printed there.
+## Unsure
 
-Unsure of:
-
-- The map numbers of Uleguerand Range and Castle Zvahl Baileys are unresolved, so they are left out.
-- The Uleguerand arrow was turned to point up, as on the game's map.
-- Whether the castle and the barricades are wanted, as the game's map leaves both out.
-- The outpost marker at (1023, 1128) has no name in any file here, so it has no label.
-- The crevasses and the field step are not marked as one-way: nothing here says which drops can be jumped.
-- walkable.geojson was not looked at as a picture, since xi fails on the tiled texture.
-
-# Round 2
-
-- F005: fixed. The Beaucedine arrow starts at the road's open end and runs at y 1200; the words moved with it.
-- The new and changed cliff lines (wall-33, wall-45, wall-46) touch none of the decor, so nothing else changed.
+- The structures with stones on the field, about 15 by 35 px, block the way in the game, but the game map leaves them out. So did I. Plain rocks there would be an option.
+- The great tower of the castle is a strong landmark in the game, and the game map does not draw it.
+- The Uleguerand arrow points north as on the game map, while the way itself ends eastward.

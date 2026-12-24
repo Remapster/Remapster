@@ -4,70 +4,62 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
-   "by": "runner",
-   "at": "2026-12-21",
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [],
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-21",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "7fccffda041f9869b09e6b0b28b38acee6c58a82",
-      "drawing.svg": "67b4059a2d1279ed886e012d7fd405d7fe5e5d1f",
-      "labels.json": "c52390919e74b0ff1a808cbe8b118011d6d67555",
-      "map.svg": "a4ef941be3735c000df048ec2b79fad335f96b13"
+      "decor.svg": "3bce22fb7fe471a716447cf37acc5e762b9ca626",
+      "drawing.svg": "5868911adf300361f9c45b4c0b0fe6800c34ecf1",
+      "labels.json": "fd83a88502c984e2cadd95ab18827ca408e8f461",
+      "map.svg": "1c8c4e0edfa542900100b6b60daea7642dcf3617"
      },
      "sent_back": true,
      "findings": [
       {
-       "id": "F001",
-       "role": "decorator",
-       "cell": "F-3/d4",
-       "severity": "low",
-       "category": "readability",
-       "title": "West Sarutabaruta exit arrow runs across the context road edge"
-      },
-      {
-       "id": "F002",
+       "id": "F010",
        "role": "cartographer",
-       "cell": "L-4/c2",
+       "cell": "K-9/b2",
        "severity": "medium",
-       "category": "missing",
-       "title": "Acolyte Hostel ridge has gaps on its east and west sides"
+       "category": "design",
+       "title": "Dirt roads and grass outside the ponds have the laid-floor colour"
       },
       {
-       "id": "F003",
+       "id": "F011",
        "role": "decorator",
-       "cell": "F-5/c3",
+       "cell": "F-8/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The circle in the middle of Huntsman's Court is left out"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "J-7/c1",
        "severity": "low",
        "category": "design",
-       "title": "Odin's Gate road cannot be told from the grass on its west side"
+       "title": "Unreachable causeway south-west of the Aurastery looks like a way"
       },
       {
-       "id": "F004",
-       "role": "decorator",
-       "cell": "H-5/b4",
-       "severity": "low",
-       "category": "readability",
-       "title": "Floor edge line runs through the Ensasa's Catalyst Shop label"
-      },
-      {
-       "id": "F005",
+       "id": "F013",
        "role": "cartographer",
-       "cell": "J-5/a2",
+       "cell": "K-11/d2",
        "severity": "low",
        "category": "correctness",
-       "title": "Pond shore wall-1147 stops 6 px short of wall-1148"
+       "title": "Two gaps of 5 px in the parapet before the residential gate"
       },
       {
-       "id": "F006",
-       "role": "decorator",
-       "cell": "G-12/a3",
+       "id": "F014",
+       "role": "compose",
+       "cell": "J-12/c4",
        "severity": "low",
        "category": "design",
-       "title": "Road south to the other half of Windurst Waters is not shown"
+       "title": "River banks turn into a thin light-brown line at the data's edge"
       }
      ],
      "remarks": {},
@@ -84,100 +76,60 @@
     },
     {
      "round": 1,
-     "at": "2026-12-21",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "0daf4bc8b8180f5d9d0f8b7e943176cac882d8aa",
-      "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb",
-      "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
-      "map.svg": "0a7e71b52c31b4ba10f2ec6906882e9352b8bc99"
-     },
-     "sent_back": true,
-     "findings": [
-      {
-       "id": "F007",
-       "role": "cartographer",
-       "cell": "G-6/c2",
-       "severity": "medium",
-       "category": "missing",
-       "title": "Pond banks with no shore line at the water's edge north of the Optistery"
-      },
-      {
-       "id": "F008",
-       "role": "compose",
-       "cell": "G-6/b3",
-       "severity": "low",
-       "category": "readability",
-       "title": "Pond fill fades almost to the floor's tone near its edges"
-      },
-      {
-       "id": "F009",
-       "role": "cartographer",
-       "cell": "K-4/a2",
-       "severity": "medium",
-       "category": "wrong",
-       "title": "Hostel ridge drawn as a floored band that reach reports as an island"
-      }
-     ],
-     "remarks": {},
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 2,
-     "at": "2026-12-21",
-     "reviewed": {
-      "decor.svg": "e09ceda1ac43eb1fc1b4f1287a43b081acc989b3",
-      "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
-      "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74",
-      "map.svg": "9850cab58039e8970767940905861c3da255367c"
+      "decor.svg": "6149dc2fce7f977c5e235c7648d753a502b1df41",
+      "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+      "labels.json": "5b6f99c272ba2d63c9008511c56560af1bebae75",
+      "map.svg": "0c8163deb2ff2e459cca31cc09171148164a4423"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F008",
+       "id": "F014",
        "role": "compose",
-       "cell": "G-6/b3",
+       "cell": "J-12/c4",
        "severity": "low",
-       "category": "readability",
-       "title": "Pond fill fades almost to the floor's tone near its edges"
+       "category": "design",
+       "title": "River banks turn into a thin light-brown line at the data's edge"
+      },
+      {
+       "id": "F015",
+       "role": "compose",
+       "cell": "G-12/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Darker ground edge turns the corner and is cut off at open mouths"
       }
      ],
      "remarks": {}
     }
    ],
    "end": {
-    "at": "2026-12-21",
-    "how": "review 3: no open med+",
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-      "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-      "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+      "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+      "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
      },
      "cartographer": {
-      "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+      "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
       "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-      "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-      "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-      "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+      "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+      "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+      "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
      },
      "decorator": {
-      "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
-      "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+      "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+      "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
       "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-      "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-      "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-      "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+      "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+      "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+      "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
      }
     }
    }
@@ -185,29 +137,24 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "loop 1 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 review 1: open for the roles: 1 med, 5 low, sent back from the cartographer"
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 review 2: open for the roles: 2 med, sent back from the cartographer"
+   "at": "2026-12-23",
+   "what": "loop 2 r1: open for the roles: none"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 review 3: open for the roles: none"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 completed: review 3: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

@@ -1,97 +1,131 @@
 finish: NOT OK, 3 of 4 checks to look at
-  lint: NOT OK, 1 gap, 7 loose ends
-  reach: NOT OK, 3 problems: island 13754.6 yalm² at I-8/c3 (bounded by lines changed this round: wall-t2baf0, wall-t7969f, wall-ta8790, wall-tcba1c); island 11441.9 yalm² at H-9/d2 (bounded by lines changed this round: wall-t2baf0, wall-t7969f, wall-ta8790, wall-tcba1c); island 5343.8 yalm² at L-5/a4 (bounded by lines changed this round: wall-t7969f, wall-ta8790, wall-tcba1c)
+  lint: NOT OK, 1 gap, 8 loose ends
+  reach: NOT OK, 1 problem: island 5391.3 yalm² at K-5/d4
   doors: OK: all 0 doors open
-  drops: NOT OK, 11 beside walked floor with no drawn line, the tallest 2.9 yalm (6 more with a line just off, 110 elsewhere)
+  drops: NOT OK, 36 beside walked floor with no drawn line, the tallest 16.9 yalm (15 more with a line just off, 243 elsewhere)
 
 == lint ==
-gap: wall-t1836b ends 5.0 px from wall-t96739: they nearly meet (join them, or open it to a door's width)  at 710,906
-loose end: wall-t47cf2: a free end at 1019,414, no other wall within 26 px and no exit, door or walkway join near it  at 1019,414
-loose end: wall-t23bdb: a free end at 1197,921, no other wall within 26 px and no exit, door or walkway join near it  at 1197,921
-loose end: ledge-t0a341: a free end at 1236,940, no other wall within 26 px and no exit, door or walkway join near it  at 1236,940
-loose end: ledge-t0a341: a free end at 1236,975, no other wall within 26 px and no exit, door or walkway join near it  at 1236,975
-loose end: ledge-te7ee9: a free end at 1158,1037, no other wall within 26 px and no exit, door or walkway join near it  at 1158,1037
-loose end: ledge-te7ee9: a free end at 1158,1086, no other wall within 26 px and no exit, door or walkway join near it  at 1158,1086
-loose end: wall-t9cc8b: a free end at 981,1754, no other wall within 26 px and no exit, door or walkway join near it  at 981,1754
-out/drawing.svg: 1 gap, 7 loose ends
+gap: wall-t6f061.2 ends 5.8 px from wall-8: they nearly meet (join them, or open it to a door's width)  at 746,891
+loose end: wall-28: a free end at 1064,328, no other wall within 26 px and no exit, door or walkway join near it  at 1064,328
+loose end: wall-15: a free end at 1197,921, no other wall within 26 px and no exit, door or walkway join near it  at 1197,921
+loose end: ledge-t0a341.1: a free end at 1235,943, no other wall within 26 px and no exit, door or walkway join near it  at 1235,943
+loose end: ledge-t0a341.1: a free end at 1235,975, no other wall within 26 px and no exit, door or walkway join near it  at 1235,975
+loose end: wall-21: a free end at 915,1498, no other wall within 26 px and no exit, door or walkway join near it  at 915,1498
+loose end: wall-22: a free end at 966,1498, no other wall within 26 px and no exit, door or walkway join near it  at 966,1498
+loose end: wall-29: a free end at 944,1562, no other wall within 26 px and no exit, door or walkway join near it  at 944,1562
+loose end: wall-29: a free end at 993,1784, no other wall within 26 px and no exit, door or walkway join near it  at 993,1784
+out/drawing.svg: 1 gap, 8 loose ends
 
 == reach ==
-reach: NOT OK, 3 problems: island 13754.6 yalm² at I-8/c3 (bounded by lines changed this round: wall-t2baf0, wall-t7969f, wall-ta8790, wall-tcba1c); island 11441.9 yalm² at H-9/d2 (bounded by lines changed this round: wall-t2baf0, wall-t7969f, wall-ta8790, wall-tcba1c); island 5343.8 yalm² at L-5/a4 (bounded by lines changed this round: wall-t7969f, wall-ta8790, wall-tcba1c)
+reach: NOT OK, 1 problem: island 5391.3 yalm² at K-5/d4
 out/drawing.svg: reach from the exits (openings under 3.2 px count as shut)
   exit zmsa to zone 257: reachable  at 940.8,1436 G-11/d3
   exit z752 to zone 256: reachable  at 592,1052 E-8/a3
   exit z754 to zone 258: reachable  at 729.6,898.4 F-7/a3
-  island 13754.6 yalm² at I-8/c3, box 1142.5 622 1886.5 1409, cells I-5 J-5 K-5 L-5 M-5 N-5 O-5 I-6 J-6 K-6 L-6 M-6 N-6 O-6 I-7 J-7 K-7 L-7 M-7 N-7 O-7 I-8 J-8 K-8 L-8 M-8 N-8 O-8 I-9 J-9 K-9 L-9 M-9 N-9 O-9 I-10 J-10 K-10 L-10 M-10 N-10 O-10 I-11 J-11 K-11 L-11 M-11 N-11 O-11; walls round it: ledge-t0a341, ledge-te7ee9, wall-3, wall-t0f5a8, wall-t23bdb, wall-t2baf0, wall-t2cede, wall-t67c97, wall-t7969f, wall-t7b073, wall-t7e576, wall-t8f4c1 and 10 more; bounded by lines changed this round: wall-t2baf0, wall-t7969f, wall-ta8790, wall-tcba1c
-  island 11441.9 yalm² at H-9/d2, box 1076 475.5 1616.5 1630.5, cells H-4 I-4 J-4 K-4 L-4 M-4 H-5 I-5 J-5 K-5 L-5 M-5 H-6 I-6 J-6 K-6 L-6 M-6 H-7 I-7 J-7 K-7 L-7 M-7 H-8 I-8 J-8 K-8 L-8 M-8 H-9 I-9 J-9 K-9 L-9 M-9 H-10 I-10 J-10 K-10 L-10 M-10 H-11 I-11 J-11 K-11 L-11 M-11 H-12 I-12 J-12 K-12 L-12 M-12 H-13 I-13 J-13 K-13 L-13 M-13; walls round it: ledge-t0a341, ledge-te7ee9, wall-3, wall-t06830, wall-t0f5a8, wall-t23bdb, wall-t2baf0, wall-t2cede, wall-t314e8, wall-t39bff, wall-t42bfc, wall-t67c97 and 15 more; bounded by lines changed this round: wall-t2baf0, wall-t7969f, wall-ta8790, wall-tcba1c
-  island 5343.8 yalm² at L-5/a4, box 1452.5 492 1785.5 1112.5, cells K-4 L-4 M-4 N-4 K-5 L-5 M-5 N-5 K-6 L-6 M-6 N-6 K-7 L-7 M-7 N-7 K-8 L-8 M-8 N-8 K-9 L-9 M-9 N-9; walls round it: wall-t7969f, wall-ta8790, wall-tc18b3, wall-tcba1c; bounded by lines changed this round: wall-t7969f, wall-ta8790, wall-tcba1c
-  3 exits, 0 not reachable; 3 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+  island 5391.3 yalm² at K-5/d4, box 1452.5 492 1785.5 1116, cells K-4 L-4 M-4 N-4 K-5 L-5 M-5 N-5 K-6 L-6 M-6 N-6 K-7 L-7 M-7 N-7 K-8 L-8 M-8 N-8 K-9 L-9 M-9 N-9; walls round it: wall-13, wall-18, wall-24, wall-25, wall-27, wall-42, wall-43
+  not a split: wall-33, the edge of an upper floor drawn over lower floor
+  3 exits, 0 not reachable; 1 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 1 lines of another level split nothing
 
 == doors ==
 doors: OK: all 0 doors open
 out/drawing.svg: 0 doors
 
 == drops ==
-layers waterway, street, box 0 0 2048 2048: 127 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 17, 6 of them with a line just off, the tallest other 2.9 yalm
+layers street, aqueducts, quay, box 0 0 2048 2048: 294 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 51, 15 of them with a line just off, the tallest other 16.9 yalm
 beside walked floor, tallest first:
-    2.9 yalm down (42.8 to 40.0), 3.2 long  (1326, 1216) -> (1320, 1224)  waterway
-    2.9 yalm down (42.8 to 40.0), 3.0 long  (1354, 1218) -> (1348, 1224)  waterway
-    2.2 yalm down (42.4 to 40.2), 2.7 long  (1340, 1364) -> (1334, 1368)  waterway
-    1.4 yalm down (1.4 to -0.0), 3.3 long  (682, 1006) -> (692, 1008)  waterway
-    1.1 yalm down (1.7 to 0.6), 5.6 long  (768, 1134) -> (752, 1142)  waterway
-    1.1 yalm down (1.7 to 0.6), 5.5 long  (768, 916) -> (752, 924)  waterway
-    1.1 yalm down (1.1 to -0.0), 4.8 long  (666, 1028) -> (652, 1024)  waterway
-    1.1 yalm down (1.7 to 0.6), 4.7 long  (766, 916) -> (752, 922)  waterway
-    1.1 yalm down (1.7 to 0.6), 4.6 long  (766, 1134) -> (752, 1138)  waterway
-    1.1 yalm down (1.1 to -0.0), 4.4 long  (666, 1078) -> (654, 1080)  waterway
-    1.1 yalm down (1.1 to -0.0), 4.1 long  (654, 1076) -> (666, 1076)  waterway
+   16.9 yalm down (57.1 to 40.2), 20.6 long  (1444, 1158) -> (1442, 1224)  aqueducts
+    7.2 yalm down (47.7 to 40.4), 9.7 long  (1312, 1360) -> (1312, 1390)  aqueducts  traced here, not drawn: wall-t09918
+    6.9 yalm down (47.1 to 40.2), 5.9 long  (1318, 1398) -> (1336, 1398)  aqueducts  traced here, not drawn: wall-t09918
+    6.9 yalm down (47.1 to 40.2), 5.9 long  (1338, 1398) -> (1356, 1398)  aqueducts  traced here, not drawn: wall-t09918
+    4.5 yalm down (42.5 to 38.0), 5.6 long  (1138, 1044) -> (1138, 1060)  aqueducts
+    3.0 yalm down (35.0 to 32.0), 12.5 long  (1248, 880) -> (1248, 918)  aqueducts
+    2.9 yalm down (43.0 to 40.1), 3.3 long  (1326, 1216) -> (1320, 1224)  street
+    2.9 yalm down (43.0 to 40.1), 2.9 long  (1356, 1222) -> (1348, 1224)  street
+    2.8 yalm down (-11.3 to -16.1), 35.6 long  (634, 996) -> (634, 1108)  quay
+    2.4 yalm down (42.5 to 40.1), 2.7 long  (1340, 1364) -> (1334, 1368)  street
+    2.0 yalm down (2.1 to 0.0), 2.5 long  (836, 1230) -> (830, 1236)  street  traced here, not drawn: wall-t5f8d9
+    2.0 yalm down (2.1 to 0.0), 2.5 long  (846, 1240) -> (840, 1246)  street  traced here, not drawn: wall-tc6507
+    1.9 yalm down (1.9 to 0.0), 4.4 long  (802, 912) -> (816, 912)  street
+    1.6 yalm down (1.7 to 0.0), 3.3 long  (682, 1006) -> (692, 1008)  street
+    1.3 yalm down (1.9 to 0.6), 1.3 long  (752, 1180) -> (754, 1180)  street  traced here, not drawn: wall-td5456
+    1.3 yalm down (1.9 to 0.6), 1.2 long  (752, 958) -> (754, 960)  street  traced here, not drawn: wall-tb7aca
+    1.3 yalm down (1.4 to 0.0), 1.2 long  (746, 1160) -> (746, 1162)  street  traced here, not drawn: wall-t8ce55
+    1.3 yalm down (1.4 to 0.0), 1.0 long  (746, 942) -> (748, 944)  street  traced here, not drawn: wall-t912ce
+    1.2 yalm down (1.3 to 0.0), 2.5 long  (850, 1144) -> (850, 1150)  street
+    1.2 yalm down (1.3 to 0.0), 1.3 long  (782, 1018) -> (782, 1022)  street
+    1.2 yalm down (1.8 to 0.6), 1.2 long  (754, 1174) -> (752, 1176)  street  traced here, not drawn: wall-td5456
+    1.1 yalm down (1.1 to 0.0), 39.3 long  (742, 1196) -> (846, 1126)  street
+    1.1 yalm down (1.1 to 0.0), 30.1 long  (844, 940) -> (752, 910)  street  traced here, not drawn: wall-taed4a
+    1.1 yalm down (1.7 to 0.0), 21.5 long  (742, 912) -> (776, 978)  street
+    1.1 yalm down (1.1 to 0.0), 10.7 long  (846, 972) -> (812, 978)  street  traced here, not drawn: wall-t2898b
+    1.1 yalm down (1.7 to 0.6), 5.9 long  (792, 914) -> (774, 914)  street
+    1.1 yalm down (1.1 to 0.0), 4.8 long  (666, 1028) -> (652, 1024)  street
+    1.1 yalm down (1.1 to 0.0), 4.8 long  (846, 1138) -> (848, 1152)  street  traced here, not drawn: wall-t12971
+    1.1 yalm down (1.1 to 0.0), 4.4 long  (666, 1078) -> (654, 1080)  street
+    1.1 yalm down (1.1 to 0.0), 4.1 long  (654, 1076) -> (666, 1076)  street
+    1.1 yalm down (1.7 to 0.6), 1.6 long  (810, 914) -> (814, 914)  street
+    1.1 yalm down (1.7 to 0.6), 1.6 long  (748, 938) -> (752, 938)  street  traced here, not drawn: wall-t6f061 (its id is on a line elsewhere)
+    1.1 yalm down (1.1 to 0.0), 1.3 long  (818, 1082) -> (818, 1086)  street
+    1.1 yalm down (1.1 to 0.0), 1.2 long  (658, 1028) -> (662, 1028)  street
+    1.1 yalm down (1.1 to 0.0), 1.2 long  (732, 1130) -> (734, 1130)  street  traced here, not drawn: wall-tffa34
+    1.1 yalm down (1.7 to 0.6), 1.0 long  (796, 940) -> (798, 938)  street
 beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
-   16.7 yalm down (0.6 to -16.1), 6.9 long  (952, 614) -> (972, 614)  waterway  a drawn line 2.7 yalm off
-    3.7 yalm down (5.5 to 1.7), 1.9 long  (760, 970) -> (766, 970)  street  a drawn line 2 yalm off
-    2.0 yalm down (2.6 to 0.6), 2.8 long  (792, 1134) -> (800, 1134)  waterway  a drawn line 2 yalm off
-    2.0 yalm down (2.6 to 0.6), 2.5 long  (776, 1134) -> (782, 1134)  waterway  a drawn line 2 yalm off
-    1.7 yalm down (2.3 to 0.6), 2.5 long  (758, 968) -> (764, 968)  waterway  a drawn line 2.3 yalm off
-    1.7 yalm down (2.3 to 0.6), 2.2 long  (754, 964) -> (754, 970)  waterway  a drawn line 2.3 yalm off
+   12.7 yalm down (52.9 to 40.2), 6.9 long  (1362, 1354) -> (1362, 1376)  aqueducts  traced here, not drawn: wall-t46819  a drawn line 4.2 yalm off
+   12.7 yalm down (52.9 to 40.2), 3.1 long  (1362, 1382) -> (1362, 1390)  aqueducts  traced here, not drawn: wall-t46819  a drawn line 3.4 yalm off
+   12.2 yalm down (52.1 to 40.0), 4.4 long  (1330, 1292) -> (1344, 1292)  aqueducts  a drawn line 3 yalm off
+   12.2 yalm down (52.2 to 40.0), 4.4 long  (1330, 1310) -> (1344, 1312)  aqueducts  a drawn line 3 yalm off
+   11.5 yalm down (0.6 to -10.9), 6.9 long  (952, 614) -> (972, 614)  street  a drawn line 2.7 yalm off
+    9.1 yalm down (46.6 to 37.5), 2.8 long  (1262, 884) -> (1262, 892)  aqueducts  traced here, not drawn: wall-t6a7b7  a drawn line 3.3 yalm off
+    7.3 yalm down (47.7 to 40.4), 1.6 long  (1312, 1354) -> (1312, 1358)  aqueducts  traced here, not drawn: wall-t09918  a drawn line 2.7 yalm off
+    6.0 yalm down (38.0 to 32.0), 6.3 long  (1146, 1042) -> (1146, 1062)  aqueducts  a drawn line 3.4 yalm off
+    4.0 yalm down (-12.1 to -16.1), 21.9 long  (720, 1146) -> (720, 1214)  quay  traced here, not drawn: wall-tfa5b8  a drawn line 3 yalm off
+    4.0 yalm down (-12.1 to -16.1), 15.0 long  (720, 912) -> (720, 958)  quay  traced here, not drawn: wall-t4b7f5  a drawn line 3 yalm off
+    4.0 yalm down (-12.1 to -16.1), 13.1 long  (720, 790) -> (720, 830)  quay  traced here, not drawn: wall-tf171f  a drawn line 3 yalm off
+    3.5 yalm down (3.5 to 0.0), 1.2 long  (826, 1240) -> (824, 1242)  street  traced here, not drawn: wall-t5f8d9  a drawn line 2.6 yalm off
+    3.5 yalm down (3.5 to 0.0), 1.2 long  (836, 1250) -> (834, 1252)  street  traced here, not drawn: wall-tc6507  a drawn line 2.5 yalm off
+    1.4 yalm down (50.6 to 49.2), 1.3 long  (1266, 886) -> (1266, 890)  aqueducts  a drawn line 2 yalm off
+    1.1 yalm down (1.1 to 0.0), 1.0 long  (812, 1234) -> (814, 1234)  street  a drawn line 2.3 yalm off
 elsewhere, tallest first:
-   48.6 yalm down (48.9 to 0.3), 17.2 long  (1080, 1212) -> (1134, 1212)  waterway  a drawn line 2.3 yalm off
-   48.6 yalm down (32.5 to -16.1), 5.9 long  (1252, 316) -> (1270, 316)  waterway
-   47.4 yalm down (32.5 to -15.0), 6.2 long  (1252, 356) -> (1270, 356)  waterway
-   42.3 yalm down (57.2 to 14.9), 2.8 long  (1564, 500) -> (1572, 500)  waterway  traced here, not drawn: wall-t068c2  a drawn line 2.2 yalm off
-   39.7 yalm down (40.0 to 0.3), 13.8 long  (1148, 1212) -> (1190, 1212)  waterway  a drawn line 2.3 yalm off
-   39.7 yalm down (25.0 to -14.7), 2.2 long  (1186, 480) -> (1192, 480)  waterway  traced here, not drawn: wall-tc34cd  a drawn line 2 yalm off
-   36.8 yalm down (48.0 to 11.2), 2.3 long  (1106, 1576) -> (1110, 1580)  waterway  a drawn line 2.2 yalm off
-   33.9 yalm down (17.8 to -16.1), 97.5 long  (1452, 1740) -> (1410, 2048)  waterway
-   29.3 yalm down (48.0 to 18.7), 17.5 long  (1302, 1568) -> (1302, 1624)  waterway  traced here, not drawn: wall-ta7668  a drawn line 6.2 yalm off
-   25.9 yalm down (25.0 to -0.9), 5.1 long  (1194, 556) -> (1182, 564)  waterway  traced here, not drawn: wall-tfb076  a drawn line 2.2 yalm off
-   25.0 yalm down (49.2 to 23.9), 17.5 long  (1364, 1568) -> (1364, 1624)  waterway  a drawn line 6.2 yalm off
-   24.7 yalm down (57.2 to 32.5), 17.8 long  (1676, 498) -> (1676, 554)  waterway  traced here, not drawn: wall-tc064c  a drawn line 6.4 yalm off
-   24.1 yalm down (57.2 to 33.1), 11.6 long  (1634, 1630) -> (1670, 1630)  waterway  traced here, not drawn: wall-t7d1b2
-   23.4 yalm down (57.2 to 33.8), 21.9 long  (1680, 1632) -> (1750, 1634)  waterway
-   23.3 yalm down (7.2 to -16.1), 103.8 long  (1376, 2048) -> (1400, 1716)  waterway  traced here, not drawn: wall-t66761
-   23.3 yalm down (57.2 to 33.9), 11.3 long  (1570, 1630) -> (1606, 1630)  waterway
-   23.3 yalm down (23.3 to -0.0), 6.4 long  (82, 1250) -> (92, 1266)  waterway  traced here, not drawn: wall-te7b94
-   21.0 yalm down (57.2 to 36.2), 1.6 long  (1444, 686) -> (1444, 690)  waterway  a drawn line 2 yalm off
-   20.1 yalm down (57.2 to 36.8), 73.1 long  (1570, 1562) -> (1804, 1562)  waterway
-   18.4 yalm down (2.3 to -16.1), 12.5 long  (1038, 1032) -> (1038, 1072)  waterway  traced here, not drawn: wall-t967f8  a drawn line 2 yalm off
-   18.1 yalm down (40.2 to 22.1), 17.9 long  (1316, 912) -> (1290, 962)  waterway
-   17.2 yalm down (48.9 to 31.6), 17.2 long  (1222, 1568) -> (1222, 1622)  waterway  traced here, not drawn: wall-tec3e6  a drawn line 6.2 yalm off
-   17.0 yalm down (0.9 to -16.1), 197.3 long  (586, 1118) -> (0, 1368)  waterway
-   17.0 yalm down (0.9 to -16.1), 170.9 long  (44, 884) -> (586, 986)  waterway
-   17.0 yalm down (30.5 to 13.5), 17.2 long  (1080, 1016) -> (1134, 1016)  waterway  a drawn line 6.1 yalm off
-   16.4 yalm down (0.3 to -16.1), 56.3 long  (914, 1308) -> (864, 1480)  waterway  traced here, not drawn: wall-t42bfc (its id is on a line elsewhere)  a drawn line 4.6 yalm off
-   16.4 yalm down (0.3 to -16.1), 34.1 long  (864, 624) -> (864, 732)  waterway  traced here, not drawn: wall-t9279f (its id is on a line elsewhere)
-   16.4 yalm down (0.3 to -16.1), 34.1 long  (992, 624) -> (992, 732)  waterway  traced here, not drawn: wall-t06830 (its id is on a line elsewhere)  a drawn line 4.2 yalm off
-   16.4 yalm down (0.3 to -16.1), 32.3 long  (890, 1244) -> (992, 1258)  waterway  traced here, not drawn: wall-t6b596  a drawn line 3.9 yalm off
-   16.4 yalm down (0.3 to -16.1), 22.8 long  (992, 1492) -> (972, 1422)  waterway  traced here, not drawn: wall-t5a2ad
-   16.4 yalm down (48.0 to 31.6), 17.5 long  (1232, 1568) -> (1232, 1624)  waterway  traced here, not drawn: wall-t7a674
-   16.4 yalm down (0.3 to -16.1), 16.6 long  (966, 1308) -> (966, 1360)  waterway  traced here, not drawn: wall-te389b  a drawn line 3.8 yalm off
-   16.4 yalm down (0.3 to -16.1), 12.0 long  (922, 694) -> (916, 732)  waterway  traced here, not drawn: wall-ta318b (its id is on a line elsewhere)  a drawn line 3.9 yalm off
-   16.4 yalm down (0.3 to -16.1), 9.7 long  (966, 702) -> (966, 732)  waterway  traced here, not drawn: wall-td594f  a drawn line 3.6 yalm off
-   15.5 yalm down (56.9 to 41.1), 16.4 long  (1568, 626) -> (1536, 668)  waterway  a drawn line 4.9 yalm off
-   15.2 yalm down (-0.9 to -16.1), 177.0 long  (900, 0) -> (1290, 410)  waterway
-   15.2 yalm down (55.5 to 40.2), 9.4 long  (1204, 1464) -> (1208, 1494)  waterway  a drawn line 3.3 yalm off
-   14.9 yalm down (37.1 to 22.1), 29.7 long  (1148, 864) -> (1242, 864)  waterway  a drawn line 2.7 yalm off
-   14.7 yalm down (57.2 to 42.5), 11.6 long  (1762, 1630) -> (1798, 1630)  waterway  traced here, not drawn: wall-t851e9
-   12.6 yalm down (13.5 to 0.9), 10.3 long  (1080, 1034) -> (1112, 1034)  waterway  traced here, not drawn: wall-t4b466  a drawn line 3.9 yalm off
-  and 70 more, 12.4 yalm down or less (--top 0: all)
-  left out: 3150 yalm of drops that an earlier trim shows too
-  1981.3 yalm in all
+   28.6 yalm down (17.7 to -10.9), 97.5 long  (1452, 1740) -> (1410, 2048)  street
+   25.1 yalm down (57.1 to 32.0), 3.0 long  (1504, 536) -> (1498, 542)  aqueducts  traced here, not drawn: wall-t4aa4f  a drawn line 2.3 yalm off
+   25.1 yalm down (57.1 to 32.0), 2.8 long  (1564, 500) -> (1572, 500)  aqueducts  traced here, not drawn: wall-t594d1  a drawn line 2.2 yalm off
+   24.6 yalm down (57.1 to 32.5), 17.8 long  (1676, 498) -> (1676, 554)  aqueducts  traced here, not drawn: wall-t0a68a  a drawn line 6.4 yalm off
+   24.0 yalm down (57.1 to 33.1), 11.6 long  (1634, 1630) -> (1670, 1630)  aqueducts  traced here, not drawn: wall-te3c97
+   23.4 yalm down (57.1 to 33.7), 21.9 long  (1680, 1632) -> (1750, 1634)  aqueducts
+   23.0 yalm down (57.1 to 34.1), 11.3 long  (1570, 1630) -> (1606, 1630)  aqueducts
+   22.4 yalm down (40.9 to 18.5), 17.5 long  (1298, 1568) -> (1298, 1624)  street  traced here, not drawn: wall-t30d9d  a drawn line 6.2 yalm off
+   20.8 yalm down (57.1 to 36.3), 1.6 long  (1444, 686) -> (1444, 690)  aqueducts  a drawn line 2 yalm off
+   20.3 yalm down (57.1 to 36.8), 73.1 long  (1570, 1562) -> (1804, 1562)  aqueducts
+   19.8 yalm down (19.8 to 0.0), 16.3 long  (1084, 980) -> (1134, 982)  street  a drawn line 6.4 yalm off
+   18.3 yalm down (31.6 to 13.3), 7.5 long  (1156, 1600) -> (1158, 1578)  street  a drawn line 5.4 yalm off
+   17.9 yalm down (7.0 to -10.9), 104.2 long  (1376, 2048) -> (1400, 1716)  street  traced here, not drawn: wall-t66761
+   17.9 yalm down (40.1 to 22.2), 17.9 long  (1316, 912) -> (1290, 962)  street
+   17.5 yalm down (57.2 to 39.7), 10.0 long  (1536, 668) -> (1568, 668)  street  traced here, not drawn: wall-ta6774  a drawn line 5 yalm off
+   17.4 yalm down (43.6 to 26.2), 17.5 long  (1386, 1568) -> (1386, 1624)  street  a drawn line 6.2 yalm off
+   17.0 yalm down (49.0 to 32.0), 17.5 long  (1364, 1568) -> (1364, 1624)  aqueducts  traced here, not drawn: wall-t1cf1b  a drawn line 6.2 yalm off
+   17.0 yalm down (49.0 to 32.0), 17.2 long  (1222, 1568) -> (1222, 1622)  aqueducts  traced here, not drawn: wall-tcfbb6  a drawn line 6.2 yalm off
+   16.9 yalm down (57.1 to 40.2), 13.4 long  (1292, 898) -> (1326, 924)  aqueducts  traced here, not drawn: wall-tde60c
+   16.9 yalm down (57.1 to 40.2), 9.1 long  (1314, 910) -> (1302, 938)  aqueducts  traced here, not drawn: wall-tc1fd5
+   16.9 yalm down (57.1 to 40.2), 9.1 long  (1362, 910) -> (1374, 938)  aqueducts  traced here, not drawn: wall-ta21b3
+   16.9 yalm down (57.1 to 40.2), 2.3 long  (1446, 1140) -> (1448, 1146)  aqueducts  traced here, not drawn: wall-ta9bbd  a drawn line 2 yalm off
+   16.3 yalm down (43.6 to 27.3), 17.5 long  (1404, 1568) -> (1404, 1624)  street
+   16.3 yalm down (57.1 to 40.8), 7.3 long  (1356, 1282) -> (1376, 1270)  aqueducts  traced here, not drawn: wall-tf50ee  a drawn line 3.3 yalm off
+   16.0 yalm down (48.0 to 32.0), 17.5 long  (1232, 1568) -> (1232, 1624)  aqueducts  traced here, not drawn: wall-t12d5e
+   16.0 yalm down (48.0 to 32.0), 17.5 long  (1302, 1568) -> (1302, 1624)  aqueducts  traced here, not drawn: wall-t1e07c
+   15.3 yalm down (55.5 to 40.2), 77.9 long  (1314, 1270) -> (1208, 1494)  aqueducts  a drawn line 3.6 yalm off
+   15.3 yalm down (55.5 to 40.2), 21.6 long  (1362, 974) -> (1430, 974)  aqueducts
+   14.9 yalm down (57.1 to 32.0), 19.5 long  (1286, 902) -> (1254, 962)  aqueducts  a drawn line 4.4 yalm off
+   14.5 yalm down (56.1 to 41.2), 13.4 long  (1568, 626) -> (1566, 668)  aqueducts  a drawn line 4.8 yalm off
+   14.5 yalm down (57.1 to 42.6), 11.6 long  (1762, 1630) -> (1798, 1630)  aqueducts  traced here, not drawn: wall-te5799
+   13.9 yalm down (7.8 to -6.1), 24.9 long  (1190, 1252) -> (1170, 1328)  street
+   13.6 yalm down (13.7 to 0.0), 6.7 long  (1130, 778) -> (1120, 796)  street  a drawn line 4.5 yalm off
+   13.6 yalm down (13.7 to 0.0), 5.9 long  (1088, 860) -> (1080, 876)  street  a drawn line 3.3 yalm off
+   13.5 yalm down (43.6 to 30.1), 17.5 long  (1478, 1568) -> (1478, 1624)  street  traced here, not drawn: wall-t464a2
+   13.4 yalm down (14.2 to 7.5), 24.0 long  (1370, 480) -> (1318, 536)  street
+   13.4 yalm down (53.6 to 40.2), 16.6 long  (1312, 1436) -> (1364, 1436)  aqueducts
+   13.4 yalm down (13.4 to 0.0), 10.9 long  (1080, 1006) -> (1114, 1006)  street  traced here, not drawn: wall-t8d168
+   13.1 yalm down (43.6 to 30.5), 17.5 long  (1506, 1568) -> (1506, 1624)  street  traced here, not drawn: wall-t464a2
+   13.1 yalm down (2.2 to -10.9), 12.5 long  (1038, 1032) -> (1038, 1072)  street  traced here, not drawn: wall-t967f8  a drawn line 2 yalm off
+  and 203 more, 13.1 yalm down or less (--top 0: all)
+  left out: 160 yalm of drops that an earlier trim shows too
+  3797.9 yalm in all

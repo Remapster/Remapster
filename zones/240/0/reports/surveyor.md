@@ -1,24 +1,24 @@
-# Port Windurst, 240/0: survey notes
+# Port Windurst, map 240/0: surveyor's report, r0
 
-## Layers
-- `street`: streets, piers, ships, shops, and the Orastery's terrace with its two outside stairs.
-- `orastery`: the same place with the terrace taken off, for the hall and the ground beneath it. The hall lies under walkable floor, so one picture cannot show both.
+The cover passes: the street trim shows 99.8% of its target, the terrace trim 100%, and 98.9% of the whole floor shows in some trim.
 
-Cover: street 99.9%, orastery 99.8%, all floor 99.8%. Only room 413 is under 95% (93.9%): door canopies on the ships.
+## The trims
 
-## Removed
-Tree crowns and palms, roofs over streets and rooms, ship cabin roofs and ceilings, the rock over the covered passages. The capes, the west hill, the far shores, the lighthouse and the two jetty pillars are kept.
+- **street**: streets, piers and rooms. Everything more than 3 yalms over the floor is cut, and trees are dropped. Fixed cuts open the Orastery (7.6 yalms), the Air Travel Agency (8.6) and the four shop ships (6.15). Every room that counts shows by 97% or more.
+- **terrace**: the Orastery's terrace, which lies over its hall. Only the Orastery's roof and the trees are removed, so this trim also shows the capes and the west shore as land, and the ships and roofs whole.
 
-## Counted as no floor
-The west hilltop, the roofs of the third warehouse and the air travel agency, the roof and mast of the guild's ship, a palm crown, ornaments on the consulate and the rim of the airship cabin's roof. I saw no way up to any of them.
+## Taken out of the count
 
-## Notes and findings
-- `upper-river-bridge`: followed. Mesh 0:177 (wi_bri08h) is kept in both layers, so the cut no longer takes the upper bridge over the Blacktea River. No walkable floor lies under it, and the cover did not change.
+- The hilltop west of the harbour (7074 square map units): a cliff parts it from the street.
+- The warehouse roof by the Fishermen's Guild (324).
+- The airship's cabin, room 416, as scenery: the style guide counts such cabins as no floor, and the game map does not draw it.
 
-No open findings. The cartographer's notes `rock-passages` and `islets` are helped by the trim: the passages are open from above and the islets in the data all show.
+## Remarks
+
+- upper-river-bridge: followed. Mesh 0:177 is kept in the street trim, and nothing removes it in the terrace trim. It shows in both.
 
 ## Unsure
-- The west hilltop is a large area (about 7060 square map units) left out of the count. It is its own piece of floor in the data and the cliffs round it are 15 to 20 yalm high.
-- The third warehouse counts as walkable in the data, but its door may never open.
-- Land north of the harbour has no top in the pictures where the cut went through; it was left so, since it lies over or against the streets.
-- The game's map draws the upper river bridge about 1 map unit further south than the model has it.
+
+- The west hilltop: the data says players reach it. I judged by the cliff and the gap in the walkable floor, and did not find how the data gets there.
+- The floor beyond the airship pier (424 to 444, 244 to 265) has no geometry. I take it for the way on board the airship.
+- The brief lists room 416 as a room to draw; I took it out by F-05.

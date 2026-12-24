@@ -1,25 +1,24 @@
-# Selbina, map 248/0: surveyor, round r0
+# Selbina, 248/0: surveyor's report, r0
 
-Two trims. The cover passes: `street` 99.8%, `roofs` 100%, all floor 99.8%. Every room shows at 99% or more.
+The cover passes: `street` 99.9%, `roofs` 100.0%, all reached floor 99.8%.
 
-## The trims
+## Trims
 
-- **street**: streets, quays, pier and the rooms of the four houses. Everything more than 3 yalms over the floor is cut, except the ground itself. Three more cuts at a fixed height clear roof the first one left over the rooms. Palms are dropped.
-- **roofs**: nothing removed. It shows the flat roofs of the two guild houses, the stairs up to them and the footbridge between them. They lie over rooms and street, so they need a trim of their own. It also shows the whole outline of every building.
+- **street**: the streets, the quay and the four rooms. A cut 2.5 yalms over the floor takes off roofs, ceilings, the bridge between the guild houses and the palm crowns. The ground and cliffs are kept, as the cut tore holes in them. The floor of the inn's closed north wing is kept too, for the same reason.
+- **roofs**: the roofs of the two guild houses, their outside stairs and the bridge between them. It removes nothing. It is a trim of its own because this floor lies over the rooms and the street.
 
-## Left out as no floor
+## Left out of the count
 
-- The grass hills and terraces round the town and along the gate road. The ground stays in the picture.
-- The roofs of the inn, the Mayor's Residence and the Sea Travel Agency, and four porch roofs.
-- The ferry's cabin at the pier, as scenery.
+- The roofs of the Shepherd's Muster and the Mayor's Residence: no stairs lead up.
+- The wooden hold beside the pier (room 485), as scenery: the game map does not draw it.
 
 ## Remarks and findings
 
-None this round.
+There were none.
 
 ## Unsure
 
-- **Hills.** The data counts them as reached, about 8,900 square map units, more than the town itself. I judged them out of reach from the cliffs round the streets and from the game map, which draws only the ground between them. I did not trace how the data gets up there. If players can walk there, the `notfloor` hill boxes must go.
-- **Inn and Mayor's roofs.** I found no way up. The data counts them as reached, I think because the doors lie under them.
-- **Inn, north wing.** The cut takes part of its closed floor in a curve. No reached floor is lost.
-- **Pier end.** About 25 square map units of floor past the planks have nothing drawn over them, so no trim shows them.
+- The data marks the two roofs left out as reached. I found no way up, and they are separate pieces of floor. If players do get there, remove the two `notfloor` operations and add the roofs to the `roofs` trim.
+- That room 485 is the ferry's hold is my reading of its shape and place.
+- About 25 square map units of floor past the end of the pier have nothing drawn, so no trim shows them.
+- Rooms 480 and 481 show 94% and 93%. The rest seems to be roof counted as room floor.

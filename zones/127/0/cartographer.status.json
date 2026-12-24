@@ -11,7 +11,7 @@
     "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
     "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
     "frame.json": "437512988031889783b55885cded6f2169c1acb9",
-    "trim.json": "33f26efc6476b2111f5bd53cbd20916f6642e4ec",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
     "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
    }
   },
@@ -23,14 +23,14 @@
  ],
  "handoff": [
   {
-   "id": "high-ground-outline",
-   "text": "The high ground round the plateau is drawn as an outline only, with no floor: nobody reaches it. Its line follows the foot of the outer cliff in the height map. The game map sets it off with a darker tone and hatching, which the drawing leaves out.",
+   "id": "crystal-foot-open",
+   "text": "The walls of crystal in the two halls close the way, and their outline is the only line there. The floor runs on under them, and the hall walls (wall-1, wall-2, wall-3, wall-t12180, wall-tee0e1, ledge-t0d5c0) end open, to be covered by the crystals. The crystals must be drawn at their true places, or the hall edges stay open: west hall from 977,978 / 963,993 to 1136,1090 / 1122,1104.",
    "applies_to": {
     "box": [
-     430,
-     750,
-     914,
-     1280
+     960,
+     976,
+     1138,
+     1108
     ]
    },
    "for": [
@@ -42,50 +42,12 @@
    "at": "2026-12-23"
   },
   {
-   "id": "high-ground-open-end",
-   "text": "The outline of the high ground is open in the south, between 813,1279 and 906,1204. The game map leaves it open there too, and the data has no ground between. The two loose ends are meant.",
+   "id": "crystal-foot-open-east",
+   "text": "The same in the east hall: the crystal spans 1242,1125 to 1370,1146 and sags to y 1159 in the middle. It covers the open wall ends and the bare floor edges at both sides.",
    "applies_to": {
     "box": [
-     806,
-     1190,
-     910,
-     1282
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "covered-ways",
-   "text": "Both ways run under the high ground between the plateau and the caves. The covered part has thin sides and the colour of the land; its mouths are open. The high ground's line stops at the mouths so that nothing crosses the way.",
-   "applies_to": {
-    "box": [
-     735,
-     915,
-     872,
-     1070
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "crystal-halls",
-   "text": "Each hall has a wall of crystal, a landmark still to be drawn. The drawing has only the line at its south foot, where players stop. The floor runs on under it to the strip behind, which nobody reaches. The pale lens shape goes over the floor between that line and the strip; in the pictures it runs from about 970,985 to 1127,1095 in the west hall and from 1243,1135 to 1370,1135 in the east hall. It also covers the places where the back wall meets the foot line.",
-   "applies_to": {
-    "box": [
-     963,
-     978,
+     1240,
+     1120,
      1372,
      1160
     ]
@@ -99,14 +61,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "crystal-high-ground",
-   "text": "Two more walls of crystal stand north of the plateau, where the two bays in the north join the high ground. The line there is their south foot. Without the pale lens shapes that line reads as a plain cliff.",
+   "id": "behind-crystals",
+   "text": "The cave floor behind both hall crystals is out of reach. It is drawn as floor, and its walls wall-2 and wall-3 are at half opacity on purpose. A sliver of cave at 1100,1070, behind the crystal, is left out.",
    "applies_to": {
     "box": [
-     460,
-     832,
-     802,
-     882
+     984,
+     992,
+     1368,
+     1138
     ]
    },
    "for": [
@@ -118,14 +80,52 @@
    "at": "2026-12-23"
   },
   {
-   "id": "hall-rocks",
-   "text": "The four small outlines in the halls are low rocks, about 2 yalms high, that players walk round. The game map does not draw them. The one at 1004,1035 leans on the crystal.",
+   "id": "high-ground-lines",
+   "text": "The half-opacity lines round the plateau (wall-5 to wall-11) are the cliffs of the high ground the game map hatches, read from a 3D view of the uncut geometry. Nobody gets there, so they have no floor. The texture map does not show them. The gaps at 462-543,850-878 and 678-796,832-868 are for the two north crystals.",
    "applies_to": {
     "box": [
-     996,
+     426,
+     744,
+     920,
+     1284
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "covered-ways",
+   "text": "Both ways to the plateau run under the high ground. The part the game map shows only faintly is drawn as a covered way, dashed sides and paper colour, on purpose. Both are open and walkable.",
+   "applies_to": {
+    "box": [
+     730,
+     916,
+     862,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hall-boulders",
+   "text": "The small loops ledge-t2fda2, ledge-t6ecab, ledge-1 and the arc ledge-t0d5c0 are boulders about 2 yalms high that people walk round. The game map leaves them out. The islands svgq reach names are their tops.",
+   "applies_to": {
+    "box": [
+     994,
      1028,
-     1298,
-     1204
+     1300,
+     1206
     ]
    },
    "for": [
@@ -146,11 +146,11 @@
     "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
     "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
     "frame.json": "437512988031889783b55885cded6f2169c1acb9",
-    "trim.json": "33f26efc6476b2111f5bd53cbd20916f6642e4ec",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
     "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
    },
    "outputs": {
-    "drawing.svg": "ebd531acba6c57a2487a56da6ef03d3df4d61d84"
+    "drawing.svg": "aa893897b7efdc2d45d4d44d41423490fbc07caa"
    }
   }
  ]

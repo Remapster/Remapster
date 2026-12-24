@@ -6,7 +6,7 @@
   {
    "by": "surveyor",
    "at": "2026-12-23",
-   "what": "extract cover passed (field 0.997; all floor 0.997); agent-out took trim.json into zones/",
+   "what": "extract cover passed (field 1.000; all floor 1.000); agent-out took trim.json into zones/",
    "inputs": {
     "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
     "frame.json": "437512988031889783b55885cded6f2169c1acb9",
@@ -21,104 +21,71 @@
  ],
  "handoff": [
   {
-   "id": "ways-under-highland",
-   "text": "Both ways between the plateau and the west hall run under the high ground. The game map draws only their mouths on the plateau and the high ground above. The trim cuts the high ground away in boxes along the ways, so the ways show whole as floor. The straight edges and empty strips beside the ways are edges of those boxes, not walls or drops.",
-   "applies_to": {
-    "box": [
-     164,
-     227,
-     224,
-     296
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "corner-box",
-   "text": "The empty strip at the south-west corner of the plateau is the edge of a cut too: the cliff hangs over the floor there. Only the foot of the cliff, where the wall line runs, is real.",
-   "applies_to": {
-    "box": [
-     138,
-     250,
-     157,
-     262.5
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "highland",
-   "text": "The high ground round the plateau (about 38 to 44 yalms, the plateau is at about 21) is land nobody reaches. The game map draws its outline with hatching, so the trim keeps it. Its outer edge follows the cliff up to the next height (about 56 to 65 yalms), which shows best in the height map; the wall lines do not trace it. The square outer edges of the terrain are only the end of the data.",
-   "applies_to": {
-    "box": [
-     96,
-     174,
-     240,
-     320
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "highland-gaps",
-   "text": "Where a way is cut free, the edge of the high ground above it is missing in the pictures. The game map draws that ground unbroken, between the ways and south of them. In the square at 176,272 to 208,304 the data has no ground at all.",
-   "applies_to": {
-    "box": [
-     164,
-     227,
-     224,
-     304
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
    "id": "crystal-walls",
-   "text": "The pale bands are tall walls of crystal (cry_line02_h, cry_line03_h). The game map draws them as pale lens shapes: one across the west hall, one across the east hall, two in the high ground north of the plateau. The trim keeps them whole. The one in the west hall hides 1.5 square map units of walkable floor at its foot, near 242,250 to 248,254; the floor runs on to the foot of the crystal.",
+   "text": "The pale bands are four walls of crystal, kept whole: one in each hall, two on the high ground north of the plateau. The game map draws all four. They are landmarks, no floor, and nobody passes them. The two in the halls end the walkable floor. This one crosses the west hall; its west end hides about 1.5 square map units of floor.",
    "applies_to": {
     "box": [
      240,
      244,
+     284,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "crystal-east-hall",
+   "text": "The wall of crystal in the east hall. The strip of ground north of it is cave floor nobody reaches.",
+   "applies_to": {
+    "box": [
+     310,
+     280,
      343,
      290
     ]
    },
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
    "at": "2026-12-23"
   },
   {
-   "id": "floor-behind-crystal",
-   "text": "The strips of floor north of the crystal in both halls are floor players cannot reach, at the height of the hall. They show in the pictures. The wall lines there are broken and leave out the rock wall at the back.",
+   "id": "crystal-north",
+   "text": "The two walls of crystal on the high ground, about 20 yalms and more above the plateau. In the picture they stand alone, as the ground around them is cut away.",
    "applies_to": {
     "box": [
-     240,
-     244,
-     343,
-     290
+     109,
+     207,
+     200,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "behind-crystal-west",
+   "text": "The ground north-east of the crystal in the west hall is cave floor at the height of the hall that nobody reaches. It shows in the picture; the wall lines do not go round it.",
+   "applies_to": {
+    "box": [
+     246,
+     248,
+     279,
+     273
     ]
    },
    "for": [
@@ -129,31 +96,13 @@
    "at": "2026-12-23"
   },
   {
-   "id": "exit-open",
-   "text": "The wall lines close the east end of the way at 410,280. That is the exit to Qufim Island and must be open.",
-   "applies_to": {
-    "box": [
-     402,
-     276,
-     412,
-     284
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "natural-ground",
-   "text": "All the ground is snow and rock and nothing is built, though the wall lines in my preview have the class for built walls.",
+   "id": "high-ground-removed",
+   "text": "The game map draws hatched high ground round the plateau and south of it. The trim removes it: it is cliff top at 29 to 83 yalms, nobody reaches it, and part of it lies over the tunnels to the plateau. So the wall lines have no outer edge for it. View the map with --trim none to see it.",
    "applies_to": {
     "box": [
      96,
-     174,
-     412,
+     176,
+     240,
      320
     ]
    },
@@ -165,18 +114,35 @@
    "at": "2026-12-23"
   },
   {
-   "id": "removed-by-trim",
-   "text": "The trim removes the rock roofs of the halls and of the ways east, and strips of high ground over the two ways and at the south-west corner. The game map draws the high ground there; it goes because walkable floor lies under it. The four patches the cover lists as crossing from ground to ground are this same high ground, not bridges.",
+   "id": "tunnels",
+   "text": "Both ways from the west hall to the plateau run under this high ground, as tunnels at their east parts. The game map shows little of them. They are walkable floor and show in full.",
    "applies_to": {
     "box": [
-     138,
-     227,
-     411,
-     316
+     164,
+     228,
+     232,
+     295
     ]
    },
    "for": [
-    "reviewer",
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hall-rocks",
+   "text": "The small loops of wall line in the halls are boulders on the floor. The one near 250,258 lies close to the crystal, and its line comes near the crystal's edge.",
+   "applies_to": {
+    "box": [
+     246,
+     254,
+     330,
+     302
+    ]
+   },
+   "for": [
     "cartographer"
    ],
    "by": "surveyor",
@@ -194,7 +160,7 @@
     "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
    },
    "outputs": {
-    "trim.json": "33f26efc6476b2111f5bd53cbd20916f6642e4ec"
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10"
    }
   }
  ]

@@ -1,17 +1,21 @@
-# Decorator report, map 121/0, round r2
+# Decorator, map 121/0, round r0
 
-## Findings
-- F007: fixed. tree-18 stands 14 px further east, tree-11 24 px east and 7 px south, so floor shows into both narrow ways. Only the tip of tree-11 still touches its way.
+- Trees: the 20 conifers and 40 bare trunks of the game map, each matched to a trunk in the data. Two conifers stand about 20 px aside to keep narrow ways open (F007); four trunks are drawn shorter for the same reason.
+- Pits: four rings, as on the game map. No crystals, so nothing blocks the ways (F004).
+- Water: none. The game map shows none, and the three small pools lie under drawn floor.
+- Labels: Ro'Maeve and Meriphataud Mountains near where the game map prints them; Outpost moved, as glades lie at its printed place; Dragon's Aery and The Boyahda Tree are not on the game map and come from the exit list. Dragon's Aery keeps 3 px from the walls (F005) by the measure of its box.
 
-## Drawn
-- 20 conifers where the game map draws trees with crowns, and 40 trunks where it draws bare trunks. All but tree-11 and tree-18, moved off the ways beside them, stand on the trunk holes of the texture map or, where a hole runs into the edge, on the game map's spot. Three of them fill the closed rings in the floor.
-- A crystal beside or on each of the four crystal pits, and the outpost as a gold block.
-- Labels: Outpost, with a leader, and the exits to Ro'Maeve, Meriphataud Mountains, The Boyahda Tree and Dragon's Aery. Their arrows start at the end of the drawn roads.
-- No water: the game map shows none.
+Unsure:
+- The northern exit to The Boyahda Tree has no arrow of its own, as one label holds one arrow.
+- The arrow to Dragon's Aery is short, for lack of room.
+- The north-east and eastern glades have no trees, as the game map leaves them out.
 
-## Unsure
-- The crystal at (1201, 1231) is taller than its pit and covers a little of the path. The other three stand beside their pits, so those pits look empty.
-- Dragon's Aery has little room: it is wrapped and fills the gap between two walls.
-- The north-western exit to The Boyahda Tree, at (1295, 1485), has no arrow, because one label serves both exits.
-- The gold of the outpost stands for the red square of the game map, which may be only a marker.
-- The north-east and east glades have no trees, because the game map leaves those glades out.
+# Round r1
+
+- F011: the red one-way arrow one-way-1 crosses ledge-3, from the bank down to the junction, pointing north-east.
+- F009: trunk-18 is shorter; its top ends at the wall and the way past pit-3 is free.
+- The changed drawing touches pit-4 only; its ring still closes, so it stays as it was.
+
+Unsure:
+- one-way-1 is 36 % of the stencil's own size. The junction has no room for more, but the style guide asks for the own size.
+- That players drop down there comes from the finding and the heights; I have not seen it in the game.

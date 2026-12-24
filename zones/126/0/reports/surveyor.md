@@ -1,23 +1,24 @@
-# Surveyor's report, 126/0 Qufim Island, r0
+# Qufim Island, 126/0: surveyor, round r0
 
-One trim, `island`. The map has one level of floor and no floor lies over other floor.
+There was no feedback and there are no open findings for me. The findings in the file are from an earlier run.
 
-- **cut, 3 yalms over the floor**: removes the rock over the two caves (roof and floor are one object, so it cannot be dropped), the tower's entrance hall and the great wall, and the high rock between the snow fields.
-- **keep Delkfutt's Tower, the pale conduits and the easternmost sea stack**: the game map draws the tower, the stack and several of the conduits.
+## Trims
 
-The cover passes: 99.83% of the floor shows. Most of the rest lies at the foot of the tower.
+The zone has one floor on one level. Two trims show it.
 
-I also tried cuts only over the caves and the wall. That passes too (99.4%) and keeps the high rock, but the snow fields and the narrow ways then merge with the rock tops in the picture. It gave about 600 px less wall line.
+- **field**: a cut at 3 yalm over the floor. It takes the rock off the caves, the great wall off the ways at its foot, and the roof off the way to Delkfutt's Tower. The tower is kept, as the game map draws it. The plateaus go as well: they hide little floor, but their rims overhang it.
+- **land**: nothing removed. It shows what the game map draws and field takes away: the plateaus with their ledges, the great wall and the conduits. Its target is the open fields only.
 
-The tracing settings stay at their defaults. `waist_yalm=0.6` and `reach_yalm=4` each added 45 px of line, too little to change them for.
+I tried one trim with cuts only over the caves and the wall. It passed the cover, but the traced wall lines fell from 5521 to 4875 px and broke up along the plateaus (84 lines became 104). So I kept the full cut and added land.
 
-## Remarks and findings
+In land, `shortest_line_yalm` is 40 and `city_shortest_line_yalm` is 8, so that it adds few lines beside those of field: it gives 15, and 14 lines are shared between the trims.
 
-None this round.
+## Cover
+
+It passes: field shows 99.84 % of the whole floor, land 99.52 % of its target. The list "Floor no picture shows" is empty. The largest part still hidden is about 6 square map units under the edge of the tower.
 
 ## Unsure
 
-- The great wall is a landmark of the game map, but it stands over walked floor, so it is removed. It must be drawn from the game map.
-- The game map leaves out the west cave. It is walked floor and leads to Behemoth's Dominion, so the trim shows it.
-- The west cave has two dead ends in the data, at (189,147) and at the tower's foot (172,188). I did not find out whether either leads on; the brief lists no exit there.
-- Small strips of cave floor behind the conduits show, though nobody reaches them.
+- Whether the later roles gain from land as a trim of its own. If it gets in the way, it can go without loss of floor.
+- What the two cave arms at (188, 148) and (172, 188) are for. The brief has no exit there.
+- The conduits give a few wall lines inside the south cave. I left them for the cartographer.

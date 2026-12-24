@@ -4,7 +4,7 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 5,
+   "loop": 6,
    "by": "coordinator",
    "at": "2026-12-23",
    "why": "after the decorator",
@@ -36,13 +36,92 @@
      "round": 0,
      "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "741b0a82a9f718c15bdbe04549aee2d19c9fe87c",
-      "drawing.svg": "42e1093e42fae1c8c6825a1ec9bc4de2913d7add",
-      "labels.json": "c637d7ebdaaa84f14d598502be87b351852bc3bf",
-      "map.svg": "cde006c443ace086b232a1b5e592541fc83ed73d"
+      "decor.svg": "262a5d396a9a99b390d7ced506a847f2e3da7bd0",
+      "drawing.svg": "e0d105f6504e35f9531fab0a59de20ac032ac651",
+      "labels.json": "ca7851edd04569657751bac9c230158360d9f399",
+      "map.svg": "e5ded83bd3f7a4b0eb1708639b723d7fc0c22300"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F030",
+       "role": "cartographer",
+       "cell": "H-9/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Lower rooms' outlines cross the east walkway in solid lines"
+      },
+      {
+       "id": "F031",
+       "role": "decorator",
+       "cell": "F-11/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The south gate lacks the inner lines of its towers"
+      },
+      {
+       "id": "F032",
+       "role": "compose",
+       "cell": "J-7/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The rooms' floor has the colour of the bare paper"
+      }
+     ],
+     "remarks": {
+      "cartographer:aldos-room": "7c86063cad2c",
+      "cartographer:kshama-counter-strip": "9d93815d505c",
+      "cartographer:merchants-house": "4737507282a8",
+      "cartographer:rolanberry-road": "f2ed5550c3cf",
+      "cartographer:tenshodo-hall": "99efef18e836",
+      "decorator:fountain-basin": "c98db1a6ecf4",
+      "decorator:kshama-counter": "ccc920ff66d7",
+      "decorator:lower-auction-house": "7af0b9be7feb",
+      "decorator:rolanberry-label": "7aec4cb7b8f0",
+      "decorator:stable-stalls": "795559fbf3c2",
+      "reviewer:every-cell": "de72704e5deb",
+      "surveyor:five-problems": "4b7867737824",
+      "surveyor:inn-room-6td": "dc325aa6d7d6",
+      "surveyor:keep-context": "ff168ae38915",
+      "surveyor:review-arcs": "b0699feeb225",
+      "surveyor:review-fountain": "3dc43791b249",
+      "surveyor:review-kshama": "3a23477d5f8b",
+      "surveyor:review-shops": "ecf8d1b16296",
+      "surveyor:review-stables": "7a9d1f561cef",
+      "surveyor:review-stairs": "be75ac2f4703",
+      "surveyor:review-tenshodo": "2d410798cf94"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "39d4ff0cd3006469fae6a30154a3c2e8d7d0fdc9",
+      "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+      "labels.json": "ca7851edd04569657751bac9c230158360d9f399",
+      "map.svg": "57ce4935cc89e34d137a162f83a603f02beadc88"
      },
      "sent_back": false,
-     "findings": [],
+     "findings": [
+      {
+       "id": "F032",
+       "role": "compose",
+       "cell": "J-7/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The rooms' floor has the colour of the bare paper"
+      }
+     ],
      "remarks": {
       "cartographer:aldos-room": "7c86063cad2c",
       "cartographer:kshama-counter-strip": "9d93815d505c",
@@ -70,7 +149,7 @@
    ],
    "end": {
     "at": "2026-12-23",
-    "how": "r0: no open medium+",
+    "how": "r1: no open medium+",
     "seen": [
      "surveyor:review-shops",
      "surveyor:review-stables",
@@ -120,26 +199,26 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-      "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
+      "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
       "surveyor.feedback.json": "2c947b36cd260e227ccc9a761e56e7b31e7b6c02",
-      "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
+      "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
      },
      "cartographer": {
       "cartographer.feedback.json": "b92f4ebcc057ae02389a69fd331ab1053bba4394",
-      "edges.geojson": "65d84cb79d5ff39de649411777f7e1007f796328",
+      "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
       "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-      "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
-      "trim.json": "a72524ad6e6f40b66784c18ad5459e74aecdf671",
-      "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
+      "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+      "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+      "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
      },
      "decorator": {
       "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
-      "drawing.svg": "42e1093e42fae1c8c6825a1ec9bc4de2913d7add",
-      "edges.geojson": "65d84cb79d5ff39de649411777f7e1007f796328",
+      "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+      "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
       "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-      "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
-      "trim.json": "a72524ad6e6f40b66784c18ad5459e74aecdf671",
-      "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
+      "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+      "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+      "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
      }
     }
    }
@@ -149,17 +228,22 @@
   {
    "by": "coordinator",
    "at": "2026-12-23",
-   "what": "loop 5 started: after the decorator"
+   "what": "loop 6 started: after the decorator"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 5 r0: open for the roles: none"
+   "what": "loop 6 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 5 completed: r0: no open medium+"
+   "what": "loop 6 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 6 completed: r1: no open medium+"
   }
  ]
 }

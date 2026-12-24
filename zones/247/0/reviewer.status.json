@@ -4,7 +4,7 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "coordinator",
    "at": "2026-12-23",
    "why": "after the decorator",
@@ -14,28 +14,28 @@
      "round": 0,
      "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "0c277098555900611c37962acc81b816840d458c",
-      "drawing.svg": "5ce96c04818f78d169d9b65e2dbbaec9a36fd3a2",
-      "labels.json": "1644829acce8332cf0c2f03fe2f8f86ee06d7cdd",
-      "map.svg": "ade729a7300445bf7115ea85556c0be88df60dc9"
+      "decor.svg": "f9ae6ced0202baff52d4f633631d705db6f2d725",
+      "drawing.svg": "da895f04f96f3bf7ebb7521e8f9fe077ac7cef7d",
+      "labels.json": "d29679ceb0767fbfb3d6ab9daaff363185c36d41",
+      "map.svg": "b4866f5e56c5acd20e1a5f6351601692b38825de"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F001",
-       "role": "cartographer",
-       "cell": "G-9/d3",
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d1",
        "severity": "low",
-       "category": "correctness",
-       "title": "Gap between ledge-6 and ledge-7 where the step goes on"
+       "category": "design",
+       "title": "Free ends of the two east fences are cut off square"
       },
       {
-       "id": "F002",
+       "id": "F004",
        "role": "cartographer",
-       "cell": "F-11/d3",
+       "cell": "F-12/d1",
        "severity": "low",
-       "category": "missing",
-       "title": "Second cliff line missing along the south cliff"
+       "category": "design",
+       "title": "Ground changes tone in a straight line across the covered way at the zone line"
       }
      ],
      "remarks": {}
@@ -49,23 +49,23 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
-      "frame.json": "a4247091bf2a766438645104ab9e7d4b47612a08",
-      "walkable.geojson": "9f9d2b5fb38a61b39c0cdaa752eef464ad3bc280"
+      "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+      "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
      },
      "cartographer": {
-      "edges.geojson": "7b41ef32c0ea4ff3a43b6142d6d617f166744488",
+      "edges.geojson": "d7603b996fcf414e3c4545dc44526288f4bd0190",
       "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
-      "frame.json": "a4247091bf2a766438645104ab9e7d4b47612a08",
-      "trim.json": "6422fe3d96205581c6def2d059a288e23cdd8df2",
-      "walkable.geojson": "9f9d2b5fb38a61b39c0cdaa752eef464ad3bc280"
+      "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+      "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70",
+      "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
      },
      "decorator": {
-      "drawing.svg": "5ce96c04818f78d169d9b65e2dbbaec9a36fd3a2",
-      "edges.geojson": "7b41ef32c0ea4ff3a43b6142d6d617f166744488",
+      "drawing.svg": "da895f04f96f3bf7ebb7521e8f9fe077ac7cef7d",
+      "edges.geojson": "d7603b996fcf414e3c4545dc44526288f4bd0190",
       "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
-      "frame.json": "a4247091bf2a766438645104ab9e7d4b47612a08",
-      "trim.json": "6422fe3d96205581c6def2d059a288e23cdd8df2",
-      "walkable.geojson": "9f9d2b5fb38a61b39c0cdaa752eef464ad3bc280"
+      "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+      "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70",
+      "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
      }
     }
    }
@@ -75,17 +75,17 @@
   {
    "by": "coordinator",
    "at": "2026-12-23",
-   "what": "loop 1 started: after the decorator"
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 r0: open for the roles: 2 low"
+   "what": "loop 2 r0: open for the roles: 1 low"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 completed: r0: no open medium+"
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

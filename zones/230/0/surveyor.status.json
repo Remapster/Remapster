@@ -5,50 +5,49 @@
  "history": [
   {
    "by": "surveyor",
-   "at": "2026-12-22",
-   "what": "extract cover passed (street 0.998, upper 0.986; all floor 0.996); marked not floor, in none of these shares: 162.2 m.u.² of reached floor: street.ops[2] 11.8 (the top of the canopy west of the Tanners' Guild door, over the balcony); street.ops[3] 14 (the top of the canopy east of the Tanners' Guild door, over the balcony); street.ops[4] 13.2 (the top of the canopy over the door of house 341, over the balcony); street.ops[5] 7 (the top of the canopy over the door of house 333, over the balcony); street.ops[6] 7.1 (the top of the canopy over the door of house 330, over the balcony); street.ops[7] 8.8 (the top of the canopy over the door of house 336, over the balcony); street.ops[8] 12.3 (the top of the canopy over the door of house 338, over the balcony); street.ops[9] 16.8 (the top of the canopy over the door of house 342, over the balcony); street.ops[10] 13.6 (the top of the canopy over the door of house 343, over the balcony); street.ops[11] 12.4 (the top of the canopy over the door of house 339, over the balcony); street.ops[12] 15 (the top of the canopy over the door of house 340, over the balcony); street.ops[13] 16.4 (the top of the canopy over the door of house 331, over the balcony); street.ops[14] 13.7 (the top of the canopy over the door of house 332, over the balcony); agent-out took trim.json into zones/",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.993, walkways 0.993; all floor 0.993); marked not floor, in none of these shares: 149.2 m.u.² of reached floor: walkways.ops[1] 13.4 (the porch roof over the upper door of room 343: a roof, it hides the walkway under it); walkways.ops[2] 15 (the porch roof over the upper door of room 342: a roof, it hides the walkway under it); walkways.ops[3] 11.6 (the porch roof over the upper door of room 338: a roof, it hides the walkway under it); walkways.ops[4] 12.9 (the porch roof over the upper door of room 339: a roof, it hides the walkway under it); walkways.ops[5] 13.4 (the porch roof over the upper door of room 340: a roof, it hides the walkway under it); walkways.ops[6] 12.8 (the porch roof over the upper door of room 341: a roof, it hides the walkway under it); walkways.ops[7] 7.8 (the porch roof over the upper door of room 336: a roof, it hides the walkway under it); walkways.ops[8] 6 (the porch roof over the upper door of room 330: a roof, it hides the walkway under it); walkways.ops[9] 13.2 (the porch roof over the upper door of room 332: a roof, it hides the walkway under it); walkways.ops[10] 15.6 (the porch roof over the upper door of room 331: a roof, it hides the walkway under it); walkways.ops[11] 2 (the porch roof over the upper door of room 333: a roof, it hides the walkway under it); walkways.ops[12] 25.6 (the porch roof of the Tanners' Guild and the wall ledges over its walkway: no way leads up to them); agent-out took trim.json into zones/",
    "inputs": {
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "layers",
-   "text": "Two layers. street: streets, squares, passages and the ground storeys of the rooms. upper: the timber balconies, the bridges and the upper storeys of the rooms; the street seen below them there is only background. Trees and stall awnings stand on upper only.",
+   "id": "two-trims",
+   "text": "street shows the streets, squares and ground floors of the rooms; walkways shows the raised walkways along the house fronts, the tavern's balcony and the upper storeys. A walkway is missing from street because it is cut there: take it from walkways, and its edge as a drop onto the street.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "house-storeys",
-   "text": "The houses 330 to 333 and 336 to 344 hold two storeys, each with its own door: the lower one shows on street, the upper one on upper. The stairs inside are shared between the two pictures, so neither shows the whole stair.",
+   "id": "walkways-cut-in-street",
+   "text": "The raised walkways the game map draws in Pikeman's Way, Watchdog Alley, Lion Square and Squire Alley are removed in street, as they lie over street floor. All of them stand in walkways.",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "tanners-rooms",
-   "text": "Sub-area 326 (lower) shows on street, 327 (upper) on upper. For the one outline of note tanners-one-room take the union of the two. On street a triangular piece of the lower room's stair stands apart at about (133,263): it belongs to the room.",
+   "id": "tavern-balcony",
+   "text": "The strip along the front of the Lion Springs Tavern at height 5.8 to 6.8 is a balcony with a door of room 329 at each end (_6el, _6en). It lies over part of the room's ground floor, so it shows in walkways only. The room's outline in street runs on under it. White specks at its two ends in street are places with nothing below.",
    "applies_to": {
     "box": [
-     127,
-     248,
-     152,
-     277
+     356,
+     176,
+     372,
+     192
     ]
    },
    "for": [
@@ -56,15 +55,33 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "balcony-passages",
-   "text": "Two walled passages at balcony height join balconies: (141-150, 205-217) at 8.85, and the loop (166-189, 199-227) at up to 12.85. On street their ends look cut off where the balcony or bridge they lead to was removed; on upper they join. The bridges over the lane are at (179-186, 208-211) and (177-184, 217-225).",
+   "id": "tanners-stack",
+   "text": "Room 327 lies over room 326. 326 shows in street, 327 in walkways. The stone landing and double stair north-west of them show in both; in street their lower part, in walkways the landing at 8.8.",
    "applies_to": {
     "box": [
-     141,
-     198,
+     126,
+     238,
+     152,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "upper-loop",
+   "text": "The covered way from the bridge at (182,210) round to (183,226) is at 10.9 to 12.9, a level above the street, and shows in walkways only.",
+   "applies_to": {
+    "box": [
+     180,
+     207,
      190,
      228
     ]
@@ -74,48 +91,27 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "tavern-porch",
-   "text": "The Lion Springs Tavern (329) has a small balcony at 5.85 over its entrance. On street the porch under it has ragged holes at about (358,190) and (370,180): the ground there is a trimming edge, not a wall.",
-   "applies_to": {
-    "sub_area": 329
-   },
-   "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "awnings",
-   "text": "The tops of the small roofs over the balcony doors, and over both ends of the Tanners' balcony, count as walkable in the data but are roofs: they are marked as no floor. Draw nothing for them.",
+   "id": "rooms-under-95",
+   "text": "Rooms 336, 337, 338, 339, 340, 341 and 343 show 90 to 94 % of their floor over both trims. What is missing lies along their walls, by the stairs and under the low arches of the ceiling, where a cut low enough would take the stairs away. Curved dark shapes inside these rooms in street are ceiling remains, not walls. The outlines are whole.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "removed-from-street",
-   "text": "Shapes the game's map draws that street does not show: the balcony edges (they are on upper, since they hide street and doors), and the awnings of the four market stalls near (232,272) and (344,272), which hide the street (they are on upper too).",
-   "for": [
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "auction-block",
-   "text": "The game's map draws the auction house as a filled block between the two curved passages. The model has no floor there, only its front and a few posts, so the pictures are empty there.",
+   "id": "stable-paving",
+   "text": "The street's paving runs on at -1.9 under the raised floor of the stable, room 328, at 0.1. It is hidden there and is nothing to draw.",
    "applies_to": {
     "box": [
-     258,
-     303,
-     319,
-     322
+     283,
+     349,
+     287,
+     356
     ]
    },
    "for": [
@@ -123,59 +119,113 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "castle-view",
-   "text": "The far view of the castle at the top of the map was removed: nobody walks there and the game's map does not draw it.",
+   "id": "arcades",
+   "text": "The arcades beside Westgate and Eastgate: street shows the open ways between square and street, and between them the tops of the solid blocks at about 7.5; walkways shows the arch tops as one strip. The white rings round the blocks are cut pillars, not gaps in the ground.",
    "applies_to": {
     "box": [
-     230,
+     212,
+     276,
+     236,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "arcades-east",
+   "text": "As arcades, on the Eastgate side.",
+   "applies_to": {
+    "box": [
+     340,
+     276,
+     364,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "porch-roofs",
+   "text": "Porch roofs over the upper doors are marked as no floor: they appear as small level 2 pieces in the brief and are not to be drawn as floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trees-stalls-cut",
+   "text": "Tree crowns, market canopies and the top of the Lion Square monument are cut in street; their foot remains. The game map draws the monument and the stalls: walkways still shows them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "northern-backdrop",
+   "text": "The paved court north of Victory Square and the outlines above it are scenery past the exit to Northern San d'Oria; nobody walks there. The two long bars near (225,240) are wall tops, no floor.",
+   "applies_to": {
+    "box": [
+     238,
      0,
-     345,
-     160
+     340,
+     153
     ]
    },
    "for": [
+    "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "stable-floor",
-   "text": "Under the stable room (328) the zone has a second floor at -1.9, about 13 square units. The room's own floor covers it: draw the room only.",
+   "id": "inner-block-platform",
+   "text": "The platform at 2.9 to 3.2 on the west side of the block inside Squire Alley's ring can not be reached, but the game map draws it: it shows in walkways.",
    "applies_to": {
-    "sub_area": 328
+    "box": [
+     367,
+     225,
+     375,
+     253
+    ]
    },
    "for": [
-    "cartographer"
+    "cartographer",
+    "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "loose-walls",
-   "text": "Walls standing apart from any floor: the long diagonal and the bar at (216-250, 228-252). On upper, lines also follow the roofs of the two curved roads past the exits (165-203 and 373-412, 306-326); take the roads' edges from street.",
-   "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
-    "frame.json": "5c72ba75a499c30884c25e94cd669a2dccbf1ad0",
-    "walkable.geojson": "82c003ac172b3c42353d8d428269b54c3366bc28"
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
    },
    "outputs": {
-    "trim.json": "f40ae6bd917862c961eb03a62256b27d7fabf48a"
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94"
    }
   }
  ]

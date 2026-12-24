@@ -1,9 +1,10 @@
-# Review 2, map 230/0
+# Review r1 of map 230/0, Southern San d'Oria
 
-F034 and F035 are fixed, nothing new. Only the three decor lines they name changed.
+The 37 cells of this review were looked at. F036, F038 and F041 are fixed. No new finding. Open are F037, F039 and F040, all for `compose`.
 
-Still judgement calls, none a finding:
-- The arcade decks have no edge line at the arches, though the deck has a drop there; the way under it must read as open.
-- Raimbroy's leader crosses three garden walls before its room; the label sits where the game's map prints it.
-- Victory Square's label is 3 px from the lawn line, Westgate and Eastgate cross a grid line. All read well.
-- In review 1 the unlined drops were judged by place, size and the pictures, not one by one in 3D; on the upper layer only the tallest entries.
+## What I am unsure of
+
+- **F039, rooms without floor colour.** The style sheets show rooms in the colour of laid floor, the map leaves them bare paper. It may be meant so; an editor should say.
+- **Accepted, against the letter of the rules:** Victory Square's label is 1.2 px from four ledge ends and lies over the top treads (N-06), and the leader of Raimbroy's Grocery crosses four lines (N-11). Both follow the game map, and I found no better place or route.
+- **The platform west of the block in Squire Alley's ring** can not be reached; its lines are at full strength, as F-03 speaks of a whole part of a map.
+- The `drops` tool lists 179 spots beside walked floor. I checked the tallest and those near openings, not every one.

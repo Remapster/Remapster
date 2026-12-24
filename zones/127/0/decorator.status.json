@@ -8,11 +8,11 @@
    "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "ebd531acba6c57a2487a56da6ef03d3df4d61d84",
+    "drawing.svg": "aa893897b7efdc2d45d4d44d41423490fbc07caa",
     "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
     "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
     "frame.json": "437512988031889783b55885cded6f2169c1acb9",
-    "trim.json": "33f26efc6476b2111f5bd53cbd20916f6642e4ec",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
     "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
    }
   },
@@ -24,14 +24,14 @@
  ],
  "handoff": [
   {
-   "id": "crystal-over-lines",
-   "text": "The four walls of crystal lie on purpose over the lines at their south foot and over the places where the back walls of the halls meet it. decor-check lists them for that. Their shape is from the texture map, so their ends stick out into the rock and are blunter than on the game map.",
+   "id": "crystals-half-opacity",
+   "text": "The two walls of crystal north of the plateau (crystal-north-west, crystal-north-east) have half-opacity lines on purpose: they stand on high ground nobody reaches, like the cliff lines they join. The two in the halls are at full strength, as they close walkable floor. All four follow the texture map; the game map draws the bands with fading ends and a little further east in the halls.",
    "applies_to": {
     "box": [
-     960,
-     974,
-     1374,
-     1162
+     436,
+     828,
+     804,
+     884
     ]
    },
    "for": [
@@ -42,14 +42,33 @@
    "at": "2026-12-23"
   },
   {
-   "id": "rocks-filled",
-   "text": "The four low rocks in the halls have a plain rock fill inside the cartographer's outlines, to show why nobody walks there. The game map does not draw them.",
+   "id": "crystals-cover-wall-ends",
+   "text": "decor-check names the two north crystals on wall-5, wall-6, wall-7 and wall-8. This is intended: the paper fill covers the short ends of these cliff lines, so that they stop at the crystal.",
    "applies_to": {
     "box": [
-     996,
+     436,
+     828,
+     804,
+     884
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rock-fills",
+   "text": "rock-1 to rock-4 fill the four boulder loops in the halls with the rock colour, to show why nobody walks there. The game map leaves the boulders out. decor-check may name them on their own ledge lines: the fill ends under the line on purpose.",
+   "applies_to": {
+    "box": [
+     994,
      1028,
-     1298,
-     1204
+     1300,
+     1206
     ]
    },
    "for": [
@@ -60,14 +79,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "high-ground-plain",
-   "text": "The high ground has no hatching and no darker tone, unlike the game map: the style guide has no hatching, and the tones that would fit (snow, sand, rock) are not meant for ground. Its outline and the crystal alone set it off.",
+   "id": "hatching-left-out",
+   "text": "The game map hatches the high ground and the plateau's rim. The style guide allows no hatching (L-04), so only the cliff lines show it.",
    "applies_to": {
     "box": [
-     430,
-     750,
-     914,
-     1280
+     426,
+     744,
+     920,
+     1284
     ]
    },
    "for": [
@@ -84,16 +103,16 @@
    "at": "2026-12-23",
    "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "ebd531acba6c57a2487a56da6ef03d3df4d61d84",
+    "drawing.svg": "aa893897b7efdc2d45d4d44d41423490fbc07caa",
     "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
     "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
     "frame.json": "437512988031889783b55885cded6f2169c1acb9",
-    "trim.json": "33f26efc6476b2111f5bd53cbd20916f6642e4ec",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
     "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
    },
    "outputs": {
-    "decor.svg": "d5f299fd808c9ab657d216a689e75c9238fcd927",
-    "labels.json": "ca2f6978a351ff78e9ec8cbe010e4ed1db655bf7"
+    "decor.svg": "45f7f2990de4a8e24cc1ce74d483d156636373ff",
+    "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3"
    }
   }
  ]

@@ -1,29 +1,19 @@
-# Jugner Forest, 104/0: surveyor, r0
+# Jugner Forest, 104/0: survey, round r0
 
-One trim, `forest`. The map is a single open floor, so no second trim is needed. The cover passes: 99.97% of the reached floor shows (70.6% before).
+One trim, `forest`. The floor lies on one level, so no second trim is needed.
 
-## Removed, and why
+- `cut` 4 yalms over the floor: takes away the tree canopy and the hills.
+- Three `notfloor` boxes: steep hillside over three cave tunnels. The data counts that slope as floor, so the cut spared it and the tunnels were hidden. They take 34 square map units out of the count.
+- `tracing.shortest_line_yalm` 12 (default 8): fewer short strokes on open ground, 521 lines to 417. The length drops from 23150 to 22138 px; the long edges stay, by eye.
 
-- **Trees, canopies and pond plants**: they hid 29% of the floor.
-- **Flat tree pictures on the terraces**: backdrop. Seen from above they were rows of dark dashes.
-- **Rock over four short tunnels**: three lead to exits (z2w8, z2wa, z2w4), one in the south has no exit in the data.
-- **Not floor**: the steep rock over three of those tunnels (P4, P5, P6), which the data counts as an upper level.
+Cover: passed, 99.92% of the floor shows. The rest is mostly tree trunks, rocks and small bits of cave roof.
+The cover names one patch no picture shows, at [243, 270]: a hill nobody reaches.
 
-## Kept
+There were no remarks and no open findings.
 
-Rocks, giant mushrooms, the gates and fences on the way to Davoi, the outpost, and the white ridges in the east and south-east.
+## Unsure
 
-## Wall lines
-
-`shortest_line_yalm` is 14: 372 lines instead of 503. The main edges are still there in the preview.
-
-## Remarks and findings
-
-None this round.
-
-## Unsure of
-
-- What the south tunnel near (250, 388) is for.
-- Whether the white ridges should be drawn: they are solid, but not on the game map.
-- Whether 14 loses a short bank that matters.
-- The data has almost no water surface; the shores must come from the texture and the game map.
+- The cave at [250, 388] has no exit in the data. I kept it as floor.
+- An earlier review says fallen rocks close the valley to King Ranperre's Tomb. I did not check that; the trim shows its floor either way.
+- The wall lines follow the three tunnels only in pieces.
+- `mg trim` settings do not remove the straight lines at the ends of terrain tiles; the cartographer must leave them out.

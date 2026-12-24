@@ -1,29 +1,48 @@
-# Lower Jeuno, map 245/0, round r0
+# Lower Jeuno, 245/0
 
-The drawing is new, made from the traced lines, the heights and the texture maps. The street runs at 30 degrees, and nearly every wall lies along it or square to it.
+## Round r1
 
-## Remarks
+- **F030**: fixed. The outlines of rooms 460, 461, 462 and 465 are dashed where the walkway covers them (eight lines on `walls-hidden`) and solid east of it. The doors are as open as before, and nothing else in the drawing changed.
+- The new brief only repeats this drawing's own handoff.
 
-- **tenshodo-hall**: drawn. The inn (455), door _6tc, the passage with its stairs, door _6tf, then the hall (456).
-- **aldos-room**: drawn. Door _6tg, the second passage, door _6th, then Aldo's Room (457).
-- **kshama-counter-strip**: the strip is inside the outline of room 459. No counter is drawn.
-- **merchants-house**: left out, and the wall is closed at door _6t2.
-- **rolanberry-road**: the road ends square to its direction, between (688,1525) and (766,1571). compose fades it a little before that.
+## Round r0
 
-There are no open findings, so there are no replies.
+Drawn anew: the drawing came with empty groups only. Few traced lines are used as they were. The town runs at 60 degrees, so I measured the street along that axis in the height maps and drew long straight lines on it. For that reason `svgq diff --traced` calls most traced lines dropped.
 
-## Moved or left out on purpose
+## The remarks
 
-- Walls are ruled straight. Pillar notches, planters, crates and the two small bays behind the walkway are left out.
-- The upper walkway is one piece on the upper level, with solid edges.
-- The ragged ledges at both ends of the sunken middle are ruled straight across the street.
-- The two gate towers are closed shapes with no floor in them.
-- The tower arcs and the fountain are landmarks, so they are left to the decorator.
-- Nothing is drawn past the exit to the Residential Area.
+- **tenshodo-hall**: drawn. Inn, _6tc, passage with the stairs down, _6tf, hall.
+- **aldos-room**: drawn, through _6tg, the second passage and _6th.
+- **kshama-counter-strip**: the strip lies inside the outline of room 459. No counter is drawn.
+- **merchants-house**: left out, the wall is closed at _6t2.
+- **rolanberry-road**: the road ends at about y 1570 px and fades there.
+
+## Findings kept fixed
+
+- F001, F002, F013: the ramp to the residential exit is clear, and the deck's stair has its two sides and an open foot.
+- F004: lines that meet share their end point.
+- F007: the west edge of the street is one straight line.
+- F009: a side that two rooms share is drawn once.
+- F010: done differently. P13 and P17 are strips of the walkway's own edge, so they are part of its floor and not bars.
+- F011, F016: the stray lines are not there.
+- F014 is replaced by rolanberry-road and F024.
+- F015: rooms are open at their doors.
+
+## Simplified or left out on purpose
+
+- Pillars of the west arcade, crates, planters, and the walkway's 1.5 yalm narrowings beside the towers.
+- Towers are plain blocks.
+- No outline for the Chamber (gold on the game map).
+
+## Checks
+
+- All four exits are reached. `reach` still lists islands: rooms cut on paper by a line of the other level, fenced corners, and the Chamber.
+- `doors`: _6t9 and _6ta are shut (gold building), _6t2 has none (remark).
+- `lint`: nine loose ends: eight at the open end of a stair's side, one where the road past the south gate begins and compose carries the wall on.
+- `drops`: what is left is hedges, the fountain, posts, the low kerbs on the residential ramp, and the shaft round the Chamber.
 
 ## Unsure
 
-- Room 464 is a plain rectangle; its real west side has two round bays.
-- The walkway's back wall is one line. The real edge steps in and out by up to about 3.5 yalm.
-- The brief's warnings ask for the floor inside the gate towers as `context`. I left it out, because it reads as a way through where there is none.
-- Door _6td of the inn is drawn open, but the surveyor could not confirm that it opens.
+- The guest room behind _6td is drawn open like its neighbour, though its door may never open.
+- The residential ramp is drawn as wide as the data has it; the game map shows it narrower.
+- Whether the south gate's two blocks should be floor. Part of them is floor nobody reaches.

@@ -4,92 +4,83 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 2,
-   "by": "runner",
-   "at": "2026-12-22",
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [],
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-22",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "1499fa1e4ac79f7a983f342700bcce144a5a1e83",
-      "drawing.svg": "01cc251b909e42efdfcf632b395a8a46d3257c10",
-      "labels.json": "cd22e2403124cdf010a50091a6e40a664041b9b7",
-      "map.svg": "60c5e918524cd1d1e6295f82a53249e8f7f3ecc3"
+      "decor.svg": "03ad84046c031a94f018f5ed43e7f04bfc783e8f",
+      "drawing.svg": "2f187f0001c69f109bde73efded45640f149b975",
+      "labels.json": "4479813f60490436e6506eb70e538de8a5fe2f9d",
+      "map.svg": "40658a49e366740e7382387c61ac37b6faccd90d"
      },
-     "sent_back": false,
+     "sent_back": true,
      "findings": [
       {
-       "id": "F010",
+       "id": "F015",
        "role": "cartographer",
-       "cell": "H-6/a1",
-       "severity": "low",
-       "category": "design",
-       "title": "The two ramp towers read as a square blob and a struck-through ring"
-      },
-      {
-       "id": "F011",
-       "role": "cartographer",
-       "cell": "H-6/c2",
-       "severity": "low",
-       "category": "readability",
-       "title": "The sunken Ore Street has the same tone as the walkways over it"
-      },
-      {
-       "id": "F012",
-       "role": "decorator",
-       "cell": "L-6/a2",
-       "severity": "low",
-       "category": "readability",
-       "title": "The last letter of Ore Street hangs over the end of the gold"
-      },
-      {
-       "id": "F013",
-       "role": "decorator",
-       "cell": "H-9/c1",
-       "severity": "low",
-       "category": "design",
-       "title": "South Auction House is printed paler than the other buildings"
-      },
-      {
-       "id": "F014",
-       "role": "decorator",
-       "cell": "H-10/c4",
-       "severity": "low",
-       "category": "readability",
-       "title": "The road's side lines run through the South Gate name"
+       "cell": "D-7/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The bank beside the ramp to Zeruhn Mines has no line"
       }
      ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "03ad84046c031a94f018f5ed43e7f04bfc783e8f",
+      "drawing.svg": "cfdc6890b24b24e40bb6ec201041bbb22189fae8",
+      "labels.json": "4479813f60490436e6506eb70e538de8a5fe2f9d",
+      "map.svg": "5723bb58b286939fa36919055366c08d28ec3acb"
+     },
+     "sent_back": false,
+     "findings": [],
      "remarks": {}
     }
    ],
    "end": {
-    "at": "2026-12-22",
-    "how": "review 1: no open med+",
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-      "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
-      "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
+      "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+      "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
      },
      "cartographer": {
       "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
       "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-      "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
-      "trim.json": "5e9db25f7fe907eb1576da7f18300f96985e98c1",
-      "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
+      "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+      "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+      "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
      },
      "decorator": {
-      "drawing.svg": "01cc251b909e42efdfcf632b395a8a46d3257c10",
+      "drawing.svg": "cfdc6890b24b24e40bb6ec201041bbb22189fae8",
       "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
       "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-      "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
-      "trim.json": "5e9db25f7fe907eb1576da7f18300f96985e98c1",
-      "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
+      "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+      "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+      "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
      }
     }
    }
@@ -97,19 +88,24 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "loop 2 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 review 1: open for the roles: 5 low"
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 completed: review 1: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

@@ -1,0 +1,162 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "dunes",
+   "why": "the whole zone in the open, with its tunnels opened from above",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_kin_*"
+     ],
+     "why": "palms, mangroves and shrubs: their crowns hide the sand; no floor on them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      52.6,
+      243.8,
+      59,
+      248.1
+     ],
+     "h": [
+      11,
+      28
+     ],
+     "why": "grass hilltop over a tunnel mouth, up a cliff nobody climbs"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      159.9,
+      285,
+      164.3,
+      290.8
+     ],
+     "h": [
+      4,
+      19
+     ],
+     "why": "grass hilltop over a tunnel mouth, up a cliff nobody climbs"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      370.3,
+      299.3,
+      373.6,
+      304.1
+     ],
+     "h": [
+      11.3,
+      22
+     ],
+     "why": "grass hilltop over a tunnel mouth, up a cliff nobody climbs"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      355.4,
+      290.3,
+      360.1,
+      293.6
+     ],
+     "h": [
+      11.3,
+      22
+     ],
+     "why": "grass hilltop over a tunnel mouth, up a cliff nobody climbs"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      91.3,
+      218.5,
+      96.1,
+      221.7
+     ],
+     "h": [
+      19.2,
+      30
+     ],
+     "why": "grass hilltop over a tunnel mouth, up a cliff nobody climbs"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      106.4,
+      195.3,
+      109.8,
+      200.1
+     ],
+     "h": [
+      27.2,
+      38
+     ],
+     "why": "grass hilltop over a tunnel mouth, up a cliff nobody climbs"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      90.5,
+      195.5,
+      109.6,
+      221.6
+     ],
+     "why": "roof and hill over the tunnel between the northwest dunes and the west beach"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      355.5,
+      290.5,
+      373.5,
+      309.3
+     ],
+     "why": "roof and hill over the tunnel between the southeast dunes and the Konschtat way"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      52.6,
+      243.8,
+      69.3,
+      253.4
+     ],
+     "why": "roof and hill over the tunnel from the west beach to Gustav Tunnel"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      290.3,
+      290.7,
+      303.7,
+      299.4
+     ],
+     "why": "roof and hill over the tunnel stub east of Siren Sands"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      152.2,
+      282.7,
+      164.2,
+      291.4
+     ],
+     "why": "roof and hill over the tunnel stub west of Whitebone Sands"
+    }
+   ]
+  }
+ ]
+}

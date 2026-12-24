@@ -5,32 +5,32 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "c3c61bb1dfa226531b6554b9f7da7630e149c7f5",
+    "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
     "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
-    "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
-    "trim.json": "162f5dd504b74e7adabb83fb5046e9b218f09883",
-    "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
+    "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+    "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+    "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "yard-rim-moved",
-   "text": "The north rim of the sunken stables yard is drawn about 8 px further north than the street's edge, on the yard's own wall, so that the stables door _6s6 is an opening in it. On the texture the street reaches 8 px over the yard there.",
+   "id": "gold-buildings",
+   "text": "The game map fills these with gold, so they have no outline and their doors stay shut in the street wall (R-06). Plain floor lies under them and shows past the street wall until the gold covers it. Corners of that floor: 452 (776,846 832,814 855,855 800,887); 448 (726,914 757,896 790,953 758,971); 451 (787,957 825,935 856,989 818,1011); 450 (828,1016 861,997 890,1047 857,1067); 445 (943,971 978,951 1012,1011 977,1031); 444 (1037,1069 1077,1046 1112,1108 1073,1132); 446 (852,1229 944,1176 974,1228 882,1281). 447 and the temple 449 stand free on the floor with nothing drawn round them. Let the gold reach these corners and the street wall.",
    "applies_to": {
     "box": [
-     884,
-     868,
-     964,
-     925
+     726,
+     756,
+     1116,
+     1281
     ]
    },
    "for": [
@@ -39,17 +39,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "yard-stair",
-   "text": "The way down into the stables yard is the flight between the yard's south wall and Viette's terrace. It is open to the street at its west end and to the paved part of the yard at its east end. The line inside the yard is a parapet with a gap.",
+   "id": "gold-halls",
+   "text": "The game map has more gold with no floor under it, not drawn here: the hall between the street and the hall along the east alley's north side, the hall south of the east alley, the long hall at about (782,1055)-(922,1168), the small annex at about (751,960)-(792,1002), and the two towers off the bridge at about (868,700) and (1020,872).",
    "applies_to": {
     "box": [
-     895,
-     935,
-     960,
-     975
+     751,
+     660,
+     1210,
+     1168
     ]
    },
    "for": [
@@ -58,130 +58,129 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "no-floor-l1",
-   "text": "No floor-L1 is drawn: the level 1 pieces P4 and P18 are the street's rim over the yard, not a bridge, and are part of the street floor here.",
-   "applies_to": {
-    "box": [
-     880,
-     870,
-     962,
-     962
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "stables-under-street",
-   "text": "Room 443, the stables, lies under the street. Its thin outline on the plaza is no obstacle.",
-   "applies_to": {
-    "box": [
-     875,
-     810,
-     948,
-     900
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "closed-blocks",
-   "text": "Outlines with no floor in them are closed buildings of the game's map: three warehouses, the block east of Viette's, the west end of the Infirmary, the two sides of the north gate and the two square clock towers. The two towers need their landmark marks.",
-   "applies_to": {
-    "box": [
-     690,
-     560,
-     1220,
-     1290
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "light-well",
-   "text": "The narrow empty strip west of Viette's is an open shaft 12 yalms deep, not a building and not floor.",
-   "applies_to": {
-    "box": [
-     912,
-     960,
-     970,
-     1045
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "lower-balconies",
-   "text": "The forked outlines at the north-west, north-east and south-west are balconies far below the street. The game's map draws them, nobody reaches them, so they have no floor.",
-   "applies_to": {
-    "box": [
-     680,
-     725,
-     1045,
-     1265
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "piers",
-   "text": "Small closed squares are solid piers that carry arches: two at the north end of the plaza and two half way down the bridge. Reach reports them as islands; so it does the big pillar in the tower hall.",
-   "applies_to": {
-    "box": [
-     805,
-     752,
-     950,
-     1055
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
    "id": "tower-rings",
-   "text": "The game's map draws large rings round the tower, and a small square in the middle of the tower hall at about (1169, 1348). They are landmarks and are not in the drawing.",
+   "text": "The great arcs round the plaza are the decorator's. Nothing of them is in the drawing.",
    "applies_to": {
     "box": [
-     985,
+     976,
      1200,
-     1700,
-     1950
+     1680,
+     1920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stables-under-street",
+   "text": "Room 443 lies 8 yalms under the street. It is drawn on walls-hidden, dashed, as wall-443 and not in interiors: compose draws a room there solid, because it dashes a room only under another room, and solid walls would seem to bar the street. The gap at (935,879) is its door. floor-3 on floor-L1 is the street over it.",
+   "applies_to": {
+    "box": [
+     842,
+     809,
+     962,
+     965
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "yard-overhang",
+   "text": "The street juts out about 2 yalms over the yard on the north and west, so the yard's own wall lies a little outside ledge-t2fae3. It is left out: it would run some 5 px beside the ledge. The short wall in the yard is the low fence between earth and paving, which the game map draws too.",
+   "applies_to": {
+    "box": [
+     882,
+     873,
+     990,
+     972
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "landings",
+   "text": "The three U-shaped landings are walls only, at half opacity: nobody reaches them, and the game map draws their outline with no bright floor.",
+   "applies_to": {
+    "box": [
+     685,
+     711,
+     1045,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pit-beside-street",
+   "text": "The long narrow shape west of room 445 is a hole, 10 yalms deep. The game map has it as bare paper too.",
+   "applies_to": {
+    "box": [
+     914,
+     963,
+     968,
+     1042
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "left-out-strips",
+   "text": "Three narrow dead ends that can be walked are not shown open: the sunken strip along the west side of room 444, the slit between the infirmary and the temple terrace, and the strip east of the pier at (1140,1233). Each is about 2.5 yalms wide or less.",
+   "applies_to": {
+    "box": [
+     944,
+     1060,
+     1156,
+     1245
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs",
+   "text": "Plain floor where there are stairs: west court (790,890)-(825,935); yard, one long flight from (908,967) down to (948,943); down into the east alley (1012,1021)-(1042,1058); down into the south-west court (917,1112)-(938,1137), and from that court up to the strip in the north (885,1122)-(905,1142) and in the south (880,1180)-(905,1203); temple front (946,1135)-(980,1112) and its east corner (1003,1108)-(1016,1122); the wooden steps of the ways to Lower Jeuno, Ru'Lude Gardens and the Residential Area.",
+   "applies_to": {
+    "box": [
+     790,
+     890,
+     1245,
+     1420
     ]
    },
    "for": [
@@ -189,35 +188,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "court-ledges",
-   "text": "The short free wall ends in the west court and on the temple's north side are ledges and parapets that stop where a flight of steps goes through.",
+   "id": "plaza-block",
+   "text": "The closed shape in the plaza is a hole in the floor where the game map draws a square block. It wants its landmark.",
    "applies_to": {
     "box": [
-     870,
-     1095,
-     1015,
-     1200
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "infirmary",
-   "text": "Room 446 is one outline, open at the street door _6s8. The door _6sb is in a partition inside the room and is not drawn. The unreached strip behind the building's east side is drawn as street floor.",
-   "applies_to": {
-    "box": [
-     880,
-     1175,
-     965,
-     1257
+     1131,
+     1293,
+     1156,
+     1315
     ]
    },
    "for": [
@@ -226,23 +207,41 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tone",
+   "text": "Heights set by hand: main floor 0, lowest -30, highest 90, so that the yard at -8 comes out one step darker than the street.",
+   "applies_to": {
+    "box": [
+     888,
+     876,
+     990,
+     972
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "edges.geojson": "c3c61bb1dfa226531b6554b9f7da7630e149c7f5",
+    "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
     "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
-    "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
-    "trim.json": "162f5dd504b74e7adabb83fb5046e9b218f09883",
-    "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
+    "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+    "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+    "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
    },
    "outputs": {
-    "drawing.svg": "cf95b6f8673f6ecc2791f641919fd1faad7bea98"
+    "drawing.svg": "18a6d3fa51f434a00afcf70596bfd47a3437e30a"
    }
   }
  ]

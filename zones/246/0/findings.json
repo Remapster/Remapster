@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "246/0",
- "next_id": 22,
+ "next_id": 25,
  "rounds": [
   {
    "loop": 1,
@@ -234,6 +234,100 @@
     "decorator:terminal-counters": "followed: four counters in each of the eight rooms, where the heights have them"
    },
    "summary": "The map reads well: every exit, hall, terminal room, dock and both stairs under Harbor Bridge can be found and followed, and walls and counters fit the data. The names and landmarks of the game map are there. Only one blemish is left, the arrow of the Residential Area, which starts away from its road."
+  },
+  {
+   "loop": 6,
+   "round": 0,
+   "at": "2026-12-24T04:33Z",
+   "reviewed": {
+    "decor.svg": "e4a359f49f4f4f01136ecc0e1d95e44cf92373ef",
+    "drawing.svg": "e4214037d8139dd90712fd3a286fe591a0898ff0",
+    "labels.json": "a05a068c8083e79bdb14e2926635260450311a11",
+    "map.svg": "ef2a024b77d7bd307b98533fa9388e5014e6185b"
+   },
+   "coverage": {
+    "G-4": "the arm of the San d'Oria dock wall ends closed at y 524, as on the game map; water fades out",
+    "F-5": "the way to Qufim fades out dashed, the arrow starts at its end and touches nothing",
+    "G-5": "walkway, boarding platform and canopy are where the game map has them; the platform is open to the dock on purpose",
+    "H-4": "arm end closed, name San d'Oria on its water, turned between two vertical grid lines",
+    "I-4": "both dock arms end closed at the same height",
+    "H-5": "dock water and the east side of the dock are clean, name clear of the lines",
+    "I-5": "walkway, platform and canopy as at San d'Oria; Kazham clear of the grid line",
+    "J-4": "arm end of the Kazham dock closed, clean",
+    "J-5": "east arm runs straight, water up to its edge, clean",
+    "E-6": "hall before the Qufim exit, open both ways; the four _ou5 doors have no floor behind them, so the closed wall is right",
+    "F-6": "the way out of the hall to Qufim is open and joins the faint piece",
+    "E-7": "ring arcs meet the west ring and the stairway without a gap",
+    "F-7": "long curved stairs, thin even treads, both arcs end on the walls",
+    "G-6": "dock band and walkway curve cleanly, band's outer line at half strength as nobody gets up there",
+    "H-6": "the way from the terminal rooms to the San d'Oria walkway is open; only the upper band's faint edge runs over it",
+    "G-7": "west side of room 470 and its counters are right",
+    "H-7": "rooms 470 and 495 open at all four doors, four counters each, hall and stairs clear",
+    "I-6": "Kazham walkway open to its cross hall; reach stops at wall-tbf307, only the upper band's edge over it",
+    "J-6": "dock curve and faint band edge clean",
+    "I-7": "room 473 open at both doors, its four counters stand clear of them, hall clean",
+    "J-7": "room 498 likewise; short stairs down to the hall drawn thin",
+    "E-8": "way to the Residential Area ends open and shallow, its arrow starts just past it; stairs thin",
+    "F-8": "tower hall: square dais, solid pillar, openings all free; strip islands at the bridge's west end are the raised strips and wall top nobody walks on",
+    "F-9": "way to Lower Jeuno goes dashed and faint to y 1170; the arrow crosses the two arcs as on the game map, its head is clear",
+    "G-8": "two raised strips closed, hall opening free; the Duty-Free Shop leader crosses its room and the bridge's south side, a double line there: no way south avoids it",
+    "H-8": "Duty-Free Shop open at its door, passage dashed under the street, north stair open at its low end, loose ends are free ends of stair walls",
+    "G-9": "leader runs clear of hall and arc",
+    "H-9": "rooms 496 and 471 open at all doors, counters clear of them",
+    "I-8": "both bridge stairs open at their high ends, passage dashed, stables open at the door; matches the lower trim",
+    "J-8": "the Chocobo Stables leader leaves the room right at its corner, see the finding; its lines on the south side are the bridge's double line",
+    "I-9": "rooms 497 and 472 open at their doors, stairs and counters clear",
+    "J-9": "leader runs over clear paper",
+    "K-8": "the gate's passage has its true width, but the outer sides of its two towers are missing, see the finding",
+    "L-8": "the way on fades out, the arrow to Sauromugue Champaign starts past its end",
+    "G-10": "dock curve clean, leader 17 px clear of the dock band",
+    "H-10": "the way from the terminal rooms to the Bastok walkway is open, dashed under the band",
+    "G-11": "Duty-Free Shop's leader ends beside its name, dock wall straight",
+    "H-11": "platform, canopy and short stairs in place, Bastok clear on its water",
+    "I-10": "the way to the Windurst walkway is open between its dashed walls",
+    "J-10": "walkway curve clean",
+    "I-11": "Windurst turned on its own water, clear of the vertical grid line",
+    "J-11": "platform open to the dock, canopy and stairs in place",
+    "G-12": "dock arm closed at y 1524, water fades out at the open end",
+    "H-12": "arm of the Bastok dock closed, clean",
+    "I-12": "dock arms closed, tail of the name Windurst clear",
+    "J-12": "east arm closed, clean"
+   },
+   "remarks": {
+    "surveyor:airship-decks": "followed: no cabin or deck shows in the street pictures, the docks are empty",
+    "surveyor:terminal-rooms": "followed: all eight rooms lie open from above in the street trim",
+    "cartographer:airship-decks": "followed: no airship is drawn, the docks stay open and hold only water",
+    "cartographer:terminal-rooms": "followed: the eight rooms are filled floor with real walls, open at all 16 doors",
+    "decorator:terminal-counters": "followed: four counters in each of the eight rooms, where texture and height show them, none in a door"
+   },
+   "summary": "The map is clear and can be used: all four exits, the halls, the eight terminal rooms, both shops and the four docks can be followed from the street, and the names of the game map are there. The gate at the east end is missing the outer sides of its two towers, so the bridge seems to pinch into a neck. Two blemishes besides."
+  },
+  {
+   "loop": 6,
+   "round": 1,
+   "at": "2026-12-24T04:43Z",
+   "reviewed": {
+    "decor.svg": "7d9dcabd7f4c7d840b81fd40b663ef4e2faee692",
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+    "labels.json": "3778bf96281e22520408641ff64e459baa19e112",
+    "map.svg": "77e04b8bd011b52b5ba6a1493e13203b7adae2c3"
+   },
+   "coverage": {
+    "K-8": "both gate towers now read as closed blocks, the passage is open; the bridge's outer south line runs on past the gate",
+    "L-8": "both south lines and the north one fade with the way out, arrow clear of them",
+    "I-7": "room 473 and its hall unchanged and clean",
+    "J-7": "room 498, counters and lower stairs clean",
+    "I-8": "bridge stairs, passage and stables' door as before, clean",
+    "J-8": "the Chocobo Stables leader now crosses the room's east side well clear of the corner; the double line of the bridge cannot be avoided",
+    "F-8": "tower hall unchanged, all ways open; the islands reach lists are raised strips nobody walks on",
+    "G-8": "raised strips and bridge sides unchanged; the Duty-Free Shop leader crosses the double south line, unavoidable",
+    "H-8": "Duty-Free Shop, passage and bridge stairs unchanged, open where people walk",
+    "I-9": "rooms and stairs unchanged, clean",
+    "J-9": "leader runs over clear paper, clear of the hall",
+    "I-10": "way to the Windurst walkway open, dashed under the band",
+    "J-10": "walkway curve and band unchanged, clean"
+   },
+   "summary": "The map is clear and complete: every exit, hall, terminal room, shop and dock can be followed from the street. The gate at the east end now reads as a gate, and all three findings of the last review are put right. The changes brought no new fault."
   }
  ],
  "findings": [
@@ -1229,7 +1323,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 5,
    "raised": 0,
    "title": "The arrow of the Residential Area starts 92 px past the end of its road",
@@ -1241,6 +1335,161 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T03:50Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F022",
+   "role": "decorator",
+   "cell": "J-8/b3",
+   "box": [
+    1228,
+    1028,
+    1262,
+    1062
+   ],
+   "ids": [
+    "shop.stables"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 6,
+   "raised": 0,
+   "title": "The Chocobo Stables leader leaves the room through its corner",
+   "text": "The leader runs at 45 degrees from (1228, 1028) and meets the outline of room 468 at (1248, 1048), 2 px from the room's south-east corner (1248, 1050). The three lines clot there, and the leader looks as if it grew out of the corner. Right: the leader crosses one side of the outline, at least 8 px from the corner, for example by starting about 12 px further west or north on the room's floor. The room's outline stays as it is.",
+   "history": [
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader now starts at (1228, 1018), on the room's floor, and crosses the east side of the outline at (1248, 1038), 12 px from the corner. The label moved 8 px to the right with it.",
+     "changed": [
+      "shop.stables"
+     ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The leader crosses the east side of the room at (1248, 1038), 12 px from the corner, and still ends on the room's floor."
+    }
+   ]
+  },
+  {
+   "id": "F023",
+   "role": "decorator",
+   "cell": "K-8/b1",
+   "box": [
+    1357,
+    985,
+    1452,
+    1064
+   ],
+   "ids": [
+    "wall-t90926",
+    "wall-t33428",
+    "floor-6"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 6,
+   "raised": 0,
+   "title": "The two gate towers at the east end of the bridge have no outer side",
+   "text": "Only the walls facing the passage are drawn (x 1357 to 1452), so the bridge seems to pinch into a thin neck with empty land on both sides. The game map draws a closed block on each side of the way here, and height and texture street show the outline of both gate towers: north block from (1357, 985) to (1452, 985), south block from (1357, 1062) to (1452, 1062), on a bridge that keeps its full width. In 3D they are two massive brick piers. Right: the outer side of each tower is drawn, from corner to corner, so that it reads as a closed block with the paper colour inside (L-01). The passage between them, y 1014 to 1034, stays as it is.",
+   "history": [
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The outer side of each gate tower is drawn from corner to corner, x 1357 to 1452, at y 985 in the north and y 1062 in the south. Both read as closed blocks with the paper colour inside. The passage between them is as it was.",
+     "changed": [
+      "gate.north",
+      "gate.south"
+     ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "gate.north and gate.south close both towers from corner to corner; they read as blocks with paper inside, and the passage is still open."
+    }
+   ]
+  },
+  {
+   "id": "F024",
+   "role": "cartographer",
+   "cell": "K-8/a4",
+   "box": [
+    1355,
+    1062,
+    1520,
+    1074
+   ],
+   "ids": [
+    "wall-tbfffe",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 6,
+   "raised": 0,
+   "title": "The bridge's outer south line stops at the gate",
+   "text": "The strip along the south side of the bridge ends closed at x 1357. In texture and height street it runs on at the same width, y 1062 to 1072, past the gate and beyond x 1520, and the game map carries its double line on past the exit too. Right: the outer line at y 1072 goes on east beside the gate and fades with the way past the exit at about x 1520.",
+   "history": [
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The strip and its outer line at y 1072 now go on east beside the gate. Past the exit both lines, y 1062 and y 1072, run on and fade out with the way. The context floor and the lines reach x 1520; compose's fade leaves them visible to about x 1505, the same as on the north side.",
+     "changed": [
+      "wall-tbfffe",
+      "floor-4",
+      "floor-6",
+      "wall-29"
+     ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The line at y 1072 runs on beside the gate, and both south lines fade with the way past the exit, like the north side."
     }
    ]
   }

@@ -4,7 +4,7 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "coordinator",
    "at": "2026-12-23",
    "why": "after the decorator",
@@ -14,61 +14,13 @@
      "round": 0,
      "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "81b2ebb496ff313e6dc84db77a17b41f7199226d",
-      "drawing.svg": "d5d221f12763c686f266ee2f0d6955ef3f5ed010",
-      "labels.json": "12edd301bb21b62d2fec8e4795ae5e0e678eb74f",
-      "map.svg": "8233712f97b6a30c11d655d104b6d8d4d91e99fd"
+      "decor.svg": "6dd4b8748610d650fc341ef471ccc492a9bd97a4",
+      "drawing.svg": "01c63058259cd7a0672439b885ac41c1fcc73989",
+      "labels.json": "6a292449eed3f2ada0a5470434141c6eb7103b91",
+      "map.svg": "e5466181e4fcafa1525d8a9d534f9105f3796cca"
      },
      "sent_back": true,
      "findings": [
-      {
-       "id": "F001",
-       "role": "decorator",
-       "cell": "F-7/c3",
-       "severity": "medium",
-       "category": "readability",
-       "title": "The arrow to Rala Waterways lies on the open street"
-      },
-      {
-       "id": "F002",
-       "role": "decorator",
-       "cell": "I-8/a3",
-       "severity": "medium",
-       "category": "missing",
-       "title": "The square tower hides the ramp's terrace"
-      },
-      {
-       "id": "F003",
-       "role": "cartographer",
-       "cell": "L-6/c4",
-       "severity": "medium",
-       "category": "missing",
-       "title": "The road to the castle has no floor past y 812"
-      },
-      {
-       "id": "F004",
-       "role": "cartographer",
-       "cell": "I-4/b2",
-       "severity": "low",
-       "category": "correctness",
-       "title": "The aqueducts' outer walls cut into the two round domes"
-      },
-      {
-       "id": "F005",
-       "role": "cartographer",
-       "cell": "M-4/c3",
-       "severity": "low",
-       "category": "design",
-       "title": "The aqueducts' open ends are cut off bare"
-      },
-      {
-       "id": "F006",
-       "role": "cartographer",
-       "cell": "F-10/d1",
-       "severity": "low",
-       "category": "correctness",
-       "title": "The library's outline is doubled in the north-east"
-      },
       {
        "id": "F007",
        "role": "compose",
@@ -76,6 +28,62 @@
        "severity": "low",
        "category": "design",
        "title": "Tones on the ramp and the aqueducts do not follow the height"
+      },
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "K-9/d4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The castle gate across the esplanade is not drawn"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "L-6/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The road to the castle is drawn as strongly as the streets people walk"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The drop shadow beside the ramp lies on the higher side"
+      },
+      {
+       "id": "F013",
+       "role": "decorator",
+       "cell": "G-8/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Four lawns in paper colour hide floor people walk on"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "I-10/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Half-opacity walls make dark knots where they meet"
+      },
+      {
+       "id": "F015",
+       "role": "decorator",
+       "cell": "J-11/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A house line ends free beside the pavilion's corner"
+      },
+      {
+       "id": "F016",
+       "role": "decorator",
+       "cell": "F-11/d3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The names of the library and the auction house read as names of the Mog House building"
       }
      ],
      "remarks": {},
@@ -94,58 +102,10 @@
      "round": 1,
      "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "dfb03fb1d131f30c64b6e371fdd28d5661a2ce82",
-      "drawing.svg": "a6b02b4da69f92fdc94d93f3c0d8b9baf4ef6874",
-      "labels.json": "28d06632ec21474bc769d6b40a5ff6419f894f83",
-      "map.svg": "57c7a2cc8a990934bc1476f4a5d56bcde531271c"
-     },
-     "sent_back": true,
-     "findings": [
-      {
-       "id": "F007",
-       "role": "compose",
-       "cell": "J-7/b2",
-       "severity": "low",
-       "category": "design",
-       "title": "Tones on the ramp and the aqueducts do not follow the height"
-      },
-      {
-       "id": "F008",
-       "role": "cartographer",
-       "cell": "I-8/c3",
-       "severity": "medium",
-       "category": "wrong",
-       "title": "Two lines shut the mouth of the ramp's round terrace"
-      },
-      {
-       "id": "F009",
-       "role": "compose",
-       "cell": "N-8/c3",
-       "severity": "low",
-       "category": "design",
-       "title": "The castle road's fade starts with a step of tone"
-      }
-     ],
-     "remarks": {},
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 2,
-     "at": "2026-12-23",
-     "reviewed": {
-      "decor.svg": "dfb03fb1d131f30c64b6e371fdd28d5661a2ce82",
-      "drawing.svg": "2517d8ec707c92b9c99a5045d9ad31db6847c13b",
-      "labels.json": "28d06632ec21474bc769d6b40a5ff6419f894f83",
-      "map.svg": "cce8f8aa4b79e3496793494e9bce4c230cfa1b54"
+      "decor.svg": "b142fb075e555a5a09bf873ca26135cbb717e9af",
+      "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781",
+      "labels.json": "ad9d1d12e7cd381da9aae8d384ee6959576b65bc",
+      "map.svg": "ffef84ddfce5648aa9e6d0e11b71057d8de9fe79"
      },
      "sent_back": false,
      "findings": [
@@ -158,12 +118,28 @@
        "title": "Tones on the ramp and the aqueducts do not follow the height"
       },
       {
-       "id": "F009",
+       "id": "F012",
        "role": "compose",
-       "cell": "N-8/c3",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The drop shadow beside the ramp lies on the higher side"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "I-10/b4",
        "severity": "low",
        "category": "design",
-       "title": "The castle road's fade starts with a step of tone"
+       "title": "Half-opacity walls make dark knots where they meet"
+      },
+      {
+       "id": "F017",
+       "role": "decorator",
+       "cell": "H-8/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The planter's east side doubles the lawn's line"
       }
      ],
      "remarks": {}
@@ -171,29 +147,29 @@
    ],
    "end": {
     "at": "2026-12-23",
-    "how": "r2: no open medium+",
+    "how": "r1: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-      "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-      "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+      "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+      "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
      },
      "cartographer": {
-      "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+      "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
       "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-      "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-      "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
-      "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+      "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+      "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+      "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
      },
      "decorator": {
-      "drawing.svg": "2517d8ec707c92b9c99a5045d9ad31db6847c13b",
-      "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+      "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781",
+      "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
       "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-      "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-      "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
-      "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+      "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+      "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+      "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
      }
     }
    }
@@ -203,27 +179,22 @@
   {
    "by": "coordinator",
    "at": "2026-12-23",
-   "what": "loop 1 started: after the decorator"
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 r0: open for the roles: 3 medium, 3 low, sent back from the cartographer"
+   "what": "loop 2 r0: open for the roles: 3 medium, 2 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
+   "what": "loop 2 r1: open for the roles: 1 low"
   },
   {
    "by": "reviewer",
    "at": "2026-12-23",
-   "what": "loop 1 r2: open for the roles: none"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-23",
-   "what": "loop 1 completed: r2: no open medium+"
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

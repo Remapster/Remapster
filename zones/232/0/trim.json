@@ -3,54 +3,62 @@
  "trims": [
   {
    "name": "street",
-   "why": "the whole port with the gallery at 14 yalms that lies over Cargo Rooms A and B",
+   "why": "the docks, squares and ramps, the gallery over the cargo rooms, and the agency, pub and magic shop",
    "target": [
     {
-     "source": "main"
+     "source": "main",
+     "level": 0
     },
     {
-     "source": "sub"
+     "source": "main",
+     "level": 1,
+     "box": [
+      252,
+      282.5,
+      282,
+      286
+     ],
+     "h": [
+      13.5,
+      15.5
+     ]
+    },
+    {
+     "source": "sa364"
+    },
+    {
+     "source": "sa365"
+    },
+    {
+     "source": "sa366"
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      262,
+      325.8,
+      272,
+      329
+     ],
+     "h": [
+      12.8,
+      13.3
+     ]
     }
    ],
    "exclude": [
     {
-     "source": "sa367",
-     "box": [
-      268,
-      285,
-      275.6,
-      294.8
-     ]
-    },
-    {
-     "source": "sa368",
-     "box": [
-      252,
-      285,
-      266.5,
-      294.8
-     ]
-    },
-    {
      "source": "main",
      "box": [
-      249,
-      283,
-      286,
-      287.5
+      252,
+      282.5,
+      282,
+      286.6
      ],
      "h": [
       3.5,
-      12
-     ]
-    },
-    {
-     "source": "sa367",
-     "box": [
-      275.6,
-      285,
-      282.5,
-      298.4
+      10.5
      ]
     }
    ],
@@ -58,82 +66,61 @@
     {
      "op": "cut",
      "above": 3,
-     "why": "the roofs and vaults over the quays, passages and rooms"
-    },
-    {
-     "op": "drop",
-     "ids": [
-      "0:26",
-      "0:27"
-     ],
-     "why": "wear_inbox: the zone's plain dark dummy boxes inside Cargo Rooms A and B, over the rooms' own floor and stairs"
+     "why": "roofs of the airship hall, the town and the rooms"
     },
     {
      "op": "scenery",
      "box": [
       275.3,
-      153,
-      301.5,
-      176.2
+      150,
+      302,
+      177
      ],
      "h": [
-      0.5,
-      5.5
+      0,
+      6
      ],
-     "why": "the docked airship, its deck and its cabin (sa369): a ship past the end of the pier, not on the game's map; the deck has no geometry"
+     "why": "airship at its pier: the cabin (room 369) and its deck, which has collision but no drawn surface"
     },
     {
      "op": "drop",
      "box": [
-      283,
-      153,
+      282.5,
+      152.5,
       293.5,
-      166.6
+      167
      ],
      "h": [
       -1,
-      12
+      30
      ],
-     "why": "the cabin of the docked airship (sa369), which would float in the dock without its ship"
+     "why": "the airship cabin (room 369): it floats with no hull drawn round it, and the game map draws no ship"
     }
    ]
   },
   {
-   "name": "cargo-rooms",
-   "why": "the same port without the gallery: Cargo Rooms A and B whole, and their north doors",
+   "name": "cargo",
+   "why": "Cargo Rooms A and B and the dock at their doors, which lie under the gallery",
    "target": [
     {
-     "source": "main"
+     "source": "main",
+     "level": 0
     },
     {
      "source": "sub"
-    }
-   ],
-   "exclude": [
-    {
-     "source": "main",
-     "box": [
-      249,
-      283,
-      282,
-      299
-     ],
-     "h": [
-      12,
-      18
-     ]
     },
     {
      "source": "main",
+     "level": 1,
      "box": [
-      282,
-      283,
-      286,
-      291.5
+      262,
+      325.8,
+      272,
+      329
      ],
      "h": [
-      12,
-      18
+      12.8,
+      13.3
      ]
     }
    ],
@@ -141,35 +128,21 @@
     {
      "op": "cut",
      "above": 3,
-     "why": "the roofs over the port, as in street"
+     "why": "the gallery, roofs and ceilings over the cargo rooms"
     },
     {
-     "op": "drop",
+     "op": "scenery",
      "box": [
-      249,
-      283,
-      282,
-      299.5
+      275.3,
+      150,
+      302,
+      177
      ],
      "h": [
-      10.5,
-      20
+      0,
+      6
      ],
-     "why": "the gallery at 14 yalms and the ceilings right under it, over the cargo rooms"
-    },
-    {
-     "op": "drop",
-     "box": [
-      282,
-      283,
-      286,
-      291.5
-     ],
-     "h": [
-      10.5,
-      20
-     ],
-     "why": "the east end of the same gallery, beside the stair passage, which stays"
+     "why": "airship at its pier: the cabin (room 369) and its deck, which has collision but no drawn surface"
     },
     {
      "op": "drop",
@@ -177,35 +150,36 @@
       "0:26",
       "0:27"
      ],
-     "why": "wear_inbox: the zone's plain dark dummy boxes inside Cargo Rooms A and B, over the rooms' own floor and stairs"
-    },
-    {
-     "op": "scenery",
-     "box": [
-      275.3,
-      153,
-      301.5,
-      176.2
-     ],
-     "h": [
-      0.5,
-      5.5
-     ],
-     "why": "the docked airship, as in street"
+     "why": "dark shading shells of the zone inside the cargo rooms; the rooms' own floor and walls (367, 368) lie under them"
     },
     {
      "op": "drop",
      "box": [
-      283,
-      153,
+      282.5,
+      152.5,
       293.5,
-      166.6
+      167
      ],
      "h": [
       -1,
-      12
+      30
      ],
-     "why": "the cabin of the docked airship (sa369), which would float in the dock without its ship"
+     "why": "the airship cabin (room 369): it floats with no hull drawn round it, and the game map draws no ship"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      249,
+      282,
+      286,
+      298.5
+     ],
+     "h": [
+      5.5,
+      18
+     ]
     }
    ]
   }

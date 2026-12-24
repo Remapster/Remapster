@@ -8,11 +8,11 @@
    "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "3c6e55b6548608fb20e817d3b6dc1a2141ae8940",
+    "drawing.svg": "fd172d61229e4e81ff4579ddfad0f76855c668c8",
     "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
     "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
     "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
-    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
     "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
    }
   },
@@ -26,29 +26,11 @@
    "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+    "drawing.svg": "ecc768ffda150b4578dc8d923e92c57fbf746ffd",
     "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
     "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
     "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
-    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
-    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
-   }
-  },
-  {
-   "by": "coordinator",
-   "at": "2026-12-23",
-   "what": "pending: mapgen run"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-23",
-   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
-   "inputs": {
-    "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
-    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
-    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
-    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
-    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
     "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
    }
   },
@@ -60,14 +42,14 @@
  ],
  "handoff": [
   {
-   "id": "trunks-on-walls",
-   "text": "The bell shapes are the giant tree trunks that the game map draws without a crown; the conifers are those it draws with one. Each stands on the trunk hole of the data, except tree-11 and tree-18, which are moved east to clear the ways beside them. Most of them stand on the path's edge, so they lie over the wall line on purpose. decor-check lists them all.",
+   "id": "boyahda-one-label",
+   "text": "The two exits to The Boyahda Tree at (1295, 1485) and (1427, 1553) lie within 160 px, so they share one label, beside the eastern exit. A label holds one arrow only, so the northern exit has its faint way out but no arrow.",
    "applies_to": {
     "box": [
-     560,
-     660,
-     1420,
-     1630
+     1280,
+     1445,
+     1865,
+     1585
     ]
    },
    "for": [
@@ -78,12 +60,66 @@
    "at": "2026-12-23"
   },
   {
-   "id": "pits-as-crystals",
-   "text": "Each of the four crystal pits has a crystal stencil; three of them stand on the bank beside the pit, so that the path past it stays clear. The game map has only a small circle. The water the data flags in them, and in the three small tunnel pools, is not drawn: the game map shows none, and the drawn floor covers the pools.",
+   "id": "dragons-aery-short-arrow",
+   "text": "The land beside the exit to Dragon's Aery is only just wide enough for the name on one line, and wrapped it does not fit. The arrow is short so that its head stays clear of the wall and the text.",
    "applies_to": {
     "box": [
-     640,
-     1000,
+     935,
+     1225,
+     1195,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost-label-moved",
+   "text": "The game map prints Outpost at (1254, 1057). The north-east glades, which it leaves out, lie there, so the label stands further south-west, with a leader.",
+   "applies_to": {
+    "box": [
+     965,
+     1095,
+     1225,
+     1205
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trees-moved",
+   "text": "tree-11 and tree-15 stand about 20 px off their trunk holes, on land, so that their crowns leave the narrow ways open (F007). All other trees and trunks stand at theirs.",
+   "applies_to": {
+    "box": [
+     970,
+     1165,
+     1365,
+     1415
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pits-as-rings",
+   "text": "The four pits are plain rings, as on the game map: a short line on the bank side closes the bay of the wall. No crystals and no water: the game map shows none there, and the ways past stay open (F004). The three small pools are left out, as the floor runs over them.",
+   "applies_to": {
+    "box": [
+     636,
+     1010,
      1215,
      1280
     ]
@@ -96,32 +132,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "boyahda-one-label",
-   "text": "The two exits to The Boyahda Tree are 148 px apart and share one label, with its arrow at the eastern exit. The north-western one, at (1295, 1485), has no arrow of its own. The game map names neither, nor Dragon's Aery.",
+   "id": "one-way-small",
+   "text": "one-way-1 at the drop from Dragon's Aery (F011) is the stencil at 36 % of its own size, as the junction is only about 20 px wide. At its own size it would cross the walls.",
    "applies_to": {
     "box": [
-     1255,
-     1460,
-     1740,
-     1730
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "outpost-label-moved",
-   "text": "The game map prints Outpost at (1255, 1060). The north-east glade, which it leaves out, runs there, so the label stands about 117 px further west.",
-   "applies_to": {
-    "box": [
-     1075,
-     1045,
-     1335,
-     1090
+     1168,
+     1205,
+     1202,
+     1242
     ]
    },
    "for": [
@@ -138,16 +156,16 @@
    "at": "2026-12-23",
    "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "3c6e55b6548608fb20e817d3b6dc1a2141ae8940",
+    "drawing.svg": "fd172d61229e4e81ff4579ddfad0f76855c668c8",
     "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
     "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
     "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
-    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
     "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
    },
    "outputs": {
-    "decor.svg": "f18d1ed7e780bbd9cb4dadf6a49c326752e19d36",
-    "labels.json": "3eddaeb5802ea4e9a996ed5d2bbfec25f6c03242"
+    "decor.svg": "9b3b763eb76447549f99837fd250aabbc8a22c34",
+    "labels.json": "722e056fa6daaaf4ffda99d180a275a8d8a89f32"
    }
   },
   {
@@ -155,33 +173,16 @@
    "at": "2026-12-23",
    "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
+    "drawing.svg": "ecc768ffda150b4578dc8d923e92c57fbf746ffd",
     "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
     "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
     "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
-    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
     "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
    },
    "outputs": {
-    "decor.svg": "012e22ba2c3888e6fb429b8b82e51c897aa64bbe",
-    "labels.json": "2471c1feda5fd9f2edfaa38c496d97b4601381f9"
-   }
-  },
-  {
-   "by": "coordinator",
-   "at": "2026-12-23",
-   "what": "mapgen run",
-   "inputs": {
-    "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093",
-    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
-    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
-    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
-    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
-    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
-   },
-   "outputs": {
-    "decor.svg": "a68e99b8e1535cc28bfb369e6282923e2ee9c0ec",
-    "labels.json": "2471c1feda5fd9f2edfaa38c496d97b4601381f9"
+    "decor.svg": "da94e0d73707f668e75577c4c441ead257deed7b",
+    "labels.json": "722e056fa6daaaf4ffda99d180a275a8d8a89f32"
    }
   }
  ]

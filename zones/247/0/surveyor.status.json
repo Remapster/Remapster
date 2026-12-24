@@ -6,11 +6,11 @@
   {
    "by": "surveyor",
    "at": "2026-12-23",
-   "what": "extract cover passed (street 1.000, tunnel 0.998; all floor 1.000); marked not floor, in none of these shares: 19936.4 m.u.² of reached floor: street.ops[1] 14007.8 (the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (north part, town floor here is under -4)); street.ops[2] 874 (the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (its low west corner)); street.ops[3] 2345.3 (the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (east part)); street.ops[4] 3271.6 (the high ground outside the cliffs round the town: a hilltop nobody can reach, which the game map leaves blank (south part, over the tunnel; the way out is under 5)); agent-out took trim.json into zones/",
+   "what": "extract cover passed (street 1.000, way-out 1.000; all floor 1.000); marked not floor, in none of these shares: 19672.4 m.u.² of reached floor: street.ops[1] 13801.1 (the land on top of the cliffs, hilltops outside the basin: over a sheer rock face, and the game map leaves it blank; north part, basin floor there is under -4); street.ops[2] 1403.7 (the land on top of the cliffs, hilltops outside the basin: over a sheer rock face, and the game map leaves it blank; south-east part); street.ops[3] 965 (the land on top of the cliffs, hilltops outside the basin: over a sheer rock face, and the game map leaves it blank; south-east part, beside the higher basin floor); street.ops[4] 886.4 (the land on top of the cliffs, hilltops outside the basin: over a sheer rock face, and the game map leaves it blank; south-west part); street.ops[5] 3254 (the land on top of the cliffs, hilltops outside the basin: over a sheer rock face, and the game map leaves it blank; south part, over the way out, where the basin floor climbs to 4); agent-out took trim.json into zones/",
    "inputs": {
     "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
-    "frame.json": "a4247091bf2a766438645104ab9e7d4b47612a08",
-    "walkable.geojson": "9f9d2b5fb38a61b39c0cdaa752eef464ad3bc280"
+    "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+    "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
    }
   },
   {
@@ -21,13 +21,31 @@
  ],
  "handoff": [
   {
-   "id": "high-ground",
-   "text": "The high ground outside the cliffs is marked as no floor. The data counts it as reached (the brief also lists part of it as the level 1 piece P2, crossing the street), but it is a hilltop behind cliffs about 4 to 8 yalms high, and the game map leaves it blank. Draw no floor there, and no bar for P2. The pictures still show it, because nothing was removed.",
+   "id": "cliff-tops",
+   "text": "The data counts the land on top of the cliffs as walkable, joined to the basin over the cliff faces. The street trim marks it as not floor: it lies over rock faces, and the game map leaves it blank. The floor ends at the cliff line; outside is bare land. walkable.geojson and the brief's level 0 still include the cliff tops: do not draw floor from them there.",
    "applies_to": {
     "box": [
      128,
      144,
-     384,
+     385,
+     369
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "level-1-piece",
+   "text": "The brief's P2 (level 1, 'crosses the street') is no bridge. It is the cliff top over the tunnel to Western Altepa Desert. Draw no bar there.",
+   "applies_to": {
+    "box": [
+     203,
+     352,
+     237,
      368
     ]
    },
@@ -39,33 +57,50 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnel",
-   "text": "The way out to Western Altepa Desert goes from the south-east corner of the town at about 240,350, turns west and down under the high ground, then south to 224,415. It is a covered way through rock and shows only in the trim tunnel. The game map draws only its first bend, to about v 362, so the rest need not be drawn. In the trim street the grey strip south of v 368 is the outside of the tunnel roof, not floor.",
+   "id": "way-out-tunnel",
+   "text": "The way out is a tunnel. It starts at the hook in the south-east corner, at about (238, 356), runs west under the south cliff top, then south, and the data ends at about (224, 415). The zone line is at about (207, 374). Only the way-out trim shows its floor; take its sides from there. The game map draws only the hook at its mouth and an arrow.",
    "applies_to": {
     "box": [
      200,
      345,
-     245,
+     246,
      421
     ]
    },
    "for": [
     "cartographer",
-    "reviewer",
-    "decorator"
+    "reviewer"
    ],
    "by": "surveyor",
    "at": "2026-12-23"
   },
   {
-   "id": "tunnel-picture",
-   "text": "Use the trim tunnel only for the tunnel. Its cut also removes high ground at the south-west and east of the town, and the short lines it gives round the town are worse than those of the trim street.",
+   "id": "way-out-trim-only-tunnel",
+   "text": "Use the way-out trim for the tunnel only. Its cut also opens the high cliff tops beside the south basin, so the holes and cut edges there are not real. The basin and its cliff come from the street trim.",
    "applies_to": {
     "box": [
      128,
-     144,
-     384,
-     345
+     280,
+     289,
+     369
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "south-east-cliff-line",
+   "text": "The wall lines close the basin nearly all round. At about (245 to 265, 283 to 300) the cliff falls in two steps, and the line there has a small gap, a loop and a square corner that come from the edge of the not-floor box. Follow the ledge in the texture and the game map there.",
+   "applies_to": {
+    "box": [
+     236,
+     280,
+     266,
+     312
     ]
    },
    "for": [
@@ -76,108 +111,54 @@
   },
   {
    "id": "tents",
-   "text": "The five red tents stay whole: the game map draws them, filled gold. The data has floor under them at street height that no path reaches, so they hide no floor people walk on. The wall lines at the tents are broken pieces of ropes, poles and goods: draw each tent as one outline.",
+   "text": "The five round red shapes are tents, which the game map fills with gold. They stay in both trims. The floor under them is reached by nobody in the data, and the short lines traced round them are poles and ropes.",
    "applies_to": {
     "box": [
-     178,
-     176,
+     177,
+     177,
      358,
      245
     ]
    },
    "for": [
     "cartographer",
-    "reviewer",
-    "decorator"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "windmills",
-   "text": "The two small square shapes at 222,210 and 194,230 are wooden windmill towers, each with a pipe into the spring. The game map does not draw them.",
-   "applies_to": {
-    "box": [
-     191,
-     207,
-     227,
-     235
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer",
-    "decorator"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "fences",
-   "text": "The short straight lines between the two halves of the town (u 286 to 312, v 195 to 224) come from thin objects named gate in the data, probably fences. The game map draws the way open there.",
-   "applies_to": {
-    "box": [
-     284,
-     192,
-     314,
-     224
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "cliff-gaps",
-   "text": "The cliff line of the trim street has small gaps, at about 208,157, 273,258, 371,226 and 173,285. The cliff runs on there: close them. The little step at 173,285 is where two of my boxes meet, not a real corner.",
-   "applies_to": {
-    "box": [
-     128,
-     144,
-     384,
-     368
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "palms",
-   "text": "Palms and bushes are removed in the trim street, because they stand over sand people walk on. The game map draws none of them.",
-   "applies_to": {
-    "box": [
-     160,
-     175,
-     360,
-     290
-    ]
-   },
-   "for": [
-    "reviewer",
-    "decorator"
+    "reviewer"
    ],
    "by": "surveyor",
    "at": "2026-12-23"
   },
   {
    "id": "spring",
-   "text": "Rabao Spring is real water: the game map draws it green, a large and a small pool joined by a narrow neck. The brief's water table says the game map shows no water in its two boxes; the picture disagrees.",
+   "text": "The dark double pool is Rabao Spring, which the game map draws in green. The brief's 'no water: plain ground' for it looks wrong.",
    "applies_to": {
     "box": [
      198,
-     215,
-     251,
-     255
+     214,
+     252,
+     256
     ]
    },
    "for": [
     "cartographer",
-    "decorator"
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "palms-removed",
+   "text": "The street trim removes the palms and plants, which hid small patches of floor. The game map draws none of them. No shape the game map draws is removed.",
+   "applies_to": {
+    "box": [
+     160,
+     170,
+     360,
+     290
+    ]
+   },
+   "for": [
+    "reviewer"
    ],
    "by": "surveyor",
    "at": "2026-12-23"
@@ -190,11 +171,11 @@
    "what": "mapgen run",
    "inputs": {
     "features.geojson": "bbeff348b563a21f5611d3cc317838c2a90685e2",
-    "frame.json": "a4247091bf2a766438645104ab9e7d4b47612a08",
-    "walkable.geojson": "9f9d2b5fb38a61b39c0cdaa752eef464ad3bc280"
+    "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+    "walkable.geojson": "92121ff840c0eef1daa5181d172426371e7bb12b"
    },
    "outputs": {
-    "trim.json": "6422fe3d96205581c6def2d059a288e23cdd8df2"
+    "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70"
    }
   }
  ]

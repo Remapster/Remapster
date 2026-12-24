@@ -1,16 +1,15 @@
-# Review r0, map 127/0, Behemoth's Dominion
+# Review r0, map 127/0 (Behemoth's Dominion)
 
-All 27 cells looked at. Three findings: one medium for `compose` (the pattern in the floor's shading), one low for `compose` (ink breaks where two wall lines meet), one low for the `cartographer` (`wall-8` makes a small loop beside the crystal).
+No findings. All 27 cells were looked at. The three findings of the earlier run (F001 to F003, withdrawn) no longer show: the plateau's tone is even, the loop beside the west crystal is gone, and the ink runs through at the joins.
 
-## Unsure
+What the checks flag, and why it is fine:
 
-- **High ground.** The game map sets it off with a darker tone and hatching. The style guide has no hatching and no tone for land nobody reaches, so it is an outline here and no finding. The plateau is harder to tell from the high ground than on the game map. The editors may want to decide on this.
-- **Shading pattern.** I call it medium because it can be seen on the whole map at zoom 1, though faintly. I judge its cause (steps of the height data) from the look alone.
-- **Walls of crystal.** Their ends are blunt, as in the texture map; the game map draws them pointed. I left this as it is, since shape comes from the data.
+- lint, 12 loose ends: ten lie under or at the edge of the two hall crystals, which close them. The other two, wall-5 and wall-11, taper out where the game map's edge of the high ground fades.
+- reach, 3 islands: the tops of boulders in the halls.
+- drops: the ones I looked at are the foot and back of the hall crystals, whose outline is the line. I did not look at each of the small ones (about 1 to 3 yalms) along the walls and on the plateau.
+- decor-check, 7: rock fills under their own ledge, and the north crystals over the ends of the cliff lines. Both are intended.
 
-## Tool output that is no fault
+Unsure:
 
-- `lint`: the two loose ends (813,1279 and 906,1204) are where the game map leaves the high ground open.
-- `reach`: the six islands are the two strips behind the crystal and the four low rocks. Players reach none of them.
-- `drops`: I looked at the spots only in the pictures of the cells, not one by one. The listed ones beside walked floor are at most 3.1 yalms and lie along banks beside drawn lines.
-- `decor-check`: the crystal and the rocks lie on their wall lines on purpose.
+- The boulders (rock-1 to rock-4) are not on the game map. I kept them, as people walk round them.
+- The arrow starts about 30 px after the drawn way ends. The game map has a similar space, so I raised nothing.

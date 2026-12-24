@@ -5,281 +5,235 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-22",
-   "what": "sandbox clean; agent-out took drawing.svg into zones/",
-   "inputs": {
-    "cartographer.feedback.json": "060200eaea4d13151405b510684466202b76e502",
-    "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
-    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-    "trim.json": "ce913a1b872609fdd9d54ad329e91d2e18955a83",
-    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-22",
-   "what": "sandbox clean; agent-out took drawing.svg into zones/",
-   "inputs": {
-    "cartographer.feedback.json": "060200eaea4d13151405b510684466202b76e502",
-    "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
-    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-    "trim.json": "ce913a1b872609fdd9d54ad329e91d2e18955a83",
-    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
     "cartographer.feedback.json": "915159201c3c01d1e293b945e7c464b8a95a091e",
-    "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
+    "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-    "trim.json": "800761ceeca9eaacedd4c098867e2f63356cc5bc",
-    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+    "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+    "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+    "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "rock-passages",
-   "text": "Note rock-passages: the two covered passages (box 784 763 904 836 and box 1255 663 1336 715) are drawn as the game's map draws them: land colour, no floor, thin side lines, no line across the mouths. The street runs through them, so the reach check calls the middle and east harbour cut off from the west; they are joined for a player. Do not fill them, and put no water there.",
-   "applies_to": {
-    "box": [
-     744,
-     650,
-     1345,
-     872
-    ]
-   },
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "islets",
-   "text": "Note islets: the five islets of the game's map (near 160,1195; 685,1135; 890,1312; 907,1447; 1720,1710) are outlined with no floor: keep them in land colour, without water. All five are also in the data. The one near 890,1312 is moved 8 px east and 3 px south, clear of the cape, as the game's map has it.",
-   "applies_to": {
-    "box": [
-     131,
-     1110,
-     1754,
-     1734
-    ]
-   },
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "land-no-floor",
-   "text": "The capes, the far shores, the two rafts, the two ringed jetties with their stone pillars and the lighthouse islet are outlined without floor, as the game's map gives them the land colour: nobody reaches them. No water inside their outlines. The thin line beside each raft is a floating pole.",
-   "applies_to": {
-    "box": [
-     339,
-     1223,
-     1561,
-     1964
-    ]
-   },
+   "id": "gold-buildings",
+   "text": "The game map fills the three warehouses, the consulate with its walled garden, the Orastery, the Air Travel Agency and the four ships with gold (R-06). None has a room outline, and the walls round them have no door gap, so the door check calls their doors shut on purpose. The gold shapes go exactly on wall-t0b1fc, wall-t4ad39, wall-ta4152, wall-t383f3, wall-tce9d9 with wall-tab0db, and wall-t2dd74.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "river",
-   "text": "Blacktea River runs between the two bank lines down to the street bridge at y 758 to 778, and under the upper bridge at y 579 to 598. The line at y 633 is the waterfall's brink, a drop of about 9 yalm.",
+   "id": "orastery-stairs",
+   "text": "The game map draws the two inner lines (x 560 and x 643, down to y 904) on top of the gold, beside the stairs up to the terrace. Both strips are open at the north (y 858). Stairs run down each strip. The rings of the dome are yours.",
    "applies_to": {
     "box": [
-     1114,
-     192,
-     1312,
-     758
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "upper-river-bridge",
-   "text": "Note upper-river-bridge: the upper bridge (x 1114 to 1190, y 579 to 598) is drawn as the game's map draws it: a plain bar with two side lines, open at both ends, the river above and below it. It is floor-L1, so water drawn through there passes under it. It has no walkable floor in the data and nobody reaches it: an island in the reach check is right here. The land at its ends is land colour, not water. The bank lines stop at its edges on purpose, with no dashed line under it, as on the game's map. It lies about 3 px further north than there, at the model's place.",
-   "applies_to": {
-    "box": [
-     1112,
-     576,
-     1192,
-     604
-    ]
-   },
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "orastery",
-   "text": "The terrace is floor-L1 with the two outside stairs, x 548 to 559 and x 644 to 656. The stairs are open at the north; their inner sides end at y 888, where the stairs reach the terrace, so the gap below that is the way on. The thin outline under it is the hall, room 411; the dashed line is the hall's ground wall under the terrace, open at door _6o2. The oval is the tower's base wall. The half ring in the south is street as on the game's map, reached only through door _6o2; the line at y 872 is a wall.",
-   "applies_to": {
-    "box": [
-     474,
+     540,
      790,
-     756,
-     1036
+     664,
+     966
     ]
    },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
+  },
+  {
+   "id": "half-ring",
+   "text": "The half ring south of the Orastery is reached only through the hall's south door (602,949). The line at y 871 is a real parapet, 1.9 yalm high, on the game map too. The ring looks shut off, but that is how it is.",
+   "applies_to": {
+    "box": [
+     472,
+     868,
+     732,
+     1038
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   },
   {
    "id": "ships",
-   "text": "The four ships are whole hulls of floor, also where the cabins are empty hull, so that no water shows inside. The thin outlines are the shop rooms 412 and 413, open to their gangways. No door is listed there: the entrances have none.",
+   "text": "The four shop ships are landmarks, not drawn here. Their hulls, from the terrace trim: guild x 394 to 438, y 948 to 1072; Kususu's x 973 to 1098, y 934 to 973; Hohbiba-Mubiba's x 973 to 1098, y 1062 to 1101; Guruna-Maguruna's x 937 to 1062, y 1203 to 1242. The slim hulls beside them are floating walkways: they are floor, with a closed outline, as on the game map.",
    "applies_to": {
     "box": [
-     368,
-     935,
-     1100,
-     1242
+     352,
+     916,
+     1144,
+     1260
     ]
    },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
+  },
+  {
+   "id": "passages",
+   "text": "Remark rock-passages: the two covered passages have the land colour and thin dashed side lines (E-08), open at both mouths. People walk through them.",
+   "applies_to": {
+    "box": [
+     784,
+     660,
+     1334,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "upper-river-bridge",
+   "text": "Remark upper-river-bridge: the bridge at x 1114 to 1190, y 579 to 598 is floor on level 1 with two side lines and open ends. Nobody reaches it. The river runs on above and below it: no water over the bridge.",
+   "applies_to": {
+    "box": [
+     1114,
+     579,
+     1190,
+     598
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "river-fall",
+   "text": "The river drops from about 6 to -3 yalm at y 633, below the upper bridge. No line is drawn there, as on the game map.",
+   "applies_to": {
+    "box": [
+     1114,
+     600,
+     1190,
+     660
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "land",
+   "text": "The capes, the west shore and the south-east shore are land in the paper colour with only their shore line: no floor there. Water must stay outside these lines. The five islets, the lighthouse island and the middle of both ringed jetties have a paper floor, so that they stay land over the water.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "moved-lines",
+   "text": "Moved a little on purpose: the islet at (885,1310) about 10 px east on its west side, clear of the cape; the cliff west of the warehouses 3 to 5 px west, clear of the wall.",
+   "applies_to": {
+    "box": [
+     826,
+     600,
+     912,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen: residential terrace at x 1583 to 1604, y 468 to 475; residential corridor at y 372 to 384 and y 420 to 433; Orastery, both side strips, y 858 to 875; Air Travel Agency, outside stair at about (1656,804); consulate front, round steps at about (655,712); small steps before the warehouse doors.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "unreached",
+   "text": "Drawn as parts nobody reaches, with lighter lines: the two docks and two ringed jetties in the bay, the lighthouse platform, and the niches beside the west gate, which end at the edge of the data at x 192. The tower of the lighthouse, the poles beside the docks and the round stall at (1726,881) are landmarks for the decorator.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   },
   {
    "id": "airship",
-   "text": "The pier's end is open at door _6os, where the airship docks. The square past it is the airship's cabin, room 416, with floor and no way drawn to it: it needs its landmark or name to make sense. The game's map leaves it out.",
+   "text": "The airship and the walkway to it beyond the pier (x 1706 to 1776) are not drawn: the game map shows neither and the data has no geometry for the walkway.",
    "applies_to": {
     "box": [
-     1656,
-     930,
-     1806,
-     1022
-    ]
-   },
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "agency-stair",
-   "text": "The strip on the north-east side of the air travel agency is an outside stair, open at the north-west and closed at the far end.",
-   "applies_to": {
-    "box": [
-     1638,
-     792,
-     1693,
-     842
-    ]
-   },
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "consulate-garden",
-   "text": "The line round the consulate is its garden wall, the shape the game's map fills as the building. Nobody walks between it and room 410. Its north-west corner is drawn a few px further in than the data, to keep the narrow way beside the cliff visible.",
-   "applies_to": {
-    "box": [
-     622,
-     633,
-     736,
-     748
-    ]
-   },
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "closed-warehouses",
-   "text": "The three warehouses are closed blocks without doors: nobody goes in. The narrow ground between the third and the cliff is floor on purpose.",
-   "applies_to": {
-    "box": [
-     395,
-     625,
+     1696,
      948,
-     839
+     1806,
+     1060
     ]
    },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
-   "inputs": {
-    "cartographer.feedback.json": "060200eaea4d13151405b510684466202b76e502",
-    "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
-    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-    "trim.json": "ce913a1b872609fdd9d54ad329e91d2e18955a83",
-    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
-   },
-   "outputs": {
-    "drawing.svg": "832107223c3a2597c4bbfefc888b9199acd9ba7e"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
-   "inputs": {
-    "cartographer.feedback.json": "060200eaea4d13151405b510684466202b76e502",
-    "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
-    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-    "trim.json": "ce913a1b872609fdd9d54ad329e91d2e18955a83",
-    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
-   },
-   "outputs": {
-    "drawing.svg": "1957cbf2568bc20a131cb058907774bab7cd2c8f"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "cartographer.feedback.json": "915159201c3c01d1e293b945e7c464b8a95a091e",
-    "edges.geojson": "d5456c66a94e6e0049a8439edc5701efe7d8e375",
+    "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
     "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
-    "frame.json": "b59c005cb2525c12b33cb0b0fcc8ffa24e679eb4",
-    "trim.json": "800761ceeca9eaacedd4c098867e2f63356cc5bc",
-    "walkable.geojson": "8f8b27bc5f1ec16359c97b1ea7e06b3df55fe2b6"
+    "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+    "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+    "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
    },
    "outputs": {
-    "drawing.svg": "880fdb25ff618377fbef01e7a33551baeb4bb409"
+    "drawing.svg": "8014d7158b220dcecd6e72a881d24a7c8bd8025f"
    }
   }
  ]

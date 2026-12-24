@@ -1,12 +1,21 @@
-# Decor, map 241/0, round 1
+# Decorator, Windurst Woods, r1
 
-No notes and no open findings. F008 kept: no palm at the crossroads. F009 kept: the arrow to Port Windurst is level at y 1467.
+No feedback. One open finding.
 
-Drawn: the farm's lake, the canal and fountain of Bomingo Round with its terrace lines and two tents, the Consulate, the Manustery with its dome, the four guild shops, the stables, the houses and huts of the Mithra Groves, the farm's hut, porches, and the edges of the two rock arches.
+- F019, fixed: the stables' pen has the paper colour with its outline kept, the lower building stays gold, and the leader of Chocobo Stables ends on the gold building.
+- After the new floorplan: the arrows and names of Port Windurst and East Sarutabaruta start at the new road ends, and the canal's water reaches the fountain's ring.
 
-Unsure of:
-- Dhalmel Farm crosses the shore lines of the lake; no place inside the farm avoids them.
-- The second leader of Weavers' Guild is a shape in decor.svg, since a label holds only one.
-- Gold hides the room outlines in the shops and the walkable terrace of the Manustery, as on the game's map.
-- The terrace lines at Bomingo Round come from the game's map; the ground has only a slope there.
-- Left out: the gate's small inner lines at the residential gate, and the steps the game's map marks at the auction house.
+From r0, still so:
+
+- Kept: F008, no palm at the mouth of the road east. F009, the arrow to Port Windurst runs level out of the road's end at y 1468.
+- Water: the farm's water, the three canal pieces and the fountain, all in the greener pond colour, as the game map has them.
+- Gold buildings: the grove houses and round huts, Manustery, Consulate, the four guild and shop houses, Chocobo Stables, the two tents on Bomingo Round.
+- Also drawn: porches, the fountain, the slope lines of Bomingo Round, the outer lines of both gates, and the stairs (farm, residential gate, auction terrace, Consulate, porches).
+- Labels: all names of the game map and the four exits. Dhalmel Farm, Bomingo Round and Leviathan's Gate are moved a little so that no line runs through them.
+
+Unsure:
+- The road to East Sarutabaruta now ends going north-east. Its arrow points level east as on the game map, but starts at y 1257, by the road's end, where the game map has it at about y 1277.
+- The farm's water could be a lake (the plainer water colour); the game map's green decided it.
+- The flight from the deck to the farm is steep, with only faint boards across it: drawn as stairs, it might be a ramp.
+- The arrow to Windurst Walls points north as on the game map, though the last piece of the road bends north-west.
+- The Consulate's gold follows the game map and is larger than its room to the south-west.

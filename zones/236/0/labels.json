@@ -1,381 +1,379 @@
 {
- "units": "px",
- "labels": [
-  {
-   "id": "building.warehouse-2",
-   "type": "building",
-   "anchor": {
-    "map": [
-     768,
-     725
-    ]
-   },
-   "label": {
-    "text": "Warehouse 2",
-    "offset": [
-     -58,
-     -379
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (566, 318); just under the grid line that runs through it there",
-   "room": 317,
-   "leader": {
-    "points": [
-     [
-      0,
-      -379
-     ]
-    ],
-    "shape": "straight",
-    "start": "none"
-   }
-  },
-  {
-   "id": "building.warehouse-1",
-   "type": "building",
-   "anchor": {
-    "map": [
-     831,
-     725
-    ]
-   },
-   "label": {
-    "text": "Warehouse 1",
-    "offset": [
-     59,
-     -309
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1030, 418)",
-   "room": 320,
-   "leader": {
-    "points": [
-     [
-      0,
-      -309
-     ]
-    ],
-    "shape": "straight",
-    "start": "none"
-   }
-  },
-  {
-   "id": "building.restaurant",
-   "type": "building",
-   "anchor": {
-    "map": [
-     588,
-     790
-    ]
-   },
-   "label": {
-    "text": "Steaming Sheep\nRestaurant",
-    "offset": [
-     -498,
-     -134
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (110-460, 660-755); moved up between two grid lines",
-   "room": 318,
-   "leader": {
-    "points": [
-     [
-      -102,
-      -112
-     ]
-    ],
-    "shape": "straight",
-    "start": "none"
-   }
-  },
-  {
-   "id": "building.agency",
-   "type": "building",
-   "anchor": {
-    "map": [
-     850,
-     885
-    ]
-   },
-   "label": {
-    "text": "Air Travel Agency",
-    "offset": [
-     35,
-     241
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (380, 555); there its leader would cut through the yard wall and Warehouse 2, so it stands in the river south of the walkway and the leader crosses only the walkway",
-   "room": 316,
-   "leader": {
-    "points": [
-     [
-      0,
-      241
-     ]
-    ],
-    "shape": "straight",
-    "start": "none"
-   }
-  },
-  {
-   "id": "building.travel-gear",
-   "type": "building",
-   "anchor": {
-    "map": [
-     650,
-     895
-    ]
-   },
-   "label": {
-    "text": "Galvin's Travel Gear",
-    "offset": [
-     92,
-     283
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (966, 1132); one line lower, under the Air Travel Agency label",
-   "room": 319,
-   "leader": {
-    "points": [
-     [
-      0,
-      283
-     ]
-    ],
-    "shape": "straight",
-    "start": "none"
-   }
-  },
-  {
-   "id": "place.harbor-way",
-   "type": "region",
-   "anchor": {
-    "map": [
-     866,
-     787
-    ]
-   },
-   "label": {
-    "text": "Harbor Way",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (982, 790); moved west off the dashed passage, one size smaller to clear both street edges"
-  },
-  {
-   "id": "place.beligen",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1470,
-     892
-    ]
-   },
-   "label": {
-    "text": "Beligen\nSquare",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1470, 905) and (1465, 1010); both words above the fountain, to keep off the grid line through it"
-  },
-  {
-   "id": "place.rye-bridge",
-   "type": "region",
-   "anchor": {
-    "map": [
-     467,
-     1230
-    ]
-   },
-   "label": {
-    "text": "Rye Bridge",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle",
-    "rotate": 90
-   },
-   "note": "gamemap: printed at (489, 1262); turned along the bridge, as it crosses both walls level"
-  },
-  {
-   "id": "place.drawbridge",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1280,
-     1305
-    ]
-   },
-   "label": {
-    "text": "Drawbridge",
-    "offset": [
-     2,
-     0
-    ],
-    "align": "center",
-    "valign": "middle",
-    "rotate": 90
-   },
-   "note": "gamemap: printed at (1280, 1262); turned along the bridge, as it crosses both walls level"
-  },
-  {
-   "id": "place.north-gate",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1566,
-     824
-    ]
-   },
-   "label": {
-    "text": "North\nGate",
-    "offset": [
-     26.5,
-     52
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1606, 795); there it touches the passage or the land edge, so it stands south-east of the gate with a short leader",
-   "leader": {
-    "points": [
-     [
-      10,
-      26
-     ]
-    ],
-    "shape": "straight",
-    "start": "none"
-   }
-  },
-  {
-   "id": "water.dalha-river",
-   "type": "water_name",
-   "anchor": {
-    "map": [
-     932,
-     1250
-    ]
-   },
-   "label": {
-    "text": "Dalha River",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (932, 1190); one grid row lower, under the two labels"
-  },
-  {
-   "anchor": {
-    "map": [
-     1596,
-     714
-    ]
-   },
-   "arrow": {
-    "angle": 315.0,
-    "gap": 24,
-    "length": 84
-   },
-   "id": "exit.zone_line:z6k0",
-   "label": {
-    "align": "left",
-    "offset": [
-     90,
-     -74
-    ],
-    "text": "North\nGustaberg",
-    "valign": "middle",
-    "wrap": 320
-   },
-   "link": {
-    "zone": 106
-   },
-   "style": "label.exit.field",
-   "type": "exit",
-   "note": "exits: North Gustaberg; gamemap: printed at (1790, 580), two lines"
-  },
-  {
-   "anchor": {
-    "map": [
-     467,
-     1446
-    ]
-   },
-   "arrow": {
-    "angle": 90.0,
-    "gap": 60,
-    "length": 84
-   },
-   "id": "exit.zone_line:z6k2",
-   "label": {
-    "align": "center",
-    "offset": [
-     0,
-     188
-    ],
-    "text": "Bastok Markets",
-    "valign": "middle",
-    "wrap": 460
-   },
-   "link": {
-    "zone": 235
-   },
-   "style": "label.exit.city",
-   "type": "exit",
-   "note": "exits: Bastok Markets; gamemap: printed at (400, 1650); centred under its arrow"
-  },
-  {
-   "anchor": {
-    "map": [
-     1280,
-     1641
-    ]
-   },
-   "arrow": {
-    "angle": 90.0,
-    "gap": 14,
-    "length": 84
-   },
-   "id": "exit.residential:zmri",
-   "label": {
-    "align": "center",
-    "offset": [
-     0,
-     151
-    ],
-    "text": {
-     "key": "exit.residential"
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1600,
+          752
+        ]
+      },
+      "arrow": {
+        "angle": 315.0,
+        "gap": 24,
+        "length": 72
+      },
+      "id": "exit.zone_line:z6k0",
+      "label": {
+        "align": "left",
+        "offset": [
+          78,
+          -70
+        ],
+        "text": "North Gustaberg",
+        "valign": "bottom",
+        "wrap": 220
+      },
+      "link": {
+        "zone": 106
+      },
+      "note": "exits.json: the exit label compose generates (rid:z6k0>z2y1)",
+      "style": "label.exit.field",
+      "type": "exit"
     },
-    "valign": "middle",
-    "wrap": 320
-   },
-   "style": "label.exit.residential",
-   "type": "exit",
-   "note": "exits: Residential Area; gamemap: printed at (1315, 1795); centred under its arrow"
-  }
- ]
+    {
+      "anchor": {
+        "map": [
+          468.96,
+          1100.96
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 361,
+        "length": 126
+      },
+      "id": "exit.zone_line:z6k2",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          505
+        ],
+        "text": "Bastok Markets",
+        "valign": "top",
+        "wrap": 420
+      },
+      "link": {
+        "zone": 235
+      },
+      "note": "exits.json: the exit label compose generates (rid:z6k2>z6j3)",
+      "style": "label.exit.city",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1279.92,
+          1641.04
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 14,
+        "length": 74
+      },
+      "id": "exit.residential:zmri",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          93
+        ],
+        "text": {
+          "key": "exit.residential"
+        },
+        "valign": "top",
+        "wrap": 420
+      },
+      "note": "exits.json: the exit label compose generates (rid:zmri)",
+      "style": "label.exit.residential",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          768,
+          725
+        ]
+      },
+      "id": "shop.warehouse-2",
+      "label": {
+        "align": "right",
+        "offset": [
+          -68,
+          -427
+        ],
+        "text": "Warehouse 2",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            0,
+            -427
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (564, 316)",
+      "room": 317,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          832,
+          725
+        ]
+      },
+      "id": "shop.warehouse-1",
+      "label": {
+        "align": "left",
+        "offset": [
+          64,
+          -303
+        ],
+        "text": "Warehouse 1",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            0,
+            -303
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1028, 420)",
+      "room": 320,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          805,
+          850
+        ]
+      },
+      "id": "shop.air-travel-agency",
+      "label": {
+        "align": "right",
+        "offset": [
+          -315,
+          -298
+        ],
+        "text": "Air Travel Agency",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -298,
+            -298
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (376, 556)",
+      "room": 316,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          585,
+          790
+        ]
+      },
+      "id": "shop.steaming-sheep",
+      "label": {
+        "align": "left",
+        "offset": [
+          -477,
+          -148
+        ],
+        "text": "Steaming Sheep Restaurant",
+        "valign": "middle",
+        "wrap": 300
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -148,
+            -148
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (275, 708); moved up a little, clear of the grid line",
+      "room": 318,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          632,
+          905
+        ]
+      },
+      "id": "shop.galvins-travel-gear",
+      "label": {
+        "align": "left",
+        "offset": [
+          36,
+          605
+        ],
+        "text": "Galvin's Travel Gear",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            0,
+            605
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (948, 1133); moved south to the bank, as only the river's name lies on water",
+      "room": 319,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          868,
+          783
+        ]
+      },
+      "id": "street.harbor-way",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Harbor Way",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (980, 790); smaller type and moved west, to fit between the ledges and clear of the tunnel",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          1459,
+          960
+        ]
+      },
+      "id": "place.beligen-square",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          -70
+        ],
+        "text": "Beligen Square",
+        "valign": "middle",
+        "wrap": 170
+      },
+      "note": "gamemap: printed at (1470, 953); wrapped above the fountain; the game map prints it round it",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1575,
+          808
+        ]
+      },
+      "id": "place.north-gate",
+      "label": {
+        "align": "center",
+        "offset": [
+          71,
+          -11
+        ],
+        "text": "North Gate",
+        "valign": "middle",
+        "wrap": 90
+      },
+      "note": "gamemap: printed at (1606, 795); smaller type, to fit between the passage and the land edge",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          466,
+          1210
+        ]
+      },
+      "id": "place.rye-bridge",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "rotate": -90,
+        "text": "Rye Bridge",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (488, 1264); turned along the bridge, next smaller type to fit in it",
+      "type": "region"
+    },
+    {
+      "anchor": {
+        "map": [
+          1280,
+          1280
+        ]
+      },
+      "id": "place.drawbridge",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0.5
+        ],
+        "rotate": -90,
+        "text": "Drawbridge",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1294, 1264); turned along the bridge, smaller type to fit in it",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          890,
+          1152
+        ]
+      },
+      "id": "water.dalha-river",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Dalha River",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (890, 1192)",
+      "type": "water_name"
+    }
+  ],
+  "units": "px"
 }

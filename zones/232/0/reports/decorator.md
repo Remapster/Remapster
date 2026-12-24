@@ -1,14 +1,20 @@
-# Port San d'Oria, decor, round 1
+# Report: Port San d'Oria (232/0), r0
 
-No notes and no findings this round.
+There were no remarks and no findings to answer.
 
-- Water: the airship dock on both sides of the pier, as the game's map tints it.
-- Landmarks: the Air Travel Agency in gold with its outline, and the square building of Regine's Magicmart.
-- Decorations: the agency's counter and partition, the rope that closes the yard beside it, and the rails in both cargo rooms.
-- Names: all seven of the game's map and both exits. Airship Docks and Cargo Rooms A and B are moved a little; each label's note says why.
+## Drawn
 
-Unsure of:
-- Airship Docks is beside the dock's east wall, not over the water as printed.
-- The two cargo leaders cross two walls each.
-- The agency's gold is on its measured room, about 10 px lower and a little narrower than the game's map has it.
-- The short upright line between the rails in each cargo room of the game's map is left out: it looks like the edge of a stair or ramp.
+- Water: the harbour, as far as the game map colours it, with a margin for the fade.
+- Landmark: the Air Travel Agency in gold, at the position the data gives.
+- Stairs: both avenue flights, the airship pier and its yard, the dock jetty, the two north jetties, the gallery's curved stair and short flight, the auction terrace, the corridors, both hall stairs and the bend to the magic shop.
+- Decorations: the hall's pillars, two barrels and a rope at the blocked strips beside the agency, and the edges of the ramp in each cargo room.
+- Labels: all seven names of the game map and both exits.
+
+Moved from where the game map prints them: "Airship Docks" went east, off the water. "Cargo Room A" and "Cargo Room B" went up, because a grid line runs through the second.
+
+## Unsure
+
+- The leaders of the cargo rooms cross two lines, one more than N-11 allows.
+- The water ends in a fade in the north and west. The data has no water there, and the game map stops at about the same place.
+- The wooden planks at the east end of the airship pier rise by less than a yalm. They are left as plain floor.
+- The pillars are not on the game map. They can go if the map should be plainer.

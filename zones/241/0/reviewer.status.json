@@ -4,84 +4,140 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 2,
-   "by": "runner",
-   "at": "2026-12-22",
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [],
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-22",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "f06b3c2c551a06c5b579e279d54f2e5112be0737",
-      "drawing.svg": "7318c78f14e92278b7ca68712bd6717e18fef34b",
-      "labels.json": "7308cab705874881f383f1678c766d1e89d0ee3d",
-      "map.svg": "be993ac035e6d61f0598752bca193b91f3a28996"
+      "decor.svg": "7e102b873f8212cc4a54dae1db73fa0db6ee9b76",
+      "drawing.svg": "e3aeef481b9a8d600739d5137ba6ef79275196e1",
+      "labels.json": "ce2fb76c71e95bfd53ce34f3f22c8706c53c9d2d",
+      "map.svg": "fb4cd55dd75b266c10354c2150a3972a3dd4db42"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F015",
+       "role": "compose",
+       "cell": "G-8/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "a drop's shadow lies on the upper road before the lake bridge"
+      },
+      {
+       "id": "F016",
+       "role": "cartographer",
+       "cell": "K-10/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "the ways past two exits do not end where the game map ends them"
+      },
+      {
+       "id": "F017",
+       "role": "cartographer",
+       "cell": "H-10/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the canal's walls poke out past the fountain's ring"
+      },
+      {
+       "id": "F018",
+       "role": "cartographer",
+       "cell": "H-11/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "two ways under earth arches are drawn as open street"
+      },
+      {
+       "id": "F019",
+       "role": "decorator",
+       "cell": "L-12/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the stables' stalls are gold, on the game map they are not"
+      },
+      {
+       "id": "F020",
+       "role": "compose",
+       "cell": "K-12/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "built walls that end in the open are cut off square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "991404dda5cb6317f906541541d9ec07a64f2429",
+      "drawing.svg": "918da5d05f639b674942fefb3b6f4231c7dfe453",
+      "labels.json": "b3471a4d47eefd1113d8e1629818030f40e6ad82",
+      "map.svg": "32ebd2794312066a0ab590ba51c3656f3fdd1192"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F011",
-       "role": "decorator",
-       "cell": "H-7/a3",
-       "severity": "low",
-       "category": "readability",
-       "title": "the lake's shore lines run through the name Dhalmel Farm"
-      },
-      {
-       "id": "F012",
+       "id": "F015",
        "role": "compose",
-       "cell": "K-6/b2",
-       "severity": "low",
-       "category": "design",
-       "title": "the inked bank wall-t156e1 breaks at a bend"
-      },
-      {
-       "id": "F013",
-       "role": "cartographer",
-       "cell": "L-12/b2",
+       "cell": "G-8/d1",
        "severity": "low",
        "category": "correctness",
-       "title": "the stables' outer wall is open between (1510,1502) and (1518,1515)"
+       "title": "a drop's shadow lies on the upper road before the lake bridge"
       },
       {
-       "id": "F014",
-       "role": "decorator",
-       "cell": "L-12/b3",
+       "id": "F020",
+       "role": "compose",
+       "cell": "K-12/c2",
        "severity": "low",
        "category": "design",
-       "title": "the stables' gold stops short of the outer wall"
+       "title": "built walls that end in the open are cut off square"
       }
      ],
      "remarks": {}
     }
    ],
    "end": {
-    "at": "2026-12-22",
-    "how": "review 1: no open med+",
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-      "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
-      "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
+      "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+      "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
      },
      "cartographer": {
-      "edges.geojson": "4554d1e23733aba6110a6ae4db72cc34cc77d1b6",
+      "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
       "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-      "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
-      "trim.json": "81d67537b5bb702494aa59143d64bb4bd44e9119",
-      "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
+      "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+      "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+      "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
      },
      "decorator": {
-      "drawing.svg": "7318c78f14e92278b7ca68712bd6717e18fef34b",
-      "edges.geojson": "4554d1e23733aba6110a6ae4db72cc34cc77d1b6",
+      "drawing.svg": "918da5d05f639b674942fefb3b6f4231c7dfe453",
+      "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
       "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
-      "frame.json": "886d70b337699f0f4e129ec7da10b22764920af7",
-      "trim.json": "81d67537b5bb702494aa59143d64bb4bd44e9119",
-      "walkable.geojson": "7555d398cf5384d769bff60e2f8272390908650d"
+      "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+      "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+      "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
      }
     }
    }
@@ -89,19 +145,24 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "loop 2 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 review 1: open for the roles: 3 low"
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 completed: review 1: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

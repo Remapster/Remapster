@@ -5,60 +5,43 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-21",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
     "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   },
   {
    "by": "cartographer",
-   "at": "2026-12-21",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
     "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-21",
-   "what": "sandbox clean; agent-out took drawing.svg into zones/",
-   "inputs": {
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
-    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "grass-is-floor",
-   "text": "All the grass round the ponds is walkable floor in the data, so floor-L0 covers it; the game map leaves it as paper and draws only the paths. The paths on the grass (Odin's Gate road, the ways to Windurst Walls, the residential gate and the Aurastery) have no line of their own: they are not drops. They could be shown as decor if the map needs them to guide a player.",
+   "id": "grass-left-out",
+   "text": "The grass hills behind the ponds and beside the roads are walkable by the data (slopes up to 50 degrees), but they are left as bare land on purpose, as on the game map. The roads' banks are drawn as walls although the data has gentler spots in some of them. For the same reason nothing is drawn at the wide grass strips that the brief lists as passages to 238/2 at (713, 1568) and (965, 1567); the road between them, at about (830, 1566), is the way on.",
    "applies_to": {
     "box": [
      448,
@@ -73,35 +56,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   },
   {
-   "id": "bake-edges",
-   "text": "The straight outer edges of the floor are where the data's floor stops (map bounds), not walls; they carry no line on purpose. The south edge near x 840 leads on to the other map of this zone (map_a marker).",
+   "id": "gold-optistery",
+   "text": "The game map fills Optistery with gold, the bridge between its halves and the west stair included (R-06). So there is plain floor here: no room outlines, no terrace, no upper bridge P21.",
    "applies_to": {
     "box": [
-     448,
-     416,
-     1728,
-     1568
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "aurastery-inner-pool",
-   "text": "The L-shaped pool inside the Aurastery square (west and south of the buildings) is cut out of the floor and walled, as the game map shows it as water, though the height data has it at 0 yalm (floor nobody walks 1dba2875). The thin kerb between it and the outer pond is left out.",
-   "applies_to": {
-    "box": [
-     1270,
-     776,
-     1421,
-     900
+     736,
+     904,
+     914,
+     1024
     ]
    },
    "for": [
@@ -110,17 +75,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   },
   {
-   "id": "dip-east",
-   "text": "The closed outline east of the Windurst Walls path is a dip about 6 yalm deep (floor nobody walks 909dce35); its floor is drawn, so reach reports it as an island.",
+   "id": "gold-aurastery",
+   "text": "The same at Aurastery, with bridge P22 and the west stair: plain floor, for the gold shape.",
    "applies_to": {
     "box": [
-     1566,
-     1153,
-     1611,
-     1236
+     1336,
+     728,
+     1524,
+     848
     ]
    },
    "for": [
@@ -129,16 +94,129 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gold-shops",
+   "text": "The two shops of the Culinarians' Guild and Ensasa's Catalyst Shop stand in the pond. Their floor is drawn in the shape of the building, without a line, for the gold shape to cover: floors in groups culinarians and huntsmans-court. The short links between them end at these shapes, open.",
+   "applies_to": {
+    "box": [
+     540,
+     1040,
+     1058,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gold-tavern-hostelry",
+   "text": "Tavern and hostelry: plain floor in the shape of each building, without a line, for the gold shape. The upper landings P10 and P15 belong to the gold shapes on the game map, so no upper floor is drawn. The deck's sides end at the buildings.",
+   "applies_to": {
+    "box": [
+     668,
+     1194,
+     810,
+     1356
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gold-hostel",
+   "text": "The two gold shapes of the Acolyte Hostel cover the raised platforms about (1395, 508) to (1449, 621) and (1467, 508) to (1523, 621). The ledges drawn there are real drops of about 5 yalm; the short ledges at y 608 are the inner side of the platform stairs.",
+   "applies_to": {
+    "box": [
+     1392,
+     504,
+     1526,
+     624
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen: Optistery east (935, 928) to (954, 960); court west (680, 1055) to (717, 1080), south (883, 1171) to (909, 1209), east (909, 1043) to (973, 1070); hostel (1304, 562) to (1317, 590), (1449, 507) to (1466, 531), (1523, 507) to (1539, 531), (1398, 608) to (1427, 621), (1472, 608) to (1501, 621); residential gate (1462, 1400) to (1482, 1408).",
+   "applies_to": {
+    "box": [
+     680,
+     500,
+     1540,
+     1410
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   },
   {
    "id": "residential-gate",
-   "text": "The gate wall south of the sunken plaza is ruled straight at y 1437; the three arch alcoves are drawn as plain floor (the game map's ovals there are the arches, for decor). The floor past the residential exit is left out.",
+   "text": "The front of the residential gate is a plain line at y 1440, with the parapet at y 1398 as a ledge (1.2 yalm); it runs round two small notches and is open only at the stairs, x 1462 to 1482. The two oval huts and the arch the game map draws are left to the decorator. The tunnel up to the zone line at y 1514 is floor of this map; nothing is drawn past it (E-07).",
    "applies_to": {
     "box": [
-     1366,
-     1395,
-     1600,
+     1396,
+     1396,
+     1552,
+     1516
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "blacktea-south",
+   "text": "The Blacktea River is drawn openly down to the edge of the data at y 1568, though a hill lies over it from y 1390. The banks follow the river bed in the upper trim, so south of y 1430 they run up to 100 px east of the game map's river.",
+   "applies_to": {
+    "box": [
+     1240,
+     1380,
+     1376,
+     1570
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shores",
+   "text": "The shore lines are the edge of the water: the land inside them has no floor. Water goes inside the shore loop, under the piers and round the court.",
+   "applies_to": {
+    "box": [
+     518,
+     744,
+     1148,
      1520
     ]
    },
@@ -148,71 +226,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   },
   {
-   "id": "stacked-doors",
-   "text": "Tavern (384 under 386) and hostelry (385 under 387) are hand-fitted ovals. The upper outlines cross the ground rooms' doors _6m2 and _6m4, so doors reports them shut or narrow; each ground outline is open there. 387 is open at the stair notch for _6m5, which lies about 3 px inside it; _6m6 lies just inside 386's opening.",
+   "id": "causeway",
+   "text": "The two close lines round Aurastery are a causeway of 2 yalm between the outer pond and the moat, as on the game map. Nobody reaches its south-west part, so its lines step back there (F-03): wall-42 and wall-43. The floor stays.",
    "applies_to": {
     "box": [
-     668,
-     1190,
-     815,
-     1360
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "optistery",
-   "text": "The Optistery's twin buildings are whole ovals of floor; the room outlines take their lower parts (the round tops are walls and stairs to the roof). The level-1 pieces P10, P15 (upper storeys) are drawn only as the room outlines 386 and 387; P28, P32 and P14 are small slices (a bridge end, a stoop, hut ceilings) left out.",
-   "applies_to": {
-    "box": [
-     720,
-     895,
-     920,
-     1022
-    ]
-   },
-   "for": [
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "bank-islands",
-   "text": "The steep pond banks north of the Optistery (floor-901, floor-902) lie between the Odin's road walls and the new shore lines. Nobody walks them, so reach lists them as small islands.",
-   "applies_to": {
-    "box": [
-     720,
-     735,
-     965,
-     812
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "hostel-ridge",
-   "text": "The rock ridge round the Acolyte Hostel court is one line on the court side (wall-1112..1114, wall-1904, wall-1903), as on the game map. The rock beyond it is left as part of the grass floor. A rock decoration could show it.",
-   "applies_to": {
-    "box": [
-     1365,
-     465,
-     1558,
-     600
+     1286,
+     672,
+     1542,
+     870
     ]
    },
    "for": [
@@ -221,53 +245,57 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ground",
+   "text": "Natural ground (rm-f-floor_field) is on the roads across the land and in the hostel's court. The boundary runs without a line at the ends of the bridges and boardwalks, at the hostel's paved terraces and stairs, and along the parapet of the residential gate. It is a change of ground, no step.",
+   "applies_to": {
+    "box": [
+     768,
+     473,
+     1618,
+     1598
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
     "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
    },
    "outputs": {
-    "drawing.svg": "67b4059a2d1279ed886e012d7fd405d7fe5e5d1f"
+    "drawing.svg": "5868911adf300361f9c45b4c0b0fe6800c34ecf1"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
     "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
    },
    "outputs": {
-    "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pipeline run",
-   "inputs": {
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
-    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
-   },
-   "outputs": {
-    "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f"
+    "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912"
    }
   }
  ]

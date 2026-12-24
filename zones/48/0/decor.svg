@@ -1,32 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
 <defs><style id="rm-tokens">
-.rm-s-wall{fill:none;stroke:#432206;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rm-s-building{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
 .rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.rm-s-grid{fill:none;stroke:#ae8259;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
-.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
 .rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
 .rm-f-paper{fill:#edd08e}
 .rm-f-floor_built{fill:#f1daa4}
-.rm-f-floor_field{fill:#f0d396}
-.rm-f-edge_glow{fill:#926332;fill-opacity:0.8}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
 .rm-f-ink{fill:#432206}
 .rm-f-ink_deco{fill:#7e522e}
 .rm-f-water{fill:#8f8c62;fill-opacity:0.5}
-.rm-f-water_city{fill:#8f8c62;fill-opacity:0.35}
 .rm-f-water_line{fill:#5f6a4c}
 .rm-f-pond{fill:#879a52;fill-opacity:0.5}
 .rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
 .rm-f-tree{fill:#805c2e;fill-opacity:0.85}
 .rm-f-palm{fill:#4e2208}
 .rm-f-canopy{fill:#d1ac64}
-.rm-f-mountain_wash{fill:#856438;fill-opacity:0.5}
 .rm-f-rock{fill:#c9ad7c}
 .rm-f-building{fill:#e8c058}
 .rm-f-snow{fill:#f6ecd4}
@@ -34,6 +37,7 @@
 .rm-f-lava{fill:#b5482a;fill-opacity:0.7}
 .rm-f-crystal{fill:#a9bcc4}
 .rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
 .rm-f-compass{fill:#895d2c}
 .rm-f-compass_light{fill:#c9a46a}
 .rm-f-label{fill:#6e4523}
@@ -41,21 +45,20 @@
 .rm-f-label_exit_field{fill:#9c4c36}
 .rm-f-label_residential{fill:#5d5477}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
-.rm-c-floor_field{stroke:#f0d396}
-.rm-c-edge_glow{stroke:#926332}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
 .rm-c-ink{stroke:#432206}
 .rm-c-ink_deco{stroke:#7e522e}
 .rm-c-water{stroke:#8f8c62}
-.rm-c-water_city{stroke:#8f8c62}
 .rm-c-water_line{stroke:#5f6a4c}
 .rm-c-pond{stroke:#879a52}
 .rm-c-vegetation{stroke:#8dae7a}
 .rm-c-tree{stroke:#805c2e}
 .rm-c-palm{stroke:#4e2208}
 .rm-c-canopy{stroke:#d1ac64}
-.rm-c-mountain_wash{stroke:#856438}
 .rm-c-rock{stroke:#c9ad7c}
 .rm-c-building{stroke:#e8c058}
 .rm-c-snow{stroke:#f6ecd4}
@@ -63,6 +66,7 @@
 .rm-c-lava{stroke:#b5482a}
 .rm-c-crystal{stroke:#a9bcc4}
 .rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
 .rm-c-compass{stroke:#895d2c}
 .rm-c-compass_light{stroke:#c9a46a}
 .rm-c-label{stroke:#6e4523}
@@ -70,73 +74,203 @@
 .rm-c-label_exit_field{stroke:#9c4c36}
 .rm-c-label_residential{stroke:#5d5477}
 .rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
 </style></defs>
-<g id="west-gate" data-name="West Gate">
-<path id="water.moat-west-south" data-layer="water" class="rm-f-water_city" d="M736,941 L736,954 L755,954 L755,1011 L877,1011 L877,971 L858,971 L858,992 L774,992 L774,938 L749,938 L749,941 Z"/>
-<path id="water.moat-west-bastion" data-layer="water" class="rm-f-water_city" d="M864,883 L845,864 L845,928 L858,928 L858,949 L877,949 L877,909 L864,909 Z"/>
-<path id="gate-tower-west-1" data-layer="landmarks" class="rm-s-building" d="M736,838 L721,838 L721,851 L730,851"/>
-<path id="gate-tower-west-2" data-layer="landmarks" class="rm-s-building" d="M730,890 L721,890 L721,902 L736,902"/>
-<path id="drawbridge-west" data-layer="decorations" class="rm-s-detail" d="M858,949 L858,971 M871,949 L871,971"/>
-</g>
-<g id="north-gate" data-name="North Gate">
-<path id="water.moat-north-east" data-layer="water" class="rm-f-water_city" d="M941,736 L954,736 L954,755 L1011,755 L1011,877 L971,877 L971,858 L992,858 L992,774 L938,774 L938,749 L941,749 Z"/>
-<path id="water.moat-north-bastion" data-layer="water" class="rm-f-water_city" d="M883,864 L864,845 L928,845 L928,858 L949,858 L949,877 L909,877 L909,864 Z"/>
-<path id="gate-tower-north-1" data-layer="landmarks" class="rm-s-building" d="M838,736 L838,721 L851,721 L851,730"/>
-<path id="gate-tower-north-2" data-layer="landmarks" class="rm-s-building" d="M890,730 L890,721 L902,721 L902,736"/>
-<path id="drawbridge-north" data-layer="decorations" class="rm-s-detail" d="M949,858 L971,858 M949,871 L971,871"/>
+<g id="north-west-plaza" data-name="Moat, West Gate and North Gate">
+<path id="water.moat-ne" data-layer="water" class="rm-f-water" d="M938,749 L941,749 L941,736 L954,736 L954,755 L1011,755 L1011,877 L973,877 L973,858 L992,858 L992,774 L938,774 Z"/>
+<path id="water.moat-mid" data-layer="water" class="rm-f-water" d="M864,845 L928,845 L928,858 L947,858 L947,877 L909,877 L909,864 L883,864 Z"/>
+<path id="water.moat-west" data-layer="water" class="rm-f-water" d="M845,864 L864,883 L864,909 L877,909 L877,947 L858,947 L858,928 L845,928 Z"/>
+<path id="water.moat-sw" data-layer="water" class="rm-f-water" d="M749,938 L774,938 L774,992 L858,992 L858,973 L877,973 L877,1011 L755,1011 L755,954 L736,954 L736,941 L749,941 Z"/>
+<path id="drawbridge-north" data-layer="decorations" class="rm-s-decoration" d="M951,854 L969,854 L969,867 L951,867 Z"/>
+<path id="drawbridge-west" data-layer="decorations" class="rm-s-decoration" d="M854,951 L867,951 L867,969 L854,969 Z"/>
+<path id="tower-north-gate-w" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M838,720 L851,720 L851,749 L838,749 Z"/>
+<path id="tower-north-gate-e" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M890,720 L902,720 L902,749 L890,749 Z"/>
+<path id="tower-west-gate-n" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M720,838 L749,838 L749,851 L720,851 Z"/>
+<path id="tower-west-gate-s" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M720,890 L749,890 L749,902 L720,902 Z"/>
 </g>
 <g id="bastion" data-name="Bastion">
-<path id="bastion-tower" data-layer="landmarks" class="rm-s-building rm-f-building" d="M877,877 L902,877 L902,902 L877,902 Z"/>
+<path id="stair-bastion-ne-1" data-layer="stairs" class="rm-s-stair" d="M993,896 L993,915"/>
+<path id="stair-bastion-ne-2" data-layer="stairs" class="rm-s-stair" d="M998,896 L998,915"/>
+<path id="stair-bastion-ne-3" data-layer="stairs" class="rm-s-stair" d="M1004,896 L1004,915"/>
+<path id="stair-bastion-ne-4" data-layer="stairs" class="rm-s-stair" d="M1009,896 L1009,915"/>
+<path id="stair-bastion-ne-5" data-layer="stairs" class="rm-s-stair" d="M1014,896 L1014,915"/>
+<path id="stair-bastion-ne-6" data-layer="stairs" class="rm-s-stair" d="M1019,896 L1019,915"/>
+<path id="stair-bastion-ne-7" data-layer="stairs" class="rm-s-stair" d="M1025,896 L1025,915"/>
+<path id="stair-bastion-ne-8" data-layer="stairs" class="rm-s-stair" d="M1030,896 L1030,915"/>
+<path id="stair-bastion-sw-1" data-layer="stairs" class="rm-s-stair" d="M896,993 L915,993"/>
+<path id="stair-bastion-sw-2" data-layer="stairs" class="rm-s-stair" d="M896,998 L915,998"/>
+<path id="stair-bastion-sw-3" data-layer="stairs" class="rm-s-stair" d="M896,1004 L915,1004"/>
+<path id="stair-bastion-sw-4" data-layer="stairs" class="rm-s-stair" d="M896,1009 L915,1009"/>
+<path id="stair-bastion-sw-5" data-layer="stairs" class="rm-s-stair" d="M896,1014 L915,1014"/>
+<path id="stair-bastion-sw-6" data-layer="stairs" class="rm-s-stair" d="M896,1019 L915,1019"/>
+<path id="stair-bastion-sw-7" data-layer="stairs" class="rm-s-stair" d="M896,1025 L915,1025"/>
+<path id="stair-bastion-sw-8" data-layer="stairs" class="rm-s-stair" d="M896,1030 L915,1030"/>
+<path id="gold-bastion-tower" data-layer="landmarks" class="rm-f-building rm-s-building" d="M876,876 L902,876 L902,902 L876,902 Z"/>
 </g>
-<g id="ulthalam-parade" data-name="Ulthalam Parade">
-<path id="stall-parade-1" data-layer="landmarks" class="rm-s-building" d="M1252,902 L1268,902 L1268,915 L1252,915 Z"/>
-<path id="stall-parade-2" data-layer="landmarks" class="rm-s-building" d="M1320,902 L1336,902 L1336,915 L1320,915 Z"/>
-<path id="stall-parade-3" data-layer="landmarks" class="rm-s-building" d="M1252,1007 L1268,1007 L1268,1020 L1252,1020 Z"/>
-<path id="stall-parade-4" data-layer="landmarks" class="rm-s-building" d="M1331,1000 L1341,1010 L1331,1020 L1321,1010 Z"/>
-<path id="victory-tower-north" data-layer="landmarks" class="rm-s-building" d="M1453,922 L1473,922 L1473,934 L1453,934"/>
-<path id="victory-tower-south" data-layer="landmarks" class="rm-s-building" d="M1453,986 L1473,986 L1473,998 L1453,998"/>
-<path id="victory-wall-north" data-layer="landmarks" class="rm-s-building" d="M1453,864 L1453,838"/>
-<path id="victory-wall-south" data-layer="landmarks" class="rm-s-building" d="M1453,1056 L1453,1085"/>
-<path id="victory-step" data-layer="decorations" class="rm-s-detail" d="M1453,946 L1443,946 L1443,974 L1453,974"/>
+<g id="covered-streets" data-name="Covered streets and the walkways beside them">
 </g>
 <g id="flameserpent-square" data-name="Flameserpent Square">
-<path id="channel-flame-north" data-layer="landmarks" class="rm-f-water_city" d="M1205,629 L1227,629 L1227,680 L1205,680 Z"/>
-<path id="channel-flame-west" data-layer="landmarks" class="rm-f-water_city" d="M1141,693 L1192,693 L1192,715 L1141,715 Z"/>
-<path id="fountain-flame-basin" data-layer="landmarks" class="rm-s-detail" d="M1192,680 L1241,680 L1241,729 L1192,729 Z"/>
-<path id="fountain-flame-pool-1" data-layer="landmarks" class="rm-s-detail" d="M1195,683 L1206,683 L1206,694 L1195,694 Z"/>
-<path id="fountain-flame-pool-2" data-layer="landmarks" class="rm-s-detail" d="M1227,683 L1238,683 L1238,694 L1227,694 Z"/>
-<path id="fountain-flame-pool-3" data-layer="landmarks" class="rm-s-detail" d="M1195,715 L1206,715 L1206,726 L1195,726 Z"/>
-<path id="fountain-flame-pool-4" data-layer="landmarks" class="rm-s-detail" d="M1227,715 L1238,715 L1238,726 L1227,726 Z"/>
-<path id="fountain-flame" data-layer="landmarks" class="rm-s-building" d="M1208,696 L1225,696 L1225,713 L1208,713 Z"/>
-<path id="post-flame-1" data-layer="landmarks" class="rm-f-ink" d="M1183,670 L1191,670 L1191,678 L1183,678 Z"/>
-<path id="post-flame-2" data-layer="landmarks" class="rm-f-ink" d="M1242,670 L1250,670 L1250,678 L1242,678 Z"/>
-<path id="post-flame-3" data-layer="landmarks" class="rm-f-ink" d="M1183,729 L1191,729 L1191,737 L1183,737 Z"/>
-<path id="post-flame-4" data-layer="landmarks" class="rm-f-ink" d="M1242,729 L1250,729 L1250,737 L1242,737 Z"/>
-<path id="post-flame-5" data-layer="landmarks" class="rm-f-ink" d="M1289,665 L1297,665 L1297,673 L1289,673 Z"/>
-<path id="post-flame-6" data-layer="landmarks" class="rm-f-ink" d="M1289,735 L1297,735 L1297,743 L1289,743 Z"/>
+<path id="stair-flame-ne-1" data-layer="stairs" class="rm-s-stair" d="M1250,627 L1250,646"/>
+<path id="stair-flame-ne-2" data-layer="stairs" class="rm-s-stair" d="M1255,627 L1255,646"/>
+<path id="stair-flame-ne-3" data-layer="stairs" class="rm-s-stair" d="M1260,627 L1260,646"/>
+<path id="stair-flame-ne-4" data-layer="stairs" class="rm-s-stair" d="M1265,627 L1265,646"/>
+<path id="stair-flame-ne-5" data-layer="stairs" class="rm-s-stair" d="M1271,627 L1271,646"/>
+<path id="stair-flame-ne-6" data-layer="stairs" class="rm-s-stair" d="M1276,627 L1276,646"/>
+<path id="stair-flame-ne-7" data-layer="stairs" class="rm-s-stair" d="M1281,627 L1281,646"/>
+<path id="stair-flame-ne-8" data-layer="stairs" class="rm-s-stair" d="M1286,627 L1286,646"/>
+<path id="stair-flame-se-1" data-layer="stairs" class="rm-s-stair" d="M1250,762 L1250,781"/>
+<path id="stair-flame-se-2" data-layer="stairs" class="rm-s-stair" d="M1255,762 L1255,781"/>
+<path id="stair-flame-se-3" data-layer="stairs" class="rm-s-stair" d="M1260,762 L1260,781"/>
+<path id="stair-flame-se-4" data-layer="stairs" class="rm-s-stair" d="M1265,762 L1265,781"/>
+<path id="stair-flame-se-5" data-layer="stairs" class="rm-s-stair" d="M1271,762 L1271,781"/>
+<path id="stair-flame-se-6" data-layer="stairs" class="rm-s-stair" d="M1276,762 L1276,781"/>
+<path id="stair-flame-se-7" data-layer="stairs" class="rm-s-stair" d="M1281,762 L1281,781"/>
+<path id="stair-flame-se-8" data-layer="stairs" class="rm-s-stair" d="M1286,762 L1286,781"/>
+<path id="channel-flame-n" data-layer="landmarks" class="rm-f-pond" d="M1209,629 L1223,629 L1223,659 L1221,662 L1221,680 L1211,680 L1211,662 L1209,659 Z"/>
+<path id="channel-flame-w" data-layer="landmarks" class="rm-f-pond" d="M1141,697 L1171,697 L1174,699 L1192,699 L1192,709 L1174,709 L1171,711 L1141,711 Z"/>
+<path id="edge-flame-n1" data-layer="landmarks" class="rm-s-water_edge" d="M1209,627 L1209,659 L1211,662 L1211,680"/>
+<path id="edge-flame-n2" data-layer="landmarks" class="rm-s-water_edge" d="M1223,627 L1223,659 L1221,662 L1221,680"/>
+<path id="edge-flame-w1" data-layer="landmarks" class="rm-s-water_edge" d="M1139,697 L1171,697 L1174,699 L1192,699"/>
+<path id="edge-flame-w2" data-layer="landmarks" class="rm-s-water_edge" d="M1139,711 L1171,711 L1174,709 L1192,709"/>
+<path id="fountain-basin" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1192,680 L1241,680 L1241,728 L1192,728 Z"/>
+<path id="fountain-pool-nw" data-layer="landmarks" class="rm-s-decoration" d="M1197,685 L1209,685 L1209,697 L1197,697 Z"/>
+<path id="fountain-pool-ne" data-layer="landmarks" class="rm-s-decoration" d="M1223,685 L1235,685 L1235,697 L1223,697 Z"/>
+<path id="fountain-pool-sw" data-layer="landmarks" class="rm-s-decoration" d="M1197,711 L1209,711 L1209,723 L1197,723 Z"/>
+<path id="fountain-pool-se" data-layer="landmarks" class="rm-s-decoration" d="M1223,711 L1235,711 L1235,723 L1223,723 Z"/>
+<path id="fountain-pillar" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1210,698 L1222,698 L1222,710 L1210,710 Z"/>
+<path id="fountain-post-nw" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1183,671 L1189,671 L1189,677 L1183,677 Z"/>
+<path id="fountain-post-ne" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1242,671 L1248,671 L1248,677 L1242,677 Z"/>
+<path id="fountain-post-sw" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1183,730 L1189,730 L1189,736 L1183,736 Z"/>
+<path id="fountain-post-se" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1242,730 L1248,730 L1248,736 L1242,736 Z"/>
 </g>
 <g id="hall-of-binding" data-name="Hall of Binding">
-<path id="hall-gate-north" data-layer="landmarks" class="rm-s-decoration" d="M1293,683 L1312,683"/>
-<path id="hall-gate-south" data-layer="landmarks" class="rm-s-decoration" d="M1293,725 L1312,725"/>
+</g>
+<g id="ulthalam-parade" data-name="Ulthalam Parade">
+<path id="stair-ulthalam-nw-1" data-layer="stairs" class="rm-s-stair" d="M1147,883 L1147,902"/>
+<path id="stair-ulthalam-nw-2" data-layer="stairs" class="rm-s-stair" d="M1152,883 L1152,902"/>
+<path id="stair-ulthalam-nw-3" data-layer="stairs" class="rm-s-stair" d="M1158,883 L1158,902"/>
+<path id="stair-ulthalam-nw-4" data-layer="stairs" class="rm-s-stair" d="M1163,883 L1163,902"/>
+<path id="stair-ulthalam-nw-5" data-layer="stairs" class="rm-s-stair" d="M1168,883 L1168,902"/>
+<path id="stair-ulthalam-nw-6" data-layer="stairs" class="rm-s-stair" d="M1173,883 L1173,902"/>
+<path id="stair-ulthalam-nw-7" data-layer="stairs" class="rm-s-stair" d="M1179,883 L1179,902"/>
+<path id="stair-ulthalam-nw-8" data-layer="stairs" class="rm-s-stair" d="M1184,883 L1184,902"/>
+<path id="stair-ulthalam-sw-1" data-layer="stairs" class="rm-s-stair" d="M1147,1018 L1147,1037"/>
+<path id="stair-ulthalam-sw-2" data-layer="stairs" class="rm-s-stair" d="M1152,1018 L1152,1037"/>
+<path id="stair-ulthalam-sw-3" data-layer="stairs" class="rm-s-stair" d="M1158,1018 L1158,1037"/>
+<path id="stair-ulthalam-sw-4" data-layer="stairs" class="rm-s-stair" d="M1163,1018 L1163,1037"/>
+<path id="stair-ulthalam-sw-5" data-layer="stairs" class="rm-s-stair" d="M1168,1018 L1168,1037"/>
+<path id="stair-ulthalam-sw-6" data-layer="stairs" class="rm-s-stair" d="M1173,1018 L1173,1037"/>
+<path id="stair-ulthalam-sw-7" data-layer="stairs" class="rm-s-stair" d="M1179,1018 L1179,1037"/>
+<path id="stair-ulthalam-sw-8" data-layer="stairs" class="rm-s-stair" d="M1184,1018 L1184,1037"/>
+<path id="tower-victory-gate-n" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1434,922 L1473,922 L1473,934 L1434,934 Z"/>
+<path id="tower-victory-gate-s" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1434,986 L1473,986 L1473,998 L1434,998 Z"/>
+<path id="stall-parade-1" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1252,902 L1268,902 L1268,914 L1252,914 Z"/>
+<path id="stall-parade-2" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1320,902 L1336,902 L1336,915 L1320,915 Z"/>
+<path id="stall-parade-3" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1252,1008 L1268,1008 L1268,1020 L1252,1020 Z"/>
+<path id="stall-parade-4" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1331,1001 L1341,1010 L1332,1020 L1322,1011 Z"/>
+<path id="gate-step" data-layer="decorations" class="rm-s-decoration" d="M1453,947 L1441,947 L1441,972 L1453,972"/>
 </g>
 <g id="chocobo-alley" data-name="Chocobo Alley">
-<path id="house-alley-north" data-layer="landmarks" class="rm-s-building rm-f-building" d="M934,1171 L973,1171 L973,1184 L964,1184 L964,1201 L934,1201 Z"/>
-<path id="house-alley-south" data-layer="landmarks" class="rm-s-building rm-f-building" d="M956,1231 L986,1231 L986,1261 L947,1261 L947,1248 L956,1248 Z"/>
-<path id="house-alley-south-dome" data-layer="landmarks" class="rm-s-detail" d="M961,1240 L972,1240 L972,1251 L961,1251 Z"/>
+<path id="stair-chocobo-ne-1" data-layer="stairs" class="rm-s-stair" d="M1018,1146 L1037,1146"/>
+<path id="stair-chocobo-ne-2" data-layer="stairs" class="rm-s-stair" d="M1018,1151 L1037,1151"/>
+<path id="stair-chocobo-ne-3" data-layer="stairs" class="rm-s-stair" d="M1018,1157 L1037,1157"/>
+<path id="stair-chocobo-ne-4" data-layer="stairs" class="rm-s-stair" d="M1018,1162 L1037,1162"/>
+<path id="stair-chocobo-ne-5" data-layer="stairs" class="rm-s-stair" d="M1018,1167 L1037,1167"/>
+<path id="stair-chocobo-ne-6" data-layer="stairs" class="rm-s-stair" d="M1018,1172 L1037,1172"/>
+<path id="stair-chocobo-ne-7" data-layer="stairs" class="rm-s-stair" d="M1018,1178 L1037,1178"/>
+<path id="stair-chocobo-ne-8" data-layer="stairs" class="rm-s-stair" d="M1018,1183 L1037,1183"/>
+<path id="stair-chocobo-sw-1" data-layer="stairs" class="rm-s-stair" d="M883,1248 L902,1248"/>
+<path id="stair-chocobo-sw-2" data-layer="stairs" class="rm-s-stair" d="M883,1253 L902,1253"/>
+<path id="stair-chocobo-sw-3" data-layer="stairs" class="rm-s-stair" d="M883,1259 L902,1259"/>
+<path id="stair-chocobo-sw-4" data-layer="stairs" class="rm-s-stair" d="M883,1264 L902,1264"/>
+<path id="stair-chocobo-sw-5" data-layer="stairs" class="rm-s-stair" d="M883,1269 L902,1269"/>
+<path id="stair-chocobo-sw-6" data-layer="stairs" class="rm-s-stair" d="M883,1274 L902,1274"/>
+<path id="stair-chocobo-sw-7" data-layer="stairs" class="rm-s-stair" d="M883,1280 L902,1280"/>
+<path id="stair-chocobo-sw-8" data-layer="stairs" class="rm-s-stair" d="M883,1285 L902,1285"/>
+<path id="stair-chocobo-island-n-1" data-layer="stairs" class="rm-s-stair" d="M924,1158 L924,1171"/>
+<path id="stair-chocobo-island-n-2" data-layer="stairs" class="rm-s-stair" d="M929,1158 L929,1171"/>
+<path id="stair-chocobo-island-n-3" data-layer="stairs" class="rm-s-stair" d="M934,1158 L934,1171"/>
+<path id="stair-chocobo-island-n-4" data-layer="stairs" class="rm-s-stair" d="M939,1158 L939,1171"/>
+<path id="stair-chocobo-island-n-5" data-layer="stairs" class="rm-s-stair" d="M945,1158 L945,1171"/>
+<path id="stair-chocobo-island-n-6" data-layer="stairs" class="rm-s-stair" d="M950,1158 L950,1171"/>
+<path id="stair-chocobo-island-n-7" data-layer="stairs" class="rm-s-stair" d="M955,1158 L955,1171"/>
+<path id="stair-chocobo-island-n-8" data-layer="stairs" class="rm-s-stair" d="M960,1158 L960,1171"/>
+<path id="stair-chocobo-island-s-1" data-layer="stairs" class="rm-s-stair" d="M960,1261 L960,1274"/>
+<path id="stair-chocobo-island-s-2" data-layer="stairs" class="rm-s-stair" d="M965,1261 L965,1274"/>
+<path id="stair-chocobo-island-s-3" data-layer="stairs" class="rm-s-stair" d="M970,1261 L970,1274"/>
+<path id="stair-chocobo-island-s-4" data-layer="stairs" class="rm-s-stair" d="M975,1261 L975,1274"/>
+<path id="stair-chocobo-island-s-5" data-layer="stairs" class="rm-s-stair" d="M979,1261 L979,1274"/>
+<path id="stair-chocobo-island-s-6" data-layer="stairs" class="rm-s-stair" d="M984,1261 L984,1274"/>
+<path id="stair-chocobo-island-s-7" data-layer="stairs" class="rm-s-stair" d="M989,1261 L989,1274"/>
+<path id="stair-chocobo-island-s-8" data-layer="stairs" class="rm-s-stair" d="M994,1261 L994,1274"/>
+<path id="gold-alley-north" data-layer="landmarks" class="rm-f-building rm-s-building" d="M935,1171 L973,1171 L973,1202 L935,1202 Z"/>
+<path id="gold-alley-north-turret" data-layer="landmarks" class="rm-s-building" d="M960,1171 L973,1171 L973,1182 L960,1182 Z"/>
+<path id="gold-alley-south" data-layer="landmarks" class="rm-f-building rm-s-building" d="M948,1229 L986,1229 L986,1261 L948,1261 Z"/>
+<path id="gold-alley-south-lines" data-layer="landmarks" class="rm-s-building" d="M954,1229 L954,1261 M980,1229 L980,1261"/>
+<path id="gold-alley-south-top" data-layer="landmarks" class="rm-s-building" d="M961,1239 L973,1239 L973,1251 L961,1251 Z"/>
 </g>
 <g id="galeserpent-square" data-name="Galeserpent Square">
-<path id="house-gale" data-layer="landmarks" class="rm-s-building rm-f-building" d="M1229,1192 L1261,1192 L1261,1229 L1248,1229 L1248,1220 L1229,1220 Z"/>
-<path id="house-gale-dome" data-layer="landmarks" class="rm-s-detail" d="M1239,1203 L1251,1203 L1251,1215 L1239,1215 Z"/>
-<path id="stall-gale" data-layer="landmarks" class="rm-s-building" d="M1141,1176 L1153,1176 L1153,1191 L1141,1191 Z"/>
+<path id="stair-gale-nw-1" data-layer="stairs" class="rm-s-stair" d="M1148,1139 L1148,1158"/>
+<path id="stair-gale-nw-2" data-layer="stairs" class="rm-s-stair" d="M1153,1139 L1153,1158"/>
+<path id="stair-gale-nw-3" data-layer="stairs" class="rm-s-stair" d="M1158,1139 L1158,1158"/>
+<path id="stair-gale-nw-4" data-layer="stairs" class="rm-s-stair" d="M1163,1139 L1163,1158"/>
+<path id="stair-gale-nw-5" data-layer="stairs" class="rm-s-stair" d="M1169,1139 L1169,1158"/>
+<path id="stair-gale-nw-6" data-layer="stairs" class="rm-s-stair" d="M1174,1139 L1174,1158"/>
+<path id="stair-gale-nw-7" data-layer="stairs" class="rm-s-stair" d="M1179,1139 L1179,1158"/>
+<path id="stair-gale-nw-8" data-layer="stairs" class="rm-s-stair" d="M1184,1139 L1184,1158"/>
+<path id="stair-gale-se-1" data-layer="stairs" class="rm-s-stair" d="M1249,1274 L1249,1293"/>
+<path id="stair-gale-se-2" data-layer="stairs" class="rm-s-stair" d="M1254,1274 L1254,1293"/>
+<path id="stair-gale-se-3" data-layer="stairs" class="rm-s-stair" d="M1260,1274 L1260,1293"/>
+<path id="stair-gale-se-4" data-layer="stairs" class="rm-s-stair" d="M1265,1274 L1265,1293"/>
+<path id="stair-gale-se-5" data-layer="stairs" class="rm-s-stair" d="M1270,1274 L1270,1293"/>
+<path id="stair-gale-se-6" data-layer="stairs" class="rm-s-stair" d="M1275,1274 L1275,1293"/>
+<path id="stair-gale-se-7" data-layer="stairs" class="rm-s-stair" d="M1281,1274 L1281,1293"/>
+<path id="stair-gale-se-8" data-layer="stairs" class="rm-s-stair" d="M1286,1274 L1286,1293"/>
+<path id="stair-gale-tower-1" data-layer="stairs" class="rm-s-stair" d="M1261,1178 L1274,1178"/>
+<path id="stair-gale-tower-2" data-layer="stairs" class="rm-s-stair" d="M1261,1183 L1274,1183"/>
+<path id="stair-gale-tower-3" data-layer="stairs" class="rm-s-stair" d="M1261,1189 L1274,1189"/>
+<path id="stair-gale-tower-4" data-layer="stairs" class="rm-s-stair" d="M1261,1194 L1274,1194"/>
+<path id="stair-gale-tower-5" data-layer="stairs" class="rm-s-stair" d="M1261,1199 L1274,1199"/>
+<path id="stair-gale-tower-6" data-layer="stairs" class="rm-s-stair" d="M1261,1204 L1274,1204"/>
+<path id="stair-gale-tower-7" data-layer="stairs" class="rm-s-stair" d="M1261,1210 L1274,1210"/>
+<path id="stair-gale-tower-8" data-layer="stairs" class="rm-s-stair" d="M1261,1215 L1274,1215"/>
+<path id="gold-galeserpent" data-layer="landmarks" class="rm-f-building rm-s-building" d="M1229,1191 L1261,1191 L1261,1229 L1229,1229 Z"/>
+<path id="gold-galeserpent-line" data-layer="landmarks" class="rm-s-building" d="M1229,1196 L1261,1196"/>
+<path id="gold-galeserpent-top" data-layer="landmarks" class="rm-s-building" d="M1239,1206 L1251,1206 L1251,1218 L1239,1218 Z"/>
+<path id="stall-galeserpent" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1141,1176 L1153,1176 L1153,1192 L1141,1192 Z"/>
 </g>
 <g id="springserpent-square" data-name="Springserpent Square">
-<path id="channel-spring-west" data-layer="landmarks" class="rm-f-water_city" d="M885,1461 L911,1461 L911,1483 L885,1483 Z"/>
-<path id="channel-spring-south" data-layer="landmarks" class="rm-f-water_city" d="M949,1521 L971,1521 L971,1547 L949,1547 Z"/>
-<path id="fountain-spring-rim" data-layer="landmarks" class="rm-s-detail" d="M934,1457 L934,1446 L986,1446 L986,1498 L976,1498"/>
-<path id="awning-spring-west" data-layer="landmarks" class="rm-s-building rm-f-building" d="M911,1457 L941,1457 L941,1487 L911,1487 Z"/>
-<path id="awning-spring-south" data-layer="landmarks" class="rm-s-building rm-f-building" d="M945,1493 L976,1493 L976,1521 L945,1521 Z"/>
-<path id="awning-spring" data-layer="landmarks" class="rm-s-building rm-f-building" d="M941,1452 L979,1452 L979,1493 L941,1493 Z"/>
-</g>
-<g id="passages" data-name="Passages and footbridges">
+<path id="stair-spring-nw-1" data-layer="stairs" class="rm-s-stair" d="M883,1402 L902,1402"/>
+<path id="stair-spring-nw-2" data-layer="stairs" class="rm-s-stair" d="M883,1407 L902,1407"/>
+<path id="stair-spring-nw-3" data-layer="stairs" class="rm-s-stair" d="M883,1413 L902,1413"/>
+<path id="stair-spring-nw-4" data-layer="stairs" class="rm-s-stair" d="M883,1418 L902,1418"/>
+<path id="stair-spring-nw-5" data-layer="stairs" class="rm-s-stair" d="M883,1423 L902,1423"/>
+<path id="stair-spring-nw-6" data-layer="stairs" class="rm-s-stair" d="M883,1428 L902,1428"/>
+<path id="stair-spring-nw-7" data-layer="stairs" class="rm-s-stair" d="M883,1434 L902,1434"/>
+<path id="stair-spring-nw-8" data-layer="stairs" class="rm-s-stair" d="M883,1439 L902,1439"/>
+<path id="stair-spring-ne-1" data-layer="stairs" class="rm-s-stair" d="M993,1395 L993,1414"/>
+<path id="stair-spring-ne-2" data-layer="stairs" class="rm-s-stair" d="M998,1395 L998,1414"/>
+<path id="stair-spring-ne-3" data-layer="stairs" class="rm-s-stair" d="M1004,1395 L1004,1414"/>
+<path id="stair-spring-ne-4" data-layer="stairs" class="rm-s-stair" d="M1009,1395 L1009,1414"/>
+<path id="stair-spring-ne-5" data-layer="stairs" class="rm-s-stair" d="M1014,1395 L1014,1414"/>
+<path id="stair-spring-ne-6" data-layer="stairs" class="rm-s-stair" d="M1019,1395 L1019,1414"/>
+<path id="stair-spring-ne-7" data-layer="stairs" class="rm-s-stair" d="M1025,1395 L1025,1414"/>
+<path id="stair-spring-ne-8" data-layer="stairs" class="rm-s-stair" d="M1030,1395 L1030,1414"/>
+<path id="stair-spring-se-1" data-layer="stairs" class="rm-s-stair" d="M1018,1504 L1037,1504"/>
+<path id="stair-spring-se-2" data-layer="stairs" class="rm-s-stair" d="M1018,1509 L1037,1509"/>
+<path id="stair-spring-se-3" data-layer="stairs" class="rm-s-stair" d="M1018,1515 L1037,1515"/>
+<path id="stair-spring-se-4" data-layer="stairs" class="rm-s-stair" d="M1018,1520 L1037,1520"/>
+<path id="stair-spring-se-5" data-layer="stairs" class="rm-s-stair" d="M1018,1525 L1037,1525"/>
+<path id="stair-spring-se-6" data-layer="stairs" class="rm-s-stair" d="M1018,1530 L1037,1530"/>
+<path id="stair-spring-se-7" data-layer="stairs" class="rm-s-stair" d="M1018,1536 L1037,1536"/>
+<path id="stair-spring-se-8" data-layer="stairs" class="rm-s-stair" d="M1018,1541 L1037,1541"/>
+<path id="channel-spring-w" data-layer="landmarks" class="rm-f-pond" d="M885,1465 L912,1465 L912,1479 L885,1479 Z"/>
+<path id="channel-spring-s" data-layer="landmarks" class="rm-f-pond" d="M953,1520 L968,1520 L968,1547 L953,1547 Z"/>
+<path id="edge-spring-w" data-layer="landmarks" class="rm-s-water_edge" d="M883,1465 L912,1465 M883,1479 L912,1479"/>
+<path id="edge-spring-s" data-layer="landmarks" class="rm-s-water_edge" d="M953,1520 L953,1549 M968,1520 L968,1549"/>
+<path id="fountain-spring-basin" data-layer="landmarks" class="rm-s-decoration" d="M937,1447 L985,1447 L985,1497 L937,1497 Z"/>
+<path id="gold-canopy-w" data-layer="landmarks" class="rm-f-building rm-s-building" d="M912,1457 L941,1457 L941,1487 L912,1487 Z"/>
+<path id="gold-canopy-s" data-layer="landmarks" class="rm-f-building rm-s-building" d="M945,1493 L976,1493 L976,1520 L945,1520 Z"/>
+<path id="gold-canopy-main" data-layer="landmarks" class="rm-f-building rm-s-building" d="M941,1451 L979,1451 L979,1493 L941,1493 Z"/>
 </g>
 </svg>

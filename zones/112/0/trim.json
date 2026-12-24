@@ -3,195 +3,183 @@
  "trims": [
   {
    "name": "field",
-   "why": "the whole snowfield: one open floor",
+   "why": "the snow field with its ledges, crevasses, tunnels and the castle bridge: all floor is one level",
    "target": [
     {
      "source": "main",
      "level": 0
     }
    ],
+   "tracing": {
+    "waist_yalm": 2
+   },
    "ops": [
     {
      "op": "cut",
-     "above": 6,
-     "box": [
-      217.6,
-      322.5,
-      222,
-      333.4
-     ],
-     "why": "ice roof over the south-west tunnel, north part"
-    },
-    {
-     "op": "cut",
-     "above": 6,
-     "box": [
-      234,
-      298.5,
-      238,
-      309.5
-     ],
-     "why": "ice roof over the east side of the south-west loop"
-    },
-    {
-     "op": "cut",
-     "above": 6,
+     "above": 4.0,
      "box": [
       282,
-      306.5,
-      286,
-      317.5
-     ],
-     "why": "ice roof over the south tunnel"
-    },
-    {
-     "op": "cut",
-     "above": 6,
-     "box": [
-      322.5,
-      234,
-      333.5,
-      239
-     ],
-     "why": "ice roof over the east tunnel, west part"
-    },
-    {
-     "op": "cut",
-     "above": 6,
-     "box": [
-      322.5,
-      194.2,
-      333.8,
-      198
-     ],
-     "why": "ice roof over the north-east tunnel, west part"
-    },
-    {
-     "op": "cut",
-     "above": 6,
-     "box": [
-      313.5,
-      202.5,
-      318,
-      213.5
-     ],
-     "why": "ice roof over the way up to the north-east tunnel"
-    },
-    {
-     "op": "cut",
-     "above": 6,
-     "box": [
-      282,
-      162.5,
-      286,
+      162,
+      286.5,
       181.5
      ],
-     "why": "ice roof over the north tunnel"
+     "why": "rock over the north tunnel, x 284 (I-5, I-6)"
     },
     {
      "op": "cut",
-     "above": 6,
+     "above": 4.0,
+     "box": [
+      313.5,
+      202,
+      318.5,
+      213.5
+     ],
+     "why": "rock over the first piece of the north-east tunnel (J-6, J-7)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
+     "box": [
+      322,
+      193,
+      334,
+      197.8
+     ],
+     "why": "rock over the middle of the north-east tunnel (J-6)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
+     "box": [
+      329.8,
+      178,
+      334,
+      193.5
+     ],
+     "why": "rock over the north end of the north-east tunnel (J-6)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
+     "box": [
+      322,
+      233.8,
+      334,
+      238.6
+     ],
+     "why": "rock over the east tunnel (J-7)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
+     "box": [
+      329.8,
+      238,
+      333.6,
+      245.2
+     ],
+     "why": "rock over the south end of the east tunnel (J-7, J-8)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
+     "box": [
+      281.5,
+      307,
+      286.5,
+      318
+     ],
+     "why": "rock over the south tunnel (I-9, I-10)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
+     "box": [
+      217.8,
+      322.5,
+      222.2,
+      333.5
+     ],
+     "why": "rock over the first piece of the south-west tunnel (G-10)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
+     "box": [
+      210,
+      330.3,
+      218.5,
+      334.5
+     ],
+     "why": "rock over the bend of the south-west tunnel (G-10)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
+     "box": [
+      210,
+      334,
+      214.5,
+      342
+     ],
+     "why": "rock over the end of the south-west tunnel (G-10, G-11)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
+     "box": [
+      233.5,
+      299,
+      238.5,
+      309.5
+     ],
+     "why": "rock over the tunnel on the east side of the southern loop (G-9, G-10)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
+     "box": [
+      115,
+      233,
+      133.5,
+      239
+     ],
+     "why": "tower and gate of Castle Zvahl over the bridge to the Baileys (D-7)"
+    },
+    {
+     "op": "cut",
+     "above": 4.0,
      "box": [
       186.5,
       210.5,
       197.5,
-      215.6
+      213.8
      ],
-     "why": "ice roof over the way out to Uleguerand Range"
+     "why": "rock over the way to Uleguerand Range (F-7)"
     },
     {
      "op": "cut",
-     "above": 6,
-     "box": [
-      116,
-      234.2,
-      132.5,
-      237.8
-     ],
-     "why": "castle gate and tower over the way in to Castle Zvahl Baileys"
-    },
-    {
-     "op": "cut",
-     "above": 6,
+     "above": 4.0,
      "box": [
       155.5,
       204.5,
-      158.7,
-      211
+      158.5,
+      211.5
      ],
-     "why": "cliff leaning over the north end of the fissure"
+     "why": "rock over the north end of a crevasse (E-6, E-7)"
     },
     {
      "op": "cut",
-     "above": 6,
+     "above": 4.0,
      "box": [
-      163.2,
-      269,
-      166.6,
-      275.2
+      163,
+      268.5,
+      166.5,
+      275.5
      ],
-     "why": "cliff leaning over the south end of the fissure"
-    },
-    {
-     "op": "cut",
-     "above": 6,
-     "box": [
-      210.2,
-      330.6,
-      217.6,
-      333.4
-     ],
-     "why": "ice roof over the south-west tunnel, the bend"
-    },
-    {
-     "op": "cut",
-     "above": 6,
-     "box": [
-      210.2,
-      333.4,
-      213.4,
-      341.5
-     ],
-     "why": "ice roof over the south-west tunnel, south part"
-    },
-    {
-     "op": "cut",
-     "above": 6,
-     "box": [
-      330.2,
-      239,
-      333.5,
-      245.5
-     ],
-     "why": "ice roof over the east tunnel, south part"
-    },
-    {
-     "op": "cut",
-     "above": 6,
-     "box": [
-      330.2,
-      178.5,
-      333.8,
-      194.2
-     ],
-     "why": "ice roof over the north-east tunnel, north part"
-    },
-    {
-     "op": "cut",
-     "h": 24.5,
-     "box": [
-      186.9,
-      212.6,
-      188.95,
-      215.8
-     ],
-     "why": "rock lip over the mouth of the way out to Uleguerand Range, whose floor is at 20 to 22 yalms"
+     "why": "rock over the south end of a crevasse (E-8, E-9)"
     }
-   ],
-   "tracing": {
-    "waist_yalm": 2,
-    "shortest_line_yalm": 14
-   }
+   ]
   }
  ]
 }

@@ -3,6 +3,7 @@
 Run from the repo root. See tools/gatherers/README.md.
 """
 import argparse
+import json
 import logging
 import os
 import re
@@ -17,6 +18,8 @@ GATHERERS = {'zonelines': gatherers.ZONELINE_KEYS, 'travel': gatherers.TRAVEL_KE
 DEFAULT_OUT = 'addons/remapster/metadata/generated'
 LSB_OUT = 'build/gatherers-lsb'
 DEFAULT_CAPTURES = 'addons/remapster/metadata/captures'
+# The names the old addon's files misspell, by zone, spelled as in the game's own zone list. Those files stay as they are.
+NAMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zone_names.json')
 
 
 def parse_zones(text):
@@ -61,7 +64,12 @@ def check_lsb_out(repo, out):
 
 
 def zone_name(repo, zone):
-    """The zone's name: the comment on the first line of its file, else the one beside it in the list of zones."""
+    """The zone's name: ours where the addon's files misspell it (NAMES), else the comment on the first line of its file,
+    else the one beside it in the list of zones."""
+    with open(NAMES, encoding='utf-8') as fh:
+        ours = json.load(fh).get(str(zone))
+    if ours:
+        return ours
     p, m = os.path.join(repo, maps.ZONES_DIR, f'{zone}.json'), None
     if os.path.exists(p):
         with open(p, encoding='utf-8', errors='replace') as fh:

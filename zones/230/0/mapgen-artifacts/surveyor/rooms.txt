@@ -1,6 +1,6 @@
 trim: ./zones/230/0/trim.json
-rooms, lowest visible share first (95% or less is FLAG; report only). Shares are of the room's reached floor; "layers" gives each layer's targeted / visible share.
-room | box u0 v0 u1 v1 | floor h | storeys | stacked | visible | layers | top hider | over floor | markers | doors
+rooms, lowest visible share first (95% or less is FLAG; report only). Shares are of the room's reached floor; "trims" gives each trim's targeted / visible share.
+room | box u0 v0 u1 v1 | floor h | storeys | stacked | visible | trims | top hider | over floor | markers | doors
 sa326 FLAG | [131.9, 255.6, 147.0, 275.2] | 1.03 to 6.53 | 1.03-2.13 (95%) | lower, under 327 | 0.000 | - | - | min 2.27 median 4.97 (0:1118 gild_in02) | - | _6e6, _6e7
 sa327 FLAG | [130.7, 254.8, 139.5, 266.7] | 8.83 to 13.93 | 8.83-8.83 (56%) / 13.53-13.93 (38%) | upper, over 326 | 0.000 | - | - | min 2.97 median 4.97 (0:1119 gild_in01) | - | _6e6, _6e7
 sa328 FLAG | [273.6, 345.6, 286.7, 357.0] | -1.4 to 3.4 | -1.4-0.1 (97%) | - | 0.000 | - | - | min 2.61 median 7.27 (0:1133 chocobo_in) | - | _6ey
@@ -79,7 +79,7 @@ walkable.2.08751d90 | 2 | [13.05, 13.25] | [136.7, 248.0, 138.2, 250.5] | 1.5 | 
 walkable.2.dd0efeb1 | 2 | [13.05, 13.25] | [139.9, 252.2, 142.0, 253.7] | 1.4 | 0:1260 gildhouse01_p2 | 
 walkable.3.41e0dc5f | 3 | [10.55, 10.85] | [413.4, 235.2, 414.8, 235.8] | 1.0 | 0:255 house_01 | 
 
-Look at each before you mark it (a stair landing or a balcony is floor). An op to paste for `mg extract trim <map> add-op <layer>`, with the why filled in. A piece is only the part of a thing that lies over other floor; the rest may count as level 0, so widen the box to take it all. `names` or `ids` take the floor on the whole mesh, which may be a whole shop and not only its ornament: keep `h` with them.
+Look at each before you mark it (a stair landing or a balcony is floor). An op to paste for `mg extract trim <map> add-op <trim>`, with the why filled in. A piece is only the part of a thing that lies over other floor; the rest may count as level 0, so widen the box to take it all. `names` or `ids` take the floor on the whole mesh, which may be a whole shop and not only its ornament: keep `h` with them.
 walkable.1.991db3ae {"op": "notfloor", "box": [188.6, 195.0, 203.7, 201.4], "h": [12.65, 13.05], "why": ""}
 walkable.1.649a4161 {"op": "notfloor", "box": [358.2, 228.4, 364.6, 248.2], "h": [2.65, 3.05], "why": ""}
 walkable.1.c2aa2518 {"op": "notfloor", "box": [124.6, 211.0, 131.0, 224.2], "h": [8.65, 9.05], "why": ""}

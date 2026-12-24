@@ -1,4 +1,5 @@
 {
+ "units": "px",
  "labels": [
   {
    "anchor": {
@@ -9,8 +10,8 @@
    },
    "arrow": {
     "angle": 90.0,
-    "gap": -35,
-    "length": 70
+    "gap": 5,
+    "length": 36
    },
    "id": "exit.zone_line:z6r0",
    "label": {
@@ -26,7 +27,7 @@
    "link": {
     "zone": 244
    },
-   "note": "exits.json; gamemap: printed at (1024, 1450), arrow in the exit passage",
+   "note": "exits.json: the exit label compose generates (rid:z6r0>z6s5)",
    "style": "label.exit.city",
    "type": "exit"
   },
@@ -34,35 +35,40 @@
    "anchor": {
     "map": [
      1181,
-     1273
+     1268
     ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 16,
+    "length": 34
    },
    "id": "exit.residential:zmrm",
    "label": {
     "align": "left",
     "offset": [
-     346,
-     135
+     344,
+     113
     ],
     "text": {
      "key": "exit.residential"
     },
-    "valign": "middle",
-    "wrap": 260
+    "valign": "top",
+    "wrap": 230
    },
-   "note": "exits.json; gamemap: printed at (1656, 1450) with a leader to the lifts; moved up into the row above the grid line y 1472",
-   "style": "label.exit.residential",
-   "type": "exit",
    "leader": {
     "points": [
      [
-      309,
-      135
+      304,
+      134
      ]
     ],
     "shape": "straight",
     "start": "dot"
-   }
+   },
+   "note": "exits.json: the exit label compose generates (rid:zmrm)",
+   "style": "label.exit.residential",
+   "type": "exit"
   },
   {
    "id": "palace",
@@ -70,27 +76,26 @@
    "anchor": {
     "map": [
      1024,
-     585
+     588
     ]
    },
    "label": {
     "text": "Grand Duke Palace",
     "offset": [
      0,
-     -167
+     -164
     ],
-    "align": "center",
-    "valign": "middle"
+    "align": "center"
    },
-   "note": "gamemap: printed at (1022, 452); moved up off the grid line y 448"
+   "note": "gamemap: printed at (1022, 450), across a grid line; moved up between the lines"
   },
   {
    "id": "quadrangle",
-   "type": "place",
+   "type": "region",
    "anchor": {
     "map": [
-     1020,
-     1042
+     980,
+     1041
     ]
    },
    "label": {
@@ -99,36 +104,33 @@
      0,
      0
     ],
-    "align": "center",
-    "valign": "middle"
+    "align": "center"
    },
-   "note": "gamemap: printed at (1018, 1087), across walls and the grid line y 1088; moved up to the open paving just north"
+   "note": "gamemap: printed at (1032, 1087), over the walls of the lower court; moved to the street north of it, one type smaller to fit"
   },
   {
    "id": "auction-house",
    "type": "building",
    "anchor": {
     "map": [
-     800,
-     1055
+     780,
+     1050
     ]
    },
    "label": {
     "text": "Upper\nAuction House",
     "offset": [
-     -345,
-     -159
+     -530,
+     -162
     ],
-    "align": "right",
-    "wrap": 260,
-    "valign": "middle"
+    "align": "left"
    },
-   "note": "gamemap: printed at (427, 888); moved west so that it stays off the great ring",
+   "note": "gamemap: printed at (425, 888)",
    "leader": {
     "points": [
      [
-      -210,
-      -159
+      -170,
+      -144
      ]
     ],
     "shape": "straight",
@@ -136,31 +138,29 @@
    }
   },
   {
-   "id": "embassy.sandoria",
+   "id": "embassy-sandoria",
    "type": "building",
    "anchor": {
     "map": [
-     930.4,
-     1183.9
+     930,
+     1184
     ]
    },
    "label": {
     "text": "Embassy of\nSan d'Oria",
     "offset": [
-     -413.4,
-     224.1
+     -663,
+     230
     ],
-    "align": "right",
-    "wrap": 260,
-    "valign": "middle"
+    "align": "left"
    },
-   "note": "gamemap: printed at (392, 1413)",
+   "note": "gamemap: printed at (390, 1412)",
    "room": 433,
    "leader": {
     "points": [
      [
-      -365.4,
-      224.1
+      -240,
+      215
      ]
     ],
     "shape": "straight",
@@ -168,31 +168,29 @@
    }
   },
   {
-   "id": "embassy.bastok",
+   "id": "embassy-bastok",
    "type": "building",
    "anchor": {
     "map": [
-     1018,
-     1256
+     1058,
+     1274
     ]
    },
    "label": {
-    "text": "Embassy of Bastok",
+    "text": "Embassy of\nBastok",
     "offset": [
-     -446,
-     280
+     -696,
+     366
     ],
-    "align": "right",
-    "wrap": 260,
-    "valign": "middle"
+    "align": "left"
    },
-   "note": "gamemap: printed at (487, 1608), across the grid line y 1600; moved up into its row",
+   "note": "gamemap: printed at (485, 1608), across a grid line; moved down between the lines",
    "room": 431,
    "leader": {
     "points": [
      [
-      -403,
-      280
+      -411,
+      351
      ]
     ],
     "shape": "straight",
@@ -200,37 +198,34 @@
    }
   },
   {
-   "id": "embassy.windurst",
+   "id": "embassy-windurst",
    "type": "building",
    "anchor": {
     "map": [
-     1120.9,
-     1139.2
+     1134,
+     1134
     ]
    },
    "label": {
-    "text": "Embassy of Windurst",
+    "text": "Embassy of\nWindurst",
     "offset": [
-     461.1,
-     140.8
+     450,
+     138
     ],
-    "align": "left",
-    "wrap": 260,
-    "valign": "middle"
+    "align": "left"
    },
-   "note": "gamemap: printed at (1707, 1270)",
+   "note": "gamemap: printed at (1708, 1272)",
    "room": 435,
    "leader": {
     "points": [
      [
-      424.1,
-      140.8
+      406,
+      123
      ]
     ],
     "shape": "straight",
     "start": "dot"
    }
   }
- ],
- "units": "px"
+ ]
 }

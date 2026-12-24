@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>City</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="index.html">Style guide</a></nav>
+<main>
+<h1>City</h1>
+<article id="T-01">
+<p>Towns; also ships and airships, if one is ever drawn.
+</article>
+<article id="W-02">
+<img src="pics/harbour.svg" alt>
+<p>Most walls are built. Natural edges, such as a harbour's rocks or a cliff behind the houses, stay uneven.
+</article>
+<article id="W-09">
+<img src="pics/front.svg" alt>
+<p>A street wall is one long line fitted to its edge. At least half of the wall length runs straight for 8 yalms or more. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="R-02">
+<p>Shops, guilds, inns and houses are rooms, or gold shapes where the game map fills them (<a href="exits.html#R-06">R-06</a>). Halls people walk through, such as those of an airship terminal, are street. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="E-06">
+<img src="pics/exit-labels.svg" alt>
+<p>An exit to a World or Dungeon zone has a red label. An exit to another City has a dark, larger one.
+<p class="how">Red: <code>#9c4c36</code>, 42 px. Dark: <code>rm-t-exit_city: #6e4523, 48 px</code>.
+</article>
+<article id="E-07">
+<img src="pics/residential.svg" alt>
+<p>Nothing is drawn past the exit to the Residential Area. <i>(Akaden, 2026-12-18)</i> Where the game has a very shallow way there, that much may be drawn. <i>(Spalose, 2026-12-23)</i> Its walls are as thick as those they join. The exit has that name and a small arrow, both in blue, <code>#5d5477</code>; the label moves out to make room. <i>(Spalose, 2026-12-23)</i>
+<p class="how">compose draws the arrow and the walls of the way: put only its floor on <code>context</code>.
+</article>
+<article id="L-10">
+<p>A ship or airship at its quay is a landmark, drawn if the game map draws it. <i>(Spalose, 2026-12-23)</i> It is drawn on the water: its outline, and the paper colour inside, as nobody walks on it (<a href="water.html#L-01">L-01</a>, <a href="floor.html#F-05">F-05</a>).
+</article>
+<article id="N-04">
+<img src="pics/column.svg" alt>
+<p>Buildings, shops, streets and squares have the names the game map prints. Names that do not fit inside stand beside the town in tidy columns, each with a leader. The text is aligned to the side its leader comes from: to the left when the leader leads west. Labels one above the other are shifted a little sideways, so that they do not read as a paragraph. <i>(Spalose, 2026-12-23)</i>
+<p class="how"><code>"align": "left"</code> or <code>"right"</code> in the label; shift by about 12 to 24 px.
+</article>
+</main>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Rooms and exits</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="index.html">Style guide</a></nav>
+<main>
+<h1>Rooms and exits</h1>
+
+<h2>Rooms</h2>
+<article id="R-01">
+<img src="pics/entered.svg" alt>
+<p>A room is a place people enter and leave by its own door, so floor behind a door is a room. If people walk through it to get on, or the game map draws it as street, it is street: floor with walls. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="R-06">
+<img src="pics/gold.svg" alt>
+<p>A building the game map fills with gold is that gold shape, also where people go in or walk over its roof. No room, door gap or stairs show. This goes before R-01, for now. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="R-03">
+<img src="pics/room.svg" alt>
+<p>The opening is the door: there are no door symbols. <i>(Akaden, 2026-12-19)</i> A room has one outline, open at each door, as wide as the door, and nowhere else.
+<p class="how"><code>rm-s-room: #432206, 2.5 px</code> <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="R-04">
+<img src="pics/stacked.svg" alt>
+<p>Rooms one above the other each have their own outline, even where the lines cross. <i>(Akaden, 2026-12-19)</i> The lower one has solid walls like any room; only where they run under the upper room are they dashed, at three quarters of their opacity. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Upper: <code>rm-s-room: #432206, 2.5 px</code>. Lower: its whole outline as <code>rm-s-room_below</code>. compose finds the part under the upper room and dashes it, <code>#432206, 75 %, 2.5 px, dashes 5 and gaps 3</code>.
+</article>
+<article id="R-05">
+<img src="pics/counter.svg" alt>
+<p>The cartographer leaves rooms empty. The decorator adds something where it helps; counters are optional and have no shading. <i>(Akaden, 2026-12-17)</i> One that nobody can walk on is filled with the paper colour, so that people see they walk round it. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Fill: <code>rm-f-paper: #edd08e</code>. Outline: <code>rm-s-decoration: #7e522e, 2 px</code>.
+</article>
+
+<h2>Exits, passages and covered ways</h2>
+<p>An exit leads to another zone, a passage to another map of the same zone. A covered way stays on its map.
+<article id="E-01">
+<img src="pics/open.svg" alt>
+<p>The wall is open at every exit and passage, and where the floor ends at the edge of the data. Exits, stairways, ramps and passages line up on both maps, and both sides are open.
+</article>
+<article id="E-02">
+<img src="pics/way-past.svg" alt>
+<p>The way past an exit or passage is drawn as far as the game map draws it; where it draws none, a short piece of at least 32 px is enough. Its floor goes on from the map's without a seam. Its sides are the walls going on, and are dashed where rock, a building or a gate lies over the way. All of it fades out to nothing at the open end. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Draw only its floor. compose does the rest and sees in the models what lies over it; <code>data-covered="yes"</code> or <code>"no"</code> on the floor goes before that.
+</article>
+<article id="E-08">
+<img src="pics/covered.svg" alt>
+<p><b>A covered way</b>, a tunnel or passage the game map does not show openly, has the colour of the land and two thin, brown, dashed lines as its sides. <i>(Akaden and Spalose, 2026-12-23)</i> Its mouths, the two ends, are open, with no line across. It counts as floor.
+<p class="how">Floor: <code>rm-f-paper: #edd08e</code>. Sides: <code>rm-s-trail: #7e522e, 60 %, 2 px, dashes 5 and gaps 3</code>. Two such lines side by side mean a covered way and nothing else.
+</article>
+<article id="E-09">
+<img src="pics/oneway.svg" alt>
+<p>A drop or gate that works one way only has a red arrow across its edge. The tail starts on the level people come from; the head lies on the level they get to, with room around it. The arrow is bowed very slightly, as if drawn by hand, and has a soft light border. <i>(Spalose, 2026-12-23)</i>
+<p class="how">The stencil <code>rm-one-way</code>, <code>#9c2f2a</code>, on <code>decorations</code>. It points right; <code>transform="rotate(90 X Y)"</code> turns it down. X, Y is where it crosses the edge. It is the one stencil that may be turned.
+</article>
+<article id="E-10">
+<img src="pics/lift.svg" alt>
+<p>A lift is a plain platform with the label "Elevator". <i>(Spalose, 2026-12-23)</i>
+</article>
+
+<h2>Several maps of one zone</h2>
+<article id="Z-01">
+<img src="pics/same.svg" alt>
+<p>One spelling for one place, one style for one kind of thing, one drawing for one landmark. Walls, water, heights and level of detail look as if one hand drew them.
+</article>
+<article id="Z-02">
+<img src="pics/strip.svg" alt>
+<p>Floor belongs to one map. Only a strip at a passage is on both.
+</article>
+</main>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Floor and height</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="index.html">Style guide</a></nav>
+<main>
+<h1>Floor and height</h1>
+
+<h2>Floor</h2>
+<article id="F-01">
+<img src="pics/floors.svg" alt>
+<img src="pics/ground.svg" alt>
+<p>The floor colour follows the ground: one for laid floor, one for natural ground. One map can have both. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Laid: <code>rm-f-floor_built: #f1daa4</code>. Natural: <code>rm-f-floor_field: #eac883</code>.
+<p>Natural ground is darker than the bare paper: darkest along its inner edge, <code>#e3bd73</code> at the wall, fading softly over about 90 px. The land outside stays bare paper. The darker edge follows every bend of the wall line, and the land on the other side does too: no straight shape shows beside or under an uneven line. It is to look like a shallow bowl in the paper, as on the hand-drawn map of Rolanberry Fields. In caves the edge is the same, but narrower. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Use the class as it is and add no edge by hand: compose darkens the ground along natural walls. In a narrow way, a cave's tunnel for instance, the edge takes at most a quarter of the width. There is none across open mouths and exits, on laid floor or on covered ways.
+</article>
+<article id="F-02">
+<img src="pics/fountain.svg" alt>
+<p>Small floor nobody walks on is floor, as under a fountain or behind a counter. <i>(Akaden, 2026-12-15)</i> So is the floor under a planter. A fountain is drawn on top of it, as a landmark (<a href="water.html#L-01">L-01</a>). Every floor people can walk on shows.
+</article>
+<article id="F-03">
+<img src="pics/court.svg" alt>
+<p>A whole part of a map that players cannot reach is drawn too, but steps back: its lines have half their opacity, its floor stays as it is. <i>(Spalose, 2026-12-23)</i> A remark can leave it out.
+<p class="how">Draw it with the usual classes and put <code>data-unreached="1"</code> on each of its walls and rooms. compose lightens the lines.
+</article>
+<article id="F-04">
+<img src="pics/ends.svg" alt>
+<p>Where the game's data has no floor, none is drawn, except the short way past an exit or passage. Where floor begins that the game gives no map, the map ends, and that is no gap. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="F-05">
+<img src="pics/ship.svg" alt>
+<p>Not floor: carts, crates, canopy tops, roof ornaments, hilltops nobody can reach, and the decks and cabins of ships and airships that lie at a quay. Such a ship is a landmark with the paper colour inside (<a href="city.html#L-10">L-10</a>). Where the ship itself is the map, its deck is floor. <i>(Spalose, 2026-12-23; ships at a quay: Akaden, 2026-12-16 and 2026-12-20)</i>
+</article>
+<article id="F-06">
+<img src="pics/kept.svg" alt>
+<p>What the game map draws stays, such as fountains, towers, bridges and stairways that leave the zone, as long as it hides no floor people walk on. That holds for a bridge nobody reaches as well.
+</article>
+<article id="F-07">
+<img src="pics/bridge.svg" alt>
+<p>A bridge is plain floor on the upper level, with solid edges. What lies below runs on under it, its walls dashed there and solid beside it. A whole level above another is drawn the same way. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="F-08">
+<img src="pics/stairs.svg" alt>
+<p>Stairs are drawn: thin lines across the climb, at a quarter of the opacity of the walls, so that they read as stairs and not as walls. The height tone runs on under them. <i>(Spalose, 2026-12-23)</i> No flight is drawn that lies wholly inside a room or building; one that leads in or out is. <i>(Spalose, 2026-12-23)</i> A ramp, a slope without steps, is plain floor.
+<p class="how">The decorator draws them, the cartographer leaves plain floor.
+</article>
+
+<h2>Height</h2>
+<p>compose shades; the cartographer may set its three heights: the lowest, the main floor and the highest.
+<article id="H-01">
+<img src="pics/tone.svg" alt>
+<p>The floor's tone shows its height: the main floor is plain, higher floor lighter, lower floor darker. The main floor is the height with half of the walkable area above it and half below; mapgen works it out. A map with little height hardly changes colour. <i>(Akaden, 2026-12-16 and 2026-12-21)</i> Ground in the open, however low, never gets as dark as water. <i>(Spalose, 2026-12-23)</i> So low ground there keeps the plain colour. <i>(proposed, 2026-12-23)</i> On flat floor the tone is even.
+<p class="how">If a map looks off in review, its feedback can set another main floor, such as the height with the most walkable area. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="H-02">
+<img src="pics/areas.svg" alt>
+<p>In a city or dungeon, a beastmen fort in the open too, each area between walls has one flat tone, one of five shades from dark (low) to light (high). A long ramp goes from shade to shade along its length. Slopes are not lit from one side. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="H-03">
+<img src="pics/unlit.svg" alt>
+<p>No light and shadow on slopes, on any map. Slopes steep enough to matter are drawn as lines; for gradual ones see <a href="world.html#H-03">World</a>. The height tone stays. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="H-04">
+<img src="pics/stage.svg" alt>
+<p>A raise under about 1 yalm has no tone of its own. <i>(Akaden, 2026-12-17)</i> Nor has a patch under 40 square yalms. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="H-05">
+<img src="pics/dry.svg" alt>
+<p>Floor is never darker than water.
+</article>
+<article id="H-06">
+<img src="pics/drops.svg" alt>
+<p>Every drop has a soft shadow on the lower ground, along its foot. Its strength follows the height: half up to about a player's height, about 70 % at a storey, full at a high cliff, which makes the ground about 15 % darker. It fades out softly and is gone about 32 px from the line, so that narrow ways stay light. Furniture, clutter and buildings have none. It is the same in cities, dungeons and caves as in the open. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Duller than the inner edge of natural ground (<a href="floor.html#F-01">F-01</a>); it multiplies, and comes in addition to the height tone. compose draws it wherever a wall line stands on a drop, so a drop without its line has none (<a href="walls.html#W-05">W-05</a>). Add none by hand.
+</article>
+</main>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Remapster style guide</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="walls.html">Walls</a>
+<a href="floor.html">Floor and height</a>
+<a href="exits.html">Rooms and exits</a>
+<a href="water.html">Water and landmarks</a>
+<a href="labels.html">Labels</a>
+<a href="city.html">City</a>
+<a href="world.html">World</a>
+<a href="dungeon.html">Dungeon</a>
+<a href="battlefield.html">Battlefield</a>
+<a href="classes.html">Classes</a></nav>
+<main>
+<h1>Remapster style guide</h1>
+<p>How a finished map looks. <b>px</b> are those of the finished map, 2048 px wide. A <b>yalm</b> is the game's unit of distance. <b>The game map</b> is the map the game itself shows, <b>the data</b> its own 3D shapes and names. A <b>class</b> is a named style; its values stand behind it. The <b>cartographer</b> draws walls and floors, the <b>decorator</b> the rest, and the program <b>compose</b> puts the map together.
+<p>Every rule has an id, such as W-05. One id on several pages is one rule in parts. Every map has a type, city, world, dungeon or battlefield; where that page differs from the others, it counts. <b>A name and a date</b>: that editor decided what stands before it, back to the last mark. <b>Proposed</b>: not decided yet. <b>No mark</b>: how the maps have been drawn so far. <b>Under discussion</b>: it holds as written until the editors decide. All count the same while you draw or review.
+<img src="pics/anatomy.svg" alt>
+
+<h2>The aim</h2>
+<article id="M-01">
+<img src="pics/aim.svg" alt>
+<p>A map is the game map made better: its composition and hand-drawn look, with true shapes, and with the floor it leaves out. <i>(Akaden, 2026-12-15)</i>
+<p class="check">Does a player who knows the game map find their way at once, and see more?
+</article>
+<article id="M-02">
+<img src="pics/strokes.svg" alt>
+<p>It looks drawn by hand, not like a scan or a technical drawing. <i>(Akaden, 2026-12-15)</i> Simple shapes with few points, on whole px. <i>(Akaden, 2026-12-17)</i> Lines that meet share an end point.
+</article>
+<article id="M-03">
+<img src="pics/place.svg" alt>
+<p>Shape and position are those of the game's data. What is shown, what is stressed and how it is drawn come from the game map. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="M-04">
+<img src="pics/colours.svg" alt>
+<p>The map is nearly one colour: ochre and brown. Only water, ponds, farms and gold buildings add another; snow and sand stay ochre, and so does lava. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Paper <code>rm-f-paper: #edd08e</code>, ink <code>rm-f-ink: #432206</code>, farms and grass <code>rm-f-vegetation: #8dae7a, 50 %</code>.
+</article>
+<article id="M-05">
+<p>Colours, widths and dashes come from the classes in <code>tokens.css</code>.
+</article>
+<article id="M-06">
+<img src="pics/north.svg" alt>
+<p>North is up.
+</article>
+</main>

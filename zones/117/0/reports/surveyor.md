@@ -1,26 +1,22 @@
-# Surveyor's report: Tahrongi Canyon, 117/0, r0
+# Surveyor's report, 117/0 Tahrongi Canyon, r0
 
-## The trim
+**One trim, `canyon`.** The map has one level and no rooms. Nothing walkable lies over other walkable floor that players reach, so one trim shows it all.
 
-One trim, `canyon`. The map has one level of floor and is mostly open to the sky.
-It passed the cover with nothing removed (98.85%). Three things still hid real floor, so I cut them 3 yalms over the ground:
+What it removes, in seven cuts by box:
 
-- **The tunnel to the Maze of Shakrami**, north-east: its rock roof hid the whole way to the exit.
-- **A small tunnel at the west end**: the same. It ends blind, and the game map does not draw it.
-- **The Crag of Mea**: its body overhangs floor people walk on. What stays is where it stands on the ground.
+- The roof of the tunnel to the Maze of Shakrami (345-360, 135-150).
+- The roof of a second tunnel in the west (154-167, 169-177). The data gives no exit there.
+- The overhanging edge and corners of the Crag of Mea, in five boxes. They hid about 150 square map units of ground people walk on (F-06). The body, foot, northern spine and three pavilions stay.
 
-The cover is now 99.87%, and "Floor no picture shows" is empty. What is still hidden is small: ground under trees and rocks.
-Each tunnel has two boxes, and the crag has two, so that the cuts take as little of the cliffs beside them as possible.
+**Cover:** passes, 99.7 % of the floor visible (98.9 % with nothing removed). No patch is left under "Floor no picture shows". The rest is under the foot of the Crag, the pavilions and a few rocks and plants.
 
-The settings for wall lines are the defaults; I tried no others.
+**Tried and dropped:** a trim of its own for the ground under the Crag (893 wall lines, mostly stray, and a hill cut open), and dropping the edge pieces of the Crag as objects (they carry ground with them, cover 95.6 %).
 
-## Remarks and findings
+**Remarks and findings:** no feedback. F001 and F002 are from an earlier run and withdrawn; both are for the decorator.
 
-None this round.
+**Unsure of**
 
-## Unsure
-
-- The crag: its shape from above is no longer in the pictures. The drawing should take it from the game map.
-- The west tunnel: the data lists no exit there, and I do not know what it is for.
-- The cuts leave a rectangular bite in the cliff at each tunnel mouth. A `cut` takes only boxes, so I could not follow the rock.
-- Some wall lines run along the road in the middle. I did not check whether there is a drop beside it.
+- The Crag's outline: the picture shows its foot, smaller than the shape seen from above. The game map draws it as a picture from the side, so the decorator has to choose.
+- The cuts at both tunnel mouths also take the cliff beside them and leave straight-edged white gaps. They are no walls.
+- What the west tunnel is for. It looks like a dead end with a small chamber.
+- The wall lines along the road: ledges or only steep slopes. The tracing settings are the defaults; I tried no others.

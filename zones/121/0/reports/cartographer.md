@@ -1,22 +1,29 @@
-# Cartographer's report, 121/0, r1
+# The Sanctuary of Zi'Tah (121/0), cartographer, r1
 
-## This round
-- F002: the five narrow ways that looked shut are about 10 px wide now.
-- F003: the pits at (656, 1039) and (912, 1040) are bays of the wall, with a clear strip for the path.
-- F001: ledge-1 stands clear of the wall at (754, 652).
-- The brief changed only by my own handoff notes.
+A new drawing from the walkable floor and the traced wall lines. There was no feedback.
 
-## What I drew
-- The floor is the walkable floor of the data, smoothed, on natural ground. I looked over its whole edge beside the heights, the traced lines and the game map. The edge is the foot of the forest banks, and the walls follow it by script from that floor, open at the five exits.
-- The traced lines had many gaps. I joined them into long walls, one to a stretch, so each wall carries the id of one traced line and the other ids along it are gone.
-- The low banks of the northern arm have an outer wall and an inner ledge.
-- Two crystal pits and three free-standing trunks are holes with a wall round them; the other two pits are bays of the wall. The outpost is a small built square.
+**Round r1.** F010 is fixed: ledge-3 is the bank between the junction and the way from Dragon's Aery, which r0 drew as level floor. That exit is now cut off from the rest of the map, as in the data. The pit beside it gives way by about 2 px. Nothing else changed.
 
-## Moved or left out on purpose
-- Narrow ways are widened to about 10 px. Three of them are drawn on through a small pool.
-- The high banks, small rocks, fallen trunks and roots are left out.
+**Drawn.** One floor for the whole forest, its natural walls, two ledges in the northern arm, one at the way from Dragon's Aery, the outline of the guard house, and a short way past each of the five exits. `svgq reach` reaches four exits; the one to Dragon's Aery is cut off by the bank.
 
-## Unsure
-- Whether people can climb from the path to the way to Dragon's Aery. The step measures about 1.1 yalms, and I left the ledge open there.
-- Whether the three blind tunnels ever lead anywhere. They look like the ways to the exits but have no zone line.
-- Whether the inner ledges of the northern arm help a player, or whether the outer wall alone reads better.
+**How.** The walls follow the edge of the walkable floor; roots and small nooks are left out. Walls keep the id of the traced line they run along where there is one; a few merge several traced lines under one id.
+
+**Kept from earlier runs.**
+- F001: floor shows between ledge-1 and the outer wall.
+- F002: narrow ways are widened to about 10 px, 8 px at the tightest.
+- F003: the crystal pits are bays of the wall, with a clear way past each.
+
+**Moved or left out on purpose.**
+- The walls of narrow ways lie up to 3 px outside the data's floor.
+- The raised banks nobody reaches are land, not floor, as on the game map. The brief suggests drawing them as floor.
+- The three small pools in narrow ways are drawn as floor.
+- The low fences of the outpost are left out.
+- The way past three exits (Dragon's Aery, The Boyahda Tree twice) runs straight; the data turns a corner there.
+
+**Unsure.**
+- Whether players drop down the bank at ledge-3 in the game, from the Dragon's Aery side.
+- Whether the raised banks should be floor after all.
+- Three ways end open where the data ends, at (1052, 904), (1341, 1032) and (733, 1272). They could be dead ends to close.
+- Whether the two ledges in the northern arm are wanted; the game map has one line on each side.
+
+**Checks.** `svgq lint` names seven loose ends: the six at the three open ways and the end of ledge-2. `svgq reach` names the inside of the guard house as an island and the exit to Dragon's Aery as cut off. All are meant. `svgq finish` still lists many drops without a line; the ones I looked at are roots, pit sides and the soft banks beside the walls. I did not check each one.

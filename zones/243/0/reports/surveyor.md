@@ -1,24 +1,24 @@
-# Ru'Lude Gardens, 243/0: notes on the trim
+# Ru'Lude Gardens, 243/0: surveyor, round r0
 
-No notes from people and no open findings in this round.
+The map has two trims. The cover passes: plaza 99.4%, below 98.0%, all floor 98.1%.
 
-## Layers
+## The trims
 
-- **gardens**: the plaza, the quadrangle, the auction house, and the palace's ground floor with rooms 438 to 441. This is what the game's map draws.
-- **gallery**: the palace's upper floor. It lies over the ground floor of the hall, so it needs its own picture.
-- **embassies**: the lower level: the quadrangle, the three embassies (rooms 431 to 436) with their back passages under the paving, and the underpass to the Mog House lifts.
+- **plaza**: the plaza and its courts, the audience hall's upper floor and the palace, as the game map draws them. Everything more than 3 yalms over the floor is cut.
+- **below**: what lies under those floors. These are the six embassy rooms (431 to 436) with their back passages, 9 yalms under the plaza, and the hall's lower floor under its gallery. The plaza is cut away over the rooms.
 
-## What is not counted as floor
+In both trims:
 
-- Strips behind the counters of rooms 431, 433 and 435 (118 square map units in all). The walkable data has them on the black stand-in boxes (`dammy_..`); the rooms' models have nothing there.
-- The tops of the three gate arches (26) and the beams of the three small gates (10).
+- The outer ring, the arc and the free-standing platforms are kept whole. The game map draws them, and there is no floor under them.
+- Trees and shrubs are dropped, so that the planted beds show.
+- The black boxes round the rooms are dropped. They hid the rooms' floors.
 
-Marking the stand-in boxes by name was tried and taken back: it took the real room floors out of the count as well (887).
+## Remarks and findings
 
-The embassies target takes in the quadrangle. With only the rooms, passages and underpass the layer showed 97.4%, under the gate: the stand-in boxes leave a thin empty rim round each room, which no trim can fill. The quadrangle is on the same level and shows in the layer, so it belongs there, but it also lifts the share to 98.4%.
+There were no remarks and no open findings. The findings in the folder are about an older drawing.
 
 ## Unsure
 
-- The strips behind the counters: taken as no floor from the data and the picture, not checked in the game.
-- The tracer gives lines for the embassy rooms in gardens and gallery. `city_deepest_line_yalm` 5 took away only 7 of 207 lines in gardens, so the default stays.
-- Whether the gallery should be a picture of its own or an inset is for the later roles.
+- Beside rooms 431, 433 and 435 the data has three strips of floor (about 108 square map units together) that no trim shows. Their only floor was the black boxes, and they lie outside the rooms' walls. I take them for no floor, though the data says players reach them. They are why below passes only narrowly.
+- The oval ring round the hall has gaps at the north and south, where it passes over the way. The game map draws it whole.
+- Rooms 431 and 433 show 94% of their floor. The low arch of the entrance hides most of the rest.

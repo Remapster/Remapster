@@ -1,27 +1,34 @@
-# Windurst Walls, map 1: round 1
+# Windurst Walls 239/0, round r1
 
-There were no notes and no findings.
+## This round
+- F013: the low way under the north-east bridge is drawn, so the sunk court and the canal passage join the streets. In r0 I had taken this dark ground for water.
+- F014: the hook in the north-west shore is gone.
+- `svgq reach` still counts the court as an island: it takes the bridge's solid edges for walls across the way below.
 
-- Islands: the floor runs to the water. The outer line is the island's foot, the inner lines are the banks the game's map draws, placed on the texture and height maps.
-- Left out on purpose: the forest ground, the traced rims between bank and water, boulders and garden mounds, the frames in the water, everything past the residential exit.
-- Added to what the game's map shows: the passage to Toraimarai Canal, the tower's entrance corridor, two islets in the south lake, the ground under the north-east bridge, the manor terraces.
-- The game's map shows two islets north-east of the hero's house. The data has no ground there, so they are not drawn.
-- Bridges are floor-L0, except the ends that pass over ground (north-east bridge and tower bridge), which are floor-L1 with the shore under them in walls-hidden.
+## The drawing as a whole
 
-## Unsure
+Drawn in r0 from the traced lines, the height map and the game map.
 
-- Whether players can get onto the forest ground. If they can, it needs floor.
-- Whether the low bank lines are all real barriers. Some are only 1 to 2 yalms high; I kept those the game's map draws.
-- The two round chambers beside the residential gate: drawn as closed ovals like the game's map.
-- The grass mound in Yoran-Oran's garden (about 1.4 yalms) has no line.
-- Door _6n5 is inside Shantotto's house and touches no outline.
+- Isles: the shore, and inside it the ledges of about 1 yalm and more that the game map stresses, placed by the height map.
+- Bridges are laid floor with straight edges. The tower bridge and the north-east bridge are on the upper level; the lines under them are on `walls-hidden`.
+- Manors and consulate: no outlines (R-06). Their empty room groups are gone.
+- Passage to Toraimarai Canal: a covered way (E-08), which the game map leaves out.
+- Roads to Windurst Waters and Windurst Woods go on past their exits in `context`. Nothing is drawn past the residential exit.
 
-# Round 2
+## Fixed in earlier runs
+- F002: the manors have no outline now, by R-06. The handoff names the three back corners for the gold.
+- F006: `wall-tbfd6f` runs on to Yoran-Oran's manor.
+- F009: `wall-tdb4e6` ends at Shantotto's bay, at (1460, 939).
+- F011: the mound is a closed line of its own, with the way south of it open.
+- F012: the south islets have the thin shore line.
 
-All five findings are fixed; `replies.json` has the details.
+## Left out on purpose
+- Floor in the wood outside the lakes, the trees and boulders, the roots and piers of Heavens Tower.
+- The low inner lip of the plaza's south bank; the shore line stands for both.
+- The tower's inner wall is a plain circle; two bays up to 3 yalms deep are left out.
 
-- F002: rooms 401, 402 and 404 reach their back corners. The terrace lines behind them follow.
-- F006: the bank by Yoran-Oran's manor runs up to the house.
-- F011: the mound by the south-east bridge is an island of its own, with the way south of it open.
-- F009: the bank ends on the bay of Shantotto's house.
-- F012: the two south islets have the thin shore line.
+## Unsure of
+- The lake shores have the full natural line (S-04), though nobody walks there. The islets keep the thin one (F012).
+- The two north-east islets are on the game map only.
+- Several ledges end in the open where the game map closes them on a bridge.
+- The checks still list loose ends, islands and drops. The ends are explained in the handoff; the islands are banks and hills behind ledges; the tallest drops are the manors' walls. I did not look at each of the several hundred low ones.

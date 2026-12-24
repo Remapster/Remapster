@@ -5,53 +5,34 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.feedback.json": "8ea7a5b60bcb45438890a536fa8dc194523064dd",
-    "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5",
-    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+    "drawing.svg": "72dcf4668b5a07c0a1b64abfffecee2090c7948b",
+    "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
     "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
-    "trim.json": "6a52377e0e5650f8cdeacca3aec481707e2efb95",
-    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+    "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+    "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+    "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-22",
-   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
-   "inputs": {
-    "decorator.feedback.json": "8ea7a5b60bcb45438890a536fa8dc194523064dd",
-    "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b",
-    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
-    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
-    "trim.json": "6a52377e0e5650f8cdeacca3aec481707e2efb95",
-    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "firewater-label",
-   "text": "Firewater Circle is printed over the fountain and grid line y=960 on the game's map. No strip of the plaza holds the name with clear floor round it, so it stands on the wide floor just east, with a leader into the plaza.",
+   "id": "auction-gold",
+   "text": "The game map fills the whole auction house with gold. Remark auction-counter asks for a counter with the hall behind it, so the gold covers only the solid back and the two ends, and the hall from x 606 to the counter stays open floor.",
    "applies_to": {
     "box": [
-     866,
-     908,
-     1180,
-     948
+     550,
+     947,
+     704,
+     1152
     ]
    },
    "for": [
@@ -59,17 +40,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "auction-hall-not-gold",
-   "text": "The game's map fills the auction house gold up to about x 662. Notes auction-hall and auction-counter ask for the hall behind the counter as floor and for the counter, so gold covers only the closed body and its two wings, and the counter is the curved gold bar at x 637 to 655.",
+   "id": "sea-north",
+   "text": "The game map stops the northern water near y 448. It is drawn on to the north edge of the map (S-05), with the western cliff continued from the texture map (S-04). In the east it ends near x 1240 as on the game map, which shows plain ground there; water.webp marks only empty space, with no coast.",
    "applies_to": {
     "box": [
-     556,
-     954,
-     668,
-     1144
+     685,
+     0,
+     1244,
+     700
     ]
    },
    "for": [
@@ -77,17 +58,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "two-residential-labels",
-   "text": "The game's map prints Residential Area once, at (1772, 838), for both streets. The two exits each keep a label here, by their arrows.",
+   "id": "water-flag-north",
+   "text": "water.webp marks no water in the box north of the plaza, though the texture map shows the same dark water there and the game map colours it. It is drawn as water.",
    "applies_to": {
     "box": [
-     1240,
-     700,
-     1640,
-     960
+     800,
+     64,
+     1184,
+     525
     ]
    },
    "for": [
@@ -95,17 +76,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "brunhilde-leader",
-   "text": "Brunhilde's leader drops from ground floor room 276 across the round upper room 286 of the same shop, because that room lies between the front room and the river; the game's map takes the same line down.",
+   "id": "labels-off-water",
+   "text": "The game map prints Kulatz Bridge, Galkan Bridge, Carmelide's Jewelry and Goldsmiths' Guild over water. By N-03 they are moved: the bridges' names along the bridges, the two shops' names to the land north of Gold Street.",
    "applies_to": {
     "box": [
-     700,
-     1290,
-     730,
-     1370
+     400,
+     960,
+     1880,
+     1500
     ]
    },
    "for": [
@@ -113,80 +94,62 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "port-bastok-road-long",
-   "text": "The context road to Port Bastok (floor-2) is drawn north to y 128 and does not fade in the preview. The data's floor ends at y 499 and the game's map fades the road out at about y 440. It should be cut there. The Port Bastok arrow stands at the game map's place, on this road.",
+   "id": "exit-labels-empty",
+   "text": "labels.json arrived empty, without the six exit labels. They were taken over from exits.json with their ids and links.",
    "applies_to": {
     "box": [
-     915,
-     128,
-     980,
-     492
+     180,
+     320,
+     1700,
+     1730
     ]
    },
    "for": [
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "chimney-feet-floor",
-   "text": "The floor fill runs into the feet of the two south chimneys of the Metalworks, below y 922. They are solid; the decor covers them with the building's colour.",
+   "id": "towers-east",
+   "text": "The texture map shows four round towers near (1260,656), (1317,648), (1291,690) and (1260,700). The game map draws none of them, so they are left out.",
    "applies_to": {
     "box": [
-     672,
-     918,
-     788,
-     946
+     1245,
+     610,
+     1355,
+     715
     ]
    },
    "for": [
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "decorator.feedback.json": "8ea7a5b60bcb45438890a536fa8dc194523064dd",
-    "drawing.svg": "1cbb9ba8ad377123185dcd524d2dd17a6a6081c5",
-    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
+    "drawing.svg": "72dcf4668b5a07c0a1b64abfffecee2090c7948b",
+    "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
     "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
-    "trim.json": "6a52377e0e5650f8cdeacca3aec481707e2efb95",
-    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
+    "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+    "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+    "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
    },
    "outputs": {
-    "decor.svg": "379428c9077e573f97cb37c29c8584ac2f7dd615",
-    "labels.json": "34bf029246601989f1980ec98ef7cdba92dbd0b9"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
-   "inputs": {
-    "decorator.feedback.json": "8ea7a5b60bcb45438890a536fa8dc194523064dd",
-    "drawing.svg": "5dea541583ff489359c754927a34fd9257d0fd3b",
-    "edges.geojson": "d2eea683ce774c9cb5473ed75535bff1623e2631",
-    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
-    "frame.json": "4ee45b89381759eb6a67552564019b06c49810d4",
-    "trim.json": "6a52377e0e5650f8cdeacca3aec481707e2efb95",
-    "walkable.geojson": "c2e1db5bef2990efc0fd75ce1a3c3ae5fe3b3977"
-   },
-   "outputs": {
-    "decor.svg": "a64be78ac5118d66acae7071b313fe76b55b8dc1",
-    "labels.json": "61ab228dd3368c9d0adea686adbf4064af915403"
+    "decor.svg": "029bcbabfe3a82c692e059088cfa5e0b6f54fa23",
+    "labels.json": "c76a7a0b9ac9f41ae1c017c840d1ea103896c2cb"
    }
   }
  ]

@@ -1,32 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
 <defs><style id="rm-tokens">
-.rm-s-wall{fill:none;stroke:#432206;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rm-s-building{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
 .rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.rm-s-grid{fill:none;stroke:#ae8259;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:7 5}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:7 5}
 .rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
 .rm-f-paper{fill:#edd08e}
 .rm-f-floor_built{fill:#f1daa4}
-.rm-f-floor_field{fill:#f0d396}
-.rm-f-edge_glow{fill:#926332;fill-opacity:0.8}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
 .rm-f-ink{fill:#432206}
 .rm-f-ink_deco{fill:#7e522e}
 .rm-f-water{fill:#8f8c62;fill-opacity:0.5}
-.rm-f-water_city{fill:#8f8c62;fill-opacity:0.35}
 .rm-f-water_line{fill:#5f6a4c}
 .rm-f-pond{fill:#879a52;fill-opacity:0.5}
 .rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
 .rm-f-tree{fill:#805c2e;fill-opacity:0.85}
 .rm-f-palm{fill:#4e2208}
 .rm-f-canopy{fill:#d1ac64}
-.rm-f-mountain_wash{fill:#856438;fill-opacity:0.5}
 .rm-f-rock{fill:#c9ad7c}
 .rm-f-building{fill:#e8c058}
 .rm-f-snow{fill:#f6ecd4}
@@ -34,6 +36,7 @@
 .rm-f-lava{fill:#b5482a;fill-opacity:0.7}
 .rm-f-crystal{fill:#a9bcc4}
 .rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
 .rm-f-compass{fill:#895d2c}
 .rm-f-compass_light{fill:#c9a46a}
 .rm-f-label{fill:#6e4523}
@@ -41,21 +44,20 @@
 .rm-f-label_exit_field{fill:#9c4c36}
 .rm-f-label_residential{fill:#5d5477}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
-.rm-c-floor_field{stroke:#f0d396}
-.rm-c-edge_glow{stroke:#926332}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
 .rm-c-ink{stroke:#432206}
 .rm-c-ink_deco{stroke:#7e522e}
 .rm-c-water{stroke:#8f8c62}
-.rm-c-water_city{stroke:#8f8c62}
 .rm-c-water_line{stroke:#5f6a4c}
 .rm-c-pond{stroke:#879a52}
 .rm-c-vegetation{stroke:#8dae7a}
 .rm-c-tree{stroke:#805c2e}
 .rm-c-palm{stroke:#4e2208}
 .rm-c-canopy{stroke:#d1ac64}
-.rm-c-mountain_wash{stroke:#856438}
 .rm-c-rock{stroke:#c9ad7c}
 .rm-c-building{stroke:#e8c058}
 .rm-c-snow{stroke:#f6ecd4}
@@ -63,6 +65,7 @@
 .rm-c-lava{stroke:#b5482a}
 .rm-c-crystal{stroke:#a9bcc4}
 .rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
 .rm-c-compass{stroke:#895d2c}
 .rm-c-compass_light{stroke:#c9a46a}
 .rm-c-label{stroke:#6e4523}
@@ -70,53 +73,52 @@
 .rm-c-label_exit_field{stroke:#9c4c36}
 .rm-c-label_residential{stroke:#5d5477}
 .rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
 </style></defs>
-<g id="glacier-floor" data-name="Beaucidine Glacier">
+<g id="glacier" data-name="Beaucidine Glacier">
+<path id="pond.north" data-layer="water" class="rm-f-pond" d="M1223,844 L1225,838 L1229,835 L1233,838 L1237,838 L1242,842 L1240,854 L1237,858 L1227,858 L1223,850 Z"/>
+<path id="pond.middle" data-layer="water" class="rm-f-pond" d="M1031,1100 L1033,1094 L1037,1091 L1041,1094 L1045,1094 L1050,1098 L1048,1110 L1045,1114 L1035,1114 L1031,1106 Z"/>
+<path id="pond.south" data-layer="water" class="rm-f-pond" d="M935,1324 L937,1318 L941,1315 L945,1318 L949,1318 L954,1322 L952,1334 L949,1338 L939,1338 L935,1330 Z"/>
 </g>
-<g id="xarcabard-road" data-name="Road to Xarcabard">
+<g id="way-xarcabard" data-name="Way to Xarcabard">
 </g>
-<g id="ranguemont-tunnel" data-name="Tunnel to Ranguemont Pass">
+<g id="way-ranguemont" data-name="Way to Ranguemont Pass">
 </g>
-<g id="batallia-tunnel" data-name="Tunnel to Batallia Downs">
+<g id="way-batallia" data-name="Way to Batallia Downs">
 </g>
 <g id="feiyin-gate" data-name="Gate of Fei'Yin">
-<path id="gate-fang-west" data-layer="landmarks" class="rm-s-building" d="M1225,595 L1230,601 L1225,608 L1220,601Z"/>
-<path id="gate-fang-east" data-layer="landmarks" class="rm-s-building" d="M1271,595 L1276,601 L1271,608 L1266,601Z"/>
 </g>
-<g id="southern-canyon" data-name="Southern Canyons">
-<path id="water.pit-south" data-layer="water" class="rm-f-water" d="M934,1325 L938,1331 L938,1335 L942,1338 L947,1337 L955,1327 L952,1321 L949,1318 L937,1321Z"/>
+<g id="coast" data-name="Coast">
+<path id="water.sea" data-layer="water" class="rm-f-water" d="M1840,0 L1730,190 L1600,390 L1502,522 L1482,552 L1465,570 L1461,590 L1447,625 L1427,660 L1419,710 L1410,740 L1407,770 L1393,790 L1392,827 L1396,858 L1388,864 L1390,878 L1386,886 L1387,899 L1381,906 L1366,910 L1358,917 L1354,938 L1355,960 L1353,983 L1356,1005 L1353,1015 L1353,1027 L1347,1033 L1330,1038 L1325,1045 L1322,1055 L1322,1065 L1324,1069 L1321,1078 L1321,1086 L1327,1102 L1332,1107 L1347,1111 L1352,1114 L1356,1133 L1353,1148 L1357,1163 L1366,1171 L1379,1175 L1384,1178 L1386,1182 L1385,1193 L1385,1193 L1388,1212 L1387,1235 L1388,1250 L1392,1260 L1400,1267 L1413,1270 L1419,1278 L1422,1294 L1418,1303 L1418,1314 L1413,1322 L1397,1327 L1389,1335 L1386,1344 L1396,1362 L1415,1385 L1428,1410 L1439,1436 L1446,1456 L1480,1560 L1530,1760 L1560,2048 L2048,2048 L2048,0 Z"/>
 </g>
-<g id="eastern-shore" data-name="Eastern Shore">
-<path id="water.sea" data-layer="water" class="rm-f-water" d="M1464.0,578.0 L1460.0,598.0 L1436.0,642.0 L1428.0,668.0 L1424.0,694.0 L1416.0,722.0 L1408.0,768.0 L1402.0,778.0 L1398.0,806.0 L1399.0,838.0 L1392.0,866.0 L1392.0,900.0 L1387.0,900.0 L1382.0,906.0 L1365.0,911.0 L1357.0,919.0 L1355.0,926.0 L1355.0,938.0 L1357.0,947.0 L1355.0,954.0 L1357.0,975.0 L1355.8,979.8 L1354.2,978.9 L1351.8,978.6 L1350.7,982.8 L1350.8,984.4 L1351.3,984.7 L1352.2,998.3 L1354.2,1005.1 L1351.2,1014.8 L1351.6,1024.9 L1351.2,1026.3 L1346.9,1031.5 L1330.1,1037.4 L1323.5,1044.0 L1320.2,1054.8 L1320.2,1063.2 L1322.2,1069.1 L1319.2,1079.0 L1319.3,1085.4 L1325.7,1103.2 L1334.2,1109.6 L1346.3,1112.7 L1350.4,1115.1 L1351.7,1118.2 L1351.7,1121.3 L1354.3,1133.2 L1351.2,1142.6 L1351.2,1148.2 L1355.5,1164.0 L1365.0,1172.5 L1378.3,1176.7 L1382.6,1179.3 L1384.2,1182.4 L1383.7,1197.2 L1386.2,1197.1 L1388.0,1196.1 L1388.0,1254.0 L1391.0,1260.0 L1399.0,1267.0 L1410.0,1268.0 L1417.0,1272.0 L1420.0,1277.0 L1420.0,1287.0 L1423.0,1293.0 L1419.0,1302.0 L1419.0,1317.0 L1415.0,1320.0 L1420.0,1372.0 L1448.0,1456.0 L1976.0,1456.0 L1976.0,520.0 L1500.0,520.0 L1486.0,536.0 L1475.0,560.0Z"/>
-<path id="coast-1" data-layer="decorations" class="rm-s-decoration" d="M1500,520 L1486,536 L1475,560 L1464,578 L1460,598 L1436,642 L1428,668 L1424,694 L1416,722 L1411,752 L1408,768 L1402,778 L1398,806 L1399,838 L1392,866 L1392,900 L1387,900 L1382,906 L1365,911 L1357,919 L1355,926 L1355,938 L1357,947 L1355,954 L1357,975 L1353,983"/>
-<path id="coast-2" data-layer="decorations" class="rm-s-decoration" d="M1386,1193 L1388,1197 L1388,1254 L1391,1260 L1399,1267 L1410,1268 L1417,1272 L1420,1277 L1420,1287 L1423,1293 L1419,1302 L1419,1317 L1415,1320 L1420,1372 L1448,1456"/>
-<path id="water.pit-north" data-layer="water" class="rm-f-water" d="M1222,845 L1226,851 L1226,855 L1230,858 L1235,857 L1243,847 L1240,841 L1237,838 L1225,841Z"/>
+<g id="tower-northwest" data-name="Tower northwest">
+<path id="stair.northwest-1" data-layer="stairs" class="rm-s-stair" d="M749,911 L755,911"/>
+<path id="stair.northwest-2" data-layer="stairs" class="rm-s-stair" d="M749,907 L755,907"/>
+<path id="buttress.northwest" data-layer="landmarks" class="rm-s-building" d="M761,907 L764,905 M761,917 L764,919 M743,917 L740,919 M743,907 L740,905"/>
 </g>
-<g id="feiyin-basin" data-name="Fei'Yin Basin">
+<g id="tower-north" data-name="Tower north">
+<path id="stair.north-1" data-layer="stairs" class="rm-s-stair" d="M1101,911 L1107,911"/>
+<path id="stair.north-2" data-layer="stairs" class="rm-s-stair" d="M1101,907 L1107,907"/>
+<path id="buttress.north" data-layer="landmarks" class="rm-s-building" d="M1113,907 L1116,905 M1113,917 L1116,919 M1095,917 L1092,919 M1095,907 L1092,905"/>
 </g>
-<g id="central-terraces" data-name="Central Terraces">
-<path id="water.pit-middle" data-layer="water" class="rm-f-water" d="M1030,1101 L1034,1107 L1034,1111 L1038,1114 L1043,1113 L1051,1103 L1048,1097 L1045,1094 L1033,1097Z"/>
+<g id="tower-middle" data-name="Tower middle">
+<path id="stair.middle-1" data-layer="stairs" class="rm-s-stair" d="M1005,1071 L1011,1071"/>
+<path id="stair.middle-2" data-layer="stairs" class="rm-s-stair" d="M1005,1067 L1011,1067"/>
+<path id="buttress.middle" data-layer="landmarks" class="rm-s-building" d="M1017,1067 L1020,1065 M1017,1077 L1020,1079 M999,1077 L996,1079 M999,1067 L996,1065"/>
 </g>
-<g id="western-heights" data-name="Western Heights">
+<g id="tower-southwest" data-name="Tower southwest">
+<path id="stair.southwest-1" data-layer="stairs" class="rm-s-stair" d="M879,1197 L879,1203"/>
+<path id="stair.southwest-2" data-layer="stairs" class="rm-s-stair" d="M875,1197 L875,1203"/>
+<path id="buttress.southwest" data-layer="landmarks" class="rm-s-building" d="M875,1191 L873,1188 M885,1191 L887,1188 M885,1209 L887,1212 M875,1209 L873,1212"/>
 </g>
-<g id="ranguemont-road" data-name="Road to Ranguemont Pass">
+<g id="tower-east" data-name="Tower east">
+<path id="stair.east-1" data-layer="stairs" class="rm-s-stair" d="M1231,1037 L1231,1043"/>
+<path id="stair.east-2" data-layer="stairs" class="rm-s-stair" d="M1227,1037 L1227,1043"/>
+<path id="buttress.east" data-layer="landmarks" class="rm-s-building" d="M1227,1031 L1225,1028 M1237,1031 L1239,1028 M1237,1049 L1239,1052 M1227,1049 L1225,1052"/>
 </g>
-<g id="psoxja-tower-west" data-name="Pso'Xja Tower, west">
-<use id="tower-west" data-layer="landmarks" href="#rm-tower" x="737" y="894" width="30" height="34"/>
-</g>
-<g id="psoxja-tower-north" data-name="Pso'Xja Tower, north">
-<use id="tower-north" data-layer="landmarks" href="#rm-tower" x="1089" y="894" width="30" height="34"/>
-</g>
-<g id="psoxja-tower-middle" data-name="Pso'Xja Tower, middle">
-<use id="tower-middle" data-layer="landmarks" href="#rm-tower" x="993" y="1054" width="30" height="34"/>
-</g>
-<g id="psoxja-tower-east" data-name="Pso'Xja Tower, east">
-<use id="tower-east" data-layer="landmarks" href="#rm-tower" x="1217" y="1022" width="30" height="34"/>
-</g>
-<g id="psoxja-tower-southwest" data-name="Pso'Xja Tower, southwest">
-<use id="tower-southwest" data-layer="landmarks" href="#rm-tower" x="865" y="1182" width="30" height="34"/>
-</g>
-<g id="psoxja-tower-south" data-name="Pso'Xja Tower, south">
-<use id="tower-south" data-layer="landmarks" href="#rm-tower" x="1057" y="1278" width="30" height="34"/>
+<g id="tower-south" data-name="Tower south">
+<path id="stair.south-1" data-layer="stairs" class="rm-s-stair" d="M1069,1297 L1075,1297"/>
+<path id="stair.south-2" data-layer="stairs" class="rm-s-stair" d="M1069,1301 L1075,1301"/>
+<path id="buttress.south" data-layer="landmarks" class="rm-s-building" d="M1063,1301 L1060,1303 M1063,1291 L1060,1289 M1081,1291 L1084,1289 M1081,1301 L1084,1303"/>
 </g>
 </svg>

@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "a74330d89d7b6771b78a1f6a41dd58fd11c3e6c2",
+      "drawing.svg": "0e8acbaa6fc9d23f2f30a217ba903290804f0ea2",
+      "labels.json": "7ec5294d9e3beb4c016d23239e283fec8e70a9b1",
+      "map.svg": "c9bbed7ccee25614b17d0349a2c20699ee04752f"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "wall-24 closes the north end of the timber bridge"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "K-3/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Walls stop short of the ways past three exits"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-7/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "Four lines end in a small fold or hook"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "F-7/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The Drachenfall stencil spills over the south bank"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "C-8/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The creek ends in a wedge at the west mouth of the gorge"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "I-4/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Steps of the height tone show as patches"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "746884fb2af4e57c3a80d1164f0ff4b2a4ff5376",
+      "drawing.svg": "e846ed1502542d9da22dc11b1b6b082014ba3473",
+      "labels.json": "7ec5294d9e3beb4c016d23239e283fec8e70a9b1",
+      "map.svg": "d1fd7fd3b281eeb2b6721eb5765ee3cf51718b04"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "I-4/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Steps of the height tone show as patches"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+      "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+      "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+     },
+     "cartographer": {
+      "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+      "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+      "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+      "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+      "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+     },
+     "decorator": {
+      "drawing.svg": "e846ed1502542d9da22dc11b1b6b082014ba3473",
+      "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+      "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+      "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+      "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+      "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

@@ -1,27 +1,25 @@
-# Selbina 248/0, decorator, round r1
+# Selbina, decorator, round r0
 
-There are no remarks.
+## Remark gold-buildings
+Done. Every building the game map fills with gold is one gold shape, traced from the game map:
+- the inn with both wings and its round west ends;
+- the Mayor's Residence with its round end and the step in its south-west side;
+- the two guild houses with the bridge between them, one shape, with the two short inner lines of the game map;
+- the guard house, the Sea Travel Agency (two shapes before), the shed by the sheep pen (unchanged) and the small shed in the west.
 
-## Round r1
-- **F002, fixed:** the outlines of the two guild houses are open where the footbridge meets the roofs and at the feet of the roof stairs.
-- The new thin cliff-top lines beside the gate road touch nothing of mine. Nothing else changed.
+Removed from inside them: the counters of the inn and of the Mayor's Residence, the paper fill of the inn's closed wing, and the outside stairs of the guild houses.
 
-## Drawn
-- **Water:** the harbour and open sea, along the whole drawn shore.
-- **Landmarks:** the inn, the Mayor's Residence, the two guild houses, the gatehouse, the shed, the Sea Travel Agency, the small lean-to at the west shore and the rowboat. Shapes come from the roofs trim, the fill from the game map.
-- **Decoration:** one palm on the closed terrace between the gate square and the inn, where the texture map shows palms. The game map has none.
-- **Labels:** all seven names of the game map. "Mayor's Residence" moved up and "Shepherd's Muster" moved down, to stand between two grid lines.
+## Finding F001
+Fixed: the paper fill is gone. The closed wing is now part of the gold inn, so its floor does not show.
 
-## Left out
-- The ferry and the harbour posts and ropes: not on the game map.
-- The small porches at the house doors: the game map hints at them, but they would close the door openings.
-- The stairs the game map outlines: the style guide has no stairs.
-- Furniture in the rooms: the houses are filled, so it would not help.
+## Also changed
+- The lines of all stairs are 4 to 6 px apart, as F-08 asks; they were about 8. The stairs beside the inn stop at its round end.
+- The leader of the Fishermen's Guild is steeper, so that it no longer runs along the stairs in the north-west. That of Shepherd's Muster ends farther inside the inn.
+
+The sea, the boat, the palms and the places of the names are as they were.
 
 ## Unsure
-- How far the sea should reach. The data ends at y 1408, the game map at about y 1815; I drew to about y 1640.
-- The filled houses cover the room outlines in the preview.
-- The guild leaders cross more lines than the guide allows, as they do on the game map.
-- The footbridge is plain floor here and filled on the game map.
-
-`decor-check` still lists fills on walls. These are the houses over their own roof edges and over the ledges below them, and the lean-to on the shore wall.
+- The guild houses could also be two shapes and a bridge. The game map has no line between them, so they are one.
+- The small shed follows the game map, which has it square and on the cliff line; the texture map shows it turned and a little farther east.
+- The leaders of the two guilds cross more lines than N-11 allows. The cliffs lie between the names and the houses, and the game map does the same.
+- F002 and F003, the pale spots in the sea and the ends of the shore line, are for compose; nothing was changed for them here.

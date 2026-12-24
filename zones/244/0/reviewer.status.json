@@ -4,68 +4,68 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 2,
-   "by": "runner",
-   "at": "2026-12-22",
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [],
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-22",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "5152f7b44d2433ad2db912639b667373c3a146c9",
-      "drawing.svg": "cf95b6f8673f6ecc2791f641919fd1faad7bea98",
-      "labels.json": "e4e84b93fb408c4af604a58251ab037008aa2875",
-      "map.svg": "1aacf3ea2d82740929b78f157d0700f31e51215c"
+      "decor.svg": "5e7a1c27f87b0a8300c05e369dce12be324e94fa",
+      "drawing.svg": "18a6d3fa51f434a00afcf70596bfd47a3437e30a",
+      "labels.json": "3a0d660493a45ad313e290827a0276c0bee15624",
+      "map.svg": "5478a4ed03bcacc18f3b33492018bd01e38d9326"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F004",
-       "role": "cartographer",
-       "cell": "G-7/d3",
+       "id": "F006",
+       "role": "decorator",
+       "cell": "I-10/b3",
        "severity": "low",
-       "category": "readability",
-       "title": "The sunken stables yard has the same tone as the street"
+       "category": "wrong",
+       "title": "Circle in the plaza's pillar is not on the game map"
       },
       {
-       "id": "F005",
-       "role": "cartographer",
-       "cell": "G-9/c2",
+       "id": "F007",
+       "role": "decorator",
+       "cell": "I-11/c1",
        "severity": "low",
-       "category": "correctness",
-       "title": "Court ledge lies over part of the warehouse steps"
+       "category": "wrong",
+       "title": "Paper in plaza-plinth hides floor people walk on"
       }
      ],
      "remarks": {}
     }
    ],
    "end": {
-    "at": "2026-12-22",
-    "how": "review 1: no open med+",
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
-      "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
-      "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
+      "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+      "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
      },
      "cartographer": {
-      "edges.geojson": "c3c61bb1dfa226531b6554b9f7da7630e149c7f5",
+      "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
       "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
-      "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
-      "trim.json": "162f5dd504b74e7adabb83fb5046e9b218f09883",
-      "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
+      "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+      "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+      "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
      },
      "decorator": {
-      "drawing.svg": "cf95b6f8673f6ecc2791f641919fd1faad7bea98",
-      "edges.geojson": "c3c61bb1dfa226531b6554b9f7da7630e149c7f5",
+      "drawing.svg": "18a6d3fa51f434a00afcf70596bfd47a3437e30a",
+      "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
       "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
-      "frame.json": "dca967488372e01eb9ae5e1ec383fddfbc370ad8",
-      "trim.json": "162f5dd504b74e7adabb83fb5046e9b218f09883",
-      "walkable.geojson": "0e91a0bf3c5b3754de99cf5d9df6a33243253aa5"
+      "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+      "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+      "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
      }
     }
    }
@@ -73,19 +73,19 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "loop 2 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 review 1: open for the roles: 2 low"
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 2 low"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 completed: review 1: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

@@ -1,122 +1,138 @@
-import re, json, subprocess, sys
-from shapely.geometry import LineString, Polygon, Point, box
+from shapely.prepared import prep
+import re,math,subprocess,random
+from shapely.geometry import *
 from shapely.ops import unary_union
-from shapely import affinity
-D=open('drawing.svg').read()
-els=[dict(re.findall(r'([\w-]+)="([^"]*)"',m)) for m in re.findall(r'<path ([^>]*)/>',D)]
-def subs(d):
+from shapely import wkt
+src=open('drawing.svg').read()
+els={}
+for t in re.findall(r'<path[^>]*>',src):
+    a=dict(re.findall(r'([\w-]+)="([^"]*)"',t)); els[a['id']]=a
+def rings(d):
     out=[]
-    for s in re.split('M',d)[1:]:
-        n=[float(v) for v in re.findall(r'-?\d+\.?\d*',s)]
-        out.append((list(zip(n[::2],n[1::2])),'Z' in s))
+    for s in re.findall(r'M[^M]*',d):
+        p=[(float(x),float(y)) for x,y in re.findall(r'(-?[\d.]+)[, ](-?[\d.]+)',s)]
+        out.append((p,'Z' in s))
     return out
-walls=[];shore={};floors=[]
-for e in els:
-    for p,z in subs(e['d']):
-        c=e.get('class','')
-        if 'rm-s-' in c and len(p)>1: walls.append(LineString(p+[p[0]] if z else p))
-    if 'water_edge' in e.get('class',''): shore[e['id']]=e['d']
-    if e.get('id')=='floor-1':
-        S=[Polygon(p).buffer(0) for p,z in subs(e['d'])]; F=S[0]
-        for h in S[1:]: F=F.symmetric_difference(h)
-W=unary_union(walls)
-f=lambda v:('%.0f'%v)
-def pd(pts,z=False): return 'M'+' L'.join(f(x)+','+f(y) for x,y in pts)+(' Z' if z else '')
-G={k:[] for k in re.findall(r'<g id="([^"]+)"',open('decor.svg').read())}
+wat={i:Polygon(rings(els[i]['d'])[0][0]).buffer(0) for i in ['wall-%d'%n for n in (3,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21)]}
+wat['wall-5']=Polygon([(1036,1520),(1038,1519),(1044,1522),(1044,1543),(1046,1545),(1057,1546),(1053,1555),(1046,1562),(1037,1556),(1033,1545),(1036,1541)])
+wat['wall-6']=Polygon([(1260,1456),(1262,1455),(1268,1458),(1267,1479),(1275,1483),(1274,1491),(1266,1497),(1258,1492),(1255,1483),(1260,1478)])
+fl=[Polygon(p) for p,_ in rings(els['floor-1']['d'])]
+outer=max(fl,key=lambda p:p.area)
+holes=[p for p in fl if p is not outer]
+floor=outer
+for h in holes: floor=floor.difference(h.buffer(0))
+ponds=[h for h in holes if h.contains(Point(657,785)) or h.contains(Point(1297,1169))]
+print('ponds',len(ponds),[p.bounds for p in ponds])
+lines=[]
+for i,a in els.items():
+    if i.startswith(('wall','ledge')):
+        for p,z in rings(a['d']):
+            lines.append(LineString(p+[p[0]] if z else p))
+walls=unary_union(lines)
+water=unary_union(list(wat.values())+ponds)
+def dstr(poly,nd=0):
+    f=lambda r:'M'+' L'.join('%g,%g'%(round(x,nd),round(y,nd)) for x,y in list(r.coords)[:-1])+'Z'
+    return ' '.join([f(poly.exterior)]+[f(r) for r in poly.interiors])
+G={k:[] for k in('forest','exits','outpost','lakes','caves')}
 def add(g,s): G[g].append(s)
-def P(g,i,l,c,d,x=''): add(g,f'<path id="{i}" data-layer="{l}" class="{c}"{x} d="{d}"/>')
-# water: the area inside the shore lines
-P('lake-mechieume','water.lake','water','rm-f-water',shore['wall-29'].rstrip()+' '+shore['wall-30'],' fill-rule="evenodd"')
-names={'wall-31':'outpost','wall-39':'outpost','wall-40':'outpost','wall-41':'outpost'}
-for i in range(32,39): names[f'wall-{i}']='vadout-brook'
-for i in range(42,48): names[f'wall-{i}']='tisaret-river'
-for k,g in names.items(): P(g,'water.river-'+k[5:],'water','rm-f-water',shore[k])
-pond1=[(652,776),(663,778),(668,785),(666,792),(661,795),(650,791),(647,787),(647,781)]
-pond2=[(1292,1160),(1303,1162),(1308,1169),(1306,1176),(1298,1178),(1290,1175),(1287,1171),(1287,1165)]
-def smooth(p):
-    m=[((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in zip(p,p[1:]+p[:1])]
-    s='M%.0f,%.0f'%m[-1]
-    for a,b in zip(p,m): s+=' Q%.0f,%.0f %.0f,%.0f'%(*a,*b)
-    return s+' Z'
-def grow(p): return list(Polygon(p).buffer(3,join_style=2).exterior.coords)[:-1]
-for g,i,p in (('maidens-spring','water.maidens-spring',pond1),('tisaret-river','water.pond-east',pond2)):
-    P(g,i,'water','rm-f-pond',smooth(grow(p)))
-    P(g,i+'-edge','decorations','rm-s-water_edge',smooth(list(Polygon(p).buffer(1,join_style=2).exterior.coords)[:-1]))
-# trail, from the dark road in the texture
-A=[(1460,592),(1407,592),(1395,598),(1392,610),(1390,645),(1380,656),(1340,656),(1330,663),(1327,680),(1318,688),(1303,692),(1297,703),(1294,715),(1283,721),(1247,720),(1235,724),(1232,737),(1232,797),(1238,812),(1255,818),(1263,830),(1263,867),(1269,877),(1290,884),(1297,894),(1297,957),(1290,973),(1247,977),(1235,983),(1232,997),(1223,1006),(1213,1007),
- (1200,1007),(1180,1009),(1087,1009),(1075,1003),(1072,987),(1063,977),(1020,975),(1010,968),(1007,952),(995,944),(927,943),(915,935),(910,920),(900,913),(830,912),(818,918),(816,930),(816,1028),(822,1037),(840,1043),(848,1053),(849,1087),(856,1101),(873,1105),(880,1114),(880,1193),(872,1200),(830,1200),(820,1206),(815,1220),(808,1230),(795,1233),(786,1243),(783,1270),(782,1288),(773,1298),(757,1302),(752,1311),(752,1347),(745,1357),(736,1360),(664,1360)]
-B=[(1297,945),(1347,945),(1358,937),(1362,920),(1370,912),(1385,910)]
-road=unary_union([LineString(A).buffer(4,cap_style=2,join_style=1,resolution=2),LineString(B).buffer(4,cap_style=2,join_style=1,resolution=2)])
-ford=box(1192,990,1210,1025)  # the crossing between two parts of the river stays plain floor
-parts=[g for g in road.difference(ford).geoms]
-for n,g in enumerate(parts): P('batallia-road',f'trail.band-{n+1}','decorations','rm-f-paper',pd(list(g.exterior.coords)[:-1],True))
-edge=road.boundary.difference(ford)
-ends=unary_union([Point(A[0]).buffer(4.5),Point(A[-1]).buffer(4.5),Point(B[-1]).buffer(4.5)])
-from shapely.ops import linemerge
-sides=linemerge(edge.difference(ends))
-for n,s in enumerate([x for x in getattr(sides,'geoms',[sides]) if x.length>10]):
-    P('batallia-road',f'trail.side-{n+1}','decorations','rm-s-trail',pd(s.simplify(.4).coords))
-# outpost house
-add('outpost','<path id="outpost.house" data-layer="landmarks" class="rm-f-building rm-s-building" d="M1098,1037 L1111,1037 L1111,1047 L1098,1047 Z"/>')
-labs=[]
-try:
-    for b in json.load(open('scratch/boxes.json')): labs.append(box(*b))
-except Exception: pass
-L=unary_union(labs) if labs else Polygon()
-blocked=unary_union([W.buffer(3),road.buffer(1),box(1090,1020,1122,1052)]+[Polygon(p).buffer(4) for p in (grow(pond1),grow(pond2))]+[l.buffer(3) for l in labs])
-STEN={'conifer':(29,50,14.5,48),'hill':(36,34,18,32),'mountain':(120,80,60,78),'rock':(28,20,14,18)}
-MT=[(2,78),(12,60),(18,50),(24,36),(44,26),(58,8),(70,28),(80,40),(92,24),(104,44),(118,78)]
-HL=[(3,32),(13,12),(17.6,3),(26,20),(33,31)]
-CO=[(x*.9,y*.9) for x,y in [(12,54),(1.6,41),(12,12),(16,2),(20,12),(30.4,41),(20,54)]]
-SH={'conifer':Polygon(CO),'hill':Polygon(HL),'mountain':Polygon(MT)}
-def shp(k,x,y):
-    w,h,ax,ay=STEN[k]; return affinity.translate(SH[k],x-ax,y-ay)
-def use(g,i,k,x,y):
-    w,h,ax,ay=STEN[k]; add(g,f'<use id="{i}" data-layer="decorations" href="#rm-{k}" x="{x-ax:.0f}" y="{y-ay:.0f}" width="{w}" height="{h}"/>')
-land=F
-void=box(560,440,1660,1660).difference(F.buffer(3))
-placed=[];trees=[]
-def snap(k,x,y,region,r=30,step=3,sep=None):
-    c=[(dx*dx+dy*dy,dx,dy) for dx in range(-r,r+1,step) for dy in range(-r,r+1,step) if dx*dx+dy*dy<=r*r]
-    for _,dx,dy in sorted(c):
-        s=shp(k,x+dx,y+dy)
-        if not region.contains(s) or s.intersects(blocked): continue
-        if any(s.buffer(1).intersects(q) and k!='conifer' for q in placed): continue
-        if k=='conifer' and any(((x+dx-a)**2+(y+dy-c)**2<900 or (abs(x+dx-a)<22 and abs(y+dy-c)<48)) for a,c in trees): continue
-        return x+dx,y+dy,s
-drop=[];cnt={}
-def put(k,x,y,region,g,r=30):
-    v=snap(k,x,y,region,r)
-    if not v: drop.append((k,x,y)); return
-    placed.append(v[2])
-    if k=='conifer': trees.append(v[:2])
-    cnt[k]=cnt.get(k,0)+1; use(g,f'{k}-{cnt[k]}',k,v[0],v[1])
-# ranges and hills the game map draws, on the rock nobody walks (base points)
-for x,y in [(992,870),(948,1058)]: put('mountain',x,y,void,'outpost',36)
-for x,y in [(980,915),(925,875),(1060,880),(930,1098),(968,1108),(1008,1088),(1025,1045),(868,1005),(1152,815),(1165,846),(1212,882),(1216,912),(1248,942),(1088,938),(1116,972)]: put('hill',x,y,void,'outpost',24)
-for x,y in [(1376,724),(1340,758),(1378,775),(1412,775),(1300,775),(1325,800),(1345,820),(1312,842),(1340,878),(1442,782),(1430,800),(1472,870),(1188,645),(1220,625),(1218,672),(1188,712),(1255,650)]: put('hill',x,y,void,'batallia-road',24)
-for x,y in [(1218,1165),(1250,1192),(1262,1225),(1295,1255),(1335,1262),(1390,1200),(1405,1225),(1370,1235),(1378,1285)]: put('hill',x,y,void,'tisaret-river',24)
-T="""933 617,903 642,922 663,930 718,957 735,982 755,948 773,755 797,772 840,798 860,777 878,887 850,832 888,877 887,917 892,808 910,857 925,905 937,943 920,835 948,1000 575,1048 562,1073 573,1113 602,1130 628,1050 773,1130 740,1097 767,1117 792,1200 727,1180 748,1207 767,1223 813,1243 833,1128 853,1097 883,1130 903,1002 923,1028 940,1197 930,1275 575,1255 597,1303 610,1307 658,1240 698,1272 692,1315 700,1260 738,1270 800,1318 887,1280 903,1330 917,1385 925,1412 613,1407 565,1427 548,1408 572,1465 595,1420 840,1537 847,800 983,833 1015,818 1052,873 1080,862 1117,845 1135,807 1125,858 1172,815 1187,893 1173,850 1212,785 1218,763 1140,707 1150,742 1182,810 1252,765 1262,743 1310,783 1308,698 1270,678 1333,713 1343,652 1367,725 1377,763 1367,692 1393,988 965,1150 987,1223 962,1252 997,1312 965,1062 1068,1027 1105,1095 1103,1072 1127,910 1120,933 1140,962 1187,933 1210,1018 1223,990 1250,1005 1305,983 1323,938 1377,1258 1120,1238 1240,1258 1268,1307 1275,1287 1287,1313 1308,1297 1328,1345 1298,1362 1320,1338 1330,1398 1305,1262 1337,1317 1362,1243 1382,1297 1393,1428 1238,1410 1253,1442 1120,1445 1160,1410 1137,1338 1178,1318 1198,913 1403,983 1413,982 1450,1013 1473,1020 1510,1027 1353,1040 1422,1057 1440,923 1343"""
-def area(x,y):
-    if y<720 and 885<x<1150: return 'lake-mechieume'
-    if x<800 and y<840: return 'maidens-spring'
-    if x>1390 and 730<y<910: return 'spore-hollow'
-    if x>1170 and y<960: return 'batallia-road'
-    if x>1175 and y>1090: return 'tisaret-river'
-    if x<900 and y>1100: return 'la-theine-road'
-    if x<960 and y>1330: return 'davoi-valley'
-    if x>960 and y>1200: return 'vadout-brook'
-    return 'outpost'
-for r in (24,56):
-    todo=T.split(',') if r==24 else [f'{x} {y-26}' for k,x,y in drop if k=='conifer']
-    if r>24: drop=[d for d in drop if d[0]!='conifer']
-    for t in todo:
-        x,y=map(int,t.split()); put('conifer',x,y+26,land,area(x,y),r)
-# fallen rocks that close the land beside the lake
-for n,(x,y) in enumerate([(932,626),(932,712),(1125,645)]):
-    use('lake-mechieume',f'rock-{n+1}','rock',x,y)
+for i,p in wat.items():
+    n='lake' if i=='wall-3' else 'river-'+i[5:]
+    add('lakes',f'<path id="water.{n}" class="rm-f-water" data-layer="water" d="{dstr(p)}"/>')
+for n,p in zip(['a','b'],ponds):
+    nm='maidens-spring' if p.centroid.x<900 else 'pond-east'
+    add('lakes',f'<path id="water.{nm}" class="rm-f-pond" data-layer="water" d="{dstr(p)}"/>')
+    add('lakes',f'<path id="edge.{nm}" class="rm-s-water_edge" data-layer="water" d="{dstr(p)}"/>')
+# trail, from the texture
+main=[(1444,592),(1404,592),(1396,600),(1392,612),(1393,640),(1386,652),(1364,657),(1340,656),(1332,664),(1326,678),(1314,688),(1302,692),(1296,702),(1294,714),(1284,720),(1262,719),(1240,721),(1233,730),(1231,746),(1232,770),(1231,800),(1236,812),(1252,818),(1262,830),(1262,846),(1264,866),(1272,878),(1290,882),(1296,892),(1296,912),(1297,944),(1296,962),(1286,974),(1256,976),(1240,978),(1232,990),(1228,1000),(1216,1006),(1200,1008.5),(1080,1008),(1072,1000),(1070,984),(1060,977),(1030,976),(1016,970),(1008,960),(1006,950),(996,944),(930,944),(916,932),(910,918),(896,912),(836,912),(820,920),(816,934),(816,1024),(820,1036),(838,1042),(848,1052),(848,1088),(852,1102),(872,1104),(880,1116),(880,1184),(872,1196),(830,1200),(820,1210),(816,1226),(800,1234),(788,1242),(784,1256),(784,1284),(776,1294),(758,1300),(752,1312),(752,1350),(744,1358),(664,1360)]
+br=[(1297,944),(1350,944),(1360,934),(1364,918),(1376,912),(1402,912)]
+road=unary_union([LineString(main).buffer(3.5),LineString(br).buffer(3.5)]).simplify(0.5)
+road=road.difference(water.buffer(2.6))
+road=max(road.geoms,key=lambda g:g.area) if road.geom_type=='MultiPolygon' and False else road
+parts=[g for g in getattr(road,'geoms',[road]) if g.area>30]
+print('road parts',len(parts))
+for k,g in enumerate(parts,1):
+    add('forest',f'<path id="trail-{k}" class="rm-f-road" data-layer="decorations" d="{dstr(g)}"/>')
+# fallen logs over the river
+logs=[((1004.5,1355),(1014.6,1358.5)),((1031,1451),(1029,1462)),((1038,1515),(1048,1519)),((1068.6,778.5),(1078,783)),((1101,842.5),(1111,847)),((1161,875.6),(1156,886)),((1160,1159),(1160,1172)),((1163.5,1110.5),(1175,1117)),((1180,1193),(1176,1204)),((1195,1008),(1209,1010)),((1245,1354),(1239,1364)),((1262.5,1386),(1273,1392))]
+for k,(a,b) in enumerate(logs,1):
+    L=math.dist(a,b);ux,uy=(b[0]-a[0])/L,(b[1]-a[1])/L
+    a=(a[0]-ux*2,a[1]-uy*2);b=(b[0]+ux*2,b[1]+uy*2);w=1.9
+    q=[(a[0]-uy*w,a[1]+ux*w),(b[0]-uy*w,b[1]+ux*w),(b[0]+uy*w,b[1]-ux*w),(a[0]+uy*w,a[1]-ux*w)]
+    add('lakes',f'<path id="log-{k}" class="rm-f-tree" data-layer="decorations" d="{dstr(Polygon(q),1)}"/>')
+# mushrooms, texture tile positions
+for k,(x,y,r) in enumerate([(1390,801,3),(1380,811,3.5),(1393,808,3.5),(1390,824,5),(1409,824,3),(1364,836,4),(1380,836,2),(1412,836,2),(1431,836,4),(1435,852,3),(1368,824,2),(1403,808,2)],1):
+    add('forest',f'<circle id="mushroom-{k}" class="rm-f-rock" data-layer="decorations" cx="{x}" cy="{y}" r="{r}"/>')
+    add('forest',f'<circle id="mushroom-{k}-rim" class="rm-s-decoration" data-layer="decorations" cx="{x}" cy="{y}" r="{r}"/>')
+# outpost
+add('outpost','<rect id="outpost-house" class="rm-f-paper" data-layer="landmarks" x="1100" y="1040" width="9" height="5"/>')
+add('outpost','<path id="outpost-ridge" class="rm-s-decoration" data-layer="landmarks" d="M1101,1042.5 L1108,1042.5"/>')
+add('outpost','<rect id="outpost-watchtower" class="rm-s-decoration" data-layer="landmarks" x="1115" y="1029" width="5" height="5"/>')
+add('forest','<path id="knoll-1" class="rm-s-decoration" data-layer="decorations" d="M1147,1060 L1152,1051 L1157,1060"/>')
+# posts to Davoi
+for k,(x,y) in enumerate([(x,y) for y in (1509,1520,1528,1535,1544,1553) for x in (859,868)],1):
+    add('exits',f'<circle id="davoi-post-{k}" class="rm-f-tree" data-layer="decorations" cx="{x}" cy="{y}" r="1.8"/>')
+# stencils
+S=dict(conifer=(32,56,16,54),hill=(36,34,18,32),mountain=(120,80,60,78),rock=(28,20,14,18),crystal=(20,32,10,30))
+random.seed(104)
+def use(g,kind,n,x,y,s=1,m=False):
+    w,h,ax,ay=[v*s for v in S[kind]]
+    t=f' transform="translate({2*x:g} 0) scale(-1 1)"' if m else ''
+    add(g,f'<use id="{n}" href="#rm-{kind}" data-layer="decorations" x="{x-ax:.1f}" y="{y-ay:.1f}" width="{w:.1f}" height="{h:.1f}"{t}/>')
+def bb(kind,x,y,s,pad=0):
+    w,h,ax,ay=[v*s for v in S[kind]]
+    return box(x-ax-pad,y-ay-pad,x-ax+w+pad,y-ay+h+pad)
+taken=[]
+def place(kind,pts,region,pre,sep,R,g='forest',extra=None,pad=2):
+    k=0;miss=[]
+    region=prep(region);wb=prep(walls.buffer(1));ex=prep(extra) if extra is not None else None
+    todo=[(p,0) for p in pts]
+    while todo:
+        (cx,cy),t=todo.pop(0)
+        s=.9 if t else random.choice([.9,.95,1,1.05]) if kind=='conifer' else .9 ; h=S[kind][1]*s; best=None
+        for dx in range(-R,R+1,3):
+            for dy in range(-R,R+1,3):
+                c=dx*dx+dy*dy
+                if best and c>=best[0]: continue
+                x=cx+dx;y=cy+h*.47+dy;b=bb(kind,x,y,s,pad)
+                if kind=='conifer':
+                    w=32*s; b=unary_union([box(x-5,y-4,x+5,y+3),Polygon([(x-w/2,y-10),(x+w/2,y-10),(x+3,y-54*s),(x-3,y-54*s)])]).convex_hull.buffer(pad)
+                if kind=='hill': b=Polygon([(x-18*s,y+2*s),(x+18*s,y+2*s),(x,y-32*s)]).buffer(1)
+                if kind=='conifer' and any(abs(x-t[0])<27 and abs(y-t[1])<50 for t in taken if t[2]!=24): continue
+                if not region.contains(b) or wb.intersects(b): continue
+                if extra is not None and ex.intersects(b): continue
+                if any(math.dist((x,y),t[:2])<max(sep,t[2]) for t in taken if t[2]!=24): continue
+                c=dx*dx+dy*dy
+                if best is None or c<best[0]: best=(c,x,y,s)
+        if best:
+            k+=1;_,x,y,s=best;taken.append((x,y,sep)); use(g,kind,f'{pre}-{k}',round(x),round(y),s,random.random()<.4)
+        elif not t: todo.append(((cx,cy),1))
+        else: miss.append((cx,cy))
+    print(pre,k,'of',len(pts),'left out',miss)
+void=outer.buffer(3000).difference(floor.buffer(0)).difference(water)
+hillreg=unary_union([h for h in holes if h.area>300 and not h.intersects(unary_union(ponds)) ]).difference(water.buffer(1)).difference(box(1310,748,1456,784))
+voidhills=hillreg.union(void).difference(box(1310,748,1456,787))
+use('forest','mountain','peak-1',953,1080,.95)
+taken.append((945,1080,0))
+M=box(898,1008,1010,1080)
+place('hill',[(872,985),(945,985),(1015,1020),(1030,1045),(905,990),(985,1090),(1000,1000)],hillreg,'hill-c',30,14,extra=M.buffer(-8),pad=0)
+place('hill',[(1008,800),(970,825),(1012,835),(935,860),(975,885),(1045,862)],hillreg,'hill-w',30,14,pad=0)
+place('hill',[(1190,645),(1240,645),(1218,672),(1185,700),(1152,800),(1185,818),(1150,832),(1215,865),(1215,890),(1247,922),(1085,930),(1118,955)],voidhills,'hill-n',28,22,pad=0)
+place('hill',[(1372,705),(1340,740),(1300,762),(1335,775),(1378,765),(1432,770),(1316,835),(1343,862),(1475,865),(1475,815)],voidhills,'hill-e',30,22,pad=0)
+place('hill',[(1215,1152),(1258,1185),(1250,1215),(1300,1245),(1345,1250),(1400,1185),(1395,1215),(1375,1245),(1375,1275)],voidhills,'hill-s',30,22,pad=0)
+taken=[]
+keep=unary_union([road.buffer(2),water.buffer(2),box(1085,1015,1130,1062)]+[LineString(l).buffer(5) for l in logs]+[Point(x,y).buffer(8) for x,y in [(1390,815),(1364,836),(1431,840),(1409,824),(1380,836)]])
+island=Polygon(rings(els['floor-5']['d'])[0][0])
+use('lakes','conifer','tree-island',1055,684,1)
+for k,(x,y,s) in enumerate([(927,616,.9),(939,625,.9),(929,705,.9),(1127,637,.9)],1): use('lakes','rock',f'rock-{k}',x,y+6,s)
+for k,(x,y) in enumerate([(1532,866),(1506,889),(1318,1218),(1281,1290)],1): use('forest','crystal',f'crystal-{k}',x,y,.95)
+taken+= [(927,616,24),(939,625,24),(929,711,24),(1127,643,24),(1532,866,24),(1506,889,24),(1318,1218,24),(1281,1290,24)]
+T=[(905,648),(922,668),(929,735),(957,745),(982,757),(949,777),(1049,773),(1047,575),(1073,580),(759,800),(773,848),(777,880),(800,862),(886,853),(833,880),(878,880),(916,893),(808,912),(858,930),(943,925),(1002,926),(905,945),(838,950),(1030,945),(990,965),(797,985),
+(1114,600),(1158,670),(1130,745),(1183,748),(1200,730),(1206,768),(1095,768),(1114,792),(1218,815),(1235,840),(1270,797),(1262,745),(1238,695),(1273,690),(1314,713),(1307,660),(1303,610),(1277,585),(1252,595),(1428,555),(1409,570),(1411,625),(1469,595),(1420,855),(1536,840),(1316,887),(1281,910),(1329,920),(1384,935),(1198,930),(1222,962),(1312,963),(1127,905),(1095,890),(1125,850),(1150,982),(1260,998),
+(833,1012),(817,1055),(875,1083),(805,1125),(860,1125),(846,1145),(910,1125),(936,1140),(762,1140),(706,1150),(740,1185),(858,1172),(896,1178),(812,1175),(960,1200),(782,1210),(848,1215),(932,1204),(1015,1222),(991,1250),(808,1250),(767,1262),(697,1275),(730,1312),(782,1310),(977,1310),(1000,1290),(676,1333),(712,1330),(650,1368),(725,1385),(762,1368),(687,1395),(1025,1103),(1095,1103),(1073,1128),(1062,1070),
+(928,1345),(912,1405),(985,1420),(1030,1425),(1053,1450),(985,1465),(1010,1485),
+(1258,1120),(1410,1135),(1440,1130),(1443,1157),(1430,1240),(1410,1255),(1259,1280),(1297,1290),(1326,1300),(1297,1330),(1338,1325),(1362,1320),(1398,1305),(1262,1335),(1316,1362),(1242,1405),(1298,1398)]
+place('conifer',T,unary_union([floor.buffer(0.5),]),'tree',30,21,extra=keep,pad=1)
 s=open('decor.svg').read()
-for g,l in G.items():
-    s=re.sub(rf'(<g id="{g}"[^>]*>\n)',lambda m:m.group(1)+''.join(x+'\n' for x in l),s)
+for g,L in G.items():
+    s=re.sub(rf'(<g id="{g}"[^>]*>\n)',lambda m:m.group(1)+''.join('  '+x+'\n' for x in L),s)
 open('out/decor.svg','w').write(s)
-print(cnt,'dropped',len(drop),drop)

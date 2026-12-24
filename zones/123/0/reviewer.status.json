@@ -1,0 +1,257 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "00bc83fc83a6104ddd074b52925eb0b7cdeb3a91",
+      "drawing.svg": "c2409f742965ddd76193da9cab6038a3cfd4e0f5",
+      "labels.json": "6b5a786d58d8da623c688e4584dc32fb2a0aa651",
+      "map.svg": "8abddec50d3d44b6409624dc77968e2b7dcd1300"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-6/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Open holes in the ground over the tunnels have no line"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "K-7/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The big pool at Gemini Falls has no edge along its north side"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-8/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The terrace south of Gemini Falls is not drawn"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-9/a1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The trunk at the west end of the G-8 basin is not drawn"
+      },
+      {
+       "id": "F005",
+       "role": "surveyor",
+       "cell": "G-11/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The cave behind the cliff at the outpost valley shows in neither trim"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "F-12/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The wood south of Hidden Valley is almost bare"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "881eb16dbe03661dc1c899066baea08cb7ccb900",
+      "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+      "labels.json": "df2dbc927efbc6904218e93107675e6dec2ff1a4",
+      "map.svg": "2b2b9ef3df7d8f3394e56106c6cb0fce68ca5a03"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "K-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "No shadow at the foot of the cliff below the new terrace"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     },
+     "cartographer": {
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     },
+     "decorator": {
+      "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "feedback changed since the last loop",
+   "new_remarks": [
+    "decorator:no-palms",
+    "decorator:woods"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "ee5c595405e8bef1e21f54e7bc81c213530b0160",
+      "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+      "labels.json": "3a961843f680e7b37c7894217597ac603f0006ef",
+      "map.svg": "8f738d37b31b3c7c0264497fa159c53c8b459cf5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "K-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "No shadow at the foot of the cliff below the new terrace"
+      }
+     ],
+     "remarks": {
+      "decorator:no-palms": "73ca9818dfa1",
+      "decorator:woods": "8b177e95c97d"
+     }
+    }
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:no-palms",
+     "decorator:woods"
+    ],
+    "remarks": {
+     "decorator:no-palms": "73ca9818dfa1",
+     "decorator:woods": "8b177e95c97d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     },
+     "cartographer": {
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c188c04e0451d1e704f5eda918c7bf235e44e92f",
+      "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 3 medium, 3 low, sent back from the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: feedback changed since the last loop; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

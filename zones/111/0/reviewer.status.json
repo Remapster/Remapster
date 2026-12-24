@@ -4,153 +4,75 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
-   "by": "runner",
-   "at": "2026-12-21",
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [],
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-21",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "f635351a4f5cf2322e048746860382c813aab99a",
-      "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
-      "labels.json": "0a2d096622ae4d16d2d80ac6000daa7f8233014f",
-      "map.svg": "dc9b695d7adcc1db8fe78161822558d3b66420e2"
-     },
-     "sent_back": true,
-     "findings": [
-      {
-       "id": "F001",
-       "role": "decorator",
-       "cell": "H-8/a3",
-       "severity": "medium",
-       "category": "readability",
-       "title": "The arrow of the middle tower does not start at the tower and runs 226 px over other terraces"
-      },
-      {
-       "id": "F002",
-       "role": "decorator",
-       "cell": "F-9/b4",
-       "severity": "low",
-       "category": "readability",
-       "title": "The arrow of the southwest tower crosses the road to Ranguemont Pass"
-      },
-      {
-       "id": "F003",
-       "role": "decorator",
-       "cell": "K-8/a1",
-       "severity": "low",
-       "category": "correctness",
-       "title": "The two coast lines stop 4 px short of the cliff"
-      },
-      {
-       "id": "F004",
-       "role": "compose",
-       "cell": "K-6/c3",
-       "severity": "medium",
-       "category": "design",
-       "title": "The sea fades out before it reaches its coast line"
-      },
-      {
-       "id": "F005",
-       "role": "data",
-       "cell": "H-6/a3",
-       "severity": "medium",
-       "category": "correctness",
-       "title": "Seven exits say (Map #1) without a source"
-      },
-      {
-       "id": "F006",
-       "role": "data",
-       "cell": "H-8",
-       "severity": "low",
-       "category": "correctness",
-       "title": "The zone's name is spelled differently from the game's map"
-      }
-     ],
-     "remarks": {},
-     "redo": [
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 1,
-     "at": "2026-12-21",
-     "reviewed": {
-      "decor.svg": "a43f69d515e9b8364a40a81a7cc6a60bfcdb5324",
-      "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
-      "labels.json": "8ceb31e61fcb6bc263fdc9c4a748d69609ea3bf3",
-      "map.svg": "77e1c477ee7647bbf8ebf83e8ebc05cd7b11f57b"
+      "decor.svg": "2dc236901f67213947834af1fa53e3e8d5e352a6",
+      "drawing.svg": "5fdfa4f9ea269ddc4c1a4fbec5e1f5c74111aab0",
+      "labels.json": "7eef4e5882d1aac50b5e7d66efbdb640b48d75f5",
+      "map.svg": "90d4e783d09213bde0ec1c1b2aa2515d9c6a4950"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F004",
-       "role": "compose",
-       "cell": "K-6/c3",
-       "severity": "medium",
-       "category": "design",
-       "title": "The sea fades out before it reaches its coast line"
-      },
-      {
-       "id": "F005",
-       "role": "data",
-       "cell": "H-6/a3",
-       "severity": "medium",
-       "category": "correctness",
-       "title": "Seven exits say (Map #1) without a source"
-      },
-      {
-       "id": "F006",
-       "role": "data",
-       "cell": "H-8",
-       "severity": "low",
-       "category": "correctness",
-       "title": "The zone's name is spelled differently from the game's map"
-      },
-      {
-       "id": "F007",
+       "id": "F008",
        "role": "decorator",
-       "cell": "H-8/b4",
+       "cell": "H-8/b3",
        "severity": "low",
        "category": "readability",
-       "title": "Two leaders start in the middle of their tower and cover its drawing"
+       "title": "The arrow of the middle tower covers its covered way"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "G-9/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The southwest tower's leader is a second line beside its arrow and runs along the cliff"
+      },
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "J-4/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A straight box of bare paper shows round the way to Fei'Yin"
       }
      ],
      "remarks": {}
     }
    ],
    "end": {
-    "at": "2026-12-21",
-    "how": "review 2: no open med+",
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
-      "frame.json": "08da87c97752037a5c89b39bb7e033d732b4f6c2",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
       "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
      },
      "cartographer": {
       "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
       "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
-      "frame.json": "08da87c97752037a5c89b39bb7e033d732b4f6c2",
-      "trim.json": "c23b757e3ab1434a1c2c56afeb17d4eb9e69a1d3",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
       "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
      },
      "decorator": {
-      "drawing.svg": "a07b4d05b859ea87eb13f1843953ce25afe47e0e",
+      "drawing.svg": "5fdfa4f9ea269ddc4c1a4fbec5e1f5c74111aab0",
       "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
       "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
-      "frame.json": "08da87c97752037a5c89b39bb7e033d732b4f6c2",
-      "trim.json": "c23b757e3ab1434a1c2c56afeb17d4eb9e69a1d3",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
       "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
      }
     }
@@ -159,24 +81,19 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "loop 1 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 review 1: open for the roles: 1 med, 2 low, sent back from the decorator"
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 3 low"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 review 2: open for the roles: 1 low"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-21",
-   "what": "loop 1 completed: review 2: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

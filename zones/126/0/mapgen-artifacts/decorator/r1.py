@@ -1,11 +1,8 @@
-import json,re
-open('out/replies.json','w').write(json.dumps([{"id":"F002","reply":"fixed","text":"Delkfutt's Tower is now in two lines north of the tower, box (597, 578) to (743, 649), about 40 px above its crown, so it needs no leader. Nothing stands between the exit arrow and Behemoth's Dominion any more: that label is 82 px above the arrow, the tower's name about 140 px east of the arrow's tail.","changed":["place.delkfutts-tower"]}],indent=1))
-p='out/report.md';s=open(p).read()
-s=re.sub(r"- Behemoth's Dominion stands.*?\n(?=- )","- Behemoth's Dominion stands above its arrow, a little over the usual 80 px away. West of the arrow is only sea.\n",s,flags=re.S)
-s+="""
-## Round r1
-
-- **F002**, fixed: Delkfutt's Tower is in two lines close above the tower, clear of the arrow to Behemoth's Dominion.
-- The floorplan's changed walls: the sea still meets the coast everywhere and lies on no floor, so it stays. The north sea's outline crossed itself at its north-west corner, by the coast's end; that is put right.
-"""
-open(p,'w').write(s)
+import json
+h=[x for x in json.load(open('out/handoff.json')) if x['id']!='pit-water-hidden']
+json.dump(h,open('out/handoff.json','w'),indent=1)
+json.dump([{"id":"F006","reply":"fixed","text":"The label is 7 px higher (offset y 84). The grid line y 832 now runs through the gap between Lower, which ends at about 825, and Delkfutt's, which begins at about 840. The arrow and the tower's ring stay clear.","changed":["exit.zone_line:z3i4"]}],open('out/replies.json','w'),indent=1)
+r=open('out/report.md').read()
+r=r.replace("decorator, round r0","decorator, rounds r0 and r1").replace("No feedback and no open findings this round. ","## Round r1\n- F006, fixed: Lower Delkfutt's Tower is 7 px higher, so the grid line runs through the gap between its first two lines.\n- The cartographer cut the pit out of the floor (F005): its water now shows, with no change to the decor.\n\nNo feedback. ")
+r=r.replace("- The pit's water does not show: floor-1 covers it. This is in the handoff for the cartographer.\n","")
+open('out/report.md','w').write(r)

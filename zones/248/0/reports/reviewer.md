@@ -1,11 +1,19 @@
-# Review r1, Selbina (248/0)
+# Review r0, Selbina 248/0
 
-F001 and F002 are fixed. No new findings, none open.
+The map is sound. I looked at all 30 cells and raised nothing new. The three open findings (F001, F002, F003) are fixed, and the remark `gold-buildings` is followed.
 
-What I am unsure of, for the editors (as in r0):
+- **Gold houses:** the inn, the Mayor's Residence, the two guild houses with their bridge, the guard house, the Sea Travel Agency and both sheds are gold shapes. They match the game map in place and outline. No room, door or counter shows inside them.
+- **Shore:** the line and the sea now fade out softly at both ends.
 
-- **Gold fill over walked roofs.** The roofs of both guild houses are floor people walk on. The style guide wants the houses filled as on the game map, but also says a landmark hides no floor people walk on. I left the fill; the ways onto the roofs and over the bridge now read.
-- **Leaders of the guild salesrooms.** Each crosses more lines than the guide allows, as on the game map. I see no better way from the west.
-- **Pier.** The game map closes its end; ours fades out towards the ferry, because the data has floor there.
-- **Tone.** The town falls from about 15 to 1 yalm, but the floor has nearly one tone. That is compose's own range.
-- **Cliff tops at the north end.** wall-20 and wall-21 are thin but do not fade, so they show a little further north than the road's sides. compose fades only the way past an exit.
+## What I am unsure of
+
+- **The guild roofs.** Players climb the outside stairs, walk on the roofs and cross the bridge. Under the gold none of this shows. R-06 says so for now; an editor may want it back later.
+- **Leaders.** Four leaders cross more lines than N-11 allows. The cliffs lie between the names and the houses, and the game map's leaders cross them too, so I raised nothing. The check also counts room outlines that no longer show under the gold.
+- **The small shed in the west.** It follows the game map. The texture shows it turned by 45 degrees and a little farther east. I went by the remark, which asks for the game map's shape.
+
+## What the checks print, and why it is fine
+
+- `doors`: _6wx and _6wy are gates in a thin rope fence that the game map does not draw.
+- `lint`: the free ends are where a ledge runs out beside stairs, where a cliff or the shore fades out, at the gate's opening, or guild house walls that lie under or along the gold. The two 6 px gaps are at the bridge, under the gold.
+- `drops`: the tallest I judged to be palm crowns, from their place and size; the rest are roofs of drawn buildings, the boat, the ferry hold and steps in the rock near a drawn cliff line. I did not open each one in 3D.
+- N-13: the game map has its compass there, which is not built yet.

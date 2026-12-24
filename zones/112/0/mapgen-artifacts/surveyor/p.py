@@ -1,0 +1,5 @@
+s=open('scratch/mk.py').read()
+s=s.replace('([322,178,334.5,198.5],"rock over the second piece of the north-east tunnel (J-6)")','([322,193,334,197.8],"rock over the middle of the north-east tunnel (J-6)"),\n([329.8,178,334,193.5],"rock over the north end of the north-east tunnel (J-6)")')
+s=s.replace('([322,233.5,334.5,246],"rock over the east tunnel (J-7, J-8)")','([322,233.8,334,238.6],"rock over the east tunnel (J-7)"),\n([329.8,238,333.6,245.2],"rock over the south end of the east tunnel (J-7, J-8)")')
+s=s.replace('([210,322.5,222.5,342],"rock over the south-west tunnel (G-10, G-11)")','([217.8,322.5,222.2,333.5],"rock over the first piece of the south-west tunnel (G-10)"),\n([210,330.3,218.5,334.5],"rock over the bend of the south-west tunnel (G-10)"),\n([210,334,214.5,342],"rock over the end of the south-west tunnel (G-10, G-11)")')
+open('scratch/mk.py','w').write(s)
