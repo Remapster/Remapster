@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "928194dd2aabb7e95e069abaf7e884bb89eca179",
+    "edges.geojson": "651ed246afca56f17d7fe5def692c3722d58ae52",
+    "features.geojson": "7a68202d34322512334d4ee2a5e521bcf1719329",
+    "frame.json": "9006b5fd91051187d0ec34f8989a2ef0ffce9b38",
+    "trim.json": "bbdfa80aa5470eb2dffd707f3e21bc003d46948b",
+    "walkable.geojson": "b3b7dc43d78b079b31db3d26da944152a6db64c5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bone-huts",
+   "text": "The five round things the earlier notes call round shells are huts built of bones, each with an open mouth, as the 3D views show. They stand on the floor and nobody walks through them. The decor draws each as a small paper-filled circle with a dark dot. Three stand 1 to 2 px off their true place so that they do not touch the wall line.",
+   "applies_to": {
+    "box": [
+     722,
+     500,
+     1246,
+     1086
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-fill",
+   "text": "The dark brown fills inside the small closed outlines and across the mouths of the two short dead ends are pits, 2 to 8 yalms deep. The game map does not draw them. Without a fill they read as boulders. Every fill has an id that starts with pit.",
+   "applies_to": {
+    "box": [
+     740,
+     490,
+     1262,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pools-green",
+   "text": "The three pools are real water in the texture map, though the game map shows plain floor there. They reach both walls because the floorplan leaves no floor beside them. The other water the brief lists is pits and is not drawn as water.",
+   "applies_to": {
+    "box": [
+     936,
+     980,
+     1236,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "928194dd2aabb7e95e069abaf7e884bb89eca179",
+    "edges.geojson": "651ed246afca56f17d7fe5def692c3722d58ae52",
+    "features.geojson": "7a68202d34322512334d4ee2a5e521bcf1719329",
+    "frame.json": "9006b5fd91051187d0ec34f8989a2ef0ffce9b38",
+    "trim.json": "bbdfa80aa5470eb2dffd707f3e21bc003d46948b",
+    "walkable.geojson": "b3b7dc43d78b079b31db3d26da944152a6db64c5"
+   },
+   "outputs": {
+    "decor.svg": "68bd4f83f161891c661daa0af5b2e1cb74613f04",
+    "labels.json": "c2f1b953edb655010de58e4b2ba9c39bb191ba1f"
+   }
+  }
+ ]
+}
