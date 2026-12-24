@@ -1,6 +1,9 @@
-# Decorator, map 103/0, round r0
+# Decorator, map 103/0, round r1
 
-There were no remarks and no findings.
+There were no remarks. Findings of this round:
+- F001: two palms moved clear of the cliff, and their neighbours a little with them.
+- F004: the Selbina arrow starts at the end of the way; the name stands lower, clear of it.
+- The sea follows the cartographer's new coast lines.
 
 ## Drawn
 - Water: the Sea of Zafmlug with both bays, out to the edge of the map, and the sea at the west beach.
@@ -9,7 +12,7 @@ There were no remarks and no findings.
 - Labels: four exits, Outpost with its leader, Whitebone Sands, Siren Sands, Sea of Zafmlug.
 
 ## Unsure
-- Selbina: the arrow is short and starts about 18 px beside the drawn way. There is no room for the usual one without lying on the sea.
+- Selbina: the empty foot of the text box touches a grid line, so `labels` names it; the letters are clear of it.
 - Whitebone Sands stands beside its beach, not on it.
 - The dune arcs lie on a cliff block in the data. The game map may mean open dunes there.
 - The southeast palm group is moved a little so that it keeps clear of the ledge and the cliff.

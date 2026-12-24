@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7c3ac23f9fb26bb008cd2c7203dd279f25d2594b",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "roads-at-data-place",
-   "text": "The three roads follow the texture, not the game map, so they lie a little off its bright lines, and the dunes road runs about 25 px further east. They end in the sand, as in the game. South of the outpost the road runs west along y 1040 to the Selbina gate, where the game map hides it under palms.",
+   "text": "The three roads follow the texture, not the game map, so they lie a little off its bright lines, and the dunes road runs about 25 px further east. They end in the sand, as in the game. South of the outpost the road runs west along y 1040 and then down towards Selbina, where the game map hides it under palms.",
    "applies_to": {
     "box": [
      908,
@@ -97,7 +115,7 @@
   },
   {
    "id": "selbina-label",
-   "text": "The peninsula leaves little room: the Selbina arrow is short and starts about 18 px west of the end of the drawn way, with the name beside it, so that neither lies on the sea.",
+   "text": "The peninsula leaves little room. The Selbina arrow starts at the end of the drawn way and points southwest, as the way does, and the name stands below the way. `labels` says a grid line runs through it: only the empty foot of its text box reaches y 1216, the letters end about 9 px above the line.",
    "applies_to": {
     "box": [
      855,
@@ -148,6 +166,23 @@
    "outputs": {
     "decor.svg": "5095a1061b8b0e888fa6db4a8f7cda5a5cbf37fb",
     "labels.json": "ff4d30f455f6e775ae2a08f6e6156e855f75802f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7c3ac23f9fb26bb008cd2c7203dd279f25d2594b",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   },
+   "outputs": {
+    "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
+    "labels.json": "aaa123408ee58e06520f08ac296a7385e1a4b364"
    }
   }
  ]
