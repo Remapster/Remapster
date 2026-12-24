@@ -1,0 +1,600 @@
+{
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     820.56,
+     598.92
+    ]
+   },
+   "arrow": {
+    "angle": 45.0,
+    "gap": 92,
+    "length": 70
+   },
+   "id": "exit.zone_line:z6fa",
+   "label": {
+    "align": "left",
+    "offset": [
+     128,
+     54
+    ],
+    "text": "Carpenter's Landing",
+    "valign": "middle",
+    "wrap": 240
+   },
+   "link": {
+    "zone": 2
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6fa>z025)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     409.08,
+     1075.48
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 77,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6f2",
+   "label": {
+    "align": "right",
+    "offset": [
+     -12,
+     -65
+    ],
+    "text": "West Ronfaure",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 100
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6f2>z2s3)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     452.16,
+     876.92
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 42,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6f8",
+   "label": {
+    "align": "right",
+    "offset": [
+     -140,
+     0
+    ],
+    "text": "Watchtower",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 100
+   },
+   "note": "gamemap: printed at (226, 869), in red; the zone line leads to West Ronfaure (exits.json rid:z6f8>z2sb)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1215.64,
+     1331.6
+    ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 68,
+    "length": 70
+   },
+   "id": "exit.zone_line:z6f0",
+   "label": {
+    "align": "center",
+    "offset": [
+     0,
+     150
+    ],
+    "text": "Southern San d'Oria",
+    "valign": "top",
+    "wrap": 260
+   },
+   "link": {
+    "zone": 230
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6f0>z6e5)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     820.76,
+     350.32
+    ]
+   },
+   "arrow": {
+    "angle": 315.0,
+    "gap": 52,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6f6",
+   "label": {
+    "align": "left",
+    "offset": [
+     106,
+     -104
+    ],
+    "text": "Port San d'Oria",
+    "valign": "bottom",
+    "wrap": 420
+   },
+   "link": {
+    "zone": 232
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6f6>z6g1)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1648,
+     1243
+    ]
+   },
+   "arrow": {
+    "angle": 45.0,
+    "gap": 28,
+    "length": 50
+   },
+   "id": "exit.residential:zmr2",
+   "label": {
+    "align": "left",
+    "offset": [
+     66,
+     6
+    ],
+    "text": {
+     "key": "exit.residential"
+    },
+    "valign": "top",
+    "wrap": 240
+   },
+   "note": "exits.json: the exit label compose generates (rid:zmr2)",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "exit.chateau",
+   "type": "exit",
+   "style": "label.exit.city",
+   "anchor": {
+    "map": [
+     1216,
+     724
+    ]
+   },
+   "arrow": {
+    "angle": 270.0,
+    "gap": 34,
+    "length": 84
+   },
+   "label": {
+    "text": "Chateau d'Oraguille",
+    "offset": [
+     0,
+     -154
+    ],
+    "align": "center",
+    "valign": "bottom",
+    "wrap": 260
+   },
+   "note": "gamemap: printed at (1185, 510)"
+  },
+  {
+   "id": "shop.carpenters",
+   "type": "building",
+   "anchor": {
+    "map": [
+     662,
+     325
+    ]
+   },
+   "label": {
+    "text": "Carpenters' Guild",
+    "offset": [
+     -179,
+     -111
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (318, 185)",
+   "room": 350,
+   "leader": {
+    "points": [
+     [
+      -111,
+      -111
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.armoury",
+   "type": "building",
+   "anchor": {
+    "map": [
+     615,
+     545
+    ]
+   },
+   "label": {
+    "text": "Royal Armoury",
+    "offset": [
+     -168,
+     -127
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (303, 418)",
+   "room": 355,
+   "leader": {
+    "points": [
+     [
+      -40,
+      0
+     ],
+     [
+      -150,
+      -127
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.blacksmiths",
+   "type": "building",
+   "anchor": {
+    "map": [
+     612,
+     698
+    ]
+   },
+   "label": {
+    "text": "Blacksmiths' Guild",
+    "offset": [
+     -172,
+     -85
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (277, 553)",
+   "room": 351,
+   "leader": {
+    "points": [
+     [
+      -62,
+      0
+     ],
+     [
+      -147,
+      -85
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.inn",
+   "type": "building",
+   "anchor": {
+    "map": [
+     739,
+     1050
+    ]
+   },
+   "label": {
+    "text": "Phoenix Perch Inn",
+    "offset": [
+     -69,
+     192
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (493, 1242)",
+   "room": 353,
+   "leader": {
+    "points": [
+     [
+      0,
+      192
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.furniture",
+   "type": "building",
+   "anchor": {
+    "map": [
+     901,
+     1076
+    ]
+   },
+   "label": {
+    "text": "Justi's Furniture",
+    "offset": [
+     -79,
+     246
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (672, 1322)",
+   "room": 354,
+   "leader": {
+    "points": [
+     [
+      0,
+      246
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.windurst",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1000,
+     1106
+    ]
+   },
+   "label": {
+    "text": "Consulate of Windurst",
+    "offset": [
+     -68,
+     300
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (705, 1406)",
+   "room": 356,
+   "leader": {
+    "points": [
+     [
+      0,
+      300
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.jeuno",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1066,
+     1246
+    ]
+   },
+   "label": {
+    "text": "Consulate of Jeuno",
+    "offset": [
+     -69,
+     250
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (813, 1496)",
+   "room": 358,
+   "leader": {
+    "points": [
+     [
+      0,
+      250
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.bastok",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1366,
+     1246
+    ]
+   },
+   "label": {
+    "text": "Consulate of Bastok",
+    "offset": [
+     76,
+     160
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1631, 1406)",
+   "room": 357,
+   "leader": {
+    "points": [
+     [
+      0,
+      160
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "building.cathedral",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1712,
+     760
+    ]
+   },
+   "label": {
+    "text": "Cathedral",
+    "offset": [
+     43,
+     -243
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1748, 517)",
+   "leader": {
+    "points": [
+     [
+      43,
+      0
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "bottom"
+   }
+  },
+  {
+   "id": "water.moat",
+   "type": "water_name",
+   "anchor": {
+    "map": [
+     1534,
+     645
+    ]
+   },
+   "label": {
+    "text": "Moat",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1534, 645)"
+  },
+  {
+   "id": "place.drawbridge",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1216,
+     760
+    ]
+   },
+   "label": {
+    "text": "Drawbridge",
+    "offset": [
+     116,
+     -28
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1215, 853); moved to the paper beside the bridge head, off the water"
+  },
+  {
+   "id": "place.laborman",
+   "type": "place",
+   "anchor": {
+    "map": [
+     781,
+     540
+    ]
+   },
+   "label": {
+    "text": "Laborman's Way",
+    "offset": [
+     94,
+     -35
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 190
+   },
+   "note": "gamemap: printed at (885, 685); moved out, as walls and channels cross it there"
+  },
+  {
+   "id": "place.parade",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1106,
+     988
+    ]
+   },
+   "label": {
+    "text": "Parade Ground",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1222, 1008); moved into the lawn beside it and one type smaller, as the kerbs cross it there"
+  },
+  {
+   "id": "place.ranperre",
+   "type": "region",
+   "anchor": {
+    "map": [
+     475,
+     1000
+    ]
+   },
+   "label": {
+    "text": "Ranperre Gate",
+    "offset": [
+     12,
+     -5
+    ],
+    "align": "center",
+    "valign": "middle",
+    "wrap": 130
+   },
+   "note": "gamemap: printed at (553, 1078); moved inside the square, wrapped, one type smaller to clear the wall"
+  }
+ ],
+ "units": "px"
+}

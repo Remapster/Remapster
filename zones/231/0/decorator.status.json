@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "49ce9b7cecd5694b52b95b06afd4c9139b17eb88",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chateau-label",
+   "text": "The game map prints Chateau d'Oraguille with an arrow at the drawbridge's north end, but the brief has no exit there. The label exit.chateau is mine, from the game map, without a link.",
+   "applies_to": {
+    "box": [
+     1100,
+     470,
+     1332,
+     730
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "watchtower-name",
+   "text": "exit.zone_line:z6f8 leads to West Ronfaure in the data; the game map prints Watchtower there in red. The label has the game map's name, as the earlier fix F006 had it, and tells it apart from the other exit to West Ronfaure. The link is unchanged.",
+   "applies_to": {
+    "box": [
+     60,
+     850,
+     460,
+     905
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "guild-leaders",
+   "text": "The outlines of rooms 350 and 351 stand inside the guild's street wall on every outer side, so a leader from outside crosses both the wall and the outline. Both leaders do so at a single spot.",
+   "applies_to": {
+    "box": [
+     560,
+     280,
+     705,
+     730
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "landing-arrow",
+   "text": "The exit to Carpenter's Landing is a door under the stairs, at yard level. Its arrow starts on the paper past the channel, so that its line does not cross the water and two walls.",
+   "applies_to": {
+    "box": [
+     800,
+     580,
+     1160,
+     725
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ranperre-box",
+   "text": "place.ranperre is reported as crossing the square's south-east wall. Only the empty lower right corner of its box does: the second line, Gate, is short, and the letters stand clear.",
+   "applies_to": {
+    "box": [
+     425,
+     960,
+     550,
+     1035
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "49ce9b7cecd5694b52b95b06afd4c9139b17eb88",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+   },
+   "outputs": {
+    "decor.svg": "a8ad799b80de04e142e5a55e655e31b7d69cec31",
+    "labels.json": "22d2e1f1192a729c7022327c6e3621625886b206"
+   }
+  }
+ ]
+}
