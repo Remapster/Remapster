@@ -1,0 +1,88 @@
+{
+ "format": "remapster-findings/2",
+ "map": "191",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T19:52Z",
+   "reviewed": {
+    "191/1": "807ac24be6aac184acc4d5bf9c8c0e0cb2927e59",
+    "191/14": "fa9990e8717e26677fc02110a506c662ea105b15"
+   },
+   "summary": "The three passages between 191/1 and 191/14 line up, are open on both maps and have the same width and height on both sides. Walls, water and labels fit together. What does not fit is how one-way drops are shown: two on 191/1 have the red arrow, three of the same kind there and the hole in the floor of 191/14 have none, so the way down reads as closed.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "191/1",
+   "role": "decorator",
+   "cell": "J-3",
+   "box": [
+    1290,
+    411,
+    1319,
+    436
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three one-way drops have no red arrow, two of the same kind have one",
+   "text": "ledge-1, ledge-2 and ledge-3 each run right across a way, from wall to wall, with no arrow. They read as walls that close it; at ledge-1 that is the whole way in from North Gustaberg. In the height map all three are drops of about 4 yalms, from the corridor at about 0 to the canyon floor at about -4, the same as ledge-4 and ledge-5, which have one-way.west and one-way.south-west. E-09 asks for the arrow at each. Right: the same stencil at the middle of each ledge, tail in the corridor, head on the canyon floor. ledge-1 at about (1306, 426), pointing south-west. ledge-2 at about (1062, 1130), pointing south-east. ledge-3 at about (1194, 1062), pointing south-east. The ledges themselves stay. Also in: H-9, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "191/14",
+   "role": "decorator",
+   "cell": "E-11",
+   "box": [
+    664,
+    1433,
+    680,
+    1447
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Nothing shows that the hole drops into the lower tunnel",
+   "text": "ledge-1 is a hole in the floor of the upper tunnel. The height map has about 4 at its rim and -3.4 to -4 inside it, the floor of the lower tunnel; mg view at (684, 1440), yaw 270, shows it open. It is the only link on this map between the upper tunnel and the lower one, which leads to the two stairs and one-way drops of 191/1 (one-way.west, one-way.south-west). Drawn as a small ring it reads as a post, and a player does not see how the two tunnels join. E-09 asks for the red arrow at a one-way drop, as on 191/1. Right: one rm-one-way across the edge of the hole, tail on the upper tunnel's floor east of it, head on the lower tunnel, small enough to stay readable in tunnels 13 px wide. The ring and the walls stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "191/1",
+  "191/14"
+ ]
+}
