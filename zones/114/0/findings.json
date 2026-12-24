@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "114/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -55,6 +55,29 @@
     "I-11": "Only the pointed end of wall-25, outside the ring: a cliff that goes on."
    },
    "summary": "The ring of cliffs, the four sunken courts and the seven tunnels follow the data, and every exit is open and named. One landmark is missing: the pond of the Oasis of Garidav lies hidden under floor-1. Nothing else needs a change."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T19:58Z",
+   "reviewed": {
+    "decor.svg": "f08add35864343a72dded099c20f4eb4e41a01e2",
+    "drawing.svg": "65b1bf7d624238db17572110d9120345aa167ccb",
+    "labels.json": "73db7aaace318faffd3b6268a877cb4efec5d1ef",
+    "map.svg": "cacaeaae8b0c8ed2007af090f358de5b16f26b84"
+   },
+   "coverage": {
+    "E-8": "Unchanged: the cliffs join and follow the data.",
+    "F-8": "Unchanged: open desert and the sand pit ledge-5.",
+    "E-9": "Unchanged: the west tunnel, its mouth and arrow are as they should be.",
+    "F-9": "The pond of the Oasis of Garidav now shows, both pools and the neck, in the pond's green with its thin edge. Water, edge and hole share one outline, with no gap.",
+    "G-8": "Unchanged: the sand pit ledge-3 and the start of the name Quicksand Caves, clear.",
+    "G-9": "Unchanged: The Oasis of Garidav now stands beside a visible pond, so what it names is clear without a leader.",
+    "E-10": "Unchanged: the leader of Outpost keeps the rules.",
+    "F-10": "Unchanged: the tent and the rock behind it are clean.",
+    "G-10": "Unchanged: the south court, its tunnel and the boulder are clean."
+   },
+   "summary": "The pond of the Oasis of Garidav now shows, with its edge, and nothing else changed. The cliffs, courts, tunnels and exits are as good as in the last review. Only a blemish is left: the pond's corners are hard."
   }
  ],
  "findings": [
@@ -73,7 +96,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pond of the Oasis of Garidav is hidden under floor-1",
@@ -95,6 +118,44 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at the finished map: both pools and the neck show in the pond's green with their thin edge. The hole in floor-1, the water and the edge have the same points, so no gap shows, and no wall line was added."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "F-9/d3",
+   "box": [
+    786,
+    1158,
+    824,
+    1212
+   ],
+   "ids": [
+    "pond.garidav",
+    "pond.garidav.edge"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The pond's outline has hard corners",
+   "text": "Close up, the pond of the Oasis of Garidav is a polygon of straight pieces with sharp corners, beside cliffs that bend softly. The style guide shows a pond in the sand with a soft, uneven outline (S-04) and wants the map to look drawn by hand (M-02). Right is the same shape in the same place with rounded bends. The hole in floor-1 has the same points and is the cartographer's: the rounded water has to reach up to or under the floor all round, so that no paper shows between them. At normal size it hardly shows.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
