@@ -1,0 +1,64 @@
+trim: out/trim.json
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+street | 63413.3 | 2.8 | 0.9935 | 0.0064 | 0.0000 | 0.0000 | 75254.5
+inside | 63119.4 | 2.8 | 0.9935 | 0.0065 | 0.0000 | 0.0000 | 75421.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 64646.7 m.u.² (bare 2.8 left out), visible in a layer 0.9936, in no trim's target 0.0000; by bake {'main': 0.9937, 'sa401': 0.997, 'sa402': 0.9976, 'sa403': 0.9966, 'sa404': 0.9924, 'sa405': 0.9845, 'sa406': 0.9795}; unreached floor visible in a trim 0.9196
+
+street: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:219 wi_bri03h 31.2 [197.5, 222.9, 204.9, 230.5] floor [5.8, 7.9] surface [10.0, 11.3]
+  0:927 _win_k04l 13.2 [287.1, 39.5, 293.9, 43.7] floor [2.5, 3.9] surface [4.6, 6.8]
+  0:920 _win_k04l 12.5 [157.5, 94.1, 164.1, 99.5] floor [6.3, 7.4] surface [8.2, 10.1]
+  0:924 _win_k04l 12.4 [245.9, 48.3, 252.3, 52.9] floor [3.4, 4.7] surface [5.3, 7.5]
+  0:9 _wi_ro_coi1 12.3 [264.9, 48.5, 269.9, 54.3] floor [2.6, 3.7] surface [4.1, 6.4]
+  0:1 _wi_ro_st1 11.9 [102.7, 232.3, 107.1, 238.3] floor [2.5, 3.5] surface [4.1, 6.2]
+  0:10 _wi_ro_st1 11.8 [305.7, 38.7, 311.7, 43.1] floor [2.5, 3.5] surface [4.1, 6.1]
+  0:8 _wi_ro_coi1 11.4 [242.1, 48.5, 247.1, 54.3] floor [2.7, 3.7] surface [4.2, 6.4]
+  0:923 _win_k04l 11.3 [237.1, 37.3, 243.3, 41.5] floor [3.7, 4.4] surface [5.3, 6.9]
+  0:911 _win_k04l 11.2 [204.1, 342.5, 210.3, 348.1] floor [2.4, 3.7] surface [4.0, 6.0]
+  0:979 _win_k04l 11.2 [198.9, 353.5, 203.9, 359.3] floor [3.8, 5.8] surface [5.7, 8.2]
+  0:936 _win_k04l 11.1 [367.3, 339.5, 372.3, 346.1] floor [3.4, 4.1] surface [5.1, 7.1]
+  0:925 _win_k04l 10.7 [222.3, 43.3, 228.7, 47.3] floor [2.4, 3.3] surface [3.9, 6.1]
+  0:978 _win_k04l 10.0 [198.9, 378.5, 203.9, 384.3] floor [3.0, 4.0] surface [4.7, 6.6]
+  0:918 _win_k04l 9.8 [135.5, 117.9, 139.1, 123.9] floor [3.1, 4.6] surface [5.1, 6.8]
+
+inside: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:219 wi_bri03h 31.2 [197.5, 222.9, 204.9, 230.5] floor [5.8, 7.9] surface [10.0, 11.3]
+  0:927 _win_k04l 13.2 [287.1, 39.5, 293.9, 43.7] floor [2.5, 3.9] surface [4.6, 6.8]
+  0:920 _win_k04l 12.5 [157.5, 94.1, 164.1, 99.5] floor [6.3, 7.4] surface [8.2, 10.1]
+  0:924 _win_k04l 12.4 [245.9, 48.3, 252.3, 52.9] floor [3.4, 4.7] surface [5.3, 7.5]
+  0:9 _wi_ro_coi1 12.3 [264.9, 48.5, 269.9, 54.3] floor [2.6, 3.7] surface [4.1, 6.4]
+  0:1 _wi_ro_st1 11.9 [102.7, 232.3, 107.1, 238.3] floor [2.5, 3.5] surface [4.1, 6.2]
+  0:10 _wi_ro_st1 11.8 [305.7, 38.7, 311.7, 43.1] floor [2.5, 3.5] surface [4.1, 6.1]
+  0:8 _wi_ro_coi1 11.4 [242.1, 48.5, 247.1, 54.3] floor [2.7, 3.7] surface [4.2, 6.4]
+  0:923 _win_k04l 11.3 [237.1, 37.3, 243.3, 41.5] floor [3.7, 4.4] surface [5.3, 6.9]
+  0:911 _win_k04l 11.2 [204.1, 342.5, 210.3, 348.1] floor [2.4, 3.7] surface [4.0, 6.0]
+  0:979 _win_k04l 11.2 [198.9, 353.5, 203.9, 359.3] floor [3.8, 5.8] surface [5.7, 8.2]
+  0:936 _win_k04l 11.1 [367.3, 339.5, 372.3, 346.1] floor [3.4, 4.1] surface [5.1, 7.1]
+  0:925 _win_k04l 10.7 [222.3, 43.3, 228.7, 47.3] floor [2.4, 3.3] surface [3.9, 6.1]
+  0:978 _win_k04l 10.0 [198.9, 378.5, 203.9, 384.3] floor [3.0, 4.0] surface [4.7, 6.6]
+  0:918 _win_k04l 9.8 [135.5, 117.9, 139.1, 123.9] floor [3.1, 4.6] surface [5.1, 6.8]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 0 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa406 0.979: street 0.979, inside 0.979
+  sa405 0.984: inside 0.984
+  sa404 0.992: inside 0.992
+  sa401 0.997: inside 0.997
+  sa403 0.997: inside 0.997
+  sa402 0.998: inside 0.998
+Floor no picture shows (patches of 20 m.u.² or more that no trim shows or the trim marks as not floor; a report, it fails nothing; what the trim marks comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1020,824 px (box [861, 704, 1146, 918]): 1186 m.u.², height 165 to 199.9, under it other floor at 78; nobody reaches it, but it crosses from ground to ground
+  at 1060,972 px (box [957, 892, 1157, 1045]): 761.6 m.u.², height 136.3 to 165, under it water at -12.7; nobody reaches it, but it crosses from ground to ground
+  at 932,730 px (box [876, 627, 992, 833]): 650.7 m.u.², height 167.9 to 189, under it other floor at 17; nobody reaches it, but it crosses from ground to ground
+  at 1196,760 px (box [1130, 651, 1252, 840]): 547.9 m.u.², height 142.6 to 168.9, under it water at -8; nobody reaches it, but it crosses from ground to ground
+  at 785,886 px (box [751, 800, 829, 964]): 405.2 m.u.², height 124.1 to 147.2, under it other floor at 8.2; nobody reaches it, but it crosses from ground to ground
+  at 1096,697 px (box [1046, 633, 1144, 815]): 398.4 m.u.², height 167.9 to 183.7, under it other floor at 17; nobody reaches it, but it crosses from ground to ground
+  at 820,632 px (box [780, 554, 868, 708]): 340.2 m.u.², height 125.9 to 149.1, under it other floor at 12.5; nobody reaches it, but it crosses from ground to ground
+  at 876,604 px (box [840, 552, 913, 673]): 268 m.u.², height 136.1 to 156.7, under it water at -5.1; nobody reaches it, but it crosses from ground to ground
+  at 224,732 px (box [140, 692, 284, 816]): 267 m.u.², height 5.5 to 10.3, under it other floor at 1.5; nobody reaches it, but it crosses from ground to ground
+  at 1244,1952 px (box [1204, 1892, 1328, 2035]): 265.8 m.u.², height 5.5 to 10.3, under it other floor at 1.4; nobody reaches it, but it crosses from ground to ground
+  and 30 smaller, 2617 m.u.² in all
+  not named: 102 patches (5096.1 m.u.²) nobody reaches that cross nothing: roofs, hilltops, ledges
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again
