@@ -59,6 +59,30 @@
     "J-7": "the coast is still very pale (F003), the rest is clean"
    },
    "summary": "The missing piece of the terrace's ledge in G-6 is drawn and right; nothing else on the map changed. Two low blemishes in how compose draws the pier's east edge and the far coast stay open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T20:00Z",
+   "reviewed": {
+    "decor.svg": "cbb9d776f36bdeda99ce8e8e80a45894fb39a769",
+    "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814",
+    "labels.json": "aa99b37f06be254f61bc6150824c250023b03764",
+    "map.svg": "7a09ad1c1d79ecb19dbfb387bf10a37fac0dd0f0"
+   },
+   "coverage": {
+    "G-6": "unchanged, both terrace ledges and the way between them right",
+    "H-6": "unchanged, walls and leader clean",
+    "I-6": "unchanged, tunnel and exit arrow clean",
+    "G-7": "unchanged, walls and coast join",
+    "H-7": "pier with built walls on all sides, floor and the ring's water show, way to the ferry open; clean",
+    "I-7": "the coast still pales beside the dark hill line (F003), the rest is clean",
+    "J-7": "the coast is still very pale (F003), the rest is clean",
+    "G-8": "unchanged, coast and walls join",
+    "H-8": "unchanged, open sea and headland shore clean",
+    "I-8": "unchanged, island clean"
+   },
+   "summary": "The pier now has built walls on all sides, wide enough to show its floor, and the ferry's gangway meets its mouth. Nothing else on the map changed. The pale far coast, a low finding for compose, is all that stays open."
   }
  ],
  "findings": [
@@ -124,7 +148,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pier's east edge is drawn as a full wall",
@@ -143,6 +167,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "map.svg still shows wall-t6b3e1 as a dark, full-width wall, while the west side is a thin water edge"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all edges of the pier are now rm-s-wall_built and look the same in map.svg, so the east side no longer differs"
     }
    ]
   },
@@ -181,6 +212,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "wall-13 is still pale from about 1190,914 on, beside the dark wall-22; the end of wall-12 in H-11 did not change either"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-13 is still pale from about 1190,914 on, beside the dark wall-22; the cells of wall-12 did not change either"
     }
    ]
   },
@@ -213,6 +251,13 @@
       "wall-3",
       "floor-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t265a6, wall-t6b3e1 and wall-3 are full built walls; the walkways still show floor, the mouth to the ferry is open from 1060 to 1068 and the gangway meets it"
     }
    ],
    "role": "cartographer",
@@ -232,7 +277,7 @@
    "category": "design",
    "title": "The edges of the docks are fainter than those of the pier on 4/2",
    "text": "The docks have rm-s-water_edge, the thin, lighter line for ponds and basins inside the floor. The pier on 4/2, the same kind of planks over the sea, has rm-s-wall_built (wall-301, wall-302 there). One kind of thing has one style on all maps (Z-01), and beside planks a wall is built (W-01). Right: rm-s-wall_built on these three lines. The walkway to the ferry is only 5 px wide; if the stronger lines close it, widen it to about 8 px, as 4/2 does, with its mouth to the ferry (1061 to 1066, 906) still open and the ferry's gangway meeting it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
