@@ -41,6 +41,7 @@ Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). N
   it, and compose works the shading out again.
 - cache/<zone>/: what the maps of a zone share (`mapgen cut <zone>`): geometry.json, passages.json, the decoded zone.
 - cache/gallery/: the gallery's texture-map crops (`mapgen gallery`).
+- addon/: what the addon draws maps from (`mapgen compose-addon`, from map.svg alone).
 """
 PUBLISHED = {('frame.json',): 'frame.json',
              ('geometry', 'walkable.geojson'): 'walkable.geojson',

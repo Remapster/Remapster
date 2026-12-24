@@ -346,7 +346,7 @@ def faults(svg):
             if not isinstance(el.tag, str) or etree.QName(el).localname not in SR.SHAPES or any(a.get('transform') for a in (el, *el.iterancestors())):
                 continue
             up = [a.get('id') or '' for a in (el, *el.iterancestors())]
-            if any(a.startswith(('decorations.gen.stencils', 'defs')) or a.endswith('.art') for a in up):
+            if any(a.startswith(('decorations.gen.stencils', 'defs')) or a.endswith(('.art', '.vec')) for a in up):       # .vec: vectors.py
                 continue
             classes = (el.get('class') or '').split()
             own = next((a for a in up if a), '')
