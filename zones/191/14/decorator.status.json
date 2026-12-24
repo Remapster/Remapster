@@ -20,19 +20,32 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dcc024769b1fef3fe900650743a46bb13f1fa93f",
+    "edges.geojson": "4deef3dd5e2f9a072a5e9f74f12b2144c672f605",
+    "features.geojson": "c865e14221bb0c148e41a31cf4c20344e8e3b0bb",
+    "frame.json": "3f694bfdfe2f01b93fbccc3be5578d1432444fea",
+    "trim.json": "57cec6bd9f39efd99e27f3139607bbe90f774642",
+    "walkable.geojson": "46848373535aa6487eda2a347c3319edff55bc7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hole-no-arrow",
-   "text": "The hole in the upper tunnel has no one-way arrow (E-09), on purpose. The stencil was tried: at its one size, 112 px long, it hides the crossing, and its tail starts on the lower tunnel, which is the wrong level. The models show an open hole about 8 yalms above the lower tunnel's floor; nobody has tried the drop in the game, and the game map does not draw it. If the editors want it marked, a smaller arrow is needed.",
+   "id": "hole-arrow-small",
+   "text": "The one-way arrow at the hole (F001, E-09) is on purpose far smaller than the stencil's own size (L-06), 23 % of it, since the tunnels are 13 px wide. It crosses the upper tunnel's south wall because the lower tunnel shows only beyond it. The drop is read from the models and has not been tried in the game.",
    "applies_to": {
-    "box": [
-     666,
-     1434,
-     678,
-     1446
-    ]
+    "feature": "hole-drop"
    },
    "for": [
     "reviewer"
@@ -107,6 +120,23 @@
    },
    "outputs": {
     "decor.svg": "aafd1313ed10d7c37778d508313441113825fd23",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dcc024769b1fef3fe900650743a46bb13f1fa93f",
+    "edges.geojson": "4deef3dd5e2f9a072a5e9f74f12b2144c672f605",
+    "features.geojson": "c865e14221bb0c148e41a31cf4c20344e8e3b0bb",
+    "frame.json": "3f694bfdfe2f01b93fbccc3be5578d1432444fea",
+    "trim.json": "57cec6bd9f39efd99e27f3139607bbe90f774642",
+    "walkable.geojson": "46848373535aa6487eda2a347c3319edff55bc7b"
+   },
+   "outputs": {
+    "decor.svg": "6c8af3426641160354edc1259728f86c7b7cfc08",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
