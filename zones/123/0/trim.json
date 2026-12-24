@@ -24,9 +24,25 @@
      "op": "drop",
      "names": [
       "_roof_fl01",
-      "_roof_fl02", "_roof_st01", "_roof_coi01", "_roof_coo01"
+      "_roof_fl02",
+      "_roof_st01",
+      "_roof_coi01",
+      "_roof_coo01"
      ],
      "why": "rims of the maze's leaf roof that the cut leaves standing beside the floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:507",
+      "0:8153",
+      "0:511",
+      "0:129",
+      "0:514",
+      "0:213",
+      "0:212"
+     ],
+     "why": "the grass terrace south of Gemini Falls with its bank: nobody reaches it, but the game map draws it"
     }
    ],
    "exclude": [
@@ -191,9 +207,50 @@
      "op": "drop",
      "names": [
       "_roof_fl01",
-      "_roof_fl02", "_roof_st01", "_roof_coi01", "_roof_coo01"
+      "_roof_fl02",
+      "_roof_st01",
+      "_roof_coi01",
+      "_roof_coo01"
      ],
      "why": "rims of the maze's leaf roof that the cut leaves standing beside the floor"
+    },
+    {
+     "op": "cut",
+     "h": -7,
+     "box": [
+      216.5,
+      344,
+      223.5,
+      357
+     ],
+     "why": "the open ground and the roof over the cave behind the cliff at the outpost valley (its floor is at -14 to -9)"
+    },
+    {
+     "op": "cut",
+     "h": -7,
+     "box": [
+      212.5,
+      345,
+      216.5,
+      350
+     ],
+     "why": "the open ground over the mouth of that cave in the cliff (its floor is at -12)"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      216.5,
+      344,
+      223.5,
+      357
+     ],
+     "h": [
+      -7,
+      12
+     ]
     }
    ]
   }
