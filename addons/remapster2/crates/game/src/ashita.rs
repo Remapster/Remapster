@@ -137,8 +137,8 @@ unsafe extern "system" fn mouse(message: u32, w: usize, l: isize, blocked: bool)
     let used = run(Entry::Mouse, false, || {
         const WHEEL: u32 = 0x20A;
         let kind = match message {
-            0x200 => MouseKind::Move,
-            0x201 | 0x203 => MouseKind::LeftDown, // the second is a double click's second press
+            0x200 => MouseKind::Move { down: w & 1 != 0 }, // MK_LBUTTON
+            0x201 | 0x203 => MouseKind::LeftDown,          // the second is a double click's second press
             0x202 => MouseKind::LeftUp,
             WHEEL => MouseKind::Wheel(i32::from((w >> 16) as i16)),
             _ => MouseKind::Other,
@@ -178,13 +178,11 @@ unsafe extern "system" fn key_message(_key: usize, l: isize, blocked: bool) -> i
             (_, 0) => Turn::Pressed,
             _ => Turn::Down,
         };
-        // Somebody else keeps this press, so it is not for us either.
-        if blocked && turn != Turn::Up {
-            return false;
-        }
         // DirectInput marks what a full keyboard has twice, such as the right Ctrl, by the highest bit.
         let code = (l >> 16 & 0x7F) as u8 | ((l >> 24 & 1) as u8) << 7;
-        addon::key(code, turn, Source::Messages, win::milliseconds(), typing)
+        // A press that somebody else keeps is not for us either, also when DirectInput tells about it.
+        let now = || addon::Now { taken: blocked || typing(), modifiers: win::modifiers_of_message() };
+        addon::key(code, turn, Source::Messages, win::milliseconds(), now)
     });
     used.into()
 }
@@ -234,9 +232,22 @@ unsafe extern "system" fn key_changes(
         for n in 0..list.len() {
             let change = list[n];
             let turn = if change.data & 0x80 != 0 { Turn::Down } else { Turn::Up };
-            // A press from long ago has been decided elsewhere. If the game reads this list only now and then, it must not act again.
-            let typing = || win::milliseconds().wrapping_sub(change.time) > 1000 || typing();
-            let ours = |code| addon::key(code, turn, Source::Keyboard, change.time, typing);
+            let now = || {
+                // A press from long ago has been decided elsewhere. If the game reads this list only now and then, it must not
+                // act again.
+                let old = win::milliseconds().wrapping_sub(change.time) > 1000;
+                // The next change of a modifier says what it was before that. Without one it is as it is now.
+                let mut modifiers = win::modifiers_now();
+                for (down, codes) in modifiers.iter_mut().zip(addon::MODIFIERS) {
+                    if let Some(next) =
+                        list[n + 1..].iter().find(|c| codes.iter().any(|code| u32::from(*code) == c.code))
+                    {
+                        *down = next.data & 0x80 == 0;
+                    }
+                }
+                addon::Now { taken: old || typing(), modifiers }
+            };
+            let ours = |code| addon::key(code, turn, Source::Keyboard, change.time, now);
             if !u8::try_from(change.code).is_ok_and(ours) {
                 list[left] = change;
                 left += 1;
@@ -270,11 +281,11 @@ unsafe extern "system" fn direct_input(place: *mut u32, data: *mut i32, blocked:
 }
 
 fn pad(back: bool, down: bool, blocked: bool, source: Source) -> i32 {
-    // Sticks tell something all the time: they go back at once. A press that somebody else keeps is not for us either.
-    if !back || (blocked && down) {
+    // Sticks tell something all the time: they go back at once.
+    if !back {
         return 0;
     }
-    run(Entry::Pad, false, || addon::pad_back(source, down)).into()
+    run(Entry::Pad, false, || addon::pad_back(source, down, blocked)).into()
 }
 
 // ---- Which callbacks Ashita has ----

@@ -15,7 +15,7 @@ use crate::{
 };
 use rm_core::{
     draw::DrawList,
-    input::{Answer, Hits, KeyEvent, Keyboard, Mouse, MouseEvent, MouseKind, Source, Turn},
+    input::{Answer, Full, Hits, KeyEvent, Keyboard, Mouse, MouseEvent, MouseKind, Source, Turn},
     state::{Action, Chord, Key, Snapshot},
     swap::{Latest, Receiver, Sender, queue},
     work::{Done, Wanted},
@@ -195,12 +195,19 @@ fn mouse_place(screen: [u32; 2]) -> Option<[f32; 2]> {
     at.iter().all(|n| n.is_finite()).then_some(at)
 }
 
-/// A key of the keyboard, by its scan code. True when the game must not get it. `typing` says whether the keys go to a text; it is
-/// only asked about keys that can mean something here. `time` is of `win::milliseconds`.
-pub fn key(code: u8, turn: Turn, source: Source, time: u32, typing: impl Fn() -> bool) -> bool {
+/// What a press depends on. It is only asked for when a key goes down that can mean something here.
+pub struct Now {
+    /// Somebody else gets the press, such as the game's chat line.
+    pub taken: bool,
+    /// Whether Ctrl, Alt and Shift are down.
+    pub modifiers: [bool; 3],
+}
+
+/// A key of the keyboard, by its scan code. True when the game must not get it. `time` is of `win::milliseconds`.
+pub fn key(code: u8, turn: Turn, source: Source, time: u32, now: impl Fn() -> Now) -> bool {
     with_link(|link| {
         let key = link.keys.iter().find(|(c, _)| *c == code)?.1;
-        Some(link.key(key, turn, source, time, &typing))
+        Some(link.key(key, turn, source, time, now))
     })
     .flatten()
     .unwrap_or(false)
@@ -209,24 +216,40 @@ pub fn key(code: u8, turn: Turn, source: Source, time: u32, typing: impl Fn() ->
 /// The keyboard as the game reads it: a byte for each scan code, with the highest bit set while the key is down. Lifts what the
 /// game must not get.
 pub fn keyboard(keys: &mut [u8; 256], typing: impl Fn() -> bool) {
-    let now = win::milliseconds();
+    let down = |code: u8| keys[usize::from(code)] & 0x80 != 0;
+    let modifiers = MODIFIERS.map(|[left, right]| down(left) || down(right));
+    let time = win::milliseconds();
     with_link(|link| {
         for n in 0..link.keys.len() {
             let (code, key) = link.keys[n];
             let state = &mut keys[usize::from(code)];
             let turn = if *state & 0x80 != 0 { Turn::Down } else { Turn::Up };
-            if link.key(key, turn, Source::Keyboard, now, &typing) {
+            if link.key(key, turn, Source::Keyboard, time, || Now { taken: typing(), modifiers }) {
                 *state = 0;
             }
         }
     });
 }
 
-/// The back button of a gamepad. True when the game must not get it.
-pub fn pad_back(source: Source, down: bool) -> bool {
+/// The scan codes of Ctrl, Alt and Shift, on the left and on the right.
+pub const MODIFIERS: [[u8; 2]; 3] = [[0x1D, 0x9D], [0x38, 0xB8], [0x2A, 0x36]];
+
+/// For a launcher that wants to know the keys before they are pressed: what opens and closes the full map now, and whether
+/// Escape closes it.
+pub fn keys() -> (Option<Chord>, bool) {
+    with_link(|link| {
+        link.look();
+        (link.opens.filter(|_| link.hits.toggles), link.hits.full == Full::Open)
+    })
+    .unwrap_or_default()
+}
+
+/// The back button of a gamepad. True when the game must not get it. `taken`: somebody else gets this press.
+pub fn pad_back(source: Source, down: bool, taken: bool) -> bool {
     // A pad reports each change once. The release is lost when the game's window loses the pad meanwhile.
     let turn = if down { Turn::Pressed } else { Turn::Up };
-    with_link(|link| link.key(Key::PadBack, turn, source, win::milliseconds(), &|| false)).unwrap_or(false)
+    let now = || Now { taken, modifiers: [false; 3] };
+    with_link(|link| link.key(Key::PadBack, turn, source, win::milliseconds(), now)).unwrap_or(false)
 }
 
 /// This launcher tells about gamepads.
@@ -345,18 +368,20 @@ impl Link {
         }
     }
 
-    fn key(&mut self, key: Key, turn: Turn, source: Source, time: u32, typing: &dyn Fn() -> bool) -> bool {
+    fn key(&mut self, key: Key, turn: Turn, source: Source, time: u32, now: impl Fn() -> Now) -> bool {
         // A key that is up needs neither, and that is what almost every read of the keyboard says.
-        let (mut typed, [mut ctrl, mut alt, mut shift]) = (false, [false; 3]);
+        let mut known = Now { taken: false, modifiers: [false; 3] };
         if turn != Turn::Up {
             self.look();
-            typed = typing();
-            [ctrl, alt, shift] = win::modifiers();
+            known = now();
         }
+        let [ctrl, alt, shift] = known.modifiers;
         let event = KeyEvent { chord: Chord { ctrl, alt, shift, key }, turn, source, time };
-        let opens = self.opens.filter(|_| !is_live(0));
-        let answer = self.keyboard.event(&self.hits, opens, typed, event);
-        self.act(answer)
+        let answer = self.keyboard.event(&self.hits, self.opens, known.taken, event);
+        // When Alt goes up and the window saw no other key with it, Windows opens the window's own menu, and the game stands still.
+        // So the window gets to see this key. The game takes its keys from DirectInput.
+        let seen = source == Source::Messages && self.opens.is_some_and(|o| o.alt && o.key == key);
+        self.act(answer) && !seen
     }
 
     /// Passes on what the player asked for. True when the game must not get the event.
@@ -385,6 +410,8 @@ struct Drawing {
     renderer: Option<Renderer>,
     /// The device was lost or reset: nothing works on it until it says that it is ready.
     lost: bool,
+    /// The session has the snapshot of this frame.
+    looked: bool,
     /// The map had its turn in this frame.
     drawn: bool,
     time: Duration,
@@ -398,6 +425,7 @@ impl Default for Drawing {
             session: None,
             renderer: None,
             lost: false,
+            looked: false,
             drawn: false,
             time: Duration::ZERO,
             uploads: false,
@@ -418,9 +446,15 @@ pub fn draw(d: Device, place: Place) {
     let mut drawing = own(&DRAWING);
     let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
     let Some(session) = s.session.as_deref_mut().filter(|x| is_live(x.number)) else { return };
-    // The core's answer changes only in `Session::frame` and in `present`: after the map's turn in this frame, or between frames.
-    // So a frame in which it changes still draws the map once.
-    if s.drawn || (session.core.on_top() && place == Place::UnderMenus) {
+    if s.drawn {
+        return;
+    }
+    // One snapshot for all of a frame: where the map belongs and what it draws have to agree, and a newer one between the two
+    // places could say otherwise.
+    if !std::mem::replace(&mut s.looked, true) {
+        session.shared.snapshot.take(&mut session.seen, &mut session.snapshot);
+    }
+    if place == Place::UnderMenus && session.core.on_top(&session.snapshot) {
         return;
     }
     s.drawn = true;
@@ -478,7 +512,7 @@ pub fn present(d: Device) {
             stats::frame(s.time + start.elapsed(), s.uploads);
         }
     }
-    (s.drawn, s.uploads, s.time) = (false, false, Duration::ZERO);
+    (s.looked, s.drawn, s.uploads, s.time) = (false, false, false, Duration::ZERO);
 }
 
 /// The game is about to reset the device, which fails while anything of ours is left on it.
@@ -512,7 +546,6 @@ impl Session {
         };
         let [w, h] = renderer.screen;
         SCREEN.store(w << 16 | h, Relaxed);
-        self.shared.snapshot.take(&mut self.seen, &mut self.snapshot);
         self.snapshot.mouse = mouse_place(renderer.screen);
         #[cfg(feature = "standin")]
         crate::standin::note(&self.snapshot);

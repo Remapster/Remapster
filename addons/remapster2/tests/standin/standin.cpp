@@ -53,6 +53,17 @@ struct State {
 };
 static State state;
 
+static bool button = false;
+// The left button itself, whoever hears of it.
+static void real_button(bool down) {
+    button = down;
+    mouse_event(down ? MOUSEEVENTF_LEFTDOWN : MOUSEEVENTF_LEFTUP, 0, 0, 0, 0);
+}
+static void messages() {
+    MSG m;
+    while (PeekMessageA(&m, nullptr, 0, 0, PM_REMOVE)) TranslateMessage(&m), DispatchMessageA(&m);
+}
+
 struct Key { BYTE vk, code; }; // the second is DirectInput's
 static const Key M = {'M', DIK_M}, W = {'W', DIK_W}, ESCAPE = {VK_ESCAPE, DIK_ESCAPE}, ALT = {VK_MENU, DIK_LMENU}, CTRL = {VK_CONTROL, DIK_LCONTROL};
 enum Turn { Down, Again, Up };
@@ -67,8 +78,12 @@ struct Launcher {
     virtual void unload() = 0;
     virtual void frame() = 0; // the launcher's own work, once per frame
     virtual void command(const char* s) = 0;
-    virtual bool mouse(int kind, float x, float y, int delta = 0) = 0; // Windower's kinds, in back-buffer pixels
-    virtual bool key(Key k, Turn t) = 0; // true: the game got nothing of it
+    virtual bool mouse_event(int kind, float x, float y, int delta) = 0;
+    // Windower's kinds: 0 move, 1 press, 2 release, 3 press of a double click, 10 wheel. In back-buffer pixels.
+    bool mouse(int kind, float x, float y, int delta = 0) {
+        if (kind == 1 || kind == 2 || kind == 3) real_button(kind != 2);
+        return mouse_event(kind, x, y, delta);
+    }
     virtual HRESULT reset(D3DPRESENT_PARAMETERS* pp) = 0;
     template <class F> F get(const char* name) {
         auto f = (F)GetProcAddress(dll, name);
@@ -120,10 +135,11 @@ struct Windower : Launcher {
         for (Value v = call("line"); v.kind == Value::Text; v = call("line")) chat.push_back(v.text);
     }
     void command(const char* s) override { Value v; v.kind = Value::Text; v.length = strlen(s); strcpy_s(v.text, s); call("command", {v}); }
-    bool mouse(int kind, float x, float y, int delta) override {
+    bool mouse_event(int kind, float x, float y, int delta) override {
         return call("mouse", {number(kind), number(x / pp.BackBufferWidth), number(y / pp.BackBufferHeight), number(delta)}).number;
     }
-    bool key(Key k, Turn t) override { return call("key", {number(k.code), truth(t != Up), truth(state.typing)}).number; }
+    std::string opens() { Value v = call("opens"); return {v.text, v.length}; }
+    bool closes() { return call("closes").number; }
     // Windower goes through its own device's table.
     HRESULT reset(D3DPRESENT_PARAMETERS* p) override { return dev->Reset(p); }
 };
@@ -236,26 +252,44 @@ struct Ashita_ : Launcher {
         CHECK(!plugin->HandleCommand(1, "/rmapper x", false), "leaves other commands alone");
         plugin->HandleCommand(1, (std::string("/rmap ") + s).c_str(), false);
     }
-    bool mouse(int kind, float x, float y, int delta) override {
+    bool mouse_event(int kind, float x, float y, int delta) override {
         RECT r;
         GetClientRect(window, &r);
         const LPARAM at = MAKELPARAM(short(x * r.right / pp.BackBufferWidth), short(y * r.bottom / pp.BackBufferHeight));
+        const WPARAM down = button ? MK_LBUTTON : 0;
         if (kind == 10) { // a wheel event has its place on the desktop
-            callback(WM_MOUSEMOVE, 0, at, false);
+            callback(WM_MOUSEMOVE, down, at, false);
             return callback(WM_MOUSEWHEEL, WPARAM(delta) << 16, MAKELPARAM(5000, 5000), false);
         }
-        return callback(kind == 0 ? WM_MOUSEMOVE : kind == 1 ? WM_LBUTTONDOWN : WM_LBUTTONUP, 0, at, false);
+        return callback(kind == 0 ? WM_MOUSEMOVE : kind == 1 ? WM_LBUTTONDOWN : kind == 3 ? WM_LBUTTONDBLCLK : WM_LBUTTONUP, down, at, false);
+    }
+    // A key as the keyboard sends it, through Windows and a hook as Ashita's. True: the window does not get it.
+    bool blocked = false, deaf = false, message_kept = false;
+    static LRESULT __stdcall hook(int code, WPARAM w, LPARAM l) {
+        if (code == HC_ACTION && !self->deaf && self->key_message && self->key_message(w, l, self->blocked)) return self->message_kept = true;
+        return CallNextHookEx(nullptr, code, w, l);
+    }
+    bool message(Key k, bool down) {
+        message_kept = false;
+        keybd_event(k.vk, k.code & 0x7F, (down ? 0 : KEYEVENTF_KEYUP) | (k.code >> 7 ? KEYEVENTF_EXTENDEDKEY : 0), 0);
+        messages();
+        return message_kept;
     }
     // The three ways in which the game gets a key, here in any order. W is held all the time and has to arrive.
     BYTE held[256] = {}; // what the game should find in its keyboard
     int order = 0;
-    bool key(Key k, Turn t) override {
+    bool with_alt = false; // M was pressed with Alt, so the window sees its messages in any case
+    // True: the game got nothing of it.
+    bool key(Key k, Turn t) {
         held[k.code] = t == Up ? 0 : 0x80;
+        if (k.code == M.code && t == Down) with_alt = held[ALT.code];
+        const int all = k.code == M.code && with_alt ? 2 : 3;
         int kept = 0;
         for (int n = 0; n < 3; ++n) switch ((order + n) % 3) {
             case 0: {
-                const LPARAM l = 1 | (k.code & 0x7F) << 16 | (k.code >> 7) << 24 | (t != Down) << 30 | (t == Up) << 31;
-                kept += key_message(k.vk, l, false) != 0;
+                const bool got = message(k, t != Up);
+                kept += got;
+                spoiled |= got && all == 2;
                 break;
             }
             case 1: {
@@ -281,7 +315,7 @@ struct Ashita_ : Launcher {
             }
         }
         ++order;
-        const bool ours = kept == 3;
+        const bool ours = kept == all;
         spoiled |= !ours && kept > (t == Up);
         if (ours) held[k.code] = 0;
         return ours;
@@ -336,6 +370,12 @@ struct Ashita_ : Launcher {
 Ashita_* Ashita_::self;
 
 // ---- The game ----
+
+static int textures = 0; // how many were made
+static HRESULT __stdcall create_texture(void*, UINT w, UINT h, UINT levels, DWORD usage, D3DFORMAT f, D3DPOOL pool, IDirect3DTexture8** to) {
+    ++textures;
+    return real->CreateTexture(w, h, levels, usage, f, pool, to);
+}
 
 static const DWORD WORLD = 0x002040;
 static IDirect3DSurface8 *back, *off, *interface_picture;
@@ -463,8 +503,7 @@ static HRESULT frame() {
     image->UnlockRect();
     image->Release();
     const HRESULT hr = dev->Present(nullptr, nullptr, nullptr, nullptr);
-    MSG m;
-    while (PeekMessageA(&m, nullptr, 0, 0, PM_REMOVE)) DispatchMessageA(&m);
+    messages();
     return hr;
 }
 
@@ -591,6 +630,8 @@ static void test_mouse() {
     CHECK(launcher->mouse(10, 420, 80, 120) && !launcher->mouse(10, 600, 400, 120), "the wheel is ours on the button, the game's elsewhere");
     frame(), frame(), frame();
     CHECK(at(420, 80) == 0xFF0000, "the wheel does something");
+    CHECK(launcher->mouse(1, 402, 62) && launcher->mouse(2, 402, 62) && launcher->mouse(3, 402, 62) && launcher->mouse(2, 402, 62),
+          "both presses of a double click are ours");
 }
 
 static void test_quiet_frames() {
@@ -612,22 +653,22 @@ static bool asked(const char* want) {
 
 static void test_commands() {
     for (auto [word, want] : {std::pair{"full", "ToggleFull"}, {"pin", "TogglePin"}, {"pin", "TogglePin"}, {"full", "ToggleFull"},
-                              {"center", "Centre"}, {"centre", "Centre"}, {"back", "Back"}, {"lock", "ToggleLock"}, {"lock", "ToggleLock"}}) {
+                              {"close", "CloseFull"}, {"center", "Centre"}, {"centre", "Centre"}, {"back", "Back"}, {"lock", "ToggleLock"}, {"lock", "ToggleLock"}}) {
         launcher->command(word);
         CHECK(asked(want), "command %s", word);
     }
     launcher->chat.clear();
     launcher->command("");
     frame(), frame();
-    CHECK(launcher->said("rmap: full, pin"), "help");
+    CHECK(launcher->said("rmap: full, close, pin"), "help");
 }
 
 static void hold(Key k, bool down) {
-    keybd_event(k.vk, 0, down ? 0 : KEYEVENTF_KEYUP, 0); // the DLL asks Windows for the modifiers
-    if (launcher->key(k, down ? Down : Up)) spoiled = true;
+    if (Ashita_::self->key(k, down ? Down : Up)) spoiled = true;
 }
 // A whole press with the modifiers around it. True: the game got nothing of it but the modifiers.
 static bool press(Key k, std::vector<Key> with = {}) {
+    auto* launcher = Ashita_::self;
     for (Key m : with) hold(m, true);
     const bool ours = launcher->key(k, Down);
     spoiled |= launcher->key(k, Again) != ours;
@@ -650,17 +691,20 @@ static bool whole_frames(int n) {
     return ok;
 }
 
-static void test_keys() {
-    if (auto* a = Ashita_::self) {
-        hold(ALT, true);
-        const DWORD then = GetTickCount() - 5000;
-        DIDEVICEOBJECTDATA old[2] = {{M.code, 0x80, then, 1}, {M.code, 0, then + 60, 2}};
-        DWORD count = 2;
-        a->key_changes(nullptr, sizeof *old, old, &count, 0, 2);
-        frame();
-        CHECK(count == 2 && !soon(full_there), "a press from long ago does nothing");
-        hold(ALT, false);
-    }
+static int system_menus = 0;
+
+static void test_keys(Ashita_& a) {
+    hold(ALT, true);
+    const DWORD then = GetTickCount() - 5000;
+    DIDEVICEOBJECTDATA old[2] = {{M.code, 0x80, then, 1}, {M.code, 0, then + 60, 2}};
+    DWORD count = 2;
+    a.key_changes(nullptr, sizeof *old, old, &count, 0, 2);
+    frame();
+    CHECK(count == 2 && !soon(full_there), "a press from long ago does nothing");
+    hold(ALT, false);
+    CHECK(system_menus == 1, "Alt alone opens the window's menu");
+    system_menus = 0;
+
     CHECK(!press(ESCAPE) && !press(M) && !press(W) && full_gone(), "without the full map, Escape and single letters are the game's");
     CHECK(press(M, {ALT}) && soon(full_there), "Alt+M opens the full map, and the game gets nothing of it");
     CHECK(!press(M) && !press(W, {ALT}) && !press(M, {CTRL, ALT}) && full_there(), "M, Alt+W and Ctrl+Alt+M are the game's");
@@ -674,32 +718,74 @@ static void test_keys() {
     frame(), frame();
     CHECK(!press(ESCAPE) && !full_gone(), "Escape is the game's while the map is pinned");
     CHECK(press(M, {ALT}) && full_gone(), "Alt+M closes a pinned one");
+    CHECK(system_menus == 0, "Alt+M does not open the window's menu");
 
-    if (auto* a = Ashita_::self) {
-        Sleep(300); // two presses in a row are no quicker by hand
-        hold(ALT, true);
-        const LPARAM down = 1 | M.code << 16;
-        CHECK(!a->key_message(M.vk, down, true) && full_gone(), "a press that somebody else keeps does nothing");
-        CHECK(a->key_message(M.vk, down, false) && soon(full_there), "a new one does");
-        hold(ALT, false); // the release of M went to another window
-        CHECK(press(M, {ALT}) && full_gone(), "a lost release does not spoil the next press");
-        Sleep(300);
-        // A press shorter than a frame: the messages are over when the game reads the list.
-        hold(ALT, true);
-        const DWORD now = GetTickCount();
-        bool ours = a->key_message(M.vk, down, false);
-        ours &= a->key_message(M.vk, down | 3 << 30, false) != 0;
-        DIDEVICEOBJECTDATA both[2] = {{M.code, 0x80, now, 1}, {M.code, 0, now + 1, 2}};
-        DWORD two = 2;
-        a->key_changes(nullptr, sizeof *both, both, &two, 1, 2);
-        CHECK(two == 2, "a look at the list that leaves it as it is");
-        a->key_changes(nullptr, sizeof *both, both, &two, 0, 2);
-        CHECK(ours && two == 0 && soon(full_there) && !full_gone(), "a short press acts once");
-        hold(ALT, false);
-        press(ESCAPE);
-        a->key_state(nullptr, 256, nullptr), a->key_changes(nullptr, sizeof(DIDEVICEOBJECTDATA), nullptr, nullptr, 0, 0); // nothing to read
-    }
+    Sleep(300); // two presses in a row are no quicker by hand
+    hold(ALT, true);
+    a.blocked = true, a.order = 0; // the message first
+    const bool ours = a.key(M, Down);
+    CHECK(!ours && !a.key(M, Up) && full_gone(), "a press that somebody else keeps is not ours in any way");
+    a.blocked = false;
+    Sleep(300);
+    a.message(M, true);
+    CHECK(soon(full_there), "a new one does");
+    hold(ALT, false);
+    a.deaf = true, a.message(M, false), a.deaf = false; // the release went to another window
+    CHECK(press(M, {ALT}) && full_gone(), "a lost release does not spoil the next press");
+
+    // Presses shorter than a frame. The messages are over when the game reads the list.
+    Sleep(300);
+    a.message(ALT, true);
+    const DWORD now = GetTickCount();
+    a.message(M, true), a.message(M, false), a.message(ALT, false);
+    DIDEVICEOBJECTDATA all[4] = {{ALT.code, 0x80, now, 1}, {M.code, 0x80, now, 2}, {M.code, 0, now + 1, 3}, {ALT.code, 0, now + 1, 4}};
+    count = 4;
+    a.key_changes(nullptr, sizeof *all, all, &count, 1, 4);
+    CHECK(count == 4, "a look at the list that leaves it as it is");
+    a.key_changes(nullptr, sizeof *all, all, &count, 0, 4);
+    CHECK(count == 2 && all[0].dwSequence == 1 && all[1].dwSequence == 4 && soon(full_there) && !full_gone(), "a short press acts once");
+    // And the other way round: when the game reads the list, all keys are up again.
+    Sleep(300);
+    const DWORD again = GetTickCount();
+    DIDEVICEOBJECTDATA first[4] = {{ALT.code, 0x80, again, 1}, {M.code, 0x80, again, 2}, {M.code, 0, again + 1, 3}, {ALT.code, 0, again + 1, 4}};
+    count = 4;
+    a.key_changes(nullptr, sizeof *first, first, &count, 0, 4);
+    a.message(ALT, true), a.message(M, true), a.message(M, false), a.message(ALT, false);
+    CHECK(count == 2 && full_gone(), "also when the list comes first");
+    a.key_state(nullptr, 256, nullptr), a.key_changes(nullptr, sizeof *all, nullptr, nullptr, 0, 0); // nothing to read
+
+    state.visible = false;
+    frame(), frame();
+    Sleep(300);
+    CHECK(!press(M, {ALT}), "Alt+M is the game's in a cutscene");
+    state.visible = true;
+    CHECK(map_comes() && full_gone(), "and nothing opens after it");
     CHECK(!spoiled, "each press went to one receiver as a whole, and nothing else was touched");
+}
+
+// Windower's `bind` keeps the keys from the game. The DLL says which.
+static void test_binds(Windower& w) {
+    frame(), frame();
+    CHECK(w.opens() == "%!m" && !w.closes(), "Alt+M can open the full map: %s", w.opens().c_str());
+    w.command("full");
+    CHECK(soon(full_there) && w.opens() == "%!m" && w.closes(), "it closes it too, and so does Escape");
+    w.command("pin");
+    frame(), frame();
+    CHECK(w.opens() == "%!m" && !w.closes(), "Escape is the game's while the map is pinned");
+    w.command("pin");
+    state.menu_open = true;
+    frame(), frame();
+    CHECK(w.opens().empty() && !w.closes(), "both are the game's while a menu hides the map");
+    state.menu_open = false;
+    frame(), frame();
+    CHECK(w.closes(), "and come back");
+    state.visible = false;
+    frame(), frame();
+    CHECK(w.opens().empty() && !w.closes(), "neither in a cutscene");
+    state.visible = true;
+    frame(), frame();
+    w.command("close");
+    CHECK(full_gone() && !w.closes(), "\"rmap close\" closes it");
 }
 
 static void test_pads(Ashita_& a) {
@@ -710,6 +796,8 @@ static void test_pads(Ashita_& a) {
     CHECK(open() && xback(1) && full_gone() && xback(0) && asked("CloseFull"), "it closes the full map, and the game gets nothing of it");
     CHECK(open() && !a.xinput(4, 1) && !a.xinput(4, 0) && !a.xinput(16, 255) && !a.xinput(20, -32768) && !full_gone(), "other buttons and sticks are the game's");
     CHECK(!a.xinput(5, 1, true) && !xback(0) && !full_gone(), "so is a press that somebody else keeps");
+    CHECK(!a.xinput(5, 1, true) && !a.direct_input(BUTTON + 8, 128) && !a.direct_input(BUTTON + 8, 0) && !xback(0) && !full_gone(), "also when it comes in two ways");
+    Sleep(300);
     CHECK(xback(1) && full_gone() && open() && xback(1) && full_gone() && xback(0), "a lost release does not spoil the next press");
 
     auto button = [&](int n, int v) { return a.direct_input(BUTTON + n - 1, v); };
@@ -738,8 +826,25 @@ static void test_pads(Ashita_& a) {
     launcher->command("rotate");
 }
 
+// Everything is where it belongs, in the first frame already: the full map over the interface but under a menu, the minimap under
+// both or, on `top`, over both.
+static bool layered(bool top) {
+    float s[10];
+    const bool one = whole_frames(1);
+    snapshot(s);
+    const bool under = at(450, 450) != WORLD ? s[7] == 1 : !top;
+    // Ashita tells of the state at the end of a frame, for the next one.
+    return one && under == menu_over_map() && (launcher == Ashita_::self || s[7] == state.menu_open);
+}
+
 static void test_full_map() {
     launcher->mouse(0, 700, 500);
+    state.visible = false;
+    frame(), frame();
+    launcher->command("full");
+    frame(), frame();
+    state.visible = true;
+    CHECK(map_comes() && full_gone(), "nothing opens for later while everything hides");
     launcher->command("full");
     CHECK(whole_frames(3) && soon(full_there) && whole_frames(1) && !menu_over_map(), "the full map lies over the interface");
     state.menu_open = true;
@@ -753,11 +858,25 @@ static void test_full_map() {
     CHECK(whole_frames(4) && full_there() && menu_over_map(), "pinned: under a menu");
     state.menu_open = false;
     CHECK(whole_frames(4) && full_there() && !menu_over_map(), "and over the interface again");
-    bool whole = true;
-    for (int i = 0; i < 40; ++i) state.menu_open = i % 3 == 0, whole &= whole_frames(1) && full_there();
-    state.menu_open = false;
-    CHECK(whole_frames(3) && whole, "menus that open and close all the time: each frame has one map");
-    launcher->command("pin");
+    for (bool top : {false, true}) for (bool pinned : {true, false}) {
+        launcher->command(top ? "top" : "under");
+        frame(), frame();
+        bool right = true;
+        int seen = 0;
+        for (int i = 0; i < 40; ++i) state.menu_open = i % 5 > 2 || i % 7 == 0, right &= layered(top), seen += full_there();
+        CHECK(right && (pinned ? seen == 40 : seen > 10 && seen < 30), "menus open and close all the time, %s, minimap %s: %d of 40 frames show the full map",
+              pinned ? "pinned" : "not pinned", top ? "on top" : "under", seen);
+        state.menu_open = false;
+        launcher->command("pin");
+        frame(), frame();
+    }
+    launcher->command("under"), launcher->command("pin"), launcher->command("pin");
+    CHECK(whole_frames(3) && full_there(), "no menu any more");
+    launcher->command("full");
+    full_gone();
+    const int before = textures;
+    launcher->command("full");
+    CHECK(soon(full_there) && textures == before, "opened again, it needs no new texture: %d", textures - before);
 
     // Every frame shows the mouse where it was last, also while a press is ours.
     CHECK(launcher->mouse(1, 300, 300) && asked("Hold(Map, [") && at(300, 300) == 0xFFFFFF, "a press on the full map holds it");
@@ -768,6 +887,10 @@ static void test_full_map() {
     }
     CHECK(follows, "it follows the mouse without a frame between: %g %g", s[8], s[9]);
     CHECK(launcher->mouse(2, 700, 500) && asked("Drop(["), "the release is ours, also outside");
+    launcher->mouse(1, 300, 300), frame(), frame();
+    real_button(false); // outside the window, where nobody hears of it
+    CHECK(!launcher->mouse(0, 330, 330) && asked("Drop([") && frame() == D3D_OK && at(330, 330) == 0xFFFFFF, "a lost release ends with the next move");
+    CHECK(!launcher->mouse(1, 600, 500) && !launcher->mouse(2, 600, 500), "and the next click is the game's");
     CHECK(launcher->mouse(10, 300, 300, 120) && asked("ZoomAt { closer: true"), "the wheel zooms at the mouse");
     CHECK(!launcher->mouse(1, 600, 500) && !launcher->mouse(2, 300, 300), "a press outside of it is the game's");
 
@@ -830,7 +953,10 @@ static void test_panic(Entry entry, UINT kind) {
     HRESULT hr = D3D_OK;
     ask_panic(entry, kind);
     if (entry == Mouse) launcher->mouse(0, 5, 5);
-    if (entry == Keys) launcher->key(ESCAPE, Down), launcher->key(ESCAPE, Up);
+    if (entry == Keys) {
+        if (auto* a = Ashita_::self) a->key(ESCAPE, Down), a->key(ESCAPE, Up);
+        else ((Windower*)launcher)->opens();
+    }
     if (entry == Pad) Ashita_::self->xinput(5, 1), Ashita_::self->xinput(5, 0);
     if (entry == Command) launcher->command("in");
     if (entry == Reset) hr = reset(kind == 1 ? 1024 : 800, kind == 1 ? 768 : 600);
@@ -905,17 +1031,25 @@ static void test_memory() {
     CHECK(map_comes(), "they come when there is room");
 }
 
-// Alt must not open the window's own menu, which waits for the player.
-static LRESULT __stdcall messages(HWND w, UINT message, WPARAM a, LPARAM b) {
-    return message == WM_SYSKEYDOWN || message == WM_SYSKEYUP || message == WM_SYSCOMMAND ? 0 : DefWindowProcA(w, message, a, b);
+// Alt alone opens the window's own menu, which would wait here for the player. A letter with Alt asks for it too, but finds none.
+static LRESULT __stdcall window_procedure(HWND w, UINT message, WPARAM a, LPARAM b) {
+    if (message == WM_SYSCOMMAND && (a & 0xFFF0) == SC_KEYMENU) {
+        system_menus += b == 0;
+        return 0;
+    }
+    return DefWindowProcA(w, message, a, b);
 }
 
 int main(int argc, char** argv) {
     WNDCLASSA wc{};
-    wc.lpfnWndProc = messages;
+    wc.lpfnWndProc = window_procedure;
     wc.lpszClassName = "standin";
     RegisterClassA(&wc);
     window = CreateWindowA("standin", "standin", WS_OVERLAPPEDWINDOW | WS_VISIBLE, 0, 0, 1000, 700, nullptr, nullptr, nullptr, nullptr);
+    SetForegroundWindow(window);
+    POINT middle = {400, 300}; // clicks must not hit the window's border
+    ClientToScreen(window, &middle);
+    SetCursorPos(middle.x, middle.y);
     IDirect3D8* d3d = Direct3DCreate8(D3D_SDK_VERSION);
     D3DDISPLAYMODE mode;
     d3d->GetAdapterDisplayMode(0, &mode);
@@ -925,6 +1059,7 @@ int main(int argc, char** argv) {
     HRESULT hr = d3d->CreateDevice(0, D3DDEVTYPE_HAL, window, D3DCREATE_HARDWARE_VERTEXPROCESSING, &pp, &real);
     if (FAILED(hr)) { printf("FAIL  no device: %08lx\n", hr); return 1; }
     make_front();
+    front_table[20] = (void*)create_texture;
     make(true);
     HMODULE game = LoadLibraryA("FFXiMain.dll");
     auto set_device = (void (*)(void*))GetProcAddress(game, "set_device");
@@ -940,6 +1075,7 @@ int main(int argc, char** argv) {
         auto* a = new Ashita_;
         a->wrap();
         launcher = a;
+        SetWindowsHookExA(WH_KEYBOARD, Ashita_::hook, nullptr, GetCurrentThreadId());
         load();
     }
 
@@ -948,8 +1084,8 @@ int main(int argc, char** argv) {
     test_mouse();
     test_quiet_frames();
     test_commands();
-    test_keys();
-    if (!windower) test_pads(*Ashita_::self);
+    if (windower) test_binds(*(Windower*)launcher);
+    else test_keys(*Ashita_::self), test_pads(*Ashita_::self);
     test_full_map();
     test_resets();
     CHECK(same_states, "the device's states are as before after every draw");

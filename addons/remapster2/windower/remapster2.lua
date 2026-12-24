@@ -1,5 +1,5 @@
 -- Remapster 2 for Windower 4. The map is drawn by remapster2.dll, next to this file. This side only hands over what the
--- game's state is, the mouse, keys and commands, and prints what the DLL has to say.
+-- game's state is, the mouse and commands, binds the map's keys, and prints what the DLL has to say.
 _addon.name = 'remapster2'
 _addon.author = 'Akaden'
 _addon.version = '0.1.0'
@@ -28,6 +28,22 @@ end
 local settled, next_try = false, 0
 local zoning = false
 
+-- Windower keeps a key from the game only when it is bound. So each key is bound just while it does something here: `bound` has
+-- the key of each command.
+local bound = {}
+local function bind(command, key)
+    if key == bound[command] then
+        return
+    end
+    if bound[command] then
+        windower.send_command('unbind ' .. bound[command])
+    end
+    if key then
+        windower.send_command('bind ' .. key .. ' rmap ' .. command)
+    end
+    bound[command] = key
+end
+
 windower.register_event('prerender', function()
     -- The game has no Direct3D device yet when addons load with it.
     if not settled and os.clock() >= next_try then
@@ -43,6 +59,8 @@ windower.register_event('prerender', function()
     else
         native.state(false)
     end
+    bind('full', native.opens())
+    bind('close', native.closes() and '%escape' or nil)
 
     local line = native.line()
     while line do
@@ -62,8 +80,9 @@ end)
 
 -- True keeps an event from the game.
 windower.register_event('mouse', function(kind, x, y, delta, blocked)
-    -- Somebody else keeps this press or turn, so it is not for us either. A release has to reach whoever got the press.
-    if blocked and (kind == 1 or kind == 10) then
+    -- Somebody else keeps this press or turn, so it is not for us either. A release has to reach whoever got the press. 3 is the
+    -- second press of a double click.
+    if blocked and (kind == 1 or kind == 3 or kind == 10) then
         return
     end
     -- Windower counts in units of its interface, which can be scaled. The DLL knows the size of the game's picture.
@@ -73,20 +92,12 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
     end
 end)
 
-windower.register_event('keyboard', function(code, down, _, blocked)
-    -- As with the mouse.
-    if blocked and down then
-        return
-    end
-    if native.key(code, down, windower.chat.is_open()) then
-        return true
-    end
-end)
-
 windower.register_event('addon command', function(...)
     native.command(table.concat({ ... }, ' '))
 end)
 
 windower.register_event('unload', function()
+    bind('full', nil)
+    bind('close', nil)
     native.stop()
 end)

@@ -9,7 +9,7 @@ pub enum Command {
     Help,
 }
 
-pub const HELP: &str = "rmap: full, pin, center, back, in, out, rotate, lock, show, hide, top, under, stats";
+pub const HELP: &str = "rmap: full, close, pin, center, back, in, out, rotate, lock, show, hide, top, under, stats";
 /// Where gamepads work.
 pub const PAD_HELP: &str = "rmap pad 9: which button of a gamepad without XInput closes the full map";
 
@@ -21,6 +21,7 @@ pub fn parse(line: &str) -> Command {
     }
     match line.as_str() {
         "full" => Command::Act(Action::ToggleFull),
+        "close" => Command::Act(Action::CloseFull),
         "pin" => Command::Act(Action::TogglePin),
         "center" | "centre" => Command::Act(Action::Centre),
         "back" => Command::Act(Action::Back),

@@ -33,6 +33,9 @@ pub struct Renderer {
     /// Every tile goes through this one. A new one each time costs several times as much, most of it for fresh memory, and
     /// managed textures would keep a second copy of every tile in the game's 2 GB.
     staging: Staging,
+    /// The same for all other pictures, in the size of the last one. After a start that is the names, which come again for every
+    /// map.
+    other: Option<Staging>,
     ours: Block,
     /// The game's values of the same states while we draw.
     games: Block,
@@ -125,6 +128,7 @@ impl Renderer {
             mask: None,
             frame: None,
             staging,
+            other: None,
             ours,
             games,
             vertices: Vec::new(),
@@ -173,14 +177,12 @@ impl Renderer {
             *self.place(upload.to) = None; // first, so that both never exist at once
             *self.place(upload.to) = Some(d.texture(w, h)?);
         }
-        // The other sizes come only with a new skin or screen size: not worth keeping one for.
-        let once;
-        let staging = if (w, h) == (TILE, TILE) {
-            &self.staging
-        } else {
-            once = d.staging(w, h)?;
-            &once
-        };
+        let tile = (w, h) == (TILE, TILE);
+        if !tile && self.other.as_ref().is_none_or(|s| (s.w, s.h) != (w, h)) {
+            self.other = None;
+            self.other = Some(d.staging(w, h)?);
+        }
+        let staging = self.other.as_ref().filter(|_| !tile).unwrap_or(&self.staging);
         staging.write(&upload.pixels.data)?;
         if let Some(texture) = self.texture(upload.to) {
             d.copy(staging, texture)?;

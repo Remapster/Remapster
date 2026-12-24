@@ -5,7 +5,7 @@ local game = {
     me = { x = 1, y = 2, z = -3, facing = 0.5, status = 0 },
     map = 1,
 }
-local lines, start_answers, used, typing = {}, { false, true }, false, false
+local lines, start_answers, used, sent, keys = {}, { false, true }, false, {}, { closes = false }
 
 local function record(name, answer)
     handlers[name] = function(...)
@@ -16,10 +16,11 @@ end
 record('start', function() return table.remove(start_answers, 1) end)
 record('state')
 record('mouse', function() return used end)
-record('key', function() return used end)
 record('command')
 record('stop')
 handlers.line = function() return table.remove(lines, 1) end
+handlers.opens = function() return keys.opens end
+handlers.closes = function() return keys.closes end
 
 local clock = 100
 local environment = setmetatable({
@@ -34,7 +35,7 @@ local environment = setmetatable({
         add_to_chat = function(_, line) chat[#chat + 1] = line end,
         register_event = function(name, f) events[name] = f end,
         get_windower_settings = function() return { ui_x_res = 1280, ui_y_res = 720, x_res = 1920, y_res = 1080 } end,
-        chat = { is_open = function() return typing end },
+        send_command = function(line) sent[#sent + 1] = line end,
         ffxi = {
             get_info = function() return game.info end,
             get_mob_by_target = function(who) assert(who == 'me') return game.me end,
@@ -105,18 +106,23 @@ same(calls[1], { 'mouse', 1, 0.5, 0.25, 0 })
 used = true
 assert(events.mouse(2, 0, 0, 0, true) == true, 'a release has to arrive also when somebody blocked it')
 calls = {}
-assert(events.mouse(1, 0, 0, 0, true) == nil and #calls == 0)
+assert(events.mouse(1, 0, 0, 0, true) == nil and events.mouse(3, 0, 0, 0, true) == nil and #calls == 0)
 
--- Keys: the same, with whether they go to the chat line.
-calls = {}
-assert(events.keyboard(50, true, 0, false) == true)
-used, typing = false, true
-assert(events.keyboard(50, false, 0, false) == nil)
-assert(events.keyboard(50, true, 0, true) == nil and #calls == 2, 'somebody else keeps this press')
-events.keyboard(50, false, 0, true)
-same(calls[1], { 'key', 50, true, false })
-same(calls[2], { 'key', 50, false, true })
-same(calls[3], { 'key', 50, false, true })
+-- Keys: bound when the DLL asks for them, unbound when it does not any more, and nothing is sent in between.
+assert(#sent == 0)
+local function sends(opens, closes, ...)
+    keys.opens, keys.closes, sent = opens, closes, {}
+    frame()
+    frame()
+    same(sent, { ... })
+end
+sends('%!m', false, 'bind %!m rmap full')
+sends('%!m', true, 'bind %escape rmap close')
+sends('%!m', false, 'unbind %escape')
+sends(nil, false, 'unbind %!m')
+sends('%^f5', true, 'bind %^f5 rmap full', 'bind %escape rmap close')
+sends('%!m', true, 'unbind %^f5', 'bind %!m rmap full')
+sent = {}
 
 lines = { 'one', 'two' }
 frame()
@@ -125,4 +131,5 @@ events['addon command']('stats', 'x')
 same(calls[#calls], { 'command', 'stats x' })
 events.unload()
 same(calls[#calls], { 'stop' })
+same(sent, { 'unbind %!m', 'unbind %escape' })
 print('windower.lua: ok')

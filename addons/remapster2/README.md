@@ -39,11 +39,14 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 | Escape | closes the full map, unless it is pinned |
 | the gamepad's back button, only on Ashita | the same as Escape |
 
-The game does not get a key that did something here. While you type in chat, all keys are the game's.
+The game does not get a key that did something here. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. `data/skin.toml` has the key that opens the map.
+
+On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key in `skin.toml` to keep it.
 
 | after `//rmap` or `/rmap` | |
 |---|---|
 | `full` | opens and closes the full map |
+| `close` | closes the full map |
 | `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map |
 | `center`, `back` | shows where you are in the full map, or the map that it showed before |
 | `in`, `out` | zooms the map that you see |
@@ -80,11 +83,11 @@ core.frame(seconds: f64, screen: [u32; 2], &Snapshot, &mut DrawList)
 core.wanted() -> Option<Wanted>                        // only when it changed
 core.hits(&mut Hits) -> bool                           // where the buttons are; true and written only when it changed
 core.full_key() -> Option<Chord>                       // opens and closes the full map; asked once, at the start
-core.on_top() -> bool                                  // over the game's interface or under it; asked before each `frame`
+core.on_top(&Snapshot) -> bool                         // over the game's interface or under it; asked before each `frame`
 
 // core, on the launcher's thread: answers at once from the last `Hits`
 Mouse::default().event(&Hits, MouseEvent) -> Answer    // { used: bool, action: Option<Action> }
-Keyboard::default().event(&Hits, opens: Option<Chord>, typing: bool, KeyEvent) -> Answer   // also a gamepad's back button
+Keyboard::default().event(&Hits, opens: Option<Chord>, taken: bool, KeyEvent) -> Answer    // Ashita only; also a gamepad's back button
 
 // raster, on the tile thread
 Worker::new(Folders { maps, data }) -> Worker
