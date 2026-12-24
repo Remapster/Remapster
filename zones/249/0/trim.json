@@ -3,181 +3,167 @@
  "trims": [
   {
    "name": "street",
-   "why": "the town out of doors: streets, terraces, stairs, piers, the bridge and the tent of the Sea Travel Agency",
+   "why": "the road, the terraces, the stairs and the quay, as they lie under the open sky, with the wooden bridge over the road and the roof of the Sea Travel Agency",
    "target": [
     {
-     "source": "main"
-    }
-   ],
-   "exclude": [
-    {
      "source": "main",
-     "box": [
-      249,
-      260,
-      263,
-      266
-     ],
-     "h": [
-      3,
-      6
-     ]
+     "level": 0
     },
     {
      "source": "main",
-     "box": [
-      211,
-      289,
-      221,
-      301
-     ],
-     "h": [
-      3,
-      10
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      281,
-      285,
-      294,
-      293
-     ],
-     "h": [
-      7,
-      13
-     ]
+     "level": 1
     }
    ],
    "ops": [
-    {
-     "op": "notfloor",
-     "box": [
-      217,
-      192,
-      250,
-      246
-     ],
-     "h": [
-      19.9,
-      33.3
-     ],
-     "why": "hilltops west of the main gate, nobody can reach them"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      250,
-      192,
-      320.5,
-      304.5
-     ],
-     "h": [
-      19.9,
-      33.3
-     ],
-     "why": "hilltops over the inn and east of the town, nobody can reach them"
-    },
-    {
-     "op": "cut",
-     "h": 10,
-     "box": [
-      230,
-      163,
-      264,
-      207
-     ],
-     "why": "the hill over the tunnel to Buburimu Peninsula, a road the game map draws"
-    },
     {
      "op": "scenery",
      "box": [
       245,
       320,
-      261,
+      260.9,
       334
      ],
      "h": [
-      0.5,
-      8
+      1.5,
+      7
      ],
-     "why": "the cabin of the ferry, set down in the bay without its ship; the game map does not draw it"
+     "why": "the hold of the ferry, afloat off the pier: a ship at its quay is no floor, and the game map does not draw it"
     },
     {
-     "op": "scenery",
+     "op": "notfloor",
      "box": [
-      260,
-      319,
-      265,
-      330
+      224,
+      180,
+      325,
+      312
      ],
      "h": [
-      1,
-      6.5
+      19.9,
+      60
      ],
-     "why": "gangway and deck of the ferry past the end of the pier; no ship is drawn there"
+     "why": "the hilltops north and east of the town, 4 yalms and more over the highest terrace beside them; no way leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      180,
+      224,
+      270
+     ],
+     "h": [
+      19.9,
+      60
+     ],
+     "why": "the hilltops north-west of the town; no way leads up"
     },
     {
      "op": "drop",
      "box": [
       245,
       320,
-      261,
+      260.9,
       334
      ],
      "h": [
-      0.5,
-      8
+      1.5,
+      7
      ],
-     "why": "the cabin of the ferry in the bay"
+     "why": "the ferry hold afloat off the pier: not on the game map"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      213.5,
+      290.5,
+      221,
+      301.5
+     ],
+     "h": [
+      3,
+      7
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      249.5,
+      260,
+      262.5,
+      266.5
+     ],
+     "h": [
+      3,
+      7
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      281.5,
+      285.5,
+      294,
+      293
+     ],
+     "h": [
+      7.5,
+      9.5
+     ]
     }
    ]
   },
   {
    "name": "rooms",
-   "why": "indoors and under things: the five rooms, the warehouse, the inside of the tent and the street under the bridge",
+   "why": "what lies under the terraces and roofs: the four shops, the inn on two storeys, the Warehouse, the road under the wooden bridge and the floor of the Sea Travel Agency",
    "target": [
     {
      "source": "sub"
     },
     {
      "source": "main",
+     "level": 0,
      "box": [
-      249,
-      260,
-      263,
-      266
-     ],
-     "h": [
-      3,
-      6
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      211,
-      289,
+      213.5,
+      290.5,
       221,
-      301
+      301.5
      ],
      "h": [
       3,
-      10
+      7
      ]
     },
     {
      "source": "main",
+     "level": 0,
      "box": [
-      281,
-      285,
+      249.5,
+      260,
+      262.5,
+      266.5
+     ],
+     "h": [
+      3,
+      7
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      281.5,
+      285.5,
       294,
       293
      ],
      "h": [
-      7,
-      13
+      7.5,
+      9.5
      ]
     }
    ],
@@ -185,70 +171,21 @@
     {
      "op": "cut",
      "above": 2.2,
-     "box": [
-      188,
-      289,
-      222,
-      301
-     ],
-     "why": "rock and ceilings over the Governor's House, the Blacksmiths' Guild and the warehouse"
-    },
-    {
-     "op": "cut",
-     "above": 2.2,
-     "box": [
-      221,
-      256,
-      236,
-      281
-     ],
-     "why": "rock and ceilings over the Goldsmiths' Guild and Orlando's Antiques"
-    },
-    {
-     "op": "cut",
-     "above": 2.2,
-     "box": [
-      263,
-      243,
-      277,
-      275
-     ],
-     "why": "rock, terrace and ceilings over the two storeys of the inn"
-    },
-    {
-     "op": "cut",
-     "above": 3,
-     "box": [
-      247,
-      260,
-      264,
-      266
-     ],
-     "why": "the bridge over the street"
-    },
-    {
-     "op": "drop",
-     "names": [
-      "shipcolt11",
-      "shipcolt11shadow",
-      "shipcolt04",
-      "shipcolt04shadow", "madohuta2"
-     ],
-     "why": "the canopies of the tent of the Sea Travel Agency, over its floor and counters"
+     "why": "the terraces, rock, ceilings, bridge and tent roof over these floors"
     },
     {
      "op": "drop",
      "box": [
       245,
       320,
-      261,
+      260.9,
       334
      ],
      "h": [
-      0.5,
-      8
+      1.5,
+      7
      ],
-     "why": "the cabin of the ferry in the bay"
+     "why": "the ferry hold afloat off the pier: not on the game map"
     }
    ]
   }

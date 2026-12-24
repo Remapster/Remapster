@@ -4,269 +4,276 @@
    "anchor": {
     "map": [
      922,
-     688
+     687
     ]
    },
    "arrow": {
     "angle": 180.0,
-    "gap": 8,
-    "length": 84
+    "gap": 12,
+    "length": 70
    },
    "id": "exit.zone_line:z6x0",
    "label": {
     "text": "Buburimu Peninsula",
+    "align": "right",
+    "valign": "middle",
     "offset": [
      -108,
-     -12
-    ],
-    "align": "right",
-    "valign": "middle"
+     -14
+    ]
    },
    "link": {
     "zone": 118
    },
-   "note": "exits: the generated exit label. gamemap: printed at (1212, 697), beside the road; moved to the end of the drawn road, which bends west, with its arrow",
+   "note": "exits.json: the exit label compose generates (rid:z6x0>z3a3)",
    "style": "label.exit.field",
    "type": "exit"
+  },
+  {
+   "id": "gate.main",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1040,
+     909
+    ]
+   },
+   "label": {
+    "text": "Main Gate",
+    "offset": [
+     50,
+     -25
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1206, 884)"
   },
   {
    "id": "shop.goldsmiths",
    "type": "building",
    "anchor": {
     "map": [
-     910,
-     1048
+     905,
+     1046
     ]
    },
    "label": {
-    "text": "Goldsmiths' Guild\nSalesroom",
+    "text": "Goldsmiths' Guild Salesroom",
     "offset": [
-     -520,
-     -152
+     -105,
+     -150
     ],
-    "align": "left",
-    "valign": "middle"
+    "align": "right",
+    "valign": "middle",
+    "wrap": 360
    },
+   "note": "gamemap: printed at (628, 840); moved down between two grid lines",
    "room": 488,
    "leader": {
     "points": [
      [
-      -152,
-      -152
+      -75,
+      -150
      ]
     ],
-    "shape": "elbow",
-    "start": "dot",
-    "attach": "right"
-   },
-   "note": "gamemap: printed at (622, 838), on two lines as here; below the grid line"
+    "shape": "straight",
+    "start": "dot"
+   }
   },
   {
    "id": "shop.orlando",
    "type": "building",
    "anchor": {
     "map": [
-     921,
-     1100
+     910,
+     1085
     ]
    },
    "label": {
     "text": "Orlando's Antiques",
     "offset": [
-     -531,
-     -80
+     -134,
+     -63
     ],
-    "align": "left",
-    "valign": "middle"
+    "align": "right",
+    "valign": "middle",
+    "wrap": 230
    },
+   "note": "gamemap: printed at (468, 1000)",
    "room": 490,
    "leader": {
     "points": [
      [
-      -80,
-      -80
+      -30,
+      -13
+     ],
+     [
+      -110,
+      -63
      ]
     ],
-    "shape": "elbow",
-    "start": "dot",
-    "attach": "right"
-   },
-   "note": "gamemap: printed at (466, 1002), on two lines; on one line, as there is room"
+    "shape": "straight",
+    "start": "dot"
+   }
   },
   {
    "id": "house.governor",
    "type": "building",
    "anchor": {
     "map": [
-     785,
-     1177
+     774,
+     1180
     ]
    },
    "label": {
     "text": "Governor's House",
     "offset": [
-     -395,
-     -59
+     -54,
+     -50
     ],
-    "align": "left",
+    "align": "right",
     "valign": "middle"
    },
+   "note": "gamemap: printed at (370, 1120)",
    "room": 487,
    "leader": {
     "points": [
      [
-      -59,
-      -59
+      -34,
+      -50
      ]
     ],
-    "shape": "elbow",
+    "shape": "straight",
     "start": "dot"
-   },
-   "note": "gamemap: printed at (369, 1118); moved sideways to one column with the other names on this side"
+   }
   },
   {
    "id": "shop.blacksmiths",
    "type": "building",
    "anchor": {
     "map": [
-     830,
-     1184
+     822,
+     1180
     ]
    },
    "label": {
-    "text": "Blacksmiths' Guild\nSalesroom",
+    "text": "Blacksmiths' Guild Salesroom",
     "offset": [
-     -440,
-     86
+     -82,
+     100
     ],
-    "align": "left",
-    "valign": "middle"
+    "align": "right",
+    "valign": "middle",
+    "wrap": 380
    },
+   "note": "gamemap: printed at (470, 1280)",
    "room": 489,
    "leader": {
     "points": [
      [
-      -86,
-      86
+      -60,
+      100
      ]
     ],
-    "shape": "elbow",
-    "start": "dot",
-    "attach": "right"
-   },
-   "note": "gamemap: printed at (466, 1287), on two lines as here; moved sideways to one column with the other names on this side"
+    "shape": "straight",
+    "start": "dot"
+   }
   },
   {
    "id": "warehouse",
    "type": "building",
    "anchor": {
     "map": [
-     872,
-     1197
+     870,
+     1186
     ]
    },
    "label": {
     "text": "Warehouse",
     "offset": [
-     -323,
-     253
+     -174,
+     202
     ],
     "align": "right",
     "valign": "middle"
    },
+   "note": "gamemap: printed at (510, 1452)",
    "leader": {
     "points": [
      [
-      -152,
-      253
+      0,
+      52
+     ],
+     [
+      -150,
+      202
      ]
     ],
-    "shape": "elbow",
-    "start": "dot",
-    "attach": "right"
-   },
-   "note": "gamemap: printed at (504, 1450)"
+    "shape": "straight",
+    "start": "dot"
+   }
   },
   {
-   "id": "inn.sailors_stay",
+   "id": "inn.sailors-stay",
    "type": "building",
    "anchor": {
     "map": [
-     1092,
-     1012
+     1090,
+     1006
     ]
    },
    "label": {
     "text": "Sailors' Stay",
     "offset": [
-     238,
-     -78
+     260,
+     -80
     ],
     "align": "left",
     "valign": "middle"
    },
+   "note": "gamemap: printed at (1484, 935)",
    "room": 491,
    "leader": {
     "points": [
      [
-      78,
-      -78
+      100,
+      -80
      ]
     ],
-    "shape": "elbow",
+    "shape": "straight",
     "start": "dot"
-   },
-   "note": "gamemap: printed at (1480, 934)"
+   }
   },
   {
-   "id": "tent.sea_travel",
+   "id": "agency.sea-travel",
    "type": "building",
    "anchor": {
     "map": [
-     1151,
-     1156
+     1157,
+     1158
     ]
    },
    "label": {
     "text": "Sea Travel Agency",
     "offset": [
-     159,
-     98
+     143,
+     104
     ],
     "align": "left",
     "valign": "middle"
    },
+   "note": "gamemap: printed at (1500, 1256)",
    "leader": {
     "points": [
      [
       98,
-      98
+      104
      ]
     ],
-    "shape": "elbow",
+    "shape": "straight",
     "start": "dot"
-   },
-   "note": "gamemap: printed at (1500, 1254)"
-  },
-  {
-   "id": "gate.main_gate",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1048,
-     908
-    ]
-   },
-   "label": {
-    "text": "Main Gate",
-    "offset": [
-     46,
-     -26
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1203, 882)"
+   }
   }
  ],
  "units": "px"

@@ -8,11 +8,29 @@
    "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "eeb071b72958a5c0da0fee0e504dc55463a4d83f",
+    "drawing.svg": "24612074c5ead17de2039e124695b60e3c5a0aab",
     "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
     "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
-    "frame.json": "25960d2c70bd38b254183f2552cd2c47cae73b8e",
-    "trim.json": "8f7c9a39657557cfc0130f1f924daade34c89ffe",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "be547a02eec2e8e5d4dec4b185950d3bc5963291",
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
     "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
    }
   },
@@ -24,14 +42,14 @@
  ],
  "handoff": [
   {
-   "id": "leaders-two-lines",
-   "text": "The leaders of Orlando's Antiques (room 490) and the Blacksmiths' Guild Salesroom (room 489) each cross two lines: the street's wall and the room's outline. Both rooms lie under terraces inside the street's wall. For room 489 a direct leader from outside cannot avoid it. For room 490 an end in the room's north corner crosses one line only, but its dot then sits on the wall and does not read as the room, so the leader ends in the middle.",
+   "id": "hilltops-no-outline",
+   "text": "The game map draws outlines of the rock heights round the town. They are left out in the decor too: the brief lists the hilltops under Not floor and asks for no outline.",
    "applies_to": {
     "box": [
+     740,
      800,
-     1070,
-     945,
-     1205
+     1280,
+     1260
     ]
    },
    "for": [
@@ -42,14 +60,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "exit-label-place",
-   "text": "The game map prints Buburimu Peninsula beside the road, with its arrow in the road, pointing north. The drawn road bends west and ends at (922, 688), so arrow and label stand there, as the common guide asks.",
+   "id": "exit-label-west",
+   "text": "The label Buburimu Peninsula and its arrow stand at the west end of the drawn road, after E-05. The game map prints the name east of the road, with the arrow on the road.",
    "applies_to": {
     "box": [
      450,
-     650,
+     640,
      1050,
-     830
+     900
     ]
    },
    "for": [
@@ -60,14 +78,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tent-roof",
-   "text": "The tent's landmark is its roof, closed all round as on the game map. It lies over the outline that is open at doors _6xu and _6xv.",
+   "id": "blacksmiths-leader",
+   "text": "The leader of Blacksmiths' Guild Salesroom crosses the dashed outline of room 489 and one street wall. The room lies under the upper terrace, so the leader has to cross the terrace's edge as well; the game map's leader takes the same way.",
    "applies_to": {
     "box": [
-     1124,
-     1140,
-     1178,
-     1173
+     755,
+     1160,
+     860,
+     1290
     ]
    },
    "for": [
@@ -78,30 +96,12 @@
    "at": "2026-12-23"
   },
   {
-   "id": "bay-water",
-   "text": "The water fills the whole bay to the drawn shore, as the game map and the texture map show. water.webp has flagged water only in part of it; the rest is a gap in that data.",
-   "applies_to": {
-    "box": [
-     790,
-     1157,
-     1232,
-     1645
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "inn-one-leader",
-   "text": "The game map has two leaders from Sailors' Stay, one to each storey of the inn. Both storeys are room 491 with one outline, and a label holds one leader, so there is one, to the upper storey.",
+   "id": "sailors-stay-one-leader",
+   "text": "The game map gives Sailors' Stay two leaders, one to each storey. The label format holds one; it ends in the upper storey. Both storeys are one outline.",
    "applies_to": {
     "box": [
      1052,
-     972,
+     976,
      1108,
      1100
     ]
@@ -114,14 +114,32 @@
    "at": "2026-12-23"
   },
   {
-   "id": "hill-lines-left-out",
-   "text": "The game map's outlines of the high ground round the town are not in the decor either: see the cartographer's hill-outlines in the brief.",
+   "id": "boat-moved",
+   "text": "The boat in the dock is drawn about 1 px east of its place and slightly narrower, so that its outline keeps off the coast.",
    "applies_to": {
     "box": [
-     730,
-     810,
-     1280,
-     1240
+     974,
+     1160,
+     998,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "warehouse-leader",
+   "text": "svgq leaders says the leader of Warehouse ends off room 489. The Warehouse has no room number, so it is measured against its neighbour; the leader ends on the Warehouse's own floor.",
+   "applies_to": {
+    "box": [
+     857,
+     1160,
+     886,
+     1205
     ]
    },
    "for": [
@@ -138,16 +156,33 @@
    "at": "2026-12-23",
    "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "eeb071b72958a5c0da0fee0e504dc55463a4d83f",
+    "drawing.svg": "24612074c5ead17de2039e124695b60e3c5a0aab",
     "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
     "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
-    "frame.json": "25960d2c70bd38b254183f2552cd2c47cae73b8e",
-    "trim.json": "8f7c9a39657557cfc0130f1f924daade34c89ffe",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
     "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
    },
    "outputs": {
-    "decor.svg": "b7658b86e92cdb528db2e8077d3a74b6950c5ad4",
-    "labels.json": "4e943aa95daf625fed78cec485d1300fee42cec7"
+    "decor.svg": "59e5205698a6a384f2c72bfa5e142ba995e671ed",
+    "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "be547a02eec2e8e5d4dec4b185950d3bc5963291",
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   },
+   "outputs": {
+    "decor.svg": "52854575068b9aef5c29460cd0084f319e08dd7c",
+    "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff"
    }
   }
  ]

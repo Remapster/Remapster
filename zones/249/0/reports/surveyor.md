@@ -1,23 +1,23 @@
-# Surveyor's report, 249/0 Mhaura, r0
-
-No feedback and no findings came with this round.
+# Mhaura, 249/0, round r0
 
 ## The trims
 
-- **street**: the town out of doors. 99.65% of its target shows. Only two things are removed: the hill over the tunnel to Buburimu Peninsula, so that the road shows as the game map draws it, and a loose cabin of the ferry in the bay.
-- **rooms**: the floor that lies under other things. 99.31% of its target shows: the five rooms (each 98% or more), the warehouse under the terrace, the inside of the tent and the street under the bridge. Rock, ceilings, the bridge and the canopies are removed there, each in a tight box or by name.
+- **street**: the road, terraces, stairs and quay. They lie open to the sky, so no roof is removed. It keeps the wooden bridge over the road and the tent roof of the Sea Travel Agency, which the game map draws. The only thing removed is the hold of the ferry off the pier.
+- **rooms**: everything more than 2.2 yalms over the floors below the terraces is cut away. It shows the four shops, both storeys of the inn, the Warehouse, the road under the wooden bridge and the floor of the Sea Travel Agency.
 
-Two trims are needed because the warehouse, three rooms and the street under the bridge lie below floor people also walk on.
+The cover passes: street 99.7%, rooms 99.3%, all floor 99.6%. The least visible room is the inn, at 98%.
 
-## Left out of the count
+## Not floor
 
-- The hilltops round the town (`hilltops` in the handoff): 3484 square map units that nobody can reach.
-- The ferry's cabin, gangway and deck (`ferry-cabin`).
+- The hilltops round the town (`notfloor`, about 3486 square map units). The data joins them to the inn's upper door, but they are the rock over the inn.
+- The hold of the ferry (`scenery`, and a `drop` that removes it).
 
-The cover passes. "Floor no picture shows" lists only these two, and five unnamed patches nobody reaches.
+## Remarks and findings
+
+There were none.
 
 ## Unsure
 
-- `hilltops`: the data says players reach them, from door _6x0. I saw no way up in the 3D views and the game map does not colour them as floor, but I judged this from pictures.
-- `ferry-cabin`: the gangway floor past the pier has no picture at all; I take it for the ship's from its place and height.
-- `terrace-edge-lines`: the wall lines are wrong at one terrace edge. `waist_yalm` 0.6 and `reach_yalm` 4 did not mend it, so the tracing stays at its defaults.
+- The hilltops: I judged from the heights and the 3D view that nobody gets up there. If players can, both `notfloor` operations have to go.
+- The walkable data goes on for 10 map units past the end of the pier, with nothing drawn there. I take it for the way onto the ferry.
+- The Warehouse is street in the data. I handed it on as a room, since it is a dead end behind an arch.
