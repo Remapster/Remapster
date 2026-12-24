@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -76,7 +76,38 @@
    "at": "2026-12-24",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "cc5e61fd352467da588db9b9e100c9498180f840",
+      "drawing.svg": "37b4affa4a22cc23e5cfdebe6803338857155118",
+      "labels.json": "0932a0357a708d8f184cad0f38b5a914d2c30585",
+      "map.svg": "486d124a02fe291a95a575863145424fc26f4dc7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "H-7/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The ends of the six stand outlines lie on top of the arena's wall"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "H-8",
+       "severity": "low",
+       "category": "missing",
+       "title": "No shadow at the foot of the drop from the gallery to the arena"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -91,7 +122,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+      "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+      "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+     },
+     "cartographer": {
+      "edges.geojson": "ff98a791858cdcfe1792784ddd2aa8dd98f5d0cb",
+      "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+      "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+      "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56",
+      "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+     },
+     "decorator": {
+      "drawing.svg": "37b4affa4a22cc23e5cfdebe6803338857155118",
+      "edges.geojson": "ff98a791858cdcfe1792784ddd2aa8dd98f5d0cb",
+      "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+      "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+      "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56",
+      "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -114,6 +173,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-24",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
