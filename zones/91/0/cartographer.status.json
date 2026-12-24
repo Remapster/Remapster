@@ -1,0 +1,443 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "coast",
+   "text": "The coast is drawn here, in the group coast (wall-901 to wall-904), from the game map: the data has no sea. Water goes on its outer side; no second line is needed. It is open at the three bridges.",
+   "applies_to": {
+    "box": [
+     64,
+     400,
+     1700,
+     1984
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ponds",
+   "text": "The four ponds are holes in the floor with no line. Their water and thin edge are the decorator's.",
+   "applies_to": {
+    "box": [
+     524,
+     1160,
+     1338,
+     1426
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "market-bridge",
+   "text": "Market Bridge is on the game map only, drawn after it as context. It has no exit, so reach calls it an island.",
+   "applies_to": {
+    "box": [
+     1405,
+     340,
+     1535,
+     525
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "great-jeuno-bridge",
+   "text": "The bridge to Sauromugue Champaign follows the angle of the data (24 degrees), not the steeper one of the game map. The exit label and arrow start out on top of it and need another place.",
+   "applies_to": {
+    "box": [
+     1495,
+     535,
+     1700,
+     640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "keep",
+   "text": "A keep with four corner towers and a tall tower in the middle; nobody can enter it, so it is a closed outline. A tower landmark would explain it.",
+   "applies_to": {
+    "box": [
+     1312,
+     864,
+     1344,
+     896
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "breastworks",
+   "text": "Four free-standing pieces of thick fort wall, each a narrow closed block. Their short spurs are left out.",
+   "applies_to": {
+    "box": [
+     1183,
+     718,
+     1324,
+     814
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gate-towers",
+   "text": "The small squares in pairs are the towers of the gates; the way goes between them.",
+   "applies_to": {
+    "box": [
+     1074,
+     605,
+     1500,
+     1752
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "fort-wall",
+   "text": "The wall with a walk on top. Its two stairs, plain floor here, run along the inner side: one comes down at (1253, 687), the other at (1300, 716). The gate _2j1 at (1271, 707) is left open in both lines so that the way through shows; its sides are on walls-hidden.",
+   "applies_to": {
+    "box": [
+     1216,
+     656,
+     1336,
+     752
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gun-platforms",
+   "text": "The small horseshoes are raised stone platforms with a ramp at the open end.",
+   "applies_to": {
+    "box": [
+     790,
+     1015,
+     1163,
+     1580
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ledges",
+   "text": "ledge-1 to ledge-24 follow the bare rock faces in the height map, 1.3 to 2.6 yalm high. Low places between them can be walked up, so the lines have gaps and open ends.",
+   "applies_to": {
+    "box": [
+     600,
+     960,
+     1300,
+     1680
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pale-ridges",
+   "text": "ledge-25 to ledge-33 are the pale ridges; where a ridge is too narrow for two sides it is one line. The game map does not draw them. Nobody gets on top.",
+   "applies_to": {
+    "box": [
+     1344,
+     786,
+     1484,
+     1358
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ridge-top-1",
+   "text": "The top of a pale ridge, which nobody reaches.",
+   "applies_to": {
+    "box": [
+     1344,
+     786,
+     1384,
+     886
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ridge-top-2",
+   "text": "The top of a pale ridge, which nobody reaches.",
+   "applies_to": {
+    "box": [
+     1342,
+     1286,
+     1392,
+     1358
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ridge-top-3",
+   "text": "The top of a pale ridge, which nobody reaches.",
+   "applies_to": {
+    "box": [
+     1414,
+     942,
+     1438,
+     976
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ridge-top-4",
+   "text": "The top of a pale ridge, which nobody reaches.",
+   "applies_to": {
+    "box": [
+     1464,
+     1070,
+     1483,
+     1109
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tower-1",
+   "text": "The inside of the two gate towers, which nobody enters.",
+   "applies_to": {
+    "box": [
+     1149,
+     607,
+     1171,
+     631
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tower-2",
+   "text": "The inside of the two gate towers, which nobody enters.",
+   "applies_to": {
+    "box": [
+     1379,
+     675,
+     1398,
+     699
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tower-3",
+   "text": "The inside of the two gate towers, which nobody enters.",
+   "applies_to": {
+    "box": [
+     1076,
+     775,
+     1095,
+     800
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tower-4",
+   "text": "The inside of the two gate towers, which nobody enters.",
+   "applies_to": {
+    "box": [
+     1289,
+     818,
+     1314,
+     835
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tower-5",
+   "text": "The inside of the two gate towers, which nobody enters.",
+   "applies_to": {
+    "box": [
+     1476,
+     1115,
+     1500,
+     1125
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tower-6",
+   "text": "The inside of the two gate towers, which nobody enters.",
+   "applies_to": {
+    "box": [
+     1075,
+     1733,
+     1100,
+     1751
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   },
+   "outputs": {
+    "drawing.svg": "74675e740386b3fa0c7f8657b392b5b2a0111345"
+   }
+  }
+ ]
+}
