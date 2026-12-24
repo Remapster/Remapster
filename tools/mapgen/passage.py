@@ -132,12 +132,12 @@ def strength_of(edge):
 
 def carry_on(root, ways, floor, near, edge=None):
     """Lays the floor's shade at each seam over the way past it, in `terrain.gen.context`. `edge`: the strength of the darker
-    edge as relief.py worked it out, (window, PNG), or None. How many ways."""
+    edge as relief.py worked it out, (window, PNG, ...), or None. {id of each picture: its colours, (h, w, 3)}."""
     ways = [w for w, els in ways if not any('rm-f-paper' in cls_of(el) for el in els)]
     dest = next((g for g in root.iter(f'{SVG}g') if g.get('id') == 'terrain.gen.context'), None)
     if not ways or dest is None:
-        return 0
-    k, n = GRID / 512, 0
+        return {}
+    k, n, laid = GRID / 512, 0, {}
     strength = strength_of(edge) if edge else np.zeros((GRID, GRID))
     pictures = [floor_picture(root, e) for e in ([False, True] if edge else [False])]
     defs = root.find(f'{SVG}defs')
@@ -157,8 +157,9 @@ def carry_on(root, ways, floor, near, edge=None):
         etree.SubElement(dest, f'{SVG}image', {'id': f'context.shade.{n}', 'x': f'{c0 / k:g}', 'y': f'{r0 / k:g}', 'width': f'{rgb.shape[1] / k:g}',
                                               'height': f'{rgb.shape[0] / k:g}', 'preserveAspectRatio': 'none', 'clip-path': f'url(#rm-clip-way-{n})',
                                               'href': 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()})
+        laid[f'context.shade.{n}'] = rgb
         n += 1
-    return n
+    return laid
 
 
 def shape_of(el):

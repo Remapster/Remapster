@@ -472,6 +472,7 @@ function build(text) {
   const root = doc.documentElement;
   if (!root || root.localName !== 'svg' || doc.getElementsByTagName('parsererror').length) return null;
   clean(root);
+  root.querySelectorAll('[data-for="addon"]').forEach((n) => n.remove());      // hidden shapes for the addon (SPEC 41)
   const el = document.importNode(root, true);
   if (!el.getAttribute('viewBox')) el.setAttribute('viewBox', `0 0 ${parseFloat(el.getAttribute('width')) || SIDE} ${parseFloat(el.getAttribute('height')) || SIDE}`);
   for (const [k, v] of [['x', 0], ['y', 0], ['width', SIDE], ['height', SIDE]]) el.setAttribute(k, v);
