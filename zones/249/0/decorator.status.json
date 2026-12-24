@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "be547a02eec2e8e5d4dec4b185950d3bc5963291",
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "blacksmiths-leader",
-   "text": "The leader of Blacksmiths' Guild Salesroom crosses the outline of room 489 and one street wall. The room lies under the upper terrace, so the leader has to cross the terrace's edge as well; the game map's leader takes the same way.",
+   "text": "The leader of Blacksmiths' Guild Salesroom crosses the dashed outline of room 489 and one street wall. The room lies under the upper terrace, so the leader has to cross the terrace's edge as well; the game map's leader takes the same way.",
    "applies_to": {
     "box": [
      755,
@@ -112,6 +130,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "warehouse-leader",
+   "text": "svgq leaders says the leader of Warehouse ends off room 489. The Warehouse has no room number, so it is measured against its neighbour; the leader ends on the Warehouse's own floor.",
+   "applies_to": {
+    "box": [
+     857,
+     1160,
+     886,
+     1205
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -129,6 +165,23 @@
    },
    "outputs": {
     "decor.svg": "59e5205698a6a384f2c72bfa5e142ba995e671ed",
+    "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "be547a02eec2e8e5d4dec4b185950d3bc5963291",
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   },
+   "outputs": {
+    "decor.svg": "52854575068b9aef5c29460cd0084f319e08dd7c",
     "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff"
    }
   }
