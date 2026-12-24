@@ -269,7 +269,9 @@ class Atlas:
         ways = [p for p in m.markers if is_exit(p.doc)]
         ways = [(p, self.target(m.zone, p.floor, p.doc)) for p in ways]
         floor = m.entry.get('remapster')
-        named = [(a['id'], a['link']['zone'], *(v / PX for v in a['anchor']['map'])) for a in labels if a.get('link')]
+        # An agent once wrote only the number of the zone (71/1).
+        zone = lambda link: link['zone'] if isinstance(link, dict) else link
+        named = [(a['id'], zone(a['link']), *(v / PX for v in a['anchor']['map'])) for a in labels if a.get('link')]
         near = sorted(('world' in p.doc, p.doc['marker'] == 'ferry', math.dist((x, y), (p.x, p.y)), i, k)
                       for i, (_, zone, x, y) in enumerate(named) for k, (p, _) in enumerate(ways)
                       if p.doc['zone'] == zone and report.family(p.doc['marker']) in ('zone', 'ferry'))
