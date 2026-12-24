@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (field 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crystal-walls",
+   "text": "The pale bands are four walls of crystal, kept whole: one in each hall, two on the high ground north of the plateau. The game map draws all four. They are landmarks, no floor, and nobody passes them. The two in the halls end the walkable floor. This one crosses the west hall; its west end hides about 1.5 square map units of floor.",
+   "applies_to": {
+    "box": [
+     240,
+     244,
+     284,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "crystal-east-hall",
+   "text": "The wall of crystal in the east hall. The strip of ground north of it is cave floor nobody reaches.",
+   "applies_to": {
+    "box": [
+     310,
+     280,
+     343,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "crystal-north",
+   "text": "The two walls of crystal on the high ground, about 20 yalms and more above the plateau. In the picture they stand alone, as the ground around them is cut away.",
+   "applies_to": {
+    "box": [
+     109,
+     207,
+     200,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "behind-crystal-west",
+   "text": "The ground north-east of the crystal in the west hall is cave floor at the height of the hall that nobody reaches. It shows in the picture; the wall lines do not go round it.",
+   "applies_to": {
+    "box": [
+     246,
+     248,
+     279,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "high-ground-removed",
+   "text": "The game map draws hatched high ground round the plateau and south of it. The trim removes it: it is cliff top at 29 to 83 yalms, nobody reaches it, and part of it lies over the tunnels to the plateau. So the wall lines have no outer edge for it. View the map with --trim none to see it.",
+   "applies_to": {
+    "box": [
+     96,
+     176,
+     240,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnels",
+   "text": "Both ways from the west hall to the plateau run under this high ground, as tunnels at their east parts. The game map shows little of them. They are walkable floor and show in full.",
+   "applies_to": {
+    "box": [
+     164,
+     228,
+     232,
+     295
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hall-rocks",
+   "text": "The small loops of wall line in the halls are boulders on the floor. The one near 250,258 lies close to the crystal, and its line comes near the crystal's edge.",
+   "applies_to": {
+    "box": [
+     246,
+     254,
+     330,
+     302
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   },
+   "outputs": {
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10"
+   }
+  }
+ ]
+}
