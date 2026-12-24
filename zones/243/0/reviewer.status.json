@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "be9e50e65cf7458776c717a771ed1742f3a4e942",
+      "drawing.svg": "953f64feff5433ed6020f854de92ed863fa30f57",
+      "labels.json": "8f4b04859ac8d1321b27f492a314e17f104a8cc5",
+      "map.svg": "016abcc6a6eb0669a37827ba21b0d1ee78cf5e77"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "I-9/b2",
+       "severity": "high",
+       "category": "readability",
+       "title": "Outlines of the sunk embassy rooms read as walls across the open plaza"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "J-6/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The arc and the oval bend in visible corners beside the smooth outer rings"
+      },
+      {
+       "id": "F013",
+       "role": "decorator",
+       "cell": "G-9/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two embassy leaders end or run against their room's outline"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "H-11/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The Upper Jeuno arrow touches the exit hall's south wall"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 high, 2 low, sent back from the cartographer"
+  }
+ ]
+}
