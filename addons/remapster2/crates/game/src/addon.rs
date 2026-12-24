@@ -527,8 +527,7 @@ pub fn draw(d: Device, place: Place) {
         }
         Err(Fail::Hooks(why)) => {
             if end(number) {
-                Line::Drawing.say(why);
-                report::log(why.into());
+                report::cannot(Line::Drawing, why);
             }
         }
         Err(Fail::Device(_)) if !d.ready() => {

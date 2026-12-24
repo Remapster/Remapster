@@ -5,6 +5,7 @@
 `package.py` runs this on what it built. Every file has to be one that is known here, so something new is refused until somebody has
 thought about it."""
 import getpass
+import html
 import io
 import json
 import os
@@ -87,6 +88,15 @@ def finder(names, folders):
                 return text[max(found.start() - 30, 0):found.end() + 30]
         return None
     return find
+
+
+def strings(value):
+    """Every text in a parsed JSON file, the names of its fields too."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (list, dict)):
+        for v in value if isinstance(value, list) else [*value, *value.values()]:
+            yield from strings(v)
 
 
 def check_text(text):
@@ -183,15 +193,16 @@ def check(path, version, known, find):
                     data.decode('utf-8')
                 look('it', data, name.split('/')[-2:-1] != ['licences'])
                 if kind == 'json' or kind.endswith('svg'):
-                    check_text(data.decode('utf-8'))
+                    text = data.decode('utf-8')
+                    check_text(text)
+                    # Also as it reads without the escapes, which can hide a broken line.
+                    check_text('\n'.join(strings(json.loads(text))) if kind == 'json' else html.unescape(text))
                 if kind.startswith('committed'):
                     source = 'data/' + name.split('/data/')[1]
                     if known.get(source) != git_hash(data):
                         raise Stop(f'is not {source} of the commit')
                 if kind.endswith('svg'):
                     check_svg(data)
-                if kind == 'json':
-                    json.loads(data)
                 if kind == 'dll':
                     check_dll(data, version)
             except (Stop, ValueError, zstandard.ZstdError, ElementTree.ParseError) as e:

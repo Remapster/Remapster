@@ -8,7 +8,7 @@ use crate::{
     guard::{Entry, run},
     hooks,
     parts::Folders,
-    report::Launcher,
+    report::{self, Launcher},
     win,
 };
 use rm_core::{
@@ -404,7 +404,7 @@ method!(direct3d_initialize(d: Raw) -> bool {
         // SAFETY: Ashita gives the game's device, which lives until the game closes.
         match unsafe { hooks::install(d, hooks::Set::WhatAshitaLacks) } {
             Ok(()) => addon::start(),
-            Err(why) => Line::Launcher.say(why),
+            Err(why) => report::cannot(Line::Launcher, why),
         }
         if !client::knows_maps() {
             Line::Launcher.say("The map cannot tell which map you are on: it does not know this version of the game.");

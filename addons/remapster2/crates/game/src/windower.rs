@@ -11,7 +11,7 @@ use crate::{
     guard::{Entry, run},
     hooks,
     parts::Folders,
-    report::{Launcher, VERSION},
+    report::{self, Launcher, VERSION},
     win,
 };
 use rm_core::{
@@ -124,14 +124,14 @@ unsafe extern "C" fn start(l: State) -> c_int {
             Ok(None) => return false,
             Ok(Some(d)) => d,
             Err(why) => {
-                Line::Launcher.say(why);
+                report::cannot(Line::Launcher, why);
                 return true;
             }
         };
         // SAFETY: the game's own pointer to its device, which it keeps until it closes.
         match unsafe { hooks::install(d, hooks::Set::All) } {
             Ok(()) => addon::start(),
-            Err(why) => Line::Launcher.say(why),
+            Err(why) => report::cannot(Line::Launcher, why),
         }
         addon::look_for_people();
         true

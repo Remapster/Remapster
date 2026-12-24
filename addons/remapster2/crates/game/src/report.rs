@@ -61,6 +61,12 @@ pub fn off(line: Line, what: String) {
     log(what);
 }
 
+/// The map cannot run in this game, and `why` says what the player can do.
+pub fn cannot(line: Line, why: &str) {
+    line.say(why);
+    log(why.into());
+}
+
 /// Writes `what` to the file. The thread for that ends by itself, and nobody waits for it: the caller may be the game.
 pub fn log(what: String) {
     let writes = move || {
