@@ -1,10 +1,12 @@
-# Review 1, map 232/0
+# Review r0, map 232/0 (Port San d'Oria)
 
-Nothing worse than low. What I am unsure of:
+The map is faithful and readable. One low finding, for the decorator: the harbour's water fades out before its east edge.
 
-- Strip north of the Air Travel Agency (y 717 to 729): blocked by a pillar and barrels, but drawn like open street, as on the game's map. I rated it low because the way round through the agency is short.
-- Airship Docks stands east of the dock's wall, not across the water's edge as on the game's map. I left it: it is clear of every line and still reads as the dock's name.
-- The low pier's east end is open at the gangway door _6gs; the game's map closes it. I left it, as the door needs its opening.
-- The two cargo leaders cross two lines each. The gallery's edge cannot be avoided from that side, so I left them.
-- The two cuts `svgq.py reach` names on wall-tcb3d9 are the gallery's edge over the cargo rooms below, not shut ways.
-- The short drops with no line that I looked into are crates, plinths and steps in the cargo rooms.
+What I am unsure of:
+
+- **Water at the east side.** Whether it can run past x 1254 without a visible step at the wall's end (y 640) depends on how compose fades it. If a step shows, the present state is the better one.
+- **Leaders of Cargo Rooms A and B.** They cross two lines, one more than N-11 allows. I raised nothing: the game map leads them the same way, and I see no route from the west with fewer lines.
+- **Magic shop.** The game map draws it as a larger square. The map has the smaller shape of the room's floor in the data, as the brief asks.
+- **North pier.** The game map does not show it north of y 640. It is drawn because the data has it as floor that players reach.
+
+Looked at and found fine: the doors, loose ends and drops the checks name. The agency's doors are hidden in its gold shape, the cargo doors are open in the shifted wall line, _6gs belongs to the airship, the loose ends stand at the open ends of ledges and walls, and the drops are crates, pillars, room fittings, roofs or the agency's own walls.
