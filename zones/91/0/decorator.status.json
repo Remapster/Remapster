@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "74675e740386b3fa0c7f8657b392b5b2a0111345",
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "fort-ramps",
+   "text": "The two flights on the fort wall have no stair lines on purpose: the texture has no lines across the climb, the height map rises evenly and the 3D view shows smooth paved ramps. They stay plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     1248,
+     682,
+     1302,
+     720
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "trees-fewer",
+   "text": "The game map draws 36 narrow trees along the road; 21 stand here. The stencil is about four times as wide, and at the other 15 spots it would touch a field wall, a ledge or another tree. Some of the 21 stand up to 34 px from their place; a few crowns lean over the soft edge of the road, no trunk does.",
+   "applies_to": {
+    "box": [
+     830,
+     690,
+     1290,
+     1700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "road-through-gate",
+   "text": "The road is traced from the texture. Between about (1041, 786) and (1106, 782) the texture shows no road; there it follows the game map, which draws it through the gate without a break.",
+   "applies_to": {
+    "box": [
+     1040,
+     775,
+     1108,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "labels-on-sea",
+   "text": "Batallia Downs [S], Sauromugue Champaign [S] and the three bridge names lie on the sea: their bridges end in open water and the game map prints the names there.",
+   "applies_to": {
+    "box": [
+     770,
+     125,
+     1960,
+     680
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "brutus-field-label",
+   "text": "Brutus's Field stands south of its field with a leader. Where the game map prints it, near (1190, 1201), it would cross four ledges; no clear spot in the field takes it in any size.",
+   "applies_to": {
+    "box": [
+     1200,
+     1295,
+     1380,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "74675e740386b3fa0c7f8657b392b5b2a0111345",
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   },
+   "outputs": {
+    "decor.svg": "6a6c1100856faf27db1eaf2a90184431a35f0643",
+    "labels.json": "cd6a1430ebd426ec38ec146a3a9c0a3278eff7b4"
+   }
+  }
+ ]
+}
