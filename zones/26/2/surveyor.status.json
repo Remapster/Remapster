@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (street 0.992, lower 0.992; all floor 0.995); marked not floor, in none of these shares: 120.3 m.u.² of reached floor: street.ops[1] 58.6 (broken top edge of the rock wall round the bridge shaft, 6 yalms and more over the ring; nobody stands there); street.ops[2] 14.3 (top of the altar monument, over the altar floor); street.ops[3] 39.1 (tops of the rock pillars and boulders standing in the caves); street.ops[4] 3.9 (top of the west weapon rack by the gate); street.ops[5] 4.4 (top of the east weapon rack by the gate); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "Trim street shows the whole map from above. Trim lower shows the lower way at 11 to 21 yalm: the fishing cave, its two passages (north and south) and the pits they climb to. The passages run under the ramps at (209, 264) and (209, 311), about 13 yalm below them, and the west tunnel of the cave runs under the west walkway at (193, 288). Ramps and walkway are the upper floor with solid edges; the walls of the passages are dashed only under them.",
+   "applies_to": {
+    "box": [
+     184,
+     226,
+     236,
+     350
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "lower-trim-straight-edges",
+   "text": "In trim lower the straight edges at y 243.5 and y 332.5, x 205 to 212, come from my drop of the upper way east, and are no walls. The floor goes on there, up to the ramp and the hall: take it from trim street.",
+   "applies_to": {
+    "box": [
+     204,
+     242,
+     213,
+     334
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "fishing-cave-water",
+   "text": "The dark floor of the fishing cave is a water channel and pool, with two plank bridges over it at x 201 and x 213. The brief says the game map shows no water here, but the game map draws it green with the bridges across. I take it for water.",
+   "applies_to": {
+    "box": [
+     196,
+     278,
+     234,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "bridge-shaft",
+   "text": "Round Breakaway Bridge the ring hall opens on a deep shaft: the white in the picture is open air, except for the ramp to map 26/3 on the west side (see ramp-to-map-3). The ring's inner wall has arches with sills. The broken rock rim over it, at 29 to 36 yalm and more, is marked as no floor; the few thin shreds left in the shaft are bits of that wall, not ledges.",
+   "applies_to": {
+    "box": [
+     254,
+     270,
+     291,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ramp-to-map-3",
+   "text": "The strip the game map draws inside the shaft, west of Breakaway Bridge, is the ramp down to map 26/3. It leaves the ring hall at about (262, 300), at 22 yalm, and goes down northwards along the west wall of the shaft, partly on planks. The ramp is geometry of map 26/3, so no trim of this map shows it. The ring must stay open at (262, 300). The game map draws the ramp as far as about (266, 276), so the way past the passage can follow it that far.",
+   "applies_to": {
+    "box": [
+     255,
+     273,
+     268,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The round shapes in the caves are rock pillars and boulders people walk round; the game map draws most of the large ones. Only their tops are cut off or marked as no floor. The street picture shows them as faint rings.",
+   "applies_to": {
+    "box": [
+     178,
+     168,
+     270,
+     343
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "altar",
+   "text": "Altar of the Dawn: steps between two low walls lead up to the altar table and a tall monument in a niche. The top of the monument is cut off so that the altar shows; the game map draws the steps and the niche.",
+   "applies_to": {
+    "box": [
+     267,
+     308,
+     277,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   },
+   "outputs": {
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8"
+   }
+  }
+ ]
+}
