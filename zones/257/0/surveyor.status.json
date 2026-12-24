@@ -6,11 +6,11 @@
   {
    "by": "surveyor",
    "at": "2026-12-23",
-   "what": "extract cover passed (street 0.999, waterway 1.000; all floor 1.000); marked not floor, in none of these shares: 930.4 m.u.² of reached floor: street.ops[4] 538.8 (Peacekeepers' Coalition: roof tiles, wall tops and the upper side of the ground floor's ceiling; no stair leads up); street.ops[5] 391.6 (Scouts' Coalition: roof tiles, wall tops and the upper side of the ground floor's ceiling; no stair leads up); agent-out took trim.json into zones/",
+   "what": "extract cover passed (street 1.000, quay 1.000, aqueducts 1.000; all floor 0.998); marked not floor, in none of these shares: 920.1 m.u.² of reached floor: street.ops[3] 736.6 (the tiled roofs of the two coalition halls); street.ops[4] 162.3 (the upper side of the two halls' ceilings); street.ops[5] 10.5 (the cornice of the Peacekeepers' hall under its eaves); street.ops[6] 10.7 (the cornice of the Scouts' hall under its eaves); agent-out took trim.json into zones/",
    "inputs": {
     "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
    }
   },
   {
@@ -21,14 +21,14 @@
  ],
  "handoff": [
   {
-   "id": "aqueduct-gap",
-   "text": "The game map draws a round tower on the aqueduct at about (277, 263) and the aqueduct running on over the esplanade, there with dashed lines. The trims remove the tower and the aqueduct between y 254 and 303, because walkable floor lies under them: the court at (261-280, 271-285), the terrace at (278-285, 259-267) and the esplanade. Take the tower and the crossing from the game map. North and south of that gap the aqueduct is whole in the pictures.",
+   "id": "aqueducts-own-trim",
+   "text": "The street trim cuts the aqueducts, their towers and the roofs, because they lie over streets. The game map draws the aqueducts and towers: take them from the aqueducts trim, which removes nothing. Nobody walks on them. The pieces of aqueduct left in the street trim, such as the row of oblongs at y 390 to 408, are cut piers and no floor.",
    "applies_to": {
     "box": [
-     268,
-     254,
-     286,
-     303
+     265,
+     117,
+     472,
+     410
     ]
    },
    "for": [
@@ -39,30 +39,67 @@
    "at": "2026-12-23"
   },
   {
-   "id": "roofs-removed",
-   "text": "The trims remove the roofs and upper walls of the houses in the walkable town, among them the domed roof of the Celennia Memorial Library at (196, 322) and the roofs of the two coalition halls. The game map fills these buildings. The library's round outline still shows on the ground.",
+   "id": "bay-under-tower",
+   "text": "The round bay beside the ramp, under the square tower, is walked floor at 11.5 yalm. The street trim shows it; in the aqueducts trim the tower covers it.",
    "applies_to": {
     "box": [
-     178,
-     147,
-     362,
-     366
+     276,
+     258,
+     290,
+     268
     ]
    },
    "for": [
+    "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
    "at": "2026-12-23"
   },
   {
-   "id": "halls-one-storey",
-   "text": "The data lists levels 1 and 2 inside the two coalition halls (heights 6.7 to 16.2). These are roof tiles, wall tops and the upper side of the ground floor's ceiling: no stair leads up. They are marked as not floor. Draw one storey in each hall. The southern half of each hall is a stone store room at 0.7, with a door to the northern room.",
+   "id": "quay-way",
+   "text": "A low quay at -5.9 yalm, and from it a way at -8.1 that runs under the street to the exit to Rala Waterways. The quay trim shows both, the street trim the street over the way. In the quay trim use only this box: its other lines are the bridge's underside and the footings of the town.",
+   "applies_to": {
+    "box": [
+     174,
+     194,
+     191,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "castle-road",
+   "text": "The road to the castle climbs north from the esplanade, from 40 to over 80 yalm. The data has no walked floor on it, but the game map draws it. The street trim keeps its paving north to y 167, and one more piece at x 440 to 453, y 215 to 247. Between the two no paving shows in any trim: follow the game map there. Its side lines are in the aqueducts trim, not in the street trim. The paved strip beside it to the west, x 363 to 380, is the top of an aqueduct and no road.",
+   "applies_to": {
+    "box": [
+     381,
+     153,
+     455,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "coalition-rooms",
+   "text": "Rooms sa589 and sa590 show 0% in the cover. What the data counts as their reached floor is narrow tops of wall panels and furniture, 1.3 to 7.9 yalm up. Their real floor, the planks at 0.7 yalm, belongs to the main zone and shows in the street trim. South of each planked room lies the dark hall beside it, with the door between them near x 190.",
    "applies_to": {
     "box": [
      184,
-     225,
-     213,
+     226,
+     212,
      300
     ]
    },
@@ -74,14 +111,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "waterway",
-   "text": "The way to Rala Waterways goes down along the quay (174-178, 196-228) and then east under the street at height -8.1. The street trim shows the street over it, the waterway trim shows the way itself; nothing else differs. The street runs over it as plain floor.",
+   "id": "hall-roofs",
+   "text": "The data calls the roofs, cornices and ceiling tops of the two coalition halls reached floor (6.7 to 16.2 yalm, levels 1 and 2). They are tiled roofs and the upper side of ceilings, so they are marked as not floor. Draw no upper level there.",
    "applies_to": {
     "box": [
-     174,
-     195,
      184,
-     229
+     226,
+     212,
+     300
     ]
    },
    "for": [
@@ -92,49 +129,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "quay-parapet",
-   "text": "The parapet between the street and the quay stairs is cut to a ragged edge in the pictures, because the floor beside it falls to -8. In the zone it is one straight wall along x 178.",
+   "id": "blank-patches",
+   "text": "White patches inside the blocks of houses are places where the models have no ground once the roof is off. They are no floor and no courts.",
    "applies_to": {
     "box": [
-     177,
-     203,
-     179,
-     230
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "scouts-room",
-   "text": "Room 590 shows 94.7% of its reached floor: the rest is the tops of shelves and a strip under the wall between it and the store room. The room is whole to the eye.",
-   "applies_to": {
-    "box": [
-     186,
-     282,
-     206,
-     290
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "white-patches",
-   "text": "White patches in the town are the footprints of houses: the zone has no ground under them. The black square at (262, 263) is an open shaft behind a parapet at the east end of the square, its bottom at about -14 to -17. Nobody reaches it, and no trim made it.",
-   "applies_to": {
-    "box": [
-     187,
-     184,
-     335,
-     315
+     180,
+     180,
+     330,
+     320
     ]
    },
    "for": [
@@ -151,11 +153,11 @@
    "what": "mapgen run",
    "inputs": {
     "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
    },
    "outputs": {
-    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476"
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202"
    }
   }
  ]

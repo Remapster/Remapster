@@ -1,23 +1,23 @@
-# Eastern Adoulin (257/0), survey, round r0
+# Survey of Eastern Adoulin, 257/0, round r0
+
+The cover passes: 99.8% of the reached floor shows, and each trim shows over 99.9% of its target. Floor marked as not floor is left out of these figures.
 
 ## Trims
 
-- **street**: the streets, the bridge, the esplanade and the ground floor of the two coalition halls. Everything more than 3 yalms over the floor is cut, in four boxes that hold the walkable town. Outside them nothing is removed, so the aqueduct, the cliffs and the castle ground stay whole.
-- **waterway**: the same, with the street opened over the short way to Rala Waterways, which runs under it at -8.1.
+- **street**: everything more than 3 yalms over the floor is cut. The roofs and ceilings of the two coalition halls are dropped as well, as the cut left them in pieces. The paving of the castle road is kept, since the game map draws it.
+- **quay**: cut at -3 yalms. It shows the low quay and the way to Rala Waterways, which runs under the street.
+- **aqueducts**: nothing removed. The game map draws the aqueducts and towers over the streets, and the street trim has to cut them. Its target is only a piece of the esplanade, as nobody walks on the aqueducts, so its share in the cover says little.
 
-Levels 1 and 2 of the data in the two coalition halls are roof tiles, wall tops and the upper side of a ceiling. They are marked as not floor (930 square map units in all).
+## Not floor
 
-## Cover
-
-Passed: street 99.9%, waterway 99.9%, all floor 99.9%. Room 589 shows whole, room 590 at 94.7% (shelf tops and a strip under a wall).
-The patches under "Floor no picture shows" are places nobody reaches: roofs, ledges and the channel inside the aqueduct.
+The roofs, cornices and ceiling tops of the two coalition halls. The data counts them as reached floor; the 3D view shows tiled roofs.
 
 ## Remarks and findings
 
-None this round.
+There is no feedback and no open finding. The older findings F001, F002, F003 and F008 were about the way to Rala Waterways, the bay under the square tower and the castle road; the trims show all three.
 
 ## Unsure
 
-- The data says players reach the floor in the roofs of the halls. I saw no stair in either and took it as an error in the data.
-- The tower and the piece of aqueduct over the esplanade are on the game map but not in the pictures, since walkable floor lies under them.
-- The black square at (262, 263) is an open shaft behind a parapet, its bottom at about -14 to -17. I do not know what it is for.
+- Rooms sa589 and sa590 show 0% in the cover. The reached floor the data gives them is the tops of wall panels and furniture. Their planked floor shows in the street trim. The figure is left as it is.
+- The castle road has a gap between its two pieces of paving. Its course there has to come from the game map.
+- The cover lists five small patches that nobody reaches and no trim shows. Four are on or beside roofs in the 3D views (px 1256,898, 992,1214, 916,800 and 1371,1371). The fifth, at px 1108,1084, lies inside an aqueduct pier; the 3D view there showed only stone, so that is judged from its height and place.

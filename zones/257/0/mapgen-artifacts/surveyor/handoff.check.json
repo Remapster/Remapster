@@ -1,0 +1,113 @@
+[
+    {
+        "id": "aqueducts-own-trim",
+        "for": [
+            "cartographer",
+            "reviewer"
+        ],
+        "text": "The street trim cuts the aqueducts, their towers and the roofs, because they lie over streets. The game map draws the aqueducts and towers: take them from the aqueducts trim, which removes nothing. Nobody walks on them. The pieces of aqueduct left in the street trim, such as the row of oblongs at y 390 to 408, are cut piers and no floor.",
+        "applies_to": {
+            "box": [
+                265,
+                117,
+                472,
+                410
+            ]
+        }
+    },
+    {
+        "id": "bay-under-tower",
+        "for": [
+            "cartographer",
+            "reviewer"
+        ],
+        "text": "The round bay beside the ramp, under the square tower, is walked floor at 11.5 yalm. The street trim shows it; in the aqueducts trim the tower covers it.",
+        "applies_to": {
+            "box": [
+                276,
+                258,
+                290,
+                268
+            ]
+        }
+    },
+    {
+        "id": "quay-way",
+        "for": [
+            "cartographer",
+            "reviewer"
+        ],
+        "text": "A low quay at -5.9 yalm, and from it a way at -8.1 that runs under the street to the exit to Rala Waterways. The quay trim shows both, the street trim the street over the way. In the quay trim use only this box: its other lines are the bridge's underside and the footings of the town.",
+        "applies_to": {
+            "box": [
+                174,
+                194,
+                191,
+                238
+            ]
+        }
+    },
+    {
+        "id": "castle-road",
+        "for": [
+            "cartographer",
+            "reviewer"
+        ],
+        "text": "The road to the castle climbs north from the esplanade, from 40 to over 80 yalm. The data has no walked floor on it, but the game map draws it. The street trim keeps its paving north to y 167, and one more piece at x 440 to 453, y 215 to 247. Between the two no paving shows in any trim: follow the game map there. Its side lines are in the aqueducts trim, not in the street trim. The paved strip beside it to the west, x 363 to 380, is the top of an aqueduct and no road.",
+        "applies_to": {
+            "box": [
+                381,
+                153,
+                455,
+                305
+            ]
+        }
+    },
+    {
+        "id": "coalition-rooms",
+        "for": [
+            "cartographer",
+            "reviewer"
+        ],
+        "text": "Rooms sa589 and sa590 show 0% in the cover. What the data counts as their reached floor is narrow tops of wall panels and furniture, 1.3 to 7.9 yalm up. Their real floor, the planks at 0.7 yalm, belongs to the main zone and shows in the street trim. South of each planked room lies the dark hall beside it, with the door between them near x 190.",
+        "applies_to": {
+            "box": [
+                184,
+                226,
+                212,
+                300
+            ]
+        }
+    },
+    {
+        "id": "hall-roofs",
+        "for": [
+            "cartographer",
+            "reviewer"
+        ],
+        "text": "The data calls the roofs, cornices and ceiling tops of the two coalition halls reached floor (6.7 to 16.2 yalm, levels 1 and 2). They are tiled roofs and the upper side of ceilings, so they are marked as not floor. Draw no upper level there.",
+        "applies_to": {
+            "box": [
+                184,
+                226,
+                212,
+                300
+            ]
+        }
+    },
+    {
+        "id": "blank-patches",
+        "for": [
+            "cartographer"
+        ],
+        "text": "White patches inside the blocks of houses are places where the models have no ground once the roof is off. They are no floor and no courts.",
+        "applies_to": {
+            "box": [
+                180,
+                180,
+                330,
+                320
+            ]
+        }
+    }
+]

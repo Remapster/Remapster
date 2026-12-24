@@ -1,43 +1,34 @@
-# Eastern Adoulin, 257/0, round r0
+# Eastern Adoulin, 257/0, rounds r0 and r1
 
-First drawing; there were no remarks and no findings.
+There was no feedback.
 
-## What I drew
-- Streets, arcades, gardens and lawns as built floor, from the ferry landing to the residential exit, with the ramp and the esplanade.
-- The town's outer edge, the quay with the way to Rala Waterways, the bridge to Western Adoulin and the two coalition halls.
-- The two aqueducts as bridges, with the street's walls dashed below.
-- The heights for the shading: main floor 0, highest 45, so the esplanade (40) is clearly lighter than the west town (0).
+## Round r1
+- F010: the castle gate is drawn, a wall across the esplanade at x 1443.
+- F011: the forecourt and the castle road, east of the gate, have lines at half opacity.
+- Nothing else was changed.
+
+## Drawn
+- The bridge, the lower town, the ferry hall, the quay, the ramp, the esplanade and the road to the castle, each as floor with walls. All three exits are open.
+- Both aqueducts, the edge of the town and the coast, which the game map draws. Nobody walks there, so their lines are at half opacity (F-03).
+- The lines are drawn anew from the walked floor and the pictures, long and straight. Only those that lie on a traced line keep its id.
+
+## Findings of earlier runs, kept
+- F003: the castle road is one floor with walls to x 1811 and goes on in `context` to x 1886.
+- F004: the aqueducts' outer walls lie on the tower bases' edge, clear of the domes.
+- F005: both open ends go on in `context` and fade.
+- F006: the street wall at the library is an arc, centre (784,1293), radius 59.
+- F008: the mouth of the round bay is open at x 1141, and the ledge starts at y 1049.
 
 ## On purpose
-- **house-blocks**: the ground under the houses is not filled, although the brief asks for it. See the handoff.
-- Arcades are open: the wall is at their back. The game map draws it at the front.
-- The divider of the ramp runs down to the esplanade's south wall, further than on the game map, because there is a drop of 40 yalms.
-- The ramp's west wall is moved 5 px onto the aqueduct's edge, so that there is one line and not two.
-- The town edge beside the ferry landing (x 864 to 928) and at the south (x 864 to 992) follows the game map. The data has bare rock or water under the houses there.
-- The shore lines are only as long as on the game map. In the north the line is the game map's: the data there is flat rock at water height.
+- The aqueducts are on `floor-L0`, though they are bridges. With any part of the western one on `floor-L1`, compose lost the tones of the ramp or put patches on the aqueduct. The cost: `svgq reach` reports the ramp and the esplanade as cut off. That is not so. The castle road is cut off, by its gate.
+- The ramp's west parapet and the aqueduct's side, 5 px apart, are one line.
+- Planters at the street corners are floor. The basins are inside the wall line, as on the game map.
+- The houses' ground inside the blocks is left as paper. The brief lists it as floor nobody walks, but the game map shows houses there.
+- The two coalition halls are gold on the game map: no outline, their empty groups are removed.
+- The tone's main floor is set to 0 and its highest to 41 yalm, so that the climb to the esplanade shows.
 
 ## Unsure
-- Whether the house blocks should be filled.
-- The road to the castle is drawn along the parapets in the data, with its north side at y 620 to 668. The game map turns it east further south, at about y 812.
-- At x 1811 the road changes from near white to the tone of context in one step.
-- The opening for the way to Rala Waterways could be read as a gap in the street's parapet.
-
-## Checks
-- `reach` reports three islands. Two are the parts behind the west aqueduct, which people reach by walking under it; the third is the castle aqueduct, which nobody reaches.
-- `lint` lists free ends of the shores, ledges and ramp divider, and the mouth at the quay. All are meant.
-- `drops` still lists plant pots, planters, a cart and furniture, which get no line.
-
-# Round r1
-
-- **F003**: partly. The road to the castle has floor and walls along its whole course and fades at the end. A step of tone is left at x 1811.
-- **F004**: fixed. The aqueducts' walls keep clear of the two round domes.
-- **F005**: fixed. Both open ends fade out.
-- **F006**: fixed. The library's wall is an arc on its circle.
-
-The change in brief.md only repeats my own handoff and asked for nothing.
-
-# Round r2
-
-- **F008**: fixed. The way from the ramp into the round bay is open: the aqueduct's wall has a gap there, and the ledge starts further south, at y 1049.
-
-The change in brief.md asked for nothing.
+- The castle gate: the models show a gateway open between its two posts (about y 1182 to 1203), with no gate leaves. The walked floor stops there all the same, so the wall is drawn without an opening.
+- The castle road between its two paved pieces: only one side line shows there.
+- The coast north of the ferry hall: the models show no clear shore south of y 478. It follows the edge of the cliff.
+- The shadow on the aqueduct beside the ramp (x 1115 to 1141, y 870 to 1030) is on the wrong side. compose draws it.

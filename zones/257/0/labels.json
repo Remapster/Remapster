@@ -9,45 +9,45 @@
    },
    "arrow": {
     "angle": 180.0,
-    "gap": 272,
+    "gap": 292,
     "length": 84
    },
    "id": "exit.zone_line:z752",
    "label": {
-    "align": "left",
+    "align": "center",
     "offset": [
-     -392,
-     110
+     -312,
+     95
     ],
     "text": "Western Adoulin",
     "valign": "middle",
-    "wrap": 400
+    "wrap": 460
    },
    "link": {
     "zone": 256
    },
-   "note": "exits: moved under its arrow. gamemap: printed at (285, 1161)",
+   "note": "exits.json: the exit label compose generates (rid:z752>z745)",
    "style": "label.exit.city",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     704,
-     898
+     729.6,
+     898.4
     ]
    },
    "arrow": {
     "angle": 0.0,
-    "gap": 8,
-    "length": 24
+    "gap": -25,
+    "length": 32
    },
    "id": "exit.zone_line:z754",
    "label": {
     "align": "right",
     "offset": [
-     -170,
-     0
+     -50,
+     -92
     ],
     "text": "Rala Waterways",
     "valign": "middle",
@@ -56,14 +56,9 @@
    "link": {
     "zone": 258
    },
-   "note": "exits: not printed on the game map; stands outside the sea, beside the quay",
+   "note": "exits.json: the exit label compose generates (rid:z754>z767)",
    "style": "label.exit.field",
-   "type": "exit",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
+   "type": "exit"
   },
   {
    "anchor": {
@@ -74,226 +69,33 @@
    },
    "arrow": {
     "angle": 90.0,
-    "gap": 4,
-    "length": 44
+    "gap": 68,
+    "length": 64
    },
    "id": "exit.residential:zmsa",
    "label": {
-    "align": "right",
+    "align": "left",
     "offset": [
-     -16,
-     178
+     44,
+     222
     ],
     "text": {
      "key": "exit.residential"
     },
-    "valign": "top",
-    "wrap": 240
+    "valign": "middle",
+    "wrap": 400
    },
-   "note": "exits: left of the shore line. gamemap: printed at (1010, 1661); two lines, because one line crosses the shore line",
+   "note": "exits.json: the exit label compose generates (rid:zmsa)",
    "style": "label.exit.residential",
    "type": "exit"
   },
   {
-   "id": "cafe",
-   "type": "building",
-   "anchor": {
-    "map": [
-     912,
-     948
-    ]
-   },
-   "label": {
-    "text": "Café des Larmes",
-    "offset": [
-     -182,
-     -548
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (892, 398)",
-   "leader": {
-    "points": [
-     [
-      -240,
-      -548
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "peacekeepers",
-   "type": "building",
-   "anchor": {
-    "map": [
-     783,
-     935
-    ]
-   },
-   "label": {
-    "text": "Peacekeepers' Coalition",
-    "offset": [
-     -288,
-     -293
-    ],
-    "align": "right",
-    "valign": "middle",
-    "wrap": 270
-   },
-   "note": "gamemap: printed at (363, 658), in two lines",
-   "leader": {
-    "points": [
-     [
-      -207,
-      -293
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   },
-   "room": 589
-  },
-  {
-   "id": "scouts",
-   "type": "building",
-   "anchor": {
-    "map": [
-     775,
-     1152
-    ]
-   },
-   "label": {
-    "text": "Scouts' Coalition",
-    "offset": [
-     -240,
-     299
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (370, 1462)",
-   "leader": {
-    "points": [
-     [
-      -190,
-      299
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   },
-   "room": 590
-  },
-  {
-   "id": "library",
-   "type": "building",
-   "anchor": {
-    "map": [
-     778,
-     1290
-    ]
-   },
-   "label": {
-    "text": "Celennia Memorial Library",
-    "offset": [
-     -78,
-     506
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (948, 1798)",
-   "leader": {
-    "points": [
-     [
-      -146,
-      506
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "auction",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1065,
-     1345
-    ]
-   },
-   "label": {
-    "text": "Eastern Auction House",
-    "offset": [
-     20,
-     340
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1332, 1440); there it crosses the aqueduct and the walls, so it stands south of the town with a leader",
-   "leader": {
-    "points": [
-     [
-      -12,
-      340
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "castle",
+   "id": "place.big_bridge",
    "type": "place",
    "anchor": {
     "map": [
-     1802,
-     1142
-    ]
-   },
-   "label": {
-    "text": "Adoulin Castle",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1802, 1142)"
-  },
-  {
-   "id": "esplanade",
-   "type": "region",
-   "anchor": {
-    "map": [
-     1318,
-     1182
-    ]
-   },
-   "label": {
-    "text": "Coronal Esplanade",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1370, 1184); the next smaller type, to stand clear of the ramp wall and the gate"
-  },
-  {
-   "id": "big-bridge",
-   "type": "place",
-   "anchor": {
-    "map": [
-     470,
-     1040
+     505,
+     1050
     ]
    },
    "label": {
@@ -305,7 +107,177 @@
     "align": "center",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (450, 1042)"
+   "note": "gamemap: printed at (450, 1047)"
+  },
+  {
+   "id": "place.coronal_esplanade",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1330,
+     1180
+    ]
+   },
+   "label": {
+    "text": "Coronal Esplanade",
+    "offset": [
+     2,
+     5
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1352, 1184); two types smaller, to fit west of the castle gate"
+  },
+  {
+   "id": "shop.peacekeepers",
+   "type": "building",
+   "anchor": {
+    "map": [
+     765,
+     932
+    ]
+   },
+   "label": {
+    "text": "Peacekeepers' Coalition",
+    "offset": [
+     -105,
+     0
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (364, 654); moved level with its hall: from there the leader ran through the way to Rala Waterways and the corner of a block",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.scouts",
+   "type": "building",
+   "anchor": {
+    "map": [
+     765,
+     1155
+    ]
+   },
+   "label": {
+    "text": "Scouts' Coalition",
+    "offset": [
+     -165,
+     125
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (372, 1460); moved north, so that the leader crosses one street wall only",
+   "leader": {
+    "points": [
+     [
+      -120,
+      125
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "shop.library",
+   "type": "door",
+   "anchor": {
+    "map": [
+     818,
+     1318
+    ]
+   },
+   "label": {
+    "text": "Celennia Memorial Library",
+    "offset": [
+     38,
+     96
+    ],
+    "align": "center",
+    "valign": "middle",
+    "wrap": 150
+   },
+   "note": "gamemap: printed at (955, 1797); moved beside its building, off the sea",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "top"
+   }
+  },
+  {
+   "id": "shop.cafe",
+   "type": "region",
+   "anchor": {
+    "map": [
+     911,
+     953
+    ]
+   },
+   "label": {
+    "text": "Café des Larmes",
+    "offset": [
+     103,
+     -55
+    ],
+    "align": "center",
+    "valign": "middle",
+    "wrap": 112
+   },
+   "note": "gamemap: printed at (890, 398); moved beside its building: from there the leader crossed the whole town"
+  },
+  {
+   "id": "shop.auction",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1044,
+     1346
+    ]
+   },
+   "label": {
+    "text": "Eastern Auction House",
+    "offset": [
+     -20,
+     79
+    ],
+    "align": "center",
+    "valign": "middle",
+    "wrap": 100
+   },
+   "note": "gamemap: printed at (1332, 1438); moved beside its building: printed over the aqueduct and the hill",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "top"
+   }
+  },
+  {
+   "id": "region.castle",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1848,
+     1051
+    ]
+   },
+   "label": {
+    "text": "Adoulin Castle",
+    "offset": [
+     -50,
+     70
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1794, 1120)"
   }
  ],
  "units": "px"

@@ -8,11 +8,11 @@
    "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
     "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
-    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
    }
   },
   {
@@ -25,28 +25,11 @@
    "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
-    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
     "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
-    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
-   }
-  },
-  {
-   "by": "coordinator",
-   "at": "2026-12-23",
-   "what": "pending: mapgen run"
-  },
-  {
-   "by": "cartographer",
-   "at": "2026-12-23",
-   "what": "sandbox clean; agent-out took drawing.svg into zones/",
-   "inputs": {
-    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
-    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
-    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
    }
   },
   {
@@ -57,51 +40,13 @@
  ],
  "handoff": [
   {
-   "id": "house-blocks",
-   "text": "The ground under and between the houses is left as paper, though the brief lists it under 'Floor nobody walks'. In 3D it is hidden under the houses, and the game map draws these blocks darker than the streets. Filled, the streets would no longer read. Gardens, planters, lawns and the arcades beside the streets are floor. The reviewer decides if the blocks should be filled after all.",
+   "id": "aqueduct-level",
+   "text": "The western aqueduct spans the street to the ramp and the court north of it. It is a bridge: solid sides, the street's walls dashed under it. Its floor is on floor-L0 and not floor-L1, because with any of it on floor-L1 compose gives the whole town one tone, or patches of tone on the aqueduct. So svgq reach reports the ramp and the esplanade as an island: that is false, people walk under the aqueduct from (1050,1180) to (1160,1180).",
    "applies_to": {
     "box": [
-     710,
-     604,
-     1581,
-     1500
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "aqueduct",
-   "text": "The two aqueducts are bridges nobody reaches, drawn because the game map draws them. The street, the court and the ramp's round bay run on under the west one, so svgq reach calls the parts east of it islands. People walk through below, between y 1161 and 1205. The gap in the data at x 1302 to 1363 is drawn closed, as on the game map. Past each open end a piece in context fades out: the north one to x 1785, the south one to x 1616. The outer walls at the two bends lie on the edge of the towers' bases, clear of the domes. Its square and round towers are not drawn: they are landmarks for the decorator, the one at (1108, 1052) above all.",
-   "applies_to": {
-    "box": [
-     1074,
-     474,
-     1785,
-     1630
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "ramp-divider",
-   "text": "The line at x 1197 is the drop between the two lanes of the ramp. It runs down to y 1205: the west lane ends at height 0, the esplanade beside it is at 40. The game map leaves it open at the foot, the data does not.",
-   "applies_to": {
-    "box": [
-     1190,
-     915,
-     1204,
+     1040,
+     1078,
+     1200,
      1210
     ]
    },
@@ -114,14 +59,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "gate",
-   "text": "A closed gate stands across the esplanade at x 1445. The street and the ramp to the castle east of it are drawn, and nobody reaches them. No line is drawn at the gate: a landmark there would explain it.",
+   "id": "aqueducts-unreached",
+   "text": "Nobody walks on the aqueducts. Their lines are at half opacity (F-03), except where a walked way runs along them. The eastern aqueduct is an island on purpose. The gap in the southern one between x 1302 and 1363 is a gap in the models; the game map draws it through. The towers and domes on them are landmarks: the square tower at (1108,1052), the turned one at (1124,1532), those at (1267,1596), (1485,687), (1171,525) and (1548,544).",
    "applies_to": {
     "box": [
-     1436,
-     1155,
-     1456,
-     1229
+     1070,
+     470,
+     1790,
+     1635
     ]
    },
    "for": [
@@ -133,13 +78,50 @@
    "at": "2026-12-23"
   },
   {
-   "id": "waterway",
-   "text": "The way to Rala Waterways runs from the quay east under the street at height -8. Its mouth is the opening in the parapet at y 891 to 906, and its sides are dashed. The street above has no opening there. The context piece past the exit lies under the street and does not show.",
+   "id": "bay-under-tower",
+   "text": "The round bay beside the ramp is walked floor under the square tower. The aqueduct's floor leaves it out, its edge is dashed and its mouth at x 1141 is open. Keep the tower's fill off it.",
    "applies_to": {
     "box": [
-     698,
+     1107,
+     1035,
+     1160,
+     1069
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ramp-west-side",
+   "text": "The ramp's west parapet stands at x 1146, 5 px from the aqueduct's side at x 1141. Both are one line at x 1141, as on the game map. The shadow west of it at y 870 to 1030 is compose's: it falls on the aqueduct, though the ramp is lower than the aqueduct.",
+   "applies_to": {
+    "box": [
+     1115,
+     860,
+     1160,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rala-way",
+   "text": "The way to Rala Waterways starts in the parapet's opening at (710,898), at -8 yalm, and runs under the street to the exit at x 730. It is a covered way with two dashed sides, x 710 to 746. The arrow belongs between them, not on the street. Piece P11 of the brief is the street over the way; it has no bar of its own, as the street's floor is already there.",
+   "applies_to": {
+    "box": [
+     696,
      783,
-     762,
+     750,
      911
     ]
    },
@@ -152,46 +134,8 @@
    "at": "2026-12-23"
   },
   {
-   "id": "halls",
-   "text": "Each coalition hall is one outline with a dividing wall: the store room, open to the street on the east, and the room north of it behind a door. The outline follows the building, not the thin strip of floor in rooms.geojson.",
-   "applies_to": {
-    "box": [
-     746,
-     909,
-     845,
-     1194
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "channels",
-   "text": "The small closed boxes in front of the gardens are sunken channels with water, cut out of the floor.",
-   "applies_to": {
-    "box": [
-     880,
-     872,
-     1424,
-     1243
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "castle-road-floor",
-   "text": "The road to the castle now has floor and walls of its own along its whole course, up to x 1811, and fades out to x 1886. The decorator's castle-road lines are doubled by it and can go. Its north side, y 620 to 668, and the stretch at x 1760 to 1811 above y 860 and below y 988 have no paving in the data; the parapets there show the course. The game map draws the same turns shorter, with the crossing at y 812.",
+   "id": "castle-road",
+   "text": "The road to the castle has the course of the models, which goes further north than the game map's (y 620 instead of 811). The models show its paving at x 1530 to 1578 and at x 1760 to 1811, y 860 to 988; the stretch along y 620 to 668 between them follows from its side line at y 667, and the open end from the game map. Nobody walks on it: it is an island behind the gate at x 1443, and its lines are at half opacity (F-03).",
    "applies_to": {
     "box": [
      1530,
@@ -209,14 +153,51 @@
    "at": "2026-12-23"
   },
   {
-   "id": "bay-mouth",
-   "text": "The aqueduct's east wall is open on purpose at x 1141, y 1037 to 1067: people walk there from the ramp into the round bay under the tower. The ledge at x 1158 starts at y 1049, where the drop reaches about 1 yalm.",
+   "id": "gold-buildings",
+   "text": "Gold on the game map, so without an outline (R-06), with plain floor or paper under them: the two coalition halls (741 to 847, 904 to 978 and 1122 to 1196), the library (circle, centre 784,1293, radius 59; the street wall runs on its north-east quarter), the auction house (1030 to 1074, 1270 to 1372), the Mog House building (915 to 966, 1373 to 1492) and the item shop (1250 to 1273, 873 to 925).",
    "applies_to": {
     "box": [
-     1109,
-     1033,
-     1162,
-     1090
+     740,
+     870,
+     1275,
+     1495
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "basins-and-stairs",
+   "text": "The shallow basins along the street fronts lie inside the wall line, as on the game map: their boxes are in the brief's water table. Stairs seen: ramp to bay (1149 to 1157, 1066 to 1086), the raised side walk (1236 to 1245, 940 to 960), the library's steps (about 832,1240). The lawns, planters and the fountain at (962,1052) have plain floor under them.",
+   "applies_to": {
+    "box": [
+     740,
+     860,
+     1440,
+     1285
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "castle-gate",
+   "text": "The wall across the esplanade at x 1443 is the castle gate, a high iron fence with two stone posts. The models leave a gateway open between the posts, about y 1182 to 1203, but the walked floor stops at the gate over its whole width, so the wall has no opening. The label Coronal Esplanade has to stay west of it, between x 1200 and 1440.",
+   "applies_to": {
+    "box": [
+     1430,
+     1140,
+     1460,
+     1246
     ]
    },
    "for": [
@@ -234,14 +215,14 @@
    "at": "2026-12-23",
    "what": "mapgen run",
    "inputs": {
-    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
     "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
-    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
    },
    "outputs": {
-    "drawing.svg": "d5d221f12763c686f266ee2f0d6955ef3f5ed010"
+    "drawing.svg": "01c63058259cd7a0672439b885ac41c1fcc73989"
    }
   },
   {
@@ -249,29 +230,14 @@
    "at": "2026-12-23",
    "what": "mapgen run",
    "inputs": {
-    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
     "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
-    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
    },
    "outputs": {
-    "drawing.svg": "a6b02b4da69f92fdc94d93f3c0d8b9baf4ef6874"
-   }
-  },
-  {
-   "by": "coordinator",
-   "at": "2026-12-23",
-   "what": "mapgen run",
-   "inputs": {
-    "edges.geojson": "e1dcec47bc82aeb73cf88f43d2bc7453a214a011",
-    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
-    "frame.json": "ec79efc8d705f355b957e34bcc856709affd4d20",
-    "trim.json": "07fb5cdc0264126c02ed17ec8cb6f080be936476",
-    "walkable.geojson": "ff15ac2cc9d6d36aef347ebd5b8e15f1a1d5f5bd"
-   },
-   "outputs": {
-    "drawing.svg": "2517d8ec707c92b9c99a5045d9ad31db6847c13b"
+    "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781"
    }
   }
  ]
