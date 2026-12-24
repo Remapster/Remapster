@@ -1,0 +1,57 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "fort",
+   "why": "the whole fort in the open: ways, yards, bridges and the river bed",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_dav_w04_h",
+      "_dav_w13_h",
+      "_dav_w14_h",
+      "_dav_w15_h",
+      "_dav_w16_h",
+      "_dav_w20_h",
+      "_dav_w21_h",
+      "_dav_w2_h",
+      "_dav_w3_h",
+      "dav_w01",
+      "_or_w14_h",
+      "_or_w15_h",
+      "_or_w16_h",
+      "_rol_w06_h",
+      "_rol_w07_h",
+      "_goz_kugr01_h",
+      "_goz_kuye01_h",
+      "_goz_up_gr03",
+      "_goz_up_gr04"
+     ],
+     "why": "trees, bushes and grass standing on the floor"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "eaves of the huts, overhanging river banks and the rock over the way south of the pond"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "dav_chr_base",
+      "dav_chr_roof",
+      "dav_chr_pole",
+      "dav_chr_sl",
+      "dav_chr_win"
+     ],
+     "why": "Bellenorgue Abbey, the gold building of the game map"
+    }
+   ]
+  }
+ ]
+}

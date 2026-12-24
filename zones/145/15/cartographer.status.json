@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-stub-closed",
+   "text": "The pictures show a short way north of the east chamber, and the brief lists it under floor nobody walks. It is left out on purpose (F001): solid stone stands across its mouth, no path reaches it, and the game map does not draw it. The chamber's north wall is closed at y 780.",
+   "applies_to": {
+    "box": [
+     850,
+     764,
+     878,
+     786
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "passage-145-0-closed",
+   "text": "The brief lists a passage to 145/0 at (877, 800). It lies on the canopy, 6 yalms above the floor, so the east chamber's wall is closed there on purpose.",
+   "applies_to": {
+    "box": [
+     868,
+     790,
+     892,
+     810
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bend-ledges",
+   "text": "The two short lines inside the bends are ledges: the bank along the outer side drops 1.9 yalm to the hollow. The game map leaves them out. The bank runs on north beside the wall with a drop of 1.2 to 1.5 yalm, 5 px from the wall; no line is drawn there, as the two would run together.",
+   "applies_to": {
+    "box": [
+     924,
+     898,
+     1060,
+     922
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "central-cave-island",
+   "text": "The central cave joins no other floor on this map. Its way in is the passage at its south end, from 145/1.",
+   "applies_to": {
+    "box": [
+     968,
+     900,
+     1012,
+     1058
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rock-as-floor",
+   "text": "The rock at (931, 851), 14 square yalms, is plain floor in the drawing with no line round it. A small rock there would show why nobody walks on it.",
+   "applies_to": {
+    "box": [
+     924,
+     846,
+     940,
+     856
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "walls-joined",
+   "text": "Several traced lines are joined, so that compose's uneven edge has no breaks: wall-t6b9aa is the whole outer side, wall-t06624 the whole inner side. The other traced ids are gone, but their walls are drawn.",
+   "applies_to": {
+    "box": [
+     720,
+     760,
+     1262,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   },
+   "outputs": {
+    "drawing.svg": "c25a97c4b140e8f6f80c465ce89d1ad02e92e2f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   },
+   "outputs": {
+    "drawing.svg": "7d84adb108cf6f79cd6759e1f06c9497e05eb0cb"
+   }
+  }
+ ]
+}

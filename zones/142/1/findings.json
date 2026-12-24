@@ -1,0 +1,236 @@
+{
+ "format": "remapster-findings/2",
+ "map": "142/1",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T21:32Z",
+   "reviewed": {
+    "decor.svg": "cb3e35941d262c48ee0caba1ad99b18bd15387fc",
+    "drawing.svg": "6efcec418bad1dd74df1d213cde049538b3081e0",
+    "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c",
+    "map.svg": "2a86ea4182cb140bf0b77831b7a4e23642e0180d"
+   },
+   "coverage": {
+    "K-5": "exit tunnel to Fort Ghelsba open at its west end, the stub runs on as the game map has it; clean",
+    "L-5": "the bend of the tunnel follows data and game map; clean",
+    "K-6": "west wall of the cave with its nook, as the game map draws it; the arrow starts just past the stub; small pillar at 1460,756 left out as the game map does",
+    "L-6": "east wall follows data and game map; clean, no wall across the way",
+    "H-7": "only the arrow and the stub end of the Fort Ghelsba tunnel; clean",
+    "I-7": "walls follow data and game map, pillar wall-6 is on the game map; the free ledge-t0e864 is the crest of a ridge people walk round, so its free ends are right; two wall ends at d2 and c4 do not close, see the finding",
+    "H-8": "exit tunnel open; the way between middle and small cave at b4 is open, as on the game map",
+    "I-8": "tunnel to the small cave is open from end to end; walls join",
+    "J-7": "walls follow data and game map; the small east pool at c3 is plain floor, as the game map has it, so no finding",
+    "K-7": "winding tunnel to the north east cave is open all along; clean",
+    "J-8": "both bays, the hooked spur and pillar wall-7 are as on the game map; clean",
+    "G-8": "north west bay of the middle cave follows data and game map; clean",
+    "G-9": "tunnel from the pool cave is open; the gap at d2 between wall-t93346 and wall-t331c8 is about 5 px wide, as in the data",
+    "H-9": "east wall and pillar wall-4 as on the game map; the rock island wall-t93346 is closed and in place",
+    "F-8": "only the top edge of the pool cave tunnel, clean",
+    "F-9": "pool, rock island wall-t54618 and walls follow data and game map; pond as the game map shades it; the spur tip at d3 has a cut end, see the finding",
+    "D-9": "exit tunnel to Ghelsba Outpost is open, stub as far as the game map; label clear of all lines",
+    "E-9": "arrow runs on from the stub, label above it is clear; clean",
+    "D-10": "bend of the exit tunnel follows data and game map; clean",
+    "E-10": "west cave with pillars wall-1 and wall-2 and the hooked spur, as on the game map; floor passes on both sides of the pillars; the spur tip at c2 is notched, see the finding",
+    "F-10": "the bend between west and pool cave is open and as on the game map; clean"
+   },
+   "summary": "A clear, simple cave map: every way from the three exits through the five caves is open, and the walls, pillars and pool agree with the data and the game map. Only a blemish is left, at the spur tips where two walls meet."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-23T21:43Z",
+   "reviewed": {
+    "decor.svg": "1ce9ac0d6e616aabfb88e5a20d2e935b39356673",
+    "drawing.svg": "b58809533b37d4c91a93b61136ce67078f14b31d",
+    "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c",
+    "map.svg": "6350f8d768fc2c7b77f10510a35fa1077aec26c9"
+   },
+   "coverage": {
+    "K-5": "exit tunnel to Fort Ghelsba open, unchanged; clean",
+    "L-5": "bend of the tunnel, unchanged; clean",
+    "K-6": "west wall and arrow unchanged; clean",
+    "L-6": "new rocks ledge-6 and ledge-7 are closed and filled, with floor to walk on all round them",
+    "H-7": "arrow and stub end only, unchanged; clean",
+    "I-7": "ledge-1 and the long rock ledge-t0e864 are closed and filled; the spur tips at d2 and c4 are as before (F001)",
+    "H-8": "ledge-8 and ledge-9 are closed and filled, the way between the caves at b4 stays open",
+    "I-8": "ledge-3 is closed and filled, the way to the small cave stays open",
+    "J-7": "ledge-2 and the east end of the long rock are closed and filled; the east pool stays plain floor, without a ledge",
+    "K-7": "tunnel unchanged and open; clean",
+    "J-8": "ledge-4 and ledge-5 are closed and filled, with floor between them and the walls; pillar wall-7 has no fill, as asked",
+    "G-8": "walls unchanged; clean",
+    "G-9": "ledge-10 and ledge-11 are closed and filled; the gap between ledge-10 and the rock island wall-t93346 and the one at d2 stay open",
+    "H-9": "east wall, rock island and pillar wall-4 unchanged; clean",
+    "F-8": "only the top edge of the tunnel, unchanged; clean",
+    "F-9": "pool, rock island and side tunnel unchanged; the spur tip at d3 is as before (F001)",
+    "F-10": "bend between the west and the pool cave, unchanged and open; clean"
+   },
+   "summary": "The twelve rocks in the caves now have closed ledges and a rock fill, in the place the data gives them. Every way from the three exits through the caves is still open. Only the blemish at the spur tips, for compose, is left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-7/c4",
+   "box": [
+    1168,
+    938,
+    1178,
+    950
+   ],
+   "ids": [
+    "wall-5",
+    "wall-t1ed08"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Spur tips where two walls meet end in cut, open ends",
+   "text": "wall-5 and wall-t1ed08 share the end point 1174,942 in drawing.svg, but in map.svg their uneven strokes end in two square cuts side by side, with a slit between them, so the rock spur looks like an open fork. The same happens at three more shared end points: wall-t167a8 and wall-8 at 1205,885 (ragged, blunt tip), wall-tb6669 and wall-t89de2 at 651,1259 (notched tip), wall-3 and wall-t331c8 at 810,1168 (the two ends only touch at a corner). Right would be one closed, rounded tip, as at the spurs drawn by a single path, such as the one of wall-t1ed08 at 972,1046. The end points in the drawing are right and need no change. Also in: E-10, F-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The spur tips look as before: the cut, open ends at 1174,942, 1205,885, 651,1259 and 810,1168 are still there. It is for compose, and no role was asked to change it."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each of the eleven rocks listed now has a closed ledge, rm-s-wall, 6 points each, set along its hole in walkable.geojson. ledge-t0e864 is closed round the long rock. The floor runs on under them. The rocks of 15 to 20 square yalms have no line, and the pool at 1258,902-1299,925 has no ledge.",
+     "changed": [
+      "ledge-t0e864",
+      "ledge-1",
+      "ledge-2",
+      "ledge-3",
+      "ledge-4",
+      "ledge-5",
+      "ledge-6",
+      "ledge-7",
+      "ledge-8",
+      "ledge-9",
+      "ledge-10",
+      "ledge-11"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eleven rocks listed have a closed ledge, and ledge-t0e864 is closed round the long rock. The boxes fit the ones in the finding, and there is floor to walk on round each. The pool at 1258,902-1299,925 has no ledge, as asked. reach lists twelve islands: they are the insides of these ledges."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    1190,
+    900,
+    1310,
+    1012
+   ],
+   "ids": [
+    "ledge-t0e864"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "Rocks in the caves have no line, map 2 draws the same ones",
+   "text": "Map 142/2 draws a closed ledge round each rock that stands in the floor (its ledge-t10658, ledge-t7fd9f, ledge-1, ledge-2: 17 to 37 square yalms, 2.1 to 2.3 yalms high). Map 142/1 has rocks as large and as high, which are holes in walkable.geojson, and draws them as open floor. The style guide wants a line at every drop people cannot walk up, and one hand on all maps of a zone. Right: a closed ledge, rm-s-wall, few points, round each rock of 26 square yalms or more. They are, as boxes in px: 1194,909-1205,922; 1291,934-1303,947; 1197,971-1210,982; 1227,966-1239,979; 1219,1000-1228,1009 (great cave); 1482,749-1493,764; 1511,803-1521,812 (north east cave); 1031,1059-1041,1068 (small cave); 966,1066-979,1077; 939,1094-951,1107; 948,1159-957,1169 (middle cave). The long rock at 1196,938-1228,951 (60 square yalms) has only the open line ledge-t0e864 along it: close it round the rock. Rocks of 15 to 20 square yalms are only about 7 to 10 px here and may stay out. The dark patch at 1258,902-1299,925 is a pool, no rock: no ledge there. Also in: J-7, I-8, J-8, L-6, H-8, G-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each of the twelve rocks that now has a closed ledge is filled with rm-f-rock, set in about 1.5 px from the ledge's centre line, because compose lays the fill over the line. In places a hair of floor may show between the two, where the uneven line is thin. The wall pillars wall-1, wall-2, wall-4, wall-6 and wall-7 stay without fill.",
+     "changed": [
+      "rock-9",
+      "rock-10",
+      "rock-11",
+      "rock-8",
+      "rock-long",
+      "rock-1",
+      "rock-2",
+      "rock-3",
+      "rock-4",
+      "rock-5",
+      "rock-6",
+      "rock-7"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All twelve rocks are filled with rm-f-rock inside their ledges, and the wall pillars have no fill. Slivers of floor up to about 1.5 px wide show between fill and ledge in places, such as rock-1 and rock-long; they do not show at normal size."
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1190,
+    900,
+    1310,
+    1012
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Rocks lack the fill that map 2 gives them",
+   "text": "Map 142/2 fills the inside of its rocks with rm-f-rock (rock-north, rock-middle, rock-south-west, rock-south-east). Once the cartographer has drawn the ledges round the rocks of this map (see the finding on rocks without a line), give them the same fill, inside the ledge, so that one kind of thing looks the same on both maps. Leave the wall pillars wall-1, wall-2, wall-4, wall-6 and wall-7 without fill, as map 142/2 does with its own.",
+   "status": "fixed"
+  }
+ ]
+}

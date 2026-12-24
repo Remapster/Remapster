@@ -1,0 +1,235 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.998, roofs 1.000; all floor 0.998); marked not floor, in none of these shares: 9678.3 m.u.² of reached floor: street.ops[0] 3443.7 (hilltop nobody can reach: cliffs and grass either side of the gate road; the road is 14.5); street.ops[1] 1643.9 (hilltop nobody can reach: grass terraces and hills north-west of the town; the street below is 10.6); street.ops[2] 31.6 (hilltop nobody can reach: edge of the grass terrace over the Mayor's yard); street.ops[3] 249 (hilltop nobody can reach: cliff west of the Mayor's Residence); street.ops[4] 372.5 (hilltop nobody can reach: headland west of the harbour); street.ops[5] 213.1 (hilltop nobody can reach: palm terrace between gate square and inn); street.ops[6] 1844.4 (hilltop nobody can reach: hill north of the inn; its yard is 14.6); street.ops[7] 237.2 (hilltop nobody can reach: hill east of the inn); street.ops[8] 51.2 (hilltop nobody can reach: hill south of the inn's yard); street.ops[9] 818 (hilltop nobody can reach: headland east of the harbour; the quay is 2.5); street.ops[10] 496.9 (roof of the inn, no stair leads up); street.ops[11] 263.4 (roof of the Mayor's Residence, no stair leads up); street.ops[12] 53.4 (roof and canopies of the Sea Travel Agency hut); street.ops[13] 3.3 (porch roof of the inn); street.ops[14] 4.4 (porch roof of the Mayor's Residence); street.ops[15] 4.8 (porch roof of the west guild house); street.ops[16] 5.4 (porch roof of the east guild house); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "3e28d097b9fc4547d94532e73bce6b48968c6607",
+    "walkable.geojson": "145536b4d940f4de1682c4665faf567d7426d2ac"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "guild-roofs",
+   "text": "The flat roofs of the two guild houses are real floor, height 11.7. A stair on the north side of each house (6.6 to 11.9) leads up from the street, and a footbridge joins the roofs. The trim roofs shows them. They lie over the shop rooms and, at the south ends, over the street.",
+   "applies_to": {
+    "box": [
+     238,
+     273,
+     274,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "footbridge",
+   "text": "The game map draws the footbridge between the guild houses. The street trim removes it, because the street runs under it at 6.5 to 7.1; the roofs trim shows it.",
+   "applies_to": {
+    "box": [
+     250,
+     280,
+     262,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "house-ends",
+   "text": "The game map draws round ends on the four houses. They hang over the street or its bank, so the street trim cuts them off and the houses look square there. Take the outlines from the roofs trim, where nothing is removed.",
+   "applies_to": {
+    "box": [
+     196,
+     260,
+     310,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "closed-roofs",
+   "text": "The roofs of the inn and the Mayor's Residence are marked as not floor: I found no stair or ramp to them. The brief lists them as floor behind doors _6w3 and _6w0; that is the roof above the door, not a yard or back passage.",
+   "applies_to": {
+    "box": [
+     196,
+     260,
+     310,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "inn-north-wing",
+   "text": "The north wing of the inn is closed: floor at 15.1 that no path reaches, outside room 482. In the street trim its west part is cut away in a curve. That curve is no wall; the true outline is in the roofs trim.",
+   "applies_to": {
+    "box": [
+     284,
+     260,
+     310,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hills",
+   "text": "The grass hills and terraces round the town and gate road are marked as not floor. Their ground stays in the pictures. The preview gives a line at the foot of the cliffs only; the game map also draws a second line higher up, along the top of the cliffs. That one has to come from the picture.",
+   "applies_to": {
+    "box": [
+     184,
+     110,
+     321,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "seam-lines",
+   "text": "Straight stray lines in the street trim's wall lines, at about y 288, y 320 and x 288, cross streets, stairs and hill. They stand on no wall and look like the seams between ground tiles.",
+   "applies_to": {
+    "box": [
+     222,
+     286,
+     321,
+     322
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "quay-edge",
+   "text": "The preview of the street trim has no line along most of the harbour's edge; the lines of the roofs trim have it. Take it from there.",
+   "applies_to": {
+    "box": [
+     206,
+     304,
+     294,
+     332
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pier-end",
+   "text": "The pier's planks end at y 335.6, about where the game map ends it. The data has floor on to y 345.5 with nothing drawn over it: the way onto the ferry. No trim can show it.",
+   "applies_to": {
+    "box": [
+     268,
+     328,
+     272,
+     346
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ferry",
+   "text": "The box in the water west of the pier is the cabin of the ferry (sub area 485). It is scenery, not a room. The game map does not draw it. The rowboat at 244,316 is on the game map and stays.",
+   "applies_to": {
+    "box": [
+     253,
+     337,
+     269,
+     351
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "huts",
+   "text": "The gatehouse, the shed east of the guild houses and the Sea Travel Agency have no room of their own. The street trim cuts their roofs; the game map draws all three filled, with whole outlines in the roofs trim. The agency's roof is marked as not floor.",
+   "applies_to": {
+    "box": [
+     273,
+     217,
+     287,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "3e28d097b9fc4547d94532e73bce6b48968c6607",
+    "walkable.geojson": "145536b4d940f4de1682c4665faf567d7426d2ac"
+   },
+   "outputs": {
+    "trim.json": "d4fa60507178c85bafd4bd6b2f81e074bfe7dbfb"
+   }
+  }
+ ]
+}

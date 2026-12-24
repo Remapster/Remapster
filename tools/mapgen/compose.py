@@ -16,8 +16,11 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
 - roads under the height tone, with a soft edge; the lines of what carries `data-unreached` at half their opacity; the
   two fades of the open sea (SPEC 39);
 - the token wobble on natural `rm-m-wall` lines in fields, and on every such line of an area-layout drawing;
-- the tapered ends of wall lines that end in the open (relief.open_ends);
-- the grid, and the labels with leaders and line breaks: the exit ornaments of zones/<zone>/<id>/ornaments.json plus the
+- the tapered ends of wall lines that end in the open (relief.open_ends), and what all lines need where they meet
+  (`drawn_lines`, joints.py, SPEC 40);
+- a line between treads that lie farther apart than the style guide says (`close_treads`), and the outline of the land as
+  a natural wall (`draw_coast`, `land_edges`);
+- the grid, on top of everything and multiplied, and the labels with leaders and line breaks: the exit ornaments of zones/<zone>/<id>/ornaments.json plus the
   agent's labels, which are written into its `generated` section with the rule `mapgen.agent`. An exit label in
   labels.json (the exit's id, type `exit`; agent-in seeds the missing ones, `exit_labels`) replaces the generated one
   on the map only: the ornament file keeps the generated one. The passage stubs stay.
@@ -45,6 +48,7 @@ import functools
 import glob
 import hashlib
 import io
+import itertools
 import json
 import logging
 import math
@@ -64,11 +68,12 @@ import shapely
 from lxml import etree
 from PIL import Image, ImageDraw
 from scipy import ndimage
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points
 
 from . import draw as D
 from . import imgio
+from . import joints as J
 from . import layout as LY
 from . import made as MADE
 from . import osys
@@ -97,9 +102,9 @@ GEN_GROUPS = {
     'steps': ['slopes', 'stairs'],
     'buildings': ['blocks', 'doors', 'landmarks'],
     'decorations': ['stencils', 'decor'],
-    'grid': [],
     'labels': [],
     'ornaments': [],
+    'grid': [],
 }
 # drawing.svg group -> map.svg group (SPEC 11); `walls` goes to walls.gen.L<k> by the floor it bounds
 GROUP_MAP = {'context': 'terrain.gen.context', 'interiors': 'walls.gen.interiors',
@@ -126,16 +131,25 @@ PROP_AREA = 80.0          # square yalm: lies loose on the floor (112's beams: 3
 LINE_NEAR = 3 / 4         # map units (3 px of the 2048 map): a line this near an edge is drawn along it
 SHORE_NEAR = 2.0          # map units (8 px): water that ends this near a drawn line ends at that shore (238: 3 to 8 px)
 SEA_RIM = 1.0             # map units (4 px): water that comes this near the square edge of the map is open sea
+BANK_SIDE, BANK_PART = 16.0, 3.0         # map units: a coast is a man-made bank where a side this long meets one of at least BANK_PART
+BANK_CORNER, BANK_LONE = 6.0, 50.0       # at a right angle, or over a cut corner this long; a side of BANK_LONE is one by itself
+BANK_REST = 10.0                         # map units: what is shorter than this between banks, or at their end, belongs to them
+SEA_GAP, SEA_PART = 8.0, 1024.0          # map units, and their square (a grid cell): so far a bridge parts the sea, and so large is what it parts
+TREADS = 6.5, 16.0        # px of the 2048 map: two treads of a flight this far apart get a line between them; the guide says 4 to 6
+TREAD_TURN = 25.0         # degrees: how far neighbouring treads may be turned to one another
+LAND_NEAR = 1.5           # map units (6 px): gaps in the outline of the land that count as shut
+COAST_RIM = 4.0           # map units (16 px): water that comes this near the outer line of the grid has a coast, no bank
 SEA_GRID = 1024           # px: the grid of the sea's fades, which are wide and soft
 NO_SHORE = {'rm-m-ripple', 'rm-m-trail', 'rm-m-highlight', 'rm-m-grid', 'rm-m-leader'}      # lines that bound nothing
 WAY_SIDE = 'rm-m-trail'   # but among the drawing's walls it is the side of a covered way, a wall (style guide E-08)
 WAY_LEAST = 6.0           # map units: a shorter way past an exit has no room to fade out
 ROOM_EDGE = 0.25          # map units: a lower room's wall this close to the edge of the upper one lies beside it, not under it
 LABEL_GRID = 1024         # px: the picture of what lies under the labels
-PAPER_NEAR = 6            # levels of 255: a colour this near the paper's counts as paper
+PAPER_NEAR = 3            # levels of luminance of 255: ground this little darker than the paper counts as paper
 HALO_GRID = 2048          # px: the mask of the paper round the symbols
 HOME_NEAR = 6.0           # yalm: a way that starts this near an exit to the Residential Area is its way (style guide E-07)
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
+TONE_GRID = 1024         # px: the grid of the smooth tone in the open
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
 PREVIEW_PX = 4096         # px: a preview's picture, and the most its shading is worked out at (a large field's is 8192)
 HIDDEN_DASH = {'stroke-dasharray': '1 1.5', 'stroke-opacity': '0.8'}   # square caps add 0.75 to each dash
@@ -1003,11 +1017,26 @@ class Tracer:
                                   if p.area > self.Y * self.Y])
 
 
+def evened(a, apart, soft):
+    """`a`, blurred by `soft` px, but nothing gets across `apart`, the pixels of drawn walls, which take the value
+    beside them."""
+    a = np.where(apart, 0, a).astype(np.float32)
+    free = ~apart
+    down, right = free[1:] & free[:-1], free[:, 1:] & free[:, :-1]
+    for _ in range(int(math.ceil(soft ** 2 / 0.4))):          # each round spreads by the root of 0.4 px
+        v, h = np.where(down, a[1:] - a[:-1], 0) * 0.2, np.where(right, a[:, 1:] - a[:, :-1], 0) * 0.2
+        a[:-1] += v
+        a[1:] -= v
+        a[:, :-1] += h
+        a[:, 1:] -= h
+    return nearest(a, free) if free.any() else a
+
+
 def tone(drawing, walls_by_level, heights, frame, tokens):
     """SPEC 10.1, 23: (paths, light, info). `paths` darken floor under the main floor (multiplied), `light` is
     the mask that lightens floor over it (grey per step, the same shapes). One path per level and step: the lighter
     steps first, each darker one on top of them, and level by level so an upper floor's tone covers the floor under
-    it."""
+    it. In the open `light` is one picture with no steps (`lighten`)."""
     Y = frame['s']
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
     bands, size = heights.bands, heights.size
@@ -1016,6 +1045,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
     every = [ln for k in drawing.levels for ln in walls_by_level.get(k, [])]      # a ledge may be filed one floor up
     darker = tokens['shading']['height'].get('darker', {}).get(frame['params']['theme_kind'], 1.0)
     paths, light, info = [], [], {'regions': 0, 'isoband_regions': 0, 'level_regions': 0}
+    smooth = None if town else np.full((TONE_GRID, TONE_GRID), np.nan, np.float32)      # in the open: the light, 0 to 1
     for k in drawing.levels:
         floor, raster = drawing.floors.get(k), heights.h.get(k)
         if floor is None or floor.is_empty or raster is None:
@@ -1061,6 +1091,8 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             mask |= m
             regions.append((grown, m, b, split or levels, levels))
         raw = level_low_raises(raw, h, mask)
+        if not town:
+            lighten(smooth, heights, floor.difference(drawing.rooms) if k == drawing.levels[0] else floor, h, raw, at, every, tokens['shading']['height']['soft_px'])
         flat, shapes = [], {}
         for grown, m, b, split, levels in regions:
             steps = np.unique(raw[m])
@@ -1100,7 +1132,35 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                         paths.append(f'<path id="tone.L{k}.b{b}{end}" fill="{fill}" d="{D.poly_d(shape)}"/>')
                 light.append(f'<path fill="{light_grey(b, bands)}" d="{d}"/>')
     info['shapes'] = len(paths)
+    if not town and np.nanmax(np.where(np.isfinite(smooth), smooth, 0)) > 0:
+        on = np.isfinite(smooth)
+        win = window(on, 4)
+        grey = dithered(nearest(smooth[win], on[win]), 8)
+        light = [f'<image {image_at(win, TONE_GRID)} href="{png_uri(grey)}"/>']
     return paths, light, info
+
+
+def lighten(smooth, heights, floor, h, bands, at, walls, soft):
+    """Writes the light of one level's floor in the open into `smooth`: how far it lies between the main floor and the
+    highest point, with no steps; a low raise keeps to the step of the ground round it (`bands`, of the heights `h`,
+    whose corner is `at`)."""
+    n = heights.bands - 1
+    up = heights.sides()[1]
+    if up < 1e-3:
+        x = np.zeros_like(h)
+    else:
+        x = np.clip(np.clip((h - heights.main) / up * n, np.maximum(bands, 0), np.minimum(np.maximum(bands + 1, 0), n)), 0, n) / n
+    size, g = heights.size, TONE_GRID
+    win = geom_window(floor, g, 4)
+    rows, cols = (((np.arange(w.start, w.stop) + 0.5) * size / g).astype(int) - a for w, a in zip(win, at))
+    ok = lambda i, m: np.clip(i, 0, m - 1)
+    part = x[np.ix_(ok(rows, x.shape[0]), ok(cols, x.shape[1]))]
+    known = np.isfinite(part)
+    if not known.any():
+        return
+    part = evened(nearest(part, known), line_mask(walls, g)[win], soft * g / 2048)
+    on = poly_part(floor, g, win)[1]
+    smooth[win] = np.where(on, part, smooth[win])
 
 
 def floor_of(drawing, k, cls):
@@ -1256,15 +1316,8 @@ def hidden_ids(map_key, repo='.'):
     return set(load_settings(map_key, repo).get('hidden', []))
 
 
-def place_drawing(root, drawing, frame, tokens, walls_by_level, open_ends={}):
-    """Copy the drawing's groups into their map.svg groups. Elements with no id get <group>.<n>."""
-    field = frame['params']['theme_kind'] == 'field'
-    for gid, els in drawing.groups.items():
-        for n, el in enumerate(els):
-            if etree.QName(el).localname in ('desc', 'title'):
-                continue
-            if not el.get('id'):
-                el.set('id', f'{gid}.{n}')
+def place_drawing(root, drawing, tokens, walls_by_level, lines):
+    """Copy the drawing's groups into their map.svg groups, the walls as `lines` (`drawn_lines`) has them."""
     for k in drawing.levels:
         dest = by_id(root, f'terrain.gen.walkable-L{k}')
         for el in drawing.groups.get(f'floor-L{k}', []):
@@ -1278,7 +1331,7 @@ def place_drawing(root, drawing, frame, tokens, walls_by_level, open_ends={}):
         for el, lns in walls_by_level.get(('all', k), []):
             if el.getparent() is not None and any(a.get('id') == 'walls-hidden' for a in el.iterancestors()):
                 continue
-            place_wall(root, el, lns, k, frame, tokens, field, drawing.px, open_ends)
+            place_wall(root, el, k, [ln for key, ln in lines.items() if key[0] == id(el)], tokens)
     by_id(root, 'walls.gen.hidden').attrib.update(HIDDEN_DASH)
     ctx = by_id(root, 'terrain.gen.context')
     if len(ctx):                               # the way on past the exits, faint (fills.context); its sides are not
@@ -1372,9 +1425,10 @@ def place_decor(root, decor):
 
 
 def tinted_labels(root, texts, tokens):
-    """Those of the label `texts` that lie mostly on a tint: ground, laid floor, a road, water, with their tones and
-    shadows (style guide N-09). Not those mostly on the plain paper or on gold. Seen in two small pictures: what is
-    under the labels, without lines and symbols, and the labels alone, each in a colour of its own."""
+    """Those of the label `texts` that lie mostly on what is darker than the plain paper: water, natural ground, low
+    floor, shadows (style guide N-09). Not those mostly on paper, on what is lighter (laid floor, roads, high ground)
+    or on gold. Seen in two small pictures: what is under the labels, without lines and symbols, and the labels alone,
+    each in a colour of its own."""
     def picture(parts, size):
         alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
         alone.extend(parts)
@@ -1389,7 +1443,7 @@ def tinted_labels(root, texts, tokens):
               and etree.QName(e).localname in SR.SHAPES and fills & set(cls_of(e))]
     ground = picture([copy.deepcopy(e) for e in (*style, by_id(root, 'paper.gen'), *under)], LABEL_GRID)[..., :3]
     paper = np.array([int(colour_of(tokens, 'paper')[k:k + 2], 16) for k in (1, 3, 5)])
-    tint = np.abs(ground - paper).max(axis=2) > PAPER_NEAR
+    tint = ground @ (0.2126, 0.7152, 0.0722) < luminance(paper) - PAPER_NEAR
     gold = shapely.union_all([SR.area_of([(r, True) for r, _ in SR.element_rings(e)]) for e in by_id(root, 'buildings.gen').iter()
                               if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES and 'rm-f-building' in cls_of(e)])
     tint &= ~poly_mask(gold, LABEL_GRID)
@@ -1408,7 +1462,7 @@ def tinted_labels(root, texts, tokens):
 
 
 def glow_labels(root, tokens, tinted=()):
-    """The soft glow round every label but the `tinted` ones, round which paper shows instead (style guide N-09, `halo`):
+    """The soft glow round every label but the `tinted` ones, on darker ground, round which paper shows instead (style guide N-09, `halo`):
     the texts go into `labels.text`, the tinted ones into `labels.on-tint`, over the leaders, and a copy of the first,
     spread, blurred and in the paper's colour, lightens what lies under them."""
     t, k, gen = tokens['shading']['label_glow'], tokens['units']['px_per_map_unit'], by_id(root, 'labels.gen')
@@ -1500,7 +1554,7 @@ def home_sides(sides, drawing, bundle, frame, tokens):
         built = 'rm-m-wall_built' in min(walls, key=lambda w: w[1].distance(ln))[0]
         name = f'context.home.{len(out)}'
         out.append(D.path(name, 'rm-m-wall_built', D.lines_d([ln])) if built else
-                   D.path(name, 'rm-f-ink', D.wobble_d(list(ln.coords), tokens, D.wobble_seed(frame, name))))
+                   D.band(name, D.wobble_d(list(ln.coords), tokens, D.wobble_seed(frame, name))))
     return rest, ''.join(out)
 
 
@@ -1563,6 +1617,137 @@ def seas(water):
     return [p for p in polygons(water) if min(p.bounds[0], p.bounds[1], 512 - p.bounds[2], 512 - p.bounds[3]) <= SEA_RIM]
 
 
+def open_sea(water):
+    """The pieces of water that reach the outer line of the grid: open sea, whose shore is a coast (style guide S-04);
+    with them the large ones that only a bridge parts from it."""
+    lo, hi = 16 + COAST_RIM, 496 - COAST_RIM
+    reaches = lambda p: min(p.bounds[:2]) <= lo or max(p.bounds[2:]) >= hi
+    sea = [p for p in polygons(water) if reaches(p)]
+    rest = [p for p in polygons(water) if not reaches(p) and p.area >= SEA_PART]
+    while sea and (more := [p for p in rest if any(p.distance(s) <= 2 * SEA_GAP for s in sea)]):
+        sea += more
+        rest = [p for p in rest if not any(p is m for m in more)]
+    return sea
+
+
+def put_after(tops, el, new):
+    """`new` right after `el`, which is one of the elements `tops` of a group or inside one."""
+    at = next((i for i, top in enumerate(tops) if top is el), None)
+    if at is None:
+        el.addnext(new)
+    else:
+        tops.insert(at + 1, new)
+
+
+def draw_coast(drawing, decor):
+    """The coast, every line between land and sea, also where nobody can walk, is a natural wall (its `banks` a built one), whoever drew it
+    and as what (style guide S-04): a line of water's edge or decoration that runs mostly along water that reaches the outer
+    line of the grid becomes one, in `drawing` and `decor` themselves; round an islet with a fill, a line of its own over
+    it. No coast: where that water is cut off at the grid's outer line, the edges of ponds and rivers inside the map,
+    landmarks and stencils. [(element, its lines)] of those the decorator drew."""
+    lo, hi = 16 + COAST_RIM, 496 - COAST_RIM
+    wide = open_sea(water_of(decor))
+    near = shapely.union_all([p.boundary for p in wide]).intersection(box(lo, lo, hi, hi)).buffer(SHORE_NEAR) if wide else Polygon()
+    if near.is_empty:
+        return []
+    along = lambda lns: sum(ln.intersection(near).length for ln in lns) > 0.5 * sum(ln.length for ln in lns)
+    for el, lns in drawing.lines('walls'):
+        if 'rm-m-water_edge' in cls_of(el) and along(lns):
+            el.set('class', 'rm-m-wall')
+    out = []
+    for gid in ('water', 'decorations'):
+        tops = decor.get(gid, [])
+        for el in [sub for top in tops for sub in top.iter()]:
+            if not isinstance(el.tag, str) or etree.QName(el).localname not in SR.SHAPES:
+                continue
+            fills = [c for c in cls_of(el) if c.startswith('rm-f-')]
+            if {c for c in cls_of(el) if c not in fills} not in ({'rm-m-water_edge'}, {'rm-m-decoration'}) or any('water' in c for c in fills):
+                continue
+            lns = SR.lines_of(SR.element_rings(el))
+            if not along(lns):
+                continue
+            if fills:
+                line = copy.deepcopy(el)
+                line.tail = None
+                line.set('id', f'{el.get("id") or "islet"}.coast')
+                el.set('class', ' '.join(fills))
+                put_after(tops, el, line)
+                el = line
+            el.set('class', 'rm-m-wall')
+            out.append((el, lns))
+    return out
+
+
+def land_edges(decor, floor, drawing, coast):
+    """The outline of the land where no water lies at it, a cliff say, that the decorator drew as `decoration` lines (236):
+    a natural wall like the coast (style guide S-04). A line is one when the open outside lies along most of it on one
+    side, land shut in by it, the floor, the water and the other lines on its other side, and it is no closed shape.
+    So a line that parts two pieces of land is none, nor is one that stands alone. [(element, its lines)]."""
+    lines = []
+    for top in decor.get('decorations', []):
+        for el in top.iter():
+            if isinstance(el.tag, str) and etree.QName(el).localname in SR.SHAPES and cls_of(el) == ['rm-m-decoration'] \
+                    and not any(a.get('transform') for a in (el, *el.iterancestors())):
+                lns = SR.lines_of(SR.element_rings(el))
+                if lns and not any(ln.is_closed for ln in lns):
+                    lines.append((el, lns))
+    if not lines:
+        return []
+    ink = [ln for _, lns in lines + coast + drawing.lines('walls') for ln in lns]
+    solid = shapely.union_all([floor, water_of(decor), *(ln.buffer(LAND_NEAR / 2) for ln in ink)])
+    outside = shapely.union_all([p for p in polygons(box(-64, -64, 576, 576).difference(solid)) if p.bounds[0] <= -64])
+    inside = shapely.union_all([Polygon(r) for p in polygons(solid) for r in p.interiors])
+    out = []
+    for el, lns in lines:
+        long = sum(ln.length for ln in lns)
+        by = [sum(ln.intersection(g.buffer(LAND_NEAR)).length for ln in lns) / long for g in (outside, inside)]
+        if min(by) > 0.6:
+            el.set('class', 'rm-m-wall')
+            out.append((el, lns))
+    return out
+
+
+def close_treads(decor):
+    """Draws a line halfway between neighbouring treads of a flight that are farther apart than the style guide says
+    (F-08; `TREADS`), as in decor from before 2026-12-23. How many."""
+    treads = [(el, ln) for top in decor.get('stairs', []) for el in top.iter() if isinstance(el.tag, str)
+              and etree.QName(el).localname in SR.SHAPES for ln in SR.lines_of(SR.element_rings(el))
+              if not ln.is_closed and not any(a.get('transform') for a in (el, *el.iterancestors()))]
+    even = lambda ln: np.array([ln.interpolate(i / 8, normalized=True).coords[0] for i in range(9)])
+    pts, pairs = [even(ln) for _, ln in treads], {}
+    for i, a in enumerate(pts):
+        for j in range(i + 1, len(pts)):
+            b = pts[j] if (pts[j][-1] - pts[j][0]) @ (a[-1] - a[0]) >= 0 else pts[j][::-1]
+            u, v = J._unit(a[-1] - a[0]), J._unit(b[-1] - b[0])
+            way = (b - a).mean(0)
+            off = abs(way @ np.array([-u[1], u[0]]))             # px across the treads, and how far one has slid along them
+            if TREADS[0] / 4 <= off <= TREADS[1] / 4 and u @ v >= math.cos(math.radians(TREAD_TURN)) \
+                    and abs(way @ u) < min(treads[i][1].length, treads[j][1].length) / 2:
+                pairs[i, j] = (a + b) / 2
+    n = 0
+    for (i, j), mid in pairs.items():
+        line = LineString(mid)
+        if any(LineString(p).distance(line.interpolate(0.5, normalized=True)) < TREADS[0] / 8 for p in pts):
+            continue                              # another tread lies between the two
+        el = treads[i][0]
+        new = etree.Element(f'{SVG}path', id=f'{el.get("id") or "tread"}.half{n}', d=D.lines_d([line if len(treads[i][1].coords) > 2 or len(treads[j][1].coords) > 2 else LineString([mid[0], mid[-1]])]))
+        new.set('class', 'rm-m-stair')
+        put_after(decor['stairs'], el, new)
+        n += 1
+    return n
+
+
+def coast_ends(walls, tapers, decor):
+    """The ids of the lines that end in the open at the shore of the open sea: they fade there with it."""
+    sea = open_sea(water_of(decor))
+    if not sea:
+        return []
+    shore = shapely.union_all([p.boundary for p in sea])
+    return sorted({el.get('id') for el, lns in walls for i, ln in enumerate(lns) if el.get('id')
+                   for side, free in enumerate(tapers.get((id(el), i), ())) if free
+                   and Point(ln.coords[-side]).distance(shore) <= SHORE_NEAR and ln.intersection(shore.buffer(SHORE_NEAR)).length > ln.length / 2})
+
+
 def sea_fade(decor, floor, tokens):
     """The grey picture of the whole map that fades the open sea (style guide S-05), None without any: softly towards
     the square edge of the map, and down to `far_share` the farther it is from where people walk. Other water keeps
@@ -1576,25 +1761,55 @@ def sea_fade(decor, floor, tokens):
     side = np.minimum(np.arange(SEA_GRID), np.arange(SEA_GRID)[::-1]) + 0.5
     rim = smooth(np.clip(np.minimum.outer(side, side) / (t['rim_px'] * k), 0, 1))
     walked = poly_mask(floor, SEA_GRID)
-    away = ndimage.distance_transform_edt(~walked) if walked.any() else np.zeros_like(rim)
+    away = ndimage.gaussian_filter(ndimage.distance_transform_edt(~walked), 24 * k) if walked.any() else np.zeros_like(rim)
     far = smooth(np.clip((away / k - t['near_px']) / (t['far_px'] - t['near_px']), 0, 1))
     grey = rim * (1 - far * (1 - t['far_share']))
     inland = water.difference(shapely.union_all(sea).buffer(0.01))
     if not inland.is_empty:
         grey[grow(poly_mask(inland, SEA_GRID), 2)] = 1
-    return np.rint(grey * 255).astype(np.uint8)
+    grey = np.where(poly_mask(water.buffer(1), SEA_GRID), grey, 0)
+    return dithered(grey)
+
+
+BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
+
+
+def dithered(grey, span=16):
+    """The shares `grey` as 8-bit greys, with a fine even grain of `span` levels where they are neither 0 nor 1. Through
+    half-strong water so many levels of a mask make one of the map: without the grain a long fade shows rings."""
+    n = grey.shape[0] // 4 + 1, grey.shape[1] // 4 + 1
+    grain = (np.tile(BAYER, n)[:grey.shape[0], :grey.shape[1]] / 15 - 0.5) * span
+    return np.rint(np.clip(grey * 255 + np.where((grey > 0) & (grey < 1), grain, 0), 0, 255)).astype(np.uint8)
+
+
+def open_side(w, part, soft):
+    """How much of the surroundings, blurred by `soft` px, lies outside the water `w` and nearer to `part` of its edge
+    than to the rest; reckoned on a grid as coarse as the blur allows."""
+    step = max(int(soft / 8), 1)
+    small = [np.pad(m, [(0, -n % step) for n in m.shape]) for m in (w & ~ndimage.binary_erosion(w), part, w)]
+    small = [m.reshape(m.shape[0] // step, step, -1, step).mean((1, 3)) for m in small]
+    at = ndimage.distance_transform_edt(small[0] == 0, return_distances=False, return_indices=True)
+    out = ndimage.gaussian_filter(((small[1] > 0)[tuple(at)] * (1 - small[2])).astype(np.float32), soft / step, mode='nearest')
+    for axis, n in enumerate(w.shape):            # stretched back, linear between the middles of its pixels
+        x = np.clip((np.arange(n, dtype=np.float32) + 0.5) / step - 0.5, 0, out.shape[axis] - 1)
+        i = np.minimum(x.astype(int), max(out.shape[axis] - 2, 0))
+        f = (x - i).reshape((-1, 1) if axis == 0 else (1, -1))
+        out = out.take(i, axis) * (1 - f) + out.take(np.minimum(i + 1, out.shape[axis] - 1), axis) * f
+    return out
 
 
 def water_fade(decor, floor, frame, tokens, size, lines=()):
     """SPEC 23: (window, greys), the mask that fades the decorator's water out from its open edges (those not against
-    the drawn floor, nor along one of the drawn `lines`: a shore somebody drew is no open water) over `fills.water.fade_px` (px of the 2048 map), white outside the window; None when no edge is
-    open."""
+    the drawn floor, nor along one of the drawn `lines`: a shore somebody drew is no open water) over
+    `fills.water.fade_px` (px of the 2048 map), the open sea from a long one over `fills.water.sea.end_px`, so that sea
+    and coast run out together; white outside the window; None when no edge is open."""
     water = water_of(decor)
     if water.is_empty:
         return None
     near = max(int(round(frame['s'] * size / 512)), 1)              # a yalm in pixels
     fade = tokens['fills']['water']['fade_px'] * size / 2048
-    win = geom_window(water, size, int(math.ceil(fade)) + near + RIM)
+    end = tokens['fills']['water']['sea']['end_px'] * size / 2048
+    win = geom_window(water, size, int(math.ceil(max(fade, 2 * end))) + near + RIM)
     w = poly_part(water, size, win)[1]
     dry = ndimage.binary_dilation(poly_part(floor, size, win)[1], iterations=near)
     if lines:
@@ -1607,7 +1822,30 @@ def water_fade(decor, floor, frame, tokens, size, lines=()):
         edge &= inner[win]
     if not edge.any():
         return None
-    return win, np.rint(distance_to(edge, fade) * 255).astype(np.uint8)
+    far, past = np.zeros_like(edge), np.zeros_like(edge)
+    sea = open_sea(water)
+    if sea:                                       # a short gap in its shore stays a short fade
+        names, n = ndimage.label(edge & ndimage.binary_dilation(poly_part(shapely.union_all(sea), size, win)[1]), np.ones((3, 3)))
+        inside = np.zeros((size, size), bool)     # past the outer line of the grid, where its shore stops, only softened
+        lo, hi = (int(round(v * size / 512)) for v in (16 + COAST_RIM, 496 - COAST_RIM))
+        inside[lo:hi, lo:hi] = True
+        count = lambda m: np.bincount(names[m], minlength=n + 1)
+        within, beyond = count(inside[win]), count(~inside[win])
+        long = (within + beyond > 2 * end) | (beyond > 0) & (within > end / 8)       # one that runs off the grid is no gap
+        far = np.r_[False, long[1:]][names]
+        past = edge & ~far & ~inside[win]
+    grey = distance_to(edge & ~far & ~past, fade)
+    if not (far | past).any():
+        return win, np.rint(grey * 255).astype(np.uint8)
+    # the open side, everything outside the water that is nearer to the sea's open edge than to a shore, blurred: at the
+    # end of a coast it covers a quarter of the surroundings, along the open edge half, so the strength grows from
+    # nothing at the coast's end evenly along the coast and into the sea, without a pale bow round that end
+    for part, soft in ((far, end / 2), (past, end / 12)):
+        if part.any():
+            out = open_side(w, part, soft)
+            a = np.clip((1 - out / 0.25) / 0.95, 0, 1)
+            grey = np.minimum(grey, a * a * (3 - 2 * a))
+    return win, dithered(grey)
 
 
 WAY_GRID = 2048              # px: the grid the ways past the exits are measured on, whatever the height maps' is
@@ -1734,42 +1972,172 @@ def place_rooms_below(dest):
     below = [el for el in dest if 'rm-m-room_below' in cls_of(el)]
     if not below:
         return
-    upper = shapely.union_all([room_area(el) for el in dest if 'rm-m-detail' in cls_of(el)]).buffer(-ROOM_EDGE)
+    upper = shapely.union_all([room_area(el) for el in dest if 'rm-m-room' in cls_of(el)]).buffer(-ROOM_EDGE)
     for el in below:
         lines = shapely.union_all(SR.lines_of(SR.element_rings(el)))
         parts = []
-        for cls, g in (('rm-m-detail', lines.difference(upper)), ('rm-m-room_below', lines.intersection(upper))):
+        for cls, g in (('rm-m-room', lines.difference(upper)), ('rm-m-room_below', lines.intersection(upper))):
             g = [ln for ln in shapely.get_parts(shapely.line_merge(g)) if ln.length > 0] if g.length else []
             if g:
-                parts.append(f'<path class="{cls}" d="{D.lines_d(g)}"/>')
+                cap = ' style="stroke-linecap:round"' if cls == 'rm-m-room' else ''        # its ends lie inside other lines
+                parts.append(f'<path class="{cls}" d="{D.lines_d(g)}"{cap}/>')
         named(el, ''.join(parts))
 
 
-def place_wall(root, el, lns, k, frame, tokens, field, px=False, open_ends={}):
-    """A wall into walls.gen.L<k>, its open ends (`open_ends`: {(id of the element, number of the line): (start, end)}) tapered; natural walls in fields as the token wobble (a filled outline), which keeps the
-    wall's name and area. In the area layout (`px`) the class alone decides, whatever the kind of map (SPEC 25), and a
-    closed shape wobbles with no seam."""
-    dest = by_id(root, f'walls.gen.L{k}')
-    if (field or px) and 'rm-m-wall' in cls_of(el) and lns:
-        seed = D.wobble_seed(frame, el.get('id'))
-        d = ' '.join(D.wobble_d(list(ln.coords), tokens, f'{seed}.{i}', closed=px and ln.is_closed,
-                                taper=open_ends.get((id(el), i), (False, False))) for i, ln in enumerate(lns))
-        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached') if px and el.get(a) is not None)
-        for e in fragment(D.path(el.get('id'), 'rm-f-ink', d, names)):
-            dest.append(e)
-    elif any((id(el), i) in open_ends for i in range(len(lns))):
-        kind = next(c for c in cls_of(el) if c.startswith('rm-m-wall'))[len('rm-m-'):]
-        lines, points = [], []
+def banks(ln):
+    """The line `ln` of a coast in its stretches, [(points, whether it is a man-made bank)]: long straight sides at right
+    angles, a quay say, are built and stay straight (style guide S-04). A closed line starts at a change."""
+    pts = [p[:2] for p in ln.coords]
+    pts = [p for i, p in enumerate(pts) if not i or p != pts[i - 1]]
+    n, ring = len(pts) - 1, ln.is_closed
+    side = np.diff(np.array(pts), axis=0)
+    long = np.hypot(*side.T)
+    turn = lambda i, j: abs((math.degrees(math.atan2(*side[j][::-1]) - math.atan2(*side[i][::-1])) + 180) % 360 - 180)
+    built = long >= BANK_LONE
+    square = [(i, (i + 1) % n, (i + s) % n) for i in range(n) for s in (1, 2) if ring or i + s < n]
+    square = [(i, mid, j) for i, mid, j in square if min(long[i], long[j]) >= BANK_PART and abs(turn(i, j) - 90) <= 3
+              and (mid == j or long[mid] <= BANK_CORNER and abs(turn(i, mid) - 45) <= 10)]
+    for i, mid, j in square:
+        built[[i, mid, j]] |= max(long[i], long[j]) >= BANK_SIDE
+    while more := [q for q in square if (built[q[0]] or built[q[2]]) and not built[list(q)].all()]:       # shorter sides that go on from one
+        built[[i for q in more for i in q]] = True
+    if not built.any():
+        return [(pts, False)]
+    first = next((i for i in range(n) if built[i] != built[i - 1]), 0) if ring else 0
+    runs = [[key, list(g)] for key, g in itertools.groupby([(first + i) % n for i in range(n)], key=lambda i: bool(built[i]))]
+    out = []
+    for key, g in runs:
+        key = key or float(long[g].sum()) < BANK_REST
+        if out and out[-1][0] == key:
+            out[-1][1] += g
+        else:
+            out.append([key, g])
+    return [([pts[g[0]]] + [pts[i + 1] for i in g], key) for key, g in out]
+
+
+def redraw(el, d, cls='rm-f-ink', style=None):
+    """Turns a shape into a path."""
+    for a in ('points', 'x', 'y', 'width', 'height', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'transform', 'fill-rule'):
+        el.attrib.pop(a, None)
+    el.tag = f'{SVG}path'
+    el.set('class', cls)
+    el.set('d', d)
+    if style:
+        el.set('style', ';'.join(x for x in (el.get('style', '').strip(';'), style) if x))
+
+
+def straight(lines, tokens):
+    """(path d of the stroke, its style, path d of what is filled, path d of the corners) of the straight `lines` of one
+    element, as joints.plan set their ends: round where they meet another line, tapered in the open, else as their class
+    has it."""
+    main, fill, corners = [], [], []
+    caps = {c for ln in lines if not ln.closed for c in ln.cap}
+    token = tokens['strokes'][lines[0].stroke]['cap']
+    alike = 'round' if caps == {'round'} else token if caps <= {'square', ''} else None
+    for ln in lines:
+        pts = [tuple(p) for p in ln.pts]
+        corners += ln.corners
+        if not ln.closed and alike is None:       # no two caps on one stroke: they are drawn on their own
+            for side in (0, 1):
+                p, r = pts[-side], ln.wide
+                if ln.cap[side] == 'round':
+                    fill.append(f'M{p[0] - r:.3f},{p[1]:.3f} a{r:g},{r:g} 0 1 0 {2 * r:g},0 a{r:g},{r:g} 0 1 0 {-2 * r:g},0 Z')
+                elif ln.cap[side] == 'square' and token == 'square':
+                    pts[-side] = tuple(np.array(p) + J._out(pts, side, 0.5) * r)
+        if any(ln.taper):
+            d, tips = D.tapered(LineString(pts), tokens, ln.stroke, ln.taper)
+            main.append(d)
+            fill += tips
+        else:
+            main.append('M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in (pts[:-1] if ln.closed else pts)) + (' Z' if ln.closed else ''))
+    bends = ' '.join('M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in c) for c in corners)
+    return ' '.join(main), None if alike == token else f'stroke-linecap:{alike or "butt"}', ' '.join(fill), bends
+
+
+def drawn_lines(drawing, decor, coast, land, tapers, frame, tokens):
+    """{(id of an element, number of its line, number of the part): joints.Line} of every line in ink: walls, coasts, the
+    outline of the land, rooms and buildings, brought together where they meet. A coast's part is a stretch of `banks`."""
+    field = frame['params']['theme_kind'] == 'field' or drawing.px
+    out = []
+    for el, lns in drawing.lines('walls'):
+        stroke = next((c[len('rm-m-'):] for c in cls_of(el) if c.startswith('rm-m-wall')), None)
+        if stroke:
+            seed = D.wobble_seed(frame, el.get('id')) if stroke == 'wall' and field else None
+            out += [J.Line((id(el), i, 0), ln.coords, stroke, tokens, seed and f'{seed}.{i}', tapers.get((id(el), i), (False, False)))
+                    for i, ln in enumerate(lns)]
+    for el, lns in coast + land:
+        seed = D.wobble_seed(frame, el.get('id') or 'coast')
         for i, ln in enumerate(lns):
-            line, tips = D.tapered(ln, tokens, kind, open_ends.get((id(el), i), (False, False)))
-            lines.append(line)
-            points += tips
-        names = ''.join(f' {a}={quoteattr(v)}' for a, v in el.attrib.items() if a.startswith('data-'))
-        for e in fragment(f'<g id={quoteattr(el.get("id"))}{names}><path class={quoteattr(el.get("class"))} d="{" ".join(lines)}"/>'
-                          f'<path class="rm-f-ink" d="{" ".join(points)}"/></g>'):
-            dest.append(e)
+            free, parts = tapers.get((id(el), i), (False, False)), banks(ln) if (el, lns) in coast else [(ln.coords, False)]
+            out += [J.Line((id(el), i, n), pts, 'wall_built' if built else 'wall', tokens,
+                           None if built else f'{seed}.{i}' + (f'.{n}' if n else ''), (free[0] and n == 0, free[1] and n == len(parts) - 1))
+                    for n, (pts, built) in enumerate(parts)]
+    shapes = [el for g in ('interiors', 'buildings') for el, _ in drawing.lines(g)]
+    shapes += [e for g in ('landmarks', 'decorations') for top in decor.get(g, []) for e in top.iter()
+               if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES]
+    for el in shapes:
+        stroke = next((c[len('rm-m-'):] for c in cls_of(el) if c in ('rm-m-room', 'rm-m-room_below', 'rm-m-building')), None)
+        if stroke and not any(a.get('transform') for a in (el, *el.iterancestors())):
+            out += [J.Line((id(el), i, 0), ln.coords, stroke, tokens) for i, ln in enumerate(SR.lines_of(SR.element_rings(el)))]
+    done = J.plan(out, tokens)
+    ours = {id(el) for el, _ in coast + land}
+    for el in shapes:                             # rooms and buildings are drawn from their elements
+        mine = [ln for key, ln in done.items() if key[0] == id(el)] if id(el) not in ours else []
+        if not any(ln.moved or 'round' in ln.cap for ln in mine):
+            continue
+        d, style, fill, bends = straight(mine, tokens)
+        redraw(el, d, el.get('class'), style)
+        if 'rm-m-room_below' in cls_of(el):       # place_rooms_below takes it apart
+            continue
+        extra = [(fill, 'rm-f-ink', None), (bends, el.get('class'), 'stroke-linecap:butt')]
+        for n, (d, cls, style) in enumerate(e for e in extra if e[0]):
+            new = etree.Element(f'{SVG}path', id=f'{el.get("id") or "line"}.joint{n or ""}', d=d)
+            new.set('class', ' '.join(c for c in cls.split() if not c.startswith('rm-f-') or c == 'rm-f-ink'))
+            if style:
+                new.set('style', style)
+            if el.getparent() is not None and any(el.getparent() is t for t in (*sum(drawing.groups.values(), []), *sum(decor.values(), []))):
+                el.addnext(new)
+            else:
+                tops = next(t for t in (*drawing.groups.values(), *decor.values()) if any(e is el for e in t))
+                put_after(tops, el, new)
+    return done
+
+
+def uneven(el, lines, tokens):
+    """Turns the decorator's line `el` into the filled outline of a natural wall, in its place; its man-made banks into a
+    built wall, `<id>.bank`, which is returned to go after it."""
+    ways = [ln for ln in lines if ln.uneven is None]
+    d = [D.outline_d(ln.middle, ln.half, ln.closed, ln.taper) for ln in lines if ln.uneven is not None]
+    main, style, fill, bends = straight(ways, tokens) if ways else ('', None, '', '')
+    redraw(el, ' '.join(d + [fill] * bool(fill)))
+    if ways:
+        bank = etree.Element(f'{SVG}path', id=f'{el.get("id") or "coast"}.bank', d=f'{main} {bends}'.strip())
+        bank.set('class', 'rm-m-wall_built')
+        if style:
+            bank.set('style', style)
+        return bank
+
+
+def place_wall(root, el, k, lines, tokens):
+    """A wall into walls.gen.L<k>, its `lines` as joints.plan left them: natural ones as the token wobble (a filled
+    outline), which keeps the wall's name and area, others as strokes, with what they need at their ends."""
+    dest = by_id(root, f'walls.gen.L{k}')
+    names = ''.join(f' {a}={quoteattr(v)}' for a, v in el.attrib.items() if a.startswith('data-'))
+    if lines and all(ln.uneven is not None for ln in lines):
+        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached') if el.get(a) is not None)
+        new = D.band(el.get('id'), ' '.join(D.outline_d(ln.middle, ln.half, ln.closed, ln.taper) for ln in lines), names)
+    elif any(ln.moved or any(ln.taper) or 'round' in ln.cap for ln in lines):
+        d, style, fill, bends = straight([ln for ln in lines if ln.uneven is None], tokens)
+        cls, style = quoteattr(el.get('class')), f' style="{style}"' if style else ''
+        new = f'<g id={quoteattr(el.get("id"))}{names}><path class={cls} d="{d}"{style}/>'
+        new += f'<path class="rm-f-ink" d="{fill}"/>' if fill else ''
+        new += f'<path class={cls} style="stroke-linecap:butt" d="{bends}"/>' if bends else ''
+        new += '</g>'
     else:
         dest.append(copy.deepcopy(el))
+        return
+    for e in fragment(new):
+        dest.append(e)
 
 
 def walls_index(drawing, Y):
@@ -1996,11 +2364,12 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     way_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
     shores = strokes_of([el for g, els in [*drawing.groups.items(), *decor.items()] if g not in ('walls', 'stairs') for el in els])
     shores += strokes_of(drawing.groups.get('walls', []), NO_SHORE - {WAY_SIDE}) + way_sides
-    fade = water_fade(decor, floor_all, frame, tokens, heights.size, shores)
+    fine = min(heights.size, 2048)                # px: the grid of its mask, no finer than the map itself, which keeps the picture small
+    fade = water_fade(decor, floor_all, frame, tokens, fine, shores)
     if fade:
         defs.append('<mask id="rm-water-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
                     f'<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
-                    f'<image {image_at(fade[0], heights.size)} href="{png_uri(fade[1])}"/></mask>')
+                    f'<image {image_at(fade[0], fine)} href="{png_uri(fade[1])}"/></mask>')
     sea = sea_fade(decor, floor_all, tokens)
     if sea is not None:
         defs.append('<mask id="rm-sea-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
@@ -2024,14 +2393,30 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             dest.append(e)
 
     add('paper.gen.fill', '<rect id="paper.fill" class="rm-f-paper" x="0" y="0" width="512" height="512"/>')
+    for gid, els in drawing.groups.items():
+        for n, el in enumerate(els):
+            if etree.QName(el).localname not in ('desc', 'title') and not el.get('id'):
+                el.set('id', f'{gid}.{n}')
+    for el, _ in drawing.lines('interiors'):      # a room's outline, by its older class
+        el.set('class', ' '.join('rm-m-room' if c == 'rm-m-detail' else c for c in cls_of(el)))
+    treads = close_treads(decor)
+    coast = draw_coast(drawing, decor)
+    land = land_edges(decor, floor_all, drawing, coast)
+    shore = {id(el) for el, _ in coast + land}
     others = [ln for g in ('walls-hidden', 'interiors', 'buildings') for _, lns in drawing.lines(g) for ln in lns] + way_sides
     others += [ln for g, els in decor.items() if g not in ('decorations', 'stairs') for el in els for sub in el.iter()
-               if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES for ln in SR.lines_of(SR.element_rings(sub))]
-    beside = [ln for el in decor.get('decorations', []) for sub in el.iter() if isinstance(sub.tag, str)       # kerbs, garden edges
+               if isinstance(sub.tag, str) and id(sub) not in shore and etree.QName(sub).localname in SR.SHAPES
+               and (g != 'water' or any(c.startswith('rm-m-') for c in cls_of(sub))) for ln in SR.lines_of(SR.element_rings(sub))]
+    beside = [ln for el in decor.get('decorations', []) for sub in el.iter() if isinstance(sub.tag, str) and id(sub) not in shore      # kerbs, garden edges
               and etree.QName(sub).localname in SR.SHAPES and any(c.startswith('rm-m-') for c in cls_of(sub))
               for ln in SR.lines_of(SR.element_rings(sub))]
-    tapers = RL.open_ends(drawing.lines('walls'), others, floor_all, frame, tokens, beside)
-    place_drawing(root, drawing, frame, tokens, walls, tapers)
+    tapers = RL.open_ends(drawing.lines('walls') + coast + land, others, floor_all, frame, tokens, beside)
+    lines = drawn_lines(drawing, decor, coast, land, tapers, frame, tokens)
+    place_drawing(root, drawing, tokens, walls, lines)
+    for el, _ in coast + land:
+        bank = uneven(el, [ln for key, ln in lines.items() if key[0] == id(el)], tokens)
+        if bank is not None:
+            put_after(next(els for els in decor.values() if any(el is e for top in els for e in top.iter())), el, bank)
     place_decor(root, decor)
     unreached = fade_unreached(root, tokens)
     roads = place_roads(root, tokens, frame['params']['theme_kind'] == 'field')
@@ -2056,6 +2441,9 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             f'clip-path="url(#{clip})"/>')
     if fade:
         by_id(root, 'water.gen').set('mask', 'url(#rm-water-fade)')
+        for i in coast_ends(drawing.lines('walls') + coast, tapers, decor):
+            for part in root.xpath('//*[@id=$a or @id=$b]', a=i, b=f'{i}.bank'):
+                part.set('mask', 'url(#rm-water-fade)')
     if sea is not None:                           # inside the other: the two fades multiply
         by_id(root, 'water.gen.fill').set('mask', 'url(#rm-sea-fade)')
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
@@ -2101,7 +2489,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "d5f299fd808c9ab657d216a689e75c9238fcd927",
+      "drawing.svg": "ebd531acba6c57a2487a56da6ef03d3df4d61d84",
+      "labels.json": "ca2f6978a351ff78e9ec8cbe010e4ed1db655bf7",
+      "map.svg": "93c5a991393949920270dff819a302473307960b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "E-7/c3",
+       "severity": "medium",
+       "category": "design",
+       "title": "The floor's shading shows a pattern like a circuit board"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-8/a4",
+       "severity": "low",
+       "category": "readability",
+       "title": "wall-8 makes a small loop beside the crystal"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "E-8/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The ink breaks where two wall lines meet"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+      "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+      "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+     },
+     "cartographer": {
+      "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+      "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+      "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+      "trim.json": "33f26efc6476b2111f5bd53cbd20916f6642e4ec",
+      "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+     },
+     "decorator": {
+      "drawing.svg": "ebd531acba6c57a2487a56da6ef03d3df4d61d84",
+      "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+      "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+      "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+      "trim.json": "33f26efc6476b2111f5bd53cbd20916f6642e4ec",
+      "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
