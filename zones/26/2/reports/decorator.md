@@ -14,3 +14,7 @@ There were no remarks and no findings.
 - The exit names are on one line, not two as printed, so that no grid line runs through them.
 - The west tunnel has no water, though the game map tints it faintly: the data has dry floor there.
 - Door steps and shop furniture are left out.
+
+# r1
+
+The floorplan now opens the ring hall to the plank stairs up to map 26/1. Added five tread lines on them, as far as the floor shows before it fades, fanned as the planks lie in the 3D view; they are placed by eye. The strip on the west side, down to map 26/3, stays plain: it is a ramp. All else is unchanged, and what r0 lists as unsure still holds.
