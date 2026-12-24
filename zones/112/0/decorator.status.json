@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "608d4e905dd6d131559ac1943092c26a785db421",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beaucedine-spelling",
+   "text": "The zone name is \"Beaucedine Glacier\", as the game map prints it at (1628, 1194). exits.json and the table of exits in the brief spell it \"Beaucidine\". The label is corrected; the source of the exit names still has the error and other maps may take it over.",
+   "applies_to": {
+    "feature": "z340"
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "no-decor",
+   "text": "decor.svg is empty on purpose. The game map draws no water, trees or buildings here, and its ring at (1024, 768) is in the floorplan. The towers of the castle, the field objects with stones round them and the trees on the high land are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     420,
+     640,
+     1440,
+     1370
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "uleguerand-arrow",
+   "text": "The Uleguerand arrow starts at the open end of the way, near (788, 838), about 45 px east of where the game map draws it. It points north as there, though the way itself ends eastward.",
+   "applies_to": {
+    "box": [
+     740,
+     720,
+     850,
+     860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "608d4e905dd6d131559ac1943092c26a785db421",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+    "labels.json": "972ae4c48a11b13c26e8b7e7c1e4c2ba378df6b5"
+   }
+  }
+ ]
+}
