@@ -50,7 +50,21 @@ class Pack(unittest.TestCase):
             'format': 3, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
             'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None},
                       {'label': None, 'kind': 'ferry', 'x': 20, 'y': 30, 'zone': 6, 'map': None}],
-            'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}]})
+            'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}], 'walls': []})
+
+    def test_the_walls_near_a_name_with_a_leader(self):
+        wall = '<path class="rm-m-wall_built" d="M0,10 h200 M300,300 L301,300 302,302Z"/><path class="rm-f-floor" d="M9 9L8 8"/>'
+        leader = {'label': 'agent:pit', 'points': [[50, 10], [60, 20]]}
+        self.assertEqual(pack.walls_near(wall, [leader], []), [[[0, 10], [140, 10]]])
+        self.assertEqual(pack.walls_near(wall, [leader], [{'label': 'agent:pit'}]), [])
+        self.assertEqual(pack.walls_near(SVG, [leader], []), [])
+
+    def test_lines_of_a_path(self):
+        self.assertEqual(pack.path_lines('M1,2L3-4 5.5,6v1H.5zm1 1l2,2a1 1 0 1 0 5 5C0 0 1 1 7,8'),
+                         [[(1, 2), (3, -4), (5.5, 6), (5.5, 7), (.5, 7), (1, 2)], [(2, 3), (4, 5), (9, 10), (7, 8)]])
+        for strange in ('M1 2Q3 4 5 6', 'M1 2L3', 'M1 2Z3'):
+            with self.assertRaisesRegex(Stop, 'does not know'):
+                pack.path_lines(strange)
 
     def test_the_part_that_is_drawn(self):
         # The floor, an exit to its right, a name below it, and one that is partly past the edge of the sheet

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 
+import shapely
 import zstandard
 
 from .kinds import Kinds
@@ -20,6 +21,11 @@ FORMAT = 3                    # crates/core/src/pack.rs
 COMPOSED_FORMAT = 1           # tools/mapgen/addon.py
 LEVEL = 19
 SUMS = 'SHA256SUMS'
+# The lines that are drawn as walls, and how far from a place its name can get, in map units: closer in it is nearer.
+WALL = re.compile(r'<path class="rm-(?:f-ink|m-wall_built|m-building)" d="([^"]*)"')
+WALLS_NEAR = 90
+# How many numbers each command of a path takes.
+PATH = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'A': 7, 'Z': 0}
 # The label that stays when two overlap: ways out first, since a click on them leads somewhere, then what covers more ground.
 PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'water': 2, 'door': 1}
 
@@ -46,7 +52,42 @@ def read_composed(folder, m):
     return svg, data
 
 
-def map_data(atlas, m, composed, kinds):
+def path_lines(d):
+    """The lines of an SVG path, each a list of points. A curve is a straight line to its end."""
+    lines, at = [], (0.0, 0.0)
+    for c, numbers in re.findall(r'([A-Za-z])([^A-Za-z]*)', d):
+        n = [float(v) for v in re.findall(r'-?(?:\d+\.?\d*|\.\d+)', numbers)]
+        size = PATH.get(c.upper())
+        if size is None or (len(n) % size if size else n):
+            raise Stop(f'a wall with a path that the pack tool does not know: {c}{numbers}')
+        if c in 'Zz':
+            lines[-1].append(lines[-1][0])
+            at = lines[-1][0]
+        for i in range(0, len(n), size or 1):
+            by = at if c.islower() else (0.0, 0.0)
+            x, y = (at[0], by[1] + n[i]) if c in 'Vv' else (by[0] + n[i], at[1]) if c in 'Hh' else (by[0] + n[i + size - 2], by[1] + n[i + size - 1])
+            at = x, y
+            if c in 'Mm' and i == 0:
+                lines.append([at])
+            else:
+                lines[-1].append(at)
+    return lines
+
+
+def walls_near(svg, leaders, exits):
+    """The drawn walls near each place whose name has a leader, as lines: such a name can be moved clear of them. An exit's name
+    has a plate, so it can lie on a wall."""
+    names = {e['label'] for e in exits}
+    places = [a['points'][0] for a in leaders if a['label'] not in names]
+    lines = [a for d in WALL.findall(svg) for a in path_lines(d) if len(a) > 1]
+    if not places or not lines:
+        return []
+    near = shapely.union_all(shapely.buffer(shapely.points(places), WALLS_NEAR))
+    cut = shapely.intersection(shapely.simplify([shapely.LineString(a) for a in lines], 0.4), near)
+    return [[[round(v, 1) for v in p] for p in a.coords] for a in shapely.get_parts(cut) if len(a.coords) > 1]
+
+
+def map_data(atlas, m, svg, composed, kinds):
     """MapData of a map."""
     committed = m.read('labels.json')
     if committed['units'] != 'px':
@@ -72,7 +113,8 @@ def map_data(atlas, m, composed, kinds):
             e['kind'] = kinds.of_exit(m.zone, e['kind'])
     marks = [(kinds.of_marker(m.zone, p.doc), p) for p in m.markers if not is_exit(p.doc)]
     return {'format': FORMAT, 'labels': labels, 'leaders': composed['leaders'], 'exits': [placed(e) for e in exits],
-            'markers': [placed({'kind': kind, 'x': p.x, 'y': p.y}) for kind, p in marks if kind]}
+            'markers': [placed({'kind': kind, 'x': p.x, 'y': p.y}) for kind, p in marks if kind],
+            'walls': walls_near(svg, composed['leaders'], exits)}
 
 
 def drawn_part(m, data):
@@ -97,7 +139,7 @@ def build(atlas, folder):
         if got:
             name = f'{m.zone}-{m.id}'
             files[f'{name}.svg'] = got[0].encode()
-            drawn[m.key] = name, map_data(atlas, m, got[1], kinds)
+            drawn[m.key] = name, map_data(atlas, m, got[0], got[1], kinds)
             files[f'{name}.json'] = text(drawn[m.key][1])
     for m in in_order(atlas):
         home = atlas.maps[m.home] if m.home else m

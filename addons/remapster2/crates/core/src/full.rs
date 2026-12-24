@@ -11,7 +11,7 @@ use crate::{
 use std::collections::VecDeque;
 
 /// Pixels per map unit on a screen 1080 high, at the most.
-const CLOSEST: f32 = 16.0;
+pub const CLOSEST: f32 = 16.0;
 /// The same for a map that opens: a tiny one does not fill the window.
 const OPENING: f32 = 4.0;
 /// How far a dragged map can be pulled past the window's edge, as a share of the window's shorter side.

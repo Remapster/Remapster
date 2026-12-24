@@ -80,6 +80,9 @@ pub struct MapData {
     pub leaders: Vec<Leader>,
     pub exits: Vec<Exit>,
     pub markers: Vec<Marker>,
+    /// The drawn walls near the places whose names have a leader, as lines. A pack from before has none.
+    #[serde(default)]
+    pub walls: Vec<Vec<[f32; 2]>>,
 }
 
 /// As `mg compose-addon` writes it.
