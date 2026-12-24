@@ -39,13 +39,24 @@ class Pack(unittest.TestCase):
     def test_the_files(self):
         files = self.build()
         self.assertEqual(sorted(files), ['7-1.json', '7-1.svg', 'index.json'])
-        one = {'file': '7-1', 'name': None, 'scale': 0.8, 'off_x': -3, 'off_y': 4}
+        one = {'file': '7-1', 'name': None, 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'box': [0, 0, 110, 100]}
         self.assertEqual(json.loads(files['index.json']), {'format': 2, 'names': {'7': 'Z', '9': 'Z'}, 'zones': {
             '7': {'type': 'city', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'maps': {'1': one}}}})
         self.assertEqual(json.loads(files['7-1.json']), {
             'format': 2, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
             'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None}],
             'markers': [{'kind': 'inn', 'x': 10, 'y': 20.25}]})
+
+    def test_the_part_that_is_drawn(self):
+        # The floor, an exit to its right, a name below it, and one that is partly past the edge of the sheet
+        lines = [{'text': 'A', 'x': 50, 'y': 130.55, 'font-size': None}, {'text': 'B', 'x': -20, 'y': 40, 'font-size': None}]
+        self.repo.drawn(7, 1, square(30, 25, 100, 100), off=(-3, 4), labels=[label('exit', 440, 400, 8)])
+        self.compose([{**text('agent:exit'), 'lines': lines}])
+        box = json.loads(self.build()['index.json'])['zones']['9']['maps']['1']['box']
+        self.assertEqual(box, [0, 25, 110, 130.6])
+        self.repo.drawn(7, 1, {'features': []}, off=(-3, 4), labels=[label('exit', 440, 400, 8)])
+        with self.assertRaisesRegex(Stop, 'no floor'):
+            self.build()
 
     def test_names_of_zones(self):
         # zone.json's first, then the old addon's comments. Nothing names 8, where the exit leads

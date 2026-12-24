@@ -9,10 +9,16 @@ pub const FILE_LIMIT: usize = 4 << 20;
 const WINDOW_LIMIT: u64 = 8 << 20;
 
 pub fn index(maps: &Path) -> Result<Index, String> {
-    let index: Index =
+    let mut index: Index =
         serde_json::from_slice(&unpack(&read(&maps.join("index.json.zst"))?)?).map_err(|e| e.to_string())?;
     if index.format != FORMAT {
         return Err(format!("format {} instead of {FORMAT}", index.format));
+    }
+    // Only how a map opens depends on it, so one that makes no sense costs no map.
+    for map in index.zones.values_mut().flat_map(|z| z.maps.values_mut()) {
+        map.drawn = map.drawn.filter(|[left, top, right, bottom]| {
+            0.0 <= *left && left < right && *right <= UNITS && 0.0 <= *top && top < bottom && *bottom <= UNITS
+        });
     }
     Ok(index)
 }

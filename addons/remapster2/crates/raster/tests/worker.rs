@@ -147,6 +147,28 @@ fn a_missing_or_newer_index_has_format_0() {
     }
 }
 
+#[test]
+fn a_box_that_makes_no_sense_is_left_out_and_the_map_stays() {
+    let read = |bounds: &str| {
+        let pack = Pack::new("box", &[]);
+        let map = format!(r#"{{ "file": "a", "name": null, "scale": 1, "off_x": 0, "off_y": 0{bounds} }}"#);
+        let index = format!(
+            r#"{{ "format": 2, "names": {{}}, "zones": {{ "9": {{ "type": "city", "maps": {{ "0": {map} }} }} }} }}"#
+        );
+        fs::write(pack.0.join("index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
+        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new() });
+        let Some(Done::Index(index)) = step(&mut worker, &Wanted::default()) else { panic!("no index") };
+        index.zones[&9].maps[&0].drawn
+    };
+    assert_eq!(read(r#", "box": [0, 12.5, 512, 300]"#), Some([0.0, 12.5, 512.0, 300.0]));
+    assert_eq!(read(""), None);
+    for bad in
+        ["[-1, 0, 9, 9]", "[0, 0, 513, 9]", "[9, 0, 9, 9]", "[0, 9, 9, 3]", "[0, 0, 9, 1e99]", "[-1e99, 0, 9, 9]"]
+    {
+        assert_eq!(read(&format!(r#", "box": {bad}"#)), None, "{bad}");
+    }
+}
+
 /// At level 0 a tile has all four borders at the map's edge.
 #[test]
 fn a_tile_has_the_right_place_colours_and_borders() {

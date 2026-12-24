@@ -181,6 +181,172 @@ fn it_opens_with_all_of_the_map_at_every_size_of_screen() {
     }
 }
 
+/// Opened by a player who stands on a map of zone 12, at these map units.
+fn part(screen: [u32; 2], map: u8, [u, v]: [f32; 2]) -> Player {
+    let mut p = Player::closed(screen, 0.0, 0.0);
+    (p.now.zone, p.now.map) = (12, Some(map));
+    stand(&mut p, [u, v]);
+    p.after(Action::ToggleFull);
+    p
+}
+
+fn stand(p: &mut Player, [u, v]: [f32; 2]) {
+    p.now.at = World { east: (u - 256.0) * 2.0, north: (256.0 - v) * 2.0, height: 0.0 };
+}
+
+/// How many pixels are free on the left, on the right, above and below what is drawn on a map of zone 12.
+fn free(p: &Player) -> [f32; 4] {
+    let ((map, middle, scale), w) = (p.view(), p.window());
+    assert_eq!(map.zone, 12);
+    let [left, top, right, bottom] = DRAWN[usize::from(map.map)];
+    let (x, y) = (w.w / 2.0, w.h / 2.0);
+    [
+        x + (left - middle[0]) * scale,
+        x - (right - middle[0]) * scale,
+        y + (top - middle[1]) * scale,
+        y - (bottom - middle[1]) * scale,
+    ]
+}
+
+#[test]
+fn a_map_opens_with_what_is_drawn_on_it_filling_the_window() {
+    for screen in SCREENS {
+        let least = |p: &Player| [0.15, 0.15, 0.06, 0.06].map(|share| share * p.window().h.min(p.window().w) - 0.2);
+        // The one in the corner has its room on both sides, and no more than that on one pair of them.
+        let p = part(screen, 0, [20.0, 310.0]);
+        let (free_now, least_now) = (free(&p), least(&p));
+        assert!((0..4).all(|i| free_now[i] >= least_now[i]), "{screen:?}: {free_now:?}");
+        let tight = |i: usize| free_now[i] + free_now[i + 1] < 2.0 * least_now[i] + 2.0;
+        assert!(tight(0) || tight(2), "{screen:?}: {free_now:?}");
+        p.check();
+        // A tiny one comes only so close, and is in the middle.
+        let p = part(screen, 1, [240.0, 230.0]);
+        let [left, right, top, bottom] = free(&p);
+        assert!(left > 300.0 && (left - right).abs() < 0.5 && (top - bottom).abs() < 0.5, "{screen:?}: {:?}", free(&p));
+        assert!(p.view().2 > 1.5 * p.window().h / 512.0);
+        // One that is all of the sheet shows as one without a box does.
+        let p = part(screen, 2, [500.0, 10.0]);
+        near(p.view().1, [256.0; 2], 0.1);
+        assert!((p.view().2 * 512.0 / p.window().h.min(p.window().w) - 1.0).abs() < 1e-3);
+    }
+    // All the way out it is always the whole sheet.
+    let mut p = part(SCREEN, 1, [240.0, 230.0]);
+    (0..9).for_each(|_| p.act(Action::ZoomOut));
+    p.settle();
+    assert!((p.view().2 * 512.0 / p.window().h - 1.0).abs() < 1e-3);
+}
+
+#[test]
+fn the_view_stands_still_while_all_that_is_drawn_is_in_it() {
+    for (map, zooms) in [(0, 0), (1, 0), (1, 1), (1, 2)] {
+        let [left, top, right, bottom] = DRAWN[usize::from(map)];
+        let mut p = part(SCREEN, map, [left, top]);
+        (0..zooms).for_each(|_| p.act(Action::ZoomIn));
+        p.settle();
+        let before = p.view();
+        assert!(free(&p).iter().all(|v| *v >= 0.0));
+        for at in [[right, top], [right, bottom], [left, bottom], [(left + right) / 2.0, top + 5.0]] {
+            stand(&mut p, at);
+            p.frame();
+            near(p.view().1, before.1, 0.02);
+        }
+    }
+    // Closer than that it goes along, and the player never leaves the window.
+    let mut p = part(SCREEN, 0, [170.0, 360.0]);
+    (0..3).for_each(|_| p.act(Action::ZoomIn));
+    p.settle();
+    near(p.view().1, [170.0, 360.0], 0.1);
+    let mut last = p.view().1;
+    for i in 0..160 {
+        // To the right end of what is drawn and beyond it, up to the end of the sheet.
+        stand(&mut p, [172.0 + 2.0 * i as f32, 360.0]);
+        p.frame();
+        let (_, middle, scale) = p.view();
+        assert!((0.0..=2.1).contains(&(middle[0] - last[0])), "from {last:?} to {middle:?}");
+        let x = (172.0 + 2.0 * i as f32 - middle[0]) * scale;
+        assert!(x.abs() <= p.window().w / 2.0, "{i}: the player is {x} from the middle");
+        last = middle;
+    }
+}
+
+#[test]
+fn every_way_to_a_map_opens_it_the_same_and_back_finds_the_old_view() {
+    let corner = MapId { zone: 12, map: 0 };
+    let tiny = MapId { zone: 12, map: 1 };
+    let opened = |map: u8| part(SCREEN, map, [240.0, 240.0]).view();
+    let same = |a: (MapId, [f32; 2], f32), b: (MapId, [f32; 2], f32)| {
+        assert_eq!(a.0, b.0);
+        near(a.1, b.1, 0.05);
+        assert!((a.2 / b.2 - 1.0).abs() < 1e-3, "{a:?} {b:?}");
+    };
+    let mut p = part(SCREEN, 0, [230.0, 310.0]);
+    p.after(Action::ZoomIn);
+    let before = picture(&p);
+    // As a floor, from another zone, and from there to the player's own.
+    p.after(Action::Go(tiny));
+    same(p.view(), opened(1));
+    let there = picture(&p);
+    p.after(Action::Go(JEUNO)).after(Action::Go(tiny));
+    same(p.view(), opened(1));
+    p.after(Action::Go(corner));
+    same(p.view(), opened(0));
+    p.after(Action::Back).after(Action::Back).after(Action::Back);
+    assert!(picture(&p) == there);
+    p.after(Action::Back);
+    assert!(picture(&p) == before);
+    // Two clicks before the next frame.
+    p.act(Action::Go(tiny));
+    p.act(Action::Go(JEUNO));
+    p.settle();
+    same(p.view(), (JEUNO, [256.0; 2], p.window().h / 512.0));
+    p.after(Action::Back);
+    same(p.view(), opened(1));
+    // To the player from elsewhere.
+    p.after(Action::ZoomIn).after(Action::Centre);
+    same(p.view(), opened(0));
+}
+
+#[test]
+fn on_the_stairs_a_chosen_zoom_stays_and_no_other() {
+    let mut p = part(SCREEN, 0, [230.0, 310.0]);
+    let first = p.view().2;
+    p.now.map = Some(1);
+    p.settle();
+    let second = p.view().2;
+    assert!(second > first, "opened anew");
+    p.after(Action::ZoomIn);
+    let chosen = p.view().2;
+    p.now.map = Some(0);
+    p.settle();
+    let stayed = |p: &Player| (p.view().2 / chosen - 1.0).abs() < 1e-3;
+    assert!(p.view().0.map == 0 && stayed(&p));
+    // Neither a menu nor the way back to the player on the same map opens it anew.
+    p.now.menu_open = true;
+    p.settle();
+    p.now.menu_open = false;
+    p.after(Action::Centre);
+    assert!(stayed(&p));
+}
+
+#[test]
+fn a_map_that_has_just_opened_is_dragged_without_a_jump() {
+    for screen in SCREENS {
+        for map in 0..3 {
+            let mut p = part(screen, map, [230.0, 310.0]);
+            let (m, before) = (p.middle(), p.view());
+            p.now.mouse = Some(m);
+            p.act(Action::Hold(Hold::Map, m));
+            p.frame();
+            near(p.view().1, before.1, 0.05);
+            // Towards the middle of the sheet there is room at any zoom.
+            let by = [0, 1].map(|i| if before.1[i] > 256.0 { 30.0 } else { -30.0 });
+            p.now.mouse = Some([m[0] + by[0], m[1] + by[1]]);
+            p.frame();
+            near(p.units([m[0] + by[0], m[1] + by[1]]), before.1, 0.05);
+        }
+    }
+}
+
 #[test]
 fn there_is_never_a_hole_at_any_zoom_anywhere_on_any_screen() {
     for screen in SCREENS {
@@ -780,7 +946,7 @@ fn a_rough_day_with_the_full_map() {
                 7..10 => p.act(Action::Back),
                 10 => p.act(Action::Centre),
                 11..14 => p.act(Action::Go([HERE, UPSTAIRS, JEUNO, MapId { zone: 9, map: 5 }][random(4) as usize])),
-                14 => p.act(Action::GoZone(9 + random(3) as u16)),
+                14 => p.act(Action::GoZone(9 + random(4) as u16)),
                 15..20 => p.act(Action::ZoomAt { closer: random(3) > 0, at: a }),
                 20..23 => p.act([Action::ZoomIn, Action::ZoomOut][random(2) as usize]),
                 23..30 => p.act(Action::Hold(hold, a)),
@@ -791,7 +957,7 @@ fn a_rough_day_with_the_full_map() {
                 37 => p.now.menu_open = random(3) == 0,
                 38 => p.now.visible = random(4) != 0,
                 39 => p.now.map = Some(random(3) as u8),
-                40 => (p.now.zone, p.now.map) = (9 + random(3) as u16, Some(0)),
+                40 => (p.now.zone, p.now.map) = (9 + random(4) as u16, Some(0)),
                 41 => {
                     p.g.renderer.lose_everything();
                     p.g.core.device_lost();

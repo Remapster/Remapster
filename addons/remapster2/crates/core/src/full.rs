@@ -1,7 +1,7 @@
 //! The state of the full map: open or not, what it shows and the way there, and what the mouse holds. It draws nothing.
 use crate::{
     input,
-    pack::UNITS,
+    pack::{Bounds, UNITS},
     skin,
     state::Hold,
     view::{self, View, Zoom},
@@ -12,8 +12,13 @@ use std::collections::VecDeque;
 
 /// Pixels per map unit on a screen 1080 high, at the most.
 const CLOSEST: f32 = 16.0;
+/// The same for a map that opens: a tiny one does not fill the window.
+const OPENING: f32 = 4.0;
 /// How far a dragged map can be pulled past the window's edge, as a share of the window's shorter side.
 const SLACK: f32 = 0.15;
+/// What is kept free beside what is drawn, and above and below it, as shares of the same side. The names have one size at every
+/// zoom and start inside. With more than `SLACK` the map would jump when it is taken hold of.
+const ROOM: [f32; 2] = [SLACK, 0.06];
 /// A press that moves less than this many pixels, on a screen 1080 high, does not drag the map.
 const STILL: f32 = 3.0;
 /// Steps back that are remembered.
@@ -46,6 +51,14 @@ struct Held {
     off: f32,
 }
 
+/// Where it looked before.
+#[derive(Clone, Copy, Debug)]
+struct Step {
+    look: Look,
+    zoom: f32,
+    opened: Option<MapId>,
+}
+
 /// This place of the map stays at this place of the screen.
 #[derive(Clone, Copy, Debug)]
 struct Fixed {
@@ -69,8 +82,12 @@ pub struct Full {
     pinned: bool,
     look: Look,
     zoom: Zoom,
-    /// Where it looked before, and how close. The last one is the newest.
-    history: VecDeque<(Look, f32)>,
+    /// The map that the zoom is for. Any other one opens with all that is drawn on it.
+    opened: Option<MapId>,
+    /// Somebody chose the zoom: it stays when the player takes the stairs.
+    chosen: bool,
+    /// The last one is the newest.
+    history: VecDeque<Step>,
     held: Option<Held>,
     fixed: Option<Fixed>,
     /// On the way back to the player.
@@ -88,8 +105,10 @@ impl Default for Full {
             open: false,
             pinned: false,
             look: Look::Player,
-            // The first frame sets the limits, and then all of the map shows.
+            // The first frame sets the limits, and then what the map needs.
             zoom: Zoom::new(skin::Zoom { min: 1.0, max: 1.0, start: 1.0 }),
+            opened: None,
+            chosen: false,
             history: VecDeque::new(),
             held: None,
             fixed: None,
@@ -138,7 +157,7 @@ impl Full {
         (self.said / FADE).min(1.0)
     }
 
-    /// Always opens the same way: at the player, all of the map, not pinned.
+    /// Always opens the same way: the player's map, all that is drawn on it, not pinned.
     pub fn toggle(&mut self) {
         let open = !self.open;
         self.close();
@@ -162,6 +181,7 @@ impl Full {
     pub fn centre(&mut self) {
         self.release();
         self.history.clear();
+        self.chosen = false;
         self.follow();
     }
 
@@ -170,7 +190,7 @@ impl Full {
         (self.look, self.fixed, self.joining) = (Look::Player, None, true);
     }
 
-    /// Shows a map, all of it; `None` when there is no such map yet. `home` is the player's.
+    /// Shows a map, all that is drawn on it; `None` when there is no such map yet. `home` is the player's.
     pub fn go(&mut self, map: Option<MapId>, home: Option<MapId>) {
         if !self.open {
             return;
@@ -186,10 +206,10 @@ impl Full {
         if self.history.len() == HISTORY {
             self.history.pop_front();
         }
-        self.history.push_back((self.look, self.zoom.now()));
+        self.history.push_back(self.step());
+        // `frame` finds the place, as it does for every map that opens.
         self.look = if Some(map) == home { Look::Player } else { Look::Place(map, MIDDLE) };
-        (self.fixed, self.joining, self.said) = (None, false, 0.0);
-        self.zoom.fit();
+        (self.fixed, self.joining, self.said, self.chosen) = (None, false, 0.0, false);
     }
 
     pub fn back(&mut self) {
@@ -199,20 +219,27 @@ impl Full {
         }
     }
 
-    fn step_back(&mut self, (look, zoom): (Look, f32)) {
-        (self.look, self.fixed, self.joining, self.said) = (look, None, false, 0.0);
-        self.zoom.jump(zoom);
+    fn step(&self) -> Step {
+        Step { look: self.look, zoom: self.zoom.now(), opened: self.opened }
+    }
+
+    fn step_back(&mut self, to: Step) {
+        (self.look, self.opened, self.chosen) = (to.look, to.opened, false);
+        (self.fixed, self.joining, self.said) = (None, false, 0.0);
+        self.zoom.jump(to.zoom);
     }
 
     /// One step, about the middle of the window.
     pub fn zoom(&mut self, closer: bool) {
         self.fixed = self.fixed.filter(|_| self.holding());
+        self.chosen = true;
         self.zoom.step(closer);
     }
 
     /// One step, about this place of the screen. So it does not follow the player any more, whose place would be the middle.
     pub fn zoom_at(&mut self, closer: bool, at: [f32; 2]) {
         let before = self.zoom.target();
+        self.chosen = true;
         self.zoom.step(closer);
         if self.zoom.target() != before && !self.holding() && finite(at) {
             self.fix(at);
@@ -262,7 +289,10 @@ impl Full {
                     fixed.screen = at;
                 }
             }
-            Hold::Zoom => self.zoom.jump_to_share(window.share(at[0] - held.off)),
+            Hold::Zoom => {
+                self.chosen = true;
+                self.zoom.jump_to_share(window.share(at[0] - held.off));
+            }
         }
     }
 
@@ -277,24 +307,24 @@ impl Full {
         }
     }
 
-    /// Which map to show and where it lies on the screen; `None` when the player's own cannot be shown. `there` says whether a
-    /// map can be drawn.
+    /// Which map to show and where it lies on the screen; `None` when the player's own cannot be shown. `there` has what is
+    /// drawn on a map, or `None` when it cannot be shown.
     pub fn frame(
         &mut self,
         seconds: f32,
         window: &Window,
         player: Player,
         pointer: Pointer,
-        there: impl Fn(MapId) -> bool,
+        there: impl Fn(MapId) -> Option<Bounds>,
     ) -> Option<(MapId, View)> {
         self.said = (self.said - seconds).max(0.0);
         // Damaged, which shows only when somebody tries to draw it: as if nobody had ever gone there.
         while let Look::Place(map, _) = self.look
-            && !there(map)
+            && there(map).is_none()
         {
             self.release();
             let before = self.history.pop_back();
-            self.step_back(before.unwrap_or((Look::Player, self.zoom.now())));
+            self.step_back(before.unwrap_or(Step { look: Look::Player, ..self.step() }));
             self.said = SAID;
         }
 
@@ -307,38 +337,37 @@ impl Full {
         {
             self.drag(at, window);
         }
-        let zoom = self.zoom.after(seconds) * window.scale;
 
         let before = self.shown.take();
         let map = match self.look {
             Look::Player => player.map(|(map, _)| map),
             Look::Place(map, _) => Some(map),
         };
-        let Some(map) = map else {
+        let Some((map, drawn)) = map.and_then(|map| Some((map, there(map)?))) else {
             self.held = None;
             return None;
         };
+        let opens = self.opened.replace(map) != Some(map);
+        if opens && !self.chosen {
+            self.zoom.jump(opening(window, drawn));
+        }
+        let zoom = self.zoom.after(seconds) * window.scale;
         let last = before.filter(|(shown, _)| *shown == map).map(|(_, view)| view.at);
-        // As far from the middle of the map as the window may look. A map that is smaller than the window stays inside it, a
-        // larger one fills it, both but for the slack.
-        let limited = |at: [f32; 2], slack: f32| {
-            let far = [w, h].map(|side| ((side - UNITS * zoom).abs() / 2.0 + slack) / zoom);
-            [0, 1].map(|i| at[i].clamp(MIDDLE[i] - far[i], MIDDLE[i] + far[i]))
-        };
         let middle = window.map.middle();
         let at = match self.look {
             Look::Player => {
-                let at = player.and_then(|(_, at)| at).or(last).unwrap_or(MIDDLE);
-                // All of a small map shows, also when the player is at its edge.
-                let to = [0, 1].map(|i| if UNITS * zoom <= [w, h][i] { MIDDLE[i] } else { limited(at, 0.0)[i] });
+                let to = framed(window, zoom, drawn, player.and_then(|(_, at)| at).or(last));
                 self.joined(last, to, seconds, zoom)
             }
             Look::Place(_, at) => {
+                let at = if opens { framed(window, zoom, drawn, None) } else { at };
                 let at = match self.fixed {
                     Some(f) => [0, 1].map(|i| f.units[i] - (f.screen[i] - middle[i]) / zoom),
                     None => at,
                 };
-                let at = limited(at, SLACK * w.min(h));
+                // A map that is smaller than the window stays inside it, a larger one fills it, both but for the slack.
+                let far = [w, h].map(|side| ((side - UNITS * zoom).abs() / 2.0 + SLACK * w.min(h)) / zoom);
+                let at = [0, 1].map(|i| at[i].clamp(MIDDLE[i] - far[i], MIDDLE[i] + far[i]));
                 self.look = Look::Place(map, at);
                 at
             }
@@ -361,6 +390,37 @@ impl Full {
         self.joining = [0, 1].iter().any(|i| (at[*i] - to[*i]).abs() * zoom > 0.5);
         if self.joining { at } else { to }
     }
+}
+
+fn room(window: &Window) -> [f32; 2] {
+    ROOM.map(|share| share * window.map.w.min(window.map.h))
+}
+
+/// The zoom at which what is drawn fills the window, with room around it.
+fn opening(window: &Window, [left, top, right, bottom]: Bounds) -> f32 {
+    let [x, y] = room(window);
+    let closest = ((window.map.w - 2.0 * x) / (right - left)).min((window.map.h - 2.0 * y) / (bottom - top));
+    (closest / window.scale).min(OPENING)
+}
+
+/// Where to look to have the player in the window, and of what is drawn as much as it can hold: when that is all, the view
+/// stands still while the player walks.
+fn framed(window: &Window, zoom: f32, drawn: Bounds, player: Option<[f32; 2]>) -> [f32; 2] {
+    let (room, sides) = (room(window), [window.map.w, window.map.h]);
+    [0, 1].map(|i| {
+        let (side, room) = (sides[i] / zoom, room[i] / zoom);
+        let (start, end) = (drawn[i], drawn[i + 2]);
+        let player = player.map_or((start + end) / 2.0, |at| at[i].clamp(0.0, UNITS));
+        // Beside the floor, where nothing is drawn, the arrow should show too.
+        let (from, to) = (start.min(player), end.max(player));
+        let hidden = (to - from - side).max(0.0);
+        let far = hidden / 2.0 + room.min(hidden);
+        let at = player.clamp((from + to) / 2.0 - far, (from + to) / 2.0 + far);
+        // No more empty space past the sheet's edge than the names need.
+        let (from, to) = ((from - room).min(0.0), (to + room).max(UNITS));
+        let far = (to - from - side).abs() / 2.0;
+        at.clamp((from + to) / 2.0 - far, (from + to) / 2.0 + far)
+    })
 }
 
 fn finite(at: [f32; 2]) -> bool {

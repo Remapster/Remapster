@@ -44,7 +44,7 @@ impl Zoom {
     }
 
     /// All the way out, at once.
-    pub fn fit(&mut self) {
+    fn fit(&mut self) {
         self.jump(self.limits.min);
     }
 

@@ -14,6 +14,7 @@ use std::collections::BTreeMap;
 pub const FORMAT: u32 = 2;
 /// The width and height of a map in map units.
 pub const UNITS: f32 = 512.0;
+pub const SHEET: Bounds = [0.0, 0.0, UNITS, UNITS];
 
 #[derive(Clone, Debug, Default, Deserialize, PartialEq)]
 pub struct Index {
@@ -42,7 +43,13 @@ pub struct Map {
     pub scale: f32,
     pub off_x: f32,
     pub off_y: f32,
+    /// The part of the sheet that has the floor, the names and the exits, in map units. `None`: not known.
+    #[serde(rename = "box")]
+    pub drawn: Option<Bounds>,
 }
+
+/// Left, top, right, bottom.
+pub type Bounds = [f32; 4];
 
 #[derive(Clone, Debug, Default, Deserialize, PartialEq)]
 pub struct MapData {

@@ -307,7 +307,7 @@ impl Core {
         let of = |id: MapId| self.index.zones.get(&id.zone)?.maps.get(&id.map);
         let player = home.map(|id| (id, of(id).and_then(|map| map.place(now.at))));
         let pointer = Pointer { at: now.mouse, number: now.number };
-        let there = |id| of(id).is_some() && !self.broken.contains(&id);
+        let there = |id| of(id).filter(|_| !self.broken.contains(&id)).map(|map| map.drawn.unwrap_or(pack::SHEET));
         let shown = self.full.frame(passed, window, player, pointer, there);
 
         let subject = shown.map_or((now.zone, None), |(id, _)| (id.zone, Some(id.map)));

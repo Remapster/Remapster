@@ -7,11 +7,19 @@ use std::collections::BTreeMap;
 pub const SKIN: &str = include_str!("../../../../data/skin.toml");
 pub const SCREEN: [u32; 2] = [1920, 1080];
 
+/// Something in a corner, a tiny floor near the middle, and one that is all of the sheet.
+pub const DRAWN: [[f32; 4]; 3] = [[10.0, 180.0, 330.0, 490.0], [230.0, 220.0, 270.0, 250.0], [0.0, 0.0, 512.0, 512.0]];
+
 /// Two zones: 9 with the maps 0 and 1, 10 with the map 0. The world's origin is the middle of each map. Zone 11 has a name only.
+/// Of the maps of zone 12 only a part is drawn, as `DRAWN` says.
 pub fn index() -> Done {
     let map = r#"{ "file": "a", "name": null, "scale": 0.5, "off_x": -256, "off_y": -256 }"#;
+    let part = |drawn: [f32; 4]| map.replace(" }", &format!(r#", "box": {drawn:?} }}"#));
+    let [corner, tiny, all] = DRAWN.map(part);
+    let parts = format!(r#"{{ "0": {corner}, "1": {tiny}, "2": {all} }}"#);
     let zones = format!(
-        r#"{{ "9": {{ "type": "dungeon", "maps": {{ "0": {map}, "1": {map} }} }}, "10": {{ "type": "city", "maps": {{ "0": {map} }} }} }}"#
+        r#"{{ "9": {{ "type": "dungeon", "maps": {{ "0": {map}, "1": {map} }} }}, "10": {{ "type": "city", "maps": {{ "0": {map} }} }},
+            "12": {{ "type": "dungeon", "maps": {parts} }} }}"#
     );
     Done::Index(
         serde_json::from_str(&format!(

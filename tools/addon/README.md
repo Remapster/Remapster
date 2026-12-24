@@ -25,6 +25,7 @@ A *floor* is a map of the old addon (`addons/remapster/metadata/zones/<zone>.jso
 **Maps**
 - A `same_as` map (zones 133 and 189, which look like 275) and a `part_of` map (50/1) show the file and the frame of the other. Their world is the same one.
 - A map without a `map.svg` or without composed files is not in the index. An exit can still lead to it.
+- `box` is the part of the sheet that has the floor, the exits and the names. The full map opens on it.
 - The name is `null` unless a map has one of its own.
 
 **Zone names.** The index names every zone we know, with or without a map: from `zone.json`, else from the comments of the old addon's files (first line of the zone's own, then `world.json`). The build lists the zones that nothing names.

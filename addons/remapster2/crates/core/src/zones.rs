@@ -118,7 +118,7 @@ mod tests {
 
     #[test]
     fn cells_are_those_that_the_game_writes() {
-        let map = |scale, off_x, off_y| Map { file: String::new(), name: None, scale, off_x, off_y };
+        let map = |scale, off_x, off_y| Map { file: String::new(), name: None, scale, off_x, off_y, drawn: None };
         let world = |east, north| World { east, north, height: 0.0 };
         // What `<pos>` gave in the game on both sides of the borders: in Lower Jeuno and in Castle Oztroja.
         let (jeuno, oztroja) = (map(0.8, -288.0, -208.0), map(0.4, -288.0, -256.0));
