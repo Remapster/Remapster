@@ -64,17 +64,19 @@ pub struct Batch {
     pub count: u32,
 }
 
-/// Kept and refilled every frame, so that a quiet frame allocates nothing.
+/// Kept and refilled every frame, so that a quiet frame allocates nothing. Always the same one: see `uploads`.
 #[derive(Clone, Debug, Default)]
 pub struct DrawList {
+    /// The renderer takes each one out when it is in its texture. The core believes that whatever is gone is there, and leaves
+    /// the rest in the list, first in line for the next frame.
     pub uploads: Vec<Upload>,
     pub vertices: Vec<Vertex>,
     pub batches: Vec<Batch>,
 }
 
 impl DrawList {
+    /// Makes room for the next frame. The uploads stay: they are not done yet.
     pub fn clear(&mut self) {
-        self.uploads.clear();
         self.vertices.clear();
         self.batches.clear();
     }
