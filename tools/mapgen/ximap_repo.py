@@ -113,7 +113,7 @@ def maker_of(gid):
     None for a group that only holds others; labels.gen is mixed (`role_svg`)."""
     if gid.endswith('.art'):
         return 'by hand'
-    if gid in (*compose.DECOR_MAP.values(), 'water.gen.edge', 'terrain.gen.roads'):
+    if gid in (*compose.DECOR_MAP.values(), 'water.gen.edge', 'terrain.gen.roads', 'decorations.gen.stencils.standing'):
         return 'decorator'
     if gid in compose.GROUP_MAP.values() or gid.startswith(('terrain.gen.walkable-L', 'walls.gen.L')):
         return 'cartographer'

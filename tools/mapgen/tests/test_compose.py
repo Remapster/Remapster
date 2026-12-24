@@ -227,7 +227,7 @@ class ComposeTests(unittest.TestCase):
                           ('pond', 'water.gen.fill'), ('pond.edge', 'water.gen.edge'), ('house', 'buildings.gen.blocks'),
                           ('wall.out', 'walls.gen.L0'), ('wall.mid', 'walls.gen.L0'), ('wall.walkway', 'walls.gen.L1'),
                           ('hidden.1', 'walls.gen.hidden'), ('context.0', 'context.fills'),
-                          ('decorations.0', 'decorations.gen.stencils'), ('grid.lines', 'grid.gen')):
+                          ('decorations.0', 'decorations.gen.stencils.standing'), ('grid.lines', 'grid.gen')):
             self.assertEqual(parent_id(root, el), group, el)
         self.assertEqual({e.get('stroke-opacity') for e in by_id(root, 'walls.gen.hidden')}, {compose.HIDDEN_OPACITY})
         self.assertEqual(by_id(root, 'context.fills').get('opacity'), str(TOKENS['fills']['context']['opacity']))

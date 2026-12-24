@@ -58,6 +58,7 @@ import re
 import subprocess
 import tempfile
 import time
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from xml.sax.saxutils import escape, quoteattr
 
@@ -2666,6 +2667,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     sandbox: agent-in/out, or decor-in for the drawing and decor-in/out for the decor and labels). With labels=False
     (the walkable drawing step, SPEC 16) no label is drawn, exits included, and the ornament file is left alone."""
     from . import relief as RL
+    from . import woods as W
     from .sandbox import folder_of
     with_labels = labels
     t0 = time.time()
@@ -2689,6 +2691,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                      if any(etree.QName(el).localname not in ('desc', 'title') for el in drawing.groups.get(g, []))]
     decor_skipped += drawing.dropped
     decor = read_decor(os.path.join(decor_folder, 'decor.svg'), repo, decor_skipped)
+    woods = W.take(decor)
     levels = drawing.levels
     sh = tokens['shading']['height']
     walls = walls_index(drawing, frame['s'])
@@ -2816,6 +2819,9 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         name = zone_namer(repo)
         add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in label_items(doc)))
     hidden = set() if preview else hidden_ids(bundle.map, repo)
+    trees, tree_symbols = W.fill(root, woods, tokens, zlib.crc32(str(frame['map']).encode()), repo) if woods else ([], [])
+    root.find('svg:defs', NS).extend(fragment(''.join(tree_symbols)))
+    standing = W.stand(root, trees, tokens, hidden)
     texts = [e for e in by_id(root, 'labels.gen') if isinstance(e.tag, str) and etree.QName(e).localname == 'text']
     tinted = tinted_labels(root, texts, tokens) if texts else []
     halos = halo(root, tokens, tinted, hidden)
@@ -2852,7 +2858,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'treads_indoors': indoors, 'drawn_through': through, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'rooms_under_gold': under_gold, 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'rooms_under_gold': under_gold, 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

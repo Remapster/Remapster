@@ -17,6 +17,7 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 | step | 2 px | ink | round, round | the outline of a few symbols |
 | stair | 1.5 px, 25 % | ink | butt, round | one line per tread (Spalose, 2026-12-23) |
 | slope | 2 px, 40% | ink | round, round | an arch north of a round hillock, in the open, none on long slopes; thin at both ends (Spalose, 2026-12-23) |
+| wood | 1.5 px, 50% | ink_deco | round, round | the outline of a wood, never on a finished map: compose fills it with trees (L-07; Spalose, 2026-12-23) |
 | room | 2.5 px (Spalose, 2026-12-23) | ink | butt, miter | outlines of rooms |
 | room_below | 2.5 px, 75 %, dashes 5 and gaps 3 | ink | butt, round | the lower of two rooms one above the other, only where it lies under the upper one (Spalose, 2026-12-23) |
 | building | 2.5 px (Spalose, 2026-12-23) | ink | square, miter | building outlines |
