@@ -1,5 +1,8 @@
 //! `data/skin.toml`: where the map is and how it looks. The file explains its own values.
-use crate::draw::Argb;
+use crate::{
+    draw::Argb,
+    state::{Chord, Key},
+};
 use serde::{Deserialize, Deserializer, de::Error};
 use std::fmt::Write;
 
@@ -8,6 +11,7 @@ use std::fmt::Write;
 pub struct Skin {
     pub minimap: Minimap,
     pub zoom: Zoom,
+    pub full: Full,
     pub sizes: Sizes,
     pub places: Places,
     pub colours: Colours,
@@ -61,6 +65,44 @@ impl TryFrom<ZoomFile> for Zoom {
 
 #[derive(Clone, Copy, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct Full {
+    pub open: Option<Keys>,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
+#[serde(try_from = "String")]
+pub struct Keys(pub Chord);
+
+impl TryFrom<String> for Keys {
+    type Error = String;
+    fn try_from(text: String) -> Result<Self, String> {
+        let lower = text.to_ascii_lowercase();
+        let mut parts = lower.split('+').map(str::trim).rev();
+        let key = parts.next().and_then(|name| match name.as_bytes() {
+            [c] if c.is_ascii_alphanumeric() => Some(Key::Letter(c.to_ascii_uppercase())),
+            // `parse` alone would also take f+1 and f01.
+            [b'f', b'1'..=b'9', ..] => name[1..].parse().ok().filter(|n| *n <= 12).map(Key::F),
+            _ => None,
+        });
+        let mut chord = key.map(|key| Chord { ctrl: false, alt: false, shift: false, key });
+        for name in parts {
+            let modifier = chord.as_mut().and_then(|c| match name {
+                "ctrl" => Some(&mut c.ctrl),
+                "alt" => Some(&mut c.alt),
+                "shift" => Some(&mut c.shift),
+                _ => None,
+            });
+            match modifier {
+                Some(down) if !*down => *down = true,
+                _ => chord = None,
+            }
+        }
+        chord.map(Self).ok_or_else(|| format!("\"{text}\" is not a key such as alt+m, f10 or ctrl+shift+1"))
+    }
+}
+
+#[derive(Clone, Copy, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Sizes {
     #[serde(deserialize_with = "within::<_, 8, 100>")]
     pub buttons: f32,
@@ -78,6 +120,7 @@ pub struct Places {
     pub zoom_in: Option<Place>,
     pub zoom_out: Option<Place>,
     pub lock: Option<Place>,
+    pub full: Option<Place>,
     pub position: Option<Place>,
 }
 
@@ -144,6 +187,7 @@ pub struct Colours {
     pub gold: Colour,
     pub arrow: Colour,
     pub text: Colour,
+    pub panel: Colour,
 }
 
 /// Red, green, blue, alpha.
@@ -169,6 +213,15 @@ impl Colour {
     }
 }
 
+impl Colours {
+    /// The lines of the maps' grid: the maps multiply the paper with #d9d0bb.
+    pub fn grid(&self) -> Argb {
+        let Colour([r, g, b, a]) = self.paper;
+        let by = |c: u8, line: u16| (u16::from(c) * line / 255) as u8;
+        Colour([by(r, 0xD9), by(g, 0xD0), by(b, 0xBB), a]).premultiplied()
+    }
+}
+
 impl Skin {
     /// An error is one line for the chat and names the line of the file.
     pub fn parse(text: &str) -> Result<Self, String> {
@@ -188,6 +241,9 @@ impl Skin {
             ("gold", c.gold),
             ("arrow", c.arrow),
             ("text", c.text),
+            ("panel", c.panel),
+            // For pictures that the core colours itself.
+            ("white", Colour([0xFF; 4])),
         ];
         let mut css = String::new();
         for (name, Colour([r, g, b, a])) in all {
@@ -223,10 +279,12 @@ mod tests {
         assert!(skin.css().contains(".fill-ink{fill:#33261b;fill-opacity:1}"), "{}", skin.css());
         // Whatever class an icon uses must be one the skin gives a colour, or it would come out black.
         for file in std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/icons")).unwrap() {
-            let svg = std::fs::read_to_string(file.unwrap().path()).unwrap();
+            let file = file.unwrap().path();
+            let svg = std::fs::read_to_string(&file).unwrap();
             let classes: Vec<_> =
                 svg.split("class=\"").skip(1).flat_map(|s| s.split('"').next().unwrap().split(' ')).collect();
-            assert!(!classes.is_empty());
+            // White: the lines take their colour from the map.
+            assert!(!classes.is_empty() || file.ends_with("label-line.svg"));
             for class in classes {
                 assert!(skin.css().contains(&format!(".{class}{{")), "{class}");
             }
@@ -250,6 +308,10 @@ mod tests {
             ("lock =", "lock = \"rim\"", "lock =", "rim"),
             ("start =", "start = 100", "[zoom]", "start"),
             ("start =", "start = nan", "[zoom]", "start"),
+            ("open =", "open = \"alt+mm\"", "open =", "alt+mm"),
+            ("open =", "open = \"alt+escape\"", "open =", "key"),
+            ("open =", "open = \"\"", "open =", "key"),
+            ("open =", "open = 5", "open =", "string"),
             ("ink =", "ink = \"#33261\"", "ink =", "#33261"),
             ("ink =", "ink = \"#+3261b\"", "ink =", "colour"),
         ] {
@@ -260,6 +322,19 @@ mod tests {
             let e = Skin::parse(&bad).unwrap_err();
             assert!(e.starts_with(&format!("skin.toml, line {line}: ")) && e.contains(says), "{new}: {e}");
             assert!(!e.contains('\n'), "{e}");
+        }
+    }
+
+    #[test]
+    fn keys_by_name() {
+        let key = |s: &str| Keys::try_from(s.to_string()).ok().map(|k| (k.0.ctrl, k.0.alt, k.0.shift, k.0.key));
+        assert_eq!(key("alt+m"), Some((false, true, false, Key::Letter(b'M'))));
+        assert_eq!(key("Shift + Ctrl + F12"), Some((true, false, true, Key::F(12))));
+        assert_eq!(key("0"), Some((false, false, false, Key::Letter(b'0'))));
+        for wrong in
+            ["f0", "f13", "f+1", "f01", "alt", "alt+", "+m", "alt+alt+m", "win+m", "m+alt", "\u{e4}", "ctrl+f999"]
+        {
+            assert_eq!(key(wrong), None, "{wrong}");
         }
     }
 

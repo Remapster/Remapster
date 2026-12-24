@@ -15,6 +15,7 @@ import shapely
 from shapely.geometry import Point, shape
 
 from tools.gatherers import report
+from tools.gatherers.cli import zone_name
 from tools.gatherers.maps import ZONES_DIR as OLD_ZONES
 from tools.gatherers.maps import box_transform, load_lenient
 from tools.mapgen import zonefile
@@ -24,6 +25,7 @@ MATCHED, PAIRED = 40, 250     # px: what the gatherers' report calls `matched`, 
 PX = 4                        # pixels of a 2048 picture in a map unit
 UNITS = 512
 NEAR = 24 / PX                # a marker stands on a floor that is this near
+BESIDE = 32                   # an exit is at most one grid cell from the floor: old icons stand at the end of the drawn way
 TRAVEL = ('homepoint', 'survival_guide', 'waypoint', 'protowaypoint')     # they stand where a player stands
 
 
@@ -108,6 +110,7 @@ class Atlas:
     """The old and the new maps of all zones, and each old marker on its new map."""
 
     def __init__(self, repo='.'):
+        self.repo = repo
         self.old = {int(n): load_lenient(p) for p in glob.glob(os.path.join(repo, OLD_ZONES, '*.json'))
                     if (n := os.path.basename(p)[:-5]).isdigit()}
         self.zones, self.maps = {}, {}
@@ -127,6 +130,10 @@ class Atlas:
             if left := self.unlinked(zone):
                 self.notes['zones with old floors that no new map answers to'].append(
                     f'zone {zone}: {len(left)} floors with {sum(left.values())} markers: ' + ', '.join(f'{n} ({k})' for n, k in left.items()))
+
+    def name(self, zone):
+        """The zone's name: zone.json's, else what the comments of the old addon's files call it. None: nobody has one."""
+        return self.zones.get(zone, {}).get('name') or zone_name(self.repo, zone) or None
 
     def _check(self):
         """The links hold together: what the rules take for granted."""
@@ -263,15 +270,16 @@ class Atlas:
         ways = [(p, self.target(m.zone, p.floor, p.doc)) for p in ways]
         floor = m.entry.get('remapster')
         named = [(a['id'], a['link']['zone'], *(v / PX for v in a['anchor']['map'])) for a in labels if a.get('link')]
-        near = sorted(('world' in p.doc, math.dist((x, y), (p.x, p.y)), i, k) for i, (_, zone, x, y) in enumerate(named)
-                      for k, (p, _) in enumerate(ways) if p.doc['zone'] == zone and report.family(p.doc['marker']) == 'zone')
-        pairs = {}                              # {label: its marker}: hand-placed before generated, the nearest first
+        near = sorted(('world' in p.doc, p.doc['marker'] == 'ferry', math.dist((x, y), (p.x, p.y)), i, k)
+                      for i, (_, zone, x, y) in enumerate(named) for k, (p, _) in enumerate(ways)
+                      if p.doc['zone'] == zone and report.family(p.doc['marker']) in ('zone', 'ferry'))
+        pairs = {}                              # {label: its marker}: hand-placed before generated, ways to walk before ferries, the nearest first
         for *_, i, k in near:
             if i not in pairs and k not in pairs.values():
                 pairs[i] = k
         leads = {i: ways[pairs[i]][1] if i in pairs else self.target(m.zone, floor, {'zone': named[i][1]}) for i in range(len(named))}
         # mapgen gives exits that are near each other and lead to the same place one label
-        covered = set(pairs.values()) | {k for _, d, i, k in near if d <= PAIRED / PX and leads[i] == ways[k][1]}
+        covered = set(pairs.values()) | {k for *_, d, i, k in near if d <= PAIRED / PX and leads[i] == ways[k][1]}
         # a label can stand far from its zone line, at the end of the road: its id still names the line, as `ref` does
         ids = {label for label, *_ in named}
         covered |= {k for k, (p, _) in enumerate(ways) if f'exit.zone_line:{p.doc.get("ref", "").split("->")[0]}' in ids}
@@ -279,8 +287,16 @@ class Atlas:
         for i, (label, zone, x, y) in enumerate(named):
             kind = ways[pairs[i]][0].doc['marker'] if i in pairs else 'zone'
             out.append({'label': shown.get(label), 'kind': None if label in shown else kind, 'x': x, 'y': y, 'zone': zone, 'map': leads[i]})
-        out += [{'label': None, 'kind': p.doc['marker'], 'x': p.x, 'y': p.y, 'zone': p.doc['zone'], 'map': to}
-                for k, (p, to) in enumerate(ways) if k not in covered]
+        for k, (p, to) in enumerate(ways):
+            if k in covered:
+                continue
+            what = f'{m.key}: {p.doc["marker"]} to zone {p.doc["zone"]} at {p.x:.0f}, {p.y:.0f}'
+            if m.frame and (off := m.floor().distance(Point(p.x, p.y))) > BESIDE:
+                self.notes['exits left out, as they are not beside the drawn floor'].append(f'{what}, {off:.0f} units off')
+                continue
+            if any(zone == p.doc['zone'] for _, zone, *_ in named):
+                self.notes['icons of another way to a zone that a label leads to'].append(what)
+            out.append({'label': None, 'kind': p.doc['marker'], 'x': p.x, 'y': p.y, 'zone': p.doc['zone'], 'map': to})
         return out
 
     # ---- the common frame -----------------------------------------------------------------------------------------

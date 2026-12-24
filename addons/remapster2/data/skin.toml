@@ -15,6 +15,10 @@ min = 0.71
 max = 16
 start = 2               # at 1080 this is also the sharpest: one pixel of a tile for each of the screen
 
+[full]
+open = "alt+m"          # the key that opens and closes the full map: a letter, a digit or f1 to f12, and before it any of ctrl+,
+                        # alt+ and shift+. Without this line only the button and the command open it
+
 [sizes]
 buttons = 30
 arrow = 30
@@ -27,6 +31,7 @@ text = 14
 zoom-in = 315
 zoom-out = 45
 lock = 135
+full = 225
 position = 180
 
 # "#rrggbb", or "#rrggbbaa" to let the game shine through. The icons take them by class: fill-ink, stroke-gold and so on.
@@ -37,3 +42,4 @@ ink = "#33261b"
 gold = "#dcb372"
 arrow = "#f0a63c"
 text = "#f4e3bd"
+panel = "#2b221a"       # the window of the full map

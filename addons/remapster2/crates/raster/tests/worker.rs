@@ -1,6 +1,7 @@
 //! The worker as the addon uses it, with a small map pack made here.
 use rm_core::{
     draw::Pixels,
+    pack::MapData,
     work::{Art, ArtRequest, Done, MapId, Place, TILE, TileKey, Wanted},
 };
 use rm_raster::{Folders, Worker};
@@ -42,7 +43,8 @@ impl Pack {
         let maps: Vec<String> = (0..files.len())
             .map(|i| format!(r#""{i}":{{"file":"1-{i}","name":null,"scale":0.4,"off_x":0,"off_y":0}}"#))
             .collect();
-        let index = format!(r#"{{"format":1,"zones":{{"1":{{"type":"city","maps":{{{}}}}}}}}}"#, maps.join(","));
+        let index =
+            format!(r#"{{"format":2,"names":{{}},"zones":{{"1":{{"type":"city","maps":{{{}}}}}}}}}"#, maps.join(","));
         fs::write(folder.join("index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
         let pack = Self(folder);
         for (i, file) in files.iter().enumerate() {
@@ -60,7 +62,7 @@ impl Pack {
         let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
         let mut worker = Worker::new(Folders { maps: self.0.clone(), data });
         let Some(Done::Index(index)) = step(&mut worker, &Wanted::default()) else { panic!("the index comes first") };
-        assert_eq!(index.format, 1);
+        assert_eq!(index.format, 2);
         worker
     }
 }
@@ -137,11 +139,33 @@ fn a_map_without_wanted_tiles_is_checked_too() {
 #[test]
 fn a_missing_or_newer_index_has_format_0() {
     let pack = Pack::new("index", &[]);
-    for index in [&b""[..], &compress_to_vec(&br#"{"format":2,"zones":{}}"#[..], Fastest)] {
+    for index in [&b""[..], &compress_to_vec(&br#"{"format":3,"names":{},"zones":{}}"#[..], Fastest)] {
         fs::write(pack.0.join("index.json.zst"), index).unwrap();
         let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new() });
         assert!(matches!(step(&mut worker, &Wanted::default()), Some(Done::Index(i)) if i.format == 0));
         assert!(step(&mut worker, &Wanted::default()).is_none());
+    }
+}
+
+#[test]
+fn a_box_that_makes_no_sense_is_left_out_and_the_map_stays() {
+    let read = |bounds: &str| {
+        let pack = Pack::new("box", &[]);
+        let map = format!(r#"{{ "file": "a", "name": null, "scale": 1, "off_x": 0, "off_y": 0{bounds} }}"#);
+        let index = format!(
+            r#"{{ "format": 2, "names": {{}}, "zones": {{ "9": {{ "type": "city", "maps": {{ "0": {map} }} }} }} }}"#
+        );
+        fs::write(pack.0.join("index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
+        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new() });
+        let Some(Done::Index(index)) = step(&mut worker, &Wanted::default()) else { panic!("no index") };
+        index.zones[&9].maps[&0].drawn
+    };
+    assert_eq!(read(r#", "box": [0, 12.5, 512, 300]"#), Some([0.0, 12.5, 512.0, 300.0]));
+    assert_eq!(read(""), None);
+    for bad in
+        ["[-1, 0, 9, 9]", "[0, 0, 513, 9]", "[9, 0, 9, 9]", "[0, 9, 9, 3]", "[0, 0, 9, 1e99]", "[-1e99, 0, 9, 9]"]
+    {
+        assert_eq!(read(&format!(r#", "box": {bad}"#)), None, "{bad}");
     }
 }
 
@@ -162,13 +186,7 @@ fn a_tile_has_the_right_place_colours_and_borders() {
 fn damaged_files_are_no_maps_and_the_thread_goes_on() {
     let whole = compress_to_vec(svg().as_bytes(), Fastest);
     let pack = Pack::new("damage", &[&whole, &whole]);
-    let mut seed = 0x9E37_79B9_u32;
-    let mut random = move |below: usize| {
-        seed ^= seed << 13;
-        seed ^= seed >> 17;
-        seed ^= seed << 5;
-        seed as usize % below
-    };
+    let mut random = random();
     let (mut refused, mut drawn) = (0, 0);
     for n in 0..400 {
         let file = if n % 2 == 0 {
@@ -197,6 +215,16 @@ fn damaged_files_are_no_maps_and_the_thread_goes_on() {
     assert!(refused >= 200 && drawn > 0, "{refused} refused, {drawn} drawn");
 }
 
+fn random() -> impl FnMut(usize) -> usize {
+    let mut seed = 0x9E37_79B9_u32;
+    move |below: usize| {
+        seed ^= seed << 13;
+        seed ^= seed >> 17;
+        seed ^= seed << 5;
+        seed as usize % below
+    }
+}
+
 fn damage(file: &mut Vec<u8>, random: &mut impl FnMut(usize) -> usize) {
     if random(4) == 0 {
         file.truncate(random(file.len()));
@@ -206,6 +234,150 @@ fn damage(file: &mut Vec<u8>, random: &mut impl FnMut(usize) -> usize) {
         let i = random(file.len());
         file[i] ^= 1 << random(8);
     }
+}
+
+/// One label and its leader, one exit, one marker.
+const LABELS: &str = r##"{"format":2,"labels":[{"id":"a","class":"rm-mt-exit","anchor":"end","rotate":0.0,"opacity":1.0,
+    "on_tint":false,"style":{"font-size":"10.5px"},"lines":[{"text":"There","x":163.4,"y":360.24}],"priority":6}],
+    "leaders":[{"label":"a","points":[[10,20],[30.5,40]],"colour":"#6e4523","opacity":1.0,"width":0.5,
+    "start":{"r":0.6,"colour":"#6e4523","opacity":1.0}}],
+    "exits":[{"label":"a","kind":null,"x":160,"y":350,"zone":2,"map":null}],"markers":[{"kind":"inn","x":9,"y":9}]}"##;
+
+fn data(done: Option<Done>, of: MapId) -> Arc<MapData> {
+    match done {
+        Some(Done::Data(map, data)) if map == of => data,
+        other => panic!("no data of {of:?}: {other:?}"),
+    }
+}
+
+#[test]
+fn data_is_sent_once_and_bad_data_is_empty() {
+    let pack = Pack::new("data", &[b"", b""]);
+    let write = |map: usize, text: &str| {
+        fs::write(pack.0.join(format!("1-{map}.json.zst")), compress_to_vec(text.as_bytes(), Fastest)).unwrap();
+    };
+    write(0, LABELS);
+    let mut worker = pack.worker();
+    let want = |map| Wanted { data: map, ..Default::default() };
+    let good = data(step(&mut worker, &want(Some(MAP))), MAP);
+    assert_eq!((good.labels[0].lines[0].x, good.leaders[0].points[1], good.exits[0].zone), (163.4, [30.5, 40.0], 2));
+    assert!(step(&mut worker, &want(Some(MAP))).is_none(), "it is on its way");
+    // The other map has no file, and a third is not in the index.
+    for map in [OTHER, MapId { zone: 7, map: 7 }] {
+        assert_eq!(*data(step(&mut worker, &want(Some(map))), map), MapData::default());
+        assert!(step(&mut worker, &want(Some(map))).is_none());
+    }
+    // Wanted again: after another one, and after none.
+    assert_eq!(data(step(&mut worker, &want(Some(MAP))), MAP), good);
+    assert!(step(&mut worker, &want(None)).is_none());
+    assert_eq!(data(step(&mut worker, &want(Some(MAP))), MAP), good);
+
+    let long = format!("\"{}\"", "x".repeat(301));
+    let many = format!("\"exits\":[{}", r#"{"label":null,"kind":null,"x":1,"y":1,"zone":2,"map":null},"#.repeat(200));
+    for (from, to) in [
+        ("163.4", "1e39"),
+        ("163.4", "-1e39"),
+        ("163.4", "2000"),
+        ("360.24", "1e999"),
+        ("30.5", "-3000"),
+        ("160", "1e30"),
+        ("\"x\":9", "\"x\":1e38"),
+        ("\"rotate\":0.0", "\"rotate\":1e39"),
+        ("\"opacity\":1.0,\n    \"on", "\"opacity\":-1,\n    \"on"),
+        ("\"width\":0.5", "\"width\":1e9"),
+        ("\"r\":0.6", "\"r\":1e9"),
+        ("\"There\"", &long),
+        ("\"10.5px\"", &long),
+        ("\"exits\":[", &many),
+        ("\"format\":2", "\"format\":1"),
+    ] {
+        assert!(LABELS.contains(from), "{from}");
+        write(1, &LABELS.replacen(from, to, 1));
+        let mut worker = pack.worker();
+        assert_eq!(*data(step(&mut worker, &want(Some(OTHER))), OTHER), MapData::default(), "{from} as {to}");
+        // The thread goes on.
+        assert_eq!(data(step(&mut worker, &want(Some(MAP))), MAP), good);
+    }
+}
+
+#[test]
+fn damaged_data_is_empty_or_sound() {
+    let pack = Pack::new("damaged-data", &[b""]);
+    let mut random = random();
+    let (mut empty, mut sound) = (0, 0);
+    for n in 0..2000 {
+        let mut file = LABELS.as_bytes().to_vec();
+        // The text before it was packed, or the packed file.
+        if n % 2 == 0 {
+            damage(&mut file, &mut random);
+        }
+        let mut file = compress_to_vec(&file[..], Fastest);
+        if n % 2 == 1 {
+            damage(&mut file, &mut random);
+        }
+        fs::write(pack.0.join("1-0.json.zst"), file).unwrap();
+        let got = data(step(&mut pack.worker(), &Wanted { data: Some(MAP), ..Default::default() }), MAP);
+        let far = |v: f32| !v.is_finite() || v.abs() > 1024.0;
+        assert!(!got.labels.iter().flat_map(|l| &l.lines).any(|l| far(l.x) || far(l.y)), "{got:?}");
+        assert!(!got.leaders.iter().flat_map(|l| &l.points).flatten().any(|v| far(*v)), "{got:?}");
+        assert!(!got.exits.iter().any(|e| far(e.x) || far(e.y)), "{got:?}");
+        *(if *got == MapData::default() { &mut empty } else { &mut sound }) += 1;
+    }
+    assert!(empty >= 1000 && sound > 0, "{empty} empty, {sound} sound");
+}
+
+/// After the data and the first look at the map, before what makes it sharper.
+#[test]
+fn names_come_right_after_the_coarsest_tile() {
+    let pack = Pack::new("order", &[&compress_to_vec(svg().as_bytes(), Fastest)]);
+    let mut worker = pack.worker();
+    let names = |version| Arc::new(ArtRequest { version, items: vec![text("There", 20.0, "")], ..Default::default() });
+    let tiles = [key(MAP, 0, 0, 0), key(MAP, 2, 1, 1), key(MAP, 2, 2, 1)];
+    let mut want = Wanted { data: Some(MAP), labels: names(1), ..wanted(&tiles, 0) };
+    data(step(&mut worker, &want), MAP);
+    assert_eq!(tile(step(&mut worker, &want)).0, tiles[0]);
+    let labels = |done| match done {
+        Some(Done::Labels { version, sheet, places }) => {
+            (version, sheet.w > 1 && places.len() == 1 && places[0].w > 20)
+        }
+        other => panic!("no labels: {other:?}"),
+    };
+    assert_eq!(labels(step(&mut worker, &want)), (1, true));
+    assert_eq!(tile(step(&mut worker, &want)).0, tiles[1]);
+    // Another map's names, then none, then without any tile.
+    want.labels = names(2);
+    assert_eq!(labels(step(&mut worker, &want)), (2, true));
+    want.labels = Arc::default();
+    assert_eq!(tile(step(&mut worker, &want)).0, tiles[2]);
+    assert!(step(&mut worker, &want).is_none(), "version 0 asks for nothing");
+    assert_eq!(
+        labels(step(&mut worker, &Wanted { labels: names(3), data: Some(MAP), ..Default::default() })),
+        (3, true)
+    );
+}
+
+/// Most of it has room, and what has none is at the end of the request.
+#[test]
+fn a_sheet_that_is_full_leaves_out_the_last_ones() {
+    let pack = Pack::new("full", &[]);
+    let mut worker = pack.worker();
+    // Large and small ones by turns, so that a sheet filled by size alone would leave out others.
+    let items: Vec<_> =
+        (0..400).map(|i| text("Southern San d'Oria", if i % 3 == 0 { 90.0 } else { 40.0 }, "")).collect();
+    let few = ArtRequest { version: 1, items: items[..12].to_vec(), ..Default::default() };
+    let many = ArtRequest { version: 2, items, ..Default::default() };
+    let mut draw = |request| match step(&mut worker, &Wanted { labels: Arc::new(request), ..Default::default() }) {
+        Some(Done::Labels { sheet, places, .. }) => (sheet, places),
+        other => panic!("no labels: {other:?}"),
+    };
+    let (sheet, places) = draw(few);
+    assert!(sheet.h < 2048 && places.iter().all(|p| p.w > 0));
+    let (sheet, places) = draw(many);
+    assert_eq!((sheet.w, sheet.h, places.len()), (2048, 2048, 400));
+    let drawn = places.iter().position(|p| p.w == 0).unwrap();
+    assert!(places[drawn..].iter().all(|p| *p == Place::default()));
+    let used: u32 = places.iter().map(|p| p.w * p.h).sum();
+    assert!(used > 2048 * 2048 / 2, "{drawn} of 400 cover {used} pixels");
 }
 
 fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<Place>, Pixels, Pixels) {

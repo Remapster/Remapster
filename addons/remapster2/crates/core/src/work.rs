@@ -47,7 +47,8 @@ pub struct ArtRequest {
 }
 
 /// Where item `n` of the request is on the sheet, in pixels. Width and height 0: there is nothing to see, such as a space, or
-/// it could not be drawn.
+/// it could not be drawn, or the largest sheet has no room for it: then the last items of the request are missing, which have an
+/// advance of 0 too.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Place {
     pub x: u32,
@@ -65,8 +66,14 @@ pub struct Place {
 #[derive(Clone, Debug, Default)]
 pub struct Wanted {
     pub art: Arc<ArtRequest>,
-    /// Load this map's data. `None`: none needed.
+    /// The names of the map that the full map shows; also drawn on a sheet. Its mask and frame are empty. Version 0 asks for
+    /// nothing.
+    pub labels: Arc<ArtRequest>,
+    /// Find out whether this map can be drawn. `None`: none needed.
     pub map: Option<MapId>,
+    /// Send this map's data. `None`: none needed, or it is there. The thread sends it once and then not again until another map
+    /// or none was wanted, so the core keeps the last one that came, even when it shows another map by then.
+    pub data: Option<MapId>,
     /// Most important first. What is not here any more is not wanted any more.
     pub tiles: Vec<TileKey>,
     /// How many `Done::Tile` the core has taken in since it began. A tile that is listed here but was sent after that number is
@@ -86,6 +93,13 @@ pub enum Done {
         mask: Pixels,
         frame: Pixels,
     },
+    Labels {
+        version: u32,
+        sheet: Pixels,
+        places: Vec<Place>,
+    },
+    /// Empty when the file is missing or damaged: the map can still be shown.
+    Data(MapId, Arc<pack::MapData>),
     Tile {
         key: TileKey,
         pixels: Pixels,

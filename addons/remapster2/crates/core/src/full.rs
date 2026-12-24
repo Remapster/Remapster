@@ -1,0 +1,428 @@
+//! The state of the full map: open or not, what it shows and the way there, and what the mouse holds. It draws nothing.
+use crate::{
+    input,
+    pack::{Bounds, UNITS},
+    skin,
+    state::Hold,
+    view::{self, View, Zoom},
+    window::Window,
+    work::MapId,
+};
+use std::collections::VecDeque;
+
+/// Pixels per map unit on a screen 1080 high, at the most.
+const CLOSEST: f32 = 16.0;
+/// The same for a map that opens: a tiny one does not fill the window.
+const OPENING: f32 = 4.0;
+/// How far a dragged map can be pulled past the window's edge, as a share of the window's shorter side.
+const SLACK: f32 = 0.15;
+/// What is kept free beside what is drawn, and above and below it, as shares of the same side. The names have one size at every
+/// zoom and start inside. With more than `SLACK` the map would jump when it is taken hold of.
+const ROOM: [f32; 2] = [SLACK, 0.06];
+/// A press that moves less than this many pixels, on a screen 1080 high, does not drag the map.
+const STILL: f32 = 3.0;
+/// Steps back that are remembered.
+const HISTORY: usize = 32;
+/// How long "No map yet" stays after a click, in seconds, and how much of that it takes to fade.
+const SAID: f32 = 2.5;
+const FADE: f32 = 0.4;
+
+const MIDDLE: [f32; 2] = [UNITS / 2.0; 2];
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Look {
+    /// At the player, on whichever map that is.
+    Player,
+    /// At a place of a map, in map units.
+    Place(MapId, [f32; 2]),
+}
+
+/// What the left button holds.
+#[derive(Clone, Copy, Debug)]
+struct Held {
+    hold: Hold,
+    /// The snapshot from before the press: where it says the mouse is does not count.
+    before: u32,
+    from: [f32; 2],
+    moved: bool,
+    /// Where it looked, for a press that turns out to be only a click.
+    looked: Look,
+    /// Zoom: how far from the knob's middle it was taken.
+    off: f32,
+}
+
+/// Where it looked before.
+#[derive(Clone, Copy, Debug)]
+struct Step {
+    look: Look,
+    zoom: f32,
+    opened: Option<MapId>,
+}
+
+/// This place of the map stays at this place of the screen.
+#[derive(Clone, Copy, Debug)]
+struct Fixed {
+    units: [f32; 2],
+    screen: [f32; 2],
+}
+
+/// The player, for one frame. `None` for a place that is not known.
+pub type Player = Option<(MapId, Option<[f32; 2]>)>;
+
+/// The mouse, and the number of the snapshot that says so.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Pointer {
+    pub at: Option<[f32; 2]>,
+    pub number: u32,
+}
+
+#[derive(Debug)]
+pub struct Full {
+    open: bool,
+    pinned: bool,
+    look: Look,
+    zoom: Zoom,
+    /// The map that the zoom is for. Any other one opens with all that is drawn on it.
+    opened: Option<MapId>,
+    /// Somebody chose the zoom: it stays when the player takes the stairs.
+    chosen: bool,
+    /// The last one is the newest.
+    history: VecDeque<Step>,
+    held: Option<Held>,
+    fixed: Option<Fixed>,
+    /// On the way back to the player.
+    joining: bool,
+    /// Seconds for which "No map yet" still shows.
+    said: f32,
+    /// The last frame: which map, and how it lay on the screen.
+    shown: Option<(MapId, View)>,
+    number: u32,
+}
+
+impl Default for Full {
+    fn default() -> Self {
+        Self {
+            open: false,
+            pinned: false,
+            look: Look::Player,
+            // The first frame sets the limits, and then what the map needs.
+            zoom: Zoom::new(skin::Zoom { min: 1.0, max: 1.0, start: 1.0 }),
+            opened: None,
+            chosen: false,
+            history: VecDeque::new(),
+            held: None,
+            fixed: None,
+            joining: false,
+            said: 0.0,
+            shown: None,
+            number: 0,
+        }
+    }
+}
+
+impl Full {
+    /// Whether it can be seen, with or without one of the game's menus open.
+    pub fn visible(&self, menu_open: bool) -> bool {
+        self.open && (self.pinned || !menu_open)
+    }
+
+    /// For the keys, while it can be seen.
+    pub fn keys(&self) -> input::Full {
+        if self.pinned { input::Full::Pinned } else { input::Full::Open }
+    }
+
+    pub fn pinned(&self) -> bool {
+        self.pinned
+    }
+
+    pub fn holding(&self) -> bool {
+        self.held.is_some()
+    }
+
+    pub fn zoom_share(&self) -> f32 {
+        self.zoom.share()
+    }
+
+    pub fn can_go_back(&self) -> bool {
+        !self.history.is_empty()
+    }
+
+    /// False while `centre` would change nothing.
+    pub fn can_centre(&self) -> bool {
+        self.look != Look::Player || self.can_go_back()
+    }
+
+    /// How strongly "No map yet" shows, 0 to 1.
+    pub fn message(&self) -> f32 {
+        (self.said / FADE).min(1.0)
+    }
+
+    /// Always opens the same way: the player's map, all that is drawn on it, not pinned.
+    pub fn toggle(&mut self) {
+        let open = !self.open;
+        self.close();
+        self.open = open;
+    }
+
+    pub fn close(&mut self) {
+        *self = Self::default();
+    }
+
+    pub fn toggle_pin(&mut self) {
+        self.pinned = self.open && !self.pinned;
+    }
+
+    /// It cannot be seen now. A press that is still on it ends here, as its release may never come.
+    pub fn hide(&mut self) {
+        self.release();
+        self.shown = None;
+    }
+
+    pub fn centre(&mut self) {
+        self.release();
+        self.history.clear();
+        self.chosen = false;
+        self.follow();
+    }
+
+    /// Glides to the player when the map stays the same one; `frame` knows.
+    fn follow(&mut self) {
+        (self.look, self.fixed, self.joining) = (Look::Player, None, true);
+    }
+
+    /// Shows a map, all that is drawn on it; `None` when there is no such map yet. `home` is the player's.
+    pub fn go(&mut self, map: Option<MapId>, home: Option<MapId>) {
+        if !self.open {
+            return;
+        }
+        let Some(map) = map else {
+            self.said = SAID;
+            return;
+        };
+        if self.shown.is_some_and(|(shown, _)| shown == map) {
+            return;
+        }
+        self.release();
+        if self.history.len() == HISTORY {
+            self.history.pop_front();
+        }
+        self.history.push_back(self.step());
+        // `frame` finds the place, as it does for every map that opens.
+        self.look = if Some(map) == home { Look::Player } else { Look::Place(map, MIDDLE) };
+        (self.fixed, self.joining, self.said, self.chosen) = (None, false, 0.0, false);
+    }
+
+    pub fn back(&mut self) {
+        self.release();
+        if let Some(before) = self.history.pop_back() {
+            self.step_back(before);
+        }
+    }
+
+    fn step(&self) -> Step {
+        Step { look: self.look, zoom: self.zoom.now(), opened: self.opened }
+    }
+
+    fn step_back(&mut self, to: Step) {
+        (self.look, self.opened, self.chosen) = (to.look, to.opened, false);
+        (self.fixed, self.joining, self.said) = (None, false, 0.0);
+        self.zoom.jump(to.zoom);
+    }
+
+    /// One step, about the middle of the window.
+    pub fn zoom(&mut self, closer: bool) {
+        self.fixed = self.fixed.filter(|_| self.holding());
+        self.chosen = true;
+        self.zoom.step(closer);
+    }
+
+    /// One step, about this place of the screen. So it does not follow the player any more, whose place would be the middle.
+    pub fn zoom_at(&mut self, closer: bool, at: [f32; 2]) {
+        let before = self.zoom.target();
+        self.chosen = true;
+        self.zoom.step(closer);
+        if self.zoom.target() != before && !self.holding() && finite(at) {
+            self.fix(at);
+        }
+    }
+
+    fn fix(&mut self, screen: [f32; 2]) {
+        if let Some((map, view)) = self.shown {
+            self.look = Look::Place(map, view.at);
+            self.fixed = Some(Fixed { units: view.units(screen), screen });
+            self.joining = false;
+        }
+    }
+
+    pub fn hold(&mut self, hold: Hold, at: [f32; 2], window: &Window) {
+        self.release();
+        if self.shown.is_none() || !finite(at) {
+            return;
+        }
+        let looked = self.look;
+        let off = at[0] - window.knob(self.zoom.share())[0];
+        // Anywhere else on its line the knob comes to the mouse.
+        let off = if off.abs() < window.knob_size() / 2.0 { off } else { 0.0 };
+        self.held = Some(Held { hold, before: self.number, from: at, moved: false, looked, off });
+        match hold {
+            Hold::Map => self.fix(at),
+            Hold::Zoom => {
+                self.fixed = None;
+                self.drag(at, window);
+            }
+        }
+    }
+
+    pub fn drop(&mut self, at: [f32; 2], window: &Window) {
+        self.drag(at, window);
+        self.release();
+    }
+
+    /// The mouse is here, with the button down.
+    fn drag(&mut self, at: [f32; 2], window: &Window) {
+        let Some(held) = self.held.as_mut().filter(|_| finite(at)) else { return };
+        let still = STILL * window.scale;
+        held.moved |= (at[0] - held.from[0]).abs().max((at[1] - held.from[1]).abs()) >= still;
+        match held.hold {
+            Hold::Map => {
+                if let Some(fixed) = &mut self.fixed {
+                    fixed.screen = at;
+                }
+            }
+            Hold::Zoom => {
+                self.chosen = true;
+                self.zoom.jump_to_share(window.share(at[0] - held.off));
+            }
+        }
+    }
+
+    /// Nothing is held any more. What was only a click on the map lets it go on following the player.
+    fn release(&mut self) {
+        if let Some(held) = self.held.take()
+            && held.hold == Hold::Map
+            && !held.moved
+            && held.looked == Look::Player
+        {
+            self.follow();
+        }
+    }
+
+    /// Which map to show and where it lies on the screen; `None` when the player's own cannot be shown. `there` has what is
+    /// drawn on a map, or `None` when it cannot be shown.
+    pub fn frame(
+        &mut self,
+        seconds: f32,
+        window: &Window,
+        player: Player,
+        pointer: Pointer,
+        there: impl Fn(MapId) -> Option<Bounds>,
+    ) -> Option<(MapId, View)> {
+        self.said = (self.said - seconds).max(0.0);
+        // Damaged, which shows only when somebody tries to draw it: as if nobody had ever gone there.
+        while let Look::Place(map, _) = self.look
+            && there(map).is_none()
+        {
+            self.release();
+            let before = self.history.pop_back();
+            self.step_back(before.unwrap_or(Step { look: Look::Player, ..self.step() }));
+            self.said = SAID;
+        }
+
+        let [w, h] = [window.map.w, window.map.h];
+        let fit = w.min(h) / (UNITS * window.scale);
+        self.zoom.limit(fit, CLOSEST.max(fit));
+        self.number = pointer.number;
+        if let (Some(at), Some(held)) = (pointer.at, self.held)
+            && pointer.number != held.before
+        {
+            self.drag(at, window);
+        }
+
+        let before = self.shown.take();
+        let map = match self.look {
+            Look::Player => player.map(|(map, _)| map),
+            Look::Place(map, _) => Some(map),
+        };
+        let Some((map, drawn)) = map.and_then(|map| Some((map, there(map)?))) else {
+            self.held = None;
+            return None;
+        };
+        let opens = self.opened.replace(map) != Some(map);
+        if opens && !self.chosen {
+            self.zoom.jump(opening(window, drawn));
+        }
+        let zoom = self.zoom.after(seconds) * window.scale;
+        let last = before.filter(|(shown, _)| *shown == map).map(|(_, view)| view.at);
+        let middle = window.map.middle();
+        let at = match self.look {
+            Look::Player => {
+                let to = framed(window, zoom, drawn, player.and_then(|(_, at)| at).or(last));
+                self.joined(last, to, seconds, zoom)
+            }
+            Look::Place(_, at) => {
+                let at = if opens { framed(window, zoom, drawn, None) } else { at };
+                let at = match self.fixed {
+                    Some(f) => [0, 1].map(|i| f.units[i] - (f.screen[i] - middle[i]) / zoom),
+                    None => at,
+                };
+                // A map that is smaller than the window stays inside it, a larger one fills it, both but for the slack.
+                let far = [w, h].map(|side| ((side - UNITS * zoom).abs() / 2.0 + SLACK * w.min(h)) / zoom);
+                let at = [0, 1].map(|i| at[i].clamp(MIDDLE[i] - far[i], MIDDLE[i] + far[i]));
+                self.look = Look::Place(map, at);
+                at
+            }
+        };
+        if !self.holding() && self.zoom.now() == self.zoom.target() {
+            self.fixed = None;
+        }
+        self.shown = Some((map, View::new(at, middle, zoom, 0.0)));
+        self.shown
+    }
+
+    /// Where to look on the way back to the player at `to`.
+    fn joined(&mut self, last: Option<[f32; 2]>, to: [f32; 2], seconds: f32, zoom: f32) -> [f32; 2] {
+        let Some(last) = last.filter(|_| self.joining) else {
+            self.joining = false;
+            return to;
+        };
+        let left = (-view::SPEED * seconds).exp();
+        let at = [0, 1].map(|i| to[i] + (last[i] - to[i]) * left);
+        self.joining = [0, 1].iter().any(|i| (at[*i] - to[*i]).abs() * zoom > 0.5);
+        if self.joining { at } else { to }
+    }
+}
+
+fn room(window: &Window) -> [f32; 2] {
+    ROOM.map(|share| share * window.map.w.min(window.map.h))
+}
+
+/// The zoom at which what is drawn fills the window, with room around it.
+fn opening(window: &Window, [left, top, right, bottom]: Bounds) -> f32 {
+    let [x, y] = room(window);
+    let closest = ((window.map.w - 2.0 * x) / (right - left)).min((window.map.h - 2.0 * y) / (bottom - top));
+    (closest / window.scale).min(OPENING)
+}
+
+/// Where to look to have the player in the window, and of what is drawn as much as it can hold: when that is all, the view
+/// stands still while the player walks.
+fn framed(window: &Window, zoom: f32, drawn: Bounds, player: Option<[f32; 2]>) -> [f32; 2] {
+    let (room, sides) = (room(window), [window.map.w, window.map.h]);
+    [0, 1].map(|i| {
+        let (side, room) = (sides[i] / zoom, room[i] / zoom);
+        let (start, end) = (drawn[i], drawn[i + 2]);
+        let player = player.map_or((start + end) / 2.0, |at| at[i].clamp(0.0, UNITS));
+        // Beside the floor, where nothing is drawn, the arrow should show too.
+        let (from, to) = (start.min(player), end.max(player));
+        let hidden = (to - from - side).max(0.0);
+        let far = hidden / 2.0 + room.min(hidden);
+        let at = player.clamp((from + to) / 2.0 - far, (from + to) / 2.0 + far);
+        // No more empty space past the sheet's edge than the names need.
+        let (from, to) = ((from - room).min(0.0), (to + room).max(UNITS));
+        let far = (to - from - side).abs() / 2.0;
+        at.clamp((from + to) / 2.0 - far, (from + to) / 2.0 + far)
+    })
+}
+
+fn finite(at: [f32; 2]) -> bool {
+    at.iter().all(|v| v.is_finite())
+}

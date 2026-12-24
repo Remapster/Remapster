@@ -1,8 +1,9 @@
-//! STAND-IN for `rm_core::Core`, `rm_core::input` and `rm_raster::Worker`: a turning test picture from made-up tiles, and one
-//! button. The stand-in game in tests/standin knows this picture.
+//! STAND-IN for `rm_core::Core` and `rm_raster::Worker`: a turning test picture from made-up tiles, one button, and a full map
+//! that is one colour with a mark at the mouse. The stand-in game in tests/standin knows this picture.
 use rm_core::{
     draw::{Argb, Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
-    state::{Action, Snapshot},
+    input::{Area, Button, Full, Hits},
+    state::{Action, Chord, Hold, Key, Snapshot},
     work::{ArtRequest, Done, MapId, TILE, TileKey, Wanted},
 };
 use rm_raster as _;
@@ -12,53 +13,16 @@ const VIEW: Rect = Rect { x: 60.0, y: 60.0, w: 260.0, h: 260.0 };
 /// As large as its picture, so that every pixel shows one of the picture's own.
 const BUTTON: Rect = Rect { x: 400.0, y: 60.0, w: 64.0, h: 64.0 };
 const TILES: u8 = 4;
+/// The full map: over all of the above.
+const FULL: Rect = Rect { x: 40.0, y: 40.0, w: 430.0, h: 430.0 };
+/// It is drawn in this many batches, as many as the tiles of a 4K screen, and then as this many small squares a side in one
+/// batch, more than all names of a map take.
+const FULL_BATCHES: u32 = 104;
+const FULL_SQUARES: u16 = 60;
 
 pub struct Folders {
     pub maps: PathBuf,
     pub data: PathBuf,
-}
-
-#[derive(Clone, Copy, Default)]
-pub struct Hits {
-    button: Option<Rect>,
-}
-#[derive(Clone, Copy)]
-pub struct MouseEvent {
-    pub kind: MouseKind,
-    pub at: [f32; 2],
-}
-#[derive(Clone, Copy, PartialEq)]
-pub enum MouseKind {
-    Move,
-    LeftDown,
-    LeftUp,
-    Wheel(i32),
-    Other,
-}
-pub struct Answer {
-    pub used: bool,
-    pub action: Option<Action>,
-}
-#[derive(Default)]
-pub struct Mouse {
-    pressed: bool,
-}
-impl Mouse {
-    pub fn event(&mut self, hits: &Hits, e: MouseEvent) -> Answer {
-        let on =
-            hits.button.is_some_and(|b| (b.x..b.x + b.w).contains(&e.at[0]) && (b.y..b.y + b.h).contains(&e.at[1]));
-        match e.kind {
-            MouseKind::LeftDown => {
-                self.pressed = on;
-                Answer { used: on, action: None }
-            }
-            MouseKind::LeftUp if std::mem::take(&mut self.pressed) => {
-                Answer { used: true, action: on.then_some(Action::ZoomIn) }
-            }
-            MouseKind::Wheel(n) => Answer { used: on, action: (on && n > 0).then_some(Action::ZoomIn) },
-            _ => Answer { used: false, action: None },
-        }
-    }
 }
 
 pub struct Core {
@@ -69,9 +33,17 @@ pub struct Core {
     pending: VecDeque<Upload>,
     ready: bool,
     shown: bool,
+    visible: bool,
     zoomed: bool,
     turn: bool,
-    hits: Option<bool>,
+    on_top: bool,
+    /// Another number for each request for the full map's picture; it is there or it is not.
+    labels: Arc<ArtRequest>,
+    labels_there: bool,
+    full: Full,
+    held: bool,
+    hits: Hits,
+    told_hits: Hits,
     frames: u32,
 }
 
@@ -89,9 +61,16 @@ impl Core {
             pending: VecDeque::new(),
             ready: false,
             shown: true,
+            visible: false,
             zoomed: false,
             turn: true,
-            hits: None,
+            on_top: false,
+            labels: Arc::default(),
+            labels_there: false,
+            full: Full::Hidden,
+            held: false,
+            hits: Hits::default(),
+            told_hits: Hits::default(),
             frames: 0,
         };
         core.device_lost();
@@ -102,14 +81,45 @@ impl Core {
         self.missing = (0..u32::from(TILES)).map(key).collect();
         self.pending.clear();
         (self.ready, self.changed) = (false, true);
+        self.ask_for_labels();
+    }
+    fn ask_for_labels(&mut self) {
+        self.labels_there = false;
+        if self.full != Full::Hidden {
+            self.labels = Arc::new(ArtRequest { version: self.labels.version + 1, ..Default::default() });
+            self.changed = true;
+        }
+    }
+    pub fn full_key(&self) -> Option<Chord> {
+        Some(Chord { ctrl: false, alt: true, shift: false, key: Key::Letter(b'M') })
+    }
+    fn full_shows(&self, s: &Snapshot) -> bool {
+        let open = self.full == Full::Pinned || (self.full == Full::Open && !s.menu_open);
+        self.ready && self.shown && s.visible && open
+    }
+    pub fn on_top(&self, s: &Snapshot) -> bool {
+        if self.full_shows(s) { !s.menu_open } else { self.on_top }
     }
     pub fn act(&mut self, a: Action) {
+        crate::standin::note_action(a);
         match a {
+            Action::ToggleFull if !(self.visible && self.shown) => {}
+            Action::ToggleFull if self.full == Full::Hidden => {
+                self.full = Full::Open;
+                self.ask_for_labels();
+            }
+            Action::ToggleFull | Action::CloseFull => self.full = Full::Hidden,
+            Action::TogglePin if self.full != Full::Hidden => {
+                self.full = if self.full == Full::Open { Full::Pinned } else { Full::Open };
+            }
+            Action::Hold(..) => self.held = true,
+            Action::Drop(_) => self.held = false,
+            Action::OnTop(on) => self.on_top = on,
             Action::Show(on) => self.shown = on,
             Action::ZoomIn => self.zoomed = true,
             Action::ZoomOut => self.zoomed = false,
             Action::ToggleRotate => self.turn = !self.turn,
-            Action::ToggleLock | Action::OnTop(_) => {}
+            _ => {}
         }
     }
     pub fn done(&mut self, done: Done) {
@@ -118,6 +128,10 @@ impl Core {
                 for (to, pixels) in [(Tex::Sheet, sheet), (Tex::Mask, mask), (Tex::Frame, frame)] {
                     self.pending.push_back(Upload { to, pixels });
                 }
+            }
+            Done::Labels { version, sheet, .. } if version == self.labels.version => {
+                self.pending.push_back(Upload { to: Tex::Labels, pixels: sheet });
+                self.labels_there = true;
             }
             Done::Tile { key, pixels } => {
                 self.received += 1;
@@ -131,31 +145,44 @@ impl Core {
     pub fn wanted(&mut self) -> Option<Wanted> {
         std::mem::take(&mut self.changed).then(|| Wanted {
             art: self.art.clone(),
-            map: None,
+            labels: self.labels.clone(),
             tiles: self.missing.clone(),
             received: self.received,
+            ..Default::default()
         })
     }
-    pub fn hits(&mut self) -> Option<Hits> {
-        self.hits.take().map(|there| Hits { button: there.then_some(BUTTON) })
+    pub fn hits(&mut self, to: &mut Hits) -> bool {
+        let changed = self.hits != self.told_hits;
+        if changed {
+            self.told_hits.clone_from(&self.hits);
+            to.clone_from(&self.hits);
+        }
+        changed
     }
     pub fn frame(&mut self, seconds: f64, _screen: [u32; 2], s: &Snapshot, list: &mut DrawList) {
         list.clear();
-        let was = self.ready && self.shown && s.visible;
+        self.hits.clear();
+        self.visible = s.visible;
         self.ready |= list.uploads.is_empty() && self.pending.is_empty() && self.missing.is_empty();
-        let shows = self.ready && self.shown && s.visible;
-        if shows != was || self.frames == 0 {
-            self.hits = Some(shows);
-        }
         self.frames += 1;
         if self.ready && self.turn && self.frames.is_multiple_of(40) {
             self.missing.push(key(self.frames / 40)); // another tile now and then, as when the player walks
             self.changed = true;
         }
         list.uploads.extend(self.pending.drain(..self.pending.len().min(2)));
+        let shows = self.ready && self.shown && s.visible;
         if !shows {
             return;
         }
+        self.hits.toggles = self.full_shows(s) || !s.menu_open;
+        if self.full_shows(s) {
+            let there = self.labels_there && self.pending.is_empty();
+            self.full_map(if there { Tex::Labels } else { Tex::Sheet }, s.mouse, list);
+            return;
+        }
+        let area = area(BUTTON);
+        self.hits.buttons.push(Button { does: Action::ZoomIn, area });
+        self.hits.ours = Some(area);
         let turn = if self.turn { seconds as f32 * 0.6 } else { 0.0 };
         for n in 0..TILES {
             let (w, h) = (VIEW.w / 2.0, VIEW.h / 2.0);
@@ -165,6 +192,32 @@ impl Core {
         quad(list, Tex::Frame, None, VIEW, 0.0, WHITE);
         quad(list, Tex::Sheet, None, BUTTON, 0.0, if self.zoomed { 0xFFFF_0000 } else { WHITE });
     }
+
+    fn full_map(&mut self, tex: Tex, mouse: Option<[f32; 2]>, list: &mut DrawList) {
+        self.hits.holds.push((Hold::Map, area(FULL)));
+        (self.hits.ours, self.hits.full) = (Some(area(FULL)), self.full);
+        for _ in 0..FULL_BATCHES {
+            quad(list, tex, None, FULL, 0.0, WHITE);
+        }
+        let first = list.vertices.len() as u32;
+        let side = FULL.w / f32::from(FULL_SQUARES);
+        for n in 0..FULL_SQUARES * FULL_SQUARES {
+            let (x, y) = (f32::from(n % FULL_SQUARES), f32::from(n / FULL_SQUARES));
+            quad(list, tex, None, Rect { x: FULL.x + x * side, y: FULL.y + y * side, w: side, h: side }, 0.0, WHITE);
+        }
+        // All of them in one batch.
+        list.batches.truncate(FULL_BATCHES as usize);
+        list.batches.push(Batch { tex, mask: None, first, count: list.vertices.len() as u32 - first });
+        if let Some([x, y]) = mouse.filter(|m| area(FULL).has(*m)) {
+            let color = if self.held { 0xFFFF_0000 } else { WHITE };
+            quad(list, Tex::Sheet, None, Rect { x: x - 6.0, y: y - 6.0, w: 12.0, h: 12.0 }, 0.0, color);
+        }
+    }
+}
+
+fn area(r: Rect) -> Area {
+    let half = [r.w / 2.0, r.h / 2.0];
+    Area { middle: [r.x + half[0], r.y + half[1]], half, round: false }
 }
 
 fn quad(list: &mut DrawList, tex: Tex, mask: Option<Rect>, r: Rect, turn: f32, color: Argb) {
@@ -181,12 +234,13 @@ fn quad(list: &mut DrawList, tex: Tex, mask: Option<Rect>, r: Rect, turn: f32, c
 
 pub struct Worker {
     art: u32,
+    labels: u32,
     sent: u64,
 }
 impl Worker {
     pub fn new(folders: Folders) -> Self {
         let _ = folders.maps;
-        Self { art: 0, sent: 0 }
+        Self { art: 0, labels: 0, sent: 0 }
     }
     pub fn step(&mut self, wanted: &Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done> {
         if wanted.art.version != self.art {
@@ -199,6 +253,13 @@ impl Worker {
                 mask: picture(vec![], 256, |x, y| ((127.0 - far(x, y)).clamp(0.0, 1.0) * 255.0) as u32 * 0x0101_0101),
                 frame: picture(vec![], 256, |x, y| if (122.0..127.0).contains(&far(x, y)) { 0xFF40_2A14 } else { 0 }),
             });
+        }
+        if wanted.labels.version != self.labels {
+            self.labels = wanted.labels.version;
+            let mut sheet = picture(vec![], 1024, |_, _| 0xFF20_60A0);
+            sheet.h = 512; // as large as real ones get
+            sheet.data.truncate(1024 * 512 * 4);
+            return Some(Done::Labels { version: self.labels, sheet, places: vec![] });
         }
         let key = *wanted.tiles.get(usize::try_from(self.sent - wanted.received).ok()?)?;
         self.sent += 1;

@@ -1,5 +1,5 @@
 //! Reading the files of the map pack. They may be damaged in any way, so nothing they claim about themselves is believed.
-use rm_core::pack::{FORMAT, Index};
+use rm_core::pack::{FORMAT, Index, MapData, UNITS};
 use ruzstd::decoding::StreamingDecoder;
 use std::{fs::File, io::Read, path::Path};
 
@@ -9,16 +9,67 @@ pub const FILE_LIMIT: usize = 4 << 20;
 const WINDOW_LIMIT: u64 = 8 << 20;
 
 pub fn index(maps: &Path) -> Result<Index, String> {
-    let index: Index =
+    let mut index: Index =
         serde_json::from_slice(&unpack(&read(&maps.join("index.json.zst"))?)?).map_err(|e| e.to_string())?;
     if index.format != FORMAT {
         return Err(format!("format {} instead of {FORMAT}", index.format));
+    }
+    // Only how a map opens depends on it, so one that makes no sense costs no map.
+    for map in index.zones.values_mut().flat_map(|z| z.maps.values_mut()) {
+        map.drawn = map.drawn.filter(|[left, top, right, bottom]| {
+            0.0 <= *left && left < right && *right <= UNITS && 0.0 <= *top && top < bottom && *bottom <= UNITS
+        });
     }
     Ok(index)
 }
 
 pub fn svg(maps: &Path, file: &str) -> Result<Vec<u8>, String> {
     unpack(&read(&maps.join(format!("{file}.svg.zst")))?)
+}
+
+/// The labels and exits of a map. The core works with what they say as it is, so all of it is checked here.
+pub fn data(maps: &Path, file: &str) -> Result<MapData, String> {
+    let data: MapData =
+        serde_json::from_slice(&unpack(&read(&maps.join(format!("{file}.json.zst")))?)?).map_err(|e| e.to_string())?;
+    if data.format != FORMAT {
+        return Err(format!("format {} instead of {FORMAT}", data.format));
+    }
+    if sound(&data) { Ok(data) } else { Err("a number or a text out of all bounds".into()) }
+}
+
+/// The 64 sample maps have at most 27 labels, 15 exits, 6 points on a leader, 4 lines on a label and 26 letters on a line. A
+/// number that is too large for `f32` is infinite here and fails too, as nan would.
+fn sound(data: &MapData) -> bool {
+    const MANY: usize = 200;
+    // A label can lie beside the map.
+    let place = |x: f32, y: f32| [x, y].iter().all(|v| (-UNITS..=2.0 * UNITS).contains(v));
+    let share = |v: f32| (0.0..=1.0).contains(&v);
+    let size = |v: f32| (0.0..=32.0).contains(&v);
+    let word = |s: &str| s.len() <= 300;
+    let points = |p: &[[f32; 2]]| p.len() <= 50 && p.iter().all(|[x, y]| place(*x, *y));
+    data.labels.len().max(data.leaders.len()).max(data.exits.len()) <= MANY
+        && data.labels.iter().all(|l| {
+            [&l.id, &l.class, &l.anchor].into_iter().chain(l.style.keys()).chain(l.style.values()).all(|s| word(s))
+                && l.style.len() <= 20
+                && l.rotate.is_finite()
+                && share(l.opacity)
+                && l.lines.len() <= 10
+                && l.lines
+                    .iter()
+                    .all(|line| word(&line.text) && place(line.x, line.y) && line.font_size.as_deref().is_none_or(word))
+        })
+        && data.leaders.iter().all(|l| {
+            points(&l.points)
+                && share(l.opacity)
+                && size(l.width)
+                && l.start.as_ref().is_none_or(|s| {
+                    share(s.opacity)
+                        && [s.r, s.width].into_iter().flatten().all(size)
+                        && s.points.as_deref().is_none_or(points)
+                })
+        })
+        && data.exits.iter().all(|e| place(e.x, e.y))
+        && data.markers.iter().all(|m| word(&m.kind) && place(m.x, m.y))
 }
 
 pub fn read(path: &Path) -> Result<Vec<u8>, String> {

@@ -10,19 +10,37 @@ use std::path::Path;
 /// The largest side of a picture. Old graphics cards take no more than this without asking.
 const SIDE: u32 = 2048;
 
-/// What cannot be drawn is left empty, so that one bad icon does not take the others with it.
 pub fn draw(request: &ArtRequest, data: &Path, fonts: &FontdbResolver) -> Done {
+    let (sheet, places) = sheet(request, data, fonts);
+    let whole = |text: &str| guarded(|| document(text, &request.css, fonts)).unwrap_or(empty(1, 1));
+    Done::Art { version: request.version, sheet, places, mask: whole(&request.mask), frame: whole(&request.frame) }
+}
+
+pub fn labels(request: &ArtRequest, data: &Path, fonts: &FontdbResolver) -> Done {
+    let (sheet, places) = sheet(request, data, fonts);
+    Done::Labels { version: request.version, sheet, places }
+}
+
+/// What cannot be drawn is left empty, so that one bad icon does not take the others with it. So is what the largest sheet has
+/// no room for: the last ones of the request go without.
+fn sheet(request: &ArtRequest, data: &Path, fonts: &FontdbResolver) -> (Pixels, Vec<Place>) {
     let css = &request.css;
+    let mut area = 0;
     let items = request.items.iter().map(|item| {
-        guarded(|| match item {
+        // Stops before the pictures, which are all in memory together, take more of it than the largest sheet.
+        if area > SIDE * SIDE {
+            return Default::default();
+        }
+        let drawn = guarded(|| match item {
             Art::Icon { name, size } => icon(&data.join("icons").join(format!("{name}.svg")), *size, css, fonts),
             Art::Text { text, size, style } => line(text, *size, style, css, fonts),
-        })
+        });
+        let (place, picture) = drawn.unwrap_or_default();
+        area += place.w * place.h;
+        (place, picture)
     });
-    let (mut places, pictures): (Vec<_>, Vec<_>) = items.map(Result::unwrap_or_default).unzip();
-    let sheet = pack_sheet(&mut places, &pictures);
-    let whole = |text: &str| guarded(|| document(text, css, fonts)).unwrap_or(empty(1, 1));
-    Done::Art { version: request.version, sheet, places, mask: whole(&request.mask), frame: whole(&request.frame) }
+    let (mut places, pictures): (Vec<_>, Vec<_>) = items.unzip();
+    (pack_sheet(&mut places, &pictures), places)
 }
 
 fn empty(w: u32, h: u32) -> Pixels {
@@ -96,17 +114,24 @@ fn pack_sheet(places: &mut [Place], pictures: &[Pixels]) -> Pixels {
     let mut order: Vec<usize> = (0..places.len()).filter(|i| places[*i].w > 0).collect();
     order.sort_by_key(|i| std::cmp::Reverse(places[*i].h));
     let (mut w, mut h) = (64, 64);
-    while !arrange(places, &order, w, h) && h < SIDE {
-        if w == h { w *= 2 } else { h *= 2 }
+    while !arrange(places, &order, w, h) {
+        if h < SIDE {
+            if w == h {
+                w *= 2
+            } else {
+                h *= 2
+            }
+            continue;
+        }
+        // The largest sheet is full.
+        let last = order.iter().copied().max().expect("nothing always fits");
+        let keep = last - last / 16;
+        order.retain(|i| *i < keep);
+        places[keep..].fill(Place::default());
     }
     let mut sheet = empty(w, h);
     for i in order {
-        let (place, picture) = (&mut places[i], &pictures[i]);
-        if place.y + place.h > h {
-            // The largest sheet is full.
-            (place.w, place.h) = (0, 0);
-            continue;
-        }
+        let (place, picture) = (places[i], &pictures[i]);
         for (y, row) in picture.data.chunks_exact(place.w as usize * 4).enumerate() {
             let at = ((place.y as usize + y) * w as usize + place.x as usize) * 4;
             sheet.data[at..at + row.len()].copy_from_slice(row);

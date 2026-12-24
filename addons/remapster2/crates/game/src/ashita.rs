@@ -7,10 +7,13 @@ use crate::{
     d3d8::Raw,
     guard::{Entry, run},
     hooks,
-    parts::{Folders, MouseKind},
+    parts::Folders,
     win,
 };
-use rm_core::state::{Snapshot, World};
+use rm_core::{
+    input::{MouseKind, Source, Turn},
+    state::{Snapshot, World},
+};
 use std::{
     ffi::{CStr, CString, c_char, c_void},
     mem::transmute,
@@ -74,6 +77,14 @@ mod memory {
     pub const ENTITY: usize = 2;
     pub const PARTY: usize = 4;
     pub const PLAYER: usize = 5;
+    pub const TARGET: usize = 7;
+}
+/// Places in IInputManager.
+mod input {
+    pub const CONTROLLER: usize = 0;
+    pub const KEYBOARD: usize = 1;
+    pub const MOUSE: usize = 2;
+    pub const XINPUT: usize = 3;
 }
 
 fn state() -> Option<Snapshot> {
@@ -102,6 +113,7 @@ fn state() -> Option<Snapshot> {
         map: unsafe { client::current_map(east, down, north) },
         at,
         heading,
+        menu_open: memory.get(memory::TARGET).is_some_and(|t| call!(t, 29, fn() -> u8) != 0), // GetIsMenuOpen
         ..Default::default()
     })
 }
@@ -117,10 +129,6 @@ fn print_lines() {
 
 // ---- Mouse ----
 
-fn mouse_input() -> Option<Object> {
-    Object::core()?.get(core::INPUT)?.get(2) // GetMouse
-}
-
 /// The last place of the mouse, x in the low half, both signed. Wheel events carry their place on the desktop, not in the window.
 static MOUSE_AT: AtomicU32 = AtomicU32::new(0);
 
@@ -129,8 +137,8 @@ unsafe extern "system" fn mouse(message: u32, w: usize, l: isize, blocked: bool)
     let used = run(Entry::Mouse, false, || {
         const WHEEL: u32 = 0x20A;
         let kind = match message {
-            0x200 => MouseKind::Move,
-            0x201 | 0x203 => MouseKind::LeftDown, // the second is a double click's second press
+            0x200 => MouseKind::Move { down: w & 1 != 0 }, // MK_LBUTTON
+            0x201 | 0x203 => MouseKind::LeftDown,          // the second is a double click's second press
             0x202 => MouseKind::LeftUp,
             WHEEL => MouseKind::Wheel(i32::from((w >> 16) as i16)),
             _ => MouseKind::Other,
@@ -149,6 +157,178 @@ unsafe extern "system" fn mouse(message: u32, w: usize, l: isize, blocked: bool)
         addon::mouse([x / width, y / height], kind)
     });
     used.into()
+}
+
+// ---- Keyboard ----
+//
+// The game gets keys in three ways: messages, a read of the whole keyboard, and a list of what changed since the last one.
+// Ashita asks us about each, and a key that is ours has to be kept out of all of them.
+
+/// The chat line is open.
+fn typing() -> bool {
+    Object::core().and_then(|c| c.get(core::CHAT)).is_some_and(|chat| call!(chat, 19, fn() -> u8) != 0) // IsInputOpen
+}
+
+/// The game window's keyboard messages, with the `lParam` of WM_KEYDOWN and WM_KEYUP. 1 keeps one from the game.
+unsafe extern "system" fn key_message(_key: usize, l: isize, blocked: bool) -> i32 {
+    let used = run(Entry::Keys, false, || {
+        let l = l as u32;
+        let turn = match (l >> 31, l >> 30 & 1) {
+            (1, _) => Turn::Up,
+            (_, 0) => Turn::Pressed,
+            _ => Turn::Down,
+        };
+        // DirectInput marks what a full keyboard has twice, such as the right Ctrl, by the highest bit.
+        let code = (l >> 16 & 0x7F) as u8 | ((l >> 24 & 1) as u8) << 7;
+        // A press that somebody else keeps is not for us either, also when DirectInput tells about it.
+        let now = || addon::Now { taken: blocked || typing(), modifiers: win::modifiers_of_message() };
+        addon::key(code, turn, Source::Messages, win::milliseconds(), now)
+    });
+    used.into()
+}
+
+/// The game has read the whole keyboard and gets what we leave in it. Ashita has emptied it when somebody else has the keyboard.
+unsafe extern "system" fn key_state(_device: P, size: u32, keys: *mut [u8; 256]) -> i32 {
+    run(Entry::Keys, (), || {
+        if size as usize == size_of::<[u8; 256]>() {
+            // SAFETY: the game's own memory for `size` bytes, which Ashita lends us during this call.
+            if let Some(keys) = unsafe { keys.as_mut() } {
+                addon::keyboard(keys, typing);
+            }
+        }
+    });
+    0 // Ashita does not look at it
+}
+
+/// DIDEVICEOBJECTDATA of dinput.h: one change of a key or button.
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct Change {
+    /// The key's scan code.
+    code: u32,
+    data: u32,
+    /// In milliseconds, as Windows counts them.
+    time: u32,
+    _rest: [u32; 2],
+}
+
+/// The game has read what changed on the keyboard since its last read: `count` changes, of which it gets those we leave.
+unsafe extern "system" fn key_changes(
+    _: P,
+    size: u32,
+    list: *mut Change,
+    count: *mut u32,
+    flags: u32,
+    _room: u32,
+) -> i32 {
+    run(Entry::Keys, (), || {
+        const PEEK: u32 = 1; // DIGDD_PEEK: the same changes come again
+        if size as usize != size_of::<Change>() || list.is_null() || count.is_null() || flags & PEEK != 0 {
+            return;
+        }
+        // SAFETY: the game's own memory, which Ashita lends us during this call, with that many changes in it.
+        let (list, count) = unsafe { (std::slice::from_raw_parts_mut(list, *count as usize), &mut *count) };
+        let mut left = 0;
+        for n in 0..list.len() {
+            let change = list[n];
+            let turn = if change.data & 0x80 != 0 { Turn::Down } else { Turn::Up };
+            let now = || {
+                // A press from long ago has been decided elsewhere. If the game reads this list only now and then, it must not
+                // act again.
+                let old = win::milliseconds().wrapping_sub(change.time) > 1000;
+                // The next change of a modifier says what it was before that. Without one it is as it is now.
+                let mut modifiers = win::modifiers_now();
+                for (down, codes) in modifiers.iter_mut().zip(addon::MODIFIERS) {
+                    if let Some(next) =
+                        list[n + 1..].iter().find(|c| codes.iter().any(|code| u32::from(*code) == c.code))
+                    {
+                        *down = next.data & 0x80 == 0;
+                    }
+                }
+                addon::Now { taken: old || typing(), modifiers }
+            };
+            let ours = |code| addon::key(code, turn, Source::Keyboard, change.time, now);
+            if !u8::try_from(change.code).is_ok_and(ours) {
+                list[left] = change;
+                left += 1;
+            }
+        }
+        *count = left as u32;
+    });
+    0 // Ashita does not look at it
+}
+
+// ---- Gamepad ----
+//
+// Ashita tells about each change once, the one that the game is about to get. What is kept from the game stays unseen for it
+// until the next change of the same button.
+
+/// A button or stick of an XInput gamepad. 1 keeps the change from the game.
+unsafe extern "system" fn xinput(button: *mut u8, state: *mut i16, blocked: bool, _injected: bool) -> i32 {
+    const BACK: u8 = 5; // buttons count as the bits of XINPUT_GAMEPAD's wButtons do
+    // SAFETY: Ashita lends us both during this call, or gives null.
+    let (Some(button), Some(state)) = (unsafe { button.as_ref() }, unsafe { state.as_ref() }) else { return 0 };
+    pad(*button == BACK, *state != 0, blocked, Source::XInput)
+}
+
+/// A button or stick of any other gamepad, by its place in dinput.h's DIJOYSTATE2. 1 keeps the change from the game.
+unsafe extern "system" fn direct_input(place: *mut u32, data: *mut i32, blocked: bool, _injected: bool) -> i32 {
+    const BUTTONS: u32 = 48; // where they start, one byte each
+    // SAFETY: Ashita lends us both during this call, or gives null.
+    let (Some(place), Some(data)) = (unsafe { place.as_ref() }, unsafe { data.as_ref() }) else { return 0 };
+    let back = place.checked_sub(BUTTONS).is_some_and(addon::is_pad_back);
+    pad(back, *data & 0x80 != 0, blocked, Source::DirectInput)
+}
+
+fn pad(back: bool, down: bool, blocked: bool, source: Source) -> i32 {
+    // Sticks tell something all the time: they go back at once.
+    if !back {
+        return 0;
+    }
+    run(Entry::Pad, false, || addon::pad_back(source, down, blocked)).into()
+}
+
+// ---- Which callbacks Ashita has ----
+
+type Mouse = unsafe extern "system" fn(u32, usize, isize, bool) -> i32;
+type KeyMessage = unsafe extern "system" fn(usize, isize, bool) -> i32;
+type State = unsafe extern "system" fn(P, u32, *mut [u8; 256]) -> i32;
+type Changes = unsafe extern "system" fn(P, u32, *mut Change, *mut u32, u32, u32) -> i32;
+type DirectInput = unsafe extern "system" fn(*mut u32, *mut i32, bool, bool) -> i32;
+type XInput = unsafe extern "system" fn(*mut u8, *mut i16, bool, bool) -> i32;
+
+fn input(device: usize) -> Option<Object> {
+    Object::core()?.get(core::INPUT)?.get(device)
+}
+
+/// Adds a callback for each device; one that Ashita does not have is left out. Besides the mouse's, they are given by reference,
+/// and Ashita passes over those that are null.
+fn add_callbacks() {
+    let name = NAME.as_ptr();
+    if let Some(mice) = input(input::MOUSE) {
+        call!(mice, 0, fn(*const c_char, Mouse) -> (), name, mouse);
+    }
+    if let Some(keyboard) = input(input::KEYBOARD) {
+        let (changes, state, message): (Changes, State, KeyMessage) = (key_changes, key_state, key_message);
+        call!(keyboard, 4, fn(*const c_char, &Changes, &State, &KeyMessage) -> (), name, &changes, &state, &message);
+    }
+    if let Some(pads) = input(input::CONTROLLER) {
+        let (none, button): (P, DirectInput) = (null(), direct_input);
+        call!(pads, 0, fn(*const c_char, &P, &P, &DirectInput) -> (), name, &none, &none, &button);
+    }
+    if let Some(pads) = input(input::XINPUT) {
+        let (none, button): (P, XInput) = (null(), xinput);
+        call!(pads, 0, fn(*const c_char, &P, &XInput) -> (), name, &none, &button);
+    }
+}
+
+/// Takes them out again. Ashita does nothing for a name that it does not know, so it does not matter which were added.
+fn remove_callbacks() {
+    for (device, remove) in [(input::MOUSE, 1), (input::KEYBOARD, 5), (input::CONTROLLER, 1), (input::XINPUT, 1)] {
+        if let Some(device) = input(device) {
+            call!(device, remove, fn(*const c_char) -> (), NAME.as_ptr());
+        }
+    }
 }
 
 // ---- The plugin, in the order of IPluginBase ----
@@ -181,11 +361,7 @@ method!(initialize(ashita: This, _log: P, _id: u32) -> bool {
 // The unload. Switches off and nothing more; our hook on Present, which stays, frees the textures.
 method!(release() {
     run(Entry::Stop, (), addon::turn_off);
-    run(Entry::Mouse, (), || {
-        if let Some(mouse) = mouse_input() {
-            call!(mouse, 1, fn(*const c_char) -> (), NAME.as_ptr()); // RemoveCallback
-        }
-    });
+    run(Entry::Stop, (), remove_callbacks);
     CORE.store(null_mut(), Relaxed);
 });
 method!(event(_name: P, _data: P, _size: u32) {});
@@ -222,12 +398,7 @@ method!(direct3d_initialize(d: Raw) -> bool {
             Line::Launcher.say("The map cannot tell which map you are on: it does not know this version of the game.");
         }
     });
-    run(Entry::Mouse, (), || {
-        if let Some(input) = mouse_input() {
-            type Callback = unsafe extern "system" fn(u32, usize, isize, bool) -> i32;
-            call!(input, 0, fn(*const c_char, Callback) -> (), NAME.as_ptr(), mouse); // AddCallback
-        }
-    });
+    run(Entry::Start, (), add_callbacks);
     true // also when the map is off, so that chat can say why
 });
 method!(begin_scene(_back_buffer: bool) {});
@@ -296,6 +467,7 @@ extern "system" fn expCreatePlugin(_arguments: *const c_char) -> P {
         // The DLL is in Ashita's `plugins`, everything else in `resources/remapster2`.
         let folder = win::own_folder().unwrap_or_default().join("../resources/remapster2");
         addon::load(Folders { maps: folder.join("maps"), data: folder.join("data") });
+        addon::has_pads();
         true
     });
     if ready { (&raw const PLUGIN).cast() } else { null() }

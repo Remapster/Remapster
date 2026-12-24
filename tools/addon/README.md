@@ -25,7 +25,10 @@ A *floor* is a map of the old addon (`addons/remapster/metadata/zones/<zone>.jso
 **Maps**
 - A `same_as` map (zones 133 and 189, which look like 275) and a `part_of` map (50/1) show the file and the frame of the other. Their world is the same one.
 - A map without a `map.svg` or without composed files is not in the index. An exit can still lead to it.
-- The name is `null` unless a map has one of its own. A zone's name comes from the launcher.
+- `box` is the part of the sheet that has the floor, the exits and the names. The full map opens on it.
+- The name is `null` unless a map has one of its own.
+
+**Zone names.** The index names every zone we know, with or without a map: from `zone.json`, else from the comments of the old addon's files (first line of the zone's own, then `world.json`). The build lists the zones that nothing names.
 
 **Markers**
 - A marker goes to the map linked to its floor, at a quarter of its pixels.
@@ -36,7 +39,8 @@ A *floor* is a map of the old addon (`addons/remapster/metadata/zones/<zone>.jso
 
 **Exits**
 - Every label with a `link` is an exit. It replaces the nearest old zone icon to the same zone, and others within 250 px that lead to the same map, since mapgen gives neighbouring exits one label.
-- All other old markers that lead somewhere are exits with an icon (`kind`).
+- A label also replaces the icon of a ferry to its zone. An icon beside a label to the same zone is thus always another way there, such as a cavernous maw; the build lists them.
+- All other old markers that lead somewhere are exits with an icon (`kind`). One that is more than a grid cell (32 units) from the drawn floor is left out and listed: an old icon may stand at the end of a passage, but not on empty paper.
 - The target map is the marker's `map`. Without one, it is the only map of the target zone, or the only one with a way back. Where that way back is known, it never contradicts a given `map`.
 
 **Labels.** When two overlap, the higher priority stays: exit 6, region 5, area 4, building 3, water 2, door 1. Exits are first because a click on them leads somewhere, then what covers more ground.

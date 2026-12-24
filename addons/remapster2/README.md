@@ -9,7 +9,7 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `crates/core` | What to draw and what a click does. No unsafe code, no Windows, no files, no threads. |
 | `crates/raster` | Draws map tiles, icons and text from SVG with [resvg](https://github.com/linebender/resvg), and reads the map pack. No unsafe code. |
 | `crates/game` | The DLL: Direct3D 8, the hooks, both launchers, the threads. The only part with unsafe code. |
-| `crates/preview` | Paints what the core wants drawn to a PNG, without the game. |
+| `crates/preview` | Paints what the core wants drawn to a PNG, without the game. `rm-preview` alone lists its options, such as `--full` for the full map. |
 | `windower/` | The Windower addon that loads the DLL. |
 | `data/` | Layout and skin, icons, fonts. |
 | [`tools/addon/`](../../tools/addon/) | Builds the map pack. |
@@ -31,6 +31,34 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 | load it | `//lua load remapster2` | `/load remapster2` |
 | commands | `//rmap` lists them | `/rmap` |
 
+## Keys, commands and gamepad
+
+| | |
+|---|---|
+| Alt+M | opens and closes the full map |
+| Escape | closes the full map, unless it is pinned |
+| the gamepad's back button, only on Ashita | the same as Escape |
+
+The game does not get a key that did something here. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. `data/skin.toml` has the key that opens the map.
+
+On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key in `skin.toml` to keep it.
+
+| after `//rmap` or `/rmap` | |
+|---|---|
+| `full` | opens and closes the full map |
+| `close` | closes the full map |
+| `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map |
+| `center`, `back` | shows where you are in the full map, or the map that it showed before |
+| `in`, `out` | zooms the map that you see |
+| `rotate` | the minimap turns with you, or north stays up |
+| `lock` | the minimap lets clicks through to the game, or keeps them |
+| `top`, `under` | draws the minimap over the game's interface or under it |
+| `show`, `hide` | turns the map on and off |
+| `stats` | the time that the map takes on the game's drawing thread |
+| `pad 9` | only on Ashita, see below |
+
+An XInput gamepad needs no setup. Any other one sends its buttons as numbers, and the map takes button 9 for the back button. If yours has another number, say it: `/rmap pad 7`. Put that line into the script that Ashita runs at its start, after the one that loads the map, to keep it. Windower does not tell addons about gamepads, so there the full map opens and closes by key, mouse and command only.
+
 The DLL stays loaded until the game closes, also after an unload. To try a new build, restart the game.
 
 ## Threads
@@ -38,7 +66,7 @@ The DLL stays loaded until the game closes, also after an unload. To try a new b
 | thread | does | never |
 |---|---|---|
 | the game's drawing thread | runs the core, uploads finished tiles, draws | reads files, allocates in a quiet frame, waits |
-| the launcher's thread | hands over the newest `Snapshot`, answers mouse events, prints chat | draws, waits |
+| the launcher's thread | hands over the newest `Snapshot`, answers mouse and key events, prints chat | draws, waits |
 | the tile thread, lowest priority | files, unpacking, resvg | touches Direct3D |
 
 They share nothing but the slots of `core/src/swap.rs`, whose locks are only ever tried.
@@ -53,10 +81,13 @@ core.act(Action)
 core.device_lost()                                     // every texture is gone: ask for all of it again
 core.frame(seconds: f64, screen: [u32; 2], &Snapshot, &mut DrawList)
 core.wanted() -> Option<Wanted>                        // only when it changed
-core.hits() -> Option<Hits>                            // where the buttons are, only when it changed
+core.hits(&mut Hits) -> bool                           // where the buttons are; true and written only when it changed
+core.full_key() -> Option<Chord>                       // opens and closes the full map; asked once, at the start
+core.on_top(&Snapshot) -> bool                         // over the game's interface or under it; asked before each `frame`
 
 // core, on the launcher's thread: answers at once from the last `Hits`
 Mouse::default().event(&Hits, MouseEvent) -> Answer    // { used: bool, action: Option<Action> }
+Keyboard::default().event(&Hits, opens: Option<Chord>, taken: bool, KeyEvent) -> Answer    // Ashita only; also a gamepad's back button
 
 // raster, on the tile thread
 Worker::new(Folders { maps, data }) -> Worker

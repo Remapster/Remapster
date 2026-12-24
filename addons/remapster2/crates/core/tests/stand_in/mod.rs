@@ -1,32 +1,62 @@
 //! Plays the tile thread and the renderer with made-up pixels. Each tile's first bytes say which one it is, so a test can ask
 //! what any pixel of the screen shows.
 #![allow(dead_code)] // each test file uses its own part
-use rm_core::{Core, draw::*, state::*, work::*};
+use rm_core::{Core, draw::*, input, pack::MapData, state::*, work::*};
 use std::collections::BTreeMap;
 
 pub const SKIN: &str = include_str!("../../../../data/skin.toml");
 pub const SCREEN: [u32; 2] = [1920, 1080];
 
-/// Two zones: 9 with the maps 0 and 1, 10 with the map 0. The world's origin is the middle of each map.
+/// Something in a corner, a tiny floor near the middle, and one that is all of the sheet.
+pub const DRAWN: [[f32; 4]; 3] = [[10.0, 180.0, 330.0, 490.0], [230.0, 220.0, 270.0, 250.0], [0.0, 0.0, 512.0, 512.0]];
+
+/// Two zones: 9 with the maps 0 and 1, 10 with the map 0. The world's origin is the middle of each map. Zone 11 has a name only.
+/// Of the maps of zone 12 only a part is drawn, as `DRAWN` says.
 pub fn index() -> Done {
     let map = r#"{ "file": "a", "name": null, "scale": 0.5, "off_x": -256, "off_y": -256 }"#;
+    let part = |drawn: [f32; 4]| map.replace(" }", &format!(r#", "box": {drawn:?} }}"#));
+    let [corner, tiny, all] = DRAWN.map(part);
+    let parts = format!(r#"{{ "0": {corner}, "1": {tiny}, "2": {all} }}"#);
     let zones = format!(
-        r#"{{ "9": {{ "type": "dungeon", "maps": {{ "0": {map}, "1": {map} }} }}, "10": {{ "type": "city", "maps": {{ "0": {map} }} }} }}"#
+        r#"{{ "9": {{ "type": "dungeon", "maps": {{ "0": {map}, "1": {map} }} }}, "10": {{ "type": "city", "maps": {{ "0": {map} }} }},
+            "12": {{ "type": "dungeon", "maps": {parts} }} }}"#
     );
     Done::Index(
-        serde_json::from_str(&format!(r#"{{ "format": 1, "zones": {zones} }}"#)).map(std::sync::Arc::new).unwrap(),
+        serde_json::from_str(&format!(
+            r#"{{ "format": 2, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }} }}"#
+        ))
+        .map(std::sync::Arc::new)
+        .unwrap(),
     )
+}
+
+/// From 9-0 a named way leads to 10-0 and an icon to zone 11, and from 10-0 a named way back to 9-0.
+fn data(map: MapId) -> MapData {
+    let way = |label: &str, x: f32, zone: u16, map: &str| {
+        format!(r#"{{ "label": {label}, "kind": null, "x": {x}, "y": 200, "zone": {zone}, "map": {map} }}"#)
+    };
+    let exits = match (map.zone, map.map) {
+        (9, 0) => way(r#""a""#, 350.0, 10, "0") + "," + &way("null", 300.0, 11, "null"),
+        (10, _) => way(r#""a""#, 350.0, 9, "0"),
+        _ => String::new(),
+    };
+    let label = r#"{ "id": "a", "class": "x", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "style": {},
+        "lines": [{ "text": "Way", "x": 350, "y": 200, "font-size": null }], "priority": 1 }"#;
+    let text = format!(r#"{{ "format": 2, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [] }}"#);
+    serde_json::from_str(&text).unwrap()
 }
 
 pub fn snapshot(number: u32, east: f32, north: f32, heading: f32) -> Snapshot {
     let at = World { east, north, height: 0.0 };
-    Snapshot { number, visible: true, zone: 9, map: Some(0), at, heading }
+    Snapshot { number, visible: true, zone: 9, map: Some(0), at, heading, ..Default::default() }
 }
 
 /// Makes one thing at a time from the newest list, as the real one does.
 #[derive(Default)]
 pub struct Worker {
     art: u32,
+    labels: u32,
+    data: Option<MapId>,
     /// Tiles sent, by their number, that the core may not have received yet.
     sent: Vec<(u64, TileKey)>,
     count: u64,
@@ -38,6 +68,17 @@ impl Worker {
             self.art = wanted.art.version;
             return Some(art(&wanted.art));
         }
+        if self.data != wanted.data {
+            self.data = wanted.data;
+            if let Some(map) = wanted.data {
+                return Some(Done::Data(map, std::sync::Arc::new(data(map))));
+            }
+        }
+        if self.labels != wanted.labels.version {
+            self.labels = wanted.labels.version;
+            let (sheet, places) = sheet(&wanted.labels);
+            return Some(Done::Labels { version: self.labels, sheet, places });
+        }
         self.sent.retain(|(n, _)| *n > wanted.received);
         let key = *wanted.tiles.iter().find(|t| !self.sent.iter().any(|(_, s)| s == *t))?;
         self.count += 1;
@@ -48,12 +89,27 @@ impl Worker {
     }
 }
 
+fn blank(w: u32, h: u32) -> Pixels {
+    Pixels { w, h, data: vec![0; (w * h * 4) as usize] }
+}
+
 fn art(request: &ArtRequest) -> Done {
-    let blank = |w: u32, h: u32| Pixels { w, h, data: vec![0; (w * h * 4) as usize] };
     let document = |svg: &str| {
         let side = svg.split("width=\"").nth(1).unwrap().split('"').next().unwrap().parse().unwrap();
         blank(side, side)
     };
+    let (sheet, places) = sheet(request);
+    Done::Art {
+        version: request.version,
+        sheet,
+        places,
+        mask: document(&request.mask),
+        frame: document(&request.frame),
+    }
+}
+
+/// Everything in one row.
+fn sheet(request: &ArtRequest) -> (Pixels, Vec<Place>) {
     let (mut places, mut x, mut h) = (Vec::new(), 0, 1);
     for item in &request.items {
         let mut p = match item {
@@ -68,14 +124,7 @@ fn art(request: &ArtRequest) -> Done {
         h = p.h.max(h);
         places.push(p);
     }
-    let sheet = blank(x.next_power_of_two(), h.next_power_of_two());
-    Done::Art {
-        version: request.version,
-        sheet,
-        places,
-        mask: document(&request.mask),
-        frame: document(&request.frame),
-    }
+    (blank(x.next_power_of_two(), h.next_power_of_two()), places)
 }
 
 #[derive(Default)]
@@ -110,20 +159,54 @@ impl Renderer {
 
     /// The map, the level and the map units that the tiles show at a place of the screen.
     pub fn shown(&self, list: &DrawList, at: [f32; 2]) -> Option<(MapId, u8, [f32; 2])> {
-        list.batches.iter().filter(|b| matches!(b.tex, Tex::Tile(_))).find_map(|b| {
+        tiles(list).find_map(|b| {
             let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
-            let [u, v] = corners.chunks(3).find_map(|t| inside(t, at))?;
-            let k = &self.textures[&b.tex].data;
-            assert_eq!(k[5], 1);
-            let map = MapId { zone: k[0].into(), map: k[1] };
-            let units = |uv: f32, tile: u8| {
-                let pixel = uv * TILE as f32 - 1.0;
-                assert!((-0.01..=TILE_MAP as f32 + 0.01).contains(&pixel), "shows the border: {pixel}");
-                (f32::from(tile) + pixel / TILE_MAP as f32) * 512.0 / (1u32 << k[2]) as f32
-            };
-            Some((map, k[2], [units(u, k[3]), units(v, k[4])]))
+            let uv = corners.chunks(3).find_map(|t| inside(t, at))?;
+            Some(self.units(b.tex, uv))
         })
     }
+
+    /// The map that a view which does not turn shows, the map units at the screen's top left corner, and the pixels for a map
+    /// unit. All tiles have to agree.
+    pub fn view(&self, list: &DrawList) -> Option<(MapId, [f32; 2], f32)> {
+        let mut all = None;
+        for b in tiles(list) {
+            let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
+            let far = |a: &&Vertex, b: &&Vertex| (a.x + a.y).total_cmp(&(b.x + b.y));
+            let (a, z) = (corners.iter().min_by(far).unwrap(), corners.iter().max_by(far).unwrap());
+            if z.x - a.x < 20.0 || z.y - a.y < 20.0 {
+                continue; // too small to measure
+            }
+            let ((map, _, from), (_, _, to)) = (self.units(b.tex, [a.u, a.v]), self.units(b.tex, [z.u, z.v]));
+            let scale = (z.x - a.x) / (to[0] - from[0]);
+            let corner = [from[0] - a.x / scale, from[1] - a.y / scale];
+            let (first, at, size) = *all.get_or_insert((map, corner, scale));
+            assert_eq!(map, first);
+            assert!((scale / size - 1.0).abs() < 1e-3, "{scale} and {size}");
+            assert!((0..2).all(|i| (corner[i] - at[i]).abs() < 0.5), "{corner:?} and {at:?}");
+        }
+        all
+    }
+
+    /// Whether the coarsest tile of a map is in one of the textures.
+    pub fn has_all_of(&self, map: MapId) -> bool {
+        self.textures.values().any(|t| t.w == TILE && t.data[..6] == [map.zone as u8, map.map, 0, 0, 0, 1])
+    }
+
+    fn units(&self, tex: Tex, [u, v]: [f32; 2]) -> (MapId, u8, [f32; 2]) {
+        let k = &self.textures[&tex].data;
+        assert_eq!(k[5], 1);
+        let units = |uv: f32, tile: u8| {
+            let pixel = uv * TILE as f32 - 1.0;
+            assert!((-0.1..=TILE_MAP as f32 + 0.1).contains(&pixel), "shows the border: {pixel}");
+            (f32::from(tile) + pixel / TILE_MAP as f32) * 512.0 / (1u32 << k[2]) as f32
+        };
+        (MapId { zone: k[0].into(), map: k[1] }, k[2], [units(u, k[3]), units(v, k[4])])
+    }
+}
+
+fn tiles(list: &DrawList) -> impl Iterator<Item = &Batch> {
+    list.batches.iter().filter(|b| matches!(b.tex, Tex::Tile(_)))
 }
 
 /// The texture place of a point in a triangle.
@@ -148,6 +231,9 @@ pub struct Game {
     pub list: DrawList,
     pub clock: f64,
     pub screen: [u32; 2],
+    /// How many frames each piece of work takes. The tile thread only looks at what is wanted when it has finished one.
+    pub slow: u32,
+    work: Option<(u32, Done)>,
 }
 
 impl Game {
@@ -162,10 +248,12 @@ impl Game {
             list: DrawList::default(),
             clock: 100.0,
             screen: SCREEN,
+            slow: 0,
+            work: None,
         }
     }
 
-    /// One frame, and one piece of work after it. True while there is more to do.
+    /// One frame, and some work after it. True while there is more to do.
     pub fn frame(&mut self, now: &Snapshot) -> bool {
         self.clock += 1.0 / 60.0;
         self.core.frame(self.clock, self.screen, now, &mut self.list);
@@ -174,10 +262,19 @@ impl Game {
         let new = self.core.wanted();
         let changed = new.is_some();
         self.wanted = new.unwrap_or(std::mem::take(&mut self.wanted));
-        let done = self.worker.step(&self.wanted);
-        let working = done.is_some();
-        done.into_iter().for_each(|d| self.core.done(d));
+        self.work = self.work.take().or_else(|| Some((self.slow, self.worker.step(&self.wanted)?)));
+        let working = self.work.is_some();
+        match &mut self.work {
+            Some((left @ 1.., _)) => *left -= 1,
+            _ => self.work.take().into_iter().for_each(|(_, d)| self.core.done(d)),
+        }
         uploads || changed || working
+    }
+
+    /// What can be clicked, when that changed.
+    pub fn hits(&mut self) -> Option<input::Hits> {
+        let mut hits = Default::default();
+        self.core.hits(&mut hits).then_some(hits)
     }
 
     /// Frames until nothing is left to do.

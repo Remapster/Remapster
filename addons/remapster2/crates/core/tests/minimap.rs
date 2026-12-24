@@ -118,12 +118,12 @@ fn draws_in_order_and_nothing_leaves_the_view_or_the_screen() {
 fn a_player_standing_still_sees_the_same_picture_and_nothing_is_asked_for() {
     let (mut g, now) = (Game::new(SKIN), snapshot(1, 12.0, 34.0, 0.5));
     g.settle(&now);
-    assert!(g.core.hits().is_some());
+    assert!(g.hits().is_some());
     let vertices = g.list.vertices.clone();
     for _ in 0..100 {
         assert!(!g.frame(&now));
         assert_eq!(g.list.vertices, vertices);
-        assert_eq!(g.core.hits(), None);
+        assert_eq!(g.hits(), None);
     }
 }
 
@@ -166,12 +166,15 @@ fn without_a_map_there_is_nothing_to_see_or_click() {
     let now = snapshot(1, 0.0, 0.0, 0.0);
     let hidden = |g: &mut Game, now: &Snapshot| {
         g.frame(now);
-        g.list.vertices.is_empty() && g.list.batches.is_empty() && g.core.hits() == Some(Hits::default())
+        g.list.vertices.is_empty() && g.list.batches.is_empty() && {
+            let hits = g.hits().unwrap();
+            hits == Hits { toggles: hits.toggles, ..Default::default() } // the full map can open without a map too
+        }
     };
     let ready = || {
         let mut g = Game::new(SKIN);
         g.settle(&now);
-        assert!(g.core.hits().unwrap().buttons.iter().all(Option::is_some));
+        assert!(g.hits().unwrap().buttons.len() == 4);
         g
     };
     assert!(hidden(&mut ready(), &Snapshot { visible: false, ..now }), "zoning");
@@ -197,15 +200,15 @@ fn without_a_map_there_is_nothing_to_see_or_click() {
 fn the_lock_decides_about_the_map_and_never_about_the_buttons() {
     let (mut g, now) = (Game::new(SKIN), snapshot(1, 0.0, 0.0, 0.0));
     g.settle(&now);
-    let locked = g.core.hits().unwrap();
-    assert!(locked.map.is_none(), "it starts locked");
+    let locked = g.hits().unwrap();
+    assert!(locked.ours.is_none(), "it starts locked");
     let icons = g.list.vertices.clone();
     g.core.act(Action::ToggleLock);
     g.settle(&now);
-    let open = g.core.hits().unwrap();
+    let open = g.hits().unwrap();
     assert_eq!(open.buttons, locked.buttons);
-    let map = open.map.unwrap();
-    assert!((map.middle, map.half, map.round) == (MIDDLE, RADIUS, true));
+    let map = open.ours.unwrap();
+    assert!((map.middle, map.half, map.round) == (MIDDLE, [RADIUS; 2], true));
     assert_ne!(g.list.vertices, icons, "the lock shows another picture");
 }
 

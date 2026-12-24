@@ -11,11 +11,11 @@ import tempfile
 
 import zstandard
 
-from .rules import NEAR, PX, Atlas, Stop, is_exit
+from .rules import NEAR, PX, UNITS, Atlas, Stop, is_exit
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = 'build/maps-pack'
-FORMAT = 1                    # crates/core/src/pack.rs
+FORMAT = 2                    # crates/core/src/pack.rs
 COMPOSED_FORMAT = 1           # tools/mapgen/addon.py
 LEVEL = 19
 SUMS = 'SHA256SUMS'
@@ -70,6 +70,16 @@ def map_data(atlas, m, composed):
             'markers': [placed({'kind': p.doc['marker'], 'x': p.x, 'y': p.y}) for p in m.markers if not is_exit(p.doc)]}
 
 
+def drawn_part(m, data):
+    """[left, top, right, bottom] of what a map shows: its floor, the names and the exits, in map units."""
+    if m.floor().is_empty:
+        raise Stop(f'{m.key}: its walkable.geojson has no floor')
+    left, top, right, bottom = m.floor().bounds
+    places = [(p['x'], p['y']) for p in [*data['exits'], *(line for a in data['labels'] for line in a['lines'])]]
+    xs, ys = zip((left, top), (right, bottom), *places)
+    return [round(min(max(v, 0), UNITS), 1) for v in (min(xs), min(ys), max(xs), max(ys))]
+
+
 def placed(d):
     return {**d, 'x': round(d['x'], 2), 'y': round(d['y'], 2)}
 
@@ -94,11 +104,21 @@ def build(atlas, folder):
         zone = zones.setdefault(m.zone, {'type': atlas.zones[m.zone]['type'], 'maps': {}})
         # zone.json gives the only map of a zone the zone's name, and that one the launcher knows
         own = m.entry['name'] if m.entry['name'] != atlas.zones[m.zone]['name'] else None
-        zone['maps'][m.id] = {'file': name, 'name': own, 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y}
+        zone['maps'][m.id] = {'file': name, 'name': own, 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y,
+                              'box': drawn_part(home, data)}
     if not drawn:
         raise Stop('no composed map, so no pack')
-    files['index.json'] = text({'format': FORMAT, 'zones': zones})
+    files['index.json'] = text({'format': FORMAT, 'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()])})
     return files
+
+
+def names(atlas, drawn):
+    """{zone: its name} of all zones we know and those that the drawn maps lead to."""
+    zones = sorted({*atlas.zones, *atlas.old, *(e['zone'] for data in drawn for e in data['exits'])})
+    found = {z: atlas.name(z) for z in zones}
+    if without := [str(z) for z in zones if not found[z]]:
+        atlas.notes['zones without a name'] = without
+    return {z: n for z, n in found.items() if n}
 
 
 def in_order(atlas):

@@ -10,14 +10,21 @@ use crate::{
     client,
     guard::{Entry, run},
     hooks,
-    parts::{Folders, MouseKind},
+    parts::Folders,
     win,
 };
-use rm_core::state::{Snapshot, World};
+use rm_core::{
+    input::MouseKind,
+    state::{Chord, Key, Snapshot, World},
+};
 use std::{
     ffi::{CStr, c_char, c_int, c_void},
+    io::Write,
     mem::transmute,
-    sync::OnceLock,
+    sync::{
+        OnceLock,
+        atomic::{AtomicBool, Ordering::Relaxed},
+    },
 };
 
 type State = *mut c_void;
@@ -111,7 +118,7 @@ unsafe extern "C" fn start(l: State) -> c_int {
     unsafe { Call::new(l) }.map_or(0, |c| c.answer(settled))
 }
 
-/// `state(visible, zone, map or -1, x, y, z, facing)`, in Windower's own numbers.
+/// `state(visible, zone, map or -1, x, y, z, facing, menu open)`, in Windower's own numbers.
 unsafe extern "C" fn state(l: State) -> c_int {
     run(Entry::State, (), || {
         // SAFETY: Lua's own state.
@@ -127,11 +134,15 @@ unsafe extern "C" fn state(l: State) -> c_int {
             map: (0.0..=255.0).contains(&map).then_some(map as u8),
             at,
             heading,
+            menu_open: c.truth(8),
             ..Default::default()
         });
     });
     0
 }
+
+/// Windows said that the left button is down when it was pressed. If it does not, it says nothing about a drag either.
+static BUTTON_KNOWN: AtomicBool = AtomicBool::new(false);
 
 /// `mouse(kind, x, y, delta)`: Windower's event, but x and y as parts of the interface's width and height. True when the game
 /// must not get it.
@@ -139,9 +150,13 @@ unsafe extern "C" fn mouse(l: State) -> c_int {
     let used = run(Entry::Mouse, false, || {
         // SAFETY: Lua's own state.
         let Some(c) = (unsafe { Call::new(l) }) else { return false };
+        // The number of the window message without WM_MOUSEFIRST, so 3 is a double click's second press.
         let kind = match c.number(1) as i32 {
-            0 => MouseKind::Move,
-            1 => MouseKind::LeftDown,
+            0 => MouseKind::Move { down: !BUTTON_KNOWN.load(Relaxed) || win::left_button() },
+            1 | 3 => {
+                BUTTON_KNOWN.store(win::left_button(), Relaxed);
+                MouseKind::LeftDown
+            }
             2 => MouseKind::LeftUp,
             10 => MouseKind::Wheel(c.number(4) as i32),
             _ => MouseKind::Other,
@@ -150,6 +165,43 @@ unsafe extern "C" fn mouse(l: State) -> c_int {
     });
     // SAFETY: Lua's own state.
     unsafe { Call::new(l) }.map_or(0, |c| c.answer(used))
+}
+
+/// `opens()`: the key to bind for the full map, as Windower's `bind` writes it; nothing while it would do nothing.
+unsafe extern "C" fn opens(l: State) -> c_int {
+    let mut text = [0; 16];
+    let length = run(Entry::Keys, None, || {
+        let chord = addon::keys().0?;
+        let room = text.len();
+        let mut rest = &mut text[..];
+        write_key(chord, &mut rest).ok()?;
+        Some(room - rest.len())
+    });
+    // SAFETY: Lua's own state.
+    let (Some(c), Some(length)) = (unsafe { Call::new(l) }, length) else { return 0 };
+    // SAFETY: as in `line`.
+    unsafe { (c.1.pushlstring)(l, text.as_ptr(), length) };
+    1
+}
+
+/// `%`: only while the chat line is closed.
+fn write_key(c: Chord, to: &mut impl Write) -> std::io::Result<()> {
+    write!(to, "%")?;
+    for (_, sign) in [(c.ctrl, '^'), (c.alt, '!'), (c.shift, '~')].iter().filter(|(down, _)| *down) {
+        write!(to, "{sign}")?;
+    }
+    match c.key {
+        Key::Letter(letter) => write!(to, "{}", char::from(letter).to_ascii_lowercase()),
+        Key::F(n) => write!(to, "f{n}"),
+        Key::Escape | Key::PadBack => Err(std::io::ErrorKind::Unsupported.into()), // the skin allows neither
+    }
+}
+
+/// `closes()`: whether Escape closes the full map now.
+unsafe extern "C" fn closes(l: State) -> c_int {
+    let closes = run(Entry::Keys, false, || addon::keys().1);
+    // SAFETY: Lua's own state.
+    unsafe { Call::new(l) }.map_or(0, |c| c.answer(closes))
 }
 
 /// `command(line)`
@@ -197,10 +249,12 @@ extern "C" fn luaopen_remapster2(l: State) -> c_int {
     });
     // SAFETY: Lua's own state.
     let (true, Some(c)) = (ready, unsafe { Call::new(l) }) else { return 0 };
-    let functions: [(&CStr, Function); 6] = [
+    let functions: [(&CStr, Function); 8] = [
         (c"start", start),
         (c"state", state),
         (c"mouse", mouse),
+        (c"opens", opens),
+        (c"closes", closes),
         (c"command", command),
         (c"line", line),
         (c"stop", stop),
