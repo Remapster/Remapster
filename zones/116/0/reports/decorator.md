@@ -1,4 +1,4 @@
-# Decorator, map 116/0, round r0
+# Decorator, map 116/0, rounds r0 and r1
 
 There were no remarks and no findings to answer.
 
@@ -18,5 +18,9 @@ There were no remarks and no findings to answer.
 - East of (1596,1852) the sea has no shore line, as on the game map.
 - `skill/labels.md` names a field `pre` for a smaller line above. It did not show in the preview, so I did not use it.
 
-## For the cartographer
-- The north bridge is drawn about 2.5 px too far north, the middle one about 1.5 px (see `handoff.json`).
+## Round r1
+There were no findings for this role. The drawing changed, and the water follows it:
+- The sea lies on the retraced shore lines (F001).
+- The river fits the moved north and middle bridges (F002). The roads needed no change: they now meet both bridges in their middle.
+- The south pond needed no change beside the joined line between the ponds (F003).
+- The faint northern road (F004) is with compose. Its shape was left as it is.

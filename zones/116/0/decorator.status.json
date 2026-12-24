@@ -20,28 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "82ad2001812fb01476a3d64d83bf903d0ce419a9",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "north-bridge-position",
-   "text": "The planks of the north bridge lie at y 616 to 622 in the texture; its two sides are drawn at y 613 and 620, about 2.5 px too far north. The road, placed from the texture, therefore meets the bridge a little south of its middle. The middle bridge is off by about 1.5 px in the same way (planks y 1064 to 1070, sides 1062 and 1070).",
-   "applies_to": {
-    "box": [
-     834,
-     606,
-     860,
-     628
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
   {
    "id": "ponds-behind-gates",
    "text": "The two small ponds are filled as ponds although the game map leaves these spots plain (S-01): the data and the texture both show dark water there, and it explains why nobody walks through.",
@@ -80,7 +79,7 @@
   },
   {
    "id": "sea-east-of-coast",
-   "text": "The shore line ends at (1596,1852), as on the game map. The water goes on from there to the edge of the map (S-05), so its north edge has no line east of that point. The same holds at the Windurst crest between (390,1304) and (550,1314), where the game map puts the Windurst emblem.",
+   "text": "The shore line ends at (1596,1852), as on the game map. The water goes on from there to the edge of the map (S-05), so its north edge has no line east of that point. The same holds at the Windurst crest between (390,1304) and (547,1315), where the game map puts the Windurst emblem.",
    "applies_to": {
     "box": [
      1596,
@@ -131,6 +130,23 @@
    },
    "outputs": {
     "decor.svg": "83cce888c807bda289324f68de37ed3a94a913de",
+    "labels.json": "b3dc7f760053e0dbc34f4306dd33342fba217f73"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "82ad2001812fb01476a3d64d83bf903d0ce419a9",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+   },
+   "outputs": {
+    "decor.svg": "0d3d8e4cada7c012300d57cd3b2e1cdc5a43539e",
     "labels.json": "b3dc7f760053e0dbc34f4306dd33342fba217f73"
    }
   }
