@@ -1,0 +1,639 @@
+{
+ "units": "px",
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     582.08,
+     1087.96
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 22,
+    "length": 84
+   },
+   "id": "exit.zone_line:z1e0",
+   "label": {
+    "align": "right",
+    "offset": [
+     -122,
+     30
+    ],
+    "text": "Al Zahbi",
+    "valign": "middle"
+   },
+   "link": {
+    "zone": 48
+   },
+   "note": "exits.json: the exit label compose generates (rid:z1e0>z1c5)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     723.2,
+     1344
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 14,
+    "length": 52
+   },
+   "id": "exit.residential:zmry",
+   "label": {
+    "align": "right",
+    "offset": [
+     -84,
+     29
+    ],
+    "text": {
+     "key": "exit.residential"
+    },
+    "valign": "middle"
+   },
+   "note": "exits.json: the exit label compose generates (rid:zmry)",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "place.philosophers-alley",
+   "type": "place",
+   "anchor": {
+    "map": [
+     736,
+     772
+    ]
+   },
+   "label": {
+    "text": "Philosopher's Alley",
+    "offset": [
+     -40,
+     -38
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (586, 705); one line, so that no grid line runs between the two"
+  },
+  {
+   "id": "place.stoneserpent-square",
+   "type": "place",
+   "anchor": {
+    "map": [
+     774,
+     1440
+    ]
+   },
+   "label": {
+    "text": "Stoneserpent Square",
+    "offset": [
+     -14,
+     60
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (620, 1473); one line, so that no grid line runs between the two"
+  },
+  {
+   "id": "place.balrahn-way",
+   "type": "place",
+   "anchor": {
+    "map": [
+     760,
+     1088
+    ]
+   },
+   "label": {
+    "text": "Balrahn Way",
+    "offset": [
+     40,
+     -23
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (762, 1088)"
+  },
+  {
+   "id": "place.way-of-the-devout",
+   "type": "region",
+   "anchor": {
+    "map": [
+     1400,
+     1088
+    ]
+   },
+   "label": {
+    "text": "Way of the Devout",
+    "offset": [
+     -11,
+     -20
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1390, 1088); one line above the grid line, one size down to clear the ledge at (1510, 1050)"
+  },
+  {
+   "id": "place.serpentking-square",
+   "type": "region",
+   "anchor": {
+    "map": [
+     1148,
+     1060
+    ]
+   },
+   "label": {
+    "text": "Serpentking Square",
+    "offset": [
+     52,
+     -280
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 160
+   },
+   "note": "gamemap: printed at (1085, 1085); outside, as no size fits between the walls and the fountain",
+   "leader": {
+    "shape": "elbow",
+    "start": "dot",
+    "points": [
+     [
+      62,
+      0
+     ],
+     [
+      82,
+      -20
+     ]
+    ],
+    "attach": "bottom"
+   }
+  },
+  {
+   "id": "place.gladiators-alley",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1440,
+     1420
+    ]
+   },
+   "label": {
+    "text": "Gladiator's Alley",
+    "offset": [
+     44,
+     5
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1583, 1470); one line, so that no grid line runs between the two"
+  },
+  {
+   "id": "place.port-ephramad",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1088,
+     690
+    ]
+   },
+   "label": {
+    "text": "Port Ephramad",
+    "offset": [
+     19,
+     -218
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1107, 508); up a little for the ferry label"
+  },
+  {
+   "id": "place.port-al-zahbi",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1088,
+     1485
+    ]
+   },
+   "label": {
+    "text": "Port Al Zahbi",
+    "offset": [
+     -3,
+     219
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1085, 1658); down a little for the ferry label"
+  },
+  {
+   "id": "place.victory-gate",
+   "type": "region",
+   "anchor": {
+    "map": [
+     608,
+     1088
+    ]
+   },
+   "label": {
+    "text": "Victory Gate",
+    "offset": [
+     -56,
+     -38
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (524, 1090), upright; level here, as the arrow to Al Zahbi starts at the gate and would run through it"
+  },
+  {
+   "id": "place.imperial-whitegate",
+   "type": "region",
+   "anchor": {
+    "map": [
+     1600,
+     1088
+    ]
+   },
+   "label": {
+    "text": "Imperial Whitegate",
+    "offset": [
+     28,
+     0
+    ],
+    "align": "center",
+    "valign": "middle",
+    "rotate": 90
+   },
+   "note": "gamemap: printed at (1628, 1088)"
+  },
+  {
+   "id": "guild.alchemists",
+   "type": "building",
+   "anchor": {
+    "map": [
+     832,
+     665
+    ]
+   },
+   "label": {
+    "text": "Alchemists' Guild",
+    "offset": [
+     -94,
+     -64
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "room": 567,
+   "note": "gamemap: printed at (680, 538)"
+  },
+  {
+   "id": "auction-house",
+   "type": "building",
+   "anchor": {
+    "map": [
+     660,
+     832
+    ]
+   },
+   "label": {
+    "text": "Auction House",
+    "offset": [
+     -44,
+     26
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "room": 568,
+   "note": "gamemap: printed at (464, 830)"
+  },
+  {
+   "id": "temple.walahra",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1350,
+     925
+    ]
+   },
+   "label": {
+    "text": "Walahra Temple",
+    "offset": [
+     66,
+     -172
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 190
+   },
+   "leader": {
+    "shape": "elbow",
+    "start": "dot",
+    "points": [
+     [
+      50,
+      -187
+     ]
+    ]
+   },
+   "room": 562,
+   "note": "gamemap: printed at (1484, 702)"
+  },
+  {
+   "id": "chamber.passage",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1518,
+     918
+    ]
+   },
+   "label": {
+    "text": "Chamber of Passage",
+    "offset": [
+     137,
+     -155
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 220
+   },
+   "leader": {
+    "shape": "elbow",
+    "start": "dot",
+    "points": [
+     [
+      102,
+      -155
+     ]
+    ]
+   },
+   "room": 560,
+   "note": "gamemap: printed at (1775, 762)"
+  },
+  {
+   "id": "commissions-agency",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1500,
+     1205
+    ]
+   },
+   "label": {
+    "text": "Commissions Agency",
+    "offset": [
+     160,
+     53
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "shape": "elbow",
+    "start": "dot",
+    "points": [
+     [
+      60,
+      53
+     ]
+    ]
+   },
+   "room": 561,
+   "note": "gamemap: printed at (1813, 1276)"
+  },
+  {
+   "id": "teahouse.shararat",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1344,
+     1530
+    ]
+   },
+   "label": {
+    "text": "Shararat Teahouse",
+    "offset": [
+     -42,
+     46
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "room": 565,
+   "note": "gamemap: printed at (1418, 1668)"
+  },
+  {
+   "id": "way.colosseum",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1506,
+     1344
+    ]
+   },
+   "label": {
+    "text": "The Colosseum",
+    "offset": [
+     144,
+     28
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "shape": "elbow",
+    "start": "dot",
+    "points": [
+     [
+      74,
+      28
+     ]
+    ]
+   },
+   "note": "gamemap: printed at (1822, 1403)"
+  },
+  {
+   "id": "way.pit",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1344,
+     1506
+    ]
+   },
+   "label": {
+    "text": "The Pit",
+    "offset": [
+     126,
+     0
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "shape": "elbow",
+    "start": "dot",
+    "points": [
+     [
+      76,
+      0
+     ]
+    ]
+   },
+   "note": "gamemap: printed at (1668, 1570)"
+  },
+  {
+   "id": "exit.low-gate:north",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     949,
+     908
+    ]
+   },
+   "label": {
+    "text": "Bhaflau Thickets",
+    "offset": [
+     -225,
+     25
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "leader": {
+    "shape": "elbow",
+    "start": "dot",
+    "points": [
+     [
+      -11,
+      40
+     ],
+     [
+      -193,
+      40
+     ],
+     [
+      -205,
+      25
+     ]
+    ]
+   },
+   "link": {
+    "zone": 52
+   },
+   "style": "label.exit.field",
+   "note": "zone: 52, the marker at the gate; the name as in finding F002"
+  },
+  {
+   "id": "exit.low-gate:south",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     949,
+     1268
+    ]
+   },
+   "label": {
+    "text": "Wajaom Woodlands",
+    "offset": [
+     -225,
+     -25
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "leader": {
+    "shape": "elbow",
+    "start": "dot",
+    "points": [
+     [
+      -11,
+      -42
+     ],
+     [
+      -193,
+      -42
+     ],
+     [
+      -205,
+      -25
+     ]
+    ]
+   },
+   "link": {
+    "zone": 51
+   },
+   "style": "label.exit.field",
+   "note": "zone: 51, the marker at the gate; the name as in finding F002"
+  },
+  {
+   "id": "exit.ferry:north",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     1127,
+     628
+    ]
+   },
+   "label": {
+    "text": "Nashmau",
+    "offset": [
+     0,
+     -90
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "link": {
+    "zone": 53
+   },
+   "style": "label.exit.city",
+   "arrow": {
+    "angle": 270.0,
+    "gap": 6,
+    "length": 40
+   },
+   "note": "feedback: ferry-labels; zone: 53, the ferry marker of this port"
+  },
+  {
+   "id": "exit.ferry:south",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     1050,
+     1548
+    ]
+   },
+   "label": {
+    "text": "Mhaura",
+    "offset": [
+     0,
+     90
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "link": {
+    "zone": 249
+   },
+   "style": "label.exit.city",
+   "arrow": {
+    "angle": 90.0,
+    "gap": 6,
+    "length": 40
+   },
+   "note": "feedback: ferry-labels; zone: 249, the ferry marker of this port"
+  }
+ ]
+}
