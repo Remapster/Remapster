@@ -1,0 +1,44 @@
+name: remapster2
+
+on:
+  pull_request:
+    paths:
+      - addons/remapster2/**
+      - tools/addon/**
+      - .github/workflows/remapster2.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RUSTFLAGS: -Dwarnings
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The map pack's tests read every zone; the hand-drawn maps are not needed.
+          sparse-checkout: |
+            /*
+            !/addons/remapster/img/
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: addons/remapster2
+      - name: Format, lints and tests
+        working-directory: addons/remapster2
+        run: |
+          rustup toolchain install --profile minimal --component rustfmt,clippy
+          cargo fmt --all --check
+          cargo clippy --locked --workspace --all-targets
+          cargo test --locked --workspace
+      - uses: astral-sh/setup-uv@v7
+      - name: Map pack
+        run: uv run --python "$(cat tools/mapgen/python-version)" --with-requirements tools/addon/requirements.txt python -m unittest discover -s tools/addon/tests -t .
