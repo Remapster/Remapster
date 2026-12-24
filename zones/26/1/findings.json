@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "26/1",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -37,6 +37,35 @@
     "K-11": "only the faded end of the way behind door _0qg, clean"
    },
    "summary": "The map is true to the data and to the game map: every way, door, boulder and stair is there, and it reads as drawn by hand. The low way between the halls has the same tone as the floors 11 to 16 yalm above it, so its depth does not show. Four short ways behind hall doors have the wrong floor colour."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T19:43Z",
+   "reviewed": {
+    "decor.svg": "818216606bf2c5de3ef7b77ba3d761e3d52bfd94",
+    "drawing.svg": "ed420ab5584b3c7aabd3ee105b28f31cb7fe09d0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d2967b8ed105642efd776a009a7f1247d38c1b85"
+   },
+   "coverage": {
+    "I-7": "street walls unchanged and clean",
+    "J-6": "way behind _0q8 now laid floor with straight sides; its colour steps 8 px behind the door, see the words on F002",
+    "J-7": "tone of the low way is right now; ramp, ledge and dashes unchanged and clean",
+    "K-6": "way behind _0q9 is laid floor with straight sides now; it steps in colour and ends without a fade",
+    "K-7": "unchanged and clean but for the way behind _0qb, which ends without a fade",
+    "L-7": "shop unchanged; the way behind _0qc ends without a fade",
+    "I-8": "unchanged, clean",
+    "I-9": "unchanged, clean",
+    "J-8": "low way and low room are one even shade darker than halls and east way, reads right",
+    "J-9": "low way's tone is right up to the hall edge, dashes and ramp unchanged and clean",
+    "K-8": "unchanged, clean",
+    "K-9": "way behind _0qd is laid floor with straight sides now; it steps in colour and ends without a fade",
+    "J-10": "way behind _0qf is laid floor now, with the same step and square end; hall and washing place unchanged",
+    "K-10": "south shop unchanged and clean; the way behind _0qg ends without a fade",
+    "K-11": "only the square end of the way behind _0qg"
+   },
+   "summary": "The low way now reads as lower than the halls and streets, and the ways behind the hall doors are laid floor with straight sides. What is left is a blemish: the seven short ways behind doors end square instead of fading out, and four of them change colour just behind the door."
   }
  ],
  "findings": [
@@ -55,7 +84,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The low way has the same tone as the floors 11 to 16 yalm above it",
@@ -74,6 +103,13 @@
      "by": "cartographer",
      "reply": "partly",
      "text": "Heights set with mg tone as proposed: lowest 6, main floor 36.15, highest 126. In the preview the low way is now one shade darker, (227, 194, 126), and the halls, streets and east way keep the plain (234, 200, 131). What stays: the ramps are still darker than the low way, about (217, 179, 111). They have the shadow under their tall edges (H-06) on top of the tone, which is compose's. A main floor of 37 with lowest 7 gave the same colours, and the minimum of 30 yalms below the main floor allows no smaller step. No shape changed for this."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The low way and low room are now (227, 194, 126), one shade darker than halls, streets and east way at (234, 200, 131), and even all along. The ramps stay darker from the shadow at the foot of their tall edges, which is a rule (H-06) and no fault."
     }
    ]
   },
@@ -95,7 +131,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four plank ways behind hall doors are drawn as natural ground",
@@ -132,6 +168,49 @@
       "wall-34",
       "wall-35"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four ways are laid floor now and their sides run straight at the full width. The step in colour and the missing fade that came with it are due to how compose treats such a way, and are a new finding for compose."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "J-6/a4",
+   "box": [
+    1220,
+    800,
+    1533,
+    1352
+   ],
+   "ids": [
+    "floor-10",
+    "floor-16",
+    "floor-21",
+    "floor-22",
+    "floor-23",
+    "floor-24",
+    "floor-25"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The short plank ways behind doors do not fade out, and four change colour behind the door",
+   "text": "E-02 wants a way past an opening to go on without a seam and to fade out to nothing, floor and sides. The seven plank ways keep one even colour, (239, 212, 152), to their square end, and their dashed sides, wall-22 to wall-35, stop at full strength. The natural way in the southwest (floor-4) fades as it should. At the four hall doors there is a step in colour too: floor-26 to floor-29 are plain laid floor, (241, 218, 164), for 8 to 9 px, then the way on context is paler. The cartographer drew these pieces because compose lays the hall's natural shade over a laid way that joins natural floor (handoff back-doors). Right: compose keeps a laid way on context laid where it joins natural floor, and fades it and its sides at the open end; then the four small pieces are not needed. The three ways at the shops ended square in r0 already, and I missed it then. Also in: K-6, K-7, L-7, K-9, J-10, K-10, K-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

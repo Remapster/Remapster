@@ -1,12 +1,11 @@
-# Review r0 of map 26/1
+# Review r1 of map 26/1
 
-Two findings, both for the cartographer: the tone of the low way (medium) and the floor class of four short ways behind hall doors (low).
+F001 and F002 are fixed. One new finding, low, for compose: the seven short ways behind doors do not fade out, and four of them change colour just behind the door.
 
 What I am unsure of:
 
-- **Severity of the tone finding.** The dashed lines under the hall floors already hint that the low way runs below. I chose medium because the ramps look darker than the lower room they lead to, which turns the heights round. The heights I name for `mg tone` are worked out from what it prints; I have not tried them.
-- **The southwest way (G-9).** The game map lets it fade out, and the brief lists no exit there. It has no name on the map, and I raise no finding, as no file here says where it leads.
-- **The shaft (H-8).** In 3D the arch at the foot of the stairs leads southeast, as drawn. I did not check each of the other passages to 26/2 at ring height in 3D; I follow the cartographer's `shaft-openings`, and the height map shows a drop into the shaft beside them.
-- **No labels.** The game map prints no names on this map and the brief lists no exits, so the empty `labels.json` is right.
+- **Who can fix the new finding.** I gave it to compose, as the cartographer says compose paints the ways as natural ground without the small extra pieces. I judged this from the picture and from that reply, not from compose itself. The sides were drawn by hand because F002 pointed to the shop ways as the example, so that part comes from my own finding.
+- **The ramps.** They still look darker than the low way, though they lie higher. This is the shadow of H-06 in a narrow ramp. I hold it to be right by the style guide; an editor may see it otherwise.
+- **The southwest way (G-9)** still has no known goal, as in r0.
 
-What the tools flag and I hold to be fine: the two loose ends (open tops of the ramps), the islands (the low way under the halls, and the shops' floors behind open doors), the three low gates in the south shop, and the drops inside the shops and at boulders and crates.
+What the tools flag is the same as in r0 and is fine: the open tops of the two ramps, the low way and the shops' floors as islands, the three low gates in the south shop, and the drops inside the shops and at boulders and crates.
