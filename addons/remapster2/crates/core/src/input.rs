@@ -159,45 +159,90 @@ impl Mouse {
     }
 }
 
-/// A key went down or came up, with the modifiers that are down now. While it is held down it may go down again and again.
+/// Who tells about a key. One press can come from two of them, not at the same moment, and has to get the same answer from both.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Source {
+    /// Window messages, or the launcher's own event.
+    Messages,
+    /// What the game reads from the keyboard itself.
+    Keyboard,
+    XInput,
+    DirectInput,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Turn {
+    /// It went down just now.
+    Pressed,
+    /// It is down, perhaps since long ago: a held key goes down again and again.
+    Down,
+    Up,
+}
+
+/// A key or button, with the modifiers that are down now.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct KeyEvent {
     pub chord: Chord,
-    pub down: bool,
+    pub turn: Turn,
+    pub source: Source,
+}
+
+/// A press that is not over yet.
+#[derive(Debug)]
+struct Held {
+    key: Key,
+    /// Kept from the game.
+    used: bool,
+    /// The sources that say it is down, one bit each.
+    sources: u8,
+    /// One of them has said that it is up. The others may be late, or never say so: a window that loses the keyboard gets no
+    /// message when the key comes up.
+    ending: bool,
 }
 
 #[derive(Debug, Default)]
 pub struct Keyboard {
-    /// The keys that are down, of those that can mean something here, and whether their press was kept from the game.
-    down: Vec<(Key, bool)>,
+    /// Only keys that can mean something here.
+    down: Vec<Held>,
 }
 
 impl Keyboard {
     /// `opens`: the core's `full_key`. `typing`: the game's chat line or another text field has the keys.
     pub fn event(&mut self, hits: &Hits, opens: Option<Chord>, typing: bool, e: KeyEvent) -> Answer {
         let key = e.chord.key;
-        let before = self.down.iter().position(|(k, _)| *k == key);
-        if !e.down {
-            let used = before.is_some_and(|n| self.down.swap_remove(n).1);
-            return Answer { used, action: None };
+        let source = 1 << e.source as u8;
+        if let Some(n) = self.down.iter().position(|p| p.key == key) {
+            let press = &mut self.down[n];
+            let known = press.sources & source != 0;
+            let used = press.used;
+            if e.turn == Turn::Up {
+                press.sources &= !source;
+                press.ending |= known;
+                if press.sources == 0 {
+                    self.down.swap_remove(n);
+                }
+                return Answer { used, action: None };
+            }
+            let new = if known { e.turn == Turn::Pressed } else { press.ending };
+            if !new {
+                press.sources |= source;
+                return Answer { used, action: None };
+            }
+            self.down.swap_remove(n); // the end of the last press was lost
         }
-        // Held down: whoever got the press gets these too.
-        if let Some(n) = before {
-            return Answer { used: self.down[n].1, action: None };
-        }
-        if key != Key::Escape && opens.is_none_or(|o| o.key != key) {
+        if e.turn == Turn::Up || !(matches!(key, Key::Escape | Key::PadBack) || opens.is_some_and(|o| o.key == key)) {
             return Answer::default();
         }
         let action = if typing {
             None
         } else if opens == Some(e.chord) {
             Some(Action::ToggleFull)
-        } else if key == Key::Escape && hits.full == Full::Open {
+        } else if matches!(key, Key::Escape | Key::PadBack) && hits.full == Full::Open {
             Some(Action::CloseFull)
         } else {
             None
         };
-        self.down.push((key, action.is_some()));
+        self.down.push(Held { key, used: action.is_some(), sources: source, ending: false });
         Answer { used: action.is_some(), action }
     }
 }
@@ -300,41 +345,87 @@ mod tests {
         assert_eq!(up, Answer { used: true, action: Some(Action::Drop(map)) });
     }
 
+    const fn chord(alt: bool, key: Key) -> Chord {
+        Chord { ctrl: false, alt, shift: false, key }
+    }
+    const OPENS: Chord = chord(true, Key::Letter(b'M'));
+    const ESCAPE: Chord = chord(false, Key::Escape);
+    const BACK: Chord = chord(false, Key::PadBack);
+
+    fn shows(full: Full) -> Hits {
+        Hits { full, ..Hits::default() }
+    }
+
     #[test]
     fn keys_open_and_close_the_full_map_and_a_whole_press_has_one_receiver() {
-        let chord = |alt, key| Chord { ctrl: false, alt, shift: false, key };
-        let opens = Some(chord(true, Key::Letter(b'M')));
-        let (open, escape) = (chord(true, Key::Letter(b'M')), chord(false, Key::Escape));
-        let at = |full| Hits { full, ..Hits::default() };
+        use Turn::*;
         // Down twice, as held keys do, then up: what comes of it and who got the three.
         let press = |full, typing, chord: Chord| {
             let mut k = Keyboard::default();
-            let first = k.event(&at(full), opens, typing, KeyEvent { chord, down: true });
+            let source = Source::Messages;
+            let first = k.event(&shows(full), Some(OPENS), typing, KeyEvent { chord, turn: Pressed, source });
             // By now it may have opened or closed, and the modifiers may be up.
             for full in [Full::Hidden, Full::Open] {
-                let again = k.event(&at(full), opens, false, KeyEvent { chord, down: true });
+                let again = k.event(&shows(full), Some(OPENS), false, KeyEvent { chord, turn: Down, source });
                 assert_eq!(again, Answer { used: first.used, action: None });
             }
-            let up = KeyEvent { chord: Chord { alt: false, ..chord }, down: false };
-            assert_eq!(k.event(&at(Full::Open), opens, true, up), Answer { used: first.used, action: None });
+            let up = KeyEvent { chord: Chord { alt: false, ..chord }, turn: Up, source };
+            assert_eq!(k.event(&shows(Full::Open), Some(OPENS), true, up), Answer { used: first.used, action: None });
             assert!(k.down.is_empty());
             assert_eq!(first.used, first.action.is_some());
             first.action
         };
         for full in [Full::Hidden, Full::Open, Full::Pinned] {
-            assert_eq!(press(full, false, open), Some(Action::ToggleFull));
-            assert_eq!(press(full, true, open), None, "typing");
+            assert_eq!(press(full, false, OPENS), Some(Action::ToggleFull));
+            assert_eq!(press(full, true, OPENS), None, "typing");
             assert_eq!(press(full, false, chord(false, Key::Letter(b'M'))), None, "without Alt");
-            assert_eq!(press(full, false, Chord { ctrl: true, ..open }), None, "with one more");
+            assert_eq!(press(full, false, Chord { ctrl: true, ..OPENS }), None, "with one more");
         }
-        assert_eq!(press(Full::Open, false, escape), Some(Action::CloseFull));
-        assert_eq!(press(Full::Open, true, escape), None, "Escape ends the typing");
-        assert_eq!(press(Full::Pinned, false, escape), None);
-        assert_eq!(press(Full::Hidden, false, escape), None);
+        for closes in [ESCAPE, BACK] {
+            assert_eq!(press(Full::Open, false, closes), Some(Action::CloseFull));
+            assert_eq!(press(Full::Pinned, false, closes), None);
+            assert_eq!(press(Full::Hidden, false, closes), None);
+        }
+        assert_eq!(press(Full::Open, true, ESCAPE), None, "Escape ends the typing");
         let mut k = Keyboard::default();
-        let other = KeyEvent { chord: chord(true, Key::F(3)), down: true };
-        assert_eq!(k.event(&at(Full::Open), None, false, other), Answer::default());
+        let other = KeyEvent { chord: chord(true, Key::F(3)), turn: Pressed, source: Source::Messages };
+        assert_eq!(k.event(&shows(Full::Open), None, false, other), Answer::default());
         assert!(k.down.is_empty());
+    }
+
+    /// Plays turns of the key that opens the map: who got them, and how often it acted.
+    fn turns(turns: &[(Source, Turn)]) -> (Vec<bool>, usize) {
+        let mut k = Keyboard::default();
+        let play =
+            |&(source, turn)| k.event(&Hits::default(), Some(OPENS), false, KeyEvent { chord: OPENS, turn, source });
+        let answers: Vec<Answer> = turns.iter().map(play).collect();
+        (answers.iter().map(|a| a.used).collect(), answers.iter().filter(|a| a.action.is_some()).count())
+    }
+
+    #[test]
+    fn a_press_seen_in_two_ways_acts_once() {
+        use Source::{Keyboard as K, Messages as M};
+        use Turn::*;
+        for order in [
+            [(M, Pressed), (K, Down), (M, Down), (K, Down), (M, Up), (K, Down), (K, Up)],
+            // The keyboard is ahead of its messages: a repeat is still on its way when the key is up already.
+            [(K, Down), (M, Pressed), (K, Down), (M, Down), (K, Up), (M, Down), (M, Up)],
+        ] {
+            assert_eq!(turns(&order), (vec![true; 7], 1), "{order:?}");
+        }
+    }
+
+    #[test]
+    fn a_lost_release_does_not_spoil_the_next_press() {
+        use Source::{Keyboard as K, Messages as M};
+        use Turn::*;
+        // The key came up while another window had the keyboard, so no message said so.
+        for next in [[(K, Down), (M, Pressed)], [(M, Pressed), (K, Down)]] {
+            for lost in [&[(M, Pressed), (K, Down), (K, Up)][..], &[(M, Pressed), (K, Down)], &[(M, Pressed)]] {
+                let all = [lost, &next].concat();
+                assert_eq!(turns(&all), (vec![true; all.len()], 2), "{all:?}");
+            }
+        }
     }
 
     #[test]
