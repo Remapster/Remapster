@@ -1,18 +1,18 @@
-# Review r1, map 91/0
+# Report of the reviewer, map 91/0, r0
 
-All seven findings of r0 are fixed. One new finding, low: tree.28 covers the edge of the trail in G-11. Nothing of medium weight or worse is left.
+All 94 cells were looked at. There are three findings, all low: seven field walls left out, tree.16 on the edge of the road, and a leader on Brutus's Field.
 
-## Unsure
+What I am unsure of:
 
-- **Ways past the exits** (H-4, I-4, K-5, L-5): past the zone lines the floor turns to the colour of the land, while the game map colours it up to the bridges. The guide asks for this, so it is no finding, but the editors may want to look.
-- **Lord Bolicevre Bridge**: the spelling is still open; the game map is not clear enough to settle it.
-- **Small walls along the road**: six more are drawn since r0. They match the texture map, but the game map has none, and the road is a little busier.
-- **H-12**: the end of wall-23 and the tip of tree.30 stand tight against the trail. I left both.
-- **Pashhow Marshlands [S]** stands about 75 px below its arrow. I think it reads well.
+- **Field walls.** The style guide leaves small free-standing walls out unless there are many. The map draws most of them, so I ask for the missing seven; an editor could also want fewer.
+- **Leaders of the two fountains.** N-08 says waters have no leader. The game map draws these two, so I raised nothing.
+- **Trees.** The game map draws 36 narrow trees; the map has 21 broad ones. I accept the decorator's reason, that the stencil is too wide for the other spots. The conifer stencil is closer in shape.
+- **Gate _2j6 (I-7).** Its posts are only about 5 px wide in the data, so I accept two plain wall ends where the other gates have towers.
 
-## Checks
+What the tools print and I do not raise:
 
-- reach: 6 exits reached. The 5 islands are the castle and closed parts of the pale ridges.
-- doors: all 11 open, no line across. labels: all clear. leaders: both end in their ponds, which is right.
-- decor-check names only the castle's towers, which stand on its wall on purpose.
-- lint and drops: I looked at the lines that changed, not at each of the 193 loose ends or the short drops.
+- doors: nine doors have no line across them; their openings are open and a little wider than the door.
+- lint: the loose ends I looked at are field walls, ledges and platforms that end in the open.
+- labels: Batallia Downs [S] and Sauromugue Champaign [S] lie on the sea, as on the game map.
+- leaders: the two fountains' leaders end on their ponds, which are water and not floor.
+- drops: I read the list of the field trim down to the long low ones, not all 509. The tall ones in the rampart trim outside the fort wall are strays, by the surveyor's handoff.

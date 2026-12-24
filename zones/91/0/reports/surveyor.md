@@ -1,20 +1,18 @@
-# Surveyor's report, 91/0 Rolanberry Fields [S], round r0
+# Survey of 91/0, Rolanberry Fields [S], round r0
 
-## The trims
+## Trims
 
-- **field**: the whole map. It removes the trees, whose crowns hid 16% of the floor, and the upper storeys of the two gate towers, which stood over the wall walk. 99.5% of its target shows.
-- **gatehouse**: the ground inside and under the two walls across the road (303-333, 160-188), which lies below the wall walk. It cuts everything more than 3 yalms over the floor and keeps the cliffs the walls run into. 99.7% of its target shows.
+- **field**: all the ground. Trees and bushes are dropped, everything built is cut 3 yalms over the ground, and so is the rock over the three covered exits (Vunkerl Inlet [S], and Crawlers' Nest [S] twice). Cliffs, rock ledges and the pale ridges are kept whole. It shows 99.99% of its target.
+- **rampart**: the walk on top of the fort wall in I-5 to J-6 and its stairs. It lies over the gate, so it needs a trim of its own. The tops of the two gate towers are cut. It shows 99.98% of its target.
 
-The cover passes: 99.7% of the whole floor shows in some trim, and "Floor no picture shows" is empty. The tracing settings are the defaults.
+The cover passes, and "Floor no picture shows" is empty. No `notfloor` or `scenery` is used. The tracing settings are the defaults.
 
 ## Remarks and findings
 
-There were none.
+There is no feedback and no open finding. The eight findings in `findings.json` are about an older drawing.
 
-## What I am unsure of
+## Unsure of
 
-- **The inside of the walls.** The data counts floor inside them. It looks like the hollow core of a solid wall, and I found no opening. I did not mark it as no floor; the reviewer should decide whether it is drawn.
-- **The white ridges in the east.** The data has floor over most of them. I did not establish that players can walk over them in the game.
-- **Three slivers under the cliffs** show in no trim. They look like leaks of the data. Cutting the cliffs for them would cost real edges.
-- **Stray wall lines.** The field preview has short strokes on open ground and some straight lines inside the hills. I left them for the cartographer.
-- **Missing wall lines.** The preview has no lines along parts of the ways to the three exits in the north and south: near (272, 128), (368, 160) and (250, 450).
+- The floor inside the fort wall: the data counts it as reached, through door _2j1. It looks like terrain under a hollow wall, so I advise against drawing a room.
+- The rampart trim gives about 400 wall lines, most of them strays outside the fort. `city_shortest_line_yalm` 8 brings them to 166, but leaves out short lines too. I left the default, so that no line of the stairs or towers is lost.
+- Market Bridge is on the game map, but not in the data.

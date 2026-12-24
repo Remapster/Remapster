@@ -3,81 +3,81 @@
  "trims": [
   {
    "name": "field",
-   "why": "the open field and the fort",
+   "why": "all the ground of the field, with the ways through the gates and the three covered exits",
    "target": [
     {
      "source": "main",
      "level": 0
-    },
-    {
-     "source": "main",
-     "level": 1
     }
    ],
    "ops": [
     {
      "op": "drop",
      "names": [
-      "_rol_w01_h",
-      "_rol_w07_h"
+      "_rol_w*",
+      "_or_w*",
+      "_tu_w*"
      ],
-     "why": "trees: their crowns hide the ground they stand on"
+     "why": "trees and bushes over the field"
     },
     {
      "op": "cut",
-     "h": -12.5,
-     "box": [
-      314,
-      173,
-      322,
-      179.3
+     "above": 3,
+     "why": "the tops of the gates and fort walls over the ways through them, and the rock over the three covered exits"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "pl_moa_*",
+      "pl_moasla_*",
+      "pl_moasta_*",
+      "s_*",
+      "fo_*",
+      "pl_st*",
+      "pl_sla*",
+      "pl_la*",
+      "pl_fl*",
+      "cry_line*"
      ],
-     "why": "the upper storeys of the two gate towers, over the wall walk that runs through them"
+     "why": "the cliffs, the ground and its rock ledges, and the long pale ridges: they hide no floor; only the pl_moaana_* rock over the covered exits does"
     }
    ]
   },
   {
-   "name": "gatehouse",
-   "why": "the floor inside and under the two walls across the road, which lies below the wall walk",
+   "name": "rampart",
+   "why": "the walk on top of the fort wall and its stairs",
    "target": [
     {
      "source": "main",
-     "level": 0,
+     "level": 1,
      "box": [
-      303,
-      160,
+      304,
+      164,
       333,
       188
      ]
     }
    ],
-   "exclude": [],
    "ops": [
     {
      "op": "drop",
      "names": [
-      "_rol_w01_h",
-      "_rol_w07_h"
+      "_rol_w*",
+      "_or_w*",
+      "_tu_w*"
      ],
-     "why": "trees: their crowns hide the ground"
+     "why": "trees and bushes, as in the field trim"
     },
     {
      "op": "cut",
      "above": 3,
-     "why": "the wall walk, the towers and the tops of both walls, over the way inside"
-    },
-    {
-     "op": "keep",
-     "ids": [
-      "0:641",
-      "0:498",
-      "0:681",
-      "0:680",
-      "0:499",
-      "0:504",
-      "0:698"
+     "box": [
+      313,
+      172,
+      323,
+      180
      ],
-     "why": "the cliffs the walls run into: rock, no floor under it, and cutting it would leave false edges"
+     "why": "the tops of the two gate towers, over the walk that runs through them"
     }
    ]
   }

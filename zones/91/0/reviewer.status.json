@@ -4,118 +4,54 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 1,
+   "loop": 2,
    "by": "coordinator",
-   "at": "2026-12-23",
+   "at": "2026-12-24",
    "why": "after the decorator",
    "new_remarks": [],
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-23",
+     "at": "2026-12-24",
      "reviewed": {
-      "decor.svg": "4c003d5ea00240dc04bbf5b1b0c544093fadf3cd",
-      "drawing.svg": "5938e023a51ff06a5016f924a9a8776b33fab6c9",
-      "labels.json": "65d58d4073fc3ec91ce996a1beaa2b9c9f784993",
-      "map.svg": "0d73e7a9473b7fd632154427a53ef3ba0963442d"
-     },
-     "sent_back": true,
-     "findings": [
-      {
-       "id": "F001",
-       "role": "decorator",
-       "cell": "K-4/c2",
-       "severity": "low",
-       "category": "readability",
-       "title": "The sea turns pale round the foot of Market Bridge"
-      },
-      {
-       "id": "F002",
-       "role": "cartographer",
-       "cell": "K-7/a1",
-       "severity": "low",
-       "category": "readability",
-       "title": "The pale ridge crosses its own outline at its necks"
-      },
-      {
-       "id": "F003",
-       "role": "decorator",
-       "cell": "D-11/a4",
-       "severity": "low",
-       "category": "correctness",
-       "title": "The west Crawlers' Nest arrow runs along the side of its way"
-      },
-      {
-       "id": "F004",
-       "role": "cartographer",
-       "cell": "F-10/c2",
-       "severity": "medium",
-       "category": "missing",
-       "title": "The rock ledge across the way in F-10 has no line"
-      },
-      {
-       "id": "F005",
-       "role": "cartographer",
-       "cell": "F-12/c4",
-       "severity": "low",
-       "category": "design",
-       "title": "Small zigzags where two cliff lines join"
-      },
-      {
-       "id": "F006",
-       "role": "decorator",
-       "cell": "F-14/d2",
-       "severity": "medium",
-       "category": "readability",
-       "title": "The southern Crawlers' Nest arrow points at the name Pashhow Marshlands"
-      },
-      {
-       "id": "F007",
-       "role": "decorator",
-       "cell": "H-6/a4",
-       "severity": "low",
-       "category": "readability",
-       "title": "Four trees touch the walls beside them"
-      }
-     ],
-     "remarks": {},
-     "redo": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ],
-     "done": [
-      "cartographer",
-      "decorator",
-      "compose"
-     ]
-    },
-    {
-     "round": 1,
-     "at": "2026-12-23",
-     "reviewed": {
-      "decor.svg": "341392c33e5dacd2f44559bb8232934df749523d",
-      "drawing.svg": "ef89b0f236f855308678e49d4822cce7029ac0fe",
-      "labels.json": "dc6a6931013b0ffdde9dd2fb4f879e1b5c8b9f17",
-      "map.svg": "495b9abd9b4050d6c54ba5548160fc0930b5ae47"
+      "decor.svg": "6a6c1100856faf27db1eaf2a90184431a35f0643",
+      "drawing.svg": "74675e740386b3fa0c7f8657b392b5b2a0111345",
+      "labels.json": "cd6a1430ebd426ec38ec146a3a9c0a3278eff7b4",
+      "map.svg": "b4a5500464d4d0a4e09acc1a230a3048806dea17"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F008",
-       "role": "decorator",
-       "cell": "G-11/d4",
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "G-8/a4",
        "severity": "low",
-       "category": "readability",
-       "title": "tree.28 covers the edge of the trail"
+       "category": "missing",
+       "title": "Seven field walls are left out though their like beside them are drawn"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "G-8/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "tree.16 stands on the edge of the road"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "J-11/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The region name Brutus's Field has a leader"
       }
      ],
      "remarks": {}
     }
    ],
    "end": {
-    "at": "2026-12-23",
-    "how": "r1: no open medium+",
+    "at": "2026-12-24",
+    "how": "r0: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
@@ -128,15 +64,15 @@
       "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
       "features.geojson": "702c70f99291288af96483dd21c339386c687575",
       "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
-      "trim.json": "531903e191724a4e50b41129b537e2a654aa5bf3",
+      "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
       "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
      },
      "decorator": {
-      "drawing.svg": "ef89b0f236f855308678e49d4822cce7029ac0fe",
+      "drawing.svg": "74675e740386b3fa0c7f8657b392b5b2a0111345",
       "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
       "features.geojson": "702c70f99291288af96483dd21c339386c687575",
       "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
-      "trim.json": "531903e191724a4e50b41129b537e2a654aa5bf3",
+      "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
       "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
      }
     }
@@ -146,23 +82,18 @@
  "history": [
   {
    "by": "coordinator",
-   "at": "2026-12-23",
-   "what": "loop 1 started: after the decorator"
+   "at": "2026-12-24",
+   "what": "loop 2 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-23",
-   "what": "loop 1 r0: open for the roles: 2 medium, 5 low, sent back from the cartographer"
+   "at": "2026-12-24",
+   "what": "loop 2 r0: open for the roles: 3 low"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-23",
-   "what": "loop 1 r1: open for the roles: 1 low"
-  },
-  {
-   "by": "reviewer",
-   "at": "2026-12-23",
-   "what": "loop 1 completed: r1: no open medium+"
+   "at": "2026-12-24",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

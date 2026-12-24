@@ -1,0 +1,31 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+field | 29617.2 | 0.3 | 0.9999 | 0.0001 | 0.0000 | 0.0000 | 3255.7
+rampart | 47.1 | 0.0 | 0.9998 | 0.0002 | 0.0000 | 0.0000 | 3159.2
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 29665.3 m.u.² (bare 0.3 left out), visible in a layer 0.9999, in no trim's target 0.0000; by bake {'main': 0.9999}; unreached floor visible in a trim 0.9120
+
+field: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:5844 n_boug_mk_h 0.7 [321.9, 176.4, 324.0, 178.1] floor [-24.7, -23.2] surface [-22.6, -19.0]
+  0:5835 n_boug_mk_h 0.6 [313.8, 171.8, 315.8, 174.2] floor [-24.5, -23.2] surface [-22.4, -18.5]
+  0:5833 n_boug_mm1_h 0.4 [317.5, 176.0, 318.8, 176.8] floor [-24.3, -19.0] surface [-19.2, -12.0]
+  0:725 rol_ana_coo1_m 0.1 [204.0, 420.1, 204.5, 420.5] floor [29.0, 30.0] surface [34.1, 34.2]
+  0:726 rol_ana_coo1_m 0.1 [123.8, 363.8, 124.2, 364.5] floor [37.3, 38.1] surface [41.7, 42.2]
+  0:727 pl_moaana_coo2_m 0.1 [123.9, 363.8, 124.3, 364.5] floor [37.2, 38.1] surface [41.5, 42.1]
+  0:1482 _rol_ueki02_h 0.0 [261.0, 370.5, 261.1, 370.5] floor [-2.2, -2.1] surface [0.2, 0.2]
+  0:1486 _rol_ueki02_h 0.0 [241.1, 365.3, 241.2, 365.3] floor [-3.1, -3.1] surface [-0.7, -0.7]
+  0:1492 _rol_ueki02_h 0.0 [235.4, 362.1, 235.5, 362.2] floor [-3.9, -3.7] surface [-0.7, -0.7]
+  0:1496 _rol_ueki02_h 0.0 [275.0, 398.6, 275.1, 398.7] floor [3.9, 4.1] surface [6.7, 6.7]
+  0:1500 _rol_ueki02_h 0.0 [282.9, 404.1, 283.0, 404.2] floor [4.1, 4.4] surface [6.9, 6.9]
+  0:1502 _rol_ueki02_h 0.0 [276.4, 387.5, 276.5, 387.6] floor [-3.6, -3.4] surface [-0.8, -0.8]
+  0:1504 _rol_ueki02_h 0.0 [274.6, 384.3, 274.7, 384.3] floor [-2.8, -2.7] surface [0.0, 0.0]
+  0:1505 _rol_ueki02_h 0.0 [274.0, 382.6, 274.1, 382.7] floor [-3.2, -3.2] surface [-0.6, -0.6]
+  0:1514 _rol_ueki02_h 0.0 [237.3, 338.6, 237.3, 338.7] floor [-2.4, -1.7] surface [0.5, 0.5]
+
+rampart: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:5843 n_boug_mto_h 0.0 [319.5, 178.4, 319.6, 178.4] floor [-14.9, -13.9] surface [-11.0, -11.0]
+passed (each layer and all floor at least 0.98): True
+cover run 7 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 7` brings it back); this text is in scratch/cover-history/007/cover.txt: read or grep it there rather than run cover again

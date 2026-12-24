@@ -5,8 +5,8 @@
  "history": [
   {
    "by": "surveyor",
-   "at": "2026-12-23",
-   "what": "extract cover passed (field 0.995, gatehouse 0.998; all floor 0.997); agent-out took trim.json into zones/",
+   "at": "2026-12-24",
+   "what": "extract cover passed (field 1.000, rampart 1.000; all floor 1.000); agent-out took trim.json into zones/",
    "inputs": {
     "features.geojson": "702c70f99291288af96483dd21c339386c687575",
     "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
@@ -15,72 +15,18 @@
   },
   {
    "by": "coordinator",
-   "at": "2026-12-23",
+   "at": "2026-12-24",
    "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hollow-walls",
-   "text": "The floor of level 0 inside the two walls across the road (also the piece behind door _2j1) looks like the hollow core of a solid wall: the pictures show plain grass and outer faces, and I found no opening from the road into it. I kept it in the count and the gatehouse trim shows it. I suggest drawing the wall as solid with its wall walk, not a room, unless the reviewer sees a way in.",
-   "applies_to": {
-    "box": [
-     304,
-     161,
-     332,
-     187
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "gate-ways",
-   "text": "Two gates lead the road through these walls at ground level: _2j1 at (317.8, 176.8) under the wall walk, and _2j0 at (321, 171.5) in the wall north of it. Leave both open. The gatehouse trim shows the ground under them; the field trim shows the wall walk above.",
-   "applies_to": {
-    "box": [
-     316,
-     170,
-     323,
-     179
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "wall-walk",
-   "text": "P1 is the wall walk on level 1, about 9 yalms over the road, with stairs up at (314, 173) and (323, 178). The two gate towers stood over it; the field trim cuts their upper storeys at height -12.5. The dark squares with gaps at the rim are the tower floors, not pits.",
+   "id": "two-trims",
+   "text": "The field trim shows all the ground; everything built is cut 3 yalms over it, so fort walls show as thin outlines there. The rampart trim shows the same land with the walls whole, for the walk on the fort wall (piece P1, level 1) and its two stairs. Of the rampart trim only the lines inside this box matter; its lines elsewhere are strays or repeat the field.",
    "applies_to": {
     "box": [
      304,
      164,
-     332,
-     187
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "gatehouse-edges",
-   "text": "Use the gatehouse trim only inside this box. Outside it the cut slices cliffs, so its white areas and straight edges are not real. Take the land and cliffs from the field trim.",
-   "applies_to": {
-    "box": [
-     303,
-     160,
      333,
      188
     ]
@@ -90,55 +36,89 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-24"
   },
   {
-   "id": "ponds",
-   "text": "The dark hollows are ponds on the game map: the Fountain of Promises (138-157, 291-308), the Fountain of Partings (131-141, 340-356) and two small ones at (172, 300) and (332, 316). The data has no water surface there and no floor, so take the shore from the edge of the hollow. This box holds the first three.",
+   "id": "fort-wall-inside",
+   "text": "The two separate pieces of level 0 inside the fort wall (the brief: floor behind door _2j1) look like the terrain running on under a hollow wall, with no room built there: from above there is only grass between the wall's faces. Door _2j1 at (1271, 707) px is the gate between the two towers, a way through under the walk. I would draw the wall and the open gate, and no room.",
    "applies_to": {
     "box": [
+     304,
+     164,
+     333,
+     188
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gate-tower-tops",
+   "text": "The tops of the two gate towers are cut in the rampart trim, since the walk runs through them. Without the cut they hid about 16% of it.",
+   "applies_to": {
+    "box": [
+     313,
+     172,
+     323,
+     180
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "covered-exit-vunkerl",
+   "text": "The way to Vunkerl Inlet [S] runs under rock. The field trim takes that rock off, so the white round the dark way is a removed cliff and not a gap in the land.",
+   "applies_to": {
+    "box": [
+     192,
+     190,
+     200,
+     200
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "covered-exit-nest-west",
+   "text": "The west way to Crawlers' Nest [S] runs under rock, removed in the field trim as at the Vunkerl exit.",
+   "applies_to": {
+    "box": [
+     120,
+     360,
      128,
-     288,
-     178,
-     360
+     368
     ]
    },
    "for": [
     "cartographer",
-    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-24"
   },
   {
-   "id": "white-ridges",
-   "text": "The white shapes along the east side (meshes cry_line02_h and cry_line03_h) are pale ridges with holes in them, up to about 20 yalms high. They are not gaps in the ground. The data has floor over most of them, so I left them in. The game map does not draw them as white shapes.",
+   "id": "covered-exit-nest-south",
+   "text": "The south way to Crawlers' Nest [S] runs under rock, removed in the field trim as at the Vunkerl exit.",
    "applies_to": {
     "box": [
-     331,
-     193,
-     372,
-     346
-    ]
-   },
-   "for": [
-    "cartographer",
-    "decorator",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "covered-slivers",
-   "text": "Three slivers of floor, 13.5 square map units in all, lie under the cliffs and show in no trim: near (123, 364), (204, 420) and (196, 196). They look like leaks of the data at joints in the rock. Do not draw them as nooks.",
-   "applies_to": {
-    "box": [
-     121,
-     195,
-     206,
-     423
+     200,
+     416,
+     208,
+     424
     ]
    },
    "for": [
@@ -146,49 +126,91 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "bridges",
-   "text": "The bridges to Batallia Downs [S] and Sauromugue Champaign [S] stay in the field trim. The Market Bridge, which the game map draws at about (355-378, 88-128), has no geometry in this map's data: take it from the game map.",
-   "applies_to": {
-    "box": [
-     268,
-     80,
-     412,
-     162
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-24"
   },
   {
    "id": "trees-removed",
-   "text": "All trees (meshes _rol_w01_h and _rol_w07_h) are removed in both trims: their crowns hid 16% of the floor. The dark specks left are bushes and tufts. For where trees stand, use the picture with no trim.",
-   "applies_to": {
-    "box": [
-     121,
-     120,
-     393,
-     452
-    ]
-   },
+   "text": "Trees and bushes are dropped in both trims. The small dark spots left on the grass are the feet of plants, not holes. To see where trees stand, use the untrimmed view.",
    "for": [
+    "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-24"
+  },
+  {
+   "id": "field-walls",
+   "text": "The short straight lines standing alone in the open grass are real: low stone field walls about 1.5 yalms high (mesh rol_isig01_h), mostly along the road and round old plots.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ponds-no-water",
+   "text": "The data has no water surface for the four dark ponds at map units (148, 301), (136, 347), (172, 302) and (331, 315). Their beds lie lower than the ground, and the game map draws all four, so they are water.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pale-ridges",
+   "text": "The long pale shapes in the east (mesh cry_line02_h and cry_line03_h), such as the one in this box, are raised ridges and not gaps in the picture. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     337,
+     196,
+     346,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "market-bridge",
+   "text": "The game map draws Market Bridge going north from about (355, 128). The data has no bridge there: the land ends at the edge of the data and there is no exit. No trim removed it. The two other bridges are in the data and stay.",
+   "applies_to": {
+    "box": [
+     336,
+     90,
+     376,
+     136
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "beyond-exits",
+   "text": "The land beyond the exits to Batallia Downs [S], Sauromugue Champaign [S] and Pashhow Marshlands [S] has few wall lines or none, since nobody walks there. The cliffs on both sides show in the field trim.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
   }
  ],
  "pending": [
   {
    "by": "coordinator",
-   "at": "2026-12-23",
+   "at": "2026-12-24",
    "what": "mapgen run",
    "inputs": {
     "features.geojson": "702c70f99291288af96483dd21c339386c687575",
@@ -196,7 +218,7 @@
     "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
    },
    "outputs": {
-    "trim.json": "531903e191724a4e50b41129b537e2a654aa5bf3"
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc"
    }
   }
  ]
