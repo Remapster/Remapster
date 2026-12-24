@@ -69,6 +69,41 @@
     "H-9": "unchanged; the passage is open and fades out"
    },
    "summary": "The map matches the game map and the data: every way, door, passage and the exit is open, and the three basins now show their green water. One low point is left, for compose: the two long stairs keep one tone from foot to top."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T20:32Z",
+   "reviewed": {
+    "decor.svg": "913d1c310f61c07d41bfddcb3aa772af4cc2970a",
+    "drawing.svg": "5f9cd6e7063ad816ed9aec0b730ff6d5a8933a77",
+    "labels.json": "035f43201a2b56ea6fbb0b6c195c17748cc34ce5",
+    "map.svg": "4cd80f7c6ec10ca6d8cc6d0a7d201f32ac6cb3a9"
+   },
+   "coverage": {
+    "H-4": "the north chamber is a clean circle now",
+    "G-5": "west side of the round chamber is a true arc and meets the corridor",
+    "H-5": "all chamber arcs join their corridors; the northeast basin reaches into the hall with a round end, its green fills the new outline",
+    "F-5": "chamber round, the northwest basin has its round inner end and green to the outline, no gap where the walls meet",
+    "F-6": "chamber and the round dead-end chamber are true arcs, openings and four cells as before",
+    "I-5": "the round chamber is a true arc and opens to the corridor; the exit way fades out as before",
+    "J-5": "unchanged; arrow and label clear",
+    "I-6": "unchanged and right",
+    "G-6": "bays of the great hall are round, no pillar circles left, corridor mouth open",
+    "H-6": "east bay round, straight diagonal sides kept, no pillar circles left",
+    "G-7": "south bays round, both corridor mouths open, six cells as before",
+    "H-7": "the hall's southeast bay is round; corridors and cells as before",
+    "E-7": "unchanged; the stairs still keep one tone (F003)",
+    "F-7": "unchanged and right",
+    "E-8": "the southwest chamber is round, its pillar circle is gone, corridor open",
+    "F-8": "the chamber's east side is round, both corridors open, cells as before",
+    "I-7": "the east chamber is a true circle, its pillar circle is gone, both corridors open",
+    "G-8": "unchanged and right",
+    "H-8": "the southeast chamber is round; the basin reaches into it with a round end and the green fills the new outline",
+    "G-9": "unchanged; the stairs still keep one tone (F003)",
+    "H-9": "unchanged; the passage is open and fades out"
+   },
+   "summary": "The round chambers and hall bays are true arcs now, the three basins reach into their halls with a round end, and the pillar circles are gone. Every way, door, passage and the exit is still open. Only the flat tone of the two long stairs is left, for compose."
   }
  ],
  "findings": [
@@ -196,6 +231,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the floor is #f1daa4 at the foot and the top of both stairs, the same as in the great hall. It waits for compose or a word of the editors."
     }
    ]
   },
@@ -250,6 +292,13 @@
       "wall-t51c5b",
       "wall-tdbc30"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight chambers and the bays of the great hall are drawn as arcs and look round; the floor's edge follows them, and every corridor still opens into its chamber."
     }
    ],
    "role": "cartographer",
@@ -289,7 +338,7 @@
    "category": "design",
    "title": "The round chambers are angular here, round on 204/1 and 204/14",
    "text": "Every chamber on this map is drawn as a polygon of straight pieces 10 to 13 px long, so its corners show at normal size. The same kind of chamber, with the same radius of 28 px, is a true circle on 204/1 (arcs, A28 28) and on 204/14, and the game map of 204/15 draws circles too. A player who walks from one map to the next sees two hands (Z-01). Right: the chamber parts of these walls as arcs of radius 28 about the chambers' centres, as on 204/1, with the floor's edge along them. The centres are (1024, 576), (960, 640), (1088, 640), (768, 704), (800, 800), (704, 1024), (1024, 1024) and (1152, 896). The round bays of the great hall (F-6 to H-7) need the same: on 204/1 the bays of the large halls are arcs. Corridors, openings and the straight sides of the great hall stay as they are. Also in: F-5, F-6, G-6, G-7, H-4, H-5, H-6, I-5, I-7, F-8.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -323,6 +372,13 @@
       "ledge-3",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three basins have a round inner end that reaches about 8 px into the hall, with the wall line round it, and the green fills the new outline. The walls meet it without a gap."
     }
    ],
    "role": "cartographer",
@@ -342,7 +398,7 @@
    "category": "design",
    "title": "The sunken basins stop at the chamber wall, on 204/1 they reach into the hall",
    "text": "The three green basins (northwest at 748, 684; northeast at 1044, 684; southeast at 1044, 1044) end in a straight line on the chamber's wall. On 204/1 all eight have a rounded inner end that reaches about 8 px into the hall, with the wall line round it. The data has the same model on both maps, with that inner end (compare the walkable floor and the texture at 1044, 1044 on both maps). One drawing for one landmark (Z-01): draw the inner end here as on 204/1, for example its wall-42 with the hall's wall round the tip. The decorator's fills water.basin-nw, water.basin-ne and water.basin-se then have to follow the new outline.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -381,6 +437,13 @@
       "pillar.southwest",
       "pillar.east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All twelve pillar circles are gone, in the great hall, the southwest chamber and the east chamber."
     }
    ],
    "role": "decorator",
@@ -409,7 +472,7 @@
    "category": "design",
    "title": "Pillars are drawn here and on no other map of the zone",
    "text": "This map has twelve small circles for pillars. The large halls of 204/1 have the same pillars and stumps in the data (3D at 1088, 896 and 1152, 896 in I-7, and at 856, 1232 in G-10), and none is drawn there. No game map of the zone shows any. The two maps should have one level of detail (Z-01), and what is shown comes from the game map (M-03), so the simplest is to leave out these twelve circles. Also in: E-8, H-6, I-7.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

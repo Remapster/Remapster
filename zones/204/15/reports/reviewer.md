@@ -1,14 +1,15 @@
-# Review r1, map 204/15 (Fei'Yin)
+# Review r0 after the zone review, map 204/15 (Fei'Yin)
 
-F001 is fixed: the three basins show their green water. F002 is withdrawn, as the cartographer cannot fix it, and goes on as a new low finding for compose. Nothing is open for a role.
+F004 (round chambers), F005 (basins) and F006 (pillars) are fixed. There are no new findings. F003, low, stays open for compose.
 
 ## For the editors
 
-- **The tone of the long stairs.** Both climb about 16 yalm in one flat tone. The cartographer set the heights and the colour did not change. Should compose shade a climb that opens into flat floor, or may it stay as it is? That compose gives one tone to all floor no wall parts is the cartographer's word; I saw only that the colour is the same.
+- **F003, the tone of the long stairs.** Both climb about 16 yalm in one flat tone. Should compose shade a climb that opens into flat floor, or may it stay as it is?
 
 ## What I am unsure of
 
-- **The two bends at (864,1056).** They are drawn apart, as on the game map. I do not know whether the cracked wall between them can be passed in play.
+- **The match with 204/1 and 204/14.** Those maps are not in my folder. I judged the chambers and basins by the text of the findings, the data and the game map, not side by side.
+- **The two bends at (864,1056).** I do not know whether the cracked wall between them can be passed in play.
 - **The rims of the basins.** I do not know whether people can drop over them, so I asked for no one-way arrow.
-- **The green of the basins.** It fills each whole basin, as on the game map. The data has water only at the rim end.
-- **The 31 places `drops` lists.** I judged them from the height map as wall feet and wall ledges, not one by one. The count is the same as in the last review.
+- **The green of the basins.** It fills each whole basin, as on the game map. The data has water only at the round inner end.
+- **The 28 places `drops` lists.** I judged them from the height map as wall feet and wall ledges, not one by one.
