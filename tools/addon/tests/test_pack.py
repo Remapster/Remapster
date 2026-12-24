@@ -59,6 +59,18 @@ class Pack(unittest.TestCase):
         self.assertEqual(pack.walls_near(wall, [leader], [{'label': 'agent:pit'}]), [])
         self.assertEqual(pack.walls_near(SVG, [leader], []), [])
 
+    def test_the_arrow_beside_a_name(self):
+        def arrow(x, y, tip):
+            return f'<path class="rm-m-leader" d="M{x},{y} L{tip - 4},{y}"/><path class="rm-f-label" d="M{tip},{y} L{tip - 7},{y + 2} Z"/>'
+
+        def name(i, x, y):
+            return {**text(i), 'anchor': 'start', 'lines': [{'text': 'Pit', 'x': x, 'y': y}]}
+
+        labels = [name('far', 200, 12), name('near', 60, 12), name('led', 52, 40)]
+        exits = [{'label': 'far'}, {'label': 'near'}, {'label': 'led'}, {'label': None}]
+        pack.add_arrows(arrow(20, 10, 50.5) + arrow(20, 40, 50), labels, [{'label': 'led'}], exits)
+        self.assertEqual([e.get('arrow') for e in exits], [None, [[20, 10], [50.5, 10]], None, None])
+
     def test_lines_of_a_path(self):
         self.assertEqual(pack.path_lines('M1,2L3-4 5.5,6v1H.5zm1 1l2,2a1 1 0 1 0 5 5C0 0 1 1 7,8'),
                          [[(1, 2), (3, -4), (5.5, 6), (5.5, 7), (.5, 7), (1, 2)], [(2, 3), (4, 5), (9, 10), (7, 8)]])

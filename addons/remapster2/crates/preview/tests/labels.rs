@@ -163,6 +163,7 @@ fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[Place]
                     assert!(both.w <= 0.0 || both.h <= 0.0, "{a} and {b} at zoom {zoom}: {ra:?} {rb:?}");
                 }
             }
+            assert_eq!(labels.on_arrows(&view), 0, "zoom {zoom}: a name lies on its own arrow");
             let which: Vec<_> = shown.iter().map(|(n, _)| *n).collect();
             assert!(n == 0 || which == before, "zoom {zoom}: moving the map changes {before:?} to {which:?}");
             assert!(before.iter().all(|n| which.contains(n)), "zoom {zoom}: {before:?} becomes {which:?}");
@@ -222,7 +223,15 @@ fn no_two_names_overlap_on_made_up_maps() {
             }
             if random(4) == 0 {
                 let label = (random(2) == 0).then(|| id.clone());
-                data.exits.push(Exit { label, kind: None, x: at[0], y: at[1], zone: random(300) as u16, map: None });
+                data.exits.push(Exit {
+                    label,
+                    kind: None,
+                    x: at[0],
+                    y: at[1],
+                    zone: random(300) as u16,
+                    map: None,
+                    arrow: None,
+                });
             }
             data.labels.push(Label {
                 id,

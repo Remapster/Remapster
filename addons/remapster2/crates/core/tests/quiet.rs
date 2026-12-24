@@ -166,6 +166,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         y: 40.0,
         zone: i,
         map: None,
+        arrow: None,
     };
     let data = MapData {
         labels: (0..36).map(name).collect(),

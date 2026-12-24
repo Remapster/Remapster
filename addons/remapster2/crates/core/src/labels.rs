@@ -43,6 +43,10 @@ const TIP: f32 = 15.0;
 /// name behind others it is another one, by the next of these factors. Of the first few, which are all near, the name takes the one
 /// where it lies on a wall the least.
 const NEAR: f32 = 90.0;
+/// The least between the tip of an exit's arrow and its name.
+const CLEAR: f32 = 5.0;
+/// Half the angle of an arrow's head, in radians.
+const HEAD: f32 = 0.36;
 const FARTHER: [f32; 7] = [1.0, 1.25, 1.5, 0.75, 2.2, 3.3, f32::INFINITY];
 const NEARBY: usize = 4;
 /// So many zooms from the map's opening on are looked at for walls. Nobody sees what happens between two of them.
@@ -80,6 +84,12 @@ pub struct Labels {
 struct Item {
     /// The place on the map that it belongs to: what its leader points at, the exit, else where its text is.
     of: [f32; 2],
+    /// The exit itself, which may be a little beside that.
+    place: [f32; 2],
+    /// For the name of an exit with an arrow on the map: the arrow's start and tip. `of` is then the tip.
+    arrow: Option<[[f32; 2]; 2]>,
+    /// How many pixels from the tip it is clear of the arrow, at any zoom.
+    clear: f32,
     /// From there to where it hangs on the composed map, in map units: the end of its leader, else the middle of the text's
     /// height at the side where it is anchored. Everything else is in pixels from here.
     away: [f32; 2],
@@ -201,7 +211,7 @@ impl Labels {
         for label in &labels[..named] {
             let leader = data.leaders.iter().find(|l| l.label == label.id);
             let e = exit_of(&label.id).expect("it is one of these");
-            new.label(label, leader, Some((exit(index, e), [e.x, e.y])));
+            new.label(label, leader, Some((exit(index, e), e)));
         }
         let bare = data.exits.iter().filter(|e| !labels.iter().any(|l| e.label.as_ref() == Some(&l.id)));
         // Their texts come after all names, as those matter more when the sheet is full.
@@ -246,8 +256,8 @@ impl Labels {
         self.picture(Art::Icon { name: name.into(), size: (EXIT * self.scale).round() as u32 })
     }
 
-    /// `exit`: with its place.
-    fn label(&mut self, label: &pack::Label, leader: Option<&pack::Leader>, exit: Option<(Exit, [f32; 2])>) {
+    /// `exit`: with what the pack has of it.
+    fn label(&mut self, label: &pack::Label, leader: Option<&pack::Leader>, exit: Option<(Exit, &pack::Exit)>) {
         // Pixels per map unit for everything that belongs to the text.
         let k = TEXT * self.scale;
         let size = |text: Option<&String>| text?.trim().trim_end_matches("px").parse::<f32>().ok();
@@ -257,7 +267,13 @@ impl Labels {
         let middle = [first.x, (first.y + last.y) / 2.0 - own * 0.225];
         let leader = leader.filter(|l| l.points.len() > 1);
         let hangs = leader.map_or(middle, |l| l.points[l.points.len() - 1]);
-        let mut item = Item::new(leader.map(|l| l.points[0]).or(exit.as_ref().map(|e| e.1)).unwrap_or(middle));
+        // The map has the arrow, which grows with it. So the name comes in to the tip, and not to the exit behind it.
+        let arrow = exit.as_ref().filter(|_| leader.is_none()).and_then(|(_, e)| e.arrow);
+        let place = exit.as_ref().map(|(_, e)| arrow.map_or([e.x, e.y], |[_, tip]| tip));
+        let mut item = Item::new(leader.map(|l| l.points[0]).or(place).unwrap_or(middle));
+        if let Some((_, e)) = exit.as_ref().filter(|_| arrow.is_some()) {
+            (item.place, item.arrow) = ([e.x, e.y], arrow);
+        }
         item.away = [hangs[0] - item.of[0], hangs[1] - item.of[1]];
         item.anchor = match label.anchor.as_str() {
             "start" => 0.0,
@@ -307,11 +323,14 @@ impl Labels {
         for item in &mut self.items {
             item.sprites.clear();
             item.drawn = item.lay_out(&sheet, self.scale).is_some();
+            if let Some(arrow) = item.arrow {
+                item.clear = item.clear_of(arrow, self.opening, CLEAR * self.scale);
+            }
             // The plate of an exit hides what is under it.
             if item.leader.is_some() && item.exit.is_none() {
                 let walls = nearest(&self.walls, item.of);
                 item.on_walls = std::array::from_fn(|n| {
-                    let reach = Reach::new(item.away, self.opening, NEAR * self.scale * FARTHER[n]);
+                    let reach = item.reach_of(FARTHER[n], self.opening, self.scale);
                     item.lies_on(&walls, reach, [self.opening, CLOSEST * self.scale])
                 });
             }
@@ -343,7 +362,7 @@ impl Labels {
                 continue;
             }
             let ways = FARTHER.map(|farther| {
-                item.reach = Reach::new(item.away, self.opening, NEAR * self.scale * farther);
+                item.reach = item.reach_of(farther, self.opening, self.scale);
                 (item.reach, item.shows_from(before, gap))
             });
             // The best place where it shows as soon as it can, or at least when the map opens. It stays the same at every zoom, so
@@ -419,12 +438,21 @@ impl Labels {
             None => item.lines.iter().map(|l| of(l.text)).collect::<Vec<_>>().join(" "),
         };
         let (does, layer) = (item.exit.as_ref().map(|e| e.does), item.layer);
-        Some(Found { at: item.of, covers: moved(item.covers, item.origin(view)).and(clip), title, does, layer })
+        Some(Found { at: item.place, covers: moved(item.covers, item.origin(view)).and(clip), title, does, layer })
     }
 
     /// How many names and icons there are.
     pub fn count(&self) -> usize {
         self.items.len()
+    }
+
+    /// How many names of exits lie on their own arrow at this zoom.
+    pub fn on_arrows(&self, view: &View) -> usize {
+        let on = |i: &&Item| {
+            let Some(arrow) = i.arrow.filter(|_| i.from <= view.pixels_per_unit) else { return false };
+            crosses(arrow.map(|p| view.place(p)), moved(i.covers, i.origin(view)))
+        };
+        self.items.iter().filter(on).count()
     }
 
     /// Those that show at this zoom, by their number, and what they cover: on the screen, or beside it.
@@ -438,6 +466,9 @@ impl Item {
     fn new(of: [f32; 2]) -> Self {
         Self {
             of,
+            place: of,
+            arrow: None,
+            clear: 0.0,
             away: [0.0; 2],
             reach: Reach::ALL,
             icon: EXIT_ART,
@@ -472,6 +503,36 @@ impl Item {
     fn shows_from(&self, before: &[Self], gap: f32) -> f32 {
         let shown = before.iter().filter(|o| o.from < f32::INFINITY);
         shown.map(|o| (o, self.apart_from(o, gap))).filter(|(o, until)| o.from < *until).fold(0.0, |f, (_, u)| f.max(u))
+    }
+
+    /// `farther`: one of `FARTHER`.
+    fn reach_of(&self, farther: f32, opening: f32, scale: f32) -> Reach {
+        if self.arrow.is_none() {
+            return Reach::new(self.away, opening, NEAR * scale * farther);
+        }
+        // Always as far from the tip, and never nearer than where it is clear of it.
+        let far = self.clear * farther.clamp(1.0, 6.0);
+        Reach { to: [0.0; 2], near: far / self.away[0].hypot(self.away[1]).max(f32::MIN_POSITIVE) }
+    }
+
+    /// How far it has to be from the tip of its arrow, the way it is on the composed map, so that what it covers does not touch the
+    /// arrow: at least as far as when the map opens.
+    fn clear_of(&self, [start, tip]: [[f32; 2]; 2], opening: f32, gap: f32) -> f32 {
+        let far = self.away[0].hypot(self.away[1]);
+        let c = self.covers;
+        // The arrow gets larger with the map, so all behind the tip counts, as wide as its head.
+        let back = (start[1] - tip[1]).atan2(start[0] - tip[0]);
+        let touches = |d: &f32| {
+            let [x, y] = self.away.map(|v| v / far * d);
+            let over = Rect { x: x + c.x - gap, y: y + c.y - gap, w: c.w + 2.0 * gap, h: c.h + 2.0 * gap };
+            [-HEAD, 0.0, HEAD].iter().any(|turn| {
+                let (sin, cos) = (back + turn).sin_cos();
+                crosses([[0.0; 2], [cos * 4000.0, sin * 4000.0]], over)
+            })
+        };
+        // Where it cannot get clear, as when it is behind the tip, it stays where the map has it.
+        let first = far * opening;
+        (0..400).map(|n| first + n as f32).find(|d| !touches(d)).unwrap_or(first)
     }
 
     /// At how many of the `ZOOMS` between these two it lies on one of these lines, which come as `nearest` gives them.
@@ -910,7 +971,7 @@ mod tests {
     }
 
     fn way(label: Option<&str>, at: [f32; 2], zone: u16, map: Option<u8>) -> pack::Exit {
-        pack::Exit { label: label.map(Into::into), kind: None, x: at[0], y: at[1], zone, map }
+        pack::Exit { label: label.map(Into::into), kind: None, x: at[0], y: at[1], zone, map, arrow: None }
     }
 
     fn line(label: &str, points: &[[f32; 2]]) -> Line {

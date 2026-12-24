@@ -11,6 +11,7 @@ import tempfile
 
 import shapely
 import zstandard
+from shapely.geometry import Point
 
 from .kinds import Kinds
 from .rules import NEAR, PX, UNITS, Atlas, Stop, is_exit
@@ -24,6 +25,9 @@ SUMS = 'SHA256SUMS'
 # The lines that are drawn as walls, and how far from a place its name can get, in map units: closer in it is nearer.
 WALL = re.compile(r'<path class="rm-(?:f-ink|m-wall_built|m-building)" d="([^"]*)"')
 WALLS_NEAR = 90
+# The arrow at an exit, as compose draws it: a line and a head, whose first point is the tip.
+ARROW = re.compile(r'<path class="rm-m-leader" d="M([\d.]+),([\d.]+) [^"]*"/><path class="rm-f-label" d="M([\d.]+),([\d.]+) ')
+ARROW_NEAR = 40               # how far a tip can be from the name it belongs to, in map units
 # How many numbers each command of a path takes.
 PATH = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'A': 7, 'Z': 0}
 # The label that stays when two overlap: ways out first, since a click on them leads somewhere, then what covers more ground.
@@ -87,6 +91,32 @@ def walls_near(svg, leaders, exits):
     return [[[round(v, 1) for v in p] for p in a.coords] for a in shapely.get_parts(cut) if len(a.coords) > 1]
 
 
+def add_arrows(svg, labels, leaders, exits):
+    """Gives each exit the arrow that is drawn beside its name, from its start to its tip: the name has to keep clear of it when
+    it comes in. An arrow belongs to the name nearest to its tip; a name with a leader has none."""
+    led = {a['label'] for a in leaders}
+    arrows = [[float(v) for v in a] for a in ARROW.findall(svg)]
+    names = {a['id']: a for a in labels}
+    near = sorted((text_box(names[e['label']]).distance(Point(a[2:])), i, k) for i, a in enumerate(arrows)
+                  for k, e in enumerate(exits) if e['label'] in names and e['label'] not in led)
+    taken = set()
+    for far, i, k in near:
+        if far <= ARROW_NEAR and i not in taken and 'arrow' not in exits[k]:
+            taken.add(i)
+            exits[k]['arrow'] = [arrows[i][:2], arrows[i][2:]]
+
+
+def text_box(label):
+    """About where a label's text is; a letter is half as wide as it is high."""
+    size = float(str(label['style'].get('font-size', 9)).removesuffix('px'))
+    boxes = []
+    for line in label['lines']:
+        wide = len(line['text']) * size / 2
+        left = line['x'] - {'start': 0, 'end': wide}.get(label['anchor'], wide / 2)
+        boxes.append(shapely.box(left, line['y'] - 0.7 * size, left + wide, line['y']))
+    return shapely.union_all(boxes)
+
+
 def map_data(atlas, m, svg, composed, kinds):
     """MapData of a map."""
     committed = m.read('labels.json')
@@ -111,6 +141,7 @@ def map_data(atlas, m, svg, composed, kinds):
     for e in exits:
         if e['kind']:
             e['kind'] = kinds.of_exit(m.zone, e['kind'])
+    add_arrows(svg, labels, composed['leaders'], exits)
     marks = [(kinds.of_marker(m.zone, p.doc), p) for p in m.markers if not is_exit(p.doc)]
     return {'format': FORMAT, 'labels': labels, 'leaders': composed['leaders'], 'exits': [placed(e) for e in exits],
             'markers': [placed({'kind': kind, 'x': p.x, 'y': p.y}) for kind, p in marks if kind],
