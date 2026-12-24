@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gold-buildings",
+   "text": "The five manors and the Consulate of Jeuno are gold on the game map, so they have no room outline and no door gap (R-06); the floor runs on plain under them. Each gold shape covers the whole building, the corner nobody reaches included: about (637,625) for Yoran-Oran, (635,926) for Koru-Moru, (1419,628) for Zonpa-Zippa. These lines are meant to end at a building and look loose until the gold is there: ends at (653,645), (602,903), (909,423), (950,341), (662,578), (1402,585), (1397,653), (1460,939).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "heavens-tower-ring",
+   "text": "Inner circle of the ring: centre (1024,768), radius 97, open at the entrance from (1002,863) to (1046,863). The gold tower fills it and covers the entrance strip. The buttresses, piers and roots outside the ring are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     880,
+     580,
+     1190,
+     930
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "canal-passage",
+   "text": "The passage to Toraimarai Canal runs under the hill from the door in the sunk court (1036,398) to the exit at (965,468). It is a covered way: paper floor, dashed sides. The solid ledges that cross it are on the hill above. The game map leaves it out. The court cannot be reached from the streets of this map on foot.",
+   "applies_to": {
+    "box": [
+     950,
+     385,
+     1048,
+     500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "wood-is-paper",
+   "text": "The wood outside the lakes is walkable in the data, but the game map leaves it plain land. It has no floor; only the roads and the lake shores are drawn there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "islets",
+   "text": "Four islets nobody reaches have the thin shore line. The two in the south lake, at (1005,1618) and (1076,1690), are in the data. The two in the north-east lake, at (1218,318) and (1345,450), are only on the game map: the data has shallows of grass on the lake bed there. Keep the water out of all four.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "open-ledge-ends",
+   "text": "These ledges end in the open because the ground runs on level past them: (1284,990), (1310,1010), (1190,1224), (791,679), (739,917), (766,916), (1444,733), (1450,856). The game map closes some of them on the bridge.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs: from the auction terrace down to the south between x 1254 and 1266, y 1436 to 1456; from the residential square up to the terrace at x 306 to 312, y 1653 to 1674; and in the way to the Mog House at x 258 to 270.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "residential-basins",
+   "text": "The game map draws two ovals west of the residential square, about (275,1612) and (275,1715). In the data they are strips of grass behind a curved railing that nobody reaches; the wall follows the railing and the strips are left as land.",
+   "applies_to": {
+    "box": [
+     250,
+     1585,
+     320,
+     1745
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   },
+   "outputs": {
+    "drawing.svg": "9a35db5ac210e1e34c28a8fc330e382fc2e60810"
+   }
+  }
+ ]
+}
