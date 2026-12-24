@@ -1,0 +1,97 @@
+{
+ "format": "remapster-findings/2",
+ "map": "71/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T19:38Z",
+   "reviewed": {
+    "decor.svg": "3df84e61ac87c6c9b1c7d55f61fd43dc1b639d92",
+    "drawing.svg": "f2d39a34d6ee6cff19f62ede10fcfd42588309a2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f33501526542fe0133040eb5e659c57281730187"
+   },
+   "coverage": {
+    "G-7": "north-west corner of the rim: both squares join cleanly and lie on the data",
+    "H-7": "north rim and three stands, closed boxes with paper inside, at the right places; shallower than on the game map for a good reason (the awnings are walked under); a hair-thin light border shows round the paper fill",
+    "G-8": "west corridor, gate jambs of true width (lint's stubs wall-1 and wall-2 are meant); closed at the west end as in the models and on the game map; the game map's exit name is missing",
+    "H-8": "plain, even arena floor with the four fire stands at their places",
+    "I-7": "north-east corner of the rim: clean joins, on the data",
+    "I-8": "east corridor and gate as in the data, door _jz4 open at its true width (stubs wall-3 and wall-4 are its jambs); the closed end is a shut double door in the models, though the game map leaves it open: T-06 closes it",
+    "G-9": "south-west corner of the rim: clean joins, on the data",
+    "H-9": "south rim and its three stands, same drawing as in the north; the same hair-thin light border round the paper fill",
+    "I-9": "south-east corner of the rim: clean joins, on the data"
+   },
+   "summary": "The arena, its rim, the two corridors, the six stands and the four fire stands are all there, at their true places, with clean joins and even floor. Open for the editors: the game map names an exit to Aht Urhgan Whitegate at the west corridor, which the data does not have and the map leaves out. Otherwise one small blemish in the stands."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "G-8/a3",
+   "box": [
+    848,
+    1005,
+    864,
+    1043
+   ],
+   "ids": [
+    "wall-t813b1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The game map's exit to Aht Urhgan Whitegate is not on the map",
+   "text": "The game map prints 'Aht Urhgan Whitegate' with an arrow pointing west beside the west corridor (about x 380 to 820, y 950 to 1090). The brief lists no exit, the data has no zone line there, and in the models a shut double door closes the corridor. The roles therefore followed T-06: no exit, so no opening and no exit label. That is right as far as the data goes, but a player who knows the game map will miss the name. For the editors to decide: does this count as an exit? If so, the exit is added to the data, the west end (wall-t813b1) opens, and the label with its arrow goes where the game map prints it. If not, the map is right as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-7/a4",
+   "box": [
+    963,
+    945,
+    1085,
+    957
+   ],
+   "ids": [
+    "stand-nw",
+    "stand-n",
+    "stand-ne",
+    "stand-sw",
+    "stand-s",
+    "stand-se"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The paper fill of the six stands stops short of their outlines",
+   "text": "Inside each stand a border of lighter floor, about 0.5 px wide, shows between the paper fill and the wall lines. The fill of stand-nw runs from x 967 to 991 and y 949 to 953, while the inner edges of its walls are at x 966.5 and 991.5, y 948.5 and 953.5. Right is a fill that ends under the lines, for instance at their middle: x 965 to 993, y 947 to 955 for stand-nw, and the same for the other five. The outlines stay as they are. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
