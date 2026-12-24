@@ -254,7 +254,7 @@ Ashita_* Ashita_::self;
 // ---- The game ----
 
 static const DWORD WORLD = 0x002040;
-static IDirect3DSurface8 *back, *off;
+static IDirect3DSurface8 *back, *off, *interface_picture;
 static IDirect3DTexture8* off_texture;
 static IDirect3DVertexBuffer8* menu;
 struct V { float x, y, z, w; DWORD c; float u, v; };
@@ -265,6 +265,7 @@ static void make(bool there) {
         dev->GetBackBuffer(0, D3DBACKBUFFER_TYPE_MONO, &back);
         dev->CreateTexture(1024, 1024, 1, D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &off_texture);
         off_texture->GetSurfaceLevel(0, &off);
+        dev->CreateRenderTarget(320, 240, D3DFMT_A8R8G8B8, D3DMULTISAMPLE_NONE, FALSE, &interface_picture);
         dev->CreateVertexBuffer(4 * sizeof(V), 0, FVF, D3DPOOL_MANAGED, &menu);
         BYTE* p;
         menu->Lock(0, 0, &p, 0);
@@ -274,6 +275,7 @@ static void make(bool there) {
         menu->Unlock();
     } else {
         menu->Release();
+        interface_picture->Release();
         off->Release();
         off_texture->Release();
         back->Release();
@@ -312,11 +314,12 @@ static std::string states() {
 
 static std::vector<DWORD> picture;
 static DWORD at(int x, int y) { return picture[y * pp.BackBufferWidth + x] & 0xFFFFFF; }
-static bool same_states = true, interface_there = true;
+static bool same_states = true, interface_there = true, scaled = false;
 
 // One frame in the game's order: the world to a texture, a copy of it to the back buffer in the middle of a scene, then the
-// interface. The states before the interface's first draw call are right for the
-// interface alone: each would spoil the map, and the map must not change any.
+// interface. The states before the interface's first draw call are right for the interface alone: each would spoil the map, and
+// the map must not change any. A `scaled` interface is drawn to a picture of its own first, which goes to the back buffer in one
+// draw call.
 static HRESULT frame() {
     launcher->frame();
     IDirect3DSurface8* z;
@@ -353,6 +356,10 @@ static HRESULT frame() {
     dev->SetTextureStageState(2, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
     dev->SetTextureStageState(2, D3DTSS_COLORARG1, D3DTA_TFACTOR);
     dev->SetTexture(1, off_texture);
+    if (scaled) {
+        dev->SetRenderTarget(interface_picture, nullptr);
+        dev->SetRenderTarget(back, nullptr);
+    }
     const D3DVIEWPORT8 menus = {180, 100, 20, 180, 0, 1};
     dev->SetViewport(&menus);
     dev->SetStreamSource(0, menu, sizeof(V));
@@ -447,6 +454,10 @@ static void test_picture() {
     launcher->command("under");
     frame(), frame();
     CHECK(menu_over_map() && map_there(), "and under it again");
+    scaled = true;
+    frame(), frame();
+    CHECK(menu_over_map() && map_there(), "a scaled interface lies over the map too");
+    scaled = false;
     interface_there = false;
     frame(), frame();
     CHECK(map_there(), "no interface in the frame: the map is drawn at the end of the scene");

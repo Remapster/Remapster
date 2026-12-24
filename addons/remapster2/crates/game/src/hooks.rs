@@ -50,6 +50,14 @@ pub fn before_draw(d: Raw) {
     }
 }
 
+/// Windower's interface scale draws the interface to a picture of its own. So the game leaves the back buffer right after the
+/// world came there, and this is the last moment under the menus.
+fn before_switch(d: Raw) {
+    if DRAWS.swap(NO_SWITCH, Relaxed) == 1 {
+        ours(Entry::Draw, d, |d| addon::draw(d, addon::Place::UnderMenus));
+    }
+}
+
 /// The end of a scene on the back buffer: the map's turn if it is on top, or if the place under the menus did not come up.
 pub fn end_of_scene(d: Raw) {
     ours(Entry::EndScene, d, |d| addon::draw(d, addon::Place::EndOfScene));
@@ -85,7 +93,7 @@ hook!(present, slot::PRESENT, |d, a: P, b: P, w: P, r: P| {
     DRAWS.store(NO_SWITCH, Relaxed);
     ours(Entry::Present, d, addon::present)
 });
-hook!(set_render_target, slot::SET_RENDER_TARGET, |d, s: Raw, z: Raw| {}, then
+hook!(set_render_target, slot::SET_RENDER_TARGET, |d, s: Raw, z: Raw| before_switch(d), then
     ours(Entry::SetRenderTarget, d, |d| DRAWS.store(if d.on_back_buffer() { 0 } else { NO_SWITCH }, Relaxed)));
 hook!(end_scene, slot::END_SCENE, |d| ours(Entry::EndScene, d, |d| {
     // The game ends other scenes on textures.
