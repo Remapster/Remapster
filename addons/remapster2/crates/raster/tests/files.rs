@@ -449,6 +449,35 @@ fn a_skin_cannot_hide_the_dots() {
     run.refuses(&["\"monster\" needs a colour that can be seen"]);
 }
 
+/// The steps of GUIDE.md, with the lines that are in it.
+#[test]
+fn the_guide_says_what_is_there() {
+    let here = Here::new("guide");
+    let guide = include_str!("../../../data/GUIDE.md");
+    let blocks: Vec<String> = guide
+        .split("```")
+        .skip(1)
+        .step_by(2)
+        .map(|b| b.lines().skip(1).map(str::trim).collect::<Vec<_>>().join("\n").trim().to_string())
+        .collect();
+    let [colour, green, gear, lock, moved] = &blocks[..] else { panic!("{blocks:?}") };
+    let mut run = here.start();
+    run.go();
+    here.change(SKIN, colour, green);
+    here.write("data/skins/paper/icons/gear.svg", gear);
+    here.change(LAYOUT, &format!("\n{lock}\n"), &format!("\n{moved}\n"));
+    run.takes(&[]);
+    let line = 1 + here.read(SKIN).unwrap().lines().position(|l| l == green).unwrap();
+    here.change(SKIN, "\"#2f9e5b\"", "\"2f9e5b\"");
+    let (_, said) = run.go();
+    assert!(
+        said.len() == 1
+            && guide.contains(&format!("> {}", said[0].replace("paper", "moss")))
+            && said[0].contains(&format!("line {line}:")),
+        "{said:?}"
+    );
+}
+
 /// Everything on the screen comes from files: with others nothing is left of ours.
 #[test]
 fn another_look_is_made_only_of_files() {

@@ -55,6 +55,8 @@ const PORTAL_ART: usize = 3;
 /// What is written on one map.
 #[derive(Default)]
 pub struct Labels {
+    /// How many of the items have their place.
+    placed: usize,
     scale: f32,
     look: Look,
     /// SVG attributes for the text of a tooltip.
@@ -122,7 +124,7 @@ struct Item {
     /// So many sprites at the start are the glow of its text.
     glows: usize,
     /// At how many of the `ZOOMS` it lies on a wall, for each of the `NEARBY` distances.
-    on_walls: [u8; NEARBY],
+    on_walls: [Option<u8>; NEARBY],
 }
 
 /// How many pixels a map unit between a place and its name takes, by the zoom. As many as everywhere up to `to[0]`, and `near`
@@ -204,6 +206,7 @@ impl Labels {
         let (items, line) = (Vec::new(), Rect::default());
         let (layers, walls) = (Layer::ALL.into_iter().collect(), data.walls.clone());
         let mut new = Self {
+            placed: 0,
             scale,
             look: Look { sizes, pad: skin.names.pad, tip: skin.text.size.icons },
             tips: skin.style(skin.text.size.weight, Tint::Text),
@@ -339,6 +342,13 @@ impl Labels {
 
     /// The pictures are there: `size` is the sheet's. A name with a line that could not be drawn is never shown.
     pub fn drawn(&mut self, size: [f32; 2], places: Vec<Place>) {
+        self.begin(size, places, self.layers);
+        self.place_some(usize::MAX);
+    }
+
+    /// The same, but the names get their places only with `place_some`, and are for these layers.
+    pub fn begin(&mut self, size: [f32; 2], places: Vec<Place>, layers: Layers) {
+        self.layers = layers;
         let sheet = Sheet { size, places };
         self.line = sheet.part(LINE_ART);
         for item in &mut self.items {
@@ -348,56 +358,79 @@ impl Labels {
                 item.clear = item.clear_of(arrow, self.opening, CLEAR * self.scale);
             }
             // The plate of an exit hides what is under it.
-            if item.leader.is_some() && item.exit.is_none() {
-                let walls = nearest(&self.walls, item.of);
-                item.on_walls = std::array::from_fn(|n| {
-                    let reach = item.reach_of(FARTHER[n], self.opening, self.scale);
-                    item.lies_on(&walls, reach, [self.opening, CLOSEST * self.scale])
-                });
-            }
+            let looks = item.leader.is_some() && item.exit.is_none();
+            item.on_walls = [if looks { None } else { Some(0) }; NEARBY];
         }
-        self.arrange();
+        self.start_over();
     }
 
     /// Shows these layers and no others.
     pub fn show(&mut self, layers: Layers) {
         if self.layers != layers {
             self.layers = layers;
-            self.arrange();
+            self.start_over();
+            self.place_some(usize::MAX);
         }
     }
 
-    /// Finds the zoom from which on each shows.
-    fn arrange(&mut self) {
+    fn start_over(&mut self) {
+        self.placed = 0;
         for item in &mut self.items {
             let shows = item.drawn && item.layer.is_none_or(|l| self.layers.has(l));
             item.from = if shows { 0.0 } else { f32::INFINITY };
         }
+    }
+
+    /// Finds the zoom from which on each shows, for so many of the next ones. Says whether that was all.
+    pub fn place_some(&mut self, many: usize) -> bool {
         // Of two that would overlap when both are shown, the later one waits until the zoom is past that. One that is shown
         // stays while the map gets larger, so a later one never makes room for an earlier one: it waits from the start.
         let gap = GAP * self.scale;
-        for i in 0..self.items.len() {
+        let end = self.placed.saturating_add(many).min(self.items.len());
+        for i in std::mem::replace(&mut self.placed, end)..end {
             let (before, rest) = self.items.split_at_mut(i);
             let item = &mut rest[0];
             if item.from == f32::INFINITY {
                 continue;
             }
-            let ways = FARTHER.map(|farther| {
-                item.reach = item.reach_of(farther, self.opening, self.scale);
-                (item.reach, item.shows_from(before, gap))
-            });
-            // The best place where it shows as soon as it can, or at least when the map opens. It stays the same at every zoom, so
-            // that the name never jumps.
-            let enough = ways.iter().map(|w| w.1).fold(f32::INFINITY, f32::min).max(self.opening);
-            let right = |n: &usize| ways[*n].1 <= enough;
-            let near = (0..NEARBY).filter(right).min_by_key(|n| item.on_walls[*n]);
-            let way = near.or_else(|| (NEARBY..FARTHER.len()).find(right)).unwrap_or(FARTHER.len() - 1);
-            (item.reach, item.from) = ways[way];
+            // The best place where it shows when the map opens, or as soon after that as it can. It stays the same at every zoom, so
+            // that the name never jumps. This takes long, so it ends with the first that none can beat.
+            let reaches = FARTHER.map(|farther| item.reach_of(farther, self.opening, self.scale));
+            let zooms = [self.opening, CLOSEST * self.scale];
+            let (mut from, mut best) = ([f32::INFINITY; FARTHER.len()], None);
+            for (way, reach) in reaches.into_iter().enumerate() {
+                if way >= NEARBY && best.is_some() {
+                    break;
+                }
+                item.reach = reach;
+                from[way] = item.shows_from(before, gap);
+                if from[way] <= self.opening {
+                    let on = item.on_walls(way, &self.walls, reach, zooms);
+                    if best.is_none_or(|(least, _)| on < least) {
+                        best = Some((on, way));
+                    }
+                    if on == 0 {
+                        break;
+                    }
+                }
+            }
+            let way = best.map_or_else(
+                || {
+                    let soonest = from.into_iter().fold(f32::INFINITY, f32::min);
+                    let right = |way: &usize| from[*way] == soonest;
+                    let near = (0..NEARBY).filter(right);
+                    let near = near.min_by_key(|way| item.on_walls(*way, &self.walls, reaches[*way], zooms));
+                    near.or_else(|| (NEARBY..FARTHER.len()).find(right)).unwrap_or(FARTHER.len() - 1)
+                },
+                |(_, way)| way,
+            );
+            (item.reach, item.from) = (reaches[way], from[way]);
             // Farther away nobody looked, and the glow does no harm where there is no wall.
-            let on_wall = item.on_walls.get(way).is_none_or(|zooms| *zooms > 0);
+            let on_wall = way >= NEARBY || item.on_walls[way] != Some(0);
             let glow = faded(WHITE, if on_wall { GLOW_ON_WALL } else { self.look.sizes.strength });
             item.sprites[..item.glows].iter_mut().for_each(|s| s.color = glow);
         }
+        end == self.items.len()
     }
 
     /// Puts what fits at this zoom on the list, cut at `clip`, and the exits that can be clicked in `buttons`. The one under the
@@ -505,7 +538,7 @@ impl Item {
             covers: Rect::default(),
             sprites: Vec::new(),
             glows: 0,
-            on_walls: [0; NEARBY],
+            on_walls: [None; NEARBY],
         }
     }
 
@@ -556,19 +589,38 @@ impl Item {
         (0..400).map(|n| first + n as f32).find(|d| !touches(d)).unwrap_or(first)
     }
 
+    /// The same for one of `FARTHER`, looked at once. Those that are not near are not looked at.
+    fn on_walls(&mut self, way: usize, walls: &[Vec<[f32; 2]>], reach: Reach, zooms: [f32; 2]) -> u8 {
+        let known = self.on_walls.get(way).copied().unwrap_or(Some(0));
+        known.unwrap_or_else(|| {
+            // It takes up the most of the map at the first of the zooms.
+            let on = self.lies_on(&nearest(walls, self.of, self.farthest(self.over(reach, zooms[0]))), reach, zooms);
+            self.on_walls[way] = Some(on);
+            on
+        })
+    }
+
     /// At how many of the `ZOOMS` between these two it lies on one of these lines, which come as `nearest` gives them.
     fn lies_on(&self, walls: &[(f32, [[f32; 2]; 2])], reach: Reach, [from, to]: [f32; 2]) -> u8 {
         let on = |n: &u8| {
             let zoom = from * (to / from).powf(f32::from(*n) / f32::from(ZOOMS - 1));
-            // What it covers, in map units.
-            let at = [0, 1].map(|i| self.of[i] + self.away[i] * reach.at(zoom) / zoom);
-            let c = self.covers;
-            let over = Rect { x: at[0] + c.x / zoom, y: at[1] + c.y / zoom, w: c.w / zoom, h: c.h / zoom };
-            let far =
-                over.corners().map(|[x, y]| (x - self.of[0]).hypot(y - self.of[1])).into_iter().fold(0.0, f32::max);
+            let over = self.over(reach, zoom);
+            let far = self.farthest(over);
             walls.iter().take_while(|w| w.0 <= far).any(|w| crosses(w.1, over))
         };
         (0..ZOOMS).filter(on).count() as u8
+    }
+
+    /// What it covers at this zoom, in map units.
+    fn over(&self, reach: Reach, zoom: f32) -> Rect {
+        let at = [0, 1].map(|i| self.of[i] + self.away[i] * reach.at(zoom) / zoom);
+        let c = self.covers;
+        Rect { x: at[0] + c.x / zoom, y: at[1] + c.y / zoom, w: c.w / zoom, h: c.h / zoom }
+    }
+
+    /// From its place to the corner of this box that is the farthest away.
+    fn farthest(&self, over: Rect) -> f32 {
+        over.corners().map(|[x, y]| (x - self.of[0]).hypot(y - self.of[1])).into_iter().fold(0.0, f32::max)
     }
 
     /// Whether it is an exit or an icon, and the mouse is on what can be seen of it.
@@ -847,8 +899,8 @@ fn both(a: Option<Rect>, b: Option<Rect>) -> Option<Rect> {
     Some(Rect { x, y, w: right - x, h: bottom - y })
 }
 
-/// The straight pieces of these lines with how far each is from a place, the nearest first.
-fn nearest(lines: &[Vec<[f32; 2]>], of: [f32; 2]) -> Vec<(f32, [[f32; 2]; 2])> {
+/// The straight pieces of these lines that are at most this far from a place, the nearest first.
+fn nearest(lines: &[Vec<[f32; 2]>], of: [f32; 2], most: f32) -> Vec<(f32, [[f32; 2]; 2])> {
     let far = |[a, b]: [[f32; 2]; 2]| {
         let (along, to) = ([b[0] - a[0], b[1] - a[1]], [of[0] - a[0], of[1] - a[1]]);
         let length = along[0].powi(2) + along[1].powi(2);
@@ -856,7 +908,11 @@ fn nearest(lines: &[Vec<[f32; 2]>], of: [f32; 2]) -> Vec<(f32, [[f32; 2]; 2])> {
         (to[0] - along[0] * t).hypot(to[1] - along[1] * t)
     };
     let pieces = lines.iter().flat_map(|line| line.windows(2)).map(|s| [s[0], s[1]]);
-    let mut all: Vec<_> = pieces.map(|s| (far(s), s)).collect();
+    // Most of a map is farther away, so the exact distance is only for what a box around the place touches.
+    let near = |[a, b]: &[[f32; 2]; 2]| {
+        [0, 1].iter().all(|&i| a[i].min(b[i]) - most <= of[i] && of[i] <= a[i].max(b[i]) + most)
+    };
+    let mut all: Vec<_> = pieces.filter(near).map(|s| (far(s), s)).filter(|s| s.0 <= most).collect();
     all.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
     all
 }
@@ -1137,14 +1193,14 @@ mod tests {
         assert_eq!(look(&one(vec![wall(262.0)])), (NEAR * 1.25, thin));
         // And on this one at some zoom wherever it is.
         let labels_270 = one(vec![wall(270.0)]);
-        assert!(labels_270.items[0].on_walls.iter().all(|n| *n > 0));
+        assert!(labels_270.items[0].on_walls.iter().all(|n| n.is_some_and(|n| n > 0)));
         assert_eq!(look(&labels_270).1, whole);
         // What an exit is written on hides the wall.
         let mut data =
             MapData { labels: vec![name("a", 1, [356.0, 256.0])], walls: vec![wall(270.0)], ..Default::default() };
         data.leaders = vec![line("a", &[[256.0, 256.0], [356.0, 256.0]])];
         data.exits = vec![way(Some("a"), [256.0, 256.0], 1, Some(3))];
-        assert_eq!(labels(&data).items[0].on_walls, [0; NEARBY]);
+        assert_eq!(labels(&data).items[0].on_walls, [Some(0); NEARBY]);
     }
 
     #[test]

@@ -548,7 +548,7 @@ impl Core {
                 self.names.draw_again();
             }
         }
-        self.names.upload(&mut list.uploads);
+        self.names.upload(&mut list.uploads, self.places.layers.full);
 
         if !now.me.is_empty() {
             self.me = now.me;

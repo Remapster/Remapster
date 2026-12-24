@@ -6,12 +6,16 @@ use crate::{
     pack::{Index, MapData},
     sheet::{Pictures, Sheet, faint},
     skin::{Skin, Tint, Word},
+    state::Layers,
     work::{Art, ArtRequest, MapId, Place},
 };
 use std::sync::Arc;
 
 /// Between the two names in the header, on a screen 1080 high.
 const BETWEEN: f32 = 16.0;
+
+/// So many names get their places in one frame. All of a town would take a millisecond.
+const EACH: usize = 5;
 
 /// A zone and, if there is one to show, a map of it.
 pub type Subject = (u16, Option<u8>);
@@ -31,6 +35,8 @@ pub struct Names {
     pub request: Arc<ArtRequest>,
     /// Finished, but not uploaded yet.
     waiting: Option<(Pixels, Vec<Place>)>,
+    /// The labels in `coming` are those of `waiting` and get their places, `EACH` in a frame.
+    placing: bool,
     /// What is in the texture: the header's texts, the zone first, and what they are for. It stays until the next one is
     /// there, as another map of the same zone needs the same first text.
     title: Option<(Subject, Sheet)>,
@@ -40,7 +46,7 @@ impl Names {
     /// Asks for all of it anew: another size, other names, or the texture is lost.
     pub fn forget(&mut self) {
         (self.subject, self.title, self.waiting, self.labelled) = (None, None, None, false);
-        self.coming = None;
+        (self.coming, self.placing) = (None, false);
     }
 
     /// Asks for all of it anew, in another look. What is there stays until then.
@@ -77,6 +83,7 @@ impl Names {
             }
         };
         (self.subject, self.labelled, self.waiting) = (Some(subject), data.is_some(), None);
+        self.placing = false;
         let (sizes, style) = (&skin.text.size, skin.style(skin.text.size.weight, Tint::Text));
         let text = |text: String, size: f32| Art::Text { text, size: (size * scale).max(1.0), style: style.clone() };
         let name =
@@ -109,16 +116,21 @@ impl Names {
         }
     }
 
-    /// Puts a finished sheet on the list, in a frame that has no other upload.
-    pub fn upload(&mut self, uploads: &mut Vec<Upload>) {
-        if let Some((pixels, mut places)) = self.waiting.take_if(|_| uploads.is_empty())
-            && let Some(subject) = self.subject
+    /// Puts a finished sheet on the list, in a frame that has no other upload, once its labels have their places. `layers`: those
+    /// that the full map shows.
+    pub fn upload(&mut self, uploads: &mut Vec<Upload>, layers: Layers) {
+        let (Some((pixels, places)), Some(subject)) = (&mut self.waiting, self.subject) else { return };
+        let size = [pixels.w as f32, pixels.h as f32];
+        let coming = self.coming.get_or_insert_with(|| std::mem::take(&mut self.labels));
+        if !std::mem::replace(&mut self.placing, true) {
+            coming.begin(size, places.split_off(2), layers);
+        }
+        if coming.place_some(EACH)
+            && uploads.is_empty()
+            && let Some((pixels, places)) = self.waiting.take()
         {
-            let size = [pixels.w as f32, pixels.h as f32];
-            if let Some(labels) = self.coming.take() {
-                self.labels = labels;
-            }
-            self.labels.drawn(size, places.split_off(2));
+            self.labels = self.coming.take().unwrap_or_default();
+            self.placing = false;
             self.title = Some((subject, Sheet { tex: Tex::Labels, size, places }));
             uploads.push(Upload { to: Tex::Labels, pixels });
         }
