@@ -57,9 +57,17 @@ impl Pack {
         fs::write(self.0.join(format!("1-{map}.svg.zst")), file).unwrap();
     }
 
-    /// Past the index.
+    /// Past the index. Without a skin, which takes a while to read.
     fn worker(&self) -> Worker {
-        let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
+        self.past_the_index(PathBuf::new())
+    }
+
+    /// The same with the skin that we ship, for what has text in it.
+    fn with_skin(&self) -> Worker {
+        self.past_the_index(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"))
+    }
+
+    fn past_the_index(&self, data: PathBuf) -> Worker {
         let mut worker = Worker::new(Folders { maps: self.0.clone(), data, settings: PathBuf::new() });
         assert_eq!(index(&mut worker).format, 3);
         worker
@@ -341,7 +349,7 @@ fn damaged_data_is_empty_or_sound() {
 #[test]
 fn names_come_right_after_the_coarsest_tile() {
     let pack = Pack::new("order", &[&compress_to_vec(svg().as_bytes(), Fastest)]);
-    let mut worker = pack.worker();
+    let mut worker = pack.with_skin();
     let names = |version| Arc::new(ArtRequest { version, items: vec![text("There", 20.0, "")], ..Default::default() });
     let tiles = [key(MAP, 0, 0, 0), key(MAP, 2, 1, 1), key(MAP, 2, 2, 1)];
     let mut want = Wanted { data: Some(MAP), labels: names(1), ..wanted(&tiles, 0) };
@@ -371,10 +379,10 @@ fn names_come_right_after_the_coarsest_tile() {
 #[test]
 fn a_sheet_that_is_full_leaves_out_the_last_ones() {
     let pack = Pack::new("full", &[]);
-    let mut worker = pack.worker();
+    let mut worker = pack.with_skin();
     // Large and small ones by turns, so that a sheet filled by size alone would leave out others.
     let items: Vec<_> =
-        (0..400).map(|i| text("Southern San d'Oria", if i % 3 == 0 { 90.0 } else { 40.0 }, "")).collect();
+        (0..400).map(|i| text(&format!("Southern San d'Oria {i}"), if i % 3 == 0 { 90.0 } else { 40.0 }, "")).collect();
     let few = ArtRequest { version: 1, items: items[..12].to_vec(), ..Default::default() };
     let many = ArtRequest { version: 2, items, ..Default::default() };
     let mut draw = |request| match step(&mut worker, &Wanted { labels: Arc::new(request), ..Default::default() }) {
@@ -402,9 +410,13 @@ fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<Place>, Pixels, Pixels) {
         ..Default::default()
     };
     let pack = Pack::new("art", &[]);
-    let mut worker = pack.worker();
+    let mut worker = pack.with_skin();
     let want = Wanted { art: Arc::new(request), ..Default::default() };
     let Some(Done::Art { version: 7, sheet, places, mask, frame }) = step(&mut worker, &want) else { panic!("no art") };
+    match step(&mut worker, &want) {
+        Some(Done::Say(line)) => assert!(line.contains("none.svg"), "{line}"),
+        other => panic!("nobody was told about the picture that is not there: {other:?}"),
+    }
     assert!(step(&mut worker, &want).is_none(), "art of one version is drawn once");
     (sheet, places, mask, frame)
 }

@@ -150,8 +150,7 @@ impl Worker {
     fn drawn(&mut self, (done, missing): (Done, Vec<String>)) -> Done {
         for name in missing {
             if self.missing.insert(name.clone()) {
-                self.out
-                    .push_back(Done::Say(format!("There is no picture {name}.svg in the folder icons of the skin.")));
+                self.out.push_back(Done::Say(format!("The skin needs a picture {name}.svg in its folder icons.")));
             }
         }
         done

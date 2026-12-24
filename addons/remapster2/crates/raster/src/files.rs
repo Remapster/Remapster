@@ -232,10 +232,11 @@ impl Files {
         self.settings.join("default.toml")
     }
 
-    /// Only for a name that can be one of a file.
+    /// Only for a name that can be one of a file. One that is ours or that Windows keeps for itself gets a _ behind it.
     fn path_of(&self, who: Name) -> Option<PathBuf> {
-        let name = settings::folder(who.as_str()).filter(|n| !n.is(&Name::new("default")))?;
-        Some(self.settings.join(format!("{}.toml", name.as_str())))
+        let name = settings::folder(who.as_str())?;
+        let taken = ["default", "con", "prn", "aux", "nul"].iter().any(|t| name.as_str().eq_ignore_ascii_case(t));
+        Some(self.settings.join(format!("{}{}.toml", name.as_str(), if taken { "_" } else { "" })))
     }
 
     /// The folders of the skin and of the one that has what it leaves out.

@@ -17,8 +17,10 @@ use crate::{
 const SNAP: f32 = 10.0;
 /// What is on the rim goes around it in steps of this many degrees.
 const STEP: usize = 5;
-/// Between the border of the map and the outline of the edit mode.
+/// Between the map with what sits on it and the outline of the edit mode.
 const OUTSIDE: f32 = 4.0;
+/// The outline does not go farther out than this for something that sits far away.
+const FARTHEST: f32 = 60.0;
 
 pub struct Edit {
     /// As they were when it began.
@@ -96,11 +98,11 @@ impl Edit {
     /// Shows that the mode is on, and what can be done.
     pub fn draw(&self, p: &mut Pictures, skin: &Skin, layout: &Layout, mouse: Option<[f32; 2]>, hits: &mut Hits) {
         let s = layout.scale;
-        let around_view = grown(layout.view, layout.around() + (OUTSIDE * s).round());
+        let half = p.size(Icon::Handle) / 2.0;
+        let around_view = outline(layout, half);
         p.stretch(Icon::Outline, around_view, true, WHITE);
         hits.holds.push((Hold::Move, area(layout.view)));
         hits.ours = Some(area(around_view));
-        let half = p.size(Icon::Handle) / 2.0;
         for (right, below) in CORNERS {
             let at = corner(around_view, right, below);
             p.icon(Icon::Handle, at, 0.0, WHITE);
@@ -152,6 +154,15 @@ impl Edit {
             x += w + beside;
         }
     }
+}
+
+/// Around the map and what sits on it, with its corners on the screen.
+fn outline(layout: &Layout, half: f32) -> Rect {
+    let (view, s) = (layout.view, layout.scale);
+    let out = layout.items.iter().flat_map(|i| [0, 1].map(|n| (i.middle[n] - view.middle()[n]).abs() + i.half[n]));
+    let out = out.fold(0.0, f32::max) - view.w / 2.0;
+    let around = out.min(FARTHEST * s).max(layout.around()) + OUTSIDE * s;
+    grown(view, around.round()).and(grown(layout.screen, -half.ceil()))
 }
 
 fn grown(r: Rect, by: f32) -> Rect {
@@ -300,6 +311,19 @@ mod tests {
                 );
                 let l = layout(&own, screen);
                 assert_eq!(l.items[0].middle, to, "{shape:?} {place:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn the_corners_can_always_be_pulled() {
+        for (screen, size) in [([1920, 1080], 260.0), ([1280, 720], 600.0), ([3840, 2160], 60.0)] {
+            for x in [-1, 0, 1] {
+                let place = Some((Edge { x, y: x }, [8.0, 8.0]));
+                let l = layout(&Settings { size: Some(size), place, ..Default::default() }, screen);
+                let (r, half) = (outline(&l, 11.0), 11.0);
+                assert!(r.x >= half && r.y >= half, "{r:?}");
+                assert!(r.x + r.w <= l.screen.w - half && r.y + r.h <= l.screen.h - half, "{r:?}");
             }
         }
     }

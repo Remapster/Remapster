@@ -36,7 +36,7 @@ north = 0                               # its place is always where north is; it
 position = 180                          # such as (H-8)
 clock = { at = "bottom-left", shift = [0, 30], show = false }
 day = { at = "bottom-right", shift = [0, 30], show = false }        # the day of the week and the moon
-weather = { at = "top-left", show = false }
+weather = { at = 292, show = false }
 
 # How many pixels one unit of the map takes on the minimap. The whole map is 512 units wide and has 15 by 15 cells of 32 units.
 # The map remembers how each player zooms it in each kind of zone; here is how it starts there.

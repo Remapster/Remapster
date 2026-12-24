@@ -8,6 +8,7 @@ use rm_core::{
     draw::{Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
     labels::Labels,
     pack::{Exit, Index, Label, Leader, Line, MapData, UNITS},
+    skin::Skin,
     view::View,
     work::{Art, ArtRequest, Done, MapId, Place, TILE, TILE_MAP, TileKey, Wanted},
 };
