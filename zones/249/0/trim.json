@@ -1,0 +1,193 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the road, the terraces, the stairs and the quay, as they lie under the open sky, with the wooden bridge over the road and the roof of the Sea Travel Agency",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "scenery",
+     "box": [
+      245,
+      320,
+      260.9,
+      334
+     ],
+     "h": [
+      1.5,
+      7
+     ],
+     "why": "the hold of the ferry, afloat off the pier: a ship at its quay is no floor, and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      180,
+      325,
+      312
+     ],
+     "h": [
+      19.9,
+      60
+     ],
+     "why": "the hilltops north and east of the town, 4 yalms and more over the highest terrace beside them; no way leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      180,
+      224,
+      270
+     ],
+     "h": [
+      19.9,
+      60
+     ],
+     "why": "the hilltops north-west of the town; no way leads up"
+    },
+    {
+     "op": "drop",
+     "box": [
+      245,
+      320,
+      260.9,
+      334
+     ],
+     "h": [
+      1.5,
+      7
+     ],
+     "why": "the ferry hold afloat off the pier: not on the game map"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      213.5,
+      290.5,
+      221,
+      301.5
+     ],
+     "h": [
+      3,
+      7
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      249.5,
+      260,
+      262.5,
+      266.5
+     ],
+     "h": [
+      3,
+      7
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      281.5,
+      285.5,
+      294,
+      293
+     ],
+     "h": [
+      7.5,
+      9.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rooms",
+   "why": "what lies under the terraces and roofs: the four shops, the inn on two storeys, the Warehouse, the road under the wooden bridge and the floor of the Sea Travel Agency",
+   "target": [
+    {
+     "source": "sub"
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      213.5,
+      290.5,
+      221,
+      301.5
+     ],
+     "h": [
+      3,
+      7
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      249.5,
+      260,
+      262.5,
+      266.5
+     ],
+     "h": [
+      3,
+      7
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      281.5,
+      285.5,
+      294,
+      293
+     ],
+     "h": [
+      7.5,
+      9.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.2,
+     "why": "the terraces, rock, ceilings, bridge and tent roof over these floors"
+    },
+    {
+     "op": "drop",
+     "box": [
+      245,
+      320,
+      260.9,
+      334
+     ],
+     "h": [
+      1.5,
+      7
+     ],
+     "why": "the ferry hold afloat off the pier: not on the game map"
+    }
+   ]
+  }
+ ]
+}
