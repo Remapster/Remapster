@@ -31,7 +31,7 @@ use names::Names;
 use paint::{Paint, quad};
 use sheet::{Icon, Pictures, Sheet};
 use skin::Skin;
-use state::{Action, Chord, Snapshot};
+use state::{Action, Chord, Crowd, Snapshot};
 use std::{collections::BTreeSet, sync::Arc};
 use tiles::{Look, Reach, Tiles};
 use view::{View, Zoom};
@@ -57,6 +57,7 @@ pub struct Core {
     /// Of the last snapshot.
     menu_open: bool,
     visible: bool,
+    crowd: Crowd,
 
     screen: [u32; 2],
     layout: Option<Layout>,
@@ -98,6 +99,7 @@ impl Core {
             clock: 0.0,
             menu_open: false,
             visible: false,
+            crowd: Crowd::default(),
             screen: [0; 2],
             layout: None,
             window: None,
@@ -148,6 +150,11 @@ impl Core {
         }
     }
 
+    /// Everybody near the player, when there is a new list.
+    pub fn crowd(&mut self, crowd: &Crowd) {
+        self.crowd.clone_from(crowd);
+    }
+
     pub fn act(&mut self, action: Action) {
         let in_front = self.full_visible();
         match action {
@@ -167,6 +174,7 @@ impl Core {
             Action::Back => self.full.back(),
             Action::Go(map) => self.full.go(Some(map).filter(|m| self.can_draw(*m)), self.home()),
             Action::GoZone(zone) => self.full.go(self.first_map(zone), self.home()),
+            Action::ToggleLayer(..) | Action::Watch(..) => {}
             Action::Hold(hold, at) => {
                 if let Some(window) = &self.window {
                     self.full.hold(hold, at, window);
