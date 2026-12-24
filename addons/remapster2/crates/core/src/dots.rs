@@ -165,6 +165,14 @@ impl Dots {
         })
     }
 
+    /// The one here that shows, if any: whoever is the nearest within this many pixels. Its name, whether that is watched, and its
+    /// place on the screen.
+    pub fn at(&self, s: &Scene, [x, y]: [f32; 2], within: f32) -> Option<(Name, bool, [f32; 2])> {
+        let all = self.shown(s).filter(|(d, ..)| !d.name.is_empty());
+        let far = all.map(|(d, at, _)| ((at[0] - x).hypot(at[1] - y), d, at)).filter(|(far, ..)| *far <= within);
+        far.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, d, at)| (d.name, d.watched, at))
+    }
+
     /// `holds`: whether a dot whose middle is here shows.
     pub fn draw(&self, p: &mut Pictures, s: &Scene, holds: impl Fn([f32; 2]) -> bool) {
         if self.all.is_empty() {

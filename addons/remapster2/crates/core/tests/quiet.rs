@@ -72,6 +72,11 @@ fn nor_does_one_of_the_full_map() {
     // At rest, with the mouse on the map and on a button that says what it does.
     let mouse = [None, Some([800.0, 500.0]), Some([1785.0, 69.0])];
     assert_eq!(quiet(&mut g, (0..300).map(move |i| Snapshot { mouse: mouse[i / 100], ..still })), 0);
+    // With the menu open, and the mouse going through its entries.
+    g.core.act(Action::OpenMenu([800.0, 500.0]));
+    let over = move |i: usize| Snapshot { mouse: Some([850.0, 450.0 + (i % 100) as f32 * 4.0]), ..still };
+    assert_eq!(quiet(&mut g, (0..300).map(over)), 0);
+    g.core.act(Action::CloseMenu);
     // Following a player who walks in circles.
     (0..4).for_each(|_| g.core.act(Action::ZoomIn));
     (0..60).for_each(|_| _ = g.frame(&still));

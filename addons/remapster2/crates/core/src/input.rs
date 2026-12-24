@@ -43,6 +43,10 @@ pub struct Hits {
     pub buttons: Vec<Button>,
     /// Under the buttons. The last one is on top.
     pub holds: Vec<(Hold, Area)>,
+    /// The menu, while it is open: it lies on everything. A click anywhere else closes it and does nothing more.
+    pub menu: Option<Area>,
+    /// What can be chosen in it.
+    pub choices: Vec<Button>,
     /// Clicks here are kept from the game: the full map with its border, or the minimap when it is not locked.
     pub ours: Option<Area>,
     pub full: Full,
@@ -59,10 +63,11 @@ impl Clone for Hits {
     }
 
     fn clone_from(&mut self, from: &Self) {
-        let Self { buttons, holds, ours, full, toggles } = from;
+        let Self { buttons, holds, menu, choices, ours, full, toggles } = from;
         self.buttons.clone_from(buttons);
         self.holds.clone_from(holds);
-        (self.ours, self.full, self.toggles) = (*ours, *full, *toggles);
+        self.choices.clone_from(choices);
+        (self.menu, self.ours, self.full, self.toggles) = (*menu, *ours, *full, *toggles);
     }
 }
 
@@ -71,11 +76,14 @@ impl Hits {
     pub fn clear(&mut self) {
         self.buttons.clear();
         self.holds.clear();
-        (self.ours, self.full, self.toggles) = (None, Full::Hidden, false);
+        self.choices.clear();
+        (self.menu, self.ours, self.full, self.toggles) = (None, None, Full::Hidden, false);
     }
 
+    /// While the menu is open there is nothing but its choices.
     fn button(&self, at: [f32; 2]) -> Option<Action> {
-        self.buttons.iter().rev().find(|b| b.area.has(at)).map(|b| b.does)
+        let all = if self.menu.is_some() { &self.choices } else { &self.buttons };
+        all.iter().rev().find(|b| b.area.has(at)).map(|b| b.does)
     }
 
     fn hold(&self, at: [f32; 2]) -> Option<Hold> {
@@ -84,6 +92,11 @@ impl Hits {
 
     fn ours(&self, at: [f32; 2]) -> bool {
         self.ours.is_some_and(|m| m.has(at))
+    }
+
+    /// Whether Escape and the gamepad's back button do something: close the menu, or the full map if it is not pinned.
+    pub fn escapes(&self) -> bool {
+        self.menu.is_some() || self.full == Full::Open
     }
 }
 
@@ -103,9 +116,12 @@ pub enum MouseKind {
     /// Also the second press of a double click.
     LeftDown,
     LeftUp,
+    /// Also the second press of a double click.
+    RightDown,
+    RightUp,
     /// Above 0 away from the player, which zooms in.
     Wheel(i32),
-    /// The other buttons, up or down. They are always the game's.
+    /// Any other button, up or down. They are always the game's.
     Other,
 }
 
@@ -128,15 +144,36 @@ enum Press {
     Hold,
 }
 
+/// The same for the right button.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+enum RightPress {
+    #[default]
+    None,
+    Game,
+    Ours,
+    /// On the full map, while nothing else was pressed: the release opens the menu.
+    Menu,
+}
+
 #[derive(Debug, Default)]
 pub struct Mouse {
     press: Press,
+    right: RightPress,
+    /// The menu that `Hits` still has was dealt with. The drawing thread closes it at the end of its frame, and until then every
+    /// click is ours and does nothing.
+    closed: bool,
 }
 
 impl Mouse {
     pub fn event(&mut self, hits: &Hits, e: MouseEvent) -> Answer {
         let button = hits.button(e.at);
         let mut action = None;
+        self.closed &= hits.menu.is_some();
+        if hits.menu.is_some()
+            && let Some(answer) = self.at_menu(hits, e)
+        {
+            return answer;
+        }
         if let Press::Button(b) = self.press
             && button != Some(b)
         {
@@ -167,9 +204,37 @@ impl Mouse {
             MouseKind::LeftUp => match std::mem::take(&mut self.press) {
                 Press::None | Press::Game => Answer::default(),
                 Press::Ours => Answer { used: true, action: None },
-                Press::Button(b) => Answer { used: true, action: Some(b) },
+                Press::Button(b) => {
+                    // The details take the place of the menu, so there is still something to close.
+                    self.closed = hits.menu.is_some() && b != Action::Details;
+                    Answer { used: true, action: Some(b) }
+                }
                 Press::Hold => Answer { used: true, action: Some(Action::Drop(e.at)) },
             },
+            // As with the left button, whoever has a press without its release gets the next one too, but only the game: a press of
+            // ours it never knew about.
+            MouseKind::RightDown => {
+                if self.right != RightPress::Game {
+                    let on_map = hits.full != Full::Hidden && hits.ours(e.at);
+                    let free = self.nothing_held();
+                    self.right = match (on_map, free) {
+                        (true, true) => RightPress::Menu,
+                        (true, false) => RightPress::Ours,
+                        (false, _) => RightPress::Game,
+                    };
+                }
+                Answer { used: self.right != RightPress::Game, action: None }
+            }
+            MouseKind::RightUp => {
+                let press = std::mem::take(&mut self.right);
+                let opens = press == RightPress::Menu
+                    && !self.closed
+                    && self.nothing_held()
+                    && hits.full != Full::Hidden
+                    && hits.ours(e.at);
+                let used = !matches!(press, RightPress::None | RightPress::Game);
+                Answer { used, action: opens.then_some(Action::OpenMenu(e.at)) }
+            }
             MouseKind::Wheel(turn) if turn != 0 && hits.ours(e.at) => {
                 let closer = turn > 0;
                 let action = match hits.full {
@@ -187,6 +252,37 @@ impl Mouse {
             // The game's cursor has to follow the mouse, so moves pass, even during a press of ours.
             MouseKind::Move { .. } | MouseKind::Wheel(_) | MouseKind::Other => Answer::default(),
         }
+    }
+}
+
+impl Mouse {
+    /// The left button does nothing here. `Ours` may be a press whose release was lost outside the window.
+    fn nothing_held(&self) -> bool {
+        !matches!(self.press, Press::Hold | Press::Button(_))
+    }
+
+    /// What is different while the menu is open: presses anywhere are ours, and those beside it close it. A press that the game
+    /// got before still belongs to it, with its release.
+    fn at_menu(&mut self, hits: &Hits, e: MouseEvent) -> Option<Answer> {
+        let inside = hits.menu.is_some_and(|m| m.has(e.at));
+        match e.kind {
+            MouseKind::LeftDown if self.press != Press::Game => {
+                let choice = hits.button(e.at).filter(|_| inside && !self.closed);
+                self.press = choice.map_or(Press::Ours, Press::Button);
+            }
+            MouseKind::RightDown if self.right != RightPress::Game => self.right = RightPress::Ours,
+            MouseKind::LeftDown | MouseKind::RightDown => {}
+            // Beside it the wheel turns as always, and that closes it.
+            MouseKind::Wheel(_) if inside || self.closed => return Some(Answer { used: true, action: None }),
+            _ => return None,
+        }
+        let game = match e.kind {
+            MouseKind::LeftDown => self.press == Press::Game,
+            _ => self.right == RightPress::Game,
+        };
+        let closes = !inside && !self.closed;
+        self.closed |= closes;
+        Some(Answer { used: !game, action: closes.then_some(Action::CloseMenu) })
     }
 }
 
@@ -278,8 +374,8 @@ impl Keyboard {
             None
         } else if opens == Some(e.chord) && hits.toggles {
             Some(Action::ToggleFull)
-        } else if matches!(key, Key::Escape | Key::PadBack) && hits.full == Full::Open {
-            Some(Action::CloseFull)
+        } else if matches!(key, Key::Escape | Key::PadBack) && hits.escapes() {
+            Some(Action::Escape)
         } else {
             None
         };
@@ -296,7 +392,7 @@ impl Keyboard {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use MouseKind::{LeftDown, LeftUp, Other, Wheel};
+    use MouseKind::{LeftDown, LeftUp, Other, RightDown, RightUp, Wheel};
     const MOVE: MouseKind = MouseKind::Move { down: true };
 
     fn area(x: f32, y: f32, half: f32) -> Area {
@@ -368,6 +464,141 @@ mod tests {
             ours: Some(area(90.0)),
             full: Full::Open,
             toggles: true,
+            ..Default::default()
+        }
+    }
+
+    /// The menu on it, from 120 to 160 both ways, with a choice in its upper half and a dead one below.
+    fn with_menu() -> Hits {
+        let area = |y: f32, h: f32| Area { middle: [140.0, y], half: [20.0, h], round: false };
+        Hits {
+            menu: Some(area(140.0, 20.0)),
+            choices: vec![Button { does: Action::ToggleLock, area: area(130.0, 10.0) }],
+            ..full()
+        }
+    }
+    const CHOICE: [f32; 2] = [140.0, 130.0];
+    const DEAD: [f32; 2] = [140.0, 150.0];
+    const FAR: [f32; 2] = [500.0; 2];
+
+    #[test]
+    fn a_right_click_is_ours_on_the_full_map_only() {
+        let click = |at| [(RightDown, at), (RightUp, at)];
+        let (at, none, both) = ([40.0; 2], vec![], vec![RightDown, RightUp]);
+        for full_map in [Full::Open, Full::Pinned] {
+            let h = Hits { full: full_map, ..full() };
+            assert_eq!(play(&h, &click(at)), (vec![], vec![Action::OpenMenu(at)]));
+            assert_eq!(play(&h, &click(FAR)), (both.clone(), none.clone()));
+            // Whoever got the press gets the release, wherever that is.
+            assert_eq!(play(&h, &[(RightDown, at), (RightUp, FAR)]), (vec![], none.clone()));
+            assert_eq!(play(&h, &[(RightDown, FAR), (RightUp, at)]), (both.clone(), none.clone()));
+        }
+        // On the minimap it is the game's, locked or not, also on a button.
+        for (locked, at) in [(true, MAP), (false, MAP), (true, ZOOM), (false, ZOOM)] {
+            assert_eq!(play(&hits(locked), &click(at)), (both.clone(), none.clone()));
+        }
+        // Not while the map is dragged, and the drag goes on.
+        let drag = [(LeftDown, at), (RightDown, at), (RightUp, at), (LeftUp, at)];
+        assert_eq!(play(&full(), &drag), (vec![], vec![Action::Hold(Hold::Map, at), Action::Drop(at)]));
+        let drag = [(RightDown, at), (LeftDown, at), (RightUp, at), (LeftUp, at)];
+        assert_eq!(play(&full(), &drag), (vec![], vec![Action::Hold(Hold::Map, at), Action::Drop(at)]));
+        // A drag whose release was lost outside the window is over.
+        let lost = [(LeftDown, at), (MouseKind::Move { down: false }, at), (RightDown, at), (RightUp, at)];
+        assert_eq!(play(&full(), &lost).1.last(), Some(&Action::OpenMenu(at)));
+        // A release that was lost: the game may still think its button is down, but a press of ours it never knew about.
+        assert_eq!(play(&full(), &[(RightDown, FAR), (RightDown, at)]), (vec![RightDown; 2], none.clone()));
+        assert_eq!(play(&full(), &[(RightDown, at), (RightDown, FAR)]), (vec![RightDown], none));
+    }
+
+    #[test]
+    fn a_click_beside_the_menu_closes_it_and_does_nothing_else() {
+        let h = with_menu();
+        // On the map, on a button of the window, on its border and out in the world.
+        for at in [[40.0; 2], [100.0; 2], [185.0; 2], FAR] {
+            for (down, up) in [(LeftDown, LeftUp), (RightDown, RightUp)] {
+                assert_eq!(play(&h, &[(down, at), (up, at)]), (vec![], vec![Action::CloseMenu]), "{down:?} {at:?}");
+                // Again before the drawing thread has closed it.
+                let twice = [(down, at), (up, at), (down, at), (up, at)];
+                assert_eq!(play(&h, &twice), (vec![], vec![Action::CloseMenu]));
+            }
+        }
+        assert_eq!(play(&h, &[(Other, FAR)]), (vec![Other], vec![]));
+    }
+
+    #[test]
+    fn a_choice_acts_once_and_nothing_under_the_menu_does() {
+        let h = with_menu();
+        let click = |at| [(LeftDown, at), (LeftUp, at)];
+        assert_eq!(play(&h, &click(CHOICE)), (vec![], vec![Action::ToggleLock]));
+        // The second click of a double click comes before the menu is gone.
+        let twice = [click(CHOICE), click(CHOICE)].concat();
+        assert_eq!(play(&h, &twice), (vec![], vec![Action::ToggleLock]));
+        assert_eq!(play(&h, &click(DEAD)), (vec![], vec![]));
+        assert_eq!(play(&h, &[(RightDown, CHOICE), (RightUp, CHOICE)]), (vec![], vec![]));
+        assert_eq!(play(&h, &[(LeftDown, CHOICE), (LeftUp, FAR)]), (vec![], vec![]), "let go elsewhere");
+        assert_eq!(play(&h, &[(LeftDown, CHOICE), (MOVE, DEAD), (LeftUp, CHOICE)]), (vec![MOVE], vec![]));
+        assert_eq!(play(&h, &[(Wheel(1), CHOICE), (Wheel(-1), DEAD)]), (vec![], vec![]));
+        let zoomed = Action::ZoomAt { closer: true, at: [40.0; 2] };
+        assert_eq!(play(&h, &[(Wheel(1), [40.0; 2])]), (vec![], vec![zoomed]));
+        assert_eq!(play(&h, &[(Wheel(1), FAR)]), (vec![Wheel(1)], vec![]));
+    }
+
+    /// A press from before the menu goes on as it began, and after the menu everything is as before.
+    #[test]
+    fn presses_around_the_menu() {
+        let mut mouse = Mouse::default();
+        let mut e = |hits: &Hits, kind, at| {
+            let a = mouse.event(hits, MouseEvent { kind, at });
+            (a.used, a.action)
+        };
+        let (map, menu) = (full(), with_menu());
+        assert_eq!(e(&map, LeftDown, FAR), (false, None));
+        assert_eq!(e(&menu, LeftUp, CHOICE), (false, None), "the game's");
+        assert_eq!(e(&menu, LeftDown, FAR), (true, Some(Action::CloseMenu)));
+        assert_eq!(e(&map, LeftUp, FAR), (true, None), "the menu is gone, the release is still ours");
+        assert_eq!(e(&map, LeftDown, FAR), (false, None));
+        assert_eq!(e(&map, LeftUp, FAR), (false, None));
+        // A second menu knows nothing of the first.
+        assert_eq!(e(&menu, LeftDown, CHOICE), (true, None));
+        assert_eq!(e(&menu, LeftUp, CHOICE), (true, Some(Action::ToggleLock)));
+        // Both buttons at once: no second menu while the first one closes, or nobody would see that it was gone.
+        for (at, does) in [(FAR, vec![]), (CHOICE, vec![Action::ToggleLock])] {
+            let mut mouse = Mouse::default();
+            let mut all = |hits: &Hits, events: &[MouseKind]| -> Vec<Action> {
+                let place = |kind: MouseKind| if matches!(kind, RightDown | RightUp) { [40.0; 2] } else { at };
+                events
+                    .iter()
+                    .filter_map(|&kind| mouse.event(hits, MouseEvent { kind, at: place(kind) }).action)
+                    .collect()
+            };
+            assert_eq!(all(&map, &[RightDown, RightUp, RightDown]), [Action::OpenMenu([40.0; 2])]);
+            let closing = all(&menu, &[LeftDown, LeftUp, RightUp]);
+            assert_eq!(closing, if does.is_empty() { vec![Action::CloseMenu] } else { does });
+        }
+        // It hid under a finger that is still down.
+        assert_eq!(e(&map, RightUp, FAR), (false, None));
+        // The details take its place and close as it does.
+        let to_details = Hits { choices: vec![Button { does: Action::Details, ..menu.choices[0] }], ..menu.clone() };
+        assert_eq!(e(&to_details, LeftDown, CHOICE), (true, None));
+        assert_eq!(e(&to_details, LeftUp, CHOICE), (true, Some(Action::Details)));
+        let details = Hits { choices: vec![], ..menu.clone() };
+        assert_eq!(e(&details, LeftDown, FAR), (true, Some(Action::CloseMenu)));
+        assert_eq!(e(&map, LeftUp, FAR), (true, None));
+        assert_eq!(e(&menu, LeftDown, CHOICE), (true, None));
+        assert_eq!(e(&Hits::default(), LeftUp, CHOICE), (true, None));
+    }
+
+    #[test]
+    fn escape_belongs_to_the_menu_also_when_the_map_is_pinned() {
+        for key in [Key::Escape, Key::PadBack] {
+            let chord = Chord { ctrl: false, alt: false, shift: false, key };
+            let e = KeyEvent { chord, turn: Turn::Pressed, source: Source::Messages, time: 0 };
+            let press = |hits: &Hits, taken| Keyboard::default().event(hits, None, taken, e);
+            let pinned = Hits { full: Full::Pinned, ..with_menu() };
+            let closes = Answer { used: true, action: Some(Action::Escape) };
+            assert_eq!([press(&with_menu(), false), press(&pinned, false)], [closes; 2]);
+            assert_eq!(press(&Hits { menu: None, ..pinned }, false), Answer::default());
+            assert_eq!(press(&with_menu(), true), Answer::default(), "the chat line's");
         }
     }
 
@@ -448,7 +679,7 @@ mod tests {
         let event = KeyEvent { chord: OPENS, turn: Pressed, source: Source::Messages, time: 0 };
         assert_eq!(k.event(&cannot, Some(OPENS), false, event), Answer::default(), "in a cutscene");
         for closes in [ESCAPE, BACK] {
-            assert_eq!(press(Full::Open, false, closes), Some(Action::CloseFull));
+            assert_eq!(press(Full::Open, false, closes), Some(Action::Escape));
             assert_eq!(press(Full::Pinned, false, closes), None);
             assert_eq!(press(Full::Hidden, false, closes), None);
         }
@@ -558,7 +789,7 @@ mod tests {
             // it and has the mouse been there ever since.
             let (mut down, mut game_down, mut held) = (false, false, None);
             let mut at = WORLD;
-            for _ in 0..random(30) {
+            for _ in 0..random(50) {
                 if random(8) == 0 {
                     hits = match random(3) {
                         0 => Hits::default(),
@@ -570,7 +801,8 @@ mod tests {
                     at = places[random(places.len() as u64) as usize];
                 }
                 let moved = MouseKind::Move { down };
-                let kind = [moved, moved, LeftDown, LeftUp, LeftUp, Wheel(1), Wheel(-1), Other][random(8) as usize];
+                let kinds = [moved, moved, LeftDown, LeftUp, LeftUp, Wheel(1), Wheel(-1), Other, RightDown, RightUp];
+                let kind = kinds[random(10) as usize];
                 let button = hits.button(at);
                 let a = mouse.event(&hits, MouseEvent { kind, at });
                 if button != held {
@@ -598,7 +830,9 @@ mod tests {
                         let want = hits.ours(at).then_some(if turn > 0 { Action::ZoomIn } else { Action::ZoomOut });
                         assert_eq!((a.used, a.action), (want.is_some(), want));
                     }
-                    MouseKind::Move { .. } | Other => assert_eq!(a, Answer::default(), "always the game's"),
+                    MouseKind::Move { .. } | Other | RightDown | RightUp => {
+                        assert_eq!(a, Answer::default(), "always the game's")
+                    }
                 }
             }
         }

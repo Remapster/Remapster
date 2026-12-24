@@ -36,12 +36,13 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 | | |
 |---|---|
 | Alt+M | opens and closes the full map |
-| Escape | closes the full map, unless it is pinned |
+| Escape | closes the right-click menu; without one, the full map, unless it is pinned |
+| right click on the full map | opens a menu for what is under the mouse |
 | the gamepad's back button, only on Ashita | the same as Escape |
 
 The game does not get a key that did something here. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. `data/skin.toml` has the key that opens the map.
 
-On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key in `skin.toml` to keep it.
+On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key in `skin.toml` to keep it.
 
 | after `//rmap` or `/rmap` | |
 |---|---|
@@ -77,12 +78,27 @@ The game's own memory says who is there, in the same way for both launchers. A c
 
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in `data/skin.toml` says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
+## Right-click menu
+
+| right click on | the menu has |
+|---|---|
+| the map | centre here, copy the position |
+| an exit | open that map; grey when there is none yet |
+| a marker | show its details, hide its layer |
+| a dot | watch this name, or stop watching it |
+| any of them, below a line | the layer switches, the minimap turns with you, the minimap is locked |
+
+A choice closes the menu, and so do Escape and a click beside it, which does nothing else. While it is open, every left or right click is the map's. Everywhere but on the open full map a right click stays the game's, on the minimap too.
+
+`[menu]` in `data/skin.toml` has the look, the entries and their order; `[menu.choices]` has the text and icon of each. `core/tests/menu.rs` holds the rules. The clipboard belongs to a short-lived thread of its own (`game/src/clipboard.rs`), and when another program holds it, nothing is copied.
+
 ## Threads
 
 | thread | does | never |
 |---|---|---|
 | the game's drawing thread | reads the characters and the target, runs the core, uploads finished tiles, draws | reads files, allocates in a quiet frame, waits |
 | the launcher's thread | hands over the newest `Snapshot`, answers mouse and key events, prints chat | draws, waits |
+| a thread for one copy | puts the position on the clipboard, then ends | is waited for |
 | the tile thread, lowest priority | files, unpacking, resvg | touches Direct3D |
 
 The game moves its characters on the thread that draws, before it calls Present. So they are read in our hook on Present, where none can change or go away. Windower runs Lua on a thread of its own, which must not read them.

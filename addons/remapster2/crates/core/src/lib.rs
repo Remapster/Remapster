@@ -12,6 +12,7 @@ pub mod input;
 pub mod labels;
 mod layout;
 mod marks;
+mod menu;
 mod names;
 pub mod pack;
 mod paint;
@@ -31,6 +32,7 @@ use full::{Full, Pointer};
 use input::{Area, Button, Hits};
 use layout::Layout;
 use marks::Marks;
+use menu::{Menu, Thing};
 use names::Names;
 use paint::{Paint, quad};
 use sheet::{Icon, Pictures, Sheet};
@@ -52,6 +54,10 @@ pub struct Core {
     /// The minimap's.
     zoom: Zoom,
     full: Full,
+    /// The menu of a right click on the full map.
+    menu: Option<Menu>,
+    /// The last frame of the full map had tiles, and with them names and dots.
+    map_drawn: bool,
     /// The map turns with the player.
     turns: bool,
     locked: bool,
@@ -99,6 +105,8 @@ impl Core {
             floor: Floor::default(),
             zoom: Zoom::new(skin.zoom),
             full: Full::default(),
+            menu: None,
+            map_drawn: false,
             turns: skin.minimap.turns,
             locked: true,
             show: true,
@@ -169,7 +177,15 @@ impl Core {
 
     pub fn act(&mut self, action: Action) {
         let in_front = self.full_visible();
+        // Whatever somebody asks for closes the menu.
+        let menu = self.menu.take();
         match action {
+            Action::OpenMenu(at) => self.menu = self.menu_at(at),
+            Action::CloseMenu | Action::Copy(_) => {}
+            Action::Escape if menu.is_none() && !self.full.pinned() => self.full.close(),
+            Action::Escape => {}
+            Action::Details => self.menu = menu.and_then(Menu::details),
+            Action::CentreOn(units) => self.full.centre_on(units),
             Action::ZoomIn | Action::ZoomOut if in_front => self.full.zoom(action == Action::ZoomIn),
             Action::ZoomIn | Action::ZoomOut => self.zoom.step(action == Action::ZoomIn),
             Action::ZoomAt { closer, at } => self.full.zoom_at(closer, at),
@@ -199,6 +215,40 @@ impl Core {
                 }
             }
         }
+    }
+
+    /// The menu for what is here on the full map, if that shows and nothing of the window lies over it.
+    fn menu_at(&self, at: [f32; 2]) -> Option<Menu> {
+        let (id, view) = self.full.shown().filter(|_| self.full_visible())?;
+        let window = self.window.as_ref().filter(|w| w.open_map(at))?;
+        let layers = self.layers[ViewKind::Full as usize];
+        let around = |[x, y]: [f32; 2], side: f32| Rect { x: x - side / 2.0, y: y - side / 2.0, w: side, h: side };
+
+        // The dots lie on top of the rest.
+        let map = &self.index.zones.get(&id.zone)?.maps.get(&id.map)?;
+        let scene = Scene { view: &view, id, map, layers, target: None, height: 0.0 };
+        let dot = self.skin.sizes.dots * window.scale;
+        let dot = self.dots.at(&scene, at, dot).filter(|_| self.map_drawn && self.home() == Some(id));
+        let found = self.names.labels.at(&view, window.map, at).filter(|_| self.map_drawn);
+        let (thing, title, over, place) = if let Some((name, watched, on)) = dot {
+            let over = around(on, 2.0 * self.skin.sizes.dots * window.scale);
+            (Thing::Dot(name, watched), name.text(), over, view.units(on))
+        } else if let Some(found) = found {
+            let to = found.does.and_then(|does| match does {
+                Action::GoZone(zone) => self.first_map(zone),
+                Action::Go(map) => Some(map).filter(|m| self.can_draw(*m)),
+                _ => None,
+            });
+            let thing = match (found.does, found.layer) {
+                (None, Some(layer)) => Thing::Marker(layer),
+                (does, _) => Thing::Exit(does.filter(|_| to.is_some_and(|to| to != id))),
+            };
+            (thing, found.title, found.covers, found.at)
+        } else {
+            (Thing::Map, String::new(), around(at, 0.0), view.units(at))
+        };
+        let now = menu::Now { layers, turns: self.turns, locked: self.locked };
+        Some(Menu::new(&self.skin, &now, id, thing, title, over, place))
     }
 
     fn can_draw(&self, id: MapId) -> bool {
@@ -256,6 +306,7 @@ impl Core {
             self.screen = screen;
             self.layout = Layout::new(&self.skin, screen);
             self.window = Window::new(&self.skin, screen);
+            self.menu = None;
             if let Some(l) = &self.layout {
                 let minimap = Reach::Round(l.reach);
                 self.tiles.resize(minimap, self.window.as_ref().map_or(minimap, Window::reach));
@@ -288,6 +339,7 @@ impl Core {
             self.full_map(passed, now, list);
         } else {
             self.full.hide();
+            self.menu = None;
             if now.visible {
                 self.minimap(passed, now, list);
             }
@@ -361,6 +413,11 @@ impl Core {
         let there = |id| of(id).filter(|_| !self.broken.contains(&id)).map(|map| map.drawn.unwrap_or(pack::SHEET));
         let shown = self.full.frame(passed, window, player, pointer, there);
 
+        // Another map took the place of the one that it was opened on.
+        self.menu.take_if(|menu| shown.is_none_or(|(id, _)| id != menu.map));
+        // While it is open nothing but the menu can be clicked.
+        let mouse = now.mouse.filter(|_| self.menu.is_none());
+
         let subject = shown.map_or((now.zone, None), |(id, _)| (id.zone, Some(id.map)));
         self.names.want(subject, true, &self.index, window.scale, &self.css);
         match &shown {
@@ -369,6 +426,7 @@ impl Core {
         }
         let layers = self.layers[ViewKind::Full as usize];
         self.names.labels.show(layers);
+        self.map_drawn = false;
         let Some(sheet) = &self.sheet else { return };
 
         let mut on_map = None;
@@ -378,9 +436,10 @@ impl Core {
         if let Some((id, view)) = &shown
             && draw_tiles(picture.list, window.map, &self.tiles, view, None)
         {
+            self.map_drawn = true;
             window.grid(&mut picture, view);
             window.shade(&mut picture);
-            on_map = now.mouse.filter(|m| !self.full.holding() && window.open_map(*m));
+            on_map = mouse.filter(|m| !self.full.holding() && window.open_map(*m));
             self.names.labels.draw(list, view, window.map, on_map, &mut self.hits.buttons);
             window.cut(&mut self.hits.buttons);
             let mut picture = Pictures { list, clip: window.map, sheet };
@@ -400,7 +459,7 @@ impl Core {
             map: shown.map(|(id, _)| id),
             home,
             zone: self.index.zones.get(&subject.0).map(|zone| (subject.0, zone)),
-            mouse: now.mouse,
+            mouse,
             layers,
         };
         window.draw(list, sheet, &content, &mut self.hits);
@@ -409,6 +468,10 @@ impl Core {
         }
         let (start, clip) = window.title();
         self.names.draw(list, subject, start, clip, window.scale);
+        if let Some(menu) = &self.menu {
+            let mut picture = Pictures { list, clip: window.all, sheet };
+            menu.draw(&mut picture, &self.skin, window.scale, window.all, now.mouse, &mut self.hits);
+        }
     }
 
     /// What the tile thread should do, when that changed.

@@ -1,6 +1,7 @@
 //! What a launcher tells the core. Each launcher part turns its own conventions into these.
 
-use crate::work::MapId;
+use crate::{pack::UNITS, work::MapId};
+use std::fmt;
 
 /// A position in the world, in yalms. The launcher parts know which of the game's axes is which; nobody else does.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -110,6 +111,13 @@ pub enum Hold {
     Zoom,
 }
 
+/// A cell of a map's grid, as the game writes it: column 7 and row 7 are "(H-8)".
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Cell {
+    pub column: u8,
+    pub row: u8,
+}
+
 /// A key with the modifiers that must be down with it; the others must not be.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Chord {
@@ -130,6 +138,28 @@ pub enum Key {
     PadBack,
 }
 
+impl Cell {
+    /// Cells across a map.
+    pub const GRID: usize = 15;
+    /// The first one's edge and the width of all of them, in map units.
+    pub const START: f32 = 16.0;
+    pub const SIDE: f32 = 32.0;
+
+    /// Of a place on a map, in map units; `None` outside the grid.
+    pub fn of(at: [f32; 2]) -> Option<Self> {
+        debug_assert!(Self::START * 2.0 + Self::SIDE * Self::GRID as f32 == UNITS);
+        let [column, row] = at.map(|v| (v - Self::START) / Self::SIDE);
+        let inside = |v: f32| (0.0..Self::GRID as f32).contains(&v);
+        (inside(column) && inside(row)).then_some(Self { column: column as u8, row: row as u8 })
+    }
+}
+
+impl fmt::Display for Cell {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "({}-{})", char::from(b'A' + self.column), self.row + 1)
+    }
+}
+
 impl Name {
     pub fn new(text: &str) -> Self {
         let mut name = Self::default();
@@ -145,6 +175,11 @@ impl Name {
 
     pub fn is_empty(&self) -> bool {
         self.0[0] == 0
+    }
+
+    pub fn text(&self) -> String {
+        let bytes = self.0.split(|b| *b == 0).next().unwrap_or_default();
+        String::from_utf8_lossy(bytes).into_owned()
     }
 }
 
@@ -239,11 +274,34 @@ pub enum Action {
     Hold(Hold, [f32; 2]),
     /// And came up again, here.
     Drop([f32; 2]),
+
+    /// Opens the menu for what is here on the full map. Every other action closes it.
+    OpenMenu([f32; 2]),
+    /// Closes it and does nothing else.
+    CloseMenu,
+    /// The Escape key or the gamepad's back button: closes the menu, or else the full map if it is not pinned.
+    Escape,
+    /// The menu shows what is known of its marker.
+    Details,
+    /// This place of the map that shows, in map units, comes to the middle.
+    CentreOn([f32; 2]),
+    /// Puts the cell's name on the clipboard. The launcher part does it.
+    Copy(Cell),
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cells_have_the_names_that_the_game_writes() {
+        let name = |x, y| Cell::of([x, y]).map(|c| c.to_string());
+        assert_eq!(name(256.0, 256.0).as_deref(), Some("(H-8)"));
+        assert_eq!([name(16.0, 16.0), name(495.9, 495.9)].map(Option::unwrap), ["(A-1)", "(O-15)"]);
+        for [x, y] in [[15.9, 100.0], [100.0, 496.0], [f32::NAN, 100.0], [100.0, f32::INFINITY]] {
+            assert_eq!(name(x, y), None);
+        }
+    }
 
     #[test]
     fn every_key_has_one_scan_code() {

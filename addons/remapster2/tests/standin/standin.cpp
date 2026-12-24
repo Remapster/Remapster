@@ -80,6 +80,11 @@ static const Key M = {'M', DIK_M}, W = {'W', DIK_W}, ESCAPE = {VK_ESCAPE, DIK_ES
 enum Turn { Down, Again, Up };
 // A key, button or list of keys that the game got in part, or that was changed where it is not ours.
 static bool spoiled = false;
+static void spoil(bool it_is, int line) {
+    if (it_is && !spoiled) printf("      spoiled in line %d\n", line);
+    spoiled |= it_is;
+}
+#define SPOIL(it_is) spoil(it_is, __LINE__)
 
 struct Launcher {
     HMODULE dll = nullptr;
@@ -90,7 +95,7 @@ struct Launcher {
     virtual void frame() = 0; // the launcher's own work, once per frame
     virtual void command(const char* s) = 0;
     virtual bool mouse_event(int kind, float x, float y, int delta) = 0;
-    // Windower's kinds: 0 move, 1 press, 2 release, 3 press of a double click, 10 wheel. In back-buffer pixels.
+    // Windower's kinds: 0 move, 1 press, 2 release, 3 press of a double click, 4, 5 and 6 the same of the right button, 10 wheel. In back-buffer pixels.
     bool mouse(int kind, float x, float y, int delta = 0) {
         if (kind == 1 || kind == 2 || kind == 3) real_button(kind != 2);
         return mouse_event(kind, x, y, delta);
@@ -263,6 +268,7 @@ struct Ashita_ : Launcher {
         CHECK(!plugin->HandleCommand(1, "/rmapper x", false), "leaves other commands alone");
         plugin->HandleCommand(1, (std::string("/rmap ") + s).c_str(), false);
     }
+    bool blocked = false; // somebody else keeps the event
     bool mouse_event(int kind, float x, float y, int delta) override {
         RECT r;
         GetClientRect(window, &r);
@@ -272,10 +278,10 @@ struct Ashita_ : Launcher {
             callback(WM_MOUSEMOVE, down, at, false);
             return callback(WM_MOUSEWHEEL, WPARAM(delta) << 16, MAKELPARAM(5000, 5000), false);
         }
-        return callback(kind == 0 ? WM_MOUSEMOVE : kind == 1 ? WM_LBUTTONDOWN : kind == 3 ? WM_LBUTTONDBLCLK : WM_LBUTTONUP, down, at, false);
+        return callback(WM_MOUSEMOVE + kind, down, at, blocked); // Windower's kinds are the numbers of the messages
     }
     // A key as the keyboard sends it, through Windows and a hook as Ashita's. True: the window does not get it.
-    bool blocked = false, deaf = false, message_kept = false;
+    bool deaf = false, message_kept = false;
     static LRESULT __stdcall hook(int code, WPARAM w, LPARAM l) {
         if (code == HC_ACTION && !self->deaf && self->key_message && self->key_message(w, l, self->blocked)) return self->message_kept = true;
         return CallNextHookEx(nullptr, code, w, l);
@@ -287,11 +293,13 @@ struct Ashita_ : Launcher {
         return message_kept;
     }
     // The three ways in which the game gets a key, here in any order. W is held all the time and has to arrive.
-    BYTE held[256] = {}; // what the game should find in its keyboard
+    BYTE held[256] = {}; // the keyboard itself
+    bool ours_now[256] = {}; // of those, the ones that the game did not get
     int order = 0;
     bool with_alt = false; // M was pressed with Alt, so the window sees its messages in any case
     // True: the game got nothing of it.
     bool key(Key k, Turn t) {
+        const DWORD now = GetTickCount(); // the list has the time when it happened, not when the game looks
         held[k.code] = t == Up ? 0 : 0x80;
         if (k.code == M.code && t == Down) with_alt = held[ALT.code];
         const int all = k.code == M.code && with_alt ? 2 : 3;
@@ -300,7 +308,7 @@ struct Ashita_ : Launcher {
             case 0: {
                 const bool got = message(k, t != Up);
                 kept += got;
-                spoiled |= got && all == 2;
+                SPOIL(got && all == 2);
                 break;
             }
             case 1: {
@@ -310,25 +318,25 @@ struct Ashita_ : Launcher {
                 memcpy(keys, want, 256);
                 key_state(nullptr, sizeof keys, keys);
                 kept += t == Up || !keys[k.code]; // of a key that is up there is nothing to keep
+                for (int c = 0; c < 256; ++c) if (ours_now[c]) want[c] = 0; // the game sees none that it did not get
                 keys[k.code] = want[k.code];
-                spoiled |= memcmp(keys, want, 256) != 0;
+                SPOIL(memcmp(keys, want, 256) != 0);
                 break;
             }
             case 2: {
-                const DWORD now = GetTickCount();
                 DIDEVICEOBJECTDATA list[3] = {{W.code, 0x80, now, 1}, {k.code, t == Up ? 0ul : 0x80ul, now, 2}, {W.code, 0, now, 3}};
                 DWORD count = 3;
                 key_changes(nullptr, sizeof *list, list, &count, 0, 3);
                 const bool ours = count == 2;
-                spoiled |= count < 2 || list[0].dwSequence != 1 || list[count - 1].dwSequence != 3;
+                SPOIL(count < 2 || list[0].dwSequence != 1 || list[count - 1].dwSequence != 3);
                 kept += ours;
                 break;
             }
         }
         ++order;
         const bool ours = kept == all;
-        spoiled |= !ours && kept > (t == Up);
-        if (ours) held[k.code] = 0;
+        SPOIL(!ours && kept > (t == Up));
+        ours_now[k.code] = ours && t != Up;
         return ours;
     }
     // A change of a gamepad's button. True: the game does not get it.
@@ -336,14 +344,14 @@ struct Ashita_ : Launcher {
         auto b = uint8_t(button);
         auto v = int16_t(value);
         const bool kept = xpad(&b, &v, blocked, false);
-        spoiled |= b != button || v != value;
+        SPOIL(b != button || v != value);
         return kept;
     }
     bool direct_input(int place, int value) {
         auto p = uint32_t(place);
         int32_t v = value;
         const bool kept = pad(&p, &v, false, false);
-        spoiled |= p != place || v != value;
+        SPOIL(p != place || v != value);
         return kept;
     }
     // Ashita resets Direct3D's device itself, past its own.
@@ -798,7 +806,8 @@ static void test_people() {
     const Maps& maps = *set_map(1);
     const int calls = maps.calls;
     int frames = 0;
-    for (; frames < 60; ++frames) frame();
+    // Not for long: everybody is asked for again after two seconds.
+    for (const DWORD start = GetTickCount(); frames < 60 && GetTickCount() - start < 1000; ++frames) frame();
     CHECK(maps.calls - calls == (launcher == Ashita_::self ? frames : 0), "nobody moves: the game is asked for no map but the player's");
 
     table[1] = nullptr;
@@ -901,18 +910,18 @@ static void test_a_full_town() {
 }
 
 static void hold(Key k, bool down) {
-    if (Ashita_::self->key(k, down ? Down : Up)) spoiled = true;
+    SPOIL(Ashita_::self->key(k, down ? Down : Up));
 }
 // A whole press with the modifiers around it. True: the game got nothing of it but the modifiers.
 static bool press(Key k, std::vector<Key> with = {}) {
     auto* launcher = Ashita_::self;
     for (Key m : with) hold(m, true);
     const bool ours = launcher->key(k, Down);
-    spoiled |= launcher->key(k, Again) != ours;
+    SPOIL(launcher->key(k, Again) != ours);
     frame(), frame();
-    spoiled |= launcher->key(k, Again) != ours;
+    SPOIL(launcher->key(k, Again) != ours);
     for (Key m : with) hold(m, false);
-    spoiled |= launcher->key(k, Up) != ours;
+    SPOIL(launcher->key(k, Up) != ours);
     return ours;
 }
 
@@ -1030,7 +1039,7 @@ static void test_pads(Ashita_& a) {
     auto open = [] { Sleep(300); launcher->command("full"); return soon(full_there); };
     auto xback = [&](int v) { return a.xinput(5, v); };
     CHECK(!xback(1) && !xback(0), "without the full map, the gamepad's back button is the game's");
-    CHECK(open() && xback(1) && full_gone() && xback(0) && asked("CloseFull"), "it closes the full map, and the game gets nothing of it");
+    CHECK(open() && xback(1) && full_gone() && xback(0) && asked("Escape"), "it closes the full map, and the game gets nothing of it");
     CHECK(open() && !a.xinput(4, 1) && !a.xinput(4, 0) && !a.xinput(16, 255) && !a.xinput(20, -32768) && !full_gone(), "other buttons and sticks are the game's");
     CHECK(!a.xinput(5, 1, true) && !xback(0) && !full_gone(), "so is a press that somebody else keeps");
     CHECK(!a.xinput(5, 1, true) && !a.direct_input(BUTTON + 8, 128) && !a.direct_input(BUTTON + 8, 0) && !xback(0) && !full_gone(), "also when it comes in two ways");
@@ -1151,6 +1160,79 @@ static void test_full_map() {
     launcher->command("rotate");
 }
 
+static std::string clipboard() {
+    std::string text;
+    if (OpenClipboard(window)) {
+        if (HANDLE h = GetClipboardData(CF_UNICODETEXT)) {
+            for (auto* c = (const wchar_t*)GlobalLock(h); *c; ++c) text += char(*c);
+            GlobalUnlock(h);
+        }
+        CloseClipboard();
+    }
+    return text;
+}
+static void set_clipboard(const wchar_t* text) {
+    HGLOBAL h = GlobalAlloc(GMEM_MOVEABLE, 100);
+    wcscpy_s((wchar_t*)GlobalLock(h), 50, text), GlobalUnlock(h);
+    CHECK(OpenClipboard(window) && EmptyClipboard() && SetClipboardData(CF_UNICODETEXT, h) && CloseClipboard(), "the clipboard has something else");
+}
+
+// The menu of a right click at 300, 300. It is green, and has its one choice, which copies a position, in its upper half.
+static bool menu_there() { return at(370, 360) == 0x00FF00; }
+static bool menu_gone() { return frame() == D3D_OK && frame() == D3D_OK && !menu_there(); }
+static bool click(float x, float y, bool right) { return launcher->mouse(right ? 4 : 1, x, y) & launcher->mouse(right ? 5 : 2, x, y); }
+static bool menu_opens() { return click(300, 300, true) && soon(menu_there); }
+static bool escape() {
+    if (auto* a = Ashita_::self) { Sleep(300); return press(ESCAPE); }
+    auto* w = (Windower*)launcher;
+    return w->closes() && (w->command("escape"), true);
+}
+
+static void test_menu() {
+    CHECK(!click(190, 190, true) && !click(420, 80, true) && !asked("OpenMenu"), "without the full map, right clicks are the game's");
+    launcher->command("full");
+    soon(full_there);
+    CHECK(!launcher->mouse(7, 300, 300) && !launcher->mouse(8, 300, 300), "the middle button is the game's");
+    CHECK(!launcher->mouse(4, 600, 500) && !launcher->mouse(5, 300, 300) && menu_gone(), "a right press beside the full map is the game's, with its release");
+    CHECK(launcher->mouse(4, 300, 300) && launcher->mouse(5, 600, 500) && menu_gone(), "one on it is ours, with its release");
+    CHECK(launcher->mouse(6, 300, 300) && launcher->mouse(5, 300, 300) && asked("OpenMenu([") && soon(menu_there), "a right click opens the menu");
+    CHECK(click(600, 500, false) && asked("CloseMenu") && menu_gone() && full_there(), "a click beside it closes it, and the game gets nothing of it");
+    CHECK(!click(600, 500, false) && menu_opens(), "the next one is the game's");
+    CHECK(click(100, 440, true) && menu_gone() && full_there(), "so does a right click");
+    CHECK(menu_opens() && escape() && menu_gone() && full_there(), "Escape closes the menu");
+    CHECK(escape() && full_gone(), "and then the map");
+    launcher->command("full"), soon(full_there);
+    launcher->command("pin"), frame(), frame();
+    CHECK(menu_opens() && escape() && menu_gone() && full_there() && !escape(), "on a pinned map it is the menu's only");
+    launcher->command("pin"), frame(), frame();
+    if (auto* a = Ashita_::self) {
+        Sleep(300);
+        CHECK(menu_opens() && a->xinput(5, 1) && a->xinput(5, 0) && menu_gone() && full_there(), "the gamepad's back button closes it");
+        a->blocked = true;
+        CHECK(!launcher->mouse(4, 300, 300) && !launcher->mouse(5, 300, 300) && menu_gone(), "a click that somebody else keeps is not ours");
+        a->blocked = false;
+    }
+
+    set_clipboard(L"mine");
+    CHECK(menu_opens() && click(320, 325, false) && asked("Copy(") && menu_gone() && soon([] { return clipboard() == "(H-8)"; }), "a choice copies the position: %s", clipboard().c_str());
+    set_clipboard(L"mine");
+    menu_opens();
+    OpenClipboard(window);
+    const double start = seconds();
+    const bool ours = click(320, 325, false);
+    const double took = seconds() - start;
+    CHECK(ours && menu_gone() && took < 0.02, "with the clipboard in use the game goes on: %.2f ms", took * 1000);
+    for (int i = 0; i < 40; ++i) frame(), Sleep(5);
+    CloseClipboard();
+    CHECK(clipboard() == "mine", "and nothing is copied");
+    CHECK(menu_opens() && click(320, 325, false) && menu_gone() && soon([] { return clipboard() == "(H-8)"; }), "the next time it is");
+    CHECK(menu_opens() && full_there(), "and the menu opens again");
+    test_quiet_frames();
+    CHECK(menu_there() && escape() && menu_gone() && full_there(), "it was there all the time");
+    launcher->command("full");
+    CHECK(soon([] { return !full_there() && at(420, 80) != 0x2060A0 && at(420, 80) != WORLD; }) && whole_frames(20) && !full_there() && !spoiled, "nothing was changed on the way");
+}
+
 static void test_resets() {
     for (auto [w, h] : {std::pair{1024, 768}, {640, 480}, {800, 600}}) {
         const HRESULT hr = reset(w, h);
@@ -1262,8 +1344,8 @@ static void test_memory() {
     std::vector<void*> taken;
     while (void* p = VirtualAlloc(nullptr, 32 << 20, MEM_RESERVE, PAGE_NOACCESS)) taken.push_back(p);
     HRESULT hr = reset(1024, 768); // so that it needs every tile again
-    for (int i = 0; i < 30; ++i) frame(), Sleep(5);
-    CHECK(SUCCEEDED(hr) && !map_there() && launcher->said("short of memory"), "no room for tiles: none are drawn, and chat says so");
+    const bool said = soon([] { return launcher->said("short of memory"); }); // its thread has the lowest priority
+    CHECK(SUCCEEDED(hr) && said && !map_there(), "no room for tiles: none are drawn, and chat says so");
     for (void* p : taken) VirtualFree(p, 0, MEM_RELEASE);
     CHECK(map_comes(), "they come when there is room");
 }
@@ -1350,6 +1432,7 @@ int main(int argc, char** argv) {
     test_a_full_town();
     if (windower) test_binds(*(Windower*)launcher);
     else test_keys(*Ashita_::self), test_pads(*Ashita_::self);
+    test_menu();
     test_full_map();
     test_resets();
     CHECK(same_states, "the device's states are as before after every draw");

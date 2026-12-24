@@ -24,6 +24,40 @@ open = "alt+m"          # the key that opens and closes the full map: a letter, 
 minimap = ["travel", "shops", "npcs", "monsters", "party"]
 full = ["travel", "shops", "npcs", "monsters", "party"]
 
+# The menu of a right click on the open full map. What is in it depends on what is under the mouse: the map alone, an exit, a
+# marker or a dot. Below a line it always has the last list. The order here is the order there, and what is left out is not shown.
+# Everywhere: centre, copy (the position, such as "(H-8)"), the names of the layers, rotate and lock.
+# For an exit also open, for a marker details and hide (its layer), for a dot watch (or stop watching its name).
+[menu]
+map = ["centre", "copy"]
+exit = ["open"]
+marker = ["details", "hide"]
+dot = ["watch"]
+always = ["travel", "shops", "npcs", "monsters", "players", "party", "rotate", "lock"]
+text = 17
+row = 29                # the height of an entry
+icons = 22
+
+# The icon, a file in the folder icons, and the text of each entry. Below it are menu.svg, menu-row.svg under the mouse, and
+# check.svg beside a switch that is on.
+[menu.choices]
+centre = { icon = "centre", text = "Centre here" }
+copy = { icon = "copy", text = "Copy position" }
+open = { icon = "open-map", text = "Open this map" }
+details = { icon = "details", text = "Show details" }
+hide-travel = { icon = "eye-closed", text = "Hide travel" }
+hide-shops = { icon = "eye-closed", text = "Hide shops" }
+watch = { icon = "eye", text = "Watch this name" }
+unwatch = { icon = "eye-closed", text = "Stop watching" }
+travel = { icon = "layer-travel", text = "Travel" }
+shops = { icon = "layer-shops", text = "Shops" }
+npcs = { icon = "layer-npcs", text = "NPCs" }
+monsters = { icon = "layer-monsters", text = "Monsters" }
+players = { icon = "layer-players", text = "Other players" }
+party = { icon = "layer-party", text = "Party and alliance" }
+rotate = { icon = "rotate", text = "Minimap turns with you" }
+lock = { icon = "padlock", text = "Minimap is locked" }
+
 [sizes]
 buttons = 30
 arrow = 30

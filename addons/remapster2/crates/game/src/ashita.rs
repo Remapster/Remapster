@@ -140,6 +140,8 @@ unsafe extern "system" fn mouse(message: u32, w: usize, l: isize, blocked: bool)
             0x200 => MouseKind::Move { down: w & 1 != 0 }, // MK_LBUTTON
             0x201 | 0x203 => MouseKind::LeftDown,          // the second is a double click's second press
             0x202 => MouseKind::LeftUp,
+            0x204 | 0x206 => MouseKind::RightDown,
+            0x205 => MouseKind::RightUp,
             WHEEL => MouseKind::Wheel(i32::from((w >> 16) as i16)),
             _ => MouseKind::Other,
         };
@@ -147,7 +149,7 @@ unsafe extern "system" fn mouse(message: u32, w: usize, l: isize, blocked: bool)
             MOUSE_AT.store(l as u32, Relaxed);
         }
         // Somebody else keeps this press or turn, so it is not for us either. A release has to reach whoever got the press.
-        if blocked && matches!(kind, MouseKind::LeftDown | MouseKind::Wheel(_)) {
+        if blocked && matches!(kind, MouseKind::LeftDown | MouseKind::RightDown | MouseKind::Wheel(_)) {
             return false;
         }
         let window = Object::core().and_then(|c| c.get(core::PROPERTIES)).map(|p| call!(p, 16, fn() -> This)); // GetFinalFantasyHwnd

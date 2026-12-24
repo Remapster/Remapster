@@ -151,7 +151,7 @@ unsafe extern "C" fn mouse(l: State) -> c_int {
     let used = run(Entry::Mouse, false, || {
         // SAFETY: Lua's own state.
         let Some(c) = (unsafe { Call::new(l) }) else { return false };
-        // The number of the window message without WM_MOUSEFIRST, so 3 is a double click's second press.
+        // The number of the window message without WM_MOUSEFIRST, so 3 and 6 are a double click's second press.
         let kind = match c.number(1) as i32 {
             0 => MouseKind::Move { down: !BUTTON_KNOWN.load(Relaxed) || win::left_button() },
             1 | 3 => {
@@ -159,6 +159,8 @@ unsafe extern "C" fn mouse(l: State) -> c_int {
                 MouseKind::LeftDown
             }
             2 => MouseKind::LeftUp,
+            4 | 6 => MouseKind::RightDown,
+            5 => MouseKind::RightUp,
             10 => MouseKind::Wheel(c.number(4) as i32),
             _ => MouseKind::Other,
         };
@@ -198,7 +200,7 @@ fn write_key(c: Chord, to: &mut impl Write) -> std::io::Result<()> {
     }
 }
 
-/// `closes()`: whether Escape closes the full map now.
+/// `closes()`: whether Escape closes the full map or its menu now.
 unsafe extern "C" fn closes(l: State) -> c_int {
     let closes = run(Entry::Keys, false, || addon::keys().1);
     // SAFETY: Lua's own state.

@@ -7,6 +7,7 @@
 //! along its leader and then stays at a fixed distance, so that somebody who sees the place can read its name.
 use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
+    full::CLOSEST,
     input::{Area, Button},
     pack::{self, Index, MapData},
     paint::{Paint, quad},
@@ -25,6 +26,8 @@ const FONT: std::ops::RangeInclusive<f32> = 13.0..=40.0;
 /// How far the paper's colour goes around the letters, and how much of what is below it hides.
 const GLOW: f32 = 2.0;
 const GLOW_STRENGTH: f32 = 0.5;
+/// The same for a name that has to lie on a wall.
+const GLOW_ON_WALL: f32 = 1.0;
 /// The composed map writes small names half see-through, which is too faint for a small text on a screen.
 const FAINTEST: f32 = 0.75;
 /// Left free between two names, and between a name and the leader of another. More than the 1 that rounding can take away.
@@ -37,9 +40,13 @@ const PAD: [f32; 2] = [8.0, 6.0];
 const EXIT: f32 = 22.0;
 const TIP: f32 = 15.0;
 /// The distance between a place and its name on a map that is drawn much larger, at the least. Only where that would hide the
-/// name behind others it is more, by the next of these factors.
+/// name behind others it is another one, by the next of these factors. Of the first few, which are all near, the name takes the one
+/// where it lies on a wall the least.
 const NEAR: f32 = 90.0;
-const FARTHER: [f32; 5] = [1.0, 1.5, 2.2, 3.3, f32::INFINITY];
+const FARTHER: [f32; 7] = [1.0, 1.25, 1.5, 0.75, 2.2, 3.3, f32::INFINITY];
+const NEARBY: usize = 4;
+/// So many zooms from the map's opening on are looked at for walls. Nobody sees what happens between two of them.
+const ZOOMS: u8 = 24;
 /// About the room for what is drawn in the window of the full map.
 const OPENING: [f32; 2] = [1490.0, 820.0];
 const CLOSEST_OPENING: f32 = 4.0;
@@ -63,6 +70,8 @@ pub struct Labels {
     /// The most important first.
     items: Vec<Item>,
     layers: Layers,
+    /// The map's own, see `MapData`.
+    walls: Vec<Vec<[f32; 2]>>,
     /// Where the picture that lines and dots are made of is on the sheet.
     line: Rect,
 }
@@ -97,6 +106,10 @@ struct Item {
     /// What it covers, without its leader and its glow.
     covers: Rect,
     sprites: Vec<Sprite>,
+    /// So many sprites at the start are the glow of its text.
+    glows: usize,
+    /// At how many of the `ZOOMS` it lies on a wall, for each of the `NEARBY` distances.
+    on_walls: [u8; NEARBY],
 }
 
 /// How many pixels a map unit between a place and its name takes, by the zoom. As many as everywhere up to `to[0]`, and `near`
@@ -137,6 +150,19 @@ struct Exit {
     known: bool,
 }
 
+/// An exit or a marker that was clicked.
+pub struct Found {
+    /// Its place, in map units.
+    pub at: [f32; 2],
+    /// What can be seen of it on the screen.
+    pub covers: Rect,
+    pub title: String,
+    /// What a click on an exit does.
+    pub does: Option<Action>,
+    /// Shows it and hides it. A name on the map has none.
+    pub layer: Option<Layer>,
+}
+
 struct Tip {
     text: usize,
     covers: Rect,
@@ -163,7 +189,8 @@ impl Labels {
         let fits = (OPENING[0] / (right - left)).min(OPENING[1] / (bottom - top));
         let opening = fits.clamp(1.0, CLOSEST_OPENING) * scale;
         let (items, line) = (Vec::new(), Rect::default());
-        let mut new = Self { scale, opening, art: art.into(), items, layers: Layer::ALL.into_iter().collect(), line };
+        let (layers, walls) = (Layer::ALL.into_iter().collect(), data.walls.clone());
+        let mut new = Self { scale, opening, art: art.into(), items, layers, walls, line };
 
         // In the order in which they are dealt with: a tie stays with the one that comes first in the file. An exit without a
         // name comes after those that have one, then a marker of a way to travel; the shops come last.
@@ -280,6 +307,14 @@ impl Labels {
         for item in &mut self.items {
             item.sprites.clear();
             item.drawn = item.lay_out(&sheet, self.scale).is_some();
+            // The plate of an exit hides what is under it.
+            if item.leader.is_some() && item.exit.is_none() {
+                let walls = nearest(&self.walls, item.of);
+                item.on_walls = std::array::from_fn(|n| {
+                    let reach = Reach::new(item.away, self.opening, NEAR * self.scale * FARTHER[n]);
+                    item.lies_on(&walls, reach, [self.opening, CLOSEST * self.scale])
+                });
+            }
         }
         self.arrange();
     }
@@ -311,9 +346,17 @@ impl Labels {
                 item.reach = Reach::new(item.away, self.opening, NEAR * self.scale * farther);
                 (item.reach, item.shows_from(before, gap))
             });
-            // The nearest place where it shows as soon as it can, or at least when the map opens.
+            // The best place where it shows as soon as it can, or at least when the map opens. It stays the same at every zoom, so
+            // that the name never jumps.
             let enough = ways.iter().map(|w| w.1).fold(f32::INFINITY, f32::min).max(self.opening);
-            (item.reach, item.from) = ways.into_iter().find(|w| w.1 <= enough).unwrap_or(ways[4]);
+            let right = |n: &usize| ways[*n].1 <= enough;
+            let near = (0..NEARBY).filter(right).min_by_key(|n| item.on_walls[*n]);
+            let way = near.or_else(|| (NEARBY..FARTHER.len()).find(right)).unwrap_or(FARTHER.len() - 1);
+            (item.reach, item.from) = ways[way];
+            // Farther away nobody looked, and the glow does no harm where there is no wall.
+            let on_wall = item.on_walls.get(way).is_none_or(|zooms| *zooms > 0);
+            let glow = faded(WHITE, if on_wall { GLOW_ON_WALL } else { GLOW_STRENGTH });
+            item.sprites[..item.glows].iter_mut().for_each(|s| s.color = glow);
         }
     }
 
@@ -364,6 +407,21 @@ impl Labels {
         }
     }
 
+    /// The exit or the marker under the mouse, the one on top.
+    pub fn at(&self, view: &View, clip: Rect, mouse: [f32; 2]) -> Option<Found> {
+        let item = self.items.iter().rfind(|i| i.from <= view.pixels_per_unit && i.lit(view, clip, mouse))?;
+        let of = |n: usize| match &self.art[n] {
+            Art::Text { text, .. } => text.as_str(),
+            Art::Icon { .. } => "",
+        };
+        let title = match &item.tip {
+            Some(tip) => of(tip.text).to_string(),
+            None => item.lines.iter().map(|l| of(l.text)).collect::<Vec<_>>().join(" "),
+        };
+        let (does, layer) = (item.exit.as_ref().map(|e| e.does), item.layer);
+        Some(Found { at: item.of, covers: moved(item.covers, item.origin(view)).and(clip), title, does, layer })
+    }
+
     /// How many names and icons there are.
     pub fn count(&self) -> usize {
         self.items.len()
@@ -394,6 +452,8 @@ impl Item {
             from: f32::INFINITY,
             covers: Rect::default(),
             sprites: Vec::new(),
+            glows: 0,
+            on_walls: [0; NEARBY],
         }
     }
 
@@ -414,6 +474,21 @@ impl Item {
         shown.map(|o| (o, self.apart_from(o, gap))).filter(|(o, until)| o.from < *until).fold(0.0, |f, (_, u)| f.max(u))
     }
 
+    /// At how many of the `ZOOMS` between these two it lies on one of these lines, which come as `nearest` gives them.
+    fn lies_on(&self, walls: &[(f32, [[f32; 2]; 2])], reach: Reach, [from, to]: [f32; 2]) -> u8 {
+        let on = |n: &u8| {
+            let zoom = from * (to / from).powf(f32::from(*n) / f32::from(ZOOMS - 1));
+            // What it covers, in map units.
+            let at = [0, 1].map(|i| self.of[i] + self.away[i] * reach.at(zoom) / zoom);
+            let c = self.covers;
+            let over = Rect { x: at[0] + c.x / zoom, y: at[1] + c.y / zoom, w: c.w / zoom, h: c.h / zoom };
+            let far =
+                over.corners().map(|[x, y]| (x - self.of[0]).hypot(y - self.of[1])).into_iter().fold(0.0, f32::max);
+            walls.iter().take_while(|w| w.0 <= far).any(|w| crosses(w.1, over))
+        };
+        (0..ZOOMS).filter(on).count() as u8
+    }
+
     /// Whether it is an exit or an icon, and the mouse is on what can be seen of it.
     fn lit(&self, view: &View, clip: Rect, mouse: [f32; 2]) -> bool {
         let area = moved(self.covers, self.origin(view)).and(clip);
@@ -430,7 +505,7 @@ impl Item {
         let [x, y] = PAD.map(|v| (v * scale).round());
         // What a plate adds on each side. It is the plate that is anchored, not the text on it.
         let beside = if self.exit.is_some() { x } else { 0.0 };
-        let (mut glows, mut texts) = (Vec::new(), Vec::new());
+        let (mut glows, mut texts) = (Vec::new(), Vec::new()); // `arrange` colours the first
         // The letters, and for a plate the lines whether or not their letters go up and down.
         let (mut ink, mut block) = (None, None);
         for line in &self.lines {
@@ -456,9 +531,6 @@ impl Item {
             self.covers = Rect { x: left, y: top, w: right - left, h: bottom - top };
             sheet.plate(self.covers, &mut self.sprites);
         }
-        for glow in &mut glows {
-            glow.color = faded(WHITE, GLOW_STRENGTH);
-        }
         // An icon is too small to be pale.
         if !self.lines.is_empty() && self.exit.as_ref().is_some_and(|e| !e.known) {
             for (sprites, share) in [&mut self.sprites, &mut texts].into_iter().zip(QUIET) {
@@ -468,6 +540,7 @@ impl Item {
         if let Some(tip) = &mut self.tip {
             tip.lay_out(sheet, self.covers.y, scale);
         }
+        self.glows = glows.len(); // a name without a plate has nothing before them
         self.sprites.extend(glows.into_iter().chain(texts));
         if self.turned != 0.0
             && let Some(first) = self.lines.first()
@@ -690,6 +763,36 @@ fn both(a: Option<Rect>, b: Option<Rect>) -> Option<Rect> {
     Some(Rect { x, y, w: right - x, h: bottom - y })
 }
 
+/// The straight pieces of these lines with how far each is from a place, the nearest first.
+fn nearest(lines: &[Vec<[f32; 2]>], of: [f32; 2]) -> Vec<(f32, [[f32; 2]; 2])> {
+    let far = |[a, b]: [[f32; 2]; 2]| {
+        let (along, to) = ([b[0] - a[0], b[1] - a[1]], [of[0] - a[0], of[1] - a[1]]);
+        let length = along[0].powi(2) + along[1].powi(2);
+        let t = ((along[0] * to[0] + along[1] * to[1]) / length.max(f32::MIN_POSITIVE)).clamp(0.0, 1.0);
+        (to[0] - along[0] * t).hypot(to[1] - along[1] * t)
+    };
+    let pieces = lines.iter().flat_map(|line| line.windows(2)).map(|s| [s[0], s[1]]);
+    let mut all: Vec<_> = pieces.map(|s| (far(s), s)).collect();
+    all.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
+    all
+}
+
+/// Whether a straight line goes through a box, or is in it.
+fn crosses([a, b]: [[f32; 2]; 2], r: Rect) -> bool {
+    let (mut from, mut to) = (0.0_f32, 1.0_f32);
+    for (a, by, low, high) in [(a[0], b[0] - a[0], r.x, r.x + r.w), (a[1], b[1] - a[1], r.y, r.y + r.h)] {
+        if by == 0.0 {
+            if a < low || a > high {
+                return false;
+            }
+        } else {
+            let (one, other) = ((low - a) / by, (high - a) / by);
+            (from, to) = (from.max(one.min(other)), to.min(one.max(other)));
+        }
+    }
+    from <= to
+}
+
 fn to_area(r: Rect) -> Area {
     Area { middle: r.middle(), half: [r.w / 2.0, r.h / 2.0], round: false }
 }
@@ -891,7 +994,7 @@ mod tests {
         // The leader goes down 8 units beside the middle of b, and half of b is 45 pixels.
         let mut data = MapData {
             labels: vec![name("a", 2, [208.0, 100.0]), name("b", 1, [216.0, 256.0])],
-            leaders: vec![line("a", &[[208.0, 400.0], [208.0, 104.0]])],
+            leaders: vec![line("a", &[[208.0, 380.0], [208.0, 104.0]])],
             ..Default::default()
         };
         assert_eq!([2.0, 3.0].map(|z| shown(&labels(&data), z)), [vec![0], vec![0, 1]]);
@@ -935,6 +1038,49 @@ mod tests {
         // On the way there it never jumps.
         let zooms = (0..2000).map(|n| far(1.0 + n as f32 / 100.0)[0]).collect::<Vec<_>>();
         assert!(zooms.windows(2).all(|w| (w[0] - w[1]).abs() < 1.1), "{zooms:?}");
+    }
+
+    #[test]
+    fn a_name_that_comes_in_keeps_clear_of_walls_or_glows() {
+        let wall = |x: f32| vec![[x, 0.0], [x, 512.0]];
+        let one = |walls| {
+            let leader = line("a", &[[256.0, 256.0], [356.0, 256.0]]);
+            let mut name = name("a", 1, [356.0, 258.25]);
+            name.anchor = "start".into();
+            labels(&MapData { labels: vec![name], leaders: vec![leader], walls, ..Default::default() })
+        };
+        let look = |l: &Labels| (l.items[0].reach.near * 100.0, l.items[0].sprites[0].color);
+        let (thin, whole) = (faded(WHITE, GLOW_STRENGTH), WHITE);
+        assert_eq!(look(&one(vec![])), (NEAR, thin));
+        assert_eq!(look(&one(vec![wall(200.0)])), (NEAR, thin), "a wall on the other side");
+        // 90 pixels away it would lie on this one at the largest zooms.
+        assert_eq!(look(&one(vec![wall(262.0)])), (NEAR * 1.25, thin));
+        // And on this one at some zoom wherever it is.
+        let labels_270 = one(vec![wall(270.0)]);
+        assert!(labels_270.items[0].on_walls.iter().all(|n| *n > 0));
+        assert_eq!(look(&labels_270).1, whole);
+        // What an exit is written on hides the wall.
+        let mut data =
+            MapData { labels: vec![name("a", 1, [356.0, 256.0])], walls: vec![wall(270.0)], ..Default::default() };
+        data.leaders = vec![line("a", &[[256.0, 256.0], [356.0, 256.0]])];
+        data.exits = vec![way(Some("a"), [256.0, 256.0], 1, Some(3))];
+        assert_eq!(labels(&data).items[0].on_walls, [0; NEARBY]);
+    }
+
+    #[test]
+    fn a_line_and_a_box() {
+        let r = Rect { x: 10.0, y: 10.0, w: 10.0, h: 5.0 };
+        for (line, yes) in [
+            ([[0.0, 12.0], [30.0, 12.0]], true),
+            ([[12.0, 12.0], [13.0, 13.0]], true),
+            ([[15.0, 0.0], [15.0, 11.0]], true),
+            ([[15.0, 0.0], [15.0, 9.0]], false),
+            ([[0.0, 9.0], [30.0, 9.0]], false),
+            ([[0.0, 14.0], [12.0, 26.0]], false),
+            ([[12.0, 12.0], [12.0, 12.0]], true),
+        ] {
+            assert_eq!(crosses(line, r), yes, "{line:?}");
+        }
     }
 
     #[test]

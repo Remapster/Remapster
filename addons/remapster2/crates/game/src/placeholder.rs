@@ -1,9 +1,9 @@
 //! STAND-IN for `rm_core::Core` and `rm_raster::Worker`: a turning test picture from made-up tiles, one button, and a full map
-//! that is one colour with a mark at the mouse. The stand-in game in tests/standin knows this picture.
+//! that is one colour with a mark at the mouse, and a menu with one choice that is another. The stand-in game in tests/standin knows this picture.
 use rm_core::{
     draw::{Argb, Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
     input::{Area, Button, Full, Hits},
-    state::{Action, Chord, Crowd, Hold, Key, Snapshot},
+    state::{Action, Cell, Chord, Crowd, Hold, Key, Snapshot},
     work::{ArtRequest, Done, MapId, TILE, TileKey, Wanted},
 };
 use rm_raster as _;
@@ -15,6 +15,9 @@ const BUTTON: Rect = Rect { x: 400.0, y: 60.0, w: 64.0, h: 64.0 };
 const TILES: u8 = 4;
 /// The full map: over all of the above.
 const FULL: Rect = Rect { x: 40.0, y: 40.0, w: 430.0, h: 430.0 };
+/// Its menu, from where it was opened, and the choice in it.
+const MENU: Rect = Rect { x: 0.0, y: 10.0, w: 80.0, h: 60.0 };
+const CHOICE: Rect = Rect { x: 0.0, y: 10.0, w: 80.0, h: 30.0 };
 /// It is drawn in this many batches, as many as the tiles of a 4K screen, and then as this many small squares a side in one
 /// batch, more than all names of a map take.
 const FULL_BATCHES: u32 = 104;
@@ -42,6 +45,7 @@ pub struct Core {
     labels_there: bool,
     full: Full,
     held: bool,
+    menu: Option<[f32; 2]>,
     hits: Hits,
     told_hits: Hits,
     frames: u32,
@@ -69,6 +73,7 @@ impl Core {
             labels_there: false,
             full: Full::Hidden,
             held: false,
+            menu: None,
             hits: Hits::default(),
             told_hits: Hits::default(),
             frames: 0,
@@ -102,7 +107,10 @@ impl Core {
     }
     pub fn act(&mut self, a: Action) {
         crate::standin::note_action(a);
+        let menu = self.menu.take();
         match a {
+            Action::OpenMenu(at) if self.full != Full::Hidden => self.menu = Some(at),
+            Action::Escape if menu.is_none() && self.full == Full::Open => self.full = Full::Hidden,
             Action::ToggleFull if !(self.visible && self.shown) => {}
             Action::ToggleFull if self.full == Full::Hidden => {
                 self.full = Full::Open;
@@ -199,6 +207,12 @@ impl Core {
     fn full_map(&mut self, tex: Tex, mouse: Option<[f32; 2]>, list: &mut DrawList) {
         self.hits.holds.push((Hold::Map, area(FULL)));
         (self.hits.ours, self.hits.full) = (Some(area(FULL)), self.full);
+        let moved = |r: Rect, [x, y]: [f32; 2]| Rect { x: r.x + x, y: r.y + y, ..r };
+        if let Some(at) = self.menu {
+            self.hits.menu = Some(area(moved(MENU, at)));
+            let does = Action::Copy(Cell { column: 7, row: 7 });
+            self.hits.choices.push(Button { does, area: area(moved(CHOICE, at)) });
+        }
         for _ in 0..FULL_BATCHES {
             quad(list, tex, None, FULL, 0.0, WHITE);
         }
@@ -214,6 +228,9 @@ impl Core {
         if let Some([x, y]) = mouse.filter(|m| area(FULL).has(*m)) {
             let color = if self.held { 0xFFFF_0000 } else { WHITE };
             quad(list, Tex::Sheet, None, Rect { x: x - 6.0, y: y - 6.0, w: 12.0, h: 12.0 }, 0.0, color);
+        }
+        if let Some(at) = self.menu {
+            quad(list, Tex::Sheet, None, moved(MENU, at), 0.0, 0xFF00_FF00);
         }
     }
 }

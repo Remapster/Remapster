@@ -19,8 +19,9 @@ struct Player {
 impl Player {
     /// North is up, and all layers are on.
     fn new(full: bool) -> Self {
-        let skin =
-            SKIN.replace("turns = true", "turns = false").replace("\"monsters\", ", "\"monsters\", \"players\", ");
+        let skin = SKIN
+            .replace("turns = true", "turns = false")
+            .replace(r#""monsters", "party"]"#, r#""monsters", "players", "party"]"#);
         let mut g = Game::new(&skin);
         let now = snapshot(1, 0.0, 0.0, 0.0);
         g.settle(&now);

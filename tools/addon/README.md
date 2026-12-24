@@ -28,6 +28,7 @@ A *floor* is a map of the old addon (`addons/remapster/metadata/zones/<zone>.jso
 - A map without a `map.svg` or without composed files is not in the index. An exit can still lead to it.
 - `box` is the part of the sheet that has the floor, the exits and the names. The full map opens on it.
 - The name is `null` unless a map has one of its own.
+- `walls` has the wall lines near each place whose name has a leader, so that the addon can keep the name clear of them. Names of exits need none: they have a plate.
 
 **Zone names.** The index names every zone we know, with or without a map: from `zone.json`, else from the comments of the old addon's files (first line of the zone's own, then `world.json`). The build lists the zones that nothing names.
 
@@ -42,7 +43,7 @@ A *floor* is a map of the old addon (`addons/remapster/metadata/zones/<zone>.jso
 - Travel is what takes you somewhere. The auction house, the guilds and the coalitions of Adoulin count as shops.
 - All other kinds are in `LEFT_OUT` of `kinds.py` with the reason, and the build lists them with their numbers. A kind that is in neither stops the build. So does an icon that does not exist.
 - Six kinds have no definition in the old addon, 122 markers, so it never showed them. All six stay out: `excavating` is gathering, `martello` is something that players repair, `geomantic_reservoir` and `geomagnetic_reservoir` give a geomancer spells, and `unity_arrival` and `voidwatch_arrival` are only the spots where a warp ends.
-- `geomagnetic_fount` was travel in the old addon and stays out too: it charges a key item once and takes nobody anywhere.
+- `geomagnetic_fount` is travel: a Proto-Waypoint sends you there, one way.
 - Where old markers have the kind of something else, an entry with `marker` and `zones` gives them their real one: the Dimensional Portals, the Ethereal Ingresses, the Trail Markings and the ways up in Apollyon. A marker with another layer of its own (one, the Echo Disseminator) is left out.
 - A marker of a way (`zone`, `map_*`, `drop_*`, `land_*`) that leads nowhere is the far end of a one-way passage and is left out.
 

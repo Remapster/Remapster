@@ -209,7 +209,7 @@ impl Floor {
     }
 }
 
-/// Makes a new list five times a second, and between two lists finds out floors, a few in each frame.
+/// Makes a new list five times a second, and finds out floors, a few in each frame.
 pub struct Watcher {
     next: f64,
     /// By the character's index.
@@ -248,9 +248,8 @@ impl Watcher {
         if due {
             self.next = seconds + PERIOD;
             self.list(game, crowd);
-        } else {
-            self.ask_for_floors(seconds, game, crowd);
         }
+        self.ask_for_floors(seconds, game, crowd);
         due
     }
 
@@ -589,6 +588,15 @@ mod tests {
         l.town.who.get_mut(&5).unwrap().id = 1;
         l.list();
         assert_eq!(l.map(5), None, "somebody else with the same index");
+    }
+
+    #[test]
+    fn floors_come_also_when_every_frame_has_a_list() {
+        let (mut watcher, mut crowd, mut town) = (Watcher::default(), Crowd::default(), town(3));
+        for n in 0..8 {
+            watcher.look(f64::from(n) * 0.25, Some((100, &mut town)), &mut crowd);
+        }
+        assert!(crowd.who.len() == 3 && crowd.who.iter().all(|w| w.map == Some(4)), "{:?}", crowd.who);
     }
 
     #[test]
