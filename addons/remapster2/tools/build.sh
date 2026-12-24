@@ -28,7 +28,7 @@ dll() {
   flags+=" --remap-path-prefix=$sysroot=rust --remap-path-prefix=$PWD=remapster2 --remap-path-prefix=$folder=build"
   cargo fetch --locked --target "$triple" >&2
   for crates in "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*; do flags+=" --remap-path-prefix=$crates=crates"; done
-  flags+=" -Clink-arg=/Brepro -Cstrip=symbols"
+  flags+=" -Cstrip=symbols -Clink-arg=/DEBUG:NONE -Clink-arg=/Brepro"
   CARGO_TARGET_I686_PC_WINDOWS_MSVC_LINKER=lld-link CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUSTFLAGS="$flags" \
     cargo build --release --target "$triple" --target-dir "$folder" -p rm-game "$@" >&2
   echo "$folder/$triple/release/remapster2.dll"
