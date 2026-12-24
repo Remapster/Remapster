@@ -5,6 +5,7 @@ use crate::{
     layout::even,
     paint::{Paint, quad},
     skin::Skin,
+    state::Layer,
     view::View,
     work::{Art, Place},
     zones::GRID,
@@ -54,6 +55,33 @@ pub enum Icon {
     Here,
     /// Four pixels wide and high, the two in the middle white.
     Dot,
+
+    // The switches of the layers, in the order of `Layer`.
+    Travel,
+    Shops,
+    Npcs,
+    Monsters,
+    Players,
+    Party,
+
+    // Who is there.
+    Npc,
+    Monster,
+    Player,
+    /// Of the alliance.
+    Ally,
+    /// Of the party.
+    Member,
+    /// Beside a dot: higher up than the player, or farther down.
+    Above,
+    Below,
+    /// Around the dot of the target.
+    Target,
+    /// Around the dots of those whose name is watched.
+    Watched,
+    /// On the rim, pointing outward: a member of the party who is farther away, and the target.
+    Edge,
+    EdgeTarget,
 }
 
 /// On a screen 1080 high.
@@ -61,7 +89,7 @@ type Size = fn(&Skin) -> f32;
 
 impl Icon {
     /// The file and the size.
-    const ALL: [(Self, &str, Size); 26] = [
+    const ALL: [(Self, &str, Size); 43] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons),
         (Self::Lock, "lock", |s| s.sizes.buttons),
@@ -88,6 +116,23 @@ impl Icon {
         (Self::Knob, "knob", |_| KNOB),
         (Self::Here, "arrow", |_| 22.0),
         (Self::Dot, "dot", |_| 0.0),
+        (Self::Travel, "layer-travel", |_| LAYER),
+        (Self::Shops, "layer-shops", |_| LAYER),
+        (Self::Npcs, "layer-npcs", |_| LAYER),
+        (Self::Monsters, "layer-monsters", |_| LAYER),
+        (Self::Players, "layer-players", |_| LAYER),
+        (Self::Party, "layer-party", |_| LAYER),
+        (Self::Npc, "dot-npc", |s| s.sizes.dots),
+        (Self::Monster, "dot-monster", |s| s.sizes.dots),
+        (Self::Player, "dot-player", |s| s.sizes.dots),
+        (Self::Ally, "dot-alliance", |s| s.sizes.dots * MEMBER),
+        (Self::Member, "dot-party", |s| s.sizes.dots * MEMBER),
+        (Self::Above, "above", |s| s.sizes.dots * HEIGHT),
+        (Self::Below, "below", |s| s.sizes.dots * HEIGHT),
+        (Self::Target, "target", |s| s.sizes.dots * AROUND),
+        (Self::Watched, "watched", |s| s.sizes.dots * AROUND),
+        (Self::Edge, "edge", |s| s.sizes.dots * EDGE),
+        (Self::EdgeTarget, "edge-target", |s| s.sizes.dots * EDGE),
     ];
 }
 
@@ -102,6 +147,14 @@ pub const DISC: f32 = 46.0;
 pub const KNOB: f32 = 18.0;
 pub const DIGITS_SIZE: f32 = 22.0;
 pub const WORDS_SIZE: f32 = 17.0;
+
+const LAYER: f32 = 32.0;
+/// As multiples of a dot's size: of somebody in the party, the arrow beside a dot, what lies around it, and what stands on the
+/// rim.
+const MEMBER: f32 = 1.2;
+const HEIGHT: f32 = 0.8;
+const AROUND: f32 = 2.0;
+pub const EDGE: f32 = 1.6;
 
 /// "(A-" and so on, then "1)" and so on: two of them make a position.
 pub const COLUMNS: usize = Icon::ALL.len();
@@ -118,11 +171,37 @@ pub enum Word {
     Close,
     Centre,
     NoMap,
+    // In the order of `Layer`.
+    Travel,
+    Shops,
+    Npcs,
+    Monsters,
+    Players,
+    Party,
 }
-const ALL_WORDS: [&str; 6] = ["Back", "Keep open", "Unpin", "Close", "Back to you", "No map yet"];
+#[rustfmt::skip]
+const ALL_WORDS: [&str; 12] = [
+    "Back", "Keep open", "Unpin", "Close", "Back to you", "No map yet",
+    "Travel", "Shops", "NPCs", "Monsters", "Other players", "Party and alliance",
+];
+/// The pictures of markers and exits come last.
+pub const MARKS: usize = WORDS + ALL_WORDS.len();
 
-/// Everything on the sheet. `scale`: pixels per pixel of a screen 1080 high.
-pub fn items(skin: &Skin, scale: f32) -> Vec<Art> {
+impl Icon {
+    pub fn of_layer(layer: Layer) -> (Self, Word) {
+        match layer {
+            Layer::Travel => (Self::Travel, Word::Travel),
+            Layer::Shops => (Self::Shops, Word::Shops),
+            Layer::Npcs => (Self::Npcs, Word::Npcs),
+            Layer::Monsters => (Self::Monsters, Word::Monsters),
+            Layer::Players => (Self::Players, Word::Players),
+            Layer::Party => (Self::Party, Word::Party),
+        }
+    }
+}
+
+/// Everything on the sheet. `scale`: pixels per pixel of a screen 1080 high. `marks`: the names of the markers' pictures.
+pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
     let icons = Icon::ALL.map(|(icon, name, size)| {
         let size = if icon == Icon::Dot { 4 } else { (even(size(skin) * scale) as u32).max(1) };
         Art::Icon { name: name.into(), size }
@@ -136,7 +215,9 @@ pub fn items(skin: &Skin, scale: f32) -> Vec<Art> {
     let rows = (0..GRID).map(|n| text(format!("{})", n + 1), skin.sizes.text, 600));
     let digits = (0..10).map(|n| text(n.to_string(), DIGITS_SIZE, 500));
     let words = ALL_WORDS.iter().map(|w| text(w.to_string(), WORDS_SIZE, 500));
-    icons.into_iter().chain(columns).chain(rows).chain(digits).chain(words).collect()
+    let size = (even(skin.sizes.markers * scale) as u32).max(1);
+    let marks = marks.iter().map(|name| Art::Icon { name: name.clone(), size });
+    icons.into_iter().chain(columns).chain(rows).chain(digits).chain(words).chain(marks).collect()
 }
 
 /// A texture with small pictures, and where each is on it.
@@ -161,7 +242,22 @@ pub struct Pictures<'a> {
 impl Pictures<'_> {
     /// At the size it has on the sheet. `turn`: clockwise, about its middle.
     pub fn icon(&mut self, icon: Icon, middle: [f32; 2], turn: f32, color: Argb) {
-        let p = self.sheet.places[icon as usize];
+        self.turned(self.sheet.places[icon as usize], middle, turn, color);
+    }
+
+    /// How wide it is.
+    pub fn size(&self, icon: Icon) -> f32 {
+        self.sheet.places[icon as usize].w as f32
+    }
+
+    /// The picture of a marker, by its number among them, on whole pixels.
+    pub fn mark(&mut self, n: usize, middle: [f32; 2]) {
+        if let Some(p) = self.sheet.places.get(MARKS + n) {
+            self.turned(*p, middle.map(f32::round), 0.0, WHITE);
+        }
+    }
+
+    fn turned(&mut self, p: Place, middle: [f32; 2], turn: f32, color: Argb) {
         let (w, h) = (p.w as f32, p.h as f32);
         let view = View::new([w / 2.0, h / 2.0], middle, 1.0, turn);
         self.put(p, [0.0, 0.0, w, h], Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c)), color);
@@ -270,13 +366,18 @@ mod tests {
             assert_eq!(*icon as usize, n);
         }
         let skin = Skin::parse(include_str!("../../../data/skin.toml")).unwrap();
-        let items = items(&skin, 1.0);
+        let items = items(&skin, 1.0, &[]);
         let text = |n: usize| match &items[n] {
             Art::Text { text, .. } => text.as_str(),
             Art::Icon { .. } => panic!("{n} is no text"),
         };
         assert_eq!([text(COLUMNS), text(ROWS + 14), text(DIGITS + 7)], ["(A-", "15)", "7"]);
         assert_eq!([text(WORDS + Word::Back as usize), text(WORDS + Word::NoMap as usize)], ["Back", "No map yet"]);
-        assert_eq!(items.len(), WORDS + ALL_WORDS.len());
+        assert_eq!(items.len(), MARKS);
+        assert_eq!(ALL_WORDS[Word::Party as usize], "Party and alliance");
+        for layer in Layer::ALL {
+            let (icon, _) = Icon::of_layer(layer);
+            assert_eq!(Icon::ALL[icon as usize].1, format!("layer-{}", layer.name()));
+        }
     }
 }

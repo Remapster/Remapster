@@ -66,9 +66,9 @@ fn every_pixel_shows_its_place_of_the_map_from_the_first_tile_on() {
 fn north_stays_up_when_the_map_does_not_turn_and_the_arrow_turns_instead() {
     let now = snapshot(1, 40.0, 30.0, std::f32::consts::FRAC_PI_2);
     let tip = |g: &Game| {
-        // The arrow is the first picture from the sheet; the top edge of the picture is where it points.
-        let b = g.list.batches.iter().find(|b| b.tex == Tex::Sheet).unwrap();
-        let [a, b] = [0, 1].map(|i| g.list.vertices[b.first as usize + i]);
+        // The arrow is the last picture below the frame; the top edge of the picture is where it points.
+        let frame = g.list.batches.iter().find(|b| b.tex == Tex::Frame).unwrap();
+        let [a, b] = [6, 5].map(|i| g.list.vertices[frame.first as usize - i]);
         [(a.x + b.x) / 2.0 - MIDDLE[0], (a.y + b.y) / 2.0 - MIDDLE[1]].map(f32::round)
     };
     let mut g = Game::new(&north_up());

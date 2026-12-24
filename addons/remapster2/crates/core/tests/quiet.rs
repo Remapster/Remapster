@@ -3,7 +3,7 @@
 mod stand_in;
 use rm_core::{
     input::Hits,
-    state::{Action, Hold, Snapshot},
+    state::{Action, Crowd, Hold, Snapshot, Someone},
 };
 use stand_in::*;
 use std::{
@@ -88,6 +88,41 @@ fn nor_does_one_of_the_full_map() {
     };
     g.core.act(Action::Hold(Hold::Map, [900.0, 500.0]));
     assert!(quiet(&mut g, (0..400).map(dragged)) > 200, "the exits move with the map");
+}
+
+/// With a new list of 200 characters five times a second, who all walk, and some of them to another floor.
+#[test]
+fn nor_does_a_crowd() {
+    let list = |i: usize| Crowd { number: i as u32, zone: 9, who: crowd(200, i as f32 * 0.2) };
+    let lists: Vec<_> = (0..60).map(list).collect();
+    let who: Vec<&[Someone]> = lists.iter().map(|l| &l.who[..]).collect();
+    assert!(who.windows(2).all(|w| w[0] != w[1]));
+    for full in [false, true] {
+        let mut g = Game::new(SKIN);
+        let now = |i: usize| Snapshot { target: Some(100 + (i / 50) as u16), ..snapshot(i as u32, 40.0, 30.0, 0.0) };
+        g.settle(&now(0));
+        if full {
+            g.core.act(Action::ToggleFull);
+        }
+        g.core.act(Action::Watch(lists[0].who[3].name, true));
+        let round = |g: &mut Game, count: bool| {
+            for i in 0..12 * lists.len() {
+                g.clock += 1.0 / 60.0;
+                let before = COUNT.get();
+                if i % 12 == 0 {
+                    g.core.crowd(&lists[i / 12]);
+                }
+                g.core.frame(g.clock, g.screen, &now(i), &mut g.list);
+                g.core.wanted();
+                if count {
+                    assert_eq!(COUNT.get() - before, 0, "in frame {i}");
+                }
+            }
+        };
+        (0..60).for_each(|_| _ = g.frame(&now(0)));
+        round(&mut g, false);
+        round(&mut g, true);
+    }
 }
 
 #[test]
