@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lower-passages",
+   "text": "The two lower passages (north and south) run from the pits under the ramps to the fishing cave. Solid lines there are the ramp and pit edges on the upper level; the dashed lines are the passage walls below. svgq reach calls the cave an island because the ramp edges cross the way in the drawing. In the game it is connected.",
+   "applies_to": {
+    "box": [
+     789,
+     1024,
+     874,
+     1274
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "west-tunnel",
+   "text": "The tunnel west of the fishing cave runs under the west walkway, dashed there. Its floor lies at 12.5 yalm, about 4.6 above the channel's water, and no way up was found, so reach reports it as an island. The game map draws its two sides too, fading out in the west.",
+   "applies_to": {
+    "box": [
+     718,
+     1141,
+     787,
+     1163
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "fishing-water",
+   "text": "No floor is drawn in the channel and the pool: the water belongs there, between the bank lines, and on into the east tunnel to about x 935. The two built bars at x 800-813 and x 845-859 are plank bridges.",
+   "applies_to": {
+    "box": [
+     787,
+     1115,
+     937,
+     1190
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-corners",
+   "text": "The small paper-coloured corner at the ramp end of each pit is a steep rock slope, not floor. The game map draws the same line.",
+   "applies_to": {
+    "box": [
+     794,
+     1034,
+     828,
+     1271
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ramp-to-map-3",
+   "text": "The strip inside the shaft, west of Breakaway Bridge, is the ramp down to map 26/3. The ring is open to it at about (1047, 1206). Its floor is on context, shaped after the game map, because its geometry belongs to map 26/3.",
+   "applies_to": {
+    "box": [
+     1018,
+     1086,
+     1066,
+     1215
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ways-to-26-1",
+   "text": "No opening is drawn at the ways to 26/1 the brief lists on the east side of the shaft. Most lie at 25 to 37 yalm, on the rock rim the surveyor marked as not floor; the one at (1128, 1201), 22.4 yalm, is at an arch in the ring's inner wall. The game map shows no way there either. This was judged from the brief and pictures, not from map 26/1's drawing.",
+   "applies_to": {
+    "box": [
+     1100,
+     1138,
+     1155,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "door-stubs",
+   "text": "The six short rooms behind the doors (_0q2 to _0q7) are drawn as the data has them, closed at the end. The game map does not show them, and the brief gives no room names.",
+   "applies_to": {
+    "box": [
+     688,
+     932,
+     886,
+     1372
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stairs",
+   "text": "Altar of the Dawn: steps between two low walls lead south to the altar table in the niche. Only the niche is drawn; steps, low walls and altar are for you. Low steps also lie before the doors in the west halls (seen at _0q3).",
+   "applies_to": {
+    "box": [
+     1060,
+     1236,
+     1120,
+     1274
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   },
+   "outputs": {
+    "drawing.svg": "b81f2a246375ce95506bb4a2a459c64c45e81103"
+   }
+  }
+ ]
+}
