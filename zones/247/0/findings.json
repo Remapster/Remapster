@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "247/0",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -59,6 +59,64 @@
     "H-11": "wall-30 lies close to the cliff and the lines touch for a few px, no fault; clean"
    },
    "summary": "The map is clear and close to the game map: the cliff is closed all round, both halves of the town and the way out are open, and the five tents, the spring and both names are there. Two small blemishes in the cliff lines are left, both low."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T04:31Z",
+   "reviewed": {
+    "decor.svg": "f9ae6ced0202baff52d4f633631d705db6f2d725",
+    "drawing.svg": "da895f04f96f3bf7ebb7521e8f9fe077ac7cef7d",
+    "labels.json": "d29679ceb0767fbfb3d6ab9daaff363185c36d41",
+    "map.svg": "b4866f5e56c5acd20e1a5f6351601692b38825de"
+   },
+   "coverage": {
+    "E-5": "only the edge of ledge-4 touches it, otherwise bare land as on the game map; clean",
+    "F-5": "cliff closed, ledge-4 and ledge-5 join it at both ends; clean",
+    "E-6": "cliff and its upper steps ledge-1, ledge-2, ledge-3 join as on the game map; clean",
+    "F-6": "tent.north gold and whole, cliff closed on the west; clean",
+    "G-5": "cliff closed, ledge-5 and ledge-6 join it; clean",
+    "G-6": "tent.middle gold and whole; cliff follows the traced line; clean",
+    "H-6": "ledge-7 and ledge-8 join at the cliff as on the game map; clean",
+    "J-5": "cliff closed with ledge-31 and ledge-32; palm-1 marks a real group; clean",
+    "I-6": "cliff steps ledge-27 to ledge-30 as on the game map; fence wall-td1e13 starts on the cliff, its free end is where the way winds past",
+    "J-6": "head of the east basin open, palms clear of the lines; fence wall-t8cf69 starts on the cliff; clean",
+    "K-5": "only the edge of ledge-32, the rest bare land; clean",
+    "K-6": "cliff closed, ledge-33 to ledge-35 join it as on the game map; clean",
+    "L-6": "only the edge of ledge-35, the rest bare land; clean",
+    "D-7": "ledge-9 joins the cliff at both ends; clean",
+    "E-7": "cliff closed on the west, floor open and empty where people walk; clean",
+    "E-8": "cliff with ledge-10, ledge-11 and ledge-12 joined as on the game map; clean",
+    "F-7": "tent.west gold; windmill.west stands on its traced outline, which explains the drop the tool prints there; pipe ends in the water; clean",
+    "G-7": "spring follows the traced shore, with its narrow neck as on the game map; windmill.north beside its true place, clear of the tent; clean",
+    "F-8": "open floor, palm-13 clear of the shore; the label's start is free of lines; clean",
+    "G-8": "shore closed; Rabao Spring stands where the game map prints it and is clear of palms and water; clean",
+    "H-7": "east half of the spring follows the traced shore; cliff with ledge-23 and ledge-24 joined",
+    "H-8": "cliff closed on the east, palm-14 clear; clean",
+    "I-8": "ledge-22 joins the cliff at both ends as on the game map; clean",
+    "I-7": "the four plank fences stand as in the 3D model, with the rope gate open between the west pair; the free ends lint prints are real. The ends of the east pair are cut off square",
+    "J-7": "tent.south-east gold and whole, way in from the west open; clean",
+    "K-7": "tent.east gold and whole; palm-7 and stall.east clear of it; clean",
+    "J-8": "cliff closed, ledge-38 and ledge-39 join it; clean",
+    "K-8": "cliff closed, ledge-37 and ledge-38 join it as on the game map; clean",
+    "L-7": "ledge-36 joins the cliff at both ends; clean",
+    "L-8": "only the edge of ledge-37, the rest bare land; clean",
+    "E-9": "ledge-13 joins the cliff at both ends; clean",
+    "F-9": "west cliff closed, plain slope with no stairs, as the texture shows; clean",
+    "E-10": "ledge-14 joins the cliff at both ends; clean",
+    "F-10": "west cliff closed, open sand slope; clean",
+    "G-9": "open slope; the gap of the old F001 is gone, the cliff runs through at (953,1170); clean",
+    "H-9": "cliff in two steps, ledge-19 to ledge-21 joined as on the game map; clean",
+    "G-10": "east cliff closed, open sand slope; clean",
+    "H-10": "ledge-18 joins the cliff at both ends; clean",
+    "E-11": "only the edge of ledge-15, the rest bare land; clean",
+    "F-11": "south cliff closed, ledge-15 and ledge-16 now there (old F002) and clear of the covered way; clean",
+    "F-12": "covered way open to the zone line and faded past it; the ground changes tone in a straight line at y 1498",
+    "G-11": "mouth of the covered way open, its sides follow the way-out texture; ledge-16 stays clear of them; clean",
+    "H-11": "ledge-17 joins the cliff beside the mouth, as on the game map; clean",
+    "G-12": "east side of the way past the exit is dashed and fades, arrow starts below it; same tone step as in F-12"
+   },
+   "summary": "The map is clear and close to the game map: the cliff is closed all round, both basins and the covered way out are open, and the five gold tents, the spring and both names are there. The fences, windmills and tunnel agree with the data. Two small blemishes are left, both low."
   }
  ],
  "findings": [
@@ -134,6 +192,67 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "I-7/d1",
+   "box": [
+    1182,
+    832,
+    1244,
+    850
+   ],
+   "ids": [
+    "wall-t749e4",
+    "wall-t8cf69"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Free ends of the two east fences are cut off square",
+   "text": "wall-t749e4 ends at (1195,836) and wall-t8cf69 at (1238,846), both in open floor, and both are drawn at full width with a square end. W-10 wants a wall line that ends in the open to taper to a point. The ends are in the right place, so the drawing needs no change. The west pair, wall-td1e13 and wall-1, may keep full width: they stand on both sides of the gate. Also in: J-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "F-12/d1",
+   "box": [
+    803,
+    1490,
+    851,
+    1560
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Ground changes tone in a straight line across the covered way at the zone line",
+   "text": "floor-2, the covered way, has the colour of the land (rm-f-paper). floor-3, the way past the exit, goes on under the same rock but is rm-f-floor_field, so a slightly darker patch starts at a straight edge at y 1498. E-08 gives a covered way the colour of the land. Right would be rm-f-paper for floor-3 too, with its shape, layer and data-covered as they are, so that only the dashed sides go on and fade. Also in: G-12.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
