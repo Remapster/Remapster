@@ -19,18 +19,35 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ff98a791858cdcfe1792784ddd2aa8dd98f5d0cb",
+    "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+    "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+    "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56",
+    "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-exit",
-   "text": "Both corridors end at a wall on purpose. In the models a shut double door stands at each end, the data has no zone line there and the brief lists no exit; T-06 then asks for no opening. The game map closes the west end too, but writes 'Aht Urhgan Whitegate' with an arrow beside it, and leaves the east end open without a label. Whether the west label is wanted is for the decorator and the reviewer to settle.",
+   "id": "gallery-over-corridors",
+   "text": "The ring round the arena is a gallery about 6 yalm up, a level above the arena, and it runs on over both corridors. Its two edges are therefore unbroken lines that cross the corridors, and the corridor sides are dashed under it. People walk from the corridors into the arena below it. The reach check counts the arena, the two corridors and the gallery as four separate places for that reason, and because the data lists no exit; none of them is a mistake. Nobody walks on the gallery.",
    "applies_to": {
     "box": [
-     848,
-     924,
-     1200,
-     1124
+     814,
+     926,
+     1194,
+     1122
     ]
    },
    "meant": true,
@@ -43,14 +60,14 @@
    "at": "2026-12-24"
   },
   {
-   "id": "rim",
-   "text": "The rim is the ring between the two squares, the top of a wall about 6 yalm up that nobody walks on. It keeps the colour of the land, where the game map has it as light as the floor. The two corridors run through it to the arena, so the outer square is open where they pass.",
+   "id": "west-exit",
+   "text": "The west end is open: the exit to Aht Urhgan Whitegate, as the game map names it. The way past it runs from x 856 to 816 and fades out; its sides are dashed because a double door stands over it. The arrow of the label can start west of x 816.",
    "applies_to": {
     "box": [
-     926,
-     926,
-     1122,
-     1122
+     814,
+     1009,
+     858,
+     1039
     ]
    },
    "for": [
@@ -62,14 +79,52 @@
    "at": "2026-12-24"
   },
   {
-   "id": "gates",
-   "text": "The four short strokes at x 934 and x 1114 are the jambs of the two gates. The opening between them has the true width of the doorway, about 4.5 yalm. lint lists them as stubs; they are meant.",
+   "id": "east-end",
+   "text": "The east corridor stays closed at x 1192: a shut double door stands there, and the game map, which leaves the end open, names no exit.",
+   "applies_to": {
+    "box": [
+     1118,
+     1009,
+     1196,
+     1039
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gate-jambs",
+   "text": "The gates at x 934 and x 1114 are about 4.5 yalm wide in a corridor of about 7. Their jambs, about 1 yalm on each side, lie under the gallery and are left out: they only broke up the dashed lines. The door check therefore finds no line at door _jz4; the way is open there.",
    "applies_to": {
     "box": [
      930,
      1009,
      1118,
      1039
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stands",
+   "text": "The six stands are the decorator's; the floorplan has only the arena's wall behind them, at y 947 and y 1101. The stone arches reach from x 965 to 993, 1010 to 1038 and 1055 to 1083. The counters reach to about y 955 in the north and y 1093 in the south; the awnings, which people walk under, reach further, as the game map's boxes do.",
+   "applies_to": {
+    "box": [
+     963,
+     943,
+     1085,
+     1105
     ]
    },
    "for": [
@@ -98,126 +153,6 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-24"
-  },
-  {
-   "id": "stand-nw",
-   "text": "A stand, one of the six boxes of the game map: a counter under a stone arch. Nobody walks inside, so the box is closed, with plain floor in it. It takes the width of the arch and the front of the counter, so it is shallower than on the game map, whose box covers the awning that people walk under.",
-   "applies_to": {
-    "box": [
-     963,
-     945,
-     995,
-     957
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "id": "stand-n",
-   "text": "A stand, one of the six boxes of the game map: a counter under a stone arch. Nobody walks inside, so the box is closed, with plain floor in it. It takes the width of the arch and the front of the counter, so it is shallower than on the game map, whose box covers the awning that people walk under.",
-   "applies_to": {
-    "box": [
-     1008,
-     945,
-     1040,
-     957
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "id": "stand-ne",
-   "text": "A stand, one of the six boxes of the game map: a counter under a stone arch. Nobody walks inside, so the box is closed, with plain floor in it. It takes the width of the arch and the front of the counter, so it is shallower than on the game map, whose box covers the awning that people walk under.",
-   "applies_to": {
-    "box": [
-     1053,
-     945,
-     1085,
-     957
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "id": "stand-sw",
-   "text": "A stand, one of the six boxes of the game map: a counter under a stone arch. Nobody walks inside, so the box is closed, with plain floor in it. It takes the width of the arch and the front of the counter, so it is shallower than on the game map, whose box covers the awning that people walk under.",
-   "applies_to": {
-    "box": [
-     963,
-     1091,
-     995,
-     1103
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "id": "stand-s",
-   "text": "A stand, one of the six boxes of the game map: a counter under a stone arch. Nobody walks inside, so the box is closed, with plain floor in it. It takes the width of the arch and the front of the counter, so it is shallower than on the game map, whose box covers the awning that people walk under.",
-   "applies_to": {
-    "box": [
-     1008,
-     1091,
-     1040,
-     1103
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "id": "stand-se",
-   "text": "A stand, one of the six boxes of the game map: a counter under a stone arch. Nobody walks inside, so the box is closed, with plain floor in it. It takes the width of the arch and the front of the counter, so it is shallower than on the game map, whose box covers the awning that people walk under.",
-   "applies_to": {
-    "box": [
-     1053,
-     1091,
-     1085,
-     1103
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
   }
  ],
  "pending": [
@@ -234,6 +169,21 @@
    },
    "outputs": {
     "drawing.svg": "f2d39a34d6ee6cff19f62ede10fcfd42588309a2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ff98a791858cdcfe1792784ddd2aa8dd98f5d0cb",
+    "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+    "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+    "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56",
+    "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+   },
+   "outputs": {
+    "drawing.svg": "37b4affa4a22cc23e5cfdebe6803338857155118"
    }
   }
  ]
