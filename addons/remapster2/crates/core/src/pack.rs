@@ -31,7 +31,7 @@ pub struct Index {
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 pub struct Kind {
-    /// A file in `data/icons`, without its ending.
+    /// A file in the folder icons of a skin, without its ending.
     pub icon: String,
     pub layer: MarkerLayer,
     /// What the tooltip says.
