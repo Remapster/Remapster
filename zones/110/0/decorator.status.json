@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f3820dac612504000813aa30bb37f4816f753171",
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -128,7 +146,7 @@
   },
   {
    "id": "trees-shifted",
-   "text": "The cypresses follow the game map, each moved up to 40 px where the taller stencil would cover the road or a wall.",
+   "text": "The cypresses follow the game map, each on its side of the road, moved up to about 40 px so that the taller stencil clears road and walls. Two trees of the game map are left out, at about (926, 1305) and (895, 970): the strip between road and massif is too narrow for the stencil there.",
    "applies_to": {
     "box": [
      830,
@@ -160,6 +178,23 @@
    },
    "outputs": {
     "decor.svg": "9c9113f38bf0ac2e9c017c57134a2a054e75b214",
+    "labels.json": "aea75ffdfbb4b9b835db7265b41412213b24659c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f3820dac612504000813aa30bb37f4816f753171",
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   },
+   "outputs": {
+    "decor.svg": "8cb247d77e8232859f22df50cf10147752ca2c5e",
     "labels.json": "aea75ffdfbb4b9b835db7265b41412213b24659c"
    }
   }
