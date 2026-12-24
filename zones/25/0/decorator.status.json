@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2e69fd8dd441a28d62039b9615c68bd158b0b0ae",
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -45,7 +63,7 @@
   },
   {
    "id": "sea-north-south",
-   "text": "The game map shows sea only from about y 995 on the west side. The sea here follows the cartographer's coast up to (586,396). Past that point and past (1682,1788) no data shows a shore, so the water goes on to the edge of the map without a line.",
+   "text": "The game map shows sea only from about y 995 on the west side. The sea here follows the cartographer's coast up to (586,396). Past that point and past (1634,1853) no data shows a shore, so the water goes on to the edge of the map without a line.",
    "applies_to": {
     "box": [
      0,
@@ -97,6 +115,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "id": "trees-left-out",
+   "text": "The game map draws trees on the beach (L-11), in the small pocket at G-6, and by the ramp at (1231,1425). None stands there: the stencil is taller than the floor, so it would cover a wall, a ledge or the ramp.",
+   "applies_to": {
+    "box": [
+     1470,
+     1425,
+     1520,
+     1485
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
   }
  ],
  "pending": [
@@ -114,6 +150,23 @@
    },
    "outputs": {
     "decor.svg": "1f2b7d58de1dda494bf7eb9bd0cc3f04bfc6d260",
+    "labels.json": "9da11a4b1d0966100fe56cf9c0121c581171d548"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2e69fd8dd441a28d62039b9615c68bd158b0b0ae",
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   },
+   "outputs": {
+    "decor.svg": "98a558d26e57b9bd42cbc1ea208ec37a7ab540dc",
     "labels.json": "9da11a4b1d0966100fe56cf9c0121c581171d548"
    }
   }
