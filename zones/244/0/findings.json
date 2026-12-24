@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "244/0",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -203,6 +203,51 @@
     "J-12": "residential corridor open at zmro, nothing drawn past it as the rules ask; the arrow starts past the core ring, about 60 px on, where the game's map has it"
    },
    "summary": "Upper Jeuno is right and easy to read: all four exits are open, every shop opens at its door, and the gold blocks, towers, rings and names of the game's map are there. Two low blemishes are left: the sunken stables yard has the same tone as the street 8 yalms above it, and a court ledge lies over part of the west warehouse's steps."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-24T04:32Z",
+   "reviewed": {
+    "decor.svg": "5e7a1c27f87b0a8300c05e369dce12be324e94fa",
+    "drawing.svg": "18a6d3fa51f434a00afcf70596bfd47a3437e30a",
+    "labels.json": "3a0d660493a45ad313e290827a0276c0bee15624",
+    "map.svg": "5478a4ed03bcacc18f3b33492018bd01e38d9326"
+   },
+   "coverage": {
+    "H-2": "The shapes on the game map are its title banner, which P-01 lists as not built yet. The data has nothing here, so bare paper is right.",
+    "E-4": "The way to Batallia Downs fades out at its open end, the arrow lies on the road's axis and clear of the walls.",
+    "F-4": "East side of the way joins the gatehouse corner and fades; clean.",
+    "E-5": "Corner of the west gate block, joined; the rest is paper as in the game map.",
+    "F-5": "Both blocks of the gatehouse closed, the road between them open from end to end, as the texture and the game map have it.",
+    "G-5": "North tower gold with its cross, corners on the data's square; the market's leader passes clear.",
+    "G-6": "Tower, pier and terrace walls join; steps before the market door drawn.",
+    "H-6": "The landing nobody reaches is at half opacity, as the game map has it; walls join.",
+    "F-6": "Street wall meets the west pier and the north-west house; no gap.",
+    "E-7": "Corner of the west landing at half opacity, as on the game map; the eatery's leader runs through open paper.",
+    "F-7": "Two gold houses on the game map's corners, the west court's flight and the door steps as in the texture. The doors _6s1 and _6s2 are shut because the buildings are gold (R-06).",
+    "G-7": "The stables are dashed under the street with their door open at _6s6, the yard one tone darker with its ledge, fence and stair. Artisan Bridge reads clear of the lines.",
+    "H-7": "East tower drawn as the game map's square, the yard's ledge closes, weapon house and north hall meet without a gap.",
+    "I-7": "North hall gold on the game map's outline; the alley's end wall follows the data's corner.",
+    "H-8": "Alley flight and door steps match the texture. ledge-t46137 starts free beside the flight, where the drop runs out, so that end is right. Doors _6s7 and _6sa are shut under gold (R-06).",
+    "I-8": "The game map has a line across the alley at the rope barrier; the walkable floor runs on past it to the end, so leaving the way open is right.",
+    "F-8": "Eatery annex and west houses in gold on the game map's corners, all closed.",
+    "G-8": "Street, arch piers, the pit beside the weapon house and the yard stair are right. Doors _6s4 and _6s5 are shut under gold (R-06); Artisan Bridge touches no line.",
+    "F-9": "Long hall and the narrow terrace beside it close at the west; the landing at half opacity meets them.",
+    "G-9": "The south-west court is open at its three flights and has its ledges between them. ledge-t9b372 ends close to the infirmary because the terrace strip there is that narrow.",
+    "F-10": "Foot of the landing at half opacity; the infirmary's leader is clear of every line but its own house.",
+    "G-10": "Infirmary gold on the data's south edge. Door _6sb leads out under it and stays hidden (R-06); the temple's leader runs on paper.",
+    "H-9": "Temple free on its terrace with the game map's inner line; steps at the front and the corner sit where the texture has them. Door _6s9 is hidden under gold (R-06).",
+    "I-9": "The street's east wall follows the data; the outer ring starts on it.",
+    "H-10": "Terrace, west pier and both rings on the west join; clean.",
+    "I-10": "The plaza's walls, gate stubs and side steps are in the data. plaza-pillar is a circle that neither the game map nor the data has: finding.",
+    "H-11": "Way to Lower Jeuno dashed under the tower and fading, rings pass as on the game map; the arrow is clear of the way.",
+    "I-11": "Three flights and the ring joins are right. plaza-plinth covers floor people walk on with paper: finding.",
+    "J-10": "Way to Ru'Lude Gardens dashed and fading short of the inner ring, the arrow starts past it.",
+    "J-11": "The great ring meets the residential way's wall; clean.",
+    "J-12": "The residential way ends at its zone line and stays open. The ring crosses only the shaft of the blue arrow, not its head, which E-05 allows; on the game map the arrow starts past the ring."
+   },
+   "summary": "Upper Jeuno reads well and follows the game map: the street, courts and flights are open, the gold buildings, towers and rings are in place, all four exits are open and every label is clear. Only two low blemishes are left, both in the tower plaza: a circle in the pillar that is on neither the game map nor in the data, and a paper fill over paving that people walk on."
   }
  ],
  "findings": [
@@ -451,6 +496,66 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "I-10/b3",
+   "box": [
+    1129,
+    1291,
+    1158,
+    1317
+   ],
+   "ids": [
+    "plaza-pillar"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Circle in the plaza's pillar is not on the game map",
+   "text": "plaza-pillar draws a circle of 10 px inside the block wall-6. The game map draws one plain square with nothing in it (about 1125-1168, 1290-1333), and in the data the pillar is a single straight-sided block; its round relief is on its upright faces and does not show from above. Take out only plaza-pillar, so that the block wall-6 stands as a plain square with paper inside (L-01).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "I-11/c1",
+   "box": [
+    1156,
+    1336,
+    1180,
+    1360
+   ],
+   "ids": [
+    "plaza-plinth"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Paper in plaza-plinth hides floor people walk on",
+   "text": "plaza-plinth is filled with paper, so it reads as a block to walk round, like the pillar north of it. In 3D it is a slab one low step high, and the walkable floor runs over it except for the small emblem of about 8 px in its middle. The game map draws the square with the light street colour inside, unlike the pillar's darker square. Keep the outline where it is and take the paper fill off, so that the floor shows inside. Also in: I-10.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
