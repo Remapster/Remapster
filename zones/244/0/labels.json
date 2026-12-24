@@ -1,0 +1,358 @@
+{
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     748.52,
+     608
+    ]
+   },
+   "arrow": {
+    "angle": 240.0,
+    "gap": 92,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6s0",
+   "label": {
+    "align": "left",
+    "offset": [
+     -243.5,
+     -222
+    ],
+    "text": "Batallia Downs",
+    "valign": "middle",
+    "wrap": 200
+   },
+   "link": {
+    "zone": 105
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6s0>z2x5)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1235.2,
+     1314.92
+    ]
+   },
+   "arrow": {
+    "angle": 337.5,
+    "gap": 92,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6s4",
+   "label": {
+    "align": "left",
+    "offset": [
+     200.8,
+     -134.9
+    ],
+    "text": "Ru'Lude Gardens",
+    "valign": "middle",
+    "wrap": 480
+   },
+   "link": {
+    "zone": 243
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6s4>z6r1)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1103.24,
+     1391.6
+    ]
+   },
+   "arrow": {
+    "angle": 142.2,
+    "gap": 92,
+    "length": 84
+   },
+   "id": "exit.zone_line:z6s2",
+   "label": {
+    "align": "right",
+    "offset": [
+     -118.2,
+     168.4
+    ],
+    "text": "Lower Jeuno",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 245
+   },
+   "note": "exits.json: the exit label compose generates (rid:z6s2>z6t3)",
+   "style": "label.exit.city",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1245.36,
+     1481.44
+    ]
+   },
+   "arrow": {
+    "angle": 60.0,
+    "gap": 40,
+    "length": 84
+   },
+   "id": "exit.residential:zmro",
+   "label": {
+    "align": "left",
+    "offset": [
+     54.6,
+     184.6
+    ],
+    "text": {
+     "key": "exit.residential"
+    },
+    "valign": "middle",
+    "wrap": 320
+   },
+   "note": "exits.json: the exit label compose generates (rid:zmro)",
+   "style": "label.exit.residential",
+   "type": "exit"
+  },
+  {
+   "id": "shop.mp",
+   "type": "building",
+   "anchor": {
+    "map": [
+     952,
+     774
+    ]
+   },
+   "label": {
+    "text": "M & P's Market",
+    "offset": [
+     56,
+     -252
+    ],
+    "align": "left"
+   },
+   "room": 447,
+   "leader": {
+    "points": [
+     [
+      0,
+      -252
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (1171, 522)"
+  },
+  {
+   "id": "stables",
+   "type": "building",
+   "anchor": {
+    "map": [
+     937,
+     868
+    ]
+   },
+   "label": {
+    "text": "Chocobo Stables",
+    "offset": [
+     300,
+     -187
+    ],
+    "align": "left"
+   },
+   "room": 443,
+   "leader": {
+    "points": [
+     [
+      243,
+      -187
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (1418, 631); lower, so that the leader clears the landing and runs along no wall"
+  },
+  {
+   "id": "shop.viette",
+   "type": "building",
+   "anchor": {
+    "map": [
+     994,
+     1002
+    ]
+   },
+   "label": {
+    "text": "Viette's Finest Weapons",
+    "offset": [
+     284,
+     -127
+    ],
+    "align": "left",
+    "wrap": 300
+   },
+   "room": 445,
+   "leader": {
+    "points": [
+     [
+      127,
+      -127
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (1426, 837); lower, off the grid line at 832; wrapped as printed"
+  },
+  {
+   "id": "shop.shields",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1066,
+     1107
+    ]
+   },
+   "label": {
+    "text": "Durable Shields",
+    "offset": [
+     221,
+     -45
+    ],
+    "align": "left"
+   },
+   "room": 444,
+   "leader": {
+    "points": [
+     [
+      189,
+      -45
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (1452, 1063)"
+  },
+  {
+   "id": "eatery",
+   "type": "building",
+   "anchor": {
+    "map": [
+     757,
+     930
+    ]
+   },
+   "label": {
+    "text": "Marble Bridge Eatery",
+    "offset": [
+     -202,
+     0
+    ],
+    "align": "right"
+   },
+   "room": 448,
+   "leader": {
+    "points": [
+     [
+      -157,
+      0
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (403, 890); on one line, to stay off the grid lines"
+  },
+  {
+   "id": "infirmary",
+   "type": "building",
+   "anchor": {
+    "map": [
+     895,
+     1235
+    ]
+   },
+   "label": {
+    "text": "Infirmary Monberaux",
+    "offset": [
+     -183,
+     67
+    ],
+    "align": "right",
+    "wrap": 260
+   },
+   "room": 446,
+   "leader": {
+    "points": [
+     [
+      -67,
+      67
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (588, 1330); wrapped as printed"
+  },
+  {
+   "id": "temple",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1008,
+     1212
+    ]
+   },
+   "label": {
+    "text": "Temple of the Goddess",
+    "offset": [
+     -336,
+     218
+    ],
+    "align": "right",
+    "wrap": 260
+   },
+   "room": 449,
+   "leader": {
+    "points": [
+     [
+      -218,
+      218
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (551, 1468); higher, clear of Lower Jeuno; wrapped as printed"
+  },
+  {
+   "id": "street.artisan",
+   "type": "door",
+   "anchor": {
+    "map": [
+     883,
+     956
+    ]
+   },
+   "label": {
+    "text": "Artisan Bridge",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "rotate": 60,
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (902, 1003); the street is too narrow between its shops and piers for the larger types"
+  }
+ ],
+ "units": "px"
+}
