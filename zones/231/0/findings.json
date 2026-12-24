@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "231/0",
- "next_id": 28,
+ "next_id": 29,
  "rounds": [
   {
    "loop": 1,
@@ -374,6 +374,63 @@
     "J-11": "way south fades, arrow clear"
    },
    "summary": "The map agrees with the data and the game map almost everywhere: the ways are open, the walls join, and the stacked floors of Laborman's Way read well. One thing would mislead a player: nothing shows where the exit to Carpenter's Landing is. The rest is small, apart from the rooms, which have no floor colour; that one is for compose."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-24T03:43Z",
+   "reviewed": {
+    "decor.svg": "861943aec5b3fecee8df8a1097959d424f3a38be",
+    "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a",
+    "labels.json": "8ab9b769d71b8c5e345eddcf98913399cf61c122",
+    "map.svg": "e55b33473e90060e9ef8079d80f3d481873a3866"
+   },
+   "coverage": {
+    "E-3": "walk, stairs and yard now differ in tone; walls as before",
+    "F-3": "yard one shade darker, a thin light strip beside the gold house (compose finding)",
+    "G-3": "yard corner and channel as before",
+    "E-4": "wide stair now reads as going down to the yard",
+    "F-4": "yards darker than the walks, reads well",
+    "G-4": "channel and label clean",
+    "E-5": "stairs and landing right; tone patches in the guild's stair hall (compose finding)",
+    "F-5": "leader ends in the yard at the door to Carpenter's Landing; walks, platform and yard tell apart",
+    "G-5": "leader crosses the channel cleanly, no loose arrow left",
+    "I-5": "Chateau arrow starts just past the faded way",
+    "J-5": "arrow clear of its label",
+    "K-5": "shore unchanged, right",
+    "E-6": "lower hall and stair as before, right",
+    "F-6": "yard and stair up read by tone now",
+    "G-6": "channel only, the loose arrow is gone",
+    "H-6": "moat corner unchanged",
+    "I-6": "drawbridge fades out past the gate",
+    "J-6": "same, east side; Drawbridge label clear",
+    "K-6": "shore and label clear",
+    "L-6": "west arm meets the nave",
+    "M-6": "nave right, leader ends on it",
+    "E-7": "road and stairs unchanged, kerb joined on right",
+    "F-7": "way to Laborman's Way open",
+    "G-7": "pool unchanged",
+    "H-7": "west shore unchanged",
+    "I-7": "kerb beside the bridge right",
+    "J-7": "kerb beside the bridge right",
+    "K-7": "open moat",
+    "L-7": "porch shows with a pier on each side; tools flag the piers on the walls, they stand against them on purpose",
+    "M-7": "east arm meets the nave",
+    "G-8": "new kerb piece joins its neighbours",
+    "H-8": "gate house and kerbs right",
+    "I-8": "Parade Ground in full size over the lawn and the road, clear",
+    "J-8": "label ends clear of the shore",
+    "K-8": "approach unchanged",
+    "L-8": "landing over the moat unchanged",
+    "M-8": "south corner of the Cathedral unchanged",
+    "G-9": "back of the furniture shop unchanged",
+    "H-9": "Consulate of Windurst unchanged",
+    "I-9": "steps and fountain unchanged",
+    "J-9": "door of the Consulate of Bastok open",
+    "K-9": "road and lawn walls unchanged",
+    "M-10": "exit open; its walls still thin out to points (F027)"
+   },
+   "summary": "The five findings for the roles are put right: the way to Carpenter's Landing can be found, and the yards of Laborman's Way now read as lower than the walks. What is left is small or for compose."
   }
  ],
  "findings": [
@@ -1397,7 +1454,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Nothing shows where the exit to Carpenter's Landing is",
@@ -1419,6 +1476,13 @@
      "changed": [
       "exit.zone_line:z6fa"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A leader ends with a dot in the yard at 807,597, before the door, and leads to the name. It passes through the door's gap and over the channel, and the loose arrow is gone. The stair treads it crosses are faint."
     }
    ]
   },
@@ -1456,6 +1520,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The eight rooms are still the paper colour inside; for compose or the editors."
     }
    ]
   },
@@ -1486,6 +1557,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The end at 843,398 is still cut off square."
     }
    ]
   },
@@ -1504,7 +1582,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Parade Ground is in the smallest type and beside its square",
@@ -1530,6 +1608,13 @@
       "kerb.bridge-west",
       "kerb.bridge-east"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Parade Ground has the type of a place again and stands across the square, clear of every line. The pause in the two kerbs behind it is fine, as the floor colour still shows the edge."
     }
    ]
   },
@@ -1548,7 +1633,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The front of the Cathedral covers most of its porch",
@@ -1573,6 +1658,13 @@
       "cathedral.pier-west",
       "cathedral.pier-east"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The front runs on the game map's line, the landing shows before it, and the piers fill the nooks. No gap is seen where wall-10 ends."
     }
    ]
   },
@@ -1593,7 +1685,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The way to the Chateau is cut off hard at its end",
@@ -1615,6 +1707,13 @@
      "changed": [
       "floor-60"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The way runs on past y 724 with thin sides and fades out."
     }
    ]
   },
@@ -1630,7 +1729,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The yards of Laborman's Way have the tone of the walks 12 yalms above",
@@ -1649,6 +1748,13 @@
      "by": "cartographer",
      "reply": "fixed",
      "text": "The lowest height is set to -30, so one step of tone is 7.5 yalms, and the yards at -12 come out one shade darker than the walks. The square at Ranperre Gate (-8) turns a little darker too and still reads as lawn. Known side effects: the tone changes in a straight line at its stairs (x 576), two small light patches stand at its pillars (565,990 and 525,1040), and the plinths of the four small gold buildings show as light patches in the yards until the decorator's gold covers them."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The yards are one shade darker than the walks, and the stairs read as going down. The patches this brings are a new finding for compose."
     }
    ]
   },
@@ -1678,6 +1784,40 @@
     {
      "loop": 3,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Both walls still taper to points at the mouth, and the way past it is a faint box without sides."
+    }
+   ]
+  },
+  {
+   "id": "F028",
+   "role": "compose",
+   "cell": "E-5/a4",
+   "box": [
+    574,
+    668,
+    640,
+    730
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "Patches of another tone in the Blacksmiths' Guild and at Ranperre Gate",
+   "text": "With the lowest height at -30, floor of one height shows in two tones. In the Blacksmiths' Guild the street trim has -4.1 at 590,675, at 600,698 (the hall's room) and at 640,698 (the landing), and about -4.6 at 620,675; yet the first two are a shade darker than the last two, with a straight edge at about x 599 in the north part of the stair hall. The lower trim has -8.6 to -9.1 at the dark spots, so the tone seems to come from the floor below. In the square at Ranperre Gate two small light patches stand at the pillars, about 565,990 and 525,1040, and a thin light strip runs beside the gold house at 736,352. H-02 wants one flat tone between walls, and none for a patch under 40 square yalms. Right: the tone of the upper floor where floors are stacked, and no tone for small patches. Also in: E-6, D-8, F-3.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
