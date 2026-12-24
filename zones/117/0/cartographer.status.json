@@ -1,0 +1,193 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+    "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+    "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+    "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channel",
+   "text": "The pale road of the game map is the floor of a dry channel. Where its banks are too steep to climb (5 to 13 yalms down) they have ledges on both sides. The stretches between have gentle banks and no line on purpose, so people get in and out there; the free ends of the ledges belong there. The pale road itself, in its whole length, is not drawn by the cartographer: the game map shows it from about (845, 585) to (975, 1135), with a branch east to (1200, 1072).",
+   "applies_to": {
+    "box": [
+     836,
+     580,
+     1212,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "natural-bridges",
+   "text": "Four short land bridges cross the channel, at about (879, 685), (915, 722), (977, 845) and (881, 972). The 3D geometry has floor 13 yalms under each, so the channel runs on below: its sides are dashed there. walkable.geojson and the brief know only the upper floor at these spots. The bridge pieces are on floor-L1 although the brief lists level 0 only.",
+   "applies_to": {
+    "box": [
+     866,
+     676,
+     990,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "crag-of-mea",
+   "text": "The outline is only the foot of the Crag of Mea: body, long spine in the north, and the feet of its four corners. The landmark goes over it, as the game map draws it. People walk under its overhanging edge and corners, so the floor there stays. The three pavilions at (1104, 720), (1232, 720) and (1168, 784) are plain floor without lines.",
+   "applies_to": {
+    "box": [
+     1080,
+     584,
+     1256,
+     808
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-west",
+   "text": "A covered way that ends in a small chamber. The data has no exit there, so the closed dashed end is meant. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     616,
+     672,
+     672,
+     708
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-maze",
+   "text": "A covered way leads to the exit to the Maze of Shakrami; past the exit it turns north and ends open at about (1424, 544). The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1380,
+     540,
+     1440,
+     610
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "narrow-ways",
+   "text": "The narrowest ways, such as at (971, 1554), (811, 1294), (1200, 1265) and (944, 1235), are drawn about 3 px wider than the data so that they read as open.",
+   "applies_to": {
+    "box": [
+     790,
+     1190,
+     1220,
+     1592
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hillocks",
+   "text": "Small steep spots of 10 to 20 px on open ground, 3 to 6 yalms high, have no line on purpose, for instance at (1136, 1036) and (1164, 1040): people walk round their ends, there are dozens of them, and the game map shows none. The one round hillock, at (1022, 795), has its arch.",
+   "applies_to": {
+    "box": [
+     800,
+     680,
+     1264,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "bones",
+   "text": "Large skeletons lie on the floor at about (690, 655), (1340, 600), (1185, 935) and (820, 1440). They are not walls.",
+   "applies_to": {
+    "box": [
+     664,
+     632,
+     720,
+     672
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+    "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+    "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+    "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+   },
+   "outputs": {
+    "drawing.svg": "65a0e74da447c647b5a63270bece6cc4cedcfc75"
+   }
+  }
+ ]
+}
