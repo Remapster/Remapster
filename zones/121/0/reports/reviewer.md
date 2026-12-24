@@ -1,20 +1,16 @@
-# Review r2 of 121/0, The Sanctuary of Zi'Tah
+# Review r1 of The Sanctuary of Zi'Tah, map 121/0
 
-F007 is fixed: floor shows into both ways that the two tree crowns covered. Only low findings are left.
+F009, F010 and F011 are fixed. F012 stays open for the editors. One new low finding: the top of trunk-2 nearly fills a narrow way in E-8. It was there in r0 and I missed it; I then measured the free floor beside every trunk, and no other one needs a change. trunk-19 leaves about 1 px to the north of its ring, but the way round its other sides is wide open.
 
-- New, low, for the decorator: the tops of trunk-1 and trunk-31 cross narrow ways. Both were there in r0 and r1; I had not raised them.
-- F006, low, for compose: small steps in the inked edge where wall pieces meet. Unchanged.
+## Not sure of
 
-## Checks
+- Dragon's Aery: that the drop is one-way is read from the data (a bank of 1.5 to 3 yalms, with the walkable floor split along it). Nobody has tried it in the game. Someone who knows the zone should confirm it.
+- The one-way arrow is drawn at 36 % of its own size. The style guide has stencils in their own size, but at that size it would cross the walls on both sides. I accepted it; the editors may want a rule for small places.
+- F012: a shared exit label holds one arrow only, so the northern exit to The Boyahda Tree has none.
+- The four pits are bays of the wall, not the free circles of the game map.
 
-- reach: every exit can be reached; the island it reports is the outpost.
-- lint: the free end of ledge-3 is the opening the cartographer describes.
-- labels and leaders: clear.
-- drops: the walls have not changed since r1. I have not gone through the list one by one in any review.
+## Tool messages that are no fault
 
-## Unsure, for the editors
-
-- Whether people can climb back up at the low end of ledge-3 towards Dragon's Aery. The step is just over the climb. If it works one way only, it needs the red line.
-- The north-western exit to The Boyahda Tree has no arrow of its own. The style guide allows it.
-- The game map shows the outpost in red, the map in gold.
-- tree-18 and tree-11 stand off their trunk holes now, by 14 and 25 px, to keep the ways clear.
+- reach calls the exit to Dragon's Aery cut off: right, because of the drop. The cut-off spot at (960, 1215) is the guard house.
+- The seven loose ends are ledge-2 and the three ways that end open with the data's floor.
+- drops still lists about 1,400 spots with no line. As in r0, I did not check each one.

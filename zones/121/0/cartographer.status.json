@@ -11,7 +11,7 @@
     "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
     "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
     "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
-    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
     "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
    }
   },
@@ -28,7 +28,7 @@
     "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
     "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
     "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
-    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
     "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
    }
   },
@@ -40,42 +40,11 @@
  ],
  "handoff": [
   {
-   "id": "north-ledges",
-   "text": "The two lines on each side of the northern arm are meant: the outer one is the wall, the inner one the ledge at the foot of a low bank, 1.5 to 2.5 yalms up, that people reach from the exit to Ro'Maeve. The game map draws only the outer edge.",
-   "applies_to": {
-    "box": [
-     720,
-     565,
-     825,
-     815
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
    "id": "narrow-ways",
-   "text": "Ways narrower than about 8 px are drawn about 10 px wide, so that a strip of floor shows between their two wall lines; the walls there stand up to about 5 px outside the data. The strips past the crystal pits at (656, 1039) and (912, 1040) are widened the same way.",
+   "text": "The narrow ways are 5 to 8 px wide in the data. They are drawn 8 to 11 px wide, most about 10, so that floor shows between the two walls. The walls there lie up to 3 px outside the walkable floor on purpose.",
    "for": [
     "decorator",
     "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "tunnel-pools",
-   "text": "The walkable floor breaks off at a small pool in each of three narrow ways, at (716, 974), (882, 1163) and (1006, 1355). The ground runs on through each pool about 1 yalm lower, and the game map draws the ways open, so the floor is drawn through.",
-   "for": [
-    "decorator",
-    "reviewer",
-    "surveyor"
    ],
    "units": "px",
    "by": "cartographer",
@@ -83,13 +52,24 @@
   },
   {
    "id": "crystal-pits",
-   "text": "Four crystal pits are holes in the floor. Those at (912, 1264) and (1201, 1231) are small rings. Those at (656, 1039) and (912, 1040) are bays of the wall, joined to the bank they touch, so land colour shows where the pit is. The path runs on beside each; the roots over them are not drawn. The game map has a small circle at each. A crystal landmark would explain them.",
+   "text": "The four round pits at (656, 1040), (912, 1040), (912, 1264) and (1200, 1232) are bays of the wall: the first joins the bank to the west, the next two to the north-west, the last to the north-east. The way past runs on the other side and over the fallen trunks. Keep anything placed at a pit on its bank side, so that the way stays open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pit-1",
+   "text": "The eastern part of this pit, under the fallen trunk, is drawn as floor, as the way runs over the trunk there.",
    "applies_to": {
     "box": [
-     640,
-     1020,
-     1215,
-     1280
+     646,
+     1028,
+     674,
+     1054
     ]
    },
    "for": [
@@ -101,8 +81,8 @@
    "at": "2026-12-23"
   },
   {
-   "id": "trunks-in-floor",
-   "text": "The closed rings at (1010, 1043), (850, 1325) and (882, 1364) are giant tree trunks standing free in the floor. They need a tree to make sense.",
+   "id": "small-pools",
+   "text": "The three small pools at (712, 972), (880, 1160) and (1004, 1352) lie in narrow ways that run through. Floor is drawn over them, so water placed there would be hidden; I suggest none.",
    "for": [
     "decorator",
     "reviewer"
@@ -112,8 +92,16 @@
    "at": "2026-12-23"
   },
   {
-   "id": "small-rocks",
-   "text": "Rocks and stumps in the floor of up to about 8 px, such as (1177, 1378) and (1249, 927), are left out as walls, as on the game map.",
+   "id": "north-arm-ledges",
+   "text": "ledge-1 and ledge-2 are the steep banks between the low ground and a higher strip along each side. The game map draws only the outer line. ledge-1 stands a few px inside its place, so that floor shows on both sides. ledge-2 ends in the open where the bank gets too narrow to show.",
+   "applies_to": {
+    "box": [
+     714,
+     570,
+     820,
+     782
+    ]
+   },
    "for": [
     "decorator",
     "reviewer"
@@ -124,7 +112,7 @@
   },
   {
    "id": "high-banks",
-   "text": "The pieces under Floor nobody walks in the brief are the forest banks, 1.5 to 8 yalms over the paths. They are left out as high ground nobody reaches. So are the two narrow strips on top of the gully at the exit to Meriphataud Mountains, 7 yalms over its floor.",
+   "text": "The raised banks between the ways, most of the brief's list of floor nobody walks, are left as land outside the walls, as on the game map. The same goes for the high ground beside the exits to Meriphataud Mountains and Dragon's Aery.",
    "for": [
     "decorator",
     "reviewer"
@@ -134,16 +122,8 @@
    "at": "2026-12-23"
   },
   {
-   "id": "aery-ledge",
-   "text": "The way from Dragon's Aery comes out on a bank about 2 yalms over the path. The ledge is open only at its low north-west corner, near (1177, 1223), where the step measures about 1.1 yalms, just over the climb; the opening may work one way only. The game map draws none of this.",
-   "applies_to": {
-    "box": [
-     1120,
-     1215,
-     1195,
-     1248
-    ]
-   },
+   "id": "open-stubs",
+   "text": "Three ways end open at (1052, 904), (1341, 1032) and (733, 1272). The data's floor ends there and lists no exit. The game map does not show them running on; do not label them.",
    "for": [
     "decorator",
     "reviewer"
@@ -153,16 +133,8 @@
    "at": "2026-12-23"
   },
   {
-   "id": "blind-tunnels",
-   "text": "Three sunken ways end closed, at (1052, 902), (735, 1273) and (1343, 1030). The data has no zone line there, so they are dead ends, not exits.",
-   "applies_to": {
-    "box": [
-     710,
-     890,
-     1360,
-     1280
-    ]
-   },
+   "id": "exit-ways",
+   "text": "Past the exits to Dragon's Aery and to The Boyahda Tree the data has only a few px of floor, which then turn a corner. The faint way past is drawn straight on instead, in the direction of the exit.",
    "for": [
     "decorator",
     "reviewer"
@@ -172,16 +144,8 @@
    "at": "2026-12-23"
   },
   {
-   "id": "north-east-extra",
-   "text": "The glades in the north-east and the one in the east are walkable and joined to the paths, but the game map leaves them out. They are drawn on purpose.",
-   "applies_to": {
-    "box": [
-     1170,
-     845,
-     1520,
-     1265
-    ]
-   },
+   "id": "more-glades",
+   "text": "The north-east glades and the eastern glade at (1470, 1220) are walkable floor that the game map leaves out.",
    "for": [
     "decorator",
     "reviewer"
@@ -191,14 +155,44 @@
    "at": "2026-12-23"
   },
   {
-   "id": "outpost",
-   "text": "The small built square at (960, 1215) is the outpost; its floor cannot be entered.",
+   "id": "trunk-rings",
+   "text": "The closed rings at (1010, 1043), (850, 1325) and (882, 1363) are thick tree trunks standing in the floor. A tree belongs on each.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "guard-house",
+   "text": "wall-t75576 is the outline of the guard house of the outpost. Nobody can enter it, so the floor inside is cut off on purpose. The low fences round it are left out.",
    "applies_to": {
     "box": [
      950,
-     1206,
+     1207,
      970,
-     1224
+     1223
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "dragons-aery-bank",
+   "text": "F010: ledge-3 is the bank, about 1.5 to 3 yalms high, between the junction and the higher end of the way from Dragon's Aery. Nobody can walk up it, so reach calls that exit cut off from the rest; that is right. I have not seen in the game whether players drop down there. The west side of the pit beside it is drawn about 2 px further in, so that the way past stays open.",
+   "applies_to": {
+    "box": [
+     1172,
+     1218,
+     1200,
+     1244
     ]
    },
    "for": [
@@ -219,11 +213,11 @@
     "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
     "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
     "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
-    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
     "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
    },
    "outputs": {
-    "drawing.svg": "3c6e55b6548608fb20e817d3b6dc1a2141ae8940"
+    "drawing.svg": "fd172d61229e4e81ff4579ddfad0f76855c668c8"
    }
   },
   {
@@ -234,11 +228,11 @@
     "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
     "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
     "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
-    "trim.json": "ea9d7b90f2e207e6bc76fde913c64b3a3a0f3dd2",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
     "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
    },
    "outputs": {
-    "drawing.svg": "743a2257fb854dabc229fa92df1b6c9b9ee45093"
+    "drawing.svg": "ecc768ffda150b4578dc8d923e92c57fbf746ffd"
    }
   }
  ]
