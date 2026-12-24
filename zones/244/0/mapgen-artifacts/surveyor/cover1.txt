@@ -1,0 +1,57 @@
+trim: out/trim.json
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+street | 6579.4 | 6.6 | 0.9951 | 0.0046 | 0.0003 | 0.0000 | 10315.3
+stables | 517.8 | 0.0 | 0.9862 | 0.0132 | 0.0006 | 0.0000 | 7169.6
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 7090.7 m.u.² (bare 6.6 left out), visible in a layer 0.9945, in no trim's target 0.0000; by bake {'main': 0.9961, 'sa443': 0.9934, 'sa444': 0.9636, 'sa445': 0.9755, 'sa446': 1.0, 'sa447': 0.9556, 'sa448': 0.9764, 'sa449': 0.9997, 'sa450': 0.9941, 'sa451': 0.9827, 'sa452': 0.9927}; unreached floor visible in a trim 0.5412
+
+street: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  452:47 bed_02 5.0 [201.5, 210.7, 204.7, 213.3] floor [0.1, 0.2] surface [1.8, 1.9]
+  0:492 r_minka 3.0 [202.5, 212.9, 207.5, 219.5] floor [0.1, 2.4] surface [6.2, 6.2]
+  0:491 r_minka 2.6 [206.7, 237.9, 212.1, 245.3] floor [1.1, 2.3] surface [4.3, 6.2]
+  444:20 ju_roof01 2.6 [261.1, 262.3, 271.1, 270.3] floor [-1.9, 0.6] surface [4.1, 4.5]
+  445:56 ju_roof01 2.5 [242.5, 249.3, 252.5, 257.3] floor [0.1, 2.7] surface [6.1, 6.5]
+  0:132 h_shop 2.0 [261.1, 262.7, 276.7, 280.7] floor [-1.9, 5.4] surface [5.4, 7.6]
+  447:40 ju205_roof01 1.8 [232.7, 192.7, 238.3, 202.1] floor [1.2, 2.7] surface [6.6, 6.9]
+  0:493 r_syoku 0.7 [188.9, 228.1, 194.3, 235.7] floor [-0.9, 1.7] surface [5.4, 5.4]
+  0:655 h_minka0 0.6 [234.3, 197.9, 235.1, 199.1] floor [1.2, 1.2] surface [4.3, 4.3]
+  0:657 h_syoku0 0.6 [193.3, 230.7, 194.1, 232.1] floor [0.1, 0.2] surface [3.3, 3.3]
+  448:32 hontai_2 0.6 [189.7, 227.5, 191.9, 229.5] floor [-0.9, 1.2] surface [4.5, 5.0]
+  448:34 hontai 0.6 [190.1, 233.9, 194.1, 235.9] floor [0.6, 1.7] surface [4.5, 4.5]
+  452:12 roof_03 0.6 [203.5, 213.3, 205.1, 214.1] floor [0.1, 0.2] surface [5.7, 5.7]
+  0:662 h_shop0 0.5 [248.1, 255.1, 249.3, 255.7] floor [0.6, 0.7] surface [3.8, 3.8]
+  445:52 ju_room01 0.5 [245.5, 253.3, 251.7, 256.9] floor [0.2, 2.6] surface [5.8, 5.8]
+
+stables: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:55 tento 3.9 [225.5, 225.5, 227.7, 228.1] floor [-8.3, -8.3] surface [-4.9, -4.2]
+  0:650 hasira02 1.4 [240.3, 222.1, 242.5, 225.1] floor [-8.0, -6.8] surface [-5.3, -3.0]
+  443:53 gete01_1 0.6 [233.3, 219.5, 234.5, 220.3] floor [-8.1, -8.0] surface [-4.9, -4.9]
+  0:31 way08 0.2 [230.7, 236.9, 231.5, 237.5] floor [-6.7, -6.7] surface [-4.2, -2.9]
+  443:38 c_tana 0.2 [228.5, 204.9, 228.9, 205.5] floor [-8.1, -8.1] surface [-5.6, -5.6]
+  0:47 iriguti 0.1 [233.3, 220.5, 233.3, 220.5] floor [-8.1, -8.0] surface [-4.9, -4.9]
+  0:75 door_cho 0.1 [233.7, 220.3, 233.7, 220.3] floor [-8.1, -8.0] surface [-4.9, -4.9]
+  0:76 door_cho 0.1 [234.3, 219.9, 234.3, 219.9] floor [-8.1, -8.0] surface [-4.9, -4.9]
+  0:650 hasira02 0.1 [242.3, 225.1, 242.5, 225.3] floor [-6.8, -6.8] surface [-2.7, -2.7]
+  0:45 iriguti 0.0 [225.3, 225.3, 225.3, 225.3] floor [-8.0, -8.0] surface [-4.2, -4.2]
+  0:55 tento 0.0 [227.1, 226.5, 227.1, 226.5] floor [-8.3, -8.3] surface [-4.3, -4.3]
+  0:72 door_cho 0.0 [222.7, 237.3, 222.7, 237.3] floor [-8.0, -8.0] surface [-4.9, -4.9]
+  443:54 c_tana 0.0 [234.9, 215.9, 234.9, 215.9] floor [-8.1, -8.1] surface [-5.5, -5.5]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 0 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa447 0.956: street 0.954
+  sa444 0.964: street 0.964
+  sa445 0.976: street 0.976
+  sa448 0.976: street 0.976
+  sa451 0.983: street 0.983
+  sa443 0.993: stables 0.993
+  sa452 0.993: street 0.993
+  sa450 0.994: street 0.994
+  sa446 1.000: street 1.000
+  sa449 1.000: street 1.000
+Floor no picture shows (patches of 20 m.u.² or more that no trim shows or the trim marks as not floor; a report, it fails nothing; what the trim marks comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 761,630 px (box [722, 584, 801, 676]): 197 m.u.², height 14.9 to 15, under it other floor at -0.1; nobody reaches it, but it crosses from ground to ground
+  at 1276,1535 px (box [1262, 1520, 1291, 1549]): 29.8 m.u.², height 127.4 to 129.1, under it other floor at 4.9; nobody reaches it, but it crosses from ground to ground
+  not named: 50 patches (5907.5 m.u.²) nobody reaches that cross nothing: roofs, hilltops, ledges
+passed (each layer and all floor at least 0.98): True
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again

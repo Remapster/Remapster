@@ -1,11 +1,10 @@
-# Review 1, map 244/0
+# Review r0, map 244/0 Upper Jeuno
 
-Two low findings, nothing worse.
+Two low findings, both for the decorator, in the tower plaza (plaza-pillar, plaza-plinth). Nothing sends the map back.
 
 Unsure of:
 
-- Stables yard: the tone fix rests on the figures `mg tone` prints (-30 as the nearest lowest height). I did not try it on a composed map.
-- North-east balcony (H-6): the handoff says it lies far below the street; it measures about 0, street height. No walkable floor reaches it, so I left it empty.
-- wall-t41c12 (F-7): the step there is 0.94 yalm, just under the climb, and a dead-end nook of the walkable data lies behind it. It follows the game map's line, so I raised nothing.
-- Shop names are smaller than the game's map prints them (M & P's Market about 217 px wide against 325). An earlier run settled on this label type, so I left it.
-- The leaders report flags all seven leaders. It counts each room's own outline as a crossing; without it each crosses one line, which the rules allow.
+- East alley, I-8: the game map draws a line across it at about (1118,954) to (1143,1006), and in 3D a rope barrier stands there. The walkable floor runs on past it to the alley's end, so I left the way open as drawn. Someone who can walk there in the game could settle it.
+- Three narrow dead ends that can be walked are not shown (the cartographer's handoff left-out-strips). I accept that, as each is about 2.5 yalms wide or less.
+- The blue arrow to the Residential Area crosses a ring with its shaft. The decorator says the game map does so too; there the arrow starts past the ring. The style guide only keeps the head clear, so it is no finding.
+- Checks: `reach` reports six islands and `doors` ten doors. The islands are floor under gold buildings, and the doors are those of gold buildings (R-06). `leaders` reports that Chocobo Stables crosses two lines; its room lies under the street, so it cannot avoid that. The drops with no line lie mostly under or against gold, or at steps and low terrace edges.

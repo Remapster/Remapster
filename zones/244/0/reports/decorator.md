@@ -1,13 +1,19 @@
-# Upper Jeuno, decor, round 1
+# Upper Jeuno 244/0, decorator, round r0
 
-No notes and no open findings. No water on this map.
+No open findings and no feedback. The two fixed ones are kept: F002, Chocobo Stables stands east of the street, clear of every wall; F003, all seven shop names have the type building, on open paper, with leaders.
 
-- Landmarks of the game's map: the two square clock towers with their crossed roofs, all gold blocks, the small block south of the eatery, the temple's roof line, the square in the tower hall, and the five rings round the tower with their two cross walls.
-- Names: all seven shops, Artisan Bridge and the four exits. The shop names keep the large type (F003) and Chocobo Stables stands east of the street on open paper (F002).
-- Labels printed across a grid line on the game's map (Viette's, Infirmary, Temple, Residential Area) are moved between the lines.
-- Batallia Downs stands west of the drawn road, which runs through the printed place.
-- Left out: stairs and doors, and the shop icons. No small decorations are drawn; the game's map has none.
+## Drawn
+- 13 gold buildings and the two gold towers with their crossed roofs, traced from the game map and laid on the street walls. The inner lines of the weapon shop and the temple are there.
+- The great rings round the plaza, fitted as circles to the game map.
+- In the plaza: the round pillar in its square block, and the raised square plinth.
+- Stairs, each seen in the texture and most measured in the height map: west court, yard, east alley, south-west court, temple front and corner, the plaza's low steps, the three wooden ways, and the steps at the shop doors.
+- The short piece of the yard's fence. No water: the map has none.
 
-Unsure of:
-- Artisan Bridge is small (type door) and crosses the grid line x=832; the piers leave no room for more.
-- The rings are circles fitted by eye to the game's map, good to a few px. The texture shows the core ring further out; the game's map is followed.
+## Labels
+All names are from the game map. Some stand a little off the printed place, to clear the grid lines and walls: Chocobo Stables is about 50 px lower, Viette's Finest Weapons about 40 px lower, the Temple of the Goddess about 40 px higher. Marble Bridge Eatery is on one line.
+
+## Unsure
+- Artisan Bridge is small and pale (type door). See the handoff.
+- The leader of Chocobo Stables crosses two lines, its own room's outline and the street's edge.
+- The steps at the shop doors stand on the street before gold buildings. R-06 shows no stairs of a gold building; I took these as stairs of the street. They are the elements steps-door-*, easy to take out.
+- The game map prints the Temple of the Goddess in italics; the label format has none for a building.

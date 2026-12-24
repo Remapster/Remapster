@@ -1,0 +1,15 @@
+
+City
+Style guide
+City
+Towns; also ships and airships, if one is ever drawn.
+Most walls are built. Natural edges, such as a harbour's rocks or a cliff behind the houses, stay uneven.
+A street wall is one long line fitted to its edge. At least half of the wall length runs straight for 8 yalms or more. (Spalose, 2026-12-23)
+Shops, guilds, inns and houses are rooms, or gold shapes where the game map fills them ( R-06 ). Halls people walk through, such as those of an airship terminal, are street. (Spalose, 2026-12-23)
+An exit to a World or Dungeon zone has a red label. An exit to another City has a dark, larger one.
+Red: #9c4c36 , 42 px. Dark: rm-t-exit_city: #6e4523, 48 px .
+Nothing is drawn past the exit to the Residential Area. (Akaden, 2026-12-18) Where the game has a very shallow way there, that much may be drawn. (Spalose, 2026-12-23) Its walls are as thick as those they join. The exit has that name and a small arrow, both in blue, #5d5477 ; the label moves out to make room. (Spalose, 2026-12-23)
+compose draws the arrow and the walls of the way: put only its floor on context .
+A ship or airship at its quay is a landmark, drawn if the game map draws it. (Spalose, 2026-12-23) It is drawn on the water: its outline, and the paper colour inside, as nobody walks on it ( L-01 , F-05 ).
+Buildings, shops, streets and squares have the names the game map prints. Names that do not fit inside stand beside the town in tidy columns, each with a leader. The text is aligned to the side its leader comes from: to the left when the leader leads west. Labels one above the other are shifted a little sideways, so that they do not read as a paragraph. (Spalose, 2026-12-23)
+"align": "left" or "right" in the label; shift by about 12 to 24 px.
