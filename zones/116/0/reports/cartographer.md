@@ -1,6 +1,11 @@
-# East Sarutabaruta, 116/0, round r0
+# East Sarutabaruta, 116/0, rounds r0 and r1
 
-No remarks and no findings were open.
+## Round r1
+- F001: the coast is retraced from the game map with its small bays and points; the beach has one line of one kind.
+- F002: the north and middle bridges lie on their planks, and the banks meet them without a kink.
+- F003: the line between the two ponds is closed.
+
+Round r0 had no remarks and no findings.
 
 ## What is drawn
 - The field: one natural floor with its cliff edge and the four closed cliff masses, from the walkable floor. Nooks and spikes narrower than about 7 px are smoothed away.
@@ -8,7 +13,7 @@ No remarks and no findings were open.
 - 32 rocks, 3 long ridges and 6 terrace edges, all drops people cannot walk up.
 - Exits: West Sarutabaruta (two), Tahrongi Canyon and the gate to Windurst Woods, each open, with the way past it. Three tower rooms with their stairways.
 - The south shore, two headlands and the land behind the ponds. The last two cannot be reached and have lines at half opacity.
-- The coast outside the data, traced by eye from the game map.
+- The coast outside the data, traced from the game map.
 
 ## Left out on purpose
 - Boulders under about 80 square yalms and low rock groups people can walk between.
