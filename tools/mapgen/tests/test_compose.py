@@ -19,7 +19,7 @@ from PIL import Image
 from scipy import ndimage
 from shapely.geometry import LineString, box
 
-from tools.mapgen import compose, draw as D, imgio, osys, svgread as SR
+from tools.mapgen import compose, draw as D, imgio, osys, svgread as SR, vectors
 from tools.mapgen.bundle import Bundle, feature, zone_dir
 from tools.mapgen.frame import ZONES_DIR
 from tools.mapgen.tests import soup
@@ -164,7 +164,7 @@ class TempRepo:
 
 def parse(path):
     from lxml import etree
-    return etree.parse(path).getroot()
+    return etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
 
 
 def by_id(root, i):
@@ -425,7 +425,7 @@ class ComposeTests(unittest.TestCase):
         """Style guide S-05: water that reaches the square edge of the map is sea; a lake keeps its strength."""
         sea = '<path id="sea" class="rm-f-water" d="M0,140 L512,140 L512,512 L0,512 Z"/>'
         lake = '<path id="lake" class="rm-f-water" d="M300,20 L340,20 L340,60 L300,60 Z"/>'
-        grey = compose.sea_fade(self.water(sea + lake), box(20, 20, 220, 120), TOKENS)
+        grey, _ = compose.sea_fade(self.water(sea + lake), box(20, 20, 220, 120), TOKENS)
         at = lambda x, y: grey[int(y * 2):int(y * 2) + 4, int(x * 2):int(x * 2) + 4].mean() / 255    # over its grain
         self.assertGreater(at(120, 150), 0.99)                 # beside the floor
         self.assertGreater(at(120, 150), at(120, 300) + 0.1)   # farther out
@@ -495,7 +495,7 @@ class ComposeTests(unittest.TestCase):
         back out from under the end (the pale bow); a coast that ends there tapers and has the mask."""
         sea = '<path id="sea" class="rm-f-water" d="M0,300 L512,300 L512,512 L0,512 Z"/>'
         shore = LineString([(150, 300), (512, 300)])
-        win, grey = compose.water_fade(self.water(sea), box(300, 100, 340, 140), {'s': 1.0}, TOKENS, 1024, [shore])
+        win, grey, _ = compose.water_fade(self.water(sea), box(300, 100, 340, 140), {'s': 1.0}, TOKENS, 1024, [shore])
         full = np.full((1024, 1024), 255)
         full[win] = grey
         at = lambda x, y: full[int(y * 2) - 3:int(y * 2) + 4, int(x * 2) - 3:int(x * 2) + 4].mean()
@@ -516,7 +516,7 @@ class ComposeTests(unittest.TestCase):
         towards them, and its corner stays emptier than the middle of its edge."""
         sea = '<path id="sea" class="rm-f-water" d="M0,184 L44,184 L44,254 L0,254 Z"/>'
         for drawn, wide in (([LineString([(44, 184), (44, 254)])], True), ([LineString([(44, 184), (44, 254)]), LineString([(0, 184), (30, 184)]), LineString([(0, 254), (44, 254)])], False)):
-            win, grey = compose.water_fade(self.water(sea), box(300, 100, 340, 140), {'s': 1.0}, TOKENS, 1024, drawn)
+            win, grey, _ = compose.water_fade(self.water(sea), box(300, 100, 340, 140), {'s': 1.0}, TOKENS, 1024, drawn)
             full = np.full((1024, 1024), 255)
             full[win] = grey
             at = full[2 * 184 + 36:2 * 184 + 44, 72:80].mean()       # 80 px of the map in from its north edge, near the shore
@@ -849,7 +849,7 @@ class ComposeTests(unittest.TestCase):
             root = self.exit_of(walls=jambs.format(kind), ground=ground, theme=theme)
             self.assertIsNone(by_id(root, 'context.side.0'))                     # no line of their own: no step
             for name, y in (('up', 60), ('low', 80)):
-                el = by_id(root, name)
+                el = vectors.without(by_id(root, name))
                 pts = np.array([p for e in el.iter() if e.get('d') for ring, _ in SR.element_rings(e) for p in ring])
                 self.assertGreater(pts[:, 0].max(), 285, name)
                 self.assertLess(pts[:, 0].max(), 299.5, name)
@@ -881,7 +881,7 @@ class ComposeTests(unittest.TestCase):
             covered = [e for e in by_id(root, 'walls.gen.hidden') if e.get('id', '').startswith('context.covered')]
             self.assertEqual(len(covered), 2 if want else 0, (under, share))
             self.assertEqual(by_id(root, 'way').get('data-covered'), 'yes' if want else 'no')
-            for g in covered:
+            for g in map(vectors.without, covered):
                 self.assertEqual(g.get('stroke-opacity'), compose.COVERED_OPACITY)
                 self.assertEqual({e.get('class') for e in g}, {'rm-m-wall_built'})
                 self.assertTrue(all('stroke-dasharray:' in e.get('style') for e in g))
