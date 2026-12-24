@@ -1,0 +1,272 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c5dbb40e70d95f31b225b43942a9d89fe9474bef",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tanners-one-room",
+   "text": "Remark tanners-one-room: rooms 326 and 327 are one outline in the group room-326, open at the corner where doors _6e6 and _6e7 meet. There is no group room-327 on purpose. The walkway is one bar with one edge line; its middle bulge (about 3 yalm) is left out. The texture shows real planks at both of its ends, so the bar runs to both ends.",
+   "applies_to": {
+    "box": [
+     504,
+     952,
+     608,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tanners-stair",
+   "text": "A double stair joins the walkway landing (8.8) with the guild's entrance (1.0), which is open to the street under the walkway. The short hooked line is the wall between the two flights and the edge of the landing.",
+   "applies_to": {
+    "box": [
+     500,
+     986,
+     566,
+     1042
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "arcade-west",
+   "text": "The arcade tops are one bar at the upper level. Three ways lead under it from street to square, between the pairs of dashed lines: the square is not closed off.",
+   "applies_to": {
+    "box": [
+     850,
+     1110,
+     950,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "arcade-east",
+   "text": "As arcade-west, on the Eastgate side.",
+   "applies_to": {
+    "box": [
+     1354,
+     1110,
+     1454,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tavern",
+   "text": "The tavern's front wall follows the game map: it is the wall behind the balcony, where the upper doors _6el and _6en are. The ground floor runs up to 6 px further out under the balcony, so the opening for the ground door _6ek is set back into this wall.",
+   "applies_to": {
+    "box": [
+     1395,
+     654,
+     1490,
+     770
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stable-gold",
+   "text": "The game map fills the stables with gold: room 328 has no outline and no group, and the square's floor and south wall run on under it. It needs the gold shape, about x 1088-1195, y 1373-1420.",
+   "applies_to": {
+    "box": [
+     1086,
+     1370,
+     1196,
+     1474
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "lawns",
+   "text": "Lawns have the natural ground colour, but the walls round them are house and garden walls, so they are drawn as built. No line at a lawn's edge: the steps there are under 1 yalm.",
+   "applies_to": {
+    "box": [
+     244,
+     690,
+     1536,
+     1420
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "one-floor-many-heights",
+   "text": "Passages through the houses run on floor-L0 though they climb to 8.8 and 12.8; only the bars over the street are on floor-L1.",
+   "applies_to": {
+    "box": [
+     560,
+     781,
+     760,
+     912
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "raised-shelf",
+   "text": "Left out: the garden wall in front of the raised strip on the east side of the way to the Residential Area. The outer wall is drawn, as on the game map.",
+   "applies_to": {
+    "box": [
+     1666,
+     606,
+     1718,
+     708
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "nub",
+   "text": "The bridge ends at a closed house front here. No way goes on.",
+   "applies_to": {
+    "box": [
+     700,
+     868,
+     718,
+     886
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "open-ledges",
+   "text": "These ledges end in the open on purpose: a stair or ramp comes down to the street there.",
+   "applies_to": {
+    "box": [
+     548,
+     820,
+     564,
+     874
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs, left as plain floor: Pikeman's Way x 384-410, y 758-792; west street x 515-548, y 896-906 and x 653-666, y 1014-1046; garden x 691-704, y 884-908; ring x 720-740, y 832-856 and x 848-880, y 908-922; near (860,1050) and (1444,1050); Victory Square round both lawns; auction platform x 1075-1100 and 1204-1229, y 1200-1216; both gate squares along the lawn; Lion Square near (1484,764), (1580,754) and (1484,860); south of the block x 1497-1511 and 1535-1549, y 1027-1062; walkway ends x 551-562, y 852-871 and x 1600-1612, y 845-862; ramp x 653-678, y 953-999; Tanners' stair.",
+   "applies_to": {
+    "box": [
+     380,
+     740,
+     1620,
+     1300
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c5dbb40e70d95f31b225b43942a9d89fe9474bef",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   },
+   "outputs": {
+    "drawing.svg": "fc0ca6908246f66a197066b50e9248a7691659c9"
+   }
+  }
+ ]
+}
