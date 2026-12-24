@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "26/2",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -107,6 +107,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9/b4",
+   "box": [
+    1118,
+    1190,
+    1142,
+    1214
+   ],
+   "ids": [
+    "wall-t812a6"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "title": "wall-t812a6 closes the passage to the stairs up to 26/1",
+   "text": "The stairs from 26/1 come down inside the shaft and reach the ring of this map through an open arch at about (1130, 1201), floor at 22 yalms on both sides. 26/1 draws the way out there, going south-east under its ring (its wall-3 and wall-4, from (1059, 1079) and (1071, 1068) on that map, which is (1123, 1207) and (1135, 1196) here). On this map wall-t812a6 runs across the arch without a gap, so a player on the ring sees no way up to 26/1. The walkable floor and the texture reach out through the arch between about (1123, 1205) and (1134, 1196), and mg view from (1140, 1208) at yaw 335 shows it open. The game map draws no gap here either, but both sides of a passage are open (E-01). Right: open the wall at the arch, about 15 px wide from (1123, 1206) to (1135, 1196), and draw a short way past it to the north-west with its floor, as the ramp to 26/3 has on the west side of the ring (floor-23). Leave the rest of the inner edge closed: its other arches have railings.",
+   "status": "open"
   }
  ]
 }
