@@ -1,19 +1,18 @@
-# Decorator's report, map 71/1 (The Colosseum), r0
+# Decorator's report, map 71/1 (The Colosseum), r1
 
-There were no remarks and no findings.
+There were no remarks. Three findings, all answered in `replies.json`.
 
-## Drawn
+## Changed in this round
+- F003: the exit label "Aht Urhgan Whitegate", on two lines, with an arrow pointing west from the end of the drawn way. In r0 it was left out because the data has no exit there.
+- F007: the six stands have a thin brown outline, open towards the arena's wall, and are 16 px deep, as on the game map.
+- F002: the paper fill of the stands leaves no lighter border any more.
+
+## As before
 - Four fire stands, as solid dots at their places in the data.
-- The six stands along the north and south walls, filled with the paper colour inside the cartographer's outlines.
-
-## Left out
-- Water, stairs and trees: the map has none.
-- The awnings and their poles: people walk under them, and the game map shows only the boxes.
-- The title and compass: planned, not built yet (P-01).
-
-## Labels
-None. The only name the game map prints beside the title is "Aht Urhgan Whitegate", an exit label. The data has no exit and the corridor ends at a shut door, so T-06 asks for no exit label.
+- No water, stairs or trees: the map has none.
+- The title and compass are planned, not built yet (P-01).
 
 ## Unsure of
-- Whether the editors want that label all the same. The west end would then have to be opened too.
-- Whether the tint in the stands on the game map is meant as gold. It is close to the colour of the land, so I used paper.
+- The link of the exit label is zone 50, from my own knowledge: no file here gives the number. Please compare it with 71/2.
+- I cannot see 71/2, so whether the stands and the label match it exactly is for the reviewer to check.
+- The stands cover floor under the awnings that people can walk on. The game map does the same.
