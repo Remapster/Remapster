@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (field 0.993; all floor 0.993); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnels",
+   "text": "The trim opens the tunnels by removing the rock over them. The game map does not show them openly, or only their mouths, so they are candidates for covered ways (E-08). Map units: north x 284, y 163 to 181; north-east (316, 203 to 213), then (323 to 333, 194 to 197) and (332, 179 to 193); east (323 to 333, 235 to 238) and (332, 238 to 245); south x 284, y 307 to 317; south-west (220, 323 to 333), (211 to 220, 331 to 334), (212, 334 to 341); east side of the southern loop x 236, y 299 to 309. White strips beside them and their straight edges are the trim's boxes, not walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "uleguerand-mouth",
+   "text": "The way to Uleguerand Range runs under a ledge people also walk on. The ledge is at 35 to 38 yalm, the way under it at 20 to 27. The way enters at about (188, 215.4), runs north under the ledge to about (188, 213), then east in the open cut to (197, 212). The trim shows the ledge, so about 2.5 square map units of the way below are hidden in every picture. Draw the ledge over it; the way goes on below (F-07).",
+   "applies_to": {
+    "box": [
+     186.5,
+     210.5,
+     197.5,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "castle-bridge",
+   "text": "The bridge to Castle Zvahl Baileys, x 116 to 133, y 234.6 to 237.4, is walkable floor. The trim removes the part of the great tower and of the gate that stands over it, with a clear strip on both sides. What is left of the tower round it, and the four smaller towers and their two arms, are scenery. The game map draws neither bridge nor castle.",
+   "applies_to": {
+    "box": [
+     105,
+     218,
+     134,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cut-cliffs",
+   "text": "Cliff tops the game map draws may be broken where the trim's boxes cross them: near (284, 172) over the north tunnel, near (331, 191) and (331, 197) over the north-east tunnel, near (217, 330) over the south-west tunnel. They lie above tunnel floor. On both sides of each box the cliff still shows in the pictures.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "mountain-rings",
+   "text": "The four curved bands of rock near (125, 205), (190, 185), (118, 275) and (190, 295) are far mountains nobody reaches. The short wall lines on them are texture edges, not walls.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cliff-gaps",
+   "text": "Some natural edges have no wall line or a broken one: the shore of the field in the east, x 300 to 312, y 235 to 272; parts of the mesas at (238, 230) and (272, 245); cliffs away from the floor, such as the ring at (256, 192). They show in the pictures and on the game map; take them from there.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "field-objects",
+   "text": "The oblong objects with stones round them on the field, such as (217, 238), (224, 266), (240, 263), (263, 272) and (242, 280), stand on the snow and hide no floor of note. The trim leaves them; most of their wall lines are clutter.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee"
+   }
+  }
+ ]
+}
