@@ -1,0 +1,250 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the open ground with its bridges, huts and side caves, and the tunnel from the plateau hut down through the south hill",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      240,
+      203.5,
+      280,
+      238
+     ],
+     "h": [
+      2,
+      20
+     ]
+    },
+    {
+     "box": [
+      244,
+      198.5,
+      252.5,
+      203.5
+     ],
+     "h": [
+      2,
+      20
+     ]
+    },
+    {
+     "box": [
+      232.6,
+      230.5,
+      240,
+      238
+     ],
+     "h": [
+      2,
+      20
+     ]
+    },
+    {
+     "box": [
+      272.5,
+      145,
+      287,
+      180.5
+     ],
+     "h": [
+      -3,
+      5
+     ]
+    },
+    {
+     "box": [
+      278,
+      259.5,
+      286,
+      267.5
+     ],
+     "h": [
+      -1,
+      5
+     ]
+    },
+    {
+     "box": [
+      258.5,
+      249,
+      267,
+      255
+     ],
+     "h": [
+      1,
+      4.5
+     ]
+    },
+    {
+     "box": [
+      293,
+      192,
+      298,
+      201
+     ],
+     "h": [
+      -1,
+      5
+     ]
+    },
+    {
+     "box": [
+      181.5,
+      245,
+      187.5,
+      253
+     ],
+     "h": [
+      -4,
+      3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns, tent roofs, the two hut roofs, the rock over the side caves and over the south hill's tunnel"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:129",
+      "0:130",
+      "0:134",
+      "0:135",
+      "0:103"
+     ],
+     "why": "solid hill over the caves, which the caves trim shows: no floor of this trim lies under it"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:120",
+      "0:75"
+     ],
+     "why": "the river runs through these two pieces of land; the cut opened a gap in it at (314,163) and (349,296), and the game map draws it whole"
+    }
+   ]
+  },
+  {
+   "name": "caves",
+   "why": "floor that lies under other floor: the plateau's caves, the north tunnel and its basin, the side caves under hut, hill and rock pillar, the river bank under the earth bridge",
+   "target": [
+    {
+     "box": [
+      240,
+      203.5,
+      280,
+      238
+     ],
+     "h": [
+      2,
+      20
+     ]
+    },
+    {
+     "box": [
+      244,
+      198.5,
+      252.5,
+      203.5
+     ],
+     "h": [
+      2,
+      20
+     ]
+    },
+    {
+     "box": [
+      232.6,
+      230.5,
+      240,
+      238
+     ],
+     "h": [
+      2,
+      20
+     ]
+    },
+    {
+     "box": [
+      272.5,
+      145,
+      287,
+      180.5
+     ],
+     "h": [
+      -3,
+      5
+     ]
+    },
+    {
+     "box": [
+      278,
+      259.5,
+      286,
+      267.5
+     ],
+     "h": [
+      -1,
+      5
+     ]
+    },
+    {
+     "box": [
+      258.5,
+      249,
+      267,
+      255
+     ],
+     "h": [
+      1,
+      4.5
+     ]
+    },
+    {
+     "box": [
+      293,
+      192,
+      298,
+      201
+     ],
+     "h": [
+      -1,
+      5
+     ]
+    },
+    {
+     "box": [
+      181.5,
+      245,
+      187.5,
+      253
+     ],
+     "h": [
+      -4,
+      3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ground over the caves"
+    }
+   ]
+  }
+ ]
+}
