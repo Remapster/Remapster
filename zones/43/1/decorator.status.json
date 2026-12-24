@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cfc08c219fab6ee7de4c19036950f133dfdb09bf",
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "river-to-shore-line",
-   "text": "The river is coloured up to the drawn lines on both sides. Along the south and west side those lines are the outer rock edge (narrow-banks), so the colour runs a few px, up to about 10 at (990,1090), past the water of the data. Without a line of its own the water would end in the open there.",
+   "text": "The river is coloured up to the drawn lines on both sides. Along the south and west side the colour still runs a few px past the water of the data, over the narrow rock bank (narrow-banks), most at about (984,1020) and (1020,1122). Without a line of its own the water would end in the open there. At (990,1090) the line now follows the water, and so does the colour.",
    "applies_to": {
     "box": [
      740,
@@ -149,6 +167,23 @@
    },
    "outputs": {
     "decor.svg": "6cd1a6242b37239a275a9845d62ab4a47f5d28f9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cfc08c219fab6ee7de4c19036950f133dfdb09bf",
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   },
+   "outputs": {
+    "decor.svg": "6244e589c03ca418655b7625290865a3212a623e",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

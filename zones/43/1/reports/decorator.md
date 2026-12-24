@@ -1,6 +1,8 @@
-# Decorator, map 43/1, round r0
+# Decorator, map 43/1, rounds r0 and r1
 
-No feedback and no findings this round.
+No feedback and no findings for the decorator in either round.
+
+r1: the cartographer moved the river's south and west line, so the river was drawn again up to the new lines. The rest is as in r0: no other change of the floorplan touches it.
 
 ## Drawn
 - The river, in one piece from the west end to the north and east ends, under the three crossings.
@@ -15,5 +17,5 @@ No feedback and no findings this round.
 
 ## Unsure
 - The trees: the game map draws none; the data has a whole wood there.
-- The river's colour runs up to about 10 px over the narrow rock bank at (990,1090), to end at the drawn line.
+- The river's colour runs a few px over the narrow rock bank, most at about (984,1020) and (1020,1122), to end at the drawn line.
 - The hut tunnel's open end at (1211,1056): whether players can jump down, which would need the one-way arrow.
