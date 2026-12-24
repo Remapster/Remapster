@@ -84,6 +84,34 @@
     "J-13": "only the corner of the coast, joined; clean"
    },
    "summary": "The ways, doors, landmarks, names and shores of Mhaura are all there and in the right place, and the exit reads well. One fault stands out: the rooms that lie under the terraces have solid outlines, so they look like buildings that close the terraces, above all the inn on the way from the wooden bridge to the east stairway."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-24T04:34Z",
+   "reviewed": {
+    "decor.svg": "52854575068b9aef5c29460cd0084f319e08dd7c",
+    "drawing.svg": "be547a02eec2e8e5d4dec4b185950d3bc5963291",
+    "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff",
+    "map.svg": "6618398b90e7c111ee3f43470f79ef3adc1b4ae8"
+   },
+   "coverage": {
+    "G-7": "unchanged: only the Goldsmiths' leader over bare land",
+    "H-7": "unchanged: zone line open, the Main Gate as two short lines, road walls right",
+    "H-8": "the inn's lower storey is dashed under the terrace and the way over it reads open; upper storey solid under rock; the islands the reach tool names lie inside the inn's outline",
+    "I-8": "the inn's stair and lower storey are dashed from the terrace wall on, so the way to the east stairway is clear; the line the reach tool names is the terrace wall over that stair",
+    "H-9": "the inn's lower door is open between the terrace walls, dashed sides reach it; the free end of wall-10 is the slipway's side",
+    "I-9": "the tent is gold, so its doors _6xu and _6xv rightly have no opening; crates stand on the low steps the drops tool names",
+    "F-9": "room 489 is dashed under the upper terrace, which reads as open floor again; room 487 solid with its door and leader",
+    "G-8": "room 490 is solid under bare rock and dashed from the terrace wall on; room 488, stairway and leaders right",
+    "G-9": "rooms 489, 490 and the Warehouse dashed under their terraces, doors and arch open, the terrace walls solid; the free end of wall-te1295 is the top of its flight",
+    "F-10": "unchanged: coast and leaders right",
+    "G-10": "unchanged: quay and coast follow the data, the Warehouse's leader leaves by its arch",
+    "H-10": "unchanged: landing stage and pier right, the pier's end open for the ferry gate _6xw",
+    "I-10": "unchanged: coast follows the data and meets the square's east wall",
+    "J-10": "unchanged: the coast turns south, the agency's label and leader lie clear on land"
+   },
+   "summary": "Mhaura is complete and reads well. The rooms under the terraces are now dashed where a terrace lies over them, so the ways from the bridge to the east stairway and across the west terraces are plainly open, and every room, door and name is still there. No new findings."
   }
  ],
  "findings": [
@@ -105,7 +133,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Rooms under the terraces are drawn solid, as walls across the terraces",
@@ -134,6 +162,13 @@
       "wall-17",
       "wall-18"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four rooms are dashed where a terrace lies over them: room 489 and the Warehouse whole, room 490 from the terrace wall on, the inn's lower storey and stair south of the wall at y 1037. The terraces read as open floor, the parts under bare rock and the terrace walls stay solid, and the doors _6x0, _6x1, _6x3, _6x4 and the Warehouse's arch are open."
     }
    ]
   }
