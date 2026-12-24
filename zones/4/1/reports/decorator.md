@@ -1,5 +1,9 @@
 # Report, map 4/1
 
+## Round r2
+
+The pier is wider now and has built walls (F004). The gangway of the ferry is widened to meet its mouth, 1060 to 1068 at y 906, and the hull moved about 1 px to keep clear of the square walkway. The sea shows through the square and the small notch beside it. Nothing else changed.
+
 ## Round r1
 
 The floorplan has one new line, ledge-1 on the northern path. It touches nothing of the decor or the labels, so both are as they were. The handoff on the pier's east side is taken out: F002 now covers it, for compose.
@@ -20,4 +24,4 @@ Unsure of:
 - the ferry and the sea rocks, which the game map does not show;
 - Bibiki Bay stands about 70 px above its printed place, which lies on a grid line.
 - The small rock at 784 to 822, 845 to 886 has hills on the game map and none here: the stencil does not fit in it.
-- The east side of the pier comes out darker than its other sides; F002 covers it.
+- The east side of the pier came out darker than its other sides (F002); with built walls on all sides they now look alike.
