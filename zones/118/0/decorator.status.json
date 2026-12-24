@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "31b1275b87942e92a1462e3a535b5b39c8082e29",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-labels-by-leader",
+   "text": "Bibiki Bay and Labyrinth of Onzozo have a leader with a dot in their covered way instead of an exit arrow. For Bibiki Bay the leader comes from the sea into the beach mouth and crosses only the shore, no cliff (F007). The name stands on the sea because no land beside the way is wide enough for the exit type; the game map prints it at (440, 1243), where nothing leads to the way.",
+   "applies_to": {
+    "box": [
+     660,
+     1210,
+     860,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "names-on-the-sea",
+   "text": "Mighoya Dunes, Khoonta Dunes and Kibubu Lighthouse stand on the sea because the game map prints them there; the beaches are too small for them.",
+   "applies_to": {
+    "box": [
+     870,
+     840,
+     1680,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "sea-west-and-north-end",
+   "text": "The sea ends without a line west of x 570 below y 1420 and at x 1314 above y 523: the game map fades it out there, and the data has no coast.",
+   "applies_to": {
+    "box": [
+     560,
+     1356,
+     700,
+     2048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "no-trees",
+   "text": "The game map draws no trees, so none are drawn (L-07), though the texture and the logging points show that there are some.",
+   "applies_to": {
+    "box": [
+     600,
+     660,
+     1530,
+     1230
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "31b1275b87942e92a1462e3a535b5b39c8082e29",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "decor.svg": "47f3fe2228dd38517d9ab5a946fea3f07c9481be",
+    "labels.json": "6bf4a72d14a3a6e793ebd085d3036fb1b6a0fb7e"
+   }
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          819,
+          1222
+        ]
+      },
+      "id": "exit.zone_line:z3a8",
+      "label": {
+        "align": "center",
+        "offset": [
+          -61,
+          87
+        ],
+        "text": "Bibiki Bay",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 4
+      },
+      "note": "gamemap: printed at (440, 1243), where nothing leads to the way. Moved so that the leader reaches the mouth of the covered way without crossing a cliff; no land beside it is wide enough",
+      "style": "label.exit",
+      "type": "exit",
+      "leader": {
+        "points": [
+          [
+            0,
+            54
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          464,
+          862
+        ]
+      },
+      "id": "exit.zone_line:z3a0",
+      "label": {
+        "align": "right",
+        "offset": [
+          -102,
+          26
+        ],
+        "text": "Tahrongi Canyon",
+        "valign": "middle",
+        "wrap": 260
+      },
+      "link": {
+        "zone": 117
+      },
+      "note": "gamemap: printed at (220, 855) on two lines; moved down between two grid lines. The arrow starts at the end of the drawn road",
+      "style": "label.exit",
+      "type": "exit",
+      "arrow": {
+        "angle": 180.0,
+        "gap": 6,
+        "length": 84
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          712,
+          676
+        ]
+      },
+      "id": "exit.zone_line:z3a4",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          -55
+        ],
+        "text": "Maze of Shakrami",
+        "valign": "bottom",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 198
+      },
+      "note": "exits: not on the game map. The arrow starts at the end of the drawn cave",
+      "style": "label.exit",
+      "type": "exit",
+      "arrow": {
+        "angle": 270.0,
+        "gap": 4,
+        "length": 36
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1383,
+          784
+        ]
+      },
+      "id": "exit.zone_line:z3a6",
+      "label": {
+        "align": "right",
+        "offset": [
+          -138,
+          -160
+        ],
+        "text": "Labyrinth of Onzozo",
+        "valign": "middle",
+        "wrap": 210
+      },
+      "link": {
+        "zone": 213
+      },
+      "note": "exits: not on the game map. On the land beside the coast, as the headland is too narrow; the leader ends at the covered way",
+      "style": "label.exit",
+      "type": "exit",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1184,
+          1176
+        ]
+      },
+      "id": "exit.zone_line:z3a2",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          80
+        ],
+        "text": "Mhaura",
+        "valign": "top",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 249
+      },
+      "note": "gamemap: printed at (1190, 1237); a little lower for its arrow, which starts at the end of the drawn road",
+      "style": "label.exit",
+      "type": "exit",
+      "arrow": {
+        "angle": 90.0,
+        "gap": 4,
+        "length": 56
+      }
+    },
+    {
+      "id": "outpost",
+      "type": "building",
+      "anchor": {
+        "map": [
+          640,
+          928
+        ]
+      },
+      "label": {
+        "text": "Outpost",
+        "offset": [
+          -134,
+          72
+        ],
+        "align": "right",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (430, 1000)",
+      "leader": {
+        "points": [
+          [
+            -94,
+            72
+          ]
+        ],
+        "shape": "elbow",
+        "start": "none"
+      }
+    },
+    {
+      "id": "mighoya-dunes",
+      "type": "region",
+      "anchor": {
+        "map": [
+          1510,
+          860
+        ]
+      },
+      "label": {
+        "text": "Mighoya Dunes",
+        "offset": [
+          0,
+          0
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1510, 855), on the sea beside the beach"
+    },
+    {
+      "id": "khoonta-dunes",
+      "type": "region",
+      "anchor": {
+        "map": [
+          872,
+          1290
+        ]
+      },
+      "label": {
+        "text": "Khoonta Dunes",
+        "offset": [
+          0,
+          0
+        ],
+        "align": "left",
+        "valign": "middle",
+        "wrap": 150
+      },
+      "note": "gamemap: printed at (930, 1290) on two lines, on the sea beside the beaches"
+    },
+    {
+      "id": "kibubu-lighthouse",
+      "type": "region",
+      "anchor": {
+        "map": [
+          1540,
+          1152
+        ]
+      },
+      "label": {
+        "text": "Kibubu Lighthouse",
+        "offset": [
+          0,
+          0
+        ],
+        "align": "left",
+        "valign": "middle",
+        "wrap": 180
+      },
+      "note": "gamemap: printed at (1650, 1150) on two lines, on the sea beside the lighthouse"
+    },
+    {
+      "id": "gugru-blue",
+      "type": "water_name",
+      "anchor": {
+        "map": [
+          1157,
+          1665
+        ]
+      },
+      "label": {
+        "text": "Gugru Blue",
+        "offset": [
+          0,
+          0
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1157, 1665)"
+    }
+  ],
+  "units": "px"
+}
