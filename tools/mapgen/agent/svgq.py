@@ -1476,11 +1476,12 @@ def kinks(line):
 
 def obstacles(ds, skip=(), soft=()):
     """[(what, name, geometry)] a label must keep clear of: every line of the drawing and decor (not the floor fills,
-    the context or the water, nor the layers in `soft`), and buildings whole."""
+    the context, the water or the outline of a wood, whose trees make way for a label, nor the layers in `soft`), and
+    buildings whole."""
     out = []
     for d in ds:
         for it in d.items:
-            if it.name in skip or FLOOR_LAYER.match(it.layer) or it.layer in ('context', 'water') or it.layer in soft:
+            if it.name in skip or FLOOR_LAYER.match(it.layer) or it.layer in ('context', 'water') or it.layer in soft or 'rm-s-wood' in it.cls:
                 continue
             if 'rm-f-building' in it.cls or it.layer == 'buildings' or (it.tag == 'use' and it.layer != 'doors'):
                 g = it.area if not it.area.is_empty else it.geom
