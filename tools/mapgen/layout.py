@@ -7,7 +7,7 @@ functions turn what `agent-in` places, and what the checks report, into px.
 The area layout (viewBox 0 0 2048 2048): one top-level <g> per area of the place, holding that area's pieces.
 
     <g id="woodworkers-guild" data-name="Woodworkers' Guild">
-      <rect id="floor-149" data-layer="interiors" class="rm-s-detail" x="1200" y="640" width="96" height="64"/>
+      <rect id="floor-149" data-layer="interiors" class="rm-s-room" x="1200" y="640" width="96" height="64"/>
       <polyline id="wall-388" class="rm-s-wall_built" points="1200,640 1296,640"/>
       <path id="ledge-232" class="rm-s-wall_built" d="M1200,704 L1296,704"/>
     </g>
@@ -392,7 +392,7 @@ def px_css(css, classes=None):
 
 
 CARTOGRAPHER_CLASSES = ('rm-f-floor_built', 'rm-f-floor_field', 'rm-s-wall_built', 'rm-s-wall', 'rm-s-water_edge',
-                        'rm-s-detail', 'rm-s-room_below', 'rm-s-slope', 'rm-f-paper', 'rm-s-trail')          # paper and trail: a covered way, its sides
+                        'rm-s-room', 'rm-s-detail', 'rm-s-room_below', 'rm-s-slope', 'rm-f-paper', 'rm-s-trail')          # paper and trail: a covered way, its sides
 
 
 def _document(css, body):

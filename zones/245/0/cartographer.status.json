@@ -5,33 +5,33 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
     "cartographer.feedback.json": "b92f4ebcc057ae02389a69fd331ab1053bba4394",
-    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "edges.geojson": "65d84cb79d5ff39de649411777f7e1007f796328",
     "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-    "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
-    "trim.json": "8a49a5f2aa6cc9f1554f32d23059ecc784a0a236",
-    "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+    "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
+    "trim.json": "a72524ad6e6f40b66784c18ad5459e74aecdf671",
+    "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "street-axis",
-   "text": "The whole street is ruled on one axis (60 degrees). The east wall is one straight line about 1 to 2 yalm outside the ragged traced edge, as the game map rules it, so the shop fronts lie on it.",
+   "id": "walkway-one-piece",
+   "text": "The upper walkway (+6) is one floor-L1 piece from its north stairs to its south end. It holds the brief's pieces P9, P12, P13, P17, P22, P25 and P52. Its edge toward the street is solid. The walls below are dashed only at the arcade by (890,1328); elsewhere they lie within 1.5 to 3 yalm of the edge, and the room outlines show them.",
    "applies_to": {
     "box": [
      840,
-     800,
-     1216,
-     1454
+     840,
+     1200,
+     1400
     ]
    },
    "for": [
@@ -40,17 +40,35 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "walkway-over-rooms",
-   "text": "The solid east edge of the +6 walkway crosses the outlines of rooms 462 and 465. Those rooms lie at street level and run under the walkway to their doors _6t8 and _6t3 below it. The reach check calls this a cut; it is not one.",
+   "id": "walkway-stairs-open",
+   "text": "The four stairs up to the walkway are plain floor between two side walls, open at the foot and at the top. svgq lint names some of these ends as loose; they are meant.",
    "applies_to": {
     "box": [
-     920,
-     1000,
-     1120,
-     1305
+     840,
+     840,
+     1170,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "sunken-street",
+   "text": "The middle of the street lies at -6 between the two ledges across it. The U of ledges north and south of it is the hole of a stair going down, open at its top. The stair passes under the landing (P10, P11) with dashed sides.",
+   "applies_to": {
+    "box": [
+     870,
+     980,
+     1050,
+     1260
     ]
    },
    "for": [
@@ -59,131 +77,46 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "stacked-rooms",
-   "text": "458 lies over 461 and 459 over 460, each with its own outline, so the outlines cross. The front halves of 460 and 461 lie under the walkway. The passage of _6ti and _6tj runs under the east end of 459.",
+   "id": "no-tone-steps",
+   "text": "The street, the sunken middle and the walkway have the same tone: mg tone leaves one step at 15 yalm, more than the 6 yalm here. The ledges carry the difference.",
    "applies_to": {
     "box": [
-     960,
-     1076,
-     1112,
-     1308
+     840,
+     840,
+     1200,
+     1400
     ]
    },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "room-sides-on-walls",
+   "text": "Where the street side of a room lies on a drawn wall (rooms 454, 455, 458, 459, 464) the wall is that side and has the door's opening. The room outline ends on the wall, so no line is doubled.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "sunken-middle",
-   "text": "The middle of the street lies at -6, between two terraces at 0. The two flat bridges at 0 cross the ways out of the stair wells: the dashed lines under them are the sides of those ways. The open ends of the wells and of the three walkway stairs are the feet or tops of flights, so they have no line.",
+   "id": "chamber-pit",
+   "text": "Room 464, the Chamber, stands in a deep pit with a ledge of floor round it. The band between the outline and the pit's edge has no floor. The game map fills the whole block gold, out to about the outer wall.",
    "applies_to": {
     "box": [
-     878,
-     985,
-     1066,
-     1252
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "parapet-pieces",
-   "text": "The brief lists P13, P17, P22, P25 and P52 as upper pieces, two of them crossing the street. They are the walkway edge, 2 to 3 px wide, and are part of the one walkway floor. P5 is the canopy of the Chamber, not floor: it is left out.",
-   "applies_to": {
-    "box": [
-     910,
-     830,
-     1088,
-     1268
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "street-towers",
-   "text": "The six closed squares along the street are solid towers. The game map also draws arches over the street between the pairs at y 950 to 975 and y 1260 to 1285. They are overhead and nobody walks on them, so there are no lines for them here.",
-   "applies_to": {
-    "box": [
-     835,
-     936,
-     1096,
-     1305
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "hall-monuments",
-   "text": "Two things in the hall have no line here and need a landmark: the block in the eight-sided room, about (1178,714) to (1204,737), which people walk round, and the square plinth in the hall at about (1216,682). The game map draws both.",
-   "applies_to": {
-    "box": [
-     1178,
-     664,
-     1236,
-     744
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "square",
-   "text": "The fountain at about (1100,814) and the hedge along the west and north side of the square are floor here, without lines.",
-   "applies_to": {
-    "box": [
-     1055,
-     764,
-     1140,
-     846
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "chamber",
-   "text": "The Chamber is one block with its front ruled straight and open at _6t9 and _6ta. Between its walls and room 464 there is no floor: that is the hollow of the model.",
-   "applies_to": {
-    "box": [
-     983,
+     981,
      808,
-     1088,
-     920
+     1086,
+     922
     ]
    },
    "for": [
@@ -192,17 +125,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "road-end",
-   "text": "The Rolanberry road ends at about y 1570, as the note rolanberry-road says. The narrow dead strip of ground east of the gate, about (796,1478) to (812,1510), is left out.",
+   "id": "gate-towers",
+   "text": "The two closed shapes at the south gate are its solid towers. The strips of floor inside them, 150 and 64 yalm² in the brief's warnings, are left out: nobody can enter them. The crossbars of the gates are landmarks.",
    "applies_to": {
     "box": [
-     686,
-     1470,
-     812,
-     1572
+     713,
+     1384,
+     848,
+     1516
     ]
    },
    "for": [
@@ -211,17 +144,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "merchants-door",
-   "text": "Door _6t2 is shut on purpose, as the note merchants-house says. The doors check names it.",
+   "id": "merchants-house-closed",
+   "text": "Door _6t2 is walled shut and room 466 is left out, as remark merchants-house asks.",
    "applies_to": {
     "box": [
      880,
-     1360,
-     900,
-     1384
+     1348,
+     956,
+     1408
     ]
    },
    "for": [
@@ -230,24 +163,60 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
+  },
+  {
+   "id": "square-pillar",
+   "text": "The small closed shape at (1191,725) is the only spot without floor there. The game map draws a larger rounded block round it, and a small square at (1217,679) in the hall.",
+   "applies_to": {
+    "box": [
+     1176,
+     695,
+     1218,
+     742
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tenshodo-lines",
+   "text": "Between the inn, the two passages, the hall and Aldo's Room each shared side is drawn once. The passages are open at both ends, where the room beside them has the door.",
+   "applies_to": {
+    "box": [
+     1190,
+     810,
+     1306,
+     1040
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "cartographer.feedback.json": "b92f4ebcc057ae02389a69fd331ab1053bba4394",
-    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "edges.geojson": "65d84cb79d5ff39de649411777f7e1007f796328",
     "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-    "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
-    "trim.json": "8a49a5f2aa6cc9f1554f32d23059ecc784a0a236",
-    "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+    "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
+    "trim.json": "a72524ad6e6f40b66784c18ad5459e74aecdf671",
+    "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
    },
    "outputs": {
-    "drawing.svg": "459e9ded6837ff05b202777cb2169e2f4295897b"
+    "drawing.svg": "42e1093e42fae1c8c6825a1ec9bc4de2913d7add"
    }
   }
  ]

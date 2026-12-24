@@ -1,0 +1,71 @@
+{
+ "format": "remapster-findings/2",
+ "map": "142/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T21:29Z",
+   "reviewed": {
+    "decor.svg": "1182e3dc6278699ee65f1b3d6b47cccbcb81678d",
+    "drawing.svg": "ad88ad1006c03a77b0b5ca3464e1921b14b4690c",
+    "labels.json": "2371d5cb276e4067fb24a8b617624a11dd268d95",
+    "map.svg": "96d807db576608f4963b8df4ed03cfcd8edbff49"
+   },
+   "coverage": {
+    "G-5": "only the west side of the closed side tunnel in the corner; it follows the data",
+    "H-5": "the closed side tunnel and the north bay follow the data and the game map",
+    "G-6": "the short tunnel end at d2 is walked floor in the data, open to the cave",
+    "H-6": "chamber, rock spit at b2 and side tunnel at d4 match data and game map; the rock at c2 is explained by its fill",
+    "F-7": "west exit way open, thins and fades past the zone line as on the game map; walls follow the data",
+    "G-7": "chamber outline matches data and game map; pillar wall-t7fcc5 has a flat foot and looks like a doorway (low); the smaller pillar at d2 is under 9 square yalms and rightly has no line",
+    "I-6": "ends of two side tunnels, one open and one closed by its ledge line; both follow the data",
+    "J-6": "north way to Horlais Peak is open, thin past the zone line and fading as on the game map",
+    "I-7": "cave outline, spits and side tunnels match the data; the low rock at b4 has its ledge and fill",
+    "J-7": "bend of the north-east way is clear at full width; side tunnel ends at a4 and b4 follow the data",
+    "H-7": "narrow way from the north chamber into the middle cave is open; walls match the data",
+    "G-8": "corridor walls join and follow the data",
+    "H-8": "cave outline and spit follow the data; low rock ledge-1 has its fill",
+    "G-9": "only the lower edge of the closed side tunnel in the corner; it joins the cave wall",
+    "H-9": "end of the walked side tunnel at b1 is open to the cave and closed at its far end, as in the data",
+    "I-8": "way between middle and south-east cave is open; walls match; pillar wall-t7b0e0 stands at the hole in the data",
+    "J-8": "cave outline, spit and both side tunnels follow the data; low rock ledge-2 has its fill",
+    "J-9": "south way to Horlais Peak is open, bends south and fades as on the game map; label and arrow are clear"
+   },
+   "summary": "The map is clear and true: one connected cave, its walls on the lines of the data and the game map, three open exits with the right names. Only one blemish: the west pillar has the outline of a small doorway instead of a round rock."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-7/b3",
+   "box": [
+    866,
+    911,
+    886,
+    931
+   ],
+   "ids": [
+    "wall-t7fcc5"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pillar wall-t7fcc5 looks like a small doorway",
+   "text": "wall-t7fcc5 has a pointed top, straight sides and a flat foot with square corners, so it reads as a doorway or a hut. The hole in the texture map is nearly round, about 12 px across, from (870, 916) to (882, 927). Right would be an uneven, roundish outline on the edge of that hole, with no flat foot.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

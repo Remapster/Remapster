@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-west-open",
+   "text": "The floor is cut out where the west pool lies, because the game map shows a darker patch there. Without water it shows as a bare paper patch: the decorator fills it with a pond and draws its edge. Its bank is under 1 yalm, so it has no ledge.",
+   "applies_to": {
+    "box": [
+     744,
+     1126,
+     793,
+     1178
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pool-east-floor",
+   "text": "The second, smaller pool is drawn as plain floor on purpose: the game map shows plain ground there, and the geomagnetic fount stands in it. If it should be water after all, the floor needs a hole here first, which is the cartographer's work.",
+   "applies_to": {
+    "box": [
+     1256,
+     900,
+     1302,
+     926
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rock-ledges",
+   "text": "Twelve closed ledges stand in the floor of the great, north-east, small and middle caves: rocks people cannot walk up, drawn the same way as on map 142/2. The game map leaves them out. The floor inside each is an island on purpose. Rocks under about 20 square yalms have no line, because they are only 7 to 10 px here.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "side-tunnel-drawn",
+   "text": "A short dead-end side tunnel that the game map leaves out. It is drawn 2 to 3 px wider than the data, so that its floor shows between the two lines.",
+   "applies_to": {
+    "box": [
+     808,
+     1160,
+     844,
+     1182
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pillars",
+   "text": "The small closed shapes near (654,1238), (689,1233), (1005,1133), (1140,915) and (1268,1005) are rock pillars, drawn because the game map draws them. The pillar near (1460,756) is left out: it is under 9 square yalms and the game map does not show it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost-label",
+   "text": "At its starting place the exit label Ghelsba Outpost runs across the pool cave. It needs another place, such as the empty ground north of the exit tunnel.",
+   "applies_to": {
+    "box": [
+     592,
+     1160,
+     1050,
+     1230
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   },
+   "outputs": {
+    "drawing.svg": "6efcec418bad1dd74df1d213cde049538b3081e0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   },
+   "outputs": {
+    "drawing.svg": "b58809533b37d4c91a93b61136ce67078f14b31d"
+   }
+  }
+ ]
+}

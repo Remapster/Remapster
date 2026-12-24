@@ -1569,7 +1569,7 @@ def label_rows(labels, ds, others=()):
                      'outlines': outlines, 'lines': lines,
                      'labels': over, 'leader_walls': lead_walls, 'leader_kinks': kinks(lead) if lead is not None else [],
                      'close': [{'px': d_, 'to': n} for d_, n in close], 'off_frame': frame, 'over_water': wet,
-                     'look': L.placing(lab, lay, r, lead, drawn),
+                     'look': L.placing(lab, lay, r, lead, drawn) + L.head_hits(lab, obs, shapes),
                      'ok': not grid and not walls and not outlines and not close and not frame and not wet})
     return rows
 

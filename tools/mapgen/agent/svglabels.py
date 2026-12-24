@@ -36,6 +36,8 @@ FAR_PX, FAR_ELSE = {'building': 40.0, 'door': 40.0, 'callout': 40.0, 'exit': 80.
                                              # may stand from its point (or arrow); a place or an area takes more
 PRINTED_PX = 60.0                            # a label this near the point the game map prints it at stands there
 ARROW_BESIDE, ARROW_GAP = 8.0, 60.0          # an exit arrow starts this far beside its road, or past its end
+ARROW_HEAD, ARROW_TIP, ARROW_HOME = (28.0, 20.0, 8.0), 8.0, 48.0   # px: its head's length, width and notch, how far the tip
+                                             # lies past its `length`, and its most to the Residential Area (draw.py)
 EDGE_PX = 6.0                                # a line crossed this near drawn water is its shore; near a building, its wall
 STROKE_PX = 2.0                              # a point this near a line sits on its stroke
 FRAME = (64, 1984)                           # the grid frame in px: a label box must lie inside it
@@ -306,9 +308,38 @@ def arrow_line(lab):
         return None
     t = math.radians(ar['angle'])
     ux, uy = math.cos(t), math.sin(t)
-    g, ln = ar.get('gap', 0.0), ar.get('length', 40.0)
+    g, ln, b = ar.get('gap', 0.0), ar.get('length', 40.0), arrow_scale(lab)
+    ln = (min(ln, ARROW_HOME) if b < 1 else ln) + ARROW_TIP * b
     x, y = m
-    return LineString([(x + ux * g, y + uy * g), (x + ux * (g + ln + 2), y + uy * (g + ln + 2))])
+    return LineString([(x + ux * g, y + uy * g), (x + ux * (g + ln), y + uy * (g + ln))])
+
+
+def arrow_scale(lab):
+    return 0.8 if lab.get('style') == 'label.exit.residential' else 1.0
+
+
+def arrow_shape(lab):
+    """(an exit's whole arrow, its head alone) in px, as compose draws it (draw.arrow_head), or (None, None)."""
+    ln = arrow_line(lab)
+    if ln is None:
+        return None, None
+    (x0, y0), (x, y) = ln.coords
+    ux, uy = (x - x0) / ln.length, (y - y0) / ln.length
+    long, wide, notch = (v * min(arrow_scale(lab), ln.length / (ARROW_HEAD[0] + 4)) for v in ARROW_HEAD)
+    at = lambda back, side: (x - ux * back - uy * side, y - uy * back + ux * side)
+    head = Polygon([(x, y), at(long, wide / 2), at(long - notch, 0), at(long, -wide / 2)])
+    return head.union(ln.buffer(1.0, cap_style='flat')), head
+
+
+def head_hits(lab, obs, shapes):
+    """What an exit's arrowhead lies on, in plain words: drawn lines (`obs`, as Q.obstacles) and the labels in `shapes`
+    ({id: (box, leader)}), its own too. Advice."""
+    head = arrow_shape(lab)[1]
+    if head is None:
+        return []
+    on = sorted({f'{what} {n}' for what, n, g in obs if head.intersects(g)}
+                | {f'label {o}' if o != lab.get('id') else 'its own label' for o, (g, _) in shapes.items() if head.intersects(g)})
+    return [f'has an arrowhead on {", ".join(on)}'] if on else []
 
 
 def shapes_of(labels):
@@ -318,7 +349,7 @@ def shapes_of(labels):
         lay = Q.label_layout(lab)
         if lay is None:
             continue
-        out[lab.get('id')] = (Q.label_shape(lay), Q.leader_line(lab, lay), arrow_line(lab), lay)
+        out[lab.get('id')] = (Q.label_shape(lay), Q.leader_line(lab, lay), arrow_shape(lab)[0], lay)
     return out
 
 

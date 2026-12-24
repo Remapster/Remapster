@@ -1,0 +1,85 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the open field and the fort",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_rol_w01_h",
+      "_rol_w07_h"
+     ],
+     "why": "trees: their crowns hide the ground they stand on"
+    },
+    {
+     "op": "cut",
+     "h": -12.5,
+     "box": [
+      314,
+      173,
+      322,
+      179.3
+     ],
+     "why": "the upper storeys of the two gate towers, over the wall walk that runs through them"
+    }
+   ]
+  },
+  {
+   "name": "gatehouse",
+   "why": "the floor inside and under the two walls across the road, which lies below the wall walk",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      303,
+      160,
+      333,
+      188
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_rol_w01_h",
+      "_rol_w07_h"
+     ],
+     "why": "trees: their crowns hide the ground"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the wall walk, the towers and the tops of both walls, over the way inside"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:641",
+      "0:498",
+      "0:681",
+      "0:680",
+      "0:499",
+      "0:504",
+      "0:698"
+     ],
+     "why": "the cliffs the walls run into: rock, no floor under it, and cutting it would leave false edges"
+    }
+   ]
+  }
+ ]
+}

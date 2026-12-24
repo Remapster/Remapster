@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ad88ad1006c03a77b0b5ca3464e1921b14b4690c",
+    "edges.geojson": "4854172b790bf5405b2ac26114b67c2c02284df0",
+    "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+    "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+    "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1",
+    "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-water-no-names",
+   "text": "The game map prints no name inside the caves and draws no water or landmark; brief.md lists none either. The only labels are the three exits, on purpose.",
+   "applies_to": {
+    "box": [
+     640,
+     660,
+     1440,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rocks-filled",
+   "text": "The four low rocks inside a ledge have a plain rock fill, to show why nobody walks there. The game map does not draw them. The rock stencil is larger than these ledges and has shading, so it is not used.",
+   "applies_to": {
+    "box": [
+     1030,
+     730,
+     1250,
+     1055
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "exit-arrows-past-markers",
+   "text": "The exit arrows start 18 px past the zone markers at (690, 862), (1364, 806) and (1313, 1174), not right at the end of the drawn way, so that a marker does not cover the arrow. The south-east arrow points down because the way bends south past the zone line, as on the game map.",
+   "applies_to": {
+    "box": [
+     340,
+     780,
+     1710,
+     1335
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ad88ad1006c03a77b0b5ca3464e1921b14b4690c",
+    "edges.geojson": "4854172b790bf5405b2ac26114b67c2c02284df0",
+    "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+    "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+    "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1",
+    "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+   },
+   "outputs": {
+    "decor.svg": "1182e3dc6278699ee65f1b3d6b47cccbcb81678d",
+    "labels.json": "2371d5cb276e4067fb24a8b617624a11dd268d95"
+   }
+  }
+ ]
+}

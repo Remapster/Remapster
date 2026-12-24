@@ -1,0 +1,28 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "142",
+ "run": "2026-12-23T14:39:09",
+ "ended": "2026-12-23T15:44:42",
+ "outcome": "ended",
+ "end": null,
+ "mapgen": "6b73c39f",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "zone-reviewer", "round": 0, "part": 1, "why": null, "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-23T15:33:24", "s": 176.5, "api_s": 103.6, "turns": 34, "tokens": {"input": 26, "cache_write": 125328, "cache_read": 687737, "output": 10515, "thinking": 3711}, "cost_usd": 1.3507, "refused": false, "crashed": []},
+  {"role": "zone-reviewer", "round": 1, "part": 1, "why": null, "new_session": false, "model": "claude-opus-5-6", "start": "2026-12-23T15:43:03", "s": 25.5, "api_s": 22.1, "turns": 9, "tokens": {"input": 10, "cache_write": 27359, "cache_read": 549864, "output": 2138, "thinking": 0}, "cost_usd": 0.3716, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "lock wait", "start": "2026-12-23T14:39:09", "s": 556.2},
+  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-23T15:32:33", "s": 0.5},
+  {"step": "agent wait", "role": "zone-reviewer", "start": "2026-12-23T15:32:33", "s": 51.1},
+  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-23T15:43:03", "s": 0.3},
+  {"step": "debrief", "start": "2026-12-23T15:43:29", "s": 72.8, "ok": true, "cost_usd": 0.058809, "sessions": 1, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 1, "round": 0, "maps_sent_back": ["142/1"]},
+  {"loop": 1, "round": 1, "maps_sent_back": []}
+ ],
+ "files": {
+  "zone-reviewer": {"run": "2026-12-23T14:39:09", "files": {"h.py": 776, "b.py": 1004}, "left_out": {}, "left_out_n": 0}
+ }
+}

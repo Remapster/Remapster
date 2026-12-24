@@ -1,0 +1,85 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "canyon",
+   "why": "the whole open canyon, one level",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      348,
+      134,
+      360,
+      147
+     ],
+     "why": "rock roof of the tunnel to the Maze of Shakrami, a covered way people walk"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      345,
+      145.8,
+      348,
+      150.2
+     ],
+     "why": "rock roof of the tunnel to the Maze of Shakrami, a covered way people walk: its mouth under the cliff"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      153,
+      171.5,
+      163,
+      177
+     ],
+     "why": "rock roof of the small tunnel at the west end, floor people reach"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      163,
+      169,
+      167,
+      174.5
+     ],
+     "why": "rock roof of the small tunnel at the west end, floor people reach: its mouth under the cliff"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      271,
+      162,
+      313,
+      201
+     ],
+     "why": "upper body of the Crag of Mea and its warp shelters: they overhang floor people walk on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      286,
+      146,
+      298,
+      162
+     ],
+     "why": "the crag's long north arm and the posts beside it: they overhang floor people walk on"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (ground 0.994, under-bridge 1.000; all floor 0.995); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stone-bridge",
+   "text": "A stone bridge (gd_p_hasi) crosses a sunken, dark channel here. The ground trim shows the bridge, the under-bridge trim the floor and channel below it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     203,
+     316,
+     222,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "under-bridge-lines",
+   "text": "Use the under-bridge trim only inside this box. Its many short lines elsewhere are strays; the rest of the map comes from ground.",
+   "applies_to": {
+    "box": [
+     203,
+     312,
+     222,
+     328
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tile-edges",
+   "text": "The long straight lines on the outer rim of the canyon blocks, all over the map, are where the ground model ends, some way behind the cliffs. They are no walls. The wall is the uneven line along the floor.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnels",
+   "text": "The ways between the two canyons are covered tunnels in rock; ground removes their ceilings. The rock over their mouths, at v 208-224 and v 288-304, is cut too, so the picture is blank beside the mouths.",
+   "applies_to": {
+    "box": [
+     190,
+     216,
+     306,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-end",
+   "text": "The tunnel from the south ends in a straight edge at v 256: a passage to 145/15 by the brief. It does not join the round chamber north of it on this map.",
+   "applies_to": {
+    "box": [
+     244,
+     226,
+     252,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tower-huts",
+   "text": "The pale round patches in the camps are the feet of tower huts; their upper parts are removed. Two bigger huts, at (230,374) and (298,374), have floor inside that the data says people reach. The game map draws none of the huts.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "palms-removed",
+   "text": "All palm trees are removed: their crowns hide floor. The game map draws none.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "dark-channels",
+   "text": "The dark strips by the west side of three northern camps, near (204,140), (204,206) and (252,208), split off a strip of floor beyond them. They look like sunken channels; the data calls them water, the game map shows plain ground.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "wall-niches",
+   "text": "Small holes high in the canyon walls keep about 1 map unit² of hidden floor each. They are niches, not ways, and are left covered.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   },
+   "outputs": {
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23"
+   }
+  }
+ ]
+}

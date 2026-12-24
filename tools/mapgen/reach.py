@@ -16,13 +16,14 @@ from .imgio import write_npz
 from .params import cell_u2
 
 DIRS = ((-1, 0), (0, 1), (1, 0), (0, -1))   # Recast directions: (di, dj) for 0 -x, 1 +n, 2 +x, 3 -n
+SEEDS = frozenset('_m@es')      # the kinds of box that seed the flood; a set, for '' is in every string
 
 
 @dataclass(frozen=True)
 class Box:
     """A trigger box in world axes (h up): centre, size (along x, up, along n) and rotation about the vertical."""
     id: str
-    kind: str          # '_' door, 'z' zone line, 'm' sub-area, '@' lift, 'e' event, 's' extra seed
+    kind: str          # '_' door, 'z' zone line, 'm' sub-area, '@' lift, 'e' event, 's' extra seed, '' no name
     x: float
     n: float
     h: float
@@ -140,16 +141,32 @@ def blocked_spans(s, blocks):
     return out
 
 
+BLOCK = 1 << 22      # spans whose links are read at once: a large outdoor map has 30 million, with four links each
+
+
+def links(s, keep):
+    """The heightfield links (src, dst) for which keep(src, dst) holds, span by span and direction by direction, as int32.
+    Read in blocks, so that only the links kept take memory."""
+    out = [(np.zeros(0, np.int32), np.zeros(0, np.int32))]
+    for a in range(0, len(s['nbr']), BLOCK):
+        nb = s['nbr'][a:a + BLOCK]
+        dst = nb.ravel()
+        src = np.repeat(np.arange(a, a + len(nb), dtype=np.int32), 4)
+        e = np.flatnonzero(dst >= 0)
+        src, dst = src[e], dst[e]
+        e = keep(src, dst)
+        out.append((src[e], dst[e].astype(np.int32, copy=False)))
+    return tuple(np.concatenate(a) for a in zip(*out))
+
+
 def graph_edges(s, params, ok, stop, doors=()):
     """Directed edges (src, dst) of the flood graph: heightfield links between passable spans, door portals, and
     one-way drops when max_drop > 0. Spans in `stop` (zone-line boxes) are reached across the box but send no edge
     out of it."""
+    def keep(src, dst):
+        return ok[src] & ok[dst] & ~(stop[src] & ~stop[dst])     # inside a zone-line box, but not out of it
     n = len(s['y'])
-    src = np.repeat(np.arange(n), 4)
-    dst = s['nbr'].ravel()
-    e = dst >= 0
-    src, dst = src[e], dst[e]
-    srcs, dsts = [src], [dst]
+    srcs, dsts = [], []
     climb = params['climb']
     for box in doors:
         p = portal_spans(s, box, climb, mask=ok)
@@ -170,9 +187,12 @@ def graph_edges(s, params, ok, stop, doors=()):
                 m = has & (drop > climb) & (drop <= params['max_drop'])
                 srcs.append(idx[m])
                 dsts.append(q[m])
-    src, dst = np.concatenate(srcs), np.concatenate(dsts)
-    keep = ok[src] & ok[dst] & ~(stop[src] & ~stop[dst])     # inside a zone-line box, but not out of it
-    return src[keep], dst[keep]
+    src, dst = links(s, keep)
+    if srcs:
+        more, to = np.concatenate(srcs), np.concatenate(dsts)
+        e = keep(more, to)
+        src, dst = np.concatenate([src, more[e].astype(np.int32)]), np.concatenate([dst, to[e].astype(np.int32)])
+    return src, dst
 
 
 def flood(n, src, dst, seeds):
@@ -182,12 +202,14 @@ def flood(n, src, dst, seeds):
     seeds = np.unique(np.asarray(seeds, np.int64))
     if not len(seeds):
         return reached, seed_of
-    src = np.r_[src, np.full(len(seeds), n)]
-    dst = np.r_[dst, seeds]
+    src = np.concatenate([src, np.full(len(seeds), n, src.dtype)])
+    dst = np.concatenate([dst, seeds.astype(dst.dtype)])
     from scipy.sparse import csr_matrix
     from scipy.sparse.csgraph import breadth_first_order
     g = csr_matrix((np.ones(len(src), np.int8), (src, dst)), shape=(n + 1, n + 1))
+    del src, dst
     order, pred = breadth_first_order(g, n, directed=True, return_predecessors=True)
+    del g
     order = order[order != n]
     reached[order] = True
     anc = pred[:n].astype(np.int64)
@@ -232,18 +254,22 @@ def components(s, sel, same=None):
     """Connected components of the selected spans under the heightfield links (both ends selected, and with equal
     `same` labels when given). Returns labels (-1 off the selection) and sizes."""
     n = len(s['y'])
-    src = np.repeat(np.arange(n), 4)
-    dst = s['nbr'].ravel()
-    e = (dst >= 0)
-    src, dst = src[e], dst[e]
-    e = sel[src] & sel[dst]
-    if same is not None:
-        e &= same[src] == same[dst]
-    src, dst = src[e], dst[e]
+
+    def keep(src, dst):
+        e = sel[src] & sel[dst]
+        if same is not None:
+            e &= same[src] == same[dst]
+        # a link both ways joins its two spans once: half the graph
+        there, back = np.flatnonzero(e & (dst < src)), np.zeros(len(e), bool)
+        back[there] = (s['nbr'][dst[there]] == src[there][:, None]).any(axis=1)
+        return e & ~back
+    src, dst = links(s, keep)
     from scipy.sparse import csr_matrix
     from scipy.sparse.csgraph import connected_components
     g = csr_matrix((np.ones(len(src), np.int8), (src, dst)), shape=(n, n))
+    del src, dst
     k, lab = connected_components(g, directed=False)
+    del g
     lab = lab[sel]
     present = np.zeros(k, bool)
     present[lab] = True
@@ -258,7 +284,6 @@ def relabel_small(s, sel, level, min_cells):
     most links with. Returns (new levels, relabelled span count)."""
     reg, size = components(s, sel, level)
     # slivers too: regions with no span whose four links all stay inside the region (at most two cells wide)
-    n = len(s['y'])
     nb = s['nbr']
     inner = sel & np.all(nb >= 0, axis=1)
     inner[inner] = np.all(reg[nb[inner]] == reg[inner][:, None], axis=1)
@@ -267,12 +292,7 @@ def relabel_small(s, sel, level, min_cells):
     small = np.flatnonzero((size < min_cells) | ~has_inner)
     if not len(small):
         return level, 0
-    src = np.repeat(np.arange(n), 4)
-    dst = s['nbr'].ravel()
-    e = (dst >= 0)
-    src, dst = src[e], dst[e]
-    e = sel[src] & sel[dst] & (reg[src] != reg[dst])
-    src, dst = src[e], dst[e]
+    src, dst = links(s, lambda src, dst: sel[src] & sel[dst] & (reg[src] != reg[dst]))
     is_small = np.zeros(len(size), bool)
     is_small[small] = True
     m = is_small[reg[src]] & (level[dst] != level[src])
@@ -330,7 +350,7 @@ def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True):
                 stop[box_spans(s, b, grow=0.0, mask=ok, geo=geo)] = True
         seeds = []
         for b in boxes:
-            if b.kind in '_m@es':
+            if b.kind in SEEDS:
                 sp = box_spans(s, b, mask=ok, geo=geo)
                 seeds.append(sp)
                 seeds_info.append({'id': b.id, 'kind': b.kind, 'spans': int(len(sp)),
@@ -347,8 +367,8 @@ def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True):
             stop[:] = False
             fallback = 'zone lines seed'
         del geo
-        src, dst = graph_edges(s, params, ok, stop, [b for b in boxes if b.kind == '_'])
-        reached, seed_of = flood(n, src, dst, np.concatenate(seeds) if seeds else [])
+        reached, seed_of = flood(n, *graph_edges(s, params, ok, stop, [b for b in boxes if b.kind == '_']),
+                                 np.concatenate(seeds) if seeds else [])
     else:
         fallback = None
         reached, seed_of = ok.copy(), np.full(n, -1, np.int64)
