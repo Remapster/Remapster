@@ -648,7 +648,7 @@ def text(bundle, repo='.'):
         lines += ['', '## Markers', '', 'Points the drawn floor must hold (home points, waypoints, survival guides) '
                   'and other placed icons.'
                   + (' A shop marker stands where the shopkeeper is, often inside or behind the shop: anchor a shop\'s '
-                     'label on the shop as drawn (its outline in `interiors`), not on the marker.' if has_rooms else ''), '',
+                     'label on the shop as drawn (its outline in `interiors`, or its gold shape), not on the marker.' if has_rooms else ''), '',
                   '| marker | at (px) |', '|---|---|']
         lines += [f'| {f["properties"].get("marker")} | {_at(f["geometry"])} |' for f in markers]
 
@@ -676,7 +676,8 @@ def text(bundle, repo='.'):
         import shapely
         lines += ['', '## Rooms', '', 'The floor of each room (shop, inn, house, stable), measured by its own '
                   'bake. Draw each room\'s own floor as one outline in `interiors`, open at its doors and nowhere else, in the shape the texture '
-                  'map shows, not the trigger box in `features.geojson`, and nothing else in it. A room\'s floor includes the part nobody '
+                  'map shows, not the trigger box in `features.geojson`, and nothing else in it. A building the game map fills with '
+                  'gold gets no outline: the decorator draws it as one gold shape (R-06). A room\'s floor includes the part nobody '
                   'reaches (behind its counter, under its furniture): see "Floor nobody walks". Rooms the feedback '
                   'excludes are not listed. Rooms stacked one above the other get one outline each, even where the '
                   'outlines cross: `stacked` says which is upper and which room it lies over, and which room holds two storeys of its own. `trims` lists the '
