@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
+      "drawing.svg": "89d48eca6679e87d43d95806cdb286d48691d33d",
+      "labels.json": "3eda373540f606cb23f2f9f8f61fea8570b42534",
+      "map.svg": "95a9cb14cc1e1c660cadc234244efd0f192707e4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "H-7/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Floor lies over the water in the pit"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "E-6/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The word Lower stands on the grid line"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
