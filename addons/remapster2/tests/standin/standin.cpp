@@ -1,0 +1,679 @@
+// A stand-in for the game: its frame order, a window and a device of its own, and either launcher around the DLL. It tests what
+// is unsafe to try in a live client. `standin.exe windower` or `standin.exe ashita`; the DLL is built with the feature `standin`,
+// whose test picture is in crates/game/src/placeholder.rs.
+#include <windows.h>
+#include <d3d8.h>
+
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <string>
+#include <vector>
+
+#include "Ashita.h"
+#include "fake.h"
+
+static int failures = 0;
+#define CHECK(c, ...)                                                                                                       \
+    do {                                                                                                                    \
+        const bool ok_ = (c);                                                                                               \
+        failures += !ok_;                                                                                                   \
+        printf("%s  ", ok_ ? "pass" : "FAIL");                                                                              \
+        printf(__VA_ARGS__);                                                                                                \
+        puts("");                                                                                                           \
+        fflush(stdout);                                                                                                     \
+    } while (0)
+
+// ---- The device: the launcher's own in front of Direct3D's ----
+
+static IDirect3DDevice8 *real, *dev;
+static struct { void** table; IDirect3DDevice8* real; } front;
+static void* front_table[97];
+
+// Every method of the device in front puts the real device in place of itself and jumps on.
+static void make_front() {
+    auto* code = (BYTE*)VirtualAlloc(nullptr, 97 * 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
+    for (int i = 0; i < 97; ++i, code += 32) {
+        const BYTE body[] = {0x8B, 0x44, 0x24, 0x04, 0x8B, 0x40, 0x04, 0x89, 0x44, 0x24, 0x04, 0x8B, 0x00, 0xFF, 0xA0};
+        memcpy(code, body, sizeof body); // eax = this->real; this = eax; eax = its table; jmp [eax + place]
+        *(int*)(code + sizeof body) = i * 4;
+        front_table[i] = code;
+    }
+    front = {front_table, real};
+    dev = (IDirect3DDevice8*)&front;
+}
+
+// ---- Launchers ----
+
+struct State {
+    bool visible = true;
+    int zone = 245, map = 1;
+    float east = 10, north = 20, height = 3, facing = 0; // facing 0 is east and grows clockwise
+};
+static State state;
+
+struct Launcher {
+    HMODULE dll = nullptr;
+    std::vector<std::string> chat; // what the DLL said since the last look
+    virtual const char* path() = 0;
+    virtual void load() = 0;
+    virtual void unload() = 0;
+    virtual void frame() = 0; // the launcher's own work, once per frame
+    virtual void command(const char* s) = 0;
+    virtual bool mouse(int kind, float x, float y, int delta = 0) = 0; // Windower's kinds, in back-buffer pixels
+    virtual HRESULT reset(D3DPRESENT_PARAMETERS* pp) = 0;
+    template <class F> F get(const char* name) {
+        auto f = (F)GetProcAddress(dll, name);
+        if (!f) { printf("FAIL  no %s in the DLL\n", name); exit(1); }
+        return f;
+    }
+    void open() {
+        dll = LoadLibraryA(path());
+        if (!dll) { printf("FAIL  %s does not load: %lu\n", path(), GetLastError()); exit(1); }
+    }
+    bool said(const char* what) {
+        bool found = false;
+        for (auto& line : chat) found |= line.find(what) != std::string::npos;
+        if (!found) for (auto& line : chat) printf("      chat: %s\n", line.c_str());
+        chat.clear();
+        return found;
+    }
+};
+static Launcher* launcher;
+static D3DPRESENT_PARAMETERS pp;
+static HWND window;
+
+struct Windower : Launcher {
+    FakeLua lua;
+    bool settled = false;
+    HMODULE core = LoadLibraryA("LuaCore.dll");
+    const char* path() override { return "windower\\remapster2.dll"; }
+    LuaFunction function(const char* name) {
+        for (int i = 0; i < lua.count; ++i)
+            if (!strcmp(lua.fields[i].name, name)) return lua.fields[i].value.function;
+        printf("FAIL  no Lua function %s\n", name);
+        exit(1);
+    }
+    Value call(const char* name, std::vector<Value> arguments = {}) {
+        lua.top = 0;
+        for (auto& a : arguments) lua.stack[lua.top++] = a;
+        return function(name)(&lua) ? lua.stack[lua.top - 1] : Value{};
+    }
+    static Value number(double n) { Value v; v.kind = Value::Number; v.number = n; return v; }
+    static Value truth(bool b) { Value v; v.kind = Value::Bool; v.number = b; return v; }
+    int open_module() { lua.top = lua.count = 0; return get<LuaFunction>("luaopen_remapster2")(&lua); }
+    void load() override { open(); open_module(); settled = false; }
+    void unload() override { call("stop"); lua.count = 0; FreeLibrary(dll); }
+    void frame() override {
+        if (!lua.count) return;
+        if (!settled) settled = call("start").number;
+        const State& s = state;
+        call("state", {truth(s.visible), number(s.zone), number(s.map), number(s.east), number(s.north), number(-s.height), number(s.facing)});
+        for (Value v = call("line"); v.kind == Value::Text; v = call("line")) chat.push_back(v.text);
+    }
+    void command(const char* s) override { Value v; v.kind = Value::Text; v.length = strlen(s); strcpy_s(v.text, s); call("command", {v}); }
+    bool mouse(int kind, float x, float y, int delta) override {
+        return call("mouse", {number(kind), number(x / pp.BackBufferWidth), number(y / pp.BackBufferHeight), number(delta)}).number;
+    }
+    // Windower goes through its own device's table.
+    HRESULT reset(D3DPRESENT_PARAMETERS* p) override { return dev->Reset(p); }
+};
+
+// Which place a virtual method has, from Ashita.h: the compiler's code for a pointer to one is `mov eax, [ecx]; mov eax, [eax + n]`
+// and a jump there.
+template <class M> static int place(M m) {
+    BYTE* p;
+    memcpy(&p, &m, 4);
+    if (p[0] == 0xE9) p += 5 + *(int*)(p + 1);
+    if (p[0] == 0x8B && p[1] == 0x01 && p[2] == 0x8B) {
+        if (p[3] == 0x00) return 0;
+        if (p[3] == 0x40) return p[4] / 4;
+        if (p[3] == 0x80) return *(int*)(p + 4) / 4;
+    }
+    printf("FAIL  unknown code for a method pointer: %02x %02x %02x %02x\n", p[0], p[1], p[2], p[3]);
+    exit(1);
+}
+static void wrong_method() { puts("FAIL  the plugin called a method that it does not use"); exit(1); }
+// An object of Ashita's whose methods are ours where the plugin may call them.
+struct Object {
+    void** table = methods;
+    void* methods[400];
+    Object() { std::fill(methods, methods + 400, (void*)wrong_method); }
+    // The arguments and results have the types of the header, so a call that does not fit it goes wrong here.
+    template <class C, class R, class... A, class F> void set(R (C::*m)(A...) const, F) {
+        methods[place(m)] = (void*)&call<F, R, A...>;
+    }
+    template <class C, class R, class... A, class F> void set(R (C::*m)(A...), F) {
+        methods[place(m)] = (void*)&call<F, R, A...>;
+    }
+    // `__fastcall` with an unused second argument is `__thiscall`.
+    template <class F, class R, class... A> static R __fastcall call(void*, void*, A... a) { return (R)F{}(a...); }
+};
+
+struct Ashita_ : Launcher {
+    Object core, properties, chats, input, mice, memory, entity, party, player;
+    IPlugin* plugin = nullptr;
+    mousecallback_f callback = nullptr;
+    static Ashita_* self;
+    static const uint32_t ME = 1024;
+    const char* path() override { return "ashita\\plugins\\remapster2.dll"; }
+    Ashita_() {
+        self = this;
+        core.set(&IAshitaCore::GetProperties, []() { return &self->properties; });
+        core.set(&IAshitaCore::GetChatManager, []() { return &self->chats; });
+        core.set(&IAshitaCore::GetInputManager, []() { return &self->input; });
+        core.set(&IAshitaCore::GetMemoryManager, []() { return &self->memory; });
+        properties.set(&IProperties::GetFinalFantasyHwnd, []() { return window; });
+        chats.set(&IChatManager::Write, [](int32_t, bool, const char* s) { self->chat.push_back(s); });
+        input.set(&IInputManager::GetMouse, []() { return &self->mice; });
+        mice.set(&IMouse::AddCallback, [](const char*, mousecallback_f f) { self->callback = f; });
+        mice.set(&IMouse::RemoveCallback, [](const char*) { self->callback = nullptr; });
+        memory.set(&IMemoryManager::GetEntity, []() { return &self->entity; });
+        memory.set(&IMemoryManager::GetParty, []() { return &self->party; });
+        memory.set(&IMemoryManager::GetPlayer, []() { return &self->player; });
+        party.set(&IParty::GetMemberTargetIndex, [](uint32_t i) { return i == 0 ? +ME : 0u; });
+        party.set(&IParty::GetMemberZone, [](uint32_t i) { return uint32_t(i == 0 ? state.zone : 0); });
+        player.set(&IPlayer::GetLoginStatus, []() { return uint8_t(2); });
+        player.set(&IPlayer::GetIsZoning, []() { return 0u; });
+        entity.set(&IEntity::GetActorPointer, [](uint32_t i) { return uintptr_t(i == ME); });
+        entity.set(&IEntity::GetStatus, [](uint32_t i) { return i == ME && state.visible ? 0u : 4u; });
+        entity.set(&IEntity::GetLocalPositionX, [](uint32_t i) { return i == ME ? state.east : NAN; });
+        entity.set(&IEntity::GetLocalPositionY, [](uint32_t i) { return i == ME ? state.north : NAN; });
+        entity.set(&IEntity::GetLocalPositionZ, [](uint32_t i) { return i == ME ? -state.height : NAN; });
+        entity.set(&IEntity::GetLocalPositionYaw, [](uint32_t i) { return i == ME ? state.facing : NAN; });
+    }
+    void load() override {
+        open();
+        CHECK(get<double(__stdcall*)()>("expGetInterfaceVersion")() == ASHITA_INTERFACE_VERSION, "interface version");
+        plugin = get<IPlugin*(__stdcall*)(const char*)>("expCreatePlugin")("");
+        if (!plugin) return;
+        const auto flags = uint32_t(Ashita::PluginFlags::UseCommands | Ashita::PluginFlags::UseDirect3D);
+        CHECK(!strcmp(plugin->GetName(), "remapster2") && plugin->GetVersion() == 0.1 && plugin->GetFlags() == flags &&
+                  plugin->GetInterfaceVersion() == ASHITA_INTERFACE_VERSION && plugin->GetPriority() == 0,
+              "the plugin's table fits Ashita.h");
+        plugin->Initialize((IAshitaCore*)&core, nullptr, 1);
+        plugin->Direct3DInitialize(dev);
+    }
+    void unload() override {
+        auto* p = plugin;
+        plugin = nullptr;
+        p->Release();
+        CHECK(!callback, "no mouse callback is left after the unload");
+        get<void(__stdcall*)(void*)>("expDestroyPlugin")(p);
+        FreeLibrary(dll);
+    }
+    void frame() override {} // its callbacks come from the device below
+    void command(const char* s) override {
+        CHECK(!plugin->HandleCommand(1, "/rmapper x", false), "leaves other commands alone");
+        plugin->HandleCommand(1, (std::string("/rmap ") + s).c_str(), false);
+    }
+    bool mouse(int kind, float x, float y, int delta) override {
+        RECT r;
+        GetClientRect(window, &r);
+        const LPARAM at = MAKELPARAM(short(x * r.right / pp.BackBufferWidth), short(y * r.bottom / pp.BackBufferHeight));
+        if (kind == 10) { // a wheel event has its place on the desktop
+            callback(WM_MOUSEMOVE, 0, at, false);
+            return callback(WM_MOUSEWHEEL, WPARAM(delta) << 16, MAKELPARAM(5000, 5000), false);
+        }
+        return callback(kind == 0 ? WM_MOUSEMOVE : kind == 1 ? WM_LBUTTONDOWN : WM_LBUTTONUP, 0, at, false);
+    }
+    // Ashita resets Direct3D's device itself, past its own.
+    HRESULT reset(D3DPRESENT_PARAMETERS* p) override { return real->Reset(p); }
+
+    // Ashita's device tells the plugin before it calls Direct3D's.
+    static bool on_back() {
+        IDirect3DSurface8 *a = nullptr, *b = nullptr;
+        real->GetBackBuffer(0, D3DBACKBUFFER_TYPE_MONO, &a);
+        real->GetRenderTarget(&b);
+        if (a) a->Release();
+        if (b) b->Release();
+        return a == b;
+    }
+    static HRESULT __stdcall begin(void*) { if (self->plugin) self->plugin->Direct3DBeginScene(on_back()); return real->BeginScene(); }
+    static HRESULT __stdcall end(void*) { if (self->plugin) self->plugin->Direct3DEndScene(on_back()); return real->EndScene(); }
+    static HRESULT __stdcall present(void*, const RECT* a, const RECT* b, HWND w, const RGNDATA* r) {
+        if (self->plugin) self->plugin->Direct3DPresent(a, b, w, r);
+        return real->Present(a, b, w, r);
+    }
+    static HRESULT __stdcall draw(void*, D3DPRIMITIVETYPE t, UINT s, UINT n) {
+        return self->plugin && self->plugin->Direct3DDrawPrimitive(t, s, n) ? D3D_OK : real->DrawPrimitive(t, s, n);
+    }
+    static HRESULT __stdcall draw_up(void*, D3DPRIMITIVETYPE t, UINT n, const void* v, UINT s) {
+        return self->plugin && self->plugin->Direct3DDrawPrimitiveUP(t, n, v, s) ? D3D_OK : real->DrawPrimitiveUP(t, n, v, s);
+    }
+    void wrap() {
+        front_table[34] = (void*)begin;
+        front_table[35] = (void*)end;
+        front_table[15] = (void*)present;
+        front_table[70] = (void*)draw;
+        front_table[72] = (void*)draw_up;
+    }
+};
+Ashita_* Ashita_::self;
+
+// ---- The game ----
+
+static const DWORD WORLD = 0x002040;
+static IDirect3DSurface8 *back, *off, *interface_picture;
+static IDirect3DTexture8* off_texture;
+static IDirect3DVertexBuffer8* menu;
+struct V { float x, y, z, w; DWORD c; float u, v; };
+static const DWORD FVF = D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1;
+
+static void make(bool there) {
+    if (there) {
+        dev->GetBackBuffer(0, D3DBACKBUFFER_TYPE_MONO, &back);
+        dev->CreateTexture(1024, 1024, 1, D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &off_texture);
+        off_texture->GetSurfaceLevel(0, &off);
+        dev->CreateRenderTarget(320, 240, D3DFMT_A8R8G8B8, D3DMULTISAMPLE_NONE, FALSE, &interface_picture);
+        dev->CreateVertexBuffer(4 * sizeof(V), 0, FVF, D3DPOOL_MANAGED, &menu);
+        BYTE* p;
+        menu->Lock(0, 0, &p, 0);
+        const float l = 180, t = 100, r = 200, b = 280; // over the middle of the map
+        const V v[4] = {{l, t, 0, 1, 0x80FF0000}, {r, t, 0, 1, 0x80FF0000}, {l, b, 0, 1, 0x80FF0000}, {r, b, 0, 1, 0x80FF0000}};
+        memcpy(p, v, sizeof v);
+        menu->Unlock();
+    } else {
+        menu->Release();
+        interface_picture->Release();
+        off->Release();
+        off_texture->Release();
+        back->Release();
+    }
+}
+
+static std::string states() {
+    std::string s;
+    char b[64];
+    DWORD v;
+    auto add = [&](const char* format, auto x) { sprintf_s(b, format, x); s += b; };
+    for (int i = 1; i <= 171; ++i) if (SUCCEEDED(dev->GetRenderState(D3DRENDERSTATETYPE(i), &v))) add("%lx,", v);
+    for (int stage = 0; stage < 4; ++stage) {
+        for (int i = 1; i <= 28; ++i) if (SUCCEEDED(dev->GetTextureStageState(stage, D3DTEXTURESTAGESTATETYPE(i), &v))) add("%lx,", v);
+        IDirect3DBaseTexture8* t = nullptr;
+        dev->GetTexture(stage, &t);
+        add("%p,", t);
+        if (t) t->Release();
+    }
+    D3DVIEWPORT8 p;
+    dev->GetViewport(&p);
+    add("%lu ", p.X), add("%lu ", p.Y), add("%lu ", p.Width), add("%lu ", p.Height), add("%g ", p.MinZ), add("%g ", p.MaxZ);
+    IDirect3DSurface8 *r = nullptr, *z = nullptr;
+    dev->GetRenderTarget(&r), dev->GetDepthStencilSurface(&z);
+    add("%p ", r), add("%p ", z);
+    if (r) r->Release();
+    if (z) z->Release();
+    IDirect3DVertexBuffer8* stream = nullptr;
+    UINT stride = 0;
+    dev->GetStreamSource(0, &stream, &stride), add("%p ", stream), add("%u ", stride);
+    if (stream) stream->Release();
+    dev->GetVertexShader(&v), add("%lx ", v);
+    dev->GetPixelShader(&v), add("%lx ", v);
+    return s;
+}
+
+static std::vector<DWORD> picture;
+static DWORD at(int x, int y) { return picture[y * pp.BackBufferWidth + x] & 0xFFFFFF; }
+static bool same_states = true, interface_there = true, scaled = false;
+
+// One frame in the game's order: the world to a texture, a copy of it to the back buffer in the middle of a scene, then the
+// interface. The states before the interface's first draw call are right for the interface alone: each would spoil the map, and
+// the map must not change any. A `scaled` interface is drawn to a picture of its own first, which goes to the back buffer in one
+// draw call.
+static HRESULT frame() {
+    launcher->frame();
+    IDirect3DSurface8* z;
+    dev->GetDepthStencilSurface(&z);
+    dev->SetRenderTarget(off, nullptr);
+    dev->BeginScene();
+    dev->Clear(0, nullptr, D3DCLEAR_TARGET, 0xFF000000 | WORLD, 1, 0);
+    dev->EndScene();
+    dev->BeginScene();
+    dev->SetRenderTarget(back, z);
+    if (z) z->Release();
+
+    dev->SetVertexShader(FVF);
+    for (auto [s, v] : {std::pair{D3DRS_ZENABLE, 0ul}, {D3DRS_LIGHTING, 0}, {D3DRS_CULLMODE, D3DCULL_NONE}, {D3DRS_ALPHABLENDENABLE, 0},
+                        {D3DRS_ALPHATESTENABLE, 0}, {D3DRS_WRAP0, 0}, {D3DRS_COLORWRITEENABLE, 15}})
+        dev->SetRenderState(s, v);
+    dev->SetTexture(0, off_texture);
+    dev->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+    const float w = float(pp.BackBufferWidth), h = float(pp.BackBufferHeight);
+    const V copy[4] = {{0, 0, 0, 1, ~0u, 0, 0}, {w, 0, 0, 1, ~0u, 1, 0}, {0, h, 0, 1, ~0u, 0, 1}, {w, h, 0, 1, ~0u, 1, 1}};
+    dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, copy, sizeof(V));
+
+    for (auto [s, v] : {std::pair{D3DRS_ALPHABLENDENABLE, 1ul}, {D3DRS_SRCBLEND, D3DBLEND_ONE}, {D3DRS_DESTBLEND, D3DBLEND_ZERO},
+                        {D3DRS_ALPHATESTENABLE, 1}, {D3DRS_ALPHAFUNC, D3DCMP_NOTEQUAL}, {D3DRS_ALPHAREF, 255}, {D3DRS_BLENDOP, D3DBLENDOP_SUBTRACT}, {D3DRS_WRAP0, 3}, {D3DRS_WRAP1, 3},
+                        {D3DRS_SPECULARENABLE, 1}, {D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED}, {D3DRS_TEXTUREFACTOR, 0x12345678}})
+        dev->SetRenderState(s, v);
+    dev->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG2);
+    dev->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+    dev->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
+    dev->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+    dev->SetTextureStageState(0, D3DTSS_ADDRESSU, D3DTADDRESS_MIRROR);
+    dev->SetTextureStageState(1, D3DTSS_TEXCOORDINDEX, 0);
+    dev->SetTextureStageState(1, D3DTSS_MIPFILTER, D3DTEXF_LINEAR);
+    dev->SetTextureStageState(2, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+    dev->SetTextureStageState(2, D3DTSS_COLORARG1, D3DTA_TFACTOR);
+    dev->SetTexture(1, off_texture);
+    if (scaled) {
+        dev->SetRenderTarget(interface_picture, nullptr);
+        dev->SetRenderTarget(back, nullptr);
+    }
+    const D3DVIEWPORT8 menus = {180, 100, 20, 180, 0, 1};
+    dev->SetViewport(&menus);
+    dev->SetStreamSource(0, menu, sizeof(V));
+    const std::string before = states();
+    if (interface_there) dev->DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2);
+    same_states &= before == states();
+    dev->EndScene();
+    same_states &= before == states();
+
+    IDirect3DSurface8* image;
+    dev->CreateImageSurface(pp.BackBufferWidth, pp.BackBufferHeight, pp.BackBufferFormat, &image);
+    dev->CopyRects(back, nullptr, 0, image, nullptr);
+    D3DLOCKED_RECT r;
+    image->LockRect(&r, nullptr, D3DLOCK_READONLY);
+    picture.resize(pp.BackBufferWidth * pp.BackBufferHeight);
+    for (UINT y = 0; y < pp.BackBufferHeight; ++y) memcpy(&picture[y * pp.BackBufferWidth], (BYTE*)r.pBits + y * r.Pitch, pp.BackBufferWidth * 4);
+    image->UnlockRect();
+    image->Release();
+    const HRESULT hr = dev->Present(nullptr, nullptr, nullptr, nullptr);
+    MSG m;
+    while (PeekMessageA(&m, nullptr, 0, 0, PM_REMOVE)) DispatchMessageA(&m);
+    return hr;
+}
+
+static HRESULT reset(int w, int h) {
+    make(false);
+    pp.BackBufferWidth = w, pp.BackBufferHeight = h;
+    const HRESULT hr = launcher->reset(&pp);
+    if (SUCCEEDED(hr)) make(true);
+    return hr;
+}
+
+// ---- The tests ----
+
+// The menu writes only red, and the map is dark at this place.
+static bool menu_over_map() { return at(190, 190) >> 16 == 0xFF; }
+static bool map_there() { return at(230, 190) != WORLD; }
+// Tiles come from another thread, so the picture may take a few frames.
+template <class F> static bool soon(F f) {
+    for (int i = 0; i < 300; ++i) {
+        if (frame() != D3D_OK) return false;
+        if (f()) return true;
+        Sleep(5);
+    }
+    return false;
+}
+static bool map_comes() { return soon(map_there); }
+static bool map_gone(int frames = 3) {
+    bool ok = true;
+    for (int i = 0; i < frames; ++i) ok &= frame() == D3D_OK;
+    return ok && !map_there();
+}
+static bool near_to(DWORD a, DWORD b) {
+    for (int s = 0; s < 24; s += 8) if (abs(int(a >> s & 255) - int(b >> s & 255)) > 2) return false;
+    return true;
+}
+
+static void(__stdcall* ask_panic)(UINT, UINT);
+static bool(__stdcall* panicked)();
+static UINT(__stdcall* damage)(UINT);
+static UINT(__stdcall* threads)();
+static UINT(__stdcall* allocations)();
+static void(__stdcall* snapshot)(float*);
+static void load() {
+    launcher->load();
+    ask_panic = launcher->get<decltype(ask_panic)>("standin_panic");
+    panicked = launcher->get<decltype(panicked)>("standin_panicked");
+    damage = launcher->get<decltype(damage)>("standin_damage");
+    threads = launcher->get<decltype(threads)>("standin_threads");
+    allocations = launcher->get<decltype(allocations)>("standin_allocations");
+    snapshot = launcher->get<decltype(snapshot)>("standin_snapshot");
+}
+
+static void test_picture() {
+    CHECK(map_comes(), "the map comes up");
+    launcher->command("rotate"); // north is up, nothing new is drawn
+    state.facing = -3.14159265f / 2;
+    frame(), frame(), frame();
+    // The middle of a square in each quarter: the four tiles lie where they belong, with their own colours.
+    CHECK(near_to(at(132, 132), 0xE8D8B0) && near_to(at(262, 132), 0xDCC89A) && near_to(at(132, 262), 0xD0E0B0) && near_to(at(262, 262), 0xB0D0E0),
+          "four tiles in place: %06lx %06lx %06lx %06lx", at(132, 132), at(262, 132), at(132, 262), at(262, 262));
+    CHECK(at(63, 63) == WORLD && at(316, 316) == WORLD, "the mask cuts the corners: %06lx", at(63, 63));
+    CHECK(at(399, 80) == WORLD && at(400, 80) == 0xFFFFFF && at(463, 80) == 0xFFFFFF && at(464, 80) == WORLD && at(420, 59) == WORLD &&
+              at(420, 60) == 0xFFFFFF && at(420, 123) == 0xFFFFFF && at(420, 124) == WORLD,
+          "a square covers exactly its pixels");
+    CHECK(at(409, 80) == 0xFFFFFF && at(410, 80) == 0 && at(411, 80) == 0xFFFFFF && at(420, 109) == 0xFFFFFF && at(420, 110) == 0 && at(420, 111) == 0xFFFFFF,
+          "a line one pixel wide stays sharp: %06lx %06lx %06lx", at(409, 80), at(410, 80), at(411, 80));
+    CHECK(menu_over_map(), "the menu lies over the map: %06lx", at(190, 190));
+    launcher->command("top");
+    frame(), frame();
+    CHECK(!menu_over_map() && map_there(), "on top: the map lies over the menu");
+    launcher->command("under");
+    frame(), frame();
+    CHECK(menu_over_map() && map_there(), "and under it again");
+    scaled = true;
+    frame(), frame();
+    CHECK(menu_over_map() && map_there(), "a scaled interface lies over the map too");
+    scaled = false;
+    interface_there = false;
+    frame(), frame();
+    CHECK(map_there(), "no interface in the frame: the map is drawn at the end of the scene");
+    interface_there = true;
+    launcher->command("hide");
+    CHECK(map_gone(), "hidden by command");
+    launcher->command("show");
+    CHECK(map_comes(), "shown by command");
+    state.visible = false;
+    CHECK(map_gone(), "hidden in a cutscene");
+    state.visible = true;
+    CHECK(map_comes(), "and back after it");
+}
+
+static void test_state() {
+    auto set_map = (float*(*)(int))GetProcAddress(GetModuleHandleA("FFXiMain.dll"), "set_map");
+    state = {true, 111, 7, 1.5f, -2.5f, 8.25f, 0.25f};
+    const float* asked = set_map(7);
+    frame(), frame();
+    float s[7];
+    snapshot(s);
+    CHECK(s[0] == 1 && s[1] == 111 && s[2] == 7 && s[3] == 1.5f && s[4] == -2.5f && s[5] == 8.25f && fabsf(s[6] - 0.25f - 1.5707964f) < 1e-5f,
+          "zone %g, map %g, east %g, north %g, height %g, heading %g", s[1], s[2], s[3], s[4], s[5], s[6]);
+    if (launcher == Ashita_::self) {
+        CHECK(asked[0] == 1.5f && asked[1] == -8.25f && asked[2] == -2.5f, "the game is asked for the map at the right place");
+        set_map(-1);
+        frame(), frame();
+        snapshot(s);
+        CHECK(s[2] == -1, "no map object: no map");
+        set_map(1);
+    }
+    state = {};
+    state.facing = -3.14159265f / 2;
+}
+
+static void test_mouse() {
+    CHECK(!launcher->mouse(1, 600, 400) && !launcher->mouse(2, 600, 400), "a click elsewhere is the game's");
+    CHECK(launcher->mouse(1, 402, 62) && !launcher->mouse(0, 438, 97) && launcher->mouse(2, 438, 97), "a click on the button is ours");
+    frame(), frame(), frame();
+    CHECK(at(420, 80) == 0xFF0000, "and does something: %06lx", at(420, 80));
+    launcher->command("out");
+    frame(), frame(), frame();
+    CHECK(launcher->mouse(10, 420, 80, 120) && !launcher->mouse(10, 600, 400, 120), "the wheel is ours on the button, the game's elsewhere");
+    frame(), frame(), frame();
+    CHECK(at(420, 80) == 0xFF0000, "the wheel does something");
+}
+
+static void test_quiet_frames() {
+    for (int i = 0; i < 30; ++i) frame();
+    const UINT before = allocations();
+    for (int i = 0; i < 100; ++i) frame();
+    CHECK(allocations() == before, "100 quiet frames allocate nothing: %u", allocations() - before);
+}
+
+static void test_resets() {
+    for (auto [w, h] : {std::pair{1024, 768}, {640, 480}, {800, 600}}) {
+        const HRESULT hr = reset(w, h);
+        CHECK(SUCCEEDED(hr) && map_comes(), "reset to %dx%d: %08lx, and the map comes back", w, h, hr);
+    }
+    state.visible = false;
+    frame(), frame();
+    HRESULT hr = reset(1024, 768);
+    CHECK(SUCCEEDED(hr), "reset while the map is hidden: %08lx", hr);
+    state.visible = true;
+    hr = reset(800, 600);
+    CHECK(SUCCEEDED(hr) && map_comes(), "two resets in a row: %08lx", hr);
+    launcher->chat.clear();
+}
+
+static void test_damaged_lists() {
+    const UINT ways = damage(0);
+    CHECK(ways > 0, "%u ways to damage a list", ways);
+    for (UINT way = 1; way <= ways; ++way) {
+        damage(way);
+        const HRESULT hr = frame();
+        const bool nothing = !map_there() && at(420, 80) == WORLD;
+        CHECK(hr == D3D_OK && nothing && map_comes(), "damage %u: nothing is drawn, and the next frame is good", way);
+    }
+    frame();
+    const size_t lines = launcher->chat.size();
+    CHECK(launcher->said("skipped a frame") && lines == 1, "chat says it, once");
+}
+
+// In the order of `Entry` in guard.rs.
+enum Entry { Load, Start, Stop, Update, Mouse, Command, Chat, SetTarget, Draw, EndScene, Present, Reset, Tiles };
+static const char* NAMES[] = {"Load", "Start", "Stop", "State", "Mouse", "Command", "Chat", "SetRenderTarget", "Draw", "EndScene", "Present", "Reset", "Tiles"};
+
+static void test_panic(Entry entry, UINT kind) {
+    launcher->chat.clear();
+    same_states = true;
+    HRESULT hr = D3D_OK;
+    ask_panic(entry, kind);
+    if (entry == Mouse) launcher->mouse(0, 5, 5);
+    if (entry == Command) launcher->command("in");
+    if (entry == Reset) hr = reset(kind == 1 ? 1024 : 800, kind == 1 ? 768 : 600);
+    if (entry == EndScene) interface_there = false;
+    if (entry == Load || entry == Start || entry == Stop) {
+        launcher->unload();
+        load();
+        if (entry == Load) {
+            CHECK(panicked(), "panic %u in Load: the launcher gets no module", kind);
+            load();
+        }
+    }
+    const bool happened = soon([] { return panicked(); });
+    interface_there = true;
+    if (entry == Load || entry == Stop) { // the new start is not touched by it
+        CHECK(happened && SUCCEEDED(hr) && map_comes(), "panic %u in %s: loading again works", kind, NAMES[entry]);
+        launcher->command("rotate");
+        return;
+    }
+    const bool gone = map_gone(5);
+    char reason[60];
+    sprintf_s(reason, "error in %s: %s", NAMES[entry], kind == 0 ? "asked for" : kind == 1 ? "index out" : "attempt to subtract");
+    CHECK(happened && SUCCEEDED(hr) && gone && same_states && launcher->said(reason), "panic %u in %s: the game goes on, the map is off, chat says why",
+          kind, NAMES[entry]);
+    CHECK(soon([] { return threads() == 0; }), "  its thread ends");
+    hr = reset(1024, 768);
+    HRESULT again = reset(800, 600);
+    CHECK(SUCCEEDED(hr) && SUCCEEDED(again), "  nothing of ours is left on the device: reset gives %08lx", hr);
+    launcher->command("show");
+    CHECK(map_comes() && threads() == 1, "  \"show\" brings it back");
+    launcher->command("rotate");
+}
+
+static HRESULT(__stdcall* next)(IDirect3DDevice8*, const RECT*, const RECT*, HWND, const RGNDATA*);
+static int seen = 0;
+static HRESULT __stdcall foreign(IDirect3DDevice8* d, const RECT* a, const RECT* b, HWND w, const RGNDATA* r) { ++seen; return next(d, a, b, w, r); }
+
+static void test_unload() {
+    next = (decltype(next))front_table[15]; // another addon hooks Present after us
+    front_table[15] = (void*)foreign;
+    launcher->unload();
+    CHECK(map_gone(5) && seen == 5, "unloaded under somebody else's hook: the game goes on");
+    CHECK(GetModuleHandleA("remapster2.dll") != nullptr, "the DLL stays");
+    CHECK(soon([] { return threads() == 0; }), "its thread ends");
+    HRESULT hr = reset(1024, 768);
+    CHECK(SUCCEEDED(hr), "nothing of ours is left on the device: reset gives %08lx", hr);
+    load();
+    CHECK(map_comes(), "loaded again");
+    for (int i = 0; i < 20; ++i) { // at any moment of the start, most of them while tiles are drawn
+        for (int n = 0; n < i; ++n) frame();
+        launcher->unload();
+        if (i % 2) frame();
+        load();
+    }
+    CHECK(map_comes() && soon([] { return threads() == 1; }), "20 more unloads and loads, and one thread is left");
+    launcher->unload();
+    frame();
+    hr = reset(800, 600);
+    CHECK(SUCCEEDED(hr) && map_gone(), "unloaded");
+    load();
+    CHECK(map_comes(), "loaded");
+}
+
+static void test_memory() {
+    launcher->chat.clear();
+    std::vector<void*> taken;
+    while (void* p = VirtualAlloc(nullptr, 32 << 20, MEM_RESERVE, PAGE_NOACCESS)) taken.push_back(p);
+    HRESULT hr = reset(1024, 768); // so that it needs every tile again
+    for (int i = 0; i < 30; ++i) frame(), Sleep(5);
+    CHECK(SUCCEEDED(hr) && !map_there() && launcher->said("short of memory"), "no room for tiles: none are drawn, and chat says so");
+    for (void* p : taken) VirtualFree(p, 0, MEM_RELEASE);
+    CHECK(map_comes(), "they come when there is room");
+}
+
+int main(int argc, char** argv) {
+    WNDCLASSA wc{};
+    wc.lpfnWndProc = DefWindowProcA;
+    wc.lpszClassName = "standin";
+    RegisterClassA(&wc);
+    window = CreateWindowA("standin", "standin", WS_OVERLAPPEDWINDOW | WS_VISIBLE, 0, 0, 1000, 700, nullptr, nullptr, nullptr, nullptr);
+    IDirect3D8* d3d = Direct3DCreate8(D3D_SDK_VERSION);
+    D3DDISPLAYMODE mode;
+    d3d->GetAdapterDisplayMode(0, &mode);
+    pp.BackBufferWidth = 800, pp.BackBufferHeight = 600, pp.BackBufferFormat = mode.Format, pp.BackBufferCount = 1;
+    pp.SwapEffect = D3DSWAPEFFECT_COPY, pp.hDeviceWindow = window, pp.Windowed = TRUE;
+    pp.EnableAutoDepthStencil = TRUE, pp.AutoDepthStencilFormat = D3DFMT_D24S8;
+    HRESULT hr = d3d->CreateDevice(0, D3DDEVTYPE_HAL, window, D3DCREATE_HARDWARE_VERTEXPROCESSING, &pp, &real);
+    if (FAILED(hr)) { printf("FAIL  no device: %08lx\n", hr); return 1; }
+    make_front();
+    make(true);
+    HMODULE game = LoadLibraryA("FFXiMain.dll");
+    auto set_device = (void (*)(void*))GetProcAddress(game, "set_device");
+    ((void* (*)(int))GetProcAddress(game, "set_map"))(1);
+
+    const bool windower = argc > 1 && !strcmp(argv[1], "windower");
+    if (windower) {
+        launcher = new Windower;
+        load();
+        CHECK(map_gone(), "no device yet: nothing happens");
+        set_device(dev);
+    } else {
+        auto* a = new Ashita_;
+        a->wrap();
+        launcher = a;
+        load();
+    }
+
+    test_picture();
+    test_state();
+    test_mouse();
+    test_quiet_frames();
+    test_resets();
+    CHECK(same_states, "the device's states are as before after every draw");
+    test_damaged_lists();
+    test_memory();
+    for (int entry = Load; entry <= Tiles; ++entry) for (UINT kind = 0; kind < 3; ++kind) test_panic(Entry(entry), kind);
+    test_unload();
+    for (int i = 0; i < 400; ++i) frame();
+    launcher->chat.clear();
+    launcher->command("stats");
+    frame(), frame();
+    CHECK(launcher->chat.size() == 2, "stats");
+    for (auto& line : launcher->chat) printf("      %s\n", line.c_str());
+    printf("%d failures\n", failures);
+    fflush(stdout);
+    TerminateProcess(GetCurrentProcess(), failures != 0); // as the game: no unloading of what is pinned
+}

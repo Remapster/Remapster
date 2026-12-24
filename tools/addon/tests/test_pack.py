@@ -1,0 +1,87 @@
+"""The files of the pack, from a map composed by hand."""
+import hashlib
+import json
+import os
+import tempfile
+import unittest
+
+import zstandard
+
+from tools.addon import pack
+from tools.addon.rules import Stop
+from tools.addon.tests.test_rules import Repo, floor, label, mark, square
+
+SVG = '<svg xmlns="http://www.w3.org/2000/svg" data-format="1"/>\n'
+
+
+def text(i, cls='rm-mt-exit'):
+    return {'id': i, 'class': cls, 'anchor': 'middle', 'rotate': 0.0, 'opacity': 1.0, 'on_tint': False, 'style': {}, 'lines': []}
+
+
+class Pack(unittest.TestCase):
+    def setUp(self):
+        self.repo = Repo(self)
+        self.repo.old(7, floor(mark('zone', 400, 400, 8), mark('inn', 40, 81)))
+        self.repo.zone(7, m1=1, m2={'part_of': '7/1'}, m3=None)
+        self.repo.zone(9, m1={'same_as': '7/1'})
+        self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4), labels=[label('exit', 440, 400, 8)])
+        self.compose([text('agent:exit')])
+
+    def compose(self, labels, **more):
+        self.repo.put('composed/7-1.json', {'format': 1, 'map': '7/1', 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'labels': labels,
+                                            'leaders': [], **more})
+        with open(os.path.join(self.repo.root, 'composed/7-1.svg'), 'w', encoding='utf-8') as fh:
+            fh.write(SVG)
+
+    def build(self):
+        return pack.build(self.repo.atlas(), os.path.join(self.repo.root, 'composed'))
+
+    def test_the_files(self):
+        files = self.build()
+        self.assertEqual(sorted(files), ['7-1.json', '7-1.svg', 'index.json'])
+        one = {'file': '7-1', 'name': None, 'scale': 0.8, 'off_x': -3, 'off_y': 4}
+        self.assertEqual(json.loads(files['index.json']), {'format': 1, 'zones': {
+            '7': {'type': 'city', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'maps': {'1': one}}}})
+        self.assertEqual(json.loads(files['7-1.json']), {
+            'format': 1, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
+            'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None}],
+            'markers': [{'kind': 'inn', 'x': 10, 'y': 20.25}]})
+
+    def test_what_it_does_not_take(self):
+        for why, labels, more in (('has no priority', [text('exit', 'rm-mt-new')], {}), ('nothing says where', [text('exit.2')], {}),
+                                  ('another frame', [], {'off_x': 0}), ('not format 1', [], {'format': 2})):
+            self.compose(labels, **more)
+            with self.assertRaisesRegex(Stop, why):
+                self.build()
+
+    def test_an_exit_within_a_drawing_that_two_zones_show(self):
+        self.repo.old(7, floor(mark('map_a', 4, 4, 7, 1)))
+        with self.assertRaisesRegex(Stop, 'would leave zone 9'):
+            self.build()
+
+    def test_the_same_bytes_again(self):
+        with tempfile.TemporaryDirectory() as d:
+            out, got = os.path.join(d, 'pack'), []
+            for _ in range(2):
+                sizes = pack.write(self.build(), out)
+                got.append({n: self.read(out, n) for n in os.listdir(out)})
+            self.assertEqual(got[0], got[1])
+            sums = dict(reversed(line.split('  ')) for line in got[0].pop(pack.SUMS).decode().splitlines())
+            self.assertEqual(sums, {n: hashlib.sha256(b).hexdigest() for n, b in got[0].items()})
+            self.assertEqual(sizes, {n: len(b) for n, b in got[0].items()})
+            self.assertEqual(zstandard.decompress(got[0]['7-1.svg.zst']).decode(), SVG)
+            self.assertTrue(zstandard.get_frame_parameters(got[0]['7-1.svg.zst']).has_checksum)
+
+    def test_where_it_does_not_write(self):
+        with self.assertRaisesRegex(Stop, 'never committed'):
+            pack.write({}, os.path.join(pack.REPO, 'zones'))
+        with self.assertRaisesRegex(Stop, 'not a map pack: it has zones'):
+            os.rename(os.path.join(self.repo.root, 'zones'), os.path.join(self.repo.root, 'composed', 'zones'))
+            for n in ('7-1.svg', '7-1.json'):
+                os.remove(os.path.join(self.repo.root, 'composed', n))
+            pack.write({}, os.path.join(self.repo.root, 'composed'))
+
+    @staticmethod
+    def read(*path):
+        with open(os.path.join(*path), 'rb') as fh:
+            return fh.read()

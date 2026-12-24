@@ -4,7 +4,7 @@ Remapster shows better maps in Final Fantasy XI: a Windower 4 addon by Akaden wi
 
 | folder | what it is |
 |---|---|
-| [`addons/`](addons/) | Addons for Windower 4. `remapster/` is the map addon with its images and metadata; [`remapster_capture/`](addons/remapster_capture/README.md) records where NPCs stand. |
+| [`addons/`](addons/) | Addons for Windower 4. `remapster/` is the map addon with its images and metadata; [`remapster_capture/`](addons/remapster_capture/README.md) records where NPCs stand. [`remapster2/`](addons/remapster2/README.md) is the next map addon, for Windower 4 and Ashita v4, in development. |
 | [`assets/`](assets/README.md) | Stencils, the style's data, and example pictures. |
 | [`docs/`](docs/README.md) | Texts: mapgen's spec and installation, the measurements behind the style, the rules for icons and ornaments. |
 | [`tools/`](tools/) | Scripts. [`mapgen/`](tools/mapgen/README.md) makes maps, [`gatherers/`](tools/gatherers/README.md) places markers; `style/`, `icons/` and `ornaments/` hold the small ones. |

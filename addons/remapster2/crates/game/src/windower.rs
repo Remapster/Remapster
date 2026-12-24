@@ -1,0 +1,221 @@
+//! Windower 4: a Lua 5.1 module for `windower/remapster2.lua`. Windower tells an addon nothing about Direct3D, so the module
+//! hooks the game's device itself.
+//!
+//! Lua reports an error by a jump that skips our code. So only functions of its API are used that raise none for any argument.
+//! Those that make a table or a string can still fail when memory is out; they are called where a jump skips nothing: outside
+//! the guard, with nothing left to drop.
+use crate::{
+    addon,
+    chat::{self, Line},
+    client,
+    guard::{Entry, run},
+    hooks,
+    parts::{Folders, MouseKind},
+    win,
+};
+use rm_core::state::{Snapshot, World};
+use std::{
+    ffi::{CStr, c_char, c_int, c_void},
+    mem::transmute,
+    sync::OnceLock,
+};
+
+type State = *mut c_void;
+type Function = unsafe extern "C" fn(State) -> c_int;
+
+/// The functions of Lua 5.1's C API that we use, with the signatures of its lua.h, from Windower's LuaCore.dll.
+macro_rules! lua_functions {
+    ($($name:ident: $t:ty,)*) => {
+        struct Lua { $($name: $t),* }
+        #[allow(clippy::missing_transmute_annotations, reason = "every type is in the list below")]
+        fn find_lua() -> Option<Lua> {
+            let get = |name: &str| win::export(c"LuaCore.dll", CStr::from_bytes_with_nul(name.as_bytes()).ok()?);
+            Some(Lua {
+                // SAFETY: LuaCore.dll exports the functions of Lua 5.1 under their own names.
+                $($name: unsafe { transmute::<_, $t>(get(concat!("lua_", stringify!($name), "\0"))?) }),*
+            })
+        }
+    };
+}
+lua_functions! {
+    createtable: unsafe extern "C" fn(State, c_int, c_int),
+    pushcclosure: unsafe extern "C" fn(State, Function, c_int),
+    setfield: unsafe extern "C" fn(State, c_int, *const c_char),
+    pushlstring: unsafe extern "C" fn(State, *const u8, usize),
+    pushboolean: unsafe extern "C" fn(State, c_int),
+    toboolean: unsafe extern "C" fn(State, c_int) -> c_int,
+    tonumber: unsafe extern "C" fn(State, c_int) -> f64,
+    tolstring: unsafe extern "C" fn(State, c_int, *mut usize) -> *const c_char,
+}
+
+static LUA: OnceLock<Option<Lua>> = OnceLock::new();
+
+/// The arguments and results of a call from Lua.
+struct Call(State, &'static Lua);
+
+impl Call {
+    /// # Safety
+    /// `l` is the state that Lua calls us with, used only during that call.
+    unsafe fn new(l: State) -> Option<Call> {
+        Some(Call(l, LUA.get()?.as_ref()?))
+    }
+
+    /// 0 when it is no number.
+    fn number(&self, i: c_int) -> f32 {
+        // SAFETY: the state is live, see `new`; the function takes any place and any value.
+        unsafe { (self.1.tonumber)(self.0, i) as f32 }
+    }
+
+    fn truth(&self, i: c_int) -> bool {
+        // SAFETY: as in `number`.
+        unsafe { (self.1.toboolean)(self.0, i) != 0 }
+    }
+
+    fn text(&self, i: c_int) -> String {
+        let mut length = 0;
+        // SAFETY: as in `number`. The bytes stay while the string is on Lua's stack, which is until we return.
+        let bytes = unsafe {
+            let p = (self.1.tolstring)(self.0, i, &mut length);
+            if p.is_null() { &[] } else { std::slice::from_raw_parts(p.cast::<u8>(), length) }
+        };
+        String::from_utf8_lossy(bytes).into_owned()
+    }
+
+    /// Returns one truth value to Lua.
+    fn answer(&self, value: bool) -> c_int {
+        // SAFETY: the state is live, and Lua keeps at least 20 free places on the stack for a C function.
+        unsafe { (self.1.pushboolean)(self.0, value.into()) };
+        1
+    }
+}
+
+/// `start()`: true when there is no need to call it again, false while the game has no device yet.
+unsafe extern "C" fn start(l: State) -> c_int {
+    let settled = run(Entry::Start, true, || {
+        let d = match client::device() {
+            Ok(None) => return false,
+            Ok(Some(d)) => d,
+            Err(why) => {
+                Line::Launcher.say(why);
+                return true;
+            }
+        };
+        // SAFETY: the game's own pointer to its device, which it keeps until it closes.
+        match unsafe { hooks::install(d, hooks::Set::All) } {
+            Ok(()) => addon::start(),
+            Err(why) => Line::Launcher.say(why),
+        }
+        true
+    });
+    // SAFETY: Lua's own state.
+    unsafe { Call::new(l) }.map_or(0, |c| c.answer(settled))
+}
+
+/// `state(visible, zone, map or -1, x, y, z, facing)`, in Windower's own numbers.
+unsafe extern "C" fn state(l: State) -> c_int {
+    run(Entry::State, (), || {
+        // SAFETY: Lua's own state.
+        let Some(c) = (unsafe { Call::new(l) }) else { return };
+        let map = c.number(3);
+        // Windower's x is east, its y north, and its z grows downward. Facing 0 is east and grows clockwise.
+        let at = World { east: c.number(4), north: c.number(5), height: -c.number(6) };
+        let heading = c.number(7) + std::f32::consts::FRAC_PI_2;
+        let known = [at.east, at.north, at.height, heading].iter().all(|n| n.is_finite());
+        addon::state(Snapshot {
+            visible: c.truth(1) && known,
+            zone: c.number(2) as u16,
+            map: (0.0..=255.0).contains(&map).then_some(map as u8),
+            at,
+            heading,
+            ..Default::default()
+        });
+    });
+    0
+}
+
+/// `mouse(kind, x, y, delta)`: Windower's event, but x and y as parts of the interface's width and height. True when the game
+/// must not get it.
+unsafe extern "C" fn mouse(l: State) -> c_int {
+    let used = run(Entry::Mouse, false, || {
+        // SAFETY: Lua's own state.
+        let Some(c) = (unsafe { Call::new(l) }) else { return false };
+        let kind = match c.number(1) as i32 {
+            0 => MouseKind::Move,
+            1 => MouseKind::LeftDown,
+            2 => MouseKind::LeftUp,
+            10 => MouseKind::Wheel(c.number(4) as i32),
+            _ => MouseKind::Other,
+        };
+        addon::mouse([c.number(2), c.number(3)], kind)
+    });
+    // SAFETY: Lua's own state.
+    unsafe { Call::new(l) }.map_or(0, |c| c.answer(used))
+}
+
+/// `command(line)`
+unsafe extern "C" fn command(l: State) -> c_int {
+    run(Entry::Command, (), || {
+        // SAFETY: Lua's own state.
+        if let Some(c) = unsafe { Call::new(l) } {
+            addon::command(&c.text(1));
+        }
+    });
+    0
+}
+
+/// `line()`: the next line for chat, or nothing.
+unsafe extern "C" fn line(l: State) -> c_int {
+    let mut text = [0u8; 1000];
+    let length = run(Entry::Chat, None, || {
+        let line = chat::next()?;
+        let length = line.len().min(text.len());
+        text[..length].copy_from_slice(&line.as_bytes()[..length]);
+        Some(length)
+    });
+    // SAFETY: Lua's own state.
+    let (Some(c), Some(length)) = (unsafe { Call::new(l) }, length) else { return 0 };
+    // SAFETY: Lua copies `length` bytes, which are there. If it is out of memory it jumps out of here, and nothing here needs
+    // a drop.
+    unsafe { (c.1.pushlstring)(l, text.as_ptr(), length) };
+    1
+}
+
+/// `stop()`, when the addon unloads. Switches off and nothing more: this is Windower's Lua thread, and the drawing thread may be
+/// waiting for it, so waiting for the drawing thread would freeze the game.
+unsafe extern "C" fn stop(_: State) -> c_int {
+    run(Entry::Stop, (), addon::turn_off);
+    0
+}
+
+/// Lua loads the module here, and once more after every reload of the addon: the DLL stays.
+#[unsafe(no_mangle)]
+extern "C" fn luaopen_remapster2(l: State) -> c_int {
+    let ready = run(Entry::Load, false, || {
+        let folder = win::own_folder().unwrap_or_default();
+        addon::load(Folders { maps: folder.join("maps"), data: folder.join("data") });
+        LUA.get_or_init(find_lua).is_some()
+    });
+    // SAFETY: Lua's own state.
+    let (true, Some(c)) = (ready, unsafe { Call::new(l) }) else { return 0 };
+    let functions: [(&CStr, Function); 6] = [
+        (c"start", start),
+        (c"state", state),
+        (c"mouse", mouse),
+        (c"command", command),
+        (c"line", line),
+        (c"stop", stop),
+    ];
+    const VERSION: &str = env!("CARGO_PKG_VERSION");
+    // SAFETY: the state is live, there is room on its stack, and each `setfield` finds the new table right below the value.
+    // Running out of memory jumps out of here, and nothing here needs a drop.
+    unsafe {
+        (c.1.createtable)(l, 0, functions.len() as c_int + 1);
+        for (name, f) in functions {
+            (c.1.pushcclosure)(l, f, 0);
+            (c.1.setfield)(l, -2, name.as_ptr());
+        }
+        (c.1.pushlstring)(l, VERSION.as_ptr(), VERSION.len());
+        (c.1.setfield)(l, -2, c"version".as_ptr());
+    }
+    1
+}

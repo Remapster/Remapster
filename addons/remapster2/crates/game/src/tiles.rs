@@ -1,0 +1,75 @@
+//! The tile thread: files, unpacking and drawing maps, at the lowest priority, so that the game never notices.
+use crate::{
+    addon,
+    addon::Shared,
+    chat::Line,
+    guard,
+    parts::{Folders, Worker},
+    win,
+};
+use rm_core::{
+    swap::{Receiver, Sender},
+    work::{Done, Wanted},
+};
+use std::{sync::Arc, time::Duration};
+
+/// One piece of work may need this much memory in one block. A game that is this short of it gets no new tiles.
+const ROOM: usize = 32 << 20;
+/// While there is nothing to do. Nobody wakes this thread, so that nobody can get stuck waking it.
+const REST: Duration = Duration::from_millis(15);
+
+pub struct Ends {
+    pub shared: Arc<Shared>,
+    pub done: Sender<Done>,
+    pub spare: Receiver<Vec<u8>>,
+}
+
+/// Starts the thread for one session. It ends by itself after the session; nobody waits for it.
+pub fn start(session: u32, folders: Folders, ends: Ends) -> Result<(), String> {
+    std::thread::Builder::new()
+        .name("remapster2 tiles".into())
+        .stack_size(4 << 20) // SVG groups are drawn one inside the other
+        .spawn(move || {
+            #[cfg(feature = "standin")]
+            let _count = crate::standin::CountThread::new();
+            win::lowest_priority();
+            if let Err(why) = guard::caught(guard::Entry::Tiles, || work(session, folders, ends))
+                && addon::end(session)
+            {
+                Line::Tiles.say(why);
+            }
+        })
+        .map(drop)
+        .map_err(|e| format!("The map could not start its thread: {e}"))
+}
+
+fn work(session: u32, folders: Folders, mut ends: Ends) {
+    let mut worker = Worker::new(folders); // here, as it reads files
+    let (mut wanted, mut seen, mut short) = (Wanted::default(), 0, false);
+    while addon::is_live(session) {
+        #[cfg(feature = "standin")]
+        crate::standin::panic_if_asked(guard::Entry::Tiles);
+        if !win::has_free_block(ROOM) {
+            if !short {
+                Line::Tiles.say("The game is short of memory: the map draws no new tiles until some is free.");
+            }
+            short = true;
+            std::thread::sleep(REST);
+            continue;
+        }
+        short = false;
+        ends.shared.wanted.take(&mut seen, &mut wanted);
+        let Some(mut done) = worker.step(&wanted, &mut || ends.spare.receive().unwrap_or_default()) else {
+            while ends.spare.receive().is_some() {} // a rest is long: the game can use this memory better
+            std::thread::sleep(REST);
+            continue;
+        };
+        while let Err(back) = ends.done.send(done) {
+            if !addon::is_live(session) {
+                return;
+            }
+            done = back;
+            std::thread::sleep(REST);
+        }
+    }
+}

@@ -1,0 +1,13 @@
+[package]
+name = "rm-preview"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rm-core.workspace = true
+rm-raster.workspace = true
+png.workspace = true
+
+[lints]
+workspace = true

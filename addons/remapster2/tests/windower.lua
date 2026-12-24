@@ -1,0 +1,112 @@
+-- Runs windower/remapster2.lua with a made-up Windower and DLL: `lua5.1 tests/windower.lua`, from addons/remapster2.
+local events, chat, calls, handlers = {}, {}, {}, {}
+local game = {
+    info = { logged_in = true, zone = 245 },
+    me = { x = 1, y = 2, z = -3, facing = 0.5, status = 0 },
+    map = 1,
+}
+local lines, start_answers, used = {}, { false, true }, false
+
+local function record(name, answer)
+    handlers[name] = function(...)
+        calls[#calls + 1] = { name, ... }
+        return answer and answer()
+    end
+end
+record('start', function() return table.remove(start_answers, 1) end)
+record('state')
+record('mouse', function() return used end)
+record('command')
+record('stop')
+handlers.line = function() return table.remove(lines, 1) end
+
+local clock = 100
+local environment = setmetatable({
+    _addon = {},
+    os = { clock = function() return clock end },
+    package = { loadlib = function(path, name)
+        assert(path == 'C:/w/addons/remapster2/remapster2.dll' and name == 'luaopen_remapster2')
+        return function() return handlers end
+    end },
+    windower = {
+        addon_path = 'C:/w/addons/remapster2/',
+        add_to_chat = function(_, line) chat[#chat + 1] = line end,
+        register_event = function(name, f) events[name] = f end,
+        get_windower_settings = function() return { ui_x_res = 1280, ui_y_res = 720, x_res = 1920, y_res = 1080 } end,
+        ffxi = {
+            get_info = function() return game.info end,
+            get_mob_by_target = function(who) assert(who == 'me') return game.me end,
+            get_map_data = function() return game.map end,
+        },
+    },
+}, { __index = _G })
+
+local function load_addon()
+    events, chat, calls = {}, {}, {}
+    setfenv(assert(loadfile('windower/remapster2.lua')), environment)()
+end
+local function same(got, want)
+    local function text(t) local s = {} for i = 1, #t do s[i] = tostring(t[i]) end return table.concat(s, ' ') end
+    if text(got) ~= text(want) then error(('got "%s", want "%s"'):format(text(got), text(want)), 2) end
+end
+local function frame()
+    calls = {}
+    events.prerender()
+    return calls[#calls]
+end
+
+-- An old DLL that is still loaded: the addon says so and does nothing.
+handlers.version = '0.0.9'
+load_addon()
+assert(#chat == 1 and chat[1]:find('Restart the game') and next(events) == nil)
+
+handlers.version = environment._addon.version
+load_addon()
+assert(#chat == 0)
+
+-- Starts again only after a second, and never once it worked.
+frame()
+same(calls[1], { 'start' })
+frame()
+same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5 })
+clock = clock + 1.1
+frame()
+same(calls[1], { 'start' })
+clock = clock + 60
+assert(#(frame() and calls) == 1)
+
+-- What hides the map.
+local hidden = { 'state', false }
+game.me.status = 4
+same({ frame()[2] }, { false })
+game.me.status = 0
+events['incoming chunk'](0x00B)
+same(frame(), hidden)
+events['incoming chunk'](0x00A)
+same({ frame()[2] }, { true })
+game.info.logged_in = false
+same(frame(), hidden)
+game.info.logged_in = true
+local me = game.me
+game.me = nil
+same(frame(), hidden)
+game.me, game.map = me, nil
+same({ frame()[4] }, { -1 })
+
+-- The mouse: parts of the interface's size, and only what the DLL used is kept from the game.
+calls = {}
+assert(events.mouse(1, 640, 180, 0, false) == nil)
+same(calls[1], { 'mouse', 1, 0.5, 0.25, 0 })
+used = true
+assert(events.mouse(2, 0, 0, 0, true) == true, 'a release has to arrive also when somebody blocked it')
+calls = {}
+assert(events.mouse(1, 0, 0, 0, true) == nil and #calls == 0)
+
+lines = { 'one', 'two' }
+frame()
+same(chat, { '[Remapster] one', '[Remapster] two' })
+events['addon command']('stats', 'x')
+same(calls[#calls], { 'command', 'stats x' })
+events.unload()
+same(calls[#calls], { 'stop' })
+print('windower.lua: ok')

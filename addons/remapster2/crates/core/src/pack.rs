@@ -1,0 +1,126 @@
+//! The map pack, as `tools/addon/pack.py` writes it.
+//!
+//! ```text
+//! maps/index.json.zst     Index
+//! maps/245-0.svg.zst      the map, from `mg compose-addon`
+//! maps/245-0.json.zst     MapData
+//! maps/SHA256SUMS
+//! ```
+//! Every file is one zstd frame with its checksum, so a damaged file is found when it is unpacked.
+//! Map places are map units: 0 to 512 across the map, x right, y down.
+use serde::Deserialize;
+use std::collections::BTreeMap;
+
+pub const FORMAT: u32 = 1;
+/// The width and height of a map in map units.
+pub const UNITS: f32 = 512.0;
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+pub struct Index {
+    pub format: u32,
+    pub zones: BTreeMap<u16, Zone>,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Zone {
+    /// city, world, dungeon or battlefield.
+    #[serde(rename = "type")]
+    pub kind: String,
+    /// By the game's number of the map. Only maps that can be drawn are here.
+    pub maps: BTreeMap<u8, Map>,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Map {
+    /// The files' name without its ending, such as `245-0`. Maps that look the same share one.
+    pub file: String,
+    /// `None`: shown as "Map 3".
+    pub name: Option<String>,
+    /// u = scale * east - off_x, v = -scale * north - off_y.
+    pub scale: f32,
+    pub off_x: f32,
+    pub off_y: f32,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+pub struct MapData {
+    pub format: u32,
+    pub labels: Vec<Label>,
+    pub leaders: Vec<Leader>,
+    pub exits: Vec<Exit>,
+    pub markers: Vec<Marker>,
+}
+
+/// As `mg compose-addon` writes it.
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Label {
+    pub id: String,
+    pub class: String,
+    /// SVG's text-anchor: start, middle or end.
+    pub anchor: String,
+    /// Degrees, about the first line's place.
+    pub rotate: f32,
+    pub opacity: f32,
+    pub on_tint: bool,
+    pub style: BTreeMap<String, String>,
+    pub lines: Vec<Line>,
+    /// The higher one stays when two overlap.
+    pub priority: u8,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Line {
+    pub text: String,
+    pub x: f32,
+    pub y: f32,
+    #[serde(rename = "font-size")]
+    pub font_size: Option<String>,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Leader {
+    pub label: String,
+    pub points: Vec<[f32; 2]>,
+    pub colour: String,
+    pub opacity: f32,
+    pub width: f32,
+    pub start: Option<LeaderStart>,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct LeaderStart {
+    pub r: Option<f32>,
+    pub points: Option<Vec<[f32; 2]>>,
+    pub colour: String,
+    pub opacity: f32,
+    pub width: Option<f32>,
+}
+
+/// A way to another map.
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Exit {
+    /// The label that stands for it, when it has one.
+    pub label: Option<String>,
+    /// Its icon, a kind as in `Marker`, when no label stands for it: a home point, a lift, a cavernous maw.
+    pub kind: Option<String>,
+    pub x: f32,
+    pub y: f32,
+    pub zone: u16,
+    /// `None`: not known which map of the zone it leads to.
+    pub map: Option<u8>,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Marker {
+    /// A kind of `addons/remapster/metadata/markers`, such as `homepoint_1`.
+    pub kind: String,
+    pub x: f32,
+    pub y: f32,
+}
+
+impl Map {
+    /// Map units of a place in the world.
+    pub fn units(&self, at: crate::state::World) -> [f32; 2] {
+        [self.scale * at.east - self.off_x, -self.scale * at.north - self.off_y]
+    }
+}
