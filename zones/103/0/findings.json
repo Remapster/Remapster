@@ -88,6 +88,80 @@
     "K-15": "coast runs to the map's edge as on the game map, thin straight pieces (raised on I-10)"
    },
    "summary": "The map shows the whole zone clearly: the dunes, the west beach, the tunnels and all four exits are at their true places and every way can be reached. Two things need work by the cartographer: the fence that all but closes the way to Selbina, and the long sea coast, which is drawn with the thin edge meant for ponds. The rest are small blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T00:21Z",
+   "reviewed": {
+    "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
+    "drawing.svg": "7c3ac23f9fb26bb008cd2c7203dd279f25d2594b",
+    "labels.json": "aaa123408ee58e06520f08ac296a7385e1a4b364",
+    "map.svg": "4650f819057ab03150c0c6617fc739134ef049cc"
+   },
+   "coverage": {
+    "C-6": "unchanged tunnel and mouth, clean",
+    "C-7": "covered way to the west beach open at its mouth, clean",
+    "D-6": "seam in the height tone still there (F002); palms moved, see F001",
+    "D-7": "cliff block, rocks and arcs unchanged, palms clear of them, clean",
+    "E-6": "palm-nw-3 now stands free of the cliff (F001), clean",
+    "E-7": "rocks, walls and the slope line unchanged, palm crown clear of them, clean",
+    "D-8": "cliff, rocks and the Gustav Tunnel label unchanged, clean",
+    "E-8": "ledge and its open end unchanged, clean",
+    "F-7": "palm-north-1 stands clear of the cliff (F001), its foot meets a frond of its neighbour, fine in a group; ledge clean",
+    "F-8": "palm pair, ledge and peninsula wall unchanged, clean",
+    "G-7": "cliff, rock and leader unchanged, clean",
+    "H-7": "outpost house, watchtower, leader and road unchanged and right, clean",
+    "G-8": "road leads into the now open way to Selbina (F003), ledge clean",
+    "H-8": "palms, slope line and ledge unchanged, clean",
+    "I-7": "ledge, palms and road unchanged, clean",
+    "J-7": "road and walls unchanged, clean",
+    "I-8": "ledges, slope line and road loop unchanged, clean",
+    "J-8": "unchanged; the lowest palm stands just above the wall, readable, clean",
+    "K-7": "road end, walls and rock unchanged, clean",
+    "K-8": "walls and road unchanged, clean",
+    "E-9": "shore, blind tunnel and cliffs unchanged, clean",
+    "F-9": "shore meets the peninsula cliff, unchanged, clean",
+    "E-10": "the coast now goes on from the cliff as one strong uneven line (F005), clean",
+    "F-10": "sea and peninsula cliff unchanged, clean",
+    "G-9": "way to Selbina open from cliff to cliff (F003); arrow and name clear of the way (F004); the letters end about 9 px above the grid line, so the flag of labels is fine",
+    "H-9": "end of the name about 7 px off the cliff, wreck and shore unchanged, clean",
+    "G-10": "south side of the peninsula is now the same strong line as the cliffs (F005), clean",
+    "H-10": "cliff unchanged, clean",
+    "I-9": "Siren Sands, shore and blind tunnel unchanged, clean",
+    "J-9": "cliff line unchanged, clean",
+    "I-10": "coast goes on from the cliff in the same line and follows the game map (F005), clean",
+    "J-10": "coast uneven and strong now, at the game map's place (F005), clean",
+    "K-9": "rocks, bend and tunnel mouth unchanged, clean",
+    "L-9": "tunnel mouth, rock and road unchanged, clean",
+    "K-10": "coast in the natural line now, follows the game map (F005); tunnel loop clean",
+    "L-10": "east tip of the sea rounded and uneven (F005), walls unchanged, clean",
+    "M-9": "walls unchanged, clean",
+    "M-10": "walls and road unchanged, clean",
+    "D-10": "end of the coast uneven now (F005), clean",
+    "C-11": "coast in the natural line with the game map's small peak (F005), clean",
+    "D-11": "coast natural and in place (F005), clean",
+    "I-11": "headland natural and as on the game map (F005), clean",
+    "J-11": "headland and bay as on the game map (F005), clean",
+    "L-11": "coast natural and closer to the game map (F005); exit to Konschtat Highlands unchanged, clean",
+    "M-11": "exit open, way past it and arrow unchanged, clean",
+    "A-11": "coast thins out towards the west edge where the sea fades (F005), clean",
+    "B-11": "coast natural and in place (F005), clean",
+    "A-12": "sea fades to the west edge, clean",
+    "B-12": "open sea; the game map's lines are its compass, not built yet",
+    "K-11": "coast has the game map's small bays now (F005), clean",
+    "J-12": "coast natural, bends as on the game map (F005), clean",
+    "K-12": "coast natural and in place (F005), clean",
+    "A-14": "right to leave out: a crack in the game map's paper and the tip of its compass (P-01), no place",
+    "B-14": "right to leave out: the game map's compass, not built yet (P-01); open sea here",
+    "I-13": "coast natural and in place (F005), clean",
+    "J-13": "coast natural and in place (F005), clean",
+    "I-14": "headland and bay as on the game map (F005), clean",
+    "J-14": "small bends of the game map are there now (F005), clean",
+    "J-15": "coast natural, sea fades to the south (F005), clean",
+    "K-15": "coast runs to the map's edge in the natural line (F005), clean"
+   },
+   "summary": "The map is in good order: every way and all four exits are open and readable, the way to Selbina is plainly open, and the sea has one natural coast line from the cliffs to the edges of the map. Only a faint seam in the height tone in D-6 is left, which is for compose."
   }
  ],
  "findings": [
@@ -107,7 +181,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "two palms touch the cliff line",
@@ -133,6 +207,13 @@
       "palm-north-1",
       "palm-north-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "palm-nw-3 and palm-north-1 stand clear of the cliff line, and the palms moved with them touch no wall."
     }
    ]
   },
@@ -160,6 +241,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The crisp upright edge between two height tones is still there, from about 564,761 to 558,785; the moved palm covers only its lower end."
     }
    ]
   },
@@ -179,7 +267,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the fence reads as a wall that closes the way to Selbina",
@@ -202,6 +290,13 @@
       "wall-t76550",
       "wall-t0d752"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both fence lines are gone, and the way to Selbina is open from cliff to cliff, as on the game map."
     }
    ]
   },
@@ -220,7 +315,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the way past the exit runs into the S of Selbina",
@@ -242,6 +337,13 @@
      "changed": [
       "exit.zone_line:z2v4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts a few px from the end of the way and points on in its direction; there is paper between the way and the S. The letters end about 9 px above the grid line, so only the empty foot of the text box touches it."
     }
    ]
   },
@@ -262,7 +364,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the coast of the sea is drawn as a thin pond edge in straight pieces",
@@ -286,6 +388,13 @@
       "wall-129",
       "wall-130"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three coast lines have the natural line, join the cliffs without a break and follow the bays of the game map."
     }
    ]
   }
