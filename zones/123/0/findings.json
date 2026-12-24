@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "123/0",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -60,6 +60,64 @@
     "I-12": "way out of the maze part north open, trees as on the game map; clean"
    },
    "summary": "The ways, exits, covered ways, walls and names are right, and a player who knows the game map finds their way at once. Missing are the terrace south of Gemini Falls, a cave behind the cliff at the outpost valley, and the lines round the open holes over the tunnels. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T00:45Z",
+   "reviewed": {
+    "decor.svg": "881eb16dbe03661dc1c899066baea08cb7ccb900",
+    "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+    "labels.json": "df2dbc927efbc6904218e93107675e6dec2ff1a4",
+    "map.svg": "2b2b9ef3df7d8f3394e56106c6cb0fce68ca5a03"
+   },
+   "coverage": {
+    "F-5": "trees and the lighter end of the unreached covered way unchanged; clean",
+    "G-5": "Kazham exit open, way past fades out; clean",
+    "G-6": "valley walls whole, unreached way stops at the shut gate; clean",
+    "I-5": "covered way leaves the clearing open, trees clear; clean",
+    "J-5": "dead end closed, foot of the mountain tapers; clean",
+    "I-6": "clearing whole, both mouths open; reach's tiny island is a sliver nobody sees",
+    "H-6": "ledge-22 rings the hole over the tunnel, the dashed sides run on as before; clean",
+    "G-7": "south mouth and covered way open, walls join; clean",
+    "H-7": "ledge-23 and ledge-24 ring the two holes, each apart from the other, covered ways open; clean",
+    "K-6": "both covered ways north of the falls as before; clean",
+    "J-7": "west mouth, ledge-21 and small pool right; clean",
+    "K-7": "the big pool has its thin edge all round, river beyond the wall separate, four mouths still open; clean",
+    "E-7": "maze part whole, covered way open; clean",
+    "F-7": "dead ends closed, palm clear of them; clean",
+    "E-8": "ledge-25 rings the hole over the tunnel, valley mouth open; clean",
+    "F-8": "covered way joins both maze parts, trees and palms as before; clean",
+    "I-7": "basin, bridge and way to Gemini Falls unchanged; the opening reach misses was seen in 3D in r0; clean",
+    "I-8": "both ways to Yhoator Jungle open; clean",
+    "J-8": "the wrapped label stands clear of walls and trees, both arrows point at it; clean",
+    "L-7": "river fades east, covered way beside it whole; clean",
+    "K-8": "terrace right, wall-46 stands between it and the valley, but the valley has no shadow at the foot of that drop",
+    "L-8": "east half of the terrace, pool and mouth right; clean",
+    "D-8": "trees and valley corner as before; clean",
+    "D-9": "west wall and the tunnel behind it as before; clean",
+    "E-9": "ledge-26 to ledge-30 ring the five holes, each apart, the tunnels' dashes still read as ways; clean",
+    "G-8": "maze, trunks and basin with its open north side as in the data; clean",
+    "H-8": "unreached maze corner lighter, trunks and ways right; clean",
+    "G-9": "maze ways and bridge right, the free end of ledge-4 is where the ground slopes down; clean",
+    "H-9": "gully, trunks and covered ways right; clean",
+    "F-9": "trunk wall-179 closes the basin's west rim, both ledges end on it, covered way comes out beside it; clean",
+    "E-10": "covered way and river's end as before; clean",
+    "F-10": "ledge-19, ramp and tunnel right, loose ends of wall-157 and wall-158 are the tunnel's mouth; clean",
+    "G-10": "maze's south end and covered ways open; clean",
+    "H-10": "covered way to the outpost valley whole; clean",
+    "G-11": "cave drawn as a light dashed way with its mouth at ledge-20, seven holes ringed; the islands reach names there are only the ground between the cave's dashes, so nothing is shut",
+    "H-11": "tunnel under wall-37 and maze part right; clean",
+    "I-10": "covered way and way past the exit open, trees clear; clean",
+    "I-11": "both ways out of the maze part open; clean",
+    "E-11": "river and covered way side by side, no crossing; clean",
+    "F-11": "both western pools have their edge all round; the leader of Hidden Valley ends on the valley's floor, crosses only wall-33 and stands clear of the trees' crowns; clean",
+    "E-12": "new trees in a group below the covered loop, clear of its dashes; clean",
+    "F-12": "two trees fill the room between the ways, dead end closed; clean",
+    "H-12": "maze's south part and the way into it right; clean",
+    "I-12": "way out north open, trees clear; clean"
+   },
+   "summary": "All six findings of the last review are fixed: the holes, the cave, the terrace, the trunk, the pools' edges and the wood south of Hidden Valley. The map shows its ways and exits clearly and matches the game map. One blemish is left, for compose: the cliff below the new terrace has no shadow at its foot."
   }
  ],
  "findings": [
@@ -79,7 +137,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Open holes in the ground over the tunnels have no line",
@@ -116,6 +174,13 @@
       "ledge-36",
       "ledge-37"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all 16 holes have a small closed ledge on their edge, ledge-22 to ledge-37, and the tunnels' dashes run on beside them"
     }
    ]
   },
@@ -137,7 +202,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The big pool at Gemini Falls has no edge along its north side",
@@ -166,6 +231,13 @@
       "water.hidden-north-stream",
       "water.hidden-north-stream.edge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the thin edge now runs all round the pool at Gemini Falls and the northern pool at Hidden Valley"
     }
    ]
   },
@@ -184,7 +256,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The terrace south of Gemini Falls is not drawn",
@@ -207,6 +279,13 @@
       "wall-180",
       "floor-72"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the terrace is there, lighter as a part nobody reaches, and its outline fits the heights and the game map; wall-46 stays full"
     }
    ]
   },
@@ -226,7 +305,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The trunk at the west end of the G-8 basin is not drawn",
@@ -250,6 +329,13 @@
       "ledge-1",
       "ledge-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-179 rings the trunk and both ledges end on it, so the rim is closed"
     }
    ]
   },
@@ -265,7 +351,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cave behind the cliff at the outpost valley shows in neither trim",
@@ -284,6 +370,13 @@
      "by": "surveyor",
      "reply": "fixed",
      "text": "You are right, r0 missed it. The tunnels trim now takes off the open ground and the cave's roof in two small boxes, so the whole cave shows, from its mouth in the ledge at (852, 1388) px to its south end at (884, 1424) px. The surface trim keeps the ground whole there. The cover still passes. The straight edges of the boxes give a few false wall lines; handoff outpost-cave tells the cartographer. While there I found that my cut had also removed the terrace of F003 (the cartographer's finding): the surface trim now keeps it."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the tunnels trim shows the whole cave, and it is drawn as a light dashed way from ledge-20 to its south end"
     }
    ]
   },
@@ -303,7 +396,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The wood south of Hidden Valley is almost bare",
@@ -331,6 +424,43 @@
       "canopy-s6",
       "hidden-valley"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "six more trees stand there, clear of the ways and the leader; the covered ways leave no room for more"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "K-8/d2",
+   "box": [
+    1428,
+    992,
+    1488,
+    1016
+   ],
+   "ids": [
+    "wall-46"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "No shadow at the foot of the cliff below the new terrace",
+   "text": "Since the terrace south of Gemini Falls is drawn (floor-72), wall-46 between (1427, 1001) and (1486, 998) stands on a drop from about -4 to about -20. The valley floor at its foot has no shadow: at (1456, 1003) the ground is as light as in the middle of the valley, while the lower ground along ledge-21, a drop of the same height, is clearly darker. By H-06 the shadow lies on the lower ground, here north of wall-46, at full strength. Heights for both sides are in the surface trim. Also in: L-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

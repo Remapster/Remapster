@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -83,8 +83,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "881eb16dbe03661dc1c899066baea08cb7ccb900",
+      "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+      "labels.json": "df2dbc927efbc6904218e93107675e6dec2ff1a4",
+      "map.svg": "2b2b9ef3df7d8f3394e56106c6cb0fce68ca5a03"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "K-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "No shadow at the foot of the cliff below the new terrace"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     },
+     "cartographer": {
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     },
+     "decorator": {
+      "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -97,6 +147,16 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 1 r0: open for the roles: 3 medium, 3 low, sent back from the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
