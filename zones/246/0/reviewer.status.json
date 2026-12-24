@@ -1,0 +1,84 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 6,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [
+    "surveyor:airship-decks",
+    "surveyor:terminal-rooms",
+    "cartographer:airship-decks",
+    "cartographer:terminal-rooms",
+    "decorator:terminal-counters"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "e4a359f49f4f4f01136ecc0e1d95e44cf92373ef",
+      "drawing.svg": "e4214037d8139dd90712fd3a286fe591a0898ff0",
+      "labels.json": "a05a068c8083e79bdb14e2926635260450311a11",
+      "map.svg": "ef2a024b77d7bd307b98533fa9388e5014e6185b"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F022",
+       "role": "decorator",
+       "cell": "J-8/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The Chocobo Stables leader leaves the room through its corner"
+      },
+      {
+       "id": "F023",
+       "role": "decorator",
+       "cell": "K-8/b1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The two gate towers at the east end of the bridge have no outer side"
+      },
+      {
+       "id": "F024",
+       "role": "cartographer",
+       "cell": "K-8/a4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The bridge's outer south line stops at the gate"
+      }
+     ],
+     "remarks": {
+      "cartographer:airship-decks": "7447dc4a9e7b",
+      "cartographer:terminal-rooms": "8f6389053ce1",
+      "decorator:terminal-counters": "672eb99d551b",
+      "surveyor:airship-decks": "7447dc4a9e7b",
+      "surveyor:terminal-rooms": "9ada59381711"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 6 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 6 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
