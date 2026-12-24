@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ed3f5ccaf27bb69e0712ba949991213b8a20da15",
+    "edges.geojson": "e6f35ef743cc4049e8933c6ae469b21fb5c1612c",
+    "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+    "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+    "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946",
+    "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cargo-leaders-cross-two",
+   "text": "The leaders of Cargo Rooms A and B cross two lines, the dock's west wall and the gallery's north edge, one more than N-11 allows. The game map leads both leaders the same way from the west. Both go through the rooms' north door openings and clear of the pillars. No route from the west crosses fewer lines.",
+   "applies_to": {
+    "box": [
+     685,
+     1010,
+     1130,
+     1165
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "water-extent",
+   "text": "The water covers the harbour the game map colours. It is drawn about 36 px past that area to the west and 74 px to the north, so that compose's fade ends near the game map's edge and the pier's north end still lies in water. It is not taken on to the edge of the map, as the game map shows no open sea there.",
+   "applies_to": {
+    "box": [
+     800,
+     310,
+     1254,
+     1034
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "agency-data-shape",
+   "text": "The agency's gold shape has the position and size of the building in the data (x 973 to 1044, y 723 to 800). The game map's is a little wider and less deep (about x 968 to 1050, y 723 to 787).",
+   "applies_to": {
+    "box": [
+     968,
+     718,
+     1052,
+     804
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "The small paper-coloured squares are the stone pillars that carry the hall's roof. The game map does not show them. They are drawn because nobody can walk there. The dock's south row is cut short at the gallery's edge.",
+   "applies_to": {
+    "box": [
+     936,
+     564,
+     1165,
+     1292
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "agency-strips-blocked",
+   "text": "The yard is reached through the agency only. Two barrels mark the blocked strip on its north side, a rope the one on its south side.",
+   "applies_to": {
+    "box": [
+     958,
+     714,
+     1024,
+     816
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cargo-ramp",
+   "text": "The slope from 4 to 8 yalms in each cargo room has no lines across it in the texture, so it is a ramp without stair lines. The two lines in each room are its edges, which the game map also shows.",
+   "applies_to": {
+    "box": [
+     1011,
+     1190,
+     1126,
+     1215
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ed3f5ccaf27bb69e0712ba949991213b8a20da15",
+    "edges.geojson": "e6f35ef743cc4049e8933c6ae469b21fb5c1612c",
+    "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+    "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+    "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946",
+    "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+   },
+   "outputs": {
+    "decor.svg": "00d18ab02fc304f11c5f4f254d3bba812a64aeae",
+    "labels.json": "68c81ce2f8539ee547fa8956fca3758ac1a44720"
+   }
+  }
+ ]
+}
