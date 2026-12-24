@@ -12,6 +12,7 @@ from unittest import mock
 
 from tools.mapgen import advance as A, artifacts as AF, cli, debrief as D, history as H, notes as N, ops, review as R
 from tools.mapgen import run as U, sandbox as S, session as SN, zonereview as Z
+from tools.mapgen.agent import ximap as X
 from tools.mapgen.tests import test_debrief as TD
 from tools.mapgen.tests import test_run as TR
 from tools.mapgen.tests import test_zonerun as TZ
@@ -309,6 +310,15 @@ class Taken(Files, TD.Base):
             'latin.txt': b'\xe9', 'pic.txt': 'data:image/png;base64,AA', '__pycache__/a.txt': 'x', '.hidden': 'x', 'empty.py': '',
             'wide.txt': 'wide'.encode('utf-16'), 'svg.py': f's = """{SVG}"""', 'mesh.obj': 'v 0 0 0'}), ['mine.txt', 'svg.py', 'wide.txt'])
         self.assertEqual(self.text('cartographer/wide.txt'), 'wide')
+
+    def test_not_the_full_texts_of_long_outputs(self):
+        """What a tool's shortened output leaves in scratch/full/ is mapgen's; a role's own folder further in is not."""
+        long = 'a line of an output\n' * 1000
+        shown = X.shorten(long, 'svgq-list', self.box, 'svgq list')
+        made = shown.split('All of it: scratch/')[1].split(' ')[0]
+        self.assertTrue(os.path.exists(os.path.join(self.box, 'scratch', made)))
+        self.assertEqual(self.of(**{made: long, 'full/svgq-list-0.txt': 'x', 'mine.py': 'x', 'own/full/a.txt': 'y'}),
+                         ['mine.py', 'own/full/a.txt'])
 
     def test_not_what_may_never_be_in_git(self):
         shutil.copy(os.path.join(TR.REPO, '.gitignore'), self.root)

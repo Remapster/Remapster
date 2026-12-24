@@ -796,16 +796,34 @@ class Sandbox(unittest.TestCase):
                 mock.patch.object(sandbox, 'changed_cells', return_value=['A-1', 'H-8']), \
                 mock.patch.object(sandbox, '_cells_py', side_effect=index):
             line, told, ok = sandbox._index_cells(self.b, self.folder, 1)
-        self.assertEqual((line, told, ok), ('cells listed', ['H-8'], True))
-        self.assertEqual(session.last_run(self.b, 'reviewer')['cells_changed'], ['H-8'])
+        self.assertEqual((line, told, ok), ('cells listed', ['H-8', 'H-9'], True))
+        run = session.last_run(self.b, 'reviewer')
+        self.assertEqual((run['cells_changed'], run['cells_near'], run['cells_all']), (['H-8', 'H-9'], ['H-9'], None))
+
+    def test_when_every_cell_counts_again(self):
+        """SPEC 27: nothing to compare with, another frame or another trim; not when the map is the same file."""
+        def why(**run):
+            session.update_run(self.b, 'reviewer', **{'changed_inputs': [], **run})
+            return sandbox.why_all(self.b, self.folder)
+        now = {'map.svg': {'sha': sandbox.sha(self.path('map.svg')), 'size': 1, 'blob': None}}
+        with mock.patch.object(session, 'load_manifest', return_value=now):
+            self.assertIsNone(why(base=0))                                 # previous/ has no map: it did not change
+        with mock.patch.object(session, 'load_manifest', return_value={'map.svg': {'sha': 'another'}}):
+            self.assertIn('is missing', why(base=0))
+            os.makedirs(self.path('previous'), exist_ok=True)
+            shutil.copy(self.path('map.svg'), self.path('previous', 'map.svg'))
+            self.assertIsNone(why(base=0, changed_inputs=['map.svg', 'drawing.svg', 'walls.svg']))
+            self.assertIn('the frame', why(base=0, changed_inputs=['frame.json', 'map.svg']))
+            self.assertIn('the trim', why(base=0, changed_inputs=['heightmap.street.webp']))
 
     def test_changed_cells(self):
         import numpy as np
         a = np.zeros((2048, 2048, 4), int)
         b = a.copy()
         b[64 + 128 * 3 + 5, 64 + 128 * 7 + 5] = [255, 0, 0, 255]           # one pixel in H-4
-        self.assertEqual(sandbox.cells_differing(a, b), ['G-3', 'H-3', 'I-3', 'G-4', 'H-4', 'I-4', 'G-5', 'H-5',
-                                                         'I-5'])
+        self.assertEqual(sandbox.cells_differing(a, b), ['H-4'])
+        self.assertEqual(sandbox.with_neighbours(['H-4']), ['G-3', 'H-3', 'I-3', 'G-4', 'H-4', 'I-4', 'G-5', 'H-5', 'I-5'])
+        self.assertEqual(sandbox.with_neighbours(['A-1', 'O-15']), ['A-1', 'B-1', 'A-2', 'B-2', 'N-14', 'O-14', 'N-15', 'O-15'])
         self.assertEqual(sandbox.cells_differing(a, a), [])
 
 
