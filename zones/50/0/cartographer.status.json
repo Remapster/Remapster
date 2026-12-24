@@ -1,0 +1,257 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9ae0c4809bd773f401ae05a506659839a5bd53cd",
+    "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+    "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+    "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ways-between-blocks",
+   "text": "The ways between the blocks, the halls before the open shops and the low ways to the gates are covered ways (E-08): the game map draws them with thin lines in the colour of the land. Floor in paper, sides dashed and thin.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "low-ways-under-walk",
+   "text": "Streets run under the upper walk at every gate. The walk is drawn over them with solid edges, their sides are dashed in walls-hidden, and the solid line across each mouth is the walk's edge at height 6, not a shut way.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "arch-tops",
+   "text": "Remark arch-tops: the walls bow 4 px inwards at the gates where the game map draws the arch top, and run straight elsewhere. This also keeps F007.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "low-gates-open",
+   "text": "The two low ways west of the ports end open at x 949, y 899 to 917 and y 1259 to 1277, as F006 asks: closed gates with zone markers stand there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gates-under-halls",
+   "text": "Two low ways run from Gladiator's Alley under the halls, east to (1512,1344) and south to (1344,1512), and end open at the gates of the Colosseum and The Pit. The hall and shop floors over them are on floor-L1.",
+   "applies_to": {
+    "box": [
+     1421,
+     1333,
+     1512,
+     1512
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ferries-left-out",
+   "text": "Rooms 569 and 570 are the two ferries, boats at their piers. Ships at a quay are no floor (F-05) and the game map does not draw them, so they and their gangways (1048,1570) and (1128,606) have no outline. The pier ends are open, as people board there. Doors _1eg to _1ej, _1es and _1et belong to them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gold-buildings",
+   "text": "The game map fills these with gold, so they have no outline and lie on plain floor (R-06). Shops 564 at (1152,892) to (1219,958) and 563 at (1149,1213) to (1214,1282), doors _1e2 and _1e1, stand outside the walls. On the squares: (788,819) to (820,857), (845,807) to (877,844), (846,1319) to (877,1356), (1319,1299) to (1357,1331), (1332,1357) to (1369,1389). Port offices: (1101,752) to (1139,784) and (1037,1392) to (1075,1424).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stairs",
+   "text": "Flights, all left as plain floor. Along x: (761-798, 755-774), (866-903, 890-909), (761-798, 1267-1286), (1017-1055, 890-909), (1017-1055, 1267-1286), (866-903, 1011-1030), (866-903, 1146-1165), (1274-1311, 1146-1165), (1306-1343, 1287-1299), (1344-1382, 1389-1401), (667-691, 1050-1126), (1498-1523, 1050-1126), (1024-1049, 781-794), (1127-1152, 1382-1395), (952-985, 899-918), (952-985, 1258-1277). Along y: (775-788, 829-868), (877-890, 794-833), (877-890, 1306-1344), (1011-1030, 1018-1056), (1146-1165, 1120-1158), (1402-1421, 1273-1311), (1267-1286, 1378-1415), the piers (1118-1135, 668-691) and (1041-1058, 1485-1508).",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "fountain",
+   "text": "Serpentking Square needs its fountain: the basin is (1058,1058) to (1118,1118), low steps only, so it has no wall here.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gate-towers",
+   "text": "The small closed boxes at the west and east gates and beside the three building fronts of Way of the Devout are towers, no floor inside. The lines running on past the gates at y 992, y 1184 and x 1581 come from the game map; the data has nothing there. The east gate is closed: no exit.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "recesses",
+   "text": "The small recesses 10 to 12 px deep in the outer walls are closed gateways of the upper walk. The game map leaves them out, but people can stand there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "open-shops",
+   "text": "The three open shops and the hall at (1478,1293) to (1545,1395) follow their floor at height 6. That hall is no room in the data, so its outline has no data-sub-area.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "walk-over-rooms",
+   "text": "East of its towers the upper walk of Way of the Devout is scenery nobody stands on. Its floor is kept as on the game map, its outer line is light (F-03) and stops where rooms 560 and 561 lie under it.",
+   "applies_to": {
+    "box": [
+     1478,
+     985,
+     1583,
+     1011
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "walk-over-rooms-south",
+   "text": "As walk-over-rooms, the south side.",
+   "applies_to": {
+    "box": [
+     1478,
+     1165,
+     1583,
+     1186
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "walk-between-towers",
+   "text": "As walk-over-rooms: a piece of upper walk between two towers that nobody reaches.",
+   "applies_to": {
+    "box": [
+     1374,
+     990,
+     1417,
+     1012
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "residential-way",
+   "text": "Past the Residential Area exit only the very shallow way of the game map is drawn, 20 px long. Its two short sides are the cartographer's own walls, as compose added none.",
+   "applies_to": {
+    "box": [
+     714,
+     1330,
+     740,
+     1358
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9ae0c4809bd773f401ae05a506659839a5bd53cd",
+    "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+    "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+    "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
+   },
+   "outputs": {
+    "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2"
+   }
+  }
+ ]
+}
