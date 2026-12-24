@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3eca694fe6c3ab1537b97d2bf6568d20d6782e73",
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   }
   }
  ],
  "handoff": [
@@ -62,7 +75,7 @@
   },
   {
    "id": "gate-lines",
-   "text": "One thin line crosses each gate way at y 852, 940, 1108 and 1196. The game map draws it; it lies where the stone ramp meets the sand of the pit. It is no stair and no wall: the ramps have no treads (F-08).",
+   "text": "One thin line crosses each gate way at y 852, 940, 1108 and 1196. The game map draws it; it lies where the stone ramp meets the sand of the pit. It is no stair and no wall: the ramps have no treads (F-08). Since r1 the drawn sand (floor-47 to floor-50) ends exactly at these lines; the rest of its edge has no line, as the game map draws none.",
    "applies_to": {
     "box": [
      890,

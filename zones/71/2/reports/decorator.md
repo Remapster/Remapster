@@ -1,4 +1,10 @@
-# Decorator, map 71/2, r0
+# Decorator, map 71/2, r1
+
+## Round r1
+
+The drawing now has the sand of the four pits as natural ground (F001, the cartographer's). The gate lines lie exactly on its ends, so the decor and the label stay as they were. No findings or feedback for the decorator.
+
+## The work as it stands
 
 No feedback and no findings to answer. The map has no water.
 
