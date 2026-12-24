@@ -1,5 +1,9 @@
 //! Which map to show, and where a place on it is.
-use crate::{state::Snapshot, work::MapId};
+use crate::{
+    pack::Map,
+    state::{Snapshot, World},
+    work::MapId,
+};
 
 /// The zone and the game's number of the map the player is on.
 #[derive(Debug, Default)]
@@ -41,10 +45,12 @@ impl Floor {
     }
 }
 
-/// The column (0 is A) and row (0 is 1) of a place in map units, `None` outside the grid: 15 by 15 cells of 32 units, the first
-/// at 16, as the maps draw it (docs/mapgen/SPEC-v1.md).
-pub fn cell(units: [f32; 2]) -> Option<[usize; 2]> {
-    let [x, y] = units.map(|v| (v - 16.0) / 32.0);
+/// The column (0 is A) and row (0 is 1) of a place on a map, `None` outside the grid: 15 by 15 cells of 32 units, the first at
+/// 16. Rounded in the game's own way, towards zero after adding a half, so that this is always the cell that it writes for
+/// `<pos>`. The lines on the map are at most a unit off that.
+pub fn cell(map: &Map, at: World) -> Option<[usize; 2]> {
+    let round = |v: f32| (map.scale * v + 0.5).trunc();
+    let [x, y] = [round(at.east) - map.off_x, -round(at.north) - map.off_y].map(|v| (v - 16.0) / 32.0);
     let inside = |v: f32| (0.0..GRID as f32).contains(&v);
     (inside(x) && inside(y)).then_some([x as usize, y as usize])
 }
@@ -111,13 +117,28 @@ mod tests {
     }
 
     #[test]
-    fn cells_are_those_of_the_drawn_grid() {
-        assert_eq!(cell([16.0, 16.0]), Some([0, 0]));
-        assert_eq!(cell([256.0, 256.0]), Some([7, 7])); // H-8, the middle
-        assert_eq!(cell([47.9, 48.0]), Some([0, 1]));
-        assert_eq!(cell([495.9, 495.9]), Some([14, 14]));
-        for out in [[15.9, 100.0], [100.0, 496.0], [f32::NAN, 100.0], [f32::INFINITY, 1.0], [-1e30, 1.0]] {
-            assert_eq!(cell(out), None, "{out:?}");
+    fn cells_are_those_that_the_game_writes() {
+        let map = |scale, off_x, off_y| Map { file: String::new(), name: None, scale, off_x, off_y };
+        let world = |east, north| World { east, north, height: 0.0 };
+        // What `<pos>` gave in the game on both sides of the borders: in Lower Jeuno and in Castle Oztroja.
+        let (jeuno, oztroja) = (map(0.8, -288.0, -208.0), map(0.4, -288.0, -256.0));
+        for (map, east, north, want) in [
+            (&jeuno, 0.0, -40.62, [8, 6]),
+            (&jeuno, 0.0, -40.68, [8, 7]),
+            (&jeuno, 0.0, 0.2, [8, 6]),
+            (&jeuno, 19.3, -60.0, [8, 7]),
+            (&jeuno, 19.45, -60.0, [9, 7]),
+            (&jeuno, -20.7, -60.0, [8, 7]),
+            (&oztroja, -119.95, -41.2, [7, 7]),
+            (&oztroja, -119.95, -41.5, [7, 8]),
+        ] {
+            assert_eq!(cell(map, world(east, north)), Some(want), "{east} {north}");
+        }
+        let plain = map(1.0, 0.0, 0.0);
+        assert_eq!(cell(&plain, world(16.0, -17.0)), Some([0, 0]));
+        assert_eq!(cell(&plain, world(495.0, -495.0)), Some([14, 14]));
+        for out in [[15.0, -100.0], [100.0, -496.6], [f32::NAN, -100.0], [f32::INFINITY, -20.0], [-1e30, -20.0]] {
+            assert_eq!(cell(&plain, world(out[0], out[1])), None, "{out:?}");
         }
     }
 }

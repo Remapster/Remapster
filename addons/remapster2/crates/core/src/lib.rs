@@ -214,7 +214,7 @@ impl Core {
             let area = Area { middle: *middle, half: layout.button / 2.0, round: true };
             *hit = Some(Button { does: *does, area });
         }
-        if let (Some(middle), Some([column, row])) = (layout.position, zones::cell(at)) {
+        if let (Some(middle), Some([column, row])) = (layout.position, zones::cell(map, now.at)) {
             picture.icon(Icon::Pill, middle, 0.0);
             picture.position(middle, self.skin.sizes.text * layout.scale, [COLUMNS + column, ROWS + row]);
         }
