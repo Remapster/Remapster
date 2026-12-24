@@ -271,10 +271,25 @@ From the repository root, `./mg doctor` (`.\mg.cmd doctor` in PowerShell). Each 
 - rsvg-convert, the downloaded one or the system's;
 - Recast;
 - OpenGL: it opens the context the texture render uses, in a process of its own;
-- the memory, all and free;
+- the memory, all and free: under 8 GB free is a warning. A large outdoor map may need that much; 4 GB are enough for a city or a dungeon;
 - the free disk space for the work root: under 20 GB is a warning;
 - the work root's place: a warning for a temporary folder, a network share, or a folder in the repository that git does not ignore. The settings line already warns about a folder a sync program copies (OneDrive, Dropbox, ...) and, on Windows, a work root longer than 60 characters: a run's deepest files are about 140 characters below it, and Windows stops at 260. On Windows a temporary folder is **not tried**;
-- and it suggests `maxAgents`, `maxHeavyJobs` and `maxLightJobs` for the computer's memory and processors, next to what is set. It changes none of them: put the ones you want in `local.settings.json`. A session mostly waits, so four fit on a small computer: Bev's 6 processors and 20 GB ran 4 sessions, 1 heavy step and 2 light ones well (2026-12-22), and the doctor suggests those. 64 GB and 16 processors give the defaults, the same 4, 1 and 2; 12 GB and 4 processors give 1, 1 and 1. A heavy step (setup, cut, texture) may take 10 GB: where that hardly fits beside the system, as on 12 GB with Windows, the line is a warning, and other programs are best closed while one runs.
+- and it suggests `maxAgents`, `maxHeavyJobs` and `maxLightJobs` for the computer's memory and processors, next to what is set. It changes none of them: put the ones you want in `local.settings.json`. The table below shows what it suggests.
+
+| memory, processors | Linux: sessions, heavy, light | Windows: sessions, heavy, light |
+|---|---|---|
+| 8 GB, 4 | 1, 1, 1, cities and dungeons only | the same, with other programs closed |
+| 12 GB, 4 | 1, 1, 1 | 1, 1, 1 |
+| 16 GB, 8 | 2, 1, 2 | 1, 1, 2 |
+| 20 GB, 6 | 6, 1, 2 | 4, 1, 2 |
+| 32 GB, 12 | 8, 2, 2 | 8, 2, 2 |
+| 64 GB, 16 | 8, 2, 2 | 8, 2, 2 |
+
+**Measured** (2026-12-23, one Linux computer with 6 processors and 20 GB): 4 sessions, 1 heavy step and 2 light ones ran well, and so did 8, 2 and 3. **Worked out from that**: every row of the table, so none of the Windows values has been tried.
+
+- A session mostly waits, so several fit on a small computer. Whoever draws one map at a time needs only one: more bring nothing. More sessions also reach the account's usage limit sooner.
+- A heavy step (setup, cut, texture) takes 2 to 3 GB for a city or a dungeon and up to 7 GB for a large outdoor map. Where 8 GB hardly fit beside the system, as on 12 GB with Windows, the line is a warning, and other programs are best closed while one runs.
+- How long a map takes: [NEW-COMPUTER.md](NEW-COMPUTER.md).
 
 `./mg doctor --smoke` also asks claude for one short answer.
 

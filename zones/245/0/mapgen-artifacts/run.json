@@ -1,0 +1,46 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "245/0",
+ "run": "2026-12-23T13:16:54",
+ "ended": "2026-12-23T13:39:56",
+ "outcome": "ended",
+ "end": "r0: no open medium+",
+ "mapgen": "098aa63d",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "surveyor", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-23T13:17:13", "s": 385.6, "api_s": 238.3, "turns": 72, "tokens": {"input": 54, "cache_write": 192676, "cache_read": 2964447, "output": 23654, "thinking": 8354}, "cost_usd": 2.6078, "refused": false, "crashed": []},
+  {"role": "cartographer", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-23T13:24:00", "s": 400.4, "api_s": 356.6, "turns": 49, "tokens": {"input": 44, "cache_write": 222276, "cache_read": 2443553, "output": 39194, "thinking": 20829}, "cost_usd": 3.0513, "refused": false, "crashed": []},
+  {"role": "decorator", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-23T13:30:42", "s": 359.7, "api_s": 338.6, "turns": 52, "tokens": {"input": 44, "cache_write": 166141, "cache_read": 2103745, "output": 36744, "thinking": 21901}, "cost_usd": 2.4851, "refused": false, "crashed": []},
+  {"role": "reviewer", "round": 0, "part": 1, "why": "review", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-23T13:36:52", "s": 164.9, "api_s": 156.6, "turns": 50, "tokens": {"input": 44, "cache_write": 168412, "cache_read": 2170297, "output": 15068, "thinking": 6086}, "cost_usd": 2.0831, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "setup", "start": "2026-12-23T13:16:54", "s": 17.9, "ok": true, "parts": {"brief": 0.2, "floor": 3.5, "geometry": 1.5, "texture": 12.3}},
+  {"step": "commit", "start": "2026-12-23T13:17:12", "s": 0.0},
+  {"step": "agent-in", "role": "surveyor", "start": "2026-12-23T13:17:12", "s": 0.7},
+  {"step": "agent-out", "role": "surveyor", "start": "2026-12-23T13:23:39", "s": 20.1},
+  {"step": "commit", "start": "2026-12-23T13:23:59", "s": 0.0},
+  {"step": "agent-in", "role": "cartographer", "start": "2026-12-23T13:23:59", "s": 1.0},
+  {"step": "agent-out", "role": "cartographer", "start": "2026-12-23T13:30:41", "s": 0.1},
+  {"step": "commit", "start": "2026-12-23T13:30:41", "s": 0.0},
+  {"step": "agent-in", "role": "decorator", "start": "2026-12-23T13:30:41", "s": 1.0},
+  {"step": "agent-out", "role": "decorator", "start": "2026-12-23T13:36:42", "s": 0.1},
+  {"step": "commit", "start": "2026-12-23T13:36:42", "s": 0.0},
+  {"step": "compose", "start": "2026-12-23T13:36:42", "s": 0.9, "ok": true},
+  {"step": "commit", "start": "2026-12-23T13:36:43", "s": 0.0},
+  {"step": "agent-in", "role": "reviewer", "start": "2026-12-23T13:36:43", "s": 2.0},
+  {"step": "cells", "role": "reviewer", "start": "2026-12-23T13:36:45", "s": 7.6},
+  {"step": "agent-out", "role": "reviewer", "start": "2026-12-23T13:39:37", "s": 0.1},
+  {"step": "commit", "start": "2026-12-23T13:39:37", "s": 0.0},
+  {"step": "picture", "start": "2026-12-23T13:39:37", "s": 1.1, "ok": true},
+  {"step": "debrief", "start": "2026-12-23T13:39:38", "s": 17.7, "ok": true, "cost_usd": 0.280999, "sessions": 4, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 5, "round": 0, "open": {"critical": 0, "high": 0, "low": 0, "medium": 0}, "sent_back_to": null, "sends": 1, "cells_needed": 26, "cells_opened": 26}
+ ],
+ "files": {
+  "cartographer": {"run": "2026-12-23T13:16:54", "files": {"pts.py": 498, "p2.py": 508, "st.py": 656, "notes.py": 4478, "build.py": 9896}, "left_out": {}, "left_out_n": 0},
+  "decorator": {"run": "2026-12-23T13:16:54", "files": {"fit.py": 2525, "draw.py": 3258, "labels.py": 3317}, "left_out": {}, "left_out_n": 0},
+  "reviewer": {"run": "2026-12-23T13:16:54", "files": {"px.py": 201, "show.py": 319, "cov.py": 321, "f.py": 531, "fin.py": 2699, "r.txt": 9430}, "left_out": {}, "left_out_n": 0},
+  "surveyor": {"run": "2026-12-23T13:16:54", "files": {"c.txt": 6341}, "left_out": {"meshes.txt": 240695}, "left_out_n": 1}
+ }
+}

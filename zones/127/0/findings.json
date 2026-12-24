@@ -1,0 +1,141 @@
+{
+ "format": "remapster-findings/2",
+ "map": "127/0",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-23T21:15Z",
+   "reviewed": {
+    "decor.svg": "d5f299fd808c9ab657d216a689e75c9238fcd927",
+    "drawing.svg": "ebd531acba6c57a2487a56da6ef03d3df4d61d84",
+    "labels.json": "ca2f6978a351ff78e9ec8cbe010e4ed1db655bf7",
+    "map.svg": "93c5a991393949920270dff819a302473307960b"
+   },
+   "coverage": {
+    "C-7": "the west tip of the high ground's outline, closed and as on the game map",
+    "D-6": "the head of the north-west bay, clean",
+    "D-7": "crystal-north-west joins the bay and wall-11 at both ends; wall-11 shows as a slightly thicker line along its south edge; the plateau's west edge is clean",
+    "E-6": "the foot of the north bay's west side, meets the crystal",
+    "E-7": "the plateau's north edge and the high ground's line are clean; the floor's shading shows a stepped, circuit-like pattern (for compose); the drops listed along the plateau's edge (601,880) are the foot of the bank, beside the drawn line",
+    "F-6": "the north bay, closed and as on the game map",
+    "F-7": "crystal-north meets the bay's sides; the way's mouth on the plateau is open and goes over into the covered way",
+    "G-7": "the high ground's east tip is as on the game map; the covered way opens into the way south with no line across",
+    "F-8": "both mouths of the south covered way are open, thin sides as the style guide has it; wall-14 meets the way's north side",
+    "G-8": "both ways run through unbroken, walls join, wall-14 meets the way's west side",
+    "D-8": "the high ground's line and the plateau's west edge run clear of each other, clean",
+    "E-8": "the plateau's south edge is closed and the south way opens; a small dark spur where the ink turns at 621,1045; shading pattern as in E-7; the drops listed at 639,1018 and 649,1021 are the foot of the bank beside wall-2",
+    "E-9": "only the high ground's west line, as on the game map",
+    "G-9": "the way and the bay at its south are closed and right; wall-15's blunt start sticks out a little west of the way's line at 866,1168; its free end is the game map's open end",
+    "H-8": "crystal-west-hall lies where the texture has it and the back wall meets it; the floor behind it is out of reach in the game too, so reach's islands are right; rock-1 and rock-3 are low rocks",
+    "H-9": "the way and the hall's south edge are clean",
+    "I-8": "the east end of crystal-west-hall; wall-8 comes out from under it and leaves a small sliver near 1103,1066",
+    "I-9": "the crystal's end meets the way's east wall, the way south-east is open and clean",
+    "J-9": "crystal-east-hall meets the hall's walls; the strip behind it is out of reach in the game too; rock-2 and rock-4 are low rocks people walk round",
+    "I-10": "the south-west corner of the east hall, clean",
+    "J-10": "the hall's south edge and the way east are clean",
+    "K-9": "the crystal's east end and the way are right; a step in the ink where two lines meet at 1434,1195",
+    "K-10": "the turn of the way north, clean",
+    "L-9": "the way to the exit is even and clean",
+    "M-9": "the exit is open and fades; name and arrow stand where the game map has them, clear of lines; the drops listed there are the low banks inside the drawn sides",
+    "E-10": "the high ground's south-west corner, clean",
+    "F-10": "wall-11 ends open at 813,1279 as on the game map, where the data has no ground beyond; the loose end is meant"
+   },
+   "summary": "The map reads well: the way from the exit through both halls to the plateau is open on both branches, the four walls of crystal are there, and the name and arrow stand where the game map has them. What is left is the pattern in the floor's shading and a few small blemishes in the ink."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "E-7/c3",
+   "box": [
+    557,
+    876,
+    720,
+    1045
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor's shading shows a pattern like a circuit board",
+   "text": "The plateau is almost flat (about 21 yalms), but its shading draws many thin stepped lines, straight and at 45 degrees, in nested contours. They look like the steps of the height data and like paths or ledges that are not there. The style guide asks for an even tone on flat floor and for a map that does not look like a scan. Right: an even tone here, with soft light only on real slopes. Also in: D-7, D-8, E-8, F-7, and fainter in the halls, G-9, H-8, H-9, J-9, J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "I-8/a4",
+   "box": [
+    1088,
+    1058,
+    1112,
+    1078
+   ],
+   "ids": [
+    "wall-8"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-8 makes a small loop beside the crystal",
+   "text": "Between 1089,1063 and 1111,1077 wall-8 comes out from under the north edge of crystal-west-hall and goes back in, which leaves a sliver of floor about 5 px wide in a loop of ink. It reads as a blot, not as a wall. Right: let these few points of wall-8 run under the crystal (its north edge passes about 1104,1075), so that only the crystal's edge shows there. The rest of wall-8 is right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "E-8/b3",
+   "box": [
+    614,
+    1038,
+    628,
+    1052
+   ],
+   "ids": [
+    "wall-t102fb",
+    "wall-t03e93"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ink breaks where two wall lines meet",
+   "text": "wall-t102fb and wall-t03e93 share the end point 621,1045, but the uneven edge is made for each line alone: a thin split and a spur show there. Right: one unbroken stroke through a shared end point. Also in: K-9 at 1434,1195 (wall-td8fe2 and wall-tcd3f7, a step in the line) and G-9 at 875,1167 (the blunt start of wall-15 sticks out west of the way's line).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

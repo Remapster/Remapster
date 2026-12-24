@@ -1,0 +1,25 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "forest",
+   "why": "the whole forest floor: one storey, no floor lies over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "why": "tree crowns, branches and trunks over the forest paths"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.5
+   }
+  }
+ ]
+}

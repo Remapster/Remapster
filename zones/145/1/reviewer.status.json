@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "c125496d4bb4a4fa03b05ee8425695e7db975162",
+      "drawing.svg": "93e9f6a43297c5b962e380ee1114827a0cd03eb5",
+      "labels.json": "e779c20d9fc76f07fff8ec47f21108c5827191e3",
+      "map.svg": "abccdb01f93f95399f664b916e63891d0835a149"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-10/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The two one-way drops across the camps read as closed walls"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-6/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Small notches where two pieces of a natural wall meet"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-10/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The feet of the five tower huts have the wavy line of a cliff"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "a2526f57ae4acefb45178686369a75a807fb80ac",
+      "drawing.svg": "71033933396bb82c1b106b36ed53ae51a4a09618",
+      "labels.json": "e779c20d9fc76f07fff8ec47f21108c5827191e3",
+      "map.svg": "064615e068d4c4fd8eb631b850e156f709cebb23"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-6/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Small notches where two pieces of a natural wall meet"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+      "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+      "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+     },
+     "cartographer": {
+      "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+      "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+      "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+      "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+      "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+     },
+     "decorator": {
+      "drawing.svg": "71033933396bb82c1b106b36ed53ae51a4a09618",
+      "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+      "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+      "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+      "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+      "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

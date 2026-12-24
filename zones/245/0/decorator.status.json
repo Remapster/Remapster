@@ -5,34 +5,34 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
-    "drawing.svg": "459e9ded6837ff05b202777cb2169e2f4295897b",
-    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "drawing.svg": "42e1093e42fae1c8c6825a1ec9bc4de2913d7add",
+    "edges.geojson": "65d84cb79d5ff39de649411777f7e1007f796328",
     "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-    "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
-    "trim.json": "8a49a5f2aa6cc9f1554f32d23059ecc784a0a236",
-    "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+    "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
+    "trim.json": "a72524ad6e6f40b66784c18ad5459e74aecdf671",
+    "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "arches-overhead",
-   "text": "The thin brown pairs of lines from tower to tower across the street and the walkway (arch.north, arch.middle, arch.south) and the two lines across the south gate (gate.front) are overhead arches, as the game's map draws them. They are landmarks, not walls, and close no way.",
+   "id": "gate-bars-thin",
+   "text": "The crossbars of the gates (gate.north-arch, gate.north-bar, gate.south-bar, gate.outer-bar) and of the walkway (bar.north, bar.middle, bar.south) hang over floor people walk on. They are landmarks of the game map, drawn in the thinner brown rm-s-decoration instead of rm-s-building on purpose: in ink they read as walls that shut the street.",
    "applies_to": {
     "box": [
-     742,
-     940,
-     1115,
-     1495
+     713,
+     740,
+     1200,
+     1516
     ]
    },
    "for": [
@@ -40,17 +40,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "rings-cross-stairways",
-   "text": "The two tower rings cross the stairways to Upper Jeuno and Port Jeuno. The floorplan draws those stairways for their full length, past the rings; the game's map ends them at the inner ring. The rings stop at the walls of the hall passage and the corridor, so no line crosses walked floor there.",
+   "id": "no-mog-house-flight",
+   "text": "The flight up to the Mog House (F003, fixed in an earlier run) is plain floor now: the style guide has no stairs and no treads since 2026-12-19. The walkway itself is in the floorplan.",
    "applies_to": {
     "box": [
-     1040,
-     480,
-     1480,
-     820
+     1206,
+     540,
+     1308,
+     673
     ]
    },
    "for": [
@@ -58,17 +58,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "ring-ends-at-inn",
-   "text": "The outer tower ring ends on the outline of Neptune's Spire Inn. On the game's map it runs on a few px to the street wall; here the guest rooms lie in its way.",
+   "id": "chamber-gold",
+   "text": "The gold fills the Chamber inside its ledge line, 2 to 3 px off it, evenly from side to side (F008, F019). It covers the thin outline of room 464. The game map's gold reaches the outer wall; the ledge of floor between the two lines is left as floor.",
    "applies_to": {
     "box": [
-     1205,
-     800,
-     1275,
-     825
+     981,
+     808,
+     1086,
+     922
     ]
    },
    "for": [
@@ -76,17 +76,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "two-shops-one-building",
-   "text": "Othon's Garments and Waag-Deeg's Magic Shop share one leader on the game's map and lie one above the other (sub-areas 458 and 461). Here each has a leader to the same building. The files do not say which shop is on which floor.",
+   "id": "arrows-outside-rings",
+   "text": "The arrows to Upper Jeuno and Port Jeuno start outside both rings of the central tower, not at the end of the drawn stairway, so that they cut through no ring line (F027).",
    "applies_to": {
     "box": [
-     1012,
-     1077,
-     1112,
-     1157
+     980,
+     450,
+     1470,
+     790
     ]
    },
    "for": [
@@ -94,17 +94,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "no-water",
-   "text": "No water is drawn. The game's map shows none here, and the brief marks the flagged area as plain ground.",
+   "id": "rings-from-data",
+   "text": "The two rings of the tower are 22 px apart, and the two large arcs lie up to about 45 px from the game map's: place and thickness come from the texture map. The arcs start at y 256, where the game map lets them run in under its title banner.",
    "applies_to": {
     "box": [
-     612,
-     854,
-     1038,
-     1472
+     920,
+     250,
+     1700,
+     810
     ]
    },
    "for": [
@@ -112,26 +112,80 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
+  },
+  {
+   "id": "walkway-second-line",
+   "text": "The game map draws a second line along the outer side of the upper walkway, down past the South Gate. The floorplan has one wall there; the second line is left out, since it would run through the rooms.",
+   "applies_to": {
+    "box": [
+     785,
+     790,
+     1235,
+     1565
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "unnamed-rooms",
+   "text": "Rooms 460, 463 and 465 have no label: neither the game map nor the brief names them.",
+   "applies_to": {
+    "box": [
+     919,
+     1165,
+     1089,
+     1307
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stacked-shop-leaders",
+   "text": "Othon's Garments (458) and Gems by Kshama (459) lie over other rooms. Their leaders end in the part of the outline that is theirs alone, behind the counter, so nobody takes the name for the room below. svgq leaders reports both as off the baked floor; they are inside the drawn room.",
+   "applies_to": {
+    "box": [
+     980,
+     1076,
+     1110,
+     1244
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
-    "drawing.svg": "459e9ded6837ff05b202777cb2169e2f4295897b",
-    "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+    "drawing.svg": "42e1093e42fae1c8c6825a1ec9bc4de2913d7add",
+    "edges.geojson": "65d84cb79d5ff39de649411777f7e1007f796328",
     "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-    "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
-    "trim.json": "8a49a5f2aa6cc9f1554f32d23059ecc784a0a236",
-    "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+    "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
+    "trim.json": "a72524ad6e6f40b66784c18ad5459e74aecdf671",
+    "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
    },
    "outputs": {
-    "decor.svg": "c1067edd4cc3368afc3cc2620c63b6fc8a1990ff",
-    "labels.json": "f31c3c0d148b87db9b3c0684cba510343c36b6d8"
+    "decor.svg": "741b0a82a9f718c15bdbe04549aee2d19c9fe87c",
+    "labels.json": "c637d7ebdaaa84f14d598502be87b351852bc3bf"
    }
   }
  ]
