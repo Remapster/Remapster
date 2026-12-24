@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -141,7 +158,7 @@
   },
   {
    "id": "river-banks",
-   "text": "Low banks between the river and the cliffs, west of the earth bridge and beside it. No way up from them is drawn.",
+   "text": "Low banks between the river and the cliffs, west of the earth bridge and beside it. Nobody reaches the part west of (724,980), so its outer lines are at half opacity.",
    "applies_to": {
     "box": [
      552,
@@ -252,6 +269,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-24"
+  },
+  {
+   "id": "rock-faces",
+   "text": "Bare paper between two lines east and west of the plateau is the rock face, as on the game map: the inner line is the plateau, about 32 yalms, the outer one the foot of the rock in the valley. Nobody walks there. The dashed cave mouth at (930,934) opens at the foot and runs under the rock.",
+   "applies_to": {
+    "box": [
+     926,
+     876,
+     1140,
+     1012
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
   }
  ],
  "pending": [
@@ -268,6 +304,21 @@
    },
    "outputs": {
     "drawing.svg": "977097f3342ca51ec8e21a9d85e4913291a39444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   },
+   "outputs": {
+    "drawing.svg": "cfc08c219fab6ee7de4c19036950f133dfdb09bf"
    }
   }
  ]
