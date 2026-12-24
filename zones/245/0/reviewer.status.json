@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 6,
@@ -101,8 +101,127 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "39d4ff0cd3006469fae6a30154a3c2e8d7d0fdc9",
+      "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+      "labels.json": "ca7851edd04569657751bac9c230158360d9f399",
+      "map.svg": "57ce4935cc89e34d137a162f83a603f02beadc88"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F032",
+       "role": "compose",
+       "cell": "J-7/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The rooms' floor has the colour of the bare paper"
+      }
+     ],
+     "remarks": {
+      "cartographer:aldos-room": "7c86063cad2c",
+      "cartographer:kshama-counter-strip": "9d93815d505c",
+      "cartographer:merchants-house": "4737507282a8",
+      "cartographer:rolanberry-road": "f2ed5550c3cf",
+      "cartographer:tenshodo-hall": "99efef18e836",
+      "decorator:fountain-basin": "c98db1a6ecf4",
+      "decorator:kshama-counter": "ccc920ff66d7",
+      "decorator:lower-auction-house": "7af0b9be7feb",
+      "decorator:rolanberry-label": "7aec4cb7b8f0",
+      "decorator:stable-stalls": "795559fbf3c2",
+      "reviewer:every-cell": "de72704e5deb",
+      "surveyor:five-problems": "4b7867737824",
+      "surveyor:inn-room-6td": "dc325aa6d7d6",
+      "surveyor:keep-context": "ff168ae38915",
+      "surveyor:review-arcs": "b0699feeb225",
+      "surveyor:review-fountain": "3dc43791b249",
+      "surveyor:review-kshama": "3a23477d5f8b",
+      "surveyor:review-shops": "ecf8d1b16296",
+      "surveyor:review-stables": "7a9d1f561cef",
+      "surveyor:review-stairs": "be75ac2f4703",
+      "surveyor:review-tenshodo": "2d410798cf94"
+     }
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
+    "seen": [
+     "surveyor:review-shops",
+     "surveyor:review-stables",
+     "surveyor:review-tenshodo",
+     "surveyor:review-fountain",
+     "surveyor:review-arcs",
+     "surveyor:review-stairs",
+     "surveyor:review-kshama",
+     "surveyor:inn-room-6td",
+     "surveyor:keep-context",
+     "surveyor:five-problems",
+     "cartographer:tenshodo-hall",
+     "cartographer:aldos-room",
+     "cartographer:kshama-counter-strip",
+     "cartographer:merchants-house",
+     "cartographer:rolanberry-road",
+     "decorator:kshama-counter",
+     "decorator:fountain-basin",
+     "decorator:lower-auction-house",
+     "decorator:rolanberry-label",
+     "decorator:stable-stalls",
+     "reviewer:every-cell"
+    ],
+    "remarks": {
+     "surveyor:review-shops": "ecf8d1b16296",
+     "surveyor:review-stables": "7a9d1f561cef",
+     "surveyor:review-tenshodo": "2d410798cf94",
+     "surveyor:review-fountain": "3dc43791b249",
+     "surveyor:review-arcs": "b0699feeb225",
+     "surveyor:review-stairs": "be75ac2f4703",
+     "surveyor:review-kshama": "3a23477d5f8b",
+     "surveyor:inn-room-6td": "dc325aa6d7d6",
+     "surveyor:keep-context": "ff168ae38915",
+     "surveyor:five-problems": "4b7867737824",
+     "cartographer:tenshodo-hall": "99efef18e836",
+     "cartographer:aldos-room": "7c86063cad2c",
+     "cartographer:kshama-counter-strip": "9d93815d505c",
+     "cartographer:merchants-house": "4737507282a8",
+     "cartographer:rolanberry-road": "f2ed5550c3cf",
+     "decorator:kshama-counter": "ccc920ff66d7",
+     "decorator:fountain-basin": "c98db1a6ecf4",
+     "decorator:lower-auction-house": "7af0b9be7feb",
+     "decorator:rolanberry-label": "7aec4cb7b8f0",
+     "decorator:stable-stalls": "795559fbf3c2",
+     "reviewer:every-cell": "de72704e5deb"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+      "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+      "surveyor.feedback.json": "2c947b36cd260e227ccc9a761e56e7b31e7b6c02",
+      "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "b92f4ebcc057ae02389a69fd331ab1053bba4394",
+      "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+      "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+      "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+      "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+      "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+     },
+     "decorator": {
+      "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
+      "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+      "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+      "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+      "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+      "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+      "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -115,6 +234,16 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 6 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 6 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 6 completed: r1: no open medium+"
   }
  ]
 }

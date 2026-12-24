@@ -305,6 +305,42 @@
     "reviewer:every-cell": "followed: every block's map and sheet opened, words for each of the 26 cells; no longer road asked for"
    },
    "summary": "The map is close to done: all exits, shops, the way to the Tenshodo, the arcs and the names of the game map are there and in place. One clear fault is left: the outlines of the four lower rooms cross the east walkway in solid lines, so it looks walled off in places. The rest is small."
+  },
+  {
+   "loop": 6,
+   "round": 1,
+   "at": "2026-12-24T04:35Z",
+   "reviewed": {
+    "decor.svg": "39d4ff0cd3006469fae6a30154a3c2e8d7d0fdc9",
+    "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+    "labels.json": "ca7851edd04569657751bac9c230158360d9f399",
+    "map.svg": "57ce4935cc89e34d137a162f83a603f02beadc88"
+   },
+   "coverage": {
+    "G-8": "unchanged and clean: paper, and the street's west edge in the corner",
+    "H-8": "room 462's front under the walkway is now dashed and joins the walkway's east wall; stairs, bridge and towers as before; loose ends are stair heads",
+    "G-9": "unchanged and clean: straight west edge, tower box, bridge edge",
+    "H-9": "fronts of rooms 460 and 461 dashed under the walkway, the walkway reads open from end to end; upper rooms and doors _6t4 to _6t7 untouched",
+    "F-10": "unchanged and clean: one straight west edge",
+    "G-10": "room 465's front dashed under the walkway, solid east of it, both meet at the east wall; towers, awnings and bay as before",
+    "F-11": "both gate blocks now have their inner tower line, starting on the notch of the north wall; the way between stays clear",
+    "G-11": "unchanged: flight right, wall closed at _6t2, _6t1 open; islands are parts of the stables",
+    "I-9": "east end of the stacked shops closed and in place, the lower room still dashed under the upper one; leaders as before",
+    "H-10": "passage, lower room 463 and _6tj as before; room 465 closed on its east side after the change; islands are rooms behind doors",
+    "I-10": "leaders only, well apart; corner of room 463 reaches in",
+    "I-7": "unchanged: forecourt line, flight and walkway edges right; the auction leader ends in the strip; loose end of wall-21 is the stair head",
+    "J-7": "unchanged: inn, _6tc, passage and _6tf open and joined",
+    "I-8": "room 462's outline meets the walkway's east wall cleanly after the cut, round end as in the texture; Aldo's Room and _6th fine",
+    "J-8": "unchanged: hall, _6tg, second passage and Aldo's Room joined, label and leader clear",
+    "H-6": "unchanged: hedge, square wall, outer ring and the Chamber's corner in place",
+    "I-6": "unchanged: fountain, hedge, crystal island, fenced corners and ring ends right; the Holy Owen's leader cuts the hedge corner as on the game map, fine",
+    "H-7": "unchanged: the Chamber one gold block, closed front meant (R-06), so shut _6t9 and _6ta and the island are fine",
+    "J-6": "unchanged: Port Jeuno flight, both rings and the inn's north side as in the pictures",
+    "E-12": "unchanged: road side fades out, arrow leads on from it",
+    "F-12": "both new gate lines end on the gate's south wall without a stub; road short and faded as asked; loose end of wall-54 is where the fading side takes over",
+    "G-12": "unchanged: stables' south arm follows the floor, stall lines end on the outline, leader clear"
+   },
+   "summary": "Both faults sent back are fixed: the east walkway now reads as one open way, and the south gate has its tower lines. Nothing new was found; the map is complete and clear. One low question for compose stays open, the colour inside the rooms."
   }
  ],
  "findings": [
@@ -1781,7 +1817,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "Lower rooms' outlines cross the east walkway in solid lines",
@@ -1814,6 +1850,13 @@
       "wall-63",
       "wall-64"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the fronts of rooms 460, 461, 462 and 465 are dashed under the walkway and solid from its east wall on; no gap or stub where the two meet, and the doors are open as before"
     }
    ]
   },
@@ -1829,7 +1872,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "The south gate lacks the inner lines of its towers",
@@ -1852,6 +1895,13 @@
       "gate.inner-west",
       "gate.inner-east"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both gate blocks have one long inner line that ends on the walls at both ends, close to where the game map has it; the way between is clear"
     }
    ]
   },
@@ -1879,6 +1929,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: the rooms away from the walkway still have the colour of the bare paper; it is for compose and the editors"
     }
    ]
   }
