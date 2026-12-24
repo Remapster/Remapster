@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4deef3dd5e2f9a072a5e9f74f12b2144c672f605",
+    "features.geojson": "c865e14221bb0c148e41a31cf4c20344e8e3b0bb",
+    "frame.json": "3f694bfdfe2f01b93fbccc3be5578d1432444fea",
+    "trim.json": "57cec6bd9f39efd99e27f3139607bbe90f774642",
+    "walkable.geojson": "46848373535aa6487eda2a347c3319edff55bc7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crossing",
+   "text": "The upper tunnel (floor about 4 yalm) runs over the lower tunnel (about -4). The upper walls are solid straight across, the lower walls are dashed between them. Only the piece over the lower tunnel is on floor-L1; the brief knows one level, so the rest of both tunnels is on floor-L0.",
+   "applies_to": {
+    "box": [
+     660,
+     1428,
+     684,
+     1452
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "hole",
+   "text": "ledge-1 is the rim of a hole in the upper floor, seen from above and from below in the 3D view: about 4.5 yalm wide, with the lower tunnel's floor 8 yalm down. It is no rock and no pillar. The game map does not draw it. The outline is drawn about 1 px inside the true rim, to stay clear of the dashed walls. It looks like a way down that works one way only (E-09); not tried in the game.",
+   "applies_to": {
+    "box": [
+     666,
+     1434,
+     678,
+     1446
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "chamber-machine",
+   "text": "A large stone machine stands in the middle of the chamber and people walk round it. The floor is left plain under it: the drops svgq finish lists here are the machine's, and door _5b1 is a 0.5 yalm box at its basin, not a doorway, so it has no opening. A landmark could show it; the game map draws none.",
+   "applies_to": {
+    "box": [
+     598,
+     1430,
+     617,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "chamber-round",
+   "text": "The chamber is one plain circle, as on the game map. The ten pillars in its wall, about 3 yalm deep, and the niches between them are left out on purpose; the line runs between pillar fronts and niche backs.",
+   "applies_to": {
+    "box": [
+     578,
+     1410,
+     638,
+     1470
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "not-a-room",
+   "text": "The chamber and the small room before it lie behind door _5b0, but they are floor with walls, not a room: the data lists no room here, and the game map draws them as one floor with the tunnel. The door is a narrower opening.",
+   "applies_to": {
+    "box": [
+     578,
+     1410,
+     664,
+     1470
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "lower-stairs",
+   "text": "Stairs climb west beyond the west passage of the lower tunnel, seen in the 3D view of the zone. They lie on map 191/1, past the edge of this map's data, so none are drawn here.",
+   "applies_to": {
+    "box": [
+     608,
+     1366,
+     642,
+     1384
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rubble",
+   "text": "Fallen blocks lie in the tunnels; they are left out as clutter, with their traced lines wall-t754af and wall-te32c4.",
+   "applies_to": {
+    "box": [
+     662,
+     1384,
+     712,
+     1512
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4deef3dd5e2f9a072a5e9f74f12b2144c672f605",
+    "features.geojson": "c865e14221bb0c148e41a31cf4c20344e8e3b0bb",
+    "frame.json": "3f694bfdfe2f01b93fbccc3be5578d1432444fea",
+    "trim.json": "57cec6bd9f39efd99e27f3139607bbe90f774642",
+    "walkable.geojson": "46848373535aa6487eda2a347c3319edff55bc7b"
+   },
+   "outputs": {
+    "drawing.svg": "dcc024769b1fef3fe900650743a46bb13f1fa93f"
+   }
+  }
+ ]
+}
