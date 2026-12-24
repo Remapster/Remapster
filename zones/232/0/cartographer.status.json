@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e6f35ef743cc4049e8933c6ae469b21fb5c1612c",
+    "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+    "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+    "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946",
+    "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "agency-gold",
+   "text": "Air Travel Agency (room 364): gold on the game map, so it has no outline (R-06) and the floor runs on under it. The building in the data is about x 973 to 1044, y 723 to 800; the game map's gold shape is a little off that. Its four doors therefore show as 'no line'.",
+   "applies_to": {
+    "box": [
+     973,
+     723,
+     1044,
+     800
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cargo-under-gallery",
+   "text": "Cargo Rooms A (367, east) and B (368, west) run on under the gallery. Compose dashes a room only under another room, so the part of each outline under the gallery is on walls-hidden and the rest on interiors: together they are one outline.",
+   "applies_to": {
+    "box": [
+     1011,
+     1134,
+     1126,
+     1243
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "cargo-doors-moved",
+   "text": "The rooms' north and south lines lie on the street's wall line (y 1139 and 1243), 6 to 8 px from the door leaves at y 1145 and 1236, so that no double line stands there. The gaps are as wide as the doors; 'svgq doors' says 'no line' only because of the shift.",
+   "applies_to": {
+    "box": [
+     1011,
+     1134,
+     1126,
+     1243
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gallery-landing",
+   "text": "The curved stair climbs from the dock (4 yalms) to a landing at 16 yalms. A short flight at x 1088 to 1102, y 1167 to 1178 goes down west from it to the gallery at 14. The line at y 1167 is the ledge between them.",
+   "applies_to": {
+    "box": [
+     1088,
+     1114,
+     1165,
+     1190
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs seen, left as plain floor. Avenue: x 934-976, y 666-692 and y 871-897. Airship pier: x 1024-1063, y 700-715 and x 1025-1036, y 683-700. Dock jetty: x 1027-1046, y 1006-1034. East landing: x 1165-1178, y 1011-1034. North jetties: x 921-946, y 384-397 and x 976-1000, y 435-448. Auction terrace: x 984-1016 and x 1121-1150, y 1326-1344. Corridors: x 931-960, y 1245-1264; x 1197-1222, y 1053-1072; x 1258-1277, y 1097-1125; x 1187-1213, y 1181-1202; the bend to the magic shop; the two diagonal ways to the gate halls. In the cargo rooms the floor rises from 4 to 8 yalms from north to south, with stairs inside.",
+   "applies_to": {
+    "box": [
+     881,
+     384,
+     1315,
+     1344
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "north-pier",
+   "text": "The pier north of y 640 and its two jetties are not on the game map, which fades out there. The data has them as floor players walk on, so they are drawn. The game map's water lies on both sides of the pier.",
+   "applies_to": {
+    "box": [
+     881,
+     368,
+     1039,
+     640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "east-sill",
+   "text": "The narrow strip along the hall's east wall is a sill at 4 yalms. It is drawn as floor as far as the data has it reached (y 896); buttresses stand on it beyond. North of that the single line is the hall's wall at the water, as on the game map, and ends where that line fades.",
+   "applies_to": {
+    "box": [
+     1178,
+     640,
+     1262,
+     1026
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pier-end",
+   "text": "The airship pier is closed at its east end, as on the game map. Door _6gs is taken for the ship's boarding gate, not an opening in a wall, and the ship's deck is left out.",
+   "applies_to": {
+    "box": [
+     1024,
+     683,
+     1204,
+     700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "small-shapes-left-out",
+   "text": "Left out on purpose: pillars, crates and low kerbs in the streets, the hollow stone frames at y 516 to 534, and the far walls at y 226 to 274. Corridor walls are straightened by up to about 1 yalm.",
+   "applies_to": {
+    "box": [
+     718,
+     226,
+     1680,
+     1344
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e6f35ef743cc4049e8933c6ae469b21fb5c1612c",
+    "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+    "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+    "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946",
+    "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+   },
+   "outputs": {
+    "drawing.svg": "ed3f5ccaf27bb69e0712ba949991213b8a20da15"
+   }
+  }
+ ]
+}
