@@ -1,0 +1,45 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "91/0",
+ "run": "2026-12-24T10:00:25",
+ "ended": "2026-12-24T10:40:11",
+ "outcome": "ended",
+ "end": "r0: no open medium+",
+ "mapgen": "19c93494",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "surveyor", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-24T10:03:20", "s": 444.1, "api_s": 146.2, "turns": 55, "tokens": {"input": 46, "cache_write": 146385, "cache_read": 1747462, "output": 17304, "thinking": 4096}, "cost_usd": 1.867, "refused": false, "crashed": []},
+  {"role": "cartographer", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-24T10:13:10", "s": 719.3, "api_s": 436.8, "turns": 95, "tokens": {"input": 68, "cache_write": 319514, "cache_read": 6024714, "output": 49697, "thinking": 21056}, "cost_usd": 4.7555, "refused": false, "crashed": []},
+  {"role": "decorator", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-24T10:25:19", "s": 425.3, "api_s": 248.8, "turns": 57, "tokens": {"input": 50, "cache_write": 174845, "cache_read": 2312050, "output": 28952, "thinking": 11836}, "cost_usd": 2.4406, "refused": false, "crashed": []},
+  {"role": "reviewer", "round": 0, "part": 1, "why": "review", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-24T10:35:07", "s": 274.4, "api_s": 192.0, "turns": 99, "tokens": {"input": 88, "cache_write": 210489, "cache_read": 5076363, "output": 19906, "thinking": 5589}, "cost_usd": 3.098, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "setup", "start": "2026-12-24T10:00:25", "s": 170.5, "ok": true, "parts": {"brief": 2.2, "floor": 39.7, "geometry": 25.7, "texture": 102.3}},
+  {"step": "agent-in", "role": "surveyor", "start": "2026-12-24T10:03:16", "s": 3.5},
+  {"step": "agent-out", "role": "surveyor", "start": "2026-12-24T10:10:44", "s": 138.7},
+  {"step": "commit", "start": "2026-12-24T10:13:03", "s": 0.0},
+  {"step": "agent-in", "role": "cartographer", "start": "2026-12-24T10:13:03", "s": 6.9},
+  {"step": "agent-out", "role": "cartographer", "start": "2026-12-24T10:25:10", "s": 1.5},
+  {"step": "commit", "start": "2026-12-24T10:25:11", "s": 0.0},
+  {"step": "agent-in", "role": "decorator", "start": "2026-12-24T10:25:12", "s": 7.2},
+  {"step": "agent-out", "role": "decorator", "start": "2026-12-24T10:32:24", "s": 1.5},
+  {"step": "commit", "start": "2026-12-24T10:32:26", "s": 0.0},
+  {"step": "compose", "start": "2026-12-24T10:32:26", "s": 26.8, "ok": true},
+  {"step": "commit", "start": "2026-12-24T10:32:53", "s": 0.1},
+  {"step": "agent-in", "role": "reviewer", "start": "2026-12-24T10:32:53", "s": 12.8},
+  {"step": "cells", "role": "reviewer", "start": "2026-12-24T10:33:06", "s": 121.6},
+  {"step": "agent-out", "role": "reviewer", "start": "2026-12-24T10:39:42", "s": 1.6},
+  {"step": "commit", "start": "2026-12-24T10:39:44", "s": 0.0},
+  {"step": "picture", "start": "2026-12-24T10:39:44", "s": 5.7, "ok": true},
+  {"step": "debrief", "start": "2026-12-24T10:39:50", "s": 21.0, "ok": true, "cost_usd": 0.298603, "sessions": 4, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 2, "round": 0, "open": {"critical": 0, "high": 0, "low": 3, "medium": 0}, "sent_back_to": null, "sends": 1, "cells_needed": 94, "cells_opened": 94}
+ ],
+ "files": {
+  "cartographer": {"run": "2026-12-24T10:00:25", "files": {"show.py": 624, "ledges.py": 686, "coast.py": 2312, "trace.py": 2440, "notes.py": 2814, "build.py": 14063, "cuts.json": 297, "coast.json": 3608, "ledges.json": 58864}, "left_out": {}, "left_out_n": 0},
+  "decorator": {"run": "2026-12-24T10:00:25", "files": {"dbg.py": 311, "labels.py": 2584, "build.py": 7147, "road.json": 1338}, "left_out": {}, "left_out_n": 0},
+  "reviewer": {"run": "2026-12-24T10:00:25", "files": {"cov.py": 348, "fin.py": 5221}, "left_out": {"drops-field.txt": 205693}, "left_out_n": 1},
+  "surveyor": {"run": "2026-12-24T10:00:25", "files": {"ov.py": 597, "v.txt": 82, "cover.txt": 2612}, "left_out": {"meshes.txt": 1467966}, "left_out_n": 1}
+ }
+}
