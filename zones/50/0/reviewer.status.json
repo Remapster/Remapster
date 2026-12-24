@@ -1,0 +1,81 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [
+    "cartographer:arch-tops",
+    "cartographer:colosseum-own-map",
+    "decorator:ferry-labels",
+    "decorator:colosseum-own-map"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "22525bd038b31e418fd6f40d0ed88e043e422af9",
+      "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+      "labels.json": "b2cfc4ca27a256f7c45ef769ea4fe39cee3e2bc3",
+      "map.svg": "e0e394b0a7d65c5ab2bb32a4a241490d925d24c9"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "K-8/a2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The three gold fronts on Way of the Devout are drawn as pairs of posts"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "L-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Commissions Agency's leader leaves the room through its corner"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "I-10/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The two gold halls stand a few px beside the walk's wall"
+      }
+     ],
+     "remarks": {
+      "cartographer:arch-tops": "0e34b9e71184",
+      "cartographer:colosseum-own-map": "864184a04f27",
+      "decorator:colosseum-own-map": "864184a04f27",
+      "decorator:ferry-labels": "6917d0d5b7f4"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 3 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 3 r0: open for the roles: 1 medium, 2 low, sent back from the decorator"
+  }
+ ]
+}
