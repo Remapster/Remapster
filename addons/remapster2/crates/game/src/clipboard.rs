@@ -27,11 +27,10 @@ pub fn copy(text: String) {
     if BUSY.swap(true, SeqCst) {
         return;
     }
-    let copies =
-        std::thread::Builder::new().name("remapster2 clipboard".into()).stack_size(64 << 10).spawn(move || {
-            put(&text);
-            BUSY.store(false, SeqCst);
-        });
+    let copies = std::thread::Builder::new().name("remapster2 clipboard".into()).spawn(move || {
+        put(&text);
+        BUSY.store(false, SeqCst);
+    });
     if copies.is_err() {
         BUSY.store(false, SeqCst);
     }

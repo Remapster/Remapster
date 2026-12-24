@@ -2,7 +2,7 @@
 mod stand_in;
 use rm_core::{
     draw::Tex,
-    input::{Area, Full, Hits},
+    input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
     state::*,
     work::MapId,
 };
@@ -218,6 +218,52 @@ fn the_details_of_a_marker_stay_until_a_click() {
     p.click(EMPTY);
     assert!(!p.after(Action::Details).is_open());
     assert!(!p.after(Action::Details).is_open());
+}
+
+/// By the mouse, with the answers going back and forth as in the game.
+#[test]
+fn a_click_beside_the_details_closes_them() {
+    let mut p = player();
+    let mut mouse = Mouse::default();
+    let mut click = |p: &mut Player, [down, up]: [MouseKind; 2], at| {
+        [down, up].map(|kind| {
+            let answer = mouse.event(&p.hits, MouseEvent { kind, at });
+            answer.action.into_iter().for_each(|a| p.act(a));
+            p.frame();
+            p.frame();
+            answer.used
+        })
+    };
+    let (left, right) = ([MouseKind::LeftDown, MouseKind::LeftUp], [MouseKind::RightDown, MouseKind::RightUp]);
+    for beside in [left, right] {
+        let home = p.screen(HOME);
+        click(&mut p, right, home);
+        let details = p.hits.choices.iter().find(|c| c.does == Action::Details).unwrap().area.middle;
+        click(&mut p, left, details);
+        assert!(p.is_open() && p.hits.choices.is_empty());
+        assert_eq!(click(&mut p, beside, [5.0; 2]), [true; 2]);
+        assert!(!p.is_open());
+        assert_eq!(click(&mut p, beside, [5.0; 2]), [false; 2], "the game's again");
+    }
+}
+
+#[test]
+fn nobody_has_a_name_on_a_map_that_is_not_drawn_yet() {
+    let mut p = player();
+    p.meet("Leaping Lizzy", 7, Kind::Monster, EMPTY);
+    // The player and the monster take the stairs, and the tiles of that floor take long.
+    p.g.slow = 100_000;
+    p.now.map = Some(1);
+    (p.crowd.who[0].map, p.crowd.who[0].at) = (Some(1), p.now.at);
+    p.wait();
+    assert!(p.g.renderer.view(&p.g.list).is_none() && p.hits.full == Full::Open);
+    let middle = p.hits.holds[0].1.middle;
+    for n in -40..=40 {
+        // The player is in the middle, and the monster with them.
+        p.after(Action::OpenMenu([middle[0] + 4.0 * n as f32, middle[1]]));
+        assert!(p.is_open() && matches!(p.hits.choices[0].does, Action::CentreOn(_)), "{:?}", p.hits.choices);
+        p.after(Action::CloseMenu);
+    }
 }
 
 #[test]

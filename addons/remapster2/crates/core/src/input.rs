@@ -205,7 +205,8 @@ impl Mouse {
                 Press::None | Press::Game => Answer::default(),
                 Press::Ours => Answer { used: true, action: None },
                 Press::Button(b) => {
-                    self.closed = hits.menu.is_some();
+                    // The details take the place of the menu, so there is still something to close.
+                    self.closed = hits.menu.is_some() && b != Action::Details;
                     Answer { used: true, action: Some(b) }
                 }
                 Press::Hold => Answer { used: true, action: Some(Action::Drop(e.at)) },
@@ -252,9 +253,9 @@ impl Mouse {
 }
 
 impl Mouse {
-    /// The left button holds nothing of ours.
+    /// The left button does nothing here. `Ours` may be a press whose release was lost outside the window.
     fn nothing_held(&self) -> bool {
-        matches!(self.press, Press::None | Press::Game)
+        !matches!(self.press, Press::Hold | Press::Button(_))
     }
 
     /// What is different while the menu is open: presses anywhere are ours, and those beside it close it. A press that the game
@@ -498,6 +499,9 @@ mod tests {
         assert_eq!(play(&full(), &drag), (vec![], vec![Action::Hold(Hold::Map, at), Action::Drop(at)]));
         let drag = [(RightDown, at), (LeftDown, at), (RightUp, at), (LeftUp, at)];
         assert_eq!(play(&full(), &drag), (vec![], vec![Action::Hold(Hold::Map, at), Action::Drop(at)]));
+        // A drag whose release was lost outside the window is over.
+        let lost = [(LeftDown, at), (MouseKind::Move { down: false }, at), (RightDown, at), (RightUp, at)];
+        assert_eq!(play(&full(), &lost).1.last(), Some(&Action::OpenMenu(at)));
         // A release that was lost: the game may still think its button is down, but a press of ours it never knew about.
         assert_eq!(play(&full(), &[(RightDown, FAR), (RightDown, at)]), (vec![RightDown; 2], none.clone()));
         assert_eq!(play(&full(), &[(RightDown, at), (RightDown, FAR)]), (vec![RightDown], none));
@@ -556,6 +560,13 @@ mod tests {
         assert_eq!(e(&menu, LeftUp, CHOICE), (true, Some(Action::ToggleLock)));
         // It hid under a finger that is still down.
         assert_eq!(e(&map, RightUp, FAR), (false, None));
+        // The details take its place and close as it does.
+        let to_details = Hits { choices: vec![Button { does: Action::Details, ..menu.choices[0] }], ..menu.clone() };
+        assert_eq!(e(&to_details, LeftDown, CHOICE), (true, None));
+        assert_eq!(e(&to_details, LeftUp, CHOICE), (true, Some(Action::Details)));
+        let details = Hits { choices: vec![], ..menu.clone() };
+        assert_eq!(e(&details, LeftDown, FAR), (true, Some(Action::CloseMenu)));
+        assert_eq!(e(&map, LeftUp, FAR), (true, None));
         assert_eq!(e(&menu, LeftDown, CHOICE), (true, None));
         assert_eq!(e(&Hits::default(), LeftUp, CHOICE), (true, None));
     }

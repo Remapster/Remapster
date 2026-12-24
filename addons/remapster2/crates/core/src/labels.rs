@@ -46,7 +46,7 @@ const NEAR: f32 = 90.0;
 const FARTHER: [f32; 7] = [1.0, 1.25, 1.5, 0.75, 2.2, 3.3, f32::INFINITY];
 const NEARBY: usize = 4;
 /// So many zooms from the map's opening on are looked at for walls. Nobody sees what happens between two of them.
-const ZOOMS: u8 = 64;
+const ZOOMS: u8 = 24;
 /// About the room for what is drawn in the window of the full map.
 const OPENING: [f32; 2] = [1490.0, 820.0];
 const CLOSEST_OPENING: f32 = 4.0;
@@ -353,7 +353,8 @@ impl Labels {
             let near = (0..NEARBY).filter(right).min_by_key(|n| item.on_walls[*n]);
             let way = near.or_else(|| (NEARBY..FARTHER.len()).find(right)).unwrap_or(FARTHER.len() - 1);
             (item.reach, item.from) = ways[way];
-            let on_wall = item.on_walls.get(way).is_some_and(|zooms| *zooms > 0);
+            // Farther away nobody looked, and the glow does no harm where there is no wall.
+            let on_wall = item.on_walls.get(way).is_none_or(|zooms| *zooms > 0);
             let glow = faded(WHITE, if on_wall { GLOW_ON_WALL } else { GLOW_STRENGTH });
             item.sprites[..item.glows].iter_mut().for_each(|s| s.color = glow);
         }

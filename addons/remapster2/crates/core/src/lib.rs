@@ -56,6 +56,8 @@ pub struct Core {
     full: Full,
     /// The menu of a right click on the full map.
     menu: Option<Menu>,
+    /// The last frame of the full map had tiles, and with them names and dots.
+    map_drawn: bool,
     /// The map turns with the player.
     turns: bool,
     locked: bool,
@@ -104,6 +106,7 @@ impl Core {
             zoom: Zoom::new(skin.zoom),
             full: Full::default(),
             menu: None,
+            map_drawn: false,
             turns: skin.minimap.turns,
             locked: true,
             show: true,
@@ -225,8 +228,8 @@ impl Core {
         let map = &self.index.zones.get(&id.zone)?.maps.get(&id.map)?;
         let scene = Scene { view: &view, id, map, layers, target: None, height: 0.0 };
         let dot = self.skin.sizes.dots * window.scale;
-        let dot = self.dots.at(&scene, at, dot).filter(|_| self.home() == Some(id));
-        let found = self.names.labels.at(&view, window.map, at);
+        let dot = self.dots.at(&scene, at, dot).filter(|_| self.map_drawn && self.home() == Some(id));
+        let found = self.names.labels.at(&view, window.map, at).filter(|_| self.map_drawn);
         let (thing, title, over, place) = if let Some((name, watched, on)) = dot {
             let over = around(on, 2.0 * self.skin.sizes.dots * window.scale);
             (Thing::Dot(name, watched), name.text(), over, view.units(on))
@@ -423,6 +426,7 @@ impl Core {
         }
         let layers = self.layers[ViewKind::Full as usize];
         self.names.labels.show(layers);
+        self.map_drawn = false;
         let Some(sheet) = &self.sheet else { return };
 
         let mut on_map = None;
@@ -432,6 +436,7 @@ impl Core {
         if let Some((id, view)) = &shown
             && draw_tiles(picture.list, window.map, &self.tiles, view, None)
         {
+            self.map_drawn = true;
             window.grid(&mut picture, view);
             window.shade(&mut picture);
             on_map = mouse.filter(|m| !self.full.holding() && window.open_map(*m));
