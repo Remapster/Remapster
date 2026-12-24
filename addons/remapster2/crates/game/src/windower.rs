@@ -11,6 +11,7 @@ use crate::{
     guard::{Entry, run},
     hooks,
     parts::Folders,
+    report::{Launcher, VERSION},
     win,
 };
 use rm_core::{
@@ -26,6 +27,8 @@ use std::{
         atomic::{AtomicBool, Ordering::Relaxed},
     },
 };
+
+const LAUNCHER: Launcher = Launcher { name: "Windower 4", command: "//rmap", folder: "addons/remapster2/settings" };
 
 type State = *mut c_void;
 type Function = unsafe extern "C" fn(State) -> c_int;
@@ -271,11 +274,9 @@ unsafe extern "C" fn stop(_: State) -> c_int {
 extern "C" fn luaopen_remapster2(l: State) -> c_int {
     let ready = run(Entry::Load, false, || {
         let folder = win::own_folder().unwrap_or_default();
-        addon::load(Folders {
-            maps: folder.join("maps"),
-            data: folder.join("data"),
-            settings: folder.join("settings"),
-        });
+        let folders =
+            Folders { maps: folder.join("maps"), data: folder.join("data"), settings: folder.join("settings") };
+        addon::load(folders, LAUNCHER);
         LUA.get_or_init(find_lua).is_some()
     });
     // SAFETY: Lua's own state.
@@ -290,7 +291,6 @@ extern "C" fn luaopen_remapster2(l: State) -> c_int {
         (c"line", line),
         (c"stop", stop),
     ];
-    const VERSION: &str = env!("CARGO_PKG_VERSION");
     // SAFETY: the state is live, there is room on its stack, and each `setfield` finds the new table right below the value.
     // Running out of memory jumps out of here, and nothing here needs a drop.
     unsafe {

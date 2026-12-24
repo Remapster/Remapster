@@ -11,11 +11,12 @@ pub enum Command {
     /// For developers: whom the map got from the game, from this one on.
     Who(usize),
     Stats,
+    Version,
     Help,
 }
 
 pub const HELP: [&str; 5] = [
-    "rmap: settings, edit, full, close, pin, center, back, in, out, rotate, lock, show, hide, top, under, stats",
+    "rmap: settings, edit, full, close, pin, center, back, in, out, rotate, lock, show, hide, top, under, stats, version",
     "rmap skin NAME, layout NAME: how the map looks, and what is on it; GUIDE.md in the folder data says how to make one",
     "rmap reset: undoes what you changed; reset all: also what counts for all characters",
     "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players or party",
@@ -59,6 +60,7 @@ pub fn parse(line: &str) -> Command {
         ("who", "") => Command::Who(1),
         ("who", n) => n.parse().map_or(Command::Help, Command::Who),
         ("stats", "") => Command::Stats,
+        ("version", "") => Command::Version,
         _ => Command::Help,
     }
 }
@@ -81,7 +83,7 @@ mod tests {
         assert_eq!(parse("  FULL "), Command::Act(Action::ToggleFull));
         assert_eq!(parse("escape"), Command::Act(Action::Escape));
         assert_eq!(parse("Pad  7"), Command::Pad(7));
-        assert_eq!(parse("stats"), Command::Stats);
+        assert_eq!((parse("stats"), parse("version")), (Command::Stats, Command::Version));
         assert_eq!(parse("Skin Paper"), Command::Act(Action::UseSkin(Name::new("Paper"))));
         assert_eq!((parse("reset"), parse("RESET All")), (Command::Act(Action::Reset), Command::Act(Action::ResetAll)));
         assert_eq!((parse("who"), parse("who 11")), (Command::Who(1), Command::Who(11)));

@@ -6,9 +6,12 @@ use std::{
     ptr::{null, null_mut},
 };
 use windows_sys::Win32::{
-    Foundation::{HMODULE, HWND, RECT},
+    Foundation::{HMODULE, HWND, RECT, SYSTEMTIME},
     System::{
-        Diagnostics::Debug::ReadProcessMemory, LibraryLoader::*, Memory::*, SystemInformation::GetTickCount,
+        Diagnostics::Debug::ReadProcessMemory,
+        LibraryLoader::*,
+        Memory::*,
+        SystemInformation::{GetSystemTime, GetTickCount},
         Threading::*,
     },
     UI::{Input::KeyboardAndMouse::*, WindowsAndMessaging::*},
@@ -50,6 +53,46 @@ pub fn has_free_block(bytes: usize) -> bool {
         let p = VirtualAlloc(null(), bytes, MEM_RESERVE, PAGE_NOACCESS);
         !p.is_null() && VirtualFree(p, 0, MEM_RELEASE) != 0
     }
+}
+
+/// The game's address space. Its end is where a 32-bit game fails first.
+pub struct Memory {
+    /// In use or kept for somebody.
+    pub used: usize,
+    pub largest_free: usize,
+    pub handles: u32,
+}
+
+/// Goes through all of it, a few milliseconds, so not on the drawing thread.
+pub fn memory() -> Memory {
+    let mut m = Memory { used: 0, largest_free: 0, handles: 0 };
+    let mut about = MEMORY_BASIC_INFORMATION::default();
+    let mut at = 0usize;
+    // SAFETY: both only write what they are given, with its size. An address behind the last one makes the first fail.
+    unsafe {
+        while VirtualQuery(at as *const _, &mut about, size_of_val(&about)) != 0 {
+            if about.State == MEM_FREE {
+                m.largest_free = m.largest_free.max(about.RegionSize);
+            } else {
+                m.used += about.RegionSize;
+            }
+            let Some(next) = (about.BaseAddress as usize).checked_add(about.RegionSize).filter(|next| *next > at)
+            else {
+                break;
+            };
+            at = next;
+        }
+        GetProcessHandleCount(GetCurrentProcess(), &mut m.handles);
+    }
+    m
+}
+
+/// Year, month, day, hour, minute and second.
+pub fn utc() -> [u16; 6] {
+    let mut t = SYSTEMTIME::default();
+    // SAFETY: fills in what it is given.
+    unsafe { GetSystemTime(&mut t) };
+    [t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond]
 }
 
 fn read_into(address: usize, to: &mut [u8]) -> Option<()> {

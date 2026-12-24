@@ -604,8 +604,17 @@ impl Files {
             };
             self.seen.insert(path.clone(), now[&path]);
             let cannot = || Some(Mistake { line: 1, says: "The map cannot read this picture.".into() });
-            let mistake =
-                guarded(|| Ok(svg::mistake(&bytes, &css, &self.fonts, &colours))).unwrap_or_else(|_| cannot());
+            // The dots, which nobody may hide: the ring around a watched name belongs to a dot that shows.
+            let dot = path.file_name().is_some_and(|n| n.to_string_lossy().to_ascii_lowercase().starts_with("dot-"));
+            let hidden = || {
+                let says = "Nobody can see this dot. Draw a larger shape, with colours that are not see-through.";
+                Some(Mistake { line: 1, says: says.into() })
+            };
+            let mistake = guarded(|| {
+                let mistake = svg::mistake(&bytes, &css, &self.fonts, &colours);
+                Ok(if mistake.is_none() && dot && !svg::shows(&bytes, &css, &self.fonts)? { hidden() } else { mistake })
+            })
+            .unwrap_or_else(|_| cannot());
             let mistakes: Vec<_> = mistake.into_iter().collect();
             self.judge(&path, now, &mistakes, start);
             // One with a mistake is not drawn, not even at the start: that of the skin that we ship stands in for it.

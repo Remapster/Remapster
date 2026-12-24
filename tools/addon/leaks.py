@@ -1,0 +1,198 @@
+"""Looks into a finished package for what must not leave: the game's data, pictures, and anything that tells whose computer built it.
+
+    python -m tools.addon.leaks ZIP...
+
+`package.py` runs this on what it built. Every file has to be one that is known here, so something new is refused until somebody has
+thought about it."""
+import getpass
+import io
+import json
+import os
+import re
+import socket
+import struct
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ElementTree
+import zipfile
+
+import zstandard
+
+from .rules import Stop
+
+REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
+SOURCE = 'addons/remapster2'
+# {what a package has: the kind of it}. FOLDER is where all but the DLL is.
+WINDOWER, ASHITA = 'addons/remapster2', 'resources/remapster2'
+KINDS = [
+    (r'remapster2-install\.txt', 'text'),
+    (rf'{WINDOWER}/remapster2\.lua', 'text'),
+    (rf'({WINDOWER}|plugins)/remapster2\.dll', 'dll'),
+    (r'FOLDER/licences/(LICENCES\.txt|rust-standard-library\.html)', 'text'),
+    (r'FOLDER/maps/SHA256SUMS', 'text'),
+    (r'FOLDER/maps/(index|\d+-\d+)\.json\.zst', 'json'),
+    (r'FOLDER/maps/\d+-\d+\.svg\.zst', 'svg'),
+    (r'FOLDER/data/(GUIDE\.md|[a-z]+\.toml|layouts/default\.toml|skins/paper/skin\.toml|skins/paper/fonts/[\w-]+\.txt)', 'committed'),
+    (r'FOLDER/data/skins/paper/icons/[\w-]+\.svg', 'committed svg'),
+    (r'FOLDER/data/skins/paper/fonts/[\w\[\]-]+\.ttf', 'committed font'),
+]
+KINDS = [(re.compile(p.replace('FOLDER', f'(?:{WINDOWER}|{ASHITA})')), kind) for p, kind in KINDS]
+# What our own drawings are made of: none of these can hold a picture or lead to one.
+SHAPES = {'svg', 'g', 'defs', 'style', 'symbol', 'use', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'clipPath',
+          'mask', 'title', 'text', 'tspan', 'linearGradient', 'radialGradient', 'stop'}
+SVG = '{http://www.w3.org/2000/svg}'
+PICTURES = [b'\x89PNG\r\n\x1a\n', b'\xff\xd8\xff', b'GIF87a', b'GIF89a', b'DDS ', b'BM', b'RIFF', b'II*\0', b'MM\0*', b'8BPS', b'\0\0\x01\0']
+# Folders of people and of this kind of computer, whoever builds.
+PLACES = [r'/home/', r'/Users/', r'[a-z]:[\\/]+users[\\/]', r'/root/', r'/wksp/', r'/steam/', r'/tmp/', r'[\w-]\.pdb\b', r'/registry/src/']
+# The same for every file: Python writes none if it is not told.
+ATTRIBUTES = 0o644 << 16
+LARGEST = 64 << 20
+
+
+def about_this_computer():
+    """What tells whose computer this is: names of the user and the computer, mail addresses, folders."""
+    def said(*command):
+        r = subprocess.run(command, cwd=REPO, capture_output=True, text=True)
+        return r.stdout.strip() if not r.returncode else ''
+    mail = said('git', 'config', 'user.email')
+    names = {getpass.getuser(), socket.gethostname(), socket.gethostname().split('.')[0], mail, mail.split('@')[0],
+             said('git', 'config', 'user.name'), *said('git', 'config', 'user.name').split()}
+    folders = {REPO, os.path.expanduser('~'), tempfile.gettempdir(),
+               *(os.environ[v] for v in ('CARGO_HOME', 'RUSTUP_HOME', 'XWIN_DIR', 'CARGO_TARGET_DIR') if os.environ.get(v))}
+    return {n for n in names if len(n) > 2} - {'root', 'runner', 'localhost', 'the'}, {f for f in folders if len(f) > 4}
+
+
+def finder(names, folders):
+    """A function: bytes -> the first thing in them that gives the computer away, or None. Also finds it in UTF-16, as Windows
+    writes text."""
+    words = [rf'(?<![a-z0-9]){re.escape(n)}(?![a-z0-9])' for n in sorted(names)]
+    words += [re.escape(f) for f in sorted(folders)] + PLACES
+    pattern = re.compile('|'.join(words), re.I)
+
+    def find(data):
+        for text in (data.decode('latin-1'), data.decode('utf-8', 'ignore'), data[::2].decode('latin-1'), data[1::2].decode('latin-1')):
+            if found := pattern.search(text):
+                return text[max(found.start() - 30, 0):found.end() + 30]
+        return None
+    return find
+
+
+def check_svg(data):
+    if b'<!' in data or b'<?' in data.lstrip()[5:]:
+        raise Stop('has a comment or a declaration')
+    root = ElementTree.fromstring(data)
+    for node in root.iter():
+        if node.tag.removeprefix(SVG) not in SHAPES:
+            raise Stop(f'has a <{node.tag.removeprefix(SVG)}>')
+        for name, value in node.attrib.items():
+            if name.split('}')[-1] == 'href' and not value.startswith('#') or 'data:' in value or '://' in value:
+                raise Stop(f'leads somewhere else: {value[:60]}')
+
+
+def check_dll(data, version):
+    """The headers, too: what the linker writes about the build."""
+    if data[:2] != b'MZ':
+        raise Stop('is no DLL')
+    head = struct.unpack_from('<I', data, 0x3C)[0]
+    if data[head:head + 4] != b'PE\0\0' or struct.unpack_from('<H', data, head + 4)[0] != 0x14C:
+        raise Stop('is not for 32-bit Windows')
+    sections, size = struct.unpack_from('<H', data, head + 6)[0], struct.unpack_from('<H', data, head + 20)[0]
+    rva, length = struct.unpack_from('<II', data, head + 24 + 96 + 6 * 8)   # the debug directory
+    table = head + 24 + size
+    for n in range(sections):
+        virtual, start, raw, at = (struct.unpack_from('<I', data, table + 40 * n + o)[0] for o in (8, 12, 16, 20))
+        if start <= rva < start + max(virtual, raw):
+            for entry in range(at + rva - start, at + rva - start + length, 28):
+                if struct.unpack_from('<I', data, entry + 12)[0] == 2:   # CodeView: the path of the PDB
+                    raise Stop('names a file with debug information')
+    for name in (b'luaopen_remapster2\0', b'expCreatePlugin\0'):
+        if name not in data:
+            raise Stop(f'has no {name[:-1].decode()}')
+    if b'standin_' in data:
+        raise Stop('was built with the hooks for tests')
+    if version.encode() not in data:
+        raise Stop(f'is not version {version}')
+
+
+def committed(commit):
+    """{path below SOURCE: git's hash of the file} at a commit."""
+    listing = subprocess.run(['git', 'ls-tree', '-r', '-z', commit, SOURCE + '/'], cwd=REPO, capture_output=True, text=True, check=True).stdout
+    entries = [e.split('\t') for e in listing.split('\0') if e]
+    return {path[len(SOURCE) + 1:]: about.split()[2] for about, path in entries}
+
+
+def git_hash(data):
+    r = subprocess.run(['git', 'hash-object', '--stdin', '--no-filters'], cwd=REPO, input=data, capture_output=True, check=True)
+    return r.stdout.decode().strip()
+
+
+def check(path, version, known, find):
+    """Raises Stop at the first thing that must not be in the package. `known`: of `committed`."""
+    def look(what, data):
+        if found := find(data):
+            raise Stop(f'{what} says something about the computer: {found!r}')
+
+    with open(path, 'rb') as fh:
+        whole = fh.read()
+    seen = set()
+    with zipfile.ZipFile(io.BytesIO(whole)) as z:
+        if z.comment:
+            raise Stop('the package has a comment')
+        for info in z.infolist():
+            name = info.filename
+            try:
+                look('its name', name.encode())
+                if info.extra or info.comment or info.external_attr != ATTRIBUTES or info.create_system:
+                    raise Stop('has more about itself than a name and a time')
+                kind = next((k for p, k in KINDS if p.fullmatch(name)), None)
+                if not kind or name in seen:
+                    raise Stop('is not known here')
+                seen.add(name)
+                data = z.read(info)
+                if name.endswith('.zst'):
+                    data = zstandard.ZstdDecompressor().decompress(data, max_output_size=LARGEST)
+                if any(data.startswith(p) for p in PICTURES):
+                    raise Stop('is a picture')
+                if kind != 'dll' and 'font' not in kind:
+                    data.decode('utf-8')
+                look('it', data)
+                if kind.startswith('committed'):
+                    source = 'data/' + name.split('/data/')[1]
+                    if known.get(source) != git_hash(data):
+                        raise Stop(f'is not {source} of the commit')
+                if kind.endswith('svg'):
+                    check_svg(data)
+                if kind == 'json':
+                    json.loads(data)
+                if kind == 'dll':
+                    check_dll(data, version)
+            except (Stop, ValueError, zstandard.ZstdError, ElementTree.ParseError) as e:
+                raise Stop(f'{name}: {e}') from None
+    for path in known:
+        if path.startswith('data/') and not any(name.endswith('/' + path) for name in seen):
+            raise Stop(f'{path} is missing')
+    for pattern, _ in KINDS:
+        if pattern.pattern.startswith(WINDOWER) and any(n.startswith('plugins/') for n in seen):
+            continue   # Ashita needs no Lua file
+        if not any(pattern.fullmatch(name) for name in seen):
+            raise Stop(f'nothing is like {pattern.pattern}')
+    return len(seen)
+
+
+def main(paths):
+    commit = None
+    for path in paths:
+        found = re.fullmatch(r'remapster2-([\d.]+)-([0-9a-f]{9})-(windower|ashita)\.zip', os.path.basename(path))
+        if not found:
+            raise Stop(f'{path}: not the name of a package')
+        commit = found[2]
+        count = check(path, f'{found[1]}+{commit}', committed(commit), finder(*about_this_computer()))
+        print(f'{os.path.basename(path)}: {count} files, nothing in them that must not leave')
+
+
+if __name__ == '__main__':
+    try:
+        main(sys.argv[1:])
+    except Stop as e:
+        sys.exit(str(e))

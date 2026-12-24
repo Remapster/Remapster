@@ -240,6 +240,9 @@ numbers! {
 }
 
 impl Skin {
+    /// Of the colours of dots, which have to be seen.
+    pub const LEAST_ALPHA: u8 = 0x80;
+
     /// The skin that we ship, from the file as it was when this was built.
     pub fn paper() -> Self {
         let mut skin = Self::default();
@@ -255,7 +258,7 @@ impl Skin {
             for ((name, tint), colour) in Tint::ALL.into_iter().zip(&mut self.colours) {
                 // Else a skin could hide the dots and leave the rings around those that somebody watches.
                 let dot = matches!(tint, Tint::Party | Tint::Alliance | Tint::Player | Tint::Npc | Tint::Monster);
-                s.colour(name, if dot { 0x80 } else { 0 }, colour);
+                s.colour(name, if dot { Self::LEAST_ALPHA } else { 0 }, colour);
             }
         });
         r.section("text", |s| {

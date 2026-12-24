@@ -543,6 +543,29 @@ fn a_skin_cannot_hide_the_dots() {
     run.go();
     here.change(SKIN, "monster = \"#d63a2c\"", "monster = \"#d63a2c00\"");
     run.refuses(&["\"monster\" needs a colour that can be seen"]);
+    here.change(SKIN, "monster = \"#d63a2c00\"", "monster = \"#d63a2c\"");
+    run.go();
+
+    let dot = "data/skins/paper/icons/dot-monster.svg";
+    let good = here.read(dot).unwrap();
+    let picture = |shape: &str| format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>{shape}</svg>");
+    for hidden in [
+        "",
+        "<circle class='fill-monster' cx='32' cy='32' r='30' opacity='0'/>",
+        "<circle fill='#ff0000' fill-opacity='0.3' cx='32' cy='32' r='30'/>",
+        "<circle class='fill-monster' cx='32' cy='32' r='3'/>",
+        "<circle class='fill-monster' cx='320' cy='32' r='30'/>",
+    ] {
+        here.write(dot, &picture(hidden));
+        run.refuses(&["skins/paper/icons/dot-monster.svg, line 1: Nobody can see this dot."]);
+        here.write(dot, &good);
+        run.go();
+    }
+    // Other pictures may be empty: a skin can do without its ornaments.
+    here.write("data/skins/paper/icons/ring.svg", &picture(""));
+    run.takes(&[]);
+    here.write(dot, &picture("<circle class='fill-monster' cx='32' cy='32' r='12'/>"));
+    run.takes(&[]);
 }
 
 /// The steps of GUIDE.md, with the lines that are in it.

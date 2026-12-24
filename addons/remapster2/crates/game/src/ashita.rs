@@ -8,6 +8,7 @@ use crate::{
     guard::{Entry, run},
     hooks,
     parts::Folders,
+    report::Launcher,
     win,
 };
 use rm_core::{
@@ -27,6 +28,7 @@ type P = *const c_void;
 /// Ashita asks for exactly the interface it has.
 const INTERFACE: f64 = 4.30;
 const NAME: &CStr = c"remapster2";
+const LAUNCHER: Launcher = Launcher { name: "Ashita v4", command: "/rmap", folder: "config/remapster2" };
 
 // ---- Ashita's objects ----
 
@@ -482,7 +484,7 @@ extern "system" fn expCreatePlugin(_arguments: *const c_char) -> P {
         let folder = win::own_folder().unwrap_or_default().join("../resources/remapster2");
         // What players change is where Ashita has the settings of all addons, which an update of ours does not touch.
         let settings = win::own_folder().unwrap_or_default().join("../config/remapster2");
-        addon::load(Folders { maps: folder.join("maps"), data: folder.join("data"), settings });
+        addon::load(Folders { maps: folder.join("maps"), data: folder.join("data"), settings }, LAUNCHER);
         addon::has_pads();
         true
     });

@@ -1,0 +1,51 @@
+Remapster 2 for Windower 4, test version VERSION
+
+A minimap and a full map for FFXI, drawn from new maps. Not every zone has its new map yet.
+There the minimap stays away.
+
+
+INSTALL
+1. Close the game.
+2. Unpack this zip into your Windower folder, the one with Windower.exe in it. Afterwards there is
+   a folder addons\remapster2 in it.
+3. Start the game with Windower and log in.
+4. Type into the chat:  //lua load remapster2
+   The minimap appears at the top right.
+
+To load it at each start, open scripts\init.txt in your Windower folder with a text editor and add
+this line at the end:  lua load remapster2
+
+
+COMMANDS
+Alt+M             opens and closes the full map, Escape closes it
+//rmap settings   shape, size and look of the minimap
+//rmap edit       move and resize it with the mouse, then press "Done"
+//rmap hide       turns the map off, //rmap show turns it on
+//rmap reset      undoes all your changes
+//rmap            lists all commands
+A right click on the full map opens a menu.
+How to change colours, pictures and places: addons\remapster2\data\GUIDE.md
+
+
+UPDATE
+The game has to be closed: a new version only works after a restart of the game.
+1. Close the game.
+2. Unpack the new zip into your Windower folder, and replace all files when you are asked.
+3. Start the game.
+Your settings stay, and so do skins and layouts that you made under names of your own.
+The skin "paper" and the layout "default" are replaced.
+
+
+REMOVE
+1. Close the game.
+2. Delete the folder addons\remapster2 and the file remapster2-install.txt. Your settings go with it.
+3. If you added the line to scripts\init.txt, take it out again.
+
+
+WHEN SOMETHING GOES WRONG
+Please send us:
+- what you did, and what happened. A screenshot helps
+- what the chat says after  //rmap version
+- the file addons\remapster2\settings\error.log, if there is one. It has no names of characters
+  and no chat in it
+If the map is in your way, //lua unload remapster2 takes it off the screen.

@@ -65,6 +65,7 @@ struct Found {
     maps: Option<Maps>,
     people: Option<People>,
     sky: Option<Sky>,
+    in_event: Option<usize>,
 }
 static FOUND: OnceLock<Found> = OnceLock::new();
 
@@ -77,6 +78,7 @@ fn found() -> Option<&'static Found> {
             maps: find_maps(start, &code),
             people: find_people(&code),
             sky: find_sky(start, &code),
+            in_event: find_in_event(start, &code),
         });
     }
     FOUND.get()
@@ -174,6 +176,30 @@ pub unsafe fn sky() -> (Option<Time>, Option<Weather>) {
         (now(), (sky.weather as *const u16).read_volatile())
     };
     (Time::from_clock(seconds), u8::try_from(weather).ok().and_then(Weather::new))
+}
+
+// ---- Events ----
+
+/// All of the game's function that says whether an event runs: a flag is set, there is a script, and two numbers agree. It
+/// calls nothing.
+const IN_EVENT: &str = "A0 ?? ?? ?? ?? 84 C0 74 1A A1 ?? ?? ?? ?? 85 C0 74 11 66 A1 ?? ?? ?? ?? 66 3B 05 ?? ?? ?? ?? 0F 94 C0 \
+                        C3 32 C0 C3";
+
+fn find_in_event(start: usize, code: &[u8]) -> Option<usize> {
+    let [at] = find(code, IN_EVENT)[..] else { return None };
+    Some(start + at)
+}
+
+/// Whether an event of the game runs: a cutscene, a talk, or a question such as the one about a story at the arrival in a city,
+/// which the character's status does not tell. False when this version of the game has the function elsewhere.
+pub fn in_event() -> bool {
+    let Some(at) = FOUND.get().and_then(|f| f.in_event) else { return false };
+    // SAFETY: every byte of the function is the one that we know, besides the addresses. It has no arguments and only reads
+    // numbers that lie in the game itself, which stays loaded.
+    unsafe {
+        let in_event: unsafe extern "C" fn() -> bool = transmute(at);
+        in_event()
+    }
 }
 
 // ---- The characters ----
