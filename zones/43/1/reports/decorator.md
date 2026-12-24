@@ -1,8 +1,10 @@
-# Decorator, map 43/1, rounds r0 and r1
+# Decorator, map 43/1, rounds r0 to r2
 
-No feedback and no findings for the decorator in either round.
+No feedback and no findings for the decorator in any round.
 
 r1: the cartographer moved the river's south and west line, so the river was drawn again up to the new lines. The rest is as in r0: no other change of the floorplan touches it.
+
+r2: only the ledge north of the river moved, by 5 px, to end on the rock at (979,978). Nothing of the decor touches it, so nothing was changed.
 
 ## Drawn
 - The river, in one piece from the west end to the north and east ends, under the three crossings.
