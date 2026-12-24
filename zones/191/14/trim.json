@@ -1,0 +1,58 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the round chamber and its tunnel, roof off, and the lower north-south tunnel opened on both sides of the place where it runs under",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over the chamber and the tunnel"
+    },
+    {
+     "op": "cut",
+     "h": -1,
+     "box": [
+      159,
+      341,
+      177,
+      352
+     ],
+     "why": "roof of the lower tunnel (floor -4, ceiling over -1) north of the crossing"
+    },
+    {
+     "op": "cut",
+     "h": -1,
+     "box": [
+      166,
+      352,
+      177,
+      357.6
+     ],
+     "why": "the same roof beside the door room, whose walls must stay"
+    },
+    {
+     "op": "cut",
+     "h": -1,
+     "box": [
+      165.8,
+      362.4,
+      177,
+      379
+     ],
+     "why": "roof of the lower tunnel (floor -4, ceiling over -1) south of the crossing"
+    }
+   ],
+   "tracing": {
+    "city_deepest_line_yalm": 14
+   }
+  }
+ ]
+}
