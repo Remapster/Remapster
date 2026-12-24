@@ -32,7 +32,8 @@ FORMAT = 'remapster-run-record/1'
 FILE_MAX, MAP_MAX = 100_000, 500_000        # bytes, of a file and of a map's files together
 COUNT = 100                                 # files of a role that are looked at, the scripts first, then the small ones
 NAMED = 10                                  # of the files left out, the others are counted
-MADE_BY_MG = ('cover-history', 'probe.txt')         # in scratch/: extract_tools.history_dir, `extract probe`
+# in scratch/: extract_tools.history_dir, `extract probe`, the full texts of long outputs (agent/ximap.FULL)
+MADE_BY_MG = ('cover-history', 'probe.txt', 'full')
 SCRIPTS = ('.py', '.sh', '.js', '.mjs', '.ps1', '.bat', '.cmd', '.awk', '.sed', '.jq', '.pl', '.rb')
 PACKAGES = ('__pycache__', 'venv', 'site-packages', 'node_modules')
 OTHER = re.compile(r'\.(?:png|webp|jpe?g|gif|bmp|tiff?|ico|p[bgnp]m|x[bp]m|svgz|b64|pdf|npy|npz|pkl|bin|dat|gz|xz|zip|7z|tar|pyc|so|'

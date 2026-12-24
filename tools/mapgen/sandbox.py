@@ -1135,8 +1135,8 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     """The reviewer's pictures, cut by mg when its sandbox is refreshed (SPEC 29, tooling plan B.2): the sandbox's
     skill/cells.py, run on it with the map's cache, <cache>/cells/. It lists the drawn cells (views/cells/index.json)
     and the changed ones, and cuts no picture per cell (until 2026-12-21 it cut them all); the reviewer cuts one when it
-    asks. The first review gets every drawn cell; a later one the cells whose map changed since the last review and
-    their neighbours. The map the last review saw is drawn only when the reviewer asks for it (`cells.py before`).
+    asks. The first review of a run gets every drawn cell; a later one the cells whose map changed since the last review
+    and their neighbours, or every one again where `why_all` says so. The map the last review saw is drawn only when the reviewer asks for it (`cells.py before`).
     Then come the larger pictures (views/blocks/), 2 by 2 cells each, few enough to show every cell this review needs
     (looked.needed, kept in run.json for the count at its end).
     Returns (its summary line, the cells changed since the last review: 'all' before the first one is taken, or a list
@@ -1154,8 +1154,12 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
         drawn, game = index['drawn'], index.get('game_only') or []
     except (OSError, ValueError, KeyError):
         drawn, game = None, []
-    need = looked.needed(folder, drawn, cells, new)
-    SN.update_run(bundle, REVIEWER, cells_needed=need, cells_game_only=[c for c in game if c in (need or [])])
+    need = looked.needed(folder, drawn, cells)
+    later = need is not None and cells != 'all'
+    SN.update_run(bundle, REVIEWER, cells_needed=need, cells_game_only=[c for c in game if c in (need or [])],
+                  cells_drawn=len(drawn) if later else None,
+                  cells_places={k: sorted(v, key=looked.order) for k, v in looked.places(folder, drawn).items()} if later else None,
+                  cells_handed=looked.handed(folder, drawn, need, new) if later else [])
     if need:
         good, said = _cells_py(bundle, folder, workers, 'blocks', *need)
         line += f'; {said}' if good else f'; not all larger pictures are there: {said}'
@@ -1185,16 +1189,18 @@ def _index_cells(bundle, folder, workers):
     goes (a file of its own there to previous/). Returns (line, changed cells, whether it went well)."""
     from . import session as SN
     root = os.path.join(folder, 'views', 'cells')
-    prev, now_map = os.path.join(folder, PREVIOUS, 'map.svg'), os.path.join(folder, 'map.svg')
+    now_map = os.path.join(folder, 'map.svg')
     made = os.path.join(root, 'cut.json')
     try:
         was = json.loads(_read(made))
     except (OSError, ValueError):
         was = {}
     state = {'map': sha(now_map)}
-    changed = changed_cells(prev, now_map) if os.path.exists(prev) else []
-    cells = 'all' if first_review(bundle) or (not os.path.exists(prev) and was.get('map') not in (None, state['map'])) \
-        else changed
+    first = first_review(bundle)
+    why = None if first else why_all(bundle, folder)
+    prev = os.path.join(folder, PREVIOUS, 'map.svg')            # none when the map is the one the last review saw
+    changed = changed_cells(prev, now_map) if not first and not why and os.path.exists(prev) else []
+    cells = 'all' if first or why else with_neighbours(changed)
     if was.get('map') != state['map'] and os.path.isdir(root):
         last = (SN.last_run(bundle, REVIEWER) or {'round': 0})['round'] - 1
         for c in os.listdir(root):
@@ -1213,7 +1219,8 @@ def _index_cells(bundle, folder, workers):
     except (OSError, ValueError):
         now = None
     told = cells if cells == 'all' or now is None else [c for c in cells if c in now]
-    SN.update_run(bundle, REVIEWER, cells_changed=told)
+    SN.update_run(bundle, REVIEWER, cells_changed=told, cells_all=why,
+                  cells_near=[] if told == 'all' else [c for c in told if c not in changed])
     if not ok:
         return f'the drawn cells were not listed (the reviewer can run skill/cells.py --index): {line}', told, False
     atomic_write(made, json_text(state))
@@ -1227,8 +1234,25 @@ def _cell_name(c, r):
     return f'{chr(65 + c)}-{r + 1}'
 
 
+def why_all(bundle, folder):
+    """Why a later review needs every drawn cell again, or None: there is nothing to compare its map with, or the map is
+    another one all over (SPEC 27)."""
+    from . import session as SN
+    run = SN.last_run(bundle, REVIEWER) or {}
+    inputs = run.get('changed_inputs') or []
+    if 'frame.json' in inputs:
+        return 'the frame of the map changed since your last review'
+    if any(n.startswith(('heightmap.', 'texturemap.')) for n in inputs):
+        return 'the trim changed since your last review: the height and texture maps are new'
+    if not os.path.exists(os.path.join(folder, PREVIOUS, 'map.svg')):
+        old = SN.load_manifest(bundle, REVIEWER, run.get('base')) if run.get('base') is not None else None
+        if ((old or {}).get('map.svg') or {}).get('sha') != sha(os.path.join(folder, 'map.svg')):
+            return 'the map your last review saw is missing, so nobody can say what changed'
+    return None
+
+
 def changed_cells(old_svg, new_svg):
-    """The cells (as 'H-9') whose picture differs between two maps, and their neighbours, sorted."""
+    """The cells (as 'H-9') whose picture differs between two maps, sorted."""
     import numpy as np
     from .agent import ximap as X
     size = (X.SIZE, X.SIZE)
@@ -1240,17 +1264,17 @@ def changed_cells(old_svg, new_svg):
 
 
 def cells_differing(a, b, cell=128, origin=64, n=15):
-    """The cells where two pictures of the map (2048 px, the grid's) differ, with their neighbours."""
+    """The cells where two pictures of the map (2048 px, the grid's) differ."""
     import numpy as np
     diff = np.abs(a - b).max(axis=-1) > CELL_DIFF
-    hit = set()
-    for r in range(n):
-        for c in range(n):
-            y, x = origin + r * cell, origin + c * cell
-            if diff[y:y + cell, x:x + cell].any():
-                hit |= {(c + dc, r + dr) for dc in (-1, 0, 1) for dr in (-1, 0, 1)
-                        if 0 <= c + dc < n and 0 <= r + dr < n}
-    return [_cell_name(c, r) for c, r in sorted(hit, key=lambda t: (t[1], t[0]))]
+    return [_cell_name(c, r) for r in range(n) for c in range(n)
+            if diff[origin + r * cell:origin + (r + 1) * cell, origin + c * cell:origin + (c + 1) * cell].any()]
+
+
+def with_neighbours(cells, n=15):
+    """The cells and the 8 round each, sorted."""
+    at = {(ord(x[0]) - 65 + dc, int(x[2:]) - 1 + dr) for x in cells for dc in (-1, 0, 1) for dr in (-1, 0, 1)}
+    return [_cell_name(c, r) for r, c in sorted((r, c) for c, r in at if 0 <= c < n and 0 <= r < n)]
 
 
 def wrapper_text(kind, folder, repo, cmd=False):
@@ -1414,10 +1438,12 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
 
 
 def without_hand_work(path):
-    """map.svg as text with every `.art` group (hand work kept from an older map, SPEC v1 9.4) taken out, and how
-    many of them held something. The reviewer judges mapgen's work only and never sees the old maps."""
+    """map.svg as text with every `.art` group (hand work kept from an older map, SPEC v1 9.4) and the addon's hidden shapes
+    (SPEC 41) taken out, and how many `.art` groups held something. The reviewer judges mapgen's work only and never sees
+    the old maps."""
     from lxml import etree
-    root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
+    from . import vectors
+    root = vectors.without(etree.parse(path, etree.XMLParser(huge_tree=True)).getroot())
     held = 0
     for g in list(root.iter('{http://www.w3.org/2000/svg}g')):
         if (g.get('id') or '').endswith('.art'):
@@ -1998,6 +2024,9 @@ def _check_handoff(entries, p):
                              f'{{"sub_area": 456}} or {{"feature": "_6j0"}}')
         if 'box' in f.get('applies_to', {}) and not is_box(f['applies_to']['box']):
             raise SystemExit(f'{p}: {f["id"]}: the box must be four numbers, [u0, v0, u1, v1] in px')
+        if not isinstance(f.get('meant', False), bool):          # a slip in a mark holds up no hand-in
+            print(f'agent-out: handoff {f["id"]}: "meant" counts only as true, without quotes: taken as not meant')
+            f = {k: v for k, v in f.items() if k != 'meant'}
         to = f.get('for')
         to = [to] if isinstance(to, str) else to
         if to is not None and not (isinstance(to, list) and all(x in readers for x in to)):

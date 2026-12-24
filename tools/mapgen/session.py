@@ -492,10 +492,26 @@ def _needed(e):
     """The line on the cells this review has to look at."""
     need = e.get('cells_needed')
     game = e.get('cells_game_only') or []
-    return [] if need is None else [f'Cells this review needs ({len(need)}): {_list(need)}. `./mgpy skill/cells.py '
-                                    'pictures` lists the pictures that show them.'] + (
+    of = f' of {e["cells_drawn"]}' if e.get('cells_drawn') else ''
+    return [] if need is None else ([f'Every drawn cell counts again: {e["cells_all"]}.'] if e.get('cells_all') else []) + [
+        f'Cells this review needs ({len(need)}{of}): {_list(need)}. `./mgpy skill/cells.py '
+        'pictures` lists the pictures that show them.'] + _why_these(e) + (
         [f'Of them, the game\'s map draws shapes where our map has nothing in: {_list(game)}. Look whether something '
          'is missing there, or say why it is right to leave it out.'] if game else [])
+
+
+def _why_these(e):
+    """Why a later review needs the cells it needs, and what else it may look at."""
+    if e.get('cells_places') is None or e.get('cells_changed') in (None, 'all'):
+        return []
+    near = e.get('cells_near') or []
+    also = '; '.join(f'{k} ({_list(v)})' for k, v in e['cells_places'].items() if v)
+    out = [f'Why these: the map changed in {_list([c for c in e["cells_changed"] if c not in near])}; next to those: '
+           f'{_list(near)}; open findings and new remarks: {also or "none"}. No other drawn cell '
+           'changed since your last review. Open any other cell when you want to: it is not asked for.']
+    if e.get('cells_handed'):
+        out.append(f'New handoffs name places outside these cells, to look at if you want to: {_list(e["cells_handed"])}.')
+    return out
 
 
 def _session(e):
@@ -589,7 +605,8 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
         reran = e.get('roles_reran', [])
         cells = e.get('cells_changed') if cells is None else cells
         cells_text = ('all drawn cells' if cells == 'all' else 'not known yet' if cells is None else
-                      _list(cells) + (' (`cells.py before CELL` shows one as the last review saw it)' if cells else ''))
+                      ('listed below' if cells and e.get('cells_needed') is not None and e.get('cells_places') is not None else _list(cells))
+                      + (' (`cells.py before CELL` shows one as the last review saw it)' if cells else ''))
         return '\n'.join([
             f'Review r{n} of map {bundle.map} (at most {R.most(loop)} in a loop, from r0){again}. {_session(e)}, same folder; START.md repeats this.',
             *_cut(e),
