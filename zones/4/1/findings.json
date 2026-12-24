@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "4/1",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -183,6 +183,43 @@
      "text": "wall-13 is still pale from about 1190,914 on, beside the dark wall-22; the end of wall-12 in H-11 did not change either"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    1032,
+    887,
+    1073,
+    906
+   ],
+   "ids": [
+    "wall-t265a6",
+    "wall-t6b3e1",
+    "wall-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The edges of the docks are fainter than those of the pier on 4/2",
+   "text": "The docks have rm-s-water_edge, the thin, lighter line for ponds and basins inside the floor. The pier on 4/2, the same kind of planks over the sea, has rm-s-wall_built (wall-301, wall-302 there). One kind of thing has one style on all maps (Z-01), and beside planks a wall is built (W-01). Right: rm-s-wall_built on these three lines. The walkway to the ferry is only 5 px wide; if the stronger lines close it, widen it to about 8 px, as 4/2 does, with its mouth to the ferry (1061 to 1066, 906) still open and the ferry's gangway meeting it.",
+   "status": "open"
   }
  ]
 }
