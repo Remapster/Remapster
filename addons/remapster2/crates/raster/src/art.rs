@@ -32,7 +32,9 @@ fn sheet(request: &ArtRequest, data: &Path, fonts: &FontdbResolver) -> (Pixels, 
             return Default::default();
         }
         let drawn = guarded(|| match item {
-            Art::Icon { name, size } => icon(&data.join("icons").join(format!("{name}.svg")), *size, css, fonts),
+            Art::Icon { name, size } => {
+                pack::named(&data.join("icons"), name, ".svg").and_then(|file| icon(&file, *size, css, fonts))
+            }
             Art::Text { text, size, style } => line(text, *size, style, css, fonts),
         });
         let (place, picture) = drawn.unwrap_or_default();
