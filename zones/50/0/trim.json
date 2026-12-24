@@ -1,0 +1,98 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the streets, squares, terraces and rooms, with the ways that run under the upper walk",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa566"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "roofs, towers, arches and the upper walk where it crosses a street"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "rm_tent01",
+      "rm_tent02",
+      "rm_tent03"
+     ],
+     "why": "cloth tops of the stalls in the shops, no floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "rm_tent01",
+      "rm_tent02",
+      "rm_tent03"
+     ],
+     "why": "the same cloth tops, they hide the shop floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "bus_bl_ent_wod"
+     ],
+     "why": "roof slabs at 12.7 over the entrance halls, behind the facades; no stair leads up"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "roof_f1_h"
+     ],
+     "why": "wooden lean-to roofs over crates at the street walls"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "roof_f1_h"
+     ],
+     "why": "the same lean-to roofs, they hide the street under them"
+    }
+   ]
+  },
+  {
+   "name": "upper",
+   "why": "the upper walk at height 6: its bridges and the halls that lie over the streets",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      5.5,
+      7.1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "arches, roofs and towers over the upper walk"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "rm_tent01",
+      "rm_tent02",
+      "rm_tent03"
+     ],
+     "why": "cloth tops of the stalls, they hide the shop floor"
+    }
+   ]
+  }
+ ]
+}
