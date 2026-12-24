@@ -4,67 +4,131 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 2,
-   "by": "runner",
-   "at": "2026-12-22",
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [],
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-22",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "c2bf9b059a00574dfd1277b03f01f4db3b73ecc0",
-      "drawing.svg": "024d8cf19bce59f442a8aff1d80021fcb77d349e",
-      "labels.json": "3c26d626be4525e77f19d6b2bcb25a58c2516c15",
-      "map.svg": "e877821077d52c4eb4795476dd2b9d3deee3ac88"
+      "decor.svg": "1355ff1b790eaa47ac19ae978bde2d937d89ebbb",
+      "drawing.svg": "e15c8585273aebfe723d3bace42df7f147047024",
+      "labels.json": "d3014199f29e58c690d706733adf49969c81979a",
+      "map.svg": "996a1e7c4d76507172ad4761492ccc3fe19ed007"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "H-7/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "the drawbridges are filled like obstacles on walked floor"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "L-5/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "the unreachable hall floor is drawn at full strength"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "L-6/a1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "the shadow in the Hall of Binding lies on the walkway, not below it"
+      },
+      {
+       "id": "F013",
+       "role": "cartographer",
+       "cell": "G-5/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "the ways past the three gates bend away from their arrows"
+      },
+      {
+       "id": "F014",
+       "role": "decorator",
+       "cell": "K-7/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "the gate towers are not drawn as the game map has them"
+      },
+      {
+       "id": "F015",
+       "role": "decorator",
+       "cell": "L-9/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Victory Gate runs close beside Galeserpent Square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "46dc0a41ca41d0d6099b6ab83d5bf3d47f3a5f8e",
+      "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
+      "labels.json": "ae0fd9828907815b1f37fc9d656e06ad463af219",
+      "map.svg": "7696b7c2c3baf9f68d29465510207da81eaaba71"
      },
      "sent_back": false,
      "findings": [
       {
-       "id": "F008",
-       "role": "decorator",
-       "cell": "J-8/b2",
+       "id": "F012",
+       "role": "compose",
+       "cell": "L-6/a1",
        "severity": "low",
-       "category": "readability",
-       "title": "Magic Shop leader runs close beside a stall"
-      },
-      {
-       "id": "F009",
-       "role": "data",
-       "cell": "G-4/a2",
-       "severity": "low",
-       "category": "correctness",
-       "title": "the map number under Bhaflau Thickets is not confirmed"
+       "category": "wrong",
+       "title": "the shadow in the Hall of Binding lies on the walkway, not below it"
       }
      ],
      "remarks": {}
     }
    ],
    "end": {
-    "at": "2026-12-22",
-    "how": "review 1: no open med+",
+    "at": "2026-12-23",
+    "how": "r1: no open medium+",
     "seen": [],
     "remarks": {},
     "inputs": {
      "surveyor": {
       "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
-      "frame.json": "46591cf1c65c21cd488917d62877cd30af2f9cf0",
+      "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
       "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
      },
      "cartographer": {
       "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
       "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
-      "frame.json": "46591cf1c65c21cd488917d62877cd30af2f9cf0",
-      "trim.json": "06ef7b473280ec5ec65f40981eee6301ec9337bc",
+      "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+      "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
       "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
      },
      "decorator": {
-      "drawing.svg": "024d8cf19bce59f442a8aff1d80021fcb77d349e",
+      "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
       "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
       "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
-      "frame.json": "46591cf1c65c21cd488917d62877cd30af2f9cf0",
-      "trim.json": "06ef7b473280ec5ec65f40981eee6301ec9337bc",
+      "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+      "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
       "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
      }
     }
@@ -73,19 +137,24 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "loop 2 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 review 1: open for the roles: 1 low"
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 completed: review 1: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

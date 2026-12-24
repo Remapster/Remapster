@@ -1,7 +1,15 @@
-# Notes, review 1 of map 48/0
+# Review r1, Al Zahbi (48/0)
 
-- Bhaflau Thickets carries "(Map #1)"; exits.json says the number is not resolved, and nothing in this folder settles it.
-- Weapon, Garments, Magic and Item Shop have a marker in the brief but no icon on the game map. Their leaders end on the walkway beside the marker; which door is the shop cannot be told from the data here.
-- The game map draws a double line across Victory Gate, its arch. Our map leaves the way open there; I think that is right.
-- Lines that cross the covered streets are edges of the walkway above, drawn solid as the rules ask. A player may at first read them as shut gates.
-- The door, drop, lint and reach reports flag only deck edges, stair sides, gate pillars, crates and the basin under the awnings. I looked at these on the pictures and raised none.
+Five of the six findings are fixed (F010, F011, F013, F014, F015). Nothing new was found.
+
+## Open
+- F012 (low, compose): the shadow in the Hall of Binding lies on the walkway instead of on the hall's floor below it.
+
+## Checks
+- reach: one island, the lower floor of the hall, which nobody reaches. It is drawn lighter now.
+- lint, doors, drops, leaders: the same spots as in r0, looked at then and right as drawn.
+- decor-check: lists the six gate towers because they lie on the wall. That is meant.
+
+## Unsure of
+- Why compose puts the hall's shadow on the walkway. One floor piece, floor-27, for both levels is a guess.
+- The ways past the three gates leave out a bend that the data has. The game map draws no way there; an editor may want the bend back.

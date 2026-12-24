@@ -5,31 +5,48 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
     "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
     "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
-    "frame.json": "46591cf1c65c21cd488917d62877cd30af2f9cf0",
-    "trim.json": "06ef7b473280ec5ec65f40981eee6301ec9337bc",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
     "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tunnels",
-   "text": "The covered streets between the squares run at 0 yalm. Under each upper walkway they are dashed, and the walkway's two edges cross them as solid lines on purpose: they are deck edges over the way below, not shut gates.",
+   "id": "bars-over-streets",
+   "text": "Where a walkway crosses a covered street, its two edges are solid and the street walls under it are dashed. A solid line across a street mouth is the edge of the deck above; the street runs on under it.",
    "applies_to": {
     "box": [
-     949,
+     864,
      781,
-     1227,
+     1312,
      1395
     ]
    },
@@ -39,52 +56,14 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "niches",
-   "text": "The three small dashed boxes are closed gate niches at street level under the upper walkway: (871, 1206), (1293, 1206) and (1037, 1462). They lead nowhere and carry no solid line on the walkway.",
+   "id": "gold-towers",
+   "text": "No outline for the gold buildings of the game map (R-06). In Chocobo Alley and Galeserpent Square the raised island is drawn with its outer edge and stairs; the towers stand on it. The data has no floor inside them; the drawing has plain floor there, for the gold shapes to cover.",
    "applies_to": {
     "box": [
-     871,
-     1206,
-     1305,
-     1482
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "stairs-open",
-   "text": "Lines that end free inside the squares are the sides of stairs up to the 6 yalm walkway or of ramps. The free ends are the stairs' foot and head and stay open.",
-   "applies_to": {
-    "box": [
-     883,
-     627,
-     1395,
-     1549
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "houses-no-floor",
-   "text": "The three houses, two in Chocobo Alley and one in Galeserpent Square, are outlined blocks with no floor in them, each with a corner recess open to the street. The game map fills them yellow.",
-   "applies_to": {
-    "box": [
-     934,
+     928,
      1171,
      1261,
      1261
@@ -96,49 +75,11 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "moat",
-   "text": "The moat in both gate yards is cut out of the floor and needs its water. The thin line at (938, 749) and (749, 938) is where the ramp goes under the water.",
-   "applies_to": {
-    "box": [
-     736,
-     736,
-     1011,
-     1011
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "fountains",
-   "text": "Floor runs on under the fountains and shallow channels of Flameserpent and Springserpent Squares, as none of it is a drop from the street but the open basin at (941, 1453). That basin and part of its square lie under the three awnings the game map draws in yellow; they need the landmark to make sense.",
-   "applies_to": {
-    "box": [
-     883,
-     627,
-     1293,
-     1549
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
    "id": "bastion-tower",
-   "text": "The game map's yellow tower at the Bastion's corner stands on the walkway with walkable floor inside. It is not drawn as walls, so the walkway stays open through it.",
+   "text": "The gold tower where the walkways meet has no outline: people walk through its ground floor at 6 yalm.",
    "applies_to": {
     "box": [
      864,
@@ -153,14 +94,69 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "hall-chamber",
-   "text": "The east chamber of the Hall of Binding is outlined without floor: it is a deep pit nobody walks. Only the catwalk to x 1520 is floor, and its end is closed as a drop. The wall across the hall at x 1407 is in the data and not on the game map.",
+   "id": "springserpent-canopy",
+   "text": "Gold on the game map: a cloth canopy on poles over a fountain. The floor is plain and unbroken here. The pool under the canopy (941,1453 to 979,1491) and the two shallow channels, west and south, are not cut out of the floor.",
    "applies_to": {
     "box": [
-     1353,
+     883,
+     1451,
+     979,
+     1549
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "flameserpent-fountain",
+   "text": "The fountain, its four posts and the two shallow channels, north and west, have no line: they lie less than 1 yalm below the square. The floor is plain under them.",
+   "applies_to": {
+    "box": [
+     1139,
+     627,
+     1250,
+     740
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "moat-ramps",
+   "text": "Two ramps lead from the plazas down into the moat. The thin line across each is where the ramp meets the water.",
+   "applies_to": {
+    "box": [
+     749,
+     738,
+     941,
+     941
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "hall-of-binding",
+   "text": "Known: the big hall is an island for reach. Its floor lies about 5 yalm below the walkway and nobody gets down there, so its walls are drawn at half strength (F-03, F011). The walkway juts into it and ends at x 1520; it and the entry rooms are reached and have full lines. The way from the square down to the first room is a ramp.",
+   "applies_to": {
+    "box": [
+     1312,
      646,
      1572,
      762
@@ -172,17 +168,35 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "balconies",
-   "text": "Nine small bays on the outer walls are walkable balconies that the game map leaves out.",
+   "id": "stairs-seen",
+   "text": "Stairs seen, all plain floor in the drawing: Flameserpent NE and SE; Bastion NE and SW; Ulthalam NW and SW; Chocobo Alley NE, SW and two on the island; Galeserpent NW, SE and one east of the tower; Springserpent NW, NE and SE. The free wall ends beside them are right: the stairs are open at the top and at the foot.",
    "applies_to": {
     "box": [
-     854,
-     1056,
-     1322,
-     1532
+     883,
+     627,
+     1293,
+     1549
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "alcoves",
+   "text": "Dashed shapes under the walkways at the west of Chocobo Alley, the east of Galeserpent Square and the east of Springserpent Square are alcoves at street level.",
+   "applies_to": {
+    "box": [
+     871,
+     1206,
+     1305,
+     1482
     ]
    },
    "for": [
@@ -191,41 +205,75 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "gate-pillars",
-   "text": "The two small closed boxes inside Victory Gate are its pillars. They hold floor nobody reaches.",
+   "id": "stalls",
+   "text": "Stalls, carts and crates have no line. The game map draws four stalls in Ulthalam Parade and one in Galeserpent Square (about 1147,1184).",
    "applies_to": {
     "box": [
-     1434,
-     922,
-     1453,
-     998
+     1139,
+     895,
+     1345,
+     1192
     ]
    },
    "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gate-ways",
+   "text": "The ways past the three gates are drawn straight and short. In the data each turns a corner there; the side leg is left out on purpose (F013), so that the way fades towards its arrow.",
+   "applies_to": {
+    "box": [
+     667,
+     667,
+     1516,
+     971
+    ]
+   },
+   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
     "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
-    "frame.json": "46591cf1c65c21cd488917d62877cd30af2f9cf0",
-    "trim.json": "06ef7b473280ec5ec65f40981eee6301ec9337bc",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
     "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
    },
    "outputs": {
-    "drawing.svg": "024d8cf19bce59f442a8aff1d80021fcb77d349e"
+    "drawing.svg": "e15c8585273aebfe723d3bace42df7f147047024"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   },
+   "outputs": {
+    "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8"
    }
   }
  ]

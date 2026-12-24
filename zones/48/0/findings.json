@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "48/0",
- "next_id": 10,
+ "next_id": 16,
  "rounds": [
   {
    "loop": 1,
@@ -161,6 +161,105 @@
     "J-11": "the game map's shape here is its key icon for the Mog House, a marker and not a place; our Residential Area label and arrow say the same, so it is right to leave it out"
    },
    "summary": "Al Zahbi reads well: the squares, the walkways over the covered streets, the moat, the houses and all four exits agree with the data and the game's map, and every place a player walks can be reached. No fault in the walls or floors was found. What is left is small: one shop leader that runs close beside a stall, and a map number under Bhaflau Thickets that no file confirms."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-24T04:42Z",
+   "reviewed": {
+    "decor.svg": "1355ff1b790eaa47ac19ae978bde2d937d89ebbb",
+    "drawing.svg": "e15c8585273aebfe723d3bace42df7f147047024",
+    "labels.json": "d3014199f29e58c690d706733adf49969c81979a",
+    "map.svg": "996a1e7c4d76507172ad4761492ccc3fe19ed007"
+   },
+   "coverage": {
+    "F-5": "only the faded west end of the way past the North Gate; the data's way turns north again here, the map stops short",
+    "G-5": "way past the North Gate open and fading; its bend turns west while the arrow points north from the corner",
+    "F-6": "walkway edges and the diagonal bridge over the way between the two plazas agree with heights and game map; dashed sides below are right",
+    "G-6": "North Gate open, gate towers as on the game map, ramp into the moat with both side walls; thin line where it meets the water",
+    "I-5": "walkway and square edges right; fountain, posts and north channel as on the game map",
+    "H-6": "moat and walkway corner agree with heights and game map",
+    "I-6": "west channel, walkway edges and the deck over the covered street are right; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "J-5": "stairs, walkway, gate posts and the start of the hall way agree with the heights; the flagged small doors lie in the open way under the deck",
+    "K-5": "entry room of the Hall of Binding, open at its doors; the hall's label is clear",
+    "J-6": "south stairs, deck and the two ways south agree with the heights; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "K-6": "second half of the entry room, open to the hall; shop labels lie on bare paper and are legible",
+    "L-5": "hall drawn as the closed box of the game map, the walkway juts in; its lines are at full strength though nobody gets down there",
+    "L-6": "south half of the hall, whole outline",
+    "E-7": "way past the West Gate open and fading; its bend turns south while the arrow points west from the corner",
+    "F-7": "gate towers, plaza and the ramp into the moat with both side walls agree with the data",
+    "F-8": "moat arm and the walkway round it agree with heights and game map",
+    "G-7": "gold tower, moat arms and the gate tunnels agree; the west drawbridge box is filled with paper over walked floor; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "H-7": "Bastion stairs and walkway right; the north drawbridge box is filled with paper over walked floor; the label is clear; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "G-8": "south-west stairs, moat and walkway right; the west drawbridge box as in G-7; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "H-8": "Bastion's stepped corner and the two ways south and east agree with the heights; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "I-7": "north-west stairs, walkway and the covered street from Bastion agree with the heights; Ulthalam label clear",
+    "J-7": "two north stalls at the right place; their leaders cross both walkway edges, unavoidable for shops inside the square, accepted",
+    "I-8": "south-west stairs and both ways south agree; labels clear; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "J-8": "two south stalls and the Culinarian doorway right; Magic Shop and Item Shop stand by their stalls; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "K-7": "Victory Gate open, terrace edge and the step agree with the heights; the gate towers are only notches, open at the back; the gate's side doors open onto the way, which is open",
+    "L-7": "way past the Victory Gate open and fading, arrow clear",
+    "K-8": "south terrace edge meets the walkway; Item Shop label clear of it; the gate's side doors open onto the way, which is open",
+    "L-8": "the way bends south while the arrow points east; Victory Gate label starts below it",
+    "G-9": "west half of the island, its bridge and stairs agree with the heights; the Chocobo Stables leader ends in its alcove; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "H-9": "north-east stairs, gold house and the Blacksmith leader on it are right; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "G-10": "south-west stairs, Carpenter and Boneworker leaders clear",
+    "H-10": "south gold tower, island stairs and the south-east bridge agree with the heights and the game map; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "I-9": "north-west stairs, stall and both covered streets agree with the heights and the game map",
+    "J-9": "island, its bridge, gold tower and stairs agree with the heights; the notch at the east is a doorway",
+    "I-10": "stepped south-west corner right; the Goldsmith leader passes close to the tunnel's west side but stays clear; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "J-10": "south-east stairs, Weaver doorway and the shallow way to the Residential Area are right; the doors flagged here stand in a covered street people walk through: the street is open, a line across is the deck's edge above",
+    "G-11": "stairs, Tanner and Boneworker doorways, canopy and west channel agree with the heights and the game map",
+    "H-11": "north-east stairs, both ways north and the east doorway right",
+    "G-12": "canopy, both channels and the stepped south-west corner right",
+    "H-12": "south-east stairs, alcove under the walkway and east doorway right"
+   },
+   "summary": "Al Zahbi reads well: the squares, walkways, decks over the covered streets, stairs, moat and all four exits agree with the data and the game map, and every way people walk is open. One thing misleads: the two drawbridges are filled like obstacles though they are the way into the Bastion. The rest is small: the Hall of Binding's lower floor, the bends past the three gates, the gate towers and one crowded label."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-24T04:46Z",
+   "reviewed": {
+    "decor.svg": "46dc0a41ca41d0d6099b6ab83d5bf3d47f3a5f8e",
+    "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
+    "labels.json": "ae0fd9828907815b1f37fc9d656e06ad463af219",
+    "map.svg": "7696b7c2c3baf9f68d29465510207da81eaaba71"
+   },
+   "coverage": {
+    "G-5": "way past the North Gate is straight now and fades towards its arrow",
+    "G-6": "both North Gate towers are closed boxes, the way between them is open; ramp and moat unchanged",
+    "H-6": "moat and walkway corner unchanged and right",
+    "I-5": "unchanged: fountain, north channel, walkway edges right",
+    "J-5": "way to the Hall of Binding keeps its north side after the split of the wall; stairs and gate post right; the flagged small doors lie in the open way",
+    "I-6": "unchanged and right; the flagged doors stand in the covered street, which is open under the deck",
+    "J-6": "way to the hall keeps its south side; stairs right; flagged doors stand in open ways under the decks",
+    "K-5": "entry room at full strength, the hall's walls lighter; they join at 1457,672; label clear",
+    "L-5": "hall drawn at half strength, the walkway into it at full; its shadow still lies on the wrong side",
+    "K-6": "entry room's south wall joins the lighter hall wall at 1457,736",
+    "L-6": "south half of the hall lighter, outline whole",
+    "F-6": "unchanged: diagonal bridge and walkway edges right",
+    "F-7": "both West Gate towers are closed boxes, the gate between them is open; moat ramp right",
+    "G-7": "drawbridges without fill, floor runs through; gold tower and moat right; the flagged doors stand in open tunnels under the decks",
+    "E-7": "way past the West Gate is straight now and fades towards its arrow; West Gate label clear",
+    "F-8": "unchanged: moat arm and walkway right",
+    "H-7": "drawbridge without fill, floor runs through; stairs and upper way right; flagged doors stand in open ways under or on the decks",
+    "I-7": "unchanged: stairs, walkway and both ways from Bastion right",
+    "H-8": "unchanged: stepped corner and covered streets right; flagged doors stand in open ways under the decks",
+    "I-8": "unchanged: stairs and ways south right; flagged doors stand in an open way under the deck",
+    "J-7": "unchanged: north stalls and their leaders; two lines crossed is accepted, as the stalls lie inside the walkway",
+    "K-7": "north tower of the Victory Gate is a closed box, the gate open; the flagged side door opens onto the way",
+    "J-8": "unchanged: south stalls, labels and Culinarian doorway right; the flagged door stands in the open street under the deck",
+    "K-8": "south tower a closed box, terrace edge right; the flagged side door opens onto the way",
+    "L-7": "way past the Victory Gate straight, fading towards its arrow; tower box closed",
+    "L-8": "side leg gone, south side fades like the north one; Victory Gate label on bare paper",
+    "G-8": "west drawbridge without fill, floor runs through; south-west stairs right; flagged doors stand in the open tunnel under the deck",
+    "G-9": "unchanged: island bridge, gold house and stairs right; Chocobo Stables leader accepted, its alcove has its own outline; flagged door in an open street",
+    "H-9": "unchanged: stairs right; the Blacksmith leader's two lines accepted, as on the game map; flagged doors in open streets under the decks",
+    "J-9": "unchanged: island, its bridge, stairs and the east doorway right",
+    "L-9": "Victory Gate label now about 38 px clear of Galeserpent Square and reads on its own"
+   },
+   "summary": "Al Zahbi reads well and the fixes hold: the drawbridges show the floor running through, the gate towers stand as on the game map, the ways past the gates fade towards their arrows and the unreachable hall steps back. No new fault was found. Only the shadow in the Hall of Binding is still on the wrong level, which is for compose."
   }
  ],
  "findings": [
@@ -551,7 +650,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 2,
    "raised": 0,
    "title": "Magic Shop leader runs close beside a stall",
@@ -563,6 +662,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T04:16Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -581,7 +687,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 2,
    "raised": 0,
    "title": "the map number under Bhaflau Thickets is not confirmed",
@@ -593,6 +699,296 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T04:16Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "decorator",
+   "cell": "H-7/a1",
+   "box": [
+    951,
+    854,
+    969,
+    867
+   ],
+   "ids": [
+    "drawbridge-north",
+    "drawbridge-west"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "the drawbridges are filled like obstacles on walked floor",
+   "text": "drawbridge-north and drawbridge-west are filled with the paper colour (rm-f-paper), darker than the floor round them, in the middle of the only street-level ways from the two plazas into the Bastion. Paper inside an outline says nobody walks there (L-01, R-05), but walkable.geojson has walked floor under both, and every floor people can walk on shows (F-02). The game map draws a plain square with the floor's own colour inside. Take the fill off both and keep their thin outline, so the floor runs on through them. Also in: G-7, G-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both drawbridges have no fill now; the floor runs on through their thin outline.",
+     "changed": [
+      "drawbridge-north",
+      "drawbridge-west"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both drawbridges have only their thin outline; the floor's own colour runs through them"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "role": "cartographer",
+   "cell": "L-5/c4",
+   "box": [
+    1457,
+    646,
+    1572,
+    762
+   ],
+   "ids": [
+    "wall-tee398"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "the unreachable hall floor is drawn at full strength",
+   "text": "The big east hall of the Hall of Binding lies about 5 yalm or more below the walkway that juts into it, and walkable.geojson has only the walkway there, no floor of the hall. A part players cannot reach steps back, with its lines at half opacity (F-03); here it looks like a room to walk about in. Split wall-tee398 at 1457,672 and 1457,736 and put data-unreached=\"1\" on the hall's part (1457,672 to 1457,646 to 1572,646 to 1572,762 to 1457,762 to 1457,736). The entry rooms west of x 1457 and wall-tf0930, the walkway's edge, are reached and stay as they are. Also in: K-5, K-6, L-6.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-tee398 is split at 1457,672 and 1457,736. The hall's part keeps the id and has data-unreached=\"1\". The entry rooms' walls are now wall-td52df (north) and wall-t0f0d6 (south), at full strength; wall-tf0930 is unchanged.",
+     "changed": [
+      "wall-tee398",
+      "wall-td52df",
+      "wall-t0f0d6"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the hall's walls are at half strength, the entry rooms and the walkway at full; the lines join at 1457,672 and 1457,736"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "role": "compose",
+   "cell": "L-6/a1",
+   "box": [
+    1457,
+    646,
+    1572,
+    762
+   ],
+   "ids": [
+    "wall-tf0930",
+    "floor-27"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "the shadow in the Hall of Binding lies on the walkway, not below it",
+   "text": "The walkway in the Hall of Binding (wall-tf0930) lies at about -3 yalm, the hall's floor 5 yalm or more below it (height map at 1490,703 and 1500,690). The soft shadow belongs on the lower ground, along the foot (H-06). Here the hall's floor has none, and a faint one lies on the walkway itself, from about x 1475 to 1520. Right would be a plain walkway and the shadow on the hall's floor along both of its sides and its end. The entry rooms, the walkway and the hall share one floor piece, floor-27, which may be why. Also in: L-5.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "still so: the walkway darkens from about x 1470 to 1520, up to about 9 of 255 levels, and the hall's floor below it on both sides has no shadow; compose has made no change here"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "role": "cartographer",
+   "cell": "G-5/b4",
+   "box": [
+    828,
+    667,
+    881,
+    704
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "floor-28"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "the ways past the three gates bend away from their arrows",
+   "text": "Past the North, West and Victory Gates the drawn way turns a corner and fades out sideways, while the exit's arrow starts beside that corner and points straight on. An arrow starts where the drawn road ends (E-05). The game map draws no way past these gates, so a short straight piece of at least 32 px is enough (E-02), and each way is about 37 to 40 px long up to the outer side of its corner. End floor-1 at y 667 between x 860 and 881, and end floor-2 and floor-28 at the outer side of their corners in the same way, without the side leg. Then each way fades towards its arrow. Also in: F-5, E-7, L-7, L-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The three ways are straight now and end at the outer side of their corners: floor-1 at y 667, floor-2 at x 667, floor-28 at x 1516. The side legs are gone.",
+     "changed": [
+      "floor-1",
+      "floor-2",
+      "floor-28"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all three ways run straight for about 37 to 40 px and fade out towards their arrows; the side legs are gone"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "role": "decorator",
+   "cell": "K-7/d4",
+   "box": [
+    1434,
+    922,
+    1473,
+    998
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "the gate towers are not drawn as the game map has them",
+   "text": "The game map draws a pair of small closed boxes, the gate towers, set across the wall on both sides of the North Gate, the West Gate and the Victory Gate. Our map has only the notches the towers leave in the wall line, open at the back, so they read as jogs of the wall. A landmark of the game map is drawn as it draws it, outline and paper inside where it is not gold (L-01). Add the six towers as closed boxes over those notches: at the Victory Gate about x 1434 to 1473, y 922 to 934 and y 986 to 998, and in the same way at the other two gates. Keep them off the open way between them. Also in: K-8, G-6, F-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The six gate towers are closed boxes with paper inside. Their inner ends lie on the notches of the wall; outward they reach as far as the game map draws them: to y 720 at the North Gate, x 720 at the West Gate, x 1473 at the Victory Gate. The ways between them stay open.",
+     "changed": [
+      "tower-north-gate-w",
+      "tower-north-gate-e",
+      "tower-west-gate-n",
+      "tower-west-gate-s",
+      "tower-victory-gate-n",
+      "tower-victory-gate-s"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all six towers are closed boxes with paper inside, across the wall as on the game map; the gates between them are open. That decor-check lists them on the wall is meant"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "role": "decorator",
+   "cell": "L-9/b1",
+   "box": [
+    1510,
+    1022,
+    1549,
+    1198
+   ],
+   "ids": [
+    "place.victory-gate"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "Victory Gate runs close beside Galeserpent Square",
+   "text": "place.victory-gate runs down x 1510 to 1548 from y 1022 to 1198, and place.galeserpent ends at x 1506 at the same height, about 5 px away; their glows run together, and Culinarian ends close by too. The name reads as part of that group and not as the gate's. Move it about 30 to 40 px east, between the grid lines at x 1472 and 1600, where the paper is bare. It stays just below the way out of the gate.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved 34 px east and 22 px up, to x 1544 to 1582 and y 1000 to 1176: about 38 px clear of Galeserpent Square, and nearer to the way out.",
+     "changed": [
+      "place.victory-gate"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the label starts at x 1544, about 38 px clear of Galeserpent Square, and lies on bare paper nearer to the gate"
     }
    ]
   }
