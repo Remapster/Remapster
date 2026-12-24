@@ -1286,7 +1286,7 @@ def read_labels(path):
 
 
 ZONES = 'addons/remapster/metadata/zones'
-NAMES = 'tools/gatherers/zone_names.json'            # the names that are misspelled there, corrected
+NAMES = 'tools/gatherers/zone_names.json'            # the names that are misspelled or missing there
 _NAMES = {}
 
 

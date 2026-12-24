@@ -1336,7 +1336,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 
 | field | what | from |
 |---|---|---|
-| `name` (zone) | the zone's name | `tools/gatherers/zone_names.json` where the addon's files misspell it (16 zones, spelled as in the game's zone list), else the first line of `addons/remapster/metadata/zones/<zone>.json` |
+| `name` (zone) | the zone's name | `tools/gatherers/zone_names.json` where the addon's files misspell it or have none (57 zones, spelled as in the game's zone list), else the first line of `addons/remapster/metadata/zones/<zone>.json` |
 | `type`, `look`, `wade`, of the zone or of one map in `maps` | city, world, dungeon or battlefield; for a battlefield the type whose look it takes; whether its water can be walked through (section 37) | an editor: `mg zones 85 --type dungeon`. `wade` is written once for a new zone |
 | `maps[].id` | the game's number | the client's map records |
 | `maps[].name` | the map's name, or null | the zone's when it has one map, else people |
