@@ -15,7 +15,7 @@ use crate::{
 };
 use rm_core::{
     input::MouseKind,
-    state::{Chord, Key, Snapshot, World},
+    state::{Chord, Key, Name, Snapshot, Time, Weather, World},
 };
 use std::{
     ffi::{CStr, c_char, c_int, c_void},
@@ -51,6 +51,7 @@ lua_functions! {
     pushlstring: unsafe extern "C" fn(State, *const u8, usize),
     pushboolean: unsafe extern "C" fn(State, c_int),
     toboolean: unsafe extern "C" fn(State, c_int) -> c_int,
+    isnumber: unsafe extern "C" fn(State, c_int) -> c_int,
     tonumber: unsafe extern "C" fn(State, c_int) -> f64,
     tolstring: unsafe extern "C" fn(State, c_int, *mut usize) -> *const c_char,
 }
@@ -73,19 +74,36 @@ impl Call {
         unsafe { (self.1.tonumber)(self.0, i) as f32 }
     }
 
+    /// A whole number from 0 to 255; `None` for anything else.
+    fn small(&self, i: c_int) -> Option<u8> {
+        // SAFETY: as in `number`. Nothing would be read as 0.
+        let is_number = unsafe { (self.1.isnumber)(self.0, i) != 0 };
+        Some(self.number(i)).filter(|n| is_number && (0.0..256.0).contains(n)).map(|n| n as u8)
+    }
+
     fn truth(&self, i: c_int) -> bool {
         // SAFETY: as in `number`.
         unsafe { (self.1.toboolean)(self.0, i) != 0 }
     }
 
-    fn text(&self, i: c_int) -> String {
+    /// The bytes of a string; `None` for what is none.
+    fn bytes(&self, i: c_int) -> Option<&[u8]> {
         let mut length = 0;
-        // SAFETY: as in `number`. The bytes stay while the string is on Lua's stack, which is until we return.
-        let bytes = unsafe {
+        // SAFETY: as in `number`. The bytes stay while the string is on Lua's stack, which is until we return, and nobody can keep
+        // them longer than this call.
+        unsafe {
             let p = (self.1.tolstring)(self.0, i, &mut length);
-            if p.is_null() { &[] } else { std::slice::from_raw_parts(p.cast::<u8>(), length) }
-        };
-        String::from_utf8_lossy(bytes).into_owned()
+            (!p.is_null()).then(|| std::slice::from_raw_parts(p.cast::<u8>(), length))
+        }
+    }
+
+    fn text(&self, i: c_int) -> String {
+        String::from_utf8_lossy(self.bytes(i).unwrap_or_default()).into_owned()
+    }
+
+    /// Without memory of its own, as this is asked for in every frame.
+    fn name(&self, i: c_int) -> Name {
+        Name::new(std::str::from_utf8(self.bytes(i).unwrap_or_default()).unwrap_or_default())
     }
 
     /// Returns one truth value to Lua.
@@ -119,7 +137,8 @@ unsafe extern "C" fn start(l: State) -> c_int {
     unsafe { Call::new(l) }.map_or(0, |c| c.answer(settled))
 }
 
-/// `state(visible, zone, map or -1, x, y, z, facing, menu open)`, in Windower's own numbers.
+/// `state(visible, zone, map or -1, x, y, z, facing, menu open, name, minute of the day, day, phase of the moon, weather)`, in
+/// Windower's own numbers.
 unsafe extern "C" fn state(l: State) -> c_int {
     run(Entry::State, (), || {
         // SAFETY: Lua's own state.
@@ -136,6 +155,9 @@ unsafe extern "C" fn state(l: State) -> c_int {
             at,
             heading,
             menu_open: c.truth(8),
+            me: c.name(9),
+            time: c.small(11).zip(c.small(12)).and_then(|(day, phase)| Time::new(c.number(10) as u16, day, phase)),
+            weather: c.small(13).and_then(Weather::new),
             ..Default::default()
         });
     });
@@ -247,7 +269,11 @@ unsafe extern "C" fn stop(_: State) -> c_int {
 extern "C" fn luaopen_remapster2(l: State) -> c_int {
     let ready = run(Entry::Load, false, || {
         let folder = win::own_folder().unwrap_or_default();
-        addon::load(Folders { maps: folder.join("maps"), data: folder.join("data") });
+        addon::load(Folders {
+            maps: folder.join("maps"),
+            data: folder.join("data"),
+            settings: folder.join("settings"),
+        });
         LUA.get_or_init(find_lua).is_some()
     });
     // SAFETY: Lua's own state.

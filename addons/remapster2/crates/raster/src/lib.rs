@@ -24,6 +24,7 @@ mod svg;
 /// has to be asked before. Drawing a tile takes a few MB.
 const SPARE_MEMORY: usize = 32 << 20;
 
+#[derive(Clone)]
 pub struct Folders {
     /// The map pack.
     pub maps: PathBuf,

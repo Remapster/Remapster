@@ -358,6 +358,13 @@ pub struct Keyboard {
 }
 
 impl Keyboard {
+    /// Whether this key can mean something now, or did when it was pressed.
+    pub fn cares(&self, hits: &Hits, key: Key) -> bool {
+        matches!(key, Key::Escape | Key::PadBack)
+            || hits.opens.is_some_and(|o| o.key == key)
+            || self.presses.iter().any(|p| p.key == key)
+    }
+
     /// `taken`: somebody else gets this press, such as the game's chat line.
     pub fn event(&mut self, hits: &Hits, taken: bool, e: KeyEvent) -> Answer {
         let (key, opens) = (e.chord.key, hits.opens);

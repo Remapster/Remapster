@@ -58,10 +58,17 @@ impl Time {
     pub const DAYS: usize = 8;
     pub const MOONS: usize = 8;
 
-    /// `None` when one of them makes no sense.
-    pub fn new(minute: u16, day: u8, moon: u8) -> Option<Self> {
-        let good = minute < 1440 && usize::from(day) < Self::DAYS && usize::from(moon) < Self::MOONS;
-        good.then_some(Self { minute, day, moon })
+    /// `phase`: of the moon, by the game's twelve, of which it draws every new one. `None` when one of them makes no sense.
+    pub fn new(minute: u16, day: u8, phase: u8) -> Option<Self> {
+        const MOON: [u8; 12] = [0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7];
+        let moon = *MOON.get(usize::from(phase))?;
+        (minute < 1440 && usize::from(day) < Self::DAYS).then_some(Self { minute, day, moon })
+    }
+
+    /// From the game's clock, which counts the seconds of ours. A day of the game has 3456 of them.
+    pub fn from_clock(seconds: u32) -> Option<Self> {
+        let (day, second) = (seconds / 3456, seconds % 3456);
+        Self::new((second * 5 / 12) as u16, (day % 8) as u8, (day / 7 % 12) as u8)
     }
 }
 
