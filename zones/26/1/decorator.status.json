@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,6 +33,24 @@
     "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
     "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ced40058a186ee8bf88123029b49b449933c6145",
+    "edges.geojson": "b88c8a8a573f9b0094ae64a128da8470f8af1916",
+    "features.geojson": "4457990420ebe0bd15a6aa7fa281ee1c796e98d6",
+    "frame.json": "32a6b5fc1a94be90a4235c05c7154c0adf338f68",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -73,13 +91,13 @@
    "at": "2026-12-24"
   },
   {
-   "id": "hall-furniture",
-   "text": "Not on the game map, added to tell the two mirrored halls apart: two tables in the north hall, and in the south hall the paved washing place with its pump. People can walk on the paving, so it has an outline and no fill.",
+   "id": "washing-place",
+   "text": "Not on the game map: the paved washing place with its pump in the south hall, built in and useful to tell the two mirrored halls apart. People can walk on the paving, so it has an outline and no fill.",
    "applies_to": {
     "box": [
-     1252,
-     779,
-     1320,
+     1276,
+     1234,
+     1306,
      1269
     ]
    },
@@ -106,6 +124,23 @@
    },
    "outputs": {
     "decor.svg": "818216606bf2c5de3ef7b77ba3d761e3d52bfd94",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ced40058a186ee8bf88123029b49b449933c6145",
+    "edges.geojson": "b88c8a8a573f9b0094ae64a128da8470f8af1916",
+    "features.geojson": "4457990420ebe0bd15a6aa7fa281ee1c796e98d6",
+    "frame.json": "32a6b5fc1a94be90a4235c05c7154c0adf338f68",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
+   },
+   "outputs": {
+    "decor.svg": "6e8d3e5c282a4c61c93273d26cd68c7dfb5eae46",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
