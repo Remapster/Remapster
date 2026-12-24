@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "47f3fe2228dd38517d9ab5a946fea3f07c9481be",
+      "drawing.svg": "31b1275b87942e92a1462e3a535b5b39c8082e29",
+      "labels.json": "6bf4a72d14a3a6e793ebd085d3036fb1b6a0fb7e",
+      "map.svg": "ea7220e15f3dd4b625d4d133a5f2c7bf66724c19"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "F-6/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "wall-2 stops short of the cave mouth"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "G-10/a3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Bibiki Bay and Khoonta Dunes run together"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+      "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+      "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+     },
+     "cartographer": {
+      "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+      "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+      "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+      "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+      "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+     },
+     "decorator": {
+      "drawing.svg": "31b1275b87942e92a1462e3a535b5b39c8082e29",
+      "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+      "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+      "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+      "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+      "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}
