@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "43/1",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -55,6 +55,58 @@
     "J-12": "closed tunnel runs to the end of the data, open there; clean"
    },
    "summary": "The map is close to the game map and shows more than it: caves, tunnels, huts and bridges are in their places and the valleys follow the data. One wall shuts the south rope bridge at the rock pillar, and a wall end pokes into the north one. The rock face east of the plateau is drawn as valley floor; the rest is small."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T20:25Z",
+   "reviewed": {
+    "decor.svg": "6244e589c03ca418655b7625290865a3212a623e",
+    "drawing.svg": "cfc08c219fab6ee7de4c19036950f133dfdb09bf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9a30cedfecfbaefd38bb2e3003dc1775b36a8c99"
+   },
+   "coverage": {
+    "F-5": "unchanged, clean",
+    "G-5": "unchanged, clean",
+    "F-6": "unchanged, clean",
+    "G-6": "valley edge renamed at d4, joined and open at the side cave; clean",
+    "H-5": "unchanged, clean",
+    "I-5": "unchanged; the 3 px lint gap is the corner of the tunnel mouth",
+    "H-6": "unchanged, clean",
+    "I-6": "both rope bridges open from edge to edge, their rims end on the bridge lines",
+    "J-5": "unchanged, clean",
+    "J-6": "unchanged, clean",
+    "D-8": "outer river lines now at half opacity, open at the end of the data; clean",
+    "E-8": "all four river lines at half opacity; clean",
+    "F-7": "unchanged, clean",
+    "G-7": "valley edge and plateau edge are two lines now with bare rock between, cave mouth open at the valley; as on the game map",
+    "F-8": "half-strength river lines join the earth bridge's edge cleanly",
+    "G-8": "foot of the rock closes at d1; the shore lines under the plank bridge are still solid bars",
+    "H-7": "plateau edge and dashed caves joined; clean",
+    "I-7": "rock face is bare paper between two lines, bridge open onto the plateau; clean",
+    "H-8": "river's west line runs even now; ledge-tfa91e.1 stops short of the plateau's rock and leaves a gap at a1",
+    "I-8": "foot of the rock meets the plateau edge in a point; clean",
+    "J-7": "unchanged, clean",
+    "J-8": "unchanged, clean",
+    "F-9": "only the wall's wobble moved; clean",
+    "G-9": "unchanged, clean",
+    "F-10": "hut and gate _171 open, rim joined; clean",
+    "G-10": "only the wall's wobble moved; clean",
+    "H-9": "river's west line smooth down to its bend; clean",
+    "I-9": "valley rim meets the river line in one point; the plank bridge's bars are F004",
+    "H-10": "unchanged, clean",
+    "I-10": "unchanged, clean",
+    "J-9": "valley rim joins the river line at d4; bars on the plank bridge are F004",
+    "K-9": "unchanged, clean",
+    "J-10": "rim of the south-east valley whole; clean",
+    "K-10": "unchanged, clean",
+    "G-11": "path open, only the wall's wobble moved; clean",
+    "H-11": "path, side cave and closed tunnel as before; clean",
+    "I-11": "unchanged, clean",
+    "J-11": "unchanged, clean"
+   },
+   "summary": "The cartographer's six fixes hold: both rope bridges are open, the rock faces beside the plateau read as on the game map, and the river's lines are even. One gap remains, which I missed in r0: the ledge under the plateau stops short of the rock and shows a way down that is not there. The solid bars across the plank bridges still wait for compose."
   }
  ],
  "findings": [
@@ -76,7 +128,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pillar's rim closes the south rope bridge",
@@ -107,6 +159,13 @@
       "wall-t4f154.1",
       "ledge-t4f154.3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the pillar's rim ends on both edges of the south bridge and the planks run onto the pillar; the plateau end is open too"
     }
    ]
   },
@@ -128,7 +187,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Rim ends inside the north rope bridge",
@@ -153,6 +212,13 @@
       "wall-t6f03d.2",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the rim, wall-tcb75e.3 and the bridge edge meet in one point, and the whole width of the north bridge is open at both ends"
     }
    ]
   },
@@ -172,7 +238,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Outer lines of the unreached river banks are at full strength",
@@ -198,6 +264,13 @@
       "wall-t90857.3",
       "wall-t674ad.1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the outer lines are split at the earth bridge, and west of it all four river lines have half opacity"
     }
    ]
   },
@@ -231,6 +304,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "map.svg still gives all four short pieces stroke-dasharray:none, so they still show as bars across both plank bridges; it is for compose, no role can mend it"
     }
    ]
   },
@@ -250,7 +330,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock face east of the plateau is drawn as valley floor",
@@ -285,6 +365,13 @@
       "wall-19",
       "wall-tdb603.1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "east and west of the plateau the foot of the rock has its own line, with bare paper between it and the plateau's edge, as on the game map, and the west cave mouth is open"
     }
    ]
   },
@@ -303,7 +390,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two hooks in the river's west line",
@@ -325,6 +412,13 @@
      "changed": [
       "wall-t490b6.1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the west line follows the water without a hook from (990,1050) to (1002,1106)"
     }
    ]
   },
@@ -344,7 +438,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two lines run side by side where the south-east valley begins",
@@ -368,6 +462,44 @@
       "wall-t490b6.5",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the rim ends on the river line in one point near (1157,1120), and one line runs on west"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "H-8/a1",
+   "box": [
+    968,
+    970,
+    986,
+    986
+   ],
+   "ids": [
+    "ledge-tfa91e.1",
+    "wall-t20e72.1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The ledge stops short of the rock and shows a way down that is not there",
+   "text": "ledge-tfa91e.1 ends at (974,979), about 5 px before the plateau's rock, wall-t20e72.1. On the map people can walk through this gap from the terrace of the camp valley down to the river bank below the plateau. In the data the terrace lies at 5 to 6 yalms and the bank at 1 to 2, and the edge goes on to the rock: at x = 977 the ground falls from 4.9 to 1.8 yalms, and at (981,980) from 6.4 to 2.6. Take the ledge on to (979,980) and end it on wall-t20e72.1. It was like this in the last review too; I missed it then.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

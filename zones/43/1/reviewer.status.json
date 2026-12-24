@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -89,6 +89,42 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "6244e589c03ca418655b7625290865a3212a623e",
+      "drawing.svg": "cfc08c219fab6ee7de4c19036950f133dfdb09bf",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9a30cedfecfbaefd38bb2e3003dc1775b36a8c99"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-8/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Shore lines under both plank bridges show as solid bars"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "H-8/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The ledge stops short of the rock and shows a way down that is not there"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ]
   }
@@ -103,6 +139,11 @@
    "by": "reviewer",
    "at": "2026-12-24",
    "what": "loop 1 r0: open for the roles: 1 high, 2 medium, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
