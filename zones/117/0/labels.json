@@ -3,129 +3,160 @@
   {
    "anchor": {
     "map": [
-     993,
-     1624
+     994,
+     1632
     ]
    },
    "arrow": {
-    "angle": 90.0,
+    "angle": 90,
     "gap": 14,
-    "length": 84
+    "length": 76
    },
    "id": "exit.zone_line:z390",
    "label": {
-    "align": "left",
+    "align": "center",
     "offset": [
-     -85,
-     166
+     62,
+     160
     ],
     "text": "East Sarutabaruta",
     "valign": "middle",
-    "wrap": 250
+    "wrap": 320
    },
    "link": {
     "zone": 116
    },
-   "note": "exits.json: the exit label compose generates; gamemap: printed at (1057, 1793)",
+   "note": "gamemap: printed at (1056, 1789)",
    "style": "label.exit",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     1381.28,
-     1024.2
+     1440,
+     996
     ]
    },
    "arrow": {
-    "angle": 0.0,
-    "gap": 56,
-    "length": 84
+    "angle": 0,
+    "gap": 14,
+    "length": 76
    },
    "id": "exit.zone_line:z396",
    "label": {
     "align": "left",
     "offset": [
-     187,
-     -10
+     127,
+     12
     ],
     "text": "Buburimu Peninsula",
     "valign": "middle",
-    "wrap": 220
+    "wrap": 320
    },
    "link": {
     "zone": 118
    },
-   "note": "exits.json: the exit label compose generates; gamemap: printed at (1685, 1007)",
+   "note": "gamemap: printed at (1684, 1005)",
    "style": "label.exit",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     847,
-     392
+     894,
+     350
     ]
    },
    "arrow": {
-    "angle": 270.0,
-    "gap": 12,
-    "length": 84
+    "angle": 270,
+    "gap": 14,
+    "length": 76
    },
    "id": "exit.zone_line:z392",
    "label": {
     "align": "left",
     "offset": [
-     -264,
-     -136
+     -248,
+     -94
     ],
     "text": "Meriphataud Mountains",
     "valign": "middle",
-    "wrap": 220
+    "wrap": 320
    },
    "link": {
     "zone": 119
    },
-   "note": "exits.json: the exit label compose generates; gamemap: printed at (645, 317)",
+   "note": "gamemap: printed at (642, 309); moved a few px to stay between two grid lines",
    "style": "label.exit",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     1412.72,
-     580.2
+     1430,
+     542
     ]
    },
    "arrow": {
-    "angle": 0.0,
-    "gap": 36,
-    "length": 84
+    "angle": 270,
+    "gap": 14,
+    "length": 76
    },
    "id": "exit.zone_line:z394",
    "label": {
-    "align": "left",
+    "align": "center",
     "offset": [
-     132,
-     -34
+     13,
+     -158
     ],
-    "text": "Maze of Shakrami",
-    "valign": "middle"
+    "text": "Maze of Shakhrami",
+    "valign": "middle",
+    "wrap": 320
    },
    "link": {
     "zone": 198
    },
-   "note": "exits.json: the exit label compose generates; the game map does not print it",
+   "note": "exits: Maze of Shakrami; the game map does not print it",
    "style": "label.exit",
    "type": "exit"
   },
   {
-   "id": "ahropahgo",
+   "id": "crag",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1196,
+     740
+    ]
+   },
+   "label": {
+    "text": "Crag of Mea",
+    "offset": [
+     290,
+     -60
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      60,
+      -60
+     ]
+    ],
+    "shape": "straight",
+    "start": "none"
+   },
+   "note": "gamemap: printed at (1609, 677); nearer to the canyon, with the leader the game map draws"
+  },
+  {
+   "id": "ahropahgo-pass",
    "type": "region",
    "anchor": {
     "map": [
-     1142,
-     1309
+     1082,
+     1286
     ]
    },
    "label": {
@@ -135,39 +166,10 @@
      0
     ],
     "align": "center",
-    "valign": "middle"
+    "valign": "middle",
+    "wrap": 170
    },
-   "note": "gamemap: printed at (1083, 1323), spaced wide across the walls; set close and moved east into the rock so that it crosses no wall"
-  },
-  {
-   "id": "crag",
-   "type": "region",
-   "anchor": {
-    "map": [
-     1186,
-     764
-    ]
-   },
-   "label": {
-    "text": "Crag of Mea",
-    "offset": [
-     304,
-     -80
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "leader": {
-    "points": [
-     [
-      80,
-      -80
-     ]
-    ],
-    "shape": "elbow",
-    "start": "none"
-   },
-   "note": "gamemap: printed at (1613, 681)"
+   "note": "gamemap: printed at (1082, 1322); wrapped and a little higher, as one line would cross the walls of the ways; region is the type of a pass, so the size stays"
   }
  ],
  "units": "px"

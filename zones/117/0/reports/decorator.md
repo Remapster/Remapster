@@ -1,18 +1,15 @@
-# Tahrongi Canyon, map 117/0, round r0
+# Report, 117/0 Tahrongi Canyon, r0
 
-No feedback and no findings this round. The brief lists no water, so none is drawn.
+No feedback and no open findings this round.
 
-## Drawn
+- **Crag of Mea**: drawn as on the game map, in the paper colour because the game map does not fill it with gold. It is stretched north to fit its real foot, and has the leader of the game map.
+- **Road**: the pale road and its branch to the east, traced from the texture, with gaps at the four land bridges.
+- **Mountains**: stencils inside the rocks the game map fills with ridges, fewer than it draws. The two notes of the earlier run (mountains that touch, the arrow to the Maze of Shakrami) were kept in mind.
+- **Labels**: four exits, Crag of Mea, Ahropahgo Pass. The pass is wrapped in two lines, as one line crosses walls.
+- **Left out**: trees and the large skeletons. The texture shows them, the game map does not. The map has no water and I found no stairs.
 
-- The Crag of Mea, in the shape the game map gives it, with its inner lines.
-- The pale road with its branch to the east. Dashed edges stand only where the channel has no banks.
-- Mountains and hills in all nine rock areas inside the walls. The mountain stencil fits in four places; the smaller rocks have hills.
-- Labels: Crag of Mea with a leader, Ahropahgo Pass, and the four exits. The arrows to Meriphataud Mountains and East Sarutabaruta start where the drawn road ends.
+Unsure of:
 
-## Unsure
-
-- The game map fills the Crag in pale cream. The style guide only has gold for a filled landmark, so it is gold.
-- Ahropahgo Pass stands in the middle rock, not across the pass as printed. Spread wide it would cross walls.
-- The game map does not print Maze of Shakrami. The label comes from `exits.json`.
-- The stencils keep their size, so the ranges are looser than on the game map.
-- The blind covered way in the west has no label: no source names it.
+- Between the ledges of the channel the road hardly shows in the preview.
+- The Crag is a view from the south on a map seen from above, taller than on the game map.
+- The arrow to the Maze of Shakrami points north, along the end of its way; the exit itself faces east.

@@ -6,7 +6,7 @@
   {
    "by": "surveyor",
    "at": "2026-12-23",
-   "what": "extract cover passed (canyon 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "what": "extract cover passed (canyon 0.997; all floor 0.997); agent-out took trim.json into zones/",
    "inputs": {
     "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
     "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
@@ -22,13 +22,13 @@
  "handoff": [
   {
    "id": "crag-of-mea",
-   "text": "The game map draws the Crag of Mea here. The trim cuts its body 3 yalms over the ground, because it overhangs about 150 square map units of floor people walk on. The square hole, the four corner holes and the long north arm are where it stands on the ground. The landmark itself must still be drawn, as the game map draws it. The three round platforms with a ramp (west, east, south) are its warps; the small rings and dots are posts.",
+   "text": "The Crag of Mea is a landmark the game map draws. Its edge and four corners hang 13 yalms and more over ground people walk on, so the trim cuts them 5 yalms over the floor. What stays is its body, its foot, the long spine in the north and three small pavilions. The four white holes at the corners are the feet of the corners, solid, no floor. The straight sides of the body in the picture are the cut, not its shape: the foot is the wall. Its top is walkable in the data, but no path reaches it. For its full look see the game map.",
    "applies_to": {
     "box": [
-     271,
+     270,
      146,
-     313,
-     201
+     314,
+     202
     ]
    },
    "for": [
@@ -40,18 +40,19 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnel-shakrami",
-   "text": "Covered way through rock to the exit to the Maze of Shakrami. Its roof is cut so that the floor shows. The mouth is at about (345.5, 150). The rectangular bite in the cliff round the mouth, x 345 to 348, y 146 to 150, comes from the cut and is no real edge.",
+   "id": "tunnel-maze",
+   "text": "The way to the Maze of Shakrami is a tunnel in the rock. The trim cuts its roof, so it shows as a dark strip from its mouth at about (345.5, 149.5) to its end in the north at (356, 136), where the data ends open. Treat it as a covered way. The game map does not draw it. The cliff over its mouth went with the roof: the white gap and its straight edges beside the mouth are the cut, no walls and no floor.",
    "applies_to": {
     "box": [
-     344,
+     345,
      135,
      360,
-     151
+     150
     ]
    },
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
@@ -59,13 +60,32 @@
   },
   {
    "id": "tunnel-west",
-   "text": "A covered way through rock that ends blind in the data, with no exit listed. Players reach it, so it is floor. The game map does not draw it. Its mouth is at about (166.5, 169.5). The rectangular bite in the cliff round the mouth, x 163 to 167, y 169 to 174.5, comes from the cut and is no real edge.",
+   "text": "A second tunnel, from its mouth at about (166.5, 169.5) to a small chamber at (156, 173.5). The data gives no exit there, so it reads as a dead end. The game map does not draw it. Its roof is cut, with the cliff beside its mouth: the white gap and straight edges there are the cut.",
    "applies_to": {
     "box": [
      154,
-     168,
-     168,
+     169,
+     167,
      177
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rock-tops",
+   "text": "The picture shows a rim of land about 5 map units wide around the floor, not only floor. The thin brown strips southwest of (212, 300) and around (235, 375) are distant scenery (meshes back_3_m to back_5_m), no floor people reach. Take the floor from walkable.geojson, not from the brown of the picture.",
+   "applies_to": {
+    "box": [
+     176,
+     286,
+     256,
+     396
     ]
    },
    "for": [
@@ -77,35 +97,17 @@
   },
   {
    "id": "road-lines",
-   "text": "The wall lines that run along the pale winding road through the middle of the canyon follow the road the game map draws as a light line. I did not check whether there is a drop beside it: check the heights before you keep any of them as a ledge.",
+   "text": "Several wall lines on the open ground follow the pale road the game map draws. There is walkable floor on both sides and the ground is uneven: at (242, 197) to (245, 197) it goes from -35 to -25 yalms within about 10 yalms. Some lines may be real ledges, some only steep slopes: check each against the heights.",
    "applies_to": {
     "box": [
      208,
-     144,
-     256,
-     264
+     140,
+     258,
+     290
     ]
    },
    "for": [
     "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "far-cliff-strips",
-   "text": "The thin strips of ground at the south-west, at (178 to 215, 290 to 326) and (226 to 246, 360 to 392), are parts of far cliffs (meshes back_4_m, back_5_m) that no player reaches. They are no paths.",
-   "applies_to": {
-    "box": [
-     176,
-     288,
-     248,
-     394
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
    ],
    "by": "surveyor",
    "at": "2026-12-23"
@@ -122,7 +124,7 @@
     "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
    },
    "outputs": {
-    "trim.json": "6036f8f185f6d3782a4f73c29853c00b11ded51b"
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd"
    }
   }
  ]

@@ -1,26 +1,29 @@
 # Tahrongi Canyon, 117/0, round r0
 
-There were no remarks and no findings.
+There were no remarks and no open findings.
 
-## What I drew
-- One floor for the canyon and its passes. Its edge is the foot of the cliffs, taken from the walkable data, smoothed and simplified. The walls run along the same points and keep the ids of the traced lines they follow; short traced lines are joined into longer ones.
-- The way past the exits to Meriphataud Mountains, East Sarutabaruta and Buburimu Peninsula, about as far as the game map draws it.
-- The covered way to the Maze of Shakrami, and the blind one in the west.
-- The banks of the sunken channel that the game map shows as a light road (surveyor's note road-lines: I checked the heights, and they are real drops).
+## Drawn
 
-## Moved or left out on purpose
-- The narrowest places of the passes are widened from 4 to 5 px to about 11 px.
-- The banks of the channel are moved about 2 px outward.
-- The Crag of Mea has no wall round its foot: plain floor lies under it for the landmark.
-- Traced lines on the cliff tops, on the far cliffs and round the posts of the Crag are left out.
-- Some 200 low rock steps on the plain, 2 to 4 yalm high, are left out, though the style guide gives every drop over about 1 yalm a line. The game map shows none of them.
+- The whole floor of the canyon and Ahropahgo Pass as one natural floor, from walkable.geojson, simplified. The walls run exactly along its edge. They keep the ids of the longest traced lines beside them; the other traced lines are joined into them.
+- The four exits, each open, with the way past it in `context`.
+- Two covered ways the game map leaves out: to the Maze of Shakrami, and the dead end in the west.
+- The dry channel under the game map's pale road: ledges where the banks are too steep to climb, and four natural bridges with the channel dashed below.
+- The foot of the Crag of Mea, built and straight, and an arch for the one round hillock.
 
-## Not sure
-- Whether the editors want those low rock steps drawn.
-- Whether the foot of the Crag should have a wall as well as the landmark.
-- The channel piece at (868-914, 686-732) is closed all round. The walkable data counts it as reached, so there may be a way out that I did not find.
+## Left out or moved on purpose
+
+- Traced lines inside the rock and at its far side, and nooks under about 2 px.
+- Short steep spots on open ground, 3 to 6 yalms high. The style guide asks for a ledge at every drop (W-05); I left these out because people walk round them and the game map shows none.
+- Trees, plants and bones. They make up the tallest entries that `svgq finish` lists as drops; I did not go through all of its list one by one.
+- The three pavilions at the Crag of Mea: plain floor.
+- The narrowest ways are about 3 px wider than the data.
 
 ## Checks
-- `reach`: all 4 exits reachable, no island.
-- `lint`: 12 loose ends, all where the channel's banks run out.
-- `drops`: still lists many drops with no line. The ones I looked at were trees, the Crag and its posts, parts of the cliff faces and the low rock steps. I did not go through the whole list.
+
+`svgq finish`: all four exits reachable, no island. 12 loose ends, all of them the open ends of the channel's ledges.
+
+## Unsure
+
+- The short steep spots: the editors may want ledges on some.
+- The natural bridges: the 3D geometry has floor 13 yalms below each, but the walkable data does not, so whether people can really pass under them is not certain.
+- Which banks of the channel can be climbed is measured from the slope (about 50 degrees), not tried in the game.
