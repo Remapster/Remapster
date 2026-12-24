@@ -211,7 +211,8 @@ impl Launcher {
         let (their_spare, spare) = queue(8);
         LIVE.store(number, SeqCst);
         let ends = tiles::Ends { shared: shared.clone(), done, spare };
-        tiles::start(number, self.folders.clone(), ends)?;
+        let folders = Folders { maps: self.folders.maps.clone(), data: self.folders.data.clone() };
+        tiles::start(number, folders, ends)?;
         self.link = Some(Link {
             shared: shared.clone(),
             actions,

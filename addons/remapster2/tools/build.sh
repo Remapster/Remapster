@@ -9,6 +9,7 @@
 # Xvfb and ASHITA_SDK: the `plugins/sdk` folder of Ashita v4. It keeps a Wine prefix of its own in STANDIN_WINEPREFIX, by default
 # in the target folder.
 set -euo pipefail
+shopt -s inherit_errexit # a failed build must not go on with the DLL of the last one
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 triple=i686-pc-windows-msvc
 target="$(realpath -m "${CARGO_TARGET_DIR:-target}")"

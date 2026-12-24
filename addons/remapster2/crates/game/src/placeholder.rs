@@ -13,7 +13,6 @@ const VIEW: Rect = Rect { x: 60.0, y: 60.0, w: 260.0, h: 260.0 };
 const BUTTON: Rect = Rect { x: 400.0, y: 60.0, w: 64.0, h: 64.0 };
 const TILES: u8 = 4;
 
-#[derive(Clone)]
 pub struct Folders {
     pub maps: PathBuf,
     pub data: PathBuf,

@@ -253,7 +253,7 @@ Ashita_* Ashita_::self;
 
 // ---- The game ----
 
-static const DWORD WORLD = 0x002040, MENU = 0xFF0000;
+static const DWORD WORLD = 0x002040;
 static IDirect3DSurface8 *back, *off;
 static IDirect3DTexture8* off_texture;
 static IDirect3DVertexBuffer8* menu;
@@ -269,7 +269,7 @@ static void make(bool there) {
         BYTE* p;
         menu->Lock(0, 0, &p, 0);
         const float l = 180, t = 100, r = 200, b = 280; // over the middle of the map
-        const V v[4] = {{l, t, 0, 1, 0xFFFF0000}, {r, t, 0, 1, 0xFFFF0000}, {l, b, 0, 1, 0xFFFF0000}, {r, b, 0, 1, 0xFFFF0000}};
+        const V v[4] = {{l, t, 0, 1, 0x80FF0000}, {r, t, 0, 1, 0x80FF0000}, {l, b, 0, 1, 0x80FF0000}, {r, b, 0, 1, 0x80FF0000}};
         memcpy(p, v, sizeof v);
         menu->Unlock();
     } else {
@@ -315,7 +315,8 @@ static DWORD at(int x, int y) { return picture[y * pp.BackBufferWidth + x] & 0xF
 static bool same_states = true, interface_there = true;
 
 // One frame in the game's order: the world to a texture, a copy of it to the back buffer in the middle of a scene, then the
-// interface. The states before the interface's first draw call are odd ones that the map must neither mind nor change.
+// interface. The states before the interface's first draw call are right for the
+// interface alone: each would spoil the map, and the map must not change any.
 static HRESULT frame() {
     launcher->frame();
     IDirect3DSurface8* z;
@@ -339,15 +340,21 @@ static HRESULT frame() {
     dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, copy, sizeof(V));
 
     for (auto [s, v] : {std::pair{D3DRS_ALPHABLENDENABLE, 1ul}, {D3DRS_SRCBLEND, D3DBLEND_ONE}, {D3DRS_DESTBLEND, D3DBLEND_ZERO},
-                        {D3DRS_ALPHATESTENABLE, 1}, {D3DRS_ALPHAFUNC, D3DCMP_ALWAYS}, {D3DRS_WRAP0, 3}, {D3DRS_WRAP1, 3},
-                        {D3DRS_SPECULARENABLE, 1}, {D3DRS_COLORWRITEENABLE, 7}, {D3DRS_TEXTUREFACTOR, 0x12345678}})
+                        {D3DRS_ALPHATESTENABLE, 1}, {D3DRS_ALPHAFUNC, D3DCMP_NOTEQUAL}, {D3DRS_ALPHAREF, 255}, {D3DRS_BLENDOP, D3DBLENDOP_SUBTRACT}, {D3DRS_WRAP0, 3}, {D3DRS_WRAP1, 3},
+                        {D3DRS_SPECULARENABLE, 1}, {D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED}, {D3DRS_TEXTUREFACTOR, 0x12345678}})
         dev->SetRenderState(s, v);
     dev->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG2);
     dev->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+    dev->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
+    dev->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
     dev->SetTextureStageState(0, D3DTSS_ADDRESSU, D3DTADDRESS_MIRROR);
     dev->SetTextureStageState(1, D3DTSS_TEXCOORDINDEX, 0);
     dev->SetTextureStageState(1, D3DTSS_MIPFILTER, D3DTEXF_LINEAR);
+    dev->SetTextureStageState(2, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+    dev->SetTextureStageState(2, D3DTSS_COLORARG1, D3DTA_TFACTOR);
     dev->SetTexture(1, off_texture);
+    const D3DVIEWPORT8 menus = {180, 100, 20, 180, 0, 1};
+    dev->SetViewport(&menus);
     dev->SetStreamSource(0, menu, sizeof(V));
     const std::string before = states();
     if (interface_there) dev->DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2);
@@ -380,6 +387,8 @@ static HRESULT reset(int w, int h) {
 
 // ---- The tests ----
 
+// The menu writes only red, and the map is dark at this place.
+static bool menu_over_map() { return at(190, 190) >> 16 == 0xFF; }
 static bool map_there() { return at(230, 190) != WORLD; }
 // Tiles come from another thread, so the picture may take a few frames.
 template <class F> static bool soon(F f) {
@@ -431,13 +440,13 @@ static void test_picture() {
           "a square covers exactly its pixels");
     CHECK(at(409, 80) == 0xFFFFFF && at(410, 80) == 0 && at(411, 80) == 0xFFFFFF && at(420, 109) == 0xFFFFFF && at(420, 110) == 0 && at(420, 111) == 0xFFFFFF,
           "a line one pixel wide stays sharp: %06lx %06lx %06lx", at(409, 80), at(410, 80), at(411, 80));
-    CHECK(at(190, 190) == MENU, "the menu lies over the map: %06lx", at(190, 190));
+    CHECK(menu_over_map(), "the menu lies over the map: %06lx", at(190, 190));
     launcher->command("top");
     frame(), frame();
-    CHECK(at(190, 190) != MENU && map_there(), "on top: the map lies over the menu");
+    CHECK(!menu_over_map() && map_there(), "on top: the map lies over the menu");
     launcher->command("under");
     frame(), frame();
-    CHECK(at(190, 190) == MENU && map_there(), "and under it again");
+    CHECK(menu_over_map() && map_there(), "and under it again");
     interface_there = false;
     frame(), frame();
     CHECK(map_there(), "no interface in the frame: the map is drawn at the end of the scene");
