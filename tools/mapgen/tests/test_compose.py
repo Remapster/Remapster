@@ -113,13 +113,15 @@ def link(src, dst):
 
 
 class TempRepo:
-    """A repo root in a temp dir: docs, assets, tools and the addon's metadata/zones linked from the real repo."""
+    """A repo root in a temp dir: docs, assets, tools, the addon's metadata/zones and zones/world.json linked from the real repo."""
     def __enter__(self):
         self.root = tempfile.mkdtemp()
         for part in ('docs', 'assets', 'tools'):
             link(os.path.join(REPO, part), os.path.join(self.root, part))
         os.makedirs(os.path.join(self.root, os.path.dirname(ZONES_DIR)))
         link(os.path.join(REPO, ZONES_DIR), os.path.join(self.root, ZONES_DIR))
+        os.makedirs(os.path.join(self.root, 'zones'))
+        link(os.path.join(REPO, 'zones', 'world.json'), os.path.join(self.root, 'zones', 'world.json'))
         return self
 
     def code(self):

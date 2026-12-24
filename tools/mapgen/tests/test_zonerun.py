@@ -477,11 +477,10 @@ class PeopleAndStops(Zone):
 
 class Texts(Zone):
     def test_the_zone_has_its_name(self):
-        """Its own file may have none on its first line: the list of zones has it."""
         from tools.gatherers.cli import zone_name
         here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
         self.assertEqual([zone_name(here, z) for z in (173, 9, 172, 99999)], ['Korroloka Tunnel', "Pso'Xja", 'Zeruhn Mines', ''])
-        # what the addon's files misspell is corrected on our side, and zone.json has it so
+        # svgq has the names of the addon's files, and corrects those they misspell from its own list: all say the same
         with open(os.path.join(here, 'tools', 'gatherers', 'zone_names.json'), encoding='utf-8') as fh:
             ours = json.load(fh)
         for z, name in ours.items():
@@ -490,11 +489,10 @@ class Texts(Zone):
             self.assertEqual((zone_name(here, int(z)), doc['name']), (name, name))
             self.assertLessEqual({m['name'] for m in doc['maps']}, {name, None})
         self.zone_says(1)
-        with open(os.path.join(self.root, 'addons', 'remapster', 'metadata', 'world.json'), 'w') as fh:
-            fh.write('{ "children": [\n  { "zone": 90, }, // Another\n  { "zone": 900, }, // Made-up Tunnel\n] }\n')
-        for z in (os.path.join(self.root, 'addons', 'remapster', 'metadata', 'zones', '900.json'),):
-            if os.path.exists(z):
-                os.remove(z)
+        path = os.path.join(self.root, 'zones', 'world.json')
+        os.remove(path)                               # a link to the real one
+        with open(path, 'w') as fh:
+            fh.write('{"regions": [{"group": "a", "children": [{"zone": 900, "name": "Made-up Tunnel"}]}], "other": []}')
         self.assertEqual(self.zone(), 0)
         self.assertTrue(self.body().startswith('Made-up Tunnel (zone 900): 2 of 2 maps finished.'), self.body()[:80])
         with open(os.path.join(S.folder_of(self.z, Z.ROLE), S.START)) as fh:

@@ -195,7 +195,7 @@ def build(atlas, folder):
 
 def names(atlas, drawn):
     """{zone: its name} of all zones we know and those that the drawn maps lead to."""
-    zones = sorted({*atlas.zones, *atlas.old, *(e['zone'] for data in drawn for e in data['exits'])})
+    zones = sorted({*atlas.zones, *atlas.listed, *(e['zone'] for data in drawn for e in data['exits'])})
     found = {z: atlas.name(z) for z in zones}
     if without := [str(z) for z in zones if not found[z]]:
         atlas.notes['zones without a name'] = without

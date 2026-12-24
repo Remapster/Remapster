@@ -1,7 +1,7 @@
-# The markers that the map shows. The old addon's files say where they stand (addons/remapster/metadata/zones), this file says
-# how each kind looks. After a change build the map pack again: tools/addon/README.md.
+# The markers that the map shows. zones/<zone>/ says where they stand (docs/zone-data.md), this file says how each kind
+# looks. After a change build the map pack again: tools/addon/README.md.
 #
-# [homepoint_1]              the kind, as the old addon's files call it
+# [homepoint_1]              the kind, `marker` in markers.json and exits.json
 # icon = "crystal"           skins/paper/icons/crystal.svg
 # layer = "travel"           the switch that shows and hides it: travel or shops
 # name = "Home Point #1"     what a player reads when the mouse is over it
