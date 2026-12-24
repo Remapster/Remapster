@@ -1,0 +1,240 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "915159201c3c01d1e293b945e7c464b8a95a091e",
+    "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+    "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+    "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gold-buildings",
+   "text": "The game map fills the three warehouses, the consulate with its walled garden, the Orastery, the Air Travel Agency and the four ships with gold (R-06). None has a room outline, and the walls round them have no door gap, so the door check calls their doors shut on purpose. The gold shapes go exactly on wall-t0b1fc, wall-t4ad39, wall-ta4152, wall-t383f3, wall-tce9d9 with wall-tab0db, and wall-t2dd74.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "orastery-stairs",
+   "text": "The game map draws the two inner lines (x 560 and x 643, down to y 904) on top of the gold, beside the stairs up to the terrace. Both strips are open at the north (y 858). Stairs run down each strip. The rings of the dome are yours.",
+   "applies_to": {
+    "box": [
+     540,
+     790,
+     664,
+     966
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "half-ring",
+   "text": "The half ring south of the Orastery is reached only through the hall's south door (602,949). The line at y 871 is a real parapet, 1.9 yalm high, on the game map too. The ring looks shut off, but that is how it is.",
+   "applies_to": {
+    "box": [
+     472,
+     868,
+     732,
+     1038
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ships",
+   "text": "The four shop ships are landmarks, not drawn here. Their hulls, from the terrace trim: guild x 394 to 438, y 948 to 1072; Kususu's x 973 to 1098, y 934 to 973; Hohbiba-Mubiba's x 973 to 1098, y 1062 to 1101; Guruna-Maguruna's x 937 to 1062, y 1203 to 1242. The slim hulls beside them are floating walkways: they are floor, with a closed outline, as on the game map.",
+   "applies_to": {
+    "box": [
+     352,
+     916,
+     1144,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "passages",
+   "text": "Remark rock-passages: the two covered passages have the land colour and thin dashed side lines (E-08), open at both mouths. People walk through them.",
+   "applies_to": {
+    "box": [
+     784,
+     660,
+     1334,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "upper-river-bridge",
+   "text": "Remark upper-river-bridge: the bridge at x 1114 to 1190, y 579 to 598 is floor on level 1 with two side lines and open ends. Nobody reaches it. The river runs on above and below it: no water over the bridge.",
+   "applies_to": {
+    "box": [
+     1114,
+     579,
+     1190,
+     598
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "river-fall",
+   "text": "The river drops from about 6 to -3 yalm at y 633, below the upper bridge. No line is drawn there, as on the game map.",
+   "applies_to": {
+    "box": [
+     1114,
+     600,
+     1190,
+     660
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "land",
+   "text": "The capes, the west shore and the south-east shore are land in the paper colour with only their shore line: no floor there. Water must stay outside these lines. The five islets, the lighthouse island and the middle of both ringed jetties have a paper floor, so that they stay land over the water.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "moved-lines",
+   "text": "Moved a little on purpose: the islet at (885,1310) about 10 px east on its west side, clear of the cape; the cliff west of the warehouses 3 to 5 px west, clear of the wall.",
+   "applies_to": {
+    "box": [
+     826,
+     600,
+     912,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen: residential terrace at x 1583 to 1604, y 468 to 475; residential corridor at y 372 to 384 and y 420 to 433; Orastery, both side strips, y 858 to 875; Air Travel Agency, outside stair at about (1656,804); consulate front, round steps at about (655,712); small steps before the warehouse doors.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "unreached",
+   "text": "Drawn as parts nobody reaches, with lighter lines: the two docks and two ringed jetties in the bay, the lighthouse platform, and the niches beside the west gate, which end at the edge of the data at x 192. The tower of the lighthouse, the poles beside the docks and the round stall at (1726,881) are landmarks for the decorator.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "airship",
+   "text": "The airship and the walkway to it beyond the pier (x 1706 to 1776) are not drawn: the game map shows neither and the data has no geometry for the walkway.",
+   "applies_to": {
+    "box": [
+     1696,
+     948,
+     1806,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "915159201c3c01d1e293b945e7c464b8a95a091e",
+    "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+    "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+    "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+   },
+   "outputs": {
+    "drawing.svg": "8014d7158b220dcecd6e72a881d24a7c8bd8025f"
+   }
+  }
+ ]
+}
