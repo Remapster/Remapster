@@ -1,0 +1,284 @@
+{
+ "format": "remapster-findings/2",
+ "map": "43/1",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T20:21Z",
+   "reviewed": {
+    "decor.svg": "6cd1a6242b37239a275a9845d62ab4a47f5d28f9",
+    "drawing.svg": "977097f3342ca51ec8e21a9d85e4913291a39444",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "37f31ab2f66c8c0e6ced0e642eb3451054a8fda5"
+   },
+   "coverage": {
+    "F-5": "pond in its corner with a thin edge, wall follows the rock; clean",
+    "G-5": "north rim of the valley follows the data; clean",
+    "F-6": "west rim simple and joined; clean",
+    "G-6": "valley open to the south path, side cave mouth at d3 open; clean",
+    "H-5": "high path and side cave clear; both rims follow the data",
+    "I-5": "basin and tunnel read well, high path lies over the dashed way; the 3 px lint gap at the tunnel mouth (1135,629) is only the mouth's corner",
+    "H-6": "valley lobe and the mouth of the north cave open; clean",
+    "I-6": "south rope bridge is shut by the rim of the rock pillar, and a wall end pokes into the north bridge; ledge-tb89e5.1 ends free where its slope runs out, fine",
+    "J-5": "river past the floor at half opacity, open at its end as on the game map; clean",
+    "J-6": "river with a line on each side, valley edge joins it; clean",
+    "D-8": "river's west end open where the data ends; its outer lines are too strong for a part nobody reaches",
+    "E-8": "river with a bank on each side; outer lines at full strength, shore at half",
+    "F-7": "camp valley follows the data; north rim's small bays are in the rock too; clean",
+    "G-7": "rim, west mouth of the caves and plateau edge right",
+    "F-8": "earth bridge over the river open both ways, river dashed under it; terrace has its ledge",
+    "G-8": "plank bridge open, but the shore lines under it show as solid bars across it; lane and ledge right",
+    "H-7": "caves under the plateau dashed and joined, plateau edge right",
+    "I-7": "bridge opens onto the plateau, east cave mouth open; the rock face below the plateau is drawn as valley floor",
+    "H-8": "hut open at both doors, tunnel and side cave right; river's west line has two hooks at a4",
+    "I-8": "south hill, tunnel and side cave right, tunnel open at its east end; rock face under the plateau drawn as floor",
+    "J-7": "river bends as in the data, a line on each side; clean",
+    "J-8": "river and valley floor right; clean",
+    "F-9": "south path and side cave open, hut in its place; clean",
+    "G-9": "valley right, side cave open; the hump at a4 has its arch",
+    "F-10": "hut open at both doors, fence open at gate _171, pond with its edge; clean",
+    "G-10": "rock where the game map draws its ring, side cave open; clean",
+    "H-9": "river and side cave right, the path leads into the wooded valley; the hook in the river's west line is counted at H-8",
+    "I-9": "south bank valley open; its rim and the river line run double for a few px at b2, which reads as one line",
+    "H-10": "valley follows the data; trees stand for the wood in the data",
+    "I-10": "way to the south-east open, two trees; clean",
+    "J-9": "plank bridge open at both ends, only its shore lines show as solid bars; rock as on the game map",
+    "K-9": "river past the floor at half opacity, whole as on the game map; clean",
+    "J-10": "south-east valley closed as in the data, path beside it open; clean",
+    "K-10": "river runs to the end of the data, where the game map has it fade; fine",
+    "G-11": "south path open along its whole length; clean",
+    "H-11": "path and side cave open; the closed tunnel below at half opacity, open where the data ends",
+    "I-11": "path runs round to the palisade, side cave open; clean",
+    "J-11": "path shut by the palisade as the data and game map have it, tunnel behind at half opacity",
+    "J-12": "closed tunnel runs to the end of the data, open there; clean"
+   },
+   "summary": "The map is close to the game map and shows more than it: caves, tunnels, huts and bridges are in their places and the valleys follow the data. One wall shuts the south rope bridge at the rock pillar, and a wall end pokes into the north one. The rock face east of the plateau is drawn as valley floor; the rest is small."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-6/c4",
+   "box": [
+    1156,
+    820,
+    1170,
+    834
+   ],
+   "ids": [
+    "wall-t6f03d.1",
+    "wall-t6f03d.2",
+    "wall-16",
+    "wall-t4f154.5"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pillar's rim closes the south rope bridge",
+   "text": "The rim of the rock pillar runs unbroken across the north-east end of the south rope bridge, from (1161,826) to (1165,830). The texture shows the planks run up onto the pillar between two pairs of posts at about (1165,822), and the bridge is the way from the pillar to the plateau. Open the rim between the two edge lines wall-16 and wall-t4f154.5, and end each rim line on its bridge edge, as at the north bridge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "I-6/c1",
+   "box": [
+    1170,
+    718,
+    1190,
+    780
+   ],
+   "ids": [
+    "wall-tcb75e.4",
+    "wall-tcb75e.3",
+    "wall-14",
+    "wall-15"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Rim ends inside the north rope bridge",
+   "text": "wall-tcb75e.4 ends at (1180,729), about 3 px inside a bridge that is only 6 px wide, so it half shuts the way from the high path and leaves a gap to wall-14. End it on the top of wall-14 at (1177,728), so that the west rim, the bridge edge and wall-tcb75e.3 share one point and the whole width stays open. At the bridge's south end the pillar rim also starts about 1 px short of wall-15 at (1184,776): join them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "E-8/b2",
+   "box": [
+    556,
+    976,
+    728,
+    1010
+   ],
+   "ids": [
+    "wall-t004e8.1",
+    "wall-t90857.1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Outer lines of the unreached river banks are at full strength",
+   "text": "West of the earth bridge nobody reaches the river banks (handoff river-banks), and their shore lines wall-t96fa5.1 and wall-t90857.2 rightly have half opacity. The outer rock lines beside them are still at full strength, unlike the river's north and east ends. Split wall-t004e8.1 and wall-t90857.1 where the river leaves the reached valley, at about x = 728, and put data-unreached=\"1\" on the river part only (F-03). Also in: D-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "G-8/a2",
+   "box": [
+    842,
+    980,
+    862,
+    1006
+   ],
+   "ids": [
+    "wall-t340b0.1",
+    "wall-t1b6b8.1",
+    "wall-11",
+    "wall-tbc33e.3"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Shore lines under both plank bridges show as solid bars",
+   "text": "The shore pieces under the two plank bridges, wall-t340b0.1 and wall-t1b6b8.1 in the west and wall-11 and wall-tbc33e.3 in the east at (1218,1113) and (1218,1125), are only about 5 to 8 px long. compose gives them no dashes (stroke-dasharray:none in map.svg), so each is one dark stroke and looks like a bar shutting the bridge. F-07 wants the line below dashed, and L-05 says a short one shows two dashes, as under the earth bridge at (738,986). Also in: I-9, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "I-7/b4",
+   "box": [
+    1110,
+    884,
+    1140,
+    1012
+   ],
+   "ids": [
+    "wall-9",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock face east of the plateau is drawn as valley floor",
+   "text": "The plateau has one line, wall-9, and the valley floor floor-1 runs right up to it. In the data the valley ends farther east, at the foot of the rock: about (1133,896), (1120,916), (1134,946), (1133,975), (1125,992), (1114,1008). Between the two lies rock up to 18 px wide, with no floor, and the game map draws it as a long closed shape with a line on each side. Keep wall-9 as the plateau's edge, add the foot of the rock as a second wall (traced as wall-t3478a), take floor-1 back to it, and leave paper between. The two lines meet near (1127,881) and (1113,1012). The west side has the same in small: the game map draws two lines there, the valley's edge at about x = 938 and the plateau's at about x = 950, with rock between from (948,884) to (946,960); wall-8 and wall-t20e72.1 stand for both. Draw both lines there too, with the cave mouth at (928..943,933) kept open. Also in: I-8, G-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "H-8/a4",
+   "box": [
+    984,
+    1060,
+    1000,
+    1106
+   ],
+   "ids": [
+    "wall-t490b6.1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two hooks in the river's west line",
+   "text": "The river's west line jumps between the shore and the outer rock edge: at (988,1066) and at (987,1093) it turns back on itself in a square hook, so the river seems to have two small bays. The water in the data runs smoothly there, at x = 994 to 997. Draw one even line along the water from (990,1060) to (1002,1106); the decorator's water then ends on it. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "I-9/b2",
+   "box": [
+    1143,
+    1115,
+    1162,
+    1127
+   ],
+   "ids": [
+    "wall-tbc33e.2",
+    "wall-t490b6.1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two lines run side by side where the south-east valley begins",
+   "text": "From (1145,1121) to (1158,1122) the valley's rim and the river line wall-tbc33e.2 lie on top of each other, 2 px apart, and make a thick blot with a blunt end. Let the rim meet the river line in one point, at about (1157,1120), and let the river line alone run on west.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

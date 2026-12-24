@@ -1,0 +1,104 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "6cd1a6242b37239a275a9845d62ab4a47f5d28f9",
+      "drawing.svg": "977097f3342ca51ec8e21a9d85e4913291a39444",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "37f31ab2f66c8c0e6ced0e642eb3451054a8fda5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-6/c4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The pillar's rim closes the south rope bridge"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-6/c1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Rim ends inside the north rope bridge"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "E-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Outer lines of the unreached river banks are at full strength"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-8/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Shore lines under both plank bridges show as solid bars"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "I-7/b4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The rock face east of the plateau is drawn as valley floor"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "H-8/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two hooks in the river's west line"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "I-9/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two lines run side by side where the south-east valley begins"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 high, 2 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
