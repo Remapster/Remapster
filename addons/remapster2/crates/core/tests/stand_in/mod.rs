@@ -23,7 +23,7 @@ pub fn index() -> Done {
     );
     Done::Index(
         serde_json::from_str(&format!(
-            r#"{{ "format": 2, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
+            r#"{{ "format": 3, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
                 "kinds": {{ "homepoint_1": {{ "icon": "home", "layer": "travel", "name": "Home Point #1" }},
                     "inn": {{ "icon": "bed", "layer": "shops", "name": "Inn" }} }} }}"#
         ))
@@ -50,7 +50,7 @@ fn data(map: MapId) -> MapData {
         _ => String::new(),
     };
     let text =
-        format!(r#"{{ "format": 2, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}] }}"#);
+        format!(r#"{{ "format": 3, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}] }}"#);
     serde_json::from_str(&text).unwrap()
 }
 

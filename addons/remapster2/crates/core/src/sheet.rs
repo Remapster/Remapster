@@ -152,7 +152,7 @@ const LAYER: f32 = 32.0;
 /// As multiples of a dot's size: of somebody in the party, the arrow beside a dot, what lies around it, and what stands on the
 /// rim.
 const MEMBER: f32 = 1.2;
-const HEIGHT: f32 = 0.8;
+const HEIGHT: f32 = 0.9;
 const AROUND: f32 = 2.0;
 pub const EDGE: f32 = 1.6;
 

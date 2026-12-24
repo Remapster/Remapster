@@ -59,6 +59,12 @@ class Repo:
         self.put(f'zones/{zone}/{i}/walkable.geojson', at)
         self.put(f'zones/{zone}/{i}/labels.json', {'units': 'px', 'labels': list(labels)})
 
+    def text(self, path, text):
+        path = os.path.join(self.root, path)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+
     def atlas(self):
         return Atlas(self.root)
 
