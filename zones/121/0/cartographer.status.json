@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -166,6 +183,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "dragons-aery-bank",
+   "text": "F010: ledge-3 is the bank, about 1.5 to 3 yalms high, between the junction and the higher end of the way from Dragon's Aery. Nobody can walk up it, so reach calls that exit cut off from the rest; that is right. I have not seen in the game whether players drop down there. The west side of the pit beside it is drawn about 2 px further in, so that the way past stays open.",
+   "applies_to": {
+    "box": [
+     1172,
+     1218,
+     1200,
+     1244
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -182,6 +218,21 @@
    },
    "outputs": {
     "drawing.svg": "fd172d61229e4e81ff4579ddfad0f76855c668c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   },
+   "outputs": {
+    "drawing.svg": "ecc768ffda150b4578dc8d923e92c57fbf746ffd"
    }
   }
  ]
