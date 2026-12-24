@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -263,6 +280,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "west-terrace-step",
+   "text": "The step between this terrace and the lower ground, about x 784, has no line: the walkable data runs over it without a break. The game map draws one there, from about (762,1004) by (784,1020) to (784,1062).",
+   "applies_to": {
+    "box": [
+     755,
+     1000,
+     792,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -279,6 +315,21 @@
    },
    "outputs": {
     "drawing.svg": "34ebb3183565e4f07e13ffe4829d81c595384ba4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "drawing.svg": "c1249aab6b991ce51f2b510ba63294e9989b14ae"
    }
   }
  ]

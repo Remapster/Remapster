@@ -20,3 +20,9 @@ No remarks and no findings were open.
 - The game map draws the plateau south-west of the outpost with a full rim; the data lets people walk over most of it.
 - The exit direction of La Theine Plateau in exits.json looks wrong (0, should be 180).
 - `reach` counts all exits as reachable, but the tomb exit is reached only from its own valley.
+
+# Round r1
+
+- F004, fixed: the terrace at F-8/c3 is on the map. My first measure of the floor left it out, because the step before it was too steep for the limit I used, and I missed it when I compared with the game map. A search of the walkable data found no other ground lost in this way. The step has no ledge, as the data has no break there.
+- F005, fixed: the ways past to Batallia Downs and La Theine Plateau end straight and open. The bends of the real corridors farther out are left out.
+- brief.md changed only by my own handoff notes of r0.
