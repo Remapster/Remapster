@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -60,6 +78,17 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "id": "three-ledges-no-arrow",
+   "text": "ledge-1, ledge-2 and ledge-3 have no one-way arrow on purpose (F002): the brief has a geyser marker at the foot of each. That the geysers carry people up is taken from F002; the data here does not say it.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
   }
  ],
  "pending": [
@@ -77,6 +106,23 @@
    },
    "outputs": {
     "decor.svg": "aeab9991eb28db39a4f1be33220399e67f900095",
+    "labels.json": "acb608f4c53372916b2d3e8eaaad523d55ccc7d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   },
+   "outputs": {
+    "decor.svg": "085b081c144a55766f293349bf99d4ad298626a6",
     "labels.json": "acb608f4c53372916b2d3e8eaaad523d55ccc7d6"
    }
   }
