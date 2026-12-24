@@ -355,6 +355,56 @@
     "K-15": "way past the exit fades, clean"
    },
    "summary": "The map reads well: isles, bridges, manors, names and exits follow the data and the game map, and all lines join. One thing misleads: the low way under the north-east bridge, which joins the street to the sunk court and the door to Toraimarai Canal, is drawn as water and shut on both sides. Beside it there is only a small hook in the north-west shore."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-24T04:13Z",
+   "reviewed": {
+    "decor.svg": "05131091c08ddd7ecaf82a6a5362f1b7e5f468e8",
+    "drawing.svg": "b78df2a966f19d75b5137472502c10b27d1ad1d2",
+    "labels.json": "7332dda59a052733b3b0e2d3634b583cb4b07e63",
+    "map.svg": "eb6edb585a1af59cf43621ce1256027fac713365"
+   },
+   "coverage": {
+    "I-4": "the low way now runs on under the bridge to the court; hill foot and shore dashed under the solid bridge, ledges end on the shore",
+    "J-4": "lake and islet unchanged, clean",
+    "I-5": "rondel, bridge and ring's bay clean",
+    "J-5": "bridge mouth open to the yard, clean",
+    "G-4": "bridge open to the isle, canal arrow stays on the isle; clean",
+    "H-4": "the low path now runs on east to the bridge, ledge-t0fb32 ends on the new shore; clean",
+    "G-5": "bridge end, bank and ring's corner clean",
+    "H-5": "ring and gold tower clean",
+    "D-5": "shore clean",
+    "E-5": "Yoran-Oran's Manor whole, bank meets it; clean",
+    "D-6": "the hook is gone, shore and water run in one smooth line",
+    "E-6": "slope and road to the bridge clean",
+    "H-2": "north shore clean",
+    "I-2": "shore and islet clean",
+    "H-3": "sunk court and covered way as before, now reached from the street; clean",
+    "I-3": "ledges of the court's path clean",
+    "F-2": "land and shore corner clean",
+    "G-2": "lake and shore clean",
+    "F-3": "shore clean, two leaders cross it",
+    "G-3": "House of the Hero and its leader unchanged, clean",
+    "J-2": "shore and islet clean",
+    "K-2": "land behind the shore, clean",
+    "J-3": "islets clean",
+    "K-3": "shore and islet clean",
+    "E-3": "names and leader ends clear of the shore, clean",
+    "E-4": "shore and leader of Yoran-Oran's Manor clean",
+    "F-4": "lake, isle's edge and bridge rondel clean",
+    "F-5": "yard open to the bridge, ledges unchanged; clean",
+    "K-4": "shore, isle's edge and leader clean",
+    "L-4": "name and leader of Zonpa-Zippa's Manor clean",
+    "C-6": "road to the exit open, clean",
+    "C-7": "road's south side and exit clean",
+    "D-7": "west shore clean",
+    "E-1": "empty; the game map has only its title banner here, which is not built yet, so it is right to leave it out",
+    "F-6": "way between the banks unchanged, clean",
+    "E-7": "Koru-Moru's Manor, its leader and banks clean"
+   },
+   "summary": "Both open findings are put right: the low way runs on under the north-east bridge, so the court and the door to Toraimarai Canal can be reached, and the north-west shore is smooth. The changes brought no new fault, and nothing is left open."
   }
  ],
  "findings": [
@@ -1025,7 +1075,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "the way under the north-east bridge to Toraimarai Canal is missing",
@@ -1054,6 +1104,13 @@
       "ledge-t0fb32",
       "ledge-t24dba"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "natural floor joins both paths under the bridge and nothing solid lies across the way; the bridge keeps its solid edges, hill foot and shore are dashed under it, both ledges end on the new shore, and the water stops there"
     }
    ]
   },
@@ -1072,7 +1129,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "a small hook in the north-west shore",
@@ -1094,6 +1151,13 @@
      "changed": [
       "wall-t9aa4d"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "shore and water run in one smooth line from (486,712) to (533,709), the hook is gone"
     }
    ]
   }
