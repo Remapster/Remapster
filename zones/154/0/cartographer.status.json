@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "aab9e58579085ee11b4f7b25177a8c4405841ca9",
+    "features.geojson": "c318cf89b90f516918c13f117fbb2fb9bbd6fad6",
+    "frame.json": "5b2592e202f7c4000e88d5ef2b885b0efed6b359",
+    "trim.json": "6a0c8e9c9cac12da335629081454a933776736d3",
+    "walkable.geojson": "9fa424ed85b59119a2c9226addc3c9aa7dcf0013"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pond-shore",
+   "text": "The pond is left open: no floor under it. Its south bank is drawn as wall-1 (rm-s-water_edge), and the cave wall closes it in the north, so it needs only the green pond fill, as the game map has it. The data marks it as water, but the pictures show a bare bed. The small hole in the picture at the north end is a cut in the rock and is not drawn.",
+   "applies_to": {
+    "box": [
+     860,
+     844,
+     940,
+     896
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tunnel-mouth-open",
+   "text": "The northeast tunnel is open into the round chamber on purpose. The data flags a strip here as water, but the pictures show mossy ground in a dip and the game map shows no water: draw none.",
+   "applies_to": {
+    "box": [
+     1252,
+     884,
+     1290,
+     922
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "northeast-tunnel-added",
+   "text": "The game map closes the round chamber and does not draw this tunnel. The data has it as walkable floor, and it leads to the exit to The Sanctuary of Zi'Tah.",
+   "applies_to": {
+    "box": [
+     1126,
+     576,
+     1424,
+     910
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "south-hook-kept",
+   "text": "The small hook to the east is drawn as floor because the game map draws it. Its ground rises steeply and the data has no walkable floor there.",
+   "applies_to": {
+    "box": [
+     904,
+     1064,
+     928,
+     1086
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "short-exits",
+   "text": "The cave runs on past both zone lines in the data. The drawing stops about 40 px past each: at the south exit near where the game map ends, at the east exit as a short piece, since the game map has none.",
+   "applies_to": {
+    "box": [
+     700,
+     1224,
+     800,
+     1304
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "chamber-shelf",
+   "text": "Low rock stands along the east wall of the pond chamber, with rises of 1.1 to 1.5 yalm. It has no ledge line: it lies against the wall and the game map draws none.",
+   "applies_to": {
+    "box": [
+     916,
+     886,
+     948,
+     918
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "aab9e58579085ee11b4f7b25177a8c4405841ca9",
+    "features.geojson": "c318cf89b90f516918c13f117fbb2fb9bbd6fad6",
+    "frame.json": "5b2592e202f7c4000e88d5ef2b885b0efed6b359",
+    "trim.json": "6a0c8e9c9cac12da335629081454a933776736d3",
+    "walkable.geojson": "9fa424ed85b59119a2c9226addc3c9aa7dcf0013"
+   },
+   "outputs": {
+    "drawing.svg": "fab804070aa308f0c234bcfbc2444f99afbbd089"
+   }
+  }
+ ]
+}

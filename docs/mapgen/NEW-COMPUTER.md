@@ -34,4 +34,15 @@ Claude asks before most steps. Halfway it tells you to open a new window and wha
 
 **3. When it is done,** say "draw Rabao".
 
+One map at a time needs this much:
+
+| map | free memory | time, without waiting |
+|---|---|---|
+| town, small dungeon | 4 GB | 15 to 23 minutes |
+| large city, large dungeon | 4 GB | 26 to 36 minutes |
+| small outdoor map | 8 GB | 26 to 36 minutes |
+| large outdoor map | 8 GB | 36 to 53 minutes, the very largest perhaps longer |
+
+One map is drawn by one session at a time, so allowing more sessions does not make it faster. Measured on one Linux computer; Windows has not been measured yet and may take longer.
+
 If something breaks later, or to update: start `claude` in the folder `Remapster` and say "install mapgen" again.

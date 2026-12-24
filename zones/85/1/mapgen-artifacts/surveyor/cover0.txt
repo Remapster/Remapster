@@ -1,0 +1,38 @@
+trim: out/trim.json
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+fort | 11254.2 | 0.0 | 0.8665 | 0.1335 | 0.0000 | 0.0000 | 3885.6
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 11254.2 m.u.² (bare 0.0 left out), visible in a layer 0.8665, in no trim's target 0.0000; by bake {'main': 0.8665}; unreached floor visible in a trim 0.8620
+
+fort: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:1460 _dav_w3_h 18.6 [198.4, 306.8, 203.9, 312.4] floor [-4.2, -2.1] surface [0.2, 13.6]
+  0:1465 _dav_w3_h 18.2 [317.2, 233.7, 322.9, 239.2] floor [-4.2, -2.5] surface [-0.4, 13.1]
+  0:1490 _dav_w3_h 18.1 [218.2, 290.2, 223.9, 295.4] floor [-4.2, -2.7] surface [-0.5, 13.1]
+  0:1478 _dav_w3_h 18.0 [169.1, 206.2, 174.6, 211.6] floor [-4.0, -0.4] surface [-0.4, 13.1]
+  0:1506 _dav_w3_h 18.0 [339.1, 305.6, 344.9, 311.4] floor [-4.2, -1.0] surface [-0.7, 12.8]
+  0:1493 _dav_w3_h 17.9 [200.4, 216.4, 205.7, 221.9] floor [-4.2, -0.1] surface [-0.3, 13.3]
+  0:1513 _dav_w3_h 17.8 [337.4, 250.4, 342.6, 255.8] floor [-4.0, 0.3] surface [-0.1, 13.4]
+  0:1464 _dav_w3_h 17.7 [301.8, 251.2, 307.1, 256.9] floor [-4.2, -2.9] surface [-0.3, 13.2]
+  0:1499 _dav_w3_h 17.7 [195.2, 195.6, 200.7, 201.1] floor [-4.0, -0.1] surface [0.5, 14.0]
+  0:1840 _dav_w3_h 17.7 [232.2, 289.4, 237.6, 294.9] floor [-4.1, -1.0] surface [0.0, 13.5]
+  0:1503 _dav_w3_h 17.4 [168.1, 301.6, 173.6, 307.1] floor [-4.0, 0.7] surface [-0.1, 13.3]
+  0:1522 _dav_w3_h 16.9 [364.2, 290.1, 369.6, 295.9] floor [-4.2, -0.2] surface [-0.1, 13.1]
+  0:1484 _dav_w3_h 16.6 [182.2, 212.7, 187.7, 217.9] floor [-4.2, -0.0] surface [-0.1, 13.0]
+  0:1475 _dav_w3_h 13.8 [358.6, 213.2, 363.4, 217.9] floor [-1.0, 0.8] surface [2.8, 14.8]
+  0:1505 _dav_w3_h 13.2 [227.2, 295.8, 231.8, 300.6] floor [-4.2, -0.0] surface [-0.8, 10.8]
+Floor no picture shows (patches of 20 m.u.² or more that no trim shows or the trim marks as not floor; a report, it fails nothing; what the trim marks comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 821,881 px (box [802, 866, 842, 898]): 39.1 m.u.², height -4.2 to -0.1, under it nothing; the data says players reach it
+  at 691,1223 px (box [673, 1206, 711, 1242]): 36.8 m.u.², height -4 to 0.1, under it nothing; the data says players reach it
+  at 1279,946 px (box [1255, 932, 1301, 958]): 33.8 m.u.², height -4.2 to -1.2, under it nothing; the data says players reach it
+  at 737,857 px (box [704, 843, 759, 872]): 32.7 m.u.², height -4.2 to -0, under it nothing; the data says players reach it
+  at 1333,1041 px (box [1314, 1030, 1352, 1054]): 29.9 m.u.², height -4.2 to -0.1, under it nothing; the data says players reach it
+  at 859,732 px (box [844, 719, 880, 748]): 29.7 m.u.², height -0.1 to 1.7, under it nothing; the data says players reach it
+  at 1370,1234 px (box [1357, 1214, 1388, 1252]): 29 m.u.², height -4.2 to -1, under it nothing; the data says players reach it
+  at 1316,802 px (box [1300, 785, 1334, 818]): 27.2 m.u.², height -0.2 to 3.9, under it nothing; the data says players reach it
+  at 1466,1174 px (box [1453, 1161, 1478, 1189]): 23.9 m.u.², height -4.2 to 1.6, under it nothing; the data says players reach it
+  at 777,897 px (box [754, 883, 796, 912]): 22.8 m.u.², height -4.1 to -3, under it nothing; the data says players reach it
+  and 3 smaller, 62.2 m.u.² in all
+  not named: 11 patches (261.6 m.u.²) nobody reaches that cross nothing: roofs, hilltops, ledges
+passed (each layer and all floor at least 0.98): False
+cover run 1 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 1` brings it back); this text is in scratch/cover-history/001/cover.txt: read or grep it there rather than run cover again

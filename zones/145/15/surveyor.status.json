@@ -1,0 +1,145 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (caves 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "central-cave",
+   "text": "The central cave and its passage are floor and the game map draws them. The data calls them unreached because no path on this map leads there; the way in is the passage to map 145/1 at the south end, (248, 256), which stays open. The wall lines cover only its north chamber: draw both sides from y 235 to 256 from the picture.",
+   "applies_to": {
+    "box": [
+     242,
+     225,
+     254,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "central-cave-notch",
+   "text": "The small notch in both sides of this passage at y 249 is where two cuts of the trim meet, not a shape of the rock. Draw the sides straight through it.",
+   "applies_to": {
+    "box": [
+     245,
+     247,
+     251,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "west-chamber-ring",
+   "text": "The wall lines run inside this chamber along the pots and crates at its edge. The true wall is the outer edge of the floor in the picture; the strip behind the pots and crates is floor.",
+   "applies_to": {
+    "box": [
+     195,
+     195,
+     205,
+     205
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "built-chambers",
+   "text": "The two north-west chambers and the short ways at them have walls of laid stone under woven canopies, which the trim removes; their ground is earth. The passages south of the door at (200, 208) are rock. The dark round things are pots, the one in the middle of each chamber a fire stand.",
+   "applies_to": {
+    "box": [
+     195,
+     192,
+     221,
+     209
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "north-stub",
+   "text": "A short way leads north out of the east chamber and ends in the open at y 192: the zone has no floor beyond it at this height. The game map does not draw it, no path reaches it, and the brief lists no exit or passage there. The trim shows it, as it is floor in the data; whether to draw it is open.",
+   "applies_to": {
+    "box": [
+     214,
+     191,
+     218,
+     196
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "passage-145-0",
+   "text": "The passage to map 145/0 that the brief lists at (219, 200), height -10.6, lies at the height of the woven canopy over the east chamber, 6 yalms above the floor. It looks like no way at all: leave the chamber's wall closed there.",
+   "applies_to": {
+    "box": [
+     217,
+     198,
+     221,
+     202
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   },
+   "outputs": {
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78"
+   }
+  }
+ ]
+}

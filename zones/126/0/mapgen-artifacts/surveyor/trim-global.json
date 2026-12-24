@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "island",
+   "why": "the whole island: one level of floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the two caves (roof and floor are one object), the entrance building and great wall in front of the tower, and overhanging cliff tops: all over walked floor"
+    }
+   ]
+  }
+ ]
+}

@@ -29,6 +29,7 @@ BAKE_SRC = os.path.join(os.path.dirname(__file__), 'recast', 'bake.cpp')
 
 AREA_BLOCK, AREA_FLOOR, AREA_WATER = 0, 1, 3
 MAX_SPAN_HEIGHT = 8191   # Recast's 13-bit span heights
+MAX_SPANS = 1 << 24      # rcCompactCell.index has 24 bits: in a bake with more spans than this it starts from 0 again
 
 
 # ---- Recast fetch and build -------------------------------------------------------------------------------------
@@ -75,13 +76,18 @@ def write_soup(path, tri, areas, bmin, bmax, params):
         fh.write(np.ascontiguousarray(areas, np.uint8).tobytes())
 
 
+HEAD = '<4sIii3f2fII'
+
+
 def read_spans(path):
+    """The spans of a bake; of one with more than MAX_SPANS only the grid and `count`, its numbers of spans and of
+    obstacles, as its spans are wrong."""
     with open(path, 'rb') as fh:
-        data = fh.read()
-    magic, ver, w, h, bx, by, bz, cs, ch, ns, no = struct.unpack_from('<4sIii3f2fII', data, 0)
-    if magic != b'RMSP' or ver != 1:
-        raise ValueError(f'{path}: not an RMSP v1 file')
-    o = struct.calcsize('<4sIii3f2fII')
+        magic, ver, w, h, bx, by, bz, cs, ch, ns, no = struct.unpack(HEAD, fh.read(struct.calcsize(HEAD)))
+        if magic != b'RMSP' or ver != 1:
+            raise ValueError(f'{path}: not an RMSP v1 file')
+        data = fh.read() if ns <= MAX_SPANS else b''
+    o = 0
 
     def take(dtype, count):
         nonlocal o
@@ -90,6 +96,8 @@ def read_spans(path):
         return a.copy()
 
     s = {'width': w, 'height': h, 'bmin': np.array([bx, by, bz]), 'cs': cs, 'ch': ch}
+    if ns > MAX_SPANS:
+        return {**s, 'count': (ns, no)}
     s['i'], s['j'] = take('<i4', ns), take('<i4', ns)
     s['y'], s['h'], s['area'] = take('<u2', ns), take('u1', ns), take('u1', ns)
     s['nbr'] = take('<i4', ns * 4).reshape(ns, 4)
@@ -97,7 +105,8 @@ def read_spans(path):
     return s
 
 
-def run_bake(tri, areas, bmin, bmax, params, workdir, name):
+def recast(tri, areas, bmin, bmax, params, workdir, name):
+    """One run of bake.cpp over a soup: read_spans of its file."""
     soup = os.path.join(workdir, f'{name}.rmts')
     out = os.path.join(workdir, f'{name}.rmsp')
     write_soup(soup, tri, areas, bmin, bmax, params)
@@ -106,6 +115,47 @@ def run_bake(tri, areas, bmin, bmax, params, workdir, name):
     os.remove(soup)
     os.remove(out)
     return spans
+
+
+def run_bake(tri, areas, bmin, bmax, params, workdir, name):
+    """Bake a soup. One with more spans than Recast can number is baked again in strips of rows and joined, which gives
+    exactly the bake that Recast would make with room for them all. Each strip is baked on the whole grid, with only the
+    triangles near it: Recast rounds against the grid's start and cuts each triangle by itself, so the strip's rows, and
+    the row on either side that they link to, come out as in the whole bake."""
+    whole = recast(tri, areas, bmin, bmax, params, workdir, name)
+    if 'count' not in whole:
+        return whole
+    count, h = whole.pop('count'), whole['height']
+    parts = min(count[0] // MAX_SPANS + 2, h)           # one more than would do if the spans lay evenly
+    rows = [h * k // parts for k in range(parts + 1)]
+    todo = list(zip(rows, rows[1:]))[::-1]
+    # the row beside the strip, and one more for the rounding
+    n0 = (tri[:, :, 1].min(1) - bmin[2]) / params['cell_size'] - 2
+    n1 = (tri[:, :, 1].max(1) - bmin[2]) / params['cell_size'] + 2
+    strips, first = [], 0
+    while todo:
+        r0, r1 = todo.pop()
+        near = (n1 >= r0) & (n0 <= r1)
+        s = recast(tri[near], areas[near], bmin, bmax, params, workdir, name)
+        if 'count' in s:                                # the triangles near it reach far beyond it, or it is dense
+            if r1 - r0 == 1:
+                raise ValueError(f'{name}: the triangles at row {r0} alone make {s["count"][0]} spans, more than Recast '
+                                 f'can number')
+            mid = (r0 + r1) // 2
+            todo += [(mid, r1), (r0, mid)]
+            continue
+        a, b = np.searchsorted(s['j'], [r0, r1]).tolist()
+        o = slice(*np.searchsorted(s['oj'], [r0, r1]).tolist())
+        cut = {k: s[k][a:b].copy() for k in ('i', 'j', 'y', 'h', 'area', 'nbr')}
+        cut['nbr'][cut['nbr'] >= 0] += first - a        # also right across a seam, as the next row is whole here
+        strips.append({**cut, **{k: s[k][o].copy() for k in ('oi', 'oj', 'obot', 'otop')}})
+        first += b - a
+        del s
+    for k in list(strips[0]):
+        whole[k] = np.concatenate([s.pop(k) for s in strips])
+    if (len(whole['y']), len(whole['oi'])) != count:
+        raise ValueError(f'{name}: strips of {len(whole["y"])} spans and {len(whole["oi"])} obstacles, not {count}')
+    return whole
 
 
 def save_spans(path, s):

@@ -4,9 +4,9 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 4,
-   "by": "runner",
-   "at": "2026-12-22",
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-23",
    "why": "after the decorator",
    "new_remarks": [
     "surveyor:review-shops",
@@ -34,24 +34,15 @@
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-22",
+     "at": "2026-12-23",
      "reviewed": {
-      "decor.svg": "c1067edd4cc3368afc3cc2620c63b6fc8a1990ff",
-      "drawing.svg": "459e9ded6837ff05b202777cb2169e2f4295897b",
-      "labels.json": "f31c3c0d148b87db9b3c0684cba510343c36b6d8",
-      "map.svg": "6d4446125f89b3e0ee21bdf7e90734a745d575c6"
+      "decor.svg": "741b0a82a9f718c15bdbe04549aee2d19c9fe87c",
+      "drawing.svg": "42e1093e42fae1c8c6825a1ec9bc4de2913d7add",
+      "labels.json": "c637d7ebdaaa84f14d598502be87b351852bc3bf",
+      "map.svg": "cde006c443ace086b232a1b5e592541fc83ed73d"
      },
      "sent_back": false,
-     "findings": [
-      {
-       "id": "F029",
-       "role": "cartographer",
-       "cell": "G-11/a4",
-       "severity": "low",
-       "category": "readability",
-       "title": "Room outlines lie on top of the street's wall and make it look hollow"
-      }
-     ],
+     "findings": [],
      "remarks": {
       "cartographer:aldos-room": "7c86063cad2c",
       "cartographer:kshama-counter-strip": "9d93815d505c",
@@ -78,8 +69,8 @@
     }
    ],
    "end": {
-    "at": "2026-12-22",
-    "how": "review 1: no open med+",
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
     "seen": [
      "surveyor:review-shops",
      "surveyor:review-stables",
@@ -129,26 +120,26 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-      "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
+      "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
       "surveyor.feedback.json": "2c947b36cd260e227ccc9a761e56e7b31e7b6c02",
-      "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+      "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
      },
      "cartographer": {
       "cartographer.feedback.json": "b92f4ebcc057ae02389a69fd331ab1053bba4394",
-      "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+      "edges.geojson": "65d84cb79d5ff39de649411777f7e1007f796328",
       "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-      "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
-      "trim.json": "8a49a5f2aa6cc9f1554f32d23059ecc784a0a236",
-      "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+      "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
+      "trim.json": "a72524ad6e6f40b66784c18ad5459e74aecdf671",
+      "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
      },
      "decorator": {
       "decorator.feedback.json": "e72b87509f475c1e87f4649915e6f426ada178bd",
-      "drawing.svg": "459e9ded6837ff05b202777cb2169e2f4295897b",
-      "edges.geojson": "33e757a212d6f2820c581adf39abcdc2542154ef",
+      "drawing.svg": "42e1093e42fae1c8c6825a1ec9bc4de2913d7add",
+      "edges.geojson": "65d84cb79d5ff39de649411777f7e1007f796328",
       "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
-      "frame.json": "aa810eaa7e1d7e8850e8ea932cb1d827e8a9e63a",
-      "trim.json": "8a49a5f2aa6cc9f1554f32d23059ecc784a0a236",
-      "walkable.geojson": "b4412f85abfa9c5a52e14997e3efe72efd5c3f81"
+      "frame.json": "ac13c585e0f5c0a72bd7d1f76dd70df14f0c42a0",
+      "trim.json": "a72524ad6e6f40b66784c18ad5459e74aecdf671",
+      "walkable.geojson": "2dec2d880dc365d72be443c7441ea3f582c92261"
      }
     }
    }
@@ -156,19 +147,19 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "loop 4 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 5 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 4 review 1: open for the roles: 1 low"
+   "at": "2026-12-23",
+   "what": "loop 5 r0: open for the roles: none"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 4 completed: review 1: no open med+"
+   "at": "2026-12-23",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
