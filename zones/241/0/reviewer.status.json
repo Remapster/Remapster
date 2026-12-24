@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "7e102b873f8212cc4a54dae1db73fa0db6ee9b76",
+      "drawing.svg": "e3aeef481b9a8d600739d5137ba6ef79275196e1",
+      "labels.json": "ce2fb76c71e95bfd53ce34f3f22c8706c53c9d2d",
+      "map.svg": "fb4cd55dd75b266c10354c2150a3972a3dd4db42"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F015",
+       "role": "compose",
+       "cell": "G-8/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "a drop's shadow lies on the upper road before the lake bridge"
+      },
+      {
+       "id": "F016",
+       "role": "cartographer",
+       "cell": "K-10/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "the ways past two exits do not end where the game map ends them"
+      },
+      {
+       "id": "F017",
+       "role": "cartographer",
+       "cell": "H-10/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the canal's walls poke out past the fountain's ring"
+      },
+      {
+       "id": "F018",
+       "role": "cartographer",
+       "cell": "H-11/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "two ways under earth arches are drawn as open street"
+      },
+      {
+       "id": "F019",
+       "role": "decorator",
+       "cell": "L-12/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the stables' stalls are gold, on the game map they are not"
+      },
+      {
+       "id": "F020",
+       "role": "compose",
+       "cell": "K-12/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "built walls that end in the open are cut off square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 3 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 3 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
