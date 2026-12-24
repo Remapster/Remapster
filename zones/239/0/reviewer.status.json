@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "911e1bfd9b894be9347c99b88b494f75df21872d",
+      "drawing.svg": "9a35db5ac210e1e34c28a8fc330e382fc2e60810",
+      "labels.json": "7332dda59a052733b3b0e2d3634b583cb4b07e63",
+      "map.svg": "614944e7e325b2e8627be13b60ce55cc48f8d30f"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F013",
+       "role": "cartographer",
+       "cell": "I-4/a2",
+       "severity": "high",
+       "category": "missing",
+       "title": "the way under the north-east bridge to Toraimarai Canal is missing"
+      },
+      {
+       "id": "F014",
+       "role": "cartographer",
+       "cell": "D-6/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "a small hook in the north-west shore"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 1 high, 1 low, sent back from the cartographer"
+  }
+ ]
+}
