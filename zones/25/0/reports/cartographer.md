@@ -1,4 +1,11 @@
-# Misareaux Coast, map 25/0, round r0
+# Misareaux Coast, map 25/0
+
+## Round r1
+- F004: the two banks of the river end farther apart and earlier, so that they taper.
+- F005: the south-east coast goes round the headland and on to where the data ends. In r0 I had cut it short there.
+- The new lines in the brief are my own handoffs; nothing else had to change.
+
+## Round r0
 
 There was no feedback and there were no findings.
 

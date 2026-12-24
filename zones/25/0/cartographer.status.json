@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -141,7 +158,7 @@
   },
   {
    "id": "river-outline",
-   "text": "The Cascade Edellaine pool and the Rafeloux River have their banks drawn on both sides. No floor lies in them: the water goes between these lines. The river's bed ends at (1310,799), where the data ends; the game map lets it fade a little sooner.",
+   "text": "The Cascade Edellaine pool and the Rafeloux River have their banks drawn on both sides. No floor lies in them: the water goes between these lines. The banks end open and tapering at (1301,784) and (1317,767), a little before the data ends at (1310,799), as the game map lets the river fade there: let the water fade out between them, not cut off straight.",
    "applies_to": {
     "box": [
      752,
@@ -160,13 +177,13 @@
   },
   {
    "id": "coast",
-   "text": "The coast follows the data, also north of (560,1140), where the game map draws land farther west and no sea. Between (838,1700) and (1219,1650) the data has no land, so the line there follows the game map. The sea lies west and south of it; it ends open at (586,396) and (1682,1788). The label Cascade Edellaine on the game map would lie over this line.",
+   "text": "The coast follows the data, also north of (560,1140), where the game map draws land farther west and no sea. Between (838,1700) and (1219,1650) the data has no land, so the line there follows the game map. The sea lies west and south of it; it ends open at (586,396) and (1634,1853). The label Cascade Edellaine on the game map would lie over this line. In the south-east it goes round the headland whose tip is at about (1668,1752); the edge of the sea has to follow wall-63 there.",
    "applies_to": {
     "box": [
      360,
      390,
      1712,
-     1792
+     1860
     ]
    },
    "for": [
@@ -229,6 +246,21 @@
    },
    "outputs": {
     "drawing.svg": "730db1b36eb3fb038085ca894ebeb6df4216d345"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   },
+   "outputs": {
+    "drawing.svg": "2e69fd8dd441a28d62039b9615c68bd158b0b0ae"
    }
   }
  ]
