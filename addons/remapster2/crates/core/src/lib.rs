@@ -7,8 +7,7 @@
 
 pub mod draw;
 pub mod input;
-#[expect(dead_code, reason = "the full map comes next")]
-mod labels;
+pub mod labels;
 mod layout;
 pub mod pack;
 mod paint;
@@ -16,7 +15,7 @@ mod skin;
 pub mod state;
 pub mod swap;
 mod tiles;
-mod view;
+pub mod view;
 pub mod work;
 mod zones;
 
