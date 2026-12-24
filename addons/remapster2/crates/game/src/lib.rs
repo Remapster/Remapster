@@ -17,9 +17,17 @@ mod d3d8;
 mod guard;
 #[allow(unsafe_code)]
 mod hooks;
-// `Core`, `Mouse` and `Worker`. The real ones are being written side by side with this crate; to join them, put
-// `mod parts { pub use rm_core::{Core, input::{Hits, Mouse, MouseEvent, MouseKind}}; pub use rm_raster::{Folders, Worker}; }` here
-// for every build but the stand-in's, whose tests look for the placeholder's picture.
+/// What the DLL runs.
+#[cfg(not(feature = "standin"))]
+mod parts {
+    pub use rm_core::{
+        Core,
+        input::{Hits, Mouse, MouseEvent, MouseKind},
+    };
+    pub use rm_raster::{Folders, Worker};
+}
+// The stand-in's tests know the picture of these.
+#[cfg(feature = "standin")]
 #[path = "placeholder.rs"]
 mod parts;
 mod present;
