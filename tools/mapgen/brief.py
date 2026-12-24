@@ -278,6 +278,7 @@ def handoff_section(bundle):
                 continue
             f = px_entry(f)
             at = ', '.join(f'{k} {v}' for k, v in (f.get('applies_to') or {}).items())
+            at += '; meant' if at and f.get('meant') is True else ''           # svgq reach reads it (svgreach.HANDED)
             whom = f' for the {" and ".join(to)}' if f.get('for') else ''
             line = f'- **{f["id"]}** ({role}{whom}{"; " + at if at else ""}; {f.get("at", "")}): {f["text"]}'
             if TRACES.search(line):
