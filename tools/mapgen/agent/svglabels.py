@@ -390,7 +390,7 @@ class Scene:
         self.lines = {}
         for d in ds:
             for it in d.items:
-                if it.layer in LINE_LAYERS and it.lines:
+                if it.layer in LINE_LAYERS and it.lines and 'rm-s-wood' not in it.cls:
                     self.lines.setdefault(it.parent or it.name, (it.layer, shapely.union_all(it.lines)))
 
     @property
