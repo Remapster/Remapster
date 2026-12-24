@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "191/1",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -85,6 +85,55 @@
     "M-14": "only the compass on the game map; it is not built yet, right to leave out"
    },
    "summary": "The map is true to the floor and to the game map: walls join, ways are open, exits, passages, covered stairways and pools are right. One thing misleads: at five chamber mouths the way ends at a sheer drop of about 3 yalm, and the map shows open floor there."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T19:50Z",
+   "reviewed": {
+    "decor.svg": "085b081c144a55766f293349bf99d4ad298626a6",
+    "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+    "labels.json": "acb608f4c53372916b2d3e8eaaad523d55ccc7d6",
+    "map.svg": "807ac24be6aac184acc4d5bf9c8c0e0cb2927e59"
+   },
+   "coverage": {
+    "J-2": "only the title banner on the game map; right to leave out",
+    "I-3": "unchanged beside J-3, ways open",
+    "J-3": "ledge-1 crosses the mouth from wall to wall on the rock step, both ends joined",
+    "K-2": "exit way unchanged, open and fading",
+    "K-3": "bend unchanged, clean",
+    "I-4": "unchanged, crossing open",
+    "J-4": "chamber unchanged below the new ledge",
+    "H-7": "unchanged, both ways run through",
+    "G-8": "unchanged, crossing open",
+    "H-8": "unchanged, crossing open",
+    "I-7": "unchanged, way open",
+    "J-7": "unchanged, pool in place",
+    "I-8": "ledge-3 crosses the mouth from wall to wall on the rock step",
+    "J-8": "small chamber true, its mouth now closed by ledge-3",
+    "E-9": "unchanged, way open",
+    "F-9": "unchanged, ways open",
+    "F-10": "unchanged, clear of the new arrow",
+    "G-9": "unchanged, ways open",
+    "H-9": "ledge-2 crosses the mouth from wall to wall on the rock step",
+    "G-10": "unchanged, clean",
+    "H-10": "unchanged, ways open",
+    "E-10": "ledge-4 crosses the mouth, the arrow points down into the chamber; its light border pales the ledge and the wall beside it (finding for compose)",
+    "D-10": "way unchanged, the arrow's tail starts beyond it, clear",
+    "D-11": "unchanged, way open",
+    "E-11": "unchanged, covered stairway in place",
+    "F-11": "unchanged, passage open and fading",
+    "F-12": "ledge-5 crosses the mouth, the arrow starts on the way; its border pales the ledge's north end and the wall there (finding for compose)",
+    "G-12": "arrow's head lies free on the chamber floor, clear of walls",
+    "G-11": "unchanged, clean",
+    "H-11": "unchanged, way open",
+    "H-12": "unchanged, ways open, pool in place",
+    "H-13": "unchanged, hairpin open",
+    "I-9": "unchanged, ways open",
+    "J-9": "unchanged, clean",
+    "I-10": "unchanged, ways open"
+   },
+   "summary": "The five drops at the chamber mouths now have their lines, and the two without a geyser have their arrows; nothing else changed. One blemish is left, for compose: the light border of the two arrows pales the lines beside it."
   }
  ],
  "findings": [
@@ -105,7 +154,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No line at the 3 yalm drops at five chamber mouths",
@@ -138,6 +187,13 @@
       "wall-tfec75",
       "wall-tb5d3d"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 to ledge-5 run along the rock steps from wall to wall, both ends joined, with floor on both sides. That svgq.py reach calls the ways behind them shut is right: they are real drops."
     }
    ]
   },
@@ -153,7 +209,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the two drops without a geyser",
@@ -176,6 +232,46 @@
       "one-way.west",
       "one-way.south-west"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both arrows cross their ledge from the way down into the chamber, the head free on the lower floor. None at the three drops with a geyser marker, as asked."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "F-12/d2",
+   "box": [
+    780,
+    1494,
+    832,
+    1520
+   ],
+   "ids": [
+    "one-way.south-west",
+    "one-way.west",
+    "ledge-5",
+    "ledge-4"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The one-way arrow's light border pales the ledge and walls",
+   "text": "The arrow's soft border lies over the wall lines and fades them to about half their strength: ledge-5 at its north end and the wall beside it at F-12/d2, ledge-4 and the wall north of the way at E-10/b3. The ledge is the very edge the arrow is about, and it now looks weaker than the walls. E-09 asks for the border; L-06 lets a symbol's halo lighten every fill but no line. Right would be the border under the wall lines and the red arrow over them. The arrows cannot simply move away: the ways are narrow there. Also in: E-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
