@@ -1,29 +1,21 @@
-# Decorator notes, 238_1 Windurst Waters, round 1
+# Decorator, map 238/1, round r0
 
-No notes (decorator.notes.json) and no findings this round.
+No feedback and no open findings.
 
-## What I drew
+Drawn: the two ponds and the Blacktea River; the gold buildings (Optistery and Aurastery with their bridges and west stairs, the two Culinarians' Guild shops, Ensasa's Catalyst Shop, tavern and hostelry with their landings, the two Acolyte Hostel buildings); the residential gate's two huts and arch; the stairs of the cartographer's handoff that no gold building covers, and two flights in the residential tunnel; the arrow for the way south. All 13 labels are clear.
 
-- **Water**: every pond the game map shows in green, as `rm-f-pond`, from water.webp minus the drawn floor, grown a few px under the shore so the cartographer's walls make the edge. Lily-pad holes dropped. The Aurastery's inner pool included.
-- **Landmarks** (gold fill, as the game map fills them, kept inside the walls): Optistery twin buildings and their roof bridge, the two Culinarians' Guild huts, Ensasa's Catalyst Shop hut, Timbre Timbers Tavern, Rarab Tail Hostelry, the two Acolyte Hostel blocks, the Aurastery twin buildings and their bridge. The three arches at the residential gate as outlines.
-- **Decorations**: dashed trail outlines for the grass paths east of the river (from the texture), and the sunken plaza before the residential gate in the game map's outline.
-- **Labels**: every name the game map prints, at the printed place where it fits; the exits moved next to their arrows as the game map sets them. Each move has its reason in `note`.
+Kept from earlier runs:
+- F001: the West Sarutabaruta arrow starts north of the road's end and crosses nothing.
+- F003: the Odin's Gate road now has a wall on both sides in the floorplan; nothing to add.
+- F004: the Ensasa's Catalyst Shop label has no line through it.
+- F006: the south road is in the floorplan; the game map's down arrow stands below it.
 
-## What I am unsure of
+Unsure of:
+- The last 80 px of the Blacktea River follow the game map, not the data.
+- The Aurastery's leader crosses the moat's double wall. `leaders` calls that running along it for 19 px; it is two crossings close together.
+- The game map's cross lines at bridge ends are left out, as they would read as walls.
 
-- The Blacktea River south of y 1440 is on the game map but not in the data or the floor, so I left it out and moved its label up beside the river ponds.
-- The leaders cross the pond shores (the buildings are on islands); this breaks the one-crossing rule, but it is how the game map leads them.
-- The game map has an arrow with no label on the south road (about 836, 1636). No exit in exits.json matches it, so it has no label.
-- Huntsman's Court and Acolyte Hostel are one size smaller (region) to fit between walls and grid lines.
-- The faint paving ring in Huntsman's Court is not drawn: it would run through the court's label.
+## Round r1
 
-## Round 2
-
-- The drawing changed round the Acolyte Hostel and at the Aurastery pond's north-west shore. I clipped water.aurastery-w to the new floor; nothing else of mine was touched.
-- F001: moved the West Sarutabaruta arrow north of the context road. F003: added a dashed trail along the Odin's Gate road's west edge. F004: moved the Catalyst Shop label above the floor edge. F006: added the south road's trail edges and the game map's unlabelled down arrow.
-- Unsure: the south arrow has no text, because no file names where it leads.
-
-## Round 3
-
-- The drawing gained shore floor north of the Optistery (floor-901, floor-902, wall-1905), and the hostel ridge became one line. I clipped water.pond-nw and water.pond-ne to the new floor. path.odin-west still ends on the road at the new shore.
-- hostel-ridge: I drew no rock decoration beyond the ridge, because the game map draws only the one line there.
+- F011: fixed. The circle in Huntsman's Court is drawn, and the name stands west of the pond with a leader. Its centre is measured from the lower arcs only, as the name covers the rest on the game map; it may be off by 2 or 3 px.
+- The floorplan changed (natural ground, the causeway of the Aurastery, the parapet of the gate). I looked at all my shapes there; none had to move.

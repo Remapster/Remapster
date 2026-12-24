@@ -5,87 +5,51 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-21",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "67b4059a2d1279ed886e012d7fd405d7fe5e5d1f",
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "drawing.svg": "5868911adf300361f9c45b4c0b0fe6800c34ecf1",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
     "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   },
   {
    "by": "decorator",
-   "at": "2026-12-21",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb",
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
     "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pending: pipeline run"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-21",
-   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
-   "inputs": {
-    "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
-    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ponds-are-water",
-   "text": "The game map's green shapes are the ponds (the dark water in the texture), not grass. They are drawn as water (rm-f-pond, the game map's green) in every hole of the floor that water.webp marks, out to the drawn shore; the lily pads are left out. The Aurastery's inner L-shaped pool is water too (cartographer's aurastery-inner-pool).",
+   "id": "river-end",
+   "text": "The game map draws the Blacktea River on past the end of our data at y 1568. Water and banks go on for some 80 px, following the turn of the game map's river; that part is drawn after the game map, not after the data. The label stands just past its end.",
    "applies_to": {
     "box": [
-     520,
-     616,
-     1657,
-     1522
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "river-south-not-drawn",
-   "text": "The game map draws the Blacktea River on south from the lower river pond to about y 1760. Below y 1440 there is no drawn floor and water.webp has no water there, so it is not drawn. Its label stands beside the drawn river ponds (x 1180 to 1212) instead of at the printed place (1340, 1760).",
-   "applies_to": {
-    "box": [
-     1150,
-     1390,
+     1295,
+     1560,
      1400,
-     1800
+     1725
     ]
    },
    "for": [
@@ -93,17 +57,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   },
   {
-   "id": "east-paths-as-trails",
-   "text": "The paths on the grass east of the river (to the Aurastery bridge, to Windurst Walls and down to the residential gate plaza) are dashed trail outlines (rm-s-trail, decorations), traced from the texture; the plaza takes the game map's outline. They are not walls or drops (cartographer's grass-is-floor). The trail is left open at the gate gap. The dip-east outline lies on the path to Windurst Walls; the trail runs past it.",
+   "id": "gate-huts",
+   "text": "The two oval huts of the residential gate stand across the wall at y 1440, as on the game map, so decor-check names them. The arch between them is a thin line without the game map's closing line at y 1440, so that the way in reads as open.",
    "applies_to": {
     "box": [
-     1291,
-     990,
-     1653,
-     1437
+     1403,
+     1410,
+     1545,
+     1475
     ]
    },
    "for": [
@@ -111,17 +75,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   },
   {
-   "id": "leaders-cross-ponds",
-   "text": "Optistery, Culinarians' Guild, Timbre Timbers Tavern, Rarab Tail Hostelry, Ensasa's Catalyst Shop and Aurastery stand on islands or boardwalks inside the ponds. Their labels sit where the game map prints them, beside the town, so each leader has to cross the pond's shore walls, as the game map's leaders do. The Aurastery leader crosses the inner pool's two walls at right angles; leaders reports it as 16 px along wall-1097, the width of the rim.",
+   "id": "aurastery-ramps",
+   "text": "The two bridges of the Aurastery at (1435, 692) and (1435, 853) and the west one at (1308, 763) slope by 2.5 yalm, but have no treads in the texture: ramps, so no stairs are drawn (F-08).",
    "applies_to": {
     "box": [
-     64,
-     600,
-     1900,
-     1430
+     1290,
+     672,
+     1450,
+     872
     ]
    },
    "for": [
@@ -129,17 +93,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   },
   {
-   "id": "gate-arches",
-   "text": "The three ovals at the residential gate are the game map's arches, drawn as landmark outlines (cartographer's residential-gate). The side two run a little south of the gate wall, as on the game map.",
+   "id": "south-arrow",
+   "text": "The plain arrow below the south road is the game map's, for the way to the other half of the town (F006). It has no label, as nothing says which map a passage leads to (E-04).",
    "applies_to": {
     "box": [
-     1400,
-     1408,
-     1540,
-     1466
+     845,
+     1600,
+     880,
+     1692
     ]
    },
    "for": [
@@ -147,77 +111,42 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-21"
-  },
-  {
-   "id": "south-road-arrow",
-   "text": "The plain arrow below the south road (836, 1590 to 1688) is decoration copied from the game map: it points to the zone's other map (marker map_a). No exit in exits.json matches it, so it has no label. The Odin's Gate road and the south road have dashed trail edges like the east paths (F003, F006).",
-   "applies_to": {
-    "box": [
-     790,
-     580,
-     860,
-     1690
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-21"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "67b4059a2d1279ed886e012d7fd405d7fe5e5d1f",
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "drawing.svg": "5868911adf300361f9c45b4c0b0fe6800c34ecf1",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
     "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
    },
    "outputs": {
-    "decor.svg": "7fccffda041f9869b09e6b0b28b38acee6c58a82",
-    "labels.json": "c52390919e74b0ff1a808cbe8b118011d6d67555"
+    "decor.svg": "3bce22fb7fe471a716447cf37acc5e762b9ca626",
+    "labels.json": "fd83a88502c984e2cadd95ab18827ca408e8f461"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "b7a9d1efcad0f16a122b5f048360456ce3253beb",
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
+    "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
     "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
    },
    "outputs": {
-    "decor.svg": "0daf4bc8b8180f5d9d0f8b7e943176cac882d8aa",
-    "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74"
-   }
-  },
-  {
-   "by": "runner",
-   "at": "2026-12-21",
-   "what": "pipeline run",
-   "inputs": {
-    "drawing.svg": "ce880194be68dfdafed62cec8d7a32dcc17c2f6f",
-    "edges.geojson": "846bbed121c936ef4dcea49068b544283439db87",
-    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
-    "frame.json": "781ee5ed8a3e71996cd0dfb183538f5b62c4ce71",
-    "trim.json": "1ac2df8ab2af1d04796657bc55eecfaebf2973c3",
-    "walkable.geojson": "fc75edddeabaead2a9359e84219ee6c085ad5b12"
-   },
-   "outputs": {
-    "decor.svg": "e09ceda1ac43eb1fc1b4f1287a43b081acc989b3",
-    "labels.json": "92b0b3c4e72f970cf1a0ddb33bffc1672c624e74"
+    "decor.svg": "6149dc2fce7f977c5e235c7648d753a502b1df41",
+    "labels.json": "5b6f99c272ba2d63c9008511c56560af1bebae75"
    }
   }
  ]

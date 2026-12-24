@@ -1,0 +1,8 @@
+{"format":"remapster-trim/2","trims":[
+{"name":"street","why":"The streets, ponds and squares, with the shops and the lower storeys of tavern and hostelry",
+"target":[{"source":"main","level":0},{"source":"main","level":1},{"source":"sub"}],
+"exclude":[{"source":"sa386"},{"source":"sa387"}],
+"ops":[{"op":"cut","above":3,"why":"roofs, ceilings, tree tops and upper storeys over the street and the shops"}]},
+{"name":"upper","why":"The upper storeys of Timbre Timbers Tavern and Rarab Tail Hostelry, over the rooms the street trim shows",
+"target":[{"source":"sa386"},{"source":"sa387"}],
+"ops":[{"op":"cut","above":3,"why":"roofs over the upper rooms"}]}]}
