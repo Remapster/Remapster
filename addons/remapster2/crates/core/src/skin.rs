@@ -1,7 +1,7 @@
 //! `data/skin.toml`: where the map is and how it looks. The file explains its own values.
 use crate::{
     draw::Argb,
-    state::{Chord, Key},
+    state::{Chord, Key, Layer, Layers},
 };
 use serde::{Deserialize, Deserializer, de::Error};
 use std::fmt::Write;
@@ -12,6 +12,7 @@ pub struct Skin {
     pub minimap: Minimap,
     pub zoom: Zoom,
     pub full: Full,
+    pub layers: Shown,
     pub sizes: Sizes,
     pub places: Places,
     pub colours: Colours,
@@ -69,6 +70,26 @@ pub struct Full {
     pub open: Option<Keys>,
 }
 
+/// The layers that show at the start.
+#[derive(Clone, Copy, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Shown {
+    #[serde(deserialize_with = "layers")]
+    pub minimap: Layers,
+    #[serde(deserialize_with = "layers")]
+    pub full: Layers,
+}
+
+fn layers<'de, D: Deserializer<'de>>(d: D) -> Result<Layers, D::Error> {
+    let one = |name: String| {
+        Layer::from_name(&name).ok_or_else(|| {
+            let all = Layer::ALL.map(Layer::name).join(", ");
+            D::Error::custom(format!("\"{name}\" is no layer: they are {all}"))
+        })
+    };
+    Vec::<String>::deserialize(d)?.into_iter().map(one).collect()
+}
+
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
 #[serde(try_from = "String")]
 pub struct Keys(pub Chord);
@@ -112,6 +133,10 @@ pub struct Sizes {
     pub north: f32,
     #[serde(deserialize_with = "within::<_, 6, 40>")]
     pub text: f32,
+    #[serde(deserialize_with = "within::<_, 8, 60>")]
+    pub markers: f32,
+    #[serde(deserialize_with = "within::<_, 4, 40>")]
+    pub dots: f32,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -188,6 +213,14 @@ pub struct Colours {
     pub arrow: Colour,
     pub text: Colour,
     pub panel: Colour,
+    pub cream: Colour,
+    pub party: Colour,
+    pub alliance: Colour,
+    pub player: Colour,
+    pub npc: Colour,
+    pub monster: Colour,
+    pub target: Colour,
+    pub watched: Colour,
 }
 
 /// Red, green, blue, alpha.
@@ -242,6 +275,14 @@ impl Skin {
             ("arrow", c.arrow),
             ("text", c.text),
             ("panel", c.panel),
+            ("cream", c.cream),
+            ("party", c.party),
+            ("alliance", c.alliance),
+            ("player", c.player),
+            ("npc", c.npc),
+            ("monster", c.monster),
+            ("target", c.target),
+            ("watched", c.watched),
             // For pictures that the core colours itself.
             ("white", Colour([0xFF; 4])),
         ];

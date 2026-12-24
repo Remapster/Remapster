@@ -12,7 +12,7 @@ crate-type = ["cdylib"]
 # Test hooks for tests/standin: panics and damaged draw lists on demand. Never in a DLL that players get.
 standin = []
 
-# The crate is empty elsewhere.
+# The library is empty elsewhere.
 [target.'cfg(windows)'.dependencies]
 rm-core.workspace = true
 rm-raster.workspace = true
@@ -26,6 +26,10 @@ windows-sys = { version = "0.61", features = [
     "Win32_UI_Input_KeyboardAndMouse",
     "Win32_UI_WindowsAndMessaging",
 ] }
+
+# For tests/pure.rs.
+[dev-dependencies]
+rm-core.workspace = true
 
 [lints]
 workspace = true

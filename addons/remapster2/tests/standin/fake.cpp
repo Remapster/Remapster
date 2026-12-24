@@ -1,6 +1,7 @@
 // The two modules that the DLL looks for in the game's process: LuaCore.dll with the functions of Lua's C API that it uses, and
 // FFXiMain.dll with the code that its signatures find.
 #include "fake.h"
+#include <windows.h>
 #include <cstring>
 #define EXPORT extern "C" __declspec(dllexport)
 
@@ -44,21 +45,29 @@ EXPORT __declspec(naked) void present() {
 }
 EXPORT __declspec(naked) void load_and_jump() { __asm { mov ecx, direct3d_global } __asm { jmp present } }
 
-// The map object holds the number to answer with, and gets the three arguments.
-static struct { int map; float asked[3]; } maps;
+// The map object holds the number to answer with, and gets the three arguments. High up there is another map. The real function
+// takes about 5 microseconds, so this one can wait as long.
+struct Maps { int map; float asked[3]; int calls; bool slow; };
+static Maps maps;
 static void* maps_global;
-EXPORT void* set_map(int map) { maps.map = map; maps_global = map < 0 ? nullptr : &maps; return maps.asked; }
+EXPORT Maps* set_map(int map) { maps.map = map; maps_global = map < 0 ? nullptr : &maps; return &maps; }
+static int __cdecl answer(Maps* m, float x, float y, float z) {
+    m->asked[0] = x, m->asked[1] = y, m->asked[2] = z, ++m->calls;
+    LARGE_INTEGER per_second, start, now;
+    QueryPerformanceFrequency(&per_second), QueryPerformanceCounter(&start);
+    do QueryPerformanceCounter(&now); while (m->slow && (now.QuadPart - start.QuadPart) * 200000 < per_second.QuadPart);
+    return y < -100 ? 9 : m->map;
+}
 
 EXPORT __declspec(naked) void map_at() {
     __asm { B(8B) B(54) B(24) B(08) B(56) B(8D) B(44) B(24) B(10) B(8B) B(F1) }
     __asm {
-        mov eax, [esp + 8]
-        mov [esi + 4], eax
-        mov eax, [esp + 12]
-        mov [esi + 8], eax
-        mov eax, [esp + 16]
-        mov [esi + 12], eax
-        mov eax, [esi]
+        push [esp + 16]
+        push [esp + 16]
+        push [esp + 16]
+        push esi
+        call answer
+        add esp, 16
         pop esi
         ret 12
     }
@@ -70,5 +79,62 @@ EXPORT __declspec(naked) void ask_for_map() {
     __asm { push eax }
     __asm { push edi }
     __asm { call map_at }
+}
+
+// The characters: the player's index, the table and the target object, where the game's code says. Nothing runs this code. It is
+// written in bytes so that every distance has four of them.
+extern "C" {
+__declspec(dllexport) short me;
+__declspec(dllexport) void* table[0x900];
+__declspec(dllexport) void* target_object;
+}
+__asm__(R"(
+    .text
+next:
+    .byte 0x40, 0x3D, 0x00, 0x09, 0x00, 0x00, 0x7C, 0x00
+_compass:
+    .byte 0x0F, 0xBF, 0x0D
+    .long _me
+    .byte 0x3B, 0xC1, 0x0F, 0x84
+    .long next - . - 4
+    .byte 0x8B, 0x2C, 0x85
+    .long _table
+    .byte 0x85, 0xED, 0x89, 0x6C, 0x24, 0x2C, 0x0F, 0x84
+    .long next - . - 4
+    .byte 0x6A, 0x00, 0x8B, 0xCD, 0xE8
+    .long rule - . - 4
+    .byte 0x84, 0xC0, 0x0F, 0x84
+    .long next - . - 4
+    .byte 0x8B, 0x85, 0xA0, 0x00, 0x00, 0x00, 0x85, 0xC0, 0x74, 0x1F, 0x8A, 0x88, 0xB2, 0x00, 0x00, 0x00, 0x84, 0xC9, 0x0F, 0x88
+    .long next - . - 4
+    .byte 0x85, 0xC0, 0x74, 0x0D, 0xF6, 0x80, 0xB3, 0x00, 0x00, 0x00, 0x01, 0x0F, 0x85
+    .long next - . - 4
+    .byte 0x8B, 0x9D, 0xD0, 0x01, 0x00, 0x00, 0x85, 0xDB, 0x0F, 0x84
+    .long next - . - 4
+    .byte 0xD9, 0x45, 0x04, 0xD9, 0x45, 0x08, 0xD9, 0x45, 0x0C, 0xC3
+rule:
+    .byte 0x8A, 0x81, 0xEE, 0x00, 0x00, 0x00, 0x53, 0x84, 0xC0, 0x56, 0x74, 0x1B, 0xC3
+    .byte 0x8B, 0x0D
+    .long _target_object
+    .byte 0xE8
+    .long its_character - . - 4
+    .byte 0x8B, 0xF8, 0x85, 0xFF, 0x0F, 0x84
+    .long next - . - 4
+    .byte 0x8B, 0x97, 0x28, 0x01, 0x00, 0x00, 0xC1, 0xEA, 0x03, 0x80, 0xE2, 0x01, 0xC3
+its_character:
+    .byte 0x8B, 0x41, 0x08, 0xC3
+    .byte 0x56, 0x8B, 0xF1, 0x80, 0x7E, 0x52, 0x01, 0x75, 0x20, 0x57, 0x8D, 0x7E, 0x28, 0x8B, 0xCF, 0xE8
+    .long is_active - . - 4
+    .byte 0xC3
+is_active:
+    .byte 0x8A, 0x41, 0x20, 0x84, 0xC0, 0x75, 0x00, 0xC3
+)");
+extern "C" BYTE compass[];
+// Another version of the game: the table has another length.
+EXPORT void change_game() {
+    DWORD old;
+    BYTE* length = compass - 5;
+    VirtualProtect(length, 1, PAGE_EXECUTE_READWRITE, &old);
+    *length = 1;
 }
 #endif

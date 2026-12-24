@@ -11,11 +11,12 @@ import tempfile
 
 import zstandard
 
+from .kinds import Kinds
 from .rules import NEAR, PX, UNITS, Atlas, Stop, is_exit
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = 'build/maps-pack'
-FORMAT = 2                    # crates/core/src/pack.rs
+FORMAT = 3                    # crates/core/src/pack.rs
 COMPOSED_FORMAT = 1           # tools/mapgen/addon.py
 LEVEL = 19
 SUMS = 'SHA256SUMS'
@@ -45,7 +46,7 @@ def read_composed(folder, m):
     return svg, data
 
 
-def map_data(atlas, m, composed):
+def map_data(atlas, m, composed, kinds):
     """MapData of a map."""
     committed = m.read('labels.json')
     if committed['units'] != 'px':
@@ -65,9 +66,13 @@ def map_data(atlas, m, composed):
         labels.append({**a, 'priority': PRIORITY[cls]})
     if strange:
         atlas.notes['maps composed from another version than git has'].append(f'{m.key}: {strange} labels are not in labels.json')
-    return {'format': FORMAT, 'labels': labels, 'leaders': composed['leaders'],
-            'exits': [placed(e) for e in atlas.exits(m, committed['labels'], shown)],
-            'markers': [placed({'kind': p.doc['marker'], 'x': p.x, 'y': p.y}) for p in m.markers if not is_exit(p.doc)]}
+    exits = atlas.exits(m, committed['labels'], shown)
+    for e in exits:
+        if e['kind']:
+            e['kind'] = kinds.of_exit(m.zone, e['kind'])
+    marks = [(kinds.of_marker(m.zone, p.doc), p) for p in m.markers if not is_exit(p.doc)]
+    return {'format': FORMAT, 'labels': labels, 'leaders': composed['leaders'], 'exits': [placed(e) for e in exits],
+            'markers': [placed({'kind': kind, 'x': p.x, 'y': p.y}) for kind, p in marks if kind]}
 
 
 def drawn_part(m, data):
@@ -86,13 +91,13 @@ def placed(d):
 
 def build(atlas, folder):
     """{file name: its bytes, not packed yet} of the pack."""
-    files, zones, drawn = {}, {}, {}
+    files, zones, drawn, kinds = {}, {}, {}, Kinds(atlas.repo)
     for m in in_order(atlas):
         got = read_composed(folder, m) if m.frame else None
         if got:
             name = f'{m.zone}-{m.id}'
             files[f'{name}.svg'] = got[0].encode()
-            drawn[m.key] = name, map_data(atlas, m, got[1])
+            drawn[m.key] = name, map_data(atlas, m, got[1], kinds)
             files[f'{name}.json'] = text(drawn[m.key][1])
     for m in in_order(atlas):
         home = atlas.maps[m.home] if m.home else m
@@ -108,7 +113,10 @@ def build(atlas, folder):
                               'box': drawn_part(home, data)}
     if not drawn:
         raise Stop('no composed map, so no pack')
-    files['index.json'] = text({'format': FORMAT, 'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()])})
+    files['index.json'] = text({'format': FORMAT, 'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()]),
+                                'kinds': dict(sorted(kinds.shown.items()))})
+    if kinds.left:
+        atlas.notes['kinds of markers that are left out'] = [f'{kind}: {n} ({why})' for (kind, why), n in sorted(kinds.left.items())]
     return files
 
 

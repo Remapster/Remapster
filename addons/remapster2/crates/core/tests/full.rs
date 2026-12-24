@@ -696,7 +696,8 @@ fn nothing_opens_while_everything_hides() {
 #[test]
 fn what_can_be_clicked_in_each_state() {
     let mut p = Player::new(SCREEN, 0.0, 0.0);
-    let always = [Action::TogglePin, Action::CloseFull, Action::ZoomIn, Action::ZoomOut];
+    let switches = Layer::ALL.map(|l| Action::ToggleLayer(ViewKind::Full, l));
+    let always = [&[Action::TogglePin, Action::CloseFull, Action::ZoomIn, Action::ZoomOut][..], &switches].concat();
     let does = |p: &Player| p.hits.buttons.iter().map(|b| b.does).collect::<Vec<_>>();
     let check = |p: &Player, more: &[Action]| {
         let all = does(p);

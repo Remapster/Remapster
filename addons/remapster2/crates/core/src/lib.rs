@@ -5,11 +5,13 @@
 //! game's drawing thread, behind `Core`.
 #![forbid(unsafe_code)]
 
+mod dots;
 pub mod draw;
 mod full;
 pub mod input;
 pub mod labels;
 mod layout;
+mod marks;
 mod names;
 pub mod pack;
 mod paint;
@@ -23,15 +25,17 @@ mod window;
 pub mod work;
 mod zones;
 
+use dots::{Dots, Scene};
 use draw::{DrawList, Rect, Tex, Upload, WHITE};
 use full::{Full, Pointer};
 use input::{Area, Button, Hits};
 use layout::Layout;
+use marks::Marks;
 use names::Names;
 use paint::{Paint, quad};
 use sheet::{Icon, Pictures, Sheet};
 use skin::Skin;
-use state::{Action, Chord, Snapshot};
+use state::{Action, Chord, Crowd, Layers, Snapshot, ViewKind};
 use std::{collections::BTreeSet, sync::Arc};
 use tiles::{Look, Reach, Tiles};
 use view::{View, Zoom};
@@ -57,6 +61,10 @@ pub struct Core {
     /// Of the last snapshot.
     menu_open: bool,
     visible: bool,
+    dots: Dots,
+    marks: Marks,
+    /// Of the minimap and of the full map, as `ViewKind` counts them.
+    layers: [Layers; 2],
 
     screen: [u32; 2],
     layout: Option<Layout>,
@@ -98,6 +106,9 @@ impl Core {
             clock: 0.0,
             menu_open: false,
             visible: false,
+            dots: Dots::default(),
+            marks: Marks::default(),
+            layers: [skin.layers.minimap, skin.layers.full],
             screen: [0; 2],
             layout: None,
             window: None,
@@ -123,7 +134,9 @@ impl Core {
             Done::Index(index) => {
                 self.index = index;
                 self.broken.clear();
-                self.names.forget();
+                self.marks = Marks::new(&self.index);
+                // With the pictures of its markers.
+                self.ask_for_art();
             }
             Done::Art { version, sheet, places, mask, frame } => {
                 // An older one is for another screen size or for textures that are gone.
@@ -148,6 +161,12 @@ impl Core {
         }
     }
 
+    /// Everybody near the player, when there is a new list.
+    pub fn crowd(&mut self, crowd: &Crowd) {
+        let index = &self.index;
+        self.dots.take(crowd, |id| index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map)));
+    }
+
     pub fn act(&mut self, action: Action) {
         let in_front = self.full_visible();
         match action {
@@ -167,6 +186,8 @@ impl Core {
             Action::Back => self.full.back(),
             Action::Go(map) => self.full.go(Some(map).filter(|m| self.can_draw(*m)), self.home()),
             Action::GoZone(zone) => self.full.go(self.first_map(zone), self.home()),
+            Action::ToggleLayer(view, layer) => self.layers[view as usize].toggle(layer),
+            Action::Watch(name, on) => self.dots.watch(name, on),
             Action::Hold(hold, at) => {
                 if let Some(window) = &self.window {
                     self.full.hold(hold, at, window);
@@ -254,9 +275,12 @@ impl Core {
         self.names.upload(&mut list.uploads);
 
         (self.visible, self.menu_open) = (now.visible, now.menu_open);
+        self.dots.after(passed, now);
         if now.visible {
             let index = &self.index;
-            self.floor.see(now, |id| index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map)));
+            self.floor.see(now.number, now.zone, now.map, |id| {
+                index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map))
+            });
         }
         // While a menu hides it, or before it opens, the key would change nothing that can be seen.
         self.hits.toggles = self.can_show() && (!now.menu_open || self.full_visible());
@@ -276,7 +300,7 @@ impl Core {
             self.tiles.stop();
             return;
         };
-        self.names.want((id.zone, Some(id.map)), &self.index, layout.scale, &self.css);
+        self.names.want((id.zone, Some(id.map)), false, &self.index, layout.scale, &self.css);
         let map = &self.index.zones[&id.zone].maps[&id.map];
         let Some(at) = map.place(now.at).filter(|_| self.show) else { return };
 
@@ -294,10 +318,19 @@ impl Core {
         quad(list, clip, layout.mask.corners(), paper);
         draw_tiles(list, clip, &self.tiles, &view, Some(layout.mask));
         let mut picture = Pictures { list, clip: layout.screen, sheet };
+        let layers = self.layers[ViewKind::Minimap as usize];
+        if let Some(data) = self.names.data_of(id) {
+            self.marks.see(id, data, &self.index);
+        }
+        let (dot, mark) = (self.skin.sizes.dots * layout.scale, self.skin.sizes.markers * layout.scale);
+        self.marks.draw(&mut picture, &view, id, layers, |at| layout.holds(at, mark / 2.0));
+        let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
+        self.dots.draw(&mut picture, &scene, |at| layout.holds(at, dot / 2.0));
         picture.icon(Icon::Arrow, view.middle, arrow, WHITE);
         let frame = Paint { tex: Tex::Frame, part: whole, color: WHITE, mask: None };
         quad(picture.list, layout.screen, layout.frame.corners(), frame);
         let north = layout.north_spot(turn);
+        self.dots.draw_edges(&mut picture, &scene, layout, dot, north);
         picture.icon(Icon::NorthPoint, north, turn, WHITE);
         picture.icon(Icon::North, north, 0.0, WHITE);
         for (does, middle) in &layout.buttons {
@@ -329,11 +362,13 @@ impl Core {
         let shown = self.full.frame(passed, window, player, pointer, there);
 
         let subject = shown.map_or((now.zone, None), |(id, _)| (id.zone, Some(id.map)));
-        self.names.want(subject, &self.index, window.scale, &self.css);
+        self.names.want(subject, true, &self.index, window.scale, &self.css);
         match &shown {
             Some((id, view)) => self.tiles.look(look(*id, view, window.reach()), &mut list.uploads),
             None => self.tiles.stop(),
         }
+        let layers = self.layers[ViewKind::Full as usize];
+        self.names.labels.show(layers);
         let Some(sheet) = &self.sheet else { return };
 
         let mut on_map = None;
@@ -345,12 +380,18 @@ impl Core {
         {
             window.grid(&mut picture, view);
             window.shade(&mut picture);
-            if let Some((_, Some(at))) = player.filter(|(home, _)| home == id) {
+            on_map = now.mouse.filter(|m| !self.full.holding() && window.open_map(*m));
+            self.names.labels.draw(list, view, window.map, on_map, &mut self.hits.buttons);
+            window.cut(&mut self.hits.buttons);
+            let mut picture = Pictures { list, clip: window.map, sheet };
+            let here = player.filter(|(home, _)| home == id);
+            if let Some(map) = of(*id).filter(|_| here.is_some()) {
+                let scene = Scene { view, id: *id, map, layers, target: now.target, height: now.at.height };
+                self.dots.draw(&mut picture, &scene, |at| window.near_map(at));
+            }
+            if let Some((_, Some(at))) = here {
                 picture.icon(Icon::Arrow, view.place(at), heading(now), WHITE);
             }
-            on_map = now.mouse.filter(|m| !self.full.holding() && window.open_map(*m));
-            self.names.labels.draw(picture.list, view, window.map, on_map, &mut self.hits.buttons);
-            window.cut(&mut self.hits.buttons);
         } else {
             window.shade(&mut picture);
         }
@@ -360,6 +401,7 @@ impl Core {
             home,
             zone: self.index.zones.get(&subject.0).map(|zone| (subject.0, zone)),
             mouse: now.mouse,
+            layers,
         };
         window.draw(list, sheet, &content, &mut self.hits);
         if let (Some((_, view)), Some(mouse)) = (&shown, on_map) {
@@ -372,7 +414,7 @@ impl Core {
     /// What the tile thread should do, when that changed.
     pub fn wanted(&mut self) -> Option<Wanted> {
         let (told, map) = (&self.told, self.tiles.map());
-        let data = self.names.missing().filter(|_| self.full_visible());
+        let data = self.names.missing().filter(|_| self.visible);
         if told.art.version == self.art.version
             && told.labels.version == self.names.request.version
             && told.data == data
@@ -411,7 +453,7 @@ impl Core {
         self.names.forget();
         let version = self.art.version + 1;
         if let Some(l) = &self.layout {
-            self.art = Arc::new(l.art(&self.skin, version));
+            self.art = Arc::new(l.art(&self.skin, version, &self.marks.pictures));
         }
     }
 }

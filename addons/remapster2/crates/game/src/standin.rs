@@ -3,7 +3,7 @@
 use crate::guard::Entry;
 use rm_core::{
     draw::{DrawList, Pixels, Tex, Upload},
-    state::{Action, Snapshot},
+    state::{Action, Crowd, Snapshot, World},
 };
 use std::{
     alloc::{GlobalAlloc, Layout, System},
@@ -73,13 +73,13 @@ pub fn damage(list: &mut DrawList) {
     }
 }
 
-/// What the drawing thread got from the launcher last: visible, zone, map or -1, east, north, height, heading, menu open, and the
-/// mouse or -1.
+/// What the drawing thread got from the launcher last: visible, zone, map or -1, east, north, height, heading, menu open, the
+/// mouse or -1, and the target's index or -1.
 #[unsafe(no_mangle)]
-pub extern "system" fn standin_snapshot(to: &mut [f32; 10]) {
+pub extern "system" fn standin_snapshot(to: &mut [f32; 11]) {
     *to = std::array::from_fn(|i| f32::from_bits(SNAPSHOT[i].load(SeqCst)));
 }
-static SNAPSHOT: [AtomicU32; 10] = [const { AtomicU32::new(0) }; 10];
+static SNAPSHOT: [AtomicU32; 11] = [const { AtomicU32::new(0) }; 11];
 static FRAMES: AtomicU32 = AtomicU32::new(0);
 
 /// How often the core was asked for a frame.
@@ -109,10 +109,50 @@ pub fn note(s: &Snapshot) {
     let map = s.map.map_or(-1.0, f32::from);
     let yes = |b: bool| f32::from(u8::from(b));
     let [x, y] = s.mouse.unwrap_or([-1.0; 2]);
-    let all =
-        [yes(s.visible), s.zone.into(), map, s.at.east, s.at.north, s.at.height, s.heading, yes(s.menu_open), x, y];
+    let target = s.target.map_or(-1.0, f32::from);
+    let World { east, north, height } = s.at;
+    let all = [yes(s.visible), s.zone.into(), map, east, north, height, s.heading, yes(s.menu_open), x, y, target];
     for (to, value) in SNAPSHOT.iter().zip(all) {
         to.store(value.to_bits(), SeqCst);
+    }
+}
+
+/// Somebody in the list, as the core got it.
+#[repr(C)]
+pub struct Row {
+    index: u32,
+    /// By their place in `Kind` and `Group`.
+    kind: u32,
+    group: u32,
+    /// Or -1.
+    map: i32,
+    /// East, north, height.
+    at: [f32; 3],
+    name: [u8; 24],
+}
+
+/// The last list that the core got: its number, its zone and how many are in it.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_crowd(to: &mut [Row; 300], list: &mut [u32; 3]) {
+    let Ok(crowd) = CROWD.lock() else { return };
+    for (to, s) in to.iter_mut().zip(&crowd.who) {
+        *to = Row {
+            index: s.index.into(),
+            kind: s.kind as u32,
+            group: s.group as u32,
+            map: s.map.map_or(-1, i32::from),
+            at: [s.at.east, s.at.north, s.at.height],
+            name: s.name.0,
+        };
+    }
+    *list = [crowd.number, crowd.zone.into(), crowd.who.len() as u32];
+}
+static CROWD: Mutex<Crowd> = Mutex::new(Crowd { number: 0, zone: 0, who: Vec::new() });
+
+pub fn note_crowd(crowd: &Crowd) {
+    if let Ok(mut last) = CROWD.lock() {
+        (last.number, last.zone) = (crowd.number, crowd.zone);
+        last.who.clone_from(&crowd.who); // keeps the memory it has
     }
 }
 

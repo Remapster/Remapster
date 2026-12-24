@@ -1,39 +1,96 @@
 //! `//rmap` on Windower, `/rmap` on Ashita.
-use rm_core::state::Action;
+use rm_core::state::{Action, Layer, Name};
 
+#[derive(Debug, PartialEq)]
 pub enum Command {
     Act(Action),
+    /// Of the view in front, which the launcher's side knows.
+    Layer(Layer),
     /// The number of a gamepad's back button.
     Pad(u8),
+    /// For developers: whom the map got from the game, from this one on.
+    Who(usize),
     Stats,
     Help,
 }
 
-pub const HELP: &str = "rmap: full, close, pin, center, back, in, out, rotate, lock, show, hide, top, under, stats";
+pub const HELP: [&str; 3] = [
+    "rmap: full, close, pin, center, back, in, out, rotate, lock, show, hide, top, under, stats",
+    "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players or party",
+    "rmap watch NAME: a ring around the dots of that name; unwatch NAME, or unwatch for all of them",
+];
 /// Where gamepads work.
 pub const PAD_HELP: &str = "rmap pad 9: which button of a gamepad without XInput closes the full map";
 
 /// What comes after the command's name.
 pub fn parse(line: &str) -> Command {
-    let line = line.trim().to_ascii_lowercase();
-    if let Some(n) = line.strip_prefix("pad ").and_then(|n| n.trim().parse().ok()) {
-        return Command::Pad(n);
-    }
-    match line.as_str() {
-        "full" => Command::Act(Action::ToggleFull),
-        "close" => Command::Act(Action::CloseFull),
-        "pin" => Command::Act(Action::TogglePin),
-        "center" | "centre" => Command::Act(Action::Centre),
-        "back" => Command::Act(Action::Back),
-        "show" => Command::Act(Action::Show(true)),
-        "hide" => Command::Act(Action::Show(false)),
-        "in" => Command::Act(Action::ZoomIn),
-        "out" => Command::Act(Action::ZoomOut),
-        "rotate" => Command::Act(Action::ToggleRotate),
-        "lock" => Command::Act(Action::ToggleLock),
-        "top" => Command::Act(Action::OnTop(true)),
-        "under" => Command::Act(Action::OnTop(false)),
-        "stats" => Command::Stats,
+    let line = line.trim();
+    let (word, rest) = line.split_once(' ').unwrap_or((line, ""));
+    let rest = rest.trim();
+    match (word.to_ascii_lowercase().as_str(), rest) {
+        ("full", "") => Command::Act(Action::ToggleFull),
+        ("close", "") => Command::Act(Action::CloseFull),
+        ("pin", "") => Command::Act(Action::TogglePin),
+        ("center" | "centre", "") => Command::Act(Action::Centre),
+        ("back", "") => Command::Act(Action::Back),
+        ("show", "") => Command::Act(Action::Show(true)),
+        ("hide", "") => Command::Act(Action::Show(false)),
+        ("in", "") => Command::Act(Action::ZoomIn),
+        ("out", "") => Command::Act(Action::ZoomOut),
+        ("rotate", "") => Command::Act(Action::ToggleRotate),
+        ("lock", "") => Command::Act(Action::ToggleLock),
+        ("top", "") => Command::Act(Action::OnTop(true)),
+        ("under", "") => Command::Act(Action::OnTop(false)),
+        ("layer", name) => Layer::from_name(name).map_or(Command::Help, Command::Layer),
+        ("watch", _) if !name(rest).is_empty() => Command::Act(Action::Watch(name(rest), true)),
+        ("unwatch", _) => Command::Act(Action::Watch(name(rest), false)),
+        ("pad", n) => n.parse().map_or(Command::Help, Command::Pad),
+        ("who", "") => Command::Who(1),
+        ("who", n) => n.parse().map_or(Command::Help, Command::Who),
+        ("stats", "") => Command::Stats,
         _ => Command::Help,
+    }
+}
+
+/// The name as somebody wrote it, with quotes or without.
+fn name(text: &str) -> Name {
+    Name::new(text.trim_matches('"').trim())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn watch(name: &str, on: bool) -> Command {
+        Command::Act(Action::Watch(Name::new(name), on))
+    }
+
+    #[test]
+    fn words_in_any_case() {
+        assert_eq!(parse("  FULL "), Command::Act(Action::ToggleFull));
+        assert_eq!(parse("Pad  7"), Command::Pad(7));
+        assert_eq!(parse("stats"), Command::Stats);
+        assert_eq!((parse("who"), parse("who 11")), (Command::Who(1), Command::Who(11)));
+        for wrong in
+            ["", "full map", "pad", "pad x", "pad 300", "who me", "watch", "watch \"\"", "layer", "layer trees"]
+        {
+            assert_eq!(parse(wrong), Command::Help, "{wrong}");
+        }
+    }
+
+    #[test]
+    fn layers_by_name() {
+        for layer in Layer::ALL {
+            assert_eq!(parse(&format!("layer {}", layer.name())), Command::Layer(layer));
+        }
+        assert_eq!(parse("LAYER Npcs"), Command::Layer(Layer::Npcs));
+    }
+
+    #[test]
+    fn names_with_spaces_and_quotes() {
+        assert_eq!(parse("watch Goblin Bounty Hunter"), watch("Goblin Bounty Hunter", true));
+        assert_eq!(parse("Watch \"Leaping Lizzy\""), watch("Leaping Lizzy", true));
+        assert_eq!(parse("unwatch  Leaping Lizzy "), watch("Leaping Lizzy", false));
+        assert_eq!(parse("unwatch"), watch("", false), "all of them");
     }
 }

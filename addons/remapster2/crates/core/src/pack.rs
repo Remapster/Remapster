@@ -8,10 +8,11 @@
 //! ```
 //! Every file is one zstd frame with its checksum, so a damaged file is found when it is unpacked.
 //! Map places are map units: 0 to 512 across the map, x right, y down.
+use crate::state::Layer;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 
-pub const FORMAT: u32 = 2;
+pub const FORMAT: u32 = 3;
 /// The width and height of a map in map units.
 pub const UNITS: f32 = 512.0;
 pub const SHEET: Bounds = [0.0, 0.0, UNITS, UNITS];
@@ -22,6 +23,27 @@ pub struct Index {
     pub zones: BTreeMap<u16, Zone>,
     /// Of every zone that has a name in the repository, also those without a map here: exits lead to them.
     pub names: BTreeMap<u16, String>,
+    /// How the kinds of `Marker` and `Exit` look, from `data/markers.toml`. Every marker's kind is here, and those of exits that
+    /// are no ordinary way to walk.
+    #[serde(default)]
+    pub kinds: BTreeMap<String, Kind>,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Kind {
+    /// A file in `data/icons`, without its ending.
+    pub icon: String,
+    pub layer: MarkerLayer,
+    /// What the tooltip says.
+    pub name: String,
+}
+
+/// The switch that shows and hides a marker, one of the first two of `state::Layer`.
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum MarkerLayer {
+    Travel,
+    Shops,
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
@@ -110,7 +132,8 @@ pub struct LeaderStart {
 pub struct Exit {
     /// The label that stands for it, when it has one.
     pub label: Option<String>,
-    /// Its icon, a kind as in `Marker`, when no label stands for it: a home point, a lift, a cavernous maw.
+    /// What it is, when no label stands for it: a key of `Index::kinds` such as `maw_past_left`, or else an ordinary way such as
+    /// `zone`, `map_a`, `drop_b` or `land_b`.
     pub kind: Option<String>,
     pub x: f32,
     pub y: f32,
@@ -121,10 +144,28 @@ pub struct Exit {
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 pub struct Marker {
-    /// A kind of `addons/remapster/metadata/markers`, such as `homepoint_1`.
+    /// A key of `Index::kinds`, such as `homepoint_1`.
     pub kind: String,
     pub x: f32,
     pub y: f32,
+}
+
+impl From<MarkerLayer> for Layer {
+    fn from(layer: MarkerLayer) -> Self {
+        match layer {
+            MarkerLayer::Travel => Self::Travel,
+            MarkerLayer::Shops => Self::Shops,
+        }
+    }
+}
+
+impl Exit {
+    /// The picture that stands for it when it has none of its own: an arrow for a way to walk or a boat, else a spiral for
+    /// something that takes one there from the middle of the map.
+    pub fn walks(&self) -> bool {
+        let starts = |kind: &str| ["zone", "map", "land", "drop", "ferry"].iter().any(|start| kind.starts_with(start));
+        self.kind.as_deref().is_none_or(starts)
+    }
 }
 
 impl Map {

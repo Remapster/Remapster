@@ -1,0 +1,138 @@
+//! Reads the characters near the player, and the player's target, from the game's own memory. Only reads. `people` decides who
+//! of them shows, and asks for the floors.
+//!
+//! All of it runs inside our hooks on Direct3D: the list at Present, the target where the map is drawn. The game calls both on its
+//! own thread, in both launchers: the function that runs one frame of the game moves the characters, then draws, then calls
+//! Present. (Windower's Lua has a thread of its own, so nothing there may read this.) So no character changes or goes away while
+//! we read.
+use crate::{
+    client::{self, People},
+    d3d8::Device,
+    people::{Character, Game, Me, PLACES},
+};
+use rm_core::state::World;
+
+/// Places in the game's character, `entity_t` in Ashita's entity.h. The game's code uses each of them in the same way.
+mod character {
+    /// East, down, north.
+    pub const AT: usize = 0x04;
+    pub const ID: usize = 0x78;
+    pub const NAME: usize = 0x7C;
+    pub const ACTOR: usize = 0xA0;
+    pub const DISTANCE: usize = 0xD8;
+    pub const MADE: usize = 0xEE;
+    pub const MODEL: usize = 0xFC;
+    pub const FLAGS: usize = 0x120;
+    pub const STATUS: usize = 0x170;
+    pub const SPAWN: usize = 0x1D0;
+    pub const PET: usize = 0x1FA;
+    pub const MONSTROSITY: usize = 0x210;
+    pub const SIZE: usize = 0x2AC;
+}
+/// Two bytes of what is drawn for a character, with bits that hide it.
+const ACTOR_HIDDEN: usize = 0xB2;
+/// Places in the game's target, `target_t` in Ashita's target.h: two entries, and what holds for both.
+mod target {
+    pub const INDEX: usize = 0x00;
+    pub const IS_ACTIVE: usize = 0x20;
+    /// While the player chooses a sub target, it has the first entry, and the target itself this one.
+    pub const SECOND: usize = 0x28;
+    pub const HAS_SUB: usize = 0x52;
+}
+
+/// The game's table, while the player is in the world.
+pub struct Table {
+    people: People,
+    me: Me,
+}
+
+/// Reads a value of the game.
+///
+/// # Safety
+/// `address` lies in memory of the game that is there, aligned for `T`, and any bytes make a `T`.
+unsafe fn read<T: Copy>(address: usize) -> T {
+    // SAFETY: the caller's promise. Volatile, as the game writes there when we are not looking.
+    unsafe { (address as *const T).read_volatile() }
+}
+
+impl Table {
+    /// `None` when this version of the game has no table that we know, or the player is not in the world. Only the drawing thread
+    /// ever has a `Device`, so nobody else gets here.
+    pub fn new(_: Device) -> Option<Table> {
+        let people = client::people()?;
+        // SAFETY: a global of the game, which its own code reads as 16 bits.
+        let index: u16 = unsafe { read(people.me) };
+        let mut table = Table { people, me: Me { index, pet: 0 } };
+        let me = table.place(index).filter(|_| index != 0)?;
+        // SAFETY: both lie within the character, see `place`.
+        let (actor, pet): (usize, u16) = unsafe { (read(me + character::ACTOR), read(me + character::PET)) };
+        table.me.pet = pet;
+        (actor != 0).then_some(table)
+    }
+
+    /// Where a character is. The next `character::SIZE` bytes from there are its own.
+    fn place(&self, index: u16) -> Option<usize> {
+        if usize::from(index) >= PLACES {
+            return None;
+        }
+        // SAFETY: the table is part of the game's image and has `PLACES` pointers; the search has compared that number with the one
+        // in the game's code. The game puts null where nobody is, and frees a character only on this thread, which is in our hook.
+        let at: usize = unsafe { read(self.people.table + 4 * usize::from(index)) };
+        (at != 0).then_some(at)
+    }
+
+    /// The index of the player's target, while the game shows that it is one: the main one while a sub target is chosen.
+    pub fn target(&self) -> Option<u16> {
+        // SAFETY: a global of the game, which its own code reads as a pointer.
+        let target: usize = unsafe { read(self.people.target) };
+        if target == 0 {
+            return None;
+        }
+        // SAFETY: the game makes this object at its start and keeps it. All four places lie within its 212 bytes.
+        let (index, active): (u32, u8) = unsafe {
+            let entry = if read::<u8>(target + target::HAS_SUB) != 0 { target + target::SECOND } else { target };
+            (read(entry + target::INDEX), read(entry + target::IS_ACTIVE))
+        };
+        u16::try_from(index).ok().filter(|i| (1..PLACES).contains(&usize::from(*i)) && active != 0)
+    }
+}
+
+impl Game for Table {
+    fn me(&self) -> Me {
+        self.me
+    }
+
+    fn character(&self, index: u16) -> Option<Character> {
+        use character::*;
+        const { assert!(MONSTROSITY + 2 <= SIZE && FLAGS + 20 <= SIZE && NAME + 28 <= SIZE) };
+        let c = self.place(index)?;
+        // SAFETY: `place` gave a character, all of these lie within it and are aligned, and each is a number or an array of them.
+        unsafe {
+            let [east, down, north]: [f32; 3] = read(c + AT);
+            Some(Character {
+                id: read(c + ID),
+                name: read(c + NAME),
+                at: World { east, north, height: -down },
+                distance: read(c + DISTANCE),
+                made: read(c + MADE),
+                model: read(c + MODEL),
+                flags: read(c + FLAGS),
+                actor: read(c + ACTOR),
+                status: read(c + STATUS),
+                spawn: read(c + SPAWN),
+                monstrosity: read(c + MONSTROSITY),
+            })
+        }
+    }
+
+    fn drawn(&self, c: &Character) -> Option<[u8; 2]> {
+        // SAFETY: `is_shown` asks only for a character that the game has in the world with a name to show. Its actor is null or
+        // the object that the game made for it, and the game's compass looks at the same two bytes, with no other check.
+        (c.actor != 0).then(|| unsafe { read(c.actor + ACTOR_HIDDEN) })
+    }
+
+    fn map_at(&mut self, at: World) -> Option<u8> {
+        // SAFETY: a `Table` is only there on the game's own thread and while the player is in the world.
+        unsafe { client::current_map(at.east, -at.height, at.north) }
+    }
+}

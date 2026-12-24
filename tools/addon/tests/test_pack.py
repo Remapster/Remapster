@@ -7,10 +7,11 @@ import unittest
 
 import zstandard
 
-from tools.addon import pack
+from tools.addon import kinds, pack
 from tools.addon.rules import Stop
 from tools.addon.tests.test_rules import Repo, floor, label, mark, square
 
+KINDS = '[ferry]\nicon = "boat"\nlayer = "travel"\nname = "Ferry Dock"\n[hatter]\nicon = "boat"\nlayer = "shops"\nname = "Hatter"\n'
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" data-format="1"/>\n'
 
 
@@ -21,17 +22,18 @@ def text(i, cls='rm-mt-exit'):
 class Pack(unittest.TestCase):
     def setUp(self):
         self.repo = Repo(self)
-        self.repo.old(7, floor(mark('zone', 400, 400, 8), mark('inn', 40, 81)))
+        self.repo.old(7, floor(mark('zone', 400, 400, 8), mark('hatter', 40, 81), mark('chest', 44, 81), mark('ferry', 80, 120, 6)))
         self.repo.zone(7, m1=1, m2={'part_of': '7/1'}, m3=None)
         self.repo.zone(9, m1={'same_as': '7/1'})
         self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4), labels=[label('exit', 440, 400, 8)])
+        self.repo.text(kinds.TABLE, KINDS)
+        self.repo.text(f'{kinds.ICONS}/boat.svg', SVG)
         self.compose([text('agent:exit')])
 
     def compose(self, labels, **more):
         self.repo.put('composed/7-1.json', {'format': 1, 'map': '7/1', 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'labels': labels,
                                             'leaders': [], **more})
-        with open(os.path.join(self.repo.root, 'composed/7-1.svg'), 'w', encoding='utf-8') as fh:
-            fh.write(SVG)
+        self.repo.text('composed/7-1.svg', SVG)
 
     def build(self):
         return pack.build(self.repo.atlas(), os.path.join(self.repo.root, 'composed'))
@@ -40,12 +42,15 @@ class Pack(unittest.TestCase):
         files = self.build()
         self.assertEqual(sorted(files), ['7-1.json', '7-1.svg', 'index.json'])
         one = {'file': '7-1', 'name': None, 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'box': [0, 0, 110, 100]}
-        self.assertEqual(json.loads(files['index.json']), {'format': 2, 'names': {'7': 'Z', '9': 'Z'}, 'zones': {
-            '7': {'type': 'city', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'maps': {'1': one}}}})
+        self.assertEqual(json.loads(files['index.json']), {'format': 3, 'names': {'7': 'Z', '9': 'Z'}, 'zones': {
+            '7': {'type': 'city', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'maps': {'1': one}}},
+            'kinds': {'ferry': {'icon': 'boat', 'layer': 'travel', 'name': 'Ferry Dock'},
+                      'hatter': {'icon': 'boat', 'layer': 'shops', 'name': 'Hatter'}}})
         self.assertEqual(json.loads(files['7-1.json']), {
-            'format': 2, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
-            'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None}],
-            'markers': [{'kind': 'inn', 'x': 10, 'y': 20.25}]})
+            'format': 3, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
+            'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None},
+                      {'label': None, 'kind': 'ferry', 'x': 20, 'y': 30, 'zone': 6, 'map': None}],
+            'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}]})
 
     def test_the_part_that_is_drawn(self):
         # The floor, an exit to its right, a name below it, and one that is partly past the edge of the sheet
@@ -59,15 +64,14 @@ class Pack(unittest.TestCase):
             self.build()
 
     def test_names_of_zones(self):
-        # zone.json's first, then the old addon's comments. Nothing names 8, where the exit leads
+        # zone.json's first, then the old addon's comments. Nothing names 6 and 8, where the exits lead
         self.repo.zone(9, m1={'same_as': '7/1'}, name=None)
         self.repo.zone(10, name=None)
-        with open(os.path.join(self.repo.root, 'addons/remapster/metadata/world.json'), 'w', encoding='utf-8') as fh:
-            fh.write('[{ "zone": 7, }, // Other\n{ "zone": 10, }, // Dragon\'s Aery\n]')
+        self.repo.text('addons/remapster/metadata/world.json', '[{ "zone": 7, }, // Other\n{ "zone": 10, }, // Dragon\'s Aery\n]')
         atlas = self.repo.atlas()
         files = pack.build(atlas, os.path.join(self.repo.root, 'composed'))
         self.assertEqual(json.loads(files['index.json'])['names'], {'7': 'Z', '10': "Dragon's Aery"})
-        self.assertEqual(atlas.notes['zones without a name'], ['8', '9'])
+        self.assertEqual(atlas.notes['zones without a name'], ['6', '8', '9'])
 
     def test_what_it_does_not_take(self):
         for why, labels, more in (('has no priority', [text('exit', 'rm-mt-new')], {}), ('nothing says where', [text('exit.2')], {}),

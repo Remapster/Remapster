@@ -11,8 +11,7 @@ pub struct World {
     pub height: f32,
 }
 
-/// The newest state of the game; an older one is worth nothing. Party, nearby characters, time and weather join it in the
-/// step that draws them.
+/// The newest state of the game; an older one is worth nothing. Time and weather join it in the step that draws them.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Snapshot {
     /// Another number for every snapshot. The same one is often drawn twice, and a player standing still gives equal ones, but
@@ -30,6 +29,76 @@ pub struct Snapshot {
     pub menu_open: bool,
     /// The mouse, in back-buffer pixels.
     pub mouse: Option<[f32; 2]>,
+    /// The index of the player's target, while the game shows that it is one.
+    pub target: Option<u16>,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Kind {
+    Player,
+    #[default]
+    Npc,
+    Monster,
+}
+
+/// How somebody belongs to the player.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Group {
+    #[default]
+    None,
+    Party,
+    Alliance,
+}
+
+/// A character that the game shows near the player. The launcher part leaves out everybody else, so nothing in the core can
+/// tell the player about somebody whom the game does not show. The player is not among them.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Someone {
+    /// The game's number of the character within the zone.
+    pub index: u16,
+    pub kind: Kind,
+    pub group: Group,
+    pub at: World,
+    /// The game's number of the map they are on, `None` when it has none there or while there is any doubt: it counts at once.
+    pub map: Option<u8>,
+    pub name: Name,
+}
+
+/// As the game has it, filled up with zeros. In place, so that a crowd is one block of memory.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Name(pub [u8; 24]);
+
+/// Everybody near the player, five times a second. Another list than `Snapshot`, as it is large and changes less often.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Crowd {
+    /// Another number for every new list.
+    pub number: u32,
+    /// The zone they are in. In any other one the list is worth nothing.
+    pub zone: u16,
+    pub who: Vec<Someone>,
+}
+
+/// What can be switched on and off in each view, in the order of the switches.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Layer {
+    Travel,
+    Shops,
+    Npcs,
+    Monsters,
+    /// Players who are neither in the party nor in the alliance.
+    Players,
+    /// The party and the alliance.
+    Party,
+}
+
+/// The layers that one view shows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Layers(u8);
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ViewKind {
+    Minimap,
+    Full,
 }
 
 /// What can be held with the left button and dragged.
@@ -59,6 +128,53 @@ pub enum Key {
     Escape,
     /// The back button of a gamepad: Back, View, Create, Select or minus.
     PadBack,
+}
+
+impl Name {
+    pub fn new(text: &str) -> Self {
+        let mut name = Self::default();
+        let length = text.len().min(name.0.len());
+        name.0[..length].copy_from_slice(&text.as_bytes()[..length]);
+        name
+    }
+
+    /// Whether it is this one, however it is written.
+    pub fn is(&self, other: &Name) -> bool {
+        self.0.eq_ignore_ascii_case(&other.0)
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.0[0] == 0
+    }
+}
+
+impl Layer {
+    pub const ALL: [Layer; 6] = [Self::Travel, Self::Shops, Self::Npcs, Self::Monsters, Self::Players, Self::Party];
+
+    /// As in the skin and in commands.
+    pub fn name(self) -> &'static str {
+        ["travel", "shops", "npcs", "monsters", "players", "party"][self as usize]
+    }
+
+    pub fn from_name(name: &str) -> Option<Layer> {
+        Self::ALL.into_iter().find(|l| l.name().eq_ignore_ascii_case(name))
+    }
+}
+
+impl Layers {
+    pub fn has(self, layer: Layer) -> bool {
+        self.0 & 1 << layer as u8 != 0
+    }
+
+    pub fn toggle(&mut self, layer: Layer) {
+        self.0 ^= 1 << layer as u8;
+    }
+}
+
+impl FromIterator<Layer> for Layers {
+    fn from_iter<I: IntoIterator<Item = Layer>>(all: I) -> Self {
+        Self(all.into_iter().fold(0, |bits, layer| bits | 1 << layer as u8))
+    }
 }
 
 impl Key {
@@ -114,6 +230,11 @@ pub enum Action {
     Go(MapId),
     /// An exit to a zone was clicked, but nobody knows to which of its maps.
     GoZone(u16),
+    /// Shows a layer in a view, or hides it.
+    ToggleLayer(ViewKind, Layer),
+    /// Marks the dots of everybody with this name, or does not any more; an empty name is all of them. It only ever changes the
+    /// look of a dot that shows anyway.
+    Watch(Name, bool),
     /// The left button went down on something that can be held, here. While it is held, the core follows `Snapshot::mouse`.
     Hold(Hold, [f32; 2]),
     /// And came up again, here.

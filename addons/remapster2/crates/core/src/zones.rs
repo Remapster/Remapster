@@ -1,12 +1,8 @@
 //! Which map to show, and where a place on it is.
-use crate::{
-    pack::Map,
-    state::{Snapshot, World},
-    work::MapId,
-};
+use crate::{pack::Map, state::World, work::MapId};
 
-/// The zone and the game's number of the map the player is on.
-#[derive(Debug, Default)]
+/// The zone and the game's number of the map that the player is on.
+#[derive(Clone, Copy, Debug, Default)]
 pub struct Floor {
     zone: Option<u16>,
     map: Option<u8>,
@@ -20,22 +16,22 @@ impl Floor {
     ///
     /// The game says 0 for map 0, but also when there is no floor within reach, as during a jump. When the pack has no
     /// map 0 for the zone, it is taken for the second, and the map that is shown stays.
-    pub fn see(&mut self, s: &Snapshot, in_index: impl Fn(MapId) -> bool) {
-        let there = |map: Option<u8>| map.is_some_and(|map| in_index(MapId { zone: s.zone, map }));
-        if self.zone != Some(s.zone) {
-            *self = Self { zone: Some(s.zone), map: s.map, change: None };
-        } else if s.map == self.map {
+    pub fn see(&mut self, number: u32, zone: u16, map: Option<u8>, in_index: impl Fn(MapId) -> bool) {
+        let there = |map: Option<u8>| map.is_some_and(|map| in_index(MapId { zone, map }));
+        if self.zone != Some(zone) {
+            *self = Self { zone: Some(zone), map, change: None };
+        } else if map == self.map {
             self.change = None;
-        } else if s.map == Some(0) && !there(s.map) && there(self.map) {
+        } else if map == Some(0) && !there(map) && there(self.map) {
             // Says nothing about the floor, also nothing against a change that was seen once.
         } else {
             match self.change {
-                Some((map, first)) if map == s.map => {
-                    if first != s.number {
-                        (self.map, self.change) = (s.map, None);
+                Some((new, first)) if new == map => {
+                    if first != number {
+                        (self.map, self.change) = (map, None);
                     }
                 }
-                _ => self.change = Some((s.map, s.number)),
+                _ => self.change = Some((map, number)),
             }
         }
     }
@@ -64,7 +60,7 @@ mod tests {
     /// Zone 20 has the maps 1 and 2 only, the others have every map.
     fn see(f: &mut Floor, number: u32, zone: u16, map: Option<u8>) -> Option<(u16, u8)> {
         let in_index = |m: MapId| m.zone != 20 || [1, 2].contains(&m.map);
-        f.see(&Snapshot { number, zone, map, ..Default::default() }, in_index);
+        f.see(number, zone, map, in_index);
         f.id().map(|m| (m.zone, m.map))
     }
 

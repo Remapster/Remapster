@@ -44,7 +44,7 @@ impl Pack {
             .map(|i| format!(r#""{i}":{{"file":"1-{i}","name":null,"scale":0.4,"off_x":0,"off_y":0}}"#))
             .collect();
         let index =
-            format!(r#"{{"format":2,"names":{{}},"zones":{{"1":{{"type":"city","maps":{{{}}}}}}}}}"#, maps.join(","));
+            format!(r#"{{"format":3,"names":{{}},"zones":{{"1":{{"type":"city","maps":{{{}}}}}}}}}"#, maps.join(","));
         fs::write(folder.join("index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
         let pack = Self(folder);
         for (i, file) in files.iter().enumerate() {
@@ -62,7 +62,7 @@ impl Pack {
         let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
         let mut worker = Worker::new(Folders { maps: self.0.clone(), data });
         let Some(Done::Index(index)) = step(&mut worker, &Wanted::default()) else { panic!("the index comes first") };
-        assert_eq!(index.format, 2);
+        assert_eq!(index.format, 3);
         worker
     }
 }
@@ -139,7 +139,7 @@ fn a_map_without_wanted_tiles_is_checked_too() {
 #[test]
 fn a_missing_or_newer_index_has_format_0() {
     let pack = Pack::new("index", &[]);
-    for index in [&b""[..], &compress_to_vec(&br#"{"format":3,"names":{},"zones":{}}"#[..], Fastest)] {
+    for index in [&b""[..], &compress_to_vec(&br#"{"format":4,"names":{},"zones":{}}"#[..], Fastest)] {
         fs::write(pack.0.join("index.json.zst"), index).unwrap();
         let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new() });
         assert!(matches!(step(&mut worker, &Wanted::default()), Some(Done::Index(i)) if i.format == 0));
@@ -153,7 +153,7 @@ fn a_box_that_makes_no_sense_is_left_out_and_the_map_stays() {
         let pack = Pack::new("box", &[]);
         let map = format!(r#"{{ "file": "a", "name": null, "scale": 1, "off_x": 0, "off_y": 0{bounds} }}"#);
         let index = format!(
-            r#"{{ "format": 2, "names": {{}}, "zones": {{ "9": {{ "type": "city", "maps": {{ "0": {map} }} }} }} }}"#
+            r#"{{ "format": 3, "names": {{}}, "zones": {{ "9": {{ "type": "city", "maps": {{ "0": {map} }} }} }} }}"#
         );
         fs::write(pack.0.join("index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
         let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new() });
@@ -237,7 +237,7 @@ fn damage(file: &mut Vec<u8>, random: &mut impl FnMut(usize) -> usize) {
 }
 
 /// One label and its leader, one exit, one marker.
-const LABELS: &str = r##"{"format":2,"labels":[{"id":"a","class":"rm-mt-exit","anchor":"end","rotate":0.0,"opacity":1.0,
+const LABELS: &str = r##"{"format":3,"labels":[{"id":"a","class":"rm-mt-exit","anchor":"end","rotate":0.0,"opacity":1.0,
     "on_tint":false,"style":{"font-size":"10.5px"},"lines":[{"text":"There","x":163.4,"y":360.24}],"priority":6}],
     "leaders":[{"label":"a","points":[[10,20],[30.5,40]],"colour":"#6e4523","opacity":1.0,"width":0.5,
     "start":{"r":0.6,"colour":"#6e4523","opacity":1.0}}],
@@ -289,7 +289,7 @@ fn data_is_sent_once_and_bad_data_is_empty() {
         ("\"There\"", &long),
         ("\"10.5px\"", &long),
         ("\"exits\":[", &many),
-        ("\"format\":2", "\"format\":1"),
+        ("\"format\":3", "\"format\":2"),
     ] {
         assert!(LABELS.contains(from), "{from}");
         write(1, &LABELS.replacen(from, to, 1));

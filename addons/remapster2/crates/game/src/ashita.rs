@@ -394,9 +394,10 @@ method!(direct3d_initialize(d: Raw) -> bool {
             Ok(()) => addon::start(),
             Err(why) => Line::Launcher.say(why),
         }
-        if !client::find_map_function() {
+        if !client::knows_maps() {
             Line::Launcher.say("The map cannot tell which map you are on: it does not know this version of the game.");
         }
+        addon::look_for_people();
     });
     run(Entry::Start, (), add_callbacks);
     true // also when the map is off, so that chat can say why

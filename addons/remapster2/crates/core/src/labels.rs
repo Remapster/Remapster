@@ -11,7 +11,7 @@ use crate::{
     pack::{self, Index, MapData},
     paint::{Paint, quad},
     skin::Colour,
-    state::Action,
+    state::{Action, Layer, Layers},
     view::View,
     work::{Art, ArtRequest, MapId, Place},
 };
@@ -62,11 +62,12 @@ pub struct Labels {
     art: Vec<Art>,
     /// The most important first.
     items: Vec<Item>,
+    layers: Layers,
     /// Where the picture that lines and dots are made of is on the sheet.
     line: Rect,
 }
 
-/// A name, or the icon of an exit that has none.
+/// A name, or the icon of a marker or of an exit that has no name.
 struct Item {
     /// The place on the map that it belongs to: what its leader points at, the exit, else where its text is.
     of: [f32; 2],
@@ -83,10 +84,14 @@ struct Item {
     turned: f32,
     leader: Option<Leader>,
     exit: Option<Exit>,
-
     icon: usize,
+    /// For an icon: what it is, or where it leads.
+    tip: Option<Tip>,
+    /// Shows only while this one does. A name always does.
+    layer: Option<Layer>,
 
     // Known when the pictures are there.
+    drawn: bool,
     /// The smallest zoom that shows it, in pixels per map unit.
     from: f32,
     /// What it covers, without its leader and its glow.
@@ -130,8 +135,6 @@ struct Exit {
     does: Action,
     /// Its map is in the pack.
     known: bool,
-    /// Where it leads, for one that has no name of its own.
-    tip: Option<Tip>,
 }
 
 struct Tip {
@@ -159,10 +162,11 @@ impl Labels {
             index.zones.get(&map.zone).and_then(|z| z.maps.get(&map.map)?.drawn).unwrap_or(pack::SHEET);
         let fits = (OPENING[0] / (right - left)).min(OPENING[1] / (bottom - top));
         let opening = fits.clamp(1.0, CLOSEST_OPENING) * scale;
-        let mut new = Self { scale, opening, art: art.into(), items: Vec::new(), line: Rect::default() };
+        let (items, line) = (Vec::new(), Rect::default());
+        let mut new = Self { scale, opening, art: art.into(), items, layers: Layer::ALL.into_iter().collect(), line };
 
         // In the order in which they are dealt with: a tie stays with the one that comes first in the file. An exit without a
-        // name comes after those that have one.
+        // name comes after those that have one, then a marker of a way to travel; the shops come last.
         let exit_of = |id: &str| data.exits.iter().find(|e| e.label.as_deref() == Some(id));
         let mut labels: Vec<_> = data.labels.iter().filter(|l| !l.lines.is_empty()).collect();
         labels.sort_by_key(|l| (Reverse(exit_of(&l.id).is_some()), Reverse(l.priority)));
@@ -173,23 +177,46 @@ impl Labels {
             new.label(label, leader, Some((exit(index, e), [e.x, e.y])));
         }
         let bare = data.exits.iter().filter(|e| !labels.iter().any(|l| e.label.as_ref() == Some(&l.id)));
-        for e in bare.clone() {
-            // A way to walk or a boat, or something that takes one there from the middle of the map.
-            let walks = |k: &str| ["zone", "map", "land", "drop", "ferry"].iter().any(|start| k.starts_with(start));
-            let icon = if e.kind.as_deref().is_none_or(walks) { EXIT_ART } else { PORTAL_ART };
-            new.items.push(Item { exit: Some(exit(index, e)), icon, ..Item::new([e.x, e.y]) });
+        // Their texts come after all names, as those matter more when the sheet is full.
+        let mut tips = Vec::new();
+        for e in bare {
+            let own = e.kind.as_ref().and_then(|k| index.kinds.get(k));
+            let icon = own.map_or(if e.walks() { EXIT_ART } else { PORTAL_ART }, |kind| new.icon(&kind.icon));
+            tips.push((new.items.len(), leads_to(map, index, e)));
+            let exit = Some(exit(index, e));
+            new.items.push(Item { exit, icon, layer: Some(Layer::Travel), ..Item::new([e.x, e.y]) });
         }
+        let markers = |new: &mut Self, tips: &mut Vec<_>, layer| {
+            let all = data.markers.iter().filter_map(|m| Some((m, index.kinds.get(&m.kind)?)));
+            for (m, kind) in all.filter(|(_, kind)| Layer::from(kind.layer) == layer) {
+                tips.push((new.items.len(), kind.name.clone()));
+                let icon = new.icon(&kind.icon);
+                new.items.push(Item { icon, layer: Some(layer), ..Item::new([m.x, m.y]) });
+            }
+        };
+        markers(&mut new, &mut tips, Layer::Travel);
         for label in &labels[named..] {
             new.label(label, data.leaders.iter().find(|l| l.label == label.id), None);
         }
-        for (item, e) in (named..).zip(bare) {
-            let text = leads_to(map, index, e);
+        markers(&mut new, &mut tips, Layer::Shops);
+        for (item, text) in tips {
             let style = "class=\"fill-text\" font-weight=\"500\"".into();
-            new.art.push(Art::Text { text, size: TIP * scale, style });
-            let tip = Tip { text: new.art.len() - 1, covers: Rect::default(), sprites: Vec::new() };
-            new.items[item].exit.as_mut().expect("it is one").tip = Some(tip);
+            let text = new.picture(Art::Text { text, size: TIP * scale, style });
+            new.items[item].tip = Some(Tip { text, covers: Rect::default(), sprites: Vec::new() });
         }
         new
+    }
+
+    /// The number of a picture, which many can share.
+    fn picture(&mut self, art: Art) -> usize {
+        self.art.iter().position(|a| *a == art).unwrap_or_else(|| {
+            self.art.push(art);
+            self.art.len() - 1
+        })
+    }
+
+    fn icon(&mut self, name: &str) -> usize {
+        self.picture(Art::Icon { name: name.into(), size: (EXIT * self.scale).round() as u32 })
     }
 
     /// `exit`: with its place.
@@ -252,7 +279,24 @@ impl Labels {
         self.line = sheet.part(LINE_ART);
         for item in &mut self.items {
             item.sprites.clear();
-            item.from = if item.lay_out(&sheet, self.scale).is_some() { 0.0 } else { f32::INFINITY };
+            item.drawn = item.lay_out(&sheet, self.scale).is_some();
+        }
+        self.arrange();
+    }
+
+    /// Shows these layers and no others.
+    pub fn show(&mut self, layers: Layers) {
+        if self.layers != layers {
+            self.layers = layers;
+            self.arrange();
+        }
+    }
+
+    /// Finds the zoom from which on each shows.
+    fn arrange(&mut self) {
+        for item in &mut self.items {
+            let shows = item.drawn && item.layer.is_none_or(|l| self.layers.has(l));
+            item.from = if shows { 0.0 } else { f32::INFINITY };
         }
         // Of two that would overlap when both are shown, the later one waits until the zoom is past that. One that is shown
         // stays while the map gets larger, so a later one never makes room for an earlier one: it waits from the start.
@@ -306,11 +350,11 @@ impl Labels {
         }
     }
 
-    /// Says where the exit under the mouse leads, when only an icon stands for it. Apart from `draw`, as it lies over what the
+    /// Says what the icon under the mouse is, or where it leads. Apart from `draw`, as it lies over what the
     /// window puts on the map.
     pub fn draw_tip(&self, list: &mut DrawList, view: &View, clip: Rect, mouse: [f32; 2]) {
         let under = self.items.iter().rfind(|i| i.from <= view.pixels_per_unit && i.lit(view, clip, mouse));
-        if let Some((item, tip)) = under.and_then(|i| Some((i, i.exit.as_ref()?.tip.as_ref()?))) {
+        if let Some((item, tip)) = under.and_then(|i| Some((i, i.tip.as_ref()?))) {
             let at = item.origin(view);
             let r = moved(tip.covers, at);
             // Into the window, where there is room for it.
@@ -344,6 +388,9 @@ impl Item {
             turned: 0.0,
             leader: None,
             exit: None,
+            tip: None,
+            layer: None,
+            drawn: false,
             from: f32::INFINITY,
             covers: Rect::default(),
             sprites: Vec::new(),
@@ -367,18 +414,18 @@ impl Item {
         shown.map(|o| (o, self.apart_from(o, gap))).filter(|(o, until)| o.from < *until).fold(0.0, |f, (_, u)| f.max(u))
     }
 
-    /// Whether it is an exit, and the mouse is on what can be seen of it.
+    /// Whether it is an exit or an icon, and the mouse is on what can be seen of it.
     fn lit(&self, view: &View, clip: Rect, mouse: [f32; 2]) -> bool {
         let area = moved(self.covers, self.origin(view)).and(clip);
-        self.exit.is_some() && area.w > 0.0 && to_area(area).has(mouse)
+        (self.exit.is_some() || self.tip.is_some()) && area.w > 0.0 && to_area(area).has(mouse)
     }
 
     /// Puts its pictures around its place. `None` when one that it cannot do without is missing.
     fn lay_out(&mut self, sheet: &Sheet, scale: f32) -> Option<()> {
         if self.lines.is_empty() {
-            let icon = sheet.drawn(self.icon).or_else(|| sheet.drawn(EXIT_ART))?;
-            self.covers = icon.around([0.0; 2]);
-            self.sprites.push(sheet.sprite(self.icon, self.covers));
+            let icon = [self.icon, EXIT_ART].into_iter().find(|n| sheet.drawn(*n).is_some())?;
+            self.covers = sheet.drawn(icon)?.around([0.0; 2]);
+            self.sprites.push(sheet.sprite(icon, self.covers));
         }
         let [x, y] = PAD.map(|v| (v * scale).round());
         // What a plate adds on each side. It is the plate that is anchored, not the text on it.
@@ -412,15 +459,14 @@ impl Item {
         for glow in &mut glows {
             glow.color = faded(WHITE, GLOW_STRENGTH);
         }
-        if let Some(exit) = &mut self.exit {
-            if !exit.known {
-                for (sprites, share) in [&mut self.sprites, &mut texts].into_iter().zip(QUIET) {
-                    sprites.iter_mut().for_each(|s| s.color = faded(s.color, share));
-                }
+        // An icon is too small to be pale.
+        if !self.lines.is_empty() && self.exit.as_ref().is_some_and(|e| !e.known) {
+            for (sprites, share) in [&mut self.sprites, &mut texts].into_iter().zip(QUIET) {
+                sprites.iter_mut().for_each(|s| s.color = faded(s.color, share));
             }
-            if let Some(tip) = &mut exit.tip {
-                tip.lay_out(sheet, self.covers.y, scale);
-            }
+        }
+        if let Some(tip) = &mut self.tip {
+            tip.lay_out(sheet, self.covers.y, scale);
         }
         self.sprites.extend(glows.into_iter().chain(texts));
         if self.turned != 0.0
@@ -723,7 +769,7 @@ fn exit(index: &Index, e: &pack::Exit) -> Exit {
     let maps = index.zones.get(&e.zone).map(|z| &z.maps);
     let known = maps.is_some_and(|maps| e.map.is_none_or(|m| maps.contains_key(&m)));
     let does = e.map.map_or(Action::GoZone(e.zone), |map| Action::Go(MapId { zone: e.zone, map }));
-    Exit { does, known, tip: None }
+    Exit { does, known }
 }
 
 /// Another map of the same zone by the map's name, all else by the zone's.

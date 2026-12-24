@@ -24,6 +24,17 @@ static int failures = 0;
         fflush(stdout);                                                                                                     \
     } while (0)
 
+// ---- What the game's module has. See fake.cpp ----
+
+using Ashita::FFXI::entity_t, Ashita::FFXI::target_t;
+struct Maps { int map; float asked[3]; int calls; bool slow; };
+static HMODULE game = LoadLibraryA("FFXiMain.dll");
+template <class T> static T in_game(const char* name) { return (T)GetProcAddress(game, name); }
+static const auto set_map = in_game<Maps* (*)(int)>("set_map");
+static const auto own_index = in_game<short*>("me");
+static const auto table = in_game<entity_t**>("table");
+static const auto target_object = in_game<target_t**>("target_object");
+
 // ---- The device: the launcher's own in front of Direct3D's ----
 
 static IDirect3DDevice8 *real, *dev;
@@ -548,6 +559,9 @@ static UINT(__stdcall* allocations)();
 static void(__stdcall* snapshot)(float*);
 static UINT(__stdcall* frames)();
 static void(__stdcall* action)(char*);
+struct Row { int index, kind, group, map; float east, north, height; char name[24]; };
+struct List { UINT number, zone, count; };
+static void(__stdcall* get_crowd)(Row*, List*);
 static void load() {
     launcher->load();
     ask_panic = launcher->get<decltype(ask_panic)>("standin_panic");
@@ -558,6 +572,7 @@ static void load() {
     snapshot = launcher->get<decltype(snapshot)>("standin_snapshot");
     frames = launcher->get<decltype(frames)>("standin_frames");
     action = launcher->get<decltype(action)>("standin_action");
+    get_crowd = launcher->get<decltype(get_crowd)>("standin_crowd");
 }
 
 static void test_picture() {
@@ -600,11 +615,10 @@ static void test_picture() {
 }
 
 static void test_state() {
-    auto set_map = (float*(*)(int))GetProcAddress(GetModuleHandleA("FFXiMain.dll"), "set_map");
     state = {true, 111, 7, 1.5f, -2.5f, 8.25f, 0.25f};
-    const float* asked = set_map(7);
+    const float* asked = set_map(7)->asked;
     frame(), frame();
-    float s[10];
+    float s[11];
     snapshot(s);
     CHECK(s[0] == 1 && s[1] == 111 && s[2] == 7 && s[3] == 1.5f && s[4] == -2.5f && s[5] == 8.25f && fabsf(s[6] - 0.25f - 1.5707964f) < 1e-5f,
           "zone %g, map %g, east %g, north %g, height %g, heading %g", s[1], s[2], s[3], s[4], s[5], s[6]);
@@ -614,8 +628,8 @@ static void test_state() {
         frame(), frame();
         snapshot(s);
         CHECK(s[2] == -1, "no map object: no map");
-        set_map(1);
     }
+    set_map(1);
     state = {};
     state.facing = -3.14159265f / 2;
 }
@@ -657,10 +671,233 @@ static void test_commands() {
         launcher->command(word);
         CHECK(asked(want), "command %s", word);
     }
+    for (auto [line, want] : {std::pair{"layer monsters", "ToggleLayer(Minimap, Monsters)"}, {"watch Goblin Bounty Hunter", "Watch(Name([71, 111, 98, 108, 105, 110, 32, 66"},
+                              {"unwatch", "Watch(Name([0, 0"}}) {
+        launcher->command(line);
+        CHECK(asked(want), "command %s", line);
+    }
+    launcher->command("full"), soon([] { return at(450, 450) == 0x2060A0; });
+    launcher->command("layer npcs");
+    CHECK(asked("ToggleLayer(Full, Npcs)"), "a layer of the full map while it is open");
+    launcher->command("full"), frame(), frame(), frame();
     launcher->chat.clear();
     launcher->command("");
     frame(), frame();
     CHECK(launcher->said("rmap: full, close, pin"), "help");
+}
+
+// ---- Characters ----
+
+static const short ME = 1024;
+static BYTE actors[0x900][0x100]; // what the game draws for each, of which the DLL reads two bytes
+static entity_t characters[0x900];
+static target_t target;
+static List list; // the last one that the core got
+
+// A character that the game shows, 5 yalms away. `spawn` as in the client: 1 a player, 2 an NPC, 0x10 a monster.
+static entity_t& add(int index, const char* name, UINT spawn = 0x10) {
+    entity_t& e = characters[index] = {};
+    e.TargetIndex = index, e.ServerId = 0x1000000 + index;
+    strcpy_s((char*)e.Name, sizeof e.Name, name);
+    memset(actors[index], 0, sizeof actors[index]);
+    e.ActorPointer = (uintptr_t)actors[index];
+    e.Movement.LocalPosition = {13, -3, 24}; // east, down, north
+    e.Distance = 25;
+    e.Type = spawn & 1 ? 0 : 2, e.Look.Hair = 0x100;
+    e.Render.Flags0 = 0x200;
+    e.SpawnFlags = spawn;
+    table[index] = &e;
+    return e;
+}
+
+static std::vector<Row> crowd() {
+    static Row rows[300];
+    get_crowd(rows, &list);
+    return {rows, rows + min(list.count, 300)};
+}
+// The next list, which comes within a quarter of a second.
+static std::vector<Row> next_list() {
+    crowd();
+    const UINT before = list.number;
+    soon([&] { return crowd(), list.number != before; });
+    return crowd();
+}
+static const Row* find(const std::vector<Row>& all, int index) {
+    for (auto& r : all) if (r.index == index) return &r;
+    return nullptr;
+}
+
+// The player, one of each kind, and all who must not come through.
+static const int SHOWN = 6;
+static void add_people() {
+    *own_index = ME;
+    add(ME, "Myself", 0xD);
+    characters[ME].PetTargetIndex = 1800;
+    characters[ME].Distance = 0;
+    add(1, "Goblin Bounty Hunter").Movement.LocalPosition = {-1.5f, -8.25f, 2.5f};
+    add(2, "Shopkeeper", 2);
+    add(1025, "Friend", 0xD);
+    add(1026, "Stranger", 1);
+    add(1027, "Ally", 9);
+    add(2303, "Trust", 0xE);
+
+    add(20, "hidden by the server").Render.Flags0 |= 0x4000;
+    add(21, "too far").Distance = 2500;
+    add(22, "");
+    memset(add(23, "").Name, 'x', 28);
+    table[24] = nullptr;
+    add(25, "no model").ActorPointer = 0;
+    add(26, "model hidden 1"), actors[26][0xB2] = 0x80;
+    add(27, "model hidden 2"), actors[27][0xB3] = 1;
+    add(28, "a door").Type = 3;
+    add(29, "dead").Status = 3;
+    add(30, "Invisible", 1).Render.Flags2 |= 0x40;
+    add(31, "no target").Render.Flags2 |= 0x10;
+    add(32, "out of date").Render.Flags1 |= 0x1000;
+    add(33, "name hidden").Render.Flags4 |= 0x80;
+    add(34, "not in the world").Render.Flags0 = 0;
+    add(35, "monstrosity", 1).MonstrosityFlag = 1;
+    add(36, "nowhere").Movement.LocalPosition.Y = NAN;
+    add(37, "a thing").Look.Hair = 0x32;
+    add(38, "not ready", 0);
+    add(39, "no number").ServerId = 0;
+    add(1800, "own pet", 0x102);
+}
+static void clear_people() { std::fill(table, table + 0x900, nullptr), *own_index = 0, *target_object = nullptr; }
+
+static void test_people() {
+    CHECK(next_list().empty(), "nobody is in the world yet: no dots");
+    add_people();
+    next_list(), next_list(), next_list();
+    auto all = next_list();
+    for (auto& r : all) if (r.index > 2 && r.index < 1025 || r.index == 1800) printf("      %d %.24s\n", r.index, r.name);
+    CHECK(all.size() == SHOWN && list.zone == state.zone, "%zu characters show, of %d", all.size(), SHOWN);
+    const Row* g = find(all, 1);
+    CHECK(g && !strcmp(g->name, "Goblin Bounty Hunter") && g->kind == 2 && g->group == 0 && g->east == -1.5f && g->north == 2.5f && g->height == 8.25f && g->map == 1,
+          "name, kind, place and map of a monster");
+    auto is = [&](int index, int kind, int group) { const Row* r = find(all, index); return r && r->kind == kind && r->group == group; };
+    CHECK(is(2, 1, 0) && is(1025, 0, 1) && is(1026, 0, 0) && is(1027, 0, 2) && is(2303, 1, 1), "an NPC, a party member, a stranger, one of the alliance, a trust");
+
+    launcher->chat.clear();
+    launcher->command("who");
+    frame(), frame(), frame();
+    const size_t lines = launcher->chat.size();
+    CHECK(lines == SHOWN + 1 && launcher->said("1 monster none") && lines <= 12, "\"rmap who\" lists them in %zu lines", lines);
+
+    // Up to another floor: they are there at once, on no map until the game has said for two lists which one it is.
+    characters[1].Movement.LocalPosition.Z = -120;
+    all = next_list();
+    g = find(all, 1);
+    CHECK(g && g->height == 120 && g->map == -1, "somebody goes up: %g, map %d", g ? g->height : 0, g ? g->map : 0);
+    next_list();
+    all = next_list();
+    g = find(all, 1);
+    CHECK(g && g->map == 9, "and two lists later on the other map");
+    set_map(1);
+    frame();
+    const Maps& maps = *set_map(1);
+    const int calls = maps.calls;
+    int frames = 0;
+    for (; frames < 60; ++frames) frame();
+    CHECK(maps.calls - calls == (launcher == Ashita_::self ? frames : 0), "nobody moves: the game is asked for no map but the player's");
+
+    table[1] = nullptr;
+    CHECK(!find(next_list(), 1), "somebody goes away");
+    characters[2].Render.Flags0 |= 0x4000;
+    CHECK(!find(next_list(), 2), "the server hides somebody");
+
+    state.visible = false;
+    frame(), frame(), frame();
+    CHECK(crowd().empty(), "nobody is left in a cutscene");
+    state.visible = true;
+    CHECK(next_list().size() == SHOWN - 2, "and they come back");
+    // Zoning: the player is in no zone, and then in another one with other people.
+    state.visible = false;
+    frame();
+    clear_people();
+    frame(), frame();
+    CHECK(crowd().empty(), "nobody is left between two zones");
+    state.zone = 100, state.visible = true;
+    *own_index = ME, add(ME, "Myself", 0xD), add(5, "Newcomer");
+    all = next_list();
+    if (all.empty()) all = next_list(); // the first of a zone
+    CHECK(all.size() == 1 && find(all, 5) && list.zone == 100, "the next zone has its own: %zu, zone %u", all.size(), list.zone);
+    // A zone change that no frame saw.
+    state.zone = 101;
+    bool clean = true;
+    for (int i = 0; i < 4; ++i) frame(), crowd(), clean &= list.zone == 100 || list.count == 0;
+    CHECK(clean && list.zone == 101, "nobody comes along to another zone");
+    characters[ME].ActorPointer = 0;
+    frame(), frame();
+    CHECK(crowd().empty(), "the player is not in the world: no dots");
+    clear_people();
+    state = {};
+    state.facing = -3.14159265f / 2;
+    frame();
+}
+
+static int target_seen() {
+    float s[11];
+    frame(), frame();
+    snapshot(s);
+    return int(s[10]);
+}
+static void test_target() {
+    CHECK(target_seen() == -1, "no target object: no target");
+    add_people();
+    target = {};
+    *target_object = &target;
+    CHECK(target_seen() == -1, "no target");
+    target.Targets[0].Index = 2;
+    CHECK(target_seen() == -1, "one that the game does not show as target");
+    target.Targets[0].IsActive = 1;
+    CHECK(target_seen() == 2, "a target");
+    target.Targets[1] = target.Targets[0], target.Targets[0].Index = 1025, target.IsSubTargetActive = 1;
+    CHECK(target_seen() == 2, "it stays while a sub target is chosen");
+    target.Targets[0].IsActive = 0;
+    CHECK(target_seen() == 2, "also when that is not there");
+    target.IsSubTargetActive = 0, target.Targets[0].IsActive = 1, target.Targets[0].Index = 0x900;
+    CHECK(target_seen() == -1, "an index beyond the table is none");
+    target.Targets[0].Index = 2;
+    state.visible = false;
+    CHECK(target_seen() == -1, "none in a cutscene");
+    state.visible = true;
+    clear_people();
+    frame();
+}
+
+static double seconds() {
+    LARGE_INTEGER per_second, now;
+    QueryPerformanceFrequency(&per_second), QueryPerformanceCounter(&now);
+    return double(now.QuadPart) / per_second.QuadPart;
+}
+
+// 200 characters, all of them walking, and a game that takes 5 microseconds for each map.
+static void test_a_full_town() {
+    add_people();
+    for (int i = 0; i < 200 - SHOWN; ++i) add(1100 + i, "Somebody", 1);
+    set_map(1)->slow = true;
+    next_list(), next_list();
+    CHECK(crowd().size() == 200, "a town with %zu characters", crowd().size());
+    const UINT before = allocations(), first = list.number;
+    const double start = seconds();
+    for (int i = 0; i < 300; ++i) {
+        for (int n = 1100; n < 1300; ++n) characters[n].Movement.LocalPosition.X += 0.1f;
+        frame(), Sleep(10);
+    }
+    const double time = seconds() - start;
+    crowd();
+    CHECK(allocations() == before, "300 frames with it allocate nothing: %u", allocations() - before);
+    const double lists = (list.number - first) / time;
+    CHECK(lists > 3.5 && lists <= 5, "%.1f lists a second at %.0f frames a second", lists, 300 / time);
+    set_map(1)->slow = false;
+    launcher->chat.clear();
+    launcher->command("stats");
+    frame(), frame();
+    for (auto& line : launcher->chat) if (line.find("characters") != std::string::npos) printf("      %s\n", line.c_str());
+    launcher->chat.clear();
+    clear_people();
+    frame();
 }
 
 static void hold(Key k, bool down) {
@@ -829,7 +1066,7 @@ static void test_pads(Ashita_& a) {
 // Everything is where it belongs, in the first frame already: the full map over the interface but under a menu, the minimap under
 // both or, on `top`, over both.
 static bool layered(bool top) {
-    float s[10];
+    float s[11];
     const bool one = whole_frames(1);
     snapshot(s);
     const bool under = at(450, 450) != WORLD ? s[7] == 1 : !top;
@@ -848,7 +1085,7 @@ static void test_full_map() {
     launcher->command("full");
     CHECK(whole_frames(3) && soon(full_there) && whole_frames(1) && !menu_over_map(), "the full map lies over the interface");
     state.menu_open = true;
-    float s[10];
+    float s[11];
     CHECK(whole_frames(4) && !full_there() && menu_over_map() && (snapshot(s), s[7] == 1), "it leaves for a menu");
     state.menu_open = false;
     CHECK(whole_frames(4) && full_there() && !menu_over_map() && (snapshot(s), s[7] == 0), "and comes back after it");
@@ -1040,6 +1277,28 @@ static LRESULT __stdcall window_procedure(HWND w, UINT message, WPARAM a, LPARAM
     return DefWindowProcA(w, message, a, b);
 }
 
+static void finish() {
+    printf("%d failures\n", failures);
+    fflush(stdout);
+    TerminateProcess(GetCurrentProcess(), failures != 0); // as the game: no unloading of what is pinned
+}
+
+// A version of the game that has its characters elsewhere, or a table of another length.
+static void test_unknown_game() {
+    add_people();
+    bool never = true;
+    const bool comes = map_comes();
+    for (int i = 0; i < 100; ++i) frame(), never &= crowd().empty();
+    CHECK(comes && never, "a game that the map does not know: no dots, and the map works");
+    float s[11];
+    snapshot(s);
+    CHECK(s[10] == -1, "and no target");
+    int lines = 0;
+    for (auto& line : launcher->chat) lines += line.find("no dots") != std::string::npos;
+    CHECK(lines == 1, "chat says it once: %d", lines);
+    finish();
+}
+
 int main(int argc, char** argv) {
     WNDCLASSA wc{};
     wc.lpfnWndProc = window_procedure;
@@ -1061,9 +1320,10 @@ int main(int argc, char** argv) {
     make_front();
     front_table[20] = (void*)create_texture;
     make(true);
-    HMODULE game = LoadLibraryA("FFXiMain.dll");
-    auto set_device = (void (*)(void*))GetProcAddress(game, "set_device");
-    ((void* (*)(int))GetProcAddress(game, "set_map"))(1);
+    auto set_device = in_game<void (*)(void*)>("set_device");
+    set_map(1);
+    const bool unknown = argc > 2 && !strcmp(argv[2], "unknown");
+    if (unknown) in_game<void (*)()>("change_game")();
 
     const bool windower = argc > 1 && !strcmp(argv[1], "windower");
     if (windower) {
@@ -1079,11 +1339,15 @@ int main(int argc, char** argv) {
         load();
     }
 
+    if (unknown) test_unknown_game();
     test_picture();
     test_state();
     test_mouse();
     test_quiet_frames();
     test_commands();
+    test_people();
+    test_target();
+    test_a_full_town();
     if (windower) test_binds(*(Windower*)launcher);
     else test_keys(*Ashita_::self), test_pads(*Ashita_::self);
     test_full_map();
@@ -1097,9 +1361,7 @@ int main(int argc, char** argv) {
     launcher->chat.clear();
     launcher->command("stats");
     frame(), frame();
-    CHECK(launcher->chat.size() == 2, "stats");
+    CHECK(launcher->chat.size() == 3, "stats");
     for (auto& line : launcher->chat) printf("      %s\n", line.c_str());
-    printf("%d failures\n", failures);
-    fflush(stdout);
-    TerminateProcess(GetCurrentProcess(), failures != 0); // as the game: no unloading of what is pinned
+    finish();
 }

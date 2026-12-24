@@ -109,26 +109,48 @@ impl Layout {
     /// Where the north marker goes: on the rim, and where a button or the position is in its way, farther in along the same
     /// line. So it is always seen, always in the right direction, and it slides around them as the map turns.
     pub fn north_spot(&self, angle: f32) -> [f32; 2] {
-        let [cx, cy] = self.view.middle();
-        let [x, y] = self.spot(skin::Place::Rim(angle), [self.north; 2]);
-        let (rim, (dx, dy)) = ((x - cx).hypot(y - cy), (angle.sin(), -angle.cos()));
-        let away = self.north / 2.0 + 2.0 * self.scale;
-        let mut far = rim;
+        let ([cx, cy], [x, y]) = (self.view.middle(), self.spot(skin::Place::Rim(angle), [self.north; 2]));
+        self.free_spot(angle, (x - cx).hypot(y - cy), self.north, None)
+    }
+
+    /// Where the mark goes of somebody who is farther away that way: just inside the rim, clear of all that sits on it.
+    pub fn edge_spot(&self, angle: f32, size: f32, north: [f32; 2]) -> [f32; 2] {
+        let (x, y) = (angle.sin().abs(), angle.cos().abs());
+        let half = self.view.w / 2.0 - size / 2.0 - 3.0 * self.scale;
+        let far = if self.shape == Shape::Circle { half } else { (half / x).min(half / y) };
+        self.free_spot(angle, far, size, Some(north))
+    }
+
+    /// Whether something with this half shows whole at a place of the screen.
+    pub fn holds(&self, at: [f32; 2], half: f32) -> bool {
+        let ([cx, cy], room) = (self.view.middle(), self.view.w / 2.0 - half);
+        let [x, y] = [at[0] - cx, at[1] - cy];
+        if self.shape == Shape::Circle { x.hypot(y) <= room } else { x.abs().max(y.abs()) <= room }
+    }
+
+    /// The place this far from the middle, or as far as something of this size gets that way before anything is in its way.
+    fn free_spot(&self, angle: f32, most: f32, size: f32, north: Option<[f32; 2]>) -> [f32; 2] {
+        let ([cx, cy], (dx, dy)) = (self.view.middle(), (angle.sin(), -angle.cos()));
+        let away = size / 2.0 + 2.0 * self.scale;
+        let mut far = most;
         let mut keep_off = |middle: [f32; 2], half: [f32; 2], round: f32| {
-            // The marker is as good as a point when what is in its way is larger by the marker's half: here a box with round
-            // corners. The line from the middle reaches it where it first comes this near.
+            // It is as good as a point when what is in its way is larger by its half: here a box with round corners. The line
+            // from the middle reaches it where it first comes this near.
             let near = |r: f32| {
                 let x = ((dx * r + cx - middle[0]).abs() - (half[0] - round)).max(0.0);
                 let y = ((dy * r + cy - middle[1]).abs() - (half[1] - round)).max(0.0);
                 x.hypot(y) < round + away
             };
             // In steps of a pixel, from the middle out, up to the rim.
-            if let Some(r) = (0..=rim as u32).map(|r| r as f32).find(|r| near(*r)) {
+            if let Some(r) = (0..=most as u32).map(|r| r as f32).find(|r| near(*r)) {
                 far = far.min(r);
             }
         };
         for (_, middle) in &self.buttons {
             keep_off(*middle, [self.button / 2.0; 2], self.button / 2.0);
+        }
+        if let Some(middle) = north {
+            keep_off(middle, [self.north / 2.0; 2], self.north / 2.0);
         }
         if let Some(middle) = self.position {
             let half = [self.pill / 2.0, self.pill * PILL_HEIGHT / 2.0];
@@ -141,11 +163,11 @@ impl Layout {
         Area { middle: self.view.middle(), half: [self.view.w / 2.0; 2], round: self.shape == Shape::Circle }
     }
 
-    pub fn art(&self, skin: &Skin, version: u32) -> ArtRequest {
+    pub fn art(&self, skin: &Skin, version: u32, marks: &[String]) -> ArtRequest {
         ArtRequest {
             version,
             css: skin.css(),
-            items: sheet::items(skin, self.scale),
+            items: sheet::items(skin, self.scale, marks),
             mask: self.document(self.mask, &self.outline(1.0, r##"fill="#fff""##)),
             frame: self.document(self.frame, &self.rim()),
         }

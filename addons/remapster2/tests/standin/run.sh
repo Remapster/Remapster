@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # run.sh <DLL built with the feature standin> <work folder>: builds the stand-in game and runs the DLL in it, once for each
-# launcher. Called by tools/build.sh, which says what it needs.
+# launcher, and once more with a game that has its characters elsewhere. Called by tools/build.sh, which says what it needs.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 dll="$1" work="$2"
@@ -29,10 +29,11 @@ export WINEPREFIX="${STANDIN_WINEPREFIX:-$work/wineprefix}" WINEDEBUG=-all LIBGL
 export WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d;winedbg.exe=d"
 cd "$work/run"
 failed=0
-for launcher in windower ashita; do
-  echo "== $launcher"
-  timeout 120 xvfb-run -a -s '-screen 0 1280x1024x24' wine standin.exe "$launcher" 2>"$work/$launcher.err" || {
-    echo "== $launcher: exit $?, see $work/$launcher.err"
+for run in windower ashita "windower unknown" "ashita unknown"; do
+  read -ra arguments <<<"$run"
+  echo "== $run"
+  timeout 120 xvfb-run -a -s '-screen 0 1280x1024x24' wine standin.exe "${arguments[@]}" 2>"$work/${run/ /-}.err" || {
+    echo "== $run: exit $?, see $work/${run/ /-}.err"
     failed=1
   }
 done
