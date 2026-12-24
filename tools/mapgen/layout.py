@@ -34,6 +34,7 @@ XLINK = 'http://www.w3.org/1999/xlink'
 STYLE_ID = 'rm-tokens'
 DRAWING_LAYERS = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'slopes', 'doors', 'decorations']
 DECOR_LAYERS = ['water', 'stairs', 'landmarks', 'decorations']
+TREES = ('canopy', 'tree', 'conifer', 'palm')           # what a wood can be of (L-07)
 DECOR_ALWAYS = ('landmarks', 'decorations')
 # The map draws no door symbols (2026-12-19): pieces on this layer are read into their own group, which compose skips
 # and names in compose.json, never drawn as decorations. Stairs are the decorator's again since 2026-12-23 (F-08).
@@ -338,6 +339,8 @@ def _decor_layer(el, wrong):
         wrong(f'each element in an area names its layer, data-layer="{"|".join(DECOR_LAYERS)}"',
               (el.get('id') or f'<{local(el)}>') + (f' ({layer})' if layer else ''))
         return 'decorations'
+    if 'rm-s-wood' in (el.get('class') or '').split() and (el.get('data-tree') not in TREES or layer != 'decorations'):
+        wrong(f'the outline of a wood is on decorations and names its kind of tree, data-tree="{"|".join(TREES)}"', el.get('id') or f'<{local(el)}>')
     return layer
 
 
