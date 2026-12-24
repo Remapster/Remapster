@@ -6,12 +6,13 @@ import os
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 from lxml import etree
 from PIL import Image
 
-from tools.mapgen import addon, compose, frame, sandbox, vectors as V, ximap_repo
+from tools.mapgen import addon, cli, compose, frame, sandbox, vectors as V, ximap_repo
 from tools.mapgen.tests.test_compose import HAVE_RSVG, HEAD, REPO, TempRepo, by_id, decor, parse, street
 from tools.mapgen.tests.test_ximap import load
 
@@ -118,6 +119,37 @@ class AddonTests(unittest.TestCase):
                              (lambda root: next(root.iter('{*}mapgen')).attrib.pop('vectors'), 'compose the map again')):
             with self.assertRaisesRegex(SystemExit, says):
                 addon.build(self.changed(change))
+
+    def composed(self, art=''):
+        """What compose reports of a map whose last map.svg had `art` in walls.art: (compose.json's row, the line of a run)."""
+        with TempRepo() as repo:
+            b = repo.bundle(DRAWING, {0: street(lambda x, y: (x - 20) / 20)}, theme='field')
+            ok, line = cli.final_compose(b)
+            if art:
+                path = os.path.join(b.zone, 'map.svg')
+                root = parse(path)
+                by_id(root, 'walls.art').append(etree.fromstring(art.replace(' ', f' xmlns="{SVG[1:-1]}" ', 1)))
+                etree.ElementTree(root).write(path)
+                ok, line = cli.final_compose(b)
+                self.assertEqual(len(by_id(parse(path), 'walls.art')), 1)      # map.svg is there to look at
+            self.assertTrue(ok)
+            self.assertFalse(os.path.exists(os.path.join(repo.root, 'build', 'addon')))
+            return b.read_json('compose', 'compose.json')['addon_problem'], line
+
+    def test_compose_reports_what_the_addon_could_not_draw(self):
+        problem, line = self.composed('<image width="5" height="5" href="data:image/png;base64,AAAA"/>')
+        self.assertIn('a picture is left in walls.art', problem)
+        self.assertIn(f'warning: the addon could not draw the map: {problem}', line)
+
+    def test_compose_reports_nothing_of_a_good_map(self):
+        problem, line = self.composed()
+        self.assertIsNone(problem)
+        self.assertNotIn('warning', line)
+
+    def test_a_crash_of_the_check_is_reported_and_fails_nothing(self):
+        with mock.patch('tools.mapgen.addon.build', side_effect=ValueError('odd')):
+            problem, line = self.composed()
+        self.assertIn('compose-addon crashed: ValueError: odd', problem)
 
     def test_one_bad_map_does_not_keep_the_others_from_being_made(self):
         old = self.changed(lambda root: next(root.iter('{*}mapgen')).attrib.pop('vectors'))

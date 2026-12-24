@@ -28,8 +28,8 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
 What goes in as a picture, a mask or a blur goes in a second time as plain shapes, hidden, for the addon (vectors.py, SPEC 41);
 not in a preview.
 
-compose.json reports, besides the counts, the layer contract ids map.svg lacks (`contract_missing`): a report row,
-never a failure.
+compose.json reports, besides the counts, the layer contract ids map.svg lacks (`contract_missing`) and why the addon could
+not draw the map (`addon_problem`, SPEC 41): report rows, never a failure.
 
 Then, from the previous map.svg: every `.art` subtree, unknown top-level layers, `<defs>` children not named `rm-*`
 and Inkscape's namedview are copied through, and the hide hook (`hidden` in zones/<zone>/<id>/settings.json) sets
@@ -2626,6 +2626,18 @@ def contract_missing(root, bundle, levels, repo='.'):
     return [i for i in gen_ids(need, repo) if i not in ids]
 
 
+def addon_problem(svg_path):
+    """A report row, never a failure (no role can fix it): why `mg compose-addon` could not make the addon's files from the
+    map.svg just written (addon.build), a crash of it included, or None."""
+    from . import addon
+    try:
+        addon.build(svg_path)
+    except SystemExit as e:
+        return str(e)
+    except Exception as e:                        # map.svg is written and good without it
+        return f'{svg_path}: compose-addon crashed: {type(e).__name__}: {e}'
+
+
 def render_png(svg_path, png_path, size):
     subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size), svg_path, '-o', png_path], check=True)
 
@@ -2957,7 +2969,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         out = svg_path
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()),
             'decor_skipped': decor_skipped, 'copied': copied, 'hidden_missing': missing,
-            'contract_missing': contract, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
+            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'tone': tone_info, 'labels': len(labels), 'levels': levels,
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,

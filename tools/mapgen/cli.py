@@ -187,6 +187,12 @@ def pending_lines(bundle):
             for role, files in notes.pending(bundle).items()]
 
 
+def addon_line(bundle):
+    """What compose found that the addon could not draw, as a line under compose's own; '' for a good map."""
+    problem = bundle.read_json('compose', 'compose.json')['addon_problem']
+    return f'\n  warning: the addon could not draw the map: {problem}' if problem else ''
+
+
 def final_compose(bundle):
     """`mapgen compose <map>`: map.svg from the map's files, recorded for the review loop; a failure is recorded, and
     the roles it sends round again (review.fail, SPEC 22.7). Returns (ok, line)."""
@@ -204,7 +210,7 @@ def final_compose(bundle):
     if r:
         review.passed(bundle, 'compose')
         review.step_done(bundle, 'compose')
-    return True, f'{bundle.map}: {r or "no drawing.svg, nothing composed"}'
+    return True, f'{bundle.map}: {r + addon_line(bundle) if r else "no drawing.svg, nothing composed"}'
 
 
 def findings_main(a, p):
@@ -715,7 +721,7 @@ def main(argv=None):
                     print(f'{m}: compose failed, recorded as {f["id"]}')
                     print_next(Bundle(m))
                 raise
-            print(f'{m}: {r or "no drawing.svg, nothing composed"}')
+            print(f'{m}: {r or "no drawing.svg, nothing composed"}' + (addon_line(Bundle(m)) if r and not a.preview else ''))
             if r:                                 # tone points pushed apart (tone.py): said, never refused
                 info = Bundle(m).read_json('compose', 'preview.json' if a.preview else 'compose.json')
                 print(''.join(f'  {x}\n' for x in info['tone_notes']), end='')
