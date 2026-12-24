@@ -338,7 +338,8 @@ fn a_file_that_cannot_be_read_is_never_written_over() {
     let (_, said) = run.go();
     assert!(said.len() == 1 && said[0].contains("settings/Tester.toml") && said[0].contains("cannot read"), "{said:?}");
     run.keep(0, |k| k.own.locked = Some(false));
-    assert_eq!(run.go().1, [""; 0]);
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("lost when the game ends"), "{said:?}");
     lock(OWN, 0o644);
     run.takes(&["right again"]);
     assert_eq!(run.own.size, Some(333.0));
@@ -390,6 +391,97 @@ fn what_somebody_saves_meanwhile_counts() {
     assert!(here.read(OWN).unwrap().contains("224"));
 }
 
+/// "Use for all characters" moves everything from one file to the other, so half of it would lose the rest.
+#[test]
+fn a_share_counts_as_a_whole_or_not_at_all() {
+    let here = Here::new("share");
+    // Somebody saves a file after the share, or before it and the core did not know.
+    for (file, before) in [(SHARED, false), (OWN, false), (SHARED, true), (OWN, true)] {
+        let _ = fs::remove_file(here.0.join(SHARED));
+        here.write(OWN, "[minimap]\nsize = 333\n");
+        let mut run = here.start();
+        run.go();
+        let read = run.now().read;
+        let share = |k: &mut Keep| {
+            (k.shared, k.read) = (k.own.clone(), read);
+            k.own = Settings::default();
+        };
+        let edit = if file == OWN { "[minimap]\nsize = 334\n" } else { "[minimap]\nfades = true\n" };
+        if before {
+            here.write(file, edit);
+            run.go();
+            run.keep(0, share);
+        } else {
+            run.worker.look_every(Duration::from_secs(100));
+            run.keep(0, share);
+            while run.worker.step(&run.wanted, &mut Vec::new).is_some() {}
+            here.write(file, edit);
+            run.worker.look_every(Duration::ZERO);
+        }
+        run.go();
+        run.worker.finish(&run.wanted);
+        assert!(here.read(OWN).is_some_and(|t| t.contains("size = 33")), "{file} {before}");
+        assert_eq!(run.own.size, Some(if file == OWN { 334.0 } else { 333.0 }), "{file} {before}");
+        assert_eq!(run.shared.fades, (file == SHARED).then_some(true), "{file} {before}");
+    }
+}
+
+/// The settings of this character go only when those for all are written.
+#[test]
+fn a_share_that_cannot_be_written_leaves_the_own_file() {
+    let here = Here::new("share-fails");
+    here.write(OWN, "[minimap]\nsize = 333\n");
+    fs::create_dir(here.0.join("settings/default.new")).unwrap();
+    let mut run = here.start();
+    run.go();
+    run.keep(0, |k| {
+        k.shared = k.own.clone();
+        k.own = Settings::default();
+    });
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("cannot write settings/default.toml"), "{said:?}");
+    assert!(here.read(OWN).unwrap().contains("333"));
+    fs::remove_dir(here.0.join("settings/default.new")).unwrap();
+    run.go();
+    assert!(here.read(OWN).is_none() && here.read(SHARED).unwrap().contains("333"));
+}
+
+/// A file with a mistake is copied before it is written over, and only when it is.
+#[test]
+fn a_write_that_fails_leaves_nothing_behind() {
+    let here = Here::new("copies");
+    here.write(OWN, "sise = 3\n");
+    let mut run = here.start();
+    run.go();
+    // A folder in the place of the new file.
+    fs::create_dir(here.0.join("settings/Tester.new")).unwrap();
+    run.keep(0, |k| k.own.size = Some(200.0));
+    for _ in 0..3 {
+        run.go();
+    }
+    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 2);
+    fs::remove_dir(here.0.join("settings/Tester.new")).unwrap();
+    run.go();
+    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 2);
+    assert!(here.read("settings/Tester with mistakes.toml").unwrap().contains("sise"));
+}
+
+#[test]
+fn a_font_that_is_damaged_leaves_the_last_good_one() {
+    let here = Here::new("font");
+    here.change(SKIN, "font = \"Crimson Pro\"", "font = \"Uncial Antiqua\"");
+    let mut run = here.start();
+    run.go();
+    let font = here.0.join("data/skins/paper/fonts/UncialAntiqua-Regular.ttf");
+    let whole = fs::read(&font).unwrap();
+    fs::write(&font, &whole[..200]).unwrap();
+    run.refuses(&["UncialAntiqua-Regular.ttf", "no font"]);
+    here.change(SKIN, "buttons = 30", "buttons = 43");
+    run.takes(&[]);
+    fs::write(&font, whole).unwrap();
+    run.takes(&["right again"]);
+}
+
 #[test]
 fn every_reset_keeps_its_own_copy() {
     let here = Here::new("resets");
@@ -428,6 +520,10 @@ fn chat_gets_no_endless_and_no_repeated_lines() {
     );
     let (_, said) = run.go();
     assert!(said.len() == 1 && said[0].contains("line 2") && said[0].contains("Take out"), "{said:?}");
+    let entity = format!("<!DOCTYPE svg [\n<!ENTITY a 'b'>\n]>{}\u{e4}<path>", "a".repeat(3950));
+    here.write("data/skins/paper/icons/arrow.svg", &entity);
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("line 1") && said[0].contains("to the next ]>"), "{said:?}");
     // Too long to be a layout, and as long as one can be, with nothing right in it.
     let many: String = (0..30_000).map(|n| format!("k{n} = 1\n")).collect();
     here.write(LAYOUT, &many);

@@ -5,7 +5,10 @@
 //! to go on with, so what is right in it counts. A mistake is told when two looks in a row find the same file, as a program may
 //! still be writing it at the first.
 use crate::{guarded, pack, svg};
-use resvg::usvg::{FontdbResolver, fontdb::Database};
+use resvg::usvg::{
+    FontdbResolver,
+    fontdb::{Database, Source},
+};
 use rm_core::{
     places::Places,
     read::Mistake,
@@ -78,6 +81,8 @@ pub struct Files {
     names: [Arc<[Name]>; 2],
     pub icons: Icons,
     pub fonts: FontdbResolver,
+    /// The last good contents of each font.
+    good_fonts: BTreeMap<PathBuf, Arc<Vec<u8>>>,
     /// The families of the fonts.
     families: Vec<String>,
     pictures: u32,
@@ -93,6 +98,8 @@ pub struct Files {
     read: [u32; 2],
     /// The player's last change that is not written yet.
     changed: Option<Instant>,
+    /// It is one of the settings of all characters, and maybe of both.
+    shares: bool,
     /// Texts that cannot be written were told once.
     cannot_write: bool,
     out: VecDeque<Done>,
@@ -116,6 +123,7 @@ impl Files {
             names: Default::default(),
             icons: Icons::default(),
             fonts: FontdbResolver::default(),
+            good_fonts: BTreeMap::new(),
             families: Vec::new(),
             pictures: 0,
             seen: Stamps::new(),
@@ -125,6 +133,7 @@ impl Files {
             kept: [0; 2],
             read: [0; 2],
             changed: None,
+            shares: false,
             cannot_write: false,
             out: VecDeque::new(),
         }
@@ -202,30 +211,28 @@ impl Files {
                 self.save();
             }
             self.kept = [keep.version, keep.resets];
-            // A file that was changed since then wins, and the core hears of it.
-            let mut counts = [keep.read[0] == self.read[0], mine && keep.read[1] == self.read[1]];
-            let mut back = [false; 2];
-            if reset {
-                let paths = [(keep.shared != self.shared).then(|| self.shared_path()), self.path_of(self.me)];
-                for (n, path) in paths.into_iter().enumerate() {
-                    if counts[n] && !self.put_aside(path) {
-                        (counts[n], back[n]) = (false, true);
-                    }
-                }
+            // Both or none, as "use for all characters" moves what is in one to the other. A file that was changed since then
+            // wins, and the core hears of it.
+            let mut counts = keep.read[0] == self.read[0] && (!mine || keep.read[1] == self.read[1]);
+            if reset && counts {
+                let shared = (keep.shared != self.shared).then(|| self.shared_path());
+                let own = self.path_of(self.me).filter(|_| mine);
+                counts = self.put_aside(own) && self.put_aside(shared);
             }
-            if counts[0] {
+            if counts {
+                self.shares |= keep.shared != self.shared;
                 self.shared = keep.shared.clone();
-            }
-            if counts[1] {
-                self.own = keep.own.clone();
-            } else if !mine && let Some(path) = self.path_of(keep.who) {
-                // Somebody else plays by now.
-                self.write(&path, &keep.own);
+                if mine {
+                    self.own = keep.own.clone();
+                } else if let Some(path) = self.path_of(keep.who) {
+                    // Somebody else plays by now.
+                    self.write(&path, &keep.own);
+                }
             }
             self.changed = Some(Instant::now());
             self.choose();
-            if back != [false; 2] {
-                self.tell(back[0], back[1]);
+            if !counts {
+                self.tell(true, mine);
             }
         }
         if wanted.me != self.me && !wanted.me.is_empty() {
@@ -376,7 +383,15 @@ impl Files {
             new[1] = read != self.own;
             self.own = read;
             // Whoever wrote the file meant it, whatever the player did in the last second.
-            self.changed.take_if(|_| new[1]);
+            self.changed.take_if(|_| new[1] && !self.shares);
+        }
+        if self.changed.is_some() && self.shares && (new[0] || new[1]) {
+            // Half of that would lose what was to move from one file to the other, so both are as they are written.
+            self.shared = self.read_settings(&shared_path, Some(self.shared.clone()));
+            if let Some(path) = self.path_of(self.me) {
+                self.own = self.read_settings(&path, Some(self.own.clone()));
+            }
+            (new[0], new[1], self.changed, self.shares) = (true, true, None, false);
         }
         if names {
             let all = self.list_names();
@@ -603,23 +618,36 @@ impl Files {
 
     /// `gone`: a font is not there any more. Says whether there are other fonts now.
     fn load_fonts(&mut self, files: &[PathBuf], now: &Stamps, gone: bool) -> bool {
-        let (mut fonts, mut new, start) = (Database::new(), gone, self.skin.is_none());
+        let (mut new, start) = (gone, self.skin.is_none());
+        self.good_fonts.retain(|path, _| files.contains(path));
         for path in files {
-            let before = fonts.len();
-            match read(path) {
-                Ok(data) => fonts.load_font_data(data),
+            if !self.is_new(path, now) {
+                continue;
+            }
+            let data = match read(path) {
+                Ok(data) => Arc::new(data),
                 Err(e) => {
                     self.unreadable(path, now, &e, start);
                     continue;
                 }
-            }
-            new |= self.seen.insert(path.clone(), now[path]) != Some(now[path]);
+            };
+            self.seen.insert(path.clone(), now[path]);
+            let good = !Database::new().load_font_source(Source::Binary(data.clone())).is_empty();
             let bad = || Mistake { line: 1, says: "This is no font that the map can read.".into() };
-            let mistakes: Vec<_> = (fonts.len() == before).then(bad).into_iter().collect();
+            let mistakes: Vec<_> = (!good).then(bad).into_iter().collect();
             self.judge(path, now, &mistakes, start);
+            // Until it is right again, the font is as it was.
+            if good {
+                self.good_fonts.insert(path.clone(), data);
+                new = true;
+            }
         }
         if !new {
             return false;
+        }
+        let mut fonts = Database::new();
+        for data in self.good_fonts.values() {
+            fonts.load_font_source(Source::Binary(data.clone()));
         }
         let mut families: Vec<_> =
             fonts.faces().flat_map(|f| f.families.iter().map(|(name, _)| name.clone())).collect();
@@ -646,6 +674,7 @@ impl Files {
                 return before.unwrap_or_default();
             }
         };
+        self.cannot_write = false; // whatever comes now is to be told
         let mut read = Settings::default();
         let mistakes = read.read(&text);
         if self.judge(path, &Stamps::new(), &mistakes, before.is_none()) { read } else { before.unwrap_or_default() }
@@ -665,10 +694,12 @@ impl Files {
         if self.changed.take().is_none() {
             return;
         }
-        let mut done = own.is_none_or(|path| self.write(&path, &self.own.clone()));
-        done &= self.write(&shared, &self.shared.clone());
+        // What moves to the settings of all characters has to be there before it goes from those of this one.
+        let done = (!self.shares || self.write(&shared, &self.shared.clone()))
+            && own.is_none_or(|path| self.write(&path, &self.own.clone()));
         // Again in a moment.
         self.changed = (!done).then(Instant::now);
+        self.shares &= !done;
     }
 
     /// False when it is still to be written.
@@ -680,10 +711,10 @@ impl Files {
             Ok(old) => Some(old),
             Err(e) if e.kind() == io::ErrorKind::NotFound => None,
             // Never over something that nobody has read.
-            Err(_) => return false,
+            Err(e) => return self.not_written(path, &e.to_string()),
         };
         if self.unread.contains(path) {
-            return false;
+            return self.not_written(path, "it could not be read before");
         }
         // One that says the same may have comments in it that somebody wrote.
         let same = |old: &String| {
@@ -694,11 +725,10 @@ impl Files {
             return true;
         }
         let copy = beside(path, " with mistakes");
+        let wrong = self.wrong.contains_key(path);
         let write = || -> io::Result<()> {
-            if self.wrong.contains_key(path) {
-                fs::copy(path, &copy)?;
-            }
-            let Some(text) = settings.write() else { return fs::remove_file(path) };
+            let keep = || if wrong { fs::copy(path, &copy).map(|_| ()) } else { Ok(()) };
+            let Some(text) = settings.write() else { return keep().and_then(|()| fs::remove_file(path)) };
             fs::create_dir_all(&self.settings)?;
             // Another file first, so that there is always a whole one, whatever happens to the game.
             let new = path.with_extension("new");
@@ -706,17 +736,14 @@ impl Files {
             file.write_all(text.as_bytes())?;
             file.sync_all()?;
             drop(file);
+            keep()?;
             fs::rename(&new, path)
         };
-        let result = write();
-        if let Err(e) = result {
-            if !std::mem::replace(&mut self.cannot_write, true) {
-                self.say(format!(
-                    "The map cannot write {}: {e}. What you change is lost when the game ends.",
-                    self.shown(path)
-                ));
+        if let Err(e) = write() {
+            if wrong {
+                _ = fs::remove_file(&copy); // the next try makes another one
             }
-            return false;
+            return self.not_written(path, &e.to_string());
         }
         self.cannot_write = false;
         if self.wrong.remove(path).is_some() {
@@ -726,6 +753,17 @@ impl Files {
         self.stamps.remove(path);
         self.stamps.extend(stamp(path).map(|s| (path.into(), s)));
         true
+    }
+
+    /// Told once, until something could be written again.
+    fn not_written(&mut self, path: &Path, why: &str) -> bool {
+        if !std::mem::replace(&mut self.cannot_write, true) {
+            self.say(format!(
+                "The map cannot write {}: {why}. As long as that is so, what you change is lost when the game ends.",
+                self.shown(path)
+            ));
+        }
+        false
     }
 
     /// Before a reset: somebody may want it back. False when it has to stay, and nothing is reset.
