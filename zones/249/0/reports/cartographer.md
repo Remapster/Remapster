@@ -2,6 +2,10 @@
 
 There were no remarks and no findings.
 
+## Round r1
+- F001, fixed: rooms 489 and 490, the Warehouse and the inn's lower storey are dashed where they lie under a terrace, and solid under bare rock. Places and door openings are unchanged.
+- The covered parts are on the layer for hidden walls, because compose dashes a room's outline only under another room.
+
 ## Drawn
 - The road from Buburimu Peninsula, the terraces at 16 and 24 yalms, the square at 8, the quay and boat yard at 4, the wooden bridge, the jetty, the pier and the whole coast of the harbour.
 - The ground is packed earth between rock, so floor and walls are natural. Only the bridge, the jetty and the pier are built.

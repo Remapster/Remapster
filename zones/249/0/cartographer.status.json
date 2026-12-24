@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,16 +115,17 @@
   },
   {
    "id": "rooms-under-terraces",
-   "text": "Rooms 489, 490 and the lower storey of 491 lie in the rock under the terraces, so their outlines cross the terrace walls and floor. The stair of 491 passes under the terrace wall at (1102, 1037). Their positions are those of the data.",
+   "text": "Rooms 489, 490, the Warehouse and the lower storey of the inn (491) lie in the rock under the terraces. Their covered parts are dashed and stand on walls-hidden: wall-17 (489), wall-15 (490), wall-16 (491), wall-18 (Warehouse). 489 and the Warehouse have no piece on interiors, so svgq room finds no outline for 489; it is drawn. The dashed lines close no way: the terraces over them are open floor.",
    "applies_to": {
     "box": [
      804,
      976,
      1106,
-     1195
+     1205
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -222,6 +240,21 @@
    },
    "outputs": {
     "drawing.svg": "24612074c5ead17de2039e124695b60e3c5a0aab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   },
+   "outputs": {
+    "drawing.svg": "be547a02eec2e8e5d4dec4b185950d3bc5963291"
    }
   }
  ]
