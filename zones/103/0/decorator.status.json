@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "88d6e09921713877b2f886cfa115f51c77331962",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "roads-at-data-place",
+   "text": "The three roads follow the texture, not the game map, so they lie a little off its bright lines, and the dunes road runs about 25 px further east. They end in the sand, as in the game. South of the outpost the road runs west along y 1040 to the Selbina gate, where the game map hides it under palms.",
+   "applies_to": {
+    "box": [
+     908,
+     840,
+     1432,
+     1104
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "northwest-arcs",
+   "text": "The three arcs inside the closed cliff block are the dune arcs of the game map. The data has a cliff block there, so they are drawn inside it, slightly moved and shortened to fit.",
+   "applies_to": {
+    "box": [
+     519,
+     870,
+     601,
+     951
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "outpost-symbols",
+   "text": "The house is the cartographer's outline filled with paper; its landmark lies on that wall on purpose. The small square south of it is the watchtower at its true place: the tower stencil would hide the house. The game map's red square is not gold, so there is no gold.",
+   "applies_to": {
+    "box": [
+     960,
+     928,
+     980,
+     961
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "region-labels-moved",
+   "text": "The game map prints Whitebone Sands and Siren Sands across the cliffs. Whitebone Sands stands on the bare land west of its beach, as the sand is too narrow for it; Siren Sands stands on its sand.",
+   "applies_to": {
+    "box": [
+     456,
+     1088,
+     1156,
+     1194
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "selbina-label",
+   "text": "The peninsula leaves little room: the Selbina arrow is short and starts about 18 px west of the end of the drawn way, with the name beside it, so that neither lies on the sea.",
+   "applies_to": {
+    "box": [
+     855,
+     1165,
+     1010,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "west-sea",
+   "text": "The game map shows no sea at the west beach; the data does. It is drawn to the edge of the map and fades out, with no coast line north or south of the two cliffs.",
+   "applies_to": {
+    "box": [
+     0,
+     737,
+     253,
+     1054
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "88d6e09921713877b2f886cfa115f51c77331962",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   },
+   "outputs": {
+    "decor.svg": "5095a1061b8b0e888fa6db4a8f7cda5a5cbf37fb",
+    "labels.json": "ff4d30f455f6e775ae2a08f6e6156e855f75802f"
+   }
+  }
+ ]
+}
