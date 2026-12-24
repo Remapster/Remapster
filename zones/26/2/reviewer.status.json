@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "d9d5092c3b5a992e19ba7bc817669fa3a6a55069",
+      "drawing.svg": "b81f2a246375ce95506bb4a2a459c64c45e81103",
+      "labels.json": "5de64d1c29ee350c1971c8f2750c4dd777e55e1f",
+      "map.svg": "8ac94ae21ab4a82526f144e2c50976fa1d077745"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-9/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The fishing cave has the same tone as the walkway 15 yalm above it"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Small jog where the northwest road meets the ring hall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+      "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+      "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+     },
+     "cartographer": {
+      "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+      "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+      "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+      "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+      "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+     },
+     "decorator": {
+      "drawing.svg": "b81f2a246375ce95506bb4a2a459c64c45e81103",
+      "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+      "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+      "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+      "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+      "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
