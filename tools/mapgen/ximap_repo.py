@@ -135,7 +135,7 @@ def role_svg(svg, labels):
     """map.svg with every group tinted by its maker, as text. `labels` is the decorator's labels.json; the other texts
     (the exits with their arrows) are compose's."""
     from lxml import etree
-    root = etree.parse(svg, etree.XMLParser(huge_tree=True)).getroot()
+    root = compose.V.without(etree.parse(svg, etree.XMLParser(huge_tree=True)).getroot())
     ns = compose.SVG
     own = {compose.agent_ornament(lab)['id'] for lab in labels}
     own |= {f'{i}.{part}' for i in own for part in ('leader', 'arrow')}
