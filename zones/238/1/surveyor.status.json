@@ -1,0 +1,204 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.999, upper 1.000; all floor 0.999); marked not floor, in none of these shares: 1045.5 m.u.² of reached floor: street.ops[4] 200.2 (west shop of the Culinarians' Guild: roof and eaves, no floor); street.ops[5] 200.9 (east shop of the Culinarians' Guild: roof and eaves, no floor); street.ops[6] 200.2 (Ensasa's Catalyst Shop: roof and eaves, no floor); street.ops[7] 422.9 (roofs, grass eaves and posts of tavern and hostelry); street.ops[8] 22.8 (the lamp stands at the corners of Optistery and Aurastery, ornaments); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "street has all ground floor, the rooms and the lower storeys. upper has only what lies over it: the terraces on Optistery and Aurastery, the upper rooms sa386 and sa387 and their landings. Take everything else from street: outside those boxes upper has cut hills and stray lines.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "terraces",
+   "text": "The roof of the west half of Optistery and of Aurastery is a paved terrace that people reach by an outside stair on its west side, and a bridge leads from it over the street to the east half. street shows the halls and the street under the bridge, upper the terraces and bridges. The dome on each east half is cut away in both trims; the dark opening in upper is where it stood. The game map fills both buildings with gold, the bridge included, so R-06 may leave none of this to draw.",
+   "applies_to": {
+    "box": [
+     184,
+     225,
+     230,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "terraces-aurastery",
+   "text": "The same at Aurastery, see terraces.",
+   "applies_to": {
+    "box": [
+     334,
+     182,
+     381,
+     213
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tavern-hostelry",
+   "text": "Tavern and hostelry have two storeys. In street, sa384 (94%) and sa385 (93%) are under 95%: the rest lies under their own walls and the joints of the upper floor at 9.2. The upper doors open on wooden landings with stairs down to the deck between the two buildings; these are floor, in upper. The yellow band round the hostelry in street is what is left of its eaves, no floor.",
+   "applies_to": {
+    "box": [
+     166,
+     298,
+     204,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shop-roofs",
+   "text": "The roofs of the three round shops (Culinarians' Guild, Ensasa's Catalyst Shop) and of tavern and hostelry, and the lamp stands at Optistery and Aurastery, are marked as not floor. walkable.geojson and the table of upper-level pieces in the brief may still list them (P12, P13, P14, P35 to P42): draw no upper floor there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "acolyte-hostel",
+   "text": "The two hostel buildings stand on in street, roof and all: the data has no room and no floor in them. upper has white holes there. The paved platforms round them and west of them are real floor, reached by stairs.",
+   "applies_to": {
+    "box": [
+     325,
+     125,
+     386,
+     156
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "blacktea-river",
+   "text": "The game map draws the Blacktea River openly to the south. In the game a hill lies over it from about y 349 (map units) to the edge of the data at y 392, and the data calls the hilltop walkable. street shows the hill, upper the river bed at -2.5. For the river's banks there use upper.",
+   "applies_to": {
+    "box": [
+     304,
+     345,
+     345,
+     393
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed though the game map draws them in some form: the arch of Odin's Gate and its towers above about 3 yalms (the road runs through), the upper part of the gate house at the residential exit, the domes and roofs of the gold buildings (rooms or terraces lie under them). The great tree top east of the map, round (472, 315), is scenery the game map does not draw.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "trees",
+   "text": "All trees and water plants are dropped. The ground behind the ponds and the woods in the east is walkable by the data but stands empty on the game map; the pictures show it as grass up to the straight edges of the data.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "residential-scraps",
+   "text": "South of the residential exit, loose bits of wall and ground lie beside the tunnel. They are backs of the scenery, not part of the map.",
+   "applies_to": {
+    "box": [
+     340,
+     360,
+     396,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "walls-tunnel",
+   "text": "The way to Windurst Walls runs through a tunnel of wood and cloth from about x 360 to x 407 (map units), and wooden arches stand at its west end and over the way south. street cuts them away, as the way under them is floor; upper shows the tunnel's roof. The game map draws this way openly, so it is an open street and no covered way.",
+   "applies_to": {
+    "box": [
+     339,
+     275,
+     407,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+   },
+   "outputs": {
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff"
+   }
+  }
+ ]
+}

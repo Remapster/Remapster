@@ -1,0 +1,261 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "Streets, squares, ponds, the shops, the halls inside Optistery and Aurastery and the lower storeys of tavern and hostelry",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa386"
+    },
+    {
+     "source": "sa387"
+    },
+    {
+     "source": "main",
+     "box": [
+      184,
+      225,
+      230,
+      257
+     ],
+     "h": [
+      8.5,
+      13
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      334,
+      182,
+      381,
+      213
+     ],
+     "h": [
+      3.6,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      166,
+      298,
+      204,
+      340
+     ],
+     "h": [
+      5.9,
+      12
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, ceilings and upper floors over the street and the shops"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_win_*"
+     ],
+     "why": "tree tops, trunks and shrubs over the banks and the street"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:40",
+      "0:41",
+      "0:43",
+      "0:89"
+     ],
+     "why": "the grass hills on both sides of the road at Odin's Gate and west of the hostel: they hide no floor and their feet are the walls of the way"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:228",
+      "0:229",
+      "0:1456",
+      "0:1457"
+     ],
+     "why": "the two buildings of the Acolyte Hostel, which the game map draws; no floor lies in or under them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      133,
+      264,
+      149.2,
+      284.5
+     ],
+     "h": [
+      5.9,
+      12
+     ],
+     "why": "west shop of the Culinarians' Guild: roof and eaves, no floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      148.6,
+      258.5,
+      164.5,
+      278.5
+     ],
+     "h": [
+      5.9,
+      12
+     ],
+     "why": "east shop of the Culinarians' Guild: roof and eaves, no floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244.5,
+      266.5,
+      265,
+      280.5
+     ],
+     "h": [
+      5.9,
+      12
+     ],
+     "why": "Ensasa's Catalyst Shop: roof and eaves, no floor"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:246",
+      "0:247",
+      "0:314",
+      "0:315",
+      "0:248",
+      "0:316"
+     ],
+     "h": [
+      7,
+      21
+     ],
+     "why": "roofs, grass eaves and posts of tavern and hostelry"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:284",
+      "0:285",
+      "0:286",
+      "0:287",
+      "0:288",
+      "0:289",
+      "0:290",
+      "0:291",
+      "0:292",
+      "0:293",
+      "0:294",
+      "0:295"
+     ],
+     "why": "the lamp stands at the corners of Optistery and Aurastery, ornaments"
+    },
+    {
+     "op": "cut",
+     "box": [
+      166,
+      298,
+      204,
+      340
+     ],
+     "h": 9.0,
+     "why": "what is left of the upper storeys and roofs of tavern and hostelry, whose upper floors lie at 9.2"
+    }
+   ]
+  },
+  {
+   "name": "upper",
+   "why": "The floors above the street: the terraces on Optistery and Aurastery with the bridges between their halves, and the upper storeys and landings of tavern and hostelry. Also the bed of the Blacktea River where it runs on under the hill in the south",
+   "target": [
+    {
+     "source": "sa386"
+    },
+    {
+     "source": "sa387"
+    },
+    {
+     "source": "main",
+     "box": [
+      184,
+      225,
+      230,
+      257
+     ],
+     "h": [
+      8.5,
+      13
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      334,
+      182,
+      381,
+      213
+     ],
+     "h": [
+      3.6,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      166,
+      298,
+      204,
+      340
+     ],
+     "h": [
+      5.9,
+      12
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs over the upper rooms, and the domes on the terraces"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_win_*"
+     ],
+     "why": "tree tops, trunks and shrubs over the banks and the street"
+    },
+    {
+     "op": "cut",
+     "box": [
+      304,
+      349,
+      345,
+      393
+     ],
+     "h": 4.0,
+     "why": "the hill over the Blacktea River: the game map draws the river openly here, and the street trim shows the hill"
+    }
+   ]
+  }
+ ]
+}
