@@ -1,0 +1,272 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.996, lower 0.998; all floor 0.995); marked not floor, in none of these shares: 662.7 m.u.² of reached floor: street.ops[2] 662.7 (roof eaves and door canopies of the Ore Street shops, 5 to 6 yalm over the walkways: no stair or ladder leads up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "street shows the town at street height with the Ore Street walkways, bridges and upper rooms. lower shows the same town with the sunken Ore Street at -7, its cellar rooms 264, 268, 269, 270 and the guild 260. Outside Ore Street and the three timber decks the ground is the same in both: take it from street.",
+   "applies_to": {
+    "box": [
+     100,
+     100,
+     390,
+     345
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ore-street-roofs",
+   "text": "The brief lists floor at 4.4 to 6.7 yalm here as level 0 behind doors _6i0, _6i2, _6i3, _6i7 and _6i9, and pieces P15 and P16. These are the eaves and door canopies of the shop roofs. I found no stair or ladder up in the 3D views, so street marks them as not floor. Draw no room or bar from them.",
+   "applies_to": {
+    "box": [
+     243.5,
+     172,
+     350,
+     224
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "timber-decks",
+   "text": "Three timber decks on posts, 3.5 yalm high, each with its own stair or ramp: P8 at [235,191,241,200], P9 at [171,262,181,269], P10 at [139,205,145,219]. One can walk on them and on the ground under them. street shows the decks, lower the ground.",
+   "applies_to": {
+    "box": [
+     138,
+     190,
+     242,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ore-street-ramp",
+   "text": "The wide plank ramp falls from the square at 0 (x 244) to the sunken street at -7 (x 257). It is open at the top between the two round towers and at its foot. The bridge just east of the foot is at 0.",
+   "applies_to": {
+    "box": [
+     243,
+     179,
+     263,
+     189
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ore-street-stair",
+   "text": "A stair between the walkway at 0 and the sunken street at -7: the steps are in the west half of the well, the way out to the south passes under the walkway. street shows its top, lower its foot. The well was roofed in the untrimmed picture.",
+   "applies_to": {
+    "box": [
+     294,
+     185,
+     304,
+     204
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "guild-stair",
+   "text": "A narrow vaulted lane behind the guild climbs from -6 to -2 and leads to small room 259. lower cuts its vault. Room 259 is shown in street.",
+   "applies_to": {
+    "box": [
+     350,
+     216,
+     376,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "depot-covered-way",
+   "text": "The straight dark way through the Depot is a real vaulted tunnel at 8 yalm, open at both ends. The game map draws it dashed over the building: it is a covered way.",
+   "applies_to": {
+    "box": [
+     190,
+     252,
+     222,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "floor-grilles",
+   "text": "The three thin lines across the street are metal grilles in the ground, level with it, not walls or a bridge.",
+   "applies_to": {
+    "box": [
+     201,
+     195,
+     211,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stray-wedges",
+   "text": "In lower, triangles of rooms and floor from the upper level are left between the cellars (near [246,165], [252,205], [312,230], [340,180], [370,208]). They are cut edges, not shapes: ignore them and any wall line on them.",
+   "applies_to": {
+    "box": [
+     243,
+     160,
+     378,
+     242
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "rooms-under-95",
+   "text": "Rooms 262, 263, 265, 267 (street) and 264, 268, 270 (lower) show 92 to 95 percent. What is hidden is a thin rim under their own walls and door canopies; each outline can be read whole.",
+   "applies_to": {
+    "box": [
+     245,
+     159,
+     333,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "removed-buildings",
+   "text": "The game map draws these and both trims remove or open them: the roofs of the Depot, of the block north of it, of the auction house, stables, inn and shop blocks (floor or solid building below), the building over the street north of the Depot (the street runs under its arch) and the cliffs round the town. Take their outlines from the game map and trim none.",
+   "applies_to": {
+    "box": [
+     100,
+     65,
+     480,
+     390
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "south-gate",
+   "text": "The gatehouse with its two towers (tops at 8 to 13 yalm) is removed: the road out runs through its arch. The game map draws the two towers as small shapes at about [252,312] and [268,312]; keep them as landmarks. Nobody reaches the tops.",
+   "applies_to": {
+    "box": [
+     243,
+     308,
+     274,
+     338
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "mine-scaffold",
+   "text": "The timber scaffold at 11 to 14 yalm over the mouth of the Zeruhn Mines is removed: nobody reaches it and it stands over the way to the exit.",
+   "applies_to": {
+    "box": [
+     128,
+     218,
+     140,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
+   },
+   "outputs": {
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc"
+   }
+  }
+ ]
+}
