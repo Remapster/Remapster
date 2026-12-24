@@ -1,0 +1,54 @@
+trim: out/trim.json
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+street | 12732.1 | 487.7 | 0.9498 | 0.0478 | 0.0024 | 0.0000 | 3854.2
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 13245.6 m.u.² (bare 487.7 left out), visible in a layer 0.8780, in no trim's target 0.0756; by bake {'main': 0.9022, 'sa468': 0.0018, 'sa469': 0.0214, 'sa470': 0.846, 'sa471': 0.8513, 'sa472': 0.8545, 'sa473': 0.8186, 'sa474': 0.9021, 'sa475': 0.9041, 'sa476': 0.9032, 'sa477': 0.8968, 'sa495': 0.8437, 'sa496': 0.8512, 'sa497': 0.8551, 'sa498': 0.8407}; unreached floor visible in a trim 0.4853
+
+street: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:48 way03 180.4 [284.1, 249.7, 311.9, 262.1] floor [-8.0, -2.7] surface [-0.0, -0.0]
+  0:47 way02 76.8 [247.9, 252.1, 259.3, 262.3] floor [-8.0, -1.6] surface [0.0, 0.0]
+  0:142 ryo_box 22.7 [287.7, 209.9, 299.5, 225.5] floor [-8.0, -3.8] surface [-5.0, -2.1]
+  0:122 ryo_box 19.1 [249.3, 209.7, 261.1, 225.3] floor [-8.0, -3.8] surface [-5.0, -2.1]
+  0:100 ryo_box 18.8 [249.3, 286.5, 261.1, 302.1] floor [-8.0, -3.8] surface [-2.1, -2.1]
+  0:47 way02 18.4 [247.9, 262.5, 258.7, 264.1] floor [-8.0, -1.9] surface [0.0, 0.0]
+  0:141 ryo_box 18.0 [300.5, 209.9, 312.3, 225.3] floor [-8.0, -3.8] surface [-4.0, -2.1]
+  0:99 ryo_box 17.7 [236.5, 286.5, 248.3, 302.3] floor [-8.0, -3.8] surface [-5.0, -2.1]
+  0:121 ryo_box 17.5 [236.5, 209.9, 248.3, 225.5] floor [-8.0, -3.8] surface [-5.0, -2.1]
+  0:77 ryo_box 16.8 [300.5, 286.5, 312.3, 302.1] floor [-8.0, -3.8] surface [-2.1, -2.1]
+  0:78 ryo_box 16.6 [287.7, 286.5, 299.5, 302.3] floor [-8.0, -3.8] surface [-5.0, -2.1]
+  0:116 tuuro02 6.2 [241.5, 198.9, 256.7, 209.1] floor [-10.1, -7.9] surface [-6.9, -4.1]
+  0:135 tuuro02 6.1 [292.7, 198.9, 307.9, 209.1] floor [-10.1, -7.9] surface [-6.9, -4.1]
+  477:11 sroom_roof1 5.5 [296.3, 143.3, 300.7, 153.9] floor [-11.5, -10.4] surface [-7.5, -7.5]
+  0:71 tuuro02 5.2 [292.1, 302.9, 307.7, 313.1] floor [-10.1, -7.9] surface [-6.9, -4.1]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 14 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa468 0.002 FLAG: street 0.002; hidden most by 0:48 way03 in street
+  sa469 0.021 FLAG: street 0.021; hidden most by 0:47 way02 in street
+  sa473 0.819 FLAG: street 0.819; hidden most by 0:142 ryo_box in street
+  sa498 0.841 FLAG: street 0.841; hidden most by 0:141 ryo_box in street
+  sa495 0.844 FLAG: street 0.844; hidden most by 0:122 ryo_box in street
+  sa470 0.846 FLAG: street 0.846; hidden most by 0:121 ryo_box in street
+  sa471 0.851 FLAG: street 0.851; hidden most by 0:100 ryo_box in street
+  sa496 0.851 FLAG: street 0.851; hidden most by 0:99 ryo_box in street
+  sa472 0.855 FLAG: street 0.855; hidden most by 0:77 ryo_box in street
+  sa497 0.855 FLAG: street 0.855; hidden most by 0:78 ryo_box in street
+  sa477 0.897 FLAG: street 0.877; hidden most by 477:11 sroom_roof1 in street
+  sa474 0.902 FLAG: street 0.884; hidden most by 474:11 sroom_roof1 in street
+  sa476 0.903 FLAG: street 0.879; hidden most by 476:12 sroom_roof1_2 in street
+  sa475 0.904 FLAG: street 0.881; hidden most by 475:12 sroom_roof1_2 in street
+Floor no picture shows (patches of 20 m.u.² or more that no trim shows or the trim marks as not floor; a report, it fails nothing; what the trim marks comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1099,1024 px (box [1036, 1001, 1161, 1049]): 266.9 m.u.², height -0.1 to 0, under it other floor at -8; the data says players reach it
+  at 1404,1024 px (box [1365, 1001, 1444, 1047]): 229.9 m.u.², height 15, under it other floor at 0; nobody reaches it, but it crosses from ground to ground
+  at 1000,1089 px (box [949, 1066, 1041, 1113]): 216.9 m.u.², height 1.5 to 6.9, under it other floor at -4; nobody reaches it, but it crosses from ground to ground
+  at 1196,1089 px (box [1154, 1066, 1246, 1113]): 215.9 m.u.², height 1.5 to 6.9, under it other floor at -4; nobody reaches it, but it crosses from ground to ground
+  at 1205,1029 px (box [1164, 1005, 1248, 1048]): 176.6 m.u.², height -8 to -7, under it nothing; the data says players reach it
+  at 991,1401 px (box [941, 1387, 1040, 1424]): 104.1 m.u.², height -11.5, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1000,647 px (box [950, 624, 1049, 661]): 104.1 m.u.², height -11.5, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1196,1401 px (box [1146, 1387, 1245, 1424]): 104.1 m.u.², height -11.5, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1204,647 px (box [1155, 624, 1254, 661]): 104.1 m.u.², height -11.5, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1404,1055 px (box [1357, 1047, 1451, 1064]): 95.8 m.u.², height 18, under it other floor at 0; nobody reaches it, but it crosses from ground to ground
+  and 22 smaller, 983.7 m.u.² in all
+  not named: 13 patches (640 m.u.²) nobody reaches that cross nothing: roofs, hilltops, ledges
+passed (each layer and all floor at least 0.98): False
+cover run 1 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 1` brings it back); this text is in scratch/cover-history/001/cover.txt: read or grep it there rather than run cover again
