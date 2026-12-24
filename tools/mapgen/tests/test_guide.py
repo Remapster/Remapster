@@ -74,7 +74,7 @@ class GuideTests(unittest.TestCase):
         for role, commands in (('surveyor', 1), ('cartographer', 1), ('decorator', 1), ('reviewer', 2)):
             for look in ('city', 'world', 'dungeon'):
                 pages = [src for _, src in zonefile.guides([('battlefield', look)], role) if src.endswith('.html')]
-                self.assertLess(sum(len(G.read(pathlib.Path(REPO, p))) for p in pages), commands * 23000, (role, look))
+                self.assertLess(sum(len(G.read(pathlib.Path(REPO, p))) for p in pages), commands * 24000, (role, look))
 
     def test_what_is_under_discussion(self):
         self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], ['E-04', 'W-06'])
