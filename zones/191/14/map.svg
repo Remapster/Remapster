@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
+<metadata><rm:mapgen map="191/14" zone="191" map_id="14" file_id="5427" off_x="-352" off_y="-320" scale="2" vectors="1" tool="tools/mapgen compose" drawing="2af5a8a2c1e0687a" tokens="26e9919000a15db0"/></metadata>
+<defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
+/* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+/* The same strokes in map units (512 viewBox), for generated map geometry: rm-m-NAME */
+.rm-m-wall{fill:none;stroke:#432206;stroke-width:0.75;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-wall_built{fill:none;stroke:#432206;stroke-width:0.75;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-m-step{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-stair{fill:none;stroke:#432206;stroke-width:0.375;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-m-building{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-m-room{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-m-water_edge{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-m-decoration{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-detail{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-slope{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-m-wood{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-m-room_below{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.25 0.75}
+.rm-m-grid{fill:none;stroke:#d9d0bb;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-m-leader{fill:none;stroke:#6e4523;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-m-trail{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:1.25 0.75}
+.rm-m-ripple{fill:none;stroke:#5f6a4c;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-highlight{fill:none;stroke:#edd08e;stroke-width:0.25;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+/* Fills: rm-f-NAME. Stroke colour only: rm-c-NAME (combine with an rm-s class). */
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-floor_edge{fill:#e3bd73}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-edge_glow{fill:#926332;fill-opacity:0.8}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_city{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-mountain_wash{fill:#856438;fill-opacity:0.5}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-floor_edge{stroke:#e3bd73}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-edge_glow{stroke:#926332}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_city{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-mountain_wash{stroke:#856438}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+/* Labels in px at 2048: rm-t-NAME */
+.rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-t-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:52px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-t-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-t-exit_city{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:48px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-t-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:36px;fill:#6e4523;fill-opacity:0.75;font-weight:500;font-style:italic}
+.rm-t-building{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:34px;fill:#6e4523;fill-opacity:0.85;font-weight:600;font-style:normal}
+.rm-t-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:32px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
+.rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:26px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
+.rm-t-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
+.rm-t-sea{font-family:'Uncial Antiqua', serif;font-size:32px;fill:#977a54;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1.2em}
+.rm-t-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:24px;fill:#ae8259;font-weight:600;font-style:normal}
+/* The same labels in map units (512 viewBox), for generated maps: rm-mt-NAME */
+.rm-mt-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9.5px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-mt-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:13px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-mt-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:10.5px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-mt-exit_city{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:12px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-mt-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9px;fill:#6e4523;fill-opacity:0.75;font-weight:500;font-style:italic}
+.rm-mt-building{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:8.5px;fill:#6e4523;fill-opacity:0.85;font-weight:600;font-style:normal}
+.rm-mt-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:8px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
+.rm-mt-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:6.5px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
+.rm-mt-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:7px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
+.rm-mt-sea{font-family:'Uncial Antiqua', serif;font-size:8px;fill:#977a54;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1.2em}
+.rm-mt-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:6px;fill:#ae8259;font-weight:600;font-style:normal}
+/* Layers */
+#shading{mix-blend-mode:multiply}
+#grid{mix-blend-mode:multiply}
+</style><clipPath id="rm-clip-floor"><path d="M165.50,357.75 L160.00,357.75 L159.00,358.75 L158.64,357.46 L158.04,356.27 L157.22,355.21 L156.22,354.33 L155.07,353.65 L153.81,353.21 L152.49,353.01 L151.15,353.07 L149.85,353.37 L148.64,353.92 L147.55,354.70 L146.62,355.66 L145.90,356.78 L145.40,358.02 L145.14,359.33 L145.14,360.67 L145.40,361.98 L145.90,363.22 L146.62,364.34 L147.55,365.30 L148.64,366.08 L149.85,366.63 L151.15,366.93 L152.49,366.99 L153.81,366.79 L155.07,366.35 L156.22,365.67 L157.22,364.79 L158.04,363.73 L158.64,362.54 L159.00,361.25 L160.00,362.25 L165.50,362.25 L165.50,361.50 L166.50,361.50 L166.50,374.50 L165.50,374.50 L165.50,377.75 L176.00,377.75 L176.00,374.50 L169.50,374.50 L169.50,361.50 L192.00,361.50 L192.00,358.25 L169.50,358.25 L169.50,345.50 L170.50,345.50 L170.50,342.25 L160.00,342.25 L160.00,345.50 L166.50,345.50 L166.50,358.25 L165.50,358.25 Z"/></clipPath><mask id="rm-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><image x="150" y="340.25" width="52" height="39.5" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACeCAAAAABmndu0AAAANklEQVR42u3BAQEAAACCIP+vbkhAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfBoD+AAFx3vaGAAAAAElFTkSuQmCC"/></mask><clipPath id="rm-clip-natural"><path clip-rule="evenodd" d=""/></clipPath><mask id="rm-way-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect x="0" y="0" width="512" height="512" fill="#ffffff"/><image x="149.75" y="340" width="12.5" height="7.75" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAfCAAAAACAZsGFAAAAV0lEQVR42u2UIQ7AMAwDnWhgdNLu/0/1yDQ4yQVVQYNCTmcTl5Xe8X0lSScANwDXP1KppaJgHRPquL06lgxacqS0aLCNbCRCvGwXzwnmAYsj6N1kB3P2AB5xCEXfOeTbAAAAAElFTkSuQmCC"/><image x="189.75" y="356" width="12.5" height="7.75" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAfCAAAAACAZsGFAAAAV0lEQVR42u2UMQ6AMAwDz6j//6iRWNnCAhNCyB2qDr01OdmTVaS0z8th295t2ydA/SovdFtb1EmKFVCudKSgISk9imYttpSlRNSkxWpESkUD+8xyC/+BC5xuFEWwCFllAAAAAElFTkSuQmCC"/><image x="173.75" y="372.25" width="12.5" height="7.75" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAfCAAAAACAZsGFAAAAV0lEQVR42u2UMQ6AMAwDz6j//6iRWNnCAhNCyB2qDr01OdmTVaS0z8th295t2ydA/SovdFtb1EmKFVCudKSgISk9imYttpSlRNSkxWpESkUD+8xyC/+BC5xuFEWwCFllAAAAAElFTkSuQmCC"/></mask><clipPath id="rm-clip-way-0"><path d="M152.00,342.25 L152.00,345.50 L160.00,345.50 L160.40,345.50 L160.40,342.25 L160.00,342.25 Z" clip-rule="evenodd"/></clipPath><clipPath id="rm-clip-way-1"><path d="M200.00,361.50 L200.00,358.25 L192.00,358.25 L191.60,358.25 L191.60,361.50 L192.00,361.50 Z" clip-rule="evenodd"/></clipPath><clipPath id="rm-clip-way-2"><path d="M184.00,377.75 L184.00,374.50 L176.00,374.50 L175.60,374.50 L175.60,377.75 L176.00,377.75 Z" clip-rule="evenodd"/></clipPath></defs>
+<g id="paper" inkscape:groupmode="layer" inkscape:label="paper"><g id="paper.gen">
+<g id="paper.gen.fill"><rect id="paper.fill" class="rm-f-paper" x="0" y="0" width="512" height="512"/></g>
+</g>
+</g>
+<g id="water" inkscape:groupmode="layer" inkscape:label="water"><g id="water.gen">
+<g id="water.gen.fill"/>
+<g id="water.gen.edge"/>
+</g>
+<g id="water.art" inkscape:groupmode="layer" inkscape:label="water.art"/>
+</g>
+<g id="terrain" inkscape:groupmode="layer" inkscape:label="terrain"><g id="terrain.gen">
+<g id="terrain.gen.walkable-L0"><path id="floor-1" class="rm-f-floor_built" d="M160,342.25 L170.5,342.25 L170.5,345.5 L169.5,345.5 L169.5,374.5 L176,374.5 L176,377.75 L165.5,377.75 L165.5,374.5 L166.5,374.5 L166.5,345.5 L160,345.5 Z" data-area="lower-tunnel"/>
+<path id="floor-4" class="rm-f-floor_built" d="M159,358.75 A7,7,0,1,0,159,361.25 L160,362.25 L165.5,362.25 L165.5,361.5 L166.5,361.5 L166.5,358.25 L165.5,358.25 L165.5,357.75 L160,357.75 Z" data-area="chamber"/>
+<path id="floor-5" class="rm-f-floor_built" d="M169.5,358.25 L192,358.25 L192,361.5 L169.5,361.5 Z" data-area="upper-tunnel"/>
+</g>
+<g id="terrain.gen.walkable-L1"><path id="floor-6" class="rm-f-floor_built" fill-rule="evenodd" d="M166.5,358.25 L169.5,358.25 L169.5,361.5 L166.5,361.5 Z M167.25,359.75 L167.75,359.25 L168.5,359.25 L168.75,360 L168.5,360.75 L167.75,360.75 L167.25,360.25 Z" data-area="upper-tunnel"/>
+</g>
+<g id="terrain.gen.edge"><rect id="ground.edge" class="rm-f-floor_edge" x="0" y="0" width="512" height="512" mask="url(#rm-edge)" clip-path="url(#rm-clip-natural)" data-for="png"/></g>
+<g id="terrain.gen.roads"/>
+<g id="terrain.gen.tone"/>
+<g id="terrain.gen.context" mask="url(#rm-way-fade)"><g id="context.fills" opacity="0.45"><path id="floor-2" class="rm-f-floor_built" d="M160,342.25 L152,342.25 L152,345.5 L160,345.5 Z" data-area="lower-tunnel" data-covered="no" data-for="png"/>
+<g id="floor-2.vec" data-for="addon" display="none" fill="#f1daa4"><g transform="scale(0.01)" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M15626 34225l374 0 0 325-374 0z"/><path fill-opacity="0.938" fill-rule="evenodd" d="M15604 34225l22 0 0 325-22 0z"/><path fill-opacity="0.875" fill-rule="evenodd" d="M15585 34225l19 0 0 325-19 0z"/><path fill-opacity="0.812" fill-rule="evenodd" d="M15566 34225l19 0 0 325-19 0z"/><path fill-opacity="0.750" fill-rule="evenodd" d="M15547 34225l19 0 0 325-19 0z"/><path fill-opacity="0.688" fill-rule="evenodd" d="M15528 34225l19 0 0 325-19 0z"/><path fill-opacity="0.625" fill-rule="evenodd" d="M15509 34225l19 0 0 325-19 0z"/><path fill-opacity="0.562" fill-rule="evenodd" d="M15490 34225l19 0 0 325-19 0z"/><path fill-opacity="0.500" fill-rule="evenodd" d="M15471 34225l19 0 0 325-19 0z"/><path fill-opacity="0.438" fill-rule="evenodd" d="M15451 34225l20 0 0 325-20 0z"/><path fill-opacity="0.375" fill-rule="evenodd" d="M15432 34225l19 0 0 325-19 0z"/><path fill-opacity="0.312" fill-rule="evenodd" d="M15413 34225l19 0 0 325-19 0z"/><path fill-opacity="0.250" fill-rule="evenodd" d="M15394 34225l19 0 0 325-19 0z"/><path fill-opacity="0.188" fill-rule="evenodd" d="M15375 34225l19 0 0 325-19 0z"/><path fill-opacity="0.125" fill-rule="evenodd" d="M15356 34225l19 0 0 325-19 0z"/><path fill-opacity="0.062" fill-rule="evenodd" d="M15337 34225l19 0 0 325-19 0z"/></g></g><path id="floor-3" class="rm-f-floor_built" d="M176,374.5 L184,374.5 L184,377.75 L176,377.75 Z" data-area="lower-tunnel" data-covered="no" data-for="png"/>
+<g id="floor-3.vec" data-for="addon" display="none" fill="#f1daa4"><g transform="scale(0.01)" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M17600 37450l399 0 0 325-399 0z"/><path fill-opacity="0.938" fill-rule="evenodd" d="M17999 37450l22 0 0 325-22 0z"/><path fill-opacity="0.875" fill-rule="evenodd" d="M18021 37450l19 0 0 325-19 0z"/><path fill-opacity="0.812" fill-rule="evenodd" d="M18040 37450l19 0 0 325-19 0z"/><path fill-opacity="0.750" fill-rule="evenodd" d="M18059 37450l19 0 0 325-19 0z"/><path fill-opacity="0.688" fill-rule="evenodd" d="M18078 37450l19 0 0 325-19 0z"/><path fill-opacity="0.625" fill-rule="evenodd" d="M18097 37450l19 0 0 325-19 0z"/><path fill-opacity="0.562" fill-rule="evenodd" d="M18116 37450l19 0 0 325-19 0z"/><path fill-opacity="0.500" fill-rule="evenodd" d="M18135 37450l19 0 0 325-19 0z"/><path fill-opacity="0.438" fill-rule="evenodd" d="M18154 37450l20 0 0 325-20 0z"/><path fill-opacity="0.375" fill-rule="evenodd" d="M18174 37450l19 0 0 325-19 0z"/><path fill-opacity="0.312" fill-rule="evenodd" d="M18193 37450l19 0 0 325-19 0z"/><path fill-opacity="0.250" fill-rule="evenodd" d="M18212 37450l19 0 0 325-19 0z"/><path fill-opacity="0.188" fill-rule="evenodd" d="M18231 37450l19 0 0 325-19 0z"/><path fill-opacity="0.125" fill-rule="evenodd" d="M18250 37450l19 0 0 325-19 0z"/><path fill-opacity="0.062" fill-rule="evenodd" d="M18269 37450l19 0 0 325-19 0z"/></g></g><path id="floor-7" class="rm-f-floor_built" d="M192,358.25 L200,358.25 L200,361.5 L192,361.5 Z" data-area="upper-tunnel" data-covered="no" data-for="png"/>
+<g id="floor-7.vec" data-for="addon" display="none" fill="#f1daa4"><g transform="scale(0.01)" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M19200 35825l399 0 0 325-399 0z"/><path fill-opacity="0.938" fill-rule="evenodd" d="M19599 35825l22 0 0 325-22 0z"/><path fill-opacity="0.875" fill-rule="evenodd" d="M19621 35825l19 0 0 325-19 0z"/><path fill-opacity="0.812" fill-rule="evenodd" d="M19640 35825l19 0 0 325-19 0z"/><path fill-opacity="0.750" fill-rule="evenodd" d="M19659 35825l19 0 0 325-19 0z"/><path fill-opacity="0.688" fill-rule="evenodd" d="M19678 35825l19 0 0 325-19 0z"/><path fill-opacity="0.625" fill-rule="evenodd" d="M19697 35825l19 0 0 325-19 0z"/><path fill-opacity="0.562" fill-rule="evenodd" d="M19716 35825l19 0 0 325-19 0z"/><path fill-opacity="0.500" fill-rule="evenodd" d="M19735 35825l19 0 0 325-19 0z"/><path fill-opacity="0.438" fill-rule="evenodd" d="M19754 35825l20 0 0 325-20 0z"/><path fill-opacity="0.375" fill-rule="evenodd" d="M19774 35825l19 0 0 325-19 0z"/><path fill-opacity="0.312" fill-rule="evenodd" d="M19793 35825l19 0 0 325-19 0z"/><path fill-opacity="0.250" fill-rule="evenodd" d="M19812 35825l19 0 0 325-19 0z"/><path fill-opacity="0.188" fill-rule="evenodd" d="M19831 35825l19 0 0 325-19 0z"/><path fill-opacity="0.125" fill-rule="evenodd" d="M19850 35825l19 0 0 325-19 0z"/><path fill-opacity="0.062" fill-rule="evenodd" d="M19869 35825l19 0 0 325-19 0z"/></g></g></g><image id="context.shade.0" x="150" y="340.25" width="13" height="8.25" preserveAspectRatio="none" clip-path="url(#rm-clip-way-0)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAAhCAIAAAAZAR+UAAAANklEQVR42u3OAQ0AMAgAIH3/GKayhQ1ewzlIQE5XbPViMTk5OTk5OTk5OTk5OTk5OTk5ueO5D+75ArEvNczqAAAAAElFTkSuQmCC" data-for="png"/><g id="context.shade.0.vec" data-for="addon" display="none"><g transform="scale(0.01)" shape-rendering="crispEdges"><path fill="#f1daa4" fill-rule="evenodd" d="M15626 34225l374 0 40 0 0 325-40 0-374 0z"/><path fill="#f1daa4" fill-opacity="0.938" fill-rule="evenodd" d="M15604 34225l22 0 0 325-22 0z"/><path fill="#f1daa4" fill-opacity="0.875" fill-rule="evenodd" d="M15585 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.812" fill-rule="evenodd" d="M15566 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.750" fill-rule="evenodd" d="M15547 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.688" fill-rule="evenodd" d="M15528 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.625" fill-rule="evenodd" d="M15509 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.562" fill-rule="evenodd" d="M15490 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.500" fill-rule="evenodd" d="M15471 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.438" fill-rule="evenodd" d="M15451 34225l20 0 0 325-20 0z"/><path fill="#f1daa4" fill-opacity="0.375" fill-rule="evenodd" d="M15432 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.312" fill-rule="evenodd" d="M15413 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.250" fill-rule="evenodd" d="M15394 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.188" fill-rule="evenodd" d="M15375 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.125" fill-rule="evenodd" d="M15356 34225l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.062" fill-rule="evenodd" d="M15337 34225l19 0 0 325-19 0z"/></g></g><image id="context.shade.1" x="190" y="356.25" width="13" height="8.25" preserveAspectRatio="none" clip-path="url(#rm-clip-way-1)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAAhCAIAAAAZAR+UAAAANklEQVR42u3OAQ0AMAgAIH3/GKayhQ1ewzlIQE5XbPViMTk5OTk5OTk5OTk5OTk5OTk5ueO5D+75ArEvNczqAAAAAElFTkSuQmCC" data-for="png"/><g id="context.shade.1.vec" data-for="addon" display="none"><g transform="scale(0.01)" shape-rendering="crispEdges"><path fill="#f1daa4" fill-rule="evenodd" d="M19160 35825l40 0 399 0 0 325-399 0-40 0z"/><path fill="#f1daa4" fill-opacity="0.938" fill-rule="evenodd" d="M19599 35825l22 0 0 325-22 0z"/><path fill="#f1daa4" fill-opacity="0.875" fill-rule="evenodd" d="M19621 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.812" fill-rule="evenodd" d="M19640 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.750" fill-rule="evenodd" d="M19659 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.688" fill-rule="evenodd" d="M19678 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.625" fill-rule="evenodd" d="M19697 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.562" fill-rule="evenodd" d="M19716 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.500" fill-rule="evenodd" d="M19735 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.438" fill-rule="evenodd" d="M19754 35825l20 0 0 325-20 0z"/><path fill="#f1daa4" fill-opacity="0.375" fill-rule="evenodd" d="M19774 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.312" fill-rule="evenodd" d="M19793 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.250" fill-rule="evenodd" d="M19812 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.188" fill-rule="evenodd" d="M19831 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.125" fill-rule="evenodd" d="M19850 35825l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.062" fill-rule="evenodd" d="M19869 35825l19 0 0 325-19 0z"/></g></g><image id="context.shade.2" x="174" y="372.5" width="13" height="8.25" preserveAspectRatio="none" clip-path="url(#rm-clip-way-2)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAAhCAIAAAAZAR+UAAAANklEQVR42u3OAQ0AMAgAIH3/GKayhQ1ewzlIQE5XbPViMTk5OTk5OTk5OTk5OTk5OTk5ueO5D+75ArEvNczqAAAAAElFTkSuQmCC" data-for="png"/><g id="context.shade.2.vec" data-for="addon" display="none"><g transform="scale(0.01)" shape-rendering="crispEdges"><path fill="#f1daa4" fill-rule="evenodd" d="M17560 37450l40 0 399 0 0 325-399 0-40 0z"/><path fill="#f1daa4" fill-opacity="0.938" fill-rule="evenodd" d="M17999 37450l22 0 0 325-22 0z"/><path fill="#f1daa4" fill-opacity="0.875" fill-rule="evenodd" d="M18021 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.812" fill-rule="evenodd" d="M18040 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.750" fill-rule="evenodd" d="M18059 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.688" fill-rule="evenodd" d="M18078 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.625" fill-rule="evenodd" d="M18097 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.562" fill-rule="evenodd" d="M18116 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.500" fill-rule="evenodd" d="M18135 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.438" fill-rule="evenodd" d="M18154 37450l20 0 0 325-20 0z"/><path fill="#f1daa4" fill-opacity="0.375" fill-rule="evenodd" d="M18174 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.312" fill-rule="evenodd" d="M18193 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.250" fill-rule="evenodd" d="M18212 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.188" fill-rule="evenodd" d="M18231 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.125" fill-rule="evenodd" d="M18250 37450l19 0 0 325-19 0z"/><path fill="#f1daa4" fill-opacity="0.062" fill-rule="evenodd" d="M18269 37450l19 0 0 325-19 0z"/></g></g></g>
+</g>
+<g id="terrain.art" inkscape:groupmode="layer" inkscape:label="terrain.art"/>
+</g>
+<g id="shading" inkscape:groupmode="layer" inkscape:label="shading"><g id="shading.gen">
+<g id="shading.gen.tone"><g id="tone" opacity="0.35" clip-path="url(#rm-clip-floor)"><path id="tone.L0.b0" fill="#ffffff" d="M166.52,358.23 L166.53,358.24 L166.54,358.24 L166.55,358.25 L166.55,358.25 L166.55,358.25 L166.54,358.26 L166.53,358.26 L166.52,358.27 L166.51,358.28 L166.51,358.29 L166.50,358.30 L166.50,358.30 L166.50,358.30 L166.49,358.29 L166.49,358.28 L166.48,358.27 L166.47,358.26 L166.46,358.26 L166.45,358.25 L166.45,358.25 L165.55,358.25 L165.55,358.25 L165.54,358.26 L165.53,358.26 L165.52,358.27 L165.51,358.28 L165.51,358.29 L165.51,358.25 L165.50,358.25 L165.50,357.80 L165.50,357.80 L165.49,357.79 L165.49,357.78 L165.48,357.77 L165.47,357.76 L165.46,357.76 L165.45,357.75 L165.45,357.75 L160.00,357.75 L159.00,358.75 L158.64,357.46 L158.04,356.27 L157.22,355.21 L156.22,354.33 L155.07,353.65 L153.81,353.21 L152.49,353.01 L151.15,353.07 L149.85,353.37 L148.64,353.92 L147.55,354.70 L146.62,355.66 L145.90,356.78 L145.40,358.02 L145.14,359.33 L145.14,360.67 L145.40,361.98 L145.90,363.22 L146.62,364.34 L147.55,365.30 L148.64,366.08 L149.85,366.63 L151.15,366.93 L152.49,366.99 L153.81,366.79 L155.07,366.35 L156.22,365.67 L157.22,364.79 L158.04,363.73 L158.64,362.54 L159.00,361.25 L160.00,362.25 L165.45,362.25 L165.45,362.25 L165.46,362.24 L165.47,362.24 L165.48,362.23 L165.49,362.22 L165.49,362.21 L165.50,362.20 L165.50,362.20 L165.50,361.50 L165.51,361.50 L165.51,361.46 L165.51,361.47 L165.52,361.48 L165.53,361.49 L165.54,361.49 L165.55,361.50 L165.55,361.50 L166.45,361.50 L166.45,361.50 L166.46,361.49 L166.47,361.49 L166.48,361.48 L166.49,361.47 L166.49,361.46 L166.50,361.45 L166.50,361.45 L166.50,361.45 L166.51,361.46 L166.51,361.47 L166.52,361.48 L166.53,361.49 L166.54,361.49 L166.55,361.50 L166.55,361.50 L166.55,361.50 L166.54,361.51 L166.53,361.51 L166.52,361.52 L166.51,361.53 L166.51,361.54 L166.50,361.55 L166.50,361.55 L166.50,374.50 L165.55,374.50 L165.55,374.50 L165.54,374.51 L165.53,374.51 L165.52,374.52 L165.51,374.53 L165.51,374.54 L165.50,374.55 L165.50,374.55 L165.50,377.70 L165.50,377.70 L165.51,377.71 L165.51,377.72 L165.52,377.73 L165.53,377.74 L165.54,377.74 L165.55,377.75 L165.55,377.75 L176.00,377.75 L176.00,374.50 L169.50,374.50 L169.50,361.55 L169.50,361.55 L169.49,361.54 L169.49,361.53 L169.48,361.52 L169.47,361.51 L169.46,361.51 L169.45,361.50 L169.45,361.50 L169.45,361.50 L169.46,361.49 L169.47,361.49 L169.48,361.48 L169.49,361.47 L169.49,361.46 L169.50,361.45 L169.50,361.45 L169.50,361.45 L169.51,361.46 L169.51,361.47 L169.52,361.48 L169.53,361.49 L169.54,361.49 L169.55,361.50 L169.55,361.50 L192.00,361.50 L192.00,358.25 L169.55,358.25 L169.55,358.25 L169.54,358.26 L169.53,358.26 L169.52,358.27 L169.51,358.28 L169.51,358.29 L169.50,358.30 L169.50,358.30 L169.50,358.30 L169.49,358.29 L169.49,358.28 L169.48,358.27 L169.47,358.26 L169.46,358.26 L169.45,358.25 L169.45,358.25 L169.45,358.25 L169.46,358.24 L169.47,358.24 L169.48,358.23 L169.49,358.22 L169.49,358.21 L169.50,358.20 L169.50,358.20 L169.50,345.50 L170.45,345.50 L170.45,345.50 L170.46,345.49 L170.47,345.49 L170.48,345.48 L170.49,345.47 L170.49,345.46 L170.50,345.45 L170.50,345.45 L170.50,342.30 L170.50,342.30 L170.49,342.29 L170.49,342.28 L170.48,342.27 L170.47,342.26 L170.46,342.26 L170.45,342.25 L170.45,342.25 L160.00,342.25 L160.00,345.50 L166.50,345.50 L166.50,358.20 L166.50,358.20 L166.51,358.21 L166.51,358.22 Z"/></g></g>
+<g id="shading.gen.drops"/>
+</g>
+</g>
+<g id="steps" inkscape:groupmode="layer" inkscape:label="steps"><g id="steps.gen">
+<g id="steps.gen.slopes"/>
+<g id="steps.gen.stairs"/>
+</g>
+<g id="steps.art" inkscape:groupmode="layer" inkscape:label="steps.art"/>
+</g>
+<g id="walls" inkscape:groupmode="layer" inkscape:label="walls"><g id="walls.gen" mask="url(#rm-way-fade)">
+<g id="walls.gen.hidden"><g id="wall-1" data-area="lower-tunnel" stroke-opacity="0.8"><path class="rm-m-wall_built" style="stroke-dasharray:1.0192 0.6115;stroke-linecap:butt" d="M166.500,358.550 L166.500,361.200"/></g>
+<g id="wall-2" data-area="lower-tunnel" stroke-opacity="0.8"><path class="rm-m-wall_built" style="stroke-dasharray:1.0192 0.6115;stroke-linecap:butt" d="M169.500,358.550 L169.500,361.200"/></g>
+</g>
+<g id="walls.gen.L0"><g id="wall-t3526d" data-area="lower-tunnel"><path class="rm-m-wall_built" d="M152.875,342.250 L156.250,342.250 L157.188,342.250 L158.125,342.250 L159.062,342.250 L160.000,342.250 L170.500,342.250 L170.500,345.500 L169.500,345.500" style="stroke-linecap:butt" data-for="png"/><path class="rm-f-ink" d="M169.125,345.500 a0.375,0.375 0 1 0 0.75,0 a0.375,0.375 0 1 0 -0.75,0 Z"/><path class="rm-m-wall_built" style="stroke-linecap:butt" d="M170.300,345.500 L169.500,345.500 L169.500,346.300"/></g><g id="wall-t6681e" data-area="lower-tunnel"><path class="rm-m-wall_built" d="M169.500,345.500 L169.500,358.250" style="stroke-linecap:round"/></g><g id="wall-ta41a5" data-area="lower-tunnel"><path class="rm-m-wall_built" d="M152.875,345.500 L156.250,345.500 L157.188,345.500 L158.125,345.500 L159.062,345.500 L160.000,345.500 L166.500,345.500 L166.500,358.250" style="stroke-linecap:butt" data-for="png"/><path class="rm-f-ink" d="M166.125,358.250 a0.375,0.375 0 1 0 0.75,0 a0.375,0.375 0 1 0 -0.75,0 Z"/></g><g id="wall-t6ef01" data-area="lower-tunnel"><path class="rm-m-wall_built" d="M169.500,361.500 L169.500,374.500 L176.000,374.500 L176.938,374.500 L177.875,374.500 L178.812,374.500 L179.750,374.500 L183.125,374.500" style="stroke-linecap:butt" data-for="png"/><path class="rm-f-ink" d="M169.125,361.500 a0.375,0.375 0 1 0 0.75,0 a0.375,0.375 0 1 0 -0.75,0 Z"/></g><g id="wall-t8c970" data-area="lower-tunnel"><path class="rm-m-wall_built" d="M166.500,361.500 L166.500,374.500 L165.500,374.500" style="stroke-linecap:round"/><path class="rm-m-wall_built" style="stroke-linecap:butt" d="M166.300,374.500 L165.500,374.500 L165.500,375.300"/></g><g id="wall-tdca37" data-area="lower-tunnel"><path class="rm-m-wall_built" d="M165.500,374.500 L165.500,377.750 L176.000,377.750 L176.938,377.750 L177.875,377.750 L178.812,377.750 L179.750,377.750 L183.125,377.750" style="stroke-linecap:butt" data-for="png"/><path class="rm-f-ink" d="M165.125,374.500 a0.375,0.375 0 1 0 0.75,0 a0.375,0.375 0 1 0 -0.75,0 Z"/></g><g id="wall-ta7288" data-area="chamber"><path class="rm-m-wall_built" d="M165.500,361.500 L165.500,362.250 L160.000,362.250 L159.000,361.250 L158.637,362.535 L158.037,363.729 L157.221,364.786 L156.219,365.669 L155.067,366.346 L153.808,366.792 L152.487,366.990 L151.153,366.934 L149.853,366.625 L148.636,366.076 L147.545,365.305 L146.621,364.341 L145.896,363.218 L145.398,361.979 L145.144,360.668 L145.144,359.332 L145.398,358.021 L145.896,356.782 L146.621,355.659 L147.545,354.695 L148.636,353.924 L149.853,353.375 L151.153,353.066 L152.487,353.010 L153.808,353.208 L155.067,353.654 L156.219,354.331 L157.221,355.214 L158.037,356.271 L158.637,357.465 L159.000,358.750" style="stroke-linecap:round"/><path class="rm-m-wall_built" style="stroke-linecap:butt" d="M158.783,357.980 L159.000,358.750 L159.566,358.184"/></g><g id="wall-tbba82" data-area="chamber"><path class="rm-m-wall_built" d="M159.000,358.750 L160.000,357.750 L165.500,357.750 L165.500,358.250" style="stroke-linecap:round"/></g><g id="wall-t14dca" data-area="upper-tunnel"><path class="rm-m-wall_built" d="M165.500,358.250 L192.000,358.250 L192.938,358.250 L193.875,358.250 L194.812,358.250 L195.750,358.250 L199.125,358.250" style="stroke-linecap:butt" data-for="png"/><path class="rm-f-ink" d="M165.125,358.250 a0.375,0.375 0 1 0 0.75,0 a0.375,0.375 0 1 0 -0.75,0 Z"/></g><g id="wall-t45fea" data-area="upper-tunnel"><path class="rm-m-wall_built" d="M165.500,361.500 L192.000,361.500 L192.938,361.500 L193.875,361.500 L194.812,361.500 L195.750,361.500 L199.125,361.500" style="stroke-linecap:butt" data-for="png"/><g id="wall-t45fea.2.vec" data-for="addon" display="none" fill="#432206"><g transform="scale(0.01)"><path fill-opacity="0.062" fill-rule="evenodd" d="M15337 34188l299 0 0 74-299 0zM19589 35788l299 0 0 74-299 0zM15337 34512l299 0 0 76-299 0zM17989 37412l299 0 0 76-299 0zM19589 36112l299 0 0 76-299 0zM17989 37738l299 0 0 74-299 0z"/><path fill-opacity="0.067" fill-rule="evenodd" d="M15356 34188l280 0 0 74-280 0zM19589 35788l280 0 0 74-280 0zM15356 34512l280 0 0 76-280 0zM17989 37412l280 0 0 76-280 0zM19589 36112l280 0 0 76-280 0zM17989 37738l280 0 0 74-280 0z"/><path fill-opacity="0.071" fill-rule="evenodd" d="M15375 34188l261 0 0 74-261 0zM19589 35788l261 0 0 74-261 0zM15375 34512l261 0 0 76-261 0zM17989 37412l261 0 0 76-261 0zM19589 36112l261 0 0 76-261 0zM17989 37738l261 0 0 74-261 0z"/><path fill-opacity="0.077" fill-rule="evenodd" d="M15394 34188l242 0 0 74-242 0zM19589 35788l242 0 0 74-242 0zM15394 34512l242 0 0 76-242 0zM19589 36112l242 0 0 76-242 0zM17989 37412l242 0 0 76-242 0zM17989 37738l242 0 0 74-242 0z"/><path fill-opacity="0.083" fill-rule="evenodd" d="M19589 35788l223 0 0 74-223 0zM19589 36112l223 0 0 76-223 0zM15413 34188l223 0 0 74-223 0zM15413 34512l223 0 0 76-223 0zM17989 37412l223 0 0 76-223 0zM17989 37738l223 0 0 74-223 0z"/><path fill-opacity="0.091" fill-rule="evenodd" d="M19589 35788l204 0 0 74-204 0zM19589 36112l204 0 0 76-204 0zM15432 34188l204 0 0 74-204 0zM15432 34512l204 0 0 76-204 0zM17989 37412l204 0 0 76-204 0zM17989 37738l204 0 0 74-204 0z"/><path fill-opacity="0.100" fill-rule="evenodd" d="M19589 35788l185 0 0 74-185 0zM17989 37412l185 0 0 76-185 0zM19589 36112l185 0 0 76-185 0zM17989 37738l185 0 0 74-185 0zM15451 34188l185 0 0 74-185 0zM15451 34512l185 0 0 76-185 0z"/><path fill-opacity="0.111" fill-rule="evenodd" d="M19589 35788l165 0 0 74-165 0zM19589 36112l165 0 0 76-165 0zM15471 34188l165 0 0 74-165 0zM15471 34512l165 0 0 76-165 0zM17989 37412l165 0 0 76-165 0zM17989 37738l165 0 0 74-165 0z"/><path fill-opacity="0.125" fill-rule="evenodd" d="M15490 34188l146 0 0 74-146 0zM19589 35788l146 0 0 74-146 0zM15490 34512l146 0 0 76-146 0zM17989 37412l146 0 0 76-146 0zM19589 36112l146 0 0 76-146 0zM17989 37738l146 0 0 74-146 0z"/><path fill-opacity="0.143" fill-rule="evenodd" d="M15509 34188l127 0 0 74-127 0zM15509 34512l127 0 0 76-127 0zM17989 37412l127 0 0 76-127 0zM17989 37738l127 0 0 74-127 0zM19589 35788l127 0 0 74-127 0zM19589 36112l127 0 0 76-127 0z"/><path fill-opacity="0.167" fill-rule="evenodd" d="M15528 34188l108 0 0 74-108 0zM15528 34512l108 0 0 76-108 0zM19589 35788l108 0 0 74-108 0zM17989 37412l108 0 0 76-108 0zM19589 36112l108 0 0 76-108 0zM17989 37738l108 0 0 74-108 0z"/><path fill-opacity="0.200" fill-rule="evenodd" d="M15547 34188l89 0 0 74-89 0zM19589 35788l89 0 0 74-89 0zM15547 34512l89 0 0 76-89 0zM17989 37412l89 0 0 76-89 0zM19589 36112l89 0 0 76-89 0zM17989 37738l89 0 0 74-89 0z"/><path fill-opacity="0.250" fill-rule="evenodd" d="M19589 35788l70 0 0 74-70 0zM19589 36112l70 0 0 76-70 0zM15566 34188l70 0 0 74-70 0zM15566 34512l70 0 0 76-70 0zM17989 37412l70 0 0 76-70 0zM17989 37738l70 0 0 74-70 0z"/><path fill-opacity="0.333" fill-rule="evenodd" d="M15585 34188l51 0 0 74-51 0zM15585 34512l51 0 0 76-51 0zM19589 35788l51 0 0 74-51 0zM17989 37412l51 0 0 76-51 0zM19589 36112l51 0 0 76-51 0zM17989 37738l51 0 0 74-51 0z"/><path fill-opacity="0.500" fill-rule="evenodd" d="M15604 34188l32 0 0 74-32 0zM15604 34512l32 0 0 76-32 0zM19589 35788l32 0 0 74-32 0zM17989 37412l32 0 0 76-32 0zM19589 36112l32 0 0 76-32 0zM17989 37738l32 0 0 74-32 0z"/><path fill-rule="evenodd" d="M16550 36112l3049 0 0 76-2611 0 0 1224 1011 0 0 76-1087 0 0-1300-362 0zM15626 34512l1062 0 0 1276 2911 0 0 74-3049 0 0-74 62 0 0-1200-986 0zM15626 34188l1462 0 0 400-138 0 0-76 62 0 0-250-1386 0zM16512 37450l76 0 0 288 1411 0 0 74-1487 0z"/></g></g><path class="rm-f-ink" d="M165.125,361.500 a0.375,0.375 0 1 0 0.75,0 a0.375,0.375 0 1 0 -0.75,0 Z"/></g></g>
+<g id="walls.gen.L1"><path id="ledge-1" class="rm-f-ink" d="M167.536,359.849 L167.566,359.781 L167.608,359.718 L167.662,359.662 L167.725,359.614 L167.796,359.576 L167.874,359.548 L167.957,359.529 L168.043,359.518 L168.126,359.514 L168.198,359.519 L168.255,359.533 L168.298,359.559 L168.334,359.599 L168.362,359.651 L168.417,359.834 L168.430,359.915 L168.435,359.999 L168.429,360.084 L168.412,360.171 L168.389,360.258 L168.361,360.336 L168.329,360.395 L168.294,360.432 L168.254,360.453 L168.203,360.463 L168.135,360.464 L168.057,360.455 L167.975,360.440 L167.895,360.418 L167.821,360.388 L167.751,360.349 L167.687,360.303 L167.630,360.249 L167.583,360.190 L167.548,360.126 L167.526,360.059 L167.516,359.990 L167.519,359.919 Z M167.042,359.845 L167.032,360.010 L167.055,360.172 L167.108,360.325 L167.186,360.461 L167.283,360.578 L167.394,360.676 L167.513,360.754 L167.638,360.814 L167.765,360.856 L167.890,360.882 L168.012,360.896 L168.139,360.899 L168.278,360.885 L168.428,360.837 L168.566,360.745 L168.669,360.622 L168.733,360.492 L168.772,360.370 L168.799,360.253 L168.819,360.130 L168.826,360.001 L168.819,359.871 L168.798,359.742 L168.737,359.519 L168.670,359.380 L168.569,359.257 L168.435,359.164 L168.290,359.111 L168.153,359.090 L168.025,359.086 L167.897,359.094 L167.765,359.115 L167.628,359.155 L167.492,359.217 L167.364,359.303 L167.250,359.411 L167.155,359.540 L167.084,359.687 Z" data-area="upper-tunnel"/></g>
+<g id="walls.gen.interiors"/>
+</g>
+<g id="walls.art" inkscape:groupmode="layer" inkscape:label="walls.art"/>
+</g>
+<g id="buildings" inkscape:groupmode="layer" inkscape:label="buildings"><g id="buildings.gen">
+<g id="buildings.gen.blocks"/>
+<g id="buildings.gen.doors"/>
+<g id="buildings.gen.landmarks"><path id="chamber-machine" class="rm-f-paper rm-m-building" d="M149.75,360 L151,358.5 L152.25,358.5 L153.25,357.5 L154.25,358.25 L153.25,359.25 L153.25,360.75 L154.25,361.75 L153.25,362.5 L152.25,361.5 L151,361.5 Z" data-area="chamber"/>
+</g>
+</g>
+<g id="buildings.art" inkscape:groupmode="layer" inkscape:label="buildings.art"/>
+</g>
+<g id="decorations" inkscape:groupmode="layer" inkscape:label="decorations"><g id="decorations.gen">
+<g id="decorations.gen.stencils"/>
+<g id="decorations.gen.decor"/>
+</g>
+<g id="decorations.art" inkscape:groupmode="layer" inkscape:label="decorations.art"/>
+</g>
+<g id="labels" inkscape:groupmode="layer" inkscape:label="labels"><g id="labels.gen">
+</g>
+<g id="labels.art" inkscape:groupmode="layer" inkscape:label="labels.art"/>
+</g>
+<g id="ornaments" inkscape:groupmode="layer" inkscape:label="ornaments"><g id="ornaments.gen">
+</g>
+<g id="ornaments.art" inkscape:groupmode="layer" inkscape:label="ornaments.art"/>
+</g>
+<g id="grid" inkscape:groupmode="layer" inkscape:label="grid"><g id="grid.gen">
+<path id="grid.lines" class="rm-m-grid" fill-rule="evenodd" d="M16.0,16.0 L16.0,496.0 M48.0,16.0 L48.0,496.0 M80.0,16.0 L80.0,496.0 M112.0,16.0 L112.0,496.0 M144.0,16.0 L144.0,496.0 M176.0,16.0 L176.0,496.0 M208.0,16.0 L208.0,496.0 M240.0,16.0 L240.0,496.0 M272.0,16.0 L272.0,496.0 M304.0,16.0 L304.0,496.0 M336.0,16.0 L336.0,496.0 M368.0,16.0 L368.0,496.0 M400.0,16.0 L400.0,496.0 M432.0,16.0 L432.0,496.0 M464.0,16.0 L464.0,496.0 M496.0,16.0 L496.0,496.0 M16.0,16.0 L496.0,16.0 M16.0,48.0 L496.0,48.0 M16.0,80.0 L496.0,80.0 M16.0,112.0 L496.0,112.0 M16.0,144.0 L496.0,144.0 M16.0,176.0 L496.0,176.0 M16.0,208.0 L496.0,208.0 M16.0,240.0 L496.0,240.0 M16.0,272.0 L496.0,272.0 M16.0,304.0 L496.0,304.0 M16.0,336.0 L496.0,336.0 M16.0,368.0 L496.0,368.0 M16.0,400.0 L496.0,400.0 M16.0,432.0 L496.0,432.0 M16.0,464.0 L496.0,464.0 M16.0,496.0 L496.0,496.0"/></g>
+</g>
+</svg>
