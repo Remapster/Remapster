@@ -294,6 +294,49 @@
     "decorator:colosseum-own-map": "followed: only the name the game map prints is there, pointing at the low way"
    },
    "summary": "The map reads well: blocks, walks, bridges, flights, covered ways and both ports agree with the heights and the game map, both exits are reached and every name of the game map is there. One clear fault: the three gold fronts on Way of the Devout are drawn as pairs of posts, where the game map has one gold shape each. The other two findings are blemishes."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-24T19:54Z",
+   "reviewed": {
+    "decor.svg": "3464523d1081b22b02b8052bdc941b2a219c610d",
+    "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+    "labels.json": "b9bf670b21d017987f47fa4a59cf7345c0f6b5a0",
+    "map.svg": "c3c6e32ee90f964a1ef2fabfbbf770f337456cb2"
+   },
+   "coverage": {
+    "H-6": "unchanged, port ledges and basin edge clean",
+    "I-6": "unchanged, office and rails right",
+    "H-7": "unchanged, flight and low way clean",
+    "I-7": "gold hall now lies on the walk's wall, one line stays",
+    "J-7": "hall's east edge moved up a little, still clear of the leader",
+    "K-7": "unchanged, temple and chamber sides clean",
+    "J-8": "temple front is one gold shape that joins the round hall and the towers",
+    "K-8": "temple and chamber fronts are whole gold shapes, the chamber's with two inner lines; the ways reach calls closed are gold by R-06",
+    "L-7": "unchanged, chamber outline and leader clean",
+    "L-8": "chamber's gold front ends at the tower; walk and gate unchanged",
+    "H-8": "unchanged, flight and fountain clean",
+    "I-8": "unchanged, leader and walls clean",
+    "H-9": "unchanged, square's south-west corner and way clean",
+    "I-9": "gold hall's top edge starts on the walk's wall line; the rest unchanged",
+    "M-8": "unchanged, name beside the gate clear",
+    "L-9": "agency leader now starts higher on the room's floor; walls unchanged",
+    "M-9": "unchanged, name clear of lines",
+    "J-9": "unchanged, flight and ways clean",
+    "K-9": "agency front is one gold shape with two inner lines, joined to the room and the towers",
+    "J-10": "unchanged, bridge and gold house clean",
+    "K-10": "unchanged, agency room and flight clean",
+    "H-10": "unchanged, flight and low way clean",
+    "I-10": "gold hall lies on the walk's wall, one line on both sides",
+    "H-11": "unchanged, office and rails right",
+    "I-11": "unchanged, basin and ledges clean",
+    "J-11": "unchanged, flight and covered ways clean",
+    "L-10": "agency leader crosses the room's east side about 20 px above the corner; the hall below is unchanged",
+    "K-11": "unchanged, bridge and flight clean",
+    "L-11": "unchanged, hall and names clean"
+   },
+   "summary": "The map reads well and nothing is open: the three gold fronts on Way of the Devout are whole shapes, the agency's leader is clear of the corner, and the gold halls share one line with the walk's wall. The changes brought no new fault."
   }
  ],
  "findings": [
@@ -750,7 +793,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The three gold fronts on Way of the Devout are drawn as pairs of posts",
@@ -776,6 +819,13 @@
       "front.agency",
       "front.agency-lines"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "each front is one gold shape across its whole entrance; the chamber and the agency have their two inner lines, and the temple's only middle line on the game map is the grid"
     }
    ]
   },
@@ -794,7 +844,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Commissions Agency's leader leaves the room through its corner",
@@ -816,6 +866,13 @@
      "changed": [
       "commissions-agency"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader crosses the east side at (1536,1218), 20 px from the corner"
     }
    ]
   },
@@ -835,7 +892,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The two gold halls stand a few px beside the walk's wall",
@@ -860,6 +917,13 @@
       "hall.south",
       "hall.south-top"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both halls lie on the walk's wall at x 1146, y 889 and y 1287, and one line is left"
     }
    ]
   }
