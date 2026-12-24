@@ -29,6 +29,8 @@ pub const ROWS: usize = COLUMNS + GRID;
 
 /// The border's farthest reach from the view's edge, with its shadow.
 const RIM: f32 = 8.0;
+/// The largest side of a texture that every graphics card takes. The view with its border stays inside it.
+const LARGEST: f32 = 2048.0;
 
 pub struct Layout {
     pub screen: Rect,
@@ -58,7 +60,8 @@ impl Layout {
         }
         let [w, h] = screen.map(|s| s as f32);
         let (scale, m) = (h / 1080.0, &skin.minimap);
-        let size = even(m.size * scale);
+        let rim = (RIM * scale).ceil();
+        let size = even((m.size * scale).min(LARGEST - 2.0 * rim));
         let along = |edge: i8, screen: f32, offset: f32| {
             let offset = offset * scale;
             match edge {
@@ -70,7 +73,6 @@ impl Layout {
         };
         let (x, y) = (along(m.corner.x, w, m.offset[0]), along(m.corner.y, h, m.offset[1]));
         let view = Rect { x, y, w: size, h: size };
-        let rim = (RIM * scale).ceil();
         let mut layout = Self {
             screen: Rect { x: 0.0, y: 0.0, w, h },
             view,
@@ -202,7 +204,7 @@ impl Layout {
 }
 
 /// The pill's width as a multiple of the text's size: room for "(O-15)". Its height is that of the drawing in `pill.svg`.
-const PILL: f32 = 5.0;
+const PILL: f32 = 4.5;
 const PILL_HEIGHT: f32 = 24.4 / 64.0;
 
 fn even(size: f32) -> f32 {
@@ -257,10 +259,10 @@ mod tests {
 
     #[test]
     fn documents_have_sides_that_are_powers_of_two_and_cover_the_view() {
-        for screen in [[1920, 1080], [640, 480], [3840, 2160], [1, 1]] {
-            let l = layout(&[], screen);
+        for screen in [[1920, 1080], [640, 480], [3840, 2160], [1, 1], [16384, 16384]] {
+            let l = layout(&[("size = 260", "size = 600")], screen);
             for r in [l.mask, l.frame] {
-                assert!((r.w as u32).is_power_of_two() && r.w == r.h);
+                assert!((r.w as u32).is_power_of_two() && r.w == r.h && r.w <= 2048.0);
                 assert!(r.x <= l.view.x && r.x + r.w >= l.view.x + l.view.w, "{r:?}");
             }
         }
