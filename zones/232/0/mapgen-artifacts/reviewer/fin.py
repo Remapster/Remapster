@@ -1,0 +1,8 @@
+import json
+p='out/review-delta.json'; d=json.load(open(p))
+d["coverage"].update({"H-11":"only the auction house leader, straight and clear, and the square's south wall at the top edge","I-11":"empty paper below the square's south wall, as on the game map"})
+d["summary"]="A faithful, readable map of Port San d'Oria. Walls, levels, stairs, rooms and names agree with the data and the game map, both exits can be reached and every door in a wall or room outline is open. One low blemish is left: the harbour's water fades out before it reaches its east edge."
+d["new"]=[{"role":"decorator","cell":"J-5/b3","box":[1200,384,1254,690],"ids":["water.docks"],"severity":"low","category":"correctness",
+"title":"The harbour's water fades out before its east edge",
+"text":"The game map colours the harbour evenly up to about x 1250, from y 384 down, and its water touches the hall's east wall (wall-tda7c3) along the whole of that wall. Here water.docks ends at x 1254, so the fade that compose adds starts at about x 1195: north of y 640 the last 50 px are nearly bare paper, and the top of the wall, y 640 to 690, stands on paper with no water beside it. On the west and north sides the shape already runs past the game map's edge for this reason (handoff water-extent). Right would be the same on the east side: north of the wall's end at y 640, take the shape about 36 px past x 1254, so that the fade ends near the game map's edge; beside the wall it stays at x 1254. If the label Airship Docks (from x 1272) then lies on water, the label moves east. Also in: J-3, J-4, I-5."}]
+json.dump(d,open(p,'w'),indent=1)
