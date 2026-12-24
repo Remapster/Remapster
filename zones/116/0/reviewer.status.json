@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "83cce888c807bda289324f68de37ed3a94a913de",
+      "drawing.svg": "299c4c6e17ca00452b0cb1bb85a6e3f8086b6f25",
+      "labels.json": "b3dc7f760053e0dbc34f4306dd33342fba217f73",
+      "map.svg": "9312ba650401d0de1f17b0427d6ba84f6076a575"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "D-11",
+       "severity": "medium",
+       "category": "design",
+       "title": "The sea coast is drawn in long straight strokes"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-5/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two bridges lie a little north of their planks"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-10/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The line between the two ponds stops halfway"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-6/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The northern road can hardly be seen"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Small pale patches with hard edges on the open ground"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
