@@ -226,6 +226,8 @@ TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door
 GLYPH_EM = 0.5            # average glyph width, in font sizes
 LEVEL_EM = 0.35           # how far round the text's middle a leader may meet it, in font sizes
 HEAD = (7.0, 5.0, 2.0)      # map units: an arrowhead's length (28 px), width (20) and notch (8), as on the hand-drawn maps
+HEAD_LEAST = 0.75           # the smallest head of a short arrow, as a share of HEAD (21 x 15 px)
+HEAD_LENGTHS = (13.0, 20.0) # map units, tail to tip: up to 52 px an arrow has the smallest head, from 80 px on the whole one
 HOME_ARROW = 12.0           # map units: the longest arrow of an exit to the Residential Area (style guide E-07)
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
            'map.subtitle': 'Map #{n}'}
@@ -353,8 +355,16 @@ def leader_svg(o, lay):
         nx, ny = pts[1] if len(pts) > 1 else end
         ln = math.hypot(nx - x, ny - y) or 1.0
         ux, uy = (nx - x) / ln, (ny - y) / ln
-        out.append(f'<path class="rm-f-label" d="{arrow_head(x, y, -ux, -uy, min(1.0, ln / HEAD[0]))[0]}"/>')
+        out.append(f'<path class="rm-f-label" d="{arrow_head(x, y, -ux, -uy, head_scale(ln))[0]}"/>')
     return f'<g id={quoteattr(o["id"] + ".leader")}>' + ''.join(out) + '</g>'
+
+
+def head_scale(length):
+    """How large the head of an arrow this long is, tail to tip, as a share of HEAD (style guide E-05): smaller for a
+    short arrow, down to HEAD_LEAST; one shorter than its head keeps a stub of its shaft."""
+    short, long = HEAD_LENGTHS
+    share = HEAD_LEAST + (1 - HEAD_LEAST) * min(max((length - short) / (long - short), 0.0), 1.0)
+    return min(share, length / (HEAD[0] + 1))
 
 
 def arrow_head(x, y, ux, uy, scale=1.0):
@@ -393,7 +403,7 @@ def label_svg(o, frame, tokens, zone_name):
         ln = min(ln, HOME_ARROW) if home else ln
         b = 0.8 if home else 1.0
         tip = g + ln + 2.0 * b                                    # the head reaches back from it, over the shaft
-        head, (x1, y1) = arrow_head(x + ux * tip, y + uy * tip, ux, uy, min(b, (ln + 2.0 * b) / (HEAD[0] + 1)))   # a short arrow keeps a stub of its shaft
+        head, (x1, y1) = arrow_head(x + ux * tip, y + uy * tip, ux, uy, min(b, head_scale(ln + 2.0 * b)))
         x0, y0 = x + ux * g, y + uy * g
         out.append(f'<g id={quoteattr(o["id"] + ".arrow")}>'
                    f'<path class="rm-m-leader{" rm-c-label_residential" if home else ""}" d="M{x0:.2f},{y0:.2f} L{x1:.2f},{y1:.2f}"/>'
