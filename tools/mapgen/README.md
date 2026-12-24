@@ -75,6 +75,7 @@ Data and tools:
 | `./mg artifacts 246` | write the map's `mapgen-artifacts/` from a run that was over before runs did that themselves; commits nothing (SPEC 34) |
 | `./mg debrief 246` | ask the roles of a run that stopped and will not go on what got in their way, and close it (SPEC 34) |
 | `./mg compose 246 [--preview --role R]` | `map.svg` from the roles' files; `--preview` from a sandbox, into its `preview/` |
+| `./mg compose-addon 246 [--out DIR]` | what the addon draws the map from, out of `map.svg` alone: an SVG without pictures and a JSON with its labels, in the work root's `addon/`; commits nothing (SPEC 41) |
 | `./mg tone 246 [--lowest H] [--main H] [--highest H] [--clear]` | the heights the floor colours run between: show them, or set them in the cartographer's drawing (SPEC 23) |
 | `./mg check 246` | the report against the game map and SPEC 13's checks; it fails nothing, and a run no longer makes it by itself |
 | `./mg regress` | setup and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |
