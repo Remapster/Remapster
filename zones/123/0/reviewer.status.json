@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -145,7 +145,33 @@
     "decorator:no-palms",
     "decorator:woods"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "ee5c595405e8bef1e21f54e7bc81c213530b0160",
+      "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+      "labels.json": "3a961843f680e7b37c7894217597ac603f0006ef",
+      "map.svg": "8f738d37b31b3c7c0264497fa159c53c8b459cf5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "K-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "No shadow at the foot of the cliff below the new terrace"
+      }
+     ],
+     "remarks": {
+      "decorator:no-palms": "73ca9818dfa1",
+      "decorator:woods": "8b177e95c97d"
+     }
+    }
+   ],
    "redo": [
     "decorator",
     "compose"
@@ -153,7 +179,42 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:no-palms",
+     "decorator:woods"
+    ],
+    "remarks": {
+     "decorator:no-palms": "73ca9818dfa1",
+     "decorator:woods": "8b177e95c97d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     },
+     "cartographer": {
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c188c04e0451d1e704f5eda918c7bf235e44e92f",
+      "drawing.svg": "b0acb55a29cbf3976159a9b827fb8ef3b837449f",
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -181,6 +242,16 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "loop 2 started: feedback changed since the last loop; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
