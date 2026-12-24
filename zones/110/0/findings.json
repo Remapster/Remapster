@@ -115,6 +115,75 @@
     "K-15": "coast and faded sea clean"
    },
    "summary": "The map reads well and follows the game map: coast, bridges, massifs, road, ponds and names are all there, and all other ways are open. One fault matters: ledge-tf6445 shuts the only way to Fountain of Partings and its exit to Crawlers' Nest. Beside that there are two small blemishes, trees on the road and visible steps in the height tone."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T00:57Z",
+   "reviewed": {
+    "decor.svg": "8cb247d77e8232859f22df50cf10147752ca2c5e",
+    "drawing.svg": "f3820dac612504000813aa30bb37f4816f753171",
+    "labels.json": "aea75ffdfbb4b9b835db7265b41412213b24659c",
+    "map.svg": "e3b115b435eb97ff80f3e44424e8bb31aa2d4440"
+   },
+   "coverage": {
+    "F-5": "coast clean",
+    "F-6": "west wall clean",
+    "G-6": "massif and its hills clean",
+    "H-5": "empty land beside the way, clean",
+    "I-5": "arched wall open in the middle, clean",
+    "H-6": "trees now stand clear of the road, which reads unbroken",
+    "I-6": "cypress-5 and cypress-6 stand on either side of the road's bend, close to the walls but not over them; F002 is fixed here",
+    "J-5": "gate in the bent wall open, clean",
+    "K-5": "arched wall open in the middle, clean",
+    "J-6": "cypress-4 clear of road and wall, road start clean",
+    "K-6": "walls, shell-1 and bridge name clean",
+    "F-7": "west wall clean",
+    "G-7": "road free of trees; leaving out cypress-14 is right, the strip to the massif is too narrow for it",
+    "H-7": "cypress-10 and cypress-11 clear of the road, which reads through",
+    "I-7": "way between the massifs open, clean",
+    "H-8": "hills in the massif, clean",
+    "I-8": "hills in the massif, clean",
+    "J-7": "open field, clean",
+    "K-7": "shells and east wall clean",
+    "J-8": "massif wall clean",
+    "F-8": "walls and ledge-t20cd0 clean",
+    "G-8": "cypress-16 now clear of the road",
+    "F-9": "ledge and massif wall clean",
+    "G-9": "road and trees clear of each other, ledge-2 clean",
+    "D-9": "leader and pond clean",
+    "E-9": "ponds and ledge-1 clean",
+    "D-10": "west wall and leader clean, the way beside ledge-tf6445 is open",
+    "E-10": "ledge-tf6445 now starts in the open about 16 px from the west wall, so the way to Fountain of Partings reads as open; it still meets the east wall",
+    "H-9": "ledges clean; the pale tone step of F003 is still faintly seen",
+    "I-9": "ledges clean, terrace open",
+    "H-10": "road bend free of trees; cypress-21 and cypress-22 stand close but do not touch",
+    "I-10": "ledges and their open ends clean",
+    "J-9": "massif wall and ledge-3 clean",
+    "J-10": "pond, wall and the name Brutus's Field clean",
+    "D-11": "pond, leader and tunnel clean; the basin joins the rest of the map again",
+    "E-11": "walls clean",
+    "F-10": "walls and ledge-4 clean",
+    "G-10": "the west branch of the road is free, leaving out cypress-24 is right for want of room",
+    "F-11": "hut and ledges clean",
+    "G-11": "trees clear of the road and each other; the pale tone step of F003 is still there",
+    "H-11": "ledge-5 and the road clean",
+    "I-11": "south wall and ledge-6 clean",
+    "H-12": "road reads through, trees beside it",
+    "I-12": "cypress-32 clear of the road and of ledge-ta20db",
+    "J-11": "south wall at the edge, clean",
+    "J-12": "only the field's corner, clean",
+    "F-12": "west wall and field name clean",
+    "G-12": "ledges and the ways between them clean",
+    "F-13": "tunnel mouth and way on clean",
+    "G-13": "south wall clean",
+    "I-13": "trees and road clear of each other; faint pale spots east of ledge-9 belong to F003",
+    "J-13": "east wall clean",
+    "H-13": "south wall clean",
+    "H-14": "way to Pashhow Marshlands open, clean",
+    "I-14": "wall clean"
+   },
+   "summary": "The map reads well and follows the game map. The way to Fountain of Partings and its exit to Crawlers' Nest is open again, all floor hangs together, and the road runs free between its trees. Only faint steps in the height tone are left, a low finding for compose."
   }
  ],
  "findings": [
@@ -133,7 +202,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-tf6445 shuts the only way to Fountain of Partings and its exit",
@@ -155,6 +224,13 @@
      "changed": [
       "ledge-tf6445"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tf6445 now starts in the open at (580, 1297) and leaves about 16 px to the west wall. A flood of the drawn floor over all drawn lines gives one piece, with the basin and its exit in it."
     }
    ]
   },
@@ -177,7 +253,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Trees stand on the road and break it",
@@ -217,6 +293,13 @@
       "cypress-33",
       "cypress-35"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No tree lies over the road any more, and none overlap. Leaving out cypress-14 and cypress-24 is fine: the strips between road and massif are too narrow for the stencil."
     }
    ]
   },
@@ -247,6 +330,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Compose draws it as before: the edge of the paler tone is still seen between ledge-7 and ledge-8, from about (832, 1420) to (884, 1440). The ground does rise there, so the tone is right and only its visible edge is the blemish. Small pale spots of the same kind lie east of ledge-9 in I-13."
     }
    ]
   }
