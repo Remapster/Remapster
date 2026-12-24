@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "204/15",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,37 @@
     "H-9": "the passage to 204/1 is open and fades out, as on the game map"
    },
    "summary": "The map matches the game map and the data: every way, door, passage and the exit is open, walls join, and the one label is clear. The three green basins of the game map show as plain floor, because floor lies over their water. The two stairs do not get lighter as they climb."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T20:23Z",
+   "reviewed": {
+    "decor.svg": "71c4ecee4379718bfcb154177c2ec6775eeec760",
+    "drawing.svg": "b77244031ed51bc4c987cfad5efe401d8fff9f84",
+    "labels.json": "035f43201a2b56ea6fbb0b6c195c17748cc34ce5",
+    "map.svg": "71f3183a4ad6563402ea9f796130c87abf0359ad"
+   },
+   "coverage": {
+    "F-5": "the northwest basin now shows its green water, walls and ledge whole",
+    "G-5": "unchanged and right",
+    "H-4": "unchanged and right",
+    "H-5": "the northeast basin now shows its green water, apart from the round chamber beside it",
+    "I-5": "unchanged; the way past the exit is open and fades out",
+    "F-6": "unchanged and right",
+    "E-7": "walls, stairs and passage right; the stairs still have one tone from foot to top",
+    "G-6": "unchanged and right",
+    "H-6": "unchanged and right",
+    "G-7": "unchanged and right",
+    "H-7": "unchanged and right",
+    "I-6": "unchanged and right",
+    "I-7": "unchanged and right",
+    "G-8": "unchanged; the two bends stay apart, six cells with open doors",
+    "H-8": "the southeast basin now shows its green water, walls and ledge whole",
+    "G-9": "stairs and walls right; the tone still does not change with the climb",
+    "H-9": "unchanged; the passage is open and fades out"
+   },
+   "summary": "The map matches the game map and the data: every way, door, passage and the exit is open, and the three basins now show their green water. One low point is left, for compose: the two long stairs keep one tone from foot to top."
   }
  ],
  "findings": [
@@ -58,7 +89,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Floor covers the water of the three basins",
@@ -82,6 +113,13 @@
       "floor-3",
       "floor-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2, floor-3 and floor-4 are gone; all three basins show the pond green in F-5, H-5 and H-8, and their walls and ledges are whole"
     }
    ]
   },
@@ -102,7 +140,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The two long stairs show no change of tone",
@@ -121,6 +159,43 @@
      "by": "cartographer",
      "reply": "question",
      "text": "Not fixed: the stairs still show no change of tone. I set main floor 0 and highest 30 (mg tone raises anything lower to 30), and the colour stayed #f1daa4 from foot to passage. compose gives one tone to all floor that no wall parts, and the stairs open into the corridors. Cutting the stairs into floor pieces of their own changed nothing either. In trials they got lighter, by one faint step (#f3e0b2), only with a wall across the foot, which would shut the way, or on floor-L1, where only the west stairs and none of the measured points of the south stairs changed, and which the brief rules out. I kept neither. Can compose treat a long climb as an area of its own (H-02), or do the editors want the stairs on floor-L1?"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "It was with the wrong role. The stairs still have one tone, but the cartographer set the heights as far as mg tone allows and nothing changed; a false wall or floor-L1 would be wrong. Its points are carried into the new finding for compose, 'Long stairs get no change of tone'."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "E-7/b2",
+   "box": [
+    600,
+    856,
+    640,
+    936
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Long stairs get no change of tone",
+   "text": "Follows F002, which was with the wrong role. Both long stairs climb about 16 yalm to the passages to 204/1, but their floor is #f1daa4 from foot to top, the same as the main floor. H-02 has a long climb go from shade to shade along its length. The cartographer set the main floor to 0 and the highest to 30, which gives a step of 7.5 yalm, and the colour did not change. The cartographer reports that compose gives one tone to all floor that no wall parts, and these stairs open into the corridors. Right: compose shades a long climb along its length also where it opens into flat floor, lighter towards (640,864) and (960,1120). For the editors: should compose do this, or may the stairs stay in one tone? Also in: G-9, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
