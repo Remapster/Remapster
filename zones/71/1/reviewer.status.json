@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "3df84e61ac87c6c9b1c7d55f61fd43dc1b639d92",
+      "drawing.svg": "f2d39a34d6ee6cff19f62ede10fcfd42588309a2",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f33501526542fe0133040eb5e659c57281730187"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "G-8/a3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The game map's exit to Aht Urhgan Whitegate is not on the map"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-7/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The paper fill of the six stands stops short of their outlines"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+      "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+      "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+     },
+     "cartographer": {
+      "edges.geojson": "ff98a791858cdcfe1792784ddd2aa8dd98f5d0cb",
+      "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+      "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+      "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56",
+      "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+     },
+     "decorator": {
+      "drawing.svg": "f2d39a34d6ee6cff19f62ede10fcfd42588309a2",
+      "edges.geojson": "ff98a791858cdcfe1792784ddd2aa8dd98f5d0cb",
+      "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+      "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+      "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56",
+      "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-24",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "cc5e61fd352467da588db9b9e100c9498180f840",
+      "drawing.svg": "37b4affa4a22cc23e5cfdebe6803338857155118",
+      "labels.json": "0932a0357a708d8f184cad0f38b5a914d2c30585",
+      "map.svg": "486d124a02fe291a95a575863145424fc26f4dc7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "H-7/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The ends of the six stand outlines lie on top of the arena's wall"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "H-8",
+       "severity": "low",
+       "category": "missing",
+       "title": "No shadow at the foot of the drop from the gallery to the arena"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+      "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+      "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+     },
+     "cartographer": {
+      "edges.geojson": "ff98a791858cdcfe1792784ddd2aa8dd98f5d0cb",
+      "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+      "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+      "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56",
+      "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+     },
+     "decorator": {
+      "drawing.svg": "37b4affa4a22cc23e5cfdebe6803338857155118",
+      "edges.geojson": "ff98a791858cdcfe1792784ddd2aa8dd98f5d0cb",
+      "features.geojson": "fc36c0db8bdb0bdb4a74d223094b21c98fc14f5a",
+      "frame.json": "6cd818621b13a4cc0a4bf5c5239553f071f18645",
+      "trim.json": "38e1daa84c3ac46a92e0a8525d2fe45448aeeb56",
+      "walkable.geojson": "c012b28da032717b182b30c9ef1bda5c4b5416dc"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}
