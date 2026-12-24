@@ -1,0 +1,107 @@
+{
+ "format": "remapster-findings/2",
+ "map": "26/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T19:37Z",
+   "reviewed": {
+    "decor.svg": "818216606bf2c5de3ef7b77ba3d761e3d52bfd94",
+    "drawing.svg": "c2e8bca88232f8e42212b114d5275bf99e22dbba",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "95c6f3ccaa7706d0e36f89602f1790a39038cb98"
+   },
+   "coverage": {
+    "G-7": "the ring's northwest wall follows the rock, clean",
+    "H-7": "the ring's north wall fits heights and game map, clean",
+    "I-7": "street walls fit the data, posts and beams rightly left out, clean",
+    "J-6": "hall, tables and door _0q8 are right; the loose end of wall-tb4f46 is the ramp's open top, as ramp-ends says",
+    "J-7": "ramp, its ledge and the dashed way under the hall floor fit the trim lower and the game map; tone of the low way looked at with J-8",
+    "K-6": "way behind door _0q9 is there, but its plank floor is drawn as natural ground",
+    "K-7": "boulders, door _0qa and the shop outline fit the data; the islands reach names are the shop's own floor behind open doors",
+    "L-7": "shop's east end and door _0qc fit the data, clean",
+    "G-8": "ring wall fits the rock, clean",
+    "G-9": "the southwest way fades out as on the game map; no name for it in the data",
+    "H-9": "ring's south wall fits, clean",
+    "I-8": "ring's east wall fits the data, clean",
+    "I-9": "street walls fit, posts left out, clean",
+    "J-8": "low room, its two boulders and the east way have the right shape; the low room has the tone of the halls though it lies 11 to 16 yalm lower",
+    "J-9": "south ramp, ledge and dashed way under the hall fit the trim lower; loose end of wall-t49ade is the ramp's open top",
+    "H-8": "stairs and treads fit the texture; in 3D the way on at the foot is an arch to the southeast, as wall-3 and wall-4 show it; the closed ring edge above is right (shaft-openings, passage-foot)",
+    "K-8": "east wall of the east way is right, clean",
+    "K-9": "boulders and door _0qd are right; the way behind the door has a plank floor drawn as natural ground",
+    "J-10": "hall, door _0qf and the washing place with its pump are right in 3D too; the plank way behind the door is drawn as natural ground",
+    "K-10": "south shop and door _0qg fit the data; _0qh, _0qi and _0qj are low gates inside the room, no line needed (shop-gates), and no ledge inside rooms (W-05)",
+    "K-11": "only the faded end of the way behind door _0qg, clean"
+   },
+   "summary": "The map is true to the data and to the game map: every way, door, boulder and stair is there, and it reads as drawn by hand. The low way between the halls has the same tone as the floors 11 to 16 yalm above it, so its depth does not show. Four short ways behind hall doors have the wrong floor colour."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-8/b3",
+   "box": [
+    1237,
+    932,
+    1300,
+    1116
+   ],
+   "ids": [
+    "floor-18"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The low way has the same tone as the floors 11 to 16 yalm above it",
+   "text": "floor-18 lies at about 25 yalm between the halls, the streets lie at 36 and the east way at 41, yet all three have exactly the same colour (234, 200, 131 on the map). The two ramps down to it look darker (218, 179, 110), so a player reads the low room as higher than the ramps that lead down to it. H-01 and H-02 ask for lower floor to be darker. ./mg tone 26/1 shows why: no height is set, and one step of tone is 15 yalm below the main floor, more than the 11 yalm down to the low way. Right: the low way at least one shade darker than the halls and streets, the main floor still plain at 36.15. Set the three heights with mg tone, for example the lowest at about 6 and the highest at about 126, which keeps the 30 yalm on each side and the 120 in all that it names as minimum and halves the step below the main floor. Change no shape for this. Also in: J-7, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "J-6/a4",
+   "box": [
+    1220,
+    800,
+    1430,
+    1235
+   ],
+   "ids": [
+    "floor-10",
+    "floor-16",
+    "floor-21",
+    "floor-22"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Four plank ways behind hall doors are drawn as natural ground",
+   "text": "The texture of the town trim shows planks in the short ways behind doors _0q8 (floor-10), _0qf (floor-16), _0q9 (floor-21) and _0qd (floor-22), the same as in those behind the shop doors, which floor-23, floor-24 and floor-25 rightly draw as rm-f-floor_built. These four are rm-f-floor_field, so one kind of way has two colours. Right: rm-f-floor_built for the four (F-01), and their sides, which now bend from the door to the full width, straight as beside planks (W-01), as wall-22 to wall-27 are. The halls themselves stay natural ground. Also in: J-10, K-6, K-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
