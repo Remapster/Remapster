@@ -31,15 +31,30 @@ local zoning = false
 -- Windower keeps a key from the game only when it is bound. So each key is bound just while it does something here: `bound` has
 -- the key of each command.
 local bound = {}
--- The key that went down last, while it is down. Of a key that is held, the game would see the rest of the press as soon as it is
--- not bound any more: Escape would close the map and then clear the target. So unbinding waits for its release.
-local held
+-- The names of the keys that can be bound, by scan code, and which of them are down.
+local names, down = { [1] = 'escape', [87] = 'f11', [88] = 'f12' }, {}
+for first, row in pairs({ [2] = '1234567890', [16] = 'qwertyuiop', [30] = 'asdfghjkl', [44] = 'zxcvbnm' }) do
+    for i = 1, #row do
+        names[first + i - 1] = row:sub(i, i)
+    end
+end
+for i = 1, 10 do
+    names[58 + i] = 'f' .. i
+end
+
+local function is_down(key)
+    return key and down[key:match('%w+$')]
+end
+
+-- A whole press belongs to one side, so a key that is down is neither bound nor unbound. Else Escape would close the map and then,
+-- not bound any more, clear the target.
 local function bind(command, key)
-    if key == bound[command] or bound[command] and held then
+    local old = bound[command]
+    if key == old or is_down(old) or is_down(key) then
         return
     end
-    if bound[command] then
-        windower.send_command('unbind ' .. bound[command])
+    if old then
+        windower.send_command('unbind ' .. old)
     end
     if key then
         windower.send_command('bind ' .. key .. ' rmap ' .. command)
@@ -95,12 +110,9 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
     end
 end)
 
-local MODIFIERS = { [29] = true, [42] = true, [54] = true, [56] = true, [157] = true, [184] = true }
-windower.register_event('keyboard', function(code, down)
-    if down and not MODIFIERS[code] then
-        held = code
-    elseif code == held then
-        held = nil
+windower.register_event('keyboard', function(code, pressed)
+    if names[code] then
+        down[names[code]] = pressed or nil
     end
 end)
 
@@ -109,7 +121,7 @@ windower.register_event('addon command', function(...)
 end)
 
 windower.register_event('unload', function()
-    held = nil
+    down = {}
     bind('full', nil)
     bind('close', nil)
     native.stop()
