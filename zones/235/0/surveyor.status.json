@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (street 0.998, upper-shops 0.995; all floor 0.992); marked not floor, in none of these shares: 1252.4 m.u.² of reached floor: street.ops[0] 1048.6 (the ledges and roof edges of the shop fronts, 3 to 4 yalms over the street); street.ops[1] 86 (awnings, signs and planters on the shop fronts); street.ops[2] 56.1 (canopy tops of the two carts south of the canal); street.ops[3] 144.5 (the roof edges of the three round shops, over their upper rooms); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+    "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "street shows every street, square and bridge and all shops at street level. upper-shops shows only the upper rooms 285, 286, 287 and the terraces in front of them, over rooms 275, 276, 279. Use upper-shops for nothing else.",
+   "applies_to": {
+    "box": [
+     155,
+     305,
+     204,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "terraces",
+   "text": "The pale areas in front of the upper rooms (height 16.4) are open terraces, each on the roof of the shop below. The data counts them as reached floor, but I saw no door from the upper room to its terrace; the doors _6j9, _6jb and _6jd open on the way behind the shops.",
+   "applies_to": {
+    "box": [
+     155,
+     305,
+     204,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "upper-rooms-share",
+   "text": "The upper rooms 285, 286 and 287 show 80 to 86 percent in the cover. The rest is the top of their ceiling at height 20.1, which is no floor. Their real floor at 16.0 shows whole.",
+   "applies_to": {
+    "box": [
+     155,
+     305,
+     204,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "auction-hall",
+   "text": "The hall behind the auction house counter: the floor at 15.05 shows only up to about x 152. West of that the game's data has no floor and the picture shows the water far below as a black area. That black area is no opening; the outer wall of the building is the curved one at x 138 to 142.",
+   "applies_to": {
+    "box": [
+     138,
+     238,
+     176,
+     288
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "black-shop-floors",
+   "text": "The black areas inside the shops are their real floor, textured black, or dark patches of it. They are no holes. White strips there are places between walls where nothing lies below.",
+   "applies_to": {
+    "box": [
+     232,
+     134,
+     412,
+     322
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shop-ledges",
+   "text": "The narrow rings 3 to 6 yalms over the street round the shop fronts (also in walkable.geojson and in the brief as floor behind doors _6j0, _6j1, _6j3 to _6j6) are ledges and roof edges, marked as not floor. Draw no back passage from them. The shops' side wings at street level are real floor nobody walks on.",
+   "applies_to": {
+    "box": [
+     232,
+     134,
+     412,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "carts",
+   "text": "Two carts stand on the square south of the canal, which the game map draws. Their canopies are removed, the carts under them stay. The floor pieces P21 and P22 of the brief are the canopy tops, no floor.",
+   "applies_to": {
+    "box": [
+     243,
+     279,
+     279,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "roof-edges",
+   "text": "The floor pieces P23, P24 and P25 of the brief are roof edges of the round shops, no floor.",
+   "applies_to": {
+    "box": [
+     155,
+     305,
+     204,
+     354
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "landmarks-kept",
+   "text": "The street trim keeps the factory building, its chimneys, the round tanks, the furnace yard with its five rings, and the two water pipe bridges to the western cliff. They have no walkable floor under them, and few of them have wall lines: draw them from the texture picture.",
+   "applies_to": {
+    "box": [
+     85,
+     140,
+     385,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gate-cliff",
+   "text": "In the street trim the cliff west of the West Gate is cut away between y 335 and 400, since it covers the tunnel to South Gustaberg. The game map draws the cliff edge there as one line with the rest. The untrimmed view and the upper-shops trim show it.",
+   "applies_to": {
+    "box": [
+     104,
+     330,
+     165,
+     402
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Shapes of the game map the street trim removes: the roofs of the shops, the auction house and the round shops, as their floors lie under them; the two gate towers beside the way to Port Bastok, the arches and roofs over the crossing to Metalworks, and the gate house at the West Gate, as they stand over the street or are cut at 3 yalms over it.",
+   "applies_to": {
+    "box": [
+     126,
+     113,
+     412,
+     362
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+    "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+   },
+   "outputs": {
+    "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1"
+   }
+  }
+ ]
+}
