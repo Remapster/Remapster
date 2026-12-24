@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "1f2b7d58de1dda494bf7eb9bd0cc3f04bfc6d260",
+      "drawing.svg": "730db1b36eb3fb038085ca894ebeb6df4216d345",
+      "labels.json": "9da11a4b1d0966100fe56cf9c0121c581171d548",
+      "map.svg": "fd2b606e609484c530b2702872f5e3dfbdb80882"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-4/a3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Trees stand on walls"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "K-9/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Mountains drawn through each other"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "J-11/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Trees hide the ramps through the ledges"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "J-6/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The river ends in two blunt stubs"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "M-14/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The south-east coast cuts off a headland and stops early"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "L-12/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The lookout's ladder reads as a wall"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 medium, 5 low, sent back from the cartographer"
+  }
+ ]
+}
