@@ -134,6 +134,46 @@
     "I-10": "unchanged, ways open"
    },
    "summary": "The five drops at the chamber mouths now have their lines, and the two without a geyser have their arrows; nothing else changed. One blemish is left, for compose: the light border of the two arrows pales the lines beside it."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T19:56Z",
+   "reviewed": {
+    "decor.svg": "03963d5a86702bc095489388949659efa7b4d103",
+    "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+    "labels.json": "acb608f4c53372916b2d3e8eaaad523d55ccc7d6",
+    "map.svg": "46f982bf2021afd9707ad37f3e056e38888ccabb"
+   },
+   "coverage": {
+    "J-2": "only the title banner on the game map; right to leave out",
+    "K-2": "unchanged, exit way open and fading",
+    "I-3": "unchanged, ways open",
+    "J-3": "arrow crosses ledge-1 from the North Gustaberg way down into the chamber, clear of the walls; its border pales the lines (F003)",
+    "K-3": "unchanged, bend clean",
+    "I-4": "unchanged, crossing open",
+    "J-4": "arrow's head lies free on the chamber floor",
+    "I-5": "unchanged, ways open",
+    "J-5": "unchanged, clean",
+    "H-7": "unchanged, both ways run through",
+    "I-7": "unchanged, way open",
+    "J-7": "unchanged, pool in place",
+    "G-8": "unchanged, crossing open",
+    "H-8": "way unchanged, the arrow starts below it in H-9",
+    "I-8": "arrow crosses ledge-3 from the way down, its tail close to the north wall but clear of it; border pales the lines (F003)",
+    "J-8": "arrow lies on the small chamber's floor, clear of its walls",
+    "G-9": "unchanged, ways open",
+    "H-9": "arrow crosses ledge-2 from the way down, clear of the walls; border pales the lines (F003)",
+    "I-9": "tips of both arrows on chamber floor, clear of walls; ways open",
+    "J-9": "tip of the arrow has room before the east wall",
+    "G-10": "unchanged, clean",
+    "H-10": "unchanged, ways open",
+    "I-10": "unchanged, ways open",
+    "J-10": "unchanged, crossing open",
+    "K-10": "unchanged, exit open and fading",
+    "F-12": "unchanged: ledge and arrow right, the border still pales the ledge's north end (F003)"
+   },
+   "summary": "All five drops at the chamber mouths now have their line and their one-way arrow, all drawn alike, so the way in from North Gustaberg no longer reads as closed. Only the low finding for compose is left: the arrows' light border pales the lines beside them."
   }
  ],
  "findings": [
@@ -272,6 +312,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: at F-12 the border still lies over ledge-5 and the wall beside it. It shows at the three new arrows too, on ledge-1, ledge-2 and ledge-3 and the walls beside them (J-3, H-9, I-8). It comes with the stencil, so moving an arrow does not cure it."
     }
    ]
   },
@@ -303,6 +350,13 @@
       "one-way.middle",
       "one-way.east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way.north-east, one-way.middle and one-way.east cross ledge-1, ledge-2 and ledge-3 with the tail on the way and the head free on the lower chamber floor, and touch no wall. This replaces what F002 said of these three."
     }
    ],
    "role": "decorator",
@@ -322,7 +376,7 @@
    "category": "missing",
    "title": "Three one-way drops have no red arrow, two of the same kind have one",
    "text": "ledge-1, ledge-2 and ledge-3 each run right across a way, from wall to wall, with no arrow. They read as walls that close it; at ledge-1 that is the whole way in from North Gustaberg. In the height map all three are drops of about 4 yalms, from the corridor at about 0 to the canyon floor at about -4, the same as ledge-4 and ledge-5, which have one-way.west and one-way.south-west. E-09 asks for the arrow at each. Right: the same stencil at the middle of each ledge, tail in the corridor, head on the canyon floor. ledge-1 at about (1306, 426), pointing south-west. ledge-2 at about (1062, 1130), pointing south-east. ledge-3 at about (1194, 1062), pointing south-east. The ledges themselves stay. Also in: H-9, I-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

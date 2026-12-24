@@ -1,11 +1,9 @@
-# Review r1 of 191/1, Dangruf Wadi
+# Review r0 of 191/1, Dangruf Wadi, after the zone review
 
-Both open findings are fixed: the five ledges are drawn (F001) and the two one-way arrows are in place (F002). All 35 cells of this review were looked at. Nothing is left for the surveyor, the cartographer or the decorator.
+F004 is fixed: the three drops at J-3, H-9 and I-8 have their one-way arrows, so all five drops are drawn alike. All 26 cells of this review were looked at. There is no new finding.
 
-## Finding
-- **The arrows' light border pales the lines beside it** (compose, low): at F-12/d2 and E-10/b3.
+## Still open
+- **F003** (compose, low): the arrows' light border pales the ledge and the walls beside it. It now shows at all five arrows.
 
 ## Unsure, for the editors
-- **The three drops with a geyser** (J-3/c4, H-9/d2, I-8/d4) show only a line, which looks like any wall. A player may take the way to North Gustaberg as closed. The style guide has no sign for a drop that a geyser lifts people up.
-- **Whether the geysers lift people** is read from the brief's markers at the foot of these drops; the data does not say it. If they do not, these three need the one-way arrow too.
-- **The two arrows** rest on the brief marking no geyser at E-10 and F-12.
+- **Geysers.** The brief marks one at the foot of the drops at J-3, H-9 and I-8. If they lift people up, these three are not strictly one way, and the arrows there say too much. The data does not show what the geysers do, and the style guide has no sign for it.
