@@ -80,6 +80,45 @@
     "J-10": "unchanged, clean"
    },
    "summary": "The map follows the game map closely, on the true positions of the data. The four pits now show their sand as natural ground and stand out from the stands. The only thing left is the missing shadow at the drops, which is for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T19:55Z",
+   "reviewed": {
+    "decor.svg": "61f98def03b89cff393363248fe9aaabd54153da",
+    "drawing.svg": "16da39ff094076a320b1213f0fcf3005f24eea90",
+    "labels.json": "ba4f9361b2c8a368309080968e60823c52dc37f9",
+    "map.svg": "bf318cb6253b07afb04b7293b47454dba099f80f"
+   },
+   "coverage": {
+    "F-6": "unchanged, clean",
+    "G-6": "gate _jz5 now narrows to its true width between two short piers, dashed under the gallery",
+    "F-7": "unchanged; no drop shadow yet (F002)",
+    "G-7": "unchanged; no drop shadow yet (F002)",
+    "H-6": "unchanged, clean",
+    "I-6": "gate _jz7 has its piers, same drawing as in G-6",
+    "H-7": "unchanged, clean",
+    "I-7": "unchanged; no drop shadow yet (F002)",
+    "J-6": "unchanged, clean",
+    "J-7": "unchanged; no drop shadow yet (F002)",
+    "I-8": "gates _jz8 and _jz9 have their piers, the way stays open",
+    "J-8": "unchanged, clean",
+    "F-8": "unchanged, clean",
+    "G-8": "gates _jz6 and _jzb have their piers where the texture shows the gates, the way stays open",
+    "F-9": "unchanged; no drop shadow yet (F002)",
+    "G-9": "unchanged; no drop shadow yet (F002)",
+    "H-8": "unchanged, clean",
+    "H-9": "unchanged, clean",
+    "I-9": "unchanged; no drop shadow yet (F002)",
+    "F-10": "unchanged, clean",
+    "G-10": "gate _jzc has its piers, the way stays open",
+    "H-10": "unchanged, clean",
+    "I-10": "gate _jza has its piers, the way stays open",
+    "J-9": "unchanged; no drop shadow yet (F002)",
+    "J-10": "unchanged, clean"
+   },
+   "summary": "The map follows the game map closely, on the true positions of the data. The eight gates in the pits' corridors now have their true width. The only thing left is the missing shadow at the drops, which is for compose."
   }
  ],
  "findings": [
@@ -177,6 +216,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The layer shading.gen.drops in map.svg is still empty: no shadow at the gallery's inner edge or in the pits along their rim."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The layer shading.gen.drops in map.svg is still empty: no shadow at the gallery's inner edge or in the pits along their rim."
     }
    ]
   },
@@ -237,6 +283,13 @@
       "wall-33",
       "wall-34"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight gates have a short pier on each side (wall-19 to wall-34), dashed under the gallery, where the texture shows the gate. 15 px stay open for a door of 14.4 px, and svgq doors finds all eight open."
     }
    ],
    "role": "cartographer",
@@ -269,7 +322,7 @@
    "category": "correctness",
    "title": "The eight gates in the pits' side corridors are drawn as wide as the corridor",
    "text": "Each corridor north and south of a pit has a gate 4.5 yalm wide, about 14 px (doors.md, _jz5 to _jzc; in 3D a barred gate with a pier on each side). The map draws the corridor 21 px wide without a break. 71/1 has the same kind of gate in its corridors and draws its true width with two short pieces of wall (wall-1 to wall-4). Right: the same narrowing here (R-06), dashed under the gallery like the corridor's sides, at y 804, 988, 1060 and 1244 for x 902 and x 1158. Also in: G-8, G-10, I-6, I-8, I-10.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
