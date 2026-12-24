@@ -10,10 +10,13 @@ use crate::{
     client,
     guard::{Entry, run},
     hooks,
-    parts::{Folders, MouseKind},
+    parts::Folders,
     win,
 };
-use rm_core::state::{Snapshot, World};
+use rm_core::{
+    input::{MouseKind, Source, Turn},
+    state::{Snapshot, World},
+};
 use std::{
     ffi::{CStr, c_char, c_int, c_void},
     mem::transmute,
@@ -111,7 +114,7 @@ unsafe extern "C" fn start(l: State) -> c_int {
     unsafe { Call::new(l) }.map_or(0, |c| c.answer(settled))
 }
 
-/// `state(visible, zone, map or -1, x, y, z, facing)`, in Windower's own numbers.
+/// `state(visible, zone, map or -1, x, y, z, facing, menu open)`, in Windower's own numbers.
 unsafe extern "C" fn state(l: State) -> c_int {
     run(Entry::State, (), || {
         // SAFETY: Lua's own state.
@@ -127,6 +130,7 @@ unsafe extern "C" fn state(l: State) -> c_int {
             map: (0.0..=255.0).contains(&map).then_some(map as u8),
             at,
             heading,
+            menu_open: c.truth(8),
             ..Default::default()
         });
     });
@@ -147,6 +151,18 @@ unsafe extern "C" fn mouse(l: State) -> c_int {
             _ => MouseKind::Other,
         };
         addon::mouse([c.number(2), c.number(3)], kind)
+    });
+    // SAFETY: Lua's own state.
+    unsafe { Call::new(l) }.map_or(0, |c| c.answer(used))
+}
+
+/// `key(scan code, down, typing)`. True when the game must not get it.
+unsafe extern "C" fn key(l: State) -> c_int {
+    let used = run(Entry::Keys, false, || {
+        // SAFETY: Lua's own state.
+        let Some(c) = (unsafe { Call::new(l) }) else { return false };
+        let turn = if c.truth(2) { Turn::Down } else { Turn::Up };
+        addon::key(c.number(1) as u8, turn, Source::Messages, win::milliseconds(), || c.truth(3))
     });
     // SAFETY: Lua's own state.
     unsafe { Call::new(l) }.map_or(0, |c| c.answer(used))
@@ -197,10 +213,11 @@ extern "C" fn luaopen_remapster2(l: State) -> c_int {
     });
     // SAFETY: Lua's own state.
     let (true, Some(c)) = (ready, unsafe { Call::new(l) }) else { return 0 };
-    let functions: [(&CStr, Function); 6] = [
+    let functions: [(&CStr, Function); 7] = [
         (c"start", start),
         (c"state", state),
         (c"mouse", mouse),
+        (c"key", key),
         (c"command", command),
         (c"line", line),
         (c"stop", stop),

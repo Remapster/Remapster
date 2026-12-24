@@ -7,8 +7,11 @@ use std::{
 };
 use windows_sys::Win32::{
     Foundation::{HMODULE, HWND, RECT},
-    System::{Diagnostics::Debug::ReadProcessMemory, LibraryLoader::*, Memory::*, Threading::*},
-    UI::WindowsAndMessaging::GetClientRect,
+    System::{
+        Diagnostics::Debug::ReadProcessMemory, LibraryLoader::*, Memory::*, SystemInformation::GetTickCount,
+        Threading::*,
+    },
+    UI::{Input::KeyboardAndMouse::*, WindowsAndMessaging::GetClientRect},
 };
 
 /// Keeps the DLL in memory until the game closes, whatever a launcher unloads: hooks, a thread or another addon may still
@@ -94,6 +97,19 @@ pub fn client_size(window: HWND) -> Option<[f32; 2]> {
     // SAFETY: a window that is gone makes the call fail.
     let ok = unsafe { GetClientRect(window, &mut r) } != 0;
     (ok && r.right > 0 && r.bottom > 0).then_some([r.right as f32, r.bottom as f32])
+}
+
+/// The clock that input events carry.
+pub fn milliseconds() -> u32 {
+    // SAFETY: takes nothing.
+    unsafe { GetTickCount() }
+}
+
+/// Whether Ctrl, Alt and Shift are down now. Asked for when it matters: whoever keeps count of their events is wrong after Alt+Tab,
+/// when another window gets the release.
+pub fn modifiers() -> [bool; 3] {
+    // SAFETY: takes any key code.
+    [VK_CONTROL, VK_MENU, VK_SHIFT].map(|key| unsafe { GetAsyncKeyState(key.into()) } < 0)
 }
 
 /// Writes to a page that may be read-only.

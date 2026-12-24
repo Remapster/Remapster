@@ -31,6 +31,31 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 | load it | `//lua load remapster2` | `/load remapster2` |
 | commands | `//rmap` lists them | `/rmap` |
 
+## Keys, commands and gamepad
+
+| | |
+|---|---|
+| Alt+M | opens and closes the full map |
+| Escape | closes the full map, unless it is pinned |
+| the gamepad's back button, only on Ashita | the same as Escape |
+
+The game does not get a key that did something here. While you type in chat, all keys are the game's.
+
+| after `//rmap` or `/rmap` | |
+|---|---|
+| `full` | opens and closes the full map |
+| `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map |
+| `center`, `back` | shows where you are in the full map, or the map that it showed before |
+| `in`, `out` | zooms the map that you see |
+| `rotate` | the minimap turns with you, or north stays up |
+| `lock` | the minimap lets clicks through to the game, or keeps them |
+| `top`, `under` | draws the minimap over the game's interface or under it |
+| `show`, `hide` | turns the map on and off |
+| `stats` | the time that the map takes on the game's drawing thread |
+| `pad 9` | only on Ashita, see below |
+
+An XInput gamepad needs no setup. Any other one sends its buttons as numbers, and the map takes button 9 for the back button. If yours has another number, say it: `/rmap pad 7`. Put that line into the script that Ashita runs at its start, after the one that loads the map, to keep it. Windower does not tell addons about gamepads, so there the full map opens and closes by key, mouse and command only.
+
 The DLL stays loaded until the game closes, also after an unload. To try a new build, restart the game.
 
 ## Threads
@@ -38,7 +63,7 @@ The DLL stays loaded until the game closes, also after an unload. To try a new b
 | thread | does | never |
 |---|---|---|
 | the game's drawing thread | runs the core, uploads finished tiles, draws | reads files, allocates in a quiet frame, waits |
-| the launcher's thread | hands over the newest `Snapshot`, answers mouse events, prints chat | draws, waits |
+| the launcher's thread | hands over the newest `Snapshot`, answers mouse and key events, prints chat | draws, waits |
 | the tile thread, lowest priority | files, unpacking, resvg | touches Direct3D |
 
 They share nothing but the slots of `core/src/swap.rs`, whose locks are only ever tried.
@@ -54,9 +79,12 @@ core.device_lost()                                     // every texture is gone:
 core.frame(seconds: f64, screen: [u32; 2], &Snapshot, &mut DrawList)
 core.wanted() -> Option<Wanted>                        // only when it changed
 core.hits() -> Option<Hits>                            // where the buttons are, only when it changed
+core.full_key() -> Option<Chord>                       // opens and closes the full map; asked once, at the start
+core.on_top() -> bool                                  // over the game's interface or under it; asked before each `frame`
 
 // core, on the launcher's thread: answers at once from the last `Hits`
 Mouse::default().event(&Hits, MouseEvent) -> Answer    // { used: bool, action: Option<Action> }
+Keyboard::default().event(&Hits, opens: Option<Chord>, typing: bool, KeyEvent) -> Answer   // also a gamepad's back button
 
 // raster, on the tile thread
 Worker::new(Folders { maps, data }) -> Worker

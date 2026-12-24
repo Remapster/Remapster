@@ -9,13 +9,14 @@ use crate::{
     command::{self, Command},
     d3d8::Device,
     guard, hooks,
-    parts::{Core, Folders, Hits, Mouse, MouseEvent, MouseKind},
+    parts::{Core, Folders},
     present::{Fail, Renderer},
     stats, tiles, win,
 };
 use rm_core::{
     draw::DrawList,
-    state::{Action, Snapshot},
+    input::{Answer, Hits, KeyEvent, Keyboard, Mouse, MouseEvent, MouseKind, Source, Turn},
+    state::{Action, Chord, Key, Snapshot},
     swap::{Latest, Receiver, Sender, queue},
     work::{Done, Wanted},
 };
@@ -23,7 +24,7 @@ use std::{
     collections::VecDeque,
     sync::{
         Arc, Mutex, MutexGuard, TryLockError,
-        atomic::{AtomicU32, Ordering::Relaxed, Ordering::SeqCst},
+        atomic::{AtomicU8, AtomicU32, AtomicU64, Ordering::Relaxed, Ordering::SeqCst},
     },
     time::{Duration, Instant},
 };
@@ -32,6 +33,14 @@ use std::{
 static LIVE: AtomicU32 = AtomicU32::new(0);
 /// Width and height of the back buffer in 16 bits each, for the mouse.
 static SCREEN: AtomicU32 = AtomicU32::new(0);
+/// Where the mouse was last, as two f32: parts of the picture's width and height. The drawing thread looks here right before it
+/// draws, so a map that is dragged is no older than the mouse's last event.
+static MOUSE: AtomicU64 = AtomicU64::new(NOWHERE);
+/// Not a number, twice.
+const NOWHERE: u64 = u64::MAX;
+/// Which button of a DirectInput gamepad is its back button, counted from 1 as Windows does. 0: this launcher tells nothing
+/// about gamepads.
+static PAD_BACK: AtomicU8 = AtomicU8::new(0);
 static LAUNCHER: Mutex<Option<Launcher>> = Mutex::new(None);
 static DRAWING: Mutex<Option<Drawing>> = Mutex::new(None);
 
@@ -89,7 +98,6 @@ struct Session {
     wanted: Option<Wanted>,
     hits: Option<Hits>,
     list: DrawList,
-    on_top: bool,
     /// A bad list has been reported.
     reported: bool,
 }
@@ -113,6 +121,11 @@ struct Link {
     /// Actions wait here when the queue is full, so that none is lost.
     outbox: VecDeque<Action>,
     mouse: Mouse,
+    keyboard: Keyboard,
+    /// Opens and closes the full map.
+    opens: Option<Chord>,
+    /// The keys that can mean something here, with their scan codes.
+    keys: Vec<(u8, Key)>,
     hits: Hits,
     seen: u64,
 }
@@ -151,24 +164,79 @@ pub fn state(snapshot: Snapshot) {
     }
 }
 
+/// Runs `f` with the launcher's side of the session, if there is one.
+fn with_link<T>(f: impl FnOnce(&mut Link) -> T) -> Option<T> {
+    own(&LAUNCHER).as_deref_mut()?.as_mut()?.link.as_mut().map(f)
+}
+
+/// Back-buffer pixels from parts of the picture's width and height.
+fn pixels(at: [f32; 2], screen: [u32; 2]) -> [f32; 2] {
+    [at[0] * screen[0] as f32, at[1] * screen[1] as f32]
+}
+
 /// A mouse event; `at` is where, as parts of the picture's width and height. True when the game must not get it.
 pub fn mouse(at: [f32; 2], kind: MouseKind) -> bool {
-    let mut launcher = own(&LAUNCHER);
-    let link = launcher.as_deref_mut().and_then(Option::as_mut).and_then(|l| l.link.as_mut());
-    let Some(link) = link else { return false };
+    MOUSE.store(u64::from(at[0].to_bits()) << 32 | u64::from(at[1].to_bits()), Relaxed);
     let screen = SCREEN.load(Relaxed);
-    let at = [at[0] * (screen >> 16) as f32, at[1] * (screen & 0xFFFF) as f32];
-    if is_live(0) {
-        link.hits = Hits::default(); // nothing to press any more, but the release of an earlier press is still ours
-    } else {
-        link.shared.hits.take(&mut link.seen, &mut link.hits);
-    }
-    let answer = link.mouse.event(&link.hits, MouseEvent { kind, at });
-    if let Some(action) = answer.action {
-        link.outbox.push_back(action);
-        link.flush();
-    }
-    answer.used
+    let at = pixels(at, [screen >> 16, screen & 0xFFFF]);
+    with_link(|link| {
+        link.look();
+        let answer = link.mouse.event(&link.hits, MouseEvent { kind, at });
+        link.act(answer)
+    })
+    .unwrap_or(false)
+}
+
+/// The mouse's last place on this screen.
+fn mouse_place(screen: [u32; 2]) -> Option<[f32; 2]> {
+    let at = MOUSE.load(Relaxed);
+    let at = pixels([f32::from_bits((at >> 32) as u32), f32::from_bits(at as u32)], screen);
+    at.iter().all(|n| n.is_finite()).then_some(at)
+}
+
+/// A key of the keyboard, by its scan code. True when the game must not get it. `typing` says whether the keys go to a text; it is
+/// only asked about keys that can mean something here. `time` is of `win::milliseconds`.
+pub fn key(code: u8, turn: Turn, source: Source, time: u32, typing: impl Fn() -> bool) -> bool {
+    with_link(|link| {
+        let key = link.keys.iter().find(|(c, _)| *c == code)?.1;
+        Some(link.key(key, turn, source, time, &typing))
+    })
+    .flatten()
+    .unwrap_or(false)
+}
+
+/// The keyboard as the game reads it: a byte for each scan code, with the highest bit set while the key is down. Lifts what the
+/// game must not get.
+pub fn keyboard(keys: &mut [u8; 256], typing: impl Fn() -> bool) {
+    let now = win::milliseconds();
+    with_link(|link| {
+        for n in 0..link.keys.len() {
+            let (code, key) = link.keys[n];
+            let state = &mut keys[usize::from(code)];
+            let turn = if *state & 0x80 != 0 { Turn::Down } else { Turn::Up };
+            if link.key(key, turn, Source::Keyboard, now, &typing) {
+                *state = 0;
+            }
+        }
+    });
+}
+
+/// The back button of a gamepad. True when the game must not get it.
+pub fn pad_back(source: Source, down: bool) -> bool {
+    // A pad reports each change once. The release is lost when the game's window loses the pad meanwhile.
+    let turn = if down { Turn::Pressed } else { Turn::Up };
+    with_link(|link| link.key(Key::PadBack, turn, source, win::milliseconds(), &|| false)).unwrap_or(false)
+}
+
+/// This launcher tells about gamepads.
+pub fn has_pads() {
+    const USUAL: u8 = 9;
+    let _ = PAD_BACK.compare_exchange(0, USUAL, Relaxed, Relaxed);
+}
+
+/// Whether this button of a DirectInput gamepad, counted from 0, is its back button.
+pub fn is_pad_back(button: u32) -> bool {
+    button + 1 == u32::from(PAD_BACK.load(Relaxed))
 }
 
 pub fn command(line: &str) {
@@ -191,7 +259,16 @@ pub fn command(line: &str) {
             Line::Launcher.say(stats::report());
             Line::Launcher.say(format!("Resets are seen on {} device(s).", hooks::watched()));
         }
-        Command::Help => Line::Launcher.say(command::HELP),
+        Command::Pad(n @ 1..=128) if PAD_BACK.load(Relaxed) != 0 => {
+            PAD_BACK.store(n, Relaxed);
+            Line::Launcher.say(format!("Button {n} of a gamepad without XInput closes the full map."));
+        }
+        Command::Pad(_) | Command::Help => {
+            Line::Launcher.say(command::HELP);
+            if PAD_BACK.load(Relaxed) != 0 {
+                Line::Launcher.say(command::PAD_HELP);
+            }
+        }
     }
 }
 
@@ -209,6 +286,11 @@ impl Launcher {
         let skin =
             std::fs::read_to_string(&path).map_err(|e| format!("The map cannot read {}: {e}", path.display()))?;
         let core = Core::new(&skin).map_err(|e| format!("The map stays off, skin.toml has a mistake: {e}"))?;
+        let opens = core.full_key();
+        let keys = (0..=255)
+            .filter_map(|code| Some((code, Key::from_scan_code(code)?)))
+            .filter(|(_, key)| *key == Key::Escape || opens.is_some_and(|o| o.key == *key))
+            .collect();
         self.sessions += 1;
         let number = self.sessions;
         let shared = Arc::new(Shared::default());
@@ -224,6 +306,9 @@ impl Launcher {
             actions,
             outbox: VecDeque::new(),
             mouse: Mouse::default(),
+            keyboard: Keyboard::default(),
+            opens,
+            keys,
             hits: Hits::default(),
             seen: 0,
         });
@@ -241,7 +326,6 @@ impl Launcher {
             wanted: None,
             hits: None,
             list: DrawList::default(),
-            on_top: false,
             reported: false,
         });
         self.waiting = self.new.send(session).err();
@@ -250,6 +334,38 @@ impl Launcher {
 }
 
 impl Link {
+    /// Finds out what can be clicked now. When the map is off, nothing; but the end of an earlier press is still ours.
+    fn look(&mut self) {
+        if is_live(0) {
+            self.hits.clear();
+        } else {
+            self.shared.hits.take(&mut self.seen, &mut self.hits);
+        }
+    }
+
+    fn key(&mut self, key: Key, turn: Turn, source: Source, time: u32, typing: &dyn Fn() -> bool) -> bool {
+        // A key that is up needs neither, and that is what almost every read of the keyboard says.
+        let (mut typed, [mut ctrl, mut alt, mut shift]) = (false, [false; 3]);
+        if turn != Turn::Up {
+            self.look();
+            typed = typing();
+            [ctrl, alt, shift] = win::modifiers();
+        }
+        let event = KeyEvent { chord: Chord { ctrl, alt, shift, key }, turn, source, time };
+        let opens = self.opens.filter(|_| !is_live(0));
+        let answer = self.keyboard.event(&self.hits, opens, typed, event);
+        self.act(answer)
+    }
+
+    /// Passes on what the player asked for. True when the game must not get the event.
+    fn act(&mut self, answer: Answer) -> bool {
+        if let Some(action) = answer.action {
+            self.outbox.push_back(action);
+            self.flush();
+        }
+        answer.used
+    }
+
     fn flush(&mut self) {
         while let Some(action) = self.outbox.pop_front() {
             if let Err(back) = self.actions.send(action) {
@@ -300,7 +416,9 @@ pub fn draw(d: Device, place: Place) {
     let mut drawing = own(&DRAWING);
     let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
     let Some(session) = s.session.as_deref_mut().filter(|x| is_live(x.number)) else { return };
-    if s.drawn || (session.on_top && place == Place::UnderMenus) {
+    // The core's answer changes only in `Session::frame` and in `present`: after the map's turn in this frame, or between frames.
+    // So a frame in which it changes still draws the map once.
+    if s.drawn || (session.core.on_top() && place == Place::UnderMenus) {
         return;
     }
     s.drawn = true;
@@ -352,9 +470,6 @@ pub fn present(d: Device) {
     }
     if let Some(session) = &mut s.session {
         while let Some(action) = session.actions.receive() {
-            if let Action::OnTop(on) = action {
-                session.on_top = on;
-            }
             session.core.act(action);
         }
         if s.drawn {
@@ -396,6 +511,7 @@ impl Session {
         let [w, h] = renderer.screen;
         SCREEN.store(w << 16 | h, Relaxed);
         self.shared.snapshot.take(&mut self.seen, &mut self.snapshot);
+        self.snapshot.mouse = mouse_place(renderer.screen);
         #[cfg(feature = "standin")]
         crate::standin::note(&self.snapshot);
         while let Some(done) = self.done.receive() {
