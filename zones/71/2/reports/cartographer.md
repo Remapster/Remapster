@@ -1,8 +1,11 @@
-# Cartographer's report, map 71/2, round r1
+# Cartographer's report, map 71/2, round r2
 
 ## This round
-- F001, fixed: the sand in the four pits is natural ground, the stone border and ramps stay laid floor. Nothing else changed.
-- The brief changed only by the notes handed to the decorator; they ask nothing of the drawing.
+- F003, fixed: the eight gates in the pits' corridors have their true width, 15 px, with a short pier on each side, dashed under the gallery.
+- The brief changed only by a note handed to the decorator and the settled finding F001, which stays as it was.
+
+## Earlier rounds
+- F001 (r1): the sand in the four pits is natural ground, the stone border and ramps are laid floor.
 
 ## Drawn
 - Four squares of one shape, mirrored: pit with two gate ways, stands, bay of the machines, wooden stand, stairs, gallery round it.
@@ -11,7 +14,7 @@
 - Eight passages behind the gates, as covered ways. The game map does not show them.
 
 ## Moved or left out on purpose
-- Door frames, the stone blocks behind the stalls, pillar feet and the machines' cages have no wall lines.
+- The stone blocks behind the stalls, pillar feet and the machines' cages have no wall lines.
 - Three blind alcoves under the gallery are left out.
 - The bridges are drawn at one width; their slightly narrower ends are left out.
 
@@ -19,7 +22,6 @@
 - `svgq finish` reports loose ends: the feet and tops of the stairs' walls and the low ends of the wooden stands. They end in the open on purpose.
 - It reports 16 slivers: the 3 px of stone border beside the sand in the gate ways. They are the border's true width.
 - It reports islands: see `islands-meant` in the handoff.
-- It reports no line at the doors _jz7 and _jz8. All eight gates stand in dashed ways under the gallery, drawn at the passage's width (21 px); the doors are 14 px wide.
 
 ## Unsure
 - Whether the gate passages should be covered ways, rooms, or left out as on the game map.
