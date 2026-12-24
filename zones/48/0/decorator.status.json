@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -112,6 +130,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "gate-towers-on-walls",
+   "text": "decor-check lists the six gate towers because their boxes lie on the notches of the street wall. That is on purpose (F014): each box draws its own outline along the wall it covers.",
+   "applies_to": {
+    "box": [
+     720,
+     720,
+     1473,
+     998
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
   }
  ],
  "pending": [
@@ -130,6 +166,23 @@
    "outputs": {
     "decor.svg": "1355ff1b790eaa47ac19ae978bde2d937d89ebbb",
     "labels.json": "d3014199f29e58c690d706733adf49969c81979a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   },
+   "outputs": {
+    "decor.svg": "46dc0a41ca41d0d6099b6ab83d5bf3d47f3a5f8e",
+    "labels.json": "ae0fd9828907815b1f37fc9d656e06ad463af219"
    }
   }
  ]

@@ -1,6 +1,11 @@
-# Al Zahbi, decorator, round r0
+# Al Zahbi, decorator, rounds r0 and r1
 
-No feedback and no open findings. F006 stays fixed: all 12 shops have names.
+## Round r1
+- F010: the drawbridges have no fill any more, only their outline.
+- F014: six gate towers added as closed boxes over the notches. `decor-check` lists them, as they lie on the wall on purpose.
+- F015: Victory Gate moved 34 px east and 22 px up, away from Galeserpent Square.
+- The new floorplan (straight ways out, fainter hall) touches nothing of the decor; the arrows still start past the ends of the ways.
+- F006 stays fixed: all 12 shops have names. No feedback on this map.
 
 ## Drawn
 - Water: the moat in its four parts, two drawbridges; the channels of both fountains in the pond colour.
