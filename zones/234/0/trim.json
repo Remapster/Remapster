@@ -3,16 +3,27 @@
  "trims": [
   {
    "name": "street",
-   "why": "the town from above: streets, bridges, the walkways of Ore Street and the shops at street height",
+   "why": "the town at street height: squares, Depot side, Zeruhn yard, Mog Court, the three timber decks, the walkways and bridges of Ore Street and the rooms that open onto them",
    "target": [
     {
-     "source": "main"
+     "source": "main",
+     "h": [
+      -1.2,
+      30
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      100,
+      120,
+      243,
+      345
+     ]
     },
     {
      "source": "sa259"
-    },
-    {
-     "source": "sa260"
     },
     {
      "source": "sa261"
@@ -40,14 +51,40 @@
     {
      "source": "main",
      "box": [
-      243,
-      158,
-      365,
-      242
+      235,
+      191,
+      241.2,
+      200.4
      ],
      "h": [
-      -7.5,
-      -0.5
+      -0.5,
+      2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      171.4,
+      262.6,
+      181.2,
+      269.2
+     ],
+     "h": [
+      -0.5,
+      2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      138.6,
+      205.2,
+      144.7,
+      219.2
+     ],
+     "h": [
+      -0.5,
+      2
      ]
     }
    ],
@@ -55,88 +92,84 @@
     {
      "op": "cut",
      "above": 3,
-     "why": "roofs over the streets, walkways and shops"
+     "why": "roofs over the streets and rooms"
+    },
+    {
+     "op": "cut",
+     "above": 2.4,
+     "box": [
+      367,
+      256,
+      372,
+      275
+     ],
+     "why": "low arches over the three doorways in the east wall of the Mog Court"
     },
     {
      "op": "notfloor",
      "box": [
       243.5,
-      158,
+      172,
       350,
-      242
+      224
      ],
      "h": [
       4.3,
-      7.8
+      8
      ],
-     "why": "the green roofs of the Ore Street shops, 4.4 to 6.7 over the walkway: no stair leads up, the data counts them as floor"
-    },
-    {
-     "op": "drop",
-     "box": [
-      243.5,
-      158,
-      350,
-      228
-     ],
-     "h": [
-      5.1,
-      30
-     ],
-     "why": "scraps of the green shop roofs that the cut leaves between the rooms"
-    },
-    {
-     "op": "drop",
-     "box": [
-      298,
-      228,
-      350,
-      258
-     ],
-     "h": [
-      5.1,
-      30
-     ],
-     "why": "scraps of the green shop roofs that the cut leaves between the rooms"
-    },
-    {
-     "op": "keep",
-     "ids": [
-      "0:41",
-      "0:42",
-      "0:43",
-      "0:1122"
-     ],
-     "box": [
-      194,
-      163,
-      216,
-      197
-     ],
-     "h": [
-      -15,
-      40
-     ],
-     "why": "the oval tower between the two north streets, drawn by the game map"
+     "why": "roof eaves and door canopies of the Ore Street shops, 5 to 6 yalm over the walkways: no stair or ladder leads up"
     }
    ]
   },
   {
    "name": "lower",
-   "why": "the sunken part of Ore Street at -7, under the walkways, and the shops that open onto it",
+   "why": "the ground of the whole town: the sunken Ore Street at -7 under the walkways, its cellar shops and the Alchemists' Guild, and the ground under the three timber decks",
    "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      100,
+      120,
+      243,
+      345
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      243,
+      238.4,
+      380,
+      345
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      243,
+      224.2,
+      302,
+      238.4
+     ]
+    },
     {
      "source": "main",
      "box": [
       243,
-      158,
-      365,
-      242
+      160,
+      380,
+      238.4
      ],
      "h": [
-      -7.5,
-      -0.05
+      -13,
+      -0.5
      ]
+    },
+    {
+     "source": "sa260"
     },
     {
      "source": "sa264"
@@ -149,44 +182,85 @@
     },
     {
      "source": "sa270"
-    },
-    {
-     "source": "sa260"
-    },
-    {
-     "source": "sa259"
     }
    ],
    "ops": [
     {
      "op": "cut",
      "above": 3,
-     "why": "walkways, upper shops and roofs over the sunken street"
+     "why": "the walkways, upper shops and roofs over the sunken street"
     },
     {
      "op": "cut",
-     "h": -0.05,
-     "why": "walkways and streets at 0 and all above them: this layer is only what lies under them"
+     "h": -0.5,
+     "box": [
+      346.5,
+      219.2,
+      375.5,
+      223
+     ],
+     "why": "the vault over the stair lane behind the guild, whose floor climbs from -6 to -2"
     },
     {
      "op": "drop",
-     "box": [
-      0,
-      0,
-      243,
-      512
+     "ids": [
+      "0:640",
+      "0:643",
+      "0:644"
      ],
-     "why": "the north gate, the canal and the west yard: not part of sunken Ore Street, shown whole in street"
+     "why": "the three timber decks with their stairs, over ground one can walk on; the street trim shows them"
     },
     {
-     "op": "drop",
+     "op": "cut",
+     "above": 2.4,
      "box": [
-      362,
-      244,
-      390,
-      290
+      367,
+      256,
+      372,
+      275
      ],
-     "why": "two scraps of the Mog Court, shown whole in street"
+     "why": "low arches over the three doorways in the east wall of the Mog Court, as in street"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      235,
+      191,
+      241.2,
+      200.4
+     ],
+     "h": [
+      1.2,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      171.4,
+      262.6,
+      181.2,
+      269.2
+     ],
+     "h": [
+      1.2,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      138.6,
+      205.2,
+      144.7,
+      219.2
+     ],
+     "h": [
+      1.2,
+      8
+     ]
     }
    ]
   }

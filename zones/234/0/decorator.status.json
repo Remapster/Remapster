@@ -1,37 +1,87 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
-    "drawing.svg": "01cc251b909e42efdfcf632b395a8a46d3257c10",
+    "drawing.svg": "2f187f0001c69f109bde73efded45640f149b975",
     "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
     "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
-    "trim.json": "5e9db25f7fe907eb1576da7f18300f96985e98c1",
-    "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cfdc6890b24b24e40bb6ec201041bbb22189fae8",
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "auction-label-moved",
-   "text": "The game's map prints South Auction House far to the south-west with a leader over four walls. The label stands on the square just south of the building instead, with a short leader up the middle stair.",
+   "id": "ore-street-stairwell",
+   "text": "The stairwell between the walkway and the sunken street (rooms side of the row north of Ore Street) lies under the gold row, as the game map fills it and R-06 lets no stairs show. The passage under the walkway keeps its dashed lines. Players then do not see this second way down; the ramp stays open. If it should show, the gold row needs a notch there.",
+   "applies_to": {
+    "box": [
+     1179,
+     742,
+     1214,
+     819
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "depot-covered-way",
+   "text": "The way through the Depot is dashed over unbroken gold, as the game map draws it, with both mouths open. E-08 would give it the paper colour, R-06 keeps the gold shape whole; I followed the game map.",
+   "applies_to": {
+    "box": [
+     755,
+     1011,
+     883,
+     1037
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "shop-leaders",
+   "text": "The leaders of Deegis's Armour, Boytz's Knickknacks and South Auction House cross more lines than N-11 allows. The names stand where the game map prints them, with leaders on its course; they do not fit inside or beside their buildings.",
    "applies_to": {
     "box": [
      947,
-     1010,
-     1165,
-     1160
+     524,
+     1646,
+     1212
     ]
    },
    "for": [
@@ -39,17 +89,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "auction-roof-lines",
-   "text": "The gold fill is the closed building only. The thin lines round it are the roof outline and its two seams as the game's map draws them; people walk under that roof, so it is not filled.",
+   "id": "channel-dry",
+   "text": "No water in the channel round the Depot: the data has some there, the game map shows none (S-01).",
    "applies_to": {
     "box": [
-     991,
-     917,
-     1185,
-     1030
+     781,
+     874,
+     919,
+     963
     ]
    },
    "for": [
@@ -57,52 +107,16 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "ore-street-leaders",
-   "text": "The leaders of Deegis's Armour and Boytz's Knickknacks cross Ore Street and the building row north of it, as on the game's map. Both shops are shut in by streets on every side, and the open ground near them is too narrow for the names.",
+   "id": "ore-street-row-end",
+   "text": "The game map lets the gold blocks east of Ore Street fade out. There is no class for a fade, so the fill and its lines end together at x 1504, where the guild's rooms end, with no wall across.",
    "applies_to": {
     "box": [
-     1010,
-     530,
-     1340,
-     880
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "ore-street-label",
-   "text": "The Ore Street label stands where the game's map prints it. The outlines of rooms 265 and 266 that the label check names lie under the gold fill and do not show.",
-   "applies_to": {
-    "box": [
-     1290,
-     704,
-     1480,
-     794
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "building-row-ends",
-   "text": "The game's map lets the gold building rows fade out to the east. Here they stop at x 1478 with no line. The guild is closed at x 1506, the back of room 259.",
-   "applies_to": {
-    "box": [
-     1370,
-     704,
-     1506,
+     1447,
+     705,
+     1504,
      990
     ]
    },
@@ -111,17 +125,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "stable-leader",
-   "text": "The Chocobo Stables leader starts low in the stable, off the data floor but inside the drawn outline, so that it does not split the fill (F008).",
+   "id": "ramps-plain",
+   "text": "The Depot's west ramp and the Ore Street plank ramp have no treads: the texture shows no lines across the climb (F-08). The game map has a few faint lines there.",
    "applies_to": {
     "box": [
-     1165,
-     1149,
-     1420,
-     1310
+     728,
+     723,
+     1037,
+     1093
     ]
    },
    "for": [
@@ -129,43 +143,25 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "game-map-lines-left-out",
-   "text": "Left out on purpose: the stair lines at the South Gate, west of the Depot, on the Ore Street ramp and before the auction house; the pen flourish by the Zeruhn Mines exit; and the small step in the Depot's east side at [884,1061,896,1101], where the data has floor people walk on. The Depot channel is dry, so no water is drawn.",
-   "applies_to": {
-    "box": [
-     400,
-     700,
-     1200,
-     1260
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
-    "drawing.svg": "01cc251b909e42efdfcf632b395a8a46d3257c10",
+    "drawing.svg": "2f187f0001c69f109bde73efded45640f149b975",
     "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
     "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
-    "trim.json": "5e9db25f7fe907eb1576da7f18300f96985e98c1",
-    "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
    },
    "outputs": {
-    "decor.svg": "1499fa1e4ac79f7a983f342700bcce144a5a1e83",
-    "labels.json": "cd22e2403124cdf010a50091a6e40a664041b9b7"
+    "decor.svg": "03ad84046c031a94f018f5ed43e7f04bfc783e8f",
+    "labels.json": "4479813f60490436e6506eb70e538de8a5fe2f9d"
    }
   }
  ]

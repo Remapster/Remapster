@@ -5,32 +5,125 @@
  "history": [
   {
    "by": "cartographer",
-   "at": "2026-12-22",
+   "at": "2026-12-23",
    "what": "sandbox clean; agent-out took drawing.svg into zones/",
    "inputs": {
     "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
     "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
-    "trim.json": "5e9db25f7fe907eb1576da7f18300f96985e98c1",
-    "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "gold-rooms",
+   "text": "All thirteen rooms of the brief (259 to 271) lie in buildings the game map fills with gold, so by R-06 none has an outline or a door gap; svgq doors calls them shut or without a line on purpose. The street walls run unbroken past them. The cellars 264, 268 and 270 lie partly under the walkways and show nowhere. Gold shapes to draw: the inn block and the row north of Ore Street, the armour and knickknack block, the shops south of Ore Street, the guild, the auction house, the stables and its round tower, the Depot, the block north of it, the shed at 716,814 and the two mounds in the Zeruhn yard.",
+   "applies_to": {
+    "box": [
+     966,
+     636,
+     1510,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "ramp-towers",
+   "text": "Two round towers stand at the top of the ramp into Ore Street, centres about 971,719 and 971,752, radius about 7 (the game map draws two equal rings). I drew no box for them: the north edge of the ramp ends at 971,723 inside the north ring, the walls of the south one meet at 966,749. Both rings should be filled so that they cover these line ends. Keep the ways at y 706-712 and y 727-745 open.",
+   "applies_to": {
+    "box": [
+     960,
+     708,
+     982,
+     762
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "gallery-over-street",
+   "text": "The bar at x 810 to 842 is the timber and brick gallery from the block north of the Depot to the Depot. Nobody reaches it, the street runs under it; the game map draws it, so it stays, at half opacity (F-06, F-03). Its north end lies under the gold block (y 766), its south end at the Depot (y 883). It is no wall across the street.",
+   "applies_to": {
+    "box": [
+     806,
+     762,
+     846,
+     886
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "channel",
+   "text": "The sunken channel round the Depot has a line on each long side and no floor in it: the data has water there at -0.46 over a bed at -4, the game map shows no water. Decide on the water; without it the strip stays paper.",
+   "applies_to": {
+    "box": [
+     780,
+     872,
+     922,
+     964
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
    "id": "ore-street-levels",
-   "text": "Ore Street has two storeys. The sunken street at -7 runs under the walkways at 0. The bars at x 1037-1050, y 794-806, x 1107-1126, x 1179-1214 and x 1267-1293 are bridges over it, and the dashed lines are the sunken street's walls under them. svgq reach stops at the bridge edges, so its islands there are not real.",
+   "text": "The ramp, the trench and the passage under the stairwell are at -7; walkways and bridges at 0. Dashed lines are trench walls under a bridge or walkway. svgq reach counts the trench as islands because bridge edges are solid; the way is open under each bridge. Stairs: the plank ramp at 976 to 1010, 723 to 749 and a stair in the west half of the stairwell, 1179 to 1195, 762 to 794, going down to the south.",
    "applies_to": {
     "box": [
      966,
-     694,
-     1400,
-     955
+     700,
+     1390,
+     950
     ]
    },
    "for": [
@@ -39,188 +132,164 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "ore-street-ways-down",
-   "text": "Two ways lead down: the plank ramp from the square at x 966-1024, y 723-749, and the stair in the box at x 1179-1214, y 742-794. People enter the box at x 1196-1212, turn west at its north end and go down between x 1179 and 1195 under the walkway.",
-   "applies_to": {
-    "box": [
-     966,
-     720,
-     1216,
-     822
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "cellar-doors",
-   "text": "Doors _6i1, _6i4 and _6i8 open at -7 under a walkway. Only the cellar outlines are open there; the walkway edge above each door stays whole on purpose.",
-   "applies_to": {
-    "box": [
-     1010,
-     638,
-     1332,
-     872
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "ore-heaps",
-   "text": "The two pens in the miners' yard are fenced heaps of ore, up to about 8 yalm high, and the block at x 694-737, y 794-835 is a smaller one. The game's map fills them as blocks. They are closed on purpose, and they need a landmark or a fill to make sense.",
-   "applies_to": {
-    "box": [
-     564,
-     794,
-     738,
-     1097
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "depot-block",
-   "text": "The Depot is one building: the two blank areas are its block, as on the game's map. The passage at y 1011-1037, 8 yalm up, runs through it and is walked. The game's map dashes this passage; here it is open floor.",
-   "applies_to": {
-    "box": [
-     755,
-     874,
-     947,
-     1114
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "depot-corridor",
-   "text": "The strip at x 842-909, y 883-993 is raised way behind a gate that nobody reaches. The data shows floor only south of y 947; the rest follows the game's map.",
-   "applies_to": {
-    "box": [
-     842,
-     883,
-     909,
-     993
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "overhead-trestle",
-   "text": "The game's map draws a trestle at x 810-842 from the oval tower to the Depot. It is overhead: the street runs through under an arch at height 0, so no wall is drawn across. The oval tower at [794,666,857,765] is a landmark still to be drawn.",
-   "applies_to": {
-    "box": [
-     794,
-     666,
-     857,
-     875
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "depot-channel",
-   "text": "The narrow bent strip round the Depot is a dry channel at -4 with pipes, not water. Nobody reaches it.",
-   "applies_to": {
-    "box": [
-     781,
-     874,
-     918,
-     963
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "wooden-decks",
-   "text": "Three wooden decks 3.5 yalm up, each open at its ramp. The game's map leaves them out.",
+   "id": "timber-decks",
+   "text": "Three timber decks 3.5 yalm high that people climb; the game map leaves them out, the floor data has them. Each is open at the foot of its stair or ramp: 934,790-802 (from the west), 581,820-832 (from the east), 687-699,1047 (from the north). The ground runs on under them.",
    "applies_to": {
     "box": [
      552,
-     763,
+     760,
+     968,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs I left as plain floor: three flights of the auction terrace (1014-1046, 1074-1102 and 1130-1162, y 1038 to 1064); the steps round the South Gate terrace (y 1155 to 1168 and x 1098 to 1110, about 1 yalm, so no ledge); the low steps in the Mog Court west of the plinth.",
+   "applies_to": {
+    "box": [
+     973,
+     1036,
+     1400,
+     1248
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "yard-mounds",
+   "text": "The two fenced shapes in the Zeruhn yard are heaps of dark ore behind a fence. The game map fills them with gold, so the fence is drawn closed and nothing shows a way in.",
+   "applies_to": {
+    "box": [
+     566,
+     912,
+     668,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "depot-lane",
+   "text": "The lane west of the Depot climbs from 0 to 14 and ends at y 1093, where the floor people reach ends; the game map draws a bit more beyond it. The covered way at 8 yalm runs from it through the Depot; its dashed sides should show over the gold.",
+   "applies_to": {
+    "box": [
+     727,
+     944,
+     936,
+     1142
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "mog-doors",
+   "text": "The Residential Area is entered by three narrow doors in the east wall of the Mog Court (y 1039-1047, 1059-1066, 1078-1085), each with a very shallow way (E-07). svgq reach calls the exit shut only because it looks for one 64 px mouth. The rectangle at 1390 to 1406 is the raised plinth, floor nobody walks on.",
+   "applies_to": {
+    "box": [
+     1386,
+     1024,
+     1490,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "south-gate-towers",
+   "text": "The two gate towers of the game map, about 1005,1250 and 1070,1250, are yours; the road at 1024 to 1049 must stay open between them.",
+   "applies_to": {
+    "box": [
+     990,
+     1230,
+     1086,
+     1270
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tone",
+   "text": "Heights set with mg tone: -27, 3, 93. With 0 as the main floor the trench at -7 got the same tone as the walkways; with 3 it is one step darker and the square stays plain.",
+   "applies_to": {
+    "box": [
      966,
-     1076
+     700,
+     1390,
+     950
     ]
    },
    "for": [
-    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "auction-block",
-   "text": "The auction house block follows the closed building in the data, not the larger slanted block of the game's map: people walk on the platform all round it.",
+   "id": "cliffs",
+   "text": "The natural lines outside the town (north-west, south-west, south-east, round the Mog Court) follow the game map; no floor or traced line lies there.",
    "applies_to": {
     "box": [
-     991,
-     917,
-     1185,
-     1065
+     500,
+     440,
+     1610,
+     1310
     ]
    },
    "for": [
-    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   },
   {
-   "id": "stable-room",
-   "text": "Room 261 runs on south of the town wall at y 1229, as its floor does in the data. The cliff line is moved south to clear it. The round tower beside it is closed.",
+   "id": "mine-bank",
+   "text": "wall-43 is the bank between the ground before the mine (8 yalm) and the ramp beside it. Its north end at 534,903 is free on purpose: people walk round it there onto the ramp. Keep the ground between it and wall-t754d1 clear.",
    "applies_to": {
     "box": [
-     1120,
-     1147,
-     1313,
-     1305
+     526,
+     890,
+     570,
+     936
     ]
    },
    "for": [
@@ -229,80 +298,38 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "inn-wall",
-   "text": "The town wall north of the inn stands at y 634, 16 px north of the game's map, so that room 271 clears it. Cellar 264 lies under the inn.",
-   "applies_to": {
-    "box": [
-     972,
-     634,
-     1190,
-     720
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "guild-back",
-   "text": "Room 259 is drawn as a full rectangle: its slanting edge in the pictures is only where the cut ran.",
-   "applies_to": {
-    "box": [
-     1452,
-     812,
-     1503,
-     890
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "mog-exit",
-   "text": "The east side of the Mog Court is open over the three doorways of the residential exit. Nothing is drawn beyond it.",
-   "applies_to": {
-    "box": [
-     1470,
-     1030,
-     1486,
-     1095
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-23"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
    "inputs": {
     "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
     "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
-    "frame.json": "938fb2f9979466d71ca74bd84bd820bb8172897a",
-    "trim.json": "5e9db25f7fe907eb1576da7f18300f96985e98c1",
-    "walkable.geojson": "2932e8326b4722dc0ed603ddbc9d7100c2d65f90"
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
    },
    "outputs": {
-    "drawing.svg": "01cc251b909e42efdfcf632b395a8a46d3257c10"
+    "drawing.svg": "2f187f0001c69f109bde73efded45640f149b975"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
+   },
+   "outputs": {
+    "drawing.svg": "cfdc6890b24b24e40bb6ec201041bbb22189fae8"
    }
   }
  ]
