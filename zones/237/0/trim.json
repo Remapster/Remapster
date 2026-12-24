@@ -1,0 +1,223 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "upper",
+   "why": "the deck in the east with its rooms, and the walkways and workshops at 10 to 14 yalms in the west",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      150,
+      215,
+      259.5,
+      300
+     ],
+     "h": [
+      8.5,
+      21.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      259.5,
+      215,
+      380,
+      300
+     ],
+     "h": [
+      13,
+      22.4
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      150,
+      215,
+      380,
+      300
+     ],
+     "h": [
+      8.5,
+      22.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "towers, domes and roofs over the deck and the walkways"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:387",
+      "0:389"
+     ],
+     "why": "the great cannon on the deck, a landmark the game map draws"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264,
+      219,
+      312,
+      242
+     ],
+     "h": [
+      21,
+      23.6
+     ],
+     "why": "the tiled roofs of the two northern consulates; their floor is at 16 to 17"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264,
+      270,
+      312,
+      293
+     ],
+     "h": [
+      21,
+      23.6
+     ],
+     "why": "the tiled roofs of the southern consulate and the Presidential Aide's Office; their floor is at 16 to 17"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      356.5,
+      221,
+      369,
+      234
+     ],
+     "h": [
+      22.3,
+      24
+     ],
+     "why": "the roof of the northern Cannonry; its floor is at 18 to 19"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      356.5,
+      278,
+      369,
+      291
+     ],
+     "h": [
+      22.3,
+      24
+     ],
+     "why": "the roof of the southern Cannonry; its floor is at 18 to 19"
+    }
+   ]
+  },
+  {
+   "name": "gallery",
+   "why": "the ring gallery at 4 to 6 yalms round the furnace, and the hall floor over the sunken room",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      150,
+      215,
+      259.5,
+      300
+     ],
+     "h": [
+      3.2,
+      8.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      226,
+      250,
+      240.5,
+      262
+     ],
+     "h": [
+      -1,
+      1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the walkways and the tower over the gallery"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:58",
+      "0:59",
+      "0:40"
+     ],
+     "why": "the brick furnace of the hall: its base covers the gallery floor; the upper trim still shows it"
+    }
+   ]
+  },
+  {
+   "name": "ground",
+   "why": "the guild halls at -2 yalms under the gallery, and the sunken room at -8",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      150,
+      215,
+      259.5,
+      300
+     ],
+     "h": [
+      -9,
+      3.2
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      150,
+      215,
+      259.5,
+      300
+     ],
+     "h": [
+      -9,
+      3.2
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      226,
+      250,
+      240.5,
+      262
+     ],
+     "h": [
+      -1,
+      1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the gallery, the walkways and the tower over the halls"
+    }
+   ]
+  }
+ ]
+}
