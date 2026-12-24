@@ -1,6 +1,10 @@
-# Qufim Island, map 126/0: decorator, round r0
+# Qufim Island, map 126/0: decorator, rounds r0 and r1
 
-No feedback and no open findings this round. F002 is kept: nothing stands between Behemoth's Dominion and its arrow.
+## Round r1
+- F006, fixed: Lower Delkfutt's Tower is 7 px higher, so the grid line runs through the gap between its first two lines.
+- The cartographer cut the pit out of the floor (F005): its water now shows, with no change to the decor.
+
+No feedback. F002 is kept: nothing stands between Behemoth's Dominion and its arrow.
 
 ## Drawn
 - Water: the sea north and south of the land, out to the edge of the map, round the 12 sea stacks and the south cave; the pit at (1008, 944).
@@ -8,7 +12,6 @@ No feedback and no open findings this round. F002 is kept: nothing stands betwee
 - Labels: Delkfutt's Tower, Sea of Shumeyo, and the three exits.
 
 ## Unsure
-- The pit's water does not show: floor-1 covers it. This is in the handoff for the cartographer.
 - The game map draws the tower from the side. From above it has its true place and leaves the north-west cave visible, but it looks less like the game map.
 - Lower Delkfutt's Tower takes three lines, with a grid line in the gap between two of them. The land there has no room for another layout.
 - The leader of Delkfutt's Tower crosses both sides of the cave corridor.

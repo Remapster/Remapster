@@ -20,27 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-23",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "pit-water-hidden",
-   "text": "The pit at (1008, 944) holds water: water.webp has 93.7 square yalms in it at height 17.34, the height of the sea beside the south coast, and the game map fills it with the colour of the sea. The brief says there is no water; its own water table lists this piece. The shape water.pit is drawn in decor.svg, but floor-1 runs over the pit and hides it. Please cut the ring ledge-t20ba0 out of floor-1; the water then shows without any change to the decor.",
-   "applies_to": {
-    "box": [
-     996,
-     932,
-     1020,
-     956
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
   {
    "id": "tower-from-above",
    "text": "The game map draws Delkfutt's Tower from the side, 170 px high. Here it is drawn from above, at its true place and size (radius 43), with the rings and four spires of the texture. The side view would cover the north-west cave, which the game map does not show.",
@@ -143,6 +143,23 @@
    "outputs": {
     "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
     "labels.json": "3eda373540f606cb23f2f9f8f61fea8570b42534"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
+    "labels.json": "bf0ab1c1e4870c0e91e92171fcc1bbfdabc71e7c"
    }
   }
  ]
