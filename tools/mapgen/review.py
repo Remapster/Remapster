@@ -39,7 +39,6 @@ from . import notes as N
 from . import osys
 
 REVIEWS = 8                                 # reviews per loop (the owner, 2026-12-19; 3 before)
-FULL_REVIEWS = (0, REVIEWS - 1)             # r0 and the last: those that look at every drawn cell (looked.py)
 SEVERITIES = ('critical', 'high', 'medium', 'low')
 CATEGORIES = ('missing', 'wrong', 'correctness', 'readability', 'design')
 AGENTS = ('surveyor', 'cartographer', 'decorator')
@@ -254,7 +253,7 @@ def round_doc(bundle, check=True):
     else:
         new = list(dict.fromkeys(loop['new_remarks'] + [n for n in _unseen(bundle, record(bundle).get('loops', []))
                                                       if n in hashes]))
-    return {'map': bundle.map, 'loop': loop['loop'], 'review': k, 'of': most(loop), 'full': k in FULL_REVIEWS and not loop.get('zone'), 'why': loop['why'],
+    return {'map': bundle.map, 'loop': loop['loop'], 'review': k, 'of': most(loop), 'why': loop['why'],
             'new_remarks': new, 'removed_remarks': gone, 'remarks': hashes,
             'again': bool(held(loop)), 'sends': (held(loop) or {}).get('sends', 1 if held(loop) else 0),
              'handoffs': N.handoffs_to_reviewer(bundle),
