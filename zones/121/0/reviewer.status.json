@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "9b3b763eb76447549f99837fd250aabbc8a22c34",
+      "drawing.svg": "fd172d61229e4e81ff4579ddfad0f76855c668c8",
+      "labels.json": "722e056fa6daaaf4ffda99d180a275a8d8a89f32",
+      "map.svg": "49b708f3b49a8d70cfa0e90ab05139e39ddaaa3f"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "G-10/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The top of trunk-18 narrows the way past pit-3"
+      },
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "I-10/c1",
+       "severity": "high",
+       "category": "missing",
+       "title": "The drop at the end of the way from Dragon's Aery has no line"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "I-10/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The one-way drop from Dragon's Aery has no arrow"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "J-12/c1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The northern exit to The Boyahda Tree has no arrow"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
