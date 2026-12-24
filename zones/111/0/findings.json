@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "111/0",
- "next_id": 8,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -114,6 +114,64 @@
     "K-6": "unchanged; basin edge closed, sea still fades before the coast line"
    },
    "summary": "The three open findings of the decorator are fixed: both tower arrows start at their stairways and the coast lines meet the cliff. Floor, cliffs and exits are as before and right. One new blemish is left for the decorator, two leaders that run over their towers; the fading sea and the arrival map numbers wait for the owner."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T02:59Z",
+   "reviewed": {
+    "decor.svg": "2dc236901f67213947834af1fa53e3e8d5e352a6",
+    "drawing.svg": "5fdfa4f9ea269ddc4c1a4fbec5e1f5c74111aab0",
+    "labels.json": "7eef4e5882d1aac50b5e7d66efbdb640b48d75f5",
+    "map.svg": "90d4e783d09213bde0ec1c1b2aa2515d9c6a4950"
+   },
+   "coverage": {
+    "I-4": "west flank of the closed ground behind the gate, wall-5 at half strength, follows the data; clean",
+    "J-4": "wall-5 closes the ground nobody reaches, as the data has it, so the island is no fault; the way to Fei'Yin lies in a straight box of bare paper",
+    "I-5": "gate wall meets wall-t9c8bb at its corner; the cliff follows data and game map",
+    "J-5": "gate wall open 17 px at the corridor, the two legs stand at their place, floor even",
+    "K-4": "bare land and the coast wall-6, as the game map",
+    "L-4": "the coast line thins out at its open end and the sea fades with it, as the game map ends it",
+    "K-5": "coast on the game map's shore, sea meets the line; east cliff of the field right",
+    "F-6": "the way past Xarcabard is faint and fades out; its canyon follows the data",
+    "G-6": "canyon open all along, both sides on the data; clean",
+    "F-7": "tower room, porch open to the south, stairs and arrow start at the zone line; plateau edge right",
+    "G-7": "plateau outline and its mouth to the canyon follow the data, nothing closes the way",
+    "I-6": "label of the north tower clear on bare paper, the knob of the terrace drawn",
+    "H-7": "both ramp mouths open, ledges meet their walls; the long leader of the middle tower runs through",
+    "I-7": "tower room with porch and stairs right; its arrow crosses two cliffs but the head is free",
+    "J-6": "the ramp from the Fei'Yin field up to the terrace is open at both ends, its two ledges thin out where it comes level; canyon open",
+    "K-6": "coast meets the sea, cliff corner closed; the outer height the game map outlines is left out as the brief says",
+    "J-7": "pond at its place with its edge; the east tower's label box is 1 px off wall-tb05ad, but its letters stand well clear of the line",
+    "K-7": "coast right against data and game map; the unreached slope behind it stays out as the brief says",
+    "F-8": "canyon from the northwest tower to the high terrace open all along, both cliffs on the data",
+    "G-8": "high terrace and the ramp down to the south are open, ledges thin out at the top",
+    "F-9": "the two canyon walls and the middle terrace right; the southwest tower's leader crosses both walls",
+    "G-9": "ramp foot open, ledges join, tower room and porch right; the leader leaves beside the arrow and runs along the cliff",
+    "H-8": "terraces and ramps right; the middle tower's arrow lies over its covered stairs. Its long leader is needed: the nearest free place for the label is about 190 px off",
+    "I-8": "ramp between the terraces open at both ends, cliffs on the data; the east tower's arrow head stops short of the cliff",
+    "H-9": "pond at its place, ramp open at both ends, all ledges join",
+    "I-9": "ramp down to the low terrace open, mouth of the canyon to the south open",
+    "J-8": "east tower room and porch right; its leader clears the cliff corner and has to cross two lines to reach bare paper",
+    "K-8": "coast and sea meet, cliff joins the coast",
+    "J-9": "terrace edge and open low ground right, coast on the data",
+    "K-9": "coast on the data, wall-t33d4b joins it",
+    "E-10": "covered way to Ranguemont Pass dashed on both sides with open mouths, follows the data; label clear",
+    "F-10": "canyon and widening right; the southwest tower's leader crosses the canyon to its label",
+    "E-11": "the canyon passes into the covered way without a line across",
+    "F-11": "canyon bend on the data, open all along",
+    "G-10": "pond and the two ledges round it join their walls; the terrace tip follows the data",
+    "H-10": "south tower room, porch and covered stairs right, the canyon loop below the ledge open",
+    "G-11": "foot of the pond hollow closed on the data",
+    "H-11": "the arrow's head stands on bare paper; canyon to Batallia Downs passes into the covered way with an open mouth",
+    "I-10": "narrow way below the terrace open, label of the south tower free on bare paper beside its arrow",
+    "J-10": "south edge of the low ground on the data; clean",
+    "I-11": "canyon bend open, both walls run on",
+    "K-10": "coast bulge as on the game map, sea meets the line",
+    "K-11": "coast line thins out at its open end where the game map's sea ends",
+    "H-12": "covered way dashed on both sides, then the faint way past the exit; arrow starts at its end"
+   },
+   "summary": "The terraces, ramps, canyons and all ten exits agree with the data and the game map, and no wall closes a way. The six towers are drawn as rooms with their stairs, and the sea meets its coast. Three blemishes are left: a crowded arrow at the middle tower, a needless leader at the southwest tower, and a straight box of bare paper behind the gate of Fei'Yin."
   }
  ],
  "findings": [
@@ -161,6 +219,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The arrow is 26 px long and starts at the stairway at x 1008; a leader without a head goes to the label. That it crosses the terraces cannot be avoided from there."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -208,6 +272,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The arrow is 26 px long and stays at the stairway; the line over the road is now a leader without a head."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -257,6 +327,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "coast-1 ends at (1353,983) and coast-2 starts at (1386,1193), both on the cliff's corners; no gap shows."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true
     }
    ]
   },
@@ -275,7 +351,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The sea fades out before it reaches its coast line",
@@ -294,6 +370,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose drew the sea as before: plain paper still lies between the coast lines and the sea."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -318,7 +401,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Seven exits say (Map #1) without a source",
@@ -337,6 +420,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "All seven labels still read (Map #1), and labels.json still calls the number not resolved."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -352,7 +442,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The zone's name is spelled differently from the game's map",
@@ -371,6 +461,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "brief.md still has Beaucidine; the game's map prints BEAUCEDINE."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
     }
    ]
   },
@@ -390,7 +487,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 1,
    "title": "Two leaders start in the middle of their tower and cover its drawing",
@@ -399,6 +496,103 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-24T02:06Z",
+     "text": "fresh run",
+     "fresh": true,
+     "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "H-8/b3",
+   "box": [
+    1000,
+    1040,
+    1020,
+    1066
+   ],
+   "ids": [
+    "exit.zone_line:z33g"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The arrow of the middle tower covers its covered way",
+   "text": "The arrow's tail starts at about (1008,1060), inside the covered way, and both wings of its head lie on the dashed sides wall-12 and wall-13. The leader runs into the head as well, so stairs, arrow and leader read as one dark lump. The handoff psoxja-arrows gives the reason, a cliff 14 px north. E-05 asks that the arrow starts where the way ends, here (1008,1055), and that its head lies on no line. Right: the two dashed sides stay visible and the leader starts beside the arrow, for example at the east side of the way near (1014,1056). If no arrow fits between the way's end and the cliff, a smaller one like that of the east tower is enough. The label can stay where it is.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "decorator",
+   "cell": "G-9/a4",
+   "box": [
+    735,
+    1196,
+    866,
+    1238
+   ],
+   "ids": [
+    "exit.zone_line:z33e"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The southwest tower's leader is a second line beside its arrow and runs along the cliff",
+   "text": "From (863,1200) both an arrow and a leader leave. The leader meets wall-t502a7 at a flat angle, svgq.py leaders measures 17 px along it, and then crosses both canyon walls, wall-t502a7 again and wall-t3b565, at about (755,1233). N-11 allows one line besides its own building and none along a line. The arrow already points west and its tip at about (791,1200) is some 60 px from the label, which is near enough for an exit (N-10, 80 px). Right: leave the leader out, or, if it stays, start it so that it crosses the cliff squarely and does not leave from the arrow's tail. Also in: F-9, F-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "cartographer",
+   "cell": "J-4/b3",
+   "box": [
+    1234,
+    526,
+    1263,
+    586
+   ],
+   "ids": [
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "A straight box of bare paper shows round the way to Fei'Yin",
+   "text": "The floor behind the gate has a rectangular cut from (1234,526) to (1263,586), wider than the way itself (1240 to 1257). Its hard straight edges show as a pale box in the natural ground, and F-01 asks that no straight shape shows there. The handoff feiyin-unreached explains the strip: the way should fade out by itself. Right: the ground reaches the two sides of the corridor, wall-tc509c and wall-tb7650, so that only the way itself is pale. The way past the exit keeps its place and its open end.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

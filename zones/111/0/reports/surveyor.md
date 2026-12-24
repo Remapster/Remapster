@@ -1,21 +1,22 @@
-# Beaucidine Glacier: trim notes, round 1
+# Surveyor's report, 111/0 Beaucidine Glacier, round r0
 
-Cover: glacier 99.1%, tower-stairs 99.3%, all floor 99.1%. It passes.
+No feedback and no open findings for this role. The findings in the list are all from an earlier run.
 
-## Layers
+## Trims
 
-- `glacier`: the whole open zone. Removed: the fir trees, the upper part of the six Pso'Xja towers, the front and tunnel roof of the Fei'Yin gate, and the rock over the tunnels to Ranguemont Pass and Batallia Downs.
-- `tower-stairs`: the six stairways down from the towers. They run under snow that people also walk on, so one picture cannot show both.
+| trim | shows | cover |
+|---|---|---|
+| `glacier` | all walked ground: terraces, canyons, tower rooms, exit tunnels, the corridor to Fei'Yin | 99.3% |
+| `tower-stairs` | the six stairways down to Pso'Xja, which run under a hood in the tower and then under the open ground | 99.6% |
 
-The 0.9% still hidden in `glacier` is thin strips under overhanging cliff edges and the foot of the tower walls. Cutting the cliffs would lose the edges of the terraces.
+Both together show 99.7% of the floor. Each trim has one operation, a cut 3 yalms over its floor.
 
-## Notes and findings
-
-None this round.
+- `glacier` loses the trees, the tower roofs, the gate of Fei'Yin, the rock over the two exit tunnels and the high ground nobody reaches.
+- `tower-stairs` needs a trim of its own because the ground lies over the lower part of the stairs. Its targets are two boxes for each tower, the stairs outside and the round room, with heights that leave out the hood and the ground above.
+- Wall lines keep the default settings. I tried `waist_yalm` 0.6 and 2, `cliff_drop_yalm` 2 and `shortest_line_yalm` 12 on `glacier`, and went by the printed counts. None gained enough to change it: 12 dropped 21 lines but also 282 px of line.
 
 ## Unsure
 
-- `tower-stairs` holds only 0.4% of the floor. If the stairs are not wanted on the map, the layer can go: the rest passes without it.
-- Its wall preview has many stray strokes on open snow. Told to the cartographer.
-- The terrace cliffs are traced with gaps in `glacier`. Lower `waist_yalm` (0.6), and `cliff_run_yalm` 2 with `reach_yalm` 4, did not close them, so the defaults stay.
-- The game's map draws ground north and west of the tunnels and the gate that the terrain model does not have or that nobody reaches.
+- The game map draws outlines of high ground nobody reaches. The trims remove that ground, and the handoff `high-ground-removed` says so. If the editors want it drawn, a trim that keeps it would help.
+- The tops of the stair hoods and buttresses count as floor in the data. I left them in the count, but tell the cartographer not to draw them as floor (`tower-hoods`).
+- Away from the towers `tower-stairs` leaves ragged ground and stray wall lines. The city tracer alone did not remove them. The handoff `two-trims` warns of it.

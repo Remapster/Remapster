@@ -1,30 +1,29 @@
-# Beaucidine Glacier, map 1: round 1
+# Beaucidine Glacier, map 111/0: report of the cartographer, r0
 
-There were no notes and no findings.
+There was no feedback and no open finding this round.
 
-## How it was drawn
-- `scratch/make.py` and `scratch/emit.py` build the whole of `out/drawing.svg`. Running `emit.py` again overwrites it.
-- The outer edge is the edge of the walkable floor, with small gaps closed and the line simplified.
-- The cliffs between terraces are lines of equal height near the top of each cliff, kept where the ground is steep. This closes the gaps in the traced lines (`ledge-gaps`) and leaves the six real ramps open.
-- A line that follows a traced line keeps its id. Other traced lines it took in are in `data-joined`.
-- Traced lines left out: the stepped edge of the terrain model, short strokes on open snow, boulders, tower feet and buttresses.
+## Drawn
+
+- The floor of the glacier as one piece, from the walkable floor. Cliff faces between terraces are filled, and nooks under about 1.5 yalms are smoothed away.
+- One line for each cliff between the terraces, from the traced lines, joined and cleaned. The ramps between terraces are open at both ends.
+- The three pits, as closed lines round holes in the floor.
+- Six towers, each a round room open at its porch and at its stairs. The stairs' way under the ground is a covered way up to the zone line.
+- The tunnels to Ranguemont Pass and Batallia Downs as covered ways.
+- The gate of Fei'Yin as a straight built wall, with its two great legs. The ground round it that nobody reaches has lighter lines.
+- The coast north and south of the floor.
 
 ## Moved or left out on purpose
-- The tunnels to Ranguemont Pass and Batallia Downs are 2 px wider on each side; the ramps are up to 3 px wider.
-- The Fei'Yin gate is ruled straight, and its tunnel runs about 8 px past what the pictures show.
-- Boulders, ice posts and the fangs before the gate are left out.
-- The plateaus outside the walkable area are left out, though the game map draws their edges.
-- `floor.0.0d1b3b63` is left out: it is a plateau cut off by the frame. The ledge `floor.0.af7ae74e` and the basin behind the gate, `floor.0.0ae6ce22`, are drawn. The other pieces in that table are strips on cliffs and small tops.
 
-## Reports
-- lint: 18 loose ends. 12 are the ramps; 6 are the far ends of the ways to Xarcabard, Ranguemont Pass and Batallia Downs.
-- drops: thousands are listed, most on the plateaus outside. Over the walkable floor I went through those over 5 yalms long, away from towers and pits: boulders, or cliffs whose line lies a little to the side.
-- reach: all 10 exits are reached. It does not list the closed ledge at (917,1262) as an island; `scratch/islands.py` shows that it is one.
+- The scalloped wall of the gate and of its corridor is drawn straight.
+- Small rocks, tree stumps, the gate's thin pillars and the bones on the ground are left out. Many of the rocks are 3 to 4 yalms high, so the check for drops still names them.
+- The unreached slopes the surveyor calls scraps are left out.
+- Two notches in the cliffs, at the north-west and south towers, are closed. The stairway under the ground made them. Beside the north tower a gap in the cliff was closed in the same way.
+- The game map's outlines of high ground outside the floor are left out.
 
 ## Unsure
-- Whether the outer plateau edges should be drawn, as the game map does.
-- Whether the way past z332 to Xarcabard starts at x 822. The brief puts the zone line there, about 118 px before the road ends.
-- Whether the dashed stairways help, or the tower landmarks are enough.
 
-## Tool fault
-`xi crop` fails on every texture type here (texture, walls, walkable, texture-overlay): it looks for `texturemap.glacier.webp`, but the texture is in tiles. I used `scratch/xi_tiled.py`, which imports the placed `ximap.py` and corrects only the file it takes the date from. The placed file is unchanged.
+- Whether the editors want those outlines of high ground. The game map has many of them, and the map looks emptier without them. Their true shape would have to come from the surveyor.
+- The coast north of y 864 and south of y 1344 follows the game map, which is coarse.
+- The block round the corridor of Fei'Yin is mostly filled as ground, though the data has none there. A strip of bare paper stays beside the corridor.
+- The canyon to Xarcabard is faint west of the zone line at x 822, about 118 px. That follows the rule for ways past an exit, but the game map draws it in full.
+- The zone's name: the brief has Beaucidine, the game map prints BEAUCEDINE.

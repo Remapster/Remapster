@@ -1,23 +1,21 @@
-# Beaucidine Glacier, map 1: decorator, round 1
+# Report, decorator, 111/0, r0
 
-No notes and no findings to answer.
+Made
+- The Sea of Shumeyo, from the drawn coast to the edge of the map, and its name on three lines as printed.
+- The three pits, filled with the pond colour.
+- The six towers: four short buttresses round each room, and the lines of the stairs down to Pso'Xja.
+- All ten exit labels, placed with their arrows.
 
-## Drawn
-- The Sea of Shumeyo with its coast, and the three pools in the pits.
-- The six Pso'Xja towers, and the two fangs of the Fei'Yin gate.
-- The exit labels, and the sea's name. The game's map prints no other names.
+Findings of earlier runs, kept
+- F001: the arrow of the middle tower starts at its stairway and is 15 px long. A leader without a head goes to the label.
+- F002: the arrow of the southwest tower ends before the road to Ranguemont Pass. Only a leader without a head crosses the road.
+- F003: the sea follows the cartographer's coast, which meets the cliff at both corners.
 
-## Unsure of
-- Every Pso'Xja and Fei'Yin label says (Map #1). The data has not resolved the arrival maps; the number is a default.
-- The game's map spells the zone "Beaucedine"; the data here says "Beaucidine".
-- The east tower's label lies over the sea. The nearest free paper is about 300 px away.
-- The sea is pale along the coast where no floor touches it. That is compose's fade.
-- The sea's name comes out in the plain water lettering, tighter than the game's map prints it.
-- The coast north of y 866 and south of y 1318 follows the game's map: the terrain model ends before it.
-
-## Tools
-- `xi` stops with an error for the picture types `texture`, `steps`, `walkable` and `texture-overlay` on this map: its texture map is in tiles, and the source line looks for one whole file. `scratch/xitex.py` works round it.
-
-## Round 2
-- F001, F002: short arrows at the stairways of the middle and southwest towers, with leaders to the labels.
-- F003: both coast lines now end on the cliff's corners.
+Unsure
+- The leaders of the middle, southwest and east towers cross two drawn lines, and svgq.py leaders names them. I found no nearer free place.
+- The label of the east tower has its text box about 1 px from the cliff line; the rule is 3 px. The letters themselves stand clear.
+- The arrow of the middle tower lies over its short covered way.
+- The pits are dry and dark in the texture. I followed the game map.
+- Where the sea ends in the north and south is my choice: no source shows a shore there.
+- The game map has outlines of high ground that the cartographer left out. I did not add them.
+- Trees and bones in the texture are left out, as the game map has none.

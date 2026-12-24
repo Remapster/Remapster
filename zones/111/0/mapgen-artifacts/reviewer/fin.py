@@ -1,19 +1,27 @@
 import json
-p='out/review-delta.json';d=json.load(open(p))
-d['summary']="The floor, the six terraces, their ramps and the exits agree with the heights, the walkable floor and the game's map; no wall closes a way. What is left is in the labels and the sea: the long arrow of the middle Pso'Xja tower misleads, the sea stands off from its coast line, and the arrival map numbers are unchecked."
-def f(agent,cell,box,ids,sev,cat,title,text):return dict(agent=agent,cell=cell,box=box,ids=ids,severity=sev,category=cat,title=title,text=text)
+p='out/review-delta.json'; d=json.load(open(p))
+d['coverage'].update({
+"K-10":"coast bulge as on the game map, sea meets the line",
+"K-11":"coast line thins out at its open end where the game map's sea ends",
+"H-12":"covered way dashed on both sides, then the faint way past the exit; arrow starts at its end",
+"H-8":"terraces and ramps right; the middle tower's arrow lies over its covered stairs. Its long leader is needed: the nearest free place for the label is about 190 px off",
+"J-7":"pond at its place with its edge; the east tower's label box is 1 px off wall-tb05ad, but its letters stand well clear of the line",
+"J-4":"wall-5 closes the ground nobody reaches, as the data has it, so the island is no fault; the way to Fei'Yin lies in a straight box of bare paper"})
+d['summary']="The terraces, ramps, canyons and all ten exits agree with the data and the game map, and no wall closes a way. The six towers are drawn as rooms with their stairs, and the sea meets its coast. Three blemishes are left: a crowded arrow at the middle tower, a needless leader at the southwest tower, and a straight box of bare paper behind the gate of Fei'Yin."
 d['new']=[
-f('decorator','H-8/a3',[975,800,1025,1060],['exit.zone_line:z33g'],'med','readability',"The arrow of the middle tower does not start at the tower and runs 226 px over other terraces",
-"The arrow is drawn at x 990, 18 px west of the tower and its stairway at (1008,1055). It starts on the cliff line beside them, at about (990,1049), and runs north to (990,823) over the two upper terraces and five drawn lines. It reads as a way north from the upper terrace, not as the exit in the tower. The handoff psoxja-arrows gives the reason for its length, but not for the wrong start. Right: a short arrow as at the north tower (about 26 px), going north from the stairway at x 1008, and a thin leader from the tower to the label, as the east tower has. The label can stay where it is. Also in: H-7, H-6."),
-f('decorator','F-9/b4',[715,1185,865,1215],['exit.zone_line:z33e'],'low','readability',"The arrow of the southwest tower crosses the road to Ranguemont Pass",
-"The arrow runs 116 px west from the stairway, across the canyon road at about (740-755,1200), and so looks like a way that crosses it. It does start at the stairway, and the label is beside its tip, so it can be followed. Better: a short arrow at the stairway and a thin leader to the label, as at the east tower. Also in: G-9."),
-f('decorator','K-8/a1',[1350,974,1360,986],['coast-1','coast-2'],'low','correctness',"The two coast lines stop 4 px short of the cliff",
-"coast-1 ends at (1356,979), the cliff corner of wall-td299d is at (1353,983); coast-2 starts at (1388,1197), the corner is at (1386,1193). A small gap shows at both. Right: each coast line ends on the corner of the cliff, as the shore is one line on the game's map. Also in: K-9."),
-f('compose','K-6/c3',[1380,520,1500,980],['water.sea'],'med','design',"The sea fades out before it reaches its coast line",
-"North of y 979 and south of y 1197 the fade leaves a band of plain paper, some 40 to 60 px wide, between the coast line and the sea, so the line reads as a stray stroke with land on both sides. On the game's map the sea is darkest right at the shore. Right: no fade along coast-1 and coast-2, only at the outer edges of the sea. The decorator's shape already reaches the coast. Also in: K-5, K-7, K-8, K-9, K-10, K-11, L-4."),
-f('data','H-6/a3',[532,356,1590,1453],['exit.zone_line:z336','exit.zone_line:z338','exit.zone_line:z33a','exit.zone_line:z33c','exit.zone_line:z33e','exit.zone_line:z33g','exit.zone_line:z33i'],'med','correctness',"Seven exits say (Map #1) without a source",
-"The six Pso'Xja exits and the Fei'Yin exit all read (Map #1). labels.json says for each that the arrival map number is not resolved yet, and the handoff psoxja-map-numbers says it is only the default. Six separate towers with the same text tell a player that they lead to the same map, which nothing here supports. Right: the real arrival map of each, or no number until it is known. Also in: J-4, L-7, F-7, F-9, I-6, H-11."),
-f('data','H-8',[180,200,1230,390],[],'low','correctness',"The zone's name is spelled differently from the game's map",
-"The game's map prints BEAUCEDINE GLACIER; the brief and the drawing's group glacier-floor have Beaucidine Glacier. The name is not printed on this map, but check its source before it is shown as a title."),
-]
-json.dump(d,open(p,'w'),indent=1)
+{"role":"decorator","cell":"H-8/b3","box":[1000,1040,1020,1066],"ids":["exit.zone_line:z33g"],"severity":"low","category":"readability","title":"The arrow of the middle tower covers its covered way","text":"The arrow's tail starts at about (1008,1060), inside the covered way, and both wings of its head lie on the dashed sides wall-12 and wall-13. The leader runs into the head as well, so stairs, arrow and leader read as one dark lump. The handoff psoxja-arrows gives the reason, a cliff 14 px north. E-05 asks that the arrow starts where the way ends, here (1008,1055), and that its head lies on no line. Right: the two dashed sides stay visible and the leader starts beside the arrow, for example at the east side of the way near (1014,1056). If no arrow fits between the way's end and the cliff, a smaller one like that of the east tower is enough. The label can stay where it is."},
+{"role":"decorator","cell":"G-9/a4","box":[735,1196,866,1238],"ids":["exit.zone_line:z33e"],"severity":"low","category":"design","title":"The southwest tower's leader is a second line beside its arrow and runs along the cliff","text":"From (863,1200) both an arrow and a leader leave. The leader meets wall-t502a7 at a flat angle, svgq.py leaders measures 17 px along it, and then crosses both canyon walls, wall-t502a7 again and wall-t3b565, at about (755,1233). N-11 allows one line besides its own building and none along a line. The arrow already points west and its tip at about (791,1200) is some 60 px from the label, which is near enough for an exit (N-10, 80 px). Right: leave the leader out, or, if it stays, start it so that it crosses the cliff squarely and does not leave from the arrow's tail. Also in: F-9, F-10."},
+{"role":"cartographer","cell":"J-4/b3","box":[1234,526,1263,586],"ids":["floor-9"],"severity":"low","category":"design","title":"A straight box of bare paper shows round the way to Fei'Yin","text":"The floor behind the gate has a rectangular cut from (1234,526) to (1263,586), wider than the way itself (1240 to 1257). Its hard straight edges show as a pale box in the natural ground, and F-01 asks that no straight shape shows there. The handoff feiyin-unreached explains the strip: the way should fade out by itself. Right: the ground reaches the two sides of the corridor, wall-tc509c and wall-tb7650, so that only the way itself is pale. The way past the exit keeps its place and its open end."}]
+json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
+open('out/report.md','w').write("""# Review r0 of map 111/0
+
+The map is right in what a player needs: every exit can be reached, the ramps between the terraces are open, and cliffs, coast and ponds agree with the data and the game map. Three findings, all low.
+
+## What I am unsure of
+
+- **Arrow of the middle tower.** The cliff leaves about 12 px north of the stairway, so no arrow there will be quite free. The finding asks for less crowding, not for a perfect arrow.
+- **Leaders of the middle and east towers.** Both cross one line more than the style guide allows. I raised neither: I searched for free places and found none within about 190 px and 115 px of the stairways.
+- **High ground nobody reaches.** The game map outlines it at several places, and also the slope at the coast near (1360,890). The map leaves it out, as the brief says. The editors may want some of it back.
+- **The towers.** The game map draws each as a small white tower. This map draws the room people enter, with its buttresses. I take that as right, since the floor inside is walked on.
+- **The ponds.** The three pits are filled as ponds, after the game map. The texture shows a dry, dark bottom.
+""")
