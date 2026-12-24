@@ -16,3 +16,7 @@ No open findings and no remarks this round.
 - The leaders of Deegis's Armour, Boytz's Knickknacks and South Auction House cross more lines than N-11 allows.
 - The game map fades the gold blocks in the east; here they end at x 1504.
 - The foot of each timber deck has boards across the climb. I read them as stairs; they could be plank ramps.
+
+## r1
+
+The floorplan gained one line, wall-43, the bank by the Zeruhn Mines ramp (F015, the cartographer's). None of the decor or labels touches it, and the way round its north end is clear. Nothing of mine changed; the points above still hold.
