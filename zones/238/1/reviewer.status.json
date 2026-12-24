@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "3bce22fb7fe471a716447cf37acc5e762b9ca626",
+      "drawing.svg": "5868911adf300361f9c45b4c0b0fe6800c34ecf1",
+      "labels.json": "fd83a88502c984e2cadd95ab18827ca408e8f461",
+      "map.svg": "1c8c4e0edfa542900100b6b60daea7642dcf3617"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "K-9/b2",
+       "severity": "medium",
+       "category": "design",
+       "title": "Dirt roads and grass outside the ponds have the laid-floor colour"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "F-8/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The circle in the middle of Huntsman's Court is left out"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "J-7/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Unreachable causeway south-west of the Aurastery looks like a way"
+      },
+      {
+       "id": "F013",
+       "role": "cartographer",
+       "cell": "K-11/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two gaps of 5 px in the parapet before the residential gate"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "J-12/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "River banks turn into a thin light-brown line at the data's edge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "loop 2 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
