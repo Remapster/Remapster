@@ -10,8 +10,9 @@ use crate::{
     full::CLOSEST,
     input::{Area, Button},
     pack::{self, Index, MapData},
-    paint::{Paint, quad},
-    skin::Colour,
+    paint::{Paint, escaped, quad},
+    read::Colour,
+    skin::{NameSizes, Skin, Tint, Word},
     state::{Action, Layer, Layers},
     view::View,
     work::{Art, ArtRequest, MapId, Place},
@@ -21,28 +22,21 @@ use std::{cmp::Reverse, fmt::Write};
 /// Pixels per map unit of a name's font size. A map that fits on the screen takes about as much, so there a name looks as on the
 /// composed map.
 const TEXT: f32 = 1.8;
-/// The rest are pixels, all on a screen 1080 high.
-const FONT: std::ops::RangeInclusive<f32> = 13.0..=40.0;
-/// How far the paper's colour goes around the letters, and how much of what is below it hides.
-const GLOW: f32 = 2.0;
-const GLOW_STRENGTH: f32 = 0.5;
-/// The same for a name that has to lie on a wall.
+/// How much of what is below it the glow of a name hides that has to lie on a wall.
 const GLOW_ON_WALL: f32 = 1.0;
 /// The composed map writes small names half see-through, which is too faint for a small text on a screen.
 const FAINTEST: f32 = 0.75;
-/// Left free between two names, and between a name and the leader of another. More than the 1 that rounding can take away.
+/// The rest are pixels on a screen 1080 high. Left free between two names, and between a name and the leader of another. More than the 1 that rounding can take away.
 const GAP: f32 = 3.0;
-const LINE: f32 = 1.2;
 const DOT: f32 = 1.8;
-const PLATE: f32 = 24.0;
-/// How far a plate goes beyond its text, sideways and up.
-const PAD: [f32; 2] = [8.0, 6.0];
-const EXIT: f32 = 22.0;
-const TIP: f32 = 15.0;
 /// The distance between a place and its name on a map that is drawn much larger, at the least. Only where that would hide the
 /// name behind others it is another one, by the next of these factors. Of the first few, which are all near, the name takes the one
 /// where it lies on a wall the least.
 const NEAR: f32 = 90.0;
+/// The least between the tip of an exit's arrow and its name.
+const CLEAR: f32 = 5.0;
+/// Half the angle of an arrow's head, in radians.
+const HEAD: f32 = 0.36;
 const FARTHER: [f32; 7] = [1.0, 1.25, 1.5, 0.75, 2.2, 3.3, f32::INFINITY];
 const NEARBY: usize = 4;
 /// So many zooms from the map's opening on are looked at for walls. Nobody sees what happens between two of them.
@@ -50,11 +44,9 @@ const ZOOMS: u8 = 24;
 /// About the room for what is drawn in the window of the full map.
 const OPENING: [f32; 2] = [1490.0, 820.0];
 const CLOSEST_OPENING: f32 = 4.0;
-/// How strong the plate of an exit is that leads to where there is no map, and what is on it.
-const QUIET: [f32; 2] = [0.6, 0.85];
 
 /// The first pictures of the request, in this order.
-const ICONS: [(&str, f32); 4] = [("label-line", 4.0), ("label-plate", PLATE), ("exit", EXIT), ("portal", EXIT)];
+const ICONS: [&str; 4] = ["label-line", "label-plate", "exit", "portal"];
 const LINE_ART: usize = 0;
 const PLATE_ART: usize = 1;
 const EXIT_ART: usize = 2;
@@ -63,7 +55,14 @@ const PORTAL_ART: usize = 3;
 /// What is written on one map.
 #[derive(Default)]
 pub struct Labels {
+    /// How many of the items have their place.
+    placed: usize,
     scale: f32,
+    look: Look,
+    /// SVG attributes for the text of a tooltip.
+    tips: String,
+    /// Of all names, instead of the fonts of the map.
+    font: Option<String>,
     /// The zoom at which this map opens, about, in pixels per map unit.
     opening: f32,
     art: Vec<Art>,
@@ -76,10 +75,26 @@ pub struct Labels {
     line: Rect,
 }
 
+/// What the skin says, on a screen 1080 high.
+#[derive(Clone, Copy, Default)]
+struct Look {
+    sizes: NameSizes,
+    /// What a plate adds beside its text and above it.
+    pad: [f32; 2],
+    /// The text of a tooltip.
+    tip: f32,
+}
+
 /// A name, or the icon of a marker or of an exit that has no name.
 struct Item {
     /// The place on the map that it belongs to: what its leader points at, the exit, else where its text is.
     of: [f32; 2],
+    /// The exit itself, which may be a little beside that.
+    place: [f32; 2],
+    /// For the name of an exit with an arrow on the map: the arrow's start and tip. `of` is then the tip.
+    arrow: Option<[[f32; 2]; 2]>,
+    /// How many pixels from the tip it is clear of the arrow, at any zoom.
+    clear: f32,
     /// From there to where it hangs on the composed map, in map units: the end of its leader, else the middle of the text's
     /// height at the side where it is anchored. Everything else is in pixels from here.
     away: [f32; 2],
@@ -109,7 +124,7 @@ struct Item {
     /// So many sprites at the start are the glow of its text.
     glows: usize,
     /// At how many of the `ZOOMS` it lies on a wall, for each of the `NEARBY` distances.
-    on_walls: [u8; NEARBY],
+    on_walls: [Option<u8>; NEARBY],
 }
 
 /// How many pixels a map unit between a place and its name takes, by the zoom. As many as everywhere up to `to[0]`, and `near`
@@ -179,18 +194,30 @@ struct Sprite {
 
 impl Labels {
     /// `scale`: screen pixels per pixel of a screen 1080 high.
-    pub fn new(map: MapId, data: &MapData, index: &Index, scale: f32) -> Self {
-        let art = ICONS.map(|(name, size)| {
-            let size = if name == "label-line" { size * scale.round().max(1.0) } else { (size * scale).round() };
-            Art::Icon { name: name.into(), size: size as u32 }
-        });
+    pub fn new(map: MapId, data: &MapData, index: &Index, scale: f32, skin: &Skin) -> Self {
+        let sizes = skin.names.size;
+        let [plate, icon] = [sizes.plate, sizes.icons].map(|size| (size * scale).round().max(1.0));
+        let sides = [4.0 * scale.round().max(1.0), plate, icon, icon];
+        let art = ICONS.iter().zip(sides).map(|(name, size)| Art::Icon { name: (*name).into(), size: size as u32 });
         let [left, top, right, bottom] =
             index.zones.get(&map.zone).and_then(|z| z.maps.get(&map.map)?.drawn).unwrap_or(pack::SHEET);
         let fits = (OPENING[0] / (right - left)).min(OPENING[1] / (bottom - top));
         let opening = fits.clamp(1.0, CLOSEST_OPENING) * scale;
         let (items, line) = (Vec::new(), Rect::default());
         let (layers, walls) = (Layer::ALL.into_iter().collect(), data.walls.clone());
-        let mut new = Self { scale, opening, art: art.into(), items, layers, walls, line };
+        let mut new = Self {
+            placed: 0,
+            scale,
+            look: Look { sizes, pad: skin.names.pad, tip: skin.text.size.icons },
+            tips: skin.style(skin.text.size.weight, Tint::Text),
+            font: Some(&skin.names.font).filter(|f| !f.is_empty()).map(|f| escaped(f)),
+            opening,
+            art: art.collect(),
+            items,
+            layers,
+            walls,
+            line,
+        };
 
         // In the order in which they are dealt with: a tie stays with the one that comes first in the file. An exit without a
         // name comes after those that have one, then a marker of a way to travel; the shops come last.
@@ -201,7 +228,7 @@ impl Labels {
         for label in &labels[..named] {
             let leader = data.leaders.iter().find(|l| l.label == label.id);
             let e = exit_of(&label.id).expect("it is one of these");
-            new.label(label, leader, Some((exit(index, e), [e.x, e.y])));
+            new.label(label, leader, Some((exit(index, e), e)));
         }
         let bare = data.exits.iter().filter(|e| !labels.iter().any(|l| e.label.as_ref() == Some(&l.id)));
         // Their texts come after all names, as those matter more when the sheet is full.
@@ -209,7 +236,7 @@ impl Labels {
         for e in bare {
             let own = e.kind.as_ref().and_then(|k| index.kinds.get(k));
             let icon = own.map_or(if e.walks() { EXIT_ART } else { PORTAL_ART }, |kind| new.icon(&kind.icon));
-            tips.push((new.items.len(), leads_to(map, index, e)));
+            tips.push((new.items.len(), leads_to(map, index, e, skin)));
             let exit = Some(exit(index, e));
             new.items.push(Item { exit, icon, layer: Some(Layer::Travel), ..Item::new([e.x, e.y]) });
         }
@@ -227,8 +254,7 @@ impl Labels {
         }
         markers(&mut new, &mut tips, Layer::Shops);
         for (item, text) in tips {
-            let style = "class=\"fill-text\" font-weight=\"500\"".into();
-            let text = new.picture(Art::Text { text, size: TIP * scale, style });
+            let text = new.picture(Art::Text { text, size: new.look.tip * scale, style: new.tips.clone() });
             new.items[item].tip = Some(Tip { text, covers: Rect::default(), sprites: Vec::new() });
         }
         new
@@ -243,11 +269,14 @@ impl Labels {
     }
 
     fn icon(&mut self, name: &str) -> usize {
-        self.picture(Art::Icon { name: name.into(), size: (EXIT * self.scale).round() as u32 })
+        self.picture(Art::Icon {
+            name: name.into(),
+            size: (self.look.sizes.icons * self.scale).round().max(1.0) as u32,
+        })
     }
 
-    /// `exit`: with its place.
-    fn label(&mut self, label: &pack::Label, leader: Option<&pack::Leader>, exit: Option<(Exit, [f32; 2])>) {
+    /// `exit`: with what the pack has of it.
+    fn label(&mut self, label: &pack::Label, leader: Option<&pack::Leader>, exit: Option<(Exit, &pack::Exit)>) {
         // Pixels per map unit for everything that belongs to the text.
         let k = TEXT * self.scale;
         let size = |text: Option<&String>| text?.trim().trim_end_matches("px").parse::<f32>().ok();
@@ -257,7 +286,13 @@ impl Labels {
         let middle = [first.x, (first.y + last.y) / 2.0 - own * 0.225];
         let leader = leader.filter(|l| l.points.len() > 1);
         let hangs = leader.map_or(middle, |l| l.points[l.points.len() - 1]);
-        let mut item = Item::new(leader.map(|l| l.points[0]).or(exit.as_ref().map(|e| e.1)).unwrap_or(middle));
+        // The map has the arrow, which grows with it. So the name comes in to the tip, and not to the exit behind it.
+        let arrow = exit.as_ref().filter(|_| leader.is_none()).and_then(|(_, e)| e.arrow);
+        let place = exit.as_ref().map(|(_, e)| arrow.map_or([e.x, e.y], |[_, tip]| tip));
+        let mut item = Item::new(leader.map(|l| l.points[0]).or(place).unwrap_or(middle));
+        if let Some((_, e)) = exit.as_ref().filter(|_| arrow.is_some()) {
+            (item.place, item.arrow) = ([e.x, e.y], arrow);
+        }
         item.away = [hangs[0] - item.of[0], hangs[1] - item.of[1]];
         item.anchor = match label.anchor.as_str() {
             "start" => 0.0,
@@ -265,22 +300,27 @@ impl Labels {
             _ => 0.5,
         };
         item.turned = label.rotate.to_radians();
-        let font = attributes(label, &["font-family", "font-weight", "font-style", "letter-spacing"]);
+        let mut font = attributes(label, &["font-weight", "font-style", "letter-spacing"]);
+        match &self.font {
+            Some(own) => font += &format!(" font-family=\"{own}\""),
+            None => font += &attributes(label, &["font-family"]),
+        }
+        // Between them in either order, as each has its own line in the file.
+        let (smallest, largest) = (self.look.sizes.smallest, self.look.sizes.largest.max(self.look.sizes.smallest));
         for line in &label.lines {
             let size = size(line.font_size.as_ref()).unwrap_or(own) * TEXT;
-            let size =
-                if size.is_finite() { size.clamp(*FONT.start(), *FONT.end()) } else { *FONT.start() } * self.scale;
+            let size = if size.is_finite() { size.clamp(smallest, largest) } else { smallest } * self.scale;
             let mut text = |style| {
                 self.art.push(Art::Text { text: line.text.clone(), size, style });
                 self.art.len() - 1
             };
             let (text, glow) = if exit.is_some() {
-                (text(format!("class=\"fill-text\"{font}")), None)
+                (text(format!("class=\"fill-on-ink\"{font}")), None)
             } else {
                 let opacity = label.style.get("fill-opacity").and_then(|v| v.parse().ok()).unwrap_or(1.0_f32);
                 let opacity = (opacity * label.opacity).clamp(FAINTEST, 1.0);
                 let look = format!("{} fill-opacity=\"{opacity}\"", attributes(label, &["fill"]));
-                let width = 2.0 * GLOW * self.scale;
+                let width = 2.0 * self.look.sizes.glow * self.scale;
                 let glow = format!(
                     "class=\"fill-paper stroke-paper\" stroke-width=\"{width}\" stroke-linejoin=\"round\"{font}"
                 );
@@ -289,7 +329,7 @@ impl Labels {
             let at = [line.x - hangs[0], line.y - hangs[1]].map(|v| v * k);
             item.lines.push(Line { text, glow, size, at });
         }
-        item.leader = leader.map(|l| Leader::new(l, self.scale));
+        item.leader = leader.map(|l| Leader::new(l, self.scale, self.look.sizes.line));
         item.exit = exit.map(|e| e.0);
         self.items.push(item);
     }
@@ -302,62 +342,95 @@ impl Labels {
 
     /// The pictures are there: `size` is the sheet's. A name with a line that could not be drawn is never shown.
     pub fn drawn(&mut self, size: [f32; 2], places: Vec<Place>) {
+        self.begin(size, places, self.layers);
+        self.place_some(usize::MAX);
+    }
+
+    /// The same, but the names get their places only with `place_some`, and are for these layers.
+    pub fn begin(&mut self, size: [f32; 2], places: Vec<Place>, layers: Layers) {
+        self.layers = layers;
         let sheet = Sheet { size, places };
         self.line = sheet.part(LINE_ART);
         for item in &mut self.items {
             item.sprites.clear();
-            item.drawn = item.lay_out(&sheet, self.scale).is_some();
-            // The plate of an exit hides what is under it.
-            if item.leader.is_some() && item.exit.is_none() {
-                let walls = nearest(&self.walls, item.of);
-                item.on_walls = std::array::from_fn(|n| {
-                    let reach = Reach::new(item.away, self.opening, NEAR * self.scale * FARTHER[n]);
-                    item.lies_on(&walls, reach, [self.opening, CLOSEST * self.scale])
-                });
+            item.drawn = item.lay_out(&sheet, self.scale, &self.look).is_some();
+            if let Some(arrow) = item.arrow {
+                item.clear = item.clear_of(arrow, self.opening, CLEAR * self.scale);
             }
+            // The plate of an exit hides what is under it.
+            let looks = item.leader.is_some() && item.exit.is_none();
+            item.on_walls = [if looks { None } else { Some(0) }; NEARBY];
         }
-        self.arrange();
+        self.start_over();
     }
 
     /// Shows these layers and no others.
     pub fn show(&mut self, layers: Layers) {
         if self.layers != layers {
             self.layers = layers;
-            self.arrange();
+            self.start_over();
+            self.place_some(usize::MAX);
         }
     }
 
-    /// Finds the zoom from which on each shows.
-    fn arrange(&mut self) {
+    fn start_over(&mut self) {
+        self.placed = 0;
         for item in &mut self.items {
             let shows = item.drawn && item.layer.is_none_or(|l| self.layers.has(l));
             item.from = if shows { 0.0 } else { f32::INFINITY };
         }
+    }
+
+    /// Finds the zoom from which on each shows, for so many of the next ones. Says whether that was all.
+    pub fn place_some(&mut self, many: usize) -> bool {
         // Of two that would overlap when both are shown, the later one waits until the zoom is past that. One that is shown
         // stays while the map gets larger, so a later one never makes room for an earlier one: it waits from the start.
         let gap = GAP * self.scale;
-        for i in 0..self.items.len() {
+        let end = self.placed.saturating_add(many).min(self.items.len());
+        for i in std::mem::replace(&mut self.placed, end)..end {
             let (before, rest) = self.items.split_at_mut(i);
             let item = &mut rest[0];
             if item.from == f32::INFINITY {
                 continue;
             }
-            let ways = FARTHER.map(|farther| {
-                item.reach = Reach::new(item.away, self.opening, NEAR * self.scale * farther);
-                (item.reach, item.shows_from(before, gap))
-            });
-            // The best place where it shows as soon as it can, or at least when the map opens. It stays the same at every zoom, so
-            // that the name never jumps.
-            let enough = ways.iter().map(|w| w.1).fold(f32::INFINITY, f32::min).max(self.opening);
-            let right = |n: &usize| ways[*n].1 <= enough;
-            let near = (0..NEARBY).filter(right).min_by_key(|n| item.on_walls[*n]);
-            let way = near.or_else(|| (NEARBY..FARTHER.len()).find(right)).unwrap_or(FARTHER.len() - 1);
-            (item.reach, item.from) = ways[way];
+            // The best place where it shows when the map opens, or as soon after that as it can. It stays the same at every zoom, so
+            // that the name never jumps. This takes long, so it ends with the first that none can beat.
+            let reaches = FARTHER.map(|farther| item.reach_of(farther, self.opening, self.scale));
+            let zooms = [self.opening, CLOSEST * self.scale];
+            let (mut from, mut best) = ([f32::INFINITY; FARTHER.len()], None);
+            for (way, reach) in reaches.into_iter().enumerate() {
+                if way >= NEARBY && best.is_some() {
+                    break;
+                }
+                item.reach = reach;
+                from[way] = item.shows_from(before, gap);
+                if from[way] <= self.opening {
+                    let on = item.on_walls(way, &self.walls, reach, zooms);
+                    if best.is_none_or(|(least, _)| on < least) {
+                        best = Some((on, way));
+                    }
+                    if on == 0 {
+                        break;
+                    }
+                }
+            }
+            let way = best.map_or_else(
+                || {
+                    let soonest = from.into_iter().fold(f32::INFINITY, f32::min);
+                    let right = |way: &usize| from[*way] == soonest;
+                    let near = (0..NEARBY).filter(right);
+                    let near = near.min_by_key(|way| item.on_walls(*way, &self.walls, reaches[*way], zooms));
+                    near.or_else(|| (NEARBY..FARTHER.len()).find(right)).unwrap_or(FARTHER.len() - 1)
+                },
+                |(_, way)| way,
+            );
+            (item.reach, item.from) = (reaches[way], from[way]);
             // Farther away nobody looked, and the glow does no harm where there is no wall.
-            let on_wall = item.on_walls.get(way).is_none_or(|zooms| *zooms > 0);
-            let glow = faded(WHITE, if on_wall { GLOW_ON_WALL } else { GLOW_STRENGTH });
+            let on_wall = way >= NEARBY || item.on_walls[way] != Some(0);
+            let glow = faded(WHITE, if on_wall { GLOW_ON_WALL } else { self.look.sizes.strength });
             item.sprites[..item.glows].iter_mut().for_each(|s| s.color = glow);
         }
+        end == self.items.len()
     }
 
     /// Puts what fits at this zoom on the list, cut at `clip`, and the exits that can be clicked in `buttons`. The one under the
@@ -419,12 +492,21 @@ impl Labels {
             None => item.lines.iter().map(|l| of(l.text)).collect::<Vec<_>>().join(" "),
         };
         let (does, layer) = (item.exit.as_ref().map(|e| e.does), item.layer);
-        Some(Found { at: item.of, covers: moved(item.covers, item.origin(view)).and(clip), title, does, layer })
+        Some(Found { at: item.place, covers: moved(item.covers, item.origin(view)).and(clip), title, does, layer })
     }
 
     /// How many names and icons there are.
     pub fn count(&self) -> usize {
         self.items.len()
+    }
+
+    /// How many names of exits lie on their own arrow at this zoom.
+    pub fn on_arrows(&self, view: &View) -> usize {
+        let on = |i: &&Item| {
+            let Some(arrow) = i.arrow.filter(|_| i.from <= view.pixels_per_unit) else { return false };
+            crosses(arrow.map(|p| view.place(p)), moved(i.covers, i.origin(view)))
+        };
+        self.items.iter().filter(on).count()
     }
 
     /// Those that show at this zoom, by their number, and what they cover: on the screen, or beside it.
@@ -438,6 +520,9 @@ impl Item {
     fn new(of: [f32; 2]) -> Self {
         Self {
             of,
+            place: of,
+            arrow: None,
+            clear: 0.0,
             away: [0.0; 2],
             reach: Reach::ALL,
             icon: EXIT_ART,
@@ -453,7 +538,7 @@ impl Item {
             covers: Rect::default(),
             sprites: Vec::new(),
             glows: 0,
-            on_walls: [0; NEARBY],
+            on_walls: [None; NEARBY],
         }
     }
 
@@ -474,19 +559,68 @@ impl Item {
         shown.map(|o| (o, self.apart_from(o, gap))).filter(|(o, until)| o.from < *until).fold(0.0, |f, (_, u)| f.max(u))
     }
 
+    /// `farther`: one of `FARTHER`.
+    fn reach_of(&self, farther: f32, opening: f32, scale: f32) -> Reach {
+        if self.arrow.is_none() {
+            return Reach::new(self.away, opening, NEAR * scale * farther);
+        }
+        // Always as far from the tip, and never nearer than where it is clear of it.
+        let far = self.clear * farther.clamp(1.0, 6.0);
+        Reach { to: [0.0; 2], near: far / self.away[0].hypot(self.away[1]).max(f32::MIN_POSITIVE) }
+    }
+
+    /// How far it has to be from the tip of its arrow, the way it is on the composed map, so that what it covers does not touch the
+    /// arrow: at least as far as when the map opens.
+    fn clear_of(&self, [start, tip]: [[f32; 2]; 2], opening: f32, gap: f32) -> f32 {
+        let far = self.away[0].hypot(self.away[1]);
+        let c = self.covers;
+        // The arrow gets larger with the map, so all behind the tip counts, as wide as its head.
+        let back = (start[1] - tip[1]).atan2(start[0] - tip[0]);
+        let touches = |d: &f32| {
+            let [x, y] = self.away.map(|v| v / far * d);
+            let over = Rect { x: x + c.x - gap, y: y + c.y - gap, w: c.w + 2.0 * gap, h: c.h + 2.0 * gap };
+            [-HEAD, 0.0, HEAD].iter().any(|turn| {
+                let (sin, cos) = (back + turn).sin_cos();
+                crosses([[0.0; 2], [cos * 4000.0, sin * 4000.0]], over)
+            })
+        };
+        // Where it cannot get clear, as when it is behind the tip, it stays where the map has it.
+        let first = far * opening;
+        (0..400).map(|n| first + n as f32).find(|d| !touches(d)).unwrap_or(first)
+    }
+
+    /// The same for one of `FARTHER`, looked at once. Those that are not near are not looked at.
+    fn on_walls(&mut self, way: usize, walls: &[Vec<[f32; 2]>], reach: Reach, zooms: [f32; 2]) -> u8 {
+        let known = self.on_walls.get(way).copied().unwrap_or(Some(0));
+        known.unwrap_or_else(|| {
+            // It takes up the most of the map at the first of the zooms.
+            let on = self.lies_on(&nearest(walls, self.of, self.farthest(self.over(reach, zooms[0]))), reach, zooms);
+            self.on_walls[way] = Some(on);
+            on
+        })
+    }
+
     /// At how many of the `ZOOMS` between these two it lies on one of these lines, which come as `nearest` gives them.
     fn lies_on(&self, walls: &[(f32, [[f32; 2]; 2])], reach: Reach, [from, to]: [f32; 2]) -> u8 {
         let on = |n: &u8| {
             let zoom = from * (to / from).powf(f32::from(*n) / f32::from(ZOOMS - 1));
-            // What it covers, in map units.
-            let at = [0, 1].map(|i| self.of[i] + self.away[i] * reach.at(zoom) / zoom);
-            let c = self.covers;
-            let over = Rect { x: at[0] + c.x / zoom, y: at[1] + c.y / zoom, w: c.w / zoom, h: c.h / zoom };
-            let far =
-                over.corners().map(|[x, y]| (x - self.of[0]).hypot(y - self.of[1])).into_iter().fold(0.0, f32::max);
+            let over = self.over(reach, zoom);
+            let far = self.farthest(over);
             walls.iter().take_while(|w| w.0 <= far).any(|w| crosses(w.1, over))
         };
         (0..ZOOMS).filter(on).count() as u8
+    }
+
+    /// What it covers at this zoom, in map units.
+    fn over(&self, reach: Reach, zoom: f32) -> Rect {
+        let at = [0, 1].map(|i| self.of[i] + self.away[i] * reach.at(zoom) / zoom);
+        let c = self.covers;
+        Rect { x: at[0] + c.x / zoom, y: at[1] + c.y / zoom, w: c.w / zoom, h: c.h / zoom }
+    }
+
+    /// From its place to the corner of this box that is the farthest away.
+    fn farthest(&self, over: Rect) -> f32 {
+        over.corners().map(|[x, y]| (x - self.of[0]).hypot(y - self.of[1])).into_iter().fold(0.0, f32::max)
     }
 
     /// Whether it is an exit or an icon, and the mouse is on what can be seen of it.
@@ -496,13 +630,13 @@ impl Item {
     }
 
     /// Puts its pictures around its place. `None` when one that it cannot do without is missing.
-    fn lay_out(&mut self, sheet: &Sheet, scale: f32) -> Option<()> {
+    fn lay_out(&mut self, sheet: &Sheet, scale: f32, look: &Look) -> Option<()> {
         if self.lines.is_empty() {
             let icon = [self.icon, EXIT_ART].into_iter().find(|n| sheet.drawn(*n).is_some())?;
             self.covers = sheet.drawn(icon)?.around([0.0; 2]);
             self.sprites.push(sheet.sprite(icon, self.covers));
         }
-        let [x, y] = PAD.map(|v| (v * scale).round());
+        let [x, y] = look.pad.map(|v| (v * scale).round());
         // What a plate adds on each side. It is the plate that is anchored, not the text on it.
         let beside = if self.exit.is_some() { x } else { 0.0 };
         let (mut glows, mut texts) = (Vec::new(), Vec::new()); // `arrange` colours the first
@@ -533,12 +667,14 @@ impl Item {
         }
         // An icon is too small to be pale.
         if !self.lines.is_empty() && self.exit.as_ref().is_some_and(|e| !e.known) {
-            for (sprites, share) in [&mut self.sprites, &mut texts].into_iter().zip(QUIET) {
+            for (sprites, share) in
+                [&mut self.sprites, &mut texts].into_iter().zip([look.sizes.quiet, look.sizes.quiet_text])
+            {
                 sprites.iter_mut().for_each(|s| s.color = faded(s.color, share));
             }
         }
         if let Some(tip) = &mut self.tip {
-            tip.lay_out(sheet, self.covers.y, scale);
+            tip.lay_out(sheet, self.covers.y, scale, look);
         }
         self.glows = glows.len(); // a name without a plate has nothing before them
         self.sprites.extend(glows.into_iter().chain(texts));
@@ -630,9 +766,9 @@ impl Reach {
 }
 
 impl Leader {
-    fn new(leader: &pack::Leader, scale: f32) -> Self {
+    fn new(leader: &pack::Leader, scale: f32, thinnest: f32) -> Self {
         let color = |text: &str, opacity| {
-            let color = Colour::try_from(text.to_string()).map_or(0xFF00_0000, Colour::premultiplied);
+            let color = Colour::new(text).map_or(0xFF00_0000, Colour::premultiplied);
             faded(color, opacity)
         };
         let from_place = |p: &[f32; 2]| [0, 1].map(|i| p[i] - leader.points[0][i]);
@@ -643,7 +779,7 @@ impl Leader {
                 .map(|points| Start::Shape(points.iter().map(|p| from_place(p).map(|v| v * TEXT * scale)).collect()));
             (shape.unwrap_or(Start::Dot(DOT.max(s.r.unwrap_or(0.0) * TEXT) * scale)), color(&s.colour, s.opacity))
         });
-        let half = (leader.width * TEXT).max(LINE) / 2.0 * scale;
+        let half = (leader.width * TEXT).max(thinnest) / 2.0 * scale;
         let points = leader.points.iter().map(from_place).collect();
         Self { points, half, color: color(&leader.colour, leader.opacity), start }
     }
@@ -684,11 +820,11 @@ impl Leader {
 
 impl Tip {
     /// Above its icon, whose upper edge is at `top`.
-    fn lay_out(&mut self, sheet: &Sheet, top: f32, scale: f32) {
+    fn lay_out(&mut self, sheet: &Sheet, top: f32, scale: f32, look: &Look) {
         self.sprites.clear();
         let Some(text) = sheet.drawn(self.text) else { return };
-        let [x, y] = PAD.map(|v| (v * scale).round());
-        let (w, capitals) = (text.advance.round() + 2.0 * x, (TIP * 0.66 * scale).round());
+        let [x, y] = look.pad.map(|v| (v * scale).round());
+        let (w, capitals) = (text.advance.round() + 2.0 * x, (look.tip * 0.66 * scale).round());
         let bottom = top - (4.0 * scale).round();
         self.covers = Rect { x: -(w / 2.0).round(), y: bottom - capitals - 2.0 * y, w, h: capitals + 2.0 * y };
         sheet.plate(self.covers, &mut self.sprites);
@@ -763,8 +899,8 @@ fn both(a: Option<Rect>, b: Option<Rect>) -> Option<Rect> {
     Some(Rect { x, y, w: right - x, h: bottom - y })
 }
 
-/// The straight pieces of these lines with how far each is from a place, the nearest first.
-fn nearest(lines: &[Vec<[f32; 2]>], of: [f32; 2]) -> Vec<(f32, [[f32; 2]; 2])> {
+/// The straight pieces of these lines that are at most this far from a place, the nearest first.
+fn nearest(lines: &[Vec<[f32; 2]>], of: [f32; 2], most: f32) -> Vec<(f32, [[f32; 2]; 2])> {
     let far = |[a, b]: [[f32; 2]; 2]| {
         let (along, to) = ([b[0] - a[0], b[1] - a[1]], [of[0] - a[0], of[1] - a[1]]);
         let length = along[0].powi(2) + along[1].powi(2);
@@ -772,7 +908,11 @@ fn nearest(lines: &[Vec<[f32; 2]>], of: [f32; 2]) -> Vec<(f32, [[f32; 2]; 2])> {
         (to[0] - along[0] * t).hypot(to[1] - along[1] * t)
     };
     let pieces = lines.iter().flat_map(|line| line.windows(2)).map(|s| [s[0], s[1]]);
-    let mut all: Vec<_> = pieces.map(|s| (far(s), s)).collect();
+    // Most of a map is farther away, so the exact distance is only for what a box around the place touches.
+    let near = |[a, b]: &[[f32; 2]; 2]| {
+        [0, 1].iter().all(|&i| a[i].min(b[i]) - most <= of[i] && of[i] <= a[i].max(b[i]) + most)
+    };
+    let mut all: Vec<_> = pieces.filter(near).map(|s| (far(s), s)).filter(|s| s.0 <= most).collect();
     all.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
     all
 }
@@ -864,10 +1004,6 @@ fn attributes(label: &pack::Label, names: &[&str]) -> String {
     out
 }
 
-fn escaped(text: &str) -> String {
-    text.replace('&', "&amp;").replace('<', "&lt;").replace('"', "&quot;")
-}
-
 fn exit(index: &Index, e: &pack::Exit) -> Exit {
     let maps = index.zones.get(&e.zone).map(|z| &z.maps);
     let known = maps.is_some_and(|maps| e.map.is_none_or(|m| maps.contains_key(&m)));
@@ -876,15 +1012,15 @@ fn exit(index: &Index, e: &pack::Exit) -> Exit {
 }
 
 /// Another map of the same zone by the map's name, all else by the zone's.
-fn leads_to(from: MapId, index: &Index, e: &pack::Exit) -> String {
+fn leads_to(from: MapId, index: &Index, e: &pack::Exit, skin: &Skin) -> String {
     if let Some(map) = e.map.filter(|_| e.zone == from.zone) {
         if map == from.map {
-            return "On this map".into();
+            return skin.word(Word::HereToo).into();
         }
         let name = index.zones.get(&e.zone).and_then(|z| z.maps.get(&map)?.name.clone());
-        return name.unwrap_or_else(|| format!("Map {map}"));
+        return name.unwrap_or_else(|| format!("{} {map}", skin.word(Word::Map)));
     }
-    index.names.get(&e.zone).cloned().unwrap_or_else(|| format!("Zone {}", e.zone))
+    index.names.get(&e.zone).cloned().unwrap_or_else(|| format!("{} {}", skin.word(Word::Zone), e.zone))
 }
 
 #[cfg(test)]
@@ -910,7 +1046,7 @@ mod tests {
     }
 
     fn way(label: Option<&str>, at: [f32; 2], zone: u16, map: Option<u8>) -> pack::Exit {
-        pack::Exit { label: label.map(Into::into), kind: None, x: at[0], y: at[1], zone, map }
+        pack::Exit { label: label.map(Into::into), kind: None, x: at[0], y: at[1], zone, map, arrow: None }
     }
 
     fn line(label: &str, points: &[[f32; 2]]) -> Line {
@@ -939,7 +1075,7 @@ mod tests {
     }
 
     fn labels(data: &MapData) -> Labels {
-        let mut labels = Labels::new(HERE, data, &index(), 1.0);
+        let mut labels = Labels::new(HERE, data, &index(), 1.0, &Skin::paper());
         labels.drawn([1024.0; 2], places(&labels.request(1, "")));
         labels
     }
@@ -1050,21 +1186,21 @@ mod tests {
             labels(&MapData { labels: vec![name], leaders: vec![leader], walls, ..Default::default() })
         };
         let look = |l: &Labels| (l.items[0].reach.near * 100.0, l.items[0].sprites[0].color);
-        let (thin, whole) = (faded(WHITE, GLOW_STRENGTH), WHITE);
+        let (thin, whole) = (faded(WHITE, 0.5), WHITE);
         assert_eq!(look(&one(vec![])), (NEAR, thin));
         assert_eq!(look(&one(vec![wall(200.0)])), (NEAR, thin), "a wall on the other side");
         // 90 pixels away it would lie on this one at the largest zooms.
         assert_eq!(look(&one(vec![wall(262.0)])), (NEAR * 1.25, thin));
         // And on this one at some zoom wherever it is.
         let labels_270 = one(vec![wall(270.0)]);
-        assert!(labels_270.items[0].on_walls.iter().all(|n| *n > 0));
+        assert!(labels_270.items[0].on_walls.iter().all(|n| n.is_some_and(|n| n > 0)));
         assert_eq!(look(&labels_270).1, whole);
         // What an exit is written on hides the wall.
         let mut data =
             MapData { labels: vec![name("a", 1, [356.0, 256.0])], walls: vec![wall(270.0)], ..Default::default() };
         data.leaders = vec![line("a", &[[256.0, 256.0], [356.0, 256.0]])];
         data.exits = vec![way(Some("a"), [256.0, 256.0], 1, Some(3))];
-        assert_eq!(labels(&data).items[0].on_walls, [0; NEARBY]);
+        assert_eq!(labels(&data).items[0].on_walls, [Some(0); NEARBY]);
     }
 
     #[test]
@@ -1123,7 +1259,7 @@ mod tests {
         let mut long = name("a", 2, [256.0, 256.0]);
         long.lines.push(pack::Line { text: "missing".into(), x: 256.0, y: 266.0, font_size: None });
         let data = MapData { labels: vec![long, name("b", 1, [256.0, 261.0])], ..Default::default() };
-        let mut labels = Labels::new(HERE, &data, &index(), 1.0);
+        let mut labels = Labels::new(HERE, &data, &index(), 1.0, &Skin::paper());
         let request = labels.request(1, "");
         let mut places = places(&request);
         assert!(draw(&labels, 2.0, None).0.vertices.is_empty(), "no pictures yet");
@@ -1158,8 +1294,8 @@ mod tests {
         let (_, buttons) = draw(&labels, 2.0, None);
         assert_eq!(buttons.iter().map(|b| b.does).collect::<Vec<_>>(), [to_3, Action::GoZone(2), to_3]);
         let cut = buttons[1].area;
-        assert_eq!((cut.middle[0] - cut.half[0], cut.half[1]), (100.0, EXIT / 2.0));
-        assert!(cut.half[0] < EXIT / 2.0);
+        assert_eq!((cut.middle[0] - cut.half[0], cut.half[1]), (100.0, 11.0));
+        assert!(cut.half[0] < 11.0);
         let (_, buttons) = draw(&labels, 3.0, None);
         assert_eq!(buttons.len(), 2, "the second one is outside");
     }
@@ -1170,7 +1306,7 @@ mod tests {
         let labels = labels(&MapData { labels: vec![name("way", 6, [256.0; 2])], exits, ..Default::default() });
         let size = |mouse| draw(&labels, 1.0, mouse).0.vertices.len();
         let tips = [(1, Some(3)), (1, Some(0)), (1, None), (2, Some(3)), (9, None)];
-        let tips = tips.map(|(zone, map)| leads_to(HERE, &index(), &way(None, [0.0; 2], zone, map)));
+        let tips = tips.map(|(zone, map)| leads_to(HERE, &index(), &way(None, [0.0; 2], zone, map), &Skin::paper()));
         assert_eq!(tips, ["Map 3", "On this map", "Here", "There", "Zone 9"]);
         let still = size(Some([110.0, 60.0]));
         assert!(size(Some(CLIP.middle())) > still);
@@ -1189,7 +1325,8 @@ mod tests {
         let mut bad = name("a", 1, [0.0; 2]);
         bad.class = "x\"><use href='#a'/><g a=\"".into();
         bad.style.insert("fill".into(), "\"&<".into());
-        let labels = Labels::new(HERE, &MapData { labels: vec![bad], ..Default::default() }, &index(), 1.0);
+        let labels =
+            Labels::new(HERE, &MapData { labels: vec![bad], ..Default::default() }, &index(), 1.0, &Skin::paper());
         let request = labels.request(1, "");
         let Some(Art::Text { style, .. }) = request.items.get(ICONS.len()) else { panic!("{request:?}") };
         assert!(style.starts_with("class=\"x&quot;>&lt;use") && style.contains("fill=\"&quot;&amp;&lt;\""), "{style}");

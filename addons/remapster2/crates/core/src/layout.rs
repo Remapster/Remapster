@@ -1,15 +1,13 @@
-//! Where everything is on a screen of one size, and the pictures that have to be drawn for it.
+//! Where everything of the minimap is on a screen of one size, and the pictures that have to be drawn for it.
 use crate::{
     draw::Rect,
     input::Area,
-    sheet::{self, PILL, PILL_HEIGHT},
-    skin::{self, Shape, Skin},
-    state::Action,
+    places::{Edge, Place, Places, Shape, Spot, Widget},
+    sheet,
+    skin::Skin,
     work::ArtRequest,
 };
 
-/// The border's farthest reach from the view's edge, with its shadow.
-const RIM: f32 = 8.0;
 /// The largest side of a texture that every graphics card takes. The view with its border stays inside it.
 const LARGEST: f32 = 2048.0;
 
@@ -21,30 +19,60 @@ pub struct Layout {
     pub reach: f32,
     /// Pixels per pixel of a screen 1080 high.
     pub scale: f32,
-    /// Where the two pictures of whole documents go; both are larger than the view.
-    pub mask: Rect,
-    pub frame: Rect,
-    /// Buttons with the middle of each.
-    pub buttons: Vec<(Action, [f32; 2])>,
-    pub button: f32,
-    pub north: f32,
-    pub position: Option<[f32; 2]>,
-    /// The width of what lies under the position.
-    pill: f32,
-    shape: Shape,
+    /// What sits on it, but for the north marker, which moves.
+    pub items: Vec<Item>,
+    /// The size of the north marker, if there is one.
+    pub north: Option<f32>,
+    pub shape: Shape,
+    /// How far the border goes beyond the view.
+    around: f32,
     radius: f32,
+    gap: f32,
+    marks: f32,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Item {
+    pub widget: Widget,
+    pub middle: [f32; 2],
+    pub half: [f32; 2],
+    /// Of its corners.
+    pub round: f32,
+}
+
+impl Item {
+    pub fn area(&self) -> Area {
+        Area { middle: self.middle, half: self.half, round: self.round >= self.half[0] }
+    }
+}
+
+/// A picture of the mask or of the border, and the view that it was drawn for. It is stretched for another one until the new
+/// picture is there.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Drawn {
+    side: f32,
+    view: f32,
+    around: f32,
+}
+
+impl Drawn {
+    pub fn over(&self, view: Rect) -> Rect {
+        let grown = view.w / self.view;
+        let (away, side) = (self.around * grown, self.side * grown);
+        Rect { x: view.x - away, y: view.y - away, w: side, h: side }
+    }
 }
 
 impl Layout {
     /// `None` for a screen that is none.
-    pub fn new(skin: &Skin, screen: [u32; 2]) -> Option<Self> {
+    pub fn new(places: &Places, skin: &Skin, screen: [u32; 2]) -> Option<Self> {
         if !screen.iter().all(|s| (1..=16384).contains(s)) {
             return None;
         }
         let [w, h] = screen.map(|s| s as f32);
-        let (scale, m) = (h / 1080.0, &skin.minimap);
-        let rim = (RIM * scale).ceil();
-        let size = even((m.size * scale).min(LARGEST - 2.0 * rim));
+        let (scale, m, border) = (h / 1080.0, &places.minimap, &skin.border.size);
+        let around = (border.around * scale).ceil().min(LARGEST / 4.0);
+        let size = even((m.size * scale).min(LARGEST - 2.0 * around)).max(2.0);
         let along = |edge: i8, screen: f32, offset: f32| {
             let offset = offset * scale;
             match edge {
@@ -55,70 +83,82 @@ impl Layout {
             .round()
         };
         let (x, y) = (along(m.corner.x, w, m.offset[0]), along(m.corner.y, h, m.offset[1]));
-        let view = Rect { x, y, w: size, h: size };
         let mut layout = Self {
             screen: Rect { x: 0.0, y: 0.0, w, h },
-            view,
+            view: Rect { x, y, w: size, h: size },
             reach: if m.shape == Shape::Circle { size / 2.0 } else { size * std::f32::consts::FRAC_1_SQRT_2 },
             scale,
-            mask: square(x, y, size),
-            frame: square(x - rim, y - rim, size + 2.0 * rim),
-            buttons: Vec::new(),
-            button: even(skin.sizes.buttons * scale),
-            north: even(skin.sizes.north * scale),
-            position: None,
-            pill: skin.sizes.text * scale * PILL,
+            items: Vec::new(),
+            north: places.spot(Widget::North).map(|_| even(skin.sizes.north * scale)),
             shape: m.shape,
-            radius: m.radius * scale,
+            around,
+            radius: border.radius * scale,
+            gap: border.gap * scale,
+            marks: border.marks * scale,
         };
-        let places = &skin.places;
-        for (action, place) in [
-            (Action::ZoomIn, places.zoom_in),
-            (Action::ZoomOut, places.zoom_out),
-            (Action::ToggleLock, places.lock),
-            (Action::ToggleFull, places.full),
-        ] {
-            layout.buttons.extend(place.map(|p| (action, layout.spot(p, [layout.button; 2]))));
+        for (_, widget) in Widget::ALL {
+            let spot = places.spot(widget).filter(|_| widget != Widget::North);
+            layout.items.extend(spot.map(|spot| layout.item(widget, spot, skin)));
         }
-        let pill = [layout.pill, layout.pill * PILL_HEIGHT];
-        layout.position = places.position.map(|p| layout.spot(p, pill));
         Some(layout)
+    }
+
+    pub fn item(&self, widget: Widget, spot: Spot, skin: &Skin) -> Item {
+        let (sizes, scale) = (&skin.sizes, self.scale);
+        let (size, round) = match widget {
+            Widget::Position | Widget::Clock | Widget::Day => {
+                let wide = skin.text.size.position * scale * sizes.pill;
+                ([wide, wide * sizes.pill_high], wide * sizes.pill_high / 2.0)
+            }
+            Widget::Weather => ([even(sizes.weather * scale); 2], even(sizes.weather * scale) / 2.0),
+            _ => ([even(sizes.buttons * scale); 2], even(sizes.buttons * scale) / 2.0),
+        };
+        let [x, y] = self.spot(spot.at, size);
+        let middle = [x + spot.shift[0] * scale, y + spot.shift[1] * scale].map(f32::round);
+        Item { widget, middle, half: size.map(|s| s / 2.0), round }
     }
 
     /// The middle of something of this size at a place of the view. On the rim of a circle it sits on the line; on a square,
     /// and in the corners and edges of any view, just inside.
-    pub fn spot(&self, place: skin::Place, size: [f32; 2]) -> [f32; 2] {
-        let [cx, cy] = self.view.middle();
-        let gap = 6.0 * self.scale;
-        let room = size.map(|s| ((self.view.w - s) / 2.0 - gap).max(0.0));
-        let [x, y] = match place {
-            skin::Place::Edge(e) => [f32::from(e.x) * room[0], f32::from(e.y) * room[1]],
-            skin::Place::Rim(angle) => {
-                let (x, y) = (angle.sin(), -angle.cos());
-                let far = match self.shape {
-                    Shape::Circle => self.view.w / 2.0,
-                    // To the first side that way. One of the two is always finite.
-                    Shape::Square => (room[0] / x.abs()).min(room[1] / y.abs()),
-                };
-                [x * far, y * far]
+    pub fn spot(&self, place: Place, size: [f32; 2]) -> [f32; 2] {
+        match place {
+            Place::Rim(angle) => self.on_rim((angle % 360.0).to_radians(), size),
+            Place::Edge(Edge { x, y }) => {
+                let ([cx, cy], room) = (self.view.middle(), self.room(size));
+                [cx + f32::from(x) * room[0], cy + f32::from(y) * room[1]].map(f32::round)
             }
-        };
-        [(cx + x).round(), (cy + y).round()]
+        }
     }
 
-    /// Where the north marker goes: on the rim, and where a button or the position is in its way, farther in along the same
+    /// From the middle of the view, how far the middle of something of this size can be to each side.
+    fn room(&self, size: [f32; 2]) -> [f32; 2] {
+        size.map(|s| ((self.view.w - s) / 2.0 - self.gap).max(0.0))
+    }
+
+    /// `angle` in radians here.
+    fn on_rim(&self, angle: f32, size: [f32; 2]) -> [f32; 2] {
+        let ([cx, cy], room, (x, y)) = (self.view.middle(), self.room(size), (angle.sin(), -angle.cos()));
+        let far = match self.shape {
+            Shape::Circle => self.view.w / 2.0,
+            // To the first side that way. One of the two is always finite.
+            Shape::Square => (room[0] / x.abs()).min(room[1] / y.abs()),
+        };
+        [(cx + x * far).round(), (cy + y * far).round()]
+    }
+
+    /// Where the north marker of this size goes: on the rim, and where something else is in its way, farther in along the same
     /// line. So it is always seen, always in the right direction, and it slides around them as the map turns.
-    pub fn north_spot(&self, angle: f32) -> [f32; 2] {
-        let ([cx, cy], [x, y]) = (self.view.middle(), self.spot(skin::Place::Rim(angle), [self.north; 2]));
-        self.free_spot(angle, (x - cx).hypot(y - cy), self.north, None)
+    pub fn north_spot(&self, angle: f32, size: f32) -> [f32; 2] {
+        let ([cx, cy], [x, y]) = (self.view.middle(), self.on_rim(angle, [size; 2]));
+        self.free_spot(angle, (x - cx).hypot(y - cy), size, None)
     }
 
     /// Where the mark goes of somebody who is farther away that way: just inside the rim, clear of all that sits on it.
-    pub fn edge_spot(&self, angle: f32, size: f32, north: [f32; 2]) -> [f32; 2] {
+    pub fn edge_spot(&self, angle: f32, size: f32, north: Option<[f32; 2]>) -> [f32; 2] {
         let (x, y) = (angle.sin().abs(), angle.cos().abs());
-        let half = self.view.w / 2.0 - size / 2.0 - 3.0 * self.scale;
+        let half = (self.view.w / 2.0 - size / 2.0 - self.marks).max(0.0);
         let far = if self.shape == Shape::Circle { half } else { (half / x).min(half / y) };
-        self.free_spot(angle, far, size, Some(north))
+        self.free_spot(angle, far, size, north)
     }
 
     /// Whether something with this half shows whole at a place of the screen.
@@ -146,71 +186,76 @@ impl Layout {
                 far = far.min(r);
             }
         };
-        for (_, middle) in &self.buttons {
-            keep_off(*middle, [self.button / 2.0; 2], self.button / 2.0);
+        for item in &self.items {
+            keep_off(item.middle, item.half, item.round);
         }
-        if let Some(middle) = north {
-            keep_off(middle, [self.north / 2.0; 2], self.north / 2.0);
-        }
-        if let Some(middle) = self.position {
-            let half = [self.pill / 2.0, self.pill * PILL_HEIGHT / 2.0];
-            keep_off(middle, half, half[1]);
+        if let (Some(middle), Some(size)) = (north, self.north) {
+            keep_off(middle, [size / 2.0; 2], size / 2.0);
         }
         [cx + dx * far, cy + dy * far].map(f32::round)
+    }
+
+    /// How far the border goes beyond the view.
+    pub fn around(&self) -> f32 {
+        self.around
     }
 
     pub fn map_area(&self) -> Area {
         Area { middle: self.view.middle(), half: [self.view.w / 2.0; 2], round: self.shape == Shape::Circle }
     }
 
-    pub fn art(&self, skin: &Skin, version: u32, marks: &[String]) -> ArtRequest {
+    /// The pictures of the mask and of the border that `art` asks for.
+    pub fn drawn(&self) -> [Drawn; 2] {
+        [0.0, self.around].map(|around| {
+            let side = (self.view.w + 2.0 * around) as u32;
+            Drawn { side: side.next_power_of_two() as f32, view: self.view.w, around }
+        })
+    }
+
+    /// `marks`: the pictures of the markers. `files`: another number when one of the files changed that the pictures are made of.
+    pub fn art(&self, skin: &Skin, marks: &[String], files: u32) -> ArtRequest {
+        let [mask, frame] = self.drawn();
+        let picture = &skin.border.picture;
         ArtRequest {
-            version,
+            version: 0,
+            files,
             css: skin.css(),
             items: sheet::items(skin, self.scale, marks),
-            mask: self.document(self.mask, &self.outline(1.0, r##"fill="#fff""##)),
-            frame: self.document(self.frame, &self.rim()),
+            mask: document(mask.side, &self.outline(mask.around, 0.0, r##"fill="#fff""##)),
+            frame: document(frame.side, &self.rim(skin)),
+            over_frame: (!picture.is_empty()).then(|| (picture.clone(), (self.view.w + 2.0 * self.around) as u32)),
         }
     }
 
-    /// A thin dark line inside a thin gold one, a soft shadow around them and a softer one on the map.
-    fn rim(&self) -> String {
-        // Distance of the line's middle inside the view's edge, its width, its opacity and its colour.
-        [
-            (0.0, 15.0, 0.07, "ink"),
-            (0.0, 11.0, 0.10, "ink"),
-            (0.0, 8.0, 0.14, "ink"),
-            (0.0, 5.0, 1.0, "gold"),
-            (1.0, 4.0, 1.0, "ink"),
-        ]
-        .map(|(inside, width, opacity, colour)| {
-            let width = width * self.scale;
-            let style = format!(r#"class="stroke-{colour}" fill="none" stroke-width="{width}" opacity="{opacity}""#);
-            self.outline(inside * self.scale, &style)
-        })
-        .concat()
+    fn rim(&self, skin: &Skin) -> String {
+        let line = |line: &crate::skin::Line| {
+            let (width, colour) = (line.width * self.scale, line.colour.name());
+            let style =
+                format!(r#"class="stroke-{colour}" fill="none" stroke-width="{width}" opacity="{}""#, line.strength);
+            self.outline(self.around, line.inside * self.scale, &style)
+        };
+        skin.border.lines.iter().map(line).collect()
     }
 
-    /// The view's outline, some pixels inside its edge, in places of the screen.
-    fn outline(&self, inside: f32, style: &str) -> String {
-        let (v, [cx, cy]) = (self.view, self.view.middle());
-        let half = (v.w / 2.0 - inside).max(0.0);
+    /// The view's outline, `inside` its edge, in a picture that begins `around` outside of it.
+    fn outline(&self, around: f32, inside: f32, style: &str) -> String {
+        let middle = around + self.view.w / 2.0;
+        let half = (self.view.w / 2.0 - inside).max(0.0);
         match self.shape {
-            Shape::Circle => format!(r#"<circle cx="{cx}" cy="{cy}" r="{half}" {style}/>"#),
+            Shape::Circle => format!(r#"<circle cx="{middle}" cy="{middle}" r="{half}" {style}/>"#),
             Shape::Square => format!(
-                r#"<rect x="{}" y="{}" width="{side}" height="{side}" rx="{}" {style}/>"#,
-                cx - half,
-                cy - half,
+                r#"<rect x="{from}" y="{from}" width="{side}" height="{side}" rx="{}" {style}/>"#,
                 (self.radius - inside).max(0.0),
+                from = middle - half,
                 side = 2.0 * half,
             ),
         }
     }
+}
 
-    fn document(&self, at: Rect, content: &str) -> String {
-        let (Rect { x, y, w, h }, ns) = (at, "http://www.w3.org/2000/svg");
-        format!(r#"<svg xmlns="{ns}" width="{w}" height="{h}" viewBox="{x} {y} {w} {h}">{content}</svg>"#)
-    }
+fn document(side: f32, content: &str) -> String {
+    let ns = "http://www.w3.org/2000/svg";
+    format!(r#"<svg xmlns="{ns}" width="{side}" height="{side}" viewBox="0 0 {side} {side}">{content}</svg>"#)
 }
 
 /// So that its middle is on a whole pixel.
@@ -218,23 +263,19 @@ pub fn even(size: f32) -> f32 {
     (size / 2.0).round() * 2.0
 }
 
-/// A texture's sides are powers of two, so its place on the screen is a square that is larger than what is on it.
-fn square(x: f32, y: f32, needs: f32) -> Rect {
-    let side = (needs as u32).next_power_of_two() as f32;
-    Rect { x, y, w: side, h: side }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    const SKIN: &str = include_str!("../../../data/skin.toml");
+    use crate::places::DEFAULT;
 
     fn layout(changes: &[(&str, &str)], screen: [u32; 2]) -> Layout {
-        let skin = changes.iter().fold(SKIN.to_string(), |s, (a, b)| {
+        let text = changes.iter().fold(DEFAULT.to_string(), |s, (a, b)| {
             assert!(s.contains(a), "{a}");
             s.replace(a, b)
         });
-        Layout::new(&Skin::parse(&skin).unwrap(), screen).unwrap()
+        let mut places = Places::default();
+        assert_eq!(places.read(&text).0, []);
+        Layout::new(&places, &Skin::paper(), screen).unwrap()
     }
 
     #[test]
@@ -250,7 +291,7 @@ mod tests {
     fn places_on_the_rim_and_in_the_corners() {
         let spot = |shape: &str, place: &str| {
             let l = layout(&[("\"circle\"", shape), ("lock = 135", place)], [1920, 1080]);
-            let ([x, y], [cx, cy]) = (l.buttons[2].1, l.view.middle());
+            let ([x, y], [cx, cy]) = (l.items[2].middle, l.view.middle());
             [x - cx, y - cy]
         };
         // A circle of radius 130; a square whose buttons stay 6 pixels inside: 130 - 15 - 6.
@@ -261,7 +302,12 @@ mod tests {
         assert_eq!(spot("\"square\"", "lock = 135"), [109.0, 109.0]);
         assert_eq!(spot("\"square\"", "lock = 180"), [0.0, 109.0]);
         assert_eq!(spot("\"square\"", "lock = \"right\""), [109.0, 0.0]);
-        assert_eq!(layout(&[("lock = 135", "")], [1920, 1080]).buttons.len(), 3);
+        // Moved from there, on a screen twice as large.
+        let moved = |scale: u32| {
+            layout(&[("lock = 135", "lock = { at = 90, shift = [-10, 4] }")], [1920 * scale, 1080 * scale])
+        };
+        assert_eq!([1, 2].map(|scale| moved(scale).items[2].middle[1] - moved(scale).view.middle()[1]), [4.0, 8.0]);
+        assert_eq!(layout(&[("lock = 135", "")], [1920, 1080]).items.len(), 4);
     }
 
     #[test]
@@ -269,17 +315,19 @@ mod tests {
         for shape in ["\"circle\"", "\"square\""] {
             for screen in [[1920, 1080], [3840, 2160]] {
                 let l = layout(&[("\"circle\"", shape)], screen);
-                let (n, [cx, cy]) = (l.north / 2.0, l.view.middle());
-                let mut before = l.north_spot(-0.01);
+                let (size, [cx, cy]) = (l.north.unwrap(), l.view.middle());
+                let n = size / 2.0;
+                let mut before = l.north_spot(-0.01, size);
                 for step in 0..3600 {
                     let angle = (step as f32 / 10.0).to_radians();
-                    let at = l.north_spot(angle);
-                    for (_, b) in &l.buttons {
-                        assert!((at[0] - b[0]).hypot(at[1] - b[1]) >= n + l.button / 2.0, "{shape} {step}");
+                    let at = l.north_spot(angle, size);
+                    for b in &l.items[..4] {
+                        let far = (at[0] - b.middle[0]).hypot(at[1] - b.middle[1]);
+                        assert!(far >= n + b.half[0], "{shape} {step}");
                     }
-                    let p = l.position.unwrap();
-                    let (x, y) =
-                        ((at[0] - p[0]).abs() - l.pill / 2.0, (at[1] - p[1]).abs() - l.pill * PILL_HEIGHT / 2.0);
+                    let p = l.items[4];
+                    assert_eq!(p.widget, Widget::Position);
+                    let (x, y) = ((at[0] - p.middle[0]).abs() - p.half[0], (at[1] - p.middle[1]).abs() - p.half[1]);
                     assert!(x.max(0.0).hypot(y.max(0.0)) >= n - 5.0 * l.scale, "{shape} {step}: behind the position");
                     // Still that way from the middle, and no jump.
                     let (x, y) = (at[0] - cx, at[1] - cy);
@@ -296,13 +344,13 @@ mod tests {
     fn documents_have_sides_that_are_powers_of_two_and_cover_the_view() {
         for screen in [[1920, 1080], [640, 480], [3840, 2160], [1, 1], [16384, 16384]] {
             let l = layout(&[("size = 260", "size = 600")], screen);
-            for r in [l.mask, l.frame] {
+            for r in l.drawn().map(|d| d.over(l.view)) {
                 assert!((r.w as u32).is_power_of_two() && r.w == r.h && r.w <= 2048.0);
                 assert!(r.x <= l.view.x && r.x + r.w >= l.view.x + l.view.w, "{r:?}");
             }
         }
         for screen in [[0, 1080], [1920, 0], [u32::MAX, u32::MAX]] {
-            assert!(Layout::new(&Skin::parse(SKIN).unwrap(), screen).is_none());
+            assert!(Layout::new(&Places::standard(), &Skin::paper(), screen).is_none());
         }
     }
 }

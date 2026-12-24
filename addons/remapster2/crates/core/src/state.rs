@@ -1,6 +1,6 @@
 //! What a launcher tells the core. Each launcher part turns its own conventions into these.
 
-use crate::{pack::UNITS, work::MapId};
+use crate::{pack::UNITS, places::Widget, work::MapId};
 use std::fmt;
 
 /// A position in the world, in yalms. The launcher parts know which of the game's axes is which; nobody else does.
@@ -12,7 +12,7 @@ pub struct World {
     pub height: f32,
 }
 
-/// The newest state of the game; an older one is worth nothing. Time and weather join it in the step that draws them.
+/// The newest state of the game; an older one is worth nothing.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Snapshot {
     /// Another number for every snapshot. The same one is often drawn twice, and a player standing still gives equal ones, but
@@ -32,6 +32,63 @@ pub struct Snapshot {
     pub mouse: Option<[f32; 2]>,
     /// The index of the player's target, while the game shows that it is one.
     pub target: Option<u16>,
+    /// The player's character, whose settings count. Empty while the launcher does not know.
+    pub me: Name,
+    /// `None`: not known.
+    pub time: Option<Time>,
+    pub weather: Option<Weather>,
+}
+
+/// The game's own time.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Time {
+    /// Of the day, up to 1439.
+    pub minute: u16,
+    /// 0 is Firesday, in the order of the days.
+    pub day: u8,
+    /// 0 is the new moon, 4 the full moon.
+    pub moon: u8,
+}
+
+/// By the game's own numbers, from 0, which is clear, to 19, which is darkness.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Weather(u8);
+
+impl Time {
+    pub const DAYS: usize = 8;
+    pub const MOONS: usize = 8;
+
+    /// `age`: the days since the new moon, of 84. `None` when one of them makes no sense.
+    pub fn new(minute: u16, day: u8, age: u8) -> Option<Self> {
+        // The game has twelve names for the phases, for a week each. "New Moon" begins four days before the moon is new.
+        const MOON: [u8; 12] = [0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7];
+        let moon = MOON[usize::from(age.checked_add(4)? / 7 % 12)];
+        (minute < 1440 && usize::from(day) < Self::DAYS && age < 84).then_some(Self { minute, day, moon })
+    }
+
+    /// From the game's clock, which counts the seconds of ours. A day of the game has 3456 of them.
+    pub fn from_clock(seconds: u32) -> Option<Self> {
+        let (day, second) = (seconds / 3456, seconds % 3456);
+        Self::new((second * 5 / 12) as u16, (day % 8) as u8, (day % 84) as u8)
+    }
+
+    /// The days since the new moon, from how much of it is lit, in percent, and the weeks since it was new.
+    pub fn age(lit: u8, weeks: u8) -> Option<u8> {
+        let days = (f32::from(lit) * 0.42).round() as u8;
+        (lit <= 100 && weeks < 12).then(|| if weeks < 6 { days } else { (84 - days) % 84 })
+    }
+}
+
+impl Weather {
+    pub const COUNT: usize = 20;
+
+    pub fn new(number: u8) -> Option<Self> {
+        (usize::from(number) < Self::COUNT).then_some(Self(number))
+    }
+
+    pub fn number(self) -> usize {
+        self.0.into()
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -109,6 +166,13 @@ pub enum Hold {
     Map,
     /// The knob of the full map's zoom.
     Zoom,
+    // In the edit mode.
+    /// The whole minimap.
+    Move,
+    /// Its corner: whether it is the right one, and the lower one.
+    Corner(bool, bool),
+    /// What sits on it.
+    Widget(Widget),
 }
 
 /// A cell of a map's grid, as the game writes it: column 7 and row 7 are "(H-8)".
@@ -160,10 +224,29 @@ impl fmt::Display for Cell {
     }
 }
 
+/// As a skin or a command writes it: "alt+m".
+impl fmt::Display for Chord {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        for (_, name) in [(self.ctrl, "ctrl+"), (self.alt, "alt+"), (self.shift, "shift+")].iter().filter(|(on, _)| *on)
+        {
+            f.write_str(name)?;
+        }
+        match self.key {
+            Key::Letter(c) => write!(f, "{}", char::from(c).to_ascii_lowercase()),
+            Key::F(n) => write!(f, "f{n}"),
+            Key::Escape | Key::PadBack => f.write_str("escape"),
+        }
+    }
+}
+
 impl Name {
     pub fn new(text: &str) -> Self {
         let mut name = Self::default();
-        let length = text.len().min(name.0.len());
+        let mut length = text.len().min(name.0.len());
+        // Never half a letter.
+        while !text.is_char_boundary(length) {
+            length -= 1;
+        }
         name.0[..length].copy_from_slice(&text.as_bytes()[..length]);
         name
     }
@@ -178,8 +261,16 @@ impl Name {
     }
 
     pub fn text(&self) -> String {
-        let bytes = self.0.split(|b| *b == 0).next().unwrap_or_default();
-        String::from_utf8_lossy(bytes).into_owned()
+        String::from_utf8_lossy(self.bytes()).into_owned()
+    }
+
+    /// The same, but empty when it is no text.
+    pub fn as_str(&self) -> &str {
+        std::str::from_utf8(self.bytes()).unwrap_or_default()
+    }
+
+    fn bytes(&self) -> &[u8] {
+        self.0.split(|b| *b == 0).next().unwrap_or_default()
     }
 }
 
@@ -287,6 +378,35 @@ pub enum Action {
     CentreOn([f32; 2]),
     /// Puts the cell's name on the clipboard. The launcher part does it.
     Copy(Cell),
+
+    /// The ground of a panel was clicked, which does nothing.
+    Nothing,
+    /// The menu of the minimap's layers, or away with it.
+    OpenLayers,
+    /// The panel of the settings, or away with it.
+    Settings,
+    /// Begins the edit mode, or ends it and keeps what was changed.
+    Edit,
+    /// Puts everything back to where it was when the edit mode began.
+    Undo,
+    ToggleShape,
+    /// Whether the minimap is over the game's menus.
+    ToggleOver,
+    ToggleFade,
+    /// The next size, larger or smaller.
+    Size(bool),
+    ToggleWidget(Widget),
+    /// The next skin or layout, or the one before.
+    NextSkin(bool),
+    NextLayout(bool),
+    UseSkin(Name),
+    UseLayout(Name),
+    /// All that this character changed is forgotten.
+    Reset,
+    /// What all characters share, too.
+    ResetAll,
+    /// What this character has is from now on what all of them start with.
+    Share,
 }
 
 #[cfg(test)]
@@ -301,6 +421,27 @@ mod tests {
         for [x, y] in [[15.9, 100.0], [100.0, 496.0], [f32::NAN, 100.0], [100.0, f32::INFINITY]] {
             assert_eq!(name(x, y), None);
         }
+    }
+
+    #[test]
+    fn the_moon_is_the_one_that_the_game_names() {
+        // What the game writes: the name of the phase, and how much of it is lit.
+        let moon = |lit, weeks| Time::new(0, 0, Time::age(lit, weeks)?).map(|t| t.moon);
+        let names = [
+            ("New Moon", 0, [(10, 11), (0, 0), (5, 0)]),
+            ("Waxing Crescent", 1, [(7, 0), (24, 1), (38, 2)]),
+            ("First Quarter Moon", 2, [(40, 2), (50, 3), (55, 3)]),
+            ("Waxing Gibbous", 3, [(57, 3), (71, 4), (88, 5)]),
+            ("Full Moon", 4, [(90, 5), (100, 6), (95, 6)]),
+            ("Waning Gibbous", 5, [(93, 6), (76, 7), (62, 8)]),
+            ("Last Quarter Moon", 6, [(60, 8), (50, 9), (45, 9)]),
+            ("Waning Crescent", 7, [(43, 9), (26, 10), (12, 11)]),
+        ];
+        for (name, picture, seen) in names {
+            assert_eq!(seen.map(|(lit, weeks)| moon(lit, weeks)), [Some(picture); 3], "{name}");
+        }
+        assert_eq!([moon(101, 0), moon(50, 12)], [None; 2]);
+        assert_eq!(Time::from_clock(40 * 3456).map(|t| t.moon), Some(4));
     }
 
     #[test]

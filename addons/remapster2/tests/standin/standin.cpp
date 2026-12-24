@@ -139,6 +139,7 @@ struct Windower : Launcher {
         return function(name)(&lua) ? lua.stack[lua.top - 1] : Value{};
     }
     static Value number(double n) { Value v; v.kind = Value::Number; v.number = n; return v; }
+    static Value text(const char* t) { Value v; v.kind = Value::Text; v.length = strlen(t); strcpy_s(v.text, t); return v; }
     static Value truth(bool b) { Value v; v.kind = Value::Bool; v.number = b; return v; }
     int open_module() { lua.top = lua.count = 0; return get<LuaFunction>("luaopen_remapster2")(&lua); }
     void load() override { open(); open_module(); settled = false; }
@@ -147,10 +148,11 @@ struct Windower : Launcher {
         if (!lua.count) return;
         if (!settled) settled = call("start").number;
         const State& s = state;
-        call("state", {truth(s.visible), number(s.zone), number(s.map), number(s.east), number(s.north), number(-s.height), number(s.facing), truth(s.menu_open)});
+        call("state", {truth(s.visible), number(s.zone), number(s.map), number(s.east), number(s.north), number(-s.height), number(s.facing), truth(s.menu_open),
+                       text("Tester"), number(754), number(6), number(71), number(4), number(7)});
         for (Value v = call("line"); v.kind == Value::Text; v = call("line")) chat.push_back(v.text);
     }
-    void command(const char* s) override { Value v; v.kind = Value::Text; v.length = strlen(s); strcpy_s(v.text, s); call("command", {v}); }
+    void command(const char* s) override { call("command", {text(s)}); }
     bool mouse_event(int kind, float x, float y, int delta) override {
         return call("mouse", {number(kind), number(x / pp.BackBufferWidth), number(y / pp.BackBufferHeight), number(delta)}).number;
     }
@@ -233,6 +235,7 @@ struct Ashita_ : Launcher {
         memory.set(&IMemoryManager::GetParty, []() { return &self->party; });
         memory.set(&IMemoryManager::GetPlayer, []() { return &self->player; });
         party.set(&IParty::GetMemberTargetIndex, [](uint32_t i) { return i == 0 ? +ME : 0u; });
+        party.set(&IParty::GetMemberName, [](uint32_t i) { return i == 0 ? "Tester" : "Somebody"; });
         party.set(&IParty::GetMemberZone, [](uint32_t i) { return uint32_t(i == 0 ? state.zone : 0); });
         player.set(&IPlayer::GetLoginStatus, []() { return uint8_t(2); });
         player.set(&IPlayer::GetIsZoning, []() { return 0u; });
@@ -566,6 +569,7 @@ static UINT(__stdcall* threads)();
 static UINT(__stdcall* allocations)();
 static void(__stdcall* snapshot)(float*);
 static UINT(__stdcall* frames)();
+static void(__stdcall* get_me)(char*);
 static void(__stdcall* action)(char*);
 struct Row { int index, kind, group, map; float east, north, height; char name[24]; };
 struct List { UINT number, zone, count; };
@@ -579,6 +583,7 @@ static void load() {
     allocations = launcher->get<decltype(allocations)>("standin_allocations");
     snapshot = launcher->get<decltype(snapshot)>("standin_snapshot");
     frames = launcher->get<decltype(frames)>("standin_frames");
+    get_me = launcher->get<decltype(get_me)>("standin_me");
     action = launcher->get<decltype(action)>("standin_action");
     get_crowd = launcher->get<decltype(get_crowd)>("standin_crowd");
 }
@@ -626,10 +631,14 @@ static void test_state() {
     state = {true, 111, 7, 1.5f, -2.5f, 8.25f, 0.25f};
     const float* asked = set_map(7)->asked;
     frame(), frame();
-    float s[11];
+    float s[15];
     snapshot(s);
     CHECK(s[0] == 1 && s[1] == 111 && s[2] == 7 && s[3] == 1.5f && s[4] == -2.5f && s[5] == 8.25f && fabsf(s[6] - 0.25f - 1.5707964f) < 1e-5f,
           "zone %g, map %g, east %g, north %g, height %g, heading %g", s[1], s[2], s[3], s[4], s[5], s[6]);
+    char me[24];
+    get_me(me);
+    CHECK(!strcmp(me, "Tester"), "the character is known: %s", me);
+    CHECK(s[11] == 754 && s[12] == 6 && s[13] == 3 && s[14] == 7, "minute %g, day %g, moon %g, weather %g", s[11], s[12], s[13], s[14]);
     if (launcher == Ashita_::self) {
         CHECK(asked[0] == 1.5f && asked[1] == -8.25f && asked[2] == -2.5f, "the game is asked for the map at the right place");
         set_map(-1);
@@ -691,7 +700,7 @@ static void test_commands() {
     launcher->chat.clear();
     launcher->command("");
     frame(), frame();
-    CHECK(launcher->said("rmap: full, close, pin"), "help");
+    CHECK(launcher->said("rmap: settings, edit, full"), "help");
 }
 
 // ---- Characters ----
@@ -846,7 +855,7 @@ static void test_people() {
 }
 
 static int target_seen() {
-    float s[11];
+    float s[15];
     frame(), frame();
     snapshot(s);
     return int(s[10]);
@@ -1075,7 +1084,7 @@ static void test_pads(Ashita_& a) {
 // Everything is where it belongs, in the first frame already: the full map over the interface but under a menu, the minimap under
 // both or, on `top`, over both.
 static bool layered(bool top) {
-    float s[11];
+    float s[15];
     const bool one = whole_frames(1);
     snapshot(s);
     const bool under = at(450, 450) != WORLD ? s[7] == 1 : !top;
@@ -1094,7 +1103,7 @@ static void test_full_map() {
     launcher->command("full");
     CHECK(whole_frames(3) && soon(full_there) && whole_frames(1) && !menu_over_map(), "the full map lies over the interface");
     state.menu_open = true;
-    float s[11];
+    float s[15];
     CHECK(whole_frames(4) && !full_there() && menu_over_map() && (snapshot(s), s[7] == 1), "it leaves for a menu");
     state.menu_open = false;
     CHECK(whole_frames(4) && full_there() && !menu_over_map() && (snapshot(s), s[7] == 0), "and comes back after it");
@@ -1372,7 +1381,7 @@ static void test_unknown_game() {
     const bool comes = map_comes();
     for (int i = 0; i < 100; ++i) frame(), never &= crowd().empty();
     CHECK(comes && never, "a game that the map does not know: no dots, and the map works");
-    float s[11];
+    float s[15];
     snapshot(s);
     CHECK(s[10] == -1, "and no target");
     int lines = 0;
@@ -1404,6 +1413,9 @@ int main(int argc, char** argv) {
     make(true);
     auto set_device = in_game<void (*)(void*)>("set_device");
     set_map(1);
+    // Day 30 of the game: Lightsday, and 71 percent of the moon are lit.
+    *in_game<unsigned*>("ahead") = 30 * 3456 + 754 * 12 / 5 + 1 - 1000;
+    *in_game<unsigned short*>("weather") = 7;
     const bool unknown = argc > 2 && !strcmp(argv[2], "unknown");
     if (unknown) in_game<void (*)()>("change_game")();
 

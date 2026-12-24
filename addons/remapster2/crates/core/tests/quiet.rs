@@ -1,6 +1,7 @@
 //! A frame in which nothing new is needed asks for no memory and gives none back. Counting that needs an allocator of its own,
 //! which is unsafe code and so not part of the library.
 mod stand_in;
+use rm_core::skin::Skin;
 use rm_core::{
     input::Hits,
     state::{Action, Crowd, Hold, Snapshot, Someone},
@@ -95,6 +96,25 @@ fn nor_does_one_of_the_full_map() {
     assert!(quiet(&mut g, (0..400).map(dragged)) > 200, "the exits move with the map");
 }
 
+/// The settings and the edit mode, with the mouse going over them, in both looks and with everything on the minimap.
+#[test]
+fn nor_does_one_with_the_settings_or_the_edit_mode() {
+    use rm_core::state::{Time, Weather};
+    for look in [SKIN, CHALK] {
+        let mut g = Game::new(&look.replace("show = false", "show = true").replace("fades = false", "fades = true"));
+        let still = Snapshot { time: Time::new(754, 6, 30), weather: Weather::new(7), ..snapshot(1, 40.0, 30.0, 0.0) };
+        g.settle(&still);
+        let over = move |i: usize| Snapshot {
+            mouse: Some([1500.0 + (i % 20) as f32 * 20.0, (i % 100) as f32 * 10.0]),
+            ..still
+        };
+        for open in [Action::Nothing, Action::Settings, Action::Edit] {
+            g.core.act(open);
+            quiet(&mut g, (0..300).map(over));
+        }
+    }
+}
+
 /// With a new list of 200 characters five times a second, who all walk, and some of them to another floor.
 #[test]
 fn nor_does_a_crowd() {
@@ -166,6 +186,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         y: 40.0,
         zone: i,
         map: None,
+        arrow: None,
     };
     let data = MapData {
         labels: (0..36).map(name).collect(),
@@ -173,7 +194,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         exits: (0..9).map(exit).collect(),
         ..Default::default()
     };
-    let mut labels = Labels::new(MapId { zone: 1, map: 0 }, &data, &Index::default(), 1.0);
+    let mut labels = Labels::new(MapId { zone: 1, map: 0 }, &data, &Index::default(), 1.0, &Skin::paper());
     let place = Place { w: 30, h: 12, advance: 30.0, ..Default::default() };
     let places = vec![place; labels.request(1, "").items.len()];
     labels.drawn([256.0; 2], places);

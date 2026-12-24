@@ -2,7 +2,6 @@
 use crate::{
     input,
     pack::{Bounds, UNITS},
-    skin,
     state::Hold,
     view::{self, View, Zoom},
     window::Window,
@@ -108,7 +107,7 @@ impl Default for Full {
             pinned: false,
             look: Look::Player,
             // The first frame sets the limits, and then what the map needs.
-            zoom: Zoom::new(skin::Zoom { min: 1.0, max: 1.0, start: 1.0 }),
+            zoom: Zoom::new(1.0, 1.0, 1.0),
             opened: None,
             chosen: false,
             history: VecDeque::new(),
@@ -283,6 +282,7 @@ impl Full {
         self.held = Some(Held { hold, before: self.number, from: at, moved: false, looked, off });
         match hold {
             Hold::Map => self.fix(at),
+            Hold::Move | Hold::Corner(..) | Hold::Widget(_) => self.held = None,
             Hold::Zoom => {
                 self.fixed = None;
                 self.drag(at, window);
@@ -310,6 +310,7 @@ impl Full {
                 self.chosen = true;
                 self.zoom.jump_to_share(window.share(at[0] - held.off));
             }
+            Hold::Move | Hold::Corner(..) | Hold::Widget(_) => {}
         }
     }
 

@@ -29,6 +29,7 @@ A *floor* is a map of the old addon (`addons/remapster/metadata/zones/<zone>.jso
 - `box` is the part of the sheet that has the floor, the exits and the names. The full map opens on it.
 - The name is `null` unless a map has one of its own.
 - `walls` has the wall lines near each place whose name has a leader, so that the addon can keep the name clear of them. Names of exits need none: they have a plate.
+- `arrow` of an exit is the arrow that is drawn beside its name, from its start to its tip. When the addon moves the name in, it stays beyond the tip.
 
 **Zone names.** The index names every zone we know, with or without a map: from `zone.json`, else from the comments of the old addon's files (first line of the zone's own, then `world.json`). The build lists the zones that nothing names.
 

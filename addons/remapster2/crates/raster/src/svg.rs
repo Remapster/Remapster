@@ -3,11 +3,11 @@ use resvg::{
     tiny_skia::{PixmapMut, Transform},
     usvg::{
         FontdbResolver, ImageHrefResolver, Options, Resolvers, Tree, fontdb,
-        roxmltree::{Document, ParsingOptions},
+        roxmltree::{Document, Node, ParsingOptions},
     },
 };
-use rm_core::draw::Pixels;
-use std::{collections::HashMap, path::Path};
+use rm_core::{draw::Pixels, read::Mistake};
+use std::collections::HashMap;
 
 // The sample maps reach 1652 elements, 9 levels, 1.5 KB of style rules and a weight of 4 MB.
 const NODES: u32 = 50_000;
@@ -16,22 +16,57 @@ const STYLE: usize = 64 << 10;
 const WEIGHT: usize = 16 << 20;
 const XLINK: &str = "http://www.w3.org/1999/xlink";
 
-/// Our own fonts and never the system's, so that a map looks the same on every PC. Read when the first text needs them.
-pub fn fonts(folder: &Path) -> FontdbResolver {
-    let folder = folder.to_owned();
-    FontdbResolver::new(move || {
-        let mut fonts = fontdb::Database::new();
-        for file in std::fs::read_dir(folder).into_iter().flatten().flatten() {
-            if file.path().extension().is_some_and(|e| e == "ttf")
-                && let Ok(data) = std::fs::read(file.path())
-            {
-                fonts.load_font_data(data);
+/// Our own fonts and never the system's, so that a map looks the same on every PC.
+pub fn fonts(mut fonts: fontdb::Database) -> FontdbResolver {
+    // For a family that we do not have.
+    fonts.set_serif_family("Crimson Pro");
+    FontdbResolver::new(move || fonts)
+}
+
+/// What is wrong with a picture of a skin, in plain words, if anything is. `colours`: what its classes can name.
+pub fn mistake(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) -> Option<Mistake> {
+    let says = |line: usize, says: String| Some(Mistake { line, says });
+    let Ok(text) = std::str::from_utf8(svg) else {
+        return says(1, "This is not the text of an SVG. Save the picture as \"Plain SVG\".".into());
+    };
+    let xml = ParsingOptions { allow_dtd: false, nodes_limit: NODES, ..Default::default() };
+    let document = match Document::parse_with_options(text, xml) {
+        Ok(document) => document,
+        Err(e) => {
+            // It ends with the place, which comes before it here.
+            let (at, all) = (e.pos(), e.to_string());
+            let what = all.strip_suffix(&format!(" at {at}")).unwrap_or(&all);
+            if let Some((before, part)) = text.split_once("<!DOCTYPE") {
+                let n = 1 + before.matches('\n').count();
+                let to = if part.split('>').next().is_some_and(|p| p.contains('[')) { "]>" } else { ">" };
+                return says(
+                    n,
+                    format!("Take out the part from <!DOCTYPE to the next {to}, or save the picture as \"Plain SVG\"."),
+                );
+            }
+            return says(
+                at.row as usize,
+                format!("The picture is broken here: {what}. Save it again as \"Plain SVG\"."),
+            );
+        }
+    };
+    let line = |node: Node| document.text_pos_at(node.range().start).row as usize;
+    for node in document.descendants().filter(|n| n.is_element()) {
+        let name = node.tag_name().name();
+        if ["marker", "pattern", "filter", "image"].contains(&name) {
+            return says(line(node), format!("The map cannot draw a <{name}>. Use plain shapes instead of it."));
+        }
+        let classes = node.attribute("class").unwrap_or_default().split_whitespace();
+        for class in classes {
+            let colour = class.strip_prefix("fill-").or_else(|| class.strip_prefix("stroke-"));
+            if let Some(colour) = colour.filter(|c| !colours.contains(c)) {
+                let all = colours.join(", ");
+                return says(line(node), format!("There is no colour \"{colour}\". There can be: {all}."));
             }
         }
-        // For a family that we do not have.
-        fonts.set_serif_family("Crimson Pro");
-        fonts
-    })
+    }
+    let error = parse(svg, css, fonts).err()?;
+    says(1, format!("The map cannot draw this picture: {error}. Save it again as \"Plain SVG\"."))
 }
 
 /// `css` wins over the attributes of the document's elements.

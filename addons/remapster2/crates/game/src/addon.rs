@@ -131,9 +131,7 @@ struct Link {
     outbox: VecDeque<Action>,
     mouse: Mouse,
     keyboard: Keyboard,
-    /// Opens and closes the full map.
-    opens: Option<Chord>,
-    /// The keys that can mean something here, with their scan codes.
+    /// The keys that a file can name for the full map, and Escape, with their scan codes.
     keys: Vec<(u8, Key)>,
     hits: Hits,
     seen: u64,
@@ -255,7 +253,7 @@ pub const MODIFIERS: [[u8; 2]; 3] = [[0x1D, 0x9D], [0x38, 0xB8], [0x2A, 0x36]];
 pub fn keys() -> (Option<Chord>, bool) {
     with_link(|link| {
         link.look();
-        (link.opens.filter(|_| link.hits.toggles), link.hits.escapes())
+        (link.hits.opens.filter(|_| link.hits.toggles), link.hits.escapes())
     })
     .unwrap_or_default()
 }
@@ -333,15 +331,6 @@ impl Launcher {
 
     fn new_session(&mut self) -> Result<(), String> {
         hooks::installed()?;
-        let path = self.folders.data.join("skin.toml");
-        let skin =
-            std::fs::read_to_string(&path).map_err(|e| format!("The map cannot read {}: {e}", path.display()))?;
-        let core = Core::new(&skin).map_err(|e| format!("The map stays off, skin.toml has a mistake: {e}"))?;
-        let opens = core.full_key();
-        let keys = (0..=255)
-            .filter_map(|code| Some((code, Key::from_scan_code(code)?)))
-            .filter(|(_, key)| *key == Key::Escape || opens.is_some_and(|o| o.key == *key))
-            .collect();
         self.sessions += 1;
         let number = self.sessions;
         let shared = Arc::new(Shared::default());
@@ -350,22 +339,20 @@ impl Launcher {
         let (their_spare, spare) = queue(8);
         LIVE.store(number, SeqCst);
         let ends = tiles::Ends { shared: shared.clone(), done, spare };
-        let folders = Folders { maps: self.folders.maps.clone(), data: self.folders.data.clone() };
-        tiles::start(number, folders, ends)?;
+        tiles::start(number, self.folders.clone(), ends)?;
         self.link = Some(Link {
             shared: shared.clone(),
             actions,
             outbox: VecDeque::new(),
             mouse: Mouse::default(),
             keyboard: Keyboard::default(),
-            opens,
-            keys,
+            keys: (0..=255).filter_map(|code| Some((code, Key::from_scan_code(code)?))).collect(),
             hits: Hits::default(),
             seen: 0,
         });
         let session = Box::new(Session {
             number,
-            core,
+            core: Core::new(),
             started: Instant::now(),
             shared,
             snapshot: Snapshot::default(),
@@ -398,18 +385,22 @@ impl Link {
     }
 
     fn key(&mut self, key: Key, turn: Turn, source: Source, time: u32, now: impl Fn() -> Now) -> bool {
-        // A key that is up needs neither, and that is what almost every read of the keyboard says.
+        // A key that is up needs neither, and that is what almost every read of the keyboard says. Nor does one that means nothing
+        // here, such as those that somebody walks with.
         let mut known = Now { taken: false, modifiers: [false; 3] };
         if turn != Turn::Up {
             self.look();
+            if !self.keyboard.cares(&self.hits, key) {
+                return false;
+            }
             known = now();
         }
         let [ctrl, alt, shift] = known.modifiers;
         let event = KeyEvent { chord: Chord { ctrl, alt, shift, key }, turn, source, time };
-        let answer = self.keyboard.event(&self.hits, self.opens, known.taken, event);
+        let answer = self.keyboard.event(&self.hits, known.taken, event);
         // When Alt goes up and the window saw no other key with it, Windows opens the window's own menu, and the game stands still.
         // So the window gets to see this key. The game takes its keys from DirectInput.
-        let seen = source == Source::Messages && self.opens.is_some_and(|o| o.alt && o.key == key);
+        let seen = source == Source::Messages && self.hits.opens.is_some_and(|o| o.alt && o.key == key);
         self.act(answer) && !seen
     }
 
@@ -540,6 +531,9 @@ pub fn present(d: Device) {
     if let Some(session) = &mut s.session {
         while let Some(action) = session.actions.receive() {
             session.core.act(action);
+            if let Some(line) = session.core.says() {
+                Line::Drawing.say(line);
+            }
         }
         session.look_around(d);
         if s.drawn {
