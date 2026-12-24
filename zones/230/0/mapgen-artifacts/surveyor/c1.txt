@@ -1,0 +1,66 @@
+trim: out/trim.json
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+street | 22051.4 | 28.4 | 0.9808 | 0.0191 | 0.0001 | 0.0000 | 4622.6
+walkways | 1898.1 | 14.3 | 0.9288 | 0.0711 | 0.0001 | 0.0000 | 3084.7
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 23906.8 m.u.² (bare 42.7 left out), visible in a layer 0.9767, in no trim's target 0.0000; by bake {'main': 0.988, 'sa326': 0.858, 'sa327': 0.9891, 'sa328': 0.9977, 'sa329': 0.8693, 'sa330': 0.9661, 'sa331': 0.9227, 'sa332': 0.9662, 'sa333': 0.9388, 'sa335': 0.9967, 'sa336': 0.8684, 'sa337': 0.8314, 'sa338': 0.8342, 'sa339': 0.8699, 'sa340': 0.8385, 'sa341': 0.8709, 'sa342': 0.8512, 'sa343': 0.8549, 'sa344': 0.9241}; unreached floor visible in a trim 0.9214
+
+street: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:1115 house_02_in 22.9 [130.9, 184.1, 146.1, 198.9] floor [3.0, 8.8] surface [6.8, 12.6]
+  0:1119 gild_in01 16.5 [132.7, 254.5, 139.3, 263.5] floor [1.0, 9.3] surface [8.8, 13.8]
+  0:1112 house_04 16.0 [358.3, 183.9, 365.7, 189.3] floor [-0.9, 4.4] surface [5.8, 6.8]
+  0:1133 chocobo_in 12.9 [283.7, 349.3, 286.7, 355.1] floor [-1.9, -1.9] surface [0.0, 0.1]
+  0:1173 house_00_in 12.8 [219.9, 215.5, 230.3, 222.9] floor [6.1, 10.5] surface [10.7, 12.8]
+  0:1175 house_00_in 12.1 [191.5, 182.9, 199.1, 196.1] floor [6.1, 11.6] surface [10.7, 15.3]
+  0:1174 house_00_in 11.0 [210.9, 190.5, 223.7, 205.1] floor [6.1, 11.6] surface [10.7, 15.4]
+  342:12 hontai 9.9 [210.7, 194.5, 221.3, 205.3] floor [6.1, 7.2] surface [10.7, 10.8]
+  0:245 house_04 9.8 [362.9, 181.5, 367.7, 186.5] floor [-0.9, 4.4] surface [6.1, 6.8]
+  343:5 hontai 9.8 [218.9, 216.1, 229.3, 222.9] floor [6.1, 7.1] surface [10.7, 10.8]
+  339:20 hontai 9.7 [414.3, 234.7, 424.7, 242.1] floor [0.1, 1.0] surface [4.7, 4.8]
+  340:16 hontai 8.7 [407.5, 215.3, 418.1, 226.1] floor [0.9, 1.0] surface [4.7, 4.8]
+  0:1172 house_00_in 8.6 [185.1, 264.7, 192.5, 279.9] floor [2.3, 7.6] surface [6.7, 11.3]
+  0:56 house_04_in 8.1 [350.3, 174.5, 367.1, 187.7] floor [-1.0, 2.0] surface [5.0, 5.8]
+  338:19 hontai 8.0 [192.1, 186.5, 198.7, 197.1] floor [6.1, 7.1] surface [10.7, 10.8]
+
+walkways: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:251 house_01 10.0 [216.3, 216.3, 220.3, 222.3] floor [9.6, 13.2] surface [16.3, 19.2]
+  0:250 house_01 9.6 [208.1, 195.7, 217.7, 207.9] floor [12.9, 16.2] surface [16.5, 19.2]
+  0:255 house_01 9.2 [411.5, 235.3, 415.1, 241.3] floor [3.5, 7.2] surface [10.5, 13.3]
+  0:259 house_01 9.2 [404.9, 222.9, 411.5, 228.7] floor [6.9, 7.3] surface [10.5, 13.1]
+  0:249 house_01 6.8 [192.1, 195.3, 198.1, 199.7] floor [9.6, 13.2] surface [16.4, 19.0]
+  0:244 house_01s 6.6 [358.9, 238.7, 362.9, 244.3] floor [2.9, 3.2] surface [6.6, 8.2]
+  0:252 house_01 6.3 [115.9, 214.7, 129.3, 220.3] floor [8.9, 12.3] surface [12.6, 15.0]
+  0:1117 house_01 6.0 [185.9, 261.1, 191.7, 262.9] floor [8.9, 8.9] surface [12.6, 15.3]
+  0:248 house_01s 5.1 [171.3, 261.1, 175.7, 262.9] floor [8.9, 8.9] surface [12.6, 15.3]
+  0:249 house_01 4.1 [191.5, 195.3, 198.1, 198.3] floor [8.9, 12.9] surface [12.0, 16.3]
+  0:258 house_03 3.9 [358.7, 223.5, 362.3, 229.3] floor [-1.6, 5.5] surface [6.4, 7.8]
+  0:251 house_01 3.1 [217.9, 216.9, 220.7, 222.9] floor [8.9, 12.9] surface [12.8, 16.3]
+  0:252 house_01 2.9 [125.9, 214.7, 127.7, 220.3] floor [8.9, 8.9] surface [12.3, 12.3]
+  0:255 house_01 2.8 [413.3, 234.7, 415.9, 241.3] floor [2.8, 6.9] surface [6.0, 10.3]
+  0:250 house_01 2.5 [209.5, 202.5, 213.3, 206.3] floor [12.9, 12.9] surface [16.3, 16.3]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 13 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa337 0.831 FLAG: street 0.555, walkways 0.258; hidden most by 0:1115 house_02_in in street
+  sa338 0.834 FLAG: street 0.470, walkways 0.363; hidden most by 0:1175 house_00_in in street
+  sa340 0.838 FLAG: street 0.510, walkways 0.301; hidden most by 340:16 hontai in street
+  sa342 0.851 FLAG: street 0.490, walkways 0.320; hidden most by 0:1174 house_00_in in street
+  sa343 0.855 FLAG: street 0.494, walkways 0.352; hidden most by 0:1173 house_00_in in street
+  sa326 0.858 FLAG: street 0.844, walkways 0.011, lower under 327; hidden most by 0:1119 gild_in01 in street
+  sa336 0.868 FLAG: street 0.578, walkways 0.281; hidden most by 0:1172 house_00_in in street
+  sa329 0.869 FLAG: street 0.848, walkways 0.019; hidden most by 0:1112 house_04 in street
+  sa339 0.870 FLAG: street 0.491, walkways 0.369; hidden most by 339:20 hontai in street
+  sa341 0.871 FLAG: street 0.514, walkways 0.347; hidden most by 341:24 hontai in street
+  sa331 0.923 FLAG: street 0.782, walkways 0.141; hidden most by 0:1267 house_03_p1 in street
+  sa344 0.924 FLAG: street 0.627, walkways 0.275; hidden most by 0:307 house_02_in in street
+  sa333 0.939 FLAG: street 0.806, walkways 0.130; hidden most by 0:1266 house_03_p1 in street
+  sa330 0.966: street 0.780, walkways 0.186
+  sa332 0.966: street 0.747, walkways 0.219
+  sa327 0.989: street 0.927, upper over 326
+  sa335 0.997: street 0.994, walkways 0.003
+  sa328 0.998: street 0.991, walkways 0.006
+Floor no picture shows (patches of 20 m.u.² or more that no trim shows or the trim marks as not floor; a report, it fails nothing; what the trim marks comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1451,742 px (box [1432, 724, 1465, 757]): 25.6 m.u.², height 0 to 1, under it nothing; the data says players reach it
+  not named: 1 patches (26.7 m.u.²) nobody reaches that cross nothing: roofs, hilltops, ledges
+passed (each layer and all floor at least 0.98): False
+cover run 1 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 1` brings it back); this text is in scratch/cover-history/001/cover.txt: read or grep it there rather than run cover again

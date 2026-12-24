@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+ {"name": "street", "why": "the streets and squares, and the ground floor of the shops and houses",
+  "target": [{"source": "main", "level": 0}, {"source": "sub", "level": 0}],
+  "ops": [{"op": "cut", "above": 2.5, "why": "roofs, upper storeys and raised walkways over the street and the ground floors"}]},
+ {"name": "walkways", "why": "the raised walkways along the house fronts and the upper storeys they lead to",
+  "target": [{"source": "main", "level": 1}, {"source": "main", "level": 2}, {"source": "main", "level": 3}, {"source": "sub", "level": 1}, {"source": "sub", "level": 2}],
+  "ops": [{"op": "cut", "above": 2.5, "why": "roofs over the walkways and the upper storeys"}]}
+]}

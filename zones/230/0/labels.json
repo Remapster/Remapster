@@ -4,90 +4,90 @@
   {
    "anchor": {
     "map": [
-     664,
-     1246
+     789.2,
+     1271.76
     ]
    },
    "arrow": {
     "angle": 135.0,
-    "gap": 6,
-    "length": 70
+    "gap": 92,
+    "length": 84
    },
    "id": "exit.zone_line:z6e2",
    "label": {
-    "align": "left",
+    "align": "right",
     "offset": [
-     -81,
-     164
+     -135.6,
+     135.6
     ],
-    "text": "West\nRonfaure",
-    "valign": "middle",
+    "text": "West Ronfaure",
+    "valign": "top",
     "wrap": 320
    },
    "link": {
     "zone": 100
    },
-   "note": "exits: West Ronfaure (100); gamemap: printed at (691, 1412); the anchor and arrow start at the end of the drawn road",
+   "note": "exits.json: the exit label compose generates (rid:z6e2>z2s1)",
    "style": "label.exit.field",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     1640,
-     1246
+     1515.08,
+     1271.52
     ]
    },
    "arrow": {
     "angle": 45.0,
-    "gap": 6,
-    "length": 70
+    "gap": 92,
+    "length": 84
    },
    "id": "exit.zone_line:z6e0",
    "label": {
     "align": "left",
     "offset": [
-     -25,
-     164
+     135.2,
+     135.6
     ],
-    "text": "East\nRonfaure",
-    "valign": "middle",
+    "text": "East Ronfaure",
+    "valign": "top",
     "wrap": 320
    },
    "link": {
     "zone": 101
    },
-   "note": "exits: East Ronfaure (101); gamemap: printed at (1723, 1412); the anchor and arrow start at the end of the drawn road",
+   "note": "exits.json: the exit label compose generates (rid:z6e0>z2t3)",
    "style": "label.exit.field",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     1152,
-     902.5
+     1152.04,
+     902.48
     ]
    },
    "arrow": {
     "angle": 270.0,
-    "gap": 132,
-    "length": 62
+    "gap": 44,
+    "length": 84
    },
    "id": "exit.zone_line:z6e4",
    "label": {
     "align": "center",
     "offset": [
-     -42,
-     -260
+     -52.039999999999964,
+     -204.48000000000002
     ],
-    "text": "Northern\nSan d'Oria",
-    "valign": "middle",
-    "wrap": 320
+    "text": "Northern San d'Oria",
+    "valign": "bottom",
+    "wrap": 240
    },
    "link": {
     "zone": 231
    },
-   "note": "exits: Northern San d'Oria (231); gamemap: printed at (1089, 735); moved up, as the drawn road runs through that place",
+   "note": "exits.json: the exit label compose generates (rid:z6e4>z6f1)",
    "style": "label.exit.city",
    "type": "exit"
   },
@@ -100,457 +100,462 @@
    },
    "arrow": {
     "angle": 315.0,
-    "gap": 14,
+    "gap": 20,
     "length": 84
    },
    "id": "exit.residential:zmr0",
    "label": {
     "align": "left",
     "offset": [
-     -14,
-     -177
+     21.2,
+     -135.6
     ],
     "text": {
      "key": "exit.residential"
     },
-    "valign": "middle",
+    "valign": "bottom",
     "wrap": 320
    },
-   "note": "exits: Residential Area; gamemap: printed at (1794, 386)",
+   "note": "exits.json: the exit label compose generates (rid:zmr0)",
    "style": "label.exit.residential",
    "type": "exit"
   },
   {
    "id": "place.manor",
-   "type": "region",
+   "type": "place",
    "anchor": {
     "map": [
-     301,
-     730
+     217,
+     775
     ]
    },
    "label": {
-    "text": "Count Caffaule's\nManor",
+    "text": "Count Caffaule's Manor",
     "offset": [
-     -192,
-     -84
+     -111,
+     -125
     ],
     "align": "left",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (258, 684); moved up off the grid line at y 704 and the manor wall"
+   "note": "gamemap: printed at (258, 684); on one line above the 704 grid line, which the second line would cross"
   },
   {
-   "id": "place.pikemans",
+   "id": "place.pikemans-way",
    "type": "place",
    "anchor": {
     "map": [
      530,
-     920
+     930
     ]
    },
    "label": {
     "text": "Pikeman's Way",
     "offset": [
-     -196,
-     10
+     -46,
+     0
     ],
-    "align": "center",
+    "align": "right",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (334, 931)"
+   "note": "gamemap: printed at (334, 930)"
   },
   {
-   "id": "place.watchdog",
+   "id": "place.watchdog-alley",
    "type": "place",
    "anchor": {
     "map": [
-     858,
-     920
+     865,
+     930
     ]
    },
    "label": {
     "text": "Watchdog\nAlley",
     "offset": [
-     98,
-     -24
+     87,
+     -42
     ],
     "align": "left",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (994, 905); moved right, clear of the outline of house 343"
+   "note": "gamemap: printed at (994, 904)"
   },
   {
-   "id": "place.victory",
+   "id": "place.victory-square",
    "type": "region",
    "anchor": {
     "map": [
      1152,
-     1016
+     1005.6
     ]
    },
    "label": {
     "text": "Victory Square",
     "offset": [
      0,
-     0
+     0.0
     ],
     "align": "center",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1147, 1015); one size smaller, to pass between the wall ends"
+   "note": "gamemap: printed at (1147, 1014)"
   },
   {
    "id": "place.westgate",
    "type": "place",
    "anchor": {
     "map": [
-     836,
-     1225
+     800,
+     1210
     ]
    },
    "label": {
     "text": "Westgate",
     "offset": [
-     0,
-     0
+     -70,
+     -20
     ],
-    "align": "center",
-    "valign": "middle",
-    "rotate": 45
+    "align": "right",
+    "valign": "middle"
    },
-   "note": "gamemap: printed at (746, 1207); turned along the slanted square, as the level text crossed its wall"
+   "note": "gamemap: printed at (746, 1205)"
   },
   {
    "id": "place.eastgate",
    "type": "place",
    "anchor": {
     "map": [
-     1468,
-     1225
+     1504,
+     1210
     ]
    },
    "label": {
     "text": "Eastgate",
     "offset": [
-     0,
-     0
+     74,
+     -20
     ],
-    "align": "center",
-    "valign": "middle",
-    "rotate": -45
+    "align": "left",
+    "valign": "middle"
    },
-   "note": "gamemap: printed at (1555, 1203); turned along the slanted square, as the level text crossed its wall"
+   "note": "gamemap: printed at (1555, 1203)"
   },
   {
-   "id": "place.lion",
+   "id": "place.lion-square",
    "type": "place",
    "anchor": {
     "map": [
-     1575,
+     1560,
      806
     ]
    },
    "label": {
     "text": "Lion Square",
     "offset": [
-     49,
+     62,
      0
     ],
     "align": "left",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1676, 806); moved right, off the wall of the square"
+   "note": "gamemap: printed at (1676, 806)"
   },
   {
-   "id": "place.squire",
+   "id": "place.squire-alley",
    "type": "place",
    "anchor": {
     "map": [
-     1650,
-     930
+     1630,
+     955
     ]
    },
    "label": {
     "text": "Squire Alley",
     "offset": [
-     84,
-     2
+     74,
+     -43
     ],
     "align": "left",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1808, 943); moved right, off the outline of house 339"
+   "note": "gamemap: printed at (1808, 942)"
   },
   {
-   "id": "place.cavalry",
+   "id": "place.cavalry-way",
    "type": "place",
    "anchor": {
     "map": [
-     1540,
-     1040
+     1530,
+     1077
     ]
    },
    "label": {
     "text": "Cavalry Way",
     "offset": [
-     119,
-     75
+     16,
+     41
     ],
-    "align": "center",
+    "align": "left",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1659, 1115)"
+   "note": "gamemap: printed at (1660, 1115)"
   },
   {
-   "id": "shop.raimbroy",
-   "type": "building",
-   "anchor": {
-    "map": [
-     704,
-     970
-    ]
-   },
-   "label": {
-    "text": "Raimbroy's Grocery",
-    "offset": [
-     -232,
-     -417
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (287, 553); notes: raimbroy-on-room-333",
-   "room": 333,
-   "leader": {
-    "points": [
-     [
-      -174,
-      -417
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.tanners",
-   "type": "building",
-   "anchor": {
-    "map": [
-     562,
-     1052
-    ]
-   },
-   "label": {
-    "text": "Tanners' Guild",
-    "offset": [
-     -196,
-     100
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (229, 1152)",
-   "room": 326,
-   "leader": {
-    "points": [
-     [
-      -100,
-      100
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.taumila",
-   "type": "building",
-   "anchor": {
-    "map": [
-     690,
-     1118
-    ]
-   },
-   "label": {
-    "text": "Taumila's Sundries",
-    "offset": [
-     -172,
-     122
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (348, 1232); 8 px down, off the grid line at y 1216",
-   "room": 330,
-   "leader": {
-    "points": [
-     [
-      -122,
-      122
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.helbort",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1386,
-     882
-    ]
-   },
-   "label": {
-    "text": "Helbort's Blades",
-    "offset": [
-     -175,
-     -390
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1059, 492)",
-   "room": 331,
-   "leader": {
-    "points": [
-     [
-      -80,
-      -390
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.rosel",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1374,
-     968
-    ]
-   },
-   "label": {
-    "text": "Rosel's Armour Shop",
-    "offset": [
-     -274,
-     -416
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (900, 552)",
-   "room": 332,
-   "leader": {
-    "points": [
-     [
-      -128,
-      -416
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.lion",
+   "id": "shop.tavern",
    "type": "building",
    "anchor": {
     "map": [
      1432,
-     713
+     712
     ]
    },
    "label": {
     "text": "Lion Springs Tavern",
     "offset": [
-     -111,
-     -321
+     -112,
+     -320
     ],
     "align": "right",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1131, 392)",
-   "room": 329,
+   "note": "gamemap: printed at (1130, 392)",
    "leader": {
     "points": [
      [
       -22,
-      -321
+      -320
      ]
     ],
-    "shape": "elbow",
-    "start": "dot"
-   }
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   },
+   "room": 329
   },
   {
-   "id": "shop.stables",
+   "id": "shop.blades",
    "type": "building",
    "anchor": {
     "map": [
-     1129,
-     1400
+     1392,
+     890
+    ]
+   },
+   "label": {
+    "text": "Helbort's Blades",
+    "offset": [
+     -181,
+     -398
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1060, 492)",
+   "leader": {
+    "points": [
+     [
+      -88,
+      -398
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   },
+   "room": 331
+  },
+  {
+   "id": "shop.armour",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1376,
+     966
+    ]
+   },
+   "label": {
+    "text": "Rosel's Armour Shop",
+    "offset": [
+     -277,
+     -414
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (900, 552)",
+   "leader": {
+    "points": [
+     [
+      -166,
+      -414
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   },
+   "room": 332
+  },
+  {
+   "id": "shop.grocery",
+   "type": "building",
+   "anchor": {
+    "map": [
+     698,
+     945
+    ]
+   },
+   "label": {
+    "text": "Raimbroy's Grocery",
+    "offset": [
+     -226,
+     -393
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (288, 552); feedback: raimbroy-on-room-333",
+   "leader": {
+    "points": [
+     [
+      -198,
+      -393
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   },
+   "room": 333
+  },
+  {
+   "id": "guild.tanners",
+   "type": "building",
+   "anchor": {
+    "map": [
+     565,
+     1051
+    ]
+   },
+   "label": {
+    "text": "Tanners' Guild",
+    "offset": [
+     -199,
+     101
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (230, 1151)",
+   "leader": {
+    "points": [
+     [
+      -101,
+      101
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   },
+   "room": 326
+  },
+  {
+   "id": "shop.sundries",
+   "type": "building",
+   "anchor": {
+    "map": [
+     680,
+     1076
+    ]
+   },
+   "label": {
+    "text": "Taumila's Sundries",
+    "offset": [
+     -190,
+     164
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (347, 1232)",
+   "leader": {
+    "points": [
+     [
+      -164,
+      164
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   },
+   "room": 330
+  },
+  {
+   "id": "auction.south",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1060,
+     1281
+    ]
+   },
+   "label": {
+    "text": "South Auction House",
+    "offset": [
+     -160,
+     387
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1145, 1665); feedback: auction-label-side",
+   "leader": {
+    "points": [
+     [
+      -148,
+      148
+     ],
+     [
+      -148,
+      387
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   }
+  },
+  {
+   "id": "stables",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1130,
+     1398
     ]
    },
    "label": {
     "text": "Chocobo Stables",
     "offset": [
-     63,
-     135
+     64,
+     136
     ],
     "align": "left",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1374, 1535)",
-   "room": 328,
+   "note": "gamemap: printed at (1374, 1534)",
    "leader": {
     "points": [
      [
       0,
-      135
+      136
      ]
     ],
-    "shape": "elbow",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.auction",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1058,
-     1278
-    ]
-   },
-   "label": {
-    "text": "South\nAuction House",
-    "offset": [
-     -166,
-     402
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1144, 1667); notes: auction-label-side puts the text left of the bend",
-   "leader": {
-    "points": [
-     [
-      -146,
-      146
-     ],
-     [
-      -146,
-      402
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
+    "shape": "straight",
+    "start": "dot",
+    "attach": "left"
    }
   }
  ]

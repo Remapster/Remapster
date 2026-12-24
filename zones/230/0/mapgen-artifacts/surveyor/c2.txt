@@ -1,0 +1,78 @@
+trim: out/trim.json
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+street | 21950.8 | 25.5 | 0.9925 | 0.0070 | 0.0005 | 0.0000 | 4745.0
+walkways | 1872.0 | 17.0 | 0.9927 | 0.0070 | 0.0003 | 0.0000 | 3455.9
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 23780.2 m.u.² (bare 42.5 left out), visible in a layer 0.9925, in no trim's target 0.0000; by bake {'main': 0.9973, 'sa326': 0.9856, 'sa327': 0.9941, 'sa328': 1.0, 'sa329': 0.9917, 'sa330': 0.9765, 'sa331': 0.9497, 'sa332': 0.9844, 'sa333': 0.9512, 'sa335': 0.9995, 'sa336': 0.9443, 'sa337': 0.9043, 'sa338': 0.9039, 'sa339': 0.9428, 'sa340': 0.9432, 'sa341': 0.9447, 'sa342': 0.9804, 'sa343': 0.9304, 'sa344': 0.9669}; unreached floor visible in a trim 0.9175
+
+street: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:1115 house_02_in 13.9 [130.9, 187.7, 146.1, 198.9] floor [3.0, 5.0] surface [6.8, 12.6]
+  0:1133 chocobo_in 12.9 [283.7, 349.3, 286.7, 355.1] floor [-1.9, -1.9] surface [0.0, 0.1]
+  338:19 hontai 8.5 [192.1, 186.5, 198.9, 197.1] floor [6.1, 7.1] surface [10.7, 10.8]
+  339:20 hontai 5.4 [414.3, 235.3, 424.7, 240.1] floor [0.1, 1.0] surface [4.7, 4.8]
+  340:16 hontai 5.4 [407.5, 217.7, 416.7, 226.1] floor [0.9, 1.1] surface [4.7, 4.8]
+  343:5 hontai 5.2 [219.3, 215.9, 229.5, 222.9] floor [6.1, 7.0] surface [10.7, 10.8]
+  0:1266 house_03_p1 5.1 [169.3, 249.7, 176.7, 252.5] floor [2.3, 6.8] surface [8.0, 8.8]
+  0:1173 house_00_in 4.6 [225.5, 215.5, 230.1, 222.9] floor [7.0, 7.4] surface [10.7, 12.8]
+  0:1175 house_00_in 4.4 [191.5, 185.9, 199.1, 196.1] floor [7.0, 10.5] surface [10.7, 12.8]
+  0:307 house_02_in 4.0 [405.9, 252.3, 419.7, 264.7] floor [1.0, 6.7] surface [5.3, 10.6]
+  0:57 house_03_in 3.7 [170.5, 249.1, 176.7, 251.5] floor [2.3, 6.8] surface [7.2, 8.8]
+  0:1267 house_03_p1 3.7 [359.7, 221.5, 361.3, 227.7] floor [-3.2, 0.8] surface [2.0, 2.8]
+  336:39 hontai 3.7 [185.1, 263.7, 192.3, 273.9] floor [2.3, 3.1] surface [6.4, 6.7]
+  341:24 hontai 3.7 [116.3, 215.9, 126.7, 221.3] floor [2.3, 3.1] surface [6.4, 6.8]
+  0:252 house_01 3.6 [125.9, 215.3, 128.3, 219.9] floor [2.1, 6.8] surface [8.8, 8.8]
+
+walkways: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:1173 house_00_in 1.4 [225.5, 215.3, 229.7, 222.9] floor [10.5, 10.5] surface [12.8, 12.8]
+  0:249 house_01 1.2 [191.5, 195.3, 195.7, 197.3] floor [8.9, 10.5] surface [12.0, 12.8]
+  0:1163 house_00_in 1.0 [115.9, 213.7, 122.1, 215.5] floor [6.5, 12.3] surface [12.8, 14.1]
+  0:1267 house_03_p1 1.0 [360.5, 225.9, 362.9, 228.9] floor [-2.8, 0.7] surface [2.8, 2.8]
+  0:1112 house_04 0.9 [362.1, 186.7, 364.7, 187.7] floor [4.4, 4.4] surface [6.8, 6.8]
+  0:1175 house_00_in 0.9 [191.3, 188.5, 192.1, 190.9] floor [10.4, 10.5] surface [12.8, 12.8]
+  0:251 house_01 0.8 [218.7, 221.9, 220.7, 222.9] floor [8.9, 9.8] surface [12.8, 12.8]
+  0:255 house_01 0.8 [413.9, 234.7, 415.9, 235.7] floor [2.8, 3.8] surface [6.0, 6.8]
+  0:1261 gildhouse02_p3 0.6 [138.3, 255.5, 139.9, 256.9] floor [4.4, 6.5] surface [8.8, 8.8]
+  331:28 hontai_2 0.5 [351.9, 227.9, 354.3, 227.9] floor [6.7, 6.7] surface [8.5, 8.5]
+  0:1114 house_03 0.4 [174.7, 251.1, 177.7, 252.9] floor [8.9, 8.9] surface [12.9, 13.3]
+  0:19 lef_05 0.2 [179.5, 249.7, 179.7, 250.1] floor [8.9, 8.9] surface [12.7, 13.2]
+  0:245 house_04 0.2 [365.9, 185.1, 366.3, 185.5] floor [4.4, 4.4] surface [6.8, 6.8]
+  0:256 house_02 0.2 [131.1, 197.7, 131.3, 198.1] floor [7.0, 7.0] surface [8.8, 8.8]
+  0:257 house_02 0.2 [131.5, 198.1, 131.9, 198.5] floor [7.0, 7.0] surface [8.8, 8.8]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 7 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa337 0.904 FLAG: street 0.623, walkways 0.260; hidden most by 0:1115 house_02_in in street
+  sa338 0.904 FLAG: street 0.534, walkways 0.369; hidden most by 338:19 hontai in street
+  sa343 0.930 FLAG: street 0.559, walkways 0.362; hidden most by 0:1173 house_00_in in street
+  sa339 0.943 FLAG: street 0.551, walkways 0.382; hidden most by 339:20 hontai in street
+  sa340 0.943 FLAG: street 0.601, walkways 0.311; hidden most by 340:16 hontai in street
+  sa336 0.944 FLAG: street 0.649, walkways 0.285; hidden most by 336:39 hontai in street
+  sa341 0.945 FLAG: street 0.576, walkways 0.359; hidden most by 341:24 hontai in street
+  sa331 0.950: street 0.804, walkways 0.146
+  sa333 0.951: street 0.817, walkways 0.130
+  sa344 0.967: street 0.658, walkways 0.286
+  sa330 0.977: street 0.790, walkways 0.186
+  sa342 0.980: street 0.603, walkways 0.329
+  sa332 0.984: street 0.766, walkways 0.218
+  sa326 0.986: street 0.971, walkways 0.011, lower under 327
+  sa329 0.992: street 0.970, walkways 0.019
+  sa327 0.994: walkways 0.931, upper over 326
+  sa335 0.999: street 0.994, walkways 0.005
+  sa328 1.000: street 0.991, walkways 0.009
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  walkways.ops[1] | box [215.7, 216.0, 221.0, 223.0] h [16, 19.5] | 13.4 | the porch roof over the upper door of room 343: a roof, it hides the walkway under it
+  walkways.ops[2] | box [207.5, 201.5, 213.8, 208.5] h [16.1, 19.5] | 15.0 | the porch roof over the upper door of room 342: a roof, it hides the walkway under it
+  walkways.ops[3] | box [191.7, 196.3, 198.7, 200.4] h [16.1, 19.5] | 11.6 | the porch roof over the upper door of room 338: a roof, it hides the walkway under it
+  walkways.ops[4] | box [410.9, 234.5, 415.0, 241.8] h [10.1, 13.4] | 12.9 | the porch roof over the upper door of room 339: a roof, it hides the walkway under it
+  walkways.ops[5] | box [404.3, 223.0, 410.5, 229.4] h [10.1, 13.4] | 13.4 | the porch roof over the upper door of room 340: a roof, it hides the walkway under it
+  walkways.ops[6] | box [125.8, 214.1, 130.0, 221.1] h [12.1, 15.4] | 12.8 | the porch roof over the upper door of room 341: a roof, it hides the walkway under it
+  walkways.ops[7] | box [185.4, 260.5, 191.9, 263.2] h [12.1, 15.4] | 7.8 | the porch roof over the upper door of room 336: a roof, it hides the walkway under it
+  walkways.ops[8] | box [170.6, 260.5, 175.0, 263.2] h [12.1, 15.4] | 6.0 | the porch roof over the upper door of room 330: a roof, it hides the walkway under it
+  walkways.ops[9] | box [358.2, 238.1, 363.6, 245.1] h [6.1, 8.6] | 13.2 | the porch roof over the upper door of room 332: a roof, it hides the walkway under it
+  walkways.ops[10] | box [358.2, 219.0, 362.8, 229.9] h [6.1, 8.0] | 15.6 | the porch roof over the upper door of room 331: a roof, it hides the walkway under it
+  walkways.ops[11] | box [169.0, 251.0, 177.5, 254.5] h [12.1, 13.6] | 2.0 | the porch roof over the upper door of room 333: a roof, it hides the walkway under it
+  walkways.ops[12] | box [136.5, 247.8, 142.2, 253.9] h [12.8, 13.5] | 3.2 | the porch roof over the upper door of room 327: a roof, it hides the walkway under it
+Floor no picture shows (patches of 20 m.u.² or more that no trim shows or the trim marks as not floor; a report, it fails nothing; what the trim marks comes last): none
+  not named: 2 patches (54.3 m.u.²) nobody reaches that cross nothing: roofs, hilltops, ledges
+passed (each layer and all floor at least 0.98): True
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again
