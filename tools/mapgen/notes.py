@@ -166,7 +166,7 @@ def meant_for(entry, role, reader):
 
 
 def handoffs_to_reviewer(bundle):
-    """[{from, id, for, at, text, applies_to}] for round.json: the handoff entries the brief does not show the reviewer,
+    """[{from, id, for, at, text, applies_to, meant}] for round.json: the handoff entries the brief does not show the reviewer,
     those for it and those for an earlier role (a decorator's word on the drawing, say), which only the reviewer can
     raise as a finding. In px. Not the `findings` of before 2026-12-19, which the reviewer of their run had."""
     from .layout import px_entry
@@ -176,7 +176,7 @@ def handoffs_to_reviewer(bundle):
             to = e.get('for') or (['reviewer'] if role == ROLES[-1] else [])
             if any(x in NOTE_ROLES and (x == 'reviewer' or ROLES.index(x) <= ROLES.index(role)) for x in to):
                 e = px_entry(e)
-                out.append({'from': role, **{k: e[k] for k in ('id', 'for', 'at', 'text', 'applies_to') if k in e}})
+                out.append({'from': role, **{k: e[k] for k in ('id', 'for', 'at', 'text', 'applies_to', 'meant') if k in e}})
     return out
 
 

@@ -1,0 +1,149 @@
+"""The vector versions in map.svg (vectors.py) and the addon's files made from them (addon.py), SPEC 41."""
+import contextlib
+import io
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+
+import numpy as np
+from lxml import etree
+from PIL import Image
+
+from tools.mapgen import addon, compose, frame, sandbox, vectors as V, ximap_repo
+from tools.mapgen.tests.test_compose import HAVE_RSVG, HEAD, REPO, TempRepo, by_id, decor, parse, street
+from tools.mapgen.tests.test_ximap import load
+
+Q = load(os.path.join(REPO, 'tools', 'mapgen', 'agent', 'svgq.py'), 'svgq')
+SVG = V.SVG
+# a field whose ground rises to the east, with a cliff in it, and a way past its exit
+DRAWING = (HEAD + '<g id="floor-L0"><path id="floor.street" class="rm-f-floor_field" d="M20,20 L220,20 L220,120 L20,120 Z"/></g>'
+           '<g id="context"><path class="rm-f-floor_field" d="M220,60 L300,60 L300,80 L220,80 Z"/></g>'
+           '<g id="walls"><path id="wall.out" class="rm-m-wall" d="M220,60 L220,20 L20,20 L20,120 L220,120 L220,80"/>'
+           '<path id="cliff" class="rm-m-wall" d="M150,20 L150,120"/><path id="wall.far" class="rm-m-wall" d="M230,58 L300,58"/></g></svg>')
+SEA = '<path id="sea" class="rm-f-water" d="M0,300 L512,300 L512,512 L0,512 Z"/>'
+THINGS = ('<path id="road" class="rm-f-road" d="M30,66 L220,66 L220,74 L30,74 Z"/><use id="oak" href="#rm-tree" x="100" y="90" width="11" height="13"/>'
+          '<path id="farm" class="rm-f-vegetation" d="M90,80 L130,80 L130,110 L90,110 Z"/><path id="coast" class="rm-m-decoration" d="M150,300 L200,303 L260,299 L330,304 L400,300 L496,302"/>')
+LABELS = [{'id': 'shop', 'type': 'building', 'anchor': {'map': [60, 50]}, 'label': {'text': 'Shop', 'offset': [40, 100], 'align': 'left'},
+           'leader': {'points': [[10, 0]], 'shape': 'elbow', 'start': 'dot'}, 'note': 'brief: x'},
+          {'id': 'sea', 'type': 'place', 'anchor': {'map': [190, 340]}, 'label': {'text': 'Mmmm\nMmmm'}, 'note': 'brief: x'}]
+EXIT = {'id': 'exit:z1', 'type': 'exit', 'anchor': {'map': [305, 70]}, 'label': {'text': 'Way out', 'offset': [40, 0]},
+        'arrow': {'angle': 0, 'gap': 2, 'length': 14}, 'source': {'kind': 'generated', 'rule': 'exit.zone_line'}}
+
+
+def pixels(root):
+    png = subprocess.run(['rsvg-convert', '-w', '1024', '-h', '1024'], input=etree.tostring(root), stdout=subprocess.PIPE, check=True).stdout
+    return np.asarray(Image.open(io.BytesIO(png)).convert('RGB')).astype(int)
+
+
+@unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+class AddonTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.repo = cls.enterClassContext(TempRepo())
+        cls.repo.ornaments({'format': 'remapster-ornaments/1', 'map': '900/0', 'generated': [EXIT], 'overrides': {}, 'manual': []})
+        cls.repo.settings(hidden=['wall.far'])
+        things = decor('', SEA).replace('<g id="decorations"/>', f'<g id="decorations">{THINGS}</g>')
+        cls.b = cls.repo.bundle(DRAWING, {0: street(lambda x, y: (x - 20) / 20 + 8 * (x > 150))}, things, theme='field', labels=LABELS)
+        cls.path = compose.build(cls.b, cls.repo.root)
+        root = parse(cls.path)                        # what an editor adds by hand
+        by_id(root, 'walls.art').append(etree.fromstring(f'<path xmlns="{SVG[1:-1]}" id="mine" class="rm-m-wall" d="M20,150 L60,150"/>'))
+        by_id(root, 'labels.art').append(etree.fromstring(f'<text xmlns="{SVG[1:-1]}" class="rm-mt-area" x="30" y="180">By hand</text>'))
+        etree.ElementTree(root).write(cls.path)
+        cls.svg, cls.data = addon.build(cls.path)
+
+    def changed(self, change):
+        """The path of the map after `change(root)`."""
+        root = parse(self.path)
+        change(root)
+        path = os.path.join(self.enterContext(tempfile.TemporaryDirectory()), 'map.svg')
+        etree.ElementTree(root).write(path)
+        return path
+
+    def test_the_hidden_shapes_stand_for_every_picture_and_change_no_pixel(self):
+        root = parse(self.path)
+        groups = root.findall(f'.//{SVG}g[@data-for="addon"]')
+        self.assertLessEqual({'ground.edge.vec', 'tone.light.vec', 'drops.vec', 'halo.vec', 'water.fade.vec', 'context.shade.0.vec', 'coast.vec', 'road.vec'},
+                             {g.get('id') for g in groups})
+        self.assertEqual({g.get('display') for g in groups}, {'none'})
+        with_them = pixels(root)
+        self.assertEqual(np.abs(with_them - pixels(V.without(root))).max(), 0)
+
+    def test_the_addon_shows_what_the_map_shows(self):
+        """Every shade, fade and soft edge: the map without its labels and leaders, and the addon's file."""
+        root = parse(self.path)
+        for i in ('labels.glow', 'labels.text', 'labels.on-tint', 'agent:shop.leader'):
+            by_id(root, i).getparent().remove(by_id(root, i))
+        off = np.abs(pixels(root) - pixels(etree.fromstring(self.svg.encode()))).max(2)
+        sea = np.zeros(off.shape, bool)
+        sea[640:720, 300:460] = True                  # the paper round a label on a tint goes with the label
+        self.assertGreater(off[sea].max(), 10)
+        self.assertLess((off[~sea] > 8).mean(), 0.0005)
+        self.assertLess(off[~sea].max(), 60)          # a line that is missing is far more
+
+    def test_what_an_editor_hid_is_in_neither(self):
+        """A wall that fades out past an exit is cut into shapes, and one that is hidden must not come back with them."""
+        self.assertIsNone(by_id(parse(self.path), 'wall.far.vec'))
+        self.assertGreater(pixels(etree.fromstring(self.svg.encode()))[114:118, 480:560, 0].min(), 180)
+
+    def test_labels_and_leaders_are_data_and_the_rest_stays(self):
+        root = etree.fromstring(self.svg.encode())
+        self.assertEqual([''.join(t.itertext()) for t in root.iter(f'{SVG}text')], ['By hand'])
+        labels = {t['id']: t for t in self.data['labels']}
+        self.assertEqual(set(labels), {'exit:z1', 'agent:shop', 'agent:sea'})
+        self.assertEqual([n['text'] for n in labels['agent:sea']['lines']], ['Mmmm', 'Mmmm'])
+        self.assertEqual({i: t['on_tint'] for i, t in labels.items()}, {'exit:z1': False, 'agent:shop': False, 'agent:sea': True})
+        self.assertTrue(labels['agent:shop']['style']['font-size'].endswith('px'))
+        leader, = self.data['leaders']
+        self.assertEqual((leader['label'], leader['points'][:2], leader['start']['r']), ('agent:shop', [[60, 50], [70, 50]], 0.6))
+        self.assertEqual((leader['colour'], leader['width'], leader['opacity']), ('#6e4523', 0.5, 1))
+        lines = [e.get('d') for e in root.iter(f'{SVG}path') if e.get('class') == 'rm-m-leader']
+        arrow = by_id(parse(self.path), 'exit:z1.arrow')[0].get('d')
+        self.assertEqual(lines, [arrow])              # an arrow shows a direction on the map
+        self.assertIn('M20,150 L60,150', self.svg)
+
+    def test_the_files_say_their_format_and_where_positions_fall(self):
+        self.assertEqual((self.data['format'], etree.fromstring(self.svg.encode()).get('data-format')), (addon.FORMAT, str(addon.FORMAT)))
+        u, v = frame.project(self.b.frame(), 37.0, -12.0)
+        d = self.data
+        self.assertAlmostEqual(d['scale'] * 37 - d['off_x'], u)
+        self.assertAlmostEqual(-d['scale'] * -12 - d['off_y'], v)
+        self.assertEqual((d['zone'], d['map_id']), (1, 0))              # soup.frame's
+
+    def test_it_stops_at_what_the_addon_cannot_draw(self):
+        put = lambda text: lambda root: by_id(root, 'walls.art').append(etree.fromstring(text.replace(' ', f' xmlns="{SVG[1:-1]}" ', 1)))
+        for change, says in ((put('<image width="5" height="5" href="data:image/png;base64,AAAA"/>'), 'a picture is left in walls.art'),
+                             (put('<use href="#nowhere"/>'), 'points at nowhere'),
+                             (lambda root: next(root.iter('{*}mapgen')).attrib.pop('vectors'), 'compose the map again')):
+            with self.assertRaisesRegex(SystemExit, says):
+                addon.build(self.changed(change))
+
+    def test_one_bad_map_does_not_keep_the_others_from_being_made(self):
+        old = self.changed(lambda root: next(root.iter('{*}mapgen')).attrib.pop('vectors'))
+        with tempfile.TemporaryDirectory() as out, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(addon.main([old, self.path, '--out', out]), 1)
+            self.assertEqual(sorted(os.listdir(out)), ['1-0.json', '1-0.svg'])
+            with open(os.path.join(out, '1-0.json')) as fh:
+                self.assertEqual(json.load(fh), self.data)
+
+    def test_the_tools_do_not_see_the_hidden_shapes(self):
+        plain = self.changed(V.without)
+        seen = lambda path: (len(Q.Doc(path).items), set(Q.Doc(path).by_id))
+        self.assertEqual(seen(self.path), seen(plain))
+        for text in (sandbox.without_hand_work(self.path)[0], ximap_repo.role_svg(self.path, [])):
+            self.assertNotIn('data-for="addon"', text)
+
+    def test_a_preview_has_none(self):
+        """The agents compose one after every change, and nothing is made from it."""
+        folder = os.path.join(self.b.root, 'agent-in')
+        for part in ('out', 'preview'):
+            os.makedirs(os.path.join(folder, part), exist_ok=True)
+        with open(os.path.join(folder, 'out', 'drawing.svg'), 'w') as fh:
+            fh.write(DRAWING)
+        compose.build(self.b, self.repo.root, preview=True)
+        self.assertFalse(parse(os.path.join(folder, 'preview', 'map.svg')).findall('.//*[@data-for]'))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -135,7 +135,7 @@ def role_svg(svg, labels):
     """map.svg with every group tinted by its maker, as text. `labels` is the decorator's labels.json; the other texts
     (the exits with their arrows) are compose's."""
     from lxml import etree
-    root = etree.parse(svg, etree.XMLParser(huge_tree=True)).getroot()
+    root = compose.V.without(etree.parse(svg, etree.XMLParser(huge_tree=True)).getroot())
     ns = compose.SVG
     own = {compose.agent_ornament(lab)['id'] for lab in labels}
     own |= {f'{i}.{part}' for i in own for part in ('leader', 'arrow')}
@@ -255,11 +255,10 @@ def built_at(place, path, stage):
     return at
 
 
-def code_time(place, paths, changes=MADE.CHANGES):
-    """The newest commit time of the code that makes a file, but for commits that say it makes the same (MADE.SAME), or
-    others `changes` leaves out."""
-    got = _git(place.base, 'log', '-1', '--format=%ct', *changes, '--', *paths)
-    return int(got) if got else 0
+def code_time(place, paths, but=()):
+    """The newest commit time of the code that makes a file, but for commits that change nothing it makes (made.changes), or
+    have one of the lines `but`."""
+    return max((c.time for p in paths for c in MADE.changes(place.base, p, but=but)[1]), default=0)
 
 
 def warnings(place, paths):
@@ -350,6 +349,6 @@ def map_late(place, path):
         newer = [place.show(p) for p in parts if os.path.exists(p) and made_at(place, p) > when]
     if newer:
         out.append(f'older than {", ".join(newer)}; run `mapgen compose {place.key}`')
-    if code_time(place, COMPOSE_CODE, MADE.COMPOSE_CHANGES) > when:
+    if code_time(place, COMPOSE_CODE, (MADE.NEW_LOOK,)) > when:
         out.append(f'made by older compose code; run `mapgen compose {place.key}`')
     return out

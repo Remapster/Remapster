@@ -5,9 +5,13 @@ the files it made, recorded in <work root>/cache/<zone>/<id>/made/<stage>.json w
 file or commit times: committing a file changes no blob, so a commit alone never makes something out of date. When
 there is no record (a stage run before records were kept, another checkout), or the record is of other files than
 those there now, `holds` says so (None) and the caller falls back to times."""
+import functools
 import json
 import os
+import re
 import subprocess
+import tempfile
+from collections import namedtuple
 
 from .bundle import atomic_write, json_text
 
@@ -25,7 +29,6 @@ CODE = ['frame.py', 'params.py', 'zonefile.py', 'geopatch.py', 'zonecut.py', 'co
 # A commit whose message has this line changes no output of the code it touches (files that moved, say, SPEC 35): what was
 # made before it is not out of date for it. Only for a change whose output was compared with the one before.
 SAME = 'Mapgen-Output: unchanged'
-CHANGES = ('--invert-grep', f'--grep=^{SAME}$')         # git log's options for the other commits
 # A commit to the data stages' code whose message has this and zone numbers (`Mapgen-Output: changed 105 116`) changes the
 # output of those zones and of no other: the data of the others is not out of date for it.
 ONLY = 'Mapgen-Output: changed'
@@ -33,7 +36,66 @@ ONLY = 'Mapgen-Output: changed'
 # for it (SPEC 39): a map composed before it stays as it is until it is drawn again, and is not out of date. For compose
 # alone; it says nothing about the data stages.
 NEW_LOOK = 'Mapgen-Output: new look, for maps drawn from now on'
-COMPOSE_CHANGES = (*CHANGES, f'--grep=^{NEW_LOOK}$')
+
+
+Commit = namedtuple('Commit', 'hash time parents lines')
+
+
+def _git(cwd, *args, stdin=None):
+    """git's output as bytes, None when it fails."""
+    p = subprocess.run(['git', '-C', cwd, *args], capture_output=True,
+                       **({'stdin': subprocess.DEVNULL} if stdin is None else {'input': stdin}))
+    return None if p.returncode else p.stdout
+
+
+@functools.lru_cache(maxsize=None)
+def _log(cwd, name, head):
+    """The commits up to `head` that changed the file, parents before their children. Their `parents` are those of the file's
+    own history. git lists a merge when the file is another than in each of its parents, also when it only joins them."""
+    out = _git(cwd, 'log', '--topo-order', '--reverse', '--parents', '--format=%x00%H %ct %P%n%B', head, '--', name) or b''
+    got = []
+    for c in out.decode('utf-8', 'replace').split('\0')[1:]:
+        first, *lines = c.splitlines()
+        h, at, *parents = first.split()
+        got.append(Commit(h, int(at), parents, lines))
+    return got
+
+
+@functools.lru_cache(maxsize=None)
+def _joins(cwd, name, merge):
+    """Whether a merge made of the file just what git makes of its two parents, with no conflict: git merges them once more
+    (`merge-file`, which every git has; `--remerge-diff` came with 2.35)."""
+    parents = (_git(cwd, 'rev-parse', f'{merge}^@') or b'').decode().split()
+    base = (_git(cwd, 'merge-base', '--all', *parents) or b'').decode().split() if len(parents) == 2 else []
+    if len(base) != 1:                            # more parents, or more bases: nobody can say
+        return False
+    ours, old, theirs, made = (_git(cwd, 'cat-file', 'blob', f'{c}:./{name}') for c in (parents[0], base[0], parents[1], merge))
+    if None in (ours, old, theirs, made):
+        return False
+    with tempfile.TemporaryDirectory() as tmp:
+        files = [os.path.join(tmp, n) for n in ('ours', 'old', 'theirs')]
+        for p, data in zip(files, (ours, old, theirs)):
+            with open(p, 'wb') as fh:
+                fh.write(data)
+        return _git(cwd, 'merge-file', '-p', '-q', *files) == made
+
+
+def _counts(cwd, name, c, zone, but):
+    """Whether a commit changed what the file makes: not with the line SAME or one of `but`, nor with ONLY for other zones
+    than `zone`, nor a merge that only joins its parents, whose own commits count by their own lines."""
+    if SAME in c.lines or any(b in c.lines for b in but):
+        return False
+    zones = [ln[len(ONLY):].split() for ln in c.lines if re.fullmatch(f'{ONLY}( [0-9]+)+', ln)] if zone else []
+    if zones:
+        return any(zone in z for z in zones)
+    return len(c.parents) < 2 or not _joins(cwd, name, c.hash)
+
+
+def changes(cwd, name, zone=None, but=()):
+    """(the commits up to HEAD that changed the file, those of them that count (`_counts`)); `name`: from the folder `cwd`."""
+    head = (_git(cwd, 'rev-parse', '-q', '--verify', 'HEAD') or b'').decode().strip()
+    log = _log(cwd, name, head) if head else []
+    return log, [c for c in log if _counts(cwd, name, c, zone, but)]
 
 
 def path(bundle, stage):
@@ -105,22 +167,19 @@ def data_late(bundle):
     here = os.path.dirname(os.path.abspath(__file__))
 
     def git(cwd, *args):
-        p = subprocess.run(['git', '-C', cwd, *args], capture_output=True, text=True, encoding='utf-8',
-                           stdin=subprocess.DEVNULL)
-        return p.stdout.split() if not p.returncode else []
-
-    def marked(name, zones):
-        return set(git(here, 'log', '-E', f'--grep=^{ONLY}{zones}$', '--format=%H', '--', name))
+        return (_git(cwd, *args) or b'').decode('utf-8').split()
 
     def same(name, was):
-        """Whether only commits marked SAME, or ONLY for other zones, changed the code file since its blob was `was`."""
-        zone = bundle.map.split('/')[0]
-        others = marked(name, '( [0-9]+)+') - marked(name, f'( [0-9]+)* {zone}( [0-9]+)*')
-        last = [c for c in git(here, 'log', *CHANGES, '--format=%H', '--', name) if c not in others][:1]
-        if not was or not last or git(here, 'diff', '--name-only', 'HEAD', '--', name):
+        """Whether the code file had the blob `was` at a commit that has every change that counts for the map's zone."""
+        log, count = changes(here, name, bundle.map.split('/')[0])
+        if not was or not count or git(here, 'diff', '--name-only', 'HEAD', '--', name):
             return False
-        since = git(here, 'log', '--format=%H', f'{last[0]}..HEAD', '--', name)
-        return [was] in [git(here, 'rev-parse', f'{c}:./{name}') for c in last + since]
+        need, has = {c.hash for c in count}, {}
+        for c in log:                             # parents first: what of `need` each commit has
+            has[c.hash] = ({c.hash} & need).union(*(has.get(p, ()) for p in c.parents))
+        whole = [c.hash for c in log if has[c.hash] == need]
+        blobs = _git(here, 'cat-file', '--batch-check=%(objectname)', stdin=''.join(f'{h}:./{name}\n' for h in whole).encode())
+        return was in (blobs or b'').decode().split()
     held = holds(bundle, 'data', data_files(bundle))
     if held is not None:
         with open(path(bundle, 'data'), encoding='utf-8') as fh:
