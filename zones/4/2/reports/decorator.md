@@ -17,3 +17,8 @@ Unsure of:
 
 - F002: the two southern hills are now one mountain with a shaded side, at the place of the hill in the texture. Its shade is a little lighter than that of Mt. Tokopekko, because the stencil's colour is not among the classes.
 - The pier's deck is new in the floorplan: the stair line moved onto its steps.
+
+## Round r2
+
+- F004: the ferry is drawn at the end of the pier, after the walking data and the finding. The drawing of 4/1 is not in this sandbox, so it is not certain that the two are the same. This needs a look side by side.
+- The beaches are smaller in the floorplan; the sea already lay under them and now shows up to the new shores. Nothing of the decor had to move.

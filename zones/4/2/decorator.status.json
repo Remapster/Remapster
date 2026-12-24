@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cb1f29555248714523d2f123dda805b03eace9c2",
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -112,6 +130,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "id": "ferry",
+   "text": "The decor.svg of 4/1 is not in this sandbox, so the ferry here follows the walking data and the words of F004, not a copy of the drawing on 4/1. Outline: M994,916 L994,909 L989,908 L984,903 L984,896 L989,891 L995,890 L1007,890 L1011,891 L1014,896 L1014,903 L1011,908 L1002,909 L1002,916; stern line: M989,891 L989,908; classes rm-f-paper rm-s-building. Whether shape, size and classes match 4/1 (Z-01) has to be checked beside it.",
+   "applies_to": {
+    "box": [
+     980,
+     883,
+     1016,
+     918
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
   }
  ],
  "pending": [
@@ -146,6 +182,23 @@
    },
    "outputs": {
     "decor.svg": "2eda227c426dc761e682bcbc1a3e095b479e7a8c",
+    "labels.json": "9c6c9f1492efc50da7ca86d0b282b23a3d1d5a59"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cb1f29555248714523d2f123dda805b03eace9c2",
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   },
+   "outputs": {
+    "decor.svg": "43f5f0b196bc33e771a1a5ee841aba47e158db34",
     "labels.json": "9c6c9f1492efc50da7ca86d0b282b23a3d1d5a59"
    }
   }
