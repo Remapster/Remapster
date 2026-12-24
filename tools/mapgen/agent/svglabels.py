@@ -390,7 +390,7 @@ class Scene:
         self.lines = {}
         for d in ds:
             for it in d.items:
-                if it.layer in LINE_LAYERS and it.lines:
+                if it.layer in LINE_LAYERS and it.lines and 'rm-s-wood' not in it.cls:
                     self.lines.setdefault(it.parent or it.name, (it.layer, shapely.union_all(it.lines)))
 
     @property
@@ -1419,13 +1419,16 @@ def cmd_decor_vs_drawing(a):
 def decor_check(drawing, dec):
     """[{kind, id, on, px, at}] of the decor that reads badly at a line of the drawing: a `fill` that lies on a wall's
     stroke for over ON_WALL_LEN px, so the wall shows thinner than the others or not at all; and a `line` that is in a
-    room but for an end that sticks out of its outline. Advice: a tower may stand on its wall."""
+    room but for an end that sticks out of its outline. Advice: a tower may stand on its wall. A gold building with its
+    outline is none: it lies where the game map has it, over the walls there too (style guide R-06)."""
     walls = [(it.name, shapely.union_all(it.lines)) for it in drawing.items if it.layer == 'walls' and it.lines]
     rooms = [(it.name, ring_polygon(it)) for it in drawing.items if it.layer == 'interiors']
     rooms = [(n, g) for n, g in rooms if not g.is_empty]
     out = []
     for it in dec.items:
         if it.layer == 'water':                   # compose puts it under the walls
+            continue
+        if it.filled and {'rm-f-building', 'rm-s-building'} <= set(it.cls):
             continue
         if it.filled and it.tag != 'use' and not it.area.is_empty:
             reach = it.area.buffer(WALL_HALF - 0.5)
