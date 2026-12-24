@@ -3,154 +3,84 @@
  "trims": [
   {
    "name": "land",
-   "why": "the plateau, the dunes and the beaches as seen from above, with the way to the Maze of Shakrami opened",
+   "why": "the whole open land of the peninsula",
    "target": [
     {
      "source": "main"
     }
    ],
-   "exclude": [
-    {
-     "box": [
-      194,
-      303,
-      204,
-      307
-     ],
-     "h": [
-      -20,
-      -10
-     ]
-    },
-    {
-     "box": [
-      219,
-      303,
-      228,
-      307
-     ],
-     "h": [
-      -20,
-      -10
-     ]
-    },
-    {
-     "box": [
-      343.5,
-      194,
-      347.5,
-      204
-     ],
-     "h": [
-      -20,
-      -10
-     ]
-    }
-   ],
    "ops": [
+    {
+     "op": "cut",
+     "box": [
+      176.5,
+      167,
+      191,
+      182.3
+     ],
+     "above": 4,
+     "why": "rock roof over the cave way to the Maze of Shakrami; no other floor lies over it that people reach"
+    },
     {
      "op": "drop",
      "names": [
-      "_pal_w03*",
-      "pal_w0*"
+      "_pal_w0*",
+      "pal_w0*",
+      "kig_ver*"
      ],
-     "why": "palms and their crowns: they hide the floor under them and the game map draws none"
-    },
-    {
-     "op": "cut",
-     "above": 3,
-     "box": [
-      177,
-      167.5,
-      191.2,
-      182.6
-     ],
-     "why": "the rock over the tunnel to the Maze of Shakrami"
+     "why": "palms, trees and bushes: their leaves hide beach and grass people walk on"
     }
    ]
   },
   {
-   "name": "caves",
-   "why": "the beaches with the three ways under the cliff heads: two in the south (one leads to Bibiki Bay), one in the east (Labyrinth of Onzozo)",
+   "name": "sea-caves",
+   "why": "the three low ways under the headlands, at the level of the beaches; the trim land shows the ground on top of them",
    "target": [
     {
      "source": "main",
      "box": [
-      194,
-      303,
-      204,
-      307
+      194.5,
+      303.8,
+      203,
+      307.2
      ],
      "h": [
-      -20,
-      -10
+      -20.5,
+      -9
      ]
     },
     {
      "source": "main",
      "box": [
-      219,
-      303,
-      228,
-      307
+      221,
+      303.8,
+      227,
+      307.2
      ],
      "h": [
-      -20,
-      -10
+      -20.5,
+      -9
      ]
     },
     {
      "source": "main",
      "box": [
-      343.5,
-      194,
-      347.5,
-      204
+      343.8,
+      194.5,
+      347,
+      203.8
      ],
      "h": [
-      -20,
-      -10
+      -20.5,
+      -9
      ]
     }
    ],
    "ops": [
     {
      "op": "cut",
-     "h": -10,
-     "why": "the plateau over the ways under the cliff heads, about 10 yalms over the beaches"
-    },
-    {
-     "op": "cut",
-     "above": 2,
-     "box": [
-      194,
-      303,
-      204,
-      307
-     ],
-     "why": "the ceiling of the way under this cliff head, 2.6 to 5 yalms over its floor"
-    },
-    {
-     "op": "cut",
-     "above": 2,
-     "box": [
-      219,
-      303,
-      228,
-      307
-     ],
-     "why": "the ceiling of the way under this cliff head, 2.6 to 5 yalms over its floor"
-    },
-    {
-     "op": "cut",
-     "above": 2,
-     "box": [
-      343.5,
-      194,
-      347.5,
-      204
-     ],
-     "why": "the ceiling of the way under this cliff head, 2.6 to 5 yalms over its floor"
+     "h": -15,
+     "why": "everything above the beaches: the headlands lie over the three ways, whose floor is at -20 to -15.2 and whose rock roof begins at about -14.9"
     }
    ]
   }

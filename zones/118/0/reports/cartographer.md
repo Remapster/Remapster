@@ -1,38 +1,25 @@
-# Report: Buburimu Peninsula, map 118/0, rounds r0 and r1
+# Buburimu Peninsula (118/0), round r0
 
-There were no remarks. Round r1 answers three findings.
+There was no feedback and no open finding, so there are no replies.
 
-## Round r1
+## What I did
+- One floor for all the ground people walk, with its edge on the wall lines. The lines come from the walkable floor and keep the ids of the traced lines along them.
+- The cliffs over the three beaches are one line each, at the top edge, open where people walk down, as on the game map.
+- The ways to Bibiki Bay, the Labyrinth of Onzozo and the Maze of Shakrami, and the way between the two southern beaches, are covered ways with dashed sides.
+- The coast strips and islands nobody reaches are drawn as on the game map. The south coast of the Mhaura land follows the game map, as the data ends there.
+- Twelve mid-sized rocks are outlined; smaller ones are left out.
 
-- F003: the walls on the way to the southwest overlook are moved apart, so the way reads as open.
-- F004 and F005: every short bank line now stands where the walkable floor is broken for 7 px or more, and nowhere else. Five short lines are new. The bank near (1073, 960) follows the same rule, though no finding named it.
-
-## What is drawn
-
-- The plateau with its cliffs, the three beaches with the ledge above them, and the open slopes down to the large southern beach and to the eastern beach.
-- The seven rocks inside the land that are large enough to walk round, the lighthouse's foot among them.
-- The roads to Tahrongi Canyon and to Mhaura, with the part past each exit as context.
-- Covered ways to Bibiki Bay, to the Labyrinth of Onzozo, to the Maze of Shakrami, and between the two southern beaches.
-- The coast strips and islets nobody reaches, because the game map draws them.
-
-Most walls follow the edge of the walkable floor or the edge of the coast in the height map, simplified; those along a traced line keep its id.
+## Kept from earlier runs
+- F003: the way to the southwest overlook is about 12 px wide and open.
+- F004: the short bank line stands at (701, 1104) to (708, 1105).
+- F005: the bank lines stand only at the breaks in the walkable floor, the four short ones at x 1233 too.
 
 ## Moved or left out on purpose
-
-- The narrowest roads are widened by 2 to 5 px a side, so that their two walls do not run together.
-- The coast round Mhaura south of y 1390 is taken from the game map: the data ends there.
-- The northern coast strip ends at y 524, as on the game map. The data goes on.
-- Two low spots in the inlets beside Mhaura, near (1118, 1312) and (1249, 1312), have no floor: nobody reaches them and the game map shows none.
-- Boulders under about 100 square px are plain floor. The drops the check still lists beside walked floor are mostly these.
-- The outer edge of the sea bed has no line. The sea side of the beaches has none either, as on the game map.
+- Narrow ways are widened to about 12 px.
+- Left out: the edges of the data in the sea, the lines on mountains nobody reaches, the feet of the beach cliffs.
 
 ## Unsure
-
-- The short lines inside the plateau and the western hollow. They are right by the data, but so short and far apart that they look like stray marks, and the game map draws nothing there. The check calls their ends loose.
-- The covered ways lie under ground people walk on. They are drawn on top so that they can be seen.
-- The exit to the Labyrinth of Onzozo has a context piece that the plateau hides, so the way seems to stop at (1383, 780).
-- The style guide says both that the shore is outlined and that open sea has no edge. I drew the shore as the edge of the floor, with no line.
-
-## Checks
-
-All five exits can be reached. The islands `reach` lists are the unreached shores, the islets and small pieces of context or headland.
+- The shore is drawn where the sand ends, 9 to 12 px past the walkable floor. The water data starts nearer the land.
+- The shore has a line across the open beaches, as the style guide asks. The game map only fades there.
+- The floor past the exits to Bibiki Bay and the Labyrinth of Onzozo hardly shows: compose gives it no thin sides there.
+- The short bank lines on the plain are very small marks. They are true, but may read as specks.

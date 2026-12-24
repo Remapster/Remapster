@@ -1,16 +1,11 @@
-# Review r1, Buburimu Peninsula (118/0)
+# Review r0, map 118/0
 
-All 41 cells were looked at, and the whole map once. F001, F003, F004, F005, F006 and F007 are fixed. No new finding. F002, F008 and F009 stay open: low, for compose, so for the editors.
+All 50 cells looked at. Two findings, both low: one for the cartographer (wall-2 stops short of the cave mouth, F-6), one for the decorator (Bibiki Bay and Khoonta Dunes run together, G-10).
 
-## Unsure
+What I am unsure of:
 
-- **Short bank lines.** They now stand exactly where people are stopped, as I asked in F005. At full view the 7 to 10 px ones (wall-23 to wall-27, ledge-t83849, ledge-tde5c1) look like loose specks rather than a bank, and the game map has none of them. The guide asks for a line at every drop people cannot walk up and also for no small bits, so I left it. The editors may prefer the whole bank or none of it.
-- **Bibiki Bay.** The label now stands about 140 px south of where the game map prints it, with a leader of 304 px over the sea. It leads to the right place, which I put first.
-- **Small rocks.** As in r0: some 100 holes of 12 to 70 square yalms in the walkable floor have no line, and most of the 1307 drops the drops check lists beside walked floor look like these or the feet of the cliffs. I did not go through them one by one.
-- **Lighthouse.** The peak is drawn from a blurred spot of the game map, so its exact outline is a guess.
-
-## Checks
-
-- lint: the 24 loose ends are the bank lines and the open end of the road to Mhaura.
-- reach: all five exits are reached; the 13 islands are the same as in r0. Compared with the lines of the finished picture, no reached floor of the land is cut off.
-- doors: the map has none. labels, leaders and decor-check: all clear.
+- **Bibiki Bay on the sea.** The style guide keeps names off water that they do not name. I accepted it, as the land beside the way is too narrow for the type and the leader is clear. An editor may see it otherwise.
+- **Short bank lines** (J-7, J-8, H-7, H-8, E-9, F-6). They stand only where the walkable floor is broken. That is right by the data, but at full view the smallest look like stray marks. I raised none.
+- **Drops without a line.** The tool lists 1006 beside walked floor. I looked at the ground as a whole and measured the holes in the walkable floor: every hole of 48 square yalms or more has its line; those of 37 or less, mostly small rocks and bumps, have none. I did not look at each drop.
+- **The ridge west of the hollow** (E-9). The game map draws a short ridge, this map one peak. I took it as enough.
+- The south coast below y 1429 comes from the game map alone; the data has no land there to check it by.
