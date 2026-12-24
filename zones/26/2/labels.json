@@ -1,0 +1,185 @@
+{
+ "units": "px",
+ "labels": [
+  {
+   "id": "exit.zone_line:z0q0",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     1120,
+     648
+    ]
+   },
+   "arrow": {
+    "angle": 0,
+    "gap": 92,
+    "length": 84
+   },
+   "label": {
+    "text": "Lufaise Meadows",
+    "offset": [
+     240,
+     30
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 24
+   },
+   "style": "label.exit.field",
+   "note": "exits: z0q0 and z0q2 share it; gamemap: printed at (1470, 710) in two lines; one line here, so that no grid line runs through it"
+  },
+  {
+   "id": "exit.zone_line:z0q4",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     933,
+     634
+    ]
+   },
+   "arrow": {
+    "angle": 180,
+    "gap": 84,
+    "length": 84
+   },
+   "label": {
+    "text": "Misareaux Coast",
+    "offset": [
+     -243,
+     44
+    ],
+    "align": "right",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 25
+   },
+   "style": "label.exit.field",
+   "note": "exits: z0q4 and z0q6 share it; gamemap: printed at (570, 710) in two lines; one line here, so that no grid line runs through it"
+  },
+  {
+   "id": "place.breakaway-bridge",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1088,
+     1152
+    ]
+   },
+   "label": {
+    "text": "Breakaway\nBridge",
+    "offset": [
+     222,
+     -128
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      116,
+      -116
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (1415, 1040)"
+  },
+  {
+   "id": "place.altar-of-the-dawn",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1088,
+     1265
+    ]
+   },
+   "label": {
+    "text": "Altar of the Dawn",
+    "offset": [
+     212,
+     115
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [
+     [
+      115,
+      115
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (1490, 1380)"
+  },
+  {
+   "id": "exit.zone_line:z0q2",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     1140,
+     793
+    ]
+   },
+   "arrow": {
+    "angle": 0,
+    "gap": 102,
+    "length": 84
+   },
+   "label": {
+    "text": "",
+    "offset": [
+     230,
+     0
+    ],
+    "align": "left",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 24
+   },
+   "style": "label.exit.field",
+   "note": "exits: the second arrow of z0q0"
+  },
+  {
+   "id": "exit.zone_line:z0q6",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     962,
+     793
+    ]
+   },
+   "arrow": {
+    "angle": 180,
+    "gap": 90,
+    "length": 84
+   },
+   "label": {
+    "text": "",
+    "offset": [
+     -230,
+     0
+    ],
+    "align": "right",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 25
+   },
+   "style": "label.exit.field",
+   "note": "exits: the second arrow of z0q4"
+  }
+ ]
+}

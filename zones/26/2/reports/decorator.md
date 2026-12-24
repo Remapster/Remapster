@@ -1,0 +1,16 @@
+# Decorator, map 26/2, r0
+
+There were no remarks and no findings.
+
+## Drawn
+- Water: the channel and pool of the fishing cave, between the bank lines, with both plank bridges clear, and on into the east tunnel.
+- Altar of the Dawn: two low walls, three step lines, and the altar table in the niche.
+- The small boulder in the north caves at (1068, 801), which the game map draws and the floorplan does not have.
+- Labels: Breakaway Bridge and Altar of the Dawn, each with a leader as on the game map; Misareaux Coast and Lufaise Meadows, each one name with two arrows.
+
+## Unsure
+- The second arrow of each exit is a label entry with an empty text. It composes well here; whether the finished map's links take it is not checked.
+- The leader of Breakaway Bridge crosses both ring walls, as on the game map. `svgq.py leaders` reports it.
+- The exit names are on one line, not two as printed, so that no grid line runs through them.
+- The west tunnel has no water, though the game map tints it faintly: the data has dry floor there.
+- Door steps and shop furniture are left out.
