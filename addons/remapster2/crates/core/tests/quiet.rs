@@ -96,6 +96,25 @@ fn nor_does_one_of_the_full_map() {
     assert!(quiet(&mut g, (0..400).map(dragged)) > 200, "the exits move with the map");
 }
 
+/// The settings and the edit mode, with the mouse going over them, in both looks and with everything on the minimap.
+#[test]
+fn nor_does_one_with_the_settings_or_the_edit_mode() {
+    use rm_core::state::{Time, Weather};
+    for look in [SKIN, CHALK] {
+        let mut g = Game::new(&look.replace("show = false", "show = true").replace("fades = false", "fades = true"));
+        let still = Snapshot { time: Time::new(754, 6, 5), weather: Weather::new(7), ..snapshot(1, 40.0, 30.0, 0.0) };
+        g.settle(&still);
+        let over = move |i: usize| Snapshot {
+            mouse: Some([1500.0 + (i % 20) as f32 * 20.0, (i % 100) as f32 * 10.0]),
+            ..still
+        };
+        for open in [Action::Nothing, Action::Settings, Action::Edit] {
+            g.core.act(open);
+            quiet(&mut g, (0..300).map(over));
+        }
+    }
+}
+
 /// With a new list of 200 characters five times a second, who all walk, and some of them to another floor.
 #[test]
 fn nor_does_a_crowd() {

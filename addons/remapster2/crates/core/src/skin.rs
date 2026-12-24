@@ -51,8 +51,8 @@ macro_rules! named {
 
 named! {
     /// A colour of the skin. The pictures take it by its name: `fill-ink`, `stroke-ink`.
-    Tint, 24:
-    Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", Panel "panel", Cream "cream",
+    Tint, 25:
+    Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", Panel "panel", Cream "cream",
     Party "party", Alliance "alliance", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched",
     Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark",
 }
@@ -304,9 +304,9 @@ impl Skin {
     }
 
     /// SVG attributes for a text of the interface.
-    pub fn style(&self, weight: f32) -> String {
+    pub fn style(&self, weight: f32, colour: Tint) -> String {
         let font = crate::paint::escaped(&self.text.font);
-        format!(r#"class="fill-text" font-family="{font}" font-weight="{}""#, weight.round())
+        format!(r#"class="fill-{}" font-family="{font}" font-weight="{}""#, colour.name(), weight.round())
     }
 }
 

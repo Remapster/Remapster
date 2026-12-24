@@ -4,7 +4,7 @@ use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
     layout::even,
     paint::{Paint, quad},
-    skin::{Skin, Word},
+    skin::{Skin, Tint, Word},
     state::{Cell, Layer, Time, Weather},
     view::View,
     work::{Art, Place},
@@ -176,7 +176,7 @@ impl Icon {
         (Self::Menu, "menu", |s| s.menu.corners),
         (Self::MenuRow, "menu-row", |s| s.menu.row_corners),
         (Self::Check, "check", |s| s.menu.icons),
-        (Self::RowCentre, "centre", |s| s.menu.icons),
+        (Self::RowCentre, "centre-here", |s| s.menu.icons),
         (Self::RowCopy, "copy", |s| s.menu.icons),
         (Self::RowOpen, "open-map", |s| s.menu.icons),
         (Self::RowDetails, "details", |s| s.menu.icons),
@@ -271,7 +271,7 @@ pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
     let numbered = DAYS.iter().chain(&MOONS).map(|name| icon(name, in_pill));
     let weathers = WEATHERS.iter().map(|(name, _)| icon(name, px(skin.sizes.weather)));
 
-    let [normal, strong] = [sizes.weight, sizes.strong].map(|weight| skin.style(weight));
+    let (normal, strong) = (skin.style(sizes.weight, Tint::Text), skin.style(sizes.strong, Tint::OnInk));
     let text = |text: String, size: f32, style: &String| Art::Text {
         text,
         size: (size * scale).max(1.0),

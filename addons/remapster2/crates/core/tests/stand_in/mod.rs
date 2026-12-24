@@ -10,6 +10,12 @@ pub const SKIN: &str = concat!(
     "\n# skin.toml\n",
     include_str!("../../../../data/skins/paper/skin.toml")
 );
+/// The other look, which is as far from ours as it gets.
+pub const CHALK: &str = concat!(
+    include_str!("../../../../tests/looks/layouts/corners.toml"),
+    "\n# skin.toml\n",
+    include_str!("../../../../tests/looks/skins/chalk/skin.toml")
+);
 pub const SCREEN: [u32; 2] = [1920, 1080];
 
 /// Something in a corner, a tiny floor near the middle, and one that is all of the sheet.
@@ -62,7 +68,7 @@ fn data(map: MapId) -> MapData {
 /// What the tile thread reads at the start. `text`: as `SKIN`.
 pub fn files(text: &str) -> Done {
     let (layout, look) = text.split_once("\n# skin.toml\n").unwrap();
-    let (mut places, mut skin) = (Places::default(), Skin::default());
+    let (mut places, mut skin) = (Places::standard(), Skin::paper());
     assert_eq!((places.read(layout).0, skin.read(look).0), (vec![], vec![]));
     let one = |name| -> Arc<[Name]> { [Name::new(name)].into() };
     Done::Files(Box::new(Files {

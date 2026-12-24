@@ -25,6 +25,19 @@ impl Here {
         here
     }
 
+    /// The look for tests, beside ours.
+    fn with_chalk(name: &str) -> Self {
+        let here = Self::new(name);
+        for folder in ["skins/chalk", "skins/chalk/icons", "layouts"] {
+            let from = PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/looks")).join(folder);
+            fs::create_dir_all(here.0.join("data").join(folder)).unwrap();
+            for file in fs::read_dir(from).unwrap().flatten().filter(|f| f.path().is_file()) {
+                fs::copy(file.path(), here.0.join("data").join(folder).join(file.file_name())).unwrap();
+            }
+        }
+        here
+    }
+
     fn start(&self) -> Run {
         let folder = |name| self.0.join(name);
         let mut worker =
@@ -306,6 +319,33 @@ fn settings_are_written_merged_and_reset() {
     assert!(here.read(OWN).unwrap().contains("222"));
     run.worker.finish(&run.wanted);
     assert!(here.read(OWN).unwrap().contains("333"));
+}
+
+/// Everything on the screen comes from files: with others nothing is left of ours.
+#[test]
+fn another_look_is_made_only_of_files() {
+    let here = Here::with_chalk("chalk");
+    here.write(OWN, "skin = \"chalk\"\nlayout = \"corners\"\n");
+    let mut run = here.start();
+    let (_, said) = run.go();
+    assert_eq!(said, [""; 0]);
+    let (chalk, paper) = (run.now().skin.css(), rm_core::skin::Skin::paper().css());
+    assert_eq!(run.now().names, [Name::new("chalk"), Name::new("corners")]);
+    assert_ne!(chalk, paper);
+    // Every picture that the core asks for is there, in both skins.
+    for name in ["chalk", "paper"] {
+        run.keep(0, |k| k.own.skin = Some(Name::new(name)));
+        run.go();
+        let mut core = rm_core::Core::new();
+        core.done(Done::Files(Box::new((*run.now()).clone())));
+        let now = rm_core::state::Snapshot { visible: true, ..Default::default() };
+        core.frame(0.0, [1920, 1080], &now, &mut Default::default());
+        run.wanted.art = core.wanted().unwrap().art;
+        assert!(run.wanted.art.items.len() > 200);
+        run.wanted.art =
+            Arc::new(rm_core::work::ArtRequest { version: name.len() as u32, ..(*run.wanted.art).clone() });
+        assert_eq!(run.go().1, [""; 0]);
+    }
 }
 
 /// Names that Windows keeps for itself in every folder.

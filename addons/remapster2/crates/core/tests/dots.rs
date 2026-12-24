@@ -17,11 +17,19 @@ struct Player {
 }
 
 impl Player {
-    /// North is up, and all layers are on.
     fn new(full: bool) -> Self {
-        let skin = SKIN
+        Self::with(SKIN, full)
+    }
+
+    /// North is up, and all layers are on.
+    fn with(look: &str, full: bool) -> Self {
+        let skin = look
             .replace("turns = true", "turns = false")
-            .replace(r#""monsters", "party"]"#, r#""monsters", "players", "party"]"#);
+            .replace(r#""monsters", "party"]"#, r#""monsters", "players", "party"]"#)
+            .replace(
+                r#"minimap = ["travel", "players", "party"]"#,
+                r#"minimap = ["npcs", "monsters", "players", "party"]"#,
+            );
         let mut g = Game::new(&skin);
         let now = snapshot(1, 0.0, 0.0, 0.0);
         g.settle(&now);
@@ -135,12 +143,12 @@ fn nobody_from_another_floor_shows_in_any_view() {
 }
 
 /// The same game twice, once with watched names. Everything that the player can see or click is the same but for the ring around
-/// dots that show in both.
+/// dots that show in both, in every look.
 #[test]
 fn a_watched_name_changes_only_the_look_of_a_dot_that_shows() {
     let mut seed = 7;
-    for full in [false, true] {
-        let [mut plain, mut watching] = [Player::new(full), Player::new(full)];
+    for (look, full) in [(SKIN, false), (SKIN, true), (CHALK, false), (CHALK, true)] {
+        let [mut plain, mut watching] = [Player::with(look, full), Player::with(look, full)];
         for name in ["name1", "NAME2", "Name5", "Nobody"] {
             watching.g.core.act(Action::Watch(Name::new(name), true));
         }
@@ -261,6 +269,14 @@ fn only_the_party_and_the_target_are_marked_on_the_rim() {
     p.g.core.act(Action::ToggleLayer(ViewKind::Minimap, Layer::Party));
     p.frames(1);
     assert!(p.names().is_empty());
+
+    // The same on a square map: a watched name has no mark there either.
+    let mut p = Player::with(CHALK, false);
+    (0..8).for_each(|_| p.g.core.act(Action::ZoomIn));
+    p.frames(60);
+    (0..9).for_each(|i| p.g.core.act(Action::Watch(who[i].name, true)));
+    p.know(&who);
+    assert_eq!(p.names(), ["edge"; 3]);
 }
 
 #[test]

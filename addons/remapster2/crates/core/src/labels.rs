@@ -12,7 +12,7 @@ use crate::{
     pack::{self, Index, MapData},
     paint::{Paint, escaped, quad},
     read::Colour,
-    skin::{NameSizes, Skin, Word},
+    skin::{NameSizes, Skin, Tint, Word},
     state::{Action, Layer, Layers},
     view::View,
     work::{Art, ArtRequest, MapId, Place},
@@ -206,7 +206,7 @@ impl Labels {
         let mut new = Self {
             scale,
             look: Look { sizes, pad: skin.names.pad, tip: skin.text.size.icons },
-            tips: skin.style(skin.text.size.weight),
+            tips: skin.style(skin.text.size.weight, Tint::Text),
             font: Some(&skin.names.font).filter(|f| !f.is_empty()).map(|f| escaped(f)),
             opening,
             art: art.collect(),
@@ -312,7 +312,7 @@ impl Labels {
                 self.art.len() - 1
             };
             let (text, glow) = if exit.is_some() {
-                (text(format!("class=\"fill-text\"{font}")), None)
+                (text(format!("class=\"fill-on-ink\"{font}")), None)
             } else {
                 let opacity = label.style.get("fill-opacity").and_then(|v| v.parse().ok()).unwrap_or(1.0_f32);
                 let opacity = (opacity * label.opacity).clamp(FAINTEST, 1.0);

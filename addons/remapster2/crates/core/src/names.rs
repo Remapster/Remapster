@@ -5,7 +5,7 @@ use crate::{
     labels::Labels,
     pack::{Index, MapData},
     sheet::{Pictures, Sheet, faint},
-    skin::{Skin, Word},
+    skin::{Skin, Tint, Word},
     work::{Art, ArtRequest, MapId, Place},
 };
 use std::sync::Arc;
@@ -77,7 +77,7 @@ impl Names {
             }
         };
         (self.subject, self.labelled, self.waiting) = (Some(subject), data.is_some(), None);
-        let (sizes, style) = (&skin.text.size, skin.style(skin.text.size.weight));
+        let (sizes, style) = (&skin.text.size, skin.style(skin.text.size.weight, Tint::Text));
         let text = |text: String, size: f32| Art::Text { text, size: (size * scale).max(1.0), style: style.clone() };
         let name =
             index.names.get(&subject.0).cloned().unwrap_or_else(|| format!("{} {}", skin.word(Word::Zone), subject.0));
