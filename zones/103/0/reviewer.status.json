@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -134,7 +134,23 @@
    "new_remarks": [
     "decorator:selbina-label"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-23",
+     "reviewed": {
+      "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
+      "drawing.svg": "9c39bf26f218af595ac9bc12e241570c5b0aecce",
+      "labels.json": "f23321952804939266756c61b453bdafb9adca37",
+      "map.svg": "585bd1e0d8efe58bfc92349a3482e22bacf29f87"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:selbina-label": "dd3ba88355a6"
+     }
+    }
+   ],
    "redo": [
     "decorator",
     "compose"
@@ -142,7 +158,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-23",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:selbina-label"
+    ],
+    "remarks": {
+     "decorator:selbina-label": "dd3ba88355a6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+      "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+      "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+     },
+     "cartographer": {
+      "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+      "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+      "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+      "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+      "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+     },
+     "decorator": {
+      "decorator.feedback.json": "a3d736f55dad7edec4cdc0e1ad56f207f5f111cf",
+      "drawing.svg": "9c39bf26f218af595ac9bc12e241570c5b0aecce",
+      "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+      "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+      "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+      "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+      "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -170,6 +219,16 @@
    "by": "Bev",
    "at": "2026-12-23",
    "what": "loop 2 started: the Selbina label was moved after the last review; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-23",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
