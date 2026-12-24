@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-23",
+   "what": "extract cover passed (field 0.998, land 0.995; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "Both trims show the same single floor (level 0). field is the one to draw floor and walls from: everything over 3 yalm above the floor is gone, so the edges of the plateaus are whole. land has nothing removed: use it for what stands on the land, the ledges on the plateaus, the great wall and the conduits. It is not a second storey. Its two extra wall lines, north of the pit and at (205, 213), lie along edges field also shows.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "plateaus-removed",
+   "text": "The plateaus between the ways, which the game map draws, are blank in field and stand in land. Nobody reaches their tops (30 to 65 yalm, the fields about 20). They were cut because their overhanging rims break the wall lines along their feet. The inner lines the game map draws on them, as at (229, 232), are ledges to be seen in land.",
+   "applies_to": {
+    "box": [
+     184,
+     156,
+     312,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "great-wall",
+   "text": "The long pale wall in front of Delkfutt's Tower is cut down to its foot in field: the scalloped edge at x 201 to 203 and the round holes at (206, 186) and (206, 198), which are its two buttresses. In 3D it is unbroken from north to south but for one doorway at (203, 192), the way to the tower. The game map draws it as a white shape; land shows it whole.",
+   "applies_to": {
+    "box": [
+     199,
+     168,
+     213,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "tower-kept",
+   "text": "Delkfutt's Tower is kept in both trims. Seen from above it is round. It hides about 6 square map units of floor at the end of its entrance, at (193, 192), so the way in runs on under its edge. It also hides the last tip of the west cave's side tunnel at (172, 188).",
+   "applies_to": {
+    "box": [
+     171,
+     181,
+     200,
+     203
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "caves",
+   "text": "The caves in the north-west and the south-east have their roofs cut off in field. The game map does not draw the north-west ones and shows only the mouths and the conduit in the south-east. The data ends both the arm at (188, 148) and the arm at (172, 188) without an exit in the brief: dead ends, as far as I can tell.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "conduits",
+   "text": "The pale tubes are conduits lying over or beside the floor, not walls of a room: across the field from (209, 201) to (240, 216), from (269, 236) to (289, 253), down the coast at (283, 288), and through the caves. In the south cave they give wall lines inside the floor at about (290, 330) and (294, 296). The coast conduit is broken into pieces in field and whole in land.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "pit",
+   "text": "The dark hole at (252, 236) is a pit about 15 yalm deep with a bottom nobody reaches. The game map fills it with the colour of the sea; the data has no water there.",
+   "applies_to": {
+    "box": [
+     247,
+     231,
+     258,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  },
+  {
+   "id": "terrain-ends",
+   "text": "The straight and stepped edges of the ground, the blank squares in the plateaus and the square tiles round the sea stacks are where the data ends, not shores. The stack at (268, 300) shows whole only in land. The large land west and east on the game map has no geometry.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-23"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-23",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071"
+   }
+  }
+ ]
+}

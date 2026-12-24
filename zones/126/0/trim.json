@@ -1,0 +1,53 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "every floor people walk on: the snow fields, the ways between the plateaus and the three caves, one floor without storeys",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the caves, the great wall and the roof of the way to Delkfutt's Tower; also the plateaus, whose overhanging rims break the wall lines when they stay"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:308",
+      "0:309",
+      "0:310",
+      "0:311"
+     ],
+     "why": "Delkfutt's Tower, which the game map draws; it hides only the last steps of its entrance"
+    }
+   ]
+  },
+  {
+   "name": "land",
+   "why": "the same fields with everything standing: the plateaus and their ledges, the great wall, the tower and the conduits, as the game map draws them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      216,
+      192,
+      288,
+      256
+     ]
+    }
+   ],
+   "ops": [],
+   "tracing": {
+    "shortest_line_yalm": 40,
+    "city_shortest_line_yalm": 8
+   }
+  }
+ ]
+}
