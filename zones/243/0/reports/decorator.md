@@ -1,6 +1,12 @@
-# Decorator, map 243/0, round r0
+# Decorator, map 243/0, rounds r0 and r1
 
-No findings and no feedback this round. No water shows on this map.
+**Round r1**
+- F013, fixed: the San d'Oria dot stands well inside room 433, at (930, 1184), and the Bastok leader crosses the outline of room 431 once, clear of its notch. The labels did not move.
+- The new drawing has the sunk rooms dashed and the arc and oval as curves. The decor still fits it and is unchanged.
+
+**Round r0**
+
+No findings and no feedback in that round. No water shows on this map.
 
 **Drawn**
 - Gold (R-06): the palace in three parts, the two side rooms of the hall, the auction house's counter building, the south part of the lifts.
