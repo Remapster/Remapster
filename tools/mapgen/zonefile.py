@@ -147,6 +147,21 @@ def told(key, repo='.', say=None):
     return got
 
 
+def no_such(key, repo='.'):
+    """Why there is no such map, in a sentence with the ones there are, or None: a run of 85/0 went through setup for a map
+    the game does not have (2026-12-23). A map with a folder of its own counts, whatever zone.json says."""
+    zone, mid = resolve(key, repo)
+    if os.path.isdir(os.path.join(repo, 'zones', str(zone), str(mid))):
+        return None
+    doc = load(zone, repo)
+    if doc is None:
+        return None if os.path.isdir(os.path.join(repo, 'zones', str(zone))) else \
+            f'There is no zone {zone}: {path(zone, repo)} does not exist.'
+    if any(m['id'] == mid for m in doc['maps']):
+        return None
+    return f'There is no map {zone}/{mid}. Zone {zone} has {_list(zone, doc["maps"]) or "no map"}.'
+
+
 def lone_zero(argv):
     """The words of a command without the 0 after a map key: `151/1 0` is 151/1. Roles add the 0 of `246 0`, a zone with
     one map. No zone has the number 0."""
