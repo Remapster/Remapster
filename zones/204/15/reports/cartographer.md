@@ -1,6 +1,10 @@
-# Fei'Yin, map 204/15: the cartographer's report, round r0
+# Fei'Yin, map 204/15: the cartographer's report, round r1
 
-There were no remarks and no findings.
+## This round
+- F001, fixed: the floor in the three basins is gone, so that the water shows. Walls and ledges are unchanged.
+- F002, not fixed: the stairs still have one flat tone. The highest height is now set to 30, the lowest value allowed, with no visible effect. compose tones all floor that no wall parts as one area. It needs a change in compose, or a decision by the editors.
+
+There are no remarks.
 
 ## What I drew
 - One level, all built walls. The toothed traced lines became straight corridors 16 px wide with 45-degree corners, round chambers, and a great hall with its round bays.
@@ -19,5 +23,6 @@ There were no remarks and no findings.
 
 ## Unsure
 - Whether the cracked wall at (864,1056) can be passed in play.
+- How to give the stairs a tone that climbs (F002).
 - Whether players can get into the basins at all.
 - Whether the way past the exit should be dashed: compose judged it covered, I set it solid like the game map.

@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "basins",
-   "text": "Three low basins (floor -3.8 yalm, about 3 yalm under the chamber) with a small water surface each; the game map draws them green. A ledge closes each at its chamber: people cannot walk back up, so reach calls each an island. The water is the decorator's. The far end, a grating, is drawn blunt; at the rim the data's basin reaches up to 4 px further into the chamber than the ledge, which lies on the chamber's round wall.",
+   "text": "Three low basins (floor -3.8 yalm, about 3 yalm under the chamber) with a small water surface each; the game map draws them green. A ledge closes each at its chamber: people cannot walk back up. The water is the decorator's. The far end, a grating, is drawn blunt; at the rim the data's basin reaches up to 4 px further into the chamber than the ledge, which lies on the chamber's round wall. No floor is drawn in it, so that the decorator's water shows.",
    "applies_to": {
     "box": [
      720,
@@ -33,7 +50,6 @@
      692
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -44,7 +60,7 @@
   },
   {
    "id": "basin-ne",
-   "text": "As the basin at the northwest chamber. It belongs to the great hall. The floor data joins its far end to the round chamber northeast of it; the surveyor saw a closed wall there, so about 6 px of land stay between them on purpose.",
+   "text": "As the basin at the northwest chamber. It belongs to the great hall. The floor data joins its far end to the round chamber northeast of it; the surveyor saw a closed wall there, so about 6 px of land stay between them on purpose. No floor is drawn in it, so that the decorator's water shows.",
    "applies_to": {
     "box": [
      1036,
@@ -53,7 +69,6 @@
      692
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -64,7 +79,7 @@
   },
   {
    "id": "basin-se",
-   "text": "As the basin at the northwest chamber: a low basin with water behind a ledge, reached by no walk.",
+   "text": "As the basin at the northwest chamber: a low basin with water behind a ledge, reached by no walk. No floor is drawn in it, so that the decorator's water shows.",
    "applies_to": {
     "box": [
      1036,
@@ -73,7 +88,6 @@
      1073
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -175,6 +189,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-24"
+  },
+  {
+   "id": "stairs-tone",
+   "text": "Both stairs still have the flat tone of the main floor (F002). compose gives one tone to all floor that no wall parts, and the stairs open into the corridors. The highest height is set to 30, the lowest value mg tone uses here; it changes nothing visible. In trials the stairs got lighter only with a false wall across the foot, or with their floor on floor-L1, which the brief rules out. A visible change needs compose to treat a long climb as an area of its own.",
+   "applies_to": {
+    "box": [
+     592,
+     848,
+     960,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
   }
  ],
  "pending": [
@@ -191,6 +223,21 @@
    },
    "outputs": {
     "drawing.svg": "8c80b534a7de378e9ebdb9346381192e7a96728c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   },
+   "outputs": {
+    "drawing.svg": "b77244031ed51bc4c987cfad5efe401d8fff9f84"
    }
   }
  ]

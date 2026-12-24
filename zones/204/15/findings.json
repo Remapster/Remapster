@@ -70,6 +70,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Took away floor-2, floor-3 and floor-4. The walls and ledges of the three basins are as they were. My preview has no water in it, so I saw the basins empty, not green.",
+     "changed": [
+      "floor-2",
+      "floor-3",
+      "floor-4"
+     ]
     }
    ]
   },
@@ -102,6 +114,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "question",
+     "text": "Not fixed: the stairs still show no change of tone. I set main floor 0 and highest 30 (mg tone raises anything lower to 30), and the colour stayed #f1daa4 from foot to passage. compose gives one tone to all floor that no wall parts, and the stairs open into the corridors. Cutting the stairs into floor pieces of their own changed nothing either. In trials they got lighter, by one faint step (#f3e0b2), only with a wall across the foot, which would shut the way, or on floor-L1, where only the west stairs and none of the measured points of the south stairs changed, and which the brief rules out. I kept neither. Can compose treat a long climb as an area of its own (H-02), or do the editors want the stairs on floor-L1?"
     }
    ]
   }
