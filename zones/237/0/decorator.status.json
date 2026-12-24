@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "12765cc31b36ed2174ee95f26252d23241d02f26",
+    "edges.geojson": "7371bf453138ee5412219adaa6471658f3730665",
+    "features.geojson": "dde3f6e4fae3995c569884f6206dc094724f1169",
+    "frame.json": "8655809118c3ac28af861026d6035e8a0e7809a7",
+    "trim.json": "f85f388475ce055ad588d774577a626237ac376b",
+    "walkable.geojson": "7263261e5ea0b5a5eb1744247de72903d131b5dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -130,6 +148,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "id": "cannonry-size",
+   "text": "The Cannonries are circles of 31 px radius, 2 px more than F001 asks, because the bends of the walls beside them lie up to 30.4 px from the centres.",
+   "applies_to": {
+    "box": [
+     1420,
+     877,
+     1488,
+     1175
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
   }
  ],
  "pending": [
@@ -148,6 +184,23 @@
    "outputs": {
     "decor.svg": "96822c1f52e63af273f7add9ed9d493756bf2a54",
     "labels.json": "5d536a3620539ea33aff3f110749f75584b2ad0a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "12765cc31b36ed2174ee95f26252d23241d02f26",
+    "edges.geojson": "7371bf453138ee5412219adaa6471658f3730665",
+    "features.geojson": "dde3f6e4fae3995c569884f6206dc094724f1169",
+    "frame.json": "8655809118c3ac28af861026d6035e8a0e7809a7",
+    "trim.json": "f85f388475ce055ad588d774577a626237ac376b",
+    "walkable.geojson": "7263261e5ea0b5a5eb1744247de72903d131b5dd"
+   },
+   "outputs": {
+    "decor.svg": "d718dc7644d31fa97d516bc7d9bf963f2cdf0c5b",
+    "labels.json": "9764bf3ab41c97d6639a6c2e13b394d39f453959"
    }
   }
  ]
