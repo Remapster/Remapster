@@ -902,6 +902,23 @@ class ComposeTests(unittest.TestCase):
             self.assertAlmostEqual(sum(got.values()), 184, delta=0.1)            # nothing is lost
         self.assertEqual(list(got), ['rm-m-room'])
 
+    def test_a_gold_building_hides_its_room_and_stairs(self):
+        """R-06: the room more than half under gold is left out, one beside it or under a paper shape or a fill with no outline
+        stays. The gold lies over floor, walls, rooms and stairs."""
+        rooms = ('<g id="interiors"><path id="inn" class="rm-m-room" d="M50,60 L40,60 L40,30 L90,30 L90,60 L60,60"/>'
+                 '<path id="shop" class="rm-m-room" d="M110,60 L100,60 L100,30 L150,30 L150,60 L120,60"/></g>')
+        for cls, left in (('rm-f-building rm-m-building', ['shop']), ('rm-f-paper rm-m-building', ['inn', 'shop']), ('rm-f-building', ['inn', 'shop'])):
+            deco = (f'<g id="landmarks"><path id="gold" class="{cls}" d="M38,33 L110,33 L110,62 L38,62 Z"/></g>'
+                    '<g id="stairs"><path id="tread" class="rm-m-stair" d="M50,40 L50,50"/></g>')
+            b = self.repo.bundle(PLAIN.replace('<g id="walls">', rooms + '<g id="walls">'), {0: street(lambda x, y: x * 0)},
+                                 decor('', POND).replace('<g id="decorations"/>', deco))
+            root = parse(compose.build(b, self.repo.root))
+            self.assertEqual([e.get('id') for e in by_id(root, 'walls.gen.interiors') if '.joint' not in e.get('id')], left)
+            order = [e.get('id') for e in root.iter() if isinstance(e.tag, str)]
+            for under in ('terrain.gen', 'walls.gen', 'steps.gen'):
+                self.assertLess(order.index(under), order.index('gold'))
+            self.assertEqual(b.read_json('compose', 'compose.json')['rooms_under_gold'], ['inn'] * (len(left) == 1))
+
     def test_paper_shines_through_round_symbols(self):
         """L-06: a mask of half strength on floor, water, tones and fills, on no line."""
         deco = ('<g id="decorations"><use id="oak" href="#rm-tree" x="100" y="60" width="11" height="13"/>'
