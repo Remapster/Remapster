@@ -9,7 +9,7 @@ root's runs/ and cache/. The id is the number the game itself gives the map and 
   and say which it is.
 
     {"format": "remapster-zone/1", "zone": 9, "name": "Pso'Xja", "type": "dungeon", "wade": false,
-     "maps": [{"id": 1, "name": null, "remapster": 1, "image": "9_1.png", "linked_by": "zone file id"}, ...],
+     "maps": [{"id": 1, "level": 3, "name": null, "remapster": 1, "image": "9_1.png", "linked_by": "zone file id"}, ...],
      "remapster_only": [{"remapster": 2, "image": "9_2.png"}, ...]}
 
 Where each field comes from (`mapgen zones` writes them again; it keeps what the editors wrote):
@@ -24,8 +24,8 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what the
 - `same_as`, `part_of`, `empty`: an editor's marks. `"same_as": "275/3"`: identical, drawn once, there. `"part_of": "50/0"`:
   drawn as part of that map. `"empty": true`: the game has the map, but no geometry of it. A marked map is not one to draw,
   so `50` is 50/0; naming it whole (`50/1`) still works;
-- `levels`: an editor's, only where the heights of the zone's maps do not settle it or say it wrong (levels.py): the maps of
-  each storey, the lowest first, `[[15], [1, 5, 6], [2]]`;
+- `level`: which storey of the zone the map lies on, 0 the lowest, worked out from its height maps (levels.py).
+  `"level_by_hand": true` beside it: an editor set it (`mapgen levels 9/2 --set 2`), and nothing changes it;
 - `type`, `look`, `wade`: an editor's (`mapgen zones 85 --type dungeon`), for the zone, and on a map that differs from it.
   `type` is one of TYPES, what the style guide goes by. A `battlefield` has a `look` too: the type whose look it takes.
   `wade`: whether its water can be walked through; `mapgen zones` writes it once for a new zone (`wades`). Only setup reads
@@ -51,6 +51,7 @@ BATTLEFIELD = 'battlefield'
 TYPES = (*LOOKS, BATTLEFIELD)
 DEFAULT = 'dungeon'                         # a zone nobody gave a type: said, never a stop
 STYLE = ('type', 'look', 'wade')            # an editor's, of a zone or a map
+LEVELS = ('level', 'level_by_hand')         # of a map (levels.py)
 UNMAPPED_CITIES = (242, 280)                # cities the game has no map of, so with no zone.json: Heavens Tower, Mog Garden
 GUIDE = '.claude/skills/remapster-style-guide'
 # the style guide's pages for all maps, and which of them a role works by; the reviewers have all
@@ -354,16 +355,22 @@ def build(zone, client, repo='.', file_ids=None):
     for r in records:
         n, how = by.get(r.map_id, (None, None))
         was = had.get(r.map_id, {})
-        maps.append({'id': r.map_id, 'name': was.get('name') or (title if len(records) == 1 else None), 'remapster': n,
-                     'image': entries[n - 1].get('bg') if n else None, 'linked_by': how,
+        maps.append({'id': r.map_id, **{k: was[k] for k in LEVELS if k in was},
+                     'name': was.get('name') or (title if len(records) == 1 else None), 'remapster': n, 'image': entries[n - 1].get('bg') if n else None, 'linked_by': how,
                      **{k: was[k] for k in MARKS if was.get(k)}, **{k: was[k] for k in STYLE if k in was}})
     maps += [m for i, m in sorted(had.items()) if i not in {r.map_id for r in records}]       # an editor's own (101, ...)
     used = {n for n, _ in by.values()}
     rest = [{'remapster': n, 'image': e.get('bg')} for n, e in enumerate(entries, 1) if n not in used]
     style = {k: old[k] for k in STYLE if k in old}
     style.setdefault('wade', wades(old.get('look') or old.get('type'), len(records)))
-    return {'format': FORMAT, 'zone': zone, 'name': title, **style, 'maps': maps, **({'levels': old['levels']} if old.get('levels') else {}),
-            **({'remapster_only': rest} if rest else {})}
+    return {'format': FORMAT, 'zone': zone, 'name': title, **style, 'maps': maps, **({'remapster_only': rest} if rest else {})}
+
+
+def with_level(m, level):
+    """A map's entry with this level (None: without one), right after its id, where the levels of a zone stand one below the other."""
+    mark = {'level_by_hand': True} if m.get('level_by_hand') else {}
+    rest = {k: v for k, v in m.items() if k not in ('id', *LEVELS)}
+    return {'id': m['id'], **({'level': level, **mark} if level is not None else {}), **rest}
 
 
 def text(doc):

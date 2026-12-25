@@ -1342,6 +1342,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `maps[].name` | the map's name, or null | the zone's when it has one map, else people |
 | `maps[].remapster`, `image` | its place, from 1, in `maps` of `addons/remapster/metadata/zones/<zone>.json`, and its picture in `addons/remapster/img/maps`; null without one | `addons/remapster/metadata/zones` |
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
+| `maps[].level` | the storey of the zone the map lies on, 0 the lowest (section 43) | computed from the height maps by `mg levels` and a title's step; an editor's where `"level_by_hand": true` stands beside it |
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
 | `remapster_only` | Remapster's maps the game has no map for | computed |
 
@@ -1714,21 +1715,26 @@ Added 2026-12-24. Akaden wants the title of the hand-drawn maps on the generated
 
 Then there is no title, and `title.json` says why. Of the 80 maps finished on 2026-12-24, 66 have it at the top middle and 14 at another place. Five of the 14 are smaller: 91/0, 110/0, 235/0 and 239/0 at 80 percent, 116/0 at 70.
 
-**`title.json`** has what the step found under `generated`: the texts, the levels, `place`, `at`, `align`, `size`, `box` (what the title covers) and `room` (the largest free box round it, for whoever changes the look). `by_hand` is the editors': `title`, `line`, `place`, `at`, `align`, `size`, `levels`, `level`, `hidden`. It goes first in the step and in compose, and the step never changes it. A place by hand is taken also over something, and the step says so. `level` counts from 0, the lowest. When the file has a mistake in it, the step says what it is, and compose warns and draws no title. It sends no role round again, since none can mend that file. The names that differ on the hand-drawn maps, such as Delkfutt's Tower, are for `by_hand`. The file is not `ornaments.json`, because that one is the map's whole list of exits for compose, setup and the sandboxes.
+**`title.json`** has what the step found under `generated`, and nothing but what the title is drawn by: `title`, `line`, `place`, `at`, `align`, `size`. `by_hand` is the editors': any of these and `hidden`. It goes first in the step and in compose, and the step never changes it. A place by hand is taken also over something, and the step says so. When the file has a mistake in it, the step says what it is, and compose warns and draws no title. It sends no role round again, since none can mend that file. The names that differ on the hand-drawn maps, such as Delkfutt's Tower, are for `by_hand`. The file is not `ornaments.json`, because that one is the map's whole list of exits for compose, setup and the sandboxes.
 
 **The scroll** is `assets/ornaments/title.svg`, in px of the 2048 px map, for Inkscape. Its ids are what compose goes by, and the file says what each is for. The left end is drawn as it is and mirrored for the right one. Only the middle is stretched, and it holds nothing but level lines, so every line keeps its width. The name is in Crimson Pro 400, thinner than the labels: of the weights 600, 500, 450 and 400 it comes nearest to the hand-drawn scrolls (Akaden, 2026-12-24). Its width is the sum of the font's own letter widths and the letter spacing. The middle is at least 180 px, so that "Norg" has a scroll too, and a name too long for the map gets none.
 
 **The map line** is there in zones with several maps to draw: "Map #1", by Remapster's number, and "Map #1 - First Floor" where the map has a name of its own in `zone.json`. A map without a number has no line.
 
-**The levels.** A level is a storey, not a map. `levels.propose` goes by the median height of each map's floor:
+**The levels.** A level is a storey, not a map, and 0 is the lowest. Each map has its `level` on its line in `zones/<zone>/zone.json`, so a person sees all maps of a zone side by side. That is the only place: `title.json` has no copy, and the step and compose read `zone.json`.
 
-- When no map lies over another, the zone has one level, whatever the heights, and no indicator. Maps that share less than 5% of their ground only meet at a stair.
-- Else maps up to 4 yalm apart in height share a level, and from 8 yalm on they are on two.
-- These settle nothing: a height in between, maps that rise by more than 4 yalm in small steps, two maps over each other at one height, a map that is the higher one on the whole but lies under the other, or a map without height maps. Then there is no indicator, and the step says why.
+To correct one: `mg levels 9/2 9/6 --set 2`, then `mg title` and `mg compose` for the maps it names. The command writes the number with `"level_by_hand": true`, which an editor can also type into the file. No tool changes a level with that mark. `mg levels 9/2 --auto` takes it off.
 
-`"levels": [[15], [1, 5, 6], [2], [3], [4]]` in `zone.json`, the lowest level first, goes before the proposal, and `mg zones` keeps it. `mg title --levels` prints the proposals with the heights.
+`mg levels [<zone> ...]` works all the others out from the median height of each map's floor and prints them with the heights, as a table. The title's step does the same for its zone, so nobody has to call it. It always gives its best guess (`levels.propose`):
 
-**A partly finished zone** has no indicator until every map to draw has its height maps, which setup makes. Its finished maps keep the title they have. After the last setup, `mg title <zone>` gives all its finished maps the indicator, and those maps are then out of date for compose (`made.INPUTS`).
+- When no map lies over another, all are on level 0, whatever the heights. Maps that share less than 5% of their ground only meet at a stair.
+- Else a map less than 6 yalm above the lowest one of a level (`NEAR`) is on that level too, and a higher one begins the next.
+- Round the levels set by hand: a map at the height of such a one gets its level, and the others are numbered to fit between them.
+- It prints the close calls, and holds nothing back for them: a height between 4 and 8 yalm, two maps over each other on one level, a map that is the higher one on the whole but lies under the other, an overlap near the 5%, a level with no map on it, and each number it changed.
+
+**A partly finished zone.** A map without height maps has no level, unless an editor set one. The floor indicator is there once every map to draw has a level, and in a zone with more levels than one.
+
+**When a level changes**, other maps of the zone may show an old column. compose writes what the title shows into `map.svg` (`<rm:mapgen level="1/5">`), and `levels.late` compares that with `zone.json`. `mg title`, `mg levels` and a run name the finished maps that need `mg title` and `mg compose`; `mg stale` and `ximap` say it of their map. It is no reason for a new run or review. A run commits `zone.json` with the map when nothing but levels changed in it.
 
 **Finished maps** get a title with `mg title <map>` (or `--finished`) and `mg compose <map>`, then `mg picture <map>`; commit `title.json`, `map.svg` and the picture. They are not out of date before that.
 

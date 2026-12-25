@@ -5,7 +5,8 @@ setup (the steps frame to brief in order), and regress (setup + check on the reg
 POC and survey numbers). `compose` builds map.svg from the cartographer's drawing.svg (SPEC 11) and skips maps with no
 drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `compose-addon <map>` makes the addon's
 SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`). `title <map or zone>` finds the title's place and writes
-title.json, which compose draws it by; a run does that itself (SPEC 43, `title -h`). `check` is a report for the
+title.json, which compose draws it by; a run does that itself (SPEC 43, `title -h`). `levels <zone>` writes the level of each
+map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `check` is a report for the
 editor, made only when asked for; nothing in a run waits on it. `texprobe <map>` runs the texture map
 probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and
 `agent-out <map>` takes its outputs into zones/ (the surveyor's once its cover check passes). `drawsheet <map> <name> [--against map.png ...]` writes the editor's local review sheet
@@ -223,11 +224,11 @@ def title_step(bundle):
     from . import title
     t0 = time.time()
     try:
-        line = title.build(bundle)
+        lines = title.step(bundle)
     except (SystemExit, Exception) as e:
-        line = f'title.json stays as it was, {type(e).__name__}: {e}'
-    bundle.log('title', t0, said=json.dumps(line, ensure_ascii=False))
-    return f'\n  title: {line}' if line else ''
+        lines = [f'title.json stays as it was, {type(e).__name__}: {e}']
+    bundle.log('title', t0, said=json.dumps('; '.join(lines), ensure_ascii=False))
+    return ''.join(f'\n  title: {line}' for line in lines)
 
 
 def findings_main(a, p):
@@ -334,6 +335,9 @@ def main(argv=None):
     if argv[:1] == ['title']:
         from . import title
         return title.main(argv[1:])
+    if argv[:1] == ['levels']:
+        from . import levels
+        return levels.main(argv[1:])
     if argv[:1] == ['tone']:
         from . import tone
         return tone.main(argv[1:])
@@ -531,13 +535,16 @@ def main(argv=None):
             bad += len(probs)
         return 1 if bad else 0
     if a.stage == 'stale':
-        from . import notes, review
+        from . import levels, notes, review
         if not a.maps:
             p.error('stale <map> ...: give at least one map key')
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'up to date'))
             print(f'{m}: setup: {notes.stale_data(Bundle(m))}')
+            late = levels.late(Bundle(m))
+            if late:
+                print(f'{m}: title: {levels.late_line(m, late)}')
             for line in zonefile.style_lines(Bundle(m)):
                 print(line)
             for line in pending_lines(Bundle(m)):

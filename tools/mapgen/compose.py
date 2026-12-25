@@ -2934,7 +2934,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         try:
             title = T.drawn(bundle, tokens, repo)
             if title is not None:
-                by_id(root, 'ornaments.gen').append(title)
+                by_id(root, 'ornaments.gen').append(title[0])
+                next(root.iter('{*}mapgen')).set('level', title[1])      # levels.late reads it
         except (SystemExit, Exception) as e:      # a map is finished without a title too, and no role can mend title.json
             no_title = f'{type(e).__name__}: {e}'
     hidden = set() if preview else hidden_ids(bundle.map, repo)

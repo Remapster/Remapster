@@ -2,26 +2,25 @@
 
     python -m tools.mapgen title <map or zone> ...      finds the title's place on each finished map and writes title.json
     python -m tools.mapgen title --finished [--dry]     on every finished map; --dry only says what it would write
-    python -m tools.mapgen title --levels [<zone> ...]  the levels it proposes for the zones, with their heights (levels.py)
 
 It is a step of its own, after the decorator's work: a run takes it just before it composes the finished map. `place` works out
 where the title covers nothing, `drawn` is what compose puts into ornaments.gen, and compose looks for no place itself.
 zones/<zone>/<id>/title.json, in px of the 2048 px map:
 
     {"format": "remapster-title/1", "units": "px",
-     "generated": {"title": "Castle Oztroja", "line": "Map #1", "levels": 5, "level": 1,
-                   "place": "top", "at": [1024, 80], "align": "center", "size": 1, "box": [...], "room": [...]},
+     "generated": {"title": "Castle Oztroja", "line": "Map #1", "place": "top", "at": [1024, 80], "align": "center", "size": 1},
      "by_hand": {}}
 
-- `at` is the top of the scroll: its middle, its left edge (`align` left) or the right edge of the whole title (right). `box` is
-  what the title covers, `room` the largest free box round it, for whoever changes the look.
+- `at` is the top of the scroll: its middle, its left edge (`align` left) or the right edge of the whole title (right).
 - `size`: 1, or where nothing is free for that, 0.8 or 0.7: the whole title at that share of its size (SIZES).
 - `by_hand` is the editors': any of HAND. It goes first, here and in compose, and the step never changes it. A `place` or an `at`
-  by hand is taken as it is, also over something; the step says so. `level` counts from 0, the lowest, up to `levels` - 1.
+  by hand is taken as it is, also over something; the step says so.
+- The levels are not in here. They are in zone.json (levels.py), and the step and compose read them there. The step works them
+  out first, for the whole zone, and says which other finished maps need a new title for it.
 - With no title `generated` has a `why`: the zone has no name, nothing is free, or the name is too long for the map.
 
 The texts: the name from zone.json; the line "Map #1" in a zone with more maps than one, by Remapster's number, with " - " and
-the map's own name where an editor gave it one there; no number, no line. The levels: levels.py.
+the map's own name where an editor gave it one there; no number, no line.
 The shape is assets/ornaments/title.svg, which says itself how it is used (docs/ornaments/format.md).
 """
 import argparse
@@ -46,7 +45,7 @@ SVG = '{http://www.w3.org/2000/svg}'
 FILE = 'title.json'
 FORMAT = 'remapster-title/1'
 SHAPE = 'assets/ornaments/title.svg'
-HAND = ('title', 'line', 'place', 'at', 'align', 'size', 'levels', 'level', 'hidden')
+HAND = ('title', 'line', 'place', 'at', 'align', 'size', 'hidden')
 GRID = 64, 1984                    # px: the outer lines of the map's grid
 TOP, BOTTOM = 80, 1744             # px: the top of the scroll, so that its band lies between two grid lines
 LEFT, RIGHT = 80, 1968             # px: the edge of a title at the side
@@ -167,18 +166,18 @@ def capitals(name):
 
 class Title:
     """How large a title is and how it is drawn, its place aside. `scroll` and `heights` are in the px of the shape's own file,
-    `box` and all that has to do with the map in the map's, at the title's `size`."""
+    `box` and all that has to do with the map in the map's, at the title's `size`. `floor`: (the map's level, how many the zone
+    has), as levels.of has them."""
 
-    def __init__(self, said, shape, size=1):
+    def __init__(self, said, shape, size=1, floor=(None, None)):
         self.shape, self.size = shape, size
         self.name, self.line = capitals(said['title']), (said.get('line') or '').replace("'", '’')
         wide = max(shape.wide('name', self.name) + 2 * NAME_PAD, LEAST, shape.wide('line', self.line) + 2 * LINE_PAD if self.line else 0)
         self.middle = WHOLE * round(wide / WHOLE)
         self.longer = self.middle - (shape.x1 - shape.x0)
         self.scroll = shape.left, shape.right + self.longer
-        self.levels = said.get('levels') or 1
-        self.level = said.get('level')
-        self.stack = self.levels > 1 and self.level is not None
+        self.level, self.levels = floor
+        self.stack = (self.levels or 0) > 1
 
     def box(self):
         """All it covers, from the file's origin."""
@@ -298,28 +297,6 @@ def free(mask, b):
     return min(b[:2]) >= FIELD[0] and max(b[2:]) <= FIELD[1] and not mask[cells(b)].any()
 
 
-def room(mask, b):
-    """The largest free box round a free one, inside FIELD."""
-    rows, cols = cells(b)
-    lo, hi = FIELD[0] // CELL, FIELD[1] // CELL
-    first, last = rows.start, rows.stop
-    while first > lo and not mask[first - 1, cols].any():
-        first -= 1
-    while last < hi and not mask[last, cols].any():
-        last += 1
-    best = 0, b
-    for r0 in range(first, rows.start + 1):
-        full = mask[r0:rows.stop].any(0)
-        for r1 in range(rows.stop, last + 1):
-            full = full | mask[r1 - 1]
-            left, right = np.flatnonzero(full[lo:cols.start]), np.flatnonzero(full[cols.stop:hi])
-            c0 = lo + left[-1] + 1 if left.size else lo
-            c1 = cols.stop + right[0] if right.size else hi
-            if (area := (r1 - r0) * (c1 - c0)) > best[0]:
-                best = area, [int(v) * CELL for v in (c0, r0, c1, r1)]
-    return best[1]
-
-
 def crossed(top, bottom):
     """Whether a horizontal line of the grid runs between two heights, in px."""
     return any(top <= y <= bottom for y in range(GRID[0], GRID[1] + 1, 128))
@@ -346,7 +323,7 @@ def along_edges(mask, wide, high, name=None):
 
 
 def place(titles, mask, hand=None):
-    """{place, at, align, size, box, room} for the first of `titles` (one title at each size it may have, the largest first)
+    """{place, at, align, size} for the first of `titles` (one title at each size it may have, the largest first)
     that has a place: the editors', else the first free one of PLACES, else a free one along the top or bottom edge. NoTitle
     when there is none for any."""
     hand = hand or {}
@@ -379,18 +356,15 @@ def _place(title, mask, hand):
     spots = spots_of(title)
     if by_hand_at(title, hand):
         at, align = by_hand_at(title, hand)
-        b = title.box_at(at, align)
-        return {'place': hand.get('place') or 'by hand', 'at': at, 'align': align, 'box': b, 'room': room(mask, b) if free(mask, b) else None}
+        return {'place': hand.get('place') or 'by hand', 'at': at, 'align': align}
     for name, (at, align) in spots.items():
-        b = title.box_at(at, align)
-        if free(mask, b):
-            return {'place': name, 'at': at, 'align': align, 'box': b, 'room': room(mask, b)}
+        if free(mask, title.box_at(at, align)):
+            return {'place': name, 'at': at, 'align': align}
     spot = along_edges(mask, round(x1 - x0), round(y1 - y0), title.name_band())
     if spot is None:
         return None
     at = [spot[0], round(spot[1] + title.shape.top * title.size - y0)]
-    b = title.box_at(at, 'left')
-    return {'place': 'along the top' if spot[1] < 1024 else 'along the bottom', 'at': at, 'align': 'left', 'box': b, 'room': room(mask, b)}
+    return {'place': 'along the top' if spot[1] < 1024 else 'along the bottom', 'at': at, 'align': 'left'}
 
 
 # ---- title.json ---------------------------------------------------------------------------------------------------------
@@ -405,59 +379,57 @@ def read(bundle):
     hand = doc.setdefault('by_hand', {})
     wrong = sorted(set(hand) - set(HAND))
     if wrong:
-        raise SystemExit(f'{path}: by_hand has {", ".join(wrong)}; it takes {", ".join(HAND)}')
+        levels = '. A level is set in zone.json: mapgen levels <map> --set N' if {'level', 'levels'} & set(wrong) else ''
+        raise SystemExit(f'{path}: by_hand has {", ".join(wrong)}; it takes {", ".join(HAND)}{levels}')
     if hand.get('place') not in (None, *PLACES) or hand.get('align') not in (None, 'left', 'center', 'right'):
         raise SystemExit(f'{path}: a place by hand is one of {", ".join(PLACES)}, an align left, center or right')
     if not isinstance(hand.get('size', 1), (int, float)) or not 0 < hand.get('size', 1) <= 2:
         raise SystemExit(f'{path}: a size by hand is a share of the full size, such as 0.8')
     number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
-    at, said = hand.get('at'), {**doc.get('generated', {}), **hand}
+    at = hand.get('at')
     if at is not None and not (isinstance(at, list) and len(at) == 2 and all(map(number, at))):
         raise SystemExit(f'{path}: "at" by hand is two numbers in px, such as [1024, 80]')
     if any(not isinstance(hand.get(k) or '', str) for k in ('title', 'line')):
         raise SystemExit(f'{path}: a title and a line by hand are texts')
-    levels, level = said.get('levels'), said.get('level')
-    if {'levels', 'level'} & hand.keys() and (type(levels) not in (int, type(None)) or type(level) not in (int, type(None))
-                                              or level is not None and not 0 <= level < (levels or 1)):
-        raise SystemExit(f'{path}: level {level} of {levels} levels: "level" counts from 0, the lowest, up to one less than "levels"')
     return doc
 
 
-def texts(key, repo='.', found=None):
-    """({title, line, levels, level} of a map, [what is missing]) by zone.json and the heights; NoTitle without a name."""
+def texts(key, repo='.', doc=None):
+    """({title, line} of a map, (its level, how many the zone has), [what is missing]) by zone.json, or by `doc` in its place;
+    NoTitle without a name."""
     zone, mid = zonefile.resolve(key, repo)
-    doc, own = zonefile.load(zone, repo) or {'maps': []}, zonefile.entry(key, repo)
+    doc = doc or zonefile.load(zone, repo) or {'maps': []}
+    own = next((m for m in doc['maps'] if m['id'] == mid), {})
     if not doc.get('name'):
         raise NoTitle(f'zone {zone} has no name in zone.json')
-    out, missing = {'title': doc['name'], 'line': None, 'levels': None, 'level': None}, []
+    out, floor, missing = {'title': doc['name']}, LV.of(doc, mid), []
     if zonefile.several(zone, repo):
         if own.get('remapster'):
             out['line'] = f'Map #{own["remapster"]}' + (f' - {own["name"]}' if own.get('name') not in (None, doc['name']) else '')
         else:
             missing.append('no map line, it has no Remapster number')
-        found = found or LV.of_zone(zone, repo)
-        if found.maps and mid in found.maps:
-            out.update(levels=found.count, level=found.maps[mid])
-        else:
-            missing.append(f'no floor indicator, the levels are not settled: {found.why}')
-    return out, missing
+        if floor[1] is None:
+            none = [f'{zone}/{m["id"]}' for m in zonefile.to_draw(doc) if LV.LEVEL not in m]
+            missing.append(f'no floor indicator until every map of the zone has a level: {", ".join(none)}')
+    return out, floor, missing
 
 
-def work_out(bundle, repo='.', found=None):
-    """(what title.json gets, a line that says it)."""
+def work_out(bundle, repo='.', zone=None):
+    """(what title.json gets, a line that says it). `zone`: the zone.json to go by, when it is not written yet."""
     doc = read(bundle) or {'format': FORMAT, 'units': 'px', 'by_hand': {}}
-    hand, said = doc['by_hand'], []
+    hand, said, floor = doc['by_hand'], [], (None, None)
     try:
         try:
-            got, said = texts(bundle.map, repo, found)
+            got, floor, said = texts(bundle.map, repo, zone)
         except NoTitle:
             if not hand.get('title'):
                 raise
-            got = {'title': None, 'line': None, 'levels': None, 'level': None}
+            got = {'title': None}
         sizes = (hand['size'],) if hand.get('size') else SIZES
-        shape = Shape(repo)
-        got |= place([Title({**got, **hand}, shape, k) for k in sizes], taken(obstacles(bundle, repo)), hand)
-        if got['room'] is None:
+        shape, mask = Shape(repo), taken(obstacles(bundle, repo))
+        titles = {k: Title({**got, **hand}, shape, k, floor) for k in sizes}
+        got |= place(list(titles.values()), mask, hand)
+        if not free(mask, titles[got['size']].box_at(got['at'], got['align'])):
             said.append('it covers something there')
         line = f'{capitals({**got, **hand}["title"])}: {got["place"]}' + (f', at {got["size"]:.0%} of its size' if got['size'] != 1 else '')
     except NoTitle as e:
@@ -467,27 +439,39 @@ def work_out(bundle, repo='.', found=None):
     return {'format': FORMAT, 'units': 'px', 'generated': got, 'by_hand': hand}, '; '.join([line, *said])
 
 
-def build(bundle, repo='.', found=None, dry=False):
-    """The step: title.json of a map with a drawing. Returns the line that says what it did, None for a map without a drawing."""
+def build(bundle, repo='.', zone=None, dry=False):
+    """title.json of a map with a drawing. Returns the line that says what it did, None for a map without a drawing."""
     if not os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
         return None
-    doc, line = work_out(bundle, repo, found)
+    doc, line = work_out(bundle, repo, zone)
     if not dry:
         bundle.write_json(doc, FILE)
     return line
 
 
+def step(bundle, repo='.'):
+    """What a run does: the zone's levels, then the map's title. Returns the lines that say it, the first the title's."""
+    if not os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
+        return []
+    zone = zonefile.resolve(bundle.map, repo)[0]
+    got = LV.fill(zone, repo)
+    line = build(bundle, repo)
+    return [s for s in (line, *(LV.told(got) + LV.needs(zone, repo, but=[bundle.map]) if got else [])) if s]
+
+
 def drawn(bundle, tokens, repo='.'):
-    """The title as compose draws it, by title.json alone; None for a map without one."""
+    """(the title as compose draws it, what its floor indicator shows: levels.shown), by title.json and the levels in zone.json;
+    None for a map without one."""
     doc = read(bundle)
     if not doc:
         return None
     said = {**doc.get('generated', {}), **doc['by_hand']}
     if said.get('hidden') or not said.get('title'):
         return None
-    title = Title(said, Shape(repo), said.get('size') or 1)
+    zone, mid = zonefile.resolve(bundle.map, repo)
+    title = Title(said, Shape(repo), said.get('size') or 1, LV.of(zonefile.load(zone, repo) or {'maps': []}, mid))
     at, align = by_hand_at(title, doc['by_hand']) or (said.get('at'), said.get('align') or 'center')
-    return title.drawn(at, align, tokens['units']['px_per_map_unit']) if at else None
+    return (title.drawn(at, align, tokens['units']['px_per_map_unit']), LV.shown(bundle.map, repo)) if at else None
 
 
 # ---- the command --------------------------------------------------------------------------------------------------------
@@ -504,25 +488,20 @@ def main(argv):
     p.add_argument('maps', nargs='*', help='maps (246, 9/3), or zones for all their finished maps (9)')
     p.add_argument('--finished', action='store_true', help='every finished map')
     p.add_argument('--dry', action='store_true', help='write nothing')
-    p.add_argument('--levels', action='store_true', help='print the levels of the zones (default: every zone with several maps '
-                   'and a finished one), with their heights; write nothing')
     a = p.parse_args(argv)
-    if a.levels:
-        zones = [int(k) for k in a.maps] or sorted({int(k.split('/')[0]) for k in finished()})
-        print(LV.table([LV.of_zone(z) for z in zones if zonefile.several(z)]))
-        return 0
     keys = finished() if a.finished else [k for m in a.maps for k in
                                           (finished(zone=m) if m.isdigit() and zonefile.several(int(m)) else [zonefile.told(m)])]
     if not keys:
         p.error('name a map or a zone, or --finished')
-    found, count = {}, {}
+    zones, count = {z: LV.fill(z, dry=a.dry) for z in dict.fromkeys(int(k.split('/')[0]) for k in keys)}, {}
     for key in keys:
-        zone = int(key.split('/')[0])
-        found[zone] = found.get(zone) or LV.of_zone(zone)
-        line = build(Bundle(key), found=found[zone], dry=a.dry)
+        got = zones[int(key.split('/')[0])]
+        line = build(Bundle(key), zone=got and got.doc, dry=a.dry)
         print(f'{key}: {line or "no drawing.svg, no title"}', flush=True)
         where = 'none' if not line or line.startswith('no title') else re.search(r': ([a-z ]+)', line)[1]
         count[where] = count.get(where, 0) + 1
     if len(keys) > 1:
         print(', '.join(f'{k} {n}' for k, n in sorted(count.items(), key=lambda t: -t[1])))
+    for line in [s for z, got in zones.items() if got for s in LV.told(got) + ([] if a.dry else LV.needs(z, but=keys))]:
+        print(line)
     return 0

@@ -1,36 +1,51 @@
-"""The levels of a zone with several maps, for the title's floor indicator (SPEC 43): how many storeys its maps lie on, and
-which one each is. Worked out from the height maps in zones/, never from the names or numbers of the maps.
+"""The level of each map of a zone (SPEC 43): which storey it lies on, 0 the lowest. The title's floor indicator shows it.
 
-    python -m tools.mapgen title --levels [<zone> ...]      the proposal for each zone, with the heights, as a table
+    python -m tools.mapgen levels [<zone> ...]           works the levels out, writes them and prints them with the heights, as a table;
+                                                         without a zone: of every zone with a finished map
+    python -m tools.mapgen levels 9/2 9/6 --set 2        an editor's word for these maps: no tool changes it
+    python -m tools.mapgen levels 9/2 --auto             takes it back
+    ... --dry                                            writes nothing
 
-A level is a storey, not a map: maps side by side at one height share one. A map's height is the median height of its floor.
-- No map lies over another (`over`): they lie side by side, one level, whatever their heights. A cave that slopes is no tower.
-- Else the heights, in order, part into levels where two neighbours are APART or more, and belong together up to SAME.
-- Where that does not settle it nothing is proposed, and `why` says what is in the way: a height in between, two maps one over the
-  other that would share a level, or a map of the zone that has no height maps yet.
+They are kept in one place, on the map's entry in zones/<zone>/zone.json, so that a person sees all maps of a zone side by side:
 
-An editor's word goes first: `"levels": [[15], [1, 5, 6], [2], [3], [4]]` in the zone's zone.json, the game's numbers of the maps,
-the lowest level first. `mg zones` keeps it.
+    {"id": 6, "level": 2, "level_by_hand": true, "name": null, ...}
+
+A number without `level_by_hand` is worked out from the height maps, and is worked out again (`fill`) by each step that finds a title's
+place. It is never worked out from the names or numbers of the maps. A map's height is the median height of its floor.
+- No map lies over another (`over`): they lie side by side, all on level 0. A cave that slopes is no tower.
+- Else a map less than NEAR yalm above the lowest one of a level is on that level too, and a higher one begins the next.
+- That is a guess where the heights are not clear. Such close calls are said, and hold nothing back.
+- Round the levels set by hand: a map at the height of such a one gets its level, the others are numbered to fit between them. Where
+  the maps lie side by side, the others stay at 0.
+- A map without height maps has no level, unless an editor gave it one. The indicator is there once every map to draw has a level.
 """
+import argparse
 import glob
 import itertools
 import os
+import re
 from collections import namedtuple
 
 import numpy as np
 
 from . import imgio, zonefile
 from .bundle import Bundle
+from .imgio import atomic_write
 
-SAME, APART = 4.0, 8.0     # yalm: maps up to SAME apart are on one level, from APART on two. A storey of the game is 8 to 40
+LEVEL, HAND = 'level', 'level_by_hand'
+NEAR = 6.0                 # yalm: a map this far above the lowest one of a level is on the next. A storey of the game is 8 to 40
+SAME, APART = 4.0, 8.0     # yalm: between the two it is a close call
 CELL = 4.0                 # yalm: the squares in which two maps are compared
 OVER = 0.05                # share of the smaller map: with less of it over or under another they only meet at a stair
 STEP = 4                   # every fourth pixel of a height map is plenty
+DRAWN = re.compile(r'<rm:mapgen [^>]*\blevel="([^"]*)"')      # in map.svg: what its title shows (`shown`)
 
-# maps: {map id: its level, 0 the lowest}, None when nothing is settled; count: how many; heights: {map id: (10th, 50th, 90th percentile)}
-Levels = namedtuple('Levels', 'zone name maps count why heights')
 Floor = namedtuple('Floor', 'heights cells')       # every height; {square of the world: the median height in it}
+# doc: zone.json with its levels; heights: {map id: (10th, 50th, 90th percentile)}; close: the close calls; changed: {map id: (was, is)}
+Levels = namedtuple('Levels', 'zone doc heights close changed')
 
+
+# ---- the heights --------------------------------------------------------------------------------------------------------
 
 def floor_of(bundle):
     """The walkable floor of a map by its height maps, in the world's own places; None without any."""
@@ -55,77 +70,212 @@ def floor_of(bundle):
 
 
 def over(a, b):
-    """How far floor b lies over floor a, in yalm (less than 0: under it), where they share the squares of the world; None
-    when they share next to none, or lie at one height there."""
+    """(the share of the smaller map's ground that the two have in common, how far floor b lies over floor a there in yalm: less
+    than 0 is under it)."""
     both = a.cells.keys() & b.cells.keys()
-    if len(both) < OVER * min(len(a.cells), len(b.cells)):
-        return None
-    d = float(np.median([b.cells[c] - a.cells[c] for c in both]))
-    return d if abs(d) > SAME else None
+    if not both:
+        return 0.0, 0.0
+    return len(both) / min(len(a.cells), len(b.cells)), float(np.median([b.cells[c] - a.cells[c] for c in both]))
 
 
-def propose(floors):
-    """({map: level}, None), or (None, why not), of {map: Floor}."""
+def propose(floors, hand=None):
+    """({map: level} of {map: Floor}, [the close calls]), with the levels of `hand` ({map: level}) as they are."""
+    hand = {k: v for k, v in (hand or {}).items() if k in floors}
     at = {k: float(np.median(f.heights)) for k, f in floors.items()}
-    ids = sorted(at, key=lambda k: (at[k], k))
-    stacked = [(a, b) for a, b in itertools.combinations(ids, 2) if over(floors[a], floors[b]) is not None]
+    ids, close = sorted(at, key=lambda k: (at[k], k)), []
+    unsure = lambda *maps: not all(m in hand for m in maps)              # what an editor settled is no question
+    pairs = {(a, b): over(floors[a], floors[b]) for a, b in itertools.combinations(ids, 2)}
+    apart = {p: s for p, (s, d) in pairs.items() if abs(d) > SAME}
+    stacked = [p for p, s in apart.items() if s >= OVER]
+    most = max(apart, key=apart.get, default=None)
+    if most and OVER / 2 <= apart[most] < 2 * OVER and unsure(*most):
+        close.append(f'maps {most[0]} and {most[1]} have {apart[most]:.1%} of their ground in common, and no two have more: '
+                     + ('one over the other, so the zone has levels' if stacked else 'side by side, so the zone has one level'))
     if not stacked:
-        return dict.fromkeys(ids, 0), None
-    out, level, lowest = {ids[0]: 0}, 0, ids[0]
-    for a, b in zip(ids, ids[1:]):
-        gap = at[b] - at[a]
-        if SAME < gap < APART:
-            return None, f'maps {a} and {b} are {gap:.1f} yalm apart ({at[a]:.1f} and {at[b]:.1f}): one level or two'
-        if gap >= APART:
-            level, lowest = level + 1, b
-        elif (rise := at[b] - at[lowest]) > SAME:                     # in steps, each too small to part two maps
-            return None, f'maps {lowest} and {b} are {rise:.1f} yalm apart with others between them: one level or two'
-        out[b] = level
-    upside = [(a, b) for a, b in stacked if out[a] < out[b] and over(floors[a], floors[b]) < 0]
-    if upside:
-        a, b = upside[0]
-        return None, f'map {b} is the higher one on the whole ({at[b]:.1f} to {at[a]:.1f}) but lies under map {a} where they meet'
-    same = [(a, b) for a, b in stacked if out[a] == out[b]]
-    if same:
-        a, b = same[0]
-        return None, f'maps {a} and {b} have one height ({at[a]:.1f} and {at[b]:.1f}) but lie one over the other'
-    return out, None
+        return {k: hand.get(k, 0) for k in ids}, close
+
+    groups = []                                   # the maps of one height each, the lowest first
+    for k in ids:
+        rise = at[k] - at[groups[-1][0]] if groups else NEAR
+        if groups and SAME < rise < APART and not {k, groups[-1][0]} & hand.keys():
+            close.append(f'maps {groups[-1][0]} and {k} are {rise:.1f} yalm apart ({at[groups[-1][0]]:.1f} and {at[k]:.1f}): '
+                         + ('one level' if rise < NEAR else 'two levels'))
+        if rise < NEAR:
+            groups[-1].append(k)
+        else:
+            groups.append([k])
+    out, below = {}, -1                           # below: the highest level so far
+    for n, group in enumerate(groups):
+        said = [k for k in group if k in hand]
+        above = min((hand[k] for g in groups[n + 1:] for k in g if k in hand), default=None)
+        fits = below + 1 if above is None else max(below, min(below + 1, above), 0)
+        for k in group:
+            out[k] = hand[k] if k in hand else hand[min(said, key=lambda s: abs(at[s] - at[k]))] if said else fits
+        below = max(below, *(out[k] for k in group))
+    for a, b in stacked:                          # a is the lower one by its median
+        if out[a] == out[b] and unsure(a, b):
+            close.append(f'maps {a} and {b} lie one over the other but are on one level ({at[a]:.1f} and {at[b]:.1f})')
+        elif out[a] < out[b] and pairs[a, b][1] < 0 and unsure(a, b):
+            close.append(f'map {b} is the higher one on the whole ({at[b]:.1f} to {at[a]:.1f}) but lies under map {a} where they meet')
+    return out, close
 
 
-def by_hand(doc, maps):
-    """({map: level}, None) of the editors' `levels` in zone.json, or (None, what is wrong with it)."""
-    said = [i for level in doc['levels'] for i in level]
-    for wrong, ids in (('names twice', sorted({i for i in said if said.count(i) > 1})), ('has no', sorted(maps - set(said))),
-                       ('names a map there is not:', sorted(set(said) - maps))):
-        if ids:
-            return None, f'"levels" in zone.json {wrong} {", ".join(map(str, ids))}'
-    return {i: k for k, level in enumerate(doc['levels']) for i in level}, None
+# ---- zone.json ----------------------------------------------------------------------------------------------------------
+
+def check(doc):
+    """zone.json, or SystemExit with what is wrong in its levels."""
+    for m in doc['maps']:
+        level = m.get(LEVEL)
+        if LEVEL in m and (type(level) is not int or level < 0) or HAND in m and (m[HAND] is not True or LEVEL not in m):
+            raise SystemExit(f'zone.json of zone {doc.get("zone")}, map {m["id"]}: "{LEVEL}" is a whole number from 0, the lowest, and '
+                             f'"{HAND}": true stands beside one that an editor gave')
+    return doc
 
 
-def of_zone(zone, repo='.'):
-    """The Levels of a zone."""
+def of(doc, mid):
+    """(the level of a map, how many the zone has) for the floor indicator; (None, None) when a map to draw has no level yet, or for
+    a map that is not one to draw."""
+    have = {m['id']: m.get(LEVEL) for m in zonefile.to_draw(check(doc))}
+    if mid not in have or None in have.values():
+        return None, None
+    return have[mid], max(have.values()) + 1
+
+
+def shown(key, repo='.'):
+    """What the floor indicator of a map shows, in a word: '1/5' for level 1 (0 is the lowest) of 5, else 'none'."""
+    zone, mid = zonefile.resolve(key, repo)
+    level, count = of(zonefile.load(zone, repo) or {'maps': []}, mid)
+    return f'{level}/{count}' if count and count > 1 else 'none'
+
+
+def late(bundle):
+    """(what the title in map.svg shows, what it should show) when the levels changed since, else None. A map.svg without a title
+    shows none, and is never late for them."""
+    path = os.path.join(bundle.zone, 'map.svg')
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding='utf-8') as fh:
+        was = DRAWN.search(fh.read(4096))
+    now = was and shown(bundle.map, bundle.repo)
+    return (was[1], now) if was and was[1] != now else None
+
+
+def late_line(key, late):
+    words = ['no levels' if w == 'none' else 'level {} of {}'.format(*w.split('/')) for w in late]
+    return f'its title shows {words[0]}, zone.json has {words[1]}; run `mapgen title {key}` and `mapgen compose {key}`'
+
+
+def late_maps(zone, repo='.'):
+    """The zone's maps whose finished map shows other levels than zone.json has now."""
     doc = zonefile.load(zone, repo) or {'maps': []}
+    return [k for m in doc['maps'] if late(Bundle(k := f'{zone}/{m["id"]}', repo))]
+
+
+def fill(zone, repo='.', dry=False, change=None):
+    """Work out the levels of a zone's maps and write them to zone.json, all but those set by hand. `change(entry)` first, on every
+    entry: an editor's. Returns the Levels, None for a zone without a zone.json."""
+    doc = zonefile.load(zone, repo)
+    if doc is None:
+        return None
     ids = [m['id'] for m in zonefile.to_draw(doc)]
-    if len(ids) < 2:
-        return Levels(zone, doc.get('name'), dict.fromkeys(ids, 0), 1, None, {})
-    floors = {i: floor_of(Bundle(f'{zone}/{i}', repo)) for i in ids}
-    missing = [i for i, f in floors.items() if f is None]
-    heights = {i: tuple(round(float(v), 1) for v in np.percentile(f.heights, (10, 50, 90))) for i, f in floors.items() if f}
-    if doc.get('levels'):
-        maps, why = by_hand(doc, set(ids))
-    elif missing:
-        maps, why = None, f'no height maps yet of {", ".join(map(str, missing))}'
-    else:
-        maps, why = propose(floors)
-    return Levels(zone, doc.get('name'), maps, maps and max(maps.values()) + 1, why, heights)
+    floors = {i: f for i in ids if (f := floor_of(Bundle(f'{zone}/{i}', repo)))}
+    doc = zonefile.load(zone, repo)               # again: the heights take a while, and another map's run may have written it
+    was = {m['id']: m.get(LEVEL) for m in doc['maps']}
+    for m in doc['maps'] if change else ():
+        change(m)
+    check(doc)
+    hand = {m['id']: m[LEVEL] for m in doc['maps'] if m.get(HAND)}
+    found, close = propose(floors, hand)
+    found |= hand
+    top = max(found.values(), default=-1)
+    empty = sorted(set(range(top)) - set(found.values()))
+    if empty and len(floors.keys() | hand.keys()) == len(ids):
+        close.append(f'no map is on level {" or ".join(map(str, empty))}, and the highest is {top}')
+    maps = [zonefile.with_level(m, found.get(m['id'])) for m in doc['maps']]
+    if maps != doc['maps'] or change:
+        doc['maps'] = maps
+        if not dry:
+            atomic_write(zonefile.path(zone, repo), zonefile.text(doc))
+    heights = {i: tuple(round(float(v), 1) + 0.0 for v in np.percentile(f.heights, (10, 50, 90))) for i, f in floors.items()}
+    now = {m['id']: m.get(LEVEL) for m in maps}
+    return Levels(zone, doc, heights, close, {i: (was.get(i), v) for i, v in now.items() if v != was.get(i)})
+
+
+def told(got, keys=()):
+    """What `fill` has to say: the numbers it replaced, the close calls, and the finished maps that need a new title for it, but for
+    `keys`, which get one now."""
+    out = [f'{got.zone}/{i}: level {now if now is not None else "gone"}, it was {was}; only `mg levels {got.zone}/{i} --set {was}` keeps '
+           'a number' for i, (was, now) in got.changed.items() if was is not None and not _by_hand(got.doc, i)]
+    out += [f'zone {got.zone}, a close call: {c}' for c in got.close]
+    return out
+
+
+def needs(zone, repo='.', but=()):
+    """The line that says which finished maps show old levels, or []."""
+    maps = [k for k in late_maps(zone, repo) if k not in but]
+    return [f'zone {zone}: the levels changed for {", ".join(maps)}: run `mg title` and `mg compose` for '
+            + ('it' if len(maps) == 1 else 'each')] if maps else []
+
+
+def _by_hand(doc, i):
+    return any(m['id'] == i and m.get(HAND) for m in doc['maps'])
 
 
 def table(found):
-    """The proposals as a Markdown table, a line per map, the highest map of a zone first."""
+    """The levels as a Markdown table, a line per map to draw, the highest map of a zone first."""
     out = ['| zone | levels | map | its level (0 the lowest) | lowest tenth | median | highest tenth (yalm) |', '|---|---|---|---|---|---|---|']
     for z in found:
-        head = f'{z.zone} {z.name or "(no name)"}', str(z.count) if z.maps else f'not settled: {z.why}'
-        for i, h in sorted(z.heights.items(), key=lambda t: (-t[1][1], t[0])):
-            out.append(f'| {head[0]} | {head[1]} | {i} | {z.maps[i] if z.maps else "-"} | {h[0]} | {h[1]} | {h[2]} |')
+        maps = zonefile.to_draw(z.doc)
+        count = of(z.doc, maps[0]['id'])[1] if maps else None
+        head = f'{z.zone} {z.doc.get("name") or "(no name)"}', count or 'not all maps have one yet'
+        for m in sorted(maps, key=lambda m: (-m.get(LEVEL, -1), -z.heights.get(m['id'], (0, 0))[1], m['id'])):
+            level = '-' if LEVEL not in m else f'{m[LEVEL]}{", by hand" if m.get(HAND) else ""}'
+            out.append(f'| {head[0]} | {head[1]} | {m["id"]} | {level} | ' + ' | '.join(map(str, z.heights.get(m['id'], '---'))) + ' |')
             head = '', ''
     return '\n'.join(out)
+
+
+def main(argv):
+    from .title import finished
+    p = argparse.ArgumentParser(prog='mapgen levels', description='The level of each map of a zone, in zone.json: work it out from the '
+                                'height maps, or set it by hand. 0 is the lowest.')
+    p.add_argument('keys', nargs='*', help='zones (9); with --set or --auto maps (9/2). Default: every zone with a finished map')
+    how = p.add_mutually_exclusive_group()
+    how.add_argument('--set', type=int, metavar='N', help='these maps are on level N, whatever their heights say')
+    how.add_argument('--auto', action='store_true', help='these maps get the level that their heights say again')
+    p.add_argument('--dry', action='store_true', help='write nothing')
+    a = p.parse_args(argv)
+    by_zone, change = {}, a.set is not None or a.auto
+    if a.set is not None and a.set < 0:
+        p.error('--set: 0 is the lowest level')
+    if change:
+        if not a.keys:
+            p.error('--set and --auto: name the maps')
+        for k in a.keys:
+            zone, mid = map(int, zonefile.told(k).split('/'))
+            if not any(m['id'] == mid for m in (zonefile.load(zone) or {'maps': []})['maps']):
+                p.error(f'{k}: zone.json of zone {zone} has no such map')
+            by_zone.setdefault(zone, set()).add(mid)
+    elif wrong := [k for k in a.keys if not k.isdigit()]:
+        p.error(f'{wrong[0]}: name whole zones, or say --set N or --auto')
+    zones = by_zone or [int(k) for k in a.keys] or sorted({int(k.split('/')[0]) for k in finished()})
+    found = []
+    for zone in zones:
+        def edit(m, ids=by_zone.get(zone, ())):
+            if m['id'] in ids:
+                m.pop(HAND, None)
+                if a.set is not None:
+                    m.update({LEVEL: a.set, HAND: True})
+        got = fill(zone, dry=a.dry, change=edit if change else None)
+        if got is None:
+            p.error(f'zone {zone} has no zone.json')
+        found.append(got)
+    many = [z for z in found if len(zonefile.to_draw(z.doc)) > 1]
+    if many:
+        print(table(many))
+    lone = [z for z in found if len(zonefile.to_draw(z.doc)) == 1]
+    if lone:
+        print(f'zones with one map, on level 0 when it has height maps: {", ".join(str(z.zone) for z in lone)}')
+    for line in [s for z in found for s in told(z) + ([] if a.dry else needs(z.zone))]:
+        print(line)
+    return 0
