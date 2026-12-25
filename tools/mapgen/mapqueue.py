@@ -18,8 +18,6 @@ changed, for the run (ticket.py). A claim is a comment with a marker: everybody 
 say nothing. Of two claims the one with the lower comment id holds, until a release names it. A claim made while another held is void,
 also after that one's release. A claimed ticket is never claimed again.
 
-**An alternate waits for its original** (SPEC 46): while the original has an open ticket, `next` leaves the alternate's alone.
-
 Everything goes through `gh api`, which finds the repository by GH_REPO or git's remote. Only the standard library is used at the
 top: the workflow has nothing installed.
 """
@@ -181,10 +179,13 @@ def plan(repo, gh, before, after, labelled=()):
                 continue
             if ours and m in remade:
                 why = [r for r in why if _later(repo, c, m, r.path)]
-            if not why:
-                left.append((m, key))
-            else:
+                for x, more in _meanwhile(repo, c, m):
+                    pr = gh.merged(x, repo.git('log', '-1', '--format=%B', x))
+                    out.setdefault(m, []).append((pr['number'] if pr else None, x, more))
+            if why:
                 out.setdefault(m, []).append((key if isinstance(key, int) else None, c, why))
+            elif m not in out:
+                left.append((m, key))
     return sorted(out.items(), key=lambda x: RD.key_order(x[0])), sorted(left, key=lambda x: RD.key_order(x[0]))
 
 
@@ -194,6 +195,20 @@ def _later(repo, commit, key, path):
         return False
     drawn = repo.git('log', '-1', '--format=%H', commit, '--', f'zones/{key}/{RD.PICTURE}').strip()
     return RD.remarks(repo.doc(drawn, path)) != RD.remarks(repo.doc(commit, path))
+
+
+def _meanwhile(repo, merge, key):
+    """[(commit, [Reason])]: what touched a map on master while the run was at work whose branch this merge brings in. The run did not
+    have it, and the ticket that got a comment on it is closed by the merge."""
+    ours, theirs = repo.commit(f'{merge}^1'), repo.commit(f'{merge}^2')
+    base = theirs and (repo.git('merge-base', ours, theirs, check=False) or '').strip()
+    if not base or base == ours:
+        return []
+    net, out = repo.changed(base, ours), []
+    for x in repo.git('rev-list', '--first-parent', '--reverse', f'{base}..{ours}').split():
+        why = sorted((r for r in RD.touched(repo, repo.commit(f'{x}^'), x).get(key, ()) if r.path in net), key=lambda r: (r.path, r.original or ''))
+        out += [(x, why)] if why else []
+    return out
 
 
 def plain(text):
@@ -245,8 +260,8 @@ def original_md(of, issue):
     """What a ticket says of the map's original: `of`, and its open ticket, if it has one."""
     if not of:
         return ''
-    first = f' It has the ticket #{issue["number"]}, which comes first.' if issue and issue['number'] else ''
-    return f'\n\nThis map is an alternate of {of}.{first} A run of this map does not bring over what changed there (SPEC 46).'
+    first = f' It has the ticket #{issue["number"]}.' if issue and issue['number'] else ''
+    return f'\n\nThis map is an alternate of {of}.{first} `./mg q next` first brings what changed in its drawing, decoration and names into this map (SPEC 46).'
 
 
 def issue_text(repo, before, after, key, changes, parent=''):
@@ -338,23 +353,10 @@ def age(stamp, now=None):
     return f'{h * 60:.0f} min' if h < 1 else f'{h:.0f} h' if h < 48 else f'{h / 24:.0f} days'
 
 
-def waiting(tickets, repo='.'):
-    """{alternate: (its original, the original's open ticket)}: its turn comes when that is closed, by the merge of the original's pull
-    request. By the marks on origin/master, as this computer has it."""
-    at = RD.Repo(repo)
-    commit = at.commit('origin/master') or at.commit('HEAD')
-    return {k: (of, tickets[of]) for k, of in at.originals(commit).items() if k in tickets and of in tickets} if tickets and commit else {}
-
-
-def waits_for(wait):
-    return f'waits for #{wait[1]["number"]}, the ticket of its original {wait[0]}'
-
-
 def listed(gh, count=None, repo='.'):
     """The lines of `mapgen q`."""
     from . import zonefile
-    have = gh.tickets()
-    tickets, behind = list(have.items()), waiting(have, repo)
+    tickets = list(gh.tickets().items())
     out = []
     for key, x in tickets[:count]:
         zone, mid = key.split('/')
@@ -363,7 +365,7 @@ def listed(gh, count=None, repo='.'):
         name = doc.get('name') or f'Zone {zone}'
         held = holder(gh.comments(x['number'])) if x.get('comments') else None
         out.append(f'#{x["number"]}  {key}  {name}' + (f', {own}' if own and own != name else '') + f'  open for {age(x["created_at"])}  '
-                   + (f'claimed by {who(held["claim"])}, {age(held["created_at"])} ago' if held else waits_for(behind[key]) if key in behind else 'free'))
+                   + (f'claimed by {who(held["claim"])}, {age(held["created_at"])} ago' if held else 'free'))
     if len(tickets) > len(out):
         out.append(f'{len(out)} of {len(tickets)} open')
     return out or ['no regeneration ticket is open']
@@ -460,8 +462,6 @@ def main(argv, gh=None, repo='.', start=None):
                 held, lines = claim(gh, key, a.by, repo)
                 code = 0 if held else 1
                 lines += [f'  its run, on a branch of its own (skill remapster-coordinator, "Run a map"): ./mg run {key}'] if held else []
-                behind = waiting(gh.tickets(), repo).get(key) if held else None
-                lines += [f'  note: `q next` would not have taken it yet: it {waits_for(behind)}'] if behind else []
     except GhError as e:
         raise SystemExit(f'q: GitHub did not answer as it should: {e}') from None
     print('\n'.join(lines))

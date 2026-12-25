@@ -133,9 +133,9 @@ class Pushes(Queue):
         c = self.commit('both', {'zones/901/0/drawing.svg': 'new', 'zones/902/0/labels.json': '{"labels": []}', 'zones/902/zone.json': zone_doc(
             902, (0, {'alternate_of': '901/0', 'name': 'Other'}))})
         self.assertEqual(self.push(self.at, c), {'901/0': 'opened', '902/0': 'opened'})
-        a, b = self.gh.issues.values()
-        self.assertIn('(901/0)', a['title'])
-        self.assertIn(f'This map is an alternate of 901/0. It has the ticket #{a["number"]}, which comes first.', b['body'])
+        a, b = (self.gh.issues[i] for i in sorted(self.gh.issues))
+        self.assertIn('(901/0)', a['title'])                       # the original has the lower number
+        self.assertIn(f'This map is an alternate of 901/0. It has the ticket #{a["number"]}.', b['body'])
         self.assertEqual(sorted(p for _, _, files in Q.told_changes(b['body']) for p, _ in files), [
             'zones/901/0/drawing.svg', 'zones/902/0/labels.json'])
         d = self.commit('again', {'zones/901/0/drawing.svg': 'newer'})
@@ -163,6 +163,20 @@ class Pushes(Queue):
         self.assertEqual(self.push(a, b), {'900/0': 'opened'})
         [x] = self.gh.issues.values()
         self.assertEqual(Q.told_changes(x['body']), [[13, b, [[p, None]]]])
+
+    def test_the_original_changed_while_its_alternate_was_at_work(self):
+        """The alternate's pull request closes its ticket, and does not have the change: a new ticket."""
+        self.git('checkout', '-q', '-b', 'work')
+        self.commit('the run', {'zones/902/0/map.svg': MAP + ' ', f'zones/902/0/{RD.PICTURE}': 'new'})
+        self.git('checkout', '-q', 'master')
+        a = self.commit('the original', {'zones/901/0/drawing.svg': 'new', f'zones/901/0/{RD.PICTURE}': 'new'})
+        self.gh.pr(12, a, ['mapgen-pr'])
+        self.git('merge', '-q', '--no-ff', '-m', 'b', 'work')
+        b = self.git('rev-parse', 'HEAD')
+        self.gh.pr(13, b, ['mapgen-pr'])
+        self.assertEqual(self.push(a, b), {'902/0': 'opened'})
+        [x] = self.gh.issues.values()
+        self.assertEqual(Q.told_changes(x['body']), [[12, a, [['zones/901/0/drawing.svg', '901/0']]]])
 
     def test_a_name_cannot_do_anything_on_github(self):
         c = self.commit('names', {'zones/900/zone.json': zone_doc(900, (0, {'name': 'x --> <b>@akaden</b> #1'}), (1, {}), name='@zone [a](b)')})
@@ -232,16 +246,6 @@ class Claims(Queue):
         self.assertRegex(lines[1], rf'^#{n}  900/1  Test Zone, Floor 1  open for .*  claimed by Bev for Akaden, .* ago$')
         self.assertTrue(lines[0].endswith('free'))
         self.assertEqual(self.main('--count', '2')[1].splitlines(), [*lines[:2], '2 of 3 open'])
-
-    def test_an_alternate_waits_for_its_original(self):
-        n = self.ticket('902/0')
-        self.assertIn('free', self.main()[1])
-        m = self.ticket('901/0')
-        self.assertIn(f'waits for #{m}, the ticket of its original 901/0', self.main()[1].splitlines()[0])
-        self.assertIn(f'would not have taken it yet: it waits for #{m}', self.main('claim', '902/0')[1])      # said, not refused
-        self.main('release', '902/0')
-        self.gh.issues[m]['state'] = 'closed'
-        self.assertRegex(self.main()[1], rf'^#{n} .*free$')
 
     def test_a_claim_is_kept_for_the_run(self):
         c = self.commit('one', {'zones/900/1/decor.svg': '1'})

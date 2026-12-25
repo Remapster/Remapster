@@ -8,6 +8,7 @@ from unittest import mock
 
 from tools.mapgen import mapqueue as Q, session as SN, startnext as S, ticket as T
 from tools.mapgen.bundle import Bundle, work_root
+from tools.mapgen.tests import test_alternate as TA, test_late as TL
 from tools.mapgen.tests.test_mapqueue import Queue
 
 
@@ -17,9 +18,9 @@ class Next(Queue):
         self.git('remote', 'add', 'origin', self.root)              # fetch gives origin/master
         self.git('fetch', '-q', 'origin')
         self.ran, self.lock = [], threading.Lock()
-        p = mock.patch('tools.mapgen.run.can_start_claude', return_value=True)
-        p.start()
-        self.addCleanup(p.stop)
+        for p in (mock.patch('tools.mapgen.run.can_start_claude', return_value=True), mock.patch.object(S, 'bring_over')):      # BringOver has it
+            p.start()
+            self.addCleanup(p.stop)
 
     def begin(self, key):
         b = Bundle(key, self.root)
@@ -49,16 +50,10 @@ class Next(Queue):
         self.assertIsNone(T.load('902/0', self.root))
         self.assertIsNone(Q.holder(self.hub.comments(self.hub.tickets()['902/0']['number'])))
 
-    def test_the_original_before_its_alternate(self):
-        for key in ('902/0', '901/0', '900/0'):
+    def test_an_alternate_does_not_wait(self):
+        for key in ('901/0', '902/0'):
             self.ticket(key)
-        code, text = self.go(3)
-        self.assertEqual((code, sorted(x[0] for x in self.ran)), (1, ['900/0', '901/0']))
-        self.assertRegex(text, r'902/0: waits for #\d+, the ticket of its original 901/0: skipped')
-        self.assertIn('2 of the 3 asked for', text)
-        self.gh.issues[self.hub.tickets()['901/0']['number']]['state'] = 'closed'       # its pull request is merged
-        self.ran.clear()
-        self.assertEqual((self.go(1)[0], [x[0] for x in self.ran]), (0, ['902/0']))
+        self.assertEqual((self.go(2)[0], sorted(x[0] for x in self.ran)), (0, ['901/0', '902/0']))
 
     def test_fewer_are_free(self):
         self.ticket('900/0')
@@ -117,6 +112,15 @@ class Next(Queue):
         self.assertIn('the run stopped and needs the coordinator', text)
         self.assertIsNotNone(T.load('900/0', self.root))
 
+    def test_a_run_that_waits_for_a_decision_keeps_its_ticket(self):
+        self.ticket('900/0')
+        with mock.patch.object(S, 'bring_over', side_effect=S.Decide('1 pieces that both maps changed: `wall-1`')):
+            code, text = self.go(1)
+        self.assertEqual((code, self.ran), (1, []))
+        self.assertIn('the run waits for a decision: 1 pieces that both maps changed: `wall-1`', text)
+        self.assertIsNotNone(T.load('900/0', self.root))
+        self.assertTrue(os.path.exists(os.path.join(os.path.dirname(self.root), 'mapgen-900-0-1')))
+
     def test_an_open_run_of_the_map_on_this_computer(self):
         self.ticket('900/0')
         self.begin('900/0')
@@ -148,6 +152,37 @@ class Next(Queue):
     @property
     def start_commit(self):
         return self.git('rev-parse', 'master~1')
+
+
+class BringOver(TL.Changed):
+    """The changes of an original, before its alternate's run."""
+    def bring(self):
+        said = []
+        S.bring_over('900/0', self.root, said.append)
+        return '\n'.join(said)
+
+    def test_nothing_changed(self):
+        head = self.git('rev-parse', 'HEAD')
+        self.assertEqual((self.bring(), self.git('rev-parse', 'HEAD')), ('', head))
+        S.bring_over('901/0', self.root, self.fail)                       # no alternate
+
+    def test_it_goes_in_and_is_committed(self):
+        self.change(drawing=TA.DRAWING.replace(TA.FAR, 'M1200,1200 L1450,1200'))
+        self.assertIn('Pieces that go in: 1', self.bring())
+        self.assertIn('M1200,1200 L1450,1200', self.read('drawing.svg'))
+        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
+        self.assertIn('the changes of its original 901/0', self.git('log', '-1', '--format=%s'))
+
+    def test_both_changed_it(self):
+        self.change(drawing=TA.DRAWING.replace('L880,272', 'L880,300'))
+        with self.assertRaisesRegex(S.Decide, r'1 pieces that both maps changed: `wall-1` \(drawing.svg\)'):
+            self.bring()
+        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
+
+    def test_it_cannot_be_merged(self):
+        self.change(drawing=TA.DRAWING.replace('wall-2', 'wall-1'))
+        with self.assertRaisesRegex(S.Cannot, 'cannot be brought in'):
+            self.bring()
 
 
 class Start(unittest.TestCase):

@@ -7,6 +7,9 @@ them waits. Nobody else's ticket is touched, also when two computers do this at 
 
 It stays until every run has ended or stopped, and can be stopped itself at any time: `mapgen wait <map>` in the map's checkout goes on.
 A run that could not start at all, before any role's session, gives its ticket back.
+
+An alternate gets the changes of its original first (`bring_over`, SPEC 46). When both maps changed a piece, somebody decides: the run waits for
+that, with its ticket and its checkout.
 """
 import collections
 import json
@@ -16,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 
 from . import mapqueue as Q
 from . import rendered as RD
@@ -23,6 +27,7 @@ from . import rendered as RD
 BRANCH = 'mapgen'
 MAIN = 'origin/master'
 WITHOUT = ('/*', '!/addons/remapster/img/maps/')      # the checkout's files: no role needs the hand-drawn maps
+LOCKED = (.2, 1, 3)                         # seconds before another try when git's own lock is taken
 NOT_STARTED = 'its run could not start'     # on the ticket; the reason, which may name a path, is said here alone
 
 
@@ -30,9 +35,17 @@ class Cannot(Exception):
     """This run cannot start; the message says why."""
 
 
+class Decide(Exception):
+    """This run waits for a decision; the message says which."""
+
+
 def _git(repo, *args):
-    p = subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True, encoding='utf-8', errors='replace',
-                       stdin=subprocess.DEVNULL)
+    for wait in (*(LOCKED if args[0] == 'fetch' else ()), None):      # the others have `making`, and may be half done
+        p = subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True, encoding='utf-8', errors='replace',
+                           stdin=subprocess.DEVNULL)
+        if not p.returncode or wait is None or not re.search(r"cannot lock ref|\.lock': File exists|could not lock", p.stderr):
+            break
+        time.sleep(wait)                          # another git is at work here, of another `q next` say
     if p.returncode:
         raise Cannot(f'git {args[0]}: {(p.stderr or p.stdout).strip()[-500:]}')
     return p.stdout
@@ -55,7 +68,7 @@ def checkout(key, repo='.'):
     from .downloads import THIRD_PARTY
     from .imgio import atomic_write
     branch, folder = next_name(key, repo)
-    _git(repo, 'worktree', 'add', '-q', '--no-checkout', '-b', branch, folder, MAIN)
+    _git(repo, 'worktree', 'add', '-q', '--no-checkout', '--no-track', '-b', branch, folder, MAIN)
     try:
         _git(folder, 'sparse-checkout', 'set', '--no-cone', *WITHOUT)
         _git(folder, 'checkout', '-q')
@@ -76,6 +89,32 @@ def remove(folder, branch, repo='.'):
             _git(repo, *args)
         except Cannot:
             pass
+
+
+def bring_over(key, folder, say):
+    """An alternate whose original changed on origin/master: `mapgen patch <map> --update` in its checkout, and the commit. Decide when both
+    maps changed a piece: the alternate's own is in the files then."""
+    from . import advance as A
+    from . import alternate as AL
+    from . import late
+    from .bundle import Bundle
+    b = Bundle(key, folder)
+    if not AL.is_one(b):
+        return
+    try:
+        doc = late.late(b, False)
+        if not doc:
+            return
+        if 'cannot' in doc:
+            raise Cannot(f'the changes of its original cannot be brought in: {doc["cannot"]}')
+        for line in late.update(b):
+            say(line)
+        A.commit(b, f'the changes of its original {doc["original"]}', folder)
+    except (SystemExit, A.Stop) as e:
+        raise Cannot(str(e)) from None
+    if doc['decide']:
+        raise Decide(f'{len(doc["decide"])} pieces that both maps changed: ' + ', '.join(f'`{d["id"]}` ({d["file"]})' for d in doc['decide'])
+                     + f'. The alternate\'s own is in the files of {folder}. Change what should be otherwise there, then `./mg wait {key}` there')
 
 
 def began(key, repo='.'):
@@ -117,6 +156,8 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
     """`mapgen q next N`. Returns the exit code: 0 when `count` runs started and all of them ended well."""
     from . import config
     from . import run as U
+    from . import ticket as T
+    from .bundle import work_root
     try:
         config.values(repo)
     except config.Bad as e:
@@ -134,14 +175,10 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
     def tell(text):
         with lock:
             say(text, **({'flush': True} if say is print else {}))
-    mine, tickets = [], gh.tickets()
-    behind = Q.waiting(tickets, repo)
-    for key, ticket in tickets.items():
+    mine = []
+    for key, ticket in gh.tickets().items():
         if len(mine) == count:
             break
-        if key in behind:
-            tell(f'{key}: {Q.waits_for(behind[key])}: skipped')
-            continue
         try:
             held, lines = Q.claim(gh, key, by, repo, ticket)
         except Q.GhError as e:
@@ -163,15 +200,19 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
             why = open_run(key, repo)
             if why:
                 raise Cannot(why)
-            with making:                          # git takes one at a time
+            with making, U._flock(os.path.join(work_root(repo), T.FOLDER, 'checkout.lock')):      # git takes one at a time; this computer's
                 folder = checkout(key, repo)
             branch = _git(folder, 'rev-parse', '--abbrev-ref', 'HEAD').strip()
             told(f'its run begins in {folder}, on the branch {branch}; if this command ends before it: ./mg wait {key} there')
+            bring_over(key, folder, told)
             codes[key] = start(key, folder, by, told)
             if codes[key] and not began(key, repo):
                 raise Cannot(next((x for x in reversed(last) if x.startswith('stop:')), last[-1]))
             told('the run ended; its pull request comes next (skill remapster-coordinator, "The pull request")' if not codes[key] else
                  f'the run stopped and needs the coordinator: ./mg next {key} in {folder}')
+        except Decide as e:
+            codes[key] = 1
+            told(f'the run waits for a decision: {e}')
         except Exception as e:                    # of this map: the others go on
             codes[key] = 1
             if folder and began(key, repo):       # a session may be at work: the claim stays

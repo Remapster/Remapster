@@ -119,7 +119,7 @@ class Repo:
         return self.has(at, key) and entry is not None and not any(entry.get(k) for k in NOT_DRAWN)
 
     def originals(self, at):
-        """{alternate: its original}, by the marks `alternate_of` in the zone.json files at a commit."""
+        """{alternate: its original}, by the marks `alternate_of` in the zone.json files at a commit: the one list of them there is."""
         out = {}
         for line in (self.git('grep', '-l', '-F', '"alternate_of"', at, '--', 'zones/*/zone.json', check=False) or '').split('\n'):
             m = ZONE_FILE.fullmatch(line.partition(':')[2])

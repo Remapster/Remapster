@@ -13,8 +13,9 @@ them over into its own file, and the reviewer checks it. A shape counts when the
 the files as they are, would not draw it so. What compose alone changed (a new look) is thereby left out. The hand work in a layer's own group
 for it needs none of this, since compose carries it over.
 
-**An alternate whose original changed** is generated again from its own files: nothing brings the original's change over (SPEC 46).
-`begin` and the roles' messages say so.
+**An alternate whose original changed** gets the change with `mapgen patch <map> --update` (late.py), which `mapgen q next` runs before the
+run. The decorator then works first, as after any change of the drawing. `begin` warns when the change is not in, and the roles' messages
+say which it is.
 """
 import json
 import os
@@ -315,6 +316,8 @@ def first_step(entries, changes):
     from .review import AGENTS, AFTER
     names = [p.rsplit('/', 1)[-1] for _, _, files in changes for p, of in files if not of]
     roles = {e['role'] for e in entries} | {MAKES[n] for n in names if n in MAKES} | {n.split('.')[0] for n in names}   # its feedback
+    if any(of and p.endswith((*AL.FILES, 'labels.json')) for _, _, files in changes for p, of in files):
+        roles.add('decorator')
     roles |= {'surveyor' for n in names if n.startswith(DATA)} | {'cartographer' for n in names if n == AL.PATCH}
     return next((r for r in AGENTS if r in roles), AFTER[0])
 
@@ -332,11 +335,15 @@ def begin(bundle, by, out, compose=composed):
     rec = R.record(bundle)
     if rec.get('loops') and R.active(rec) is None:            # else the roles run anyway
         R.start(bundle, by, f'regeneration ticket #{doc["issue"]}', first)
-    save(bundle.map, {**doc, 'begun': SN.now(), 'shapes': entries, 'drawn': parts, 'lost': lost}, bundle.repo)
+    lacks = False
+    if _originals(doc):
+        from . import late
+        lacks = AL.is_one(bundle) and late.is_late(bundle)
+    save(bundle.map, {**doc, 'lacks': lacks, 'begun': SN.now(), 'shapes': entries, 'drawn': parts, 'lost': lost}, bundle.repo)
     out.append(f'{bundle.map}: regeneration ticket #{doc["issue"]}: {len(entries)} changed shapes and labels to keep, first the {first}')
     out += [f'{bundle.map}: warning: not kept by itself: {x}' for x in lost]
-    out += [f'{bundle.map}: warning: its original {of} changed on master, and a run brings nothing of that over (SPEC 46)'
-            for of in _originals(doc)]
+    out += [f'{bundle.map}: warning: changes of its original {of} are not in this map: `mapgen patch {bundle.map} --update` brings them in, before a run'
+            for of in _originals(doc) if lacks]
     for _, _, files in doc['changes']:
         if any(p.endswith('/map.svg') for p, _ in files) and not any(e['of'] == 'map.svg' for e in entries):
             out.append(f'{bundle.map}: map.svg changed on master, but in no shape that a role draws and compose would lose')
@@ -361,8 +368,9 @@ def lines(bundle, role):
         return []
     files = sorted({p for _, _, files in doc['changes'] for p, of in files if not of})
     out = [f'This run is for a regeneration ticket: files of this map changed on master since its last run ({", ".join(files)}).'] if files else []
-    out += [f'This run is for a regeneration ticket: the original of this map, {of}, changed on master. This map still has the original\'s older '
-            'version under it, and nothing of the change is in your files.' for of in _originals(doc)]
+    out += [f'This run is for a regeneration ticket: the original of this map, {of}, changed on master. ' + (
+        'This map does not have the change.' if doc.get('lacks') else 'What it changed in the drawing, decoration and names is in this map already, '
+        'and stays, except where the game differs here.') for of in _originals(doc)]
     if not files:
         return out
     out.append('Those changes stay. Go on from the files as they are, and take none of the changes back.' if role in AGENTS else

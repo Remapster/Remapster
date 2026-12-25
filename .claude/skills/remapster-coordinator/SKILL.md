@@ -56,6 +56,8 @@ After a review with a medium or worse finding for a role, the earliest role with
 
 **An alternate** is a map that is nearly another one, its original, such as 82/0 Jugner Forest [S] of 104/0. An editor marks it on its line in `zones/82/zone.json`: `"alternate_of": "104/0"`. The original must be merged first. Commit the mark on the map's branch and run it like any map. It starts from the original's files, and roles with nothing to change are skipped. git has its `alternate.patch`, not its `drawing.svg` and `decor.svg`. When an editor has changed one of these two by hand, `./mg patch 82` puts the edit into the patch; commit that. When mg stops because a file and the patch both changed, ask the editor which one counts.
 
+After `git fetch`, `./mg alternates --late` lists the alternates whose original has changed since. `./mg patch 82 --update` brings the changes in and prints a list. Decide the pieces that both maps changed, and look at the ones it marks. Then commit and run the map.
+
 At most `maxAgents` sessions work at once on this PC, over all runs. A run over that waits for a slot and goes on by itself; `./mg config` shows who has the slots. `./mg run` can then take long to return: run it in the background when many maps are at work.
 
 A session that crashes is retried by itself, up to `agentRetries` times and ahead of the runs that wait, as long as `./mg wait` runs: after a reboot start it again. To stop a run on purpose, use `./mg stop <map>`; a killed session counts as crashed.
@@ -70,14 +72,14 @@ Both commands can be stopped and run again at any time. Never wrap them in the m
 
 ## Regeneration tickets
 
-A regeneration ticket is a GitHub issue, opened by a workflow, that says a finished map's files changed on `master` and it needs to be generated again (SPEC 48). An editor says when to take some, and how many. Nothing starts by itself.
+A regeneration ticket is a GitHub issue, opened by a workflow, that says a finished map's files or feedback, or its original, changed on `master` and it needs to be generated again (SPEC 48). An editor says when to take some, and how many. Nothing starts by itself.
 
 1. `./mg q` lists them, the oldest first, with who claimed which.
-2. `./mg q next 3`, in the background with a long `timeout`, claims the three oldest free ones and runs them side by side, each in a checkout of its own beside this one (`../mapgen-9-3-1`, the branch `mapgen/9-3-1`). It prints where. Do not start `./mg run` for them as well. When it returns 1, read its lines: a ticket may have been given back because its run could not start, fewer may have been free, or a run stopped ("When it stops", in that map's checkout).
+2. `./mg q next 3`, in the background with a long `timeout`, claims the three oldest free ones and runs them side by side, each in a checkout of its own beside this one (`../mapgen-9-3-1`, the branch `mapgen/9-3-1`). It prints where. Do not start `./mg run` for them as well. When it returns 1, read its lines: a ticket may have been given back because its run could not start, fewer may have been free, a run stopped ("When it stops", in that map's checkout), or an alternate waits for a decision: both it and its original changed a piece. Ask an editor which one counts, put it in the files of that checkout, commit, then `./mg wait <map>` there.
 3. If the command ends before the runs, `./mg wait <map>` in the map's checkout goes on.
 4. The pull request as below, from the map's checkout, one for each map. There is no draft yet, so `gh pr create`. Its text closes the ticket and shows the map before and after. First look at the ticket's comments: a change that came to `master` after the claim is not in the run. Tell the editor, who chooses between merging and another run.
 
-To take one certain ticket: `./mg q claim 9/3`, then "Run a map". `./mg q release 9/3` gives one back that you will not finish.
+To take one certain ticket: `./mg q claim 9/3`, then "Run a map" (an alternate gets `./mg patch 82 --update` first, which `q next` does itself). `./mg q release 9/3` gives one back that you will not finish.
 
 Somebody's changes by hand on `master` are kept: the run goes on from them, and mg tells the roles which they are. A `warning: not kept by itself` line is for the editor.
 
@@ -196,7 +198,7 @@ Never commit anything from the work root: renders are Square Enix data. Tool fix
 
 Only an editor approves, and merging the pull request is the approval. An editor merges it, or tells you to: `gh pr merge <number> --merge`. Never merge without that word. There is nothing to record. `feedback approve` is the editors' command; do not run it.
 
-**Approved, with remarks.** "Merge it, and next time ...": add the remarks as feedback, commit and push them on the branch, then merge. They are for the next run; start none for them. "Looks good, but ...", with no word on when: ask whether to merge now or draw it again first.
+**Approved, with remarks.** "Merge it, and next time ...": add the remarks as feedback, commit and push them on the branch, then merge. They are for the next run; start none for them. The merge opens a regeneration ticket for them. "Looks good, but ...", with no word on when: ask whether to merge now or draw it again first.
 
 **Changes asked for on the pull request**: add them as feedback (or finding replies), `./mg review <map> --by WHO`, then `run` and `wait`: a new run, whose roles know the last one from its files, the feedback, the handoffs and the role history. Push, and replace the body with the new `pr/body.md` and your last line (`gh pr edit <number> --body-file FILE`). Its issues, history, times and cost are the new run's; the last run's are in `debrief.json` and the history files.
 

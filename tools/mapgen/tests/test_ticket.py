@@ -7,7 +7,7 @@ from unittest import mock
 
 from lxml import etree
 
-from tools.mapgen import mapqueue as Q, rendered as RD, svgpatch as P, ticket as T
+from tools.mapgen import late as L, mapqueue as Q, rendered as RD, svgpatch as P, ticket as T
 from tools.mapgen.tests import test_alternate as TA, test_compose as TC, test_review as TR, test_run as RUN, test_sandbox as TS
 from tools.mapgen.tests.fakegh import FakeGh
 from tools.mapgen.tests.test_advance import ME
@@ -105,12 +105,12 @@ class Run(RUN.Base):
         self.issue = T.load('900/0', self.root)['issue']
         return c
 
-    def again(self, *roles):
+    def again(self, *roles, **kw):
         """The run for the ticket; the roles hand in what they started from. Returns (code, text)."""
         for i, role in enumerate(('surveyor', 'cartographer', 'decorator', 'reviewer')):
             if role in roles and role != 'reviewer':
                 self.can(role, 1, **{n: self.read(n) for n in {'cartographer': ('drawing.svg',), 'decorator': ('decor.svg', 'labels.json')}.get(role, ())})
-        self.review(1)
+        self.review(1, **kw)
         return self.go()
 
     def read(self, name):
@@ -148,10 +148,10 @@ class Run(RUN.Base):
         """The role it is for works first, and has it in its message as always."""
         self.by_hand(decorator__feedback__json=json.dumps({'format': 'remapster-feedback/1', 'role': 'decorator', 'remarks': [
             {'id': 'pond', 'by': 'Akaden', 'at': '2026-12-24', 'kind': 'draw', 'text': 'A smaller pond', 'why': 'asked for'}]}))
-        code, text = self.again('decorator')
+        code, text = self.again('decorator', remarks=[{'id': 'decorator:pond', 'text': 'It is smaller.'}])
         self.assertEqual(code, 0, text)
         self.assertEqual(self.ran(), ['decorator1', 'reviewer1'])
-        self.assertIn('Feedback for you, in decorator.feedback.json: pond', self.first_message('decorator'))
+        self.assertIn('Feedback for you, in decorator.feedback.json: decorator:pond', self.first_message('decorator'))
 
     def test_a_title_moved_by_hand_needs_compose_and_the_review(self):
         self.by_hand(title__json='{"by_hand": true}')
@@ -221,27 +221,31 @@ class Run(RUN.Base):
 
 
 class Alternates(TA.Alternate):
-    def test_only_the_original_changed(self):
-        """Nothing comes over: the run composes and reviews the map as it is, and says so."""
+    def test_the_original_changed(self):
+        """The update comes before the run; then the decorator works first. A run without it says what is missing."""
         self.start()
+        self.write(self.b, 'map.svg', '<svg/>')
         self.commit('the alternate begins')
         a = self.git('rev-parse', 'HEAD')
-        self.edit(b=self.of)
-        self.write(self.b, 'map.svg', '<svg/>')
+        self.write(self.of, 'drawing.svg', TA.DRAWING.replace(TA.FAR, 'M1200,1200 L1450,1200'))
         self.commit('by hand')
         b = self.git('rev-parse', 'HEAD')
-        why = [r for r in RD.touched(RD.Repo(self.root), a, b)['900/0'] if r.original]
-        self.assertEqual(why, [('zones/901/0/drawing.svg', '901/0')])
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+        why = RD.touched(RD.Repo(self.root), a, b)['900/0']
+        self.assertEqual(why, {('zones/901/0/drawing.svg', '901/0')})
         doc = {'map': '900/0', 'issue': 7, 'changes': [[12, b, [list(r) for r in why]]]}
         self.assertEqual(T.found(self.b, doc['changes']), ([], [], []))
-        self.assertEqual(T.first_step([], doc['changes']), 'compose')
-        T.save('900/0', doc, self.root)
-        out = []
-        T.begin(self.b, 'Bev', out)
-        self.assertIn('its original 901/0 changed on master, and a run brings nothing of that over', out[-1])
-        said = T.lines(self.b, 'cartographer')
-        self.assertEqual(len(said), 1)
-        self.assertIn('nothing of the change is in your files', said[0])
+        self.assertEqual(T.first_step([], doc['changes']), 'decorator')
+        self.assertEqual(T.first_step([], [[12, b, [['zones/901/0/decorator.feedback.json', '901/0']]]]), 'compose')
+        for update in (False, True):
+            if update:
+                L.update(self.b)
+            T.save('900/0', doc, self.root)
+            out = []
+            T.begin(self.b, 'Bev', out)
+            self.assertEqual('mapgen patch 900/0 --update' in out[-1], not update, out)
+            [said] = T.lines(self.b, 'decorator')
+            self.assertIn('is in this map already' if update else 'does not have the change', said)
 
     def test_its_own_patch_changed(self):
         self.start()
