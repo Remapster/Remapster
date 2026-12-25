@@ -13,6 +13,8 @@ import unittest
 from unittest import mock
 
 import numpy as np
+import shapely
+from lxml import etree
 
 from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, looked, notes as N, ofchecks, ops, osys, prtext, reach, sandbox, session, svgpatch as P,
                           zonefile as Z)
@@ -182,6 +184,9 @@ class Files(Alternate):
         self.assertEqual(self.start([OBJECT])[-1], '900/0: starts from 901/0; nothing to change for: surveyor, cartographer')
         self.assertEqual([N.status(self.b, r).get('history', [{}])[-1].get('what') for r in N.ROLES],
                          ['nothing to change: as in 901/0'] * 2 + [None])
+        shutil.rmtree(self.b.zone)
+        self.git('checkout', '-q', '--', 'zones/900')
+        self.assertEqual(self.start([{**OBJECT, 'cut': ['new']}])[-1], '900/0: starts from 901/0; nothing to change for: surveyor')
         shutil.rmtree(self.b.zone)
         self.git('checkout', '-q', '--', 'zones/900')
         self.cover[:] = [TS.COVER_FAILS]
@@ -822,6 +827,81 @@ class Changes(Alternate):
                                    mine if b is self.b else other):
                     places = D.compare(self.b, self.of)['places']
                 self.assertEqual([p['ground'] for p in places], [[said]] if said else [])
+
+    def compared(self, mine, other, whole=(None, None), walked=None, shown=None, scale=.4, cut=(False, False)):
+        """The places of two sides, each given as the points of (its solids that are floor, those that stand on it); `whole` the same of their
+        zones. 2 px a yalm. `walked`: the walked floor of both; `shown`: what the original's drawing shows."""
+        def side(floor, *solid):
+            return {'solid': np.concatenate([floor, *solid]), 'floor': floor, 'things': np.zeros((0, 3)), 'plants': np.zeros((0, 3)), 'names': np.array([], str)}
+        everywhere = np.zeros((2048, 2048), bool)
+        everywhere[:480, :480] = True
+        walked = walked or (everywhere, everywhere)
+        frames = [{'s': scale, 'cut': {'whole': not c}} for c in cut]
+        sides = {(k, w): side(*x) for w, row in ((False, (mine, other)), (True, whole)) for k, x in enumerate(row) if x}
+        asked = []
+
+        def get(b, client, whole=False):
+            asked.append((b.map, whole))
+            return sides[int(b is not self.b), whole]
+        with mock.patch('tools.mapgen.differs.project', side_effect=lambda f, u, v: (.5 * u, .5 * v)), \
+                mock.patch.object(self.b, 'frame', return_value=frames[0]), mock.patch.object(self.of, 'frame', return_value=frames[1]), \
+                mock.patch('tools.mapgen.compose.Drawing', return_value=shown or mock.MagicMock()), \
+                mock.patch('tools.mapgen.differs.lone_exits', return_value=[]), mock.patch('tools.mapgen.differs._side', side_effect=get), \
+                mock.patch('tools.mapgen.differs._ground', side_effect=lambda b, *k: np.zeros_like(everywhere) if k == ('unreached',) else
+                           walked[int(b is not self.b)]):
+            if shown is None:
+                with mock.patch('tools.mapgen.differs._mask', return_value=np.ones_like(everywhere)):
+                    return D.compare(self.b, self.of)['places'], asked
+            return D.compare(self.b, self.of)['places'], asked
+
+    @staticmethod
+    def grid(x0, x1, y0=0, y1=240):
+        x, y = np.meshgrid(np.arange(x0, x1, 1.), np.arange(y0, y1, 1.))
+        return np.stack([x.ravel(), y.ravel(), 0 * x.ravel()], 1)
+
+    @staticmethod
+    def part(x0, x1, y0=0, y1=480):
+        out = np.zeros((2048, 2048), bool)
+        out[y0:y1, x0:x1] = True
+        return out
+
+    def test_floor_that_only_the_cut_leaves_out(self):
+        """The floor right of 120 yalms is on another map of the zone here: not gone, if the zone has it; gone, if not."""
+        full, left = self.grid(0, 240), self.grid(0, 120)
+        walked = self.part(0, 240), self.part(0, 480)
+        for zone, ground, cut in ((full, [], ['gone']), (left, ['gone'], None)):
+            places, asked = self.compared((left,), (full,), ((zone,), None), walked, cut=(True, False))
+            self.assertEqual([(p['ground'], p.get('cut')) for p in places], [(ground, cut)])
+            self.assertLessEqual(abs(places[0]['box'][0] - 240), 8)
+            self.assertEqual(asked, [(self.b.map, False), (self.of.map, False), (self.b.map, True)])       # an uncut zone is read once
+        places, _ = self.compared((full,), (left,), (None, (full,)), walked[::-1], cut=(False, True))
+        self.assertEqual([(p['ground'], p['cut']) for p in places], [([], ['new'])])
+        self.assertIn('ground the game has in both, here on this map', D._told(places[0]))
+        self.start([{**OBJECT, 'cut': ['new']}])
+        self.assertIn('neither new nor gone', brief.text(self.b, self.root))
+        self.assertIn('At 1 the game has the same ground in both', D.changes_text(self.b))
+
+    def test_a_room_and_a_shaded_way_of_the_original_are_floor_it_shows(self):
+        """Not only what its floor shows: else a house that is gone is listed by its furniture, or not at all."""
+        full, less = self.grid(0, 240), self.grid(0, 240)
+        less = less[~((less[:, 0] >= 100) & (less[:, 0] < 140) & (less[:, 1] >= 100) & (less[:, 1] < 140))]
+        walked = self.part(0, 480) & ~self.part(200, 280, 200, 280), self.part(0, 480)
+        room = etree.fromstring('<path xmlns="http://www.w3.org/2000/svg" d="M50,50 L70,50 L70,70 L50,70 Z"/>')
+        for group in ('interiors', 'context', None):
+            shown = mock.MagicMock()
+            shown.floors = {0: shapely.box(0, 0, 120, 120) - shapely.box(50, 50, 70, 70)}
+            shown.lines.side_effect = lambda g: [(room, [])] if g == group else []
+            places, _ = self.compared((less,), (full,), walked=walked, shown=shown)
+            self.assertEqual([p['ground'] for p in places], [['gone']] if group else [], group)
+
+    def test_a_small_place_on_a_map_of_a_small_scale(self):
+        """Two squares: enough where they cover 45 square yalms, and too few where they are only a crate."""
+        floor = self.grid(0, 240)
+        rocks = np.array([(u, v, h) for u in np.arange(100.5, 103.5, .5) for v in np.arange(100.5, 101.5, .5) for h in range(1, 6)])
+        walked = self.part(0, 480), self.part(0, 480) & ~self.part(200, 208, 200, 204)
+        for scale, n in ((.2, 1), (.8, 0)):
+            places, _ = self.compared((floor,), (floor, rocks), walked=walked, scale=scale)
+            self.assertEqual(len(places), n, (scale, places))
 
     def test_each_change_against_the_listed_places(self):
         self.start()

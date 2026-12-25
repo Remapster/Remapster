@@ -10,10 +10,13 @@ and the pull request lists it. All in px of the 2048 px map:
 Points about 1 yalm apart on the two zones' geometry are compared. One without a counterpart within SAME yalms is a difference:
 - ground: where one map has floor people walk and the other has none (walkable.geojson), and the collision agrees: the floor
   itself is not there, or something solid stands on it, such as the rocks that close a valley on 104/0 and not on 82/0.
-  Of the original only the floor its drawing shows, for its flood may run over cliff tops outside the walls;
+  Of the original only the floor its drawing shows, its rooms and shaded ways too, for its flood may run over cliff tops
+  outside the walls;
 - things: visible objects 0.5 to 10 yalms over the floor. Not the plants (the game's names for them begin with `_`): they
   stand elsewhere everywhere in some zones, so only the share of them that is the same is given;
 - exits: an exit to another zone that only one side has.
+Of a zone with several maps the counterpart is looked for in the whole zone. Floor that only the zone's cut gives one map and not the
+other is in the game on both sides: it is no new or gone ground, but a place of its own, `"cut": ["new" or "gone"]`, after the others.
 What is close together is one place, the largest first. What stands past an exit is not compared: the floor people walk ends there.
 """
 import collections
@@ -41,6 +44,7 @@ SAME = 2.0                   # yalms: a point this near one of the other side is
 NEAR = 5.0                   # yalms beside the floor
 SQUARE = 4                   # px: the squares places are made of
 FEW, SMALL = 4, 3            # points in a square that make it count, squares that make a place
+AREA = 45                    # square yalms: on a map of a small scale fewer squares make a place, if they cover as much
 EXIT = 24                    # px: two exits this near are the same one
 HUGE = 600                   # yalms: the sky and the sea around are no things
 BESIDE = 24                  # px beside a place or an exit where a change still belongs to it
@@ -57,11 +61,12 @@ def _thin(tri, step=1.0):
     return p[i], t[i]
 
 
-def _side(bundle, client):
-    """What is compared of one zone: {solid, floor, things, names, plants}, points in the world."""
-    placed, _ = zonecut.scene(bundle, client)
+def _side(bundle, client, whole=False):
+    """What is compared of a map: {solid, floor, things, names, plants}, points in the world. `whole`: of its whole zone, not only of
+    what the zone's cut gives the map."""
+    placed, _ = zonecut.scene(bundle, client, 'zone' if whole else None)
     solid = zonecut.collision(bundle, client)
-    mine = own(solid, bundle.frame())
+    mine = slice(None) if whole else own(solid, bundle.frame())
     solid = {k: solid[k][mine] for k in ('a', 'b', 'c', 'normal')}
     p, t = _thin(np.stack([solid[k] for k in 'abc'], 1))
     out = {'solid': p, 'floor': p[(solid['normal'][:, 2] >= floor_cos(DEFAULTS))[t]]}
@@ -111,13 +116,18 @@ def compare(bundle, of, client=None):
     """{places, plants} of the alternate `bundle` against its original (both Bundles)."""
     from scipy import ndimage as N
     from scipy.spatial import cKDTree
-    from .compose import Drawing
+    from .compose import Drawing, room_area
     from .criteria import grid_ref
     frame, n = bundle.frame(), SIZE // SQUARE
     sides = {'new': _side(bundle, client), 'gone': _side(of, client)}
+    # what a map lacks may stand in its zone all the same, on the floor of another map: only the whole zone tells
+    zones = {k: sides[k] if (b.frame().get('cut') or {'whole': True})['whole'] else _side(b, client, True)
+             for k, b in (('new', bundle), ('gone', of))}
+    drawn = Drawing(os.path.join(of.zone, 'drawing.svg'), of.repo)
     walked = {'new': _ground(bundle, *WALKED), 'gone': _ground(of, *WALKED)}
     ground = {k: walked[k] | _ground(b, 'unreached') for k, b in (('new', bundle), ('gone', of))}
-    walked['gone'] = walked['gone'] & _mask(Drawing(os.path.join(of.zone, 'drawing.svg'), of.repo).floors.values())
+    shown = [room_area(el) for group in ('interiors', 'context') for el, _ in drawn.lines(group)]
+    walked['gone'] = walked['gone'] & _mask([*drawn.floors.values(), *shown])
     other = {'new': 'gone', 'gone': 'new'}
 
     def squares(p):
@@ -145,7 +155,7 @@ def compare(bundle, of, client=None):
             return ((h > low) & (h < high)).any(1)
 
     def lone_points(p, there, low, high):
-        """(which points are this high over the floor and have no counterpart, their squares, the squares with enough of them)."""
+        """(which points are this high over the floor and have no counterpart, their squares, how many are in each square)."""
         keep = beside(p, low, high)
         if len(there):
             keep[keep] = cKDTree(there).query(p[keep], distance_upper_bound=SAME, workers=4)[0] > SAME
@@ -153,36 +163,55 @@ def compare(bundle, of, client=None):
         count = np.zeros((n, n), int)
         np.add.at(count, tuple(at[ok].T), 1)
         keep[keep] = ok
-        return keep, at[ok], count >= FEW
+        return keep, at[ok], count
 
-    found, hit = [], np.zeros((n, n), bool)
+    found, cut, hit, points = [], [], np.zeros((n, n), bool), np.zeros((n, n), int)
     for what, low, high, against in (('floor', -3, 3, 'solid'), ('things', .5, 10, 'things')):
         for sign, s in sides.items():
-            keep, at, some = lone_points(s[what], sides[other[sign]][against], low, high)
-            if what == 'floor':                   # also floor that something solid closes on the other map, whatever it looks like
-                some |= lone_points(sides[other[sign]]['solid'], s['solid'], .5, 10)[2]
-                lone = N.binary_opening(walked[sign] & ~ground[other[sign]]).reshape(n, SQUARE, n, SQUARE).sum((1, 3)) >= FEW
-                some = N.binary_dilation(some) & lone
-            found.append((what, sign, some, at, s['names'][keep] if what == 'things' else None))
+            there = other[sign]
+            keep, at, count = lone_points(s[what], zones[there][against], low, high)
+            if what == 'things':
+                some, names = count >= FEW, s['names'][keep]
+            else:                                 # also floor that something solid closes on the other map, whatever it looks like
+                shut = lone_points(sides[there]['solid'], zones[sign]['solid'], .5, 10)[2]
+                lone = N.binary_opening(walked[sign] & ~ground[there]).reshape(n, SQUARE, n, SQUARE).sum((1, 3)) >= FEW
+                near = lambda *of: N.binary_dilation(np.logical_or.reduce([c >= FEW for c in of])) & lone
+                some, names = near(count, shut), None
+                if zones[there] is not sides[there]:
+                    cut.append((sign, near(lone_points(s[what], sides[there][against], low, high)[2]) & ~some))
+                count = count + shut
+            found.append((what, sign, some, at, names))
             hit |= some
-    exits = [(sign, x, y) for sign, x, y in lone_exits(bundle, of)]
+            points += np.where(some, count, 0)
+    small = min(SMALL, math.ceil(AREA * (frame['s'] * PX / SQUARE) ** 2))
+    exits = lone_exits(bundle, of)
+
+    def box(here):
+        ys, xs = np.nonzero(here)
+        return [int(v) for v in (xs.min() * SQUARE, ys.min() * SQUARE, (xs.max() + 1) * SQUARE, (ys.max() + 1) * SQUARE)]
+
     label, _ = N.label(N.binary_dilation(hit, np.ones((3, 3)), iterations=2))
     places = []
     for k, _ in enumerate(N.find_objects(label), 1):
         here = hit & (label == k)
-        if here.sum() < SMALL:
+        if here.sum() < small or points[here].sum() < FEW * SMALL:
             continue
-        ys, xs = np.nonzero(here)
-        row = {'box': [int(v) for v in (xs.min() * SQUARE, ys.min() * SQUARE, (xs.max() + 1) * SQUARE, (ys.max() + 1) * SQUARE)],
-               'squares': int(here.sum()), 'ground': [], 'new': [], 'gone': [], 'exits': []}
+        row = {'box': box(here), 'squares': int(here.sum()), 'ground': [], 'new': [], 'gone': [], 'exits': []}
         for what, sign, some, at, names in found:
-            if (some & here).sum() < SMALL:
+            if (some & here).sum() < small:
                 continue
             if what == 'floor':
                 row['ground'].append(sign)
             else:
                 row[sign] = [m for m, _ in collections.Counter(names[label[tuple(at.T)] == k].tolist()).most_common(3)]
         places.append(row)
+    for sign, some in cut:                        # apart from the others: such ground can be half a map, with real changes in it
+        label, _ = N.label(N.binary_dilation(some, np.ones((3, 3)), iterations=2))
+        for k in range(1, label.max() + 1):
+            here = some & (label == k)
+            if here.sum() >= SMALL:
+                places.append({'box': box(here), 'squares': int(here.sum()), 'ground': [], 'new': [], 'gone': [], 'exits': [],
+                               'cut': [sign]})
     for sign, x, y in exits:
         places.append({'box': [int(x) - EXIT, int(y) - EXIT, int(x) + EXIT, int(y) + EXIT], 'squares': 0, 'ground': [], 'new': [],
                        'gone': [], 'exits': [sign]})
@@ -191,7 +220,7 @@ def compare(bundle, of, client=None):
         p['cell'] = grid_ref((b[0] + b[2]) / 2 / PX, (b[1] + b[3]) / 2 / PX)
     a, b = (s['plants'][beside(s['plants'], .5, 10)] for s in sides.values())
     share = float((cKDTree(b).query(a, distance_upper_bound=2 * SAME, workers=4)[0] <= 2 * SAME).mean()) if len(a) and len(b) else None
-    return {'original': of.map, 'places': sorted(places, key=lambda p: (-p['squares'], p['box'])),
+    return {'original': of.map, 'places': sorted(places, key=lambda p: ('cut' in p, -p['squares'], p['box'])),
             'plants': None if share is None else round(share, 2)}
 
 
@@ -212,9 +241,14 @@ def _box(b):
     return f'({b[0]}, {b[1]}) to ({b[2]}, {b[3]})'
 
 
+CUT = {'new': 'ground the game has in both, here on this map and in the original on another of its zone',
+       'gone': 'ground the game has in both, in the original on this map and here on another of its zone'}
+
+
 def _told(p):
     """What the game has otherwise at a place."""
     out = [f'{sign} ground' for sign in p['ground']] + [f'{sign} exit' for sign in p['exits']]
+    out += [CUT[sign] for sign in p.get('cut', ())]
     return '; '.join(out + [f'{sign}: {", ".join(f"`{n}`" for n in p[sign])}' for sign in ('new', 'gone') if p[sign]])
 
 
@@ -234,6 +268,9 @@ def brief_lines(bundle):
            'in your handoff why a place with new or gone ground stays as it was. The numbers stay the same through the run.', '',
            '| # | cell | box (px) | what differs in the game |', '|---|---|---|---|']
     out += [f'| {n} | {p["cell"]} | {_box(p["box"])} | {_told(p)} |' for n, p in enumerate(doc['places'], 1)] or ['| | | | nothing |']
+    if any(p.get('cut') for p in doc['places']):
+        out += ['', 'Ground the game has in both is neither new nor gone: mg cut the two zones into their maps in different ways. Draw '
+                    'what the walkable floor of this map has, and look at the zone\'s other maps before you take any away.']
     if share is not None:
         out += ['', f'Plants are not in the table: {round(100 * share)} % of them stand where the original has them. The drawn trees '
                     'stay, unless the game map shows them elsewhere.']
@@ -355,8 +392,12 @@ def changes_text(bundle):
             f'Changes, or parts of one, more than {BESIDE} px from every listed place and exit. Each needs a reason: a change of the '
             'game that the list lacks, a remark of the editors, or a finding. One without any is a finding: it goes back to how the original has it.', '']
     out += [f'- {piece(f)}: {f["cell"]}, the part at {_box(f["beside"])}' for f in beside] or ['None.']
+    cut = [n for n in still if doc['places'][n - 1].get('cut')]
     ground = [n for n in still if doc['places'][n - 1]['ground'] or doc['places'][n - 1]['exits']]
     out += ['', '## Places where nothing changed', '',
             f'{len(still)} of {len(doc["places"])}. Of them these have new or gone ground, or an exit that is: '
             f'{", ".join(map(str, ground)) or "none"}. Look whether the map should show it. The others differ only in objects, which may be too small to draw.', '']
+    if cut:
+        out += [f'At {", ".join(map(str, cut))} the game has the same ground in both, and only the cut of the zone into maps is another. '
+                'Look whether the map should show it.', '']
     return '\n'.join(out)

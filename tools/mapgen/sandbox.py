@@ -39,6 +39,7 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   geometry (extract/walls.svg, SPEC 30), when the replay has one;
 - the reviewer: walls.svg too, the composed map (map.svg without hand work, and roles.svg), and where origin/master
   has a generated map of this map, what that one had and this one has nothing near (gone.md and two pictures, gone.py);
+- on an alternate: original.json, what svgq's checks and `measure.py drops` say of its approved original (ofchecks.py, SPEC 46);
 - the decorator: the approved drawing.svg (its input, never its output), the water seen from
   above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, or prepared ones
   (the canvas with the drawing's areas, no labels).
