@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/2",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -52,6 +52,45 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    1152,
+    1178,
+    1166,
+    1190
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4",
+    "floor-5",
+    "floor-6",
+    "floor-7"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The ways on past all five passages are pale stubs without walls",
+   "text": "Past each passage the floor in context goes on for only 14 px. It shows as a pale square with a hard end: no walls at its sides and no fade, and the map's walls stop dead before it. On 99/1, 99/5 and 99/6 the walls go on along the way and fade out. E-02 asks for at least 32 px, with the walls going on. Right: make each of the five floors at least 32 px long from the map's edge, in the direction of the way, and check on the finished map that compose draws the sides and the fade. Here: floor-6 to 99/5. Also in: H-6 (floor-7, north), G-7 (floor-3, to 99/6), G-9 (floor-4, to 99/3), J-8 (floor-5, to 99/1). At the north one, 99/4 comes down over a drop at about y 780 of this map.",
+   "status": "open"
   }
  ]
 }
