@@ -368,7 +368,7 @@ class ComposeTests(unittest.TestCase):
 
     def test_the_letters_of_the_grid_name_the_cells_of_the_game(self):
         """(H-8) is column H, row 8: each letter stands in the middle of its cell's column, each number in its row's, on all
-        four sides, in the strip outside the grid; every other place that names cells says the same."""
+        four sides, between the bar outside the grid and the edge of the map; every other place that names cells says the same."""
         from lxml import etree
 
         from tools.mapgen import criteria, gone, progress, title
@@ -383,9 +383,10 @@ class ComposeTests(unittest.TestCase):
             sides.setdefault(side, {})[said] = float(e.get('x')), float(e.get('y')) - half     # the middle of the letter
         for a, b, along in (('top', 'bottom', 0), ('left', 'right', 1)):
             self.assertEqual([p[along] for p in sides[a].values()], [p[along] for p in sides[b].values()])
-        self.assertEqual({round(p[1], 1) for p in sides['top'].values()} | {p[0] for p in sides['left'].values()}, {8})
-        self.assertEqual({round(p[1], 1) for p in sides['bottom'].values()} | {p[0] for p in sides['right'].values()}, {504})
-        self.assertLess(8 + half, title.FIELD[0] / 4)
+        self.assertEqual({round(p[1], 1) for p in sides['top'].values()} | {p[0] for p in sides['left'].values()}, {6})
+        self.assertEqual({round(p[1], 1) for p in sides['bottom'].values()} | {p[0] for p in sides['right'].values()}, {506})
+        self.assertLess(6 + half, 16 - D.BAR)
+        self.assertLess(16, title.FIELD[0] / 4)
         for letter, (x, _) in sides['top'].items():
             for number, (_, y) in sides['left'].items():
                 cell = f'{letter}-{number}'
@@ -393,6 +394,17 @@ class ComposeTests(unittest.TestCase):
                 self.assertEqual(gone.cell_of(4 * x, 4 * y).split('/')[0], cell)
                 self.assertEqual(progress._cell(4 * x, 4 * y), cell)
         self.assertEqual((sides['top']['H'][0], round(sides['left']['8'][1], 1)), (256, 256))      # as in the addon's Cell
+
+    def test_the_bar_is_dark_along_the_first_half_of_each_cell(self):
+        """On all four sides, right outside the grid's outer line, with nothing in the corners."""
+        from lxml import etree
+        root = etree.fromstring(f'<svg xmlns="{compose.SVG[1:-1]}">{D.grid_letters(TOKENS)}</svg>')
+        boxes = {tuple(v) for v in ((min(x), min(y), max(x), max(y)) for x, y in
+                                    (zip(*ring) for ring, _ in compose.SR.element_rings(by_id(root, 'grid.bar'))))}
+        starts = [16 + 32 * i for i in range(15)]
+        self.assertEqual(boxes, {b for s in starts for b in ((s, 12, s + 16, 16), (s, 496, s + 16, 500), (12, s, 16, s + 16), (496, s, 500, s + 16))})
+        edge = [p for ring, _ in compose.SR.element_rings(by_id(root, 'grid.bar.edge')) for p in ring]
+        self.assertEqual({tuple(p) for p in edge}, {(12, 12), (500, 12), (500, 500), (12, 500)})
 
     def test_the_grid_lies_on_top_and_multiplies(self):
         root = parse(compose.build(self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}), self.repo.root))

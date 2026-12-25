@@ -1736,11 +1736,12 @@ Then there is no title, and `title.json` says why. Of the 80 maps finished on 20
 
 ## 44. The letters of the grid: `draw.grid_letters`
 
-Added 2026-12-24. Akaden wants the letters of the columns and the numbers of the rows on the generated maps, as on the game's own. compose draws them on every map, with or without a title, into the group `grid.letters` of the layer `grid`. No map has anything about them in its JSON.
+Added 2026-12-24. Akaden wants the letters of the columns and the numbers of the rows on the generated maps, as on the game's own, and the bar between them and the grid. compose draws them on every map, with or without a title, into the group `grid.letters` of the layer `grid`. No map has anything about them in its JSON.
 
-- **Where.** A to O at the top and the bottom, 1 to 15 at the left and the right. Each is in the middle of its cell along the edge, and in the middle of the 64 px strip outside the grid. (H-8) is column H, row 8, as everywhere else in mapgen and in the addon.
+- **Where.** A to O at the top and the bottom, 1 to 15 at the left and the right. Each is in the middle of its cell along the edge, and in the middle of the 48 px between the bar and the edge of the map. (H-8) is column H, row 8, as everywhere else in mapgen and in the addon.
 - **How large.** Capitals of 24 px, as high as on the game's maps, in Crimson Pro 400 (`labels.grid` in the tokens). In the layer `grid` they are multiplied over what is there, so they stay readable on the sea.
-- **What the game has and we leave out:** the bar of dark and light half cells between the letters and the grid, and the cell lines through the strip.
+- **The bar.** 16 px wide, right outside the grid on all four sides, with a line on its outer edge. The first half of each cell is dark, in the colour of the grid's lines, and the second half is left as it is. The corners are empty.
+- **What the game has and we leave out:** the cell lines through the strip.
 - **What keeps off.** The title stays inside the grid (section 43), and so does the text of labels (`labels`, section 28). The sea goes on into the strip and fades there.
 - **The addon** draws letters of its own at the edges of its window, so `compose-addon` leaves `grid.letters` out.
 
