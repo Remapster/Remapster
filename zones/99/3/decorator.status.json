@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7dd08f3a3b05e8568a47852a3e38e1689433cdd3",
+    "edges.geojson": "306e6e4745770d38ee36683f312f5d355711fc41",
+    "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+    "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+    "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
+    "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+   }
   }
  ],
  "handoff": [
@@ -71,25 +84,6 @@
     ]
    },
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-25"
-  },
-  {
-   "id": "passage-ends-no-walls",
-   "text": "In the preview the floor past both passages (x 812 to 832 in the west, x 1004 to 1024 in the south) is faint but has no side walls, though E-03 says compose adds them and the game map draws them. The floor there is also 20 px long; E-02 asks for as far as the game map draws, about x 815 in the west and 1007 in the south. Not mine to change; please check whether it is meant.",
-   "applies_to": {
-    "box": [
-     808,
-     1108,
-     836,
-     1132
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
