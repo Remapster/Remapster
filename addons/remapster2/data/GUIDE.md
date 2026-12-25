@@ -93,7 +93,7 @@ If something does not move, you have probably moved it with the mouse before, an
 
 ### The letters along the edges of the full map
 
-The strips with A to O and 1 to 15 have two places:
+You change the strips with A to O and 1 to 15 in two files:
 
 - `ruler`, below `[full]` in the layout, says which edges have one. With `ruler = ["left", "top"]` the other two are gone, and with `ruler = []` all four.
 - `[ruler]` in `skin.toml` has their width, the size of the letters, the bar with a dark and a light half for each cell, the thin lines, and how strongly your own cell and the one under the mouse are marked. With `bar = 0` the bar is gone, and with `mouse = 0` or `you = 0` that mark. The colours are `ruler`, `on-ruler`, `bar-dark` and `bar-light` in `[colours]`; your cell has the colour `arrow`.

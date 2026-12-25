@@ -82,9 +82,14 @@ impl Window {
         // From an end of the bar to the start of the line.
         let end = sizes.bar / 2.0 + sizes.beside;
         let bar = [px(sizes.track + 2.0 * end), px(sizes.bar)];
-        let ruler = ruler::Style::new(places, skin, scale);
+        let mut ruler = ruler::Style::new(places, skin, scale);
         // Beside the strips, where those are at the window's edge.
-        let free = inside(map, ruler.widths.map(|w| w + inset));
+        let mut free = inside(map, ruler.widths.map(|w| w + inset));
+        if free.w < bar[0] + gap + disc || free.h < disc.max(bar[1]) {
+            // The zoom matters more.
+            ruler.widths = [0.0; 4];
+            free = inside(map, [inset; 4]);
+        }
         if free.w < bar[0] + gap + disc || map.w < LEAST * scale || map.h < LEAST_HIGH || free.h < disc.max(bar[1]) {
             return None;
         }
@@ -211,11 +216,12 @@ impl Window {
 
     /// Leaves of each exit only what can be seen: not what is behind the header, the strip, the ruler or the controls on the map.
     pub fn cut(&self, exits: &mut Vec<Button>, view: &View) {
+        // First those that have the corners, or what is left could be one of the others.
         let [left, top, right, bottom] = self.ruler.over(self.map, view).strips();
         exits.retain_mut(|exit| {
             let whole = rect(exit.area);
             let mut seen = whole.and(self.map);
-            for over in [left, top, right, bottom, self.disc, self.bar] {
+            for over in [top, bottom, left, right, self.disc, self.bar] {
                 seen = without(seen, over);
             }
             if seen != whole {
@@ -501,6 +507,15 @@ mod tests {
     }
 
     #[test]
+    fn without_room_for_both_the_zoom_stays_and_the_strips_go() {
+        let mut skin = Skin::paper();
+        skin.window.track = 250.0;
+        let w = |skin: &Skin, screen| Window::new(&Places::standard(), skin, screen).unwrap().ruler.widths;
+        assert_eq!(w(&skin, [1080, 1920]), [0.0; 4]);
+        assert!(w(&skin, [1920, 1080])[0] > 0.0 && w(&Skin::paper(), [1080, 1920])[0] > 0.0);
+    }
+
+    #[test]
     fn a_layout_puts_its_parts_on_other_sides() {
         let usual = window([1920, 1080]).unwrap();
         for (below, right, controls) in [(true, false, [-1, -1]), (false, true, [1, -1]), (true, true, [-1, 1])] {
@@ -546,6 +561,7 @@ mod tests {
         assert_eq!(cut(m.x, 500.0), Some([30.0, 14.0]), "half behind the ruler");
         assert_eq!(cut(900.0, m.y - 7.0), Some([60.0, 3.5]), "most of it behind the ruler");
         assert_eq!(cut(900.0, m.y - 14.0), None);
+        assert_eq!(cut(m.x - 40.0, m.y - 6.0), Some([10.0, 4.0]), "a corner of it");
         assert_eq!(cut(900.0, w.map.y - 7.0), None, "behind the header and the ruler");
         assert_eq!(cut(m.x - 61.0, 500.0), None);
         assert_eq!(cut(bar.x + 100.0, bar.y + 17.0), None, "under the zoom");

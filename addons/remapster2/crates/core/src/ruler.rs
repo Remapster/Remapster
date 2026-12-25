@@ -4,7 +4,7 @@
 //! They lie around the map's cells, and where the window ends before those, at the window's edge. So nothing jumps between the
 //! two while the map is moved and zoomed.
 use crate::{
-    draw::{Argb, Rect, WHITE},
+    draw::{Argb, Rect},
     places::Places,
     sheet::{Pictures, faint},
     skin::{Skin, Tint},
@@ -23,7 +23,6 @@ pub struct Style {
     line: f32,
     /// How much of the width the bar takes.
     bar: f32,
-    letters: f32,
     pad: f32,
     strip: Argb,
     rule: Argb,
@@ -55,7 +54,6 @@ impl Style {
             line: if r.line > 0.0 { (r.line * scale).round().max(1.0) } else { 0.0 },
             // The letters keep half of the strip at least.
             bar: (r.bar * scale).round().min((width / 2.0).floor()),
-            letters: r.letters * scale,
             pad: PAD * scale,
             strip: skin.colour(Tint::Ruler).premultiplied(),
             rule: faint(ink, r.rule),
@@ -138,10 +136,10 @@ impl Ruler {
                 if end <= from || start >= to {
                     continue;
                 }
-                let half = p.heading_half(across, cell, style.letters)[i] + style.pad;
+                let half = p.heading_half(across, cell)[i] + style.pad;
                 let mut middle = letters.middle();
                 middle[i] = stay((start + end) / 2.0, [from, to], [start, end], half);
-                p.heading(across, cell, middle, style.letters, WHITE);
+                p.heading(across, cell, middle);
             }
         }
         self.lines(p, style);

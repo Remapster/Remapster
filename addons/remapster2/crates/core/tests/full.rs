@@ -1155,6 +1155,51 @@ fn the_bar_is_dark_in_the_first_half_of_each_cell() {
     }
 }
 
+/// The cells that are marked in the strips are those of the position: the mouse's, and the player's only on their own map.
+#[test]
+fn the_marks_are_the_cells_of_the_mouse_and_of_the_player() {
+    let look =
+        [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("on-ruler = \"#6b4a2b", "on-ruler = \"#123456")]
+            .iter()
+            .fold(SKIN.replace("arrow = \"#f0a63c", "arrow = \"#654321"), |s, (from, to)| s.replace(from, to));
+    let mut p = Player::closed(SCREEN, 100.0, 60.0);
+    p.g = Game::new(&look);
+    p.settle();
+    p.act(Action::ToggleFull);
+    p.settle();
+    p.now.mouse = Some([p.middle()[0] + 230.0, p.middle()[1] + 130.0]);
+    // The columns and the rows of the strips that have this colour.
+    let marked = |p: &Player, color: Argb| {
+        let (_, corner, scale) = p.g.renderer.view(&p.g.list).unwrap();
+        let cell = Cell::SIDE * scale;
+        let mut all = Vec::new();
+        for q in p.g.list.vertices.chunks(6).filter(|q| q.iter().all(|v| v.color == color)) {
+            for i in [0, 1] {
+                let at = q.iter().map(|v| [v.x, v.y][i]);
+                let (from, to) = (at.clone().fold(f32::INFINITY, f32::min), at.fold(f32::NEG_INFINITY, f32::max));
+                if (to - from - cell).abs() < 0.1 {
+                    all.push((i, ((corner[i] + from / scale - Cell::START) / Cell::SIDE).round() as u8));
+                }
+            }
+        }
+        all.sort();
+        all
+    };
+    let twice = |c: Cell| vec![(0, c.column), (0, c.column), (1, c.row), (1, c.row)];
+    p.settle();
+    let mouse = Cell::of(p.units(p.now.mouse.unwrap())).unwrap();
+    assert_eq!(marked(&p, 0xFF12_3456), twice(mouse));
+    // 100 yalms east and 60 north of the middle, at half a unit each.
+    let you = Cell::of([256.0 + 50.0, 256.0 - 30.0]).unwrap();
+    assert!(mouse != you);
+    assert_eq!(marked(&p, 0xFF65_4321), twice(you));
+    p.after(Action::Go(UPSTAIRS));
+    assert_eq!(marked(&p, 0xFF65_4321), vec![]);
+    p.now.mouse = None;
+    p.settle();
+    assert_eq!(marked(&p, 0xFF12_3456), vec![]);
+}
+
 /// What lies under a strip cannot be clicked, a right click there opens nothing, and the map can be dragged from there.
 #[test]
 fn a_click_on_the_strip_is_for_the_map_alone() {

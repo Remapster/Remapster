@@ -118,12 +118,12 @@ rule = 0.5              # how strong the thin lines between things are
 hover = 0.6             # how strong chosen.svg is around what is under the mouse
 quiet = 0.45            # how strong a button is that does nothing now, or a switch that is off
 
-# The letters A to O and the numbers 1 to 15 of the map's cells, in strips along the edges of the full map. As long as all of the map
-# shows, they are as large as on the game's own maps.
+# The letters A to O and the numbers 1 to 15 of the map's cells, in strips along the edges of the full map. They keep one size, which
+# is that of the game's own maps when all of the map shows.
 [ruler]
 width = 28              # of a strip
-letters = 17
-bar = 8                 # how much of the width the bar with the dark and light halves of the cells takes; 0 is no bar
+letters = 19
+bar = 7                 # how much of the width the bar with the dark and light halves of the cells takes; 0 is no bar
 line = 1                # the thin lines at its edges; 0 is none
 rule = 0.55             # how strong those are
 mouse = 0.16            # how strong the cell under the mouse is marked, in the colour on-ruler; 0 is not at all

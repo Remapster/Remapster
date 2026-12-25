@@ -404,13 +404,15 @@ impl Pictures<'_> {
     }
 
     /// The letter of a column of the map, or the number of a row, counted from 0.
-    pub fn heading(&mut self, column: bool, n: usize, middle: [f32; 2], size: f32, color: Argb) {
-        self.texts(&[heading(column, n)], middle, size, color);
+    pub fn heading(&mut self, column: bool, n: usize, middle: [f32; 2]) {
+        let half = self.heading_half(column, n);
+        self.text(heading(column, n), [middle[0] - half[0], middle[1] + half[1]], WHITE);
     }
 
-    /// Half its width and height.
-    pub fn heading_half(&self, column: bool, n: usize, size: f32) -> [f32; 2] {
-        [self.sheet.places[heading(column, n)].advance / 2.0, size * 0.35]
+    /// Half its width and height. All have the height of the first one, an "A" or a "1", as the "J" may go below the line.
+    pub fn heading_half(&self, column: bool, n: usize) -> [f32; 2] {
+        let [this, first] = [n, 0].map(|n| self.sheet.places[heading(column, n)]);
+        [this.advance / 2.0, -first.dy / 2.0]
     }
 
     pub fn number(&mut self, n: u8, middle: [f32; 2], size: f32) {
