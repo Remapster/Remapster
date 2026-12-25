@@ -18,7 +18,7 @@ QUALITY = 80                                # of the WebP (Akaden, 2026-12-24): 
 LONG = 2048                                 # px of the longer side
 LOOK = 1024                                 # px of the whole map, to find the drawing in it
 PAD = 8                                     # map units left around the drawing
-AROUND = ('paper', 'grid', 'texture')       # map.svg's layers that cover the whole map: no part of the drawing
+AROUND = ('paper', 'grid', 'texture', 'edge')       # map.svg's layers that cover the whole map: no part of the drawing
 LETTERS = 'grid.letters'                    # draw.grid_letters
 FAINT = 16                                  # of 255: less is the end of a fade
 
@@ -59,9 +59,9 @@ def drawing_box(svg):
 
 
 def render(svg, repo=None):
-    """The picture of a composed map (map.svg's bytes): with the paper files of `repo`, or on flat paper."""
+    """The picture of a composed map (map.svg's bytes): with the paper files of `repo`, or on flat paper. Outside a torn edge it is transparent."""
     from lxml import etree
-    from . import paper
+    from . import edge, paper
     root = etree.fromstring(svg, etree.XMLParser(huge_tree=True))
     if repo is None:
         paper.flat(root)
@@ -71,6 +71,8 @@ def render(svg, repo=None):
     w, h = box[2] - box[0], box[3] - box[1]
     k = LONG / max(w, h)
     img = _rsvg(root, box, (max(1, round(w * k)), max(1, round(h * k))))
+    if edge.drawn(svg[:4096].decode('utf-8', 'ignore')):
+        return img
     out = Image.new('RGB', img.size, (255, 255, 255))
     out.paste(img, mask=img.getchannel('A'))
     return out

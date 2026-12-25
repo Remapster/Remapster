@@ -14,7 +14,7 @@ from unittest import mock
 
 import numpy as np
 
-from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, notes as N, ops, osys, prtext, reach, sandbox, svgpatch as P,
+from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, looked, notes as N, ops, osys, prtext, reach, sandbox, session, svgpatch as P,
                           zonefile as Z)
 from tools.mapgen.bundle import Bundle, work_root
 from tools.mapgen.imgio import json_text
@@ -22,6 +22,7 @@ from tools.mapgen.tests import test_run as TR
 from tools.mapgen.tests import test_sandbox as TS
 from tools.mapgen.tests.test_advance import ME
 
+CUT_CELLS = sandbox.cut_cells                 # the runs of test_run have one of their own
 ORIGINAL, ALTERNATE = '901/0', '900/0'
 WALL = 'M80,240 L80,80 L880,80 L880,272'
 FAR = 'M1200,1200 L1400,1200 L1400,1300'
@@ -806,6 +807,26 @@ class Changes(Alternate):
         self.assertIn('| 1 | G-1 | new ground; new: `gate_a` | new `wall-3` (walls); changed `wall-1` (walls); new `gate` (labels) |', text)
         self.assertIn('- changed `wall-2` (walls): K-10, the part at (1400, 1301) to (1400, 1350)', text)
 
+    def test_the_spots_of_its_first_review(self):
+        """Every listed place, exit, change and finding lies whole in some spot, none wider than SPOT unless it is one piece."""
+        long = {**OBJECT, 'box': [200, 1500, 900, 1560]}
+        self.start([PLACE, OBJECT, long])
+        self.edit()
+        AL.ready(self.b)
+        with mock.patch.object(D, '_exits', return_value=[(1000, 1000)]):
+            spots = D.spots(self.b, [('F007', [1700, 1700, 1720, 1720])])
+        self.assertEqual(list(spots), [f'S{n}' for n in range(1, len(spots) + 1)])
+        self.assertTrue(all(max(b[2] - b[0], b[3] - b[1]) <= D.SPOT for b in (s['box'] for s in spots.values())), spots)
+        within = lambda b: [n for n, s in spots.items() if s['box'][0] <= b[0] and s['box'][1] <= b[1] and s['box'][2] >= b[2] and s['box'][3] >= b[3]]
+        for name, box in (('place 1', PLACE['box']), ('place 2', OBJECT['box']), ('exit', [976, 976, 1024, 1024]), ('F007', [1700, 1700, 1720, 1720])):
+            self.assertTrue([n for n in within(box) if name in spots[n]['for']], (name, spots))
+        self.assertEqual(sum('place 3' in s['for'] for s in spots.values()), 3)
+        for f in D.changes(self.b)[0]:
+            self.assertTrue([1 for s in spots.values() if f'{f["what"]} {f["id"]}' in s['for']], f)
+        for a, z in ((0, 208), (.5, 208.5), (3.4, 211.3), (7.2, 720.9)):         # a piece of a change has no whole numbers
+            for s in D.spots(self.b, [('F008', [600 + a, 1800, 600 + z, 1820])]).values():
+                self.assertLessEqual(s['box'][2] - s['box'][0], D.SPOT)
+
     def test_no_change(self):
         self.start()
         self.assertEqual(D.changes(self.b)[0], [])
@@ -858,12 +879,38 @@ class Run(Alternate):
         self.assertEqual(self.git('ls-files', 'zones/900/0/d*.svg'), '')
         with open(os.path.join(self.b.root, 'review-in', D.MD), encoding='utf-8') as fh:
             self.assertIn('changed `wall-1` (walls)', fh.read())
+        box = os.path.join(self.b.root, 'review-in')
+        self.assertTrue(os.path.exists(os.path.join(box, 'original.svg')))
+        self.assertIsNone(sandbox._spots(self.of, box, 'all'))         # any other map has cells
         with open(os.path.join(self.b.root, 'pr', 'body.md'), encoding='utf-8') as fh:
             self.assertIn('### Changes against the original', fh.read())
         self.assertEqual(self.step(), 0)                               # nothing more to do
         b = self.checkout('second')                                    # another computer takes the branch: nothing is out of date
         AL.ready(b)
         self.assertEqual(self.files(b), self.files())
+
+    def test_the_cells_and_spots_of_its_reviews(self):
+        """cut_cells: the first review of a run needs the spots and the whole map, every later one cells, and no spots.json then."""
+        self.start()
+        self.edit()
+        AL.ready(self.b)
+        box, asked = os.path.join(self.b.root, 'review-in'), []
+        os.makedirs(os.path.join(box, 'views', 'cells'))
+        with open(os.path.join(box, 'views', 'cells', 'index.json'), 'w') as fh:
+            json.dump({'drawn': ['A-1', 'B-1', 'C-1']}, fh)
+        for cells in ('all', ['B-1']):
+            with mock.patch.object(sandbox, '_index_cells', return_value=('', cells, True)), mock.patch.object(
+                    sandbox, '_cells_py', side_effect=lambda *a: asked.append(a[4:]) or (True, '')), mock.patch(
+                    'tools.mapgen.session.update_run') as put, mock.patch('tools.mapgen.session.step'):
+                CUT_CELLS(self.b, box)
+            e = put.call_args.kwargs
+            self.assertEqual(asked[-1], tuple(e['cells_needed']))
+            self.assertEqual(os.path.exists(os.path.join(box, looked.SPOTS)), cells == 'all')
+            if cells == 'all':
+                self.assertEqual((e['cells_needed'][0], e['cells_needed'][-1], list(e['spots'])), ('S1', 'whole', e['cells_needed']))
+                self.assertIn('Cells changed: listed below', session.round_text(self.b, 'reviewer', entry={'round': 1, **e, 'cells_changed': 'all'}))
+            else:
+                self.assertEqual((e['cells_needed'], e['spots']), (['B-1'], None))
 
     def test_an_id_used_twice_goes_back(self):
         self.start()
