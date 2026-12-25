@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "passage", "why": "the one floor of this map: the hall with the pool and the two passages from it",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "ceilings over the hall and the passages"},
+           {"op": "notfloor", "ids": ["0:682", "0:683"], "why": "tops of the two brick heads on thin posts in the hall, over 10 yalm above its floor: nobody gets up there"}]}]}
