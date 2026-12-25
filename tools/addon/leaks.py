@@ -17,6 +17,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ElementTree
 import zipfile
+import zlib
 
 import zstandard
 
@@ -53,7 +54,7 @@ PLACES = [r'/home/', r'/Users/', r'[a-z]:[\\/]+users[\\/]', r'/root/', r'/wksp/'
 ATTRIBUTES = 0o644 << 16
 LARGEST = 64 << 20
 # The side of a marker, in pixels: as in raster/src/marker.rs.
-MARKER = 96
+MARKER, MARKER_FILE = 96, 64 << 10
 # In a drawing or a list: what leads out of it, and what can hold a picture, also when it is broken into lines.
 LEADS_OUT = re.compile(r'data:|base64|@import|://|url\(\s*(?!["\']?#)|[A-Za-z0-9+/]{100,}|([A-Za-z0-9+/]{40,}[\s"\',]+){3}', re.I)
 
@@ -137,12 +138,18 @@ def check_png(data):
     at, parts = 8, []
     while at < len(data):
         length, part = struct.unpack_from('>I4s', data, at)
-        parts.append(part)
+        parts.append((part, data[at + 8:at + 8 + length]))
         at += 12 + length
-    if at != len(data) or parts[0] != b'IHDR' or parts[-1] != b'IEND' or set(parts) - {b'IHDR', b'PLTE', b'tRNS', b'IDAT', b'IEND'}:
+    if at != len(data) or parts[0][0] != b'IHDR' or parts[-1] != (b'IEND', b'') or {part for part, _ in parts} - {b'IHDR', b'PLTE', b'tRNS', b'IDAT', b'IEND'}:
         raise Stop('has more in it than a picture')
-    if max(struct.unpack_from('>II', data, 16)) > MARKER:
-        raise Stop(f'is larger than {MARKER} pixels, so it is no marker')
+    width, height, depth, colours, *rest = struct.unpack_from('>IIBBBBB', data, 16)
+    if len(data) > MARKER_FILE or max(width, height) > MARKER:
+        raise Stop(f'is larger than {MARKER} pixels or {MARKER_FILE >> 10} KB, so it is no marker')
+    reader = zlib.decompressobj()
+    row = (width * depth * {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[colours] + 7) // 8 + 1
+    pixels = reader.decompress(b''.join(d for part, d in parts if part == b'IDAT'), height * row + 1)
+    if len(parts[0][1]) != 13 or any(rest) or len(pixels) != height * row or not reader.eof or reader.unused_data:
+        raise Stop('has more in it than its pixels, or less')
 
 
 def check_dll(data, version):
@@ -238,7 +245,7 @@ def check(path, version, known, find, sheets):
                     check_svg(data)
                 if kind == 'dll':
                     check_dll(data, version)
-            except (Stop, ValueError, struct.error, zstandard.ZstdError, ElementTree.ParseError) as e:
+            except (Stop, ValueError, KeyError, struct.error, zlib.error, zstandard.ZstdError, ElementTree.ParseError) as e:
                 raise Stop(f'{name}: {e}') from None
     for path in known:
         if path.startswith('data/') and not any(name.endswith('/' + path) for name in seen):

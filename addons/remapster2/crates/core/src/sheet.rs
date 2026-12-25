@@ -364,11 +364,12 @@ impl Pictures<'_> {
     pub fn mark(&mut self, n: usize, at: [f32; 2], anchor: [f32; 2], holds: impl Fn([f32; 2], f32) -> bool) {
         let place = |n: usize| self.sheet.places.get(MARKS + n).copied().filter(|p| p.w > 0);
         // One whose picture is missing has that of an exit, as on the full map.
-        let Some(p) = place(n).or_else(|| place(0)) else { return };
+        let own = place(n).map(|p| (p, anchor, n < EXITS.len()));
+        let Some((p, anchor, exit)) = own.or(place(0).map(|p| (p, [0.5; 2], true))) else { return };
         let (w, h, by) = (p.w as f32, p.h as f32, corner(&p, anchor));
         let to = Rect { x: at[0].round() + by[0], y: at[1].round() + by[1], w, h };
         // An exit fills no corner of its picture.
-        let whole = if n < EXITS.len() { holds(at, w / 2.0) } else { to.corners().iter().all(|c| holds(*c, 0.0)) };
+        let whole = if exit { holds(at, w / 2.0) } else { to.corners().iter().all(|c| holds(*c, 0.0)) };
         if whole {
             self.put(p, [0.0, 0.0, w, h], to.corners(), WHITE);
         }
@@ -574,7 +575,7 @@ mod tests {
         // One without a picture has that of an exit.
         p.list.vertices.clear();
         p.mark(3, [50.0, 50.0], [0.5, 1.0], in_view);
-        assert_eq!(corners(&list), (40.0, 30.0, 6));
+        assert_eq!(corners(&list), (40.0, 40.0, 6));
     }
 
     #[test]

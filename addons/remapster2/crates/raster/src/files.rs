@@ -67,7 +67,9 @@ impl Icons {
     fn find(&self, name: &str, endings: &[&str]) -> Result<&[u8], String> {
         let paths = || self.folders.iter().flat_map(|f| endings.iter().filter_map(|e| pack::named(f, name, e).ok()));
         let found = paths().find_map(|path| self.good.get(&path)).map(|b| &b[..]);
-        let known = || paths().any(|path| self.wrong.contains(&path));
+        // Of the last folder, which is what counts when no other has it.
+        let of_last = |path: &PathBuf| self.folders.last().is_some_and(|f| path.starts_with(f));
+        let known = || paths().any(|path| of_last(&path) && self.wrong.contains(&path));
         found.ok_or_else(|| if known() { String::new() } else { "missing".into() })
     }
 }
@@ -476,7 +478,8 @@ impl Files {
             self.unread.insert(path.into());
         }
         let says = format!("The map cannot read this file: {why}.");
-        self.judge(path, now, &[Mistake { line: 1, says }], first)
+        let line = usize::from(!is_png(path));
+        self.judge(path, now, &[Mistake { line, says }], first)
     }
 
     /// As somebody finds it: the path inside our folder.
@@ -611,7 +614,7 @@ impl Files {
             if !self.is_new(&path, now) {
                 continue;
             }
-            let png = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("png"));
+            let png = is_png(&path);
             let bytes = match bytes(&path, if png { marker::LIMIT } else { pack::FILE_LIMIT as u64 }) {
                 Ok(bytes) => bytes,
                 Err(e) => {
@@ -837,6 +840,10 @@ fn beside(path: &Path, more: &str) -> PathBuf {
 
 fn text(path: &Path) -> io::Result<String> {
     Ok(String::from_utf8_lossy(&bytes(path, TEXT_LIMIT)?).into_owned())
+}
+
+fn is_png(path: &Path) -> bool {
+    path.extension().is_some_and(|e| e.eq_ignore_ascii_case("png"))
 }
 
 fn read(path: &Path) -> io::Result<Vec<u8>> {

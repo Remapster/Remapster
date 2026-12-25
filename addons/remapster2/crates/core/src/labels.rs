@@ -229,7 +229,7 @@ impl Labels {
         };
 
         // In the order in which they are dealt with: a tie stays with the one that comes first in the file. An exit without a
-        // name comes after those that have one, then a marker of a way to travel; the shops come last.
+        // name comes after those that have one and after the home points, then a marker of a way to travel; the shops come last.
         let exit_of = |id: &str| data.exits.iter().find(|e| e.label.as_deref() == Some(id));
         let mut labels: Vec<_> = data.labels.iter().filter(|l| !l.lines.is_empty()).collect();
         labels.sort_by_key(|l| (Reverse(exit_of(&l.id).is_some()), Reverse(l.priority)));
@@ -242,6 +242,17 @@ impl Labels {
         let bare = data.exits.iter().filter(|e| !labels.iter().any(|l| e.label.as_ref() == Some(&l.id)));
         // Their texts come after all names, as those matter more when the sheet is full.
         let mut tips = Vec::new();
+        // Players look for the home points more than for anything beside them.
+        let is_home = |m: &pack::Marker| m.kind.starts_with("homepoint");
+        let markers = |new: &mut Self, tips: &mut Vec<_>, layer, home| {
+            let all = data.markers.iter().filter_map(|m| Some((m, index.kinds.get(&m.kind)?)));
+            for (m, kind) in all.filter(|(m, kind)| Layer::from(kind.layer) == layer && is_home(m) == home) {
+                tips.push((new.items.len(), kind.name.clone()));
+                let (icon, stands) = (new.marker(&kind.icon), Some(kind.anchor));
+                new.items.push(Item { icon, stands, layer: Some(layer), ..Item::new([m.x, m.y]) });
+            }
+        };
+        markers(&mut new, &mut tips, Layer::Travel, true);
         for e in bare {
             let own = e.kind.as_ref().and_then(|k| index.kinds.get(k));
             let icon = own.map_or(if e.walks() { EXIT_ART } else { PORTAL_ART }, |kind| new.marker(&kind.icon));
@@ -250,19 +261,11 @@ impl Labels {
             let exit = Some(exit(index, e));
             new.items.push(Item { exit, icon, stands, layer: Some(Layer::Travel), ..Item::new([e.x, e.y]) });
         }
-        let markers = |new: &mut Self, tips: &mut Vec<_>, layer| {
-            let all = data.markers.iter().filter_map(|m| Some((m, index.kinds.get(&m.kind)?)));
-            for (m, kind) in all.filter(|(_, kind)| Layer::from(kind.layer) == layer) {
-                tips.push((new.items.len(), kind.name.clone()));
-                let (icon, stands) = (new.marker(&kind.icon), Some(kind.anchor));
-                new.items.push(Item { icon, stands, layer: Some(layer), ..Item::new([m.x, m.y]) });
-            }
-        };
-        markers(&mut new, &mut tips, Layer::Travel);
+        markers(&mut new, &mut tips, Layer::Travel, false);
         for label in &labels[named..] {
             new.label(label, data.leaders.iter().find(|l| l.label == label.id), None);
         }
-        markers(&mut new, &mut tips, Layer::Shops);
+        markers(&mut new, &mut tips, Layer::Shops, false);
         for (item, text) in tips {
             let text = new.picture(Art::Text { text, size: new.look.tip * scale, style: new.tips.clone() });
             new.items[item].tip = Some(Tip { text, covers: Rect::default(), sprites: Vec::new() });

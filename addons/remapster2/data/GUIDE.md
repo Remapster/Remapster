@@ -77,14 +77,12 @@ The home points, shops and all other markers are PNG files, such as `homepoint-1
 
 Two ways to replace one:
 
-- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours, and never larger than it is:
+- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours, and never larger than it is. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
 
-  | the longer side | on a screen less than 1620 high | on a higher one, such as 4K |
+  | you want at 1080 lines | draw | at 4K it has |
   |---|---|---|
-  | up to 48 pixels | its own size | its own size |
-  | 49 to 96 pixels | exactly half its size | its own size |
-
-  So for a marker that is as large on both, draw it twice as large as it should be at 1080 lines, with an even width and height.
+  | up to 24 pixels | just that size | the same number of pixels, so it looks half as large |
+  | 25 to 48 pixels | twice that size | twice as many, so it looks the same |
 
 - **An SVG with the same name**, such as `homepoint-1.svg`. It counts before the PNG and is drawn as large as `markers` below `[sizes]` and `icons` below `[names]` say.
 

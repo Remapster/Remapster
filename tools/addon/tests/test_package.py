@@ -17,10 +17,11 @@ FIND = leaks.finder({'jo', 'josmith', 'Big-Computer'}, {'/data/work/checkout'})
 SVG = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path d="M0 0h8v8z"/></svg>'
 
 
-def png(side=24, more=b'', end=b''):
-    """A picture without a colour. `more`: another part of it, `end`: what comes after."""
+def png(side=24, more=b'', end=b'', hidden=b'', behind=b''):
+    """A picture without a colour. `more`: another part of it, `end`: what comes after, `hidden`: after the last pixel, `behind`: after
+    all that is compressed."""
     parts = [(b'IHDR', struct.pack('>IIBBBBB', side, side, 8, 6, 0, 0, 0)), *([(b'tEXt', more)] if more else []),
-             (b'IDAT', zlib.compress((b'\0' + bytes(4 * side)) * side)), (b'IEND', b'')]
+             (b'IDAT', zlib.compress((b'\0' + bytes(4 * side)) * side + hidden) + behind), (b'IEND', b'')]
     return b'\x89PNG\r\n\x1a\n' + b''.join(struct.pack('>I', len(d)) + n + d + struct.pack('>I', zlib.crc32(n + d)) for n, d in parts) + end
 
 
@@ -155,7 +156,8 @@ class Package(unittest.TestCase):
         self.refused('is not data/skins', self.files() | {'addons/remapster2/' + name: png(25)})
         self.refused('is not data/skins', self.files() | {'addons/remapster2/data/skins/paper/icons/map.png': png()})
         for why, data in [('is no PNG', b'x'), ('more in it than', png(more=b'by somebody')), ('more in it than', png(end=b'\0' * 12)),
-                          ('unpack_from', png(end=b'x')), ('larger than 96', png(97))]:
+                          ('unpack_from', png(end=b'x')), ('larger than 96', png(97)),
+                          ('than its pixels', png(hidden=b'x')), ('than its pixels', png(behind=b'x'))]:
             self.known[name] = leaks.git_hash(data)
             self.refused(why, self.files() | {'addons/remapster2/' + name: data})
 

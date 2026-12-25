@@ -697,7 +697,7 @@ fn a_marker_has_an_svg_or_a_png_and_a_bad_one_is_told_once() {
     let half = &png(31, 0)[..60];
     for (bad, why) in [(&png(97, 0)[..], "97 by 97"), (&png(9, 70_000), "more than 64 KB"), (half, "has to be a PNG")] {
         fs::write(&own, bad).unwrap();
-        run.refuses(&["skins/moss/icons/homepoint.png", why]);
+        run.refuses(&["skins/moss/icons/homepoint.png: ", why]);
         assert_eq!(drawn(&mut run, "homepoint"), ((30, 30), none.clone()));
     }
     let mut fresh = here.start();
@@ -711,6 +711,7 @@ fn a_marker_has_an_svg_or_a_png_and_a_bad_one_is_told_once() {
 
     // Those that we ship: one line for one that is not there, and one for one that is damaged.
     fs::remove_file(here.0.join("data/skins/paper/icons/outpost.png")).unwrap();
+    fs::write(here.0.join("data/skins/moss/icons/outpost.png"), half).unwrap();
     fresh.go();
     let (size, said) = drawn(&mut fresh, "outpost");
     assert!(size == (0, 0) && said.len() == 1 && said[0].contains("outpost.png"), "{said:?}");
