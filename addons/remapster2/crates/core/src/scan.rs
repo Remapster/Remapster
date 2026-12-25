@@ -97,6 +97,8 @@ pub struct Scan {
     /// In the order in which they came.
     found: Vec<Found>,
     track: Option<Track>,
+    /// Tracking of this one has ended, whatever is still on its way from the server.
+    ended: Option<u16>,
     orders: VecDeque<Order>,
     /// What we sent and have not heard of since, with the time when we stop waiting for it.
     echoes: Vec<(Order, f64)>,
@@ -170,7 +172,7 @@ impl Scan {
     /// A click on somebody whom a scan has found, or who is tracked.
     pub fn click(&mut self, clock: f64, index: u16) {
         if self.track.as_ref().is_some_and(|t| t.index == index) {
-            self.track = None;
+            self.stop();
             self.order(clock, Order::Stop);
         } else if self.found.iter().any(|f| f.index == index) {
             self.follow(clock, index);
@@ -180,7 +182,8 @@ impl Scan {
 
     /// The live dot of the tracked one shows, and the player wants tracking to end there.
     pub fn arrive(&mut self, clock: f64) {
-        if self.track.take().is_some() {
+        if self.track.is_some() {
+            self.stop();
             self.order(clock, Order::Stop);
         }
     }
@@ -226,7 +229,7 @@ impl Scan {
                     _ if ours.is_some() => {}
                     Order::Track(index) if self.track.as_ref().is_some_and(|t| t.index == index) => {}
                     Order::Track(index) => self.follow(clock, index),
-                    Order::Stop => self.track = None,
+                    Order::Stop => self.stop(),
                 }
             }
             Packet::List(begins) => {
@@ -242,11 +245,17 @@ impl Scan {
                 }
             }
             Packet::At { index, level, at } => {
+                // It has begun before the addon was there.
+                if self.track.is_none() && self.ended != Some(index) {
+                    self.follow(clock, index);
+                }
                 if let Some(track) = self.track.as_mut().filter(|t| t.index == index) {
                     let now = track.at(clock);
                     let walked = track.exact && (now.east - at.east).hypot(now.north - at.north) < JUMP;
                     track.from = if walked { now } else { at };
                     (track.to, track.exact, track.level) = (at, true, level);
+                    // Only monsters have a level.
+                    track.kind = if level > 0 { Kind::Monster } else { track.kind };
                     track.glide = (clock - track.since).clamp(GLIDE[0], GLIDE[1]);
                     track.since = clock;
                 }
@@ -258,13 +267,18 @@ impl Scan {
 
     /// The player is not in that zone any more. The button still rests.
     fn leave(&mut self) {
-        (self.last, self.track, self.nameless) = (None, None, false);
+        (self.last, self.track, self.ended, self.nameless) = (None, None, None, false);
         self.found.clear();
         self.orders.clear();
         self.echoes.clear();
     }
 
+    fn stop(&mut self) {
+        self.ended = self.track.take().map(|t| t.index).or(self.ended);
+    }
+
     fn follow(&mut self, clock: f64, index: u16) {
+        self.ended = None;
         let found = self.found.iter().find(|f| f.index == index).copied();
         let one = found.unwrap_or(Found { index, ..Default::default() });
         let at = found.zip(self.last.as_ref()).map(|(f, last)| place(last, &f)).unwrap_or(World {

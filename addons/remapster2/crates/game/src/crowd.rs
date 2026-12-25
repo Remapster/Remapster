@@ -90,7 +90,8 @@ impl Table {
             // SAFETY: `place` gave a character, and its name lies within it.
             known_name(&unsafe { read(c + character::NAME) })
         };
-        name_in_zone(index).or_else(of_character)
+        // The live one first: the server may have given it another name, and its dot has that one.
+        of_character().or_else(|| name_in_zone(index))
     }
 
     /// The player stands on something that moves, where the game opens no map window.

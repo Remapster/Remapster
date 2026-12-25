@@ -294,6 +294,39 @@ fn a_click_on_a_result_tracks_it_until_another_one() {
 }
 
 #[test]
+fn a_click_takes_the_one_whose_name_shows() {
+    let mut p = Player::new(true);
+    p.hear(Packet::Sent(Order::Scan));
+    // Each of them lies on the other one's button.
+    p.results(&[(1, Kind::Monster, 40.0, 20.0), (2, Kind::Monster, 44.0, 20.0)]);
+    let ([x, y], [x2, _]) = (p.screen(40.0, 20.0), p.screen(44.0, 20.0));
+    assert!(x2 - x > 1.0 && x2 - x < 8.0, "{x} {x2}");
+    p.click([x, y]);
+    p.click([x + 0.1, y]);
+    p.click([x2, y]);
+    assert_eq!(p.sent, [Order::Track(1), Order::Stop, Order::Track(2)]);
+}
+
+#[test]
+fn tracking_that_is_older_than_the_addon_shows() {
+    let mut p = Player::new(true);
+    let here = Packet::At { index: 1, level: 7, at: World { east: 50.0, north: 20.0, height: 0.0 } };
+    p.hear(here);
+    p.frames(5);
+    assert!(p.has("tracked", 50.0, 20.0) && p.has("found-monster", 50.0, 20.0));
+    let at = p.screen(50.0, 20.0);
+    p.click(at);
+    // What was on its way brings nothing back.
+    p.hear(here);
+    p.frames(5);
+    assert_eq!((p.sent.as_slice(), p.count("tracked")), (&[Order::Stop][..], 0));
+    p.hear(Packet::Sent(Order::Track(1)));
+    p.hear(here);
+    p.frames(5);
+    assert_eq!((p.sent.len(), p.count("tracked")), (1, 1));
+}
+
+#[test]
 fn tracking_ends_when_the_game_says_so() {
     for end in [Packet::Lost(1), Packet::Zone, Packet::Sent(Order::Stop)] {
         let mut p = Player::new(false);

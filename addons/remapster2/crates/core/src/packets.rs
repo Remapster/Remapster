@@ -72,7 +72,7 @@ pub struct Found {
     pub kind: Kind,
     /// Yalms from where the player was, to the east and to the north. Nobody says how high up.
     pub away: [f32; 2],
-    /// Almost always empty.
+    /// Almost always empty, also when there is one that may be cut.
     pub name: Name,
 }
 
@@ -106,6 +106,8 @@ pub fn read(sent: bool, id: u16, data: &[u8]) -> Option<Packet> {
                 _ => return None,
             };
             let away = [word(8)?, word(10)?].map(|v| f32::from(v as i16));
+            // One that fills its place may go on, and would not fit the live one.
+            let name = if name.0[14] == 0 { name } else { Name::default() };
             Some(Packet::Found(Found { index: word(4).filter(somebody)?, level: data[6], kind, away, name }))
         }
         TRACK => {
@@ -170,6 +172,10 @@ mod tests {
         p[12..16].copy_from_slice(b"Moog");
         found.name = Name::new("Moog");
         assert_eq!(read(false, SCAN, &p), Some(Packet::Found(found)), "but this has a name");
+        p[12..28].copy_from_slice(b"Goblin Ambusher ");
+        found.name = Name::default();
+        p[7] = 1;
+        assert_eq!(read(false, SCAN, &p), Some(Packet::Found(found)), "this one may be cut");
 
         let at = World { east: 249.5, north: 31.75, height: 0.5 };
         for (state, want) in [

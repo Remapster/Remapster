@@ -122,7 +122,7 @@ The full map has a button for the game's widescan, beside "Back to you". **This 
 | packet | when |
 |---|---|
 | `0x0F4`, scan | a click on that button |
-| `0x0F5`, track | a click on somebody whom a scan has found, on the full map |
+| `0x0F5`, track | a click on somebody whom a scan has found, on the full map. Whoever is near enough for a live dot has no scan dot, and so no click |
 | `0x0F6`, stop tracking | a second click on the same one; and once by itself with `tracking_continuity` |
 
 There is no command and no key for it, no timer and no second try. `Order` in `core/src/packets.rs` is the only thing that can be sent, and only `scan`, `click` and `arrive` in `core/src/scan.rs` make one. `core/tests/scan.rs` checks that. Packets are read and never changed or kept.
@@ -136,7 +136,7 @@ There is no command and no key for it, no timer and no second try. `Order` in `c
 | tracking | The tracked one has a crosshair, on the minimap too, and an arrow at its rim when it is farther away. It moves with the server's packets. It ends when the server says so and with the zone. Tracking from the game's own menu shows the same. |
 | `tracking_continuity` | "Stop tracking when in sight" in the settings, off at the start. When the live dot of the tracked one shows, tracking ends, and that dot has the ring of a watched name until it is gone. Only that one, and it is not written into the list of names. |
 
-The game's own compass and menu do not show tracking that began here, as the game only follows what its own menu has started. When a click here ends or replaces tracking from the game's menu, the game does not hear of it either: its arrow stays until its menu is asked to stop or the zone ends.
+The game's own compass and menu do not show tracking that began here, as the game only follows what its own menu has started. When a click here ends or replaces tracking from the game's menu, the game does not hear of it either: its arrow stays until its Wide Scan has asked once whether to stop tracking, or until the zone ends.
 
 A name watch ignores all of this: no ring, no sound, no other look for results of a scan.
 

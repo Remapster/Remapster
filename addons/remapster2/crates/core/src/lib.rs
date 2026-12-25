@@ -925,7 +925,10 @@ impl Core {
             if here_too {
                 self.dots.draw(&mut picture, &scene, near);
             }
-            tip = self.scan.draw_tracked(&mut picture, &sight, near, on_map, Some(&mut *buttons), None).or(found);
+            let tracked = self.scan.draw_tracked(&mut picture, &sight, near, on_map, Some(&mut *buttons), None);
+            // The nearer one, as with a click.
+            let far = |t: &Tip| on_map.map_or(0.0, |m| (t.at[0] - m[0]).hypot(t.at[1] - m[1]));
+            tip = [tracked, found].into_iter().flatten().min_by(|a, b| far(a).total_cmp(&far(b)));
             // Nor does one of these take a click from what lies over the map.
             buttons.retain(|b| !matches!(b.does, Action::Track(_)) || window.open_map(b.area.middle, view));
             if let Some((_, Some(at))) = here {

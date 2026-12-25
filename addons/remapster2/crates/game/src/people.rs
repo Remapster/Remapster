@@ -301,12 +301,12 @@ fn is_apart(a: World, b: World, far: f32, high: f32) -> bool {
     (a.east - b.east).hypot(a.north - b.north) > far || (a.height - b.height).abs() > high
 }
 
-/// What comes before the zero, cut to what fits.
 /// What the game calls somebody, whether they show or not; `None` without a name.
 pub fn known_name(from: &[u8; 28]) -> Option<Name> {
     (from[0] > b' ' && from.contains(&0)).then(|| name(from))
 }
 
+/// What comes before the zero, cut to what fits.
 fn name(from: &[u8; 28]) -> Name {
     let mut name = Name::default();
     let length = from.iter().position(|b| *b == 0).unwrap_or(0).min(name.0.len());
