@@ -16,7 +16,6 @@ Not in the table: two bulges on the east wall (I-8) are gone in this zone, so I 
 
 ## Unsure
 
-- **North way (I-7).** The game map draws it, so it stays open. The zone data has nothing beyond it, and the brief lists no passage there.
 - **Upper deck.** The surveyor marked it as not floor, but the 3D view and the brief's note that players reach it say otherwise. The game map does not show it clearly.
 - **Passage to 99/0 (H-8).** It is a drain arch with nothing behind it. I left the wall closed, as in the original.
 - **Chamber in the west.** It lies behind a door, but the game lists no room, so it is floor with walls.
@@ -25,3 +24,8 @@ Not in the table: two bulges on the east wall (I-8) are gone in this zone, so I 
 
 - **F001**, fixed: both dashed sides of the low way north now reach the garden's edge, as at the way west.
 - **F002**, fixed: the shore ends on the bridge's two edges, and a short dashed line joins it underneath.
+
+## Round r2
+
+- **F003**, fixed: the low way north is closed with a wall at y 896, like the one west. The game map still draws a way there, but the zone has nothing behind it.
+- **F004**, partly: the west chamber has cut corners now. They come from this map's walls, because I cannot see the drawing of 99/5. Whether the two match needs a look.
