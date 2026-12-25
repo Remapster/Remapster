@@ -32,9 +32,12 @@ def _at(bundle, commit, name):
 
 
 def side(webp, svg):
-    """(picture, its box in map units): one of before the letters of the grid shows only a part of the map."""
+    """(picture, its box in map units): one of before the letters of the grid shows only a part of the map. What is outside a torn
+    edge gets the colour of the ground."""
     with Image.open(io.BytesIO(webp)) as im:
-        img = im.convert('RGB')
+        seen = im.convert('RGBA')
+    img = Image.new('RGB', seen.size, PAPER)
+    img.paste(seen, mask=seen.getchannel('A'))
     return img, picture.drawing_box(svg) if svg else (0, 0, 512, 512)
 
 
