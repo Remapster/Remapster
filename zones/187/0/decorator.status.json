@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5961556b4eac4a5ffbb322dbdfbf1bf9094f6300",
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "530f40642bee6dd9f21545a1f894d4d51257b1fe",
+    "frame.json": "cd55e3fc41670ed38260095ba03ac2f2e5c72030",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-gate-closed",
+   "text": "Row 7, B-13: the exit is gone. The eight stair lines behind the closed wall (stair-way-1 to 4, stair-way-far-1 to 4) now have data-unreached, so they are at half opacity like the side walls there (S-02). The three stair lines on the terrace in front stay as they were: people still walk there.",
+   "applies_to": {
+    "box": [
+     190,
+     1648,
+     316,
+     1680
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "decor-roads-closed",
+   "text": "Rows 8 and 10, C-7 and K-14: the exits are gone. There is no exit label or arrow, and there was no decor on these roads, so nothing changed in the decor.",
+   "applies_to": {
+    "box": [
+     268,
+     784,
+     412,
+     852
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "decor-canal-closed",
+   "text": "Row 9, H-4: the exit is gone. There is no exit label or arrow, and there was no decor on the covered way. I did not see the shut stone door the cartographer reports, so I drew no sign for it.",
+   "applies_to": {
+    "box": [
+     950,
+     387,
+     1046,
+     500
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "decor-manors-unchanged",
+   "text": "Rows 1 to 6: the gold buildings stay as in the original. This game map still fills all six with gold, and what is gone belongs to their rooms, which are not drawn (R-06). In 3D the outsides of House of the Hero, Koru-Moru's Manor and the Consulate of Jeuno stand as drawn; the other three were compared on the game map only.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "names-from-original",
+   "text": "The game map of this event prints no names of buildings, only the title Windurst Walls. The eight labels are those of the original, kept unchanged. Their notes say 'gamemap: printed at', which can only mean the game map of the original; that map is not in this folder, so I could not check them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5961556b4eac4a5ffbb322dbdfbf1bf9094f6300",
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "530f40642bee6dd9f21545a1f894d4d51257b1fe",
+    "frame.json": "cd55e3fc41670ed38260095ba03ac2f2e5c72030",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   },
+   "outputs": {
+    "decor.svg": "560831e50b0c643f4003a9a2d3aa88913101cd09",
+    "labels.json": "af026e8bb0d9b71cc05c10bffd1500e50107c06d"
+   }
+  }
+ ]
+}
