@@ -70,6 +70,7 @@ Burnt, torn border or a clean straight one with a thin dark frame. 380 torn, 57 
 #### Grid
 
 Lettered frame A-O across, 1-15 down, on all four sides, and faint cell lines over the whole map. 32-unit cells (128 px) from a 16-unit margin, the same as Remapster's coordinate readout. Every map.
+The game's own maps have the letters on the same four sides, in the strip outside the grid, with capitals 6 units high (230, 104, 151, 240, 26 and 9 looked at, 2026-12-24). They also have a narrow bar of dark and light half cells between the letters and the grid, and go on with the cell lines through the strip. Generated maps have the letters and the bar, not the lines through the strip (SPEC 44).
 **auto** (`furniture.grid`). The runtime margins draw the same border strips again when panning, so the two must share a style.
 
 #### Title banner

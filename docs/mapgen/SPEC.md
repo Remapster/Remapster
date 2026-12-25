@@ -860,7 +860,7 @@ The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no ru
 
 **The leak check skips `by`.** In notes and status files, and in the findings a role leaves, the leak check (`sandbox.TRACES`) reads every key and value except the `by` fields, so whoever wrote an entry can sign it. The brief prints no `by`.
 
-**The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, lossless WebP. mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note.
+**The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, lossless WebP. mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note. Since 2026-12-24 a map with the letters of the grid is not cropped (section 44).
 
 **Settings.** The FFXI install folder comes from `--client`, else `$FFXI_DIR`, else `"ffxi_dir"` in `local.settings.json` at the repository root (git ignores it). The same file sets the work root (`workDir`) and its size budget (`workDirCapacity`), section 24. No machine path is committed. `build-recast` fetches the pinned Recast release (checksum checked) into `build/third_party/` and compiles `bake.cpp` with `$CXX`, else with `zig c++` from the pinned PyPI package `ziglang`, through uv. `mg install` also downloads a pinned librsvg and the fonts (docs/mapgen/INSTALL.md).
 
@@ -1736,9 +1736,24 @@ To correct one: `mg levels 9/2 9/6 --set 2`, then `mg title` and `mg compose` fo
 
 **When a level changes**, other maps of the zone may show an old column. compose writes what the title shows into `map.svg` (`<rm:mapgen level="1/5">`), and `levels.late` compares that with `zone.json`. `mg title`, `mg levels` and a run name the finished maps that need `mg title` and `mg compose`; `mg stale` and `ximap` say it of their map. A mistake in a level stops none of them: compose warns and leaves the indicator out. A new level is no reason for a new run or review. A run commits `zone.json` with the map when nothing but levels changed in it, and else says that it is left to commit.
 
-**Finished maps** get a title with `mg title <map>` (or `--finished`) and `mg compose <map>`, then `mg picture <map>`; commit `title.json`, `map.svg` and the picture. They are not out of date before that.
+**Finished maps** get a title with `mg title <map>` (or `--finished`) and `mg compose <map>`, then `mg picture <map>`; commit `title.json`, `map.svg` and the picture. The title alone does not make them out of date, the letters of section 44 do.
 
 **The addon** shows the zone's name in its header, so `compose-addon` leaves `ornaments.gen` out. `gone` does not compare that layer.
+
+## 44. The letters of the grid: `draw.grid_letters`
+
+Added 2026-12-24. Akaden wants the letters of the columns and the numbers of the rows on the generated maps, as on the game's own, and the bar between them and the grid. compose draws them on every map, with or without a title, into the group `grid.letters` of the layer `grid`. No map has anything about them in its JSON.
+
+- **Where.** A to O at the top and the bottom, 1 to 15 at the left and the right. Each is in the middle of its cell along the edge, and in the middle of the 48 px between the bar and the edge of the map. (H-8) is column H, row 8, as everywhere else in mapgen and in the addon.
+- **How large.** Capitals of 24 px, as high as on the game's maps, in Crimson Pro 400 (`labels.grid` in the tokens). In the layer `grid` they are multiplied over what is there, so they stay readable on the sea.
+- **The bar.** 16 px wide, right outside the grid on all four sides, with a line on its outer edge. The first half of each cell is dark, in the colour of the grid's lines, and the second half is left as it is. The corners are empty.
+- **What the game has and we leave out:** the cell lines through the strip.
+- **What keeps off.** The title stays inside the grid (section 43), and so does the text of labels (`labels`, section 28). The sea goes on into the strip and fades there.
+- **The addon** draws letters of its own at the edges of its window, so `compose-addon` leaves `grid.letters` out.
+
+**The picture** of a map with letters (`picture`, section 21) shows the whole map. Cropped to the drawing as before, it would lose them.
+
+A map composed before this has no letters until it is composed again. The commit has no `Mapgen-Output` line, so `ximap` calls those maps out of date.
 
 ## Review responses
 

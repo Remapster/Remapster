@@ -133,7 +133,7 @@ The sizes and opacities of areas, buildings, regions, doors and water are Spalos
 | door, gate | serif italic, label | 26 px, 50% |
 | river, lake | serif italic, label | 28 px, 60% |
 | sea, bay, strait | uncial, capitals, letter spacing 1.2 em, label_light | 32 px |
-| grid letters | serif, grid colour | 24 px |
+| grid letters | serif, grid colour | 42 px, weight 400: capitals of 24 px, as on the game's maps |
 
 Write capitals into the text itself. rsvg and Inkscape ignore CSS `text-transform`.
 
@@ -160,7 +160,7 @@ Order, bottom to top, with the ids the generator writes:
 | `decorations` | both | trees, tufts, rocks, mountains, dunes, cliff ticks |
 | `labels` | both | text ornaments from the map's `ornaments.json` |
 | `ornaments` | both | banner, compass, floor stack, legend, nation header |
-| `grid` | generated | grid lines, multiplied over everything, labels too, so that each is a darker shade of what lies under it (Spalose, 2026-12-23) |
+| `grid` | generated | grid lines and the letters and numbers of the cells, multiplied over everything, labels too, so that each is a darker shade of what lies under it (Spalose, 2026-12-23) |
 
 The POC's `walkable` group becomes the walkable fill inside `terrain`; its `walls` and `water` keep their names.
 

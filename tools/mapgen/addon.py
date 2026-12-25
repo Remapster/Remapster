@@ -1,9 +1,8 @@
 """`mg compose-addon`: what the addon draws a map from (SPEC 41): the map as plain shapes, and its labels as data.
 
 map.svg holds each picture, mask and blur twice, once as it is and once as shapes (vectors.py). This keeps the shapes,
-takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops what no
-renderer reads. It
-needs nothing but the map.svg, and its output is not committed."""
+takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops the title,
+the letters of the grid, which the addon has in its own way, and what no renderer reads. It needs nothing but the map.svg, and its output is not committed."""
 import argparse
 import json
 import os
@@ -171,8 +170,9 @@ def build(path):
     """(the addon's SVG as text, its data) of a map.svg."""
     root = etree.parse(path, etree.XMLParser(huge_tree=True, remove_comments=True)).getroot()
     data = {'format': FORMAT, **projection(root, path)}
-    if (title := by_id(root, 'ornaments.gen')) is not None:      # the addon's full map has the name in its header
-        drop(title)
+    for i in ('ornaments.gen', 'grid.letters'):       # the addon has the name in its header, and letters of its own at the window's edges
+        if (el := by_id(root, i)) is not None:
+            drop(el)
     one_version(root)
     data['labels'] = labels(root)
     data['leaders'] = leaders(root, {t['id'] for t in data['labels']})

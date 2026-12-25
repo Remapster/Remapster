@@ -155,7 +155,7 @@ rules:
     sources: [dat_map_record]
     fallback: none
     scope: all
-    anchor: {source: none, how: 'A-O x 1-15, 32-unit cells from 16 units; same as map.get_coords (66/2048 margin, 128/2048 cell)'}
+    anchor: {source: none, how: 'A-O x 1-15 on all four sides, 32-unit cells from 16 units; same as map.get_coords (66/2048 margin, 128/2048 cell)'}
     double_up: 'Remapster draws the grid border strips again at runtime (addons/remapster/metadata/margins, addons/remapster/img/margins/*_<style>.png) when the map is
                 panned past the screen edge. The SVG grid must use the same cell size, colours and style per theme, or the runtime
                 margins must be generated from the theme.'

@@ -46,7 +46,7 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   settings.json              the editors' settings for this map: params, hidden, seeds (tools/mapgen/params.py); few maps have one
   map.svg                    the composed map, committed after review
   map.png                    map.svg rendered by compose                not in git (rebuilt)
-  renders/map.webp           the composed map cropped to the drawing with its labels, 2048 px: the picture the pull requests
+  renders/map.webp           the composed map with the letters at its edges, 2048 px: the picture the pull requests
                              show (`mg picture`). Nothing else goes in this folder (SPEC 21)
 ```
 
