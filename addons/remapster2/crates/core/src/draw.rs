@@ -28,6 +28,8 @@ pub enum Tex {
     Mask,
     /// The border around a map view.
     Frame,
+    /// The paper of the maps without a map, in four tiles: it goes on mirrored beyond a map.
+    Paper(u8),
 }
 
 /// Pixels for the renderer or a picture: rows from the top without gaps, 4 bytes each in the order B, G, R, A, premultiplied.

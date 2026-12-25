@@ -31,7 +31,11 @@ impl Player {
     }
 
     fn closed(screen: [u32; 2], east: f32, north: f32) -> Self {
-        let mut p = Self { g: Game::new(SKIN), now: snapshot(1, east, north, 0.0), hits: Hits::default() };
+        Self::of(Game::new(SKIN), screen, east, north)
+    }
+
+    fn of(g: Game, screen: [u32; 2], east: f32, north: f32) -> Self {
+        let mut p = Self { g, now: snapshot(1, east, north, 0.0), hits: Hits::default() };
         p.g.screen = screen;
         p.settle();
         p
@@ -967,7 +971,7 @@ fn a_rough_day_with_the_full_map() {
     };
     let mut open = 0;
     for round in 0..48 {
-        let mut p = Player::closed(SCREENS[round % SCREENS.len()], 0.0, 0.0);
+        let mut p = Player::of(Game::themed(SKIN), SCREENS[round % SCREENS.len()], 0.0, 0.0);
         let mut on_the_way = std::collections::VecDeque::new();
         for _ in 0..500 {
             let screen = p.g.screen;
