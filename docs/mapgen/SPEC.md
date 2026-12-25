@@ -42,7 +42,7 @@ Height becomes part of the look. Higher floors are lighter and lower floors dark
 - Rasters for DAT mods, ships, runtime changes to the addon, route finding: as in v1.
 - Doing every zone. Only 245 and the regression set must work in this phase.
 - Automating the agent. It is run by hand until the contract holds (Q7 of v1 stands).
-- Moving existing metadata (`metadata/zones`, `metadata/ornaments`, `img/maps`) into `zones/`. Files are added to `zones/` as stages are built. (The ornaments moved on 2026-12-22, section 35.)
+- Moving existing metadata (`metadata/zones`, `metadata/ornaments`, `img/maps`) into `zones/`. Files are added to `zones/` as stages are built. (The ornaments moved on 2026-12-22, section 35; the markers and exits were copied on 2026-12-24, [zone-data.md](../zone-data.md).)
 
 ### 1.1 Lower Jeuno facts
 
@@ -131,7 +131,7 @@ zones/
 - **Per-map files** go in `<id>/`, always, even for a one-map zone, so no tool needs a special case. **Zone-wide files** go in the zone root.
 - **Everything else goes to the work root** (section 24): caches rebuilt from the DATs (collision triangles, Recast spans, reach, R0 renders, the texture and game maps, the extraction) to `cache/<zone>/<id>/`, and a run's files (sandboxes, check outputs, brief, reports, review images) to `runs/<zone>/<id>/`. They are not part of `zones/`. A stage reads its inputs from `zones/` or the work root, and writes named outputs to `zones/` and the rest to the work root.
 - **No manifest.** The fixed names and the sidecars carry everything. A manifest is added only if a zone ever needs files outside the list.
-- **What the addon loads stays with the addon**: `addons/remapster/metadata/zones/<zone>.json` (map numbers, hand-placed markers) and `addons/remapster/img/maps/<map>.png` (Spalose's art). What only mapgen reads and writes is here since 2026-12-22 (section 35): `ornaments.json` (labels) and `settings.json` (settings and findings) in the map's folder.
+- **What the addon loads stays with the addon**: `addons/remapster/metadata/zones/<zone>.json` (map numbers, and the old copy of the hand-placed markers, whose place is `zones/` since 2026-12-24, [zone-data.md](../zone-data.md)) and `addons/remapster/img/maps/<map>.png` (Spalose's art). What only mapgen reads and writes is here since 2026-12-22 (section 35): `ornaments.json` (labels) and `settings.json` (settings and findings) in the map's folder.
 - **Not in `zones/`:** the texture and game maps (Q1). Both are renders of Square Enix data, both can be rebuilt from the DATs, and both live in the work root's `cache/` (section 24).
 - **The shipped SVG** is `zones/<zone>/<id>/map.svg` (Q3). `img/svg/` is not used; it holds nothing yet.
 - **Not in `zones/`**: anything that shows Spalose's art. `check` writes its comparisons to the work root only.
@@ -860,7 +860,7 @@ The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no ru
 
 **The leak check skips `by`.** In notes and status files, and in the findings a role leaves, the leak check (`sandbox.TRACES`) reads every key and value except the `by` fields, so whoever wrote an entry can sign it. The brief prints no `by`.
 
-**The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, lossless WebP. mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note.
+**The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, lossless WebP. mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note. Since 2026-12-24 a map with the letters of the grid is not cropped (section 44).
 
 **Settings.** The FFXI install folder comes from `--client`, else `$FFXI_DIR`, else `"ffxi_dir"` in `local.settings.json` at the repository root (git ignores it). The same file sets the work root (`workDir`) and its size budget (`workDirCapacity`), section 24. No machine path is committed. `build-recast` fetches the pinned Recast release (checksum checked) into `build/third_party/` and compiles `bake.cpp` with `$CXX`, else with `zig c++` from the pinned PyPI package `ziglang`, through uv. `mg install` also downloads a pinned librsvg and the fonts (docs/mapgen/INSTALL.md).
 
@@ -1336,12 +1336,13 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 
 | field | what | from |
 |---|---|---|
-| `name` (zone) | the zone's name | `tools/gatherers/zone_names.json` where the addon's files misspell it (16 zones, spelled as in the game's zone list), else the first line of `addons/remapster/metadata/zones/<zone>.json` |
+| `name` (zone) | the zone's name | `zones/world.json` |
 | `type`, `look`, `wade`, of the zone or of one map in `maps` | city, world, dungeon or battlefield; for a battlefield the type whose look it takes; whether its water can be walked through (section 37) | an editor: `mg zones 85 --type dungeon`. `wade` is written once for a new zone |
 | `maps[].id` | the game's number | the client's map records |
 | `maps[].name` | the map's name, or null | the zone's when it has one map, else people |
 | `maps[].remapster`, `image` | its place, from 1, in `maps` of `addons/remapster/metadata/zones/<zone>.json`, and its picture in `addons/remapster/img/maps`; null without one | `addons/remapster/metadata/zones` |
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
+| `maps[].level` | the storey of the zone the map lies on, 0 the lowest (section 43) | computed from the height maps by `mg levels` and a title's step; an editor's where `"level_by_hand": true` stands beside it |
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
 | `remapster_only` | Remapster's maps the game has no map for | computed |
 
@@ -1699,6 +1700,60 @@ Asked for by Akaden after the benchmark of 2026-12-23. Nothing is refused, and e
 **Meant.** An entry of `handoff.json` may have `"meant": true` beside an `applies_to` with a `box` or a `feature`. What reach finds there is then listed as meant, with the entry's id, and does not count in its verdict. Only `true` counts: agent-out says so of anything else, and takes the entry as not meant. The brief and `round.json` pass the mark on.
 
 **A map that does not exist.** `mg run`, `wait`, `next`, `setup`, `fresh` and `review` say so at once, with the maps the zone has, before anything is made for it.
+
+## 43. The title: `title.py`, `levels.py`
+
+Added 2026-12-24. Akaden wants the title of the hand-drawn maps on the generated ones: a scroll with the zone's name, the map's number as plain lettering under it, and the levels of the zone as a column of diamonds to its right. The three are one group with one place.
+
+**A step of its own.** `mg title <map or zone>` finds the place and writes the map's `title.json`; compose reads that file and draws, and looks for no place itself. A run takes the step each time just before it composes the finished map, so the place follows the drawing and the labels. When the step fails, the run says so in a line and composes with the `title.json` there is. A map without that file has no title, and its `map.svg` has the same bytes as before. `mg compose` alone runs no title step.
+
+**The place.** `obstacles` collects everything drawn and written: floor, walls, ways past the exits, landmarks, symbols, labels with their leaders and arrows, and the shore of water. A title may lie on open water, not across a coast. It keeps 16 px from all of it (`MARGIN`), and as much from the edge of the grid (`FIELD`), because the strip outside the grid is for the letters of the columns and rows. The first free place counts, in this order:
+
+1. top middle, top left, top right, bottom middle, bottom left, bottom right (`PLACES`);
+2. anywhere along the top edge, else along the bottom edge, at most 128 px from the edge, first where no line of the grid runs through the name, then as near the middle as it can be (`along_edges`);
+3. both again with the whole title at 80 percent, then at 70 (`SIZES`; decided by the coordinator, 2026-12-24).
+
+Then there is no title, and `title.json` says why. Of the 80 maps finished on 2026-12-24, 66 have it at the top middle and 14 at another place. Five of the 14 are smaller: 91/0, 110/0, 235/0 and 239/0 at 80 percent, 116/0 at 70.
+
+**`title.json`** has what the step found under `generated`, and nothing but what the title is drawn by: `title`, `line`, `place`, `at`, `align`, `size`. `by_hand` is the editors': any of these and `hidden`. It goes first in the step and in compose, and the step never changes it. A place by hand is taken also over something, and the step says so. When the file has a mistake in it, the step says what it is, and compose warns and draws no title. It sends no role round again, since none can mend that file. The names that differ on the hand-drawn maps, such as Delkfutt's Tower, are for `by_hand`. The file is not `ornaments.json`, because that one is the map's whole list of exits for compose, setup and the sandboxes.
+
+**The scroll** is `assets/ornaments/title.svg`, in px of the 2048 px map, for Inkscape. Its ids are what compose goes by, and the file says what each is for. The left end is drawn as it is and mirrored for the right one. Only the middle is stretched, and it holds nothing but level lines, so every line keeps its width. The name is in Crimson Pro 400, thinner than the labels: of the weights 600, 500, 450 and 400 it comes nearest to the hand-drawn scrolls (Akaden, 2026-12-24). Its width is the sum of the font's own letter widths and the letter spacing. The middle is at least 180 px, so that "Norg" has a scroll too, and a name too long for the map gets none.
+
+**The map line** is there in zones with several maps to draw: "Map #1", by Remapster's number, and "Map #1 - First Floor" where the map has a name of its own in `zone.json`. A map without a number has no line.
+
+**The levels.** A level is a storey, not a map, and 0 is the lowest. Each map has its `level` on its line in `zones/<zone>/zone.json`, so a person sees all maps of a zone side by side. That is the only place: `title.json` has no copy, and the step and compose read `zone.json`.
+
+To correct one: `mg levels 9/2 9/6 --set 2`, then `mg title` and `mg compose` for the maps it names. The command writes the number with `"level_by_hand": true`, which an editor can also type into the file. No tool changes a level with that mark. `mg levels 9/2 --auto` takes it off.
+
+`mg levels [<zone> ...]` works all the others out from the median height of each map's floor and prints them with the heights, as a table. The title's step does the same for its zone, so nobody has to call it. It always gives its best guess (`levels.propose`):
+
+- When no map lies over another, all are on level 0, whatever the heights. Maps that share less than 5% of their ground only meet at a stair.
+- Else a map less than 6 yalm above the lowest one of a level (`NEAR`) is on that level too, and a higher one begins the next.
+- Round the levels set by hand: a map within 4 yalm of such a one in height goes to its level with it, and the others are numbered to fit between them. So to part two maps of a close call, raise the higher one. To part maps of one height, set each of them.
+- It prints the close calls, and holds nothing back for them: a height between 4 and 8 yalm, two maps over each other on one level, a map that is the higher one on the whole but lies under the other, an overlap near the 5%, a level with no map on it, and each number it changed.
+
+**A partly finished zone.** A map without height maps has no level, unless an editor set one. The floor indicator is there once every map to draw has a level, and in a zone with more levels than one.
+
+**When a level changes**, other maps of the zone may show an old column. compose writes what the title shows into `map.svg` (`<rm:mapgen level="1/5">`), and `levels.late` compares that with `zone.json`. `mg title`, `mg levels` and a run name the finished maps that need `mg title` and `mg compose`; `mg stale` and `ximap` say it of their map. A mistake in a level stops none of them: compose warns and leaves the indicator out. A new level is no reason for a new run or review. A run commits `zone.json` with the map when nothing but levels changed in it, and else says that it is left to commit.
+
+**Finished maps** get a title with `mg title <map>` (or `--finished`) and `mg compose <map>`, then `mg picture <map>`; commit `title.json`, `map.svg` and the picture. The title alone does not make them out of date, the letters of section 44 do.
+
+**The addon** shows the zone's name in its header, so `compose-addon` leaves `ornaments.gen` out. `gone` does not compare that layer.
+
+## 44. The letters of the grid: `draw.grid_letters`
+
+Added 2026-12-24. Akaden wants the letters of the columns and the numbers of the rows on the generated maps, as on the game's own, and the bar between them and the grid. compose draws them on every map, with or without a title, into the group `grid.letters` of the layer `grid`. No map has anything about them in its JSON.
+
+- **Where.** A to O at the top and the bottom, 1 to 15 at the left and the right. Each is in the middle of its cell along the edge, and in the middle of the 48 px between the bar and the edge of the map. (H-8) is column H, row 8, as everywhere else in mapgen and in the addon.
+- **How large.** Capitals of 24 px, as high as on the game's maps, in Crimson Pro 400 (`labels.grid` in the tokens). In the layer `grid` they are multiplied over what is there, so they stay readable on the sea.
+- **The bar.** 16 px wide, right outside the grid on all four sides, with a line on its outer edge. The first half of each cell is dark, in the colour of the grid's lines, and the second half is left as it is. The corners are empty.
+- **What the game has and we leave out:** the cell lines through the strip.
+- **What keeps off.** The title stays inside the grid (section 43), and so does the text of labels (`labels`, section 28). The sea goes on into the strip and fades there.
+- **The addon** draws letters of its own at the edges of its window, so `compose-addon` leaves `grid.letters` out.
+
+**The picture** of a map with letters (`picture`, section 21) shows the whole map. Cropped to the drawing as before, it would lose them.
+
+A map composed before this has no letters until it is composed again. The commit has no `Mapgen-Output` line, so `ximap` calls those maps out of date.
 
 ## Review responses
 

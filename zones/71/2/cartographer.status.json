@@ -1,0 +1,367 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-levels",
+   "text": "Two levels, as on the game map: floor-L1 is the gallery at 6 yalm round each square and the four bridges, floor-L0 the pits at -2, the stands at 0, the passages and the entrance corridor. The gallery's edges are solid; the ways under it are dashed. The brief lists only level 0, because no path in the data reaches the gallery.",
+   "applies_to": {
+    "box": [
+     720,
+     765,
+     1285,
+     1282
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "islands-meant",
+   "text": "reach lists every pit, stand, passage and the entrance corridor as an island. Meant: the gallery's edges cross the ways below them as seen from above, and a fence stands between pits and stands. The entrance corridor joins the stands of the north-west square under the gallery, along the dashed lines.",
+   "applies_to": {
+    "box": [
+     720,
+     765,
+     1285,
+     1282
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "closed-stands",
+   "text": "In each square the two stands beside the machines (north and south of them) have no way in: fence, machines and house wall close them; the doors seen in the wall lead to no floor in the data. Drawn as plain floor, as on the game map.",
+   "applies_to": {
+    "box": [
+     915,
+     819,
+     1146,
+     1229
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "entrance",
+   "text": "The corridor's north end is a large closed double door at y 844. The game map puts the arrow and the name Aht Urhgan Whitegate there, so it is drawn open with a short way past it in context, though the brief lists no exit and the game map closes the end with a line. The exit label belongs here.",
+   "applies_to": {
+    "box": [
+     725,
+     808,
+     747,
+     844
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gate-passages",
+   "text": "The eight passages behind the gates are drawn as covered ways: paper with dashed sides. The game map leaves them out. Each ends blind in the data, so its far end has a dashed line, and the pairs near y 1024 do not join. The brief offers a room outline for them; the covered way was chosen because they are dark, roofed and not on the game map.",
+   "applies_to": {
+    "box": [
+     892,
+     770,
+     1169,
+     1278
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "alcoves-left-out",
+   "text": "The north-east, south-west and south-east squares have a shallow alcove under the gallery where the north-west one has its entrance (traced as wall-td520b, wall-t06f9c, wall-t9fcb3). Left out: it is blind, hidden under the gallery and not on the game map.",
+   "applies_to": {
+    "box": [
+     788,
+     886,
+     1273,
+     1162
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights in each square, from the stands (0) to the gallery (6). North-west square: x 800 to 817, y 862 (foot) up to y 826 (top), and y 930 up to y 966. The others are mirrored: x 1244 to 1261 in the east, y plus 256 in the south. Both ends are open; the game map marks them with a thin line.",
+   "applies_to": {
+    "box": [
+     800,
+     826,
+     819,
+     966
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ramps",
+   "text": "The gate ways slope from 0 down to -2 without steps, north-west pit: y 833 to 852 and y 940 to 959. The game map has a thin line across each. Plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     890,
+     819,
+     915,
+     973
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "wooden-stand",
+   "text": "A tiered wooden stand, highest (1.9 yalm) at the pit. Its two sides are drawn as ledges; the low outer side (x 846 in the west, x 1215 in the east) is climbed over and has no wall. The game map draws a thin line there.",
+   "applies_to": {
+    "box": [
+     846,
+     877,
+     870,
+     915
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "machines",
+   "text": "The walled bay beside each pit holds two caged machines, 4 to 6 yalm high. The drawing has its walls and plain floor. The game map draws a thin line through the middle (y 896 in the north, y 1152 in the south); without the machines or that line the bay looks like an empty hall.",
+   "applies_to": {
+    "box": [
+     934,
+     875,
+     979,
+     917
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stalls",
+   "text": "Two stalls with cloth canopies in each square, small brown boxes on the game map: north-west square about x 840 to 862, y 826 to 836 and y 956 to 966. The stone blocks behind them (x 837 to 866, 2 yalm deep) are left out of the wall.",
+   "applies_to": {
+    "box": [
+     837,
+     816,
+     866,
+     836
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "game-map-offset",
+   "text": "The game map draws the squares slightly larger and up to about 10 px off to the south. Positions here are those of the geometry.",
+   "applies_to": {
+    "box": [
+     720,
+     765,
+     1285,
+     1282
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-sand",
+   "text": "The middle of each pit is sand, drawn as natural ground; the stone border and the ramps round it are laid floor. The sand's edge is a change of ground with no drop to speak of (0.6 yalm), so it has no line, and the pits' walls stay built (F001).",
+   "applies_to": {
+    "box": [
+     877,
+     852,
+     1184,
+     1196
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gate-piers",
+   "text": "The gates in the pits' corridors (_jz5 to _jzc) stand under the gallery and are drawn at their true width: a short pier on each side, 15 px open between them (F003). The gap of 4 px between each pier and the corridor's side line is meant; it reads as one of the dashes' gaps.",
+   "applies_to": {
+    "box": [
+     892,
+     800,
+     1169,
+     1248
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   },
+   "outputs": {
+    "drawing.svg": "7cf1bc1be5e27cce8f0beb9a555d7f6ef3421eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   },
+   "outputs": {
+    "drawing.svg": "3eca694fe6c3ab1537b97d2bf6568d20d6782e73"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c8993e1c8fae0a6fea3eca6ab943c9fe1a22812d",
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   },
+   "outputs": {
+    "drawing.svg": "16da39ff094076a320b1213f0fcf3005f24eea90"
+   }
+  }
+ ]
+}

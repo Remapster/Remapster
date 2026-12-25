@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (pit 0.987, gallery 1.000; all floor 0.987); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "The game map draws both storeys as one picture. The gallery trim is closest to it: four squares with the gallery at 6 yalm round each, the stands at 0 inside, the pits at -2 and four bridges. The pit trim takes the gallery off and shows what runs under it: the eight gate passages and the entrance corridor in the west.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stands-are-floor",
+   "text": "The data counts only the four pits with their gate passages as reached. The stands at 0 yalm, the stairs, the gallery at 6 yalm and the bridges are listed as floor no path reaches, but they join up: the entrance corridor leads into the stands of the north-west pit, stairs climb to the gallery, and bridges link the four galleries. The game map draws all of it. I read it as the spectators' floor, so as ordinary floor, not as a part nobody can reach. That comes from the shapes and the game map, not from the data's paths.",
+   "applies_to": {
+    "box": [
+     181,
+     192,
+     323,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pits-are-open",
+   "text": "The brief calls three of the pits rooms behind doors. All four pits are alike and open to the sky, and the game map draws them openly inside the stands. The doors are in the gate passages north and south of each pit.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-fence",
+   "text": "A wire fence about as high as a storey runs round the rim of each pit and its gate ways, between the pit and the stands. So the two are apart although the drop is only 1.4 to 2 yalm: the pit's outline is a real wall, as the game map draws it, with no opening to the stands seen.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "entrance-corridor",
+   "text": "The corridor with a bend west of the north-west pit is floor at 0 yalm, shown in the pit trim only (the gallery trim shows its ceiling). Its north end, near (184, 211), is where the data ends. The game map puts an arrow and the name Aht Urhgan Whitegate there, though the brief lists no exit.",
+   "applies_to": {
+    "box": [
+     181,
+     210,
+     201,
+     228
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gate-passages",
+   "text": "Eight dark passages run out north and south of the pits, under the gallery. They end blind, and the northern and southern pits' passages do not join: there is a gap near y 256. The game map draws none of the parts outside the squares. Their floor is reached in the data, so the pit trim shows it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stairs-to-gallery",
+   "text": "Two flights in each square climb from the stands (0) to the gallery (6), on the west side of the western squares and the east side of the eastern ones. Keep them open at both ends. In the wall lines the gallery's inner edge is only partly traced; take the rest from the pictures.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "machines-and-stalls",
+   "text": "Beside each pit, on the side towards the middle of the map, stand two caged machines in a walled bay with their tops at 4 to 6 yalm. The floor at -1.4 under them, four patches of about 34 square map units, shows in no trim: the machines stand on it. Opposite is a wooden tiered stand. The two small dark things per square on the stands are stalls with cloth canopies at 4.4 yalm; the game map draws them as small brown boxes.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Of what the game map draws, the pit trim removes the gallery and the four bridges, which hide the gate passages and the entrance corridor; the gallery trim keeps them. Both trims remove the ceilings, upper walls, towers and loose wall pieces round the squares, which the game map does not draw.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c3e0c4fc645a4b09925eb73787e294103c28d925",
+    "frame.json": "5eb26c91e1423951f6509b2a81adde27475c0260",
+    "walkable.geojson": "aa209bd471a4b725e7b14cc2f2bc29be98d9d3ee"
+   },
+   "outputs": {
+    "trim.json": "c9552b4fc59f8aa6a5a8f6ee9454d599e09c316a"
+   }
+  }
+ ]
+}

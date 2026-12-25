@@ -1,21 +1,31 @@
 //! From the map to the screen: the zoom, and which way is up.
-use crate::skin;
-
 /// One step of the zoom: two of them double it.
 const STEP: f32 = std::f32::consts::SQRT_2;
 /// How fast the zoom gets to where it was sent, per second: after a quarter of one it is there.
 pub const SPEED: f32 = 18.0;
 
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Limits {
+    min: f32,
+    max: f32,
+}
+
 #[derive(Debug)]
 pub struct Zoom {
-    limits: skin::Zoom,
+    limits: Limits,
     now: f32,
     target: f32,
 }
 
+impl Default for Zoom {
+    fn default() -> Self {
+        Self::new(1.0, 1.0, 1.0)
+    }
+}
+
 impl Zoom {
-    pub fn new(limits: skin::Zoom) -> Self {
-        Self { limits, now: limits.start, target: limits.start }
+    pub fn new(min: f32, max: f32, start: f32) -> Self {
+        Self { limits: Limits { min, max }, now: start, target: start }
     }
 
     pub fn step(&mut self, closer: bool) {
@@ -113,7 +123,7 @@ mod tests {
 
     #[test]
     fn the_zoom_stays_in_its_limits_arrives_and_stays() {
-        let mut z = Zoom::new(skin::Zoom { min: 1.0, max: 8.0, start: 2.0 });
+        let mut z = Zoom::new(1.0, 8.0, 2.0);
         assert_eq!(z.after(1.0), 2.0);
         z.step(true);
         let on_the_way = z.after(0.02);
@@ -130,7 +140,7 @@ mod tests {
 
     #[test]
     fn new_limits_keep_the_zoom_or_all_of_the_map() {
-        let mut z = Zoom::new(skin::Zoom { min: 1.0, max: 16.0, start: 1.0 });
+        let mut z = Zoom::new(1.0, 16.0, 1.0);
         z.limit(2.0, 16.0);
         assert_eq!((z.now(), z.share()), (2.0, 0.0));
         z.jump_to_share(2.0 / 3.0);

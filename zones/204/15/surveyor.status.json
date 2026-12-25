@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (halls 0.989; all floor 0.984); marked not floor, in none of these shares: 424.1 m.u.² of reached floor: halls.ops[1] 424.1 (tops of columns, door arches, lintels and wall ledges, 3 yalms and more over the flat floor; the highest real floor in this box is about 1); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pits",
+   "text": "Three dark stubs, one each off the NW, NE and SE chamber, are low basins: floor -3.8 yalms, the chamber about -0.6. The game map draws them green; the data has a small water surface in each. They look dark because their models are dark, not because something covers them. Looked at in the models at the NW and NE one: the basin opens to its chamber over a low rim, a drop of about 3 yalms, and a hexagon grating closes the far end. The wall lines show no line at the rim: add the ledge there. The NE basin belongs to the chamber south-west of it. It nearly touches the round chamber to the north-east (about 272,160), and the floor data seems to join them; seen from that chamber the wall is closed, so keep a wall between.",
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "broken-corner",
+   "text": "At (216,264) two corridor bends meet back to back. The floor data runs through between them; the game map draws two separate corridors. In the models a wall with cracks and broken pieces stands there, and a gap about 0.6 map units wide without floor shows from above. Seen from the east corridor the wall looks closed. Draw the two bends apart. Unsure: whether the wall can be broken or passed in play; I could not tell from the data.",
+   "applies_to": {
+    "box": [
+     213,
+     261,
+     219,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "south-stairs",
+   "text": "The wall lines are incomplete round the bend of the south stairs: the inner wall (north side, about u 219 to 240, v 277.5) and the outer wall at the west (u 213.5, v 272 to 279) are partly missing. Follow the edge of the floor in the picture. The stairs climb from 0 to about 16 yalms and are cut off at u 240, the passage to 204/1: leave it open.",
+   "applies_to": {
+    "box": [
+     212,
+     271,
+     241,
+     284
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "west-stairs",
+   "text": "The west stairs climb the same way, from (160,232) to the passage to 204/1 at u 160, v 213 to 219: leave it open there. Short gaps in the wall lines at the two outer corners.",
+   "applies_to": {
+    "box": [
+     148,
+     212,
+     161,
+     236
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "exit-corridor",
+   "text": "The zone line to the Cloister of Frost lies across the corridor at (296,160). The floor and the models go on north and east to a rounded end at (310,152); the game map fades out near v 163. The trim leaves the whole way in. What is north of the zone line is the way past the exit, not a dead end to explore.",
+   "applies_to": {
+    "box": [
+     293,
+     149,
+     311,
+     161
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "big-doors",
+   "text": "Four large doors (gar_door01) are dropped from the trim: at (200,206), (295,224), (256,249), (182,256). Each stands in a shallow recess in a chamber wall. They are not in the brief's list of doors and the map's data has no floor behind them: draw the chamber wall closed round the recess.",
+   "applies_to": {
+    "box": [
+     181,
+     205,
+     296,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "level-1-ornaments",
+   "text": "Level 1 is not a storey. Its pieces are column tops, the arches over the 32 doors of the side rooms and wall ledges: nothing for floor-L1. Over the flat part they are marked as no floor. Along the two stairs a few narrow wall ledges stay in the data; they are no floor either.",
+   "applies_to": {
+    "box": [
+     148,
+     130,
+     311,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes ceilings, vaults, door arches and the upper parts of columns and walls. The game map draws none of these, so no shape on it is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   },
+   "outputs": {
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1"
+   }
+  }
+ ]
+}

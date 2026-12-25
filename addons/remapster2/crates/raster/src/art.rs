@@ -1,57 +1,100 @@
 //! Icons, text, the mask and the frame.
-use crate::{guarded, pack, svg};
+use crate::{files::Icons, guarded, svg};
 use resvg::usvg::{FontdbResolver, Group, Node, Text, Tree};
 use rm_core::{
     draw::Pixels,
     work::{Art, ArtRequest, Done, Place},
 };
-use std::path::Path;
+use std::collections::HashMap;
 
 /// The largest side of a picture. Old graphics cards take no more than this without asking.
 const SIDE: u32 = 2048;
 
-pub fn draw(request: &ArtRequest, data: &Path, fonts: &FontdbResolver) -> Done {
-    let (sheet, places) = sheet(request, data, fonts);
+/// Also the names of the pictures that there are none of.
+pub fn draw(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Done, Vec<String>) {
+    let (sheet, places, mut missing) = sheet(request, icons, fonts);
     let whole = |text: &str| guarded(|| document(text, &request.css, fonts)).unwrap_or(empty(1, 1));
-    Done::Art { version: request.version, sheet, places, mask: whole(&request.mask), frame: whole(&request.frame) }
+    let mut frame = whole(&request.frame);
+    if let Some((name, size)) = &request.over_frame {
+        let drawn = icons.get(name).and_then(|svg| guarded(|| icon(svg, *size, &request.css, fonts)));
+        match drawn {
+            Ok((_, picture)) => lay_over(&mut frame, &picture),
+            Err(_) => missing.push(name.clone()),
+        }
+    }
+    (Done::Art { version: request.version, sheet, places, mask: whole(&request.mask), frame }, missing)
 }
 
-pub fn labels(request: &ArtRequest, data: &Path, fonts: &FontdbResolver) -> Done {
-    let (sheet, places) = sheet(request, data, fonts);
-    Done::Labels { version: request.version, sheet, places }
+pub fn labels(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Done, Vec<String>) {
+    let (sheet, places, missing) = sheet(request, icons, fonts);
+    (Done::Labels { version: request.version, sheet, places }, missing)
+}
+
+/// Both have their colours multiplied by their alpha.
+fn lay_over(ground: &mut Pixels, picture: &Pixels) {
+    let rows =
+        ground.data.chunks_exact_mut(ground.w as usize * 4).zip(picture.data.chunks_exact(picture.w as usize * 4));
+    for (to, from) in rows {
+        for (to, from) in to.as_chunks_mut::<4>().0.iter_mut().zip(from.as_chunks::<4>().0) {
+            let left = 255 - u32::from(from[3]);
+            for (to, from) in to.iter_mut().zip(from) {
+                *to = from.saturating_add(((u32::from(*to) * left + 127) / 255) as u8);
+            }
+        }
+    }
 }
 
 /// What cannot be drawn is left empty, so that one bad icon does not take the others with it. So is what the largest sheet has
 /// no room for: the last ones of the request go without.
-fn sheet(request: &ArtRequest, data: &Path, fonts: &FontdbResolver) -> (Pixels, Vec<Place>) {
+fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels, Vec<Place>, Vec<String>) {
     let css = &request.css;
-    let mut area = 0;
-    let items = request.items.iter().map(|item| {
+    let (mut area, mut missing) = (0, Vec::new());
+    // Many are the same: a word in a note and in the menu, or an icon that is there in two places.
+    let mut first = HashMap::new();
+    let same: Vec<usize> = request
+        .items
+        .iter()
+        .enumerate()
+        .map(|(n, item)| {
+            let key = match item {
+                Art::Icon { name, size } => (name, size.to_string(), ""),
+                Art::Text { text, size, style } => (text, format!("{size} text"), style.as_str()),
+            };
+            *first.entry(key).or_insert(n)
+        })
+        .collect();
+    let items = request.items.iter().enumerate().map(|(n, item)| {
         // Stops before the pictures, which are all in memory together, take more of it than the largest sheet.
-        if area > SIDE * SIDE {
+        if area > SIDE * SIDE || same[n] != n {
             return Default::default();
         }
-        let drawn = guarded(|| match item {
-            Art::Icon { name, size } => {
-                pack::named(&data.join("icons"), name, ".svg").and_then(|file| icon(&file, *size, css, fonts))
-            }
-            Art::Text { text, size, style } => line(text, *size, style, css, fonts),
-        });
+        let drawn = match item {
+            Art::Icon { name, size } => match icons.get(name) {
+                Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
+                Err(e) => {
+                    missing.push(name.clone());
+                    Err(e)
+                }
+            },
+            Art::Text { text, size, style } => guarded(|| line(text, *size, style, css, fonts)),
+        };
         let (place, picture) = drawn.unwrap_or_default();
         area += place.w * place.h;
         (place, picture)
     });
     let (mut places, pictures): (Vec<_>, Vec<_>) = items.unzip();
-    (pack_sheet(&mut places, &pictures), places)
+    let sheet = pack_sheet(&mut places, &pictures);
+    (0..places.len()).for_each(|n| places[n] = places[same[n]]);
+    (sheet, places, missing)
 }
 
 fn empty(w: u32, h: u32) -> Pixels {
     Pixels { w, h, data: vec![0; (w * h * 4) as usize] }
 }
 
-fn icon(file: &Path, size: u32, css: &str, fonts: &FontdbResolver) -> Result<(Place, Pixels), String> {
+fn icon(svg: &[u8], size: u32, css: &str, fonts: &FontdbResolver) -> Result<(Place, Pixels), String> {
     check(size as f32, size as f32)?;
-    let tree = svg::parse(&pack::read(file)?, css, fonts)?;
+    let tree = svg::parse(svg, css, fonts)?;
     let scale = [size as f32 / tree.size().width(), size as f32 / tree.size().height()];
     let pixels = svg::draw(&tree, scale, [0, 0], size, size, Vec::new());
     Ok((Place { w: size, h: size, ..Default::default() }, pixels))

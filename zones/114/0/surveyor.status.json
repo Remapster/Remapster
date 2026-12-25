@@ -1,0 +1,142 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (desert 0.999, tunnels 0.994; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "seven-tunnels",
+   "text": "Seven tunnels lead from the desert to the exits, under the ground and the cliffs. Only the tunnels trim shows them, and the game map does not draw them: they are covered ways. West and north to Western Altepa Desert, east to Korroloka Tunnel, three to Quicksand Caves (north-east, middle, south) and one to the Cloister of Tremors. Boxes in map units: west 163 272 182 292, north 284 179 294 203, north-east 320 211 341 227, middle 253 259 277 272, Cloister 243 269 264 285, east 332 261 352 278, south 232 309 245 325.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tunnels-rest",
+   "text": "In the tunnels trim use only the tunnels. The pieces of open desert round them, with their straight or ragged ends, are what the cut leaves over; the desert trim shows that ground whole. Wall lines there that do not follow a tunnel are of no use.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sunken-courts",
+   "text": "The three built, sunken courts at the mouths of the north-east, middle and south tunnels are open to the sky and show in the desert trim, as the game map draws them. The one in the middle serves two tunnels, to Quicksand Caves and to the Cloister of Tremors. The court near 226 208 has no tunnel in the data.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "middle-court-stub",
+   "text": "In the tunnels trim a short built piece shows south of the middle court. The data says nobody reaches this floor, and the desert lies over it. No tunnel to an exit runs through it.",
+   "applies_to": {
+    "box": [
+     248,
+     269,
+     252,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "double-ground-east",
+   "text": "Two pieces of terrain lie one over the other here. The lower one, up to about 7 yalms down, is in no picture: the ground above it is open desert and nothing leads in between as far as I can see. The straight lines at its edges are the ends of the terrain pieces, not walls. Draw the upper ground.",
+   "applies_to": {
+    "box": [
+     320,
+     304,
+     328,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "double-ground-northwest",
+   "text": "As in double-ground-east: a second piece of terrain 2 to 5 yalms under the open ground, in no picture. The straight, stepped wall line here is the end of a terrain piece, not a wall. Draw the upper ground.",
+   "applies_to": {
+    "box": [
+     175,
+     191,
+     185,
+     201
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "desert-larger-than-game-map",
+   "text": "The data has walkable ground far outside the cliffs that the game map draws round the desert, on every side, to the straight ends of the terrain. Both trims leave it standing. The brief counts it as one piece with the desert; I did not find out whether players get there. The game map ends at the cliffs.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The desert trim removes nothing, so every shape the game map draws is in it. The tunnels trim removes ground and cliffs, all of which the desert trim shows.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   },
+   "outputs": {
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61"
+   }
+  }
+ ]
+}

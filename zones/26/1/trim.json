@@ -1,0 +1,147 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "town",
+   "why": "the ring, the two streets, the four halls and the two shops, at 34 to 41 yalms",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the walkways and rooms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304,
+      194,
+      384,
+      338
+     ],
+     "h": [
+      42.5,
+      51
+     ],
+     "why": "beams, cupboard tops, gate heads and wall ledges in the halls and shops; the highest floor people walk on is at about 41"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238,
+      240,
+      249,
+      264
+     ],
+     "h": [
+      40.5,
+      50
+     ],
+     "why": "ledge in the rock face over the shaft inside the ring, 6 yalms above the ring floor, no way up"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      313,
+      226,
+      326,
+      239
+     ],
+     "h": [
+      20,
+      33
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      313,
+      273,
+      326,
+      286
+     ],
+     "h": [
+      20,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the sunken way: both ramps down from the halls, the way under the hall floors and the low room between them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      305,
+      205,
+      332,
+      307
+     ],
+     "h": [
+      20,
+      34.5
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the hall floors that lie over the way, and its own ceiling"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      313,
+      242,
+      318,
+      270
+     ],
+     "h": [
+      29.7,
+      30.8
+     ],
+     "why": "tops of the timber frames in the low passage"
+    },
+    {
+     "op": "drop",
+     "box": [
+      215,
+      190,
+      304,
+      340
+     ],
+     "h": [
+      15,
+      60
+     ],
+     "why": "the ring, its stairs and the two streets, shown whole in the town trim"
+    },
+    {
+     "op": "drop",
+     "box": [
+      330,
+      190,
+      385,
+      340
+     ],
+     "h": [
+      15,
+      60
+     ],
+     "why": "the east halls and shops, shown whole in the town trim"
+    }
+   ]
+  }
+ ]
+}

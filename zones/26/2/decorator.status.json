@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b81f2a246375ce95506bb4a2a459c64c45e81103",
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c8200fd2ddf515a1b5de977d40e0b377f580e017",
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-second-arrows",
+   "text": "Each exit name serves two roads, as on the game map (E-05). A label holds one arrow only, so the arrows of the two southern roads are entries of their own with an empty text: exit.zone_line:z0q2 and exit.zone_line:z0q6. They have the same link as the named one. Meant, not labels whose text got lost.",
+   "applies_to": {
+    "box": [
+     760,
+     770,
+     1345,
+     815
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "bridge-leader",
+   "text": "The leader of Breakaway Bridge crosses the bridge's own edge and both walls of the ring hall, which is more than N-11 allows. The bridge lies wholly inside the ring, so any leader from outside crosses both walls. The game map runs the same leader on the same line, and the name does not fit inside the ring.",
+   "applies_to": {
+    "box": [
+     1088,
+     1036,
+     1210,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "west-tunnel-dry",
+   "text": "The game map gives the west tunnel of the fishing cave a faint green too. The data has dry floor there, about 4.6 yalm above the water, and the drawing has floor, so no water is drawn west of x 787. In the east tunnel, water is drawn to x 934 as on the game map, though water.webp marks none there.",
+   "applies_to": {
+    "box": [
+     718,
+     1141,
+     934,
+     1163
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "door-steps-left-out",
+   "text": "The one or two low steps in front of the shop doors are left out: they are only about 4 px deep, too little for a flight of lines. Crates, shelves and tables of the shops are left out too, as on the game map.",
+   "applies_to": {
+    "box": [
+     700,
+     905,
+     862,
+     1396
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b81f2a246375ce95506bb4a2a459c64c45e81103",
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   },
+   "outputs": {
+    "decor.svg": "d9d5092c3b5a992e19ba7bc817669fa3a6a55069",
+    "labels.json": "5de64d1c29ee350c1971c8f2750c4dd777e55e1f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c8200fd2ddf515a1b5de977d40e0b377f580e017",
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "489c2064b8d570c22c7fff00e7db11f138f42047",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   },
+   "outputs": {
+    "decor.svg": "fadbb8827be894ae8ce2d0ad7995aab6c4526c3e",
+    "labels.json": "5de64d1c29ee350c1971c8f2750c4dd777e55e1f"
+   }
+  }
+ ]
+}

@@ -31,7 +31,7 @@ pub struct Index {
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 pub struct Kind {
-    /// A file in `data/icons`, without its ending.
+    /// A file in the folder icons of a skin, without its ending.
     pub icon: String,
     pub layer: MarkerLayer,
     /// What the tooltip says.
@@ -143,6 +143,9 @@ pub struct Exit {
     pub zone: u16,
     /// `None`: not known which map of the zone it leads to.
     pub map: Option<u8>,
+    /// The arrow that the map has beside its name: where it starts, and its tip.
+    #[serde(default)]
+    pub arrow: Option<[[f32; 2]; 2]>,
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]

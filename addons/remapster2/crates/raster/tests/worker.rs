@@ -1,7 +1,7 @@
 //! The worker as the addon uses it, with a small map pack made here.
 use rm_core::{
     draw::Pixels,
-    pack::MapData,
+    pack::{Index, MapData},
     work::{Art, ArtRequest, Done, MapId, Place, TILE, TileKey, Wanted},
 };
 use rm_raster::{Folders, Worker};
@@ -57,12 +57,19 @@ impl Pack {
         fs::write(self.0.join(format!("1-{map}.svg.zst")), file).unwrap();
     }
 
-    /// Past the index.
+    /// Past the index. Without a skin, which takes a while to read.
     fn worker(&self) -> Worker {
-        let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
-        let mut worker = Worker::new(Folders { maps: self.0.clone(), data });
-        let Some(Done::Index(index)) = step(&mut worker, &Wanted::default()) else { panic!("the index comes first") };
-        assert_eq!(index.format, 3);
+        self.past_the_index(PathBuf::new())
+    }
+
+    /// The same with the skin that we ship, for what has text in it.
+    fn with_skin(&self) -> Worker {
+        self.past_the_index(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"))
+    }
+
+    fn past_the_index(&self, data: PathBuf) -> Worker {
+        let mut worker = Worker::new(Folders { maps: self.0.clone(), data, settings: PathBuf::new() });
+        assert_eq!(index(&mut worker).format, 3);
         worker
     }
 }
@@ -70,6 +77,19 @@ impl Pack {
 impl Drop for Pack {
     fn drop(&mut self) {
         let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+/// The files come first, with what is to be said about them, and then the index.
+fn index(worker: &mut Worker) -> Arc<Index> {
+    let mut files = false;
+    loop {
+        match step(worker, &Wanted::default()) {
+            Some(Done::Files(_)) => files = true,
+            Some(Done::Say(_)) => {}
+            Some(Done::Index(index)) if files => return index,
+            other => panic!("no index: {other:?}"),
+        }
     }
 }
 
@@ -139,10 +159,10 @@ fn a_map_without_wanted_tiles_is_checked_too() {
 #[test]
 fn a_missing_or_newer_index_has_format_0() {
     let pack = Pack::new("index", &[]);
-    for index in [&b""[..], &compress_to_vec(&br#"{"format":4,"names":{},"zones":{}}"#[..], Fastest)] {
-        fs::write(pack.0.join("index.json.zst"), index).unwrap();
-        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new() });
-        assert!(matches!(step(&mut worker, &Wanted::default()), Some(Done::Index(i)) if i.format == 0));
+    for file in [&b""[..], &compress_to_vec(&br#"{"format":4,"names":{},"zones":{}}"#[..], Fastest)] {
+        fs::write(pack.0.join("index.json.zst"), file).unwrap();
+        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new(), settings: PathBuf::new() });
+        assert_eq!(index(&mut worker).format, 0);
         assert!(step(&mut worker, &Wanted::default()).is_none());
     }
 }
@@ -152,13 +172,12 @@ fn a_box_that_makes_no_sense_is_left_out_and_the_map_stays() {
     let read = |bounds: &str| {
         let pack = Pack::new("box", &[]);
         let map = format!(r#"{{ "file": "a", "name": null, "scale": 1, "off_x": 0, "off_y": 0{bounds} }}"#);
-        let index = format!(
+        let file = format!(
             r#"{{ "format": 3, "names": {{}}, "zones": {{ "9": {{ "type": "city", "maps": {{ "0": {map} }} }} }} }}"#
         );
-        fs::write(pack.0.join("index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
-        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new() });
-        let Some(Done::Index(index)) = step(&mut worker, &Wanted::default()) else { panic!("no index") };
-        index.zones[&9].maps[&0].drawn
+        fs::write(pack.0.join("index.json.zst"), compress_to_vec(file.as_bytes(), Fastest)).unwrap();
+        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new(), settings: PathBuf::new() });
+        index(&mut worker).zones[&9].maps[&0].drawn
     };
     assert_eq!(read(r#", "box": [0, 12.5, 512, 300]"#), Some([0.0, 12.5, 512.0, 300.0]));
     assert_eq!(read(""), None);
@@ -330,7 +349,7 @@ fn damaged_data_is_empty_or_sound() {
 #[test]
 fn names_come_right_after_the_coarsest_tile() {
     let pack = Pack::new("order", &[&compress_to_vec(svg().as_bytes(), Fastest)]);
-    let mut worker = pack.worker();
+    let mut worker = pack.with_skin();
     let names = |version| Arc::new(ArtRequest { version, items: vec![text("There", 20.0, "")], ..Default::default() });
     let tiles = [key(MAP, 0, 0, 0), key(MAP, 2, 1, 1), key(MAP, 2, 2, 1)];
     let mut want = Wanted { data: Some(MAP), labels: names(1), ..wanted(&tiles, 0) };
@@ -360,10 +379,10 @@ fn names_come_right_after_the_coarsest_tile() {
 #[test]
 fn a_sheet_that_is_full_leaves_out_the_last_ones() {
     let pack = Pack::new("full", &[]);
-    let mut worker = pack.worker();
+    let mut worker = pack.with_skin();
     // Large and small ones by turns, so that a sheet filled by size alone would leave out others.
     let items: Vec<_> =
-        (0..400).map(|i| text("Southern San d'Oria", if i % 3 == 0 { 90.0 } else { 40.0 }, "")).collect();
+        (0..400).map(|i| text(&format!("Southern San d'Oria {i}"), if i % 3 == 0 { 90.0 } else { 40.0 }, "")).collect();
     let few = ArtRequest { version: 1, items: items[..12].to_vec(), ..Default::default() };
     let many = ArtRequest { version: 2, items, ..Default::default() };
     let mut draw = |request| match step(&mut worker, &Wanted { labels: Arc::new(request), ..Default::default() }) {
@@ -388,11 +407,16 @@ fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<Place>, Pixels, Pixels) {
         mask: "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='64'><rect width='100' height='64' fill='#fff'/></svg>"
             .into(),
         frame: "not a document".into(),
+        ..Default::default()
     };
     let pack = Pack::new("art", &[]);
-    let mut worker = pack.worker();
+    let mut worker = pack.with_skin();
     let want = Wanted { art: Arc::new(request), ..Default::default() };
     let Some(Done::Art { version: 7, sheet, places, mask, frame }) = step(&mut worker, &want) else { panic!("no art") };
+    match step(&mut worker, &want) {
+        Some(Done::Say(line)) => assert!(line.contains("none.svg"), "{line}"),
+        other => panic!("nobody was told about the picture that is not there: {other:?}"),
+    }
     assert!(step(&mut worker, &want).is_none(), "art of one version is drawn once");
     (sheet, places, mask, frame)
 }

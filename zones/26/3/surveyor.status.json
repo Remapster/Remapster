@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (street 0.996, ground 0.997; all floor 0.996); marked not floor, in none of these shares: 7.6 m.u.² of reached floor: street.ops[1] 7.6 (tops of the stone pillars beside the two side gates of the north tunnel, 4 yalms up: nobody gets there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a6bc90272b6ed78eedfee7b4a19a7e356bf66e98",
+    "frame.json": "2a1e875e0805e36b4f297fe63499c5a7266f6ae7",
+    "walkable.geojson": "eda2d9803c2c3fe5324b8b8a5402c36cd288b34e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-ramp",
+   "text": "A rock ramp climbs along the hall's west wall from the hall floor in the north (about 11 yalms) to the south-west terrace (22 yalms). From v 251 to 259 it crosses an alcove on planks. The street trim shows ramp, planks and terrace. The ground trim shows the floor below: the alcove with its crates, and the wall under the terrace, from (244, 258) to (253, 272). Take the terrace's inner edge from the street trim's picture, and the lower wall from the ground trim's lines.",
+   "applies_to": {
+    "box": [
+     239,
+     240,
+     254,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "upper-rim",
+   "text": "Narrow strips at about 22 yalms along the hall's edge are the rim of the upper ring, which is on maps 26/1 and 26/2; the data was cut there. They overhang the foot of the ramp and the hall's edge. The outline of the hall itself is the ground trim's, and it matches the game map. The street trim's outline has notches and small points there, at (260, 241), (269, 263) and (263, 270), which are ends of the cut data and no walls.",
+   "applies_to": {
+    "box": [
+     239,
+     240,
+     271,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "hall-step",
+   "text": "The game map draws a faint ring inside the hall and two lines from it into the south tunnel. In the data that is a low step, from 10 down to 9 yalms, and the sides of the sunken way to the south, 1 to 2 yalms high. The wall lines do not have them; the pictures and heights of both trims do.",
+   "applies_to": {
+    "box": [
+     247,
+     247,
+     265,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "hall-rocks",
+   "text": "The three rocks the game map draws in the hall, at (251, 246), (266, 250) and (253, 261), stand in both trims. They have no wall lines.",
+   "applies_to": {
+    "box": [
+     250,
+     245,
+     267,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "side-gates",
+   "text": "The north tunnel has the door _0q1 at its north end and a stone gate in each side wall, at (273, 225) and (284, 225). The data has no floor behind the side gates. The tops of their stone pillars, 4 yalms up, are marked as no floor.",
+   "applies_to": {
+    "box": [
+     272,
+     218,
+     286,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "south-end",
+   "text": "The south tunnel ends open at v 320, where the data ends. The brief places the exit to Sealion's Den in the middle of the tunnel, at v 289, but the floor and the game map's drawing go on to v 320. The game map has no label there.",
+   "applies_to": {
+    "box": [
+     250,
+     286,
+     268,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove no shape the game map draws. They take away the ceilings and two banners that hang in the hall. The ground trim also takes the planks and the upper rim, which the street trim shows.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a6bc90272b6ed78eedfee7b4a19a7e356bf66e98",
+    "frame.json": "2a1e875e0805e36b4f297fe63499c5a7266f6ae7",
+    "walkable.geojson": "eda2d9803c2c3fe5324b8b8a5402c36cd288b34e"
+   },
+   "outputs": {
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91"
+   }
+  }
+ ]
+}
