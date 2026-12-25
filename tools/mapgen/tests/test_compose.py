@@ -229,7 +229,7 @@ class ComposeTests(unittest.TestCase):
                           ('pond', 'water.gen.fill'), ('pond.edge', 'water.gen.edge'), ('house', 'buildings.gen.blocks'),
                           ('wall.out', 'walls.gen.L0'), ('wall.mid', 'walls.gen.L0'), ('wall.walkway', 'walls.gen.L1'),
                           ('hidden.1', 'walls.gen.hidden'), ('context.0', 'context.fills'),
-                          ('decorations.0', 'decorations.gen.stencils.standing'), ('grid.lines', 'grid.gen')):
+                          ('decorations.0', 'decorations.gen.stencils.standing'), ('grid.lines', 'grid.gen'), ('grid.letters', 'grid.gen')):
             self.assertEqual(parent_id(root, el), group, el)
         self.assertEqual({e.get('stroke-opacity') for e in by_id(root, 'walls.gen.hidden')}, {compose.HIDDEN_OPACITY})
         self.assertEqual(by_id(root, 'context.fills').get('opacity'), str(TOKENS['fills']['context']['opacity']))
@@ -365,6 +365,33 @@ class ComposeTests(unittest.TestCase):
             y = D.wobble_line(line, TOKENS, seed)[0][:, 1] * 4
             self.assertLess(np.abs(y).max(), 1.3, seed)
             self.assertLess((np.diff(np.sign(y)) != 0).sum(), 2 * 1600 / 30, seed)        # crossings of the line as drawn
+
+    def test_the_letters_of_the_grid_name_the_cells_of_the_game(self):
+        """(H-8) is column H, row 8: each letter stands in the middle of its cell's column, each number in its row's, on all
+        four sides, in the strip outside the grid; every other place that names cells says the same."""
+        from lxml import etree
+
+        from tools.mapgen import criteria, gone, progress, title
+        texts = [e for e in etree.fromstring(f'<svg xmlns="{compose.SVG[1:-1]}">{D.grid_letters(TOKENS)}</svg>').iter() if e.get('x')]
+        self.assertEqual(len(texts), 60)
+        half = TOKENS['labels']['grid']['size_px'] / 4 * D.CAPITAL / 2
+        sides = {}
+        for e in texts:
+            side, said = e.get('id').split('.')[1:]
+            self.assertEqual(e.text, said)
+            sides.setdefault(side, {})[said] = float(e.get('x')), float(e.get('y')) - half     # the middle of the letter
+        for a, b, along in (('top', 'bottom', 0), ('left', 'right', 1)):
+            self.assertEqual([p[along] for p in sides[a].values()], [p[along] for p in sides[b].values()])
+        self.assertEqual({round(p[1], 1) for p in sides['top'].values()} | {p[0] for p in sides['left'].values()}, {8})
+        self.assertEqual({round(p[1], 1) for p in sides['bottom'].values()} | {p[0] for p in sides['right'].values()}, {504})
+        self.assertLess(8 + half, title.FIELD[0] / 4)
+        for letter, (x, _) in sides['top'].items():
+            for number, (_, y) in sides['left'].items():
+                cell = f'{letter}-{number}'
+                self.assertEqual(criteria.grid_ref(x, y), cell)
+                self.assertEqual(gone.cell_of(4 * x, 4 * y).split('/')[0], cell)
+                self.assertEqual(progress._cell(4 * x, 4 * y), cell)
+        self.assertEqual((sides['top']['H'][0], round(sides['left']['8'][1], 1)), (256, 256))      # as in the addon's Cell
 
     def test_the_grid_lies_on_top_and_multiplies(self):
         root = parse(compose.build(self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}), self.repo.root))

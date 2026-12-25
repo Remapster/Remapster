@@ -1734,6 +1734,18 @@ Then there is no title, and `title.json` says why. Of the 80 maps finished on 20
 
 **The addon** shows the zone's name in its header, so `compose-addon` leaves `ornaments.gen` out. `gone` does not compare that layer.
 
+## 44. The letters of the grid: `draw.grid_letters`
+
+Added 2026-12-24. Akaden wants the letters of the columns and the numbers of the rows on the generated maps, as on the game's own. compose draws them on every map, with or without a title, into the group `grid.letters` of the layer `grid`. No map has anything about them in its JSON.
+
+- **Where.** A to O at the top and the bottom, 1 to 15 at the left and the right. Each is in the middle of its cell along the edge, and in the middle of the 64 px strip outside the grid. (H-8) is column H, row 8, as everywhere else in mapgen and in the addon.
+- **How large.** Capitals of 24 px, as high as on the game's maps, in Crimson Pro 400 (`labels.grid` in the tokens). In the layer `grid` they are multiplied over what is there, so they stay readable on the sea.
+- **What the game has and we leave out:** the bar of dark and light half cells between the letters and the grid, and the cell lines through the strip.
+- **What keeps off.** The title stays inside the grid (section 43), and so does the text of labels (`labels`, section 28). The sea goes on into the strip and fades there.
+- **The addon** draws letters of its own at the edges of its window, so `compose-addon` leaves `grid.letters` out.
+
+A map composed before this has no letters until it is composed again. The commit has no `Mapgen-Output` line, so `ximap` calls those maps out of date.
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.

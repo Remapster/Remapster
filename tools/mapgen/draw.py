@@ -419,3 +419,18 @@ def grid_lines(cell=32.0, origin=16.0, cols=15, rows=15):
     out = [f'M{origin + i * cell:.1f},{origin:.1f} L{origin + i * cell:.1f},{ends[1]:.1f}' for i in range(cols + 1)]
     out += [f'M{origin:.1f},{origin + j * cell:.1f} L{ends[0]:.1f},{origin + j * cell:.1f}' for j in range(rows + 1)]
     return ' '.join(out)
+
+
+CAPITAL = 0.578      # of Crimson Pro's size: how high its capitals and figures are at weight 400
+
+
+def grid_letters(tokens, cell=32.0, origin=16.0, cols=15, rows=15):
+    """The letters of the columns and the numbers of the rows, on all four sides as on the game's own maps: in the middle of
+    their cell along the edge, and in the middle of the strip outside the grid. (H-8) is column H, row 8."""
+    down = tokens['labels']['grid']['size_px'] / tokens['units']['px_per_map_unit'] * CAPITAL / 2
+    text = lambda i, x, y, said: f'<text id="grid.{i}.{said}" class="rm-mt-grid" x="{x:g}" y="{y + down:.2f}" text-anchor="middle">{said}</text>'
+    out = [text(side, origin + (i + 0.5) * cell, y, chr(65 + i))
+           for side, y in (('top', origin / 2), ('bottom', origin * 1.5 + rows * cell)) for i in range(cols)]
+    out += [text(side, x, origin + (j + 0.5) * cell, j + 1)
+            for side, x in (('left', origin / 2), ('right', origin * 1.5 + cols * cell)) for j in range(rows)]
+    return '<g id="grid.letters">' + ''.join(out) + '</g>'

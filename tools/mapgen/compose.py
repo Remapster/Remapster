@@ -2923,7 +2923,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     if sea is not None:                           # inside the other: the two fades multiply
         by_id(root, 'water.gen.fill').set('mask', 'url(#rm-sea-fade)')
     seams = PA.carry_on(root, exits, floor_all, way_near(frame), grey['edge'])
-    add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()))
+    add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()) + D.grid_letters(tokens))
     doc = ornaments(bundle, labels, repo, write=not preview) if with_labels else None
     if doc:
         name = zone_namer(repo)
