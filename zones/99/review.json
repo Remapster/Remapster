@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -25,6 +25,21 @@
     "99/5": 2,
     "99/6": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-25T06:55Z",
+   "reviewed": {
+    "99/1": "061cc95d7124f9aaa0c765d310b22655a09723d5",
+    "99/2": "f9691adff405bde23f5a86f5cdfe51bb14bbfde7",
+    "99/3": "a0f870a6f5d3df39f7b96604cd07607b23194b0d",
+    "99/4": "f93f904f4f26aba88469d1f7618eac6e507f8a48",
+    "99/5": "6f96445cf26362d3c11f4b49f62ad418f0b11396",
+    "99/6": "12102bfde62ddc02a2b485c1d99f0c42fc3423f6"
+   },
+   "summary": "The passages now read as one set: each way goes on past its map's edge with its walls and is open on both sides, and the drop from 99/4 to 99/2 is marked on both. The tunnel between 99/1 and 99/5 has one style, and the small chambers are straight everywhere. One low point is left: the passage between 99/3 and 99/4 is dashed on one side and solid on the other.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -48,7 +63,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways on past all five passages are pale stubs without walls",
@@ -60,6 +75,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five ways go on 36 px with their walls and fade out. At the north one the drop from 99/4 has its line at y 780, which is y 588 on 99/4, the same place."
     }
    ]
   },
@@ -80,7 +102,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways on past both passages are pale stubs without walls",
@@ -92,6 +114,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both ways go on 32 px with dashed sides and fade out, and meet 99/2 and 99/4 at the right places."
     }
    ]
   },
@@ -113,7 +142,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stairway down to 99/1 ends against the gallery's wall",
@@ -125,6 +154,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The stairway is seen to run on north below the gallery, in line with the tunnel of 99/1. Its end does not fade; the map's reviewer has that as a finding for compose."
     }
    ]
   },
@@ -146,7 +182,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tunnel to 99/5 is drawn in another way than its other half",
@@ -158,6 +194,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The tunnel is a covered way in paper colour with thin dashed sides, the same as its other half on 99/5."
     }
    ]
   },
@@ -181,7 +224,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The three small chambers are uneven and round here, straight on the other maps",
@@ -193,6 +236,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three chambers are straight with eight corners. I compared the statue room with the chamber above it on 99/2: the corners are cut by 10 px here and 9 px there, which nobody sees."
     }
    ]
   },
@@ -212,7 +262,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north way leads on, but nothing is behind it",
@@ -224,6 +274,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The north way is closed at y 896 like the west one, and nothing leads on from it any more."
     }
    ]
   },
@@ -243,7 +300,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The west room is a plain square, its twin on 99/5 has cut corners",
@@ -255,6 +312,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Compared with 99/5: cuts of 7 px here and 6 px there, both with eight corners. The room is 26 px wide here and 30 px there, and joins its corridor without the short shoulders. That is too little to matter; they read as the same chamber."
     }
    ]
   },
@@ -274,7 +338,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The drop to 99/2 has a small red triangle, not the one-way arrow",
@@ -286,6 +350,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The one-way stencil crosses the edge at (992, 588) and points north, to where 99/2 shows the lower ground."
     }
    ]
   },
@@ -305,7 +376,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way on past the north drop is a pale stub without walls",
@@ -314,6 +385,44 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The way goes on 32 px below the drop with its walls and fades out, where 99/2 has the same corridor."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "99/4",
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    1024,
+    1178,
+    1060,
+    1190
+   ],
+   "ids": [
+    "floor-17"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The way to 99/3 has solid sides here and dashed ones on 99/3",
+   "text": "floor-17 now has data-covered=\"no\", so its sides go on solid. In the last review they were dashed, and 99/3 has set its side of the same passage (floor-5 there) to dashed to match. In 3D the corridor has a rock roof on both sides of the passage. Right: data-covered=\"yes\" on floor-17, so that both maps show the way dashed (E-02, Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
