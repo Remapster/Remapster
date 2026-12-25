@@ -1136,6 +1136,10 @@ def signature(it):
     return (it.tag, it.layer, tuple((closed, *(round(c, 2) for p in pts for c in p)) for pts, closed in it.rings))
 
 
+# An element's attributes that `diff` compares as its shape and its layer.
+SHAPE = {'d', 'points', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'transform', 'data-layer'}
+
+
 def diff(old, new):
     """{added, removed, changed, anonymous} between two Docs: elements by id, with their bounds; a changed one says what
     changed (geometry: bounds before and after and how far it moved; class, layer, area, other attributes)."""
@@ -1162,10 +1166,8 @@ def diff(old, new):
         for k in ('layer', 'area_id'):
             if getattr(a, k) != getattr(b, k):
                 what.append({'what': k.replace('_id', ''), 'before': getattr(a, k), 'after': getattr(b, k)})
-        skip = {'d', 'points', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height',
-                'transform', 'data-layer'}
         for k in sorted(set(a.el.attrib) | set(b.el.attrib)):
-            if k not in skip and a.el.get(k) != b.el.get(k):
+            if k not in SHAPE and a.el.get(k) != b.el.get(k):
                 what.append({'what': etree.QName(k).localname, 'before': a.el.get(k), 'after': b.el.get(k)})
         if a.parent != b.parent:
             what.append({'what': 'group', 'before': a.parent, 'after': b.parent})
