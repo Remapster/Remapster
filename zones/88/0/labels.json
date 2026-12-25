@@ -43,36 +43,6 @@
     {
       "anchor": {
         "map": [
-          516,
-          1272
-        ]
-      },
-      "id": "place.outpost",
-      "label": {
-        "align": "right",
-        "offset": [
-          -120,
-          -79
-        ],
-        "text": "Outpost",
-        "valign": "middle"
-      },
-      "leader": {
-        "points": [
-          [
-            -79,
-            -79
-          ]
-        ],
-        "shape": "straight",
-        "start": "none"
-      },
-      "note": "gamemap: printed at (328, 1193)",
-      "type": "building"
-    },
-    {
-      "anchor": {
-        "map": [
           822,
           938
         ]
@@ -120,6 +90,66 @@
       },
       "note": "gamemap: printed at (1204, 918). Wrapped and in the smaller type door: the ledges of the terraces, which the game map leaves out, leave no more room on the hilltop",
       "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          1312,
+          1227
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 14,
+        "length": 72
+      },
+      "id": "exit.zone_line:z2g0",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          124
+        ],
+        "text": "Bastok Markets [S]",
+        "valign": "top",
+        "wrap": 480
+      },
+      "link": {
+        "zone": 87
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2g0>z2f1)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          814,
+          853
+        ]
+      },
+      "arrow": {
+        "angle": 300.0,
+        "gap": 14,
+        "length": 40
+      },
+      "id": "exit.zone_line:z2g2",
+      "label": {
+        "align": "center",
+        "offset": [
+          -82,
+          -80
+        ],
+        "text": "Grauberg [S]",
+        "valign": "bottom",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 89
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2g2>z2h1)",
+      "style": "label.exit",
+      "type": "exit"
     }
   ],
   "units": "px"

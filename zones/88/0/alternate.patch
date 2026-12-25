@@ -1,6 +1,6 @@
 alternate 88/0 of 106/0, layout 1
 drawing.svg   from e846ed1502542d9da22dc11b1b6b082014ba3473 gives dfe2f5284f4b1138e4bdddf884291014ed98efd7
-decor.svg     from 746884fb2af4e57c3a80d1164f0ff4b2a4ff5376 gives 6cb5cce1af35187c07f50702f603dcf064593b27
+decor.svg     from 746884fb2af4e57c3a80d1164f0ff4b2a4ff5376 gives 4326bdae9cdb1303f133b014daab683b74208589
 labels.json   from baa0f9c2a13bef2347e4b26894d8fa501191e82d
 --- 106/0/drawing.svg
 +++ 88/0/drawing.svg
@@ -819,3 +819,168 @@ labels.json   from baa0f9c2a13bef2347e4b26894d8fa501191e82d
  Z
  "/>
  </g>
+--- 106/0/decor.svg
++++ 88/0/decor.svg
+@@ -260,12 +260,27 @@ <path id="road.west" data-layer="decorations" class="rm-f-road" d="
+ L750,1034
+ Z
+ "/>
+-<polygon id="outpost.hut" data-layer="landmarks" class="rm-f-paper" points="
+-525,1275
+-516,1267
+-510,1274
+-519,1282
+-"/>
++<path id="fort.west" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
++M536,1252
++L542,1252
++L547,1257
++L547,1263
++L542,1268
++L536,1268
++L531,1263
++L531,1257
++Z
++"/>
++<circle id="fort.west-roof" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="539" cy="1260" r="3"/>
++<path id="house.twin-towers" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
++M640,1082
++L649,1082
++L649,1093
++L640,1093
++Z
++"/>
++<use id="watchtower.d8" data-layer="landmarks" height="34" href="#rm-tower" width="30" x="498" y="1045"/>
++<use id="watchtower.f9-west" data-layer="landmarks" height="30.6" href="#rm-tower" width="27" x="721.5" y="1095.2"/>
+ </g>
+ <g id="east-highland" data-name="East highland">
+ <path id="water.zeikt-upper" data-layer="water" class="rm-f-water" d="
+@@ -636,79 +651,29 @@ <path id="road.spur-south" data-layer="decorations" class="rm-f-road" d="
+ Z
+ "/>
+ <path id="road.bastok" data-layer="decorations" class="rm-f-road" d="
+-M1266,1111
+-L1281,1109
+-L1289,1106
+-L1298,1098
+-L1301,1089
+-L1300,1061
+-L1304,1051
+-L1307,1048
+-L1311,1046
+-L1330,1044
+-L1358,1047
+-L1382,1043
+-L1390,1038
+-L1395,1033
+-L1399,1019
+-L1402,1017
+-L1421,1007
+-L1427,1000
+-L1432,987
+-L1434,984
+-L1443,981
+-L1463,983
+-L1476,983
+-L1478,985
+-L1488,1004
+-L1495,1011
+-L1508,1015
+-L1511,1018
+-L1513,1022
+-L1513,1041
+-L1516,1057
+-L1519,1064
+-L1522,1067
+-L1526,1067
+-L1529,1064
+-L1529,1060
+-L1527,1054
+-L1524,1041
+-L1524,1018
+-L1521,1012
+-L1514,1006
+-L1500,1001
+-L1496,997
+-L1488,979
+-L1481,973
+-L1477,972
+-L1464,972
+-L1443,970
+-L1429,974
+-L1422,981
+-L1417,995
+-L1414,999
+-L1394,1008
+-L1389,1015
+-L1385,1027
+-L1382,1031
+-L1378,1033
+-L1358,1036
+-L1330,1033
+-L1309,1036
+-L1300,1039
+-L1294,1046
+-L1290,1059
+-L1290,1088
+-L1288,1093
+-L1284,1096
+-L1279,1098
+-L1266,1100
+-L1238,1099
+-L1234,1100
+-L1233,1104
+-L1234,1108
+-L1238,1110
++M1234,1101
++L1258,1101
++L1274,1098
++L1286,1098
++L1295,1104
++L1301,1114
++L1302,1130
++L1304,1140
++L1301,1158
++L1303,1173
++L1302,1189
++L1290,1189
++L1291,1174
++L1288,1164
++L1290,1150
++L1293,1138
++L1289,1126
++L1290,1118
++L1287,1111
++L1280,1109
++L1262,1109
++L1250,1107
++L1234,1107
+ Z
+ "/>
+ <path id="planks.creek-bridge-west" data-layer="decorations" class="rm-s-decoration" d="
+@@ -728,6 +693,25 @@ <path id="planks.creek-bridge-south" data-layer="decorations" class="rm-s-decora
+ L1259,1171
+ M1264,1165
+ L1264,1171
++"/>
++<use id="watchtower.f9-east" data-layer="landmarks" height="30.6" href="#rm-tower" width="27" x="787.5" y="1103.2"/>
++<use id="watchtower.g8" data-layer="landmarks" height="30.6" href="#rm-tower" width="27" x="829.5" y="952.2"/>
++<use id="watchtower.g10" data-layer="landmarks" height="32.3" href="#rm-tower" width="28.5" x="930.8" y="1244.6"/>
++<use id="watchtower.h9" data-layer="landmarks" height="34" href="#rm-tower" width="30" x="1007" y="1153"/>
++<use id="watchtower.i7" data-layer="landmarks" height="32.3" href="#rm-tower" width="28.5" x="1110.8" y="895.6"/>
++<use id="watchtower.i6" data-layer="landmarks" height="30.6" href="#rm-tower" width="27" x="1141.5" y="750.2"/>
++<use id="watchtower.i8" data-layer="landmarks" height="32.3" href="#rm-tower" width="28.5" x="1167.8" y="1026.6"/>
++<path id="gate.bastok" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
++M1281,1188
++L1290,1188
++L1290,1198
++L1281,1198
++Z
++M1302,1188
++L1311,1188
++L1311,1198
++L1302,1198
++Z
+ "/>
+ </g>
+ <g id="zegham-hill" data-name="Zegham Hill">
