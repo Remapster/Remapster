@@ -14,7 +14,7 @@ from unittest import mock
 
 import numpy as np
 
-from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, looked, notes as N, ops, osys, prtext, reach, sandbox, session, svgpatch as P,
+from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, looked, notes as N, ofchecks, ops, osys, prtext, reach, sandbox, session, svgpatch as P,
                           zonefile as Z)
 from tools.mapgen.bundle import Bundle, work_root
 from tools.mapgen.imgio import json_text
@@ -209,6 +209,40 @@ class Files(Alternate):
         with self.assertRaisesRegex(SystemExit, '901/0 is not finished on origin/master'):
             self.start()
         self.assertEqual([n for n in self.files().values() if n], [])
+
+
+class OriginalChecks(Alternate):
+    """ofchecks.place: the answers of the checks on the original, in the sandbox of an alternate alone."""
+    def place(self, b, name='box'):
+        folder = os.path.join(self.canned.name, name)
+        os.makedirs(folder, exist_ok=True)
+        return ofchecks.place(b, folder, TR.REPO), folder
+
+    def test_they_are_made_once_and_go_into_the_sandbox(self):
+        self.start()
+        with mock.patch.object(ofchecks, 'answers', return_value={'lint': []}) as made, mock.patch.object(ofchecks, '_key', side_effect=['a', 'a', 'b']):
+            for _ in range(3):
+                put, folder = self.place(self.b)
+                self.assertEqual(put, [ofchecks.FILE])
+            self.assertEqual(made.call_count, 2)                       # again when a file of the original or a tool changed
+            self.assertEqual(self.place(self.of, 'other')[0], [])      # no alternate
+        with open(os.path.join(folder, ofchecks.FILE), encoding='utf-8') as fh:
+            self.assertEqual(json.load(fh), {'key': 'b', 'original': ORIGINAL, 'lint': []})
+
+    def test_the_tools_run_on_the_original(self):
+        self.start()
+        shutil.copy(os.path.join(self.b.zone, 'features.geojson'), self.of.zone)
+        self.of.write_features([], 'geometry', 'walkable.geojson')
+        doc = ofchecks.answers(self.of, TR.REPO, [])
+        self.assertEqual(set(doc), {'reach', 'lint', 'doors', 'leaders', 'decor-check', 'drops'})
+        self.assertEqual(len(doc['reach']['islands']), 0 if doc['reach']['exits'] else 1)
+
+    def test_a_failure_stops_nothing(self):
+        self.start()
+        with mock.patch.object(ofchecks, 'answers', side_effect=RuntimeError('no such file')):
+            self.assertEqual(self.place(self.b)[0], [])
+        with open(os.path.join(self.b.root, 'log.txt'), encoding='utf-8') as fh:
+            self.assertIn('original-checks-failed', fh.read())
 
 
 class Edits(Alternate):

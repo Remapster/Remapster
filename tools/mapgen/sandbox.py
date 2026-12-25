@@ -711,6 +711,9 @@ def _fill(bundle, repo, R, folder, css, home):
         brief.build(bundle, repo)
         link(brief.path(bundle), 'brief.md')
     _walkable_files(bundle, R, folder, placed)
+    if R.in_px:
+        from . import ofchecks
+        placed.update(dict.fromkeys(ofchecks.place(bundle, folder, repo)))
     if R.name == REVIEWER:
         _review_maps(bundle, folder, placed, repo)
     for name in sorted(os.listdir(bundle.cache)) if os.path.isdir(bundle.cache) else []:

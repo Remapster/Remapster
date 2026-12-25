@@ -690,6 +690,31 @@ def save(doc):
 
 # ---- output --------------------------------------------------------------------------------------------------------------
 
+def of_original(check):
+    """What `check` says of the approved original of an alternate, by its own data (original.json, SPEC 46); None on any other map."""
+    p = os.path.join(HERE, 'original.json')
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding='utf-8') as fh:
+        return json.load(fh).get(check)
+
+
+def too(rows, check, same):
+    """Marks each row that the original has too, by `same`(row, one of the original's rows). Returns (the others, the marked)."""
+    was = of_original(check) or []
+    for r in rows:
+        if any(same(r, o) for o in was):
+            r['original'] = True
+    return [r for r in rows if not r.get('original')], [r for r in rows if r.get('original')]
+
+
+def near(a, b, px=3.0):
+    return math.dist(a, b) <= px
+
+
+TOO = 'the approved original has too'
+
+
 def emit(a, data, text):
     if a.json:
         print(json.dumps(data, indent=1, ensure_ascii=False))
@@ -1122,11 +1147,14 @@ def cmd_lint(a):
     d = drawing(a)
     found = lint(d, join=a.join, gap=a.gap, opening=a.opening, stub=a.stub, width=a.width, min_area=a.min_area,
                  hidden=a.hidden)
-    text = [f'{f["kind"]}: {f["text"]}  at {fmt(f["at"][0])},{fmt(f["at"][1])}' for f in found]
+    new, old = too(found, 'lint', lambda f, o: f['kind'] == o['kind'] and near(f['at'], o['at']))
+    text = [f'{f["kind"]}: {f["text"]}  at {fmt(f["at"][0])},{fmt(f["at"][1])}' for f in new]
+    text += [f'{f["kind"]} {TOO}: {f["text"]}  at {fmt(f["at"][0])},{fmt(f["at"][1])}' for f in old]
     counts = {}
-    for f in found:
+    for f in new:
         counts[f['kind']] = counts.get(f['kind'], 0) + 1
-    text.append(f'{d.label}: ' + (', '.join(f'{v} {k}{"s" if v > 1 else ""}' for k, v in counts.items()) or 'nothing found'))
+    text.append(f'{d.label}: ' + (', '.join(f'{v} {k}{"s" if v > 1 else ""}' for k, v in counts.items()) or 'nothing found')
+                + (f' but {len(old)} {TOO}' if old and not new else f'; {len(old)} more {TOO}' if old else ''))
     emit(a, found, text)
 
 
@@ -1810,12 +1838,13 @@ def cmd_finish(a):
             v = f'{name}: did not run: ' + ' '.join((r.stderr.strip().splitlines() or ['?'])[-1:])
         elif name == 'lint':
             last = lines[-1].split(': ', 1)[-1] if lines else ''
-            v = 'lint: OK: nothing found' if last in ('', 'nothing found') else f'lint: NOT OK, {last}'
+            v = f'lint: OK: {last or "nothing found"}' if not last or last.startswith('nothing found') else f'lint: NOT OK, {last}'
         elif name == 'drops':
             m = re.search(r': (\d+) drops', lines[0]) if lines else None
             near = re.search(r'; beside walked floor (\d+), (\d+) of them .* other ([\d.]+) yalm$', lines[0]) \
                 if lines else None
             n = int(m.group(1)) if m else None
+            old = re.search(rf'; (\d+) more {TOO}', lines[0]) if lines else None
             if n is None:
                 v = f'drops: {lines[0] if lines else "?"}'
             elif near is None:
@@ -1825,6 +1854,7 @@ def cmd_finish(a):
                 v = (f'drops: NOT OK, {by - off} beside walked floor with no drawn line, the tallest {near[3]} yalm' if by > off
                      else 'drops: OK: none beside walked floor without a line') + \
                     f' ({off} more with a line just off, {n - by} elsewhere)'
+            v += old[0] if old and n is not None else ''
         else:
             v = lines[0] if lines else f'{name}: no output'
         verdicts.append(v)
