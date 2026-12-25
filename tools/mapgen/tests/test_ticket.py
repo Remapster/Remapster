@@ -7,7 +7,7 @@ from unittest import mock
 
 from lxml import etree
 
-from tools.mapgen import late as L, mapqueue as Q, rendered as RD, svgpatch as P, ticket as T
+from tools.mapgen import late as L, made, mapqueue as Q, rendered as RD, svgpatch as P, ticket as T
 from tools.mapgen.tests import test_alternate as TA, test_compose as TC, test_review as TR, test_run as RUN, test_sandbox as TS
 from tools.mapgen.tests.fakegh import FakeGh
 from tools.mapgen.tests.test_advance import ME
@@ -83,7 +83,7 @@ class Run(RUN.Base):
 
     def compose(self, bundle):
         got = super().compose(bundle)
-        self.draw(bundle)
+        made.record(bundle, 'compose', [self.draw(bundle)])      # as compose does, else the times of the commits decide what is old
         return got
 
     def commit(self, what):
