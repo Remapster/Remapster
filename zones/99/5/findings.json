@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/5",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -51,6 +51,43 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    985,
+    1082,
+    999,
+    1127
+   ],
+   "ids": [
+    "floor-8",
+    "wall-7",
+    "wall-8"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The stairway down to 99/1 ends against the gallery's wall",
+   "text": "The way from the garden's south door goes down to -16 yalms and leaves this map at (992, 1088), north into the tunnel of 99/1 (1184, 1344). Here its two sides stop at the wall line at y 1082 with only 6 px of way past the passage. It reads as stairs up into the gallery, which it passes far below. Right: let the way go on north past the passage at least 32 px, under the gallery, with dashed sides that fade out (E-02), so that it is seen to run on below the wall and not to end at it.",
+   "status": "open"
   }
  ]
 }
