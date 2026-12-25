@@ -1,10 +1,12 @@
 """Features, exit ornaments, door and exit cuts (SPEC-v1.md 6.4 step 6, 6.6), and thinning drawn treads."""
 import math
+import os
 import tempfile
 import unittest
 
 from shapely.geometry import LineString, Polygon
 
+from tools import zonedata
 from tools.mapgen import features as F
 from tools.mapgen import walkable
 from tools.mapgen.check import unseeded_doors
@@ -83,6 +85,19 @@ class PureTests(unittest.TestCase):
         self.assertEqual(out[1]['replaces'], 'homepoint_2')                   # homepoint family
         self.assertEqual([m['origin'] for m in out], ['hand', 'hand', 'generated'])
         self.assertEqual(out[2]['zone'], 244)                                 # another destination is kept
+
+    def test_generated_markers_come_from_their_place_in_the_world(self):
+        with tempfile.TemporaryDirectory() as repo:
+            os.makedirs(os.path.join(repo, 'zones', '7'))
+            os.makedirs(os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones'))
+            with open(os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones', '7.json'), 'w') as fh:
+                fh.write('{"maps": [{"markers": []}]}')
+            row = {'marker': 'zone', 'x': 10, 'y': -20, 'z': 0, 'to': {'zone': 8}, 'ref': 'a'}
+            with open(zonedata.path(7, zonedata.GENERATED_EXITS, repo), 'w') as fh:
+                fh.write(zonedata.text(zonedata.GENERATED_EXITS, 7, [{**row, 'map': 3}, {**row, 'map': 4}, {**row, 'map': None}]))
+            frame = {'zone': 7, 'map_id': 3, 'remapster_map': 1, 's': 0.8, 'record': {'off_x': -100, 'off_y': -50}}
+            (got,), size = F.load_markers(frame, repo)
+            self.assertEqual((got['x'], got['y'], got['zone'], got['origin'], size), (432, 264, 8, 'generated', 2048))
 
     def test_exit_direction_and_map_angle(self):
         b = box('z', 10, 10, 0, 2.0, 10.0, 10.0)               # thin along x

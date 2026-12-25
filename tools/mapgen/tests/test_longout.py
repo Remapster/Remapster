@@ -193,6 +193,8 @@ class NoSuchMapTests(unittest.TestCase):
     def test_no_such(self):
         self.assertEqual(zonefile.no_such('85/0', self.dir), 'There is no map 85/0. Zone 85 has 85/1 (Lavaule [S]).')
         self.assertIn('There is no zone 999', zonefile.no_such('999', self.dir))
+        os.makedirs(os.path.join(self.dir, 'zones', '37'))                   # a zone with only markers.json has no map to draw
+        self.assertIn('There is no zone 37', zonefile.no_such('37', self.dir))
         self.assertIsNone(zonefile.no_such('85/1', self.dir))
         self.assertIsNone(zonefile.no_such('85', self.dir))
         os.makedirs(os.path.join(self.dir, 'zones', '85', '0'))              # one that has files here counts

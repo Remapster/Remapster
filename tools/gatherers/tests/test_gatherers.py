@@ -1,6 +1,6 @@
 import unittest
 
-from tools.gatherers import gatherers, report, rules
+from tools.gatherers import gatherers, maps, report, rules
 from tools.gatherers.dat import RidBox
 
 ZONE_RULES = rules.parse({'version': 1, 'icons': {
@@ -22,7 +22,7 @@ class FakeClient:
 
 class FakeAtlas:
     def zone(self, z):
-        return type('Z', (), {'maps': [{}]})()
+        return maps.Zone(z)
 
 
 class ZoneLines(unittest.TestCase):
@@ -54,10 +54,10 @@ class ZoneLines(unittest.TestCase):
 class Validation(unittest.TestCase):
     def test_statuses(self):
         hand = [{'marker': 'homepoint_1', 'x': 100, 'y': 100}, {'marker': 'homepoint_2', 'x': 500, 'y': 500},
-                {'marker': 'zone_1', 'x': 900, 'y': 900, 'zone': 100}]
+                {'marker': 'zone_1', 'x': 900, 'y': 900, 'to': {'zone': 100}}]
         gen = [{'marker': 'homepoint_1', 'x': 110, 'y': 100}, {'marker': 'homepoint_2', 'x': 600, 'y': 500},
-               {'marker': 'zone', 'x': 905, 'y': 900, 'zone': 101}, {'marker': 'homepoint_3', 'x': 1, 'y': 1}]
-        got = sorted((p.status, p.key) for p in report.compare_map(1, 1, hand, gen, 40, 250))
+               {'marker': 'zone', 'x': 905, 'y': 900, 'to': {'zone': 101}}, {'marker': 'homepoint_3', 'x': 1, 'y': 1}]
+        got = sorted((p.status, p.key) for p in report.compare_map(1, 1, hand, gen, lambda e: (e['x'], e['y']), 40, 250))
         self.assertEqual(got, [('matched', 'homepoint_1'), ('missing', 'zone_1'), ('moved', 'homepoint_2'),
                                ('new', 'homepoint_3'), ('new', 'zone')])
 
