@@ -1161,8 +1161,11 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
         drawn, game = None, []
     need = looked.needed(folder, drawn, cells)
     later = need is not None and cells != 'all'
+    spots = _spots(bundle, folder, cells)
+    if spots:
+        need = list(spots)
     SN.update_run(bundle, REVIEWER, cells_needed=need, cells_game_only=[c for c in game if c in (need or [])],
-                  cells_drawn=len(drawn) if later else None,
+                  cells_drawn=len(drawn) if later else None, spots=spots,
                   cells_places={k: sorted(v, key=looked.order) for k, v in looked.places(folder, drawn).items()} if later else None,
                   cells_handed=looked.handed(folder, drawn, need, new) if later else [])
     if need:
@@ -1172,6 +1175,21 @@ def cut_cells(bundle, folder=None, workers=None, repo='.'):
     bundle.log('cells', t0, ok=ok)                # the reviewer starts after it
     SN.step(bundle, 'cells', t0, role=REVIEWER)
     return line, cells
+
+
+def _spots(bundle, folder, cells):
+    """What the first review of a run needs of an alternate, written to looked.SPOTS: differs.spots and the whole map beside its
+    original. None for any other map and review: they look at cells."""
+    from . import differs, looked
+    path, spots = os.path.join(folder, looked.SPOTS), None
+    if os.path.exists(path):
+        os.remove(path)
+    if cells == 'all' and AL.is_one(bundle):
+        found = [(f['id'], f.get('box') or looked.cell_box(f['cell'])) for f in looked.open_findings(folder)]
+        spots = differs.spots(bundle, found + looked.new_remarks(folder))
+        spots[looked.WHOLE] = {'box': looked.ALL, 'for': 'the whole map beside its original'}
+        atomic_write(path, json_text(spots))
+    return spots
 
 
 def _cells_py(bundle, folder, workers, *args):
@@ -1214,7 +1232,7 @@ def _index_cells(bundle, folder, workers):
                 continue
             for d, _, files in os.walk(here):
                 for n in files:
-                    if not re.fullmatch(r'(map|roles|sheet|gamemap|height\..+|texture\..+)\.(webp|json)', n):
+                    if not re.fullmatch(r'(map|roles|sheet|gamemap|original|height\..+|texture\..+)\.(webp|json)', n):
                         rel = os.path.relpath(os.path.join(d, n), folder).replace(os.sep, '/')
                         _keep_beside(os.path.join(d, n), folder, f'{PREVIOUS}/{SN.tag(last)}/{rel}')
             osys.rmtree(here)
@@ -1481,7 +1499,9 @@ def _review_maps(bundle, folder, placed, repo='.'):
     if AL.is_one(bundle):
         from . import differs
         atomic_write(os.path.join(folder, differs.MD), differs.changes_text(bundle))
-        placed[differs.MD] = None
+        of = os.path.join(type(bundle)(AL.original(bundle), bundle.repo).zone, 'map.svg')
+        atomic_write(os.path.join(folder, 'original.svg'), without_hand_work(of)[0])
+        placed.update({differs.MD: None, 'original.svg': None})
 
 
 def gallery_files(zone, repo='.'):

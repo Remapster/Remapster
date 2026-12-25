@@ -792,6 +792,9 @@ class Sandbox(unittest.TestCase):
             with open(os.path.join(folder, 'views', 'cells', 'index.json'), 'w') as fh:
                 json.dump({'drawn': ['H-8', 'H-9']}, fh)
             return True, 'cells listed'
+        os.makedirs(self.path('views', 'cells', 'H-8'), exist_ok=True)
+        for name in ('original.webp', 'mine.webp'):
+            shutil.copy(self.path('map.svg'), self.path('views', 'cells', 'H-8', name))
         with mock.patch.object(sandbox, 'first_review', return_value=False), \
                 mock.patch.object(sandbox, 'changed_cells', return_value=['A-1', 'H-8']), \
                 mock.patch.object(sandbox, '_cells_py', side_effect=index):
@@ -799,6 +802,8 @@ class Sandbox(unittest.TestCase):
         self.assertEqual((line, told, ok), ('cells listed', ['H-8', 'H-9'], True))
         run = session.last_run(self.b, 'reviewer')
         self.assertEqual((run['cells_changed'], run['cells_near'], run['cells_all']), (['H-8', 'H-9'], ['H-9'], None))
+        kept = [f for _, _, some in os.walk(self.path('previous')) for f in some if f.endswith('.webp')]
+        self.assertEqual(kept, ['mine.webp'])                              # what the reviewer made, not mg's own pictures
 
     def test_when_every_cell_counts_again(self):
         """SPEC 27: nothing to compare with, another frame or another trim; not when the map is the same file."""

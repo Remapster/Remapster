@@ -22,6 +22,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. This is what you judge by. Read all pages in two commands, half of them each, as a longer output is cut, and look at every sheet before the first review, and again before you call something a fault that may be a rule.
 - `brief.md`: exits, the passages to the other maps of the zone, levels, water, the doors and rooms. Where the map is an alternate of another one, also the places where the game differs from that original.
 - `changes.md`, on an alternate only: what the map has otherwise than its original, by those places. The original is finished and approved, so what the two have alike is no finding, unless this zone differs there. Raise a change that is at no listed place and has no reason, and a listed place where the map should have changed and did not. A way whose exit is gone and that people can walk must be closed at its end (E-01).
+- `original.svg`, on an alternate only: the finished map of its original. `--maps map,original` shows both at the same place.
 - `map.svg`: the finished map. `drawing.svg`, `decor.svg` and `labels.json` are what it is made of.
 - `walls.svg`, `texturemap.<trim>.webp`, `heightmap.<trim>.webp`, `rooms.geojson`: the data. A wall that several trims have is in `walls.svg` once: `data-also` names the other trims, and `--trim` finds it in each.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
@@ -43,6 +44,10 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
    - Read one picture per turn, and write its cells' words in `out/review-delta.json` at once. A picture you read before your context was compacted no longer counts: mg sends you back for it.
    - `./mgpy skill/cells.py --cells H-8` cuts `views/cells/H-8/`, the cell with its 8 neighbours (judge the middle one), with `roles.webp`, who drew what. `./mgpy skill/cells.py before H-8` draws the map as the last review saw it.
    - mg counts the pictures you Read, not what you list. A picture of the map counts for the cells it shows whole at zoom 4 or closer, up to six; a wider one only for its middle cell.
+   - **On an alternate** the first review of a run needs spots instead of cells: `S1`, `S2` and so on, and `whole`. What the map has as its approved original has it needs no second review (Akaden, 2026-12-24).
+     - A spot has listed places, exits and what the roles changed; `cells.py pictures` says which. Read the `map.webp` of up to six spots in one turn, then write their words. Where the game differs and the map shows nothing for it, open `sheet.webp` too: say why it is right to leave it out, or raise it. Hold a palisade or another barrier against the width of its way, not against the whole map: one that takes most of the way is drawn, however short it is, or the way looks open.
+     - `whole` comes last: read its `map.webp` and `original.webp` in one turn and compare them. Then look at `./xi crop 82 0 A-1 O-15 --zoom 1 --maps gamemap,texture`. You look for a way, wall, road, water or building that this zone has otherwise than the original's map, and that no spot covers. mg compares shapes only, so its list never has a thing that lies flat in the ground, such as a road. Follow each one up at full size. See too where each exit's arrow points and whether its name is the nearest one to the tip: no spot shows these.
+     - Read the pages of the style guide in full, but only the sheets you need to judge a change.
 4. Write each fault down as you see it, and a few words on every cell.
 5. Run reach, doors, labels, leaders and drops (`svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine. A problem reach lists as meant has a handoff that says why: judge the reason.
 
@@ -100,7 +105,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 - In everything you write, cite a remark by its id, and avoid the word "art": mg refuses or skips the text otherwise.
 - One fault, one finding. If it shows in more cells, name them in the text: "Also in: H-9, I-9."
 - Name the ids to change. Never ask to drop or change a whole class of shapes ("drop them", "every small wall"); the role takes it as leave to clear more. Never offer to move or cut a landmark's shape for a label: the label moves.
-- `coverage` has a few words on every cell this review needs.
+- `coverage` has a few words on every cell this review needs, or on every spot and `whole`.
 - `remarks` answers every remark in `new_remarks`, by its key there.
 - `changes` gives every open finding a word, in each review. Look at the spot; do not go by the role's reply. `status` is `open`, `fixed`, `withdrawn` (you were wrong, or it is a duplicate: then say of which in `why`, and carry its points into that one) or `accepted` (it differs, and that is fine). `why` is always needed.
 - A fault that comes back opens its old id again. What an editor has settled stays settled.
