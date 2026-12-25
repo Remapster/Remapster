@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (field 1.000, land 1.000; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "ed479f3fafc61659db497ee24d8e4ac564465552",
+    "walkable.geojson": "573e5185d262ea549b9f2bcacfe78e42c6955c8e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "reach-is-inverted",
+   "text": "The data calls the snow field 'floor no path reaches' and counts only three far ends as walkable: the west way of the north-west cave, the way to Delkfutt's Tower and the south end of the south-east cave. It is the other way round for players. The three exits are gone and new roots and rocks close the ways to them, so the reach was measured from behind the blocks. The snow field with its ways, the pit and the caves as far as the blocks are the floor of this map: draw them as in the original, at full strength. Do not put data-unreached on the field because the brief lists it as unreached.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "roots-at-tower-gate",
+   "text": "New: six objects zil_in_hani_m, big roots that fill the gate from the field to Delkfutt's Tower and line the way behind it. The gate is closed; the exit is gone.",
+   "applies_to": {
+    "box": [
+     192,
+     190,
+     203,
+     194
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rocks-north-west-cave",
+   "text": "New and not in the brief's table: six rocks (qf_rock1, qf_rock2, ids 0:1801 to 0:1806) lie across the west way of the north-west cave. They look like the block for the gone exit in D-5: the way beyond them, west to (115, 163), is cut off.",
+   "applies_to": {
+    "box": [
+     142.5,
+     171,
+     144,
+     173
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rocks-south-east-cave",
+   "text": "New: five rocks (qf_rock1, qf_rock2, ids 0:1807 to 0:1811) lie across the south end of the south-east cave. The way beyond them, south to y 357, is cut off.",
+   "applies_to": {
+    "box": [
+     283,
+     344,
+     285,
+     345.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "wall-lines-thin",
+   "text": "The traced wall lines are short and broken along the snow field and there are almost none in the trim land (1 line). They are traced from the floor the data counts as reached, and the field is not. A missing line there does not mean a missing wall: keep the walls of the original, and check them against the texture and height maps of the trim field.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tower-in-land-only",
+   "text": "The game map draws Delkfutt's Tower. The trim field now removes it, since it hides the last steps of its entrance and a cave way; the original's trim kept it. It stands whole in the trim land. The landmark stays on the map.",
+   "applies_to": {
+    "box": [
+     171,
+     181,
+     194,
+     203
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "removed-in-field",
+   "text": "Shapes of the game map that the trim field removes: the plateaus, the great wall, the tower, and parts of the conduit in the sea at (283, 288). They hide the field or the caves, or stand over the height of a cut. All stand whole in the trim land.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "land-south-end",
+   "text": "In the trim land the rock over the south end of the south-east cave is taken away; everything else stands. Its pale colour there is the cave's floor, not another ground.",
+   "applies_to": {
+    "box": [
+     282,
+     344,
+     286,
+     358
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "ed479f3fafc61659db497ee24d8e4ac564465552",
+    "walkable.geojson": "573e5185d262ea549b9f2bcacfe78e42c6955c8e"
+   },
+   "outputs": {
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9"
+   }
+  }
+ ]
+}

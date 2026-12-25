@@ -13,18 +13,189 @@
    "ops": [
     {
      "op": "cut",
-     "above": 3,
-     "why": "the rock over the caves, the great wall and the roof of the way to Delkfutt's Tower; also the plateaus, whose overhanging rims break the wall lines when they stay"
+     "h": 24.5,
+     "box": [
+      150,
+      172,
+      314,
+      285
+     ],
+     "why": "fixed height: the data counts the field (17 to 24) as reached by no path, so a cut over the floor would sit on far caves. The plateaus (30 up), the great wall and the roof of the way to the tower"
     },
     {
-     "op": "keep",
+     "op": "cut",
+     "h": 24.5,
+     "box": [
+      209,
+      157.5,
+      314,
+      172
+     ],
+     "why": "the plateaus over the north end of the field and the mouth of the north-west cave"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      192,
+      186,
+      204,
+      198
+     ],
+     "why": "the ceiling of the way to Delkfutt's Tower"
+    },
+    {
+     "op": "cut",
+     "h": 20.5,
+     "box": [
+      209,
+      145,
+      214,
+      157.5
+     ],
+     "why": "rock over the north-west cave where it climbs to the field"
+    },
+    {
+     "op": "cut",
+     "h": 17,
+     "box": [
+      143.6,
+      145,
+      209,
+      172
+     ],
+     "why": "rock over the north-west cave: its north rooms"
+    },
+    {
+     "op": "cut",
+     "h": 17,
+     "box": [
+      143.6,
+      172,
+      180,
+      192
+     ],
+     "why": "rock over the north-west cave: its south room and the way under the tower"
+    },
+    {
+     "op": "cut",
+     "h": 14,
+     "box": [
+      168.5,
+      162,
+      174.5,
+      172
+     ],
+     "why": "rock over the dip between the two rooms of the north-west cave"
+    },
+    {
+     "op": "cut",
+     "h": 14.5,
+     "box": [
+      143.6,
+      168,
+      149,
+      174.5
+     ],
+     "why": "rock over the slope from the west way to the south room"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      110,
+      158,
+      143.6,
+      174.5
+     ],
+     "why": "rock over the west way of the north-west cave"
+    },
+    {
+     "op": "cut",
+     "h": 16,
+     "box": [
+      302.5,
+      255,
+      306,
+      265
+     ],
+     "why": "rock over the south-east cave, going down from the field"
+    },
+    {
+     "op": "cut",
+     "h": 12,
+     "box": [
+      306,
+      255,
+      316,
+      265
+     ],
+     "why": "rock over the south-east cave, going down"
+    },
+    {
+     "op": "cut",
+     "h": 5.5,
+     "box": [
+      304,
+      265,
+      316,
+      273.5
+     ],
+     "why": "rock over the south-east cave, going down"
+    },
+    {
+     "op": "cut",
+     "h": -1.5,
+     "box": [
+      296,
+      265,
+      304,
+      273.5
+     ],
+     "why": "rock over the south-east cave, going down"
+    },
+    {
+     "op": "cut",
+     "h": -10,
+     "box": [
+      296,
+      273.5,
+      304,
+      282
+     ],
+     "why": "rock over the south-east cave, going down"
+    },
+    {
+     "op": "cut",
+     "h": -14,
+     "box": [
+      270,
+      282,
+      306,
+      344
+     ],
+     "why": "rock over the two rooms of the south-east cave"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      270,
+      344,
+      300,
+      362
+     ],
+     "why": "rock over the south end of the south-east cave"
+    },
+    {
+     "op": "drop",
      "ids": [
       "0:308",
       "0:309",
       "0:310",
       "0:311"
      ],
-     "why": "Delkfutt's Tower, which the game map draws; it hides only the last steps of its entrance"
+     "why": "Delkfutt's Tower: it hides the last steps of its entrance and a cave way; it stands whole in the trim land"
     }
    ]
   },
@@ -41,9 +212,31 @@
       288,
       256
      ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      270,
+      344,
+      300,
+      362
+     ]
     }
    ],
-   "ops": [],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      270,
+      344,
+      300,
+      362
+     ],
+     "why": "rock over the south end of the south-east cave, which the game map draws open; the only change to this trim. Its field target holds no floor the data counts as reached, so without this it targets nothing"
+    }
+   ],
    "tracing": {
     "shortest_line_yalm": 40,
     "city_shortest_line_yalm": 8
