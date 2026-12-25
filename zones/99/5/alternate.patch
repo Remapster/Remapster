@@ -1,6 +1,6 @@
 alternate 99/5 of 151/5, layout 1
 drawing.svg   from c31eec17bfbdbd8f838c79923204682a2bdf1af0 gives 8950cd7d767dfafa6c53ab538e2ec332ccc9ca28
-decor.svg     from 4db05edd6e45fe246b830357255527b8d88ff1a7 gives aaf982e3c22e3cc6e4cc59a236190263009fa5ab
+decor.svg     from 4db05edd6e45fe246b830357255527b8d88ff1a7 gives ac137abbc79f5503a5525c4cc0006daa9367d89b
 labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
 --- 151/5/drawing.svg
 +++ 99/5/drawing.svg
@@ -284,3 +284,95 @@ labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
  "/>
  </g>
  <g id="east-room" data-name="East Room">
+--- 151/5/decor.svg
++++ 99/5/decor.svg
+@@ -74,7 +74,7 @@ <style id="rm-tokens">
+ </style>
+ </defs>
+ <g id="garden" data-name="Garden">
+-<path id="water.pool" data-layer="water" class="rm-f-pond" d="
++<path id="water.pool" data-layer="water" class="rm-f-pond" fill-rule="evenodd" d="
+ M1060,928
+ L1060,937
+ L1067,944
+@@ -85,21 +85,8 @@ <path id="water.pool" data-layer="water" class="rm-f-pond" d="
+ L1104,971
+ L1104,983
+ L1102,988
+-L1078,988
+-L1078,979
+-L1075,972
+-L1068,969
+-L1043,969
+-L1037,973
+-L1033,984
+-L1033,999
+-L1036,1010
+-L1045,1014
+-L1068,1014
+-L1075,1011
+-L1078,1005
+-L1078,996
+-L1098,996
++L1101,995
++L1098,1000
+ L1097,1006
+ L1101,1013
+ L1097,1020
+@@ -133,16 +120,14 @@ <path id="water.pool" data-layer="water" class="rm-f-pond" d="
+ L1053,940
+ L1053,928
+ Z
+-"/>
+-<path id="island-tower" data-layer="landmarks" class="rm-f-rock" d="
+-M1053.5,986.3
+-L1058.5,986.3
+-L1061.7,989.5
+-L1061.7,994.5
+-L1058.5,997.7
+-L1053.5,997.7
+-L1050.3,994.5
+-L1050.3,989.5
++M1075,980
++L1068,973
++L1044,973
++L1037,980
++L1037,1004
++L1044,1011
++L1068,1011
++L1075,1004
+ Z
+ "/>
+ <path id="palm-1" data-layer="decorations" class="rm-f-tree" d="
+@@ -267,8 +252,29 @@ <path id="palm-7" data-layer="decorations" class="rm-f-tree" d="
+ </g>
+ <g id="gallery" data-name="Gallery">
+ </g>
++<g id="south-stairway" data-name="South Stairway">
++<path id="stair-south-1" data-layer="stairs" class="rm-s-stair" d="M1050,1092 L1062,1092"/>
++<path id="stair-south-2" data-layer="stairs" class="rm-s-stair" d="M1050,1097 L1062,1097"/>
++<path id="stair-south-3" data-layer="stairs" class="rm-s-stair" d="M1050,1102 L1062,1102"/>
++<path id="stair-south-4" data-layer="stairs" class="rm-s-stair" d="M1050,1107 L1062,1107"/>
++<path id="stair-south-5" data-layer="stairs" class="rm-s-stair" d="M1050,1112 L1062,1112"/>
++<path id="stair-south-6" data-layer="stairs" class="rm-s-stair" d="M1047,1115 L1047,1126"/>
++<path id="stair-south-7" data-layer="stairs" class="rm-s-stair" d="M1042,1115 L1042,1126"/>
++<path id="stair-south-8" data-layer="stairs" class="rm-s-stair" d="M1037,1115 L1037,1126"/>
++<path id="stair-south-9" data-layer="stairs" class="rm-s-stair" d="M1032,1115 L1032,1126"/>
++<path id="stair-south-10" data-layer="stairs" class="rm-s-stair" d="M1027,1115 L1027,1126"/>
++<path id="stair-south-11" data-layer="stairs" class="rm-s-stair" d="M1022,1115 L1022,1126"/>
++<path id="stair-south-12" data-layer="stairs" class="rm-s-stair" d="M1017,1115 L1017,1126"/>
++<path id="stair-south-13" data-layer="stairs" class="rm-s-stair" d="M1012,1115 L1012,1126"/>
++<path id="stair-south-14" data-layer="stairs" class="rm-s-stair" d="M1007,1115 L1007,1126"/>
++<path id="stair-south-15" data-layer="stairs" class="rm-s-stair" d="M1002,1115 L1002,1126"/>
++<path id="stair-south-16" data-layer="stairs" class="rm-s-stair" d="M986,1112 L998,1112"/>
++<path id="stair-south-17" data-layer="stairs" class="rm-s-stair" d="M986,1107 L998,1107"/>
++<path id="stair-south-18" data-layer="stairs" class="rm-s-stair" d="M986,1102 L998,1102"/>
++<path id="stair-south-19" data-layer="stairs" class="rm-s-stair" d="M986,1097 L998,1097"/>
++<path id="stair-south-20" data-layer="stairs" class="rm-s-stair" d="M986,1092 L998,1092"/>
++</g>
+ <g id="east-room" data-name="East Room">
+-<circle id="brazier-1" data-layer="decorations" class="rm-f-tree" cx="1254" cy="984" r="2.2"/>
+-<circle id="brazier-2" data-layer="decorations" class="rm-f-tree" cx="1254" cy="1000" r="2.2"/>
++<circle id="fire-stand" data-layer="decorations" class="rm-f-tree" cx="1248" cy="992" r="2.5"/>
+ </g>
+ </svg>
