@@ -1,5 +1,5 @@
-# Review r0, map 42/1
+# Review r0 after the zone review, map 42/1
 
-No findings. The changes at the three listed places are right.
+F001 is fixed: the west way at G-9 is closed round its end, its floor is even and it stays joined to the ring. No new findings.
 
-Unsure of one thing, for the editors: the west way at G-9, handoff `west-way-open`. A shut wooden gate stands across its mouth, from about (942, 1097) to (951, 1106), and the game map draws a line there. The map leaves the way open and fading, as the approved original does. The brief lists no gone exit, and the original's data is not in the sandbox, so I could not tell whether the gate or an exit differs in 26/1. If it does, the way should be closed here (E-01).
+For the editors to know: a shut wooden gate stands across the mouth of that way, from about (942, 1097) to (951, 1106), and the game map draws a line there. The map leaves the mouth open, as F001 asked for the way to stay walkable floor. I could not tell from the data here whether the gate opens in the game. If it never does, a wall across the mouth would be truer.
