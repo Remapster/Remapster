@@ -270,14 +270,14 @@ fn a_click_on_a_result_tracks_it_until_another_one() {
     p.click(at);
     assert_eq!(p.sent, [Order::Track(1)]);
     assert!(p.has("tracked", 40.0, 20.0));
-    p.hear(Packet::At { index: 1, level: 7, at: World { east: 50.0, north: 20.0, height: 20.0 } });
+    p.hear(Packet::At { index: 1, at: World { east: 50.0, north: 20.0, height: 20.0 } });
     p.frames(80);
     assert!(p.has("tracked", 50.0, 20.0) && p.has("found-monster", 50.0, 20.0) && p.count("above") == 1);
     // On the minimap too, and on its rim when it is farther away.
     p.g.core.act(Action::CloseFull);
     p.frames(3);
     assert_eq!((p.count("tracked"), p.count("edge-tracked")), (1, 0));
-    p.hear(Packet::At { index: 1, level: 7, at: World { east: 400.0, north: 0.0, height: 0.0 } });
+    p.hear(Packet::At { index: 1, at: World { east: 400.0, north: 0.0, height: 0.0 } });
     p.frames(3);
     assert_eq!((p.count("tracked"), p.count("edge-tracked")), (0, 1));
     // Longer than the scan shows.
@@ -310,7 +310,7 @@ fn a_click_takes_the_one_whose_name_shows() {
 #[test]
 fn tracking_that_is_older_than_the_addon_shows() {
     let mut p = Player::new(true);
-    let here = Packet::At { index: 1, level: 7, at: World { east: 50.0, north: 20.0, height: 0.0 } };
+    let here = Packet::At { index: 1, at: World { east: 50.0, north: 20.0, height: 0.0 } };
     p.hear(here);
     p.frames(5);
     assert!(p.has("tracked", 50.0, 20.0) && p.has("found-monster", 50.0, 20.0));

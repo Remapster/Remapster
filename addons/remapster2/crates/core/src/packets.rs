@@ -55,7 +55,6 @@ pub enum Packet {
     /// Where the one that is tracked is now.
     At {
         index: u16,
-        level: u8,
         at: World,
     },
     /// This one is not tracked any more: it was lost, or that was the end.
@@ -118,7 +117,7 @@ pub fn read(sent: bool, id: u16, data: &[u8]) -> Option<Packet> {
             }
             let [east, down, north] = [long(4)?, long(8)?, long(12)?].map(f32::from_bits);
             let known = [east, down, north].iter().all(|v| v.abs() < 1e5);
-            known.then_some(Packet::At { index, level: data[16], at: World { east, north, height: -down } })
+            known.then_some(Packet::At { index, at: World { east, north, height: -down } })
         }
         _ => match long(4)? {
             1 => Some(Packet::List(true)),
@@ -179,8 +178,8 @@ mod tests {
 
         let at = World { east: 249.5, north: 31.75, height: 0.5 };
         for (state, want) in [
-            (0, Packet::At { index: 9, level: 15, at }),
-            (1, Packet::At { index: 9, level: 15, at }),
+            (0, Packet::At { index: 9, at }),
+            (1, Packet::At { index: 9, at }),
             (2, Packet::Lost(9)),
             (3, Packet::Lost(9)),
         ] {

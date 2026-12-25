@@ -244,7 +244,7 @@ impl Scan {
                     self.nameless = true;
                 }
             }
-            Packet::At { index, level, at } => {
+            Packet::At { index, at } => {
                 // It has begun before the addon was there.
                 if self.track.is_none() && self.ended != Some(index) {
                     self.follow(clock, index);
@@ -253,9 +253,7 @@ impl Scan {
                     let now = track.at(clock);
                     let walked = track.exact && (now.east - at.east).hypot(now.north - at.north) < JUMP;
                     track.from = if walked { now } else { at };
-                    (track.to, track.exact, track.level) = (at, true, level);
-                    // Only monsters have a level.
-                    track.kind = if level > 0 { Kind::Monster } else { track.kind };
+                    (track.to, track.exact) = (at, true);
                     track.glide = (clock - track.since).clamp(GLIDE[0], GLIDE[1]);
                     track.since = clock;
                 }
@@ -280,7 +278,8 @@ impl Scan {
     fn follow(&mut self, clock: f64, index: u16) {
         self.ended = None;
         let found = self.found.iter().find(|f| f.index == index).copied();
-        let one = found.unwrap_or(Found { index, ..Default::default() });
+        // Of somebody whom no scan has found we only know the name. It is most likely a monster.
+        let one = found.unwrap_or(Found { index, kind: Kind::Monster, ..Default::default() });
         let at = found.zip(self.last.as_ref()).map(|(f, last)| place(last, &f)).unwrap_or(World {
             // Nowhere, until a packet says more.
             east: f32::NAN,
@@ -639,17 +638,18 @@ mod tests {
     fn the_tracked_one_moves_with_the_packets() {
         let mut scan = scanned(0.0, &[1]);
         scan.click(1.0, 1);
-        let to = |east| Packet::At { index: 1, level: 6, at: World { east, north: 0.0, height: 9.0 } };
+        let to = |east| Packet::At { index: 1, at: World { east, north: 0.0, height: 9.0 } };
         let east = |scan: &Scan, clock| scan.track.as_ref().unwrap().at(clock).east;
         assert_eq!(east(&scan, 1.0), 110.0, "until then where it was found");
         tell(&mut scan, 2.0, to(200.0));
         assert_eq!(east(&scan, 2.0), 200.0);
         tell(&mut scan, 2.5, to(210.0));
         assert_eq!([2.5, 2.75, 3.0, 9.0].map(|clock| east(&scan, clock)), [200.0, 205.0, 210.0, 210.0]);
-        tell(&mut scan, 9.0, Packet::At { index: 2, level: 6, at: World::default() });
+        tell(&mut scan, 9.0, Packet::At { index: 2, at: World::default() });
         assert_eq!(east(&scan, 9.0), 210.0, "that was another one");
         tell(&mut scan, 9.5, to(500.0));
         assert_eq!(east(&scan, 9.5), 500.0, "nobody walks that fast");
+        assert_eq!(scan.track.as_ref().unwrap().level, 5, "that of the scan");
         // It goes on when the scan has faded.
         scan.after(100.0, Some(9));
         assert!(scan.last.is_none() && scan.track.is_some());
@@ -685,7 +685,7 @@ mod tests {
                 3 => Packet::List(true),
                 4 => Packet::List(false),
                 5 => one(index),
-                6 => Packet::At { index, level: 1, at: World::default() },
+                6 => Packet::At { index, at: World::default() },
                 7 => Packet::Lost(index),
                 _ => Packet::Zone,
             };
