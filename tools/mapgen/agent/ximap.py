@@ -1498,6 +1498,8 @@ def draw_map(v, _, name='map.svg'):
     v.used[name] = path
     with open(path, encoding='utf-8') as fh:
         text = fh.read()
+    if not v.place.sandbox:
+        text = v.place.more.whole(text)
     return Picture(v.paint(rsvg(viewport(text, v.box, v.size), v.size)))
 
 
