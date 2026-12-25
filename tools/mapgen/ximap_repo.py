@@ -167,7 +167,7 @@ def role_svg(svg, labels):
 
 
 def whole(text):
-    """A map.svg as text without its torn edge (SPEC 48): the pictures of ximap are for looking at the map. A sandbox's has none."""
+    """A map.svg as text without its torn edge (SPEC 49): the pictures of ximap are for looking at the map. A sandbox's has none."""
     from lxml import etree
     if not edge.drawn(text[:4096]):
         return text
