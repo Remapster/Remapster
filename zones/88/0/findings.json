@@ -74,6 +74,49 @@
     "C-14": "the game map has only its compass here; ours stands in the south-east, so nothing is missing"
    },
    "summary": "The map reads well: both new exits, the closed gates, the ramp at F-9 and the new south-east edge agree with this zone's data, and the ways are open. One watchtower is missing at E-11, and the one at I-6 covers the ramp up to the terrace of Zegham Hill. Two others stand too close to rock walls, a blemish."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-25T04:12Z",
+   "reviewed": {
+    "decor.svg": "9d3ae85a43ed35bc4ed59cf2499b3ccd9bbb576d",
+    "drawing.svg": "dfe2f5284f4b1138e4bdddf884291014ed98efd7",
+    "labels.json": "f0a0143c20295d331a917f5de6d3fcb7146367f7",
+    "map.svg": "876cf1f202daf0be651b5371b8153fb4c41595c4"
+   },
+   "coverage": {
+    "H-5": "unchanged; clean",
+    "I-5": "unchanged; clean",
+    "H-6": "unchanged; clean",
+    "I-6": "watchtower.i6 now stands on the terrace, both ledges and the ramp's turn show",
+    "J-5": "unchanged; clean",
+    "J-6": "unchanged, ledges on the drops; clean",
+    "E-8": "unchanged, gorge stepped back on purpose; clean",
+    "F-8": "unchanged, timber bridge open; clean",
+    "H-7": "unchanged, creek bridge open; clean",
+    "G-8": "unchanged, watchtower.g8 clear of the creek; clean",
+    "H-8": "unchanged; clean",
+    "I-7": "unchanged; clean",
+    "J-7": "unchanged; the letters of Zegham Hill are clear of the ledges, the flagged sliver at d3 is not visible",
+    "I-8": "unchanged, ramp open, watchtower.i8 inside its spur",
+    "E-9": "unchanged; clean",
+    "D-10": "unchanged, round fort whole; clean",
+    "E-10": "unchanged; clean",
+    "F-9": "watchtower.f9-west now has ground between it and the rock; its foot only touches the soft edge of the road, which still reads. The ramp stays open",
+    "G-9": "unchanged; clean",
+    "F-10": "unchanged; clean",
+    "G-10": "unchanged; clean",
+    "H-9": "watchtower.h9 now has about 3 px of ground to wall-10 and keeps clear of the road",
+    "I-9": "unchanged; clean",
+    "H-10": "unchanged; clean",
+    "D-11": "unchanged, closed gate; clean",
+    "E-11": "watchtower.e11 stands on its place beside the road's end, clear of road and walls",
+    "D-12": "unchanged, stepped back; clean",
+    "E-12": "unchanged, stepped back; clean",
+    "F-11": "unchanged; clean"
+   },
+   "summary": "All three findings are fixed: the watchtower at E-11 is drawn, the one at I-6 leaves the ramp free, and those at F-9 and H-9 stand clear of the rocks. Nothing new was found; the map reads well and its ways are open."
   }
  ],
  "findings": [
@@ -92,7 +135,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "watchtower.i6 covers the ramp up to the terrace",
@@ -114,6 +157,13 @@
      "changed": [
       "watchtower.i6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the whole symbol stands south of the ramp, clear of ledge-t4fee2 and ledge-tf3413; the way up and its turn can be seen"
     }
    ]
   },
@@ -133,7 +183,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two watchtowers stand against the walls of rocks",
@@ -156,6 +206,13 @@
       "watchtower.f9-west",
       "watchtower.h9"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both symbols show a strip of ground to the rock beside them; the foot of watchtower.f9-west only touches the road's soft edge, which is fine as there is no more room"
     }
    ]
   },
@@ -175,7 +232,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The watchtower at E-11 is not drawn",
@@ -197,6 +254,13 @@
      "changed": [
       "watchtower.e11"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drawn with the same stencil as the others, its foot over the tower's circle, clear of road.west"
     }
    ]
   }
