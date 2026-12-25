@@ -1,0 +1,189 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dfe2f5284f4b1138e4bdddf884291014ed98efd7",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dfe2f5284f4b1138e4bdddf884291014ed98efd7",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "east-road",
+   "text": "The road east of the Obere Creek bridge now runs south to the gate of Bastok Markets [S], as in this zone's texture. The game map still draws the original's road through K-8 to L-8, which is gone from the ground here, and its old gate is closed rock.",
+   "applies_to": {
+    "box": [
+     1234,
+     1020,
+     1530,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "outpost-gone",
+   "text": "The original's hut and its label Outpost are removed: the guard house is gone here and this zone's game map does not print the name. The round fort that stands there now is drawn without a label, as no file names it.",
+   "applies_to": {
+    "box": [
+     505,
+     1250,
+     550,
+     1285
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "watchtowers-drawn",
+   "text": "Ten new watchtowers are stencils, though the game map does not show them: people find their way by them. The foot of each symbol stands at the tower, except where it had to move to keep clear of lines, water and roads: G-8 (838, 970) by about 5 px east and 7 south, F-9 (731, 1119) by about 6 east and 5 south, F-9 (799, 1129) by 2 east, I-6 (1154, 771) by about 18 south, off the ramp, E-11 (670, 1379) by 4 east.",
+   "applies_to": {
+    "box": [
+     495,
+     740,
+     1200,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "new-things-left-out",
+   "text": "Left out on purpose: the watchtower at J-9 (1258, 1118), whose symbol would hide the road to Bastok Markets [S]; the beastmen's towers at J-3 (1335, 409) and behind the palisade at E-7 (576, 809), where the way is too narrow for a symbol; barricades, lanterns and palisade pieces, all too small. The other listed places with only plants or rocks gone stay as in the original.",
+   "applies_to": {
+    "box": [
+     565,
+     400,
+     1345,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "grauberg-arrow",
+   "text": "The arrow of Grauberg [S] points at 300 degrees, not at the 330 of exits.json, and its label stands north-west of it. At 330 the arrow meets the leader of Drachenfall, which stands where the game map has it, and the label lay on walls.",
+   "applies_to": {
+    "box": [
+     600,
+     725,
+     870,
+     860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "kept-from-original",
+   "text": "Reported by labels, leaders and decor-check but kept as approved in the original: Zegham Hill beside its ledges (the text itself is clear of them in the preview), the end of the leader of Drachenfall, and road.north over the bridges.",
+   "applies_to": {
+    "box": [
+     806,
+     617,
+     1270,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dfe2f5284f4b1138e4bdddf884291014ed98efd7",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   },
+   "outputs": {
+    "decor.svg": "4326bdae9cdb1303f133b014daab683b74208589",
+    "labels.json": "f0a0143c20295d331a917f5de6d3fcb7146367f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dfe2f5284f4b1138e4bdddf884291014ed98efd7",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   },
+   "outputs": {
+    "decor.svg": "9d3ae85a43ed35bc4ed59cf2499b3ccd9bbb576d",
+    "labels.json": "f0a0143c20295d331a917f5de6d3fcb7146367f7"
+   }
+  }
+ ]
+}

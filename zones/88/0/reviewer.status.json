@@ -1,0 +1,125 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "4326bdae9cdb1303f133b014daab683b74208589",
+      "drawing.svg": "dfe2f5284f4b1138e4bdddf884291014ed98efd7",
+      "labels.json": "f0a0143c20295d331a917f5de6d3fcb7146367f7",
+      "map.svg": "83118ffe06b6c43af843873c6d6a234b9756ab77"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "I-6/c2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "watchtower.i6 covers the ramp up to the terrace"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-9/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Two watchtowers stand against the walls of rocks"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "E-11/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The watchtower at E-11 is not drawn"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "9d3ae85a43ed35bc4ed59cf2499b3ccd9bbb576d",
+      "drawing.svg": "dfe2f5284f4b1138e4bdddf884291014ed98efd7",
+      "labels.json": "f0a0143c20295d331a917f5de6d3fcb7146367f7",
+      "map.svg": "876cf1f202daf0be651b5371b8153fb4c41595c4"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+      "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+      "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+     },
+     "cartographer": {
+      "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+      "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+      "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+      "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+      "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+     },
+     "decorator": {
+      "drawing.svg": "dfe2f5284f4b1138e4bdddf884291014ed98efd7",
+      "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+      "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+      "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+      "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+      "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 2 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}
