@@ -113,7 +113,7 @@ def main(argv=None):
         raise Stop('the checkout changed while it was built')
 
     names, folders = leaks.about_this_computer()
-    known, find = leaks.committed(commit), leaks.finder(leaks.private(names, commit), folders)
+    known, find, sheets = leaks.committed(commit), leaks.finder(leaks.private(names, commit), folders), leaks.papers(commit)
     os.makedirs(out, exist_ok=True)
     print(f'Remapster {number}, commit {commit[:9]}, {count} maps')
     # Both are good, or there is none: they get their names, and with that somebody who could pass them on, at the end.
@@ -124,7 +124,7 @@ def main(argv=None):
             name = f'remapster2-{version.replace("+", "-")}-{launcher}.zip'
             new = os.path.join(folder, name)
             write_zip(new, files, when)
-            leaks.check(new, version, known, find)
+            leaks.check(new, version, known, find, sheets)
             size, whole = os.path.getsize(new), sum(map(len, files.values()))
             said.append(f'{os.path.join(out, name)}: {size / 1e6:.1f} MB, {whole / 1e6:.1f} MB unpacked, {len(files)} files, '
                         'nothing in them that must not leave')

@@ -48,6 +48,10 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg run 9` | a zone with several maps: run all that need drawing, then the zone review; in the background (SPEC 33) |
 | `./mg advance 246 --done ROLE` | the same step for sessions started by hand |
 | `./mg next 246` | what comes next, and why |
+| `./mg q [--count N]` | the open regeneration tickets, GitHub issues for finished maps whose files, feedback or original changed on master: lowest number first, with map, age and who claimed it (SPEC 48) |
+| `./mg q next N` | claim the N oldest free ones and run them side by side, each in a checkout of its own; in the background |
+| `./mg q claim 246`, `./mg q release 246` | claim one ticket and start nothing; give it back |
+| `./mg q tag <pull request>` | put the label `mapgen-pr` on a pull request with maps that mapgen generated: without it their merge opens new tickets |
 | `./mg accept 246 surveyor --by WHO --why W`, `./mg reruns 246 --cap N --by WHO` | the coordinator's: accept a failed trim (`reviewer`: a review of too few cells); set how many extra rounds a failed role or step gets in a review loop |
 | `./mg review 246 --by WHO` | a new review loop on a finished map; `--again` sends a reviewer that looked at too little back once more |
 | `./mg feedback add 246 --role R --by WHO --id ID --kind K --text T --why W` | add a remark to a role's feedback |
