@@ -1,0 +1,196 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "The zone has no exits, so svgq reach counts the whole walkable map as one island. That is no mistake.",
+   "applies_to": {
+    "box": [
+     740,
+     600,
+     1215,
+     1370
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "palace-gold",
+   "text": "Place 1: only the rooms inside the palace are gone. The building still stands and the game map fills it with gold, so its plain floor stays, with no outline and no rooms (R-06). It shows as an island on purpose.",
+   "applies_to": {
+    "box": [
+     945,
+     548,
+     1103,
+     617
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "ring-unreached",
+   "text": "The ring round the hall is reached by nobody, as on the original.",
+   "applies_to": {
+    "box": [
+     862,
+     710,
+     1186,
+     953
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "embassies-gone",
+   "text": "Places 2, 3 and 4: the embassy rooms under the plaza and the back passages between them do not exist here, so their outlines are gone. The three doors in the lower court still stand but are shut: the dashed line under each balcony is closed at the door. Please put no label or room decoration there.",
+   "applies_to": {
+    "box": [
+     890,
+     1052,
+     1160,
+     1300
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "reception-gone",
+   "text": "Places 7 and 8: the room over the north corridor is gone; its door on the gallery is shut with nothing behind it. The gallery now ends in a wall at y 798, and the lower corridor to the palace garden, dashed on the original, lies open with solid walls. The ring's ends were drawn on by 6 px to meet it. The game map still draws the old room, wider than the corridor: a known difference.",
+   "applies_to": {
+    "box": [
+     970,
+     700,
+     1078,
+     810
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "hall-side-rooms-gone",
+   "text": "Places 5 and 6: the two rooms beside the hall do not exist here; the 3D view shows open sky behind their shut doors. Their floor is taken out (T-04, F-04). The game map still fills both spots with gold (R-06), so whether gold belongs there is for the reviewer to decide; as drawn, the map suggests none.",
+   "applies_to": {
+    "box": [
+     898,
+     786,
+     1150,
+     848
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "south-gate-closed",
+   "text": "Place 9: the exit is gone. The walkable floor ends at y 1362, so the wall closes there, although the pictures show the paving running on behind it. The gate building's outline stays, as the game map draws it. No exit label or arrow.",
+   "applies_to": {
+    "box": [
+     988,
+     1336,
+     1060,
+     1428
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "lifts-closed",
+   "text": "Place 10: the exit is gone, but people can still step into the two lift cages, so their floor is map floor now, with a wall round its end. The narrow pillar between the cages is left out. The game map has gold over this spot. No exit label or arrow.",
+   "applies_to": {
+    "box": [
+     1153,
+     1227,
+     1208,
+     1292
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   },
+   "outputs": {
+    "drawing.svg": "b0706614eac0a42f3cbb047dab306217e21fa3b9"
+   }
+  }
+ ]
+}

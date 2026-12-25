@@ -1,0 +1,39 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "upper",
+   "why": "the whole map: the entrance corridor, the cross halls and their four rooms, and the trap room at 72 yalm",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      50,
+      74.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls over the halls, rooms and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220,
+      205,
+      276,
+      304
+     ],
+     "h": [
+      74.5,
+      90
+     ],
+     "why": "nobody reaches these: ledges in the walls at 75.5 to 76 yalm, tops of wall hangings and lamps at 76 to 81, and the outer tops of the halls and rooms at 86; the highest real floor is at 74.1"
+    }
+   ]
+  }
+ ]
+}

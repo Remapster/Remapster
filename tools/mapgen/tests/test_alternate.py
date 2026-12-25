@@ -786,6 +786,40 @@ class Records(Alternate):
                     reach.build(self.b, client, {})
         self.assertEqual(seen, [['_', 'z'], ['z'], ['z']])
 
+    def test_the_flood_starts_at_the_zone_s_own_exits(self):
+        """The original has zone lines alone, and rocks shut them off here: 41/0. A lone ledge lies over the exit's spot."""
+        client, seen = mock.Mock(), []
+        box = lambda kind: reach.Box(kind, kind, 0, 0, 0, (1, 1, 1))
+        # a field of 8 by 8 cells at height 0, a ledge of 2 by 2 at height 5 over its cells (3..4, 3..4)
+        cells = sorted([(j, i, 0) for j in range(8) for i in range(8)] + [(j, i, 5) for j in (3, 4) for i in (3, 4)])
+        at = {c: k for k, c in enumerate(cells)}
+        j, i, y = np.array(cells).T
+        nbr = np.array([[at.get((b + dj, a + di, h), -1) for di, dj in reach.DIRS] for b, a, h in cells])
+        spans = {'i': i, 'j': j, 'y': y, 'area': np.full(len(y), reach.B.AREA_FLOOR), 'nbr': nbr, 'bmin': np.array([0., 0., 0.]),
+                 'cs': 1.0, 'ch': 1.0, 'width': 8, 'height': 8}
+        frame = {**self.b.frame(), 'params': {'reach': 'on', 'wade': True}}
+        exits = [{'marker': 'dynamis_threshold', 'map': 0, 'x': 4., 'y': 4.}, {'marker': 'far', 'map': 0, 'x': 90., 'y': 4.},
+                 {'marker': 'other map', 'map': 1, 'x': 4., 'y': 4.}]
+        lent = {901: [box('z')]}
+        for own, original, want in ((exits, 'z', []), (exits[1:], 'z', ['z']), ([], 'z', ['z']), (exits, '_', ['_'])):
+            lent[901] = [box(original)]
+            with open(os.path.join(self.root, 'zones', '900', 'exits.json'), 'w') as fh:
+                json.dump({'format': 'remapster-exits/1', 'zone': 900, 'exits': own}, fh)
+            with mock.patch('tools.mapgen.reach.rid_boxes', side_effect=lambda c, z: list(lent.get(z, []))), \
+                    mock.patch.object(Bundle, 'frame', return_value=frame), mock.patch('tools.mapgen.reach.cell_u2', return_value=1), \
+                    mock.patch('tools.mapgen.reach.B.load_spans', return_value=spans), \
+                    mock.patch('tools.mapgen.reach.flood_bake', side_effect=lambda m, p, b, *a: seen.append((b, a[-1])) or (_ for _ in ()).throw(Killed())), \
+                    self.assertRaises(Killed):
+                reach.build(self.b, client, {})
+            self.assertEqual([b.kind for b in seen[-1][0]], want)
+            self.assertEqual(len(seen[-1][1]), 0 if want else 1)
+        (name, at), = seen[0][1]
+        self.assertEqual((name, set(y[at])), ('dynamis_threshold', {0}))           # the field, not the ledge
+        params = {'wade': True, 'climb': 1, 'agent_height': 2, 'min_piece': 1, 'min_unreached': 1}
+        spans.update(h=np.full(len(y), 9), oi=[], oj=[], obot=[], otop=[])
+        out, told = reach.flood_bake(spans, params, [], 1, (), True, [(name, at)])
+        self.assertEqual((set(y[out['reached']]), int(out['reached'].sum()), told['fallback']), ({0}, 64, None))
+
 
 class Changes(Alternate):
     def test_a_filled_hole_and_a_turned_symbol(self):

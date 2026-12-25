@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1885528f17e50783642fe495c8777a745043add2",
+    "edges.geojson": "5286463ef7a63ee4f264b907de2368dcc49a35e4",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "0615a4bd4d96ff39d478b0d679946f6931d4b98f",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "25e8483d558f0c4606472cacda2b8a4246486ba7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "road-rocks",
+   "text": "Table 1 and 4: a rock stencil stands in the gap where new rocks block the road. It covers the tip of the wall on the west and the closed end of the paler road on the east on purpose, so that the gap reads as a blocked road (L-03). The game map does not show the rocks: it still draws the road open there.",
+   "applies_to": {
+    "box": [
+     1318,
+     1152,
+     1350,
+     1178
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "gone-exits-no-decor",
+   "text": "Table 2 and 3: the castle gate and the tunnel to Uleguerand get no decor, exit label or arrow. The exits are gone, and the cartographer's walls already show both ways closed.",
+   "applies_to": {
+    "box": [
+     466,
+     824,
+     789,
+     967
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "no-names-no-water",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the zone has no exits, and the original has no other labels. The brief lists no water. The trees, ruins and castle towers of the texture map are not on the game map, the original does not draw them, and the table lists no change to them, so they stay out.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1885528f17e50783642fe495c8777a745043add2",
+    "edges.geojson": "5286463ef7a63ee4f264b907de2368dcc49a35e4",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "0615a4bd4d96ff39d478b0d679946f6931d4b98f",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "25e8483d558f0c4606472cacda2b8a4246486ba7"
+   },
+   "outputs": {
+    "decor.svg": "6a8cd9285793a137615f2189cc0ec5282022cbc6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

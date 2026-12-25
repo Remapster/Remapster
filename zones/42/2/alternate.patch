@@ -1,0 +1,147 @@
+alternate 42/2 of 26/2, layout 1
+drawing.svg   from c8200fd2ddf515a1b5de977d40e0b377f580e017 gives 35ad9435a396f417e95486f51d9d104a83778c47
+decor.svg     from fadbb8827be894ae8ce2d0ad7995aab6c4526c3e gives a441e06f0a3b6c2b274fd7c77e1318619784d419
+labels.json   from 5de64d1c29ee350c1971c8f2750c4dd777e55e1f
+--- 26/2/drawing.svg
++++ 42/2/drawing.svg
+@@ -15,40 +15,6 @@ <style id="rm-tokens">
+ </style>
+ </defs>
+ <g id="north-caves" data-name="North Caves">
+-<path id="floor-21" data-layer="context" class="rm-f-floor_field" fill-rule="evenodd" d="
+-M917,781
+-L903,780
+-L884,781
+-L884,803
+-L917,805
+-Z
+-"/>
+-<path id="floor-20" data-layer="context" class="rm-f-floor_field" fill-rule="evenodd" d="
+-M1195,780
+-L1207,779
+-L1229,781
+-L1229,805
+-L1195,806
+-Z
+-"/>
+-<path id="floor-19" data-layer="context" class="rm-f-floor_field" fill-rule="evenodd" d="
+-M1165,633
+-L1180,634
+-L1199,637
+-L1199,658
+-L1179,661
+-L1165,660
+-Z
+-"/>
+-<path id="floor-18" data-layer="context" class="rm-f-floor_field" fill-rule="evenodd" d="
+-M896,621
+-L877,621
+-L864,624
+-L862,645
+-L875,648
+-L896,649
+-Z
+-"/>
+ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="evenodd" d="
+ M896,649
+ L911,648
+@@ -74,6 +40,10 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L945,780
+ L934,783
+ L917,781
++L903,780
++L885,781
++L883,793
++L885,803
+ L917,805
+ L934,806
+ L950,804
+@@ -101,6 +71,10 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1149,803
+ L1171,807
+ L1195,806
++L1228,805
++L1231,793
++L1228,781
++L1208,779
+ L1195,780
+ L1170,781
+ L1161,780
+@@ -116,6 +90,11 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1131,662
+ L1140,660
+ L1165,660
++L1179,661
++L1197,658
++L1201,647
++L1197,637
++L1180,634
+ L1165,633
+ L1130,632
+ L1113,636
+@@ -132,6 +111,11 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L933,623
+ L922,620
+ L896,621
++L877,621
++L866,624
++L861,634
++L866,645
++L877,648
+ Z
+ M976,690
+ L970,693
+@@ -171,7 +155,13 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ Z
+ "/>
+ <path id="wall-tf89b1" data-layer="walls" class="rm-s-wall" d="
+-M896,621
++M896,649
++L877,648
++L866,645
++L861,634
++L866,624
++L877,621
++L896,621
+ L922,620
+ L933,623
+ L940,626
+@@ -187,6 +177,12 @@ <path id="wall-tf89b1" data-layer="walls" class="rm-s-wall" d="
+ L1113,636
+ L1130,632
+ L1165,633
++L1180,634
++L1197,637
++L1201,647
++L1197,658
++L1179,661
++L1165,660
+ "/>
+ <path id="wall-1" data-layer="walls" class="rm-s-wall" d="
+ M1165,660
+@@ -204,6 +200,11 @@ <path id="wall-1" data-layer="walls" class="rm-s-wall" d="
+ L1161,780
+ L1170,781
+ L1195,780
++L1208,779
++L1228,781
++L1231,793
++L1228,805
++L1195,806
+ "/>
+ <path id="wall-2" data-layer="walls" class="rm-s-wall" d="
+ M1195,806
+@@ -249,7 +250,12 @@ <path id="wall-3" data-layer="walls" class="rm-s-wall" d="
+ L917,781
+ "/>
+ <path id="wall-4" data-layer="walls" class="rm-s-wall" d="
+-M917,805
++M917,781
++L903,780
++L885,781
++L883,793
++L885,803
++L917,805
+ L934,806
+ L950,804
+ L964,795

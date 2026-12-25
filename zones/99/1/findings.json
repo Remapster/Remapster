@@ -1,0 +1,295 @@
+{
+ "format": "remapster-findings/2",
+ "map": "99/1",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:44Z",
+   "reviewed": {
+    "decor.svg": "cbae4faf056e9f7c9e7f36d1043b280205665e7d",
+    "drawing.svg": "e1b99e49afd42d9a3e2fad27f074d587c7d66be2",
+    "labels.json": "828b64e0f056ec517779b635fcd0d5fe37ff53d5",
+    "map.svg": "9800782cd5cee480cb94a7a082993b227b256d15"
+   },
+   "coverage": {
+    "S1": "The gate at x 824 is drawn as two jambs with a 12 px opening for door _2r4. The exit way runs on dashed and fades. The new torches, banners and ropes of places 6 to 9 are too small to draw; the corridors there are as in the data.",
+    "S2": "The passage at G-7 is open, runs on 32 px and fades, dashed. The new floor is the way past a passage (E-03), a good reason for a change off the list.",
+    "S3": "The four gone pillars and the two bumps on the west wall are plain floor in the halls picture, so taking them out is right. The two standing rocks are kept; reach lists them as meant, rightly. Place 4 is a roof part and changes no floor. The drops listed here are braziers and rock feet, no ledges. The two statues are in the finding for data. Door _2ry is a small object on the floor, no opening.",
+    "S4": "The trap room is solid, the pit's west wall and the tunnel's north end are dashed under it (F-07), the tunnel is solid and darker beyond. The narrow door _2r0 is open. Doors _2ra and _2rd are lids in the floor, _2rb and _2rc small levers: no opening needed (R-07). The three flights are faint, with landings between.",
+    "S5": "The passage at J-8 is open, runs on 32 px and fades; its sides are solid though the way is roofed: see the finding on the passages.",
+    "S6": "The tunnel is open at its south end, runs on dashed and fades. The passage beside it stops 4 px short of the tunnel, so the two do not look joined. Its sides are solid: see the finding on the passages. The listed changes off the places are these two ways past a passage.",
+    "whole": "Compared with the original, the game map and the halls texture: no way, wall, road, water or building differs that no spot covers. The exit's arrow points west along the way out and its name is the nearest to the tip. The label is clear of all lines."
+   },
+   "summary": "The map follows its original and shows what this zone has otherwise: the gate in the west corridor, the hall without its gone pillars, and the pit and tunnel under the trap room. Every way is open and every spot can be reached. Two low findings: the passages run on in two styles, and two statues of the original are not in this zone's data."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-25T06:53Z",
+   "reviewed": {
+    "decor.svg": "cbae4faf056e9f7c9e7f36d1043b280205665e7d",
+    "drawing.svg": "51bcb5496ba9419042385b442acf122109ef0360",
+    "labels.json": "828b64e0f056ec517779b635fcd0d5fe37ff53d5",
+    "map.svg": "061cc95d7124f9aaa0c765d310b22655a09723d5"
+   },
+   "coverage": {
+    "H-7": "Unchanged: the corridor is closed along both sides and open to the hall.",
+    "H-8": "Unchanged: the hall and its two standing rocks; the ways out are open.",
+    "I-8": "The chamber is straight with eight corners and meets its corridors without a gap. The trap room is solid with the pit and tunnel dashed under it; the tunnel leaves it as a covered way.",
+    "G-8": "Unchanged: the west ring and the hall edge are clean. The statue symbol is still there, F002.",
+    "G-9": "Unchanged: the ring corridor closes at its corners and opens to the hall.",
+    "H-9": "The small chamber is straight with eight corners and joins its corridor. The statue symbol stands clear of the new outline, F002.",
+    "J-8": "The way past the passage is dashed now and fades out.",
+    "I-9": "The chamber is straight with eight corners and joins both corridors. The tunnel is a covered way: paper colour, thin dashed sides, faint stairs with landings.",
+    "H-10": "Unchanged: the corridor is closed along both sides and turns east cleanly.",
+    "I-10": "The way past the passage is dashed and stops short of the tunnel; a faint darker patch lies on its floor, see the new finding. The tunnel runs on as a covered way to its open south end and fades in I-11."
+   },
+   "summary": "The three fixes are right: all four passages run on dashed, the tunnel is a covered way, and the three small chambers are straight with eight corners. Every way is open and every spot can be reached. Left are the two statues, a question for an editor, and a faint seam in the tone at the south passage, for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-8/c2",
+   "box": [
+    1280,
+    986,
+    1312,
+    998
+   ],
+   "ids": [
+    "floor-4",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two of the four passages run on with solid sides, though all are roofed",
+   "text": "The ways past the passages at G-7 (floor-3) and I-11 (floor-6) have dashed sides, those at J-8 (floor-4) and I-10 (floor-5) solid ones. The 3D view of the whole zone shows the same stone ceiling over all four. E-02 asks for dashed sides where rock or a building lies over the way. Right: data-covered=\"yes\" on floor-4 and on floor-5, which has \"no\" now; leave the shapes as they are. If floor-5 has \"no\" for a reason, say it in the reply. Also in: I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered is \"yes\" on floor-4 and floor-5; their shapes are as they were. The \"no\" on floor-5 had no reason in the game: I set it while trying to get its sides drawn, and it was the length that was missing.",
+     "changed": [
+      "floor-4",
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ways past J-8 and I-10 have dashed sides now, like those at G-7 and I-11, and their shapes are unchanged."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "G-8/d4",
+   "box": [
+    924,
+    1050,
+    936,
+    1062
+   ],
+   "ids": [
+    "statue-hall-plinth",
+    "statue-hall",
+    "statue-room-plinth",
+    "statue-room-figure"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two statues of the original are not in this zone's data",
+   "text": "The map keeps the original's statue symbols at (930, 1056) and (1056, 1124). The 3D view of this zone shows bare floor at the first, between two braziers, and only a brazier, at (1056, 1120), in the small round room. The game map draws neither. The brief lists no statue as gone, but the game may place such figures itself, outside this geometry, so the data cannot settle it. An editor who knows the zone in play should say whether they stand in this time. If not, the decorator takes out these four shapes. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing new: the four shapes are still drawn, and only an editor who knows the zone in play can say whether the statues stand in this time. The one in the small round room is clear of its new outline."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The tunnel is a covered way now: floor-7 is rm-f-paper and its two sides are rm-s-trail from y 1069 to y 1344. The way past the passage, floor-6, is paper too, so that nothing changes at the cut. Under the trap room its end stays a hidden wall (wall-t496a6), as the finding leaves it.",
+     "changed": [
+      "floor-7",
+      "wall-te142c",
+      "wall-t0fa1d",
+      "floor-6"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The tunnel has the paper colour and two thin, brown, dashed sides from the trap room to the passage, and fades out in the same style past it. The stairs stay in it. The end under the trap room is still a hidden wall, as it should be."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-10",
+   "box": [
+    1172,
+    1069,
+    1196,
+    1376
+   ],
+   "ids": [
+    "floor-7",
+    "wall-te142c",
+    "wall-t0fa1d"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The tunnel to 99/5 is drawn in another way than its other half",
+   "text": "This tunnel and the stairway on 99/5 are one covered way, 16 to 40 yalms down, that neither game map shows. 99/5 draws its half as a covered way: paper colour and two thin, brown, dashed sides. Here it has laid floor and full solid walls, so it looks like a corridor of the hall level, and the drawing changes at the passage. E-08 asks for the covered way, and Z-01 for one style on both maps. Right: floor-7 as rm-f-paper and its two sides as rm-s-trail from y 1069 to y 1344. The decorator's stairs in it can stay. Also in: I-9, I-11.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All three chambers are straight, eight corners, 32 px wide, as rm-s-wall_built, and share end points with the corridors. My folder has no drawing of 99/2, so I took the size from this map's texture and traced walls. The corners are cut by 10 px, which is my choice: please compare that with 99/2 at (1056, 1120).",
+     "changed": [
+      "wall-1",
+      "wall-t57526",
+      "wall-2",
+      "wall-tfe3a4",
+      "wall-4",
+      "wall-t28eff",
+      "wall-t60f8a",
+      "wall-ta22a5",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three chambers are straight built walls with eight corners, 32 px wide, and join their corridors without a gap; lint and reach find nothing. This folder has no drawing of 99/2, so the 10 px cut of the corners is not compared with it."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1168,
+    976,
+    1200,
+    1006
+   ],
+   "ids": [
+    "wall-1",
+    "wall-t57526",
+    "wall-2",
+    "wall-tfe3a4",
+    "wall-4"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The three small chambers are uneven and round here, straight on the other maps",
+   "text": "The game has one kind of small chamber in the whole castle: a built square with cut corners, 32 px wide. 99/2, 99/4 and 99/5 draw it with straight walls and eight corners, also the one right above the statue room, at (1056, 1120) of 99/2. Here the three are natural lines, uneven and round like a cave, though texture and traced walls show the same straight chamber. Right: the same straight outline as on 99/2, as rm-s-wall_built (W-01, Z-01), joined to the corridors. Also in: I-9 (wall-2, wall-tfe3a4), H-9 (wall-4).",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "I-10/c4",
+   "box": [
+    1140,
+    1306,
+    1174,
+    1318
+   ],
+   "ids": [
+    "context.shade.3",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "A darker patch with a straight edge lies on the way past the south passage",
+   "text": "On floor-5 the floor has a darker band along its middle, from x 1140 to the fade, with a straight edge across the way at x 1140, where the map's own floor goes on lighter. It was there in the last review too. The way past J-8 (floor-4) has no such band. The likely source is the shade picture context.shade.3 that compose lays there; perhaps it takes its tone from the tunnel beside it, 16 yalms lower, but I did not confirm that. E-02 asks for floor that goes on without a seam. Right: one even tone that only fades out, as at J-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

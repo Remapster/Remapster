@@ -1,0 +1,108 @@
+{
+ "format": "remapster-findings/2",
+ "map": "42/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:36Z",
+   "reviewed": {
+    "decor.svg": "654b818f4c392e8d2a21aa0a33c8532adc85eb36",
+    "drawing.svg": "b2f74d621819a6e96e79ca948831f17254894a2b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7a4afbe0cc7d1efeb76c2941568d3794ee4f073e"
+   },
+   "coverage": {
+    "S1": "Northeast shop and its two back rooms are gone, as in the heights and texture. floor-19 is the closed stub of 24 px that the data has, with its door open to the hall. Clean.",
+    "S2": "The new ground at 32.3 yalm is the top of a tunnel roof on the level below, outside the ring's wall (seen in mg view with the whole zone). Nobody walks there and the game map shows nothing, so leaving it out is right.",
+    "S3": "South shop and its back room are gone, as in the heights and texture. floor-20 is the stub the data has, closed at its end and open to the hall. Clean.",
+    "whole": "Beside the original only the two shops differ; no other way, wall, water or building in the texture or game map that the original lacks. No exits or labels to check. West way at G-9: the gate and the game map's line across it are there, but the brief lists no gone exit and nothing in the folder shows that the original differs, so it stays open as approved. Lint's loose ends wall-tb4f46 and wall-t49ade, and the drops without a line, are in parts of the drawing that are as in the original. The places reach lists as meant have good reasons."
+   },
+   "summary": "The two shops this zone lacks are gone, and the stubs behind their doors are drawn as at the other back rooms. The rest is as in the approved original. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-25T06:40Z",
+   "reviewed": {
+    "decor.svg": "654b818f4c392e8d2a21aa0a33c8532adc85eb36",
+    "drawing.svg": "40457f3fa44b5756e930b1ac1261354886df9b69",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "16420b5fc491b25d6f65ef2afcfc714fa389268c"
+   },
+   "coverage": {
+    "G-8": "The ring's outer wall runs unbroken into the west way, clean",
+    "H-8": "Shaft, stairs and the covered way at wall-3 and wall-4 are as in the original, clean",
+    "G-9": "West way closed round its end, solid sides that join, no seam in the floor, mouth open to the ring",
+    "H-9": "wall-1 goes on from the ring into the west way without a break; the tunnel roof outside is rightly not drawn",
+    "G-7": "Ring's outer wall wall-t4663d, one unbroken line, clean",
+    "H-7": "Outer wall smooth and joined; the way down to the shaft is open from the ring, clean",
+    "I-7": "Outer wall joins the northeast street's wall, street open at both ends, clean",
+    "I-8": "wall-17 unbroken, ring floor even, clean",
+    "J-7": "Ramp and the low way under the hall as in the original; lint's loose end wall-tb4f46 is the ramp's side running out where the ramp meets the floor",
+    "J-8": "Low room with its two posts and the way east of it, all open, clean; reach's island is the low way under the halls, with a good reason",
+    "J-6": "North hall and its back room floor-10, door open to the hall, clean"
+   },
+   "summary": "The west way at G-9 is now closed round its end with solid walls and even floor, as F001 asked. The two shops this zone lacks are gone."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-4 is plain floor on floor-L0. wall-t4663d and wall-1 go on as solid walls along the way and meet at (888,1160), so its end is closed. The shut gate at the mouth is not drawn; the handoff names it.",
+     "changed": [
+      "floor-4",
+      "wall-t4663d",
+      "wall-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t4663d and wall-1 go on as solid walls and meet at (888, 1160), along the edge of the walkable floor. floor-4 is plain floor on floor-L0 with no fade and no seam. The way stays joined to the ring."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-9",
+   "box": [
+    876,
+    1094,
+    948,
+    1172
+   ],
+   "ids": [
+    "floor-4",
+    "wall-t4663d",
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The west way is open, though it leads nowhere",
+   "text": "The way south-west of the ring fades out with dashed sides (floor-4 on context), so it looks like an exit or a passage. exits.json has no exit here, passages.json has no passage here, and in 3D the way ends in the dark. On 42/2 the four ends of the north caves, and on 42/3 the ends of the north and south tunnels, are the same kind of dark end and are closed with a wall. E-01: on an alternate, a way whose exit is gone is closed. Right: floor-4 is plain floor-L0 floor like floor-3, wall-t4663d goes on from (912,1117) and wall-1 from (930,1137) as solid walls along its sides, and they meet round its end at about (882,1146), (888,1160), (898,1166). People can walk there, so the way itself stays.",
+   "status": "fixed"
+  }
+ ]
+}

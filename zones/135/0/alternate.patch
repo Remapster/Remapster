@@ -1,0 +1,180 @@
+alternate 135/0 of 112/0, layout 1
+drawing.svg   from 608d4e905dd6d131559ac1943092c26a785db421 gives 1885528f17e50783642fe495c8777a745043add2
+decor.svg     from 17920a09607c89e51200d79021be421085f862df gives 6a8cd9285793a137615f2189cc0ec5282022cbc6
+labels.json   from 972ae4c48a11b13c26e8b7e7c1e4c2ba378df6b5
+--- 112/0/drawing.svg
++++ 135/0/drawing.svg
+@@ -306,12 +306,9 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L1314,1193
+ L1321,1187
+ L1323,1178
+-L1336,1172
+-L1344,1174
+-L1344,1162
+-L1338,1162
+-L1335,1165
+-L1328,1165
++L1325,1177
++L1324,1170
++L1323,1168
+ L1320,1169
+ L1316,1174
+ L1302,1172
+@@ -1547,7 +1544,7 @@ <path id="wall-teb88d" data-layer="walls" class="rm-s-trail" d="
+ "/>
+ </g>
+ <g id="beaucedine-exit" data-name="Beaucedine exit">
+-<path id="floor-12" data-layer="context" class="rm-f-floor_field" d="
++<path id="floor-12" data-layer="context" class="rm-f-floor_field" data-unreached="1" d="
+ M1354,1182
+ L1354,1187
+ L1358,1190
+@@ -1581,42 +1578,100 @@ <path id="floor-12" data-layer="context" class="rm-f-floor_field" d="
+ L1357,1168
+ L1352,1167
+ L1347,1162
+-L1344,1162
++L1338,1162
++L1335,1165
++L1338,1168
++L1338,1172
+ L1344,1174
+ L1350,1175
+ Z
+ "/>
++<path id="wall-43" data-layer="walls" class="rm-s-wall" data-unreached="1" d="
++M1439,1194
++L1432,1193
++L1421,1198
++L1416,1195
++L1400,1193
++L1389,1198
++L1384,1195
++L1371,1194
++L1366,1187
++L1366,1181
++L1362,1178
++L1362,1174
++L1357,1168
++L1352,1167
++L1347,1162
++L1338,1162
++L1335,1165
++L1338,1168
++L1338,1172
++L1344,1174
++L1350,1175
++L1354,1182
++L1354,1187
++L1358,1190
++L1358,1194
++L1364,1200
++L1368,1201
++L1373,1206
++L1382,1206
++L1386,1205
++L1392,1206
++L1398,1203
++L1405,1206
++L1414,1206
++L1418,1205
++L1424,1206
++L1430,1203
++L1437,1206
++L1440,1205
++"/>
+ </g>
+ <g id="uleguerand-exit" data-name="Uleguerand exit">
+-<path id="floor-13" data-layer="context" class="rm-f-floor_field" d="
+-M786,853
++<path id="floor-13" data-layer="floor-L0" class="rm-f-paper" d="
++M759,845
++L762,844
++L774,845
++L782,848
+ L787,847
++L788,850
++L786,853
++L774,853
++L762,853
++L759,852
++Z
++"/>
++<path id="wall-44" data-layer="walls" class="rm-s-trail" d="
++M758,845
++L762,844
++L774,845
+ L782,848
+-L774,845
+-L762,844
+-L759,845
+-L759,852
+-L762,853
+-L774,854
++L787,847
++L788,850
++L786,853
+ L774,853
+-Z
+ "/>
+ </g>
+ <g id="castle-bridge" data-name="Castle bridge">
+ <path id="floor-14" data-layer="floor-L0" class="rm-f-floor_built" d="
+ M534,939
+ L534,950
+-L514,950
+-L514,939
+-Z
+-"/>
+-<path id="wall-t11ece" data-layer="walls" class="rm-s-wall_built" d="M514,939 L534,939"/>
+-<path id="wall-16" data-layer="walls" class="rm-s-wall_built" d="M514,950 L534,950"/>
++L526,950
++L526,939
++Z
++"/>
++<path id="wall-t11ece" data-layer="walls" class="rm-s-wall_built" d="
++M534,939
++L526,939
++L526,950
++L534,950
++"/>
+ </g>
+ <g id="castle-exit" data-name="Castle exit">
+-<path id="floor-15" data-layer="context" class="rm-f-floor_built" d="
+-M514,939
+-L514,950
++<path id="floor-15" data-layer="context" class="rm-f-floor_built" data-unreached="1" d="
++M526,939
++L526,950
+ L466,950
+ L466,939
+ Z
+@@ -2463,14 +2518,12 @@ <path id="wall-t9f6fa" data-layer="walls" class="rm-s-wall" d="
+ L1314,1193
+ L1321,1187
+ L1323,1178
+-L1336,1172
+-L1343,1174
++L1325,1177
++L1324,1170
++L1323,1168
+ "/>
+ <path id="wall-tf57b5" data-layer="walls" class="rm-s-wall" d="
+-M1343,1162
+-L1338,1162
+-L1335,1165
+-L1328,1165
++M1323,1168
+ L1320,1169
+ L1316,1174
+ L1302,1172
+--- 112/0/decor.svg
++++ 135/0/decor.svg
+@@ -100,6 +100,7 @@ <g id="west-ledge" data-name="West ledge">
+ <g id="west-ledge" data-name="West ledge">
+ </g>
+ <g id="beaucedine-road" data-name="Beaucedine road">
++<use id="road-rocks" data-layer="decorations" height="20" href="#rm-rock" width="28" x="1320" y="1154"/>
+ </g>
+ <g id="outer-cliffs" data-name="Outer cliffs">
+ </g>

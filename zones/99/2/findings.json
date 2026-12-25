@@ -1,0 +1,198 @@
+{
+ "format": "remapster-findings/2",
+ "map": "99/2",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:36Z",
+   "reviewed": {
+    "decor.svg": "3ccfdc44c8aef400bf2430e8f9bb87a2c9a60c0c",
+    "drawing.svg": "69c04726a407d42db01dd9bd05b28febfcd82eb3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d44a07723ba07454e5067a4f7b89cc1895bcc258"
+   },
+   "coverage": {
+    "S1": "The end wall at y 782 is gone and the way is open, with a short faint piece of floor past the cut at y 768. In 3D with the whole zone the corridor runs on south, so opening it is right (E-01). The piece ends where the game map ends the way, and looks like the pieces at the other passages.",
+    "S2": "Places 2 and 4: both platforms are drawn as floor with a ledge round them, and fit the texture and the walkable floor. In 3D they are smooth slopes with no stairs. Without proof that people can drop there, no one-way arrow is right. Places 1, 6, 7 and 8 are small new objects on unchanged floor that leave the ring open, so leaving them out is right (W-08). The low mounds on the ring that the drops list names have no line in the original either.",
+    "S3": "Place 3: the idol dot is on the pedestal, but the ledge round it is about 4 px too far east, so the dot sits in its open mouth: see the finding. Door _kr0 is that pedestal, not a doorway, so it needs no opening. Place 5 is a small object on unchanged floor; nothing to draw.",
+    "whole": "Same ways, walls and rooms as the original, apart from the north passage and the two platforms. The game map and the texture show no other way, wall, road, water or building that differs. The zone has no exits, so there are no arrows or names to check. Door _2rn is an open doorway in H-10, as in the original."
+   },
+   "summary": "The map matches its approved original, with this zone's changes added: two new platforms over the great hall, and the north passage open to map 99/0. Both follow the data. One blemish is left, in the idol room: the ledge of the stand lies about 4 px too far east of the stand and its pedestal."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-25T06:54Z",
+   "reviewed": {
+    "decor.svg": "b4ede97ee076e4f0b97cb7aab6568273e268977a",
+    "drawing.svg": "79ccf4a74ecc8a2ffdf5b047ebfee2d5e1b03a9c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f9691adff405bde23f5a86f5cdfe51bb14bbfde7"
+   },
+   "coverage": {
+    "H-6": "The corridor ends at y 780 at a wall about 6 yalm high, seen in 3D, and the way goes on above it. ledge-1 and the arrow pointing north, downwards, are right; my review of r0 missed the wall. The way past fades out with its walls. The arrow's light border fades the side walls: see the new finding.",
+    "I-6": "The corridor and its corner are clean, no change.",
+    "H-7": "The way from the ring to the north hall is closed at its sides and joined, no change.",
+    "I-7": "The hall and the mouth of the north corridor are open and joined, no change.",
+    "G-7": "The way to 99/6 now goes on west with both walls and fades out, no seam at the cut.",
+    "G-8": "The ring's west side and its two side ways are open and joined, no change.",
+    "H-8": "The north platform is drawn as floor with its ledge, the ring is open all round, no change.",
+    "I-8": "The ledge of the stand is now centred on the idol dot, open to the west, and clear of the room's walls: F001 is fixed. The rest is unchanged.",
+    "J-8": "The way to 99/1 now goes on west with both walls and fades out, no seam.",
+    "F-8": "The west room and its corridor are closed and joined, no change.",
+    "F-9": "The corridor to 99/3 runs into the longer way past the cut without a break.",
+    "G-9": "The way to 99/3 now goes on east with both walls, fades out and stays clear of the ring. The rest is unchanged.",
+    "H-9": "The south platform and the ring room are as the last review saw them, open and joined.",
+    "I-9": "The way to 99/5 now goes on 36 px with both sides, dashed, and fades out. Dashes are what E-02 has where rock lies over the way.",
+    "H-10": "The south hall is closed and joined. Door _2rn, which the doors list flags, stands open between its two wall pieces, as in the original.",
+    "I-10": "The end of the south hall with its two braziers is clean, no change."
+   },
+   "summary": "Both findings are fixed: the idol's stand is centred on its pedestal, and the five ways past the passages go on with their sides and fade out. The north passage now has its ledge and a one-way arrow; in 3D the drop is there, down into this map. One blemish is left: the light border of that arrow fades the side walls of the narrow corridor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-8/b1",
+   "box": [
+    1110,
+    982,
+    1134,
+    1002
+   ],
+   "ids": [
+    "ledge-t4d7e6"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-t4d7e6 lies about 4 px east of the idol's stand",
+   "text": "In the texture the round end of the stand runs from about x 1114 to 1126, centred on the pedestal at (1120, 992). The ledge has its east side at x 1130, so the idol dot, now rightly at (1120, 992), sits in the ledge's open west mouth and nearly fills it. Right would be the ledge 4 px further west, with its east side at x 1126 and the dot in the middle of the round end, still open to the west. The idol dot stays where it is. The line came with the original, 151/2, which has the same offset.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The ledge moved 4 px west: its east side is at x 1126, it is centred on (1120, 992) and still open to the west.",
+     "changed": [
+      "ledge-t4d7e6"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ledge's east side is at x 1126 and the dot at (1120, 992) lies in the middle of the round end, with the opening to the west free."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All five floors past the passages are 36 px long now. In the preview compose lets the walls go on along each and fades them; at 99/5 it dashes them, which fits the archway there. At the north one a ledge (ledge-1) crosses the way at y 780: in 3D a wall about 6 yalm high stands there and the way goes on above it. My opening of r0 lacked that line. So the map's own floor and walls run to y 780 and the 36 px of way start there.",
+     "changed": [
+      "floor-3",
+      "floor-4",
+      "floor-5",
+      "floor-6",
+      "floor-7",
+      "ledge-1",
+      "floor-1",
+      "wall-t1feae",
+      "wall-t3dcdf"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five ways past the passages are now 36 px long. On the finished map their sides go on and fade out in H-6, G-7, G-9, J-8 and I-9; at the north one the ledge stands at the drop, y 780."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    1152,
+    1178,
+    1166,
+    1190
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4",
+    "floor-5",
+    "floor-6",
+    "floor-7"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The ways on past all five passages are pale stubs without walls",
+   "text": "Past each passage the floor in context goes on for only 14 px. It shows as a pale square with a hard end: no walls at its sides and no fade, and the map's walls stop dead before it. On 99/1, 99/5 and 99/6 the walls go on along the way and fade out. E-02 asks for at least 32 px, with the walls going on. Right: make each of the five floors at least 32 px long from the map's edge, in the direction of the way, and check on the finished map that compose draws the sides and the fade. Here: floor-6 to 99/5. Also in: H-6 (floor-7, north), G-7 (floor-3, to 99/6), G-9 (floor-4, to 99/3), J-8 (floor-5, to 99/1). At the north one, 99/4 comes down over a drop at about y 780 of this map.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-6/b2",
+   "box": [
+    982,
+    746,
+    1002,
+    802
+   ],
+   "ids": [
+    "drop-north"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The light border of drop-north fades the corridor's side walls",
+   "text": "The arrow stands in a corridor 12 px wide, and its soft light border lies over the walls on both sides. Beside the wings of the head, at about (986, 762) and (998, 764), it leaves pale spots in wall-t1feae and wall-t3dcdf, as if the walls were worn through there. E-09 asks for the border, but it should lighten the floor and not the side walls. Right: both walls dark along their whole length, with the border kept to the floor between them and to ledge-1, which the arrow crosses. The arrow's place, direction and half size are fine for so narrow a way.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
