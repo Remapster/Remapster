@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3e79c6b887d8133af6b8c8a5189047ca18c68c18",
+    "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+    "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,8 +97,8 @@
    "at": "2026-12-25"
   },
   {
-   "id": "west-way-open",
-   "text": "To decide: the west way is left open and fading, as in the original. In this zone a shut wooden gate stands across its mouth, from about (942, 1097) to (951, 1106), and the game map draws a line there. The brief lists no exit or passage here, and the walkable floor ends in black at about (889, 1157). The table has neither the gate nor a gone exit, and the original's data is not in this folder, so nothing was changed. If the original's gate opens or its exit is gone here, the way is closed in this zone: a wall from (939, 1094) to (954, 1108) would show it.",
+   "id": "west-way-closed",
+   "text": "The west way is closed at its end (F001): no exit or passage leads on from it in this zone, so it gets no exit label. Known difference from the game map: that draws a line across the mouth, where a shut wooden gate stands from about (942, 1097) to (951, 1106). The drawing leaves the mouth open, as F001 asks for the way to stay walkable floor.",
    "applies_to": {
     "box": [
      880,
@@ -91,6 +108,7 @@
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -112,6 +130,21 @@
    },
    "outputs": {
     "drawing.svg": "b2f74d621819a6e96e79ca948831f17254894a2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3e79c6b887d8133af6b8c8a5189047ca18c68c18",
+    "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+    "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+   },
+   "outputs": {
+    "drawing.svg": "40457f3fa44b5756e930b1ac1261354886df9b69"
    }
   }
  ]
