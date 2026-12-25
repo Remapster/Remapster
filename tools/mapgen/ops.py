@@ -450,8 +450,7 @@ def made(bundle, hand=()):
     """Patterns in the map's folder of the files its runs make, not people: the roles' outputs, the composed map and its picture (unless
     the editors drew in it: `hand`), reports/<role>.md and the status files."""
     files = [S.checked_in(bundle, r) for r in N.NOTE_ROLES] + [N.status_path(bundle, r) for r in N.NOTE_ROLES]
-    own = [AL.PATCH, AL.BUILT, AL.IGNORE] if AL.is_one(bundle) or os.path.exists(os.path.join(bundle.zone, AL.IGNORE)) else []
-    return own + [n for r in N.ROLES for n in S.ROLES[r].made] + ([] if hand else ['map.svg', picture.FILE]) + \
+    return [AL.PATCH, AL.BUILT, AL.IGNORE] + [n for r in N.ROLES for n in S.ROLES[r].made] + ([] if hand else ['map.svg', picture.FILE]) + \
         [os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in files]
 
 
