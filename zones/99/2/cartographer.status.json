@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-north",
+   "text": "New in this zone (place 4 of the brief): a sloping platform juts out from the ring into the opening over the great hall of map 99/1. It slopes from 16 down to about 13 yalm and ends about 12 yalm above the hall floor, so its end has a ledge line on purpose. The game map does not draw it. The brief calls it stairs to 99/1, but in 3D I saw a smooth slope with posts at the sides, no steps and no ladder: no stairs to draw. If people do jump down here, a one-way arrow (E-09) would fit; I could not prove it from the geometry.",
+   "applies_to": {
+    "box": [
+     964,
+     984,
+     982,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "platform-south",
+   "text": "The same kind of platform, on the south side of the southern opening (place 2 of the brief). Same shape, same open question about a one-way drop to 99/1. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     951,
+     1103,
+     969,
+     1127
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "north-passage-open",
+   "text": "Corrected in r1. The corridor ends at y 780 at the foot of a wall about 6 yalm high (measured by eye in 3D), and the way beyond runs on above it. So a ledge (ledge-1) crosses the way on purpose, and the way's floor and sides go on past it and fade (E-02). People can come down here but not climb back: a one-way arrow (E-09) across the ledge, pointing north, would fit. The game map draws the end closed. The brief names 99/0 as the map beyond, the finding F002 names 99/4 for the drop; I could not settle which label is right.",
+   "applies_to": {
+    "box": [
+     984,
+     766,
+     1000,
+     818
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "new-objects-left-out",
+   "text": "Places 1, 5, 6, 7 and 8 of the brief are new objects on unchanged floor. Those I viewed in 3D were plank barricades and a crossbow on a stand; the rest I judged by their names and the pictures from above. They are small and do not close the way, so no line is drawn.",
+   "applies_to": {
+    "box": [
+     896,
+     980,
+     1068,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "idol-ledge",
+   "text": "Place 3 of the brief: a small stone pedestal stands on the raised round stand at (1120, 992). In r1 the ledge of the stand moved 4 px west, so that the pedestal is in its middle (F001). The original, 151/2, still has the old position.",
+   "applies_to": {
+    "box": [
+     1110,
+     982,
+     1130,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "southeast-way-dashed",
+   "text": "Of the five ways past the passages only the one to 99/5 has dashed sides. That is compose's own judgement and fits: the way goes out through an archway in the rock.",
+   "applies_to": {
+    "box": [
+     1152,
+     1176,
+     1190,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   },
+   "outputs": {
+    "drawing.svg": "69c04726a407d42db01dd9bd05b28febfcd82eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   },
+   "outputs": {
+    "drawing.svg": "79ccf4a74ecc8a2ffdf5b047ebfee2d5e1b03a9c"
+   }
+  }
+ ]
+}

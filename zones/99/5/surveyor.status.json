@@ -1,0 +1,186 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-25",
+   "what": "extract cover passed (gallery 0.998, garden 0.997; all floor 0.991); marked not floor, in none of these shares: 149.3 m.u.² of reached floor: gallery.ops[5] 9.3 (doorway behind a closed tower at gallery height: opens on empty air outside and the tower has no door to the gallery); gallery.ops[6] 9.6 (doorway behind a closed tower at gallery height: opens on empty air outside and the tower has no door to the gallery); gallery.ops[7] 37.2 (inside the tower's shaft on the platform: closed walls on all four sides, no door); garden.ops[1] 14.1 (ground that runs on behind the solid garden wall, under the gallery: nobody gets there (north, west of the stream)); garden.ops[2] 14.1 (ground that runs on behind the solid garden wall, under the gallery: nobody gets there (north, east of the stream)); garden.ops[3] 8 (ground that runs on behind the solid garden wall, under the gallery: nobody gets there (west)); garden.ops[4] 4.6 (ground that runs on behind the solid garden wall, under the gallery: nobody gets there (east)); garden.ops[5] 11.6 (ground that runs on behind the solid garden wall, under the gallery: nobody gets there (south)); garden.ops[6] 20.7 (the north-west passage at garden height: the wall closes its mouth, no way in from the garden); garden.ops[7] 20.2 (the north-east passage at garden height: the wall closes its mouth, no way in from the garden); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-platform",
+   "text": "Row 1 of the brief's table. New against 151/5: walkable floor at 19.5 yalms round the tower on the island, a round platform with short blunt spurs to the north, east and south. A bridge joins it to the west gallery: it climbs from 16 at about x 247 to 19.3 at x 257 (map units). Draw both as upper floor with solid edges; the island, the pool and the garden run on below. The spurs end over the pool, with open air between the east spur and the east gallery.",
+   "applies_to": {
+    "box": [
+     246,
+     238,
+     274.5,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "tower-shaft",
+   "text": "The tower's shaft stands in the middle of the platform. All four sides are closed walls without a door, so its inside is no floor to walk on (marked notfloor). The gallery trim cuts it at 22 yalms, so its outline shows; the traced line of it is only roughly a square, the picture has the true shape with its four rounded corners.",
+   "applies_to": {
+    "box": [
+     259.5,
+     243.5,
+     268.5,
+     252.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "south-stairway",
+   "text": "Row 2 of the table. New against 151/5: a covered stairway, its mouth in the garden's south wall at about (264, 270.5). It runs south, west, then north, down from 0 to -16.2, to the passage to 99/1 at (248, 272). It shows in the garden trim. The wall tracer gives it only a few short lines and no setting changed that: take its sides from the edge of the floor in the picture. The east leg is x 262.3 to 265.7, the west leg x 246.3 to 249.8, the run between them y 278.3 to 281.6. The west leg is open at its north end, y 272, where the data is cut. The game map does not draw the stairway.",
+   "applies_to": {
+    "box": [
+     246,
+     270,
+     266,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "stairway-under-gallery",
+   "text": "The west leg of the new stairway ends at -16 right below the closed doorway at 16 yalms by the south-west tower. They are not joined: that doorway stays no floor, as in the original's trim.",
+   "applies_to": {
+    "box": [
+     246.3,
+     269.2,
+     249.8,
+     272.3
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "east-room-plate",
+   "text": "Row 4 of the table: `ozt_li_top` and `ozt_li_base2` are a low raised octagon with a small round plate in the floor of the room east of the bridge. The floor goes on over it, so the trim is unchanged there.",
+   "applies_to": {
+    "box": [
+     308,
+     244,
+     316.5,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "small-changes",
+   "text": "Rows 3 and 5 of the table (a column hood gone at the west wall, more railing on the gallery's edge) change no walkable floor that the trims show, so the trims are unchanged for them.",
+   "applies_to": {
+    "box": [
+     242,
+     257,
+     262,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "removed-roofs",
+   "text": "The trims take away only the wall tops, column hoods, chamber and bridge roofs, palms and, in the garden trim, the gallery and the tower with its platform. The game map draws the gallery, the island and the bridge east: each shows in a trim.",
+   "applies_to": {
+    "box": [
+     237,
+     221,
+     318,
+     283
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "game-map-bridge",
+   "text": "The game map has no bridge from the west gallery to the island; it has a pale gap in the green east of the island, at about (274, 248). In the data nothing crosses there but the short east spur of the platform. I followed the data.",
+   "applies_to": {
+    "box": [
+     250,
+     244,
+     280,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   },
+   "outputs": {
+    "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2"
+   }
+  }
+ ]
+}

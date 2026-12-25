@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6eb4aa75d653b52d9f1d8e8c3e148a1e09b85034",
+    "edges.geojson": "306e6e4745770d38ee36683f312f5d355711fc41",
+    "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+    "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+    "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
+    "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7dd08f3a3b05e8568a47852a3e38e1689433cdd3",
+    "edges.geojson": "306e6e4745770d38ee36683f312f5d355711fc41",
+    "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+    "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+    "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
+    "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pillars-no-decor",
+   "text": "Rows 1 and 2 of the brief: the two rubble pillars stand from floor to ceiling, seen in 3D. The cartographer's closed round walls show them, with the paper colour inside, so no decor is added. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     984,
+     1116,
+     1064,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The west passage and the south passage climb as ramps, so no stairs are drawn. The two dark bands across the west passage at x 848 to 861 and 874 to 887 are rubble texture on the slope, not treads. As on the original, which has no stairs here.",
+   "applies_to": {
+    "box": [
+     832,
+     1112,
+     916,
+     1128
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but its title, the map has no exits, and nothing on a map says where a passage leads (E-04).",
+   "applies_to": {
+    "box": [
+     812,
+     1040,
+     1136,
+     1384
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6eb4aa75d653b52d9f1d8e8c3e148a1e09b85034",
+    "edges.geojson": "306e6e4745770d38ee36683f312f5d355711fc41",
+    "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+    "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+    "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
+    "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+   },
+   "outputs": {
+    "decor.svg": "a4e6f858bd9cc740f73e102152c64a57315d22e2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

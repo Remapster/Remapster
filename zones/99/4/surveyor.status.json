@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-25",
+   "what": "extract cover passed (upper 0.996; all floor 0.996); marked not floor, in none of these shares: 57 m.u.² of reached floor: upper.ops[1] 57 (nobody reaches these: ledges in the walls at 75.5 to 76 yalm, tops of wall hangings and lamps at 76 to 81, and the outer tops of the halls and rooms at 86; the highest real floor is at 74.1); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-in-no-map",
+   "applies_to": {
+    "box": [
+     227,
+     143,
+     269,
+     219
+    ]
+   },
+   "text": "The brief calls the ground at H-6 gone. It is gone from this map's data only: the zone still has the arena (bo1_wall, bo1_pass1, bo1_house1), its ground and bridges, the way from it to the trap room (bo1_pass3) and the shaft under the trap door (bo1_tr_st_a, floor at 55.8 yalm). The meshes found at two points there, (248, 184) and (248, 205), are in none of the maps 1, 2, 3, 5 and 6. So the cut may have left the arena out by mistake. A trim cannot bring it back. Decide on the cut before the arena is taken out of the drawing. If the arena comes back, this map needs its second trim again; the original's trims are in trim.json, but their object ids do not fit this zone.",
+   "for": [
+    "editor",
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "one-trim",
+   "text": "This map has one trim, upper. The original's trim lower showed the way under the trap room and the arena, and this map's data has neither. The floor climbs from 55.8 yalm at the passage to 71.8 in the halls.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "trap-door",
+   "applies_to": {
+    "box": [
+     246.5,
+     215,
+     249.5,
+     217
+    ]
+   },
+   "text": "The dark rectangle in the northern room is the closed trap door _2r8, level with the raised floor at 72.8 yalm. The walkable data has a hole there; draw plain floor. What lies below is not in this map's data (arena-in-no-map).",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "north-room-not-on-game-map",
+   "applies_to": {
+    "box": [
+     243.8,
+     211.8,
+     252.2,
+     229.5
+    ]
+   },
+   "text": "The game map ends the north hall in a short stub at about y 227. The data has a corridor and the trap room beyond it, both walkable. They stay on the map.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "fire-stands",
+   "text": "The dark round spots are fire stands, tr_fire2, checked at (247, 214) and (248, 240); the others look the same: (249, 214), (248, 248), (236, 248), (260, 248), (248, 260). They stand on the floor and are no walls. The two in the trap room are new against the original.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "four-rooms-platforms",
+   "text": "Each of the four side rooms has a low platform in the middle with a ramp from its corridor. The room floor reaches back under the foot of the walls, so the picture shows a cross-shaped outline; the walls stand a little inside it, with slanted corners, as the game map draws them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "lamps-and-hangings",
+   "text": "Differences 2 to 5 of the brief: ozt_li_top and ozt_li_roup are lamps hanging from the ceilings of the four side rooms. The trap room has such a lamp too, and hata in H-6 are the banners. The lamps change no floor or wall and are cut away with the ceilings. The game map draws none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "wall-line-gaps",
+   "text": "The traced wall lines have gaps where there is wall: along both sides of the cross halls and around the turn of the entrance corridor, x 246 to 256, y 287 to 298. Take the walls there from the edge of the floor. Cutting at 2 or 4 yalm gave the same lines, and a shorter shortest line only added 5 scraps.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "passage-false-line",
+   "applies_to": {
+    "box": [
+     255.5,
+     294,
+     257.5,
+     298
+    ]
+   },
+   "text": "The short traced line across the east end of the entrance corridor is where the data was cut at the passage to 99/3, not a wall. Leave it open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   },
+   "outputs": {
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2"
+   }
+  }
+ ]
+}

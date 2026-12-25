@@ -1,0 +1,194 @@
+alternate 99/2 of 151/2, layout 1
+drawing.svg   from b9e4b15cd37ca07676fc731ae15e47a1521881dc gives 79ccf4a74ecc8a2ffdf5b047ebfee2d5e1b03a9c
+decor.svg     from 19af8afd34a30075435eaaf0c164668de9630a14 gives b4ede97ee076e4f0b97cb7aab6568273e268977a
+labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
+--- 151/2/drawing.svg
++++ 99/2/drawing.svg
+@@ -11,7 +11,7 @@ <style id="rm-tokens">
+ </defs>
+ <g id="ring" data-name="Ring over the great hall">
+ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="evenodd" d="
+-M986,782
++M986,780
+ L986,730
+ L1126,730
+ L1126,915
+@@ -113,7 +113,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+ L1114,915
+ L1114,742
+ L998,742
+-L998,782
++L998,780
+ Z
+ M998,967
+ L998,947
+@@ -204,7 +204,13 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+ L924,1124
+ L934,1126
+ L947,1123
+-L960,1126
++L953,1124
++L956,1119
++L956,1107
++L960,1105
++L964,1107
++L965,1120
++L967,1124
+ L973,1123
+ L986,1126
+ L996,1124
+@@ -242,7 +248,13 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+ L934,986
+ L947,989
+ L958,986
+-L973,989
++L966,988
++L968,993
++L968,1006
++L972,1008
++L976,1006
++L976,993
++L980,987
+ L986,986
+ L1011,989
+ L1022,986
+@@ -336,7 +348,13 @@ <path id="ledge-ta99fa" data-layer="walls" class="rm-s-wall" d="
+ L924,1124
+ L934,1126
+ L947,1123
+-L960,1126
++L953,1124
++L956,1119
++L956,1107
++L960,1105
++L964,1107
++L965,1120
++L967,1124
+ L973,1123
+ L986,1126
+ L996,1124
+@@ -376,7 +394,13 @@ <path id="ledge-te9bf9" data-layer="walls" class="rm-s-wall" d="
+ L934,986
+ L947,989
+ L958,986
+-L973,989
++L966,988
++L968,993
++L968,1006
++L972,1008
++L976,1006
++L976,993
++L980,987
+ L986,986
+ L1011,989
+ L1022,986
+@@ -389,15 +413,22 @@ <path id="ledge-te9bf9" data-layer="walls" class="rm-s-wall" d="
+ "/>
+ </g>
+ <g id="north-passage" data-name="North Passage">
++<path id="floor-7" data-layer="context" class="rm-f-floor_built" d="
++M986,780
++L998,780
++L998,816
++L986,816
++Z
++"/>
++<path id="ledge-1" data-layer="walls" class="rm-s-wall_built" d="M986,780 L998,780"/>
+ <path id="wall-t1feae" data-layer="walls" class="rm-s-wall_built" d="
+-M998,782
+-L986,782
++M986,780
+ L986,730
+ L1126,730
+ L1126,915
+ "/>
+ <path id="wall-t3dcdf" data-layer="walls" class="rm-s-wall_built" d="
+-M998,782
++M998,780
+ L998,742
+ L1114,742
+ L1114,915
+@@ -407,8 +438,8 @@ <path id="floor-3" data-layer="context" class="rm-f-floor_built" d="
+ <path id="floor-3" data-layer="context" class="rm-f-floor_built" d="
+ M896,858
+ L896,870
+-L884,870
+-L884,858
++L860,870
++L860,858
+ Z
+ "/>
+ <path id="wall-tc266a" data-layer="walls" class="rm-s-wall_built" d="
+@@ -469,8 +500,8 @@ <path id="floor-4" data-layer="context" class="rm-f-floor_built" d="
+ <path id="floor-4" data-layer="context" class="rm-f-floor_built" d="
+ M832,1114
+ L832,1126
+-L846,1126
+-L846,1114
++L868,1126
++L868,1114
+ Z
+ "/>
+ <path id="wall-t15c1d" data-layer="walls" class="rm-s-wall_built" d="
+@@ -500,8 +531,8 @@ <path id="floor-5" data-layer="context" class="rm-f-floor_built" d="
+ <path id="floor-5" data-layer="context" class="rm-f-floor_built" d="
+ M1280,986
+ L1280,998
+-L1266,998
+-L1266,986
++L1244,998
++L1244,986
+ Z
+ "/>
+ <path id="wall-t1457c" data-layer="walls" class="rm-s-wall_built" d="
+@@ -552,8 +583,8 @@ <path id="floor-6" data-layer="context" class="rm-f-floor_built" d="
+ <path id="floor-6" data-layer="context" class="rm-f-floor_built" d="
+ M1152,1178
+ L1152,1190
+-L1166,1190
+-L1166,1178
++L1188,1190
++L1188,1178
+ Z
+ "/>
+ <path id="wall-t6f01a" data-layer="walls" class="rm-s-wall_built" d="
+@@ -600,14 +631,14 @@ <path id="wall-t89486" data-layer="walls" class="rm-s-wall_built" d="
+ L1080,986
+ "/>
+ <path id="ledge-t4d7e6" data-layer="walls" class="rm-s-wall_built" d="
+-M1118,996
++M1114,996
++L1118,998
+ L1122,998
+-L1126,998
+-L1130,994
+-L1130,990
+-L1126,986
++L1126,994
++L1126,990
+ L1122,986
+-L1118,988
++L1118,986
++L1114,988
+ "/>
+ </g>
+ <g id="ring-room" data-name="Ring Room">
+--- 151/2/decor.svg
++++ 99/2/decor.svg
+@@ -76,6 +76,7 @@ <g id="ring" data-name="Ring over the great hall">
+ <g id="ring" data-name="Ring over the great hall">
+ </g>
+ <g id="north-passage" data-name="North Passage">
++<use id="drop-north" data-layer="decorations" height="20" href="#rm-one-way" width="56" x="970" y="769.5" transform="rotate(-90,992,780)"/>
+ </g>
+ <g id="northwest-hall" data-name="Northwest Hall">
+ </g>
+@@ -92,7 +93,7 @@ <g id="southeast-passage" data-name="Southeast Passage">
+ <g id="southeast-passage" data-name="Southeast Passage">
+ </g>
+ <g id="idol-room" data-name="Idol Room">
+-<circle id="idol" data-layer="landmarks" class="rm-f-ink_deco" cx="1124" cy="992" r="2.5"/>
++<circle id="idol" data-layer="landmarks" class="rm-f-ink_deco" cx="1120" cy="992" r="2.5"/>
+ </g>
+ <g id="ring-room" data-name="Ring Room">
+ </g>

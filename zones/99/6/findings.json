@@ -1,0 +1,277 @@
+{
+ "format": "remapster-findings/2",
+ "map": "99/6",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:43Z",
+   "reviewed": {
+    "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+    "drawing.svg": "e14598d3b852b685aabfbb7f8c0bd43f6dcfd5db",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7e2581d63376604c7107fbc39477c32d162b8be6"
+   },
+   "coverage": {
+    "S1": "Walkway, door _2rj and chamber match the gallery texture and are open to the gallery. Door _2rz is a small object inside the chamber and needs no opening. The low way west is closed at x 960 and dashed to the garden. The bulges at the west and north walls match the data. The lamp of place 3 is too small to draw.",
+    "S2": "Deck, three spurs, tower foot and bridge match the 3D view, and the bridge is open to the gallery. The barricades of place 6 stand along the gallery's edge and block no way, so leaving them out is right. The low way north is hard to follow under the new bulge, and the shore stops under the bridge: see the findings.",
+    "whole": "Against the original only the listed places, floor-4 and the two bulges at I-8 differ. floor-4 went with the exit west, and the data has no bulges at I-8. No other way, wall, road or water is missing. The zone has no exit here and the game map prints no name, so there is no arrow or label to judge. The drops with no line that I looked at are palms, posts and things under the gallery or bridge."
+   },
+   "summary": "The new west walkway with its chamber, the tower deck with its bridge, and the closed low way west are all drawn at the right place and match the data and the 3D view. The low way north now reads as a closed pocket, because the new bulge covers it and its dashed sides do not go on to the garden. Apart from that only a small blemish at the shore under the bridge is left."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-25T06:45Z",
+   "reviewed": {
+    "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+    "drawing.svg": "70af98237e9fb1896140251c971512e92bbc10c2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e22fb876c5019705c6a20d3fa3ecf7ade8b24e84"
+   },
+   "coverage": {
+    "H-7": "Unchanged since the last review and clean: the bulges, the closed low way west and its dashed sides.",
+    "I-7": "Both dashed sides of the low way north now run past the bulge and end on the gallery's edge.",
+    "H-8": "Deck, spurs, tower foot and pool are unchanged and clean.",
+    "I-8": "The shore runs on under the bridge as a dashed line, and the bridge is open to the gallery.",
+    "I-9": "Unchanged and clean: the corner tower is closed and the passage to the south fades out open."
+   },
+   "summary": "The low way north now runs on under the gallery to the garden, as the low way west does, and the shore runs on under the bridge."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-25T06:51Z",
+   "reviewed": {
+    "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+    "drawing.svg": "ccb044b4a059d0752140da985f18fe5943151b12",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "12102bfde62ddc02a2b485c1d99f0c42fc3423f6"
+   },
+   "coverage": {
+    "G-7": "Empty and clean: the way that led here in the original is gone.",
+    "H-7": "Unchanged and clean: the closed low way west, its dashed sides and the bulges.",
+    "G-8": "The chamber's cut corners fit the notched corners in the data, floor and wall agree, and the walkway is open. _2rz is a small object in the chamber and needs no opening.",
+    "H-8": "Unchanged and clean: deck, spurs, tower foot and pool.",
+    "I-7": "The low way north is closed at y 896, no floor is left beyond it, and its dashed sides still run on to the garden.",
+    "I-8": "Unchanged and clean: the bridge, the shore under it and the passage east."
+   },
+   "summary": "The low way north now ends at a wall like the one west, and the west chamber has cut corners that fit the data. Whether the corners are the same as on 99/5 cannot be seen from this folder. Nothing new was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-7/b3",
+   "box": [
+    1102,
+    902,
+    1130,
+    940
+   ],
+   "ids": [
+    "wall-tf3baf",
+    "wall-5"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The low way north reads as a closed pocket in the bulge",
+   "text": "The new bulge wall-t00114 is right, but its solid line now closes round the low way. South of it only two dashes of wall-5 are left on the east side, and none of wall-tf3baf on the west side. Both stop short of the garden's edge, so nobody can see that the way runs on under the gallery into the garden. The original has no bulge here, so its two dashed sides still read as a pair. Right is what the low way west at H-7 has: both dashed sides go on past the bulge and end on the gallery's edge ledge-tfb2bf. Take wall-tf3baf on to that edge near (1105, 928) and wall-5 on to it near (1111, 937). Keep the bulge and the way itself.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both dashed sides now run on past the bulge and end on the gallery's edge, wall-tf3baf at (1105, 928) and wall-5 at (1111, 937). The bulge and the way itself are unchanged.",
+     "changed": [
+      "wall-tf3baf",
+      "wall-5"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both dashed sides go on past the bulge and end on the gallery's edge, so the way reads as running on into the garden, as at H-7."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "I-8/a1",
+   "box": [
+    1096,
+    984,
+    1106,
+    1000
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shore stops under the bridge and pokes through its edge",
+   "text": "The bridge now lies above the pool, so the shore runs on under it, but no line shows it between (1102, 988) and (1098, 997). F-07 asks for a dashed line there. The round end of wall-1 also shows about 1 px inside the bridge, at (1102, 988). End wall-1 and wall-2 on the two edges of the bridge, at y 987 and y 997, and join them by a short dashed line in walls-hidden.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-1 now ends on the bridge's edge at (1102, 987); wall-2 already ended at (1098, 997). A new dashed line, wall-11, joins them under the bridge. The garden floor's edge follows the same points.",
+     "changed": [
+      "wall-1",
+      "wall-11",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-11 carries the shore under the bridge as a dashed line, and nothing of wall-1 shows inside the bridge's edge any more."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The brief names no exit or passage here, so the way is closed like the west one. floor-5 is gone, and wall-tba533 now runs across the end of the floor at y 896. The dashed sides under the gallery stay. The game map still draws a way north here; the handoff says so.",
+     "changed": [
+      "floor-5",
+      "wall-tba533"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-5 is gone and wall-tba533 closes the way at y 896 without a gap, like the low way west. The data has nothing beyond, so leaving out the way the game map draws there is right."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    1113,
+    856,
+    1155,
+    902
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The north way leads on, but nothing is behind it",
+   "text": "The way out at (1120, 896) is drawn going on north-east and fading, as at a passage. exits.json has no exit on this map and passages.json no passage there. In 3D the tunnel is cut off at y 896 with only sky behind it, just like the west one at (960, 928), which this map closes. A player would look for a map or zone that is not there. Right: treat it as the west one: take floor-5 out of context and draw a wall across the end of the floor at y 896 (E-01, a way whose exit is gone). If the brief does name an exit here, say so and leave it open.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "The chamber now has cut corners, and floor-3 follows the same line. The drawing of 99/5 is not in my sandbox, so I took the corners from this map's walls: 7 px cuts inside the same box, (858, 979) to (851, 986) and alike. Please compare with 99/5. If its cuts differ, send me its points and I will match them.",
+     "changed": [
+      "wall-t28ed5",
+      "floor-3"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The plain square is gone: the 7 px cuts run close to the notched corners in this map's data, and floor-3 follows them. Nothing more is to be done from this map's data. What is left is whether the outline is the same as on 99/5, mirrored. That drawing is in neither the cartographer's folder nor mine, so the zone reviewer has to compare the two: wall-t28ed5 has its corners at (877, 998), (870, 1005), (858, 1005), (851, 998), (851, 986), (858, 979), (870, 979) and (877, 986). If they match, this is fixed."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Compared with 99/5: cuts of 7 px here and 6 px there, both with eight corners. The room is 26 px wide here and 30 px there, and joins its corridor without the short shoulders. That is too little to matter; they read as the same chamber."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    851,
+    979,
+    877,
+    1005
+   ],
+   "ids": [
+    "wall-t28ed5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The west room is a plain square, its twin on 99/5 has cut corners",
+   "text": "The room at the end of the west corridor is the same chamber as the one at the end of the east corridor of 99/5 (1248, 992); the walkable floor has the same shape in both. 99/5 draws it with cut corners, as 99/2 and 99/4 do theirs. Here it is a plain square. Right: the same outline as on 99/5, mirrored (Z-01); floor-3 follows it.",
+   "status": "fixed"
+  }
+ ]
+}

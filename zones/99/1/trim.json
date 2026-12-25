@@ -1,0 +1,147 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the main floor of this map: the entrance, the great hall and the corridors and small rooms around it, with the trap room at I-8 whole",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      -5,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      291,
+      258,
+      300,
+      270
+     ],
+     "h": [
+      -1,
+      1.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 2,
+     "box": [
+      291,
+      258,
+      300,
+      270
+     ],
+     "h": [
+      -1,
+      1.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings and upper walls of the halls and corridors"
+    },
+    {
+     "op": "drop",
+     "box": [
+      291,
+      258,
+      300,
+      338
+     ],
+     "h": [
+      -45,
+      -5
+     ],
+     "why": "the pit at -24 yalm and the tunnel at -40 to -16 yalm under and south of the trap room: they have the trims pit and tunnel"
+    }
+   ]
+  },
+  {
+   "name": "pit",
+   "why": "the closed chamber at -24 yalm under the trap room at I-8; people fall in through the trap door",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      291,
+      258,
+      300,
+      270
+     ],
+     "h": [
+      -25,
+      -20
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the trap room above and the chamber's upper walls"
+    },
+    {
+     "op": "drop",
+     "box": [
+      291,
+      269,
+      300,
+      338
+     ],
+     "h": [
+      -45,
+      -5
+     ],
+     "why": "the roof of the tunnel south of the pit: it has the trim tunnel"
+    }
+   ]
+  },
+  {
+   "name": "tunnel",
+   "why": "the way from under the pit, at -40 yalm, up its stairs south to the passage to map 99/5 at -16",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      291,
+      262,
+      300,
+      269
+     ],
+     "h": [
+      -41,
+      -36
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      291,
+      269,
+      300,
+      338
+     ],
+     "h": [
+      -41,
+      -14
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the pit and the trap room above, and the tunnel's ceiling"
+    }
+   ]
+  }
+ ]
+}

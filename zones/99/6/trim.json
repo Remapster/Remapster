@@ -1,0 +1,59 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "gallery",
+   "why": "the upper gallery round the garden, at about 16 yalms, with its corner towers",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      12,
+      19
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 19,
+     "why": "the ceiling and roofs over the gallery"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238,
+      219,
+      294,
+      276
+     ],
+     "h": [
+      19.01,
+      30
+     ],
+     "why": "sloping outer sides of the alcoves and rock bulges, 3 to 11 yalms over the gallery, and the wooden shelves on the walls inside the corner towers: no way up to them"
+    }
+   ]
+  },
+  {
+   "name": "garden",
+   "why": "the garden round the pool under the gallery, and the passage west",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -2,
+      12
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the gallery and the ceiling over the garden"
+    }
+   ]
+  }
+ ]
+}

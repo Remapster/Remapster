@@ -1,0 +1,235 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "gallery",
+   "why": "the upper storey: the gallery round the court at 16 yalms, its corner chambers, the platform round the tower and the bridge to it, the bridge and the room east; the garden shows in the middle",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      14,
+      30
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 19,
+     "box": [
+      200,
+      200,
+      252,
+      300
+     ],
+     "why": "wall tops, column hoods, corner chamber roofs and the bridge roof over the gallery floor at 16 (west of the tower)"
+    },
+    {
+     "op": "cut",
+     "h": 19,
+     "box": [
+      274.5,
+      200,
+      340,
+      300
+     ],
+     "why": "wall tops, column hoods, corner chamber roofs and the bridge roof over the gallery floor at 16 (east of the tower)"
+    },
+    {
+     "op": "cut",
+     "h": 19,
+     "box": [
+      252,
+      200,
+      274.5,
+      237.5
+     ],
+     "why": "wall tops, column hoods, corner chamber roofs and the bridge roof over the gallery floor at 16 (north of the tower)"
+    },
+    {
+     "op": "cut",
+     "h": 19,
+     "box": [
+      252,
+      258.5,
+      274.5,
+      300
+     ],
+     "why": "wall tops, column hoods, corner chamber roofs and the bridge roof over the gallery floor at 16 (south of the tower)"
+    },
+    {
+     "op": "cut",
+     "h": 22,
+     "box": [
+      252,
+      237.5,
+      274.5,
+      258.5
+     ],
+     "why": "the shaft and top of the tower over its platform at 19.5: the platform and the bridge to it from the west gallery stay. Its box and the four others do not overlap, since the lowest cut wins"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246.3,
+      269.2,
+      249.8,
+      272.3
+     ],
+     "h": [
+      14,
+      30
+     ],
+     "why": "doorway behind a closed tower at gallery height: opens on empty air outside and the tower has no door to the gallery"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278.2,
+      223.8,
+      281.8,
+      226.8
+     ],
+     "h": [
+      14,
+      30
+     ],
+     "why": "doorway behind a closed tower at gallery height: opens on empty air outside and the tower has no door to the gallery"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      260.75,
+      244.75,
+      267.25,
+      251.25
+     ],
+     "h": [
+      19,
+      20
+     ],
+     "why": "inside the tower's shaft on the platform: closed walls on all four sides, no door"
+    }
+   ]
+  },
+  {
+   "name": "garden",
+   "why": "the lower storey: the garden with its pool and island, out to the walls under the gallery, and the stairway from its south side down to 99/1",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -17,
+      7
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the gallery floor at 16 and its front wall, the tunnel ceilings, the tower on the island and the palms over the garden at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.8,
+      226.0,
+      262.3,
+      228.0
+     ],
+     "h": [
+      -1.5,
+      7
+     ],
+     "why": "ground that runs on behind the solid garden wall, under the gallery: nobody gets there (north, west of the stream)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.7,
+      226.0,
+      276.1,
+      228.0
+     ],
+     "h": [
+      -1.5,
+      7
+     ],
+     "why": "ground that runs on behind the solid garden wall, under the gallery: nobody gets there (north, east of the stream)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243.0,
+      235.8,
+      244.0,
+      260.2
+     ],
+     "h": [
+      -1.5,
+      7
+     ],
+     "why": "ground that runs on behind the solid garden wall, under the gallery: nobody gets there (west)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      284.0,
+      235.8,
+      285.2,
+      255.8
+     ],
+     "h": [
+      -1.5,
+      7
+     ],
+     "why": "ground that runs on behind the solid garden wall, under the gallery: nobody gets there (east)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250.0,
+      268.0,
+      259.8,
+      270.8
+     ],
+     "h": [
+      -1.5,
+      7
+     ],
+     "why": "ground that runs on behind the solid garden wall, under the gallery: nobody gets there (south)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.8,
+      230.2,
+      246.4,
+      234.2
+     ],
+     "h": [
+      -1.5,
+      7
+     ],
+     "why": "the north-west passage at garden height: the wall closes its mouth, no way in from the garden"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278.0,
+      223.8,
+      281.8,
+      230.3
+     ],
+     "h": [
+      -1.5,
+      7
+     ],
+     "why": "the north-east passage at garden height: the wall closes its mouth, no way in from the garden"
+    }
+   ]
+  }
+ ]
+}

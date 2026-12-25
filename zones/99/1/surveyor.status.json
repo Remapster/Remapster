@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-25",
+   "what": "extract cover passed (halls 0.992, pit 0.996, tunnel 0.984; all floor 0.986); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+    "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+    "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "three-floors",
+   "text": "New against the original (row 1 of the brief): three floors lie over each other in the trap room at I-8. Trim halls shows the room at -0.3 yalm, whole. Trim pit shows a closed chamber at -24 yalm under it. Trim tunnel shows the way at -40 yalm under the pit, which climbs by stairs south to -16 yalm and leaves for map 99/5 at (296, 336). The room is not a bridge, though the brief lists it as pieces P4 and P6 on levels 1 and 2: it is the main floor, and the pit and the tunnel's north end run under it.",
+   "applies_to": {
+    "box": [
+     291,
+     258,
+     300,
+     338
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "pit-ways",
+   "text": "The pit has no opening in its walls: its niches are shallow. The ways are in the floors: trap door _2ra in the room above, at (296, 261.5), and lid _2rd in the pit's floor, at (296, 266), over the north end of the tunnel. That people drop from one to the next is read from these objects, not seen in play. The small hole at (296, 264) in the pit picture is a pillar, cut off.",
+   "applies_to": {
+    "box": [
+     292,
+     259,
+     300,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "tunnel-not-on-game-map",
+   "text": "The game map draws neither the pit nor the tunnel; both are floor in the data that players reach. The tunnel's south end is a cut of the data, so the wall line across it at (296, 336) is no wall. The tunnel crosses no other floor than the trap room.",
+   "applies_to": {
+    "box": [
+     294,
+     264,
+     298,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "objects-only",
+   "text": "Rows 2 to 10 of the brief change no walkable way in the trims. The new things in the hall and the entrance corridor are braziers, torches, banners, ropes, gate parts and small wall pieces (bo1_tower3_h, tr_fire2, hata, tr_nawa, enter, ozt_allow_c_h). ozt_li_top is the top of the small round room at (264, 280), 13 yalm up, cut away. The things gone (co_rob_ro33, co_rob_rt1 to rt3, bo1_tower3) leave plain hall floor. If the original's drawing has a pillar or wall at one of those boxes, compare it with the halls picture.",
+   "applies_to": {
+    "box": [
+     200,
+     240,
+     268,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "hall-passages",
+   "text": "The brief lists seven passages to 99/2 as stairs around (239.5, 278) and (243, 250), inside the great hall. The halls trim shows plain floor there and the game map draws no stairs. They look like upper parts of the hall that belong to map 2, not ways on this map; I did not confirm it.",
+   "applies_to": {
+    "box": [
+     238,
+     248,
+     245,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove no shape the game map draws. The upper parts of the hall's rock pillars are cut; their feet stay in the halls picture.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+    "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+    "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+   },
+   "outputs": {
+    "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28"
+   }
+  }
+ ]
+}
