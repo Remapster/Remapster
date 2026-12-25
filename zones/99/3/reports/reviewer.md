@@ -1,7 +1,9 @@
-# Review r0 of 99/3, Castle Oztroja [S]
+# Review of 99/3, Castle Oztroja [S], after the zone review
 
-No findings. The only change from the original, the two rubble pillars in the hall (H-9), is right in place, size and shape. I judged them from the height map and texture; I did not open the 3D view myself.
+F001 is fixed: both ways past the passages (F-9, H-11) run 32 px, with dashed sides, and fade out. No new findings.
 
 ## Unsure
 
-- **Ends of the two passages** (G-9 west, H-11 south). The floor past the end is 20 px long and has no side walls. E-02 and E-03 ask for walls that go on and fade, and for a way as long as the game map draws it, or 32 px where it draws none. The approved original has the same ends, so I raise no finding. If the editors want it otherwise, it should change on 151/3 too.
+- **The original, 151/3**, still has the short ends without side walls. The two maps now differ there. The editors may want the same change on 151/3.
+- **The end at x 992 in H-11.** The cartographer says the way meets a wall at about x 986 and turns north. My data stops at x 1024, so I could not check that. 32 px is enough for E-02 either way.
+- **Dashed sides.** They rest on the cartographer's word that rock lies over both ways. The game map draws the sides solid for the short piece it shows.
