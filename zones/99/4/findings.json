@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/4",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -80,6 +80,76 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-5",
+   "box": [
+    986,
+    576,
+    998,
+    588
+   ],
+   "ids": [
+    "drop-arrow"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The drop to 99/2 has a small red triangle, not the one-way arrow",
+   "text": "The one-way drop at the north end, down to the passage of 99/2, is marked by a red bar and a triangle about 6 px wide. It is hard to see and is not the sign the style guide has for this. Right: the stencil rm-one-way across the edge at (992, 588), turned to point north, its tail on the corridor and its head on the lower ground (E-09).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-5",
+   "box": [
+    986,
+    576,
+    998,
+    588
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way on past the north drop is a pale stub without walls",
+   "text": "Below the drop the floor in context is only 12 px long, without walls or fade, as on 99/2. Right: at least 32 px north from y 588 with its sides going on and fading (E-02). It is the corridor that 99/2 draws at (992, 766).",
+   "status": "open"
   }
  ]
 }
