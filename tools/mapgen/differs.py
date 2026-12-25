@@ -254,9 +254,9 @@ def changes(bundle):
     found = []
 
     def add(what, name, i, layer, g):
-        b, out = g.bounds, g.difference(listed)
+        b, out, at = g.bounds, g.difference(listed), g.representative_point()      # not the middle, which may lie between two spots
         found.append({'what': what, 'file': name, 'id': i, 'layer': layer, 'box': [round(v) for v in b],
-                      'cell': grid_ref((b[0] + b[2]) / 2 / PX, (b[1] + b[3]) / 2 / PX),
+                      'cell': grid_ref(at.x / PX, at.y / PX),
                       'places': [n for n, p in enumerate(places, 1) if p.intersects(g)],
                       'beside': None if out.is_empty else [round(v) for v in out.bounds]})
     with tempfile.TemporaryDirectory() as d:
