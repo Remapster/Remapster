@@ -1914,9 +1914,14 @@ def end_at_grid(root, tokens):
         half = tokens['strokes']['grid']['width_px'] / 2 / tokens['units']['px_per_map_unit']      # of that line: up to its far side
         a, b = lo - half, hi + half
         defs.append(etree.fromstring(f'<clipPath xmlns="{NS["svg"]}" id="{V.GRID_CLIP}"><path d="M{a:g},{a:g}H{b:g}V{b:g}H{a:g}Z"/></clipPath>'))
-    for e in out:                                 # a line that is clipped already has a clip of its own (passage.thin_under)
-        own = by_id(defs, e.get('clip-path')[5:-1]) if e.get('clip-path') else e
-        own.set('clip-path', f'url(#{V.GRID_CLIP})')
+    for e in out:
+        if e.get('clip-path'):                    # its own (passage.thin_under): a group round it, as librsvg 2.58 and 2.62 ignore the clip of a clip
+            g = etree.Element(f'{SVG}g')
+            g.tail, e.tail = e.tail, None
+            e.getparent().replace(e, g)
+            g.append(e)
+            e = g
+        e.set('clip-path', f'url(#{V.GRID_CLIP})')
     return len(out)
 
 
