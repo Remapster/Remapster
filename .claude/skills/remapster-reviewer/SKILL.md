@@ -30,6 +30,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `gone.md`, with `gone.webp` and `gone-close.webp`, where `origin/master` has an earlier generated map of this one: what that map had and this one has nothing near, the largest first.
   For your information only: it needs no answer for each. The old map may be wrong, so check a spot against the game map before you raise it.
 - `guides/<role>/`: the role guide of each role, how it is told to work. Read it when you need to know what a role can do about a fault.
+- `changed.svg`, when there: shapes that somebody changed on master in the finished map, in px and with their ids. Your message says what to check about them.
 - `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.

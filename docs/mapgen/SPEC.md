@@ -1816,7 +1816,7 @@ git itself does not know of an edit in these files until mg has run once. Three 
 - the cartographer too, when no ground and no exit differs;
 - the decorator too, when no object differs either and the map has no exit.
 
-A zone without zone lines, as the Dynamis ones, has nowhere for the flood of the walkable floor to start. An alternate then takes the original's (`reach.build`).
+A zone without zone lines, as the Dynamis ones, has nowhere for the flood of the walkable floor to start. An alternate then takes the original's, its doors and zone lines alike (`reach.build`). When the original has zone lines alone, the flood starts at the zone's own exits instead (`exits.json`), on the largest connected floor there: on 41/0 rocks shut off every zone line, and the flood reached the ends behind them and not the field. What lies behind such rocks then counts as reached by no path.
 
 **What differs** (`differs.py`). Setup compares points of the two zones, 1 yalm apart, near the floor people walk on. A place is where one has ground, an object or an exit that the other has not within 2 yalms. Ground also differs where something solid closes it on one map alone, whatever it looks like: the rocks that shut a valley on 104/0 are drawn as plants, and the first run of 82/0 had to find that way itself. Object names would not do: the two zones build the same cliff from other meshes. The brief lists the places for every role, with the rule to change only those and the exits. Plants are only counted. What stands past an exit is not compared, as the walked floor ends there: on 82/0 the list lacked 12 posts on the way to La Vaule, and the decorator found them.
 
@@ -1883,6 +1883,43 @@ A veil over the [U] maps, when it is built, should take the token `paper` like e
 **The addon** gets the changed colours with its files (section 41) and no paper: `compose-addon` leaves the layer `texture` out. How it could show the paper is a task of its own.
 
 **Finished maps** get both with `mg compose <map>` and `mg picture <map>`. `ximap` calls a map out of date when its zone has another theme now, or when `paper.py` or the tokens changed. It does not notice a new sheet: after `tools/style/paper.py`, run `mg picture` for every finished map.
+
+## 48. Regeneration tickets: `rendered.py`, `mapqueue.py`, `ticket.py`, `startnext.py`, `compare.py`
+
+Added 2026-12-24. When something that a finished map is composed from changes on master, a GitHub issue says so: the map's **regeneration ticket** (Akaden's term). A coordinator takes the oldest ones with `mg q next N`. Nothing starts a run by itself, and no ticket blocks a run or a merge.
+
+**Which files count** is in `rendered.py` and nowhere else; `test_rendered.py` compares the list with what compose opens. In a map's folder: `drawing.svg`, `decor.svg`, `labels.json`, `title.json`, `compass.json`, `heightmap.L*`, `map.svg`, `alternate.patch`, `frame.json`, `ornaments.json`, `settings.json`. The editors' feedback, `<role>.feedback.json`, counts too, for a finished map: a remark that is new, gone or says something else. Who wrote it and when does not count, and what a run records about feedback is in other files. Pictures, findings, status files, histories, reports and `mapgen-artifacts/` do not count. Files that several maps share are looked into:
+
+| file | who gets a ticket |
+|---|---|
+| `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, Remapster number or level. Types, marks and pictures change no finished map |
+| `zones/world.json` | the finished maps of the zones whose `theme` changed |
+| an original's `drawing.svg`, `decor.svg`, `labels.json`, feedback | also its finished alternates (section 46) |
+| `assets/`, the code | nobody. A new look for all maps is a decision of its own |
+
+**The workflow** `.github/workflows/mapgen-queue.yml` runs `python3 -m tools.mapgen.mapqueue` on each push to master that touches `zones/`, one run at a time. It needs nothing but Python and `gh`. It goes over the merges and commits of the push one by one and opens a ticket for each map, or comments on the open one. A push that changes a file and changes it back opens nothing. With no usable `before` (a first push, a rewritten branch) it looks at the last commit alone. A map that is gone gets no ticket; an open one gets a comment. Running it again says nothing twice. `--before SHA --after SHA --dry-run` shows what it would do.
+
+**What mapgen has just generated opens no ticket.** A map is left out when its change came in through a pull request with the label `mapgen-pr` that also changed its `renders/map.webp`. Both are needed: the label alone would hide a map that was forgotten, the picture alone a map somebody drew by hand. Two things still get a ticket: a remark added after the picture was made, one "for next time", and what touched the map on master while its run was at work, since the merge closes the ticket that said so. The label is read when the merge lands, so it has to be there before (`mg q tag <pull request>`). A pull request that composes many maps again needs it as much as a run's.
+
+**The ticket** has the label `mapgen-queue` and a hidden marker with the map, by which it is found, so its title is free. A second marker has the commits and files, for the run. The labels are made when they are missing.
+
+**Alternates.** Which maps they are is in one place, the marks `alternate_of` in the zone.json files at the pushed commit; `mg alternates` reads the same list. The ticket of an alternate names the original's change and links the original's ticket. The original's is opened first, so it has the lower number, but the alternate does not wait for it (Akaden): its run takes what is on master when it starts. When the original's own run is merged later and changes its drawing again, the alternate is told again, in its open ticket or in a new one.
+
+**Claims.** All of us use one GitHub account, so an assignee says nothing. A claim is a comment with `bot` and `editor` of `local.settings.json`; of two at the same moment the lower comment number holds, and the other one is taken back. A claim that lost stays void. `mg q release` gives a ticket back. What was claimed on this computer is in `<work root>/queue/<zone>-<id>.json`.
+
+**`mg q next N`** claims the N oldest free tickets, whatever others claim meanwhile, and says so when there are fewer. Each map gets a checkout beside this one, `../mapgen-<zone>-<id>-<n>`, on the branch `mapgen/<zone>-<id>-<n>` from `origin/master`, with this checkout's settings and work root. There `mg wait` runs it, so `maxAgents` and the heavy lock hold as for any run. The command stays until the runs end. When a run cannot start, before any session, its ticket is given back, its checkout is removed, and the command says why. A run that stops later keeps its ticket.
+
+**Changes by hand stay** (Akaden). A run starts from the files on master and with the earliest role that has something to do with the change. So far a changed `drawing.svg` brought the decorator back, a changed `decor.svg` or `labels.json` only compose, and a change in `map.svg` itself was lost with the next compose, unless it was in a group `.art` or a layer of its own. In a ticket's run (`ticket.begin`):
+
+- The first step is the role whose file changed, then the roles after it, compose and the review. What no role makes, such as `title.json`, needs compose and the review.
+- Each role's message, in every round, names the files and shapes that changed on master and says that they stay. The reviewer's says so too: a wanted change is no finding, a lost one is.
+- A shape changed in `map.svg` alone counts when the commit altered it and compose, run on the files as they are, would not draw it so. What a new look changed is thereby left out. The sandbox gets these shapes as `changed.svg`, in px, and the role takes them over into its own file.
+- The title and the compass in `map.svg` are the exception: compose places them by `title.json` and `compass.json`, where `by_hand` keeps a change. The run warns.
+- An alternate whose original changed gets the change first, by `mg patch <map> --update` (section 46): `mg q next` runs it in the map's checkout, prints its list and commits. When both maps changed a piece, the run waits: the command names the pieces and the checkout, the ticket stays claimed, and `mg wait` there goes on after the decision. Changes that cannot be merged give the ticket back. The run then starts with the decorator. For a ticket claimed with `mg q claim`, run the update yourself; the run warns when the change is not in.
+
+The roles do this work, not a program: the message and the review are what holds it. The run has the changes that the ticket named when it was claimed. What lands on master later is a new comment on the ticket.
+
+**The pull request** has the usual text (section 21), then `Closes #N`, and the comparison picture: the map's picture on master above, "Before", the new one below, "After", at one scale. A map without an earlier picture shows the new one alone. The hand-drawn maps are never in it. The picture is not in master's files: one commit of the branch adds `renders/compare.webp` and the next one takes it out, and the text links to the first. Merge with a merge commit, as always here: a squash would drop that commit, and with the branch gone the link would break in time. `renders/map.webp` is made as before.
 
 ## Review responses
 

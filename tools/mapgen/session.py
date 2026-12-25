@@ -488,6 +488,12 @@ def _prior(e):
     return out
 
 
+def _ticket(bundle, role):
+    """What changed on master, in a run for a regeneration ticket: in every round, since later findings may touch it."""
+    from . import ticket
+    return ticket.lines(bundle, role)
+
+
 def _needed(e):
     """The line on the cells this review has to look at."""
     need = e.get('cells_needed')
@@ -616,6 +622,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
             *_cut(e),
             *_guide(e),
             *_prior(e),
+            *_ticket(bundle, role),
             *_told(bundle),
             *([e['feedback']] if e.get('part', 1) > 1 else _failed(e)),
             f'Roles that reran: {_list(reran)}{_composed(e)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
@@ -635,7 +642,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
                      + (', '.join(e['changed_inputs']) + (' (old copies in previous/)' if e.get('previous') or
                                                           e.get('edits') else '') if e.get('changed_inputs')
                         else 'none') + '.')
-    lines += _guide(e) + _prior(e)
+    lines += _guide(e) + _prior(e) + _ticket(bundle, role)
     found = e.get('findings') or []
     lines.append('Open findings for you, verbatim: ' + ('none.' if not found else ''))
     first = ('id', 'role', 'cell', 'box', 'ids', 'severity', 'category', 'status', 'loop', 'raised', 'title', 'text')
