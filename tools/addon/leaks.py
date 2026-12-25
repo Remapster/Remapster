@@ -17,6 +17,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ElementTree
 import zipfile
+import zlib
 
 import zstandard
 
@@ -38,6 +39,7 @@ KINDS = [
     (r'FOLDER/maps/paper-[a-z]+\.jpg\.zst', 'paper'),
     (r'FOLDER/data/(GUIDE\.md|[a-z]+\.toml|layouts/default\.toml|skins/paper/skin\.toml|skins/paper/fonts/[\w-]+\.txt)', 'committed'),
     (r'FOLDER/data/skins/paper/icons/[\w-]+\.svg', 'committed svg'),
+    (r'FOLDER/data/skins/paper/icons/[\w-]+\.png', 'committed png'),
     (r'FOLDER/data/skins/paper/fonts/[\w\[\]-]+\.ttf', 'committed font'),
 ]
 KINDS = [(re.compile(p.replace('FOLDER', f'(?:{WINDOWER}|{ASHITA})')), kind) for p, kind in KINDS]
@@ -51,6 +53,8 @@ PLACES = [r'/home/', r'/Users/', r'[a-z]:[\\/]+users[\\/]', r'/root/', r'/wksp/'
 # The same for every file: Python writes none if it is not told.
 ATTRIBUTES = 0o644 << 16
 LARGEST = 64 << 20
+# The side of a marker, in pixels: as in raster/src/marker.rs.
+MARKER, MARKER_FILE = 96, 64 << 10
 # In a drawing or a list: what leads out of it, and what can hold a picture, also when it is broken into lines.
 LEADS_OUT = re.compile(r'data:|base64|@import|://|url\(\s*(?!["\']?#)|[A-Za-z0-9+/]{100,}|([A-Za-z0-9+/]{40,}[\s"\',]+){3}', re.I)
 
@@ -127,6 +131,27 @@ def check_svg(data):
                 raise Stop(f'leads somewhere else: {value[:60]}')
 
 
+def check_png(data):
+    """A picture of a marker: small, and with nothing in the file but its pixels."""
+    if data[:8] != b'\x89PNG\r\n\x1a\n':
+        raise Stop('is no PNG')
+    at, parts = 8, []
+    while at < len(data):
+        length, part = struct.unpack_from('>I4s', data, at)
+        parts.append((part, data[at + 8:at + 8 + length]))
+        at += 12 + length
+    if at != len(data) or parts[0][0] != b'IHDR' or parts[-1] != (b'IEND', b'') or {part for part, _ in parts} - {b'IHDR', b'PLTE', b'tRNS', b'IDAT', b'IEND'}:
+        raise Stop('has more in it than a picture')
+    width, height, depth, colours, *rest = struct.unpack_from('>IIBBBBB', data, 16)
+    if len(data) > MARKER_FILE or max(width, height) > MARKER:
+        raise Stop(f'is larger than {MARKER} pixels or {MARKER_FILE >> 10} KB, so it is no marker')
+    reader = zlib.decompressobj()
+    row = (width * depth * {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[colours] + 7) // 8 + 1
+    pixels = reader.decompress(b''.join(d for part, d in parts if part == b'IDAT'), height * row + 1)
+    if len(parts[0][1]) != 13 or any(rest) or len(pixels) != height * row or not reader.eof or reader.unused_data:
+        raise Stop('has more in it than its pixels, or less')
+
+
 def check_dll(data, version):
     """The headers, too: what the linker writes about the build."""
     if data[:2] != b'MZ':
@@ -200,9 +225,11 @@ def check(path, version, known, find, sheets):
                     if data != sheets.get(name.split('/')[-1].removesuffix('.zst')):
                         raise Stop('is not the paper that the commit makes')
                     continue
-                if any(data.startswith(p) for p in PICTURES):
+                if kind == 'committed png':
+                    check_png(data)
+                elif any(data.startswith(p) for p in PICTURES):
                     raise Stop('is a picture')
-                if kind != 'dll' and 'font' not in kind:
+                if kind not in ('dll', 'committed png') and 'font' not in kind:
                     data.decode('utf-8')
                 look('it', data, name.split('/')[-2:-1] != ['licences'])
                 if kind == 'json' or kind.endswith('svg'):
@@ -218,7 +245,7 @@ def check(path, version, known, find, sheets):
                     check_svg(data)
                 if kind == 'dll':
                     check_dll(data, version)
-            except (Stop, ValueError, zstandard.ZstdError, ElementTree.ParseError) as e:
+            except (Stop, ValueError, KeyError, struct.error, zlib.error, zstandard.ZstdError, ElementTree.ParseError) as e:
                 raise Stop(f'{name}: {e}') from None
     for path in known:
         if path.startswith('data/') and not any(name.endswith('/' + path) for name in seen):

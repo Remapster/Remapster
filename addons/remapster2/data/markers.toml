@@ -2,12 +2,14 @@
 # looks. After a change build the map pack again: tools/addon/README.md.
 #
 # [homepoint_1]              the kind, `marker` in markers.json and exits.json
-# icon = "crystal"           skins/paper/icons/crystal.svg
+# icon = "homepoint-1"       skins/paper/icons/homepoint-1.png, or .svg
+# anchor = [12, 34]          the pixel of the PNG that stands on the place; without it the middle
 # layer = "travel"           the switch that shows and hides it: travel or shops
 # name = "Home Point #1"     what a player reads when the mouse is over it
 #
-# _N at the end of a kind is any number or single letter: [waypoint_N] is waypoint_1, waypoint_2 and so on. In the name, {N}
-# stands for it and {NN} for the same with two digits. A kind that is written out, such as [waypoint_fs], comes first.
+# _N at the end of a kind is any number or single letter: [waypoint_N] is waypoint_1, waypoint_2 and so on. In the icon and the
+# name, {N} stands for it, and in the name {NN} for the same with two digits. A kind that is written out, such as [waypoint_fs],
+# comes first.
 #
 # A few old markers have the kind of something else. Such an entry has a name of its own and says which ones it means:
 # marker = "eschan_portal_N", zones = [291].
@@ -17,380 +19,427 @@
 # ---- travel: what takes you somewhere
 
 [homepoint]
-icon = "crystal"
+icon = "homepoint"
+anchor = [12, 34]
 layer = "travel"
 name = "Home Point #1"
 
 [homepoint_N]
-icon = "crystal"
+icon = "homepoint-{N}"
+anchor = [12, 34]
 layer = "travel"
 name = "Home Point #{N}"
 
 [survival_guide]
-icon = "book"
+icon = "survival-guide"
+anchor = [20, 19]
 layer = "travel"
 name = "Survival Guide"
 
 [waypoint_N]
-icon = "signpost"
+icon = "waypoint-{N}"
+anchor = [17, 31]
 layer = "travel"
 name = "Waypoint #{N}"
 
+[waypoint_5]                # its picture has a row less at the top than the others
+icon = "waypoint-5"
+anchor = [17, 30]
+layer = "travel"
+name = "Waypoint #5"
+
 [waypoint_fs]
-icon = "signpost"
+icon = "waypoint-frontier"
+anchor = [17, 31]
 layer = "travel"
 name = "Waypoint - Frontier Station"
 
 [protowaypoint]
-icon = "signpost"
+icon = "waypoint"
+anchor = [17, 25]
 layer = "travel"
 name = "Proto-Waypoint"
 
 [geomagnetic_fount]         # where a Proto-Waypoint can send you, one way
-icon = "fount"
+icon = "geomagnetic-fount"
+anchor = [17, 22]
 layer = "travel"
 name = "Geomagnetic Fount"
 
 [outpost]
-icon = "flag"
+icon = "outpost"
+anchor = [22, 22]
 layer = "travel"
 name = "Outpost"
 
 [residential]
-icon = "house"
+icon = "residential"
 layer = "travel"
 name = "Mog House"
 
 [chocobostables]
-icon = "feather"
+icon = "chocobo-stables"
 layer = "travel"
 name = "Chocobo Stables"
 
 [chocobonpc]
-icon = "feather"
+icon = "chocobo-stables"
 layer = "travel"
 name = "Chocobo Porter"
 
 [airship]
-icon = "airship"
+icon = "airship-dock"
 layer = "travel"
 name = "Airship Dock"
 
 [ferry]
-icon = "boat"
+icon = "ferry"
 layer = "travel"
 name = "Ferry Dock"
 
 [watercraft]
-icon = "boat"
+icon = "watercraft"
+anchor = [18, 17]
 layer = "travel"
 name = "Watercraft"
 
 [climbing]
-icon = "ladder"
+icon = "climbing"
+anchor = [13, 19]
 layer = "travel"
 name = "Scalable Area"
 
 [telepoint]
-icon = "crystals"
+icon = "telepoint"
+anchor = [18, 36]
 layer = "travel"
 name = "Telepoint"
 
 [promyvion]
-icon = "crystals"
+icon = "promyvion"
+anchor = [18, 20]
 layer = "travel"
 name = "Shattered Telepoint"
 
 [maw_abyssea_left]
-icon = "maw"
+icon = "maw-abyssea-left"
+anchor = [16, 41]
 layer = "travel"
 name = "Cavernous Maw"
 
 [maw_abyssea_right]
-icon = "maw"
+icon = "maw-abyssea-right"
+anchor = [17, 41]
 layer = "travel"
 name = "Cavernous Maw"
 
 [maw_past_left]
-icon = "maw"
+icon = "maw-past-left"
+anchor = [17, 40]
 layer = "travel"
 name = "Cavernous Maw"
 
 [maw_past_right]
-icon = "maw"
+icon = "maw-past-right"
+anchor = [16, 40]
 layer = "travel"
 name = "Cavernous Maw"
 
 [maw_present_left]
-icon = "maw"
+icon = "maw-present-left"
+anchor = [15, 31]
 layer = "travel"
 name = "Cavernous Maw"
 
 [maw_present_right]
-icon = "maw"
+icon = "maw-present-right"
+anchor = [19, 31]
 layer = "travel"
 name = "Cavernous Maw"
 
 [swirling_vortex]
-icon = "vortex"
+icon = "swirling-vortex"
+anchor = [12, 24]
 layer = "travel"
 name = "Swirling Vortex"
 
 [undulating_confluence]
-icon = "vortex"
+icon = "undulating-confluence"
+anchor = [17, 17]
 layer = "travel"
 name = "Undulating Confluence"
 
 [dimensional_portal]
 marker = "undulating_confluence"
 zones = [102, 108, 117, 291]
-icon = "vortex"
+icon = "undulating-confluence"
+anchor = [17, 17]
 layer = "travel"
 name = "Dimensional Portal"
 
 [verdical_conflux]
-icon = "arch"
+icon = "veridical-conflux"
+anchor = [12, 32]
 layer = "travel"
 name = "Veridical Conflux"
 
 [verdical_conflux_N]
-icon = "arch"
+icon = "veridical-conflux-{N}"
+anchor = [12, 32]
 layer = "travel"
 name = "Veridical Conflux #{NN}"
 
 [eschan_portal_N]
-icon = "arch"
+icon = "eschan-portal-{N}"
+anchor = [14, 23]
 layer = "travel"
 name = "Eschan Portal #{N}"
 
 [ethereal_ingress]
 marker = "eschan_portal"
 zones = [292]
-icon = "arch"
+icon = "eschan-portal"
+anchor = [14, 21]
 layer = "travel"
 name = "Ethereal Ingress"
 
 [ethereal_ingress_N]
 marker = "eschan_portal_N"
 zones = [291]
-icon = "arch"
+icon = "eschan-portal-{N}"
+anchor = [14, 23]
 layer = "travel"
 name = "Ethereal Ingress #{N}"
 
 [teleporter]
-icon = "arch"
+icon = "teleporter"
+anchor = [17, 15]
 layer = "travel"
 name = "Teleporter"
 
 [teleporter_N]
-icon = "arch"
+icon = "teleporter-{N}"
+anchor = [17, 21]
 layer = "travel"
 name = "Teleporter {N}"
 
 [translocator]
-icon = "arch"
+icon = "eschan-portal"
+anchor = [14, 21]
 layer = "travel"
 name = "Translocator"
 
 [pincerstone]
-icon = "arch"
+icon = "pincerstone"
+anchor = [13, 25]
 layer = "travel"
 name = "Pincerstone"
 
 # In Promyvion the way up opens where one of these is destroyed.
 [memory_receptacle]
-icon = "arch"
+icon = "memory-receptacle"
+anchor = [14, 13]
 layer = "travel"
 name = "Memory Receptacle"
 
 [next_floor]
 marker = "memory_receptacle"
 zones = [38]
-icon = "arch"
+icon = "memory-receptacle"
+anchor = [14, 13]
 layer = "travel"
 name = "Travel to next floor"
 
 [promyvion_exit]
-icon = "arch"
+icon = "promyvion-exit"
+anchor = [17, 15]
 layer = "travel"
 name = "Return to previous floor"
 
 # Ways into a battle or an event.
 [assault_seal]
-icon = "swords"
+icon = "assault-seal"
+anchor = [18, 29]
 layer = "travel"
 name = "Runic Seal"
 
 [ambuscade]
-icon = "swords"
+icon = "ambuscade"
+anchor = [19, 28]
 layer = "travel"
 name = "Ambuscade Tome"
 
 [bcnm]
-icon = "swords"
+icon = "bcnm"
+anchor = [16, 16]
 layer = "travel"
 name = "Burning Circle"
 
 [protocrystal]
-icon = "crystals"
+icon = "homepoint"
+anchor = [12, 34]
 layer = "travel"
 name = "Protocrystal"
 
 [dynamis_hieroglyphics]
-icon = "hourglass"
+icon = "dynamis-hieroglyphics"
+anchor = [15, 18]
 layer = "travel"
 name = "Hieroglyphics"
 
 [dynamis_trail_markings]
 marker = "dynamis_hieroglyphics"
 zones = [111, 112, 230, 234, 239, 243]
-icon = "hourglass"
+icon = "dynamis-hieroglyphics"
+anchor = [15, 18]
 layer = "travel"
 name = "Trail Markings"
 
 [dynamis_d_hourglass]
-icon = "hourglass"
+icon = "dynamis-hourglass"
+anchor = [12, 19]
 layer = "travel"
 name = "Enigmatic Footprints"
 
 [dynamis_threshold]
-icon = "hourglass"
+icon = "dynamis-threshold"
+anchor = [20, 20]
 layer = "travel"
 name = "Somnial Threshold"
 
 # ---- shops, and with them the auction house, the guilds and the coalitions of Adoulin
 
 [auctionhouse]
-icon = "gavel"
+icon = "auctionhouse"
 layer = "shops"
 name = "Auction House"
 
 [itemshop]
-icon = "bag"
+icon = "itemshop"
 layer = "shops"
 name = "Item Shop"
 
 [weaponshop]
-icon = "sword"
+icon = "weaponshop"
 layer = "shops"
 name = "Weapon Shop"
 
 [armorshop]
-icon = "shield"
+icon = "armorshop"
 layer = "shops"
 name = "Armor Shop"
 
 [garmentsshop]
-icon = "shirt"
+icon = "garmentsshop"
 layer = "shops"
 name = "Garments Shop"
 
 [hatter]
-icon = "shirt"
+icon = "hatter"
 layer = "shops"
 name = "Hatter"
 
 [jewelryshop]
-icon = "gem"
+icon = "jewelryshop"
 layer = "shops"
 name = "Jeweler"
 
 [magicshop]
-icon = "scroll"
+icon = "magicshop"
 layer = "shops"
 name = "Magic Shop"
 
 [medicine]
-icon = "potion"
+icon = "medicine"
 layer = "shops"
 name = "Medicine Shop"
 
 [musicshop]
-icon = "note"
+icon = "musicshop"
 layer = "shops"
 name = "Music Shop"
 
 [restaurant]
-icon = "loaf"
+icon = "restaurant"
 layer = "shops"
 name = "Restaurant"
 
 [furniture]
-icon = "saw"
+icon = "furniture"
 layer = "shops"
 name = "Furniture Shop"
 
 [alchemist]
-icon = "potion"
+icon = "alchemist"
 layer = "shops"
 name = "Alchemists' Guild"
 
 [blacksmith]
-icon = "anvil"
+icon = "blacksmith"
 layer = "shops"
 name = "Blacksmiths' Guild"
 
 [boneworker]
-icon = "bone"
+icon = "boneworker"
 layer = "shops"
 name = "Boneworkers' Guild"
 
 [carpenter]
-icon = "saw"
+icon = "carpenter"
 layer = "shops"
 name = "Carpenters' Guild"
 
 [culinarian]
-icon = "loaf"
+icon = "culinarian"
 layer = "shops"
 name = "Culinarians' Guild"
 
 [fisherman]
-icon = "fish"
+icon = "fisherman"
 layer = "shops"
 name = "Fishermen's Guild"
 
 [goldsmith]
-icon = "gem"
+icon = "goldsmith"
 layer = "shops"
 name = "Goldsmiths' Guild"
 
 [tanner]
-icon = "hide"
+icon = "tanner"
 layer = "shops"
 name = "Leatherworkers' Guild"
 
 [weaver]
-icon = "spool"
+icon = "weaver"
 layer = "shops"
 name = "Weavers' Guild"
 
 [coalition_couriers]
-icon = "medal"
+icon = "coalition-couriers"
 layer = "shops"
 name = "Couriers' Coalition"
 
 [coalition_inventors]
-icon = "medal"
+icon = "coalition-inventors"
 layer = "shops"
 name = "Inventors' Coalition"
 
 [coalition_mummers]
-icon = "medal"
+icon = "coalition-mummers"
 layer = "shops"
 name = "Mummers' Coalition"
 
 [coalition_peacekeepers]
-icon = "medal"
+icon = "coalition-peacekeepers"
 layer = "shops"
 name = "Peacekeepers' Coalition"
 
 [coalition_pioneers]
-icon = "medal"
+icon = "coalition-pioneers"
 layer = "shops"
 name = "Pioneers' Coalition"
 
 [coalition_scouts]
-icon = "medal"
+icon = "coalition-scouts"
 layer = "shops"
 name = "Scouts' Coalition"

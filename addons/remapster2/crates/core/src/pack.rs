@@ -83,6 +83,13 @@ pub struct Kind {
     pub layer: MarkerLayer,
     /// What the tooltip says.
     pub name: String,
+    /// The point of its picture that stands on its place, from the left and from the top, as a share of its size.
+    #[serde(default = "middle")]
+    pub anchor: [f32; 2],
+}
+
+fn middle() -> [f32; 2] {
+    [0.5; 2]
 }
 
 /// The switch that shows and hides a marker, one of the first two of `state::Layer`.

@@ -427,13 +427,13 @@ fn markers_show_on_the_full_map_and_say_what_they_are() {
         all
     };
     let names = |p: &Player| marks(p).into_iter().map(|m| m.0).collect::<Vec<_>>();
-    assert_eq!(names(&p), ["exit", "home", "bed"]);
+    assert_eq!(names(&p), ["home", "exit", "bed"]);
     let quiet = p.g.list.vertices.len();
-    p.now.mouse = Some(marks(&p)[1].1);
+    p.now.mouse = Some(marks(&p)[0].1);
     p.frames(1);
     assert!(p.g.list.vertices.len() > quiet + 6, "it is brighter and has a tooltip");
     p.now.mouse = None;
-    for (layer, left) in [(Layer::Shops, &["exit", "home"][..]), (Layer::Travel, &[]), (Layer::Shops, &["bed"])] {
+    for (layer, left) in [(Layer::Shops, &["home", "exit"][..]), (Layer::Travel, &[]), (Layer::Shops, &["bed"])] {
         p.g.core.act(Action::ToggleLayer(ViewKind::Full, layer));
         p.frames(1);
         assert_eq!(names(&p), left);

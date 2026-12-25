@@ -18,6 +18,7 @@ use std::{
 
 mod art;
 mod files;
+mod marker;
 mod pack;
 mod paper;
 mod svg;
@@ -184,7 +185,7 @@ impl Worker {
     fn drawn(&mut self, (done, missing): (Done, Vec<String>)) -> Done {
         for name in missing {
             if self.missing.insert(name.clone()) {
-                self.out.push_back(Done::Say(format!("The skin needs a picture {name}.svg in its folder icons.")));
+                self.out.push_back(Done::Say(format!("The skin needs a picture {name} in its folder icons.")));
             }
         }
         done

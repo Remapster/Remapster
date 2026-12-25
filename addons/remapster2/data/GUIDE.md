@@ -14,7 +14,7 @@ The files are in the folder `data` of the addon, where this guide is too:
 | in it | |
 |---|---|
 | `skins/paper/skin.toml` | the colours, sizes and words. Each line says what it is for |
-| `skins/paper/icons` | the pictures, one SVG file each |
+| `skins/paper/icons` | the pictures: an SVG file each, and a PNG for each marker on the map |
 | `skins/paper/fonts` | the fonts |
 | `layouts/default.toml` | what is on the screen, and where |
 
@@ -70,6 +70,25 @@ For pictures of your own:
 - Turn text into paths. Blur, filters and photos do not work; colour gradients do.
 - `class="fill-ink"` fills a shape with the colour `ink` of the skin, and `class="stroke-gold"` draws its line in `gold`. A picture with colours of its own works too, but then it does not change with the skin.
 - If you delete a picture, the one of `paper` is used.
+
+### The markers on the map
+
+The home points, shops and all other markers are PNG files, such as `homepoint-1.png` and `itemshop.png`. `markers.toml` says which marker has which picture. It is there to look things up: a change in it does nothing in the game.
+
+Two ways to replace one:
+
+- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours, and never larger than it is. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
+
+  | you want at 1080 lines | draw | at 4K it has |
+  |---|---|---|
+  | up to 24 pixels | just that size | the same number of pixels, so it looks half as large |
+  | 25 to 48 pixels | twice that size | twice as many, so it looks the same |
+
+- **An SVG with the same name**, such as `homepoint-1.svg`. It counts before the PNG and is drawn as large as `markers` below `[sizes]` and `icons` below `[names]` say.
+
+The same point of your picture stands on the place as of the one before: the foot of the crystal for a home point, the middle for a shop. All other pictures have to be SVG files.
+
+A skin from before there were such pictures still works. It has those of `paper`, and what it had for the markers, such as `crystal.svg`, is not used any more.
 
 ## 4. Move something
 

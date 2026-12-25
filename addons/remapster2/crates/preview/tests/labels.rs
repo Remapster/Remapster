@@ -6,7 +6,7 @@
 //! ```
 use rm_core::{
     draw::{Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
-    labels::Labels,
+    labels::{Labels, PICTURES_MEET},
     pack::{Exit, Index, Label, Leader, Line, MapData, UNITS},
     skin::Skin,
     view::View,
@@ -152,7 +152,7 @@ fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[Place]
     // Where the letters and the plates are on the sheet. The glow may go beyond what a name covers, and lines go anywhere.
     let solid: Vec<_> = (request.items.iter().zip(places))
         .filter(|(art, p)| match art {
-            Art::Icon { name, .. } => name != "label-line",
+            Art::Icon { name, .. } | Art::Marker { name, .. } => name != "label-line",
             Art::Text { style, .. } => !style.contains("stroke-paper") && p.w > 0,
         })
         .map(|(_, p)| (share(p), [p.w as f32 / sheet.w as f32, p.h as f32 / sheet.h as f32]))
@@ -170,7 +170,10 @@ fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[Place]
             for (i, (a, ra)) in shown.iter().enumerate() {
                 for (b, rb) in &shown[i + 1..] {
                     let both = ra.and(*rb);
-                    assert!(both.w <= 0.0 || both.h <= 0.0, "{a} and {b} at zoom {zoom}: {ra:?} {rb:?}");
+                    let icons = labels.is_icon(*a) && labels.is_icon(*b);
+                    let most = if icons { [ra.w, ra.h, rb.w, rb.h].into_iter().fold(99.0, f32::min) } else { 0.0 };
+                    let most = most * PICTURES_MEET + if icons { 1.0 } else { 0.0 }; // by rounding
+                    assert!(both.w <= most || both.h <= most, "{a} and {b} at zoom {zoom}: {ra:?} {rb:?}");
                 }
             }
             assert_eq!(labels.on_arrows(&view), 0, "zoom {zoom}: a name lies on its own arrow");

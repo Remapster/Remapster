@@ -2,6 +2,7 @@
 that stay out."""
 import os
 import re
+import struct
 import tomllib
 from collections import Counter
 
@@ -33,6 +34,7 @@ class Kinds:
 
     def __init__(self, repo):
         self.shown = {}                 # {kind in the pack: its icon, layer and name}
+        self.repo = repo
         self.left = Counter()           # {(kind, why it is left out): how many}
         with open(os.path.join(repo, TABLE), 'rb') as fh:
             try:
@@ -40,14 +42,31 @@ class Kinds:
             except tomllib.TOMLDecodeError as e:
                 raise Stop(f'{TABLE}: {e}')
         for key, e in self.table.items():
-            if not isinstance(e, dict) or set(e) - {'marker', 'zones'} != {'icon', 'layer', 'name'} or ('marker' in e) != ('zones' in e):
+            if not isinstance(e, dict) or set(e) - {'marker', 'zones', 'anchor'} != {'icon', 'layer', 'name'} or ('marker' in e) != ('zones' in e):
                 raise Stop(f'{TABLE}: [{key}] needs icon, layer and name, and marker and zones both or not at all')
             if e['layer'] not in LAYERS:
                 raise Stop(f'{TABLE}: [{key}] has the layer {e["layer"]}, not {" or ".join(LAYERS)}')
-            if not os.path.exists(os.path.join(repo, ICONS, f'{e["icon"]}.svg')):
-                raise Stop(f'{TABLE}: [{key}] has the icon {e["icon"]}, and there is no {ICONS}/{e["icon"]}.svg')
+            if '{N}' not in e['icon']:          # else it is looked for when one with a number comes
+                self.look(key, e, e['icon'])
             if key in LEFT_OUT:
                 raise Stop(f'{TABLE}: [{key}] is also in the list of kinds that stay out')
+
+    def look(self, key, entry, icon):
+        """How the pack has a picture: its name, and the point of it that is on the place as a share of its size."""
+        path = os.path.join(self.repo, ICONS, icon)
+        if not os.path.exists(f'{path}.png'):
+            if not os.path.exists(f'{path}.svg'):
+                raise Stop(f'{TABLE}: [{key}] has the icon {icon}, and there is no {ICONS}/{icon}.svg or .png')
+            if 'anchor' in entry:
+                raise Stop(f'{TABLE}: [{key}] has an anchor, which is in the pixels of a PNG, and {icon} is an SVG')
+        if 'anchor' not in entry:
+            return {'icon': icon}
+        with open(f'{path}.png', 'rb') as fh:
+            size = struct.unpack('>II', fh.read(24)[16:])
+        anchor = entry['anchor']
+        if not isinstance(anchor, list) or [type(v) for v in anchor] != [int, int] or not all(0 <= v <= s for v, s in zip(anchor, size)):
+            raise Stop(f'{TABLE}: [{key}] has the anchor {anchor}, which is no pixel of {icon}.png, {size[0]} by {size[1]}')
+        return {'icon': icon, 'anchor': [round(v / s, 4) for v, s in zip(anchor, size)]}
 
     def of_marker(self, zone, marker):
         """The kind that a marker of the zone has in the pack, None when the map leaves it out."""
@@ -78,7 +97,7 @@ class Kinds:
         for key in here or [k for k in (kind, family) if k in self.table and 'marker' not in self.table[k]]:
             e = self.table[key]
             name = e['name'].replace('{NN}', n.zfill(2)).replace('{N}', n.upper())
-            return {'icon': e['icon'], 'layer': e['layer'], 'name': name}, re.sub('_N$', f'_{n}', key)
+            return {**self.look(key, e, e['icon'].replace('{N}', n)), 'layer': e['layer'], 'name': name}, re.sub('_N$', f'_{n}', key)
         if WAY.match(kind):
             return None, 'the end of a one-way passage, or a way without a target'
         if kind in LEFT_OUT:

@@ -12,6 +12,7 @@ use crate::{
     pack::{self, Index, MapData},
     paint::{Paint, escaped, quad},
     read::Colour,
+    sheet,
     skin::{NameSizes, Skin, Tint, Word},
     state::{Action, Layer, Layers},
     view::View,
@@ -28,11 +29,17 @@ const GLOW_ON_WALL: f32 = 1.0;
 const FAINTEST: f32 = 0.75;
 /// The rest are pixels on a screen 1080 high. Left free between two names, and between a name and the leader of another. More than the 1 that rounding can take away.
 const GAP: f32 = 3.0;
+/// Two pictures of markers may lie over each other by this share of the smaller side.
+pub const PICTURES_MEET: f32 = 0.25;
 const DOT: f32 = 1.8;
 /// The distance between a place and its name on a map that is drawn much larger, at the least. Only where that would hide the
 /// name behind others it is another one, by the next of these factors. Of the first few, which are all near, the name takes the one
 /// where it lies on a wall the least.
 const NEAR: f32 = 90.0;
+/// How much brighter something is with the mouse on it. The picture of a marker has more colours than the skin's ink and paper, and
+/// they would run into white.
+const LIGHT: f32 = 0.6;
+const LIGHT_ON_PICTURE: f32 = 0.25;
 /// The least between the tip of an exit's arrow and its name.
 const CLEAR: f32 = 5.0;
 /// Half the angle of an arrow's head, in radians.
@@ -109,6 +116,8 @@ struct Item {
     leader: Option<Leader>,
     exit: Option<Exit>,
     icon: usize,
+    /// For the picture of a kind: the point of it that is on the place, see `pack::Kind`.
+    stands: Option<[f32; 2]>,
     /// For an icon: what it is, or where it leads.
     tip: Option<Tip>,
     /// Shows only while this one does. A name always does.
@@ -220,7 +229,7 @@ impl Labels {
         };
 
         // In the order in which they are dealt with: a tie stays with the one that comes first in the file. An exit without a
-        // name comes after those that have one, then a marker of a way to travel; the shops come last.
+        // name comes after those that have one and after the home points, then a marker of a way to travel; the shops come last.
         let exit_of = |id: &str| data.exits.iter().find(|e| e.label.as_deref() == Some(id));
         let mut labels: Vec<_> = data.labels.iter().filter(|l| !l.lines.is_empty()).collect();
         labels.sort_by_key(|l| (Reverse(exit_of(&l.id).is_some()), Reverse(l.priority)));
@@ -233,26 +242,30 @@ impl Labels {
         let bare = data.exits.iter().filter(|e| !labels.iter().any(|l| e.label.as_ref() == Some(&l.id)));
         // Their texts come after all names, as those matter more when the sheet is full.
         let mut tips = Vec::new();
-        for e in bare {
-            let own = e.kind.as_ref().and_then(|k| index.kinds.get(k));
-            let icon = own.map_or(if e.walks() { EXIT_ART } else { PORTAL_ART }, |kind| new.icon(&kind.icon));
-            tips.push((new.items.len(), leads_to(map, index, e, skin)));
-            let exit = Some(exit(index, e));
-            new.items.push(Item { exit, icon, layer: Some(Layer::Travel), ..Item::new([e.x, e.y]) });
-        }
-        let markers = |new: &mut Self, tips: &mut Vec<_>, layer| {
+        // Players look for the home points more than for anything beside them.
+        let is_home = |m: &pack::Marker| m.kind.starts_with("homepoint");
+        let markers = |new: &mut Self, tips: &mut Vec<_>, layer, home| {
             let all = data.markers.iter().filter_map(|m| Some((m, index.kinds.get(&m.kind)?)));
-            for (m, kind) in all.filter(|(_, kind)| Layer::from(kind.layer) == layer) {
+            for (m, kind) in all.filter(|(m, kind)| Layer::from(kind.layer) == layer && is_home(m) == home) {
                 tips.push((new.items.len(), kind.name.clone()));
-                let icon = new.icon(&kind.icon);
-                new.items.push(Item { icon, layer: Some(layer), ..Item::new([m.x, m.y]) });
+                let (icon, stands) = (new.marker(&kind.icon), Some(kind.anchor));
+                new.items.push(Item { icon, stands, layer: Some(layer), ..Item::new([m.x, m.y]) });
             }
         };
-        markers(&mut new, &mut tips, Layer::Travel);
+        markers(&mut new, &mut tips, Layer::Travel, true);
+        for e in bare {
+            let own = e.kind.as_ref().and_then(|k| index.kinds.get(k));
+            let icon = own.map_or(if e.walks() { EXIT_ART } else { PORTAL_ART }, |kind| new.marker(&kind.icon));
+            let stands = own.map(|kind| kind.anchor);
+            tips.push((new.items.len(), leads_to(map, index, e, skin)));
+            let exit = Some(exit(index, e));
+            new.items.push(Item { exit, icon, stands, layer: Some(Layer::Travel), ..Item::new([e.x, e.y]) });
+        }
+        markers(&mut new, &mut tips, Layer::Travel, false);
         for label in &labels[named..] {
             new.label(label, data.leaders.iter().find(|l| l.label == label.id), None);
         }
-        markers(&mut new, &mut tips, Layer::Shops);
+        markers(&mut new, &mut tips, Layer::Shops, false);
         for (item, text) in tips {
             let text = new.picture(Art::Text { text, size: new.look.tip * scale, style: new.tips.clone() });
             new.items[item].tip = Some(Tip { text, covers: Rect::default(), sprites: Vec::new() });
@@ -268,11 +281,8 @@ impl Labels {
         })
     }
 
-    fn icon(&mut self, name: &str) -> usize {
-        self.picture(Art::Icon {
-            name: name.into(),
-            size: (self.look.sizes.icons * self.scale).round().max(1.0) as u32,
-        })
+    fn marker(&mut self, name: &str) -> usize {
+        self.picture(sheet::marker(name, self.look.sizes.icons, self.scale))
     }
 
     /// `exit`: with what the pack has of it.
@@ -455,7 +465,8 @@ impl Labels {
             }
             if mouse.is_some_and(|m| item.lit(view, clip, m)) {
                 // No alpha: its light is added to what is there.
-                item.sprites.iter().for_each(|s| s.draw(list, at, clip, faded(WHITE, 0.6) & 0x00FF_FFFF));
+                let light = if item.stands.is_some() { LIGHT_ON_PICTURE } else { LIGHT };
+                item.sprites.iter().for_each(|s| s.draw(list, at, clip, faded(WHITE, light) & 0x00FF_FFFF));
             }
             if let Some(exit) = &item.exit
                 && area.w > 0.0
@@ -485,7 +496,7 @@ impl Labels {
         let item = self.items.iter().rfind(|i| i.from <= view.pixels_per_unit && i.lit(view, clip, mouse))?;
         let of = |n: usize| match &self.art[n] {
             Art::Text { text, .. } => text.as_str(),
-            Art::Icon { .. } => "",
+            Art::Icon { .. } | Art::Marker { .. } => "",
         };
         let title = match &item.tip {
             Some(tip) => of(tip.text).to_string(),
@@ -509,6 +520,11 @@ impl Labels {
         self.items.iter().filter(on).count()
     }
 
+    /// Whether this is an icon, and not a name.
+    pub fn is_icon(&self, n: usize) -> bool {
+        self.items[n].lines.is_empty()
+    }
+
     /// Those that show at this zoom, by their number, and what they cover: on the screen, or beside it.
     pub fn shown(&self, view: &View) -> impl Iterator<Item = (usize, Rect)> {
         let all = self.items.iter().enumerate().filter(|(_, i)| i.from <= view.pixels_per_unit);
@@ -526,6 +542,7 @@ impl Item {
             away: [0.0; 2],
             reach: Reach::ALL,
             icon: EXIT_ART,
+            stands: None,
             lines: Vec::new(),
             anchor: 0.5,
             turned: 0.0,
@@ -633,7 +650,14 @@ impl Item {
     fn lay_out(&mut self, sheet: &Sheet, scale: f32, look: &Look) -> Option<()> {
         if self.lines.is_empty() {
             let icon = [self.icon, EXIT_ART].into_iter().find(|n| sheet.drawn(*n).is_some())?;
-            self.covers = sheet.drawn(icon)?.around([0.0; 2]);
+            let place = sheet.drawn(icon)?;
+            self.covers = match self.stands.filter(|_| icon == self.icon) {
+                Some(anchor) => {
+                    let [x, y] = sheet::corner(place, anchor);
+                    Rect { x, y, w: place.w as f32, h: place.h as f32 }
+                }
+                None => place.around([0.0; 2]),
+            };
             self.sprites.push(sheet.sprite(icon, self.covers));
         }
         let [x, y] = look.pad.map(|v| (v * scale).round());
@@ -674,7 +698,7 @@ impl Item {
             }
         }
         if let Some(tip) = &mut self.tip {
-            tip.lay_out(sheet, self.covers.y, scale, look);
+            tip.lay_out(sheet, self.covers, scale, look);
         }
         self.glows = glows.len(); // a name without a plate has nothing before them
         self.sprites.extend(glows.into_iter().chain(texts));
@@ -699,12 +723,22 @@ impl Item {
         turns.windows(2).rev().map(|t| self.touches_within(other, gap, [t[0], t[1]])).find(|z| *z > 0.0).unwrap_or(0.0)
     }
 
+    /// The least that has to be free between the two. The pictures of markers are large, and one can be told when a part of it is
+    /// hidden, so two of them may lie over each other a little. A text has to be whole.
+    fn gap_to(&self, other: &Self, gap: f32) -> f32 {
+        if self.stands.or(other.stands).is_none() || !self.lines.is_empty() || !other.lines.is_empty() {
+            return gap;
+        }
+        let ([a, b], share) = ([self, other].map(|i| i.covers.w.min(i.covers.h)), PICTURES_MEET);
+        -(a.min(b) * share).round()
+    }
+
     /// The last zoom of these at which the two touch, 0 when there is none.
     fn touches_within(&self, other: &Self, gap: f32, within: [f32; 2]) -> f32 {
         if within[0] >= within[1] {
             return 0.0;
         }
-        let mut until = boxes_touch(self, other, gap, within);
+        let mut until = boxes_touch(self, other, self.gap_to(other, gap), within);
         for (line, name) in [(self, other), (other, self)] {
             // A line may end under an icon, or pass there: it names the very lift that the icon stands for.
             if let Some(leader) = line.leader.as_ref().filter(|_| !name.lines.is_empty()) {
@@ -819,14 +853,15 @@ impl Leader {
 }
 
 impl Tip {
-    /// Above its icon, whose upper edge is at `top`.
-    fn lay_out(&mut self, sheet: &Sheet, top: f32, scale: f32, look: &Look) {
+    /// Above the middle of its icon, which covers `icon`.
+    fn lay_out(&mut self, sheet: &Sheet, icon: Rect, scale: f32, look: &Look) {
         self.sprites.clear();
         let Some(text) = sheet.drawn(self.text) else { return };
         let [x, y] = look.pad.map(|v| (v * scale).round());
         let (w, capitals) = (text.advance.round() + 2.0 * x, (look.tip * 0.66 * scale).round());
-        let bottom = top - (4.0 * scale).round();
-        self.covers = Rect { x: -(w / 2.0).round(), y: bottom - capitals - 2.0 * y, w, h: capitals + 2.0 * y };
+        let bottom = icon.y - (4.0 * scale).round();
+        self.covers =
+            Rect { x: (icon.middle()[0] - w / 2.0).round(), y: bottom - capitals - 2.0 * y, w, h: capitals + 2.0 * y };
         sheet.plate(self.covers, &mut self.sprites);
         let at = [self.covers.x + x + text.dx.round(), bottom - y + text.dy.round()];
         self.sprites.push(sheet.sprite(self.text, Rect { x: at[0], y: at[1], w: text.w as f32, h: text.h as f32 }));
@@ -1065,13 +1100,38 @@ mod tests {
     /// Every letter is half as wide as high. All pictures are at the sheet's corner.
     fn places(request: &ArtRequest) -> Vec<Place> {
         let place = |art: &Art| match art {
-            Art::Icon { size, .. } => Place { w: *size, h: *size, ..Default::default() },
+            Art::Icon { size, .. } | Art::Marker { size, .. } => Place { w: *size, h: *size, ..Default::default() },
             Art::Text { text, size, .. } => {
                 let w = text.len() as f32 * size / 2.0;
                 Place { w: w as u32, h: *size as u32, dy: -0.7 * size, advance: w, ..Default::default() }
             }
         };
         request.items.iter().map(place).collect()
+    }
+
+    #[test]
+    fn a_marker_stands_on_its_anchor_with_its_tooltip_above_its_middle() {
+        let mut index = index();
+        let home = r#"{"icon":"pin","layer":"travel","name":"Home","anchor":[0.3636,0.7907]}"#;
+        index.kinds.insert("home".into(), serde_json::from_str(home).unwrap());
+        let data: MapData = serde_json::from_str(
+            r#"{"format":2,"labels":[],"leaders":[],"exits":[],"markers":[{"kind":"home","x":100,"y":100}],"walls":[]}"#,
+        )
+        .unwrap();
+        let mut labels = Labels::new(HERE, &data, &index, 1.0, &Skin::paper());
+        let mut places = places(&labels.request(1, ""));
+        let pin = labels.items[0].icon;
+        assert_eq!(labels.art[pin], sheet::marker("pin", 22.0, 1.0));
+        (places[pin].w, places[pin].h) = (33, 43);
+        labels.drawn([1024.0; 2], places.clone());
+        let item = &labels.items[0];
+        assert_eq!(item.covers, Rect { x: -12.0, y: -34.0, w: 33.0, h: 43.0 });
+        let tip = item.tip.as_ref().unwrap().covers;
+        assert!((tip.middle()[0] - 4.5).abs() <= 1.0 && tip.y + tip.h == -38.0, "{tip:?}");
+        // Without its picture it is an exit's, with its middle on the place.
+        places[pin] = Place::default();
+        labels.drawn([1024.0; 2], places);
+        assert_eq!(labels.items[0].covers.middle(), [0.0; 2]);
     }
 
     fn labels(data: &MapData) -> Labels {

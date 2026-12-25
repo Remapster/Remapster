@@ -10,7 +10,7 @@ use rm_core::{
 };
 use rm_preview::{Painter, write_png};
 use rm_raster::{Folders, Worker};
-use std::{collections::BTreeSet, path::Path, sync::Arc};
+use std::{path::Path, sync::Arc};
 
 const DATA: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data");
 /// Paper, water and the panel: blue, green, red, alpha.
@@ -35,11 +35,8 @@ const DOTS: [(&str, f32); 9] = [
 type Cell = Vec<(String, f32, [f32; 2])>;
 
 fn cells() -> Vec<Cell> {
-    let markers = std::fs::read_to_string(Path::new(DATA).join("markers.toml")).unwrap();
-    let icons = markers.lines().filter_map(|l| l.strip_prefix("icon = \"")?.strip_suffix('"'));
     let one = |name: &str, size: f32| vec![(name.to_string(), size, [0.0; 2])];
-    let mut cells: Vec<Cell> =
-        icons.collect::<BTreeSet<_>>().into_iter().chain(["portal", "exit"]).map(|name| one(name, 22.0)).collect();
+    let mut cells = vec![one("portal", 22.0), one("exit", 22.0)];
     cells.extend(DOTS.map(|(name, size)| one(name, size)));
     for dot in ["dot-monster", "dot-npc", "dot-player", "dot-party"] {
         for (mark, size) in [("target", 22.0), ("watched", 22.0)] {
@@ -118,5 +115,40 @@ fn contact_sheets() {
         }
         let all = Pixels { w: all_w as u32, h: (all_h * GROUNDS.len()) as u32, data: all };
         write_png(&all, &Path::new(&out).join(format!("icons-{name}.png"))).unwrap();
+    }
+}
+
+/// Each picture of a marker as the game draws it on the paper's colour: `half/<name>.png` on smaller screens, `whole/<name>.png` at 4K.
+#[test]
+#[ignore = "makes pictures to look at"]
+fn markers() {
+    let out = std::env::var("OUT").expect("OUT names the folder for the pictures");
+    let files = std::fs::read_dir(Path::new(DATA).join("skins/paper/icons")).unwrap().map(|f| f.unwrap().path());
+    let names: Vec<String> = files
+        .filter(|f| f.extension().is_some_and(|e| e == "png"))
+        .map(|f| f.file_stem().unwrap().to_str().unwrap().into())
+        .collect();
+    for (folder, whole) in [("half", false), ("whole", true)] {
+        let mut worker = Worker::new(Folders { maps: ".".into(), data: DATA.into(), settings: "".into() });
+        let items = names.iter().map(|name| Art::Marker { name: name.clone(), size: 20, whole }).collect();
+        let wanted =
+            Wanted { labels: Arc::new(ArtRequest { version: 1, items, ..Default::default() }), ..Default::default() };
+        let (sheet, places) = std::iter::from_fn(|| worker.step(&wanted, &mut Vec::new))
+            .find_map(|done| if let Done::Labels { sheet, places, .. } = done { Some((sheet, places)) } else { None })
+            .unwrap();
+        println!("{folder}: a sheet of {} by {} for {}", sheet.w, sheet.h, names.len());
+        std::fs::create_dir_all(Path::new(&out).join(folder)).unwrap();
+        for (name, p) in names.iter().zip(places) {
+            assert!(p.w > 0, "{name} cannot be drawn");
+            let [x, y, w, h] = [p.x, p.y, p.w, p.h].map(|v| v as f32);
+            let (sw, sh) = (sheet.w as f32, sheet.h as f32);
+            let mut list = DrawList::default();
+            quad(&mut list, Rect { x: 0.0, y: 0.0, w, h }, Rect { x: x / sw, y: y / sh, w: w / sw, h: h / sh });
+            list.uploads.push(Upload { to: Tex::Labels, pixels: sheet.clone() });
+            list.batches.push(Batch { tex: Tex::Labels, mask: None, first: 0, count: 6 });
+            let mut picture = Pixels { w: p.w, h: p.h, data: GROUNDS[0].repeat((p.w * p.h) as usize) };
+            Painter::default().paint(&list, &mut picture).unwrap();
+            write_png(&picture, &Path::new(&out).join(folder).join(format!("{name}.png"))).unwrap();
+        }
     }
 }
