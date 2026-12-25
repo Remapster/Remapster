@@ -76,7 +76,7 @@ class NoTitle(Exception):
 
 # ---- the shape --------------------------------------------------------------------------------------------------------
 
-def matrix(el):
+def matrix(el, shape=SHAPE):
     """An element's own transform as a 3 x 3 matrix: what Inkscape writes for something moved, sized or turned."""
     out = np.eye(3)
     for kind, args in re.findall(r'(\w+)\s*\(([^)]*)\)', el.get('transform') or ''):
@@ -88,8 +88,44 @@ def matrix(el):
         elif kind == 'matrix':
             m = v
         else:
-            raise SystemExit(f'{SHAPE}: {el.get("id")} has the transform {kind}, which the title does not take')
+            raise SystemExit(f'{shape}: {el.get("id")} has the transform {kind}, which compose does not take')
         out = out @ np.array([[m[0], m[2], m[4]], [m[1], m[3], m[5]], [0, 0, 1]], float)
+    return out
+
+
+def parts(repo, shape, ids):
+    """(the root of an ornament's file, its elements by id). SystemExit when one of `ids` is not in it."""
+    root = etree.parse(os.path.join(repo, shape), etree.XMLParser(remove_comments=True)).getroot()
+    have = {e.get('id'): e for e in root.iter() if isinstance(e.tag, str)}
+    lost = [i for i in ids if i not in have]
+    if lost:
+        raise SystemExit(f'{shape}: it has no {", ".join(lost)}')
+    return root, have
+
+
+def bounds(el, shape=SHAPE):
+    """The box of a part of an ornament's file, of the middle of its lines."""
+    up, pts = np.eye(3), []
+    for a in reversed(list(el.iterancestors())):
+        up = up @ matrix(a, shape)
+    todo = [(el, up)]
+    while todo:
+        e, m = todo.pop()
+        m = m @ matrix(e, shape)
+        todo += [(c, m) for c in e if isinstance(c.tag, str)]
+        for ring, _ in SR.element_rings(e, 16):
+            pts.append((m @ np.c_[np.array(ring), np.ones(len(ring))].T).T[:, :2])
+    pts = np.concatenate(pts)
+    return (*pts.min(0).tolist(), *pts.max(0).tolist())
+
+
+def body(el):
+    """A part as an element of the map: without ids and what an editor program wrote."""
+    out = copy.deepcopy(el)
+    for e in out.iter():
+        e.attrib.pop('id', None)
+        for a in [a for a in e.attrib if a.startswith('{')]:
+            del e.attrib[a]
     return out
 
 
@@ -97,12 +133,7 @@ class Shape:
     """assets/ornaments/title.svg, read once."""
 
     def __init__(self, repo='.'):
-        self.root = etree.parse(os.path.join(repo, SHAPE), etree.XMLParser(remove_comments=True)).getroot()
-        have = {e.get('id'): e for e in self.root.iter() if isinstance(e.tag, str)}
-        lost = [i for i in ('left', 'middle', 'stretch', 'name', 'line', 'level', 'here') if i not in have]
-        if lost:
-            raise SystemExit(f'{SHAPE}: it has no {", ".join(lost)}')
-        self.part = have
+        self.root, self.part = parts(repo, SHAPE, ('left', 'middle', 'stretch', 'name', 'line', 'level', 'here'))
         self.x0, _, self.x1, _ = self.bounds('stretch')
         self.left, self.top, _, self.bottom = self.bounds('left')
         self.right = self.x0 + self.x1 - self.left                  # the right end is the left one, mirrored
@@ -111,20 +142,7 @@ class Shape:
         self.pitch, self.centre = abs(hi[1] - lo[1]), (lo[1] + lo[3] + hi[1] + hi[3]) / 4
 
     def bounds(self, i):
-        """The box of a part, of the middle of its lines."""
-        el, pts = self.part[i], []
-        up = np.eye(3)
-        for a in reversed(list(el.iterancestors())):
-            up = up @ matrix(a)
-        todo = [(el, up)]
-        while todo:
-            e, m = todo.pop()
-            m = m @ matrix(e)
-            todo += [(c, m) for c in e if isinstance(c.tag, str)]
-            for ring, _ in SR.element_rings(e, 16):
-                pts.append((m @ np.c_[np.array(ring), np.ones(len(ring))].T).T[:, :2])
-        pts = np.concatenate(pts)
-        return (*pts.min(0).tolist(), *pts.max(0).tolist())
+        return bounds(self.part[i])
 
     def look(self, i):
         """(font size, letter spacing) of a text, in px."""
@@ -150,13 +168,7 @@ class Shape:
     @cached_property
     def bodies(self):
         """The left end and the middle, as elements of the map with no ids of their own."""
-        out = {i: copy.deepcopy(self.part[i]) for i in ('left', 'middle', 'level', 'here')}
-        for el in out.values():
-            for e in el.iter():
-                e.attrib.pop('id', None)
-                for a in [a for a in e.attrib if a.startswith('{')]:          # an editor program's
-                    del e.attrib[a]
-        return out
+        return {i: body(self.part[i]) for i in ('left', 'middle', 'level', 'here')}
 
 
 def capitals(name):
@@ -369,26 +381,43 @@ def _place(title, mask, hand):
 
 # ---- title.json ---------------------------------------------------------------------------------------------------------
 
-def read(bundle):
-    """title.json, or None. SystemExit names what is wrong in what an editor wrote."""
-    path = os.path.join(bundle.zone, FILE)
+def read_json(path, takes, places):
+    """An ornament's file in a map's folder, or None. `takes`: what `by_hand` may have. SystemExit names what is wrong in what an
+    editor wrote."""
     if not os.path.exists(path):
         return None
     with open(path, encoding='utf-8') as fh:
-        doc = json.load(fh)
-    hand = doc.setdefault('by_hand', {})
-    wrong = sorted(set(hand) - set(HAND))
+        try:
+            doc = json.load(fh)
+        except ValueError as e:
+            raise SystemExit(f'{path}: it is no JSON: {e}')
+    if not isinstance(doc, dict) or not isinstance(doc.setdefault('by_hand', {}), dict):
+        raise SystemExit(f'{path}: by_hand is an object, such as {{"by_hand": {{"hidden": true}}}}')
+    hand = doc['by_hand']
+    wrong = sorted(set(hand) - set(takes))
     if wrong:
         levels = '. A level is set in zone.json: mapgen levels <map> --set N' if {'level', 'levels'} & set(wrong) else ''
-        raise SystemExit(f'{path}: by_hand has {", ".join(wrong)}; it takes {", ".join(HAND)}{levels}')
-    if hand.get('place') not in (None, *PLACES) or hand.get('align') not in (None, 'left', 'center', 'right'):
-        raise SystemExit(f'{path}: a place by hand is one of {", ".join(PLACES)}, an align left, center or right')
+        raise SystemExit(f'{path}: by_hand has {", ".join(wrong)}; it takes {", ".join(takes)}{levels}')
+    if hand.get('place') not in (None, *places):
+        raise SystemExit(f'{path}: a place by hand is one of {", ".join(places)}')
     if not isinstance(hand.get('size', 1), (int, float)) or not 0 < hand.get('size', 1) <= 2:
         raise SystemExit(f'{path}: a size by hand is a share of the full size, such as 0.8')
+    if not isinstance(hand.get('hidden', False), bool):
+        raise SystemExit(f'{path}: hidden by hand is true or false')
     number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
     at = hand.get('at')
     if at is not None and not (isinstance(at, list) and len(at) == 2 and all(map(number, at))):
         raise SystemExit(f'{path}: "at" by hand is two numbers in px, such as [1024, 80]')
+    return doc
+
+
+def read(bundle):
+    """title.json, or None. SystemExit names what is wrong in it."""
+    path = os.path.join(bundle.zone, FILE)
+    doc = read_json(path, HAND, PLACES)
+    hand = doc['by_hand'] if doc else {}
+    if hand.get('align') not in (None, 'left', 'center', 'right'):
+        raise SystemExit(f'{path}: an align by hand is left, center or right')
     if any(not isinstance(hand.get(k) or '', str) for k in ('title', 'line')):
         raise SystemExit(f'{path}: a title and a line by hand are texts')
     return doc
@@ -462,9 +491,8 @@ def step(bundle, repo='.'):
     return [s for s in (build(bundle, repo), *more) if s]
 
 
-def drawn(bundle, tokens, repo='.'):
-    """(the title as compose draws it, what its floor indicator shows: levels.shown, what is wrong in the levels or None), by
-    title.json and the levels in zone.json; None for a map without one."""
+def standing(bundle, repo='.'):
+    """(the title of a map, at, align) by title.json and the levels in zone.json; None for a map without one."""
     doc = read(bundle)
     if not doc:
         return None
@@ -472,10 +500,20 @@ def drawn(bundle, tokens, repo='.'):
     if said.get('hidden') or not said.get('title'):
         return None
     zone, mid = zonefile.resolve(bundle.map, repo)
-    zone = zonefile.load(zone, repo) or {'maps': []}
-    title = Title(said, Shape(repo), said.get('size') or 1, LV.of(zone, mid))
+    title = Title(said, Shape(repo), said.get('size') or 1, LV.of(zonefile.load(zone, repo) or {'maps': []}, mid))
     at, align = by_hand_at(title, doc['by_hand']) or (said.get('at'), said.get('align') or 'center')
-    return (title.drawn(at, align, tokens['units']['px_per_map_unit']), LV.shown(bundle.map, repo), LV.wrong(zone)) if at else None
+    return (title, at, align) if at else None
+
+
+def drawn(bundle, tokens, repo='.'):
+    """(the title as compose draws it, what its floor indicator shows: levels.shown, what is wrong in the levels or None); None
+    for a map without one."""
+    got = standing(bundle, repo)
+    if not got:
+        return None
+    title, at, align = got
+    zone = zonefile.load(zonefile.resolve(bundle.map, repo)[0], repo) or {'maps': []}
+    return title.drawn(at, align, tokens['units']['px_per_map_unit']), LV.shown(bundle.map, repo), LV.wrong(zone)
 
 
 # ---- the command --------------------------------------------------------------------------------------------------------
@@ -486,8 +524,9 @@ def finished(repo='.', zone='*'):
     return ['/'.join(map(str, k)) for k in sorted(tuple(map(int, p.split(os.sep)[-3:-1])) for p in found)]
 
 
-def main(argv):
-    p = argparse.ArgumentParser(prog='mapgen title', description='Find the place of the title on finished maps, and write title.json. '
+def asked(argv, what):
+    """(the maps a command names, whether it writes nothing) of `mapgen title` or another command that places an ornament."""
+    p = argparse.ArgumentParser(prog=f'mapgen {what}', description=f'Find the place of the {what} on finished maps, and write {what}.json. '
                                 'Compose the map after it.')
     p.add_argument('maps', nargs='*', help='maps (246, 9/3), or zones for all their finished maps (9)')
     p.add_argument('--finished', action='store_true', help='every finished map')
@@ -497,15 +536,47 @@ def main(argv):
                                           (finished(zone=m) if m.isdigit() and zonefile.several(int(m)) else [zonefile.told(m)])]
     if not keys:
         p.error('name a map or a zone, or --finished')
-    zones, count = {z: LV.fill(z, dry=a.dry) for z in dict.fromkeys(int(k.split('/')[0]) for k in keys)}, {}
-    for key in keys:
-        got = zones[int(key.split('/')[0])]
-        line = build(Bundle(key), zone=got and got.doc, dry=a.dry)
-        print(f'{key}: {line or "no drawing.svg, no title"}', flush=True)
-        where = 'none' if not line or line.startswith('no title') else re.search(r': ([a-z ]+)', line)[1]
+    return keys, a.dry
+
+
+def tried(what, build):
+    """(what `build` says, whether it worked): a mistake in one map's file is said and stops nothing after it."""
+    try:
+        return build(), True
+    except (SystemExit, Exception) as e:
+        return f'{what}.json stays as it was: {e if isinstance(e, SystemExit) else f"{type(e).__name__}: {e}"}', False
+
+
+def tell(what, lines):
+    """Prints a line for each map of `lines` as they come, (map, line or None, whether it worked), and how many have which
+    place. Returns the command's exit code: 1 when one did not work."""
+    count, n, failed = {}, 0, 0
+    for n, (key, line, ok) in enumerate(lines, 1):
+        print(f'{key}: {line or f"no drawing.svg, no {what}"}', flush=True)
+        failed += not ok
+        if line and not ok and line.startswith(f'{what}.json'):
+            continue
+        where = 'none' if not line or line.startswith(f'no {what}') else re.search(r': ([a-z ]+)', line)[1]
         count[where] = count.get(where, 0) + 1
-    if len(keys) > 1:
-        print(', '.join(f'{k} {n}' for k, n in sorted(count.items(), key=lambda t: -t[1])))
-    for line in [s for z, got in zones.items() if got for s in LV.told(got) + ([] if a.dry else LV.needs(z, but=keys))]:
+    if n > 1:
+        print(', '.join(f'{k} {n}' for k, n in sorted(count.items(), key=lambda t: -t[1])) + (f'; {failed} with a mistake' if failed else ''))
+    return int(failed > 0)
+
+
+def main(argv):
+    from . import compass
+    keys, dry = asked(argv, 'title')
+    zones = {z: LV.fill(z, dry=dry) for z in dict.fromkeys(int(k.split('/')[0]) for k in keys)}
+
+    def built():
+        for key in keys:
+            got, b = zones[int(key.split('/')[0])], Bundle(key)
+            line, ok = tried('title', lambda: build(b, zone=got and got.doc, dry=dry))
+            if line and ok and not dry and os.path.exists(os.path.join(b.zone, compass.FILE)):        # it keeps off the title
+                more, ok = tried('compass', lambda: compass.build(b))
+                line += f'; {more}'
+            yield key, line, ok
+    code = tell('title', built())
+    for line in [s for z, got in zones.items() if got for s in LV.told(got) + ([] if dry else LV.needs(z, but=keys))]:
         print(line)
-    return 0
+    return code

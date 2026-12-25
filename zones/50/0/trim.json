@@ -3,7 +3,7 @@
  "trims": [
   {
    "name": "street",
-   "why": "the streets, terraces, halls and shops of Whitegate, with the ways through the gates under the upper walk",
+   "why": "the streets, squares, terraces and rooms, with the ways that run under the upper walk",
    "target": [
     {
      "source": "main",
@@ -13,34 +13,16 @@
      "source": "sub"
     }
    ],
+   "exclude": [
+    {
+     "source": "sa566"
+    }
+   ],
    "ops": [
     {
-     "op": "scenery",
-     "box": [
-      403,
-      318,
-      432,
-      354
-     ],
-     "h": [
-      -5,
-      40
-     ],
-     "why": "the Colosseum's entrance hall: it becomes a map of its own (note colosseum-own-map)"
-    },
-    {
-     "op": "drop",
-     "box": [
-      400,
-      318,
-      432,
-      354
-     ],
-     "h": [
-      -5,
-      45
-     ],
-     "why": "the Colosseum's entrance hall, a second copy of the east hall: it becomes a map of its own (note colosseum-own-map)"
+     "op": "cut",
+     "above": 2.5,
+     "why": "roofs, towers, arches and the upper walk where it crosses a street"
     },
     {
      "op": "notfloor",
@@ -49,70 +31,43 @@
       "rm_tent02",
       "rm_tent03"
      ],
-     "why": "cloth awnings over the stalls in the halls"
+     "why": "cloth tops of the stalls in the shops, no floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "rm_tent01",
+      "rm_tent02",
+      "rm_tent03"
+     ],
+     "why": "the same cloth tops, they hide the shop floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "bus_bl_ent_wod"
+     ],
+     "why": "roof slabs at 12.7 over the entrance halls, behind the facades; no stair leads up"
     },
     {
      "op": "notfloor",
      "names": [
       "roof_f1_h"
      ],
-     "why": "little roofs over crates by the walls"
+     "why": "wooden lean-to roofs over crates at the street walls"
     },
     {
-     "op": "notfloor",
+     "op": "drop",
      "names": [
-      "gate_f1_t_b_h"
+      "roof_f1_h"
      ],
-     "h": [
-      7.05,
-      9
-     ],
-     "why": "the parapets on top of the gates"
-    },
-    {
-     "op": "notfloor",
-     "names": [
-      "bus_bl_ent_wod",
-      "bus_bl_ent_cen"
-     ],
-     "h": [
-      10,
-      15
-     ],
-     "why": "roofs of the halls' porches"
-    },
-    {
-     "op": "notfloor",
-     "names": [
-      "tmp_cen_md"
-     ],
-     "h": [
-      6,
-      9
-     ],
-     "why": "ledge over the temple's door"
-    },
-    {
-     "op": "cut",
-     "above": 2.5,
-     "why": "roofs, awnings, tower tops and the upper walk over the streets and rooms"
-    },
-    {
-     "op": "keep",
-     "names": [
-      "fnt_bas_h",
-      "fnt_man_bas_h",
-      "fnt_man_snk_h",
-      "fnt_man_top_h",
-      "fnt_man_wtr_h"
-     ],
-     "why": "the fountain of Serpentking Square, on the game's map; no floor under it"
+     "why": "the same lean-to roofs, they hide the street under them"
     }
    ]
   },
   {
    "name": "upper",
-   "why": "the upper walk where it crosses the gates and passages, over the street",
+   "why": "the upper walk at height 6: its bridges and the halls that lie over the streets",
    "target": [
     {
      "source": "main",
@@ -120,36 +75,22 @@
       5.5,
       7.1
      ]
-    },
-    {
-     "source": "sa565"
-    },
-    {
-     "source": "sa567"
-    },
-    {
-     "source": "sa568"
     }
    ],
    "ops": [
     {
-     "op": "drop",
-     "box": [
-      400,
-      318,
-      432,
-      354
-     ],
-     "h": [
-      -5,
-      45
-     ],
-     "why": "the Colosseum's entrance hall, a second copy of the east hall: it becomes a map of its own (note colosseum-own-map)"
-    },
-    {
      "op": "cut",
      "above": 2.5,
-     "why": "roofs, awnings and tower tops over the upper walk and the halls"
+     "why": "arches, roofs and towers over the upper walk"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "rm_tent01",
+      "rm_tent02",
+      "rm_tent03"
+     ],
+     "why": "cloth tops of the stalls, they hide the shop floor"
     }
    ]
   }

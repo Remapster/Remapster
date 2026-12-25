@@ -246,6 +246,20 @@ fn tiles(list: &DrawList) -> impl Iterator<Item = &Batch> {
 
 /// The icons that were drawn from one of the two sheets, in their order, with the middle of what shows of each.
 pub fn icons(list: &DrawList, request: &ArtRequest, tex: Tex) -> Vec<(String, [f32; 2])> {
+    let name = |art: &Art| if let Art::Icon { name, .. } = art { Some(name.clone()) } else { None };
+    pictures(list, request, tex).into_iter().filter_map(|(art, at)| Some((name(art)?, at))).collect()
+}
+
+/// The letters and numbers beside the cells of the full map, in the same way.
+pub fn headings(list: &DrawList, request: &ArtRequest) -> Vec<(String, [f32; 2])> {
+    let name = |art: &Art| match art {
+        Art::Text { text, style, .. } if style.contains("fill-on-ruler") => Some(text.clone()),
+        _ => None,
+    };
+    pictures(list, request, Tex::Sheet).into_iter().filter_map(|(art, at)| Some((name(art)?, at))).collect()
+}
+
+fn pictures<'a>(list: &DrawList, request: &'a ArtRequest, tex: Tex) -> Vec<(&'a Art, [f32; 2])> {
     let (pixels, places) = sheet(request);
     let mut all = Vec::new();
     for b in list.batches.iter().filter(|b| b.tex == tex) {
@@ -258,9 +272,7 @@ pub fn icons(list: &DrawList, request: &ArtRequest, tex: Tex) -> Vec<(String, [f
             };
             let u = middle(|v| v.u) * pixels.w as f32;
             let n = places.iter().position(|p| (p.x as f32..(p.x + p.w) as f32).contains(&u)).unwrap();
-            if let Art::Icon { name, .. } = &request.items[n] {
-                all.push((name.clone(), [middle(|v| v.x), middle(|v| v.y)]));
-            }
+            all.push((&request.items[n], [middle(|v| v.x), middle(|v| v.y)]));
         }
     }
     all

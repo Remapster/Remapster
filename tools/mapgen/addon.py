@@ -2,7 +2,8 @@
 
 map.svg holds each picture, mask and blur twice, once as it is and once as shapes (vectors.py). This keeps the shapes,
 takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops the title,
-the letters of the grid, which the addon has in its own way, and what no renderer reads. It needs nothing but the map.svg, and its output is not committed."""
+the compass and the letters of the grid, which the addon has in its own way, and what no renderer reads. It needs nothing
+but the map.svg, and its output is not committed."""
 import argparse
 import json
 import os
@@ -102,6 +103,19 @@ def points(el):
     return [[round(float(v), 2) for v in p] for p in V.SR.element_rings(el)[0][0]]
 
 
+def whole_lines(root):
+    """The lines on to the edge of the map, past the grid where map.svg ends them: the addon draws its grid on past the 15 cells,
+    with no bar and letters on the map, and a coast would stop there in the middle of the sea's edge."""
+    for e in elements(root):
+        if e.get('clip-path') == f'url(#{V.GRID_CLIP})':
+            del e.attrib['clip-path']
+            if e.tag == f'{SVG}g':                # compose made it only for the clip
+                for line in list(e):
+                    line.tail = e.tail
+                    e.addprevious(line)
+                drop(e)
+
+
 def one_version(root):
     """The shapes in place of what they stand for, and nothing an editor hid."""
     for e in elements(root):
@@ -173,6 +187,7 @@ def build(path):
     for i in ('ornaments.gen', 'grid.letters'):       # the addon has the name in its header, and letters of its own at the window's edges
         if (el := by_id(root, i)) is not None:
             drop(el)
+    whole_lines(root)
     one_version(root)
     data['labels'] = labels(root)
     data['leaders'] = leaders(root, {t['id'] for t in data['labels']})
