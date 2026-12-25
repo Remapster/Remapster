@@ -1872,7 +1872,13 @@ def hand_arrows(decor):
         line = np.array(ln.coords)[::-1] if not side else np.array(ln.coords)          # toward the head
         u = J._unit(line[-1] - line[-2])
         tip = pts[np.argmax((pts - line[-1]) @ u)]
-        tip = tip - u * min(D.past_grid(*tip, *u), max(0.0, math.dist(line[-2], tip) - D.HEAD[0]))
+        if D.past_grid(*tip, *u):                 # it ends where it reaches the outer line of the grid
+            lo, hi = D.GRID
+            inside = [p for p in shapely.get_parts(LineString([*line, tip]).intersection(box(lo, lo, hi, hi))) if p.length and p.distance(Point(line[0])) < 1e-6]
+            if inside:
+                ln = inside[0]
+                line = np.array(ln.coords)
+                u, tip = J._unit(line[-1] - line[-2]), line[-1]
         long = ln.length + math.dist(tip, line[-1])
         head, at = D.arrow_head(*tip, *u, D.head_scale(long))
         while len(line) > 2 and (line[-2] - at) @ u > 0:

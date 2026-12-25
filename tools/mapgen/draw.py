@@ -410,8 +410,9 @@ def label_svg(o, frame, tokens, zone_name):
         ln = min(ln, HOME_ARROW) if home else ln
         b = 0.8 if home else 1.0
         tip = g + ln + 2.0 * b                                    # the head reaches back from it, over the shaft
-        back = min(past_grid(x + ux * tip, y + uy * tip, ux, uy), max(0.0, ln - HEAD[0]))
-        ln, tip = ln - back, tip - back
+        out_by = past_grid(x + ux * tip, y + uy * tip, ux, uy)
+        back = min(out_by, max(0.0, ln - HEAD[0]))                # shorter, and once it is as short as its head, farther back
+        g, ln, tip = g - (out_by - back), ln - back, tip - out_by
         head, (x1, y1) = arrow_head(x + ux * tip, y + uy * tip, ux, uy, min(b, head_scale(ln + 2.0 * b)))
         x0, y0 = x + ux * g, y + uy * g
         out.append(f'<g id={quoteattr(o["id"] + ".arrow")}>'
