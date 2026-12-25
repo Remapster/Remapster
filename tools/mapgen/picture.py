@@ -1,7 +1,7 @@
 """The picture of a finished map (SPEC 21): python -m tools.mapgen picture <map>
 
-Writes zones/<zone>/<id>/renders/map.webp, the only file of that folder: the composed map (map.svg) cropped to the drawing
-with its labels, the longer side LONG px. It is committed at the end of a run and shown in the map's pull request
+Writes zones/<zone>/<id>/renders/map.webp, the only file of that folder: the composed map (map.svg), whole since it has
+the letters of the grid at its edges, LONG px a side; one composed before that, cropped to the drawing with its labels. It is committed at the end of a run and shown in the map's pull request
 (prtext.py). Only our own composed map goes in, never a picture of the game's.
 """
 import io
@@ -18,6 +18,7 @@ LONG = 2048                                 # px of the longer side
 LOOK = 1024                                 # px of the whole map, to find the drawing in it
 PAD = 8                                     # map units left around the drawing
 AROUND = ('paper', 'grid')                  # map.svg's layers that cover the whole map: no part of the drawing
+LETTERS = 'grid.letters'                    # draw.grid_letters
 FAINT = 16                                  # of 255: less is the end of a fade
 
 
@@ -41,9 +42,11 @@ def _rsvg(root, box, size):
 
 def drawing_box(svg):
     """The box of what is drawn and written on the map, in map units, with PAD around it; the whole map when that is
-    nothing."""
+    nothing, and when it has the letters of the grid, which stand along all four edges."""
     from lxml import etree
     root = etree.fromstring(svg, etree.XMLParser(huge_tree=True))
+    if any(e.get('id') == LETTERS for e in root.iter()):
+        return 0, 0, 512, 512
     for g in list(root):
         if g.get('id') in AROUND:
             root.remove(g)

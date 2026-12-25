@@ -375,6 +375,7 @@ class ComposeTests(unittest.TestCase):
         texts = [e for e in etree.fromstring(f'<svg xmlns="{compose.SVG[1:-1]}">{D.grid_letters(TOKENS)}</svg>').iter() if e.get('x')]
         self.assertEqual(len(texts), 60)
         half = TOKENS['labels']['grid']['size_px'] / 4 * D.CAPITAL / 2
+        self.assertAlmostEqual(2 * half, 6, delta=0.15)                      # map units, as high as on the maps of the game
         sides = {}
         for e in texts:
             side, said = e.get('id').split('.')[1:]

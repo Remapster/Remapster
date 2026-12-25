@@ -860,7 +860,7 @@ The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no ru
 
 **The leak check skips `by`.** In notes and status files, and in the findings a role leaves, the leak check (`sandbox.TRACES`) reads every key and value except the `by` fields, so whoever wrote an entry can sign it. The brief prints no `by`.
 
-**The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, lossless WebP. mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note.
+**The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, lossless WebP. mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note. Since 2026-12-24 a map with the letters of the grid is not cropped (section 44).
 
 **Settings.** The FFXI install folder comes from `--client`, else `$FFXI_DIR`, else `"ffxi_dir"` in `local.settings.json` at the repository root (git ignores it). The same file sets the work root (`workDir`) and its size budget (`workDirCapacity`), section 24. No machine path is committed. `build-recast` fetches the pinned Recast release (checksum checked) into `build/third_party/` and compiles `bake.cpp` with `$CXX`, else with `zig c++` from the pinned PyPI package `ziglang`, through uv. `mg install` also downloads a pinned librsvg and the fonts (docs/mapgen/INSTALL.md).
 
@@ -1730,7 +1730,7 @@ Then there is no title, and `title.json` says why. Of the 80 maps finished on 20
 
 **A partly finished zone** has no indicator until every map to draw has its height maps, which setup makes. Its finished maps keep the title they have. After the last setup, `mg title <zone>` gives all its finished maps the indicator, and those maps are then out of date for compose (`made.INPUTS`).
 
-**Finished maps** get a title with `mg title <map>` (or `--finished`) and `mg compose <map>`, then `mg picture <map>`; commit `title.json`, `map.svg` and the picture. They are not out of date before that.
+**Finished maps** get a title with `mg title <map>` (or `--finished`) and `mg compose <map>`, then `mg picture <map>`; commit `title.json`, `map.svg` and the picture. The title alone does not make them out of date, the letters of section 44 do.
 
 **The addon** shows the zone's name in its header, so `compose-addon` leaves `ornaments.gen` out. `gone` does not compare that layer.
 
@@ -1743,6 +1743,8 @@ Added 2026-12-24. Akaden wants the letters of the columns and the numbers of the
 - **What the game has and we leave out:** the bar of dark and light half cells between the letters and the grid, and the cell lines through the strip.
 - **What keeps off.** The title stays inside the grid (section 43), and so does the text of labels (`labels`, section 28). The sea goes on into the strip and fades there.
 - **The addon** draws letters of its own at the edges of its window, so `compose-addon` leaves `grid.letters` out.
+
+**The picture** of a map with letters (`picture`, section 21) shows the whole map. Cropped to the drawing as before, it would lose them.
 
 A map composed before this has no letters until it is composed again. The commit has no `Mapgen-Output` line, so `ximap` calls those maps out of date.
 

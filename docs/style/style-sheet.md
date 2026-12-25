@@ -160,7 +160,7 @@ Order, bottom to top, with the ids the generator writes:
 | `decorations` | both | trees, tufts, rocks, mountains, dunes, cliff ticks |
 | `labels` | both | text ornaments from the map's `ornaments.json` |
 | `ornaments` | both | banner, compass, floor stack, legend, nation header |
-| `grid` | generated | grid lines, multiplied over everything, labels too, so that each is a darker shade of what lies under it (Spalose, 2026-12-23) |
+| `grid` | generated | grid lines and the letters and numbers of the cells, multiplied over everything, labels too, so that each is a darker shade of what lies under it (Spalose, 2026-12-23) |
 
 The POC's `walkable` group becomes the walkable fill inside `terrain`; its `walls` and `water` keep their names.
 
