@@ -434,20 +434,26 @@ def grid_lines(cell=32.0, origin=16.0, cols=15, rows=15):
     return ' '.join(out)
 
 
-CAPITAL = 0.578      # of Crimson Pro's size: how high its capitals and figures are at weight 400
-BAR = 4.0            # map units: how wide the bar of dark and light half cells is, right outside the grid
+CAPITAL = 0.578      # of Crimson Pro's size: how high its capitals and figures are at weight 400 and 500
+BAR = 4.0            # map units: how wide the ruler is, the bar of dark and light half cells right outside the grid
 
 
 def grid_letters(tokens, cell=32.0, origin=16.0, cols=15, rows=15):
-    """What stands outside the grid on all four sides, as on the game's own maps: the bar, dark along the first half of each cell,
-    and the letters of the columns and the numbers of the rows, each in the middle of its cell along the edge and in the middle
-    of the room between the bar and the edge of the map. (H-8) is column H, row 8."""
-    down = tokens['labels']['grid']['size_px'] / tokens['units']['px_per_map_unit'] * CAPITAL / 2
-    text = lambda i, x, y, said: f'<text id="grid.{i}.{said}" class="rm-mt-grid" x="{x:g}" y="{y + down:.2f}" text-anchor="middle">{said}</text>'
-    wide, high, lo, mid = origin + cols * cell, origin + rows * cell, origin - BAR, (origin - BAR) / 2
-    out = [text(side, origin + (i + 0.5) * cell, y, chr(65 + i)) for side, y in (('top', mid), ('bottom', high + origin - mid)) for i in range(cols)]
-    out += [text(side, x, origin + (j + 0.5) * cell, j + 1) for side, x in (('left', mid), ('right', wide + origin - mid)) for j in range(rows)]
+    """What stands outside the grid on all four sides, as on the hand-drawn maps: the ruler, dark along the first half of each cell,
+    the lines between the cells, on to the edge of the map, and the letters of the columns and the numbers of the rows, each in the
+    middle of its cell along the edge. (H-8) is column H, row 8."""
+    look, px = tokens['labels']['grid'], tokens['units']['px_per_map_unit']
+    down = look['size_px'] / px * CAPITAL / 2
+    wide, high, lo = origin + cols * cell, origin + rows * cell, origin - BAR
+    numbers, letters = (lo / 2 + d / px for d in look['in_px'])              # how far from the edge of the map
+    text = lambda i, x, y, said, more='': f'<text id="grid.{i}.{said}" class="rm-mt-grid" x="{x:g}" y="{y + down:.2f}" text-anchor="middle"{more}>{said}</text>'
+    # wider, about its own middle
+    stretched = lambda x: f' transform="matrix({look["wide"]:g} 0 0 1 {x * (1 - look["wide"]):g} 0)"'
+    out = [text(side, x := origin + (i + 0.5) * cell, y, chr(65 + i), stretched(x)) for side, y in (('top', letters), ('bottom', high + origin - letters)) for i in range(cols)]
+    out += [text(side, x, origin + (j + 0.5) * cell, j + 1) for side, x in (('left', numbers), ('right', wide + origin - numbers)) for j in range(rows)]
     dark = [f'M{origin + i * cell:g},{y:g}h{cell / 2:g}v{BAR:g}h{-cell / 2:g}Z' for y in (lo, high) for i in range(cols)]
     dark += [f'M{x:g},{origin + j * cell:g}h{BAR:g}v{cell / 2:g}h{-BAR:g}Z' for x in (lo, wide) for j in range(rows)]
-    return ('<g id="grid.letters">' + path('grid.bar', 'rm-f-grid_shade', ' '.join(dark))
-            + path('grid.bar.edge', 'rm-m-grid', f'M{lo:g},{lo:g}H{wide + BAR:g}V{high + BAR:g}H{lo:g}Z') + ''.join(out) + '</g>')
+    lines = [f'M{a:g},{a:g}H{b:g}V{c:g}H{a:g}Z' for a, b, c in ((lo, wide + BAR, high + BAR), (origin, wide, high))]
+    lines += [f'M{origin + i * cell:g},{y:g}v{origin:g}' for y in (0, high) for i in range(cols + 1)]
+    lines += [f'M{x:g},{origin + j * cell:g}h{origin:g}' for x in (0, wide) for j in range(rows + 1)]
+    return ('<g id="grid.letters">' + path('grid.ruler', 'rm-f-ruler', ' '.join(dark)) + path('grid.ruler.lines', 'rm-m-ruler', ''.join(lines)) + ''.join(out) + '</g>')

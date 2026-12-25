@@ -111,6 +111,7 @@ pub enum Icon {
     RowSize,
     RowOver,
     RowFade,
+    RowPaper,
     RowEdit,
     RowShare,
     RowReset,
@@ -125,7 +126,7 @@ type Size = fn(&Skin) -> f32;
 
 impl Icon {
     /// The file and the size.
-    const ALL: [(Self, &str, Size); 79] = [
+    const ALL: [(Self, &str, Size); 80] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons),
         (Self::Lock, "lock", |s| s.sizes.buttons),
@@ -198,6 +199,7 @@ impl Icon {
         (Self::RowSize, "size", |s| s.menu.icons),
         (Self::RowOver, "over", |s| s.menu.icons),
         (Self::RowFade, "fade", |s| s.menu.icons),
+        (Self::RowPaper, "paper", |s| s.menu.icons),
         (Self::RowEdit, "edit", |s| s.menu.icons),
         (Self::RowShare, "save-all", |s| s.menu.icons),
         (Self::RowReset, "reset", |s| s.menu.icons),
