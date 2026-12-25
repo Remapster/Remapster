@@ -20,7 +20,7 @@ from PIL import Image
 from scipy import ndimage
 from shapely.geometry import LineString, box
 
-from tools.mapgen import compose, draw as D, imgio, osys, svgread as SR, vectors
+from tools.mapgen import compose, edge, draw as D, imgio, osys, svgread as SR, vectors
 from tools.mapgen.bundle import Bundle, feature, zone_dir
 from tools.mapgen.frame import ZONES_DIR
 from tools.mapgen.tests import soup
@@ -384,9 +384,17 @@ class ComposeTests(unittest.TestCase):
             sides.setdefault(side, {})[said] = float(e.get('x')), float(e.get('y')) - half     # the middle of the letter
         for a, b, along in (('top', 'bottom', 0), ('left', 'right', 1)):
             self.assertEqual([p[along] for p in sides[a].values()], [p[along] for p in sides[b].values()])
-        self.assertEqual({round(p[1], 1) for p in sides['top'].values()} | {p[0] for p in sides['left'].values()}, {6})
-        self.assertEqual({round(p[1], 1) for p in sides['bottom'].values()} | {p[0] for p in sides['right'].values()}, {506})
-        self.assertLess(6 + half, 16 - D.BAR)
+        letters, numbers = 6.375, 7                   # a little nearer to the ruler than to the edge of the map
+        self.assertEqual([{round(p[1], 2) for p in sides[s].values()} for s in ('top', 'bottom')], [{6.38}, {505.63}])
+        self.assertEqual([{p[0] for p in sides[s].values()} for s in ('left', 'right')], [{numbers}, {512 - numbers}])
+        self.assertLess(letters + half, 16 - D.BAR)
+        turned = {e.get('id'): e.get('transform') for e in texts}          # the letters are wider, about their own middle; the numbers are not
+        self.assertEqual({i.split('.')[1] for i, t in turned.items() if t}, {'top', 'bottom'})
+        for e in texts:
+            if e.get('transform'):
+                a, _, _, d, dx, dy = (float(v) for v in e.get('transform')[7:-1].split())
+                self.assertEqual((a, d, dy), (TOKENS['labels']['grid']['wide'], 1, 0))
+                self.assertAlmostEqual(a * float(e.get('x')) + dx, float(e.get('x')), 3)
         self.assertLess(16, title.FIELD[0] / 4)
         for letter, (x, _) in sides['top'].items():
             for number, (_, y) in sides['left'].items():
@@ -396,22 +404,34 @@ class ComposeTests(unittest.TestCase):
                 self.assertEqual(progress._cell(4 * x, 4 * y), cell)
         self.assertEqual((sides['top']['H'][0], round(sides['left']['8'][1], 1)), (256, 256))      # as in the addon's Cell
 
-    def test_the_bar_is_dark_along_the_first_half_of_each_cell(self):
+    def test_the_ruler_is_dark_along_the_first_half_of_each_cell(self):
         """On all four sides, right outside the grid's outer line, with nothing in the corners."""
         from lxml import etree
         root = etree.fromstring(f'<svg xmlns="{compose.SVG[1:-1]}">{D.grid_letters(TOKENS)}</svg>')
         boxes = {tuple(v) for v in ((min(x), min(y), max(x), max(y)) for x, y in
-                                    (zip(*ring) for ring, _ in compose.SR.element_rings(by_id(root, 'grid.bar'))))}
+                                    (zip(*ring) for ring, _ in compose.SR.element_rings(by_id(root, 'grid.ruler'))))}
         starts = [16 + 32 * i for i in range(15)]
         self.assertEqual(boxes, {b for s in starts for b in ((s, 12, s + 16, 16), (s, 496, s + 16, 500), (12, s, 16, s + 16), (496, s, 500, s + 16))})
-        edge = [p for ring, _ in compose.SR.element_rings(by_id(root, 'grid.bar.edge')) for p in ring]
-        self.assertEqual({tuple(p) for p in edge}, {(12, 12), (500, 12), (500, 500), (12, 500)})
+        rings = [frozenset(map(tuple, ring)) for ring, _ in compose.SR.element_rings(by_id(root, 'grid.ruler.lines'))]
+        square = lambda a, b: frozenset({(a, a), (b, a), (b, b), (a, b)})
+        ends = [16 + 32 * i for i in range(16)]           # between the cells a line goes on from the grid to the edge of the map
+        ticks = [frozenset(p) for v in ends for a in (0, 496) for p in (((v, a), (v, a + 16)), ((a, v), (a + 16, v)))]
+        self.assertEqual(sorted(map(sorted, rings)), sorted(map(sorted, [square(12, 500), square(16, 496), *ticks])))
+
+    def test_the_margin_is_dark_and_the_grid_on_the_map_stays_pale(self):
+        """On the paper the colours that were measured on the hand-drawn sheet; the grid's own lines as Spalose wanted them."""
+        paper = [int(TOKENS['palette']['paper']['value'][i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        for name, want in (('margin', (0x4e, 0x19, 0x04)), ('ruler', (0xa7, 0x85, 0x50)), ('ruler_line', (0xa3, 0x6e, 0x4d))):
+            got = [int(TOKENS['palette'][name]['value'][i:i + 2], 16) * p for i, p in zip((1, 3, 5), paper)]
+            self.assertLess(max(abs(a - b) for a, b in zip(got, want)), 3, name)
+        self.assertEqual((TOKENS['labels']['grid']['colour'], TOKENS['strokes']['ruler']['colour'], TOKENS['strokes']['grid']['colour']),
+                         ('margin', 'ruler_line', 'grid_shade'))
 
     def test_the_grid_lies_on_top_and_multiplies(self):
         root = parse(compose.build(self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}), self.repo.root))
         tops = [g.get('id') for g in root if g.tag == f'{compose.SVG}g']
-        self.assertEqual(tops[-2:], ['grid', 'texture'])      # over it only the sheet of paper (SPEC 47)
-        self.assertEqual(tops, [la['id'] for la in TOKENS['layers']])
+        self.assertEqual(tops[-3:], ['grid', 'texture', 'edge'])      # over it only the paper sheet and the burnt edge (SPEC 47, 48)
+        self.assertEqual(tops[:-1], [la['id'] for la in TOKENS['layers']])
         css = ''.join(root.itertext('{*}style'))
         self.assertIn('#grid{mix-blend-mode:multiply}', css)
 
@@ -1232,7 +1252,7 @@ class ComposeTests(unittest.TestCase):
         etree.ElementTree(root).write(svg, xml_declaration=True, encoding='UTF-8')
         before = {i: etree.tostring(by_id(root, i), method='c14n') for i in ('buildings.art', 'my-notes')}
         for _ in range(2):                                                    # two regenerations from map.svg
-            new = parse(compose.build(b, self.repo.root))
+            new = edge.off(parse(compose.build(b, self.repo.root)))
             for i, c in before.items():
                 self.assertEqual(etree.tostring(by_id(new, i), method='c14n'), c, i)
             layers = [el.get('id') for el in new if compose.is_layer(el)]

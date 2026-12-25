@@ -1,17 +1,21 @@
 """The files of the pack, from a map composed by hand."""
 import hashlib
+import io
 import json
 import os
 import tempfile
 import unittest
 
+import numpy as np
 import zstandard
+from PIL import Image
 
-from tools.addon import kinds, pack
+from tools.addon import kinds, pack, paper
 from tools.addon.rules import Stop
 from tools.addon.tests.test_rules import Repo, label, mark, square
 
 KINDS = '[ferry]\nicon = "boat"\nlayer = "travel"\nname = "Ferry Dock"\n[hatter]\nicon = "boat"\nlayer = "shops"\nname = "Hatter"\n'
+TOKENS = {'palette': {'paper': {'value': '#c86432'}}, 'themes': {'note': 'x', 'default': {}, 'past': {'tint': [[0.5, 0, 0, 0], [0, 0.5, 0, 0], [0, 0, 0.5, 0.1]]}}}
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" data-format="1"/>\n'
 
 
@@ -29,6 +33,13 @@ class Pack(unittest.TestCase):
         self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4), labels=[label('exit', 440, 400, 8)])
         self.repo.text(kinds.TABLE, KINDS)
         self.repo.text(f'{kinds.ICONS}/boat.svg', SVG)
+        self.repo.text('zones/7/1/map.svg', '<svg/>')
+        self.repo.put(paper.TOKENS, TOKENS)
+        os.makedirs(os.path.join(self.repo.root, paper.P.FOLDER))
+        # Of the colour of the paper on the right half, and half as dark on the left
+        sheet = np.full((64, 64, 3), (200, 100, 50), np.uint8)
+        sheet[:, :31] //= 2
+        Image.fromarray(sheet).save(os.path.join(self.repo.root, paper.SHEET), lossless=True)
         self.compose([text('agent:exit')])
 
     def compose(self, labels, **more):
@@ -41,9 +52,10 @@ class Pack(unittest.TestCase):
 
     def test_the_files(self):
         files = self.build()
-        self.assertEqual(sorted(files), ['7-1.json', '7-1.svg', 'index.json'])
+        self.assertEqual(sorted(files), ['7-1.json', '7-1.svg', 'index.json', 'paper-default.jpg', 'paper-past.jpg'])
         one = {'file': '7-1', 'name': None, 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'box': [0, 0, 110, 100]}
-        self.assertEqual(json.loads(files['index.json']), {'format': 3, 'names': {'7': 'Z', '9': 'Z'}, 'zones': {
+        self.assertEqual(json.loads(files['index.json']), {'format': 3, 'zone_themes': {}, 'themes': {'default': {'paper': '#c86432'}, 'past': {'paper': '#643233', 'tint': TOKENS['themes']['past']['tint']}},
+            'names': {'7': 'Z', '9': 'Z'}, 'zones': {
             '7': {'type': 'city', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'maps': {'1': one}}},
             'kinds': {'ferry': {'icon': 'boat', 'layer': 'travel', 'name': 'Ferry Dock'},
                       'hatter': {'icon': 'boat', 'layer': 'shops', 'name': 'Hatter'}}})
@@ -52,6 +64,26 @@ class Pack(unittest.TestCase):
             'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None},
                       {'label': None, 'kind': 'ferry', 'x': 20, 'y': 30, 'zone': 6, 'map': None}],
             'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}], 'walls': []})
+
+    def test_the_paper_of_each_theme(self):
+        files = self.build()
+        for name, dark, light in [('default', (100, 50, 25), (200, 100, 50)), ('past', (50, 25, 38), (100, 50, 50.5))]:
+            with Image.open(io.BytesIO(files[f'paper-{name}.jpg'])) as im:
+                got = np.asarray(im).astype(float)
+            self.assertEqual(got.shape, (32, 32, 3))
+            np.testing.assert_allclose(got[:, 2:12].mean((0, 1)), dark, atol=2)
+            np.testing.assert_allclose(got[:, 20:].mean((0, 1)), light, atol=2)
+
+    def test_a_drawing_in_the_colours_of_another_theme(self):
+        self.repo.put('zones/world.json', {'regions': [], 'other': [{'zone': 7, 'name': 'Z', 'theme': 'past'}, {'zone': 8, 'name': 'Y', 'theme': 'past'}]})
+        with self.assertRaisesRegex(Stop, 'the theme of its zone is past'):
+            self.build()
+        self.repo.text('zones/7/1/map.svg', '<svg><rm:mapgen map="7/1" theme="past"/></svg>')
+        with self.assertRaisesRegex(Stop, '9/1: the theme of its zone is default'):
+            self.build()
+        self.repo.zone(9)
+        # Zone 8 has no map
+        self.assertEqual(json.loads(self.build()['index.json'])['zone_themes'], {'7': 'past', '8': 'past'})
 
     def test_the_walls_near_a_name_with_a_leader(self):
         wall = '<path class="rm-m-wall_built" d="M0,10 h200 M300,300 L301,300 302,302Z"/><path class="rm-f-floor" d="M9 9L8 8"/>'
@@ -73,9 +105,9 @@ class Pack(unittest.TestCase):
         self.assertEqual([e.get('arrow') for e in exits], [None, [[20, 10], [50.5, 10]], None, None])
 
     def test_lines_of_a_path(self):
-        self.assertEqual(pack.path_lines('M1,2L3-4 5.5,6v1H.5zm1 1l2,2a1 1 0 1 0 5 5C0 0 1 1 7,8'),
-                         [[(1, 2), (3, -4), (5.5, 6), (5.5, 7), (.5, 7), (1, 2)], [(2, 3), (4, 5), (9, 10), (7, 8)]])
-        for strange in ('M1 2Q3 4 5 6', 'M1 2L3', 'M1 2Z3'):
+        self.assertEqual(pack.path_lines('M1,2L3-4 5.5,6v1H.5zm1 1l2,2a1 1 0 1 0 5 5C0 0 1 1 7,8Q9 9 1,2'),
+                         [[(1, 2), (3, -4), (5.5, 6), (5.5, 7), (.5, 7), (1, 2)], [(2, 3), (4, 5), (9, 10), (7, 8), (1, 2)]])
+        for strange in ('M1 2T3 4', 'M1 2L3', 'M1 2Z3'):
             with self.assertRaisesRegex(Stop, 'does not know'):
                 pack.path_lines(strange)
 
