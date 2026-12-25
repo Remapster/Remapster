@@ -2928,11 +2928,15 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     if doc:
         name = zone_namer(repo)
         add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in label_items(doc)))
+    no_title = None
     if with_labels and not preview:
         from . import title as T
-        title = T.drawn(bundle, tokens, repo)
-        if title is not None:
-            by_id(root, 'ornaments.gen').append(title)
+        try:
+            title = T.drawn(bundle, tokens, repo)
+            if title is not None:
+                by_id(root, 'ornaments.gen').append(title)
+        except (SystemExit, Exception) as e:      # a map is finished without a title too, and no role can mend title.json
+            no_title = f'{type(e).__name__}: {e}'
     hidden = set() if preview else hidden_ids(bundle.map, repo)
     under = PA.thin_under(root, tokens, hidden)
     trees, tree_symbols = W.fill(root, woods, tokens, zlib.crc32(str(frame['map']).encode()), repo) if woods else ([], [])
@@ -2975,7 +2979,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         out = svg_path
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()),
             'decor_skipped': decor_skipped, 'copied': copied, 'hidden_missing': missing,
-            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'tone': tone_info, 'labels': len(labels), 'levels': levels,
+            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'title_problem': no_title, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,

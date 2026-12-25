@@ -10,7 +10,7 @@ import numpy as np
 from lxml import etree
 from shapely.geometry import box
 
-from tools.mapgen import addon, cli, compose, title as T
+from tools.mapgen import addon, cli, compose, review, title as T
 from tools.mapgen.tests.test_compose import FLOOR, HAVE_RSVG, HEAD, REPO, RING, TempRepo, by_id, parse, street
 
 SHAPE = T.Shape(REPO)
@@ -151,6 +151,18 @@ class Place(unittest.TestCase):
         self.assertEqual(got['place'], 'along the top')
         self.assertTrue(T.free(spots, got['box']))
 
+    def test_no_line_of_the_grid_runs_through_the_name_where_there_is_a_choice(self):
+        posts = [(x, 0, x + 40, 2048) for x in (100, 960, 1900)]             # in the way of all six places
+        for blocked, place in (((0, 1500, 2048, 2048), 'along the top'), ((0, 0, 2048, 600), 'along the bottom')):
+            t = title('Norg', 0.7)
+            got = T.place([t], mask(blocked, *posts))
+            a, b = t.name_band()
+            self.assertEqual((got['place'], T.crossed(got['box'][1] + a, got['box'][1] + b)), (place, False))
+        low = title('Norg').box()
+        h = round(low[3] - low[1])
+        tight = mask((0, 0, 2048, 164), (0, 164 + h + 8, 2048, 2048))         # the only rows that are free have a line in them
+        self.assertEqual(self.at(tight, sizes=(1,))['place'], 'along the top')
+
     def test_smaller_only_where_no_place_is_free_for_a_larger(self):
         wide = title('Norg').box()
         w = round(wide[2] - wide[0])
@@ -224,10 +236,16 @@ class Map(unittest.TestCase):
         self.assertEqual(len(by_id(g, 'title.levels')), 3)
         self.assertRegex(g.get('transform'), r'^matrix\(0\.2 0 0 0\.2 ')
 
+    WRONG = ({'colour': 'red'}, {'place': 'middle'}, {'size': 'big'}, {'at': 'top'}, {'at': [1]}, {'at': [1, '2']}, {'levels': 3, 'level': 3},
+             {'levels': 3, 'level': '1'}, {'levels': 3, 'level': -1}, {'level': 1}, {'title': 7})
+
     def test_a_wrong_word_by_hand_is_said(self):
-        for hand in ({'colour': 'red'}, {'place': 'middle'}, {'size': 'big'}):
-            with self.assertRaises(SystemExit):
+        for hand in self.WRONG:
+            with self.assertRaises(SystemExit, msg=hand):
                 self.build(**hand)
+            self.b.write_json({}, T.FILE)
+        with self.assertRaisesRegex(SystemExit, 'level 3 of 3 levels: "level" counts from 0'):
+            self.build(levels=3, level=3)
 
     def test_no_name_no_title(self):
         self.zone_json({'maps': [{'id': 0}]})
@@ -257,12 +275,35 @@ class Map(unittest.TestCase):
         self.assertEqual(data['labels'], [])
         self.assertIsNone(self.b.read_json('compose', 'compose.json')['addon_problem'])
 
-    def test_a_run_finds_the_place_before_it_composes(self):
+    def test_a_place_by_hand_counts_in_compose_too(self):
+        """With no `mg title` after the edit."""
+        self.build()
+        doc = self.said()
+        want = {'bottom left': ({'place': 'bottom left'}, (T.LEFT, T.BOTTOM), 'left'), 'at': ({'at': [1000, 900]}, (1000, 900), 'center')}
+        for hand, at, align in want.values():
+            self.b.write_json({**doc, 'by_hand': hand}, T.FILE)
+            self.assertEqual(self.drawn().get('transform'), title("Way's End").drawn(at, align).get('transform'))
+
+    def final(self):
         with mock.patch.object(T.zonefile, 'resolve', return_value=(900, 0)):
             cwd = os.getcwd()
             self.addCleanup(os.chdir, cwd)
             os.chdir(self.repo.root)
-            ok, line = cli.final_compose(self.b)
+            return cli.final_compose(self.b)
+
+    def test_a_mistake_in_title_json_sends_no_role_round_again(self):
+        for text in ('{"by_hand": {"palce": "x"}}', '{"by_hand": {"levels": 3, "level": 3}}', '{"generated": {"title": "A", "at": "x"}}', 'no json'):
+            with open(os.path.join(self.b.zone, T.FILE), 'w') as fh:
+                fh.write(text)
+            with mock.patch.object(T, 'build', side_effect=lambda b: T.read(b) and None):      # the step leaves the file as it is
+                ok, line = self.final()
+            self.assertTrue(ok, text)
+            self.assertIn('warning: the map has no title: ', line)
+            self.assertIsNone(by_id(parse(os.path.join(self.b.zone, 'map.svg')), 'title'))
+            self.assertIsNone(review.open_failure(self.b, 'compose'))
+
+    def test_a_run_finds_the_place_before_it_composes(self):
+        ok, line = self.final()
         self.assertTrue(ok)
         self.assertIn('title: WAY’S END: top right', line)
         self.assertIsNotNone(by_id(parse(os.path.join(self.b.zone, 'map.svg')), 'title'))

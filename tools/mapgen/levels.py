@@ -71,13 +71,20 @@ def propose(floors):
     stacked = [(a, b) for a, b in itertools.combinations(ids, 2) if over(floors[a], floors[b]) is not None]
     if not stacked:
         return dict.fromkeys(ids, 0), None
-    out, level = {ids[0]: 0}, 0
+    out, level, lowest = {ids[0]: 0}, 0, ids[0]
     for a, b in zip(ids, ids[1:]):
         gap = at[b] - at[a]
         if SAME < gap < APART:
             return None, f'maps {a} and {b} are {gap:.1f} yalm apart ({at[a]:.1f} and {at[b]:.1f}): one level or two'
-        level += gap >= APART
+        if gap >= APART:
+            level, lowest = level + 1, b
+        elif (rise := at[b] - at[lowest]) > SAME:                     # in steps, each too small to part two maps
+            return None, f'maps {lowest} and {b} are {rise:.1f} yalm apart with others between them: one level or two'
         out[b] = level
+    upside = [(a, b) for a, b in stacked if out[a] < out[b] and over(floors[a], floors[b]) < 0]
+    if upside:
+        a, b = upside[0]
+        return None, f'map {b} is the higher one on the whole ({at[b]:.1f} to {at[a]:.1f}) but lies under map {a} where they meet'
     same = [(a, b) for a, b in stacked if out[a] == out[b]]
     if same:
         a, b = same[0]

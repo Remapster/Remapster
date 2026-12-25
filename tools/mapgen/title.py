@@ -17,7 +17,7 @@ zones/<zone>/<id>/title.json, in px of the 2048 px map:
   what the title covers, `room` the largest free box round it, for whoever changes the look.
 - `size`: 1, or where nothing is free for that, 0.8 or 0.7: the whole title at that share of its size (SIZES).
 - `by_hand` is the editors': any of HAND. It goes first, here and in compose, and the step never changes it. A `place` or an `at`
-  by hand is taken as it is, also over something; the step says so.
+  by hand is taken as it is, also over something; the step says so. `level` counts from 0, the lowest, up to `levels` - 1.
 - With no title `generated` has a `why`: the zone has no name, nothing is free, or the name is too long for the map.
 
 The texts: the name from zone.json; the line "Map #1" in a zone with more maps than one, by Remapster's number, with " - " and
@@ -57,6 +57,7 @@ PLACES = {'top': (1024, TOP, 'center'), 'top left': (LEFT, TOP, 'left'), 'top ri
           'bottom': (1024, BOTTOM, 'center'), 'bottom left': (LEFT, BOTTOM, 'left'), 'bottom right': (RIGHT, BOTTOM, 'right')}
 NAME_PAD, LINE_PAD = 14, 24        # px from the name, from the map line, to where the ends of the scroll begin
 SIZES = 1, 0.8, 0.7                # the whole title at a share of its size: a smaller one only where none of the places is free for a larger
+AIR = 6                            # px over and under the name that a line of the grid keeps off, where the place leaves a choice
 WHOLE = 10                         # px: the middle's width is a multiple of it, so that the ends meet it on whole pixels at each of SIZES
 LEAST = 180                        # px between the ends, so that a short name still has a scroll
 EDGE = 128                         # px: a title in none of PLACES stands no farther than this from the top or bottom of FIELD
@@ -189,6 +190,13 @@ class Title:
             out = [out[0], min(out[1], ys[-1] - half), out[2] + s.gap + s.diamond[2] - s.diamond[0], max(out[3], ys[0] + half)]
         return [v * self.size for v in out]
 
+    def name_band(self):
+        """From where to where the name's capitals go, with some air, in px below the top of `box`."""
+        el = self.shape.part['name']
+        y = (matrix(el) @ [float(el.get('x')), float(el.get('y')), 1])[1]
+        top = self.box()[1]
+        return (y - 0.58 * self.shape.look('name')[0]) * self.size - top - AIR, y * self.size - top + AIR
+
     def heights(self):
         """The y of the middle of each level's diamond, the lowest level first."""
         return [self.shape.centre + ((self.levels - 1) / 2 - i) * self.shape.pitch for i in range(self.levels)]
@@ -312,9 +320,15 @@ def room(mask, b):
     return best[1]
 
 
-def along_edges(mask, wide, high):
-    """Where a box of this size is free along the top edge, else along the bottom, as near the middle and then the edge as it
-    can be: its left and top, or None."""
+def crossed(top, bottom):
+    """Whether a horizontal line of the grid runs between two heights, in px."""
+    return any(top <= y <= bottom for y in range(GRID[0], GRID[1] + 1, 128))
+
+
+def along_edges(mask, wide, high, name=None):
+    """Where a box of this size is free along the top edge, else along the bottom: its left and top, or None. First where no
+    line of the grid runs through the name, which stands `name` (from, to) px below the box's top; then as near the middle, and
+    then the edge, as it can be."""
     if wide > FIELD[1] - FIELD[0]:
         return None
     total = np.pad(mask.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
@@ -322,7 +336,8 @@ def along_edges(mask, wide, high):
     held = total[h:, w:] - total[:-h, w:] - total[h:, :-w] + total[:-h, :-w]           # by the box's left and top square
     lo, hi, deep = FIELD[0] // CELL, FIELD[1] // CELL, EDGE // CELL
     for rows in (range(lo, lo + deep + 1), range(hi - h, hi - h - deep - 1, -1)):
-        spots = [(abs(2 * c + w - 2048 // CELL), n, c, r) for n, r in enumerate(rows)
+        spots = [(bool(name) and crossed(r * CELL + name[0], r * CELL + name[1]), abs(2 * c + w - 2048 // CELL), n, c, r)
+                 for n, r in enumerate(rows)
                  for c in np.flatnonzero(held[r, lo:hi - w + 1] == 0) + lo]
         if spots:
             *_, c, r = min(spots)
@@ -345,20 +360,32 @@ def place(titles, mask, hand=None):
     raise NoTitle(f'no place along the edges is free for it, at {titles[-1].size:.0%} neither ({x1 - x0:.0f} x {y1 - y0:.0f} px)')
 
 
+def spots_of(title):
+    """{place: (at, align)} of PLACES for a title."""
+    lower = round((title.shape.bottom - title.shape.top) * (1 - title.size))      # a smaller title stands on the same line at the bottom
+    return {n: ([x, y + lower * (y == BOTTOM)], align) for n, (x, y, align) in PLACES.items()}
+
+
+def by_hand_at(title, hand):
+    """(at, align) of a title that an editor gave a place, else None."""
+    if not (hand.get('at') or hand.get('place')):
+        return None
+    at, align = spots_of(title).get(hand.get('place'), (None, 'center'))
+    return hand.get('at') or at, hand.get('align') or align
+
+
 def _place(title, mask, hand):
     x0, y0, x1, y1 = title.box()
-    lower = round((title.shape.bottom - title.shape.top) * (1 - title.size))      # a smaller title stands on the same line at the bottom
-    spots = {n: ([x, y + lower * (y == BOTTOM)], align) for n, (x, y, align) in PLACES.items()}
-    if hand.get('at') or hand.get('place'):
-        at, align = spots.get(hand.get('place'), (None, 'center'))
-        at, align = hand.get('at') or at, hand.get('align') or align
+    spots = spots_of(title)
+    if by_hand_at(title, hand):
+        at, align = by_hand_at(title, hand)
         b = title.box_at(at, align)
         return {'place': hand.get('place') or 'by hand', 'at': at, 'align': align, 'box': b, 'room': room(mask, b) if free(mask, b) else None}
     for name, (at, align) in spots.items():
         b = title.box_at(at, align)
         if free(mask, b):
             return {'place': name, 'at': at, 'align': align, 'box': b, 'room': room(mask, b)}
-    spot = along_edges(mask, round(x1 - x0), round(y1 - y0))
+    spot = along_edges(mask, round(x1 - x0), round(y1 - y0), title.name_band())
     if spot is None:
         return None
     at = [spot[0], round(spot[1] + title.shape.top * title.size - y0)]
@@ -383,6 +410,16 @@ def read(bundle):
         raise SystemExit(f'{path}: a place by hand is one of {", ".join(PLACES)}, an align left, center or right')
     if not isinstance(hand.get('size', 1), (int, float)) or not 0 < hand.get('size', 1) <= 2:
         raise SystemExit(f'{path}: a size by hand is a share of the full size, such as 0.8')
+    number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    at, said = hand.get('at'), {**doc.get('generated', {}), **hand}
+    if at is not None and not (isinstance(at, list) and len(at) == 2 and all(map(number, at))):
+        raise SystemExit(f'{path}: "at" by hand is two numbers in px, such as [1024, 80]')
+    if any(not isinstance(hand.get(k) or '', str) for k in ('title', 'line')):
+        raise SystemExit(f'{path}: a title and a line by hand are texts')
+    levels, level = said.get('levels'), said.get('level')
+    if {'levels', 'level'} & hand.keys() and (type(levels) not in (int, type(None)) or type(level) not in (int, type(None))
+                                              or level is not None and not 0 <= level < (levels or 1)):
+        raise SystemExit(f'{path}: level {level} of {levels} levels: "level" counts from 0, the lowest, up to one less than "levels"')
     return doc
 
 
@@ -446,9 +483,11 @@ def drawn(bundle, tokens, repo='.'):
     if not doc:
         return None
     said = {**doc.get('generated', {}), **doc['by_hand']}
-    if said.get('hidden') or not said.get('title') or not said.get('at'):
+    if said.get('hidden') or not said.get('title'):
         return None
-    return Title(said, Shape(repo), said.get('size') or 1).drawn(said['at'], said.get('align') or 'center', tokens['units']['px_per_map_unit'])
+    title = Title(said, Shape(repo), said.get('size') or 1)
+    at, align = by_hand_at(title, doc['by_hand']) or (said.get('at'), said.get('align') or 'center')
+    return title.drawn(at, align, tokens['units']['px_per_map_unit']) if at else None
 
 
 # ---- the command --------------------------------------------------------------------------------------------------------

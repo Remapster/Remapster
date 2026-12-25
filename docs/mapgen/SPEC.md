@@ -1709,12 +1709,12 @@ Added 2026-12-24. Akaden wants the title of the hand-drawn maps on the generated
 **The place.** `obstacles` collects everything drawn and written: floor, walls, ways past the exits, landmarks, symbols, labels with their leaders and arrows, and the shore of water. A title may lie on open water, not across a coast. It keeps 16 px from all of it (`MARGIN`), and as much from the edge of the grid (`FIELD`), because the strip outside the grid is for the letters of the columns and rows. The first free place counts, in this order:
 
 1. top middle, top left, top right, bottom middle, bottom left, bottom right (`PLACES`);
-2. anywhere along the top edge, else along the bottom edge, as near the middle as it can be and at most 128 px from the edge (`along_edges`);
+2. anywhere along the top edge, else along the bottom edge, at most 128 px from the edge, first where no line of the grid runs through the name, then as near the middle as it can be (`along_edges`);
 3. both again with the whole title at 80 percent, then at 70 (`SIZES`; decided by the coordinator, 2026-12-24).
 
 Then there is no title, and `title.json` says why. Of the 80 maps finished on 2026-12-24, 66 have it at the top middle and 14 at another place. Five of the 14 are smaller: 91/0, 110/0, 235/0 and 239/0 at 80 percent, 116/0 at 70.
 
-**`title.json`** has what the step found under `generated`: the texts, the levels, `place`, `at`, `align`, `size`, `box` (what the title covers) and `room` (the largest free box round it, for whoever changes the look). `by_hand` is the editors': `title`, `line`, `place`, `at`, `align`, `size`, `levels`, `level`, `hidden`. It goes first in the step and in compose, and the step never changes it. A place by hand is taken also over something, and the step says so. The names that differ on the hand-drawn maps, such as Delkfutt's Tower, are for `by_hand`. The file is not `ornaments.json`, because that one is the map's whole list of exits for compose, setup and the sandboxes.
+**`title.json`** has what the step found under `generated`: the texts, the levels, `place`, `at`, `align`, `size`, `box` (what the title covers) and `room` (the largest free box round it, for whoever changes the look). `by_hand` is the editors': `title`, `line`, `place`, `at`, `align`, `size`, `levels`, `level`, `hidden`. It goes first in the step and in compose, and the step never changes it. A place by hand is taken also over something, and the step says so. `level` counts from 0, the lowest. When the file has a mistake in it, the step says what it is, and compose warns and draws no title. It sends no role round again, since none can mend that file. The names that differ on the hand-drawn maps, such as Delkfutt's Tower, are for `by_hand`. The file is not `ornaments.json`, because that one is the map's whole list of exits for compose, setup and the sandboxes.
 
 **The scroll** is `assets/ornaments/title.svg`, in px of the 2048 px map, for Inkscape. Its ids are what compose goes by, and the file says what each is for. The left end is drawn as it is and mirrored for the right one. Only the middle is stretched, and it holds nothing but level lines, so every line keeps its width. The name is in Crimson Pro 400, thinner than the labels: of the weights 600, 500, 450 and 400 it comes nearest to the hand-drawn scrolls (Akaden, 2026-12-24). Its width is the sum of the font's own letter widths and the letter spacing. The middle is at least 180 px, so that "Norg" has a scroll too, and a name too long for the map gets none.
 
@@ -1724,7 +1724,7 @@ Then there is no title, and `title.json` says why. Of the 80 maps finished on 20
 
 - When no map lies over another, the zone has one level, whatever the heights, and no indicator. Maps that share less than 5% of their ground only meet at a stair.
 - Else maps up to 4 yalm apart in height share a level, and from 8 yalm on they are on two.
-- A height in between, two maps over each other at one height, or a map without height maps settles nothing: there is no indicator, and the step says why.
+- These settle nothing: a height in between, maps that rise by more than 4 yalm in small steps, two maps over each other at one height, a map that is the higher one on the whole but lies under the other, or a map without height maps. Then there is no indicator, and the step says why.
 
 `"levels": [[15], [1, 5, 6], [2], [3], [4]]` in `zone.json`, the lowest level first, goes before the proposal, and `mg zones` keeps it. `mg title --levels` prints the proposals with the heights.
 

@@ -40,6 +40,17 @@ class Propose(unittest.TestCase):
         self.assertIsNone(got)
         self.assertIn('one over the other', why)
 
+    def test_no_guess_for_small_steps_that_add_up(self):
+        got, why = L.propose({1: floor(0), 2: floor(4), 3: floor(8), 4: floor(30)})
+        self.assertIsNone(got)
+        self.assertRegex(why, r'maps 1 and 3 are 8\.0 yalm apart with others between')
+
+    def test_no_guess_where_the_higher_map_lies_under_the_other(self):
+        a, b = floor(0), floor(16)
+        got, why = L.propose({1: a, 2: L.Floor(b.heights, {c: a.cells[c] - 16 for c in a.cells})})
+        self.assertIsNone(got)
+        self.assertIn('lies under map 1', why)
+
     def test_a_shared_stair_is_no_storey(self):
         self.assertIsNone(L.over(floor(0, x=(0, 100)), floor(16, x=(99, 199))))
 

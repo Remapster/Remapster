@@ -189,9 +189,11 @@ def pending_lines(bundle):
 
 
 def addon_line(bundle):
-    """What compose found that the addon could not draw, as a line under compose's own; '' for a good map."""
-    problem = bundle.read_json('compose', 'compose.json')['addon_problem']
-    return f'\n  warning: the addon could not draw the map: {problem}' if problem else ''
+    """What compose found that the addon could not draw, and a title.json it could not read, each as a line under compose's own;
+    '' for a good map."""
+    said = bundle.read_json('compose', 'compose.json')
+    return ''.join(f'\n  warning: {what}: {said[k]}' for k, what in (('addon_problem', 'the addon could not draw the map'),
+                                                                   ('title_problem', 'the map has no title')) if said.get(k))
 
 
 def final_compose(bundle):
