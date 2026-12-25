@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/3",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -20,5 +20,42 @@
    "summary": "The map is its approved original plus two rubble pillars in the hall, which this zone has in place of two thin posts. Both stand at the right spot in the right size, and people can walk round them. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-11",
+   "box": [
+    1004,
+    1370,
+    1024,
+    1382
+   ],
+   "ids": [
+    "floor-2",
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The ways on past both passages are pale stubs without walls",
+   "text": "The same fault as on 99/2: the floor in context is only 20 px long and shows as a pale patch with a hard end, without walls or fade. The other side of this passage, on 99/4 at (1024, 1184), has the walls going on, dashed and fading. Right: at least 32 px of way past each passage (E-02), and on the finished map its sides go on and fade out. Also in: F-9 (floor-2, to 99/2).",
+   "status": "open"
+  }
+ ]
 }
