@@ -21,6 +21,8 @@ pub struct TileKey {
     pub level: u8,
     pub x: u8,
     pub y: u8,
+    /// On the paper of its zone's theme. Else on a flat colour.
+    pub paper: bool,
 }
 
 /// A small picture for the sheet.
@@ -108,6 +110,7 @@ pub struct Wanted {
     /// The names of the map that the full map shows; also drawn on a sheet. Its mask and frame are empty. Version 0 asks for
     /// nothing.
     pub labels: Arc<ArtRequest>,
+    pub paper: PaperRequest,
     /// Find out whether this map can be drawn. `None`: none needed.
     pub map: Option<MapId>,
     /// The player's character, empty before there is one: its settings are wanted.
@@ -125,12 +128,22 @@ pub struct Wanted {
     pub received: u64,
 }
 
+/// The paper of a theme, to be drawn where there is no tile. A new version when it is another theme, or when the texture is lost.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct PaperRequest {
+    pub version: u32,
+    /// `None`: none needed.
+    pub theme: Option<Name>,
+}
+
 #[derive(Clone, Debug)]
 pub enum Done {
     /// At the start, for another character, and whenever one of the files changed. Nothing shows before the first one.
     Files(Box<Files>),
     /// A line for the player. The launcher part takes it; the core never sees it.
     Say(String),
+    /// A line for the log, for us. The core never sees it either.
+    Log(String),
     /// Once, at the start. `format` is 0 when the index is missing, damaged or of another format.
     Index(Arc<pack::Index>),
     Art {
@@ -144,6 +157,11 @@ pub enum Done {
         version: u32,
         sheet: Pixels,
         places: Vec<Place>,
+    },
+    /// Never sent when its file is missing or damaged: then all paper is flat.
+    Paper {
+        version: u32,
+        pixels: Pixels,
     },
     /// Empty when the file is missing or damaged: the map can still be shown.
     Data(MapId, Arc<pack::MapData>),

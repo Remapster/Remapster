@@ -18,6 +18,7 @@ mod names;
 pub mod pack;
 mod paint;
 mod panel;
+mod paper;
 pub mod places;
 pub mod read;
 mod ruler;
@@ -33,7 +34,7 @@ pub mod work;
 mod zones;
 
 use dots::{Dots, Scene};
-use draw::{Argb, DrawList, Rect, Tex, Upload, WHITE};
+use draw::{DrawList, Rect, Tex, Upload, WHITE};
 use edit::Edit;
 use full::{Full, Pointer};
 use input::{Button, Hits};
@@ -43,6 +44,7 @@ use menu::{Menu, Thing};
 use names::Names;
 use paint::{Paint, quad};
 use panel::{Panel, widget_name};
+use paper::Paper;
 use places::{Places, SIZES, Shape, Widget, ZONE_KINDS};
 use settings::Settings;
 use sheet::{Icon, Pictures, Sheet, faint, weather_name};
@@ -64,6 +66,10 @@ pub struct Core {
     files: Option<Files>,
     /// The skin of the pictures in `sheet`. That of the files may be newer, for which `art` asks.
     skin: Arc<Skin>,
+    /// The skin that we ship, and the newest one of `skin` in the colours of the theme of the map that shows.
+    ours: Skin,
+    look: Skin,
+    paper: Paper,
     /// The layout with the settings over it.
     places: Places,
     /// Of all characters.
@@ -134,16 +140,18 @@ pub struct Core {
 impl Core {
     /// It shows nothing before `Done::Files`.
     pub fn new() -> Self {
-        Self { strength: 1.0, ..Self::default() }
+        Self { strength: 1.0, ours: Skin::paper(), ..Self::default() }
     }
 
     /// Takes what the tile thread finished.
     pub fn done(&mut self, done: Done) {
         match done {
             Done::Files(files) => self.files(*files),
-            Done::Say(_) => {}
+            Done::Say(_) | Done::Log(_) => {}
+            Done::Paper { version, pixels } => self.paper.drawn(version, pixels),
             Done::Index(index) => {
                 self.index = index;
+                self.paper.forget();
                 self.broken.clear();
                 self.marks = Marks::new(&self.index);
                 // With the pictures of its markers.
@@ -210,13 +218,33 @@ impl Core {
 
     /// Finds the place of everything on this screen, and asks for its pictures when they are others.
     fn lay_out(&mut self) {
+        self.find_places();
+        self.ask_for_art(false);
+    }
+
+    fn find_places(&mut self) {
+        self.dress();
         self.layout = Layout::new(&self.places, &self.skin, self.screen);
-        self.window = Window::new(&self.places, &self.skin, self.screen);
         if let Some(l) = &self.layout {
             let minimap = Reach::Round(l.reach);
             self.tiles.resize(minimap, self.window.as_ref().map_or(minimap, Window::reach));
         }
-        self.ask_for_art(false);
+    }
+
+    /// Puts the window and the names in the colours of the theme.
+    fn dress(&mut self) {
+        self.look = self.paper.theme().map_or_else(|| (*self.skin).clone(), |theme| self.skin.on(&theme, &self.ours));
+        self.window = Window::new(&self.places, &self.look, self.screen);
+    }
+
+    /// The map that shows now is one of this zone. Says whether its tiles lie on paper.
+    fn paper_of(&mut self, zone: u16) -> bool {
+        let theme = self.index.theme(zone);
+        if self.paper.turn_to(theme) {
+            self.dress();
+        }
+        self.paper.ask(self.places.paper && self.skin.on_our_paper(&self.ours));
+        self.places.paper && theme.is_some()
     }
 
     /// The player changed something: it counts at once, and the tile thread writes it down.
@@ -285,6 +313,7 @@ impl Core {
             Action::OnTop(on) => self.change(|own, _| own.over = Some(on)),
             Action::ToggleOver => self.change(|own, now| own.over = Some(!now.minimap.over)),
             Action::ToggleFade => self.change(|own, now| own.fades = Some(!now.minimap.fades)),
+            Action::TogglePaper => self.change(|own, now| own.paper = Some(!now.paper)),
             Action::ToggleShape => self.change(|own, now| {
                 own.shape = Some(if now.minimap.shape == Shape::Circle { Shape::Square } else { Shape::Circle });
             }),
@@ -529,6 +558,7 @@ impl Core {
         }
         if std::mem::take(&mut self.lost) {
             self.tiles.forget_places();
+            self.paper.lose();
             self.ask_for_art(true);
         }
         if let Some(upload) = self.art_uploads.pop() {
@@ -550,6 +580,7 @@ impl Core {
             }
         }
         self.names.upload(&mut list.uploads, self.places.layers.full);
+        self.paper.upload(&mut list.uploads);
 
         if !now.me.is_empty() {
             self.me = now.me;
@@ -627,11 +658,10 @@ impl Core {
         }
     }
 
-    /// The colour of the paper under the minimap's tiles. As that shows through a faint tile, it goes away first.
-    fn paper(&self) -> Argb {
-        let (paper, faded) = (self.skin.colour(Tint::Paper).premultiplied(), self.places.minimap.faded);
-        let share = if self.strength < 1.0 { (self.strength - faded) / (1.0 - faded).max(0.01) } else { 1.0 };
-        faint(paper, share)
+    /// How strong the paper under the minimap's tiles is. As that shows through a faint tile, it goes away first.
+    fn under(&self) -> f32 {
+        let faded = self.places.minimap.faded;
+        if self.strength < 1.0 { (self.strength - faded) / (1.0 - faded).max(0.01) } else { 1.0 }
     }
 
     /// The name of what is under the mouse, the menu of the layers, and the edit mode.
@@ -685,19 +715,20 @@ impl Core {
             self.zoom_for = Some(kind);
         }
         let zoom = self.zoom.after(passed);
-        let paper = self.paper();
+        let under = self.under();
+        let on_paper = home.is_some_and(|id| self.paper_of(id.zone));
         let (Some(layout), Some(id)) = (&self.layout, home) else {
             self.tiles.stop();
             return;
         };
-        self.names.want((id.zone, Some(id.map)), false, &self.index, layout.scale, &self.skin);
+        self.names.want((id.zone, Some(id.map)), false, &self.index, layout.scale, &self.look);
         let map = &self.index.zones[&id.zone].maps[&id.map];
         let Some(at) = map.place(now.at) else { return };
 
         let (heading, m) = (heading(now), &self.places.minimap);
         let (turn, arrow) = if m.turns { (-heading, 0.0) } else { (0.0, heading) };
         let view = View::new(at, layout.view.middle(), zoom * layout.scale, turn);
-        self.tiles.look_home(look(id, &view, Reach::Round(layout.reach)), &mut list.uploads);
+        self.tiles.look_home(look(id, on_paper, &view, Reach::Round(layout.reach)), &mut list.uploads);
         // Without the mask there is no telling where the map ends.
         let (Some(sheet), [Some(mask), Some(frame)]) = (&self.sheet, self.drawn.map(|d| Some(d?.over(layout.view))))
         else {
@@ -706,8 +737,11 @@ impl Core {
 
         let whole = Rect { x: 0.0, y: 0.0, w: 1.0, h: 1.0 };
         let clip = layout.view.and(layout.screen);
-        // The mask itself in the paper's colour is a piece of paper of the view's shape.
-        quad(list, clip, mask.corners(), Paint { tex: Tex::Mask, part: whole, color: paper, mask: None });
+        if !self.paper.draw(list, clip, &view, Some(mask), under) {
+            // The mask itself in the paper's colour is a piece of paper of the view's shape.
+            let color = faint(self.look.colour(Tint::Paper).premultiplied(), under);
+            quad(list, clip, mask.corners(), Paint { tex: Tex::Mask, part: whole, color, mask: None });
+        }
         draw_tiles(list, clip, &self.tiles, &view, Some(mask));
         let mut picture = Pictures { list, clip: layout.screen, sheet };
         let layers = self.places.layers.minimap;
@@ -782,9 +816,12 @@ impl Core {
             now.mouse.filter(|at| self.menu.is_none() && !self.panel.as_ref().is_some_and(|panel| panel.has(*at)));
 
         let subject = shown.map_or((now.zone, None), |(id, _)| (id.zone, Some(id.map)));
-        self.names.want(subject, true, &self.index, window.scale, &self.skin);
+        let on_paper = self.paper_of(subject.0);
+        let Some(window) = &self.window else { return };
+        let of = |id: MapId| self.index.zones.get(&id.zone)?.maps.get(&id.map);
+        self.names.want(subject, true, &self.index, window.scale, &self.look);
         match &shown {
-            Some((id, view)) => self.tiles.look(look(*id, view, window.reach()), &mut list.uploads),
+            Some((id, view)) => self.tiles.look(look(*id, on_paper, view, window.reach()), &mut list.uploads),
             None => self.tiles.stop(),
         }
         let layers = self.places.layers.full;
@@ -794,13 +831,18 @@ impl Core {
 
         let mut on_map = None;
         let mut picture = Pictures { list, clip: window.map, sheet };
-        window.ground(&mut picture);
+        // Without a map just a sheet of it.
+        let view = shown.as_ref().map_or_else(|| window.sheet(), |(_, view)| *view);
+        let papered = self.paper.draw(picture.list, window.map, &view, None, 1.0);
+        if !papered {
+            window.ground(&mut picture);
+        }
         // Without the first tile the rest would lie on an empty sheet.
         if let Some((id, view)) = &shown
             && draw_tiles(picture.list, window.map, &self.tiles, view, None)
         {
             self.map_drawn = true;
-            window.grid(&mut picture, view);
+            window.grid(&mut picture, view, papered);
             window.shade(&mut picture);
             on_map = mouse.filter(|m| !self.full.holding() && window.open_map(*m, view));
             self.names.labels.draw(list, view, window.map, on_map, &mut self.hits.buttons);
@@ -846,6 +888,7 @@ impl Core {
         let data = self.names.missing().filter(|_| self.visible);
         if told.art.version == self.art.version
             && told.labels.version == self.names.request.version
+            && told.paper == self.paper.request
             && told.data == data
             && told.map == map
             && told.tiles == self.tiles.wanted
@@ -858,6 +901,7 @@ impl Core {
         self.told = Wanted {
             art: self.art.clone(),
             labels: self.names.request.clone(),
+            paper: self.paper.request,
             map,
             me: self.me,
             keep: self.keep.clone(),
@@ -882,18 +926,13 @@ impl Core {
     /// Asks for the pictures of this layout in the newest skin, if they are not the ones that were asked for last. `lost`: there
     /// are none, or they are for another screen, so nothing shows until the new ones are there.
     fn ask_for_art(&mut self, lost: bool) {
-        let Some(files) = &self.files else { return };
+        let Some(files) = self.files.clone() else { return };
         if lost {
             (self.sheet, self.next_sheet, self.drawn) = (None, None, [None; 2]);
             self.art_uploads.clear();
             self.names.forget();
             self.skin = files.skin.clone();
-            self.layout = Layout::new(&self.places, &self.skin, self.screen);
-            self.window = Window::new(&self.places, &self.skin, self.screen);
-            if let Some(l) = &self.layout {
-                let minimap = Reach::Round(l.reach);
-                self.tiles.resize(minimap, self.window.as_ref().map_or(minimap, Window::reach));
-            }
+            self.find_places();
         }
         let Some(layout) = Layout::new(&self.places, &files.skin, self.screen) else { return };
         let mut art = layout.art(&files.skin, &self.marks.pictures, files.pictures);
@@ -906,8 +945,8 @@ impl Core {
     }
 }
 
-fn look(map: MapId, view: &View, reach: Reach) -> Look {
-    Look { map, at: view.at.map(|v| v / pack::UNITS), across: view.pixels_per_unit * pack::UNITS, reach }
+fn look(map: MapId, paper: bool, view: &View, reach: Reach) -> Look {
+    Look { map, at: view.at.map(|v| v / pack::UNITS), across: view.pixels_per_unit * pack::UNITS, reach, paper }
 }
 
 fn heading(now: &Snapshot) -> f32 {

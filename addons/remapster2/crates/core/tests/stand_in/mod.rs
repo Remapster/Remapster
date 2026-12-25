@@ -24,17 +24,31 @@ pub const DRAWN: [[f32; 4]; 3] = [[10.0, 180.0, 330.0, 490.0], [230.0, 220.0, 27
 /// Two zones: 9 with the maps 0 and 1, 10 with the map 0. The world's origin is the middle of each map. Zone 11 has a name only.
 /// Of the maps of zone 12 only a part is drawn, as `DRAWN` says.
 pub fn index() -> Done {
+    index_of("", "", "")
+}
+
+/// The same with two themes: zone 9 is in the colours as we ship them, and zone 10 in half of them.
+pub fn themed() -> Done {
+    index_of(
+        r##""themes": { "default": { "paper": "#edd08e" },
+            "past": { "paper": "#776847", "tint": [[0.5, 0, 0, 0], [0, 0.5, 0, 0], [0, 0, 0.5, 0]] } },"##,
+        r#""theme": "default","#,
+        r#""theme": "past","#,
+    )
+}
+
+fn index_of(themes: &str, dungeon: &str, city: &str) -> Done {
     let map = r#"{ "file": "a", "name": null, "scale": 0.5, "off_x": -256, "off_y": -256 }"#;
     let part = |drawn: [f32; 4]| map.replace(" }", &format!(r#", "box": {drawn:?} }}"#));
     let [corner, tiny, all] = DRAWN.map(part);
     let parts = format!(r#"{{ "0": {corner}, "1": {tiny}, "2": {all} }}"#);
     let zones = format!(
-        r#"{{ "9": {{ "type": "dungeon", "maps": {{ "0": {map}, "1": {map} }} }}, "10": {{ "type": "city", "maps": {{ "0": {map} }} }},
+        r#"{{ "9": {{ {dungeon} "type": "dungeon", "maps": {{ "0": {map}, "1": {map} }} }}, "10": {{ {city} "type": "city", "maps": {{ "0": {map} }} }},
             "12": {{ "type": "dungeon", "maps": {parts} }} }}"#
     );
     Done::Index(
         serde_json::from_str(&format!(
-            r#"{{ "format": 3, "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
+            r#"{{ "format": 3, {themes} "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
                 "kinds": {{ "homepoint_1": {{ "icon": "home", "layer": "travel", "name": "Home Point #1" }},
                     "inn": {{ "icon": "bed", "layer": "shops", "name": "Inn" }} }} }}"#
         ))
@@ -91,6 +105,9 @@ pub fn snapshot(number: u32, east: f32, north: f32, heading: f32) -> Snapshot {
 pub struct Worker {
     art: u32,
     labels: u32,
+    paper: u32,
+    /// The file of the paper is missing.
+    pub no_paper: bool,
     data: Option<MapId>,
     /// Tiles sent, by their number, that the core may not have received yet.
     sent: Vec<(u64, TileKey)>,
@@ -113,6 +130,12 @@ impl Worker {
             self.labels = wanted.labels.version;
             let (sheet, places) = sheet(&wanted.labels);
             return Some(Done::Labels { version: self.labels, sheet, places });
+        }
+        if self.paper != wanted.paper.version {
+            self.paper = wanted.paper.version;
+            if wanted.paper.theme.is_some() && !self.no_paper {
+                return Some(Done::Paper { version: self.paper, pixels: blank(8, 8) });
+            }
         }
         self.sent.retain(|(n, _)| *n > wanted.received);
         let key = *wanted.tiles.iter().find(|t| !self.sent.iter().any(|(_, s)| s == *t))?;
@@ -198,6 +221,14 @@ impl Renderer {
             let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
             let uv = corners.chunks(3).find_map(|t| inside(t, at))?;
             Some(self.units(b.tex, uv))
+        })
+    }
+
+    /// The place on the old paper that shows at a place of the screen, where 1 is all of the sheet.
+    pub fn paper(&self, list: &DrawList, at: [f32; 2]) -> Option<[f32; 2]> {
+        list.batches.iter().filter(|b| b.tex == Tex::Paper).find_map(|b| {
+            let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
+            corners.chunks(3).find_map(|t| inside(t, at))
         })
     }
 
@@ -321,6 +352,13 @@ impl Game {
             slow: 0,
             work: None,
         }
+    }
+
+    /// With a pack that has themes.
+    pub fn themed(skin: &str) -> Self {
+        let mut game = Self::new(skin);
+        game.core.done(themed());
+        game
     }
 
     /// One frame, and some work after it. True while there is more to do.

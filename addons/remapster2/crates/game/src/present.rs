@@ -33,6 +33,7 @@ pub struct Renderer {
     labels: Option<Texture>,
     mask: Option<Texture>,
     frame: Option<Texture>,
+    paper: Option<Texture>,
     /// Every tile goes through one of these, in turn. A new one each time costs several times as much, most of it for fresh
     /// memory, and managed textures would keep a second copy of every tile in the game's 2 GB. With a single one the next write
     /// waits until the graphics card has read the last tile: up to 3.4 ms when they come in frames that follow each other.
@@ -132,6 +133,7 @@ impl Renderer {
             labels: None,
             mask: None,
             frame: None,
+            paper: None,
             staging: vec![staging],
             turn: 0,
             other: None,
@@ -160,6 +162,7 @@ impl Renderer {
             Tex::Labels => &mut self.labels,
             Tex::Mask => &mut self.mask,
             Tex::Frame => &mut self.frame,
+            Tex::Paper => &mut self.paper,
         }
     }
 
@@ -170,6 +173,7 @@ impl Renderer {
             Tex::Labels => self.labels.as_ref(),
             Tex::Mask => self.mask.as_ref(),
             Tex::Frame => self.frame.as_ref(),
+            Tex::Paper => self.paper.as_ref(),
         }
     }
 

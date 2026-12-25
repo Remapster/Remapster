@@ -34,7 +34,7 @@ fn next(worker: &mut Worker, wanted: &Wanted) -> Option<Done> {
     loop {
         match worker.step(wanted, &mut Vec::new) {
             Some(Done::Files(_)) => {}
-            Some(Done::Say(line)) => panic!("{line}"),
+            Some(Done::Say(line) | Done::Log(line)) => panic!("{line}"),
             other => return other,
         }
     }
@@ -124,7 +124,7 @@ fn pictures() {
                 let on = Rect { x: left, y: top, w: side * pixels, h: side * pixels };
                 if on.and(clip).w > 0.0 && on.and(clip).h > 0.0 {
                     let tex = Tex::Tile(list.uploads.len() as u16);
-                    list.uploads.push(Upload { to: tex, pixels: pack.tile(TileKey { map, level, x, y }) });
+                    list.uploads.push(Upload { to: tex, pixels: pack.tile(TileKey { map, level, x, y, paper: true }) });
                     let (from, size) = (1.0 / TILE as f32, TILE_MAP as f32 / TILE as f32);
                     quad(&mut list, tex, on, Rect { x: from, y: from, w: size, h: size });
                 }

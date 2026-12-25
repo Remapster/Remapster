@@ -18,6 +18,8 @@ pub struct Places {
     pub menu: Menu,
     /// In the order of `Widget`. `None`: this layout does not have it.
     pub widgets: [Option<Spot>; Widget::ALL.len()],
+    /// The maps lie on old paper, not on a flat colour.
+    pub paper: bool,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -261,6 +263,7 @@ impl Places {
                 *start = start.clamp(zoom.min, zoom.max);
             }
         });
+        r.section("maps", |s| s.flag("paper", &mut self.paper));
         r.section("full", |s| {
             let full = &mut self.full;
             s.value("open", &mut full.open, chord);

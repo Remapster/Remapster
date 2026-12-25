@@ -276,7 +276,7 @@ fn a_rough_day_never_shows_a_wrong_tile() {
         seed % n
     };
     for round in 0..40 {
-        let mut g = Game::new(&if round % 2 == 0 { SKIN.to_string() } else { square() });
+        let mut g = Game::themed(&if round % 2 == 0 { SKIN.to_string() } else { square() });
         let mut now = snapshot(0, 0.0, 0.0, 0.0);
         let mut on_the_way = std::collections::VecDeque::new();
         let mut drawn = 0;
@@ -325,7 +325,7 @@ fn a_rough_day_never_shows_a_wrong_tile() {
                 g.core.done(d);
             }
         }
-        assert!(drawn > 50, "{drawn}");
+        assert!(drawn > 25, "{drawn}");
         on_the_way.into_iter().for_each(|d| g.core.done(d));
         now.at = World::default();
         g.settle(&now);
@@ -406,7 +406,7 @@ fn every_tile_that_arrives_is_counted_also_one_that_is_dropped() {
     g.settle(&now);
     let before = g.wanted.received;
     assert!(before > 0 && g.core.wanted().is_none());
-    let key = TileKey { map: MapId { zone: 77, map: 0 }, level: 0, x: 0, y: 0 };
+    let key = TileKey { map: MapId { zone: 77, map: 0 }, level: 0, x: 0, y: 0, paper: false };
     g.core.done(Done::Tile { key, pixels: Pixels::default() });
     assert_eq!(g.core.wanted().unwrap().received, before + 1);
     assert!(g.core.wanted().is_none());

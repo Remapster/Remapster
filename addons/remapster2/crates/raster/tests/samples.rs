@@ -43,7 +43,7 @@ fn real_maps_look_as_librsvg_draws_them() {
                 // The four tiles around the middle, where most of a map is.
                 let middle = 1 << (level - 1);
                 let mut tile = |x, y| {
-                    let key = TileKey { map: MapId { zone: *zone, map: *map }, level, x, y };
+                    let key = TileKey { map: MapId { zone: *zone, map: *map }, level, x, y, paper: false };
                     let wanted = Wanted { tiles: vec![key], received: u64::MAX, ..Default::default() };
                     match worker.step(&wanted, &mut Vec::new) {
                         Some(Done::Tile { pixels, .. }) => pixels,

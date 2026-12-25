@@ -2,7 +2,8 @@
 use rm_core::{
     draw::Pixels,
     pack::{Index, MapData},
-    work::{Art, ArtRequest, Done, MapId, Place, TILE, TileKey, Wanted},
+    state::Name,
+    work::{Art, ArtRequest, Done, MapId, PaperRequest, Place, TILE, TileKey, Wanted},
 };
 use rm_raster::{Folders, Worker};
 use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
@@ -86,7 +87,7 @@ fn index(worker: &mut Worker) -> Arc<Index> {
     loop {
         match step(worker, &Wanted::default()) {
             Some(Done::Files(_)) => files = true,
-            Some(Done::Say(_)) => {}
+            Some(Done::Say(_) | Done::Log(_)) => {}
             Some(Done::Index(index)) if files => return index,
             other => panic!("no index: {other:?}"),
         }
@@ -98,7 +99,7 @@ fn step(worker: &mut Worker, wanted: &Wanted) -> Option<Done> {
 }
 
 fn key(map: MapId, level: u8, x: u8, y: u8) -> TileKey {
-    TileKey { map, level, x, y }
+    TileKey { map, level, x, y, paper: true }
 }
 
 fn wanted(tiles: &[TileKey], received: u64) -> Wanted {
@@ -473,4 +474,108 @@ fn art_is_drawn_with_the_skin_and_can_be_put_together() {
 
     assert_eq!((mask.w, mask.h, at(&mask, 99, 63), at(&mask, 100, 63)), (128, 64, [255; 4], [0; 4]));
     assert_eq!(frame, Pixels { w: 1, h: 1, data: vec![0; 4] });
+}
+
+/// A paper of four flat fields, packed: the plain colour of `PAPER`, 0.8 of it to the right, 0.6 below and 0.9 across.
+const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
+
+/// Two maps on two papers, `first` and `second`: zone 1 is normal, zone 2 has a theme of its own.
+fn two_themes(name: &str, first: Option<&[u8]>, second: Option<&[u8]>) -> Pack {
+    let flat = b"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='#edd08e' d='M0 0H512V512H0Z'/></svg>";
+    let pack = Pack::new(name, &[&compress_to_vec(&flat[..], Fastest)]);
+    let maps = r#""maps":{"0":{"file":"1-0","name":null,"scale":0.4,"off_x":0,"off_y":0}}"#;
+    let index = format!(
+        r##"{{"format":3,"names":{{}},"themes":{{"default":{{"paper":"#edd08e"}},"past":{{"paper":"#edd08e"}}}},
+            "zones":{{"1":{{"type":"city",{maps}}},"2":{{"type":"city","theme":"past",{maps}}}}}}}"##
+    );
+    fs::write(pack.0.join("index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
+    for (name, file) in [("default", first), ("past", second)] {
+        if let Some(file) = file {
+            fs::write(pack.0.join(format!("paper-{name}.jpg.zst")), file).unwrap();
+        }
+    }
+    pack
+}
+
+fn asks(theme: &str, version: u32) -> Wanted {
+    Wanted { paper: PaperRequest { version, theme: Some(Name::new(theme)) }, ..Default::default() }
+}
+
+/// The colours in the middle of the four fields.
+fn fields(p: &Pixels) -> [[u8; 4]; 4] {
+    [[1, 1], [3, 1], [1, 3], [3, 3]].map(|[x, y]| at(p, x * p.w / 4, y * p.h / 4))
+}
+
+fn has_shares(p: &Pixels, shares: [f32; 4]) {
+    for (got, share) in fields(p).iter().zip(shares) {
+        let want = [0, 1, 2].map(|n| f32::from(PAPER[n]) * share);
+        assert!((0..3).all(|n| (f32::from(got[n]) - want[n]).abs() < 3.0) && got[3] == 255, "{got:?}, not {want:?}");
+    }
+}
+
+const FIELDS: [f32; 4] = [1.0, 0.8, 0.6, 0.9];
+
+#[test]
+fn a_tile_has_the_paper_in_it_and_the_sheet_comes_once_for_each_version() {
+    let pack = two_themes("paper", Some(SHEET), Some(SHEET));
+    let mut worker = pack.worker();
+    let whole = key(MAP, 0, 0, 0);
+    has_shares(&tile(step(&mut worker, &wanted(&[whole], 0))).1, FIELDS);
+    has_shares(&tile(step(&mut worker, &wanted(&[TileKey { paper: false, ..whole }], 1))).1, [1.0; 4]);
+    // All of the tile lies in the field on the right.
+    has_shares(&tile(step(&mut worker, &wanted(&[key(MAP, 1, 1, 0)], 2))).1, [0.8; 4]);
+    for (theme, version) in [("default", 1), ("default", 2), ("past", 3)] {
+        let Some(Done::Paper { version: got, pixels }) = step(&mut worker, &asks(theme, version)) else { panic!() };
+        assert_eq!((got, pixels.w, pixels.h), (version, 1024, 1024));
+        has_shares(&pixels, FIELDS);
+        assert!(step(&mut worker, &asks(theme, version)).is_none());
+    }
+}
+
+#[test]
+fn without_its_paper_a_theme_is_flat_and_the_log_says_so_once() {
+    let short = compress_to_vec(&b"no picture at all"[..], Fastest);
+    for (name, file) in
+        [("none", None), ("bad", Some(&short[..])), ("cut", Some(&SHEET[..60])), ("empty", Some(&[][..]))]
+    {
+        let pack = two_themes(name, file, Some(SHEET));
+        let mut worker = pack.worker();
+        let all = [key(MAP, 0, 0, 0), key(MAP, 1, 0, 0), key(MapId { zone: 2, map: 0 }, 0, 0, 0), key(MAP, 1, 1, 0)];
+        let (mut log, mut tiles) = (Vec::new(), Vec::new());
+        while let Some(done) = step(&mut worker, &Wanted { tiles: all.to_vec(), ..asks("default", 1) }) {
+            match done {
+                Done::Log(line) => log.push(line),
+                Done::Tile { key, pixels } => {
+                    has_shares(&pixels, if key.map.zone == 2 { FIELDS } else { [1.0; 4] });
+                    tiles.push(key);
+                }
+                other => panic!("{other:?}"),
+            }
+        }
+        assert_eq!(tiles, all, "{name}");
+        assert!(log.len() == 1 && log[0].contains("\"default\""), "{name}: {log:?}");
+    }
+}
+
+#[test]
+fn a_damaged_paper_never_stops_the_thread() {
+    let mut sheet = Vec::new();
+    std::io::Read::read_to_end(&mut ruzstd::decoding::StreamingDecoder::new(SHEET).unwrap(), &mut sheet).unwrap();
+    let pack = two_themes("damaged-paper", None, None);
+    let mut random = random();
+    for round in 0..20 {
+        let mut file = sheet.clone();
+        if round % 2 == 0 {
+            // Its head, where all the sizes are.
+            let n = random(700);
+            file[n] = random(256) as u8;
+        } else {
+            damage(&mut file, &mut random);
+        }
+        fs::write(pack.0.join("paper-default.jpg.zst"), compress_to_vec(&file[..], Fastest)).unwrap();
+        let mut worker = pack.worker();
+        let first = step(&mut worker, &wanted(&[key(MAP, 0, 0, 0)], 0));
+        let logged = matches!(first, Some(Done::Log(_)));
+        tile(if logged { step(&mut worker, &wanted(&[key(MAP, 0, 0, 0)], 0)) } else { first });
+    }
 }
