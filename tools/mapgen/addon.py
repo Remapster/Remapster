@@ -2,7 +2,7 @@
 
 map.svg holds each picture, mask and blur twice, once as it is and once as shapes (vectors.py). This keeps the shapes,
 takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops the title,
-the compass and the letters of the grid, which the addon has in its own way, the paper sheet (SPEC 47), and what no renderer reads. It needs nothing
+the compass and the letters of the grid, which the addon has in its own way, the paper sheet (SPEC 47), the torn edge (SPEC 49), and what no renderer reads. It needs nothing
 but the map.svg, and its output is not committed."""
 import argparse
 import json
@@ -11,6 +11,7 @@ import re
 
 from lxml import etree
 
+from . import edge
 from . import vectors as V
 from .imgio import atomic_write
 
@@ -105,7 +106,7 @@ def points(el):
 
 def whole_lines(root):
     """The lines on to the edge of the map, past the grid where map.svg ends them: the addon draws its grid on past the 15 cells,
-    with no bar and letters on the map, and a coast would stop there in the middle of the sea's edge."""
+    with no ruler and letters on the map, and a coast would stop there in the middle of the sea's edge."""
     for e in elements(root):
         if e.get('clip-path') == f'url(#{V.GRID_CLIP})':
             del e.attrib['clip-path']
@@ -182,7 +183,7 @@ def place(el):
 
 def build(path):
     """(the addon's SVG as text, its data) of a map.svg."""
-    root = etree.parse(path, etree.XMLParser(huge_tree=True, remove_comments=True)).getroot()
+    root = edge.off(etree.parse(path, etree.XMLParser(huge_tree=True, remove_comments=True)).getroot())
     data = {'format': FORMAT, **projection(root, path)}
     for i in ('ornaments.gen', 'grid.letters', 'texture'):       # the addon has the name in its header, letters of its own at the window's edges, and draws no pictures
         if (el := by_id(root, i)) is not None:

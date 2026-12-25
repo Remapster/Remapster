@@ -4,11 +4,15 @@
 //! maps/index.json.zst     Index
 //! maps/245-0.svg.zst      the map, from `mg compose-addon`
 //! maps/245-0.json.zst     MapData
+//! maps/paper-default.jpg.zst  the paper of a theme
 //! maps/SHA256SUMS
 //! ```
 //! Every file is one zstd frame with its checksum, so a damaged file is found when it is unpacked.
 //! Map places are map units: 0 to 512 across the map, x right, y down.
-use crate::state::Layer;
+use crate::{
+    read::Colour,
+    state::{Layer, Name},
+};
 use serde::Deserialize;
 use std::collections::BTreeMap;
 
@@ -27,6 +31,49 @@ pub struct Index {
     /// are no ordinary way to walk.
     #[serde(default)]
     pub kinds: BTreeMap<String, Kind>,
+    /// By the name that zones have. A pack from before has none, and its maps no paper.
+    #[serde(default)]
+    pub themes: BTreeMap<String, Theme>,
+    /// Of every zone that has another theme than the normal one, with or without a map.
+    #[serde(default)]
+    pub zone_themes: BTreeMap<u16, String>,
+}
+
+/// The paper that a zone's maps lie on, and how the colours of a normal map become those of the theme.
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
+pub struct Theme {
+    /// The colour of the paper without its stains, on which the maps are drawn.
+    #[serde(deserialize_with = "colour")]
+    pub paper: Colour,
+    /// A colour's new red, green and blue, from 0 to 1, are its old ones times the first three, plus the fourth.
+    pub tint: Option<[[f32; 4]; 3]>,
+}
+
+fn colour<'de, D: serde::Deserializer<'de>>(from: D) -> Result<Colour, D::Error> {
+    let text = String::deserialize(from)?;
+    Colour::new(&text).ok_or_else(|| serde::de::Error::custom("no colour"))
+}
+
+impl Theme {
+    pub const NORMAL: &str = "default";
+
+    pub fn change(&self, colour: Colour) -> Colour {
+        let Some(tint) = self.tint else { return colour };
+        let [r, g, b, a] = colour.0;
+        let old = [r, g, b].map(|c| f32::from(c) / 255.0);
+        let [r, g, b] = tint.map(|[r, g, b, more]| {
+            ((r * old[0] + g * old[1] + b * old[2] + more).clamp(0.0, 1.0) * 255.0).round() as u8
+        });
+        Colour([r, g, b, a])
+    }
+}
+
+impl Index {
+    /// Of a zone, whether it has a map or not. `None` in a pack from before there were themes.
+    pub fn theme(&self, zone: u16) -> Option<(Name, Theme)> {
+        let name = self.zone_themes.get(&zone).map_or(Theme::NORMAL, |name| name);
+        self.themes.get(name).map(|theme| (Name::new(name), *theme))
+    }
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]

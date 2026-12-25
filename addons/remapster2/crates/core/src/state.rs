@@ -402,6 +402,8 @@ pub enum Action {
     /// Whether the minimap is over the game's menus.
     ToggleOver,
     ToggleFade,
+    /// The old paper behind the maps, or a flat colour.
+    TogglePaper,
     /// The next size, larger or smaller.
     Size(bool),
     ToggleWidget(Widget),

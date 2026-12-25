@@ -28,7 +28,7 @@ LAYER = 'texture'
 BLENDS = (('dark', 'multiply'), ('light', 'color-dodge'))
 UP = '../../../'                            # from zones/<zone>/<id>/ to the repository's root
 GROUND = ('floor_built', 'floor_field', 'floor_edge', 'road', 'snow', 'sand')       # of the palette: what a floor is filled with
-OVER = ('grid', 'grid_shade')               # of the palette: colours of the grid, which is multiplied over the map
+OVER = ('grid', 'grid_shade', 'margin', 'ruler', 'ruler_line')      # of the palette: colours of the grid and the margin, multiplied over the map
 MULTIPLIED = ('shading', 'grid')            # layers
 SVG = '{http://www.w3.org/2000/svg}'
 LOCKED = '{http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd}insensitive'
@@ -47,7 +47,7 @@ def theme_of(key, repo='.'):
 
 def drawn(head):
     """The theme that the start of a map.svg, as text, says it has."""
-    said = re.search(r'<rm:mapgen [^>]*\btheme="(\w+)"', head)
+    said = re.search(r'<rm:mapgen\s[^>]*\btheme="(\w+)"', head)
     return said[1] if said else DEFAULT
 
 

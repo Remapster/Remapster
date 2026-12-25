@@ -1,0 +1,46 @@
+name: mapgen-queue
+
+# Opens a regeneration ticket for each map whose files changed on master (docs/mapgen/SPEC.md, section 48). What it does is in
+# tools/mapgen/mapqueue.py and rendered.py; it starts no run.
+on:
+  push:
+    branches: [master]
+    paths:
+      - zones/**
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+
+# One at a time, so that two pushes never open two tickets for a map. All of them wait their turn: without `queue` a third push
+# would cancel the second one's run.
+concurrency:
+  group: mapgen-queue
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  tickets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          # The history without the files' contents: git fetches the few that are read. Only the scripts
+          # and the zone files are checked out, those because git then fetches them all at once.
+          filter: blob:none
+          sparse-checkout: |
+            /tools/*.py
+            /tools/mapgen/*.py
+            /zones/world.json
+            /zones/*/zone.json
+          sparse-checkout-cone-mode: false
+      - name: Open and comment on the tickets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: python3 -m tools.mapgen.mapqueue --before "$BEFORE" --after "$AFTER"
