@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "31e2568addd3a6a3e95db789927355e0d9af3408",
+    "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trap-room-stands",
+   "text": "The original's shrine ring at (992, 856) is replaced by two fire stands at (988, 856) and (996, 856). In this zone the texture and the 3D view show the two stands and nothing between them. The banner and the lamp hang on the wall and from the ceiling and are not drawn.",
+   "applies_to": {
+    "box": [
+     976,
+     848,
+     1008,
+     880
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "trap-floor-sign-kept",
+   "text": "The red sign and the label Trap Floor are the original's and are kept, because the brief says to leave approved work alone. The dungeon page (R-07) now asks for plain floor there, and a label only where the game map or a remark names it. The game map does not. If the page should win on alternates too, remove trap-floor, trap-floor-arrow and the label trap-floor.",
+   "applies_to": {
+    "box": [
+     986,
+     858,
+     1122,
+     880
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "arena-decor-kept",
+   "text": "The arena's decor is kept as in the original, along with the cartographer's floorplan (arena-kept). mg view --of zone shows the channels, their bowls, the bridge and spur stands and the six nests in this zone. If the arena is taken out, its decor goes too: everything in the groups north-corridor, arena and middle-platform.",
+   "applies_to": {
+    "box": [
+     908,
+     572,
+     1076,
+     876
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "terrace-stands-not-drawn",
+   "text": "The zone view shows two more fire stands on the north terrace, near (985, 669) and (999, 669), read by eye from the picture. The original does not draw them and the brief does not list them as new, so they were left out.",
+   "applies_to": {
+    "box": [
+     976,
+     660,
+     1008,
+     678
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "lamps-not-drawn",
+   "text": "Differences 2 to 5 are lamps hanging from the ceilings of the four side rooms. They change no floor and the game map does not draw them, so nothing was added.",
+   "applies_to": {
+    "box": [
+     908,
+     908,
+     1076,
+     1076
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "31e2568addd3a6a3e95db789927355e0d9af3408",
+    "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   },
+   "outputs": {
+    "decor.svg": "cd8e25f0e2c235a5714b40d1f004e49fb7125d03",
+    "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd"
+   }
+  }
+ ]
+}
