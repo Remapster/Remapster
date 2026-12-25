@@ -142,6 +142,23 @@ _moved:
 )");
 extern "C" BYTE moved[];
 
+// The names of all in the zone: how many, a pointer to them, and the code that looks there. Nothing runs it.
+struct Named { char name[28]; unsigned number; };
+static Named names_of_zone[] = {{"Somebody far away", 0x10F5018}, {"Goblin Bounty Hunter", 0x10F5001}, {"beyond the end", 0x10F5015}};
+extern "C" {
+__declspec(dllexport) int name_count = 2;
+__declspec(dllexport) void* name_list = names_of_zone;
+}
+__asm__(R"(
+    .text
+    .byte 0x53, 0x56, 0x8B, 0x35
+    .long _name_count
+    .byte 0x33, 0xC0, 0x85, 0xF6, 0x57, 0x7E, 0x27, 0x8B, 0x3D
+    .long _name_list
+    .byte 0x8B, 0x54, 0x24, 0x10, 0x81, 0xE2, 0xFF, 0x03, 0x00, 0x00, 0x8D, 0x4F, 0x1C, 0x8B, 0x19, 0x81, 0xE3, 0xFF, 0x03, 0x00, 0x00
+    .byte 0x3B, 0xDA, 0x74, 0x0E, 0x40, 0x83, 0xC1, 0x20, 0x3B, 0xC6, 0x7C, 0xEC, 0xC3
+)");
+
 // The characters: the player's index, the table and the target object, where the game's code says. Nothing runs this code. It is
 // written in bytes so that every distance has four of them.
 extern "C" {

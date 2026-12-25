@@ -69,6 +69,7 @@ struct Found {
     event: Option<usize>,
     /// The address of the list of maps.
     listed: Option<usize>,
+    names: Option<Names>,
 }
 static FOUND: OnceLock<Found> = OnceLock::new();
 
@@ -83,6 +84,7 @@ fn found() -> Option<&'static Found> {
             sky: find_sky(start, &code),
             event: find_event(&code),
             listed: find_listed(&code),
+            names: find_names(&code),
         });
     }
     FOUND.get()
@@ -240,6 +242,31 @@ pub fn lists(zone: u16, map: Option<u8>) -> bool {
         used.then(|| ((at as *const u16).read_volatile(), ((at + MAP) as *const u8).read_volatile()))
     };
     (0..LONGEST).map_while(entry).any(|(z, m)| z == zone && (m == 0 || Some(m) == map))
+}
+
+// ---- The names of a zone ----
+
+/// Addresses of the game's globals for its list of all in the zone that are not players, near or far. `crowd` reads them.
+#[derive(Clone, Copy)]
+pub struct Names {
+    /// 32 bits: how many there are.
+    pub count: usize,
+    /// A pointer to them: 28 bytes for each name, then the character's number, whose lowest bits are its index.
+    pub list: usize,
+}
+
+/// The function that the game's own list of a widescan asks for a name by its index.
+const NAME_OF: &str = "53 56 8B 35 ?? ?? ?? ?? 33 C0 85 F6 57 7E 27 8B 3D ?? ?? ?? ?? 8B 54 24 10 81 E2 FF 03 00 00 8D 4F 1C \
+                       8B 19 81 E3 FF 03 00 00 3B DA 74 0E 40 83 C1 20 3B C6 7C EC";
+
+fn find_names(code: &[u8]) -> Option<Names> {
+    let [at] = find(code, NAME_OF)[..] else { return None };
+    Some(Names { count: number(code, at + 4)?, list: number(code, at + 17)? })
+}
+
+/// Where the names are, if this version of the game has them where we know them.
+pub fn names() -> Option<Names> {
+    FOUND.get()?.names
 }
 
 // ---- The characters ----

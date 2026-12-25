@@ -1078,7 +1078,14 @@ static void test_packets() {
     next_list();
     char names[3][24];
     get_names(names);
-    CHECK(!strcmp(names[0], "Goblin Bounty Hunter") && !strcmp(names[1], "too far") && !names[2][0], "the names of the characters are known: %s, %s", names[0], names[1]);
+    CHECK(!strcmp(names[0], "Goblin Bounty Hunter") && !strcmp(names[1], "too far") && !strcmp(names[2], "Somebody far away"),
+          "the names of all in the zone are known, also of those without a character: %s, %s, %s", names[0], names[1], names[2]);
+    void** zone_names = in_game<void**>("name_list");
+    void* const kept = *zone_names;
+    *zone_names = nullptr;
+    next_list(), get_names(names);
+    CHECK(!strcmp(names[0], "Goblin Bounty Hunter") && !names[2][0], "without that list, only those with a character");
+    *zone_names = kept;
     // Where the game allows a widescan.
     CHECK(can_scan(), "zone 245, map 1: a widescan is allowed");
     static BYTE large[0x600];
