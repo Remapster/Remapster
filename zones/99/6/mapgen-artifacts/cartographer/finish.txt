@@ -1,0 +1,107 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: OK: nothing found
+  reach: NOT OK, 5 problems: no drawn floor at the way to 99/0 at H-8/d4; island 3237.6 yalm² at H-8/b1 (bounded by lines changed this round: ledge-tfb2bf, wall-t28ed5, wall-t4b47d, wall-tdd034, wall-te0e94, wall-tf56b6, wall-tf833f); island 884.2 yalm² at I-8/a3 (bounded by lines changed this round: ledge-tfb2bf, wall-t4b47d); island 354.3 yalm² at I-7/b2 (bounded by lines changed this round: wall-t00114); island 68.8 yalm² at H-7/a4 (bounded by lines changed this round: wall-tdd034, wall-tf833f)
+  doors: NOT OK, 1 door to look at: _2rz no line at G-8/a2
+  drops: NOT OK, 37 beside walked floor with no drawn line, the tallest 13.9 yalm (35 more with a line just off, 0 elsewhere)
+
+== lint ==
+out/drawing.svg: nothing found
+
+== reach ==
+reach: NOT OK, 5 problems: no drawn floor at the way to 99/0 at H-8/d4; island 3237.6 yalm² at H-8/b1 (bounded by lines changed this round: ledge-tfb2bf, wall-t28ed5, wall-t4b47d, wall-tdd034, wall-te0e94, wall-tf56b6, wall-tf833f); island 884.2 yalm² at I-8/a3 (bounded by lines changed this round: ledge-tfb2bf, wall-t4b47d); island 354.3 yalm² at I-7/b2 (bounded by lines changed this round: wall-t00114); island 68.8 yalm² at H-7/a4 (bounded by lines changed this round: wall-tdd034, wall-tf833f)
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 99/0: NO drawn floor there  at 1056,1081 H-8/d4
+  way to 99/1: drawn  at 1152,1056 I-8/c4
+  way to 99/2: drawn  at 1152,1056 I-8/c4
+  island 3237.6 yalm² at H-8/b1, box 967 923.5 1125 1081.5, cells H-7 I-7 H-8 I-8; walls round it: ledge-tfb2bf, wall-1, wall-2, wall-t1f6eb, wall-t28ed5, wall-t4b47d, wall-t8d1a8, wall-tabb0e, wall-tb51c6, wall-td19f1, wall-tdd034, wall-te0e94 and 3 more; ledge-tfb2bf shuts it (people can only drop into it there, 12 yalm, not get back); bounded by lines changed this round: ledge-tfb2bf, wall-t28ed5, wall-t4b47d, wall-tdd034, wall-te0e94, wall-tf56b6, wall-tf833f
+  island 884.2 yalm² at I-8/a3, box 1060 998 1125 1081.5, cells H-8 I-8; walls round it: ledge-tfb2bf, wall-2, wall-t4b47d, wall-t8d1a8, wall-tabb0e, wall-td19f1; ledge-tfb2bf shuts it (people can only drop into it there, 12 yalm, not get back); bounded by lines changed this round: ledge-tfb2bf, wall-t4b47d
+  island 354.3 yalm² at I-7/b2, box 1112 856 1155.5 914.5, cells I-7; walls round it: wall-t00114, wall-t22b13, wall-tba533; bounded by lines changed this round: wall-t00114
+  island 68.8 yalm² at H-7/a4, box 961 923 978.5 934.5, cells H-7; walls round it: wall-t1f6eb, wall-tba533, wall-tdd034, wall-tf833f; bounded by lines changed this round: wall-tdd034, wall-tf833f
+  ink: judged by ../preview/map.svg
+  not a split: wall-10, the edge of an upper floor drawn over lower floor
+  0 exits, 0 not reachable; 4 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 1 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 1 door to look at: _2rz no line at G-8/a2
+door _2rz at 860.8,992 G-8/a2: no line, opening 4.0 of 0.8 px; -
+door _2rk at 915.2,986.6 G-8/c1: open, opening 4.4 of 1.2 px; wall-tf56b6 (walls, across)
+door _2rj at 920,992 G-8/c2: open, opening 16.0 of 12.8 px; wall-tf56b6 (walls, across), wall-t28ed5 (walls, across)
+out/drawing.svg: 3 doors: 1 no line, 2 open
+
+== drops ==
+layers garden, gallery, box 0 0 2048 2048: 72 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 72, 35 of them with a line just off, the tallest other 13.9 yalm
+beside walked floor, tallest first:
+   13.9 yalm down (18.3 to 4.0), 16.4 long  (1048, 1072) -> (1026, 1059)  gallery
+   12.1 yalm down (16.5 to 4.0), 12.7 long  (970, 1041) -> (985, 1055)  gallery
+    8.1 yalm down (9.8 to 1.5), 3.0 long  (1117, 928) -> (1120, 931)  garden
+    8.1 yalm down (9.9 to 1.5), 3.0 long  (1120, 1053) -> (1117, 1056)  garden
+    7.0 yalm down (11.3 to 4.0), 10.7 long  (1105, 940) -> (1110, 956)  gallery
+    5.5 yalm down (9.5 to 4.0), 9.6 long  (1104, 935) -> (1089, 938)  gallery
+    5.3 yalm down (9.5 to 4.0), 8.4 long  (1001, 1072) -> (989, 1068)  gallery
+    4.4 yalm down (8.5 to 4.0), 8.1 long  (1023, 932) -> (1022, 945)  gallery
+    2.1 yalm down (3.4 to 0.5), 2.5 long  (1115, 990) -> (1114, 994)  garden
+    2.1 yalm down (18.4 to 16.2), 2.1 long  (1142, 904) -> (1139, 906)  gallery
+    2.1 yalm down (17.2 to 15.1), 1.7 long  (977, 1051) -> (978, 1053)  gallery
+    2.0 yalm down (3.4 to 1.4), 1.9 long  (1106, 991) -> (1106, 994)  garden
+    2.0 yalm down (2.2 to 0.2), 1.6 long  (1081, 1038) -> (1083, 1039)  garden
+    2.0 yalm down (2.4 to 0.4), 1.2 long  (1036, 1048) -> (1035, 1049)  garden
+    1.8 yalm down (12.8 to 11.0), 3.9 long  (1069, 975) -> (1072, 980)  gallery
+    1.8 yalm down (12.8 to 11.0), 3.9 long  (1044, 976) -> (1039, 979)  gallery
+    1.8 yalm down (12.8 to 11.0), 3.9 long  (1040, 1004) -> (1043, 1009)  gallery
+    1.8 yalm down (12.8 to 11.0), 3.9 long  (1073, 1005) -> (1068, 1008)  gallery
+    1.7 yalm down (18.1 to 16.2), 13.9 long  (1139, 1067) -> (1144, 1088)  gallery
+    1.7 yalm down (17.9 to 16.2), 11.4 long  (1157, 910) -> (1145, 924)  gallery
+    1.7 yalm down (2.2 to 0.4), 3.7 long  (1097, 934) -> (1096, 939)  garden
+    1.7 yalm down (2.2 to 0.5), 3.5 long  (994, 1064) -> (997, 1069)  garden
+    1.7 yalm down (18.1 to 16.2), 1.9 long  (1135, 1093) -> (1138, 1093)  gallery
+    1.7 yalm down (17.7 to 16.0), 1.4 long  (971, 917) -> (969, 918)  gallery
+    1.7 yalm down (17.7 to 16.0), 1.4 long  (1141, 1067) -> (1143, 1066)  gallery
+    1.6 yalm down (17.8 to 16.2), 2.3 long  (1128, 1087) -> (1131, 1088)  gallery
+    1.5 yalm down (17.5 to 16.0), 4.6 long  (1137, 905) -> (1131, 909)  gallery  traced here, not drawn: wall-te3eb4
+    1.5 yalm down (17.5 to 16.0), 4.6 long  (969, 911) -> (973, 917)  gallery
+    1.5 yalm down (2.0 to 0.5), 1.3 long  (1104, 947) -> (1104, 949)  garden
+    1.4 yalm down (1.7 to 0.1), 3.4 long  (1021, 940) -> (1024, 937)  garden  traced here, not drawn: wall-t5c5df
+    1.3 yalm down (2.5 to 0.4), 7.4 long  (1031, 1064) -> (1041, 1060)  garden  traced here, not drawn: wall-tb582f
+    1.3 yalm down (2.5 to 0.6), 6.5 long  (975, 1044) -> (978, 1053)  garden
+    1.3 yalm down (1.4 to 0.1), 1.2 long  (1105, 1016) -> (1106, 1015)  garden
+    1.3 yalm down (1.7 to 0.2), 1.2 long  (1098, 1035) -> (1099, 1034)  garden
+    1.3 yalm down (17.4 to 16.1), 1.2 long  (988, 1018) -> (989, 1018)  gallery
+    1.0 yalm down (2.1 to 1.1), 2.7 long  (1095, 990) -> (1093, 994)  garden
+    1.0 yalm down (8.6 to 7.6), 1.6 long  (1042, 917) -> (1044, 917)  garden  traced here, not drawn: wall-t0a94f
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   12.2 yalm down (16.2 to 4.0), 7.4 long  (974, 1050) -> (974, 1062)  gallery  a drawn line 4.3 yalm off
+   11.8 yalm down (16.6 to 4.0), 5.2 long  (970, 1042) -> (974, 1049)  gallery  a drawn line 3.3 yalm off
+    8.6 yalm down (9.4 to -0.1), 2.5 long  (985, 990) -> (986, 994)  garden  a drawn line 3.8 yalm off
+    8.3 yalm down (9.6 to 0.2), 2.5 long  (1106, 921) -> (1109, 922)  garden  a drawn line 2.5 yalm off
+    8.1 yalm down (9.7 to 1.5), 1.3 long  (992, 931) -> (993, 930)  garden  a drawn line 2.5 yalm off
+    7.2 yalm down (7.6 to 0.2), 3.4 long  (982, 977) -> (982, 982)  garden  a drawn line 2.8 yalm off
+    6.9 yalm down (7.1 to 0.2), 2.5 long  (1068, 918) -> (1071, 918)  garden  a drawn line 2.8 yalm off
+    3.5 yalm down (4.1 to 0.6), 3.2 long  (1065, 998) -> (1061, 1001)  garden  a drawn line 2.2 yalm off
+    3.5 yalm down (4.1 to 0.6), 2.8 long  (1050, 983) -> (1047, 986)  garden  a drawn line 2.2 yalm off
+    3.5 yalm down (4.1 to 0.6), 2.8 long  (1062, 983) -> (1065, 986)  garden  a drawn line 2.2 yalm off
+    3.5 yalm down (4.1 to 0.6), 2.8 long  (1047, 998) -> (1050, 1001)  garden  a drawn line 2.2 yalm off
+    3.0 yalm down (3.7 to 0.6), 1.6 long  (1053, 981) -> (1055, 981)  garden  a drawn line 2 yalm off
+    3.0 yalm down (3.7 to 0.6), 1.6 long  (1057, 981) -> (1059, 981)  garden  a drawn line 2 yalm off
+    3.0 yalm down (3.7 to 0.6), 1.6 long  (1045, 989) -> (1045, 991)  garden  a drawn line 2 yalm off
+    3.0 yalm down (3.7 to 0.6), 1.6 long  (1045, 993) -> (1045, 995)  garden  a drawn line 2 yalm off
+    2.9 yalm down (3.5 to 0.6), 1.9 long  (1067, 989) -> (1067, 991)  garden  a drawn line 2 yalm off
+    2.9 yalm down (3.5 to 0.6), 1.9 long  (1067, 993) -> (1067, 995)  garden  a drawn line 2 yalm off
+    2.9 yalm down (3.5 to 0.6), 1.9 long  (1053, 1003) -> (1055, 1003)  garden  a drawn line 2 yalm off
+    2.9 yalm down (3.5 to 0.6), 1.9 long  (1057, 1003) -> (1059, 1003)  garden  a drawn line 2 yalm off
+    2.9 yalm down (18.9 to 16.0), 1.9 long  (1101, 991) -> (1101, 994)  gallery  traced here, not drawn: wall-t4b47d (its id is on a line elsewhere)  a drawn line 2.4 yalm off
+    2.4 yalm down (7.0 to 4.7), 2.9 long  (982, 1003) -> (983, 1007)  garden  traced here, not drawn: wall-tebc31  a drawn line 2.2 yalm off
+    2.4 yalm down (7.0 to 4.7), 2.8 long  (1041, 918) -> (1045, 919)  garden  traced here, not drawn: wall-t0a94f  a drawn line 2.2 yalm off
+    2.4 yalm down (7.1 to 4.7), 2.5 long  (1067, 919) -> (1071, 919)  garden  a drawn line 2.1 yalm off
+    2.3 yalm down (7.1 to 4.8), 2.8 long  (983, 978) -> (983, 982)  garden  a drawn line 2.2 yalm off
+    1.9 yalm down (18.2 to 16.4), 1.3 long  (1133, 1093) -> (1134, 1093)  gallery  a drawn line 2.3 yalm off
+    1.5 yalm down (17.8 to 16.4), 1.4 long  (1126, 1085) -> (1127, 1086)  gallery  a drawn line 2.3 yalm off
+    1.3 yalm down (17.6 to 16.2), 1.0 long  (1130, 1089) -> (1129, 1090)  gallery  a drawn line 2.3 yalm off
+    1.2 yalm down (5.9 to 4.0), 3.4 long  (1058, 981) -> (1062, 983)  gallery  a drawn line 2 yalm off
+    1.2 yalm down (5.9 to 4.0), 3.4 long  (1047, 986) -> (1045, 990)  gallery  a drawn line 2 yalm off
+    1.2 yalm down (5.9 to 4.0), 3.4 long  (1067, 994) -> (1065, 998)  gallery  a drawn line 2 yalm off
+    1.2 yalm down (5.9 to 4.0), 3.4 long  (1050, 1001) -> (1054, 1003)  gallery  a drawn line 2 yalm off
+    1.2 yalm down (5.8 to 4.4), 2.2 long  (1051, 982) -> (1054, 981)  gallery  a drawn line 2 yalm off
+    1.2 yalm down (5.8 to 4.4), 2.2 long  (1067, 990) -> (1066, 987)  gallery  a drawn line 2 yalm off
+    1.2 yalm down (5.8 to 4.4), 2.2 long  (1045, 994) -> (1046, 997)  gallery  a drawn line 2 yalm off
+    1.2 yalm down (5.8 to 4.4), 2.2 long  (1061, 1002) -> (1058, 1003)  gallery  a drawn line 2 yalm off
+  263.1 yalm in all

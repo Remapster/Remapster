@@ -1,0 +1,33 @@
+{
+ "format": "remapster-findings/2",
+ "map": "186/0",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:32Z",
+   "reviewed": {
+    "decor.svg": "634019016e4efeff91d3a32c55c67cd071d2cd78",
+    "drawing.svg": "2fc69a144d43e373eb06bbbea293ab8360150fcb",
+    "labels.json": "76c735237a364603d765bc804d6eb51b281581c9",
+    "map.svg": "dc19b5a42bd2d442e52c2d2e75ca127a72e85886"
+   },
+   "coverage": {
+    "S1": "north gate closed: wall-t0a9bc and wall-t53ec2 meet across the arch at y 578, floor ends at the wall, no way or arrow left; the game map closes it too, about 10 px further south",
+    "S2": "place 1: the new ground is a strip at the shop front and a door canopy over the gold building, nothing to draw; walls as on the original and the game map",
+    "S3": "places 2, 4, 10, 12: the new ground is canopies and slivers behind the street walls, the rest is rooms under gold; walkways, sunken street and the way south at H-7/d3 are right",
+    "S4": "places 3, 6, 11: only canopies and rooms under gold differ; walkway, bridge and guild front agree with the game map",
+    "S5": "west cave closed: the natural wall-t255a6 runs round the tunnel mouth and joins wall-t986b7; the cave floor is kept as on the original, though the game map ends it further east",
+    "S6": "places 5, 9: a room and its kitchen are gone under the gold building, nothing to draw",
+    "S7": "places 14, 18: wall-t97461 is one straight wall over all three doors, no floor past it; the water behind was never drawn; the game map's bumps are door frames, too small to draw",
+    "S8": "south gate closed: wall-tbe711 and wall-tda09d meet across the arch at y 1258, between both towers; no way or arrow left; South Gate still names the gate",
+    "S9": "places 8, 13: stable rooms, a box and a fence are gone under the gold building, nothing to draw",
+    "S10": "place 7: the floor edge follows wall-t6ed5e in the data and on the game map; the gone objects show nowhere",
+    "whole": "beside the original only the four exits, their labels and arrows, the title and the zone's colours differ; the game map and the texture show no other way, wall, road, water or building. No exits, so no arrows to judge. Loose ends, islands, drops, leaders and decor edges the tools list are the original's: gold buildings, a planter, stair sides and the sunken street, whose handoff reason holds"
+   },
+   "summary": "The map is its approved original with the four gone exits closed and their labels and arrows taken off. All four closings are complete and sit where the walkable floor ends. No other difference of this zone needs drawing, and nothing was found to fix."
+  }
+ ],
+ "findings": []
+}

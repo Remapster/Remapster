@@ -1817,7 +1817,7 @@ git itself does not know of an edit in these files until mg has run once. Three 
 - the cartographer too, when no ground and no exit differs;
 - the decorator too, when no object differs either and the map has no exit.
 
-A zone without zone lines, as the Dynamis ones, has nowhere for the flood of the walkable floor to start. An alternate then takes the original's (`reach.build`).
+A zone without zone lines, as the Dynamis ones, has nowhere for the flood of the walkable floor to start. An alternate then takes the original's, its doors and zone lines alike (`reach.build`). When the original has zone lines alone, the flood starts at the zone's own exits instead (`exits.json`), on the largest connected floor there: on 41/0 rocks shut off every zone line, and the flood reached the ends behind them and not the field. What lies behind such rocks then counts as reached by no path.
 
 **What differs** (`differs.py`). Setup compares points of the two zones, 1 yalm apart, near the floor people walk on. A place is where one has ground, an object or an exit that the other has not within 2 yalms. Ground also differs where something solid closes it on one map alone, whatever it looks like: the rocks that shut a valley on 104/0 are drawn as plants, and the first run of 82/0 had to find that way itself. Object names would not do: the two zones build the same cliff from other meshes. The brief lists the places for every role, with the rule to change only those and the exits. Plants are only counted. What stands past an exit is not compared, as the walked floor ends there: on 82/0 the list lacked 12 posts on the way to La Vaule, and the decorator found them.
 

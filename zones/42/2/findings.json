@@ -1,0 +1,26 @@
+{
+ "format": "remapster-findings/2",
+ "map": "42/2",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:33Z",
+   "reviewed": {
+    "decor.svg": "a441e06f0a3b6c2b274fd7c77e1318619784d419",
+    "drawing.svg": "35ad9435a396f417e95486f51d9d104a83778c47",
+    "labels.json": "8af98d5354523d2be09fce58868708be910cb037",
+    "map.svg": "5408526718d54f693726ad699a163fca3995cbb9"
+   },
+   "coverage": {
+    "S1": "Place 2 and the west tunnel of H-6: both ends are closed by one unbroken wall (wall-tf89b1, wall-4) along the dark end in the texture; the floor fills them, no dashes or fade are left.",
+    "S2": "Place 1: the gone ground is a sliver 1 to 2 px wide in the middle of the tunnel; the 3D view shows plain cave floor, so nothing to draw (W-08). Place 3: the way west is open here and closed at its end in G-6. Pillars as on the original.",
+    "S3": "Places 4 and 5: both east tunnels are closed at their dark ends (wall-tf89b1, wall-1), floor up to the wall, joins clean. The 3D view of the lower one shows a walkable tunnel into the dark.",
+    "whole": "Same as the original but for the four closed tunnels and the exit labels and arrows, which are rightly gone. Game map and texture show no other way, wall, road, water or building that differs. What reach lists (three passage points in the shaft, the lower way as islands), the small drops and the leader of Breakaway Bridge over three walls lie in parts unchanged from the approved original. The channel ends in F-9 and G-9 fade as there, and the brief lists no change at them."
+   },
+   "summary": "The map follows its approved original, and the four cave tunnels whose exits are gone are closed at their ends, where the data's floor ends. No exit label or arrow is left over. Nothing to change."
+  }
+ ],
+ "findings": []
+}

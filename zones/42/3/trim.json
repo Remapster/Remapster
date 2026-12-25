@@ -1,0 +1,98 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the map as people see it from above: hall, west ramp with its planks, the rim of the upper ring and both tunnels",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      239.8,
+      253.0,
+      248.6,
+      265.6
+     ],
+     "h": [
+      9.9,
+      15.3
+     ]
+    },
+    {
+     "box": [
+      241.2,
+      240.6,
+      254.0,
+      250.4
+     ],
+     "h": [
+      9.9,
+      17.95
+     ]
+    },
+    {
+     "box": [
+      259.2,
+      242.0,
+      270.0,
+      252.2
+     ],
+     "h": [
+      9.9,
+      15.25
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceilings, and the banners hanging high in the hall"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:517",
+      "0:520"
+     ],
+     "why": "tops of the stone pillars beside the two side gates of the north tunnel, 4 yalms up: nobody gets there"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 4
+   }
+  },
+  {
+   "name": "ground",
+   "why": "the lower floor, which the planks of the ramp and the rim of the upper ring hide: the alcove with the crates, the foot of the west ramp and the hall's edges",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      6.0,
+      15.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "everything over the lower floor: planks, rim and ceilings"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:547",
+      "0:623"
+     ],
+     "why": "the planks of the west ramp and the fence on them, over the alcove with the crates; the street trim shows them"
+    }
+   ]
+  }
+ ]
+}

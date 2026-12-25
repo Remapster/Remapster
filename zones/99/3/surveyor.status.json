@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-25",
+   "what": "extract cover passed (passage 0.988; all floor 0.980); marked not floor, in none of these shares: 11.6 m.u.² of reached floor: passage.ops[1] 8.1 (sloping sides of the two rubble pillars in the hall, which stand from its floor to the ceiling: nobody walks on them); passage.ops[2] 3.5 (upper edges of the four dark red emblems on the walls of the hall, 8 to 10 yalm above its floor: ornaments); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+    "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+    "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "new-pillars",
+   "text": "What differs from the original (rows 1 and 2 of the brief): the two thin posts with brick heads (bo1_tower1) are gone, and two rubble pillars (co_rob_ro31) stand at the same spots, each with a mask (mk2) on it. They reach from the floor of the hall to its ceiling and nobody walks through them. In px, at the foot: about 14 x 13, at (988, 1177) to (1002, 1190) and (1049, 1120) to (1062, 1133). The trim cuts them off about 3 yalm above the floor, so they show as rings with floor colour inside: that is the hollow pillar, not floor. The wall preview gives each a closed line. The game map does not draw them. Whether to draw them is for you to judge; they are solid and wide enough to show.",
+   "applies_to": {
+    "box": [
+     246,
+     279,
+     266,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "wall-emblems",
+   "text": "The four level 2 pieces in the middle of the walls of the hall, 8 to 10 yalm up (P24, P26, P27 of the brief and a fourth on the north wall), are the upper edges of dark red emblems on the walls (mk1). They are ornaments, marked notfloor: draw no floor-L2 for them and no walls-hidden under them. The level 1 piece at (248, 297) is the side of the south-west pillar, and no floor either.",
+   "applies_to": {
+    "box": [
+     243,
+     275,
+     269,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "hall-wall-foot",
+   "text": "The walls of the hall bulge in and out, as the game map draws them. The wall preview gives a plain square round the hall instead, along the edge of the data's floor. The texture shows the bulging foot of the wall as a darker band. The thin red edges in the cover picture are floor under that foot, not a way.",
+   "applies_to": {
+    "box": [
+     243,
+     275,
+     269,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "data-cuts",
+   "text": "The straight ends of the floor at the west (x 207.6, passage to 99/2) and at the south (x 256, y 342 to 346, passage to 99/4) are where this map's data stops. The wall preview has a line across the west end, at px (830, 1116) to (830, 1127): that is no wall, the way is open there. The game map draws both ways a little further.",
+   "applies_to": {
+    "box": [
+     206,
+     277,
+     262,
+     347
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes ceilings and the upper parts of walls and pillars only. It removes no shape the game map draws; the pool stays.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+    "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+    "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+   },
+   "outputs": {
+    "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9"
+   }
+  }
+ ]
+}
