@@ -255,10 +255,10 @@ def built_at(place, path, stage):
     return at
 
 
-def code_time(place, paths, but=()):
+def code_time(place, paths, but=(), zone=None):
     """The newest commit time of the code that makes a file, but for commits that change nothing it makes (made.changes), or
-    have one of the lines `but`."""
-    return max((c.time for p in paths for c in MADE.changes(place.base, p, but=but)[1]), default=0)
+    have one of the lines `but`, or name other zones than `zone`."""
+    return max((c.time for p in paths for c in MADE.changes(place.base, p, zone, but)[1]), default=0)
 
 
 def warnings(place, paths):
@@ -352,6 +352,6 @@ def map_late(place, path):
     late = levels.late(b) if in_zone else None
     if late:
         out.append(levels.late_line(place.key, late))
-    if code_time(place, COMPOSE_CODE, (MADE.NEW_LOOK,)) > when:
+    if code_time(place, COMPOSE_CODE, (MADE.NEW_LOOK,), b.map.split('/')[0]) > when:
         out.append(f'made by older compose code; run `mapgen compose {place.key}`')
     return out

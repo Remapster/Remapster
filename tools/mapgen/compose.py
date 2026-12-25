@@ -167,6 +167,7 @@ HIDDEN_OPACITY = '0.8'     # of the walls under a bridge
 COVERED_OPACITY = '0.75'   # of the sides of a covered way past an exit, as the lower room's (style guide E-04, R-04)
 WAY_SNAP = 2.5             # map units (10 px): the side of a way past an exit goes on from the end of a wall this near
 WAY_BLEND = 6.0            # map units: over this length it moves over to where that wall ends
+PAST_GRID = 0.5            # map units: a line that ends no farther than this outside the grid ends at its outer line
 HAND_HEAD = 5.0            # map units: a hand-drawn arrowhead is no longer than this
 
 
@@ -1871,6 +1872,13 @@ def hand_arrows(decor):
         line = np.array(ln.coords)[::-1] if not side else np.array(ln.coords)          # toward the head
         u = J._unit(line[-1] - line[-2])
         tip = pts[np.argmax((pts - line[-1]) @ u)]
+        if D.past_grid(*tip, *u):                 # it ends where it reaches the outer line of the grid
+            lo, hi = D.GRID
+            inside = [p for p in shapely.get_parts(LineString([*line, tip]).intersection(box(lo, lo, hi, hi))) if p.length and p.distance(Point(line[0])) < 1e-6]
+            if inside:
+                ln = inside[0]
+                line = np.array(ln.coords)
+                u, tip = J._unit(line[-1] - line[-2]), line[-1]
         long = ln.length + math.dist(tip, line[-1])
         head, at = D.arrow_head(*tip, *u, D.head_scale(long))
         while len(line) > 2 and (line[-2] - at) @ u > 0:
@@ -1879,6 +1887,37 @@ def hand_arrows(decor):
         redraw(shaft, D.lines_d([LineString([*line[:-1], at])]), shaft.get('class'))
         n += 1
     return n
+
+
+def end_at_grid(root, tokens):
+    """Ends the lines of the drawing, the decor and the leaders at the outer line of the grid: outside it stand the bar and the letters
+    (SPEC 44). By a clip, so that masks and widths stay as they are, and the addon, whose grid has no such edge, takes it off again
+    (addon.whole_lines). Fills go on, and so does what an editor drew by hand; arrows were shortened (draw.past_grid). How many."""
+    from . import passage as PA
+    lo, hi = D.GRID
+    defs, out = root.find('svg:defs', NS), []
+
+    def walk(g):
+        for e in g:
+            if not isinstance(e.tag, str) or e.get('display') == 'none' or e.get('transform') or (e.get('id') or '').endswith('.arrow'):
+                continue
+            walk(e)
+            cls = cls_of(e)
+            if etree.QName(e).localname in SR.SHAPES and any(c.startswith('rm-m-') or c in PA.INKS for c in cls) \
+                    and all(c in PA.INKS for c in cls if c.startswith('rm-f-')) \
+                    and any(max(lo - x, lo - y, x - hi, y - hi) > PAST_GRID for pts, _ in SR.element_rings(e) for x, y in pts):
+                out.append(e)
+    for lid in (la['id'] for la in tokens['layers']):
+        if lid not in ('paper', 'ornaments', 'grid') and (gen := by_id(root, f'{lid}.gen')) is not None:
+            walk(gen)
+    if out:
+        half = tokens['strokes']['grid']['width_px'] / 2 / tokens['units']['px_per_map_unit']      # of that line: up to its far side
+        a, b = lo - half, hi + half
+        defs.append(etree.fromstring(f'<clipPath xmlns="{NS["svg"]}" id="{V.GRID_CLIP}"><path d="M{a:g},{a:g}H{b:g}V{b:g}H{a:g}Z"/></clipPath>'))
+    for e in out:                                 # a line that is clipped already has a clip of its own (passage.thin_under)
+        own = by_id(defs, e.get('clip-path')[5:-1]) if e.get('clip-path') else e
+        own.set('clip-path', f'url(#{V.GRID_CLIP})')
+    return len(out)
 
 
 def coast_ends(walls, tapers, decor):
@@ -2961,6 +3000,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         shades |= {k: [v] for k, v in (('rm-tone-light', heights.light), ('rm-water-fade', fade and V.Shade(fade[2], fine, fade[0])),
                                        ('rm-sea-fade', sea and V.Shade(sea[1], SEA_GRID)), ('rm-halo', symbols)) if v}
         V.add(root, {**shades, 'ways': seams}, tokens)            # last: from what is there, hidden or not
+    cut = end_at_grid(root, tokens)               # after them: the addon's lines go on
     contract = contract_missing(root, bundle, levels, repo)
     size = png_size or (PREVIEW_PX if preview else frame['grid'])
     if preview:
@@ -2985,7 +3025,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

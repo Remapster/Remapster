@@ -29,8 +29,8 @@ CODE = ['frame.py', 'params.py', 'zonefile.py', 'geopatch.py', 'zonecut.py', 'co
 # A commit whose message has this line changes no output of the code it touches (files that moved, say, SPEC 35): what was
 # made before it is not out of date for it. Only for a change whose output was compared with the one before.
 SAME = 'Mapgen-Output: unchanged'
-# A commit to the data stages' code whose message has this and zone numbers (`Mapgen-Output: changed 105 116`) changes the
-# output of those zones and of no other: the data of the others is not out of date for it.
+# A commit whose message has this and zone numbers (`Mapgen-Output: changed 105 116`) changes the output of those zones and of
+# no other: the data, or the finished maps, of the others are not out of date for it.
 ONLY = 'Mapgen-Output: changed'
 # A commit whose message has this line gives maps another look from now on, and the editors want no finished map changed
 # for it (SPEC 39): a map composed before it stays as it is until it is drawn again, and is not out of date. For compose
