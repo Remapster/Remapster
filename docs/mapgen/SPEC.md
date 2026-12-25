@@ -42,7 +42,7 @@ Height becomes part of the look. Higher floors are lighter and lower floors dark
 - Rasters for DAT mods, ships, runtime changes to the addon, route finding: as in v1.
 - Doing every zone. Only 245 and the regression set must work in this phase.
 - Automating the agent. It is run by hand until the contract holds (Q7 of v1 stands).
-- Moving existing metadata (`metadata/zones`, `metadata/ornaments`, `img/maps`) into `zones/`. Files are added to `zones/` as stages are built. (The ornaments moved on 2026-12-22, section 35.)
+- Moving existing metadata (`metadata/zones`, `metadata/ornaments`, `img/maps`) into `zones/`. Files are added to `zones/` as stages are built. (The ornaments moved on 2026-12-22, section 35; the markers and exits were copied on 2026-12-24, [zone-data.md](../zone-data.md).)
 
 ### 1.1 Lower Jeuno facts
 
@@ -131,7 +131,7 @@ zones/
 - **Per-map files** go in `<id>/`, always, even for a one-map zone, so no tool needs a special case. **Zone-wide files** go in the zone root.
 - **Everything else goes to the work root** (section 24): caches rebuilt from the DATs (collision triangles, Recast spans, reach, R0 renders, the texture and game maps, the extraction) to `cache/<zone>/<id>/`, and a run's files (sandboxes, check outputs, brief, reports, review images) to `runs/<zone>/<id>/`. They are not part of `zones/`. A stage reads its inputs from `zones/` or the work root, and writes named outputs to `zones/` and the rest to the work root.
 - **No manifest.** The fixed names and the sidecars carry everything. A manifest is added only if a zone ever needs files outside the list.
-- **What the addon loads stays with the addon**: `addons/remapster/metadata/zones/<zone>.json` (map numbers, hand-placed markers) and `addons/remapster/img/maps/<map>.png` (Spalose's art). What only mapgen reads and writes is here since 2026-12-22 (section 35): `ornaments.json` (labels) and `settings.json` (settings and findings) in the map's folder.
+- **What the addon loads stays with the addon**: `addons/remapster/metadata/zones/<zone>.json` (map numbers, and the old copy of the hand-placed markers, whose place is `zones/` since 2026-12-24, [zone-data.md](../zone-data.md)) and `addons/remapster/img/maps/<map>.png` (Spalose's art). What only mapgen reads and writes is here since 2026-12-22 (section 35): `ornaments.json` (labels) and `settings.json` (settings and findings) in the map's folder.
 - **Not in `zones/`:** the texture and game maps (Q1). Both are renders of Square Enix data, both can be rebuilt from the DATs, and both live in the work root's `cache/` (section 24).
 - **The shipped SVG** is `zones/<zone>/<id>/map.svg` (Q3). `img/svg/` is not used; it holds nothing yet.
 - **Not in `zones/`**: anything that shows Spalose's art. `check` writes its comparisons to the work root only.
@@ -1336,7 +1336,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 
 | field | what | from |
 |---|---|---|
-| `name` (zone) | the zone's name | `tools/gatherers/zone_names.json` where the addon's files misspell it (16 zones, spelled as in the game's zone list), else the first line of `addons/remapster/metadata/zones/<zone>.json` |
+| `name` (zone) | the zone's name | `zones/world.json` |
 | `type`, `look`, `wade`, of the zone or of one map in `maps` | city, world, dungeon or battlefield; for a battlefield the type whose look it takes; whether its water can be walked through (section 37) | an editor: `mg zones 85 --type dungeon`. `wade` is written once for a new zone |
 | `maps[].id` | the game's number | the client's map records |
 | `maps[].name` | the map's name, or null | the zone's when it has one map, else people |

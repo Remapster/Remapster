@@ -18,7 +18,7 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what the
   of its img/maps. null: Remapster has no map for it. One Remapster map may show two of the game's (9/8 and 9/9 are its map 16);
 - `linked_by`: what ties the two: `zone file id` (the `id` there), `zone file dat path` (its picture's DAT is the record's)
   or `only record` (both have one map);
-- `name` of the zone: the comment on the first line of metadata/zones/<zone>.json; null without one;
+- `name` of the zone: the one in zones/world.json; null without one;
 - `remapster_only`: Remapster's maps that no map of the game answers to (its lift rooms in Pso'Xja, say);
 - `name` of a map: the zone's when it has one map, else null until an editor gives one;
 - `same_as`, `part_of`, `empty`: an editor's marks. `"same_as": "275/3"`: identical, drawn once, there. `"part_of": "50/0"`:
@@ -157,8 +157,10 @@ def no_such(key, repo='.'):
         return None
     doc = load(zone, repo)
     if doc is None:
-        return None if os.path.isdir(os.path.join(repo, 'zones', str(zone))) else \
-            f'There is no zone {zone}: {path(zone, repo)} does not exist.'
+        folder = os.path.join(repo, 'zones', str(zone))      # with markers only (docs/zone-data.md), the zone has no map to draw
+        if any(d.isdigit() for d in (os.listdir(folder) if os.path.isdir(folder) else ())):
+            return None
+        return f'There is no zone {zone}: {path(zone, repo)} does not exist.'
     if any(m['id'] == mid for m in doc['maps']):
         return None
     return f'There is no map {zone}/{mid}. Zone {zone} has {_list(zone, doc["maps"]) or "no map"}.'
@@ -336,8 +338,8 @@ def build(zone, client, repo='.', file_ids=None):
     """The zone's zone.json as the client and metadata/ give it, with what the editors wrote in the one that is there; None for
     a zone the client has no map of."""
     from tools.gatherers.cli import zone_name
-    from tools.gatherers.maps import ZONES_DIR as OLD
-    from tools.gatherers.maps import load_lenient
+    from .frame import ZONES_DIR as OLD
+    from .frame import load_lenient
     records = sorted(client.map_records().get(zone, []), key=lambda r: r.map_id)
     if not records:
         return None
