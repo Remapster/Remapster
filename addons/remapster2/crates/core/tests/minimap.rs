@@ -168,7 +168,7 @@ fn without_a_map_there_is_nothing_to_see_or_click() {
         g.frame(now);
         g.list.vertices.is_empty() && g.list.batches.is_empty() && {
             let hits = g.hits().unwrap();
-            hits == Hits { toggles: hits.toggles, ..Default::default() } // the full map can open without a map too
+            hits == Hits { toggles: hits.toggles, opens: hits.opens, ..Default::default() } // the full map can open without a map too
         }
     };
     let ready = || {
@@ -344,7 +344,8 @@ fn numbers_that_make_no_sense_neither_panic_nor_draw_nonsense() {
         [[0, 0], [0, 1080], [1920, 0], [1, 1], [3, 2], [16384, 16384], [u32::MAX, u32::MAX], [100_000, 7], SCREEN];
     for skin in [SKIN.to_string(), square(), north_up()] {
         for screen in screens {
-            let mut core = Core::new(&skin).unwrap();
+            let mut core = Core::new();
+            core.done(files(&skin));
             core.done(index());
             let (mut worker, mut wanted, mut list) = (Worker::default(), Wanted::default(), DrawList::default());
             for (i, seconds) in

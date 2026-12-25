@@ -8,6 +8,7 @@ use rm_core::{
     draw::{Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
     labels::Labels,
     pack::{Exit, Index, Label, Leader, Line, MapData, UNITS},
+    skin::Skin,
     view::View,
     work::{Art, ArtRequest, Done, MapId, Place, TILE, TILE_MAP, TileKey, Wanted},
 };
@@ -25,7 +26,18 @@ const CSS: &str = ".fill-ink{fill:#33261b}.stroke-ink{stroke:#33261b}.stroke-gol
                    .stroke-text{stroke:#f4e3bd}.fill-paper{fill:#edd08e}.stroke-paper{stroke:#edd08e}";
 
 fn worker(maps: PathBuf) -> Worker {
-    Worker::new(Folders { maps, data: DATA.into() })
+    Worker::new(Folders { maps, data: DATA.into(), settings: "".into() })
+}
+
+/// The next piece of work, after the skin and the layout.
+fn next(worker: &mut Worker, wanted: &Wanted) -> Option<Done> {
+    loop {
+        match worker.step(wanted, &mut Vec::new) {
+            Some(Done::Files(_)) => {}
+            Some(Done::Say(line)) => panic!("{line}"),
+            other => return other,
+        }
+    }
 }
 
 struct Pack {
@@ -37,7 +49,7 @@ struct Pack {
 impl Pack {
     fn open() -> Self {
         let mut worker = worker(std::env::var("PACK").expect("PACK names the map pack").into());
-        let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) else { panic!("no index") };
+        let Some(Done::Index(index)) = next(&mut worker, &Wanted::default()) else { panic!("no index") };
         assert_ne!(index.format, 0, "no pack there");
         Self { worker, index, version: 0 }
     }
@@ -51,7 +63,7 @@ impl Pack {
 
     fn data(&mut self, map: MapId) -> Arc<MapData> {
         let wanted = Wanted { data: Some(map), ..Default::default() };
-        let Some(Done::Data(_, data)) = self.worker.step(&wanted, &mut Vec::new) else { panic!("no data") };
+        let Some(Done::Data(_, data)) = next(&mut self.worker, &wanted) else { panic!("no data") };
         data
     }
 
@@ -60,16 +72,14 @@ impl Pack {
         self.version += 1;
         let request = labels.request(self.version, CSS);
         let wanted = Wanted { labels: Arc::new(request.clone()), ..Default::default() };
-        let Some(Done::Labels { sheet, places, .. }) = self.worker.step(&wanted, &mut Vec::new) else {
-            panic!("no labels")
-        };
+        let Some(Done::Labels { sheet, places, .. }) = next(&mut self.worker, &wanted) else { panic!("no labels") };
         labels.drawn([sheet.w as f32, sheet.h as f32], places.clone());
         (labels, request, sheet, places)
     }
 
     fn tile(&mut self, key: TileKey) -> Pixels {
         let wanted = Wanted { tiles: vec![key], received: u64::MAX, ..Default::default() };
-        match self.worker.step(&wanted, &mut Vec::new) {
+        match next(&mut self.worker, &wanted) {
             Some(Done::Tile { pixels, .. }) => pixels,
             other => panic!("{key:?}: {other:?}"),
         }
@@ -100,7 +110,7 @@ fn pictures() {
     for name in set("MAPS", "230-0").split(' ') {
         let (zone, map) = name.split_once('-').unwrap();
         let map = MapId { zone: zone.parse().unwrap(), map: map.parse().unwrap() };
-        let labels = Labels::new(map, &pack.data(map), &pack.index, scale);
+        let labels = Labels::new(map, &pack.data(map), &pack.index, scale, &Skin::paper());
         let (labels, _, sheet, _) = pack.draw(labels);
         for zoom in set("ZOOMS", "1.8").split(' ') {
             let pixels = zoom.parse::<f32>().unwrap() * scale;
@@ -163,6 +173,7 @@ fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[Place]
                     assert!(both.w <= 0.0 || both.h <= 0.0, "{a} and {b} at zoom {zoom}: {ra:?} {rb:?}");
                 }
             }
+            assert_eq!(labels.on_arrows(&view), 0, "zoom {zoom}: a name lies on its own arrow");
             let which: Vec<_> = shown.iter().map(|(n, _)| *n).collect();
             assert!(n == 0 || which == before, "zoom {zoom}: moving the map changes {before:?} to {which:?}");
             assert!(before.iter().all(|n| which.contains(n)), "zoom {zoom}: {before:?} becomes {which:?}");
@@ -200,7 +211,7 @@ fn no_two_names_overlap_on_made_up_maps() {
     };
     let words = ["Lift", "Southern San d'Oria", "Residential", "Area", "Sea of Shumeyo", "To the Pit", "Gygax", "Moat"];
     let mut pack = Pack { worker: worker("no such folder".into()), index: Arc::default(), version: 0 };
-    let _ = pack.worker.step(&Wanted::default(), &mut Vec::new);
+    let _ = next(&mut pack.worker, &Wanted::default());
     let (mut hidden, mut all) = (0, 0);
     for n in 0..12 {
         let mut data = MapData::default();
@@ -222,7 +233,15 @@ fn no_two_names_overlap_on_made_up_maps() {
             }
             if random(4) == 0 {
                 let label = (random(2) == 0).then(|| id.clone());
-                data.exits.push(Exit { label, kind: None, x: at[0], y: at[1], zone: random(300) as u16, map: None });
+                data.exits.push(Exit {
+                    label,
+                    kind: None,
+                    x: at[0],
+                    y: at[1],
+                    zone: random(300) as u16,
+                    map: None,
+                    arrow: None,
+                });
             }
             data.labels.push(Label {
                 id,
@@ -238,7 +257,7 @@ fn no_two_names_overlap_on_made_up_maps() {
         }
         let scale = [2.0 / 3.0, 1.0, 2.0][n % 3];
         let (labels, request, sheet, places) =
-            pack.draw(Labels::new(MapId { zone: 1, map: 0 }, &data, &pack.index, scale));
+            pack.draw(Labels::new(MapId { zone: 1, map: 0 }, &data, &pack.index, scale, &Skin::paper()));
         let counts = check(&labels, &request, &sheet, &places, scale);
         hidden += labels.count() - counts[45].1;
         all += labels.count();
@@ -258,7 +277,7 @@ fn no_two_names_overlap_on_any_map() {
         for scale in [2.0 / 3.0, 1.0, 2.0] {
             let data = pack.data(map);
             let start = Instant::now();
-            let labels = Labels::new(map, &data, &pack.index, scale);
+            let labels = Labels::new(map, &data, &pack.index, scale, &Skin::paper());
             let new = start.elapsed();
             let (mut labels, request, sheet, places) = pack.draw(labels);
             let start = Instant::now();

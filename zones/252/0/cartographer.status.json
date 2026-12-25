@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "908da231027f65db27ba614c35019d00abee7921",
+    "features.geojson": "fc1be7e51a9b52b0b1781205dbd5fc6a3fe4eebd",
+    "frame.json": "11ece193e7ee7407e358592e43965f534715f580",
+    "trim.json": "5fd701ae30cde3b8c304e9c914dd0a5c25965a3f",
+    "walkable.geojson": "a245f5f0c12b5eeec8b0d8caffc71578ee2630da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-seen",
+   "text": "Stairs left as plain floor: the broad flight from the cave up to the platform (climbs east); the short steps on the platform's north and south side; the small flight up to the shop floor (climbs east, its foot at x 1136).",
+   "applies_to": {
+    "box": [
+     1112,
+     986,
+     1180,
+     1106
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "bridge-dashes",
+   "text": "The rope bridge is the only piece on floor-L1. The two dashed lines across its ends are the rock walls of the ground below, which runs on under it; people walk over them. They are no barrier on the bridge.",
+   "applies_to": {
+    "box": [
+     1112,
+     932,
+     1154,
+     973
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "hollow-under-terrace",
+   "text": "Left out on purpose: the shallow hollow with a shop's shelves under the terrace's overhang. The terrace lies over it and the game map does not draw it. The small level 1 piece P7 is part of this terrace, so it has no floor-L1 piece of its own.",
+   "applies_to": {
+    "box": [
+     1056,
+     944,
+     1098,
+     962
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "quay-strip",
+   "meant": true,
+   "text": "The strip of ground north of the water is drawn as far west as the game map and the models have it. The walkable data ends near x 832, so nobody walks most of it.",
+   "applies_to": {
+    "box": [
+     554,
+     974,
+     872,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "quay-water",
+   "text": "The water of the quay lies between the two shore lines and ends at the dock's straight front. Both shore lines end open in the west, where the models end; the game map lets the water fade out near x 490. The raft at the dock is not drawn.",
+   "applies_to": {
+    "box": [
+     448,
+     980,
+     1020,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "dock-step",
+   "text": "The line round the landward side of the wooden dock is partly a low, walkable step (0.5 to 0.9 yalm), about 1.8 yalm in the south-east. The game map draws it, so it is there (W-05). It is open in the north, at y 1060 to 1070 and in the south-west, as people walk through.",
+   "applies_to": {
+    "box": [
+     1014,
+     1044,
+     1066,
+     1164
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "platform-edge",
+   "text": "The platform is about 0.9 yalm over the terrace. Its edges have a line because the game map draws them and the walkable data is closed there except at the two short steps, where the line is open.",
+   "applies_to": {
+    "box": [
+     1138,
+     986,
+     1192,
+     1062
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "vault-rock-heap",
+   "text": "The rock heap at the Vault's south wall is left as plain floor, as on the game map, though nobody can climb it.",
+   "applies_to": {
+    "box": [
+     869,
+     906,
+     902,
+     932
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "door-70k",
+   "text": "Door _70k stands across the narrow way from the Vault to the quay. The two walls svgq doors names are the sides of that way; it is open from end to end.",
+   "applies_to": {
+    "box": [
+     840,
+     928,
+     860,
+     950
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "908da231027f65db27ba614c35019d00abee7921",
+    "features.geojson": "fc1be7e51a9b52b0b1781205dbd5fc6a3fe4eebd",
+    "frame.json": "11ece193e7ee7407e358592e43965f534715f580",
+    "trim.json": "5fd701ae30cde3b8c304e9c914dd0a5c25965a3f",
+    "walkable.geojson": "a245f5f0c12b5eeec8b0d8caffc71578ee2630da"
+   },
+   "outputs": {
+    "drawing.svg": "b6c628d7f7fa9e8e22468515c7337e8b9ee618d8"
+   }
+  }
+ ]
+}

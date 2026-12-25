@@ -9,6 +9,14 @@ This is the format for the labels and ornaments that sit on top of a generated m
 
 Nothing here is read by the addon yet.
 
+**The title is built another way** (2026-12-24, [mapgen's spec](../mapgen/SPEC.md), section 43). It takes the place of `banner` and `floor_stack` below:
+
+- It is in the map's `title.json`, not in `ornaments.json`. compose, setup and the sandboxes take an `ornaments.json` as the map's whole list of exits, so a file made only for a title would drop the exits setup found, and compose writes that file again with every label.
+- Its shape is `assets/ornaments/title.svg`, with the stencils and tokens, not a symbol in the addon's folder.
+- There is one scroll. The map line is lettering under it, so `banner.subtitle` has no ribbon of its own.
+- Scroll, map line and levels are one group with one place, so `floor_stack.anchor` is not needed. A map's level is in its zone's `zone.json`.
+- The place is in px of the 2048 px map, as in `labels.json`.
+
 ## Decisions
 
 The owner settled three points on 2026-12-14. The rest of this page follows them.

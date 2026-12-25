@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b6c628d7f7fa9e8e22468515c7337e8b9ee618d8",
+    "edges.geojson": "908da231027f65db27ba614c35019d00abee7921",
+    "features.geojson": "fc1be7e51a9b52b0b1781205dbd5fc6a3fe4eebd",
+    "frame.json": "11ece193e7ee7407e358592e43965f534715f580",
+    "trim.json": "5fd701ae30cde3b8c304e9c914dd0a5c25965a3f",
+    "walkable.geojson": "a245f5f0c12b5eeec8b0d8caffc71578ee2630da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "side-ramps",
+   "text": "The two short ways off the platform, north and south, are plank ramps in the models, not steps as the cartographer's handoff stairs-seen says. They get no stair lines, only thin lines along their sides; the game map draws them as small squares.",
+   "applies_to": {
+    "box": [
+     1160,
+     984,
+     1184,
+     1064
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "landing-line",
+   "text": "The thin brown line round the low wooden landing before the broad stairs follows the game map. People walk over it: it is no barrier.",
+   "applies_to": {
+    "box": [
+     1086,
+     1003,
+     1122,
+     1045
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "quay-water-west-end",
+   "text": "The water of the quay ends at x 448, where the models and the shore lines end, and fades out there as on the game map. It is no open sea, so it does not go on to the edge of the map.",
+   "applies_to": {
+    "box": [
+     448,
+     980,
+     1020,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "quay-label-on-water",
+   "text": "Quay stands on the water because the game map prints it there. It has the type water_name for that reason.",
+   "applies_to": {
+    "box": [
+     788,
+     1048,
+     858,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b6c628d7f7fa9e8e22468515c7337e8b9ee618d8",
+    "edges.geojson": "908da231027f65db27ba614c35019d00abee7921",
+    "features.geojson": "fc1be7e51a9b52b0b1781205dbd5fc6a3fe4eebd",
+    "frame.json": "11ece193e7ee7407e358592e43965f534715f580",
+    "trim.json": "5fd701ae30cde3b8c304e9c914dd0a5c25965a3f",
+    "walkable.geojson": "a245f5f0c12b5eeec8b0d8caffc71578ee2630da"
+   },
+   "outputs": {
+    "decor.svg": "b5ef8f654cae7bf6631119734cca9d7a98e7849d",
+    "labels.json": "0ca424b723bcfdd2b0e9f2c7fc5c0665ff102383"
+   }
+  }
+ ]
+}

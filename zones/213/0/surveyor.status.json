@@ -1,0 +1,151 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (caves 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7a68202d34322512334d4ee2a5e521bcf1719329",
+    "frame.json": "9006b5fd91051187d0ec34f8989a2ef0ffce9b38",
+    "walkable.geojson": "b3b7dc43d78b079b31db3d26da944152a6db64c5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "end-caves",
+   "text": "Two round end caves, north-west and east, lie at the top of a cliff about 5 yalms high that closes the corridor below (corridor floor about 0 to 1.5, cave mouth about 6.6). No walkable path reaches them and the game map does not draw them. The trim shows them: floor nobody reaches, lines at half opacity. The wall preview gives them no lines, so take their outline from the texture picture. The line across each corridor's end is the cliff.",
+   "applies_to": {
+    "box": [
+     185,
+     153,
+     203,
+     172
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "end-caves-east",
+   "text": "The east one of the two end caves; see end-caves.",
+   "applies_to": {
+    "box": [
+     324,
+     281,
+     343,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "dead-ends-unreached-north",
+   "text": "A short corridor west of the north hall, floor at about -3 to -5, which the data gives as unreached. It opens into the hall in the pictures. The wall preview gives it no lines; its outline is in the texture picture. Not on the game map.",
+   "applies_to": {
+    "box": [
+     235,
+     149,
+     249,
+     155
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "dead-ends-unreached-east",
+   "text": "The same for a short corridor east of the north-east cave, floor at about -12 to -15, unreached in the data, no lines in the preview, not on the game map.",
+   "applies_to": {
+    "box": [
+     312,
+     181,
+     325,
+     187
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pits",
+   "text": "The black or dark patches in the halls and round caves are pits, open clefts in the floor, not pillars and not walls. Those measured at (217,231) and (279,229) map units go down about 3 yalms. The walkable floor leaves them out as holes, and the wall lines run round them: they are drops down, not rock standing up. The small water areas the brief lists at (849,860), (864,908) and (1112,906) px are at such pits; no water shows there in the texture. The ones at (850,1052), (1210,984), (1082,926), (1060,706) and (1090,655) px: (1210,984) is a pool (see pools), the others were not looked at one by one.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pools",
+   "text": "Three small green pools, real water: across the way at (306,248), and near the ends of two dead ends at (239,264) and (280,254), map units. Each fills its corridor from side to side, so the walkable floor has a gap there; the way goes on behind it.",
+   "applies_to": {
+    "box": [
+     234,
+     245,
+     309,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "shells-bones",
+   "text": "The pale fans, spirals and sticks on the floor are giant shells, fossils and bones, not walls. Thin slabs beside the corridors at (229,192), (246,317) and (251,316) map units are cut rock slabs outside the wall, not floor.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7a68202d34322512334d4ee2a5e521bcf1719329",
+    "frame.json": "9006b5fd91051187d0ec34f8989a2ef0ffce9b38",
+    "walkable.geojson": "b3b7dc43d78b079b31db3d26da944152a6db64c5"
+   },
+   "outputs": {
+    "trim.json": "bbdfa80aa5470eb2dffd707f3e21bc003d46948b"
+   }
+  }
+ ]
+}

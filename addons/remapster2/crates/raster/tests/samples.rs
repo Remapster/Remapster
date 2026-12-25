@@ -16,7 +16,7 @@ fn real_maps_look_as_librsvg_draws_them() {
     let (pack, rsvg) = (std::env::var("PACK").unwrap(), std::env::var("RSVG").unwrap());
     let pack = Path::new(&pack);
     let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
-    let mut worker = Worker::new(Folders { maps: pack.into(), data });
+    let mut worker = Worker::new(Folders { maps: pack.into(), data, settings: "".into() });
     let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) else { panic!("no index") };
     let temporary = std::env::temp_dir().join(format!("remapster2-samples-{}", std::process::id()));
     std::fs::create_dir_all(&temporary).unwrap();

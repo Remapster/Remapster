@@ -26,6 +26,7 @@ pub mod slot {
 const RELEASE: usize = 2;
 mod device {
     pub const TEST_COOPERATIVE_LEVEL: usize = 3;
+    pub const GET_CREATION_PARAMETERS: usize = 9;
     pub const GET_BACK_BUFFER: usize = 16;
     pub const CREATE_TEXTURE: usize = 20;
     pub const UPDATE_TEXTURE: usize = 29;
@@ -54,6 +55,14 @@ mod texture {
 
 const A8R8G8B8: u32 = 21;
 const TRIANGLES: u32 = 4;
+
+#[repr(C)]
+struct CreationParameters {
+    adapter: u32,
+    kind: u32,
+    window: Raw,
+    flags: u32,
+}
 
 #[repr(C)]
 struct Viewport {
@@ -209,6 +218,13 @@ impl Device<'_> {
         let mut desc: SurfaceDesc = [0; 8];
         call!(self.back_buffer()?.0, surface::GET_DESC, &mut desc => *mut SurfaceDesc)?;
         Ok([desc[6], desc[7]])
+    }
+
+    /// The window that the game made the device for, null if it named none.
+    pub fn window(self) -> Res<Raw> {
+        let mut about = CreationParameters { adapter: 0, kind: 0, window: null_mut(), flags: 0 };
+        call!(self.0, device::GET_CREATION_PARAMETERS, &mut about => *mut CreationParameters)?;
+        Ok(about.window)
     }
 
     /// Whether the game draws to the back buffer now, and not to a texture.

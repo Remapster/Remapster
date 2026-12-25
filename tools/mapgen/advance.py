@@ -23,6 +23,7 @@ only when asked for. Every step's time goes into
 run.json.
 """
 import contextlib
+import json
 import os
 import re
 import subprocess
@@ -114,6 +115,28 @@ def owner(repo='.'):
 def stage_paths(bundle, repo='.'):
     """The map's files a stage changes: its zones/ folder."""
     return [os.path.relpath(bundle.zone, repo).replace(os.sep, '/')]
+
+
+def zone_levels(bundle, repo='.'):
+    """([the zone's zone.json], None) when it differs from the last commit in nothing but the maps' levels, which the title's step
+    works out (levels.py): it goes along with the map. Any other change there is an editor's to commit: ([], a line that says so)
+    when it has new levels too."""
+    from . import zonefile
+    zone = bundle.map.split('/')[0]
+    name = os.path.relpath(zonefile.path(zone, repo), repo).replace(os.sep, '/')
+    was = _git(repo, 'show', f'HEAD:./{name}', check=False)
+    now = zonefile.load(zone, repo)
+    if was.returncode or not now:
+        return [], None
+    bare = lambda doc: {**doc, 'maps': [zonefile.with_level(m, None) for m in doc['maps']]}
+    try:
+        old = json.loads(was.stdout)
+    except ValueError:
+        return [], None
+    levels = lambda doc: [[m.get(k) for k in ('id', *zonefile.LEVELS)] for m in doc['maps']]
+    if levels(old) == levels(now):
+        return [], None
+    return ([name], None) if bare(old) == bare(now) else ([], f'{name} has new levels and other changes, not committed: commit it by hand')
 
 
 def commit(bundle, what, repo='.', extra=()):
@@ -626,7 +649,10 @@ def settle(bundle, what, out, repo='.', by='coordinator'):
     if roles:
         out.append(f'pending an editor\'s check: {", ".join(roles)}')
     t0 = time.time()
-    h = commit(bundle, what, repo)
+    levels, held = zone_levels(bundle, repo)
+    if held:
+        out.append(held)
+    h = commit(bundle, what, repo, levels)
     if h:
         SN.step(bundle, 'commit', t0)
         out.append(f'committed {h} as the editor: {what}')

@@ -8,11 +8,12 @@ use crate::{
     guard::{Entry, run},
     hooks,
     parts::Folders,
+    report::{self, Launcher},
     win,
 };
 use rm_core::{
     input::{MouseKind, Source, Turn},
-    state::{Snapshot, World},
+    state::{Name, Snapshot, World},
 };
 use std::{
     ffi::{CStr, CString, c_char, c_void},
@@ -27,6 +28,7 @@ type P = *const c_void;
 /// Ashita asks for exactly the interface it has.
 const INTERFACE: f64 = 4.30;
 const NAME: &CStr = c"remapster2";
+const LAUNCHER: Launcher = Launcher { name: "Ashita v4", command: "/rmap", folder: "config/remapster2" };
 
 // ---- Ashita's objects ----
 
@@ -105,6 +107,11 @@ fn state() -> Option<Snapshot> {
     let at = World { east, north, height: -down };
     let heading = number(7) + std::f32::consts::FRAC_PI_2;
     let known = [at.east, at.north, at.height, heading].iter().all(|n| n.is_finite());
+    // SAFETY: as for the map below.
+    let (time, weather) = unsafe { client::sky() };
+    let name = call!(party, 15, fn(u32) -> *const c_char, 0); // GetMemberName
+    // SAFETY: a name of the game's, which ends with a zero and lives longer than this call.
+    let name = if name.is_null() { c"" } else { unsafe { CStr::from_ptr(name) } };
     const CUTSCENE: u32 = 4;
     Some(Snapshot {
         visible: known && call!(entity, 87, fn(u32) -> u32, me) != CUTSCENE, // GetStatus
@@ -114,6 +121,9 @@ fn state() -> Option<Snapshot> {
         at,
         heading,
         menu_open: memory.get(memory::TARGET).is_some_and(|t| call!(t, 29, fn() -> u8) != 0), // GetIsMenuOpen
+        me: Name::new(name.to_str().unwrap_or_default()),
+        time,
+        weather,
         ..Default::default()
     })
 }
@@ -394,10 +404,13 @@ method!(direct3d_initialize(d: Raw) -> bool {
         // SAFETY: Ashita gives the game's device, which lives until the game closes.
         match unsafe { hooks::install(d, hooks::Set::WhatAshitaLacks) } {
             Ok(()) => addon::start(),
-            Err(why) => Line::Launcher.say(why),
+            Err(why) => report::cannot(Line::Launcher, why),
         }
         if !client::knows_maps() {
             Line::Launcher.say("The map cannot tell which map you are on: it does not know this version of the game.");
+        }
+        if !client::knows_sky() {
+            Line::Launcher.say("The map knows neither the time nor the weather in this version of the game.");
         }
         addon::look_for_people();
     });
@@ -469,7 +482,9 @@ extern "system" fn expCreatePlugin(_arguments: *const c_char) -> P {
     let ready = run(Entry::Load, false, || {
         // The DLL is in Ashita's `plugins`, everything else in `resources/remapster2`.
         let folder = win::own_folder().unwrap_or_default().join("../resources/remapster2");
-        addon::load(Folders { maps: folder.join("maps"), data: folder.join("data") });
+        // What players change is where Ashita has the settings of all addons, which an update of ours does not touch.
+        let settings = win::own_folder().unwrap_or_default().join("../config/remapster2");
+        addon::load(Folders { maps: folder.join("maps"), data: folder.join("data"), settings }, LAUNCHER);
         addon::has_pads();
         true
     });

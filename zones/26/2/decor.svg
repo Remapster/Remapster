@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="north-caves" data-name="North Caves">
+<path id="caves.boulder" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1065,799 L1069,798 L1072,801 L1070,805 L1066,804 Z"/>
+</g>
+<g id="gate-way" data-name="Gate Way">
+</g>
+<g id="ring-hall" data-name="Ring Hall">
+<path id="stairs-26-1.step-1" data-layer="stairs" class="rm-s-stair" d="M1122,1187 L1141,1197"/>
+<path id="stairs-26-1.step-2" data-layer="stairs" class="rm-s-stair" d="M1124,1181 L1147,1192"/>
+<path id="stairs-26-1.step-3" data-layer="stairs" class="rm-s-stair" d="M1126,1176 L1151,1187"/>
+<path id="stairs-26-1.step-4" data-layer="stairs" class="rm-s-stair" d="M1129,1171 L1154,1181"/>
+<path id="stairs-26-1.step-5" data-layer="stairs" class="rm-s-stair" d="M1131,1167 L1157,1175"/>
+</g>
+<g id="breakaway-bridge" data-name="Breakaway Bridge">
+</g>
+<g id="altar" data-name="Altar of the Dawn">
+<path id="altar.table" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1080,1260 L1097,1260 L1097,1269 L1080,1269 Z"/>
+<path id="altar.wall-west" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1074,1238 L1080,1238 L1080,1257 L1074,1257 Z"/>
+<path id="altar.wall-east" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1097,1238 L1103,1238 L1103,1257 L1097,1257 Z"/>
+<path id="altar.step-1" data-layer="stairs" class="rm-s-stair" d="M1080,1246 L1097,1246"/>
+<path id="altar.step-2" data-layer="stairs" class="rm-s-stair" d="M1080,1250 L1097,1250"/>
+<path id="altar.step-3" data-layer="stairs" class="rm-s-stair" d="M1080,1254 L1097,1254"/>
+</g>
+<g id="north-hall" data-name="North Hall">
+</g>
+<g id="south-hall" data-name="South Hall">
+</g>
+<g id="west-walkway" data-name="West Walkway">
+</g>
+<g id="fishing-cave" data-name="Fishing Cave">
+<path id="water.channel-west" data-layer="water" class="rm-f-water" d="M787,1141 L800,1141 L800,1163 L787,1163 Z"/>
+<path id="water.channel-middle" data-layer="water" class="rm-f-water" d="M813,1141 L845,1141 L845,1163 L813,1163 Z"/>
+<path id="water.pool" data-layer="water" class="rm-f-water" d="M859,1141 L869,1138 L873,1115 L885,1118 L895,1139 L910,1142 L934,1142 L934,1162 L910,1162 L895,1165 L886,1186 L873,1190 L868,1166 L859,1163 Z"/>
+</g>
+</svg>

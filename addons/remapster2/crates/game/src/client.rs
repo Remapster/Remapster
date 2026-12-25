@@ -2,6 +2,7 @@
 //! the player's target are. All are found by signatures in its code, the same ones for both launchers. Each must lead to exactly
 //! one place: after an update of the game a guess could be anything.
 use crate::{d3d8::Raw, people::PLACES, win};
+use rm_core::state::{Time, Weather};
 use std::{ffi::c_void, mem::transmute, sync::OnceLock};
 
 /// The game's code: where it starts, and a copy to search. `None` while the game is not loaded.
@@ -63,6 +64,9 @@ pub fn device() -> Result<Option<Raw>, &'static str> {
 struct Found {
     maps: Option<Maps>,
     people: Option<People>,
+    sky: Option<Sky>,
+    /// The address of a byte.
+    event: Option<usize>,
 }
 static FOUND: OnceLock<Found> = OnceLock::new();
 
@@ -71,7 +75,12 @@ fn found() -> Option<&'static Found> {
     if FOUND.get().is_none()
         && let Some((start, code)) = code()
     {
-        FOUND.get_or_init(|| Found { maps: find_maps(start, &code), people: find_people(&code) });
+        FOUND.get_or_init(|| Found {
+            maps: find_maps(start, &code),
+            people: find_people(&code),
+            sky: find_sky(start, &code),
+            event: find_event(&code),
+        });
     }
     FOUND.get()
 }
@@ -86,6 +95,11 @@ pub fn knows_maps() -> bool {
 /// Searches at its first call, so not on the drawing thread.
 pub fn knows_people() -> bool {
     found().is_some_and(|f| f.people.is_some())
+}
+
+/// The same for its time and weather.
+pub fn knows_sky() -> bool {
+    found().is_some_and(|f| f.sky.is_some())
 }
 
 // ---- The map at a position ----
@@ -128,6 +142,61 @@ pub unsafe fn current_map(east: f32, down: f32, north: f32) -> Option<u8> {
         map_at(object, east, down, north)
     };
     u8::try_from(map).ok()
+}
+
+// ---- Time and weather ----
+
+/// The function that gives the game's time: calls its clock and adds how far the server is ahead of that. Behind it the next one.
+const NOW: &str = "E8 ?? ?? ?? ?? 03 05 ?? ?? ?? ?? C3 90 90 90 90 83 EC 08 E8";
+/// Loads the weather's number and looks whether there is a picture for it, which is from 4 to 19.
+const WEATHER: &str = "66 A1 ?? ?? ?? ?? 66 3D 04 00 72 ?? 66 3D 14 00 73";
+
+#[derive(Clone, Copy)]
+struct Sky {
+    /// The address of the function.
+    now: usize,
+    /// The address of 16 bits.
+    weather: usize,
+}
+
+fn find_sky(start: usize, code: &[u8]) -> Option<Sky> {
+    let ([now], [weather]) = (&find(code, NOW)[..], &find(code, WEATHER)[..]) else { return None };
+    Some(Sky { now: start + now, weather: number(code, weather + 2)? })
+}
+
+/// The game's time and weather, for a launcher that does not tell them.
+///
+/// # Safety
+/// Only on the game's own thread, while the player is in a zone.
+pub unsafe fn sky() -> (Option<Time>, Option<Weather>) {
+    let Some(sky) = FOUND.get().and_then(|f| f.sky) else { return (None, None) };
+    // SAFETY: `now` has the code that we know, so it is that function: without arguments, called here on the thread where the
+    // game calls it. The game's own code reads the weather from its address, and the game stays loaded.
+    let (seconds, weather) = unsafe {
+        let now: unsafe extern "C" fn() -> u32 = transmute(sky.now);
+        (now(), (sky.weather as *const u16).read_volatile())
+    };
+    (Time::from_clock(seconds), u8::try_from(weather).ok().and_then(Weather::new))
+}
+
+// ---- Events ----
+
+/// The game's function that asks whether an event of the character's own runs. It begins with the flag that is set as long as any
+/// event runs, and that is all we take from it: for an event that comes with the arrival in a zone the rest of it says no.
+const IN_EVENT: &str = "A0 ?? ?? ?? ?? 84 C0 74 1A A1 ?? ?? ?? ?? 85 C0 74 11 66 A1 ?? ?? ?? ?? 66 3B 05 ?? ?? ?? ?? 0F 94 C0 \
+                        C3 32 C0 C3";
+
+fn find_event(code: &[u8]) -> Option<usize> {
+    let [at] = find(code, IN_EVENT)[..] else { return None };
+    number(code, at + 1)
+}
+
+/// Whether an event of the game runs: a cutscene, a talk, or a question such as the one about a story at the arrival in a city.
+/// The character's status does not tell all of them. False when this version of the game has the flag elsewhere.
+pub fn in_event() -> bool {
+    let Some(flag) = FOUND.get().and_then(|f| f.event) else { return false };
+    // SAFETY: the game's own code reads this byte from this address, which lies in the game itself, and that stays loaded.
+    unsafe { (flag as *const u8).read_volatile() != 0 }
 }
 
 // ---- The characters ----
