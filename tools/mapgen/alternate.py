@@ -24,11 +24,11 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 import time
 
 from . import osys, zonefile
 from . import svgpatch as P
+from .bundle import work_root
 from .imgio import atomic_write, json_text
 
 MARK = 'alternate_of'
@@ -166,10 +166,13 @@ def dated(bundle, path):
 
 
 def merged(bundle, ref):
-    """{file: the blob it is built to} by the patch at `ref`, {} where there is none."""
+    """{file: the blob it is built to} by the patch at `ref`; {} unless that is the patch in the map's folder."""
     rel = os.path.relpath(_path(bundle, PATCH), bundle.repo).replace(os.sep, '/')
     p = subprocess.run(['git', '-C', bundle.repo, 'show', f'{ref}:{rel}'], capture_output=True, stdin=subprocess.DEVNULL)
-    return {} if p.returncode else {n: parse(p.stdout)[1][n][1] for n in FILES}
+    here = read(_path(bundle, PATCH))
+    if p.returncode or not here or here[3] != p.stdout.decode('utf-8'):
+        return {}
+    return {n: here[1][n][1] for n in FILES}
 
 
 def _put(path, text, was):
@@ -180,9 +183,9 @@ def _put(path, text, was):
 
 
 def _lock(bundle):
-    """One mg at a time brings a folder's files and patch together."""
+    """One mg at a time brings a folder's files and patch together. In the work root: a shell may have a TMPDIR of its own."""
     where = hashlib.sha1(os.path.realpath(bundle.zone).encode()).hexdigest()[:12]
-    return osys.lock(os.path.join(tempfile.gettempdir(), f'remapster-alternate-{where}.lock'))
+    return osys.lock(os.path.join(work_root(bundle.repo), f'alternate-{where}.lock'))
 
 
 def ready(bundle, keep=False, force=False):
@@ -340,6 +343,8 @@ def start(bundle, of, found, client=None):
                 done.append('decorator')
     text = _text(bundle, of.map, sources, files)
     with _lock(bundle):
+        if any(os.path.exists(_path(bundle, n)) for n in (PATCH, BUILT, *FILES)):      # an editor may have worked on them since
+            raise SystemExit(f'{bundle.map}: another setup made its files meanwhile. They stay: run the command again')
         atomic_write(_path(bundle, BUILT), text)
         for n in FILES:
             atomic_write(_path(bundle, n), files[n])
