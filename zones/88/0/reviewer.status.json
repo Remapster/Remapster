@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -108,7 +108,33 @@
     "cartographer:gone-exit-k3",
     "cartographer:gone-exits-k6"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "9d3ae85a43ed35bc4ed59cf2499b3ccd9bbb576d",
+      "drawing.svg": "d01ee01e33dbda22060592d39e2a7e968c5cf371",
+      "labels.json": "f0a0143c20295d331a917f5de6d3fcb7146367f7",
+      "map.svg": "384b4b45a11eb129ce575b89d49c8be903b518ca"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "C-8/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The south side tunnel at C-8 is open at its end, though its exit is gone"
+      }
+     ],
+     "remarks": {
+      "cartographer:gone-exit-k3": "4ee9f7539bdb",
+      "cartographer:gone-exits-k6": "e1ae870d1cfe"
+     }
+    }
+   ],
    "redo": [
     "cartographer",
     "decorator",
@@ -118,7 +144,42 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:gone-exit-k3",
+     "cartographer:gone-exits-k6"
+    ],
+    "remarks": {
+     "cartographer:gone-exit-k3": "4ee9f7539bdb",
+     "cartographer:gone-exits-k6": "e1ae870d1cfe"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+      "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+      "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "a2c06625bbc5e2a44f30dee5d2956e132f6b0860",
+      "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+      "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+      "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+      "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+      "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+     },
+     "decorator": {
+      "drawing.svg": "d01ee01e33dbda22060592d39e2a7e968c5cf371",
+      "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+      "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+      "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+      "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+      "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -146,6 +207,16 @@
    "by": "Akaden",
    "at": "2026-12-24",
    "what": "loop 2 started: the editors added feedback; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
