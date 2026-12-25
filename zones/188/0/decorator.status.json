@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b0706614eac0a42f3cbb047dab306217e21fa3b9",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-gold-gone",
+   "text": "Places 5 and 6: the gold shapes of the two rooms beside the hall are taken out. The 3D view shows open sky behind both shut doors, so there is no building left to fill (T-04 before R-06). The game map still draws both in gold: a known difference.",
+   "applies_to": {
+    "box": [
+     898,
+     786,
+     1150,
+     848
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "embassy-labels-gone",
+   "text": "Places 2, 3 and 4: the labels Embassy of San d'Oria, Embassy of Bastok and Embassy of Windurst are taken out with their leaders, because the rooms do not exist here. The planters and stairs around them still stand and stay.",
+   "applies_to": {
+    "box": [
+     884,
+     1052,
+     1156,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "corridor-steps",
+   "text": "Places 7 and 8: the north corridor lies open here, so its flight of four low steps between the palace garden and the hall is drawn as three stair lines (F-08), clear of the grid line at y 704. The original does not draw it.",
+   "applies_to": {
+    "box": [
+     1008,
+     700,
+     1040,
+     720
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "palace-gold-stays",
+   "text": "Place 1: only the rooms inside the palace are gone. The building still stands and the game map fills it with gold, so it stays as in the original (R-06).",
+   "applies_to": {
+    "box": [
+     945,
+     545,
+     1103,
+     626
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "exits-gone",
+   "text": "Places 9 and 10: both exits are gone, so there is no exit label or arrow. The lift building still stands and the game map fills it with gold, so its gold stays and covers the two lift cages (R-06).",
+   "applies_to": {
+    "box": [
+     1153,
+     1227,
+     1208,
+     1292
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "names-from-original",
+   "text": "The game map of this zone prints no place names. Grand Duke Palace, Upper Auction House and Quadrangle are the original's labels, kept because those places are still here (T-03). The printed positions in their notes are those of the original's game map.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b0706614eac0a42f3cbb047dab306217e21fa3b9",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   },
+   "outputs": {
+    "decor.svg": "b62715d2bfc6a350d43f07c1457938791698fa9c",
+    "labels.json": "315e456eb0cd11b5a1ad4d50350532aa3d6672e1"
+   }
+  }
+ ]
+}
