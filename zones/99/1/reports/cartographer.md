@@ -1,6 +1,12 @@
-# Report, map 99/1, round r0
+# Report, map 99/1, round r1
 
-No remarks and no findings were open.
+No remarks are open. This round answers three findings; the rest of the drawing is as after r0.
+
+## This round
+
+- **F003, fixed.** The tunnel is drawn as a covered way: paper colour, two thin dashed sides, also past the passage.
+- **F004, fixed.** The three small chambers are straight, with eight corners, 32 px wide.
+- **F001, fixed.** The ways past the passages at J-8 and I-10 have dashed sides, like the other two.
 
 ## Changed against the original
 
@@ -17,6 +23,7 @@ No remarks and no findings were open.
 
 ## Unsure
 
+- Whether the 10 px cut of the chambers' corners is the same as on 99/2, which is not in this folder.
 - Whether the pit needs more than its one dashed line to be understood.
 - Whether players fall from room to pit to tunnel, one way only. This is read from the trap door and the lid.
 - What the seven stairs to 99/2 in the hall are.

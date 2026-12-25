@@ -54,6 +54,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered is \"yes\" on floor-4 and floor-5; their shapes are as they were. The \"no\" on floor-5 had no reason in the game: I set it while trying to get its sides drawn, and it was the length that was missing.",
+     "changed": [
+      "floor-4",
+      "floor-5"
+     ]
     }
    ]
   },
@@ -106,6 +117,19 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The tunnel is a covered way now: floor-7 is rm-f-paper and its two sides are rm-s-trail from y 1069 to y 1344. The way past the passage, floor-6, is paper too, so that nothing changes at the cut. Under the trap room its end stays a hidden wall (wall-t496a6), as the finding leaves it.",
+     "changed": [
+      "floor-7",
+      "wall-te142c",
+      "wall-t0fa1d",
+      "floor-6"
+     ]
     }
    ],
    "role": "cartographer",
@@ -142,6 +166,24 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All three chambers are straight, eight corners, 32 px wide, as rm-s-wall_built, and share end points with the corridors. My folder has no drawing of 99/2, so I took the size from this map's texture and traced walls. The corners are cut by 10 px, which is my choice: please compare that with 99/2 at (1056, 1120).",
+     "changed": [
+      "wall-1",
+      "wall-t57526",
+      "wall-2",
+      "wall-tfe3a4",
+      "wall-4",
+      "wall-t28eff",
+      "wall-t60f8a",
+      "wall-ta22a5",
+      "floor-1"
      ]
     }
    ],

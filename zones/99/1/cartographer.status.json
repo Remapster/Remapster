@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+    "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+    "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+    "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+    "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "three-floors-drawn",
-   "text": "New against the original (row 1): three floors lie over each other here. The trap room at -0.3 yalm is the upper floor, drawn solid (its east end is on floor-L1). The dashed line at x 1172 is the west wall of the pit at -24 yalm; the pit's other walls lie within 2 to 6 px of the room's own walls, so they have no line of their own. The dashed lines at x 1178 and 1190 and y 1056 are the north end of the tunnel at -40 yalm. The brief's pieces P4 and P6 are this room, not a bridge.",
+   "text": "New against the original (row 1): three floors lie over each other here. The trap room at -0.3 yalm is the upper floor, drawn solid (its east end is on floor-L1). The dashed line at x 1172 is the west wall of the pit at -24 yalm; the pit's other walls lie within 2 to 6 px of the room's own walls, so they have no line of their own. The dashed lines at x 1178 and 1190 and y 1056 are the north end of the tunnel at -40 yalm. The brief's pieces P4 and P6 are this room, not a bridge. South of the room the tunnel goes on as a covered way, so its dashes change there from the hidden wall's to the thinner, brown ones.",
    "applies_to": {
     "box": [
      1166,
@@ -63,7 +80,7 @@
   },
   {
    "id": "tunnel",
-   "text": "The tunnel is not on the game map, but players reach it. It climbs from -40 yalm in the north to -16 in the south and leaves for map 99/5 at (1184, 1344). The texture shows six flights of stairs across it, at about y 1104-1116, 1130-1142, 1168-1180, 1194-1206, 1232-1244 and 1258-1270. They are left as plain floor for the decorator.",
+   "text": "The tunnel is not on the game map, but players reach it. It is drawn as a covered way, paper colour with two thin dashed sides, like its other half on 99/5 (F003). It climbs from -40 yalm in the north to -16 in the south and leaves for map 99/5 at (1184, 1344). The texture shows six flights of stairs across it, at about y 1104-1116, 1130-1142, 1168-1180, 1194-1206, 1232-1244 and 1258-1270. They are left as plain floor for the decorator.",
    "applies_to": {
     "box": [
      1176,
@@ -193,7 +210,7 @@
   },
   {
    "id": "passages-run-on",
-   "text": "The original drew no way past its three passages. Those and the tunnel's now run on and fade (E-02, E-03).",
+   "text": "The original drew no way past its three passages. Those and the tunnel's now run on and fade (E-02, E-03). The sides past all four are dashed, since stone lies over them (F001).",
    "applies_to": {
     "box": [
      864,
@@ -227,6 +244,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-25"
+  },
+  {
+   "id": "small-chambers",
+   "text": "The three small chambers are now straight, with eight corners, 32 px wide (F004); the original has them uneven and round. The corners are cut by 10 px, so that they meet the corridor walls. Decor fitted to the old outline may need a look.",
+   "applies_to": {
+    "box": [
+     1038,
+     974,
+     1202,
+     1202
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
   }
  ],
  "pending": [
@@ -243,6 +279,21 @@
    },
    "outputs": {
     "drawing.svg": "e1b99e49afd42d9a3e2fad27f074d587c7d66be2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+    "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+    "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+    "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+    "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+   },
+   "outputs": {
+    "drawing.svg": "51bcb5496ba9419042385b442acf122109ef0360"
    }
   }
  ]
