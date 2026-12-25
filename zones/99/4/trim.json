@@ -3,28 +3,13 @@
  "trims": [
   {
    "name": "upper",
-   "why": "the entrance corridor, the cross halls and their four rooms, the trap room at 72 yalm, and the arena with its ramps up to the north terrace",
+   "why": "the whole map: the entrance corridor, the cross halls and their four rooms, and the trap room at 72 yalm",
    "target": [
     {
      "source": "main",
      "h": [
-      57.5,
-      90
-     ]
-    }
-   ],
-   "exclude": [
-    {
-     "source": "main",
-     "box": [
-      241.5,
-      143,
-      254.5,
-      174.4
-     ],
-     "h": [
       50,
-      70.5
+      74.5
      ]
     }
    ],
@@ -32,282 +17,21 @@
     {
      "op": "cut",
      "above": 3,
-     "why": "ceilings and upper walls over the halls and corridors"
+     "why": "ceilings and upper walls over the halls, rooms and corridors"
     },
     {
      "op": "notfloor",
-     "ids": [
-      "0:424",
-      "0:425",
-      "0:426",
-      "0:427",
-      "0:428",
-      "0:429"
-     ],
-     "why": "flat tops of the six nests built on the arena wall, 73 yalm: 17 yalm over the ground, no way up"
-    },
-    {
-     "op": "notfloor",
-     "ids": [
-      "0:443",
-      "0:444"
-     ],
-     "why": "the two towers at the ends of the east and west bridges"
-    },
-    {
-     "op": "notfloor",
-     "ids": [
-      "0:433"
-     ],
-     "why": "top of the parapet behind the north terrace, 77 yalm"
-    },
-    {
-     "op": "drop",
-     "names": [
-      "ky_pt23"
-     ],
-     "why": "rock spires outside the arena wall, cut to loose rings; no floor on or under them"
-    }
-   ]
-  },
-  {
-   "name": "lower",
-   "why": "the corridor under the trap room, the arena's ground with its middle platform, and the passage under the north terrace to the north corridor; the open bridges are on upper",
-   "target": [
-    {
-     "source": "main",
      "box": [
       220,
-      140,
-      276,
-      220
-     ],
-     "h": [
-      50,
-      66
-     ]
-    }
-   ],
-   "ops": [
-    {
-     "op": "cut",
-     "above": 3,
-     "why": "the trap room, the north terrace, the nests and the corridor ceilings over the lower way"
-    },
-    {
-     "op": "drop",
-     "ids": [
-      "0:434",
-      "0:435"
-     ],
-     "box": [
-      233.4,
-      182,
-      262.6,
-      187.2
-     ],
-     "h": [
-      56.5,
-      66
-     ],
-     "why": "the east and west bridges: open underneath, one walks below them; upper shows their decks"
-    },
-    {
-     "op": "drop",
-     "ids": [
-      "0:439",
-      "0:440",
-      "0:441",
-      "0:442"
-     ],
-     "why": "the two spurs south-east and south-west of the platform with their fire bowls: they stand on arches with ground below; upper shows them"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      246.4,
-      172.4,
-      249.6,
-      179.6
-     ],
-     "h": [
-      55.5,
-      56.6
-     ],
-     "why": "ground data inside the solid north bridge"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      228,
-      174.5,
-      233.3,
-      187.2
-     ],
-     "h": [
-      55.5,
-      57.2
-     ],
-     "why": "ground data inside the solid west ramp and its round end"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      262.7,
-      174.5,
-      268,
-      187.2
-     ],
-     "h": [
-      55.5,
-      57.2
-     ],
-     "why": "ground data inside the solid east ramp and its round end"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      244,
-      188.6,
-      252,
-      193.3
-     ],
-     "h": [
-      55.5,
-      56.6
-     ],
-     "why": "ground data inside the solid steps south of the middle platform"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      237,
-      171.9,
-      239.4,
-      174.4
-     ],
-     "h": [
-      55.5,
-      56.6
-     ],
-     "why": "ground data inside a solid buttress of the north-west ramp"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      240,
-      170.4,
-      242,
-      172.9
-     ],
-     "h": [
-      55.5,
-      56.6
-     ],
-     "why": "ground data inside a solid buttress of the north-west ramp"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      256.6,
-      171.9,
-      259,
-      174.4
-     ],
-     "h": [
-      55.5,
-      56.6
-     ],
-     "why": "ground data inside a solid buttress of the north-east ramp"
-    },
-    {
-     "op": "notfloor",
-     "box": [
-      254,
-      170.4,
-      256,
-      172.9
-     ],
-     "h": [
-      55.5,
-      56.6
-     ],
-     "why": "ground data inside a solid buttress of the north-east ramp"
-    },
-    {
-     "op": "drop",
-     "names": [
-      "ky_pt23"
-     ],
-     "why": "rock spires outside the arena wall; no floor on or under them"
-    },
-    {
-     "op": "drop",
-     "box": [
-      220,
-      220,
+      205,
       276,
       304
      ],
      "h": [
-      50,
-      100
+      74.5,
+      90
      ],
-     "why": "the low end of the entrance corridor, which belongs to upper"
-    }
-   ],
-   "exclude": [
-    {
-     "source": "main",
-     "box": [
-      233.4,
-      181,
-      243,
-      187.2
-     ],
-     "h": [
-      57.3,
-      66
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      253,
-      181,
-      262.6,
-      187.2
-     ],
-     "h": [
-      57.3,
-      66
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      238.4,
-      186,
-      244.8,
-      193.6
-     ],
-     "h": [
-      57.3,
-      66
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      251.2,
-      186,
-      257.6,
-      193.6
-     ],
-     "h": [
-      57.3,
-      66
-     ]
+     "why": "nobody reaches these: ledges in the walls at 75.5 to 76 yalm, tops of wall hangings and lamps at 76 to 81, and the outer tops of the halls and rooms at 86; the highest real floor is at 74.1"
     }
    ]
   }
