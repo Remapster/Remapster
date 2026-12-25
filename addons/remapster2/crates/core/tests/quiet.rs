@@ -62,11 +62,14 @@ fn a_quiet_frame_allocates_nothing() {
     // Standing still, then turning on the spot.
     let turned = |i: usize| snapshot(1, 40.0, 30.0, i as f32 * 0.05);
     assert_eq!(quiet(&mut Game::new(SKIN), (0..100).map(|_| 0).chain(0..200).map(turned)), 0);
+    // On the old paper, at a corner of the map.
+    let turned = |i: usize| snapshot(1, 500.0, 500.0, i as f32 * 0.05);
+    assert_eq!(quiet(&mut Game::themed(SKIN), (0..200).map(turned)), 0);
 }
 
 #[test]
 fn nor_does_one_of_the_full_map() {
-    let mut g = Game::new(SKIN);
+    let mut g = Game::themed(SKIN);
     let still = snapshot(1, 40.0, 30.0, 0.0);
     g.settle(&still);
     g.core.act(Action::ToggleFull);

@@ -21,6 +21,8 @@ pub struct Settings {
     pub locked: Option<bool>,
     pub over: Option<bool>,
     pub fades: Option<bool>,
+    /// The old paper behind the maps.
+    pub paper: Option<bool>,
     /// Of the minimap and of the full map, as `ViewKind` counts them.
     pub layers: [Option<Layers>; 2],
     /// The minimap's, in the order of `ZoneKind`.
@@ -58,6 +60,7 @@ impl Settings {
         over(&mut m.locked, self.locked);
         over(&mut m.over, self.over);
         over(&mut m.fades, self.fades);
+        over(&mut places.paper, self.paper);
         places.full.open = self.open.unwrap_or(places.full.open);
         let [minimap, full] = self.layers;
         places.layers.minimap = minimap.unwrap_or(places.layers.minimap);
@@ -93,6 +96,7 @@ impl Settings {
         same(&mut self.locked, &m.locked);
         same(&mut self.over, &m.over);
         same(&mut self.fades, &m.fades);
+        same(&mut self.paper, &places.paper);
         same(&mut self.open, &places.full.open);
         same(&mut self.layers[0], &places.layers.minimap);
         same(&mut self.layers[1], &places.layers.full);
@@ -122,6 +126,7 @@ impl Settings {
             locked: self.locked.or(under.locked),
             over: self.over.or(under.over),
             fades: self.fades.or(under.fades),
+            paper: self.paper.or(under.paper),
             layers: [0, 1].map(|n| self.layers[n].or(under.layers[n])),
             zoom: std::array::from_fn(|n| self.zoom[n].or(under.zoom[n])),
             widgets: std::array::from_fn(widget),
@@ -169,6 +174,7 @@ impl Settings {
             s.value("over-menus", &mut self.over, some(flag));
             s.value("fades", &mut self.fades, some(flag));
         });
+        r.section("maps", |s| s.value("paper", &mut self.paper, some(flag)));
         r.section("zoom", |s| {
             for ((name, _), to) in ZONE_KINDS.iter().zip(&mut self.zoom) {
                 let mut number = to.unwrap_or(2.0);
@@ -240,6 +246,8 @@ impl Settings {
             lines.extend(value.map(|value| format!("{key} = {value}")));
         }
         section(&mut out, "minimap", &mut lines);
+        lines.extend(self.paper.map(|paper| format!("paper = {paper}")));
+        section(&mut out, "maps", &mut lines);
         for ((name, _), zoom) in ZONE_KINDS.iter().zip(self.zoom) {
             lines.extend(zoom.map(|zoom| format!("{name} = {zoom}")));
         }
@@ -332,6 +340,7 @@ mod tests {
             locked: Some(false),
             over: Some(true),
             fades: Some(true),
+            paper: Some(false),
             layers: [Some([Layer::Travel, Layer::Party].into_iter().collect()), Some(Layers::default())],
             zoom: [None, Some(5.656854), Some(0.71), None],
             widgets: Default::default(),

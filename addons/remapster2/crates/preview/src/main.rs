@@ -23,7 +23,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --weather N      by the game's numbers, 0 to 19
   --settings       opens the panel of the settings
   --edit           begins the edit mode
-  --do ACTION      shape, fade, larger, smaller, or the name of a widget to switch
+  --do ACTION      shape, fade, paper, larger, smaller, or the name of a widget to switch
   --full           opens the full map; ZOOM is then its zoom
   --pin            and pins it
   --go ZONE-MAP    and goes to another map; several times for several maps
@@ -72,6 +72,7 @@ fn run() -> Result<(), String> {
             "--do" => then.push(match all.next().ok_or(USAGE)?.as_str() {
                 "shape" => Action::ToggleShape,
                 "fade" => Action::ToggleFade,
+                "paper" => Action::TogglePaper,
                 "larger" => Action::Size(true),
                 "smaller" => Action::Size(false),
                 name => Action::ToggleWidget(find(&Widget::ALL, name).ok_or(USAGE)?),
@@ -137,7 +138,7 @@ fn run() -> Result<(), String> {
         quiet += 1;
         if let Some(done) = worker.step(&wanted, &mut Vec::new) {
             match done {
-                Done::Say(line) => eprintln!("{line}"),
+                Done::Say(line) | Done::Log(line) => eprintln!("{line}"),
                 done => core.done(done),
             }
             quiet = 0;

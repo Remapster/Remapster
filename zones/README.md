@@ -51,7 +51,7 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   map.svg                    the composed map, committed after review
   map.png                    map.svg rendered by compose                not in git (rebuilt)
   renders/map.webp           the composed map with the letters at its edges, 2048 px: the picture the pull requests
-                             show (`mg picture`). Nothing else goes in this folder (SPEC 21)
+                             show (`mg picture`). Nothing else stays in this folder (SPEC 21, 48)
 ```
 
 Rebuilt from the DATs, so never here: they go to the map's cache folder in the work root, `<work root>/cache/<zone>/<id>/`

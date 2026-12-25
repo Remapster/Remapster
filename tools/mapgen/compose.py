@@ -1305,7 +1305,8 @@ def carry_over(new_root, old_root, known):
 def hand_work(path, repo='.'):
     """The ids of what the editors drew in a composed map (what `carry_over` would save): filled `.art` groups, layers and
     defs of their own."""
-    root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
+    from . import edge
+    root = edge.off(etree.parse(path, etree.XMLParser(huge_tree=True)).getroot())
     known, out = {lid for lid, _ in layer_ids(repo)}, []
     for el in root:
         if is_layer(el) and el.get('id') not in known:
@@ -1892,7 +1893,7 @@ def hand_arrows(decor):
 
 
 def end_at_grid(root, tokens):
-    """Ends the lines of the drawing, the decor and the leaders at the outer line of the grid: outside it stand the bar and the letters
+    """Ends the lines of the drawing, the decor and the leaders at the outer line of the grid: outside it stand the ruler and the letters
     (SPEC 44). By a clip, so that masks and widths stay as they are, and the addon, whose grid has no such edge, takes it off again
     (addon.whole_lines). Fills go on, and so does what an editor drew by hand; arrows were shortened (draw.past_grid). How many."""
     from . import passage as PA
@@ -2813,6 +2814,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     (the walkable drawing step, SPEC 16) no label is drawn, exits included, and the ornament file is left alone."""
     from . import relief as RL
     from . import passage as PA
+    from . import edge as EG
     from . import paper as PR
     from . import woods as W
     from .sandbox import folder_of
@@ -3009,7 +3011,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     if not preview:
         prev = previous if previous is not None else (zone_svg if os.path.exists(zone_svg) else None)
         if prev:
-            copied = carry_over(root, etree.parse(prev, etree.XMLParser(huge_tree=True)).getroot(),
+            copied = carry_over(root, EG.off(etree.parse(prev, etree.XMLParser(huge_tree=True)).getroot()),
                                 {lid for lid, _ in layer_ids(repo)})
         missing = apply_hidden(root, hidden)
         shades = {f'rm-{k}': [V.Shade(g[2] / 255, RL.GRID, g[0])] for k, g in grey.items() if g}
@@ -3038,6 +3040,10 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         etree.ElementTree(root).write(tmp, xml_declaration=True, encoding='UTF-8')
         osys.replace(tmp, svg_path)
         render_png(svg_path, os.path.join(bundle.zone, 'map.png'), size)
+        if EG.torn(bundle.map, repo):             # after the picture that the checks look at
+            EG.lay(root, tokens, theme, repo)
+            etree.ElementTree(root).write(tmp, xml_declaration=True, encoding='UTF-8')
+            osys.replace(tmp, svg_path)
         out = svg_path
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()),
             'decor_skipped': decor_skipped, 'copied': copied, 'hidden_missing': missing,

@@ -2,6 +2,7 @@
 //!
 //! What a skin leaves out is as in the paper skin, so one from before an update still works after it.
 use crate::{
+    pack::Theme,
     read::{Colour, Mistake, Reader, Section, find, listed, number},
     state::Layer,
 };
@@ -60,13 +61,13 @@ named! {
 
 named! {
     /// Everything that is written besides names. Those of the layers are in the order of `Layer`.
-    Word, 72:
+    Word, 73:
     Travel "travel", Shops "shops", Npcs "npcs", Monsters "monsters", Players "players", Party "party",
     Back "back", Pin "pin", Unpin "unpin", Close "close", Centre "centre", NoMap "no-map", Map "map", Zone "zone", HereToo "same-map",
     CentreHere "centre-here", Copy "copy", Open "open", Details "details", HideTravel "hide-travel", HideShops "hide-shops",
     Watch "watch", Unwatch "unwatch", Rotate "rotate", Lock "lock",
     Settings "settings", Skin "skin", Layout "layout", Shape "shape", Circle "circle", Square "square", Size "size", Over "over",
-    Fade "fade", ZoomIn "zoom-in", ZoomOut "zoom-out", Layers "layers", Full "full", DoLock "do-lock", DoUnlock "do-unlock", North "north",
+    Fade "fade", Paper "paper", ZoomIn "zoom-in", ZoomOut "zoom-out", Layers "layers", Full "full", DoLock "do-lock", DoUnlock "do-unlock", North "north",
     Position "position", Clock "clock", Day "day", Weather "weather", Edit "edit", Share "share", Reset "reset",
     EditHelp "edit-help", Done "done", Undo "undo",
     Clear "clear", Sunny "sunny", Clouds "clouds", Fog "fog", Heat "heat", Rain "rain", Dust "dust", Gust "gust", Snow "snow",
@@ -75,6 +76,9 @@ named! {
     Firesday "firesday", Earthsday "earthsday", Watersday "watersday", Windsday "windsday", Iceday "iceday",
     Lightningday "lightningday", Lightsday "lightsday", Darksday "darksday",
 }
+
+/// Those that the maps have too.
+const OF_THE_MAPS: [Tint; 5] = [Tint::Paper, Tint::Grid, Tint::Ruler, Tint::BarDark, Tint::BarLight];
 
 impl Tint {
     pub fn name(self) -> &'static str {
@@ -304,6 +308,26 @@ impl Skin {
 
     pub fn colour(&self, tint: Tint) -> Colour {
         self.colours[tint as usize]
+    }
+
+    /// This skin on the maps of a theme: the colours that are those of the maps change with them. One that the skin has of its own
+    /// stays as it is. `ours`: the skin that we ship.
+    pub fn on(&self, theme: &Theme, ours: &Self) -> Self {
+        let mut skin = self.clone();
+        for tint in OF_THE_MAPS.map(|tint| tint as usize) {
+            if self.colours[tint] == ours.colours[tint] {
+                skin.colours[tint] = theme.change(self.colours[tint]);
+            }
+        }
+        if self.on_our_paper(ours) {
+            skin.colours[Tint::Paper as usize] = theme.paper;
+        }
+        skin
+    }
+
+    /// Whether the paper of the maps goes on beside them. A skin with a colour of its own there has that instead.
+    pub fn on_our_paper(&self, ours: &Self) -> bool {
+        self.colour(Tint::Paper) == ours.colour(Tint::Paper)
     }
 
     pub fn word(&self, word: Word) -> &str {
