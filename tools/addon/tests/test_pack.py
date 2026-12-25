@@ -54,9 +54,9 @@ class Pack(unittest.TestCase):
         files = self.build()
         self.assertEqual(sorted(files), ['7-1.json', '7-1.svg', 'index.json', 'paper-default.jpg', 'paper-past.jpg'])
         one = {'file': '7-1', 'name': None, 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'box': [0, 0, 110, 100]}
-        self.assertEqual(json.loads(files['index.json']), {'format': 3, 'themes': {'default': {'paper': '#c86432'}, 'past': {'paper': '#643233', 'tint': TOKENS['themes']['past']['tint']}},
+        self.assertEqual(json.loads(files['index.json']), {'format': 3, 'zone_themes': {}, 'themes': {'default': {'paper': '#c86432'}, 'past': {'paper': '#643233', 'tint': TOKENS['themes']['past']['tint']}},
             'names': {'7': 'Z', '9': 'Z'}, 'zones': {
-            '7': {'type': 'city', 'theme': 'default', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'theme': 'default', 'maps': {'1': one}}},
+            '7': {'type': 'city', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'maps': {'1': one}}},
             'kinds': {'ferry': {'icon': 'boat', 'layer': 'travel', 'name': 'Ferry Dock'},
                       'hatter': {'icon': 'boat', 'layer': 'shops', 'name': 'Hatter'}}})
         self.assertEqual(json.loads(files['7-1.json']), {
@@ -75,14 +75,15 @@ class Pack(unittest.TestCase):
             np.testing.assert_allclose(got[:, 20:].mean((0, 1)), light, atol=2)
 
     def test_a_drawing_in_the_colours_of_another_theme(self):
-        self.repo.put('zones/world.json', {'regions': [], 'other': [{'zone': 7, 'name': 'Z', 'theme': 'past'}]})
+        self.repo.put('zones/world.json', {'regions': [], 'other': [{'zone': 7, 'name': 'Z', 'theme': 'past'}, {'zone': 8, 'name': 'Y', 'theme': 'past'}]})
         with self.assertRaisesRegex(Stop, 'the theme of its zone is past'):
             self.build()
         self.repo.text('zones/7/1/map.svg', '<svg><rm:mapgen map="7/1" theme="past"/></svg>')
         with self.assertRaisesRegex(Stop, '9/1: the theme of its zone is default'):
             self.build()
         self.repo.zone(9)
-        self.assertEqual(json.loads(self.build()['index.json'])['zones']['7']['theme'], 'past')
+        # Zone 8 has no map
+        self.assertEqual(json.loads(self.build()['index.json'])['zone_themes'], {'7': 'past', '8': 'past'})
 
     def test_the_walls_near_a_name_with_a_leader(self):
         wall = '<path class="rm-m-wall_built" d="M0,10 h200 M300,300 L301,300 302,302Z"/><path class="rm-f-floor" d="M9 9L8 8"/>'

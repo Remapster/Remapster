@@ -118,7 +118,7 @@ The switches at the left of the full map belong to the full map; `layer` has tho
 Each zone has a theme, such as that of the [S] zones or of Dynamis ([SPEC 47](../../docs/mapgen/SPEC.md)). The colours of a map are in its file. The paper is in the pack, one picture for each theme, and the index says which zone has which theme and how it changes the colours.
 
 - **On the map** the tile thread lays the paper over each tile once (`raster/src/paper.rs`). So it turns and zooms with the map and costs the game's thread nothing. It lies over all that is drawn into the tile. Names, markers and dots lie on top of it and stay as clear as before.
-- **Beyond the map**, and until a tile is there, the same sheet is drawn from four tiles without a map, mirrored at each edge so that the edges fit (`core/src/paper.rs`).
+- **Beyond the map**, and until a tile is there, the same sheet is drawn from four tiles without a map, mirrored at each edge so that the edges fit (`core/src/paper.rs`). A zone without a map shows this sheet alone.
 - **The addon's own colours:** `paper`, `grid`, `ruler`, `bar-dark` and `bar-light` follow the theme, and so do the light rims around names. A skin that has another value for one of them keeps it in all zones. With another `paper` the ground beside the maps is flat. Header, panels, markers, exits and dots are the skin's everywhere.
 - **Memory:** only the paper of the theme that shows, 5 MB on the tile thread and four textures of a tile's size, 4 MB together. They go to the graphics card one in a frame, as tiles do.
 - **Without it:** a pack without themes works as before. When a paper is missing or damaged, its maps lie on the flat colour, and `error.log` has one line about it.

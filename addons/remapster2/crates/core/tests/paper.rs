@@ -115,11 +115,22 @@ fn another_theme_brings_its_colours_and_its_paper() {
     // One that was asked for before, and comes too late.
     g.core.done(Done::Paper { version: asked.version, part: 0, pixels: Pixels::default() });
     assert!(!g.frame(&past));
-    // Zone 12 is of no theme, so of the normal one, and a zone without any map changes nothing.
+    // Zone 12 is of no theme, so of the normal one.
     g.settle(&Snapshot { map: None, ..past });
     assert_eq!(g.wanted.paper.theme, Some(Name::new("past")));
     g.settle(&in_zone(12, 0.0, 0.0));
     assert_eq!(g.wanted.paper.theme, Some(Name::new("default")));
+}
+
+#[test]
+fn a_zone_without_a_map_has_its_theme_too() {
+    let (mut g, nowhere) = (Game::themed(SKIN), Snapshot { map: None, ..in_zone(11, 0.0, 0.0) });
+    g.settle(&in_zone(9, 0.0, 0.0));
+    g.settle(&nowhere);
+    g.core.act(Action::ToggleFull);
+    g.settle(&nowhere);
+    assert!(has_paper(&g));
+    assert_eq!(g.wanted.paper.theme, Some(Name::new("past")));
 }
 
 #[test]

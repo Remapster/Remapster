@@ -33,7 +33,7 @@ const NAMES: &str = r##"{ "format": 3, "labels": [
 
 /// The same maps in a theme, on an old paper of four flat fields.
 const THEME: &str = r##""themes": { "past": { "paper": "#edd08e", "tint": [[0.6, 0, 0, 0.1], [0, 0.6, 0, 0.1], [0, 0, 0.6, 0.2]] } },
-    "zones": { "1": { "theme": "past","##;
+    "zone_themes": { "1": "past" }, "zones": { "1": {"##;
 const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
 /// Each with what the preview tool gets. What begins with "old" is in the theme.

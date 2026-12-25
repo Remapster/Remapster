@@ -123,14 +123,13 @@ def text_box(label):
     return shapely.union_all(boxes)
 
 
-def theme_of(atlas, m, home):
-    """The theme of the zone, whose colours the drawing must have: the paper goes over it."""
+def check_theme(atlas, m, home):
+    """The drawing must have the colours of the zone's theme: its paper goes over it."""
     theme = atlas.listed.get(m.zone, {}).get('theme', mapgen_paper.DEFAULT)
     with open(os.path.join(home.folder, 'map.svg'), encoding='utf-8') as svg:
         drawn = mapgen_paper.drawn(svg.read(1 << 16))
     if drawn != theme:
         raise Stop(f'{m.key}: the theme of its zone is {theme}, but {home.key} is drawn in the colours of {drawn}: run `mg compose {home.key}`')
-    return theme
 
 
 def map_data(atlas, m, svg, composed, kinds):
@@ -195,7 +194,8 @@ def build(atlas, folder):
         name, data = drawn[home.key]
         if home.zone != m.zone and any(e['zone'] == home.zone for e in data['exits']):
             raise Stop(f'{m.key} shows the drawing of {home.key}, whose exits within zone {home.zone} would leave zone {m.zone}')
-        zone = zones.setdefault(m.zone, {'type': atlas.zones[m.zone]['type'], 'theme': theme_of(atlas, m, home), 'maps': {}})
+        check_theme(atlas, m, home)
+        zone = zones.setdefault(m.zone, {'type': atlas.zones[m.zone]['type'], 'maps': {}})
         # zone.json gives the only map of a zone the zone's name, and that one the launcher knows
         own = m.entry['name'] if m.entry['name'] != atlas.zones[m.zone]['name'] else None
         zone['maps'][m.id] = {'file': name, 'name': own, 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y,
@@ -204,7 +204,8 @@ def build(atlas, folder):
         raise Stop('no composed map, so no pack')
     sheet, tokens = paper.read(atlas.repo)
     files |= paper.make(sheet, tokens)
-    files['index.json'] = text({'format': FORMAT, 'themes': paper.themes(tokens), 'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()]),
+    files['index.json'] = text({'format': FORMAT, 'themes': paper.themes(tokens), 'zone_themes': {z: said['theme'] for z, said in sorted(atlas.listed.items()) if 'theme' in said},
+                                'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()]),
                                 'kinds': dict(sorted(kinds.shown.items()))})
     if kinds.left:
         atlas.notes['kinds of markers that are left out'] = [f'{kind}: {n} ({why})' for (kind, why), n in sorted(kinds.left.items())]

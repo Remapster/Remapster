@@ -485,8 +485,8 @@ fn two_themes(name: &str, first: Option<&[u8]>, second: Option<&[u8]>) -> Pack {
     let pack = Pack::new(name, &[&compress_to_vec(&flat[..], Fastest)]);
     let maps = r#""maps":{"0":{"file":"1-0","name":null,"scale":0.4,"off_x":0,"off_y":0}}"#;
     let index = format!(
-        r##"{{"format":3,"names":{{}},"themes":{{"default":{{"paper":"#edd08e"}},"past":{{"paper":"#edd08e"}}}},
-            "zones":{{"1":{{"type":"city",{maps}}},"2":{{"type":"city","theme":"past",{maps}}}}}}}"##
+        r##"{{"format":3,"names":{{}},"themes":{{"default":{{"paper":"#edd08e"}},"past":{{"paper":"#edd08e"}}}},"zone_themes":{{"2":"past"}},
+            "zones":{{"1":{{"type":"city",{maps}}},"2":{{"type":"city",{maps}}}}}}}"##
     );
     fs::write(pack.0.join("index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
     for (name, file) in [("default", first), ("past", second)] {

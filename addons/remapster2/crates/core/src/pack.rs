@@ -34,6 +34,9 @@ pub struct Index {
     /// By the name that zones have. A pack from before has none, and its maps no paper.
     #[serde(default)]
     pub themes: BTreeMap<String, Theme>,
+    /// Of every zone that has another theme than the normal one, with or without a map.
+    #[serde(default)]
+    pub zone_themes: BTreeMap<u16, String>,
 }
 
 /// The paper that a zone's maps lie on, and how the colours of a normal map become those of the theme.
@@ -66,9 +69,9 @@ impl Theme {
 }
 
 impl Index {
-    /// Of a zone, or the normal one for a zone without a map.
+    /// Of a zone, whether it has a map or not. `None` in a pack from before there were themes.
     pub fn theme(&self, zone: u16) -> Option<(Name, Theme)> {
-        let name = self.zones.get(&zone).and_then(|z| z.theme.as_deref()).unwrap_or(Theme::NORMAL);
+        let name = self.zone_themes.get(&zone).map_or(Theme::NORMAL, |name| name);
         self.themes.get(name).map(|theme| (Name::new(name), *theme))
     }
 }
@@ -95,8 +98,6 @@ pub struct Zone {
     /// city, world, dungeon or battlefield.
     #[serde(rename = "type")]
     pub kind: String,
-    /// One of `Index::themes`.
-    pub theme: Option<String>,
     /// By the game's number of the map. Only maps that can be drawn are here.
     pub maps: BTreeMap<u8, Map>,
 }
