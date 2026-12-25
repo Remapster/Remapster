@@ -1,11 +1,10 @@
-# Review r0 of 99/5
+# Review of 99/5 after the stairway was changed
 
-One finding, low, for compose: the shore under the new bridge (wall-2.2) is solid where it should be dashed. Nothing for the roles.
+F002 is fixed: the way down to 99/1 now runs on 34 px under the gallery, with both sides dashed. Two low findings are open, both for compose: the end of that way does not fade (new), and the shore under the west bridge is solid (F001).
 
 What I am unsure of:
 
-- **Symbol of the levels beside the title.** It shows 4 levels with this map as the lowest; the original shows 5 with its map second from below. Two passages of this map lead to 99/1, one of them 16 yalms down. I did not look into how mapgen sets the symbol, so this is no finding; an editor may want to check it.
-- **End of the south stairway (992, 1088).** The piece past the passage is 6 px long, not the 32 px of E-02, and ends at the gallery's wall line. I accepted the cartographer's reason: the way runs on right under the gallery, and a longer piece showed as a patch on its floor. A player may still read the end as closed.
-- **Island under the platform.** Its dashed edge is drawn 3 to 4 px inside its true place so that it does not blur into the platform's edge. I accepted that.
-- **Two stone stands on the platform**, at about (1038, 974) and (1074, 974), are not drawn, while the one in the east room is. Such decorations are optional, so I raised nothing.
-- **Drops.** The tool lists 39 without a line beside walked floor. I matched them to palms, tree rings, column feet and railing by their places in the pictures, not one by one in 3D.
+- **The stairway's sides over the gallery.** They now cross the gallery's floor, a chamber's outline and the dashed line of the other passage to 99/1. I find it readable, but it is a busy corner. lint calls the end of wall-7 at (985, 1054) loose and reach calls the floor between the sides cut off; both come from the way running below, and are meant.
+- **Symbol of the levels beside the title.** It shows 4 levels with this map as the lowest; the original shows 5 with its map second from below. One passage here goes 16 yalms down to 99/1. I did not look into how mapgen sets the symbol; an editor may want to check it.
+- **Island under the platform.** Its dashed edge is drawn 3 to 4 px inside its true place, so that it does not blur into the platform's edge. I accepted that.
+- **Drops.** I matched the 39 the tool lists to palms, tree rings, column feet and railing by their places, not one by one in 3D. The number has not changed.

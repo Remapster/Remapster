@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,38 @@
    "at": "2026-12-25",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "ac137abbc79f5503a5525c4cc0006daa9367d89b",
+      "drawing.svg": "4e9c40fe2510180eba69c08815f485b170fa8433",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6f96445cf26362d3c11f4b49f62ad418f0b11396"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The shore under the new bridge is a solid line across it"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The way on from the south stairway ends without a fade"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -83,7 +114,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+      "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+      "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+     },
+     "cartographer": {
+      "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+      "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+      "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+      "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+      "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+     },
+     "decorator": {
+      "drawing.svg": "4e9c40fe2510180eba69c08815f485b170fa8433",
+      "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+      "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+      "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+      "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+      "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +165,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-25",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/5",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -19,6 +19,27 @@
     "whole": "Beside the original only the tower, its bridge, the pool's east side, the south stairway and the east room's dot differ, all with a reason in the data. The change of the pool's outline at I-8 is only the joined shore line, its shape is the same. The game map's pale gap east of the island has nothing in the data. No exits or labels on this map."
    },
    "summary": "The map follows its original and shows what this zone has otherwise: the platform round the new tower with its bridge from the west gallery, the pool closed where the east bridge was, and the covered stairway in the south. The ways are open and the shapes fit the data. One blemish is left, for compose: the shore under the new bridge is not dashed."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-25T06:52Z",
+   "reviewed": {
+    "decor.svg": "ac137abbc79f5503a5525c4cc0006daa9367d89b",
+    "drawing.svg": "4e9c40fe2510180eba69c08815f485b170fa8433",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6f96445cf26362d3c11f4b49f62ad418f0b11396"
+   },
+   "coverage": {
+    "G-8": "The passage to 99/1 in the south-west is open and fades, as before.",
+    "H-8": "The stairway's two dashed sides go on north under the gallery to y 1054, with no patch on the floor above; they stop there without a fade. The shore under the west bridge is still solid (F001).",
+    "H-9": "The covered stairway is unbroken from the garden's door to the passage; steps on all three legs, landings plain.",
+    "G-7": "The covered passage to 99/2 is open, dashed and fades to the west.",
+    "H-7": "Gallery, its chambers and the garden's north part as before; the platform's north spur ends over the pool.",
+    "I-7": "The north-east corner tower, gallery and pool shore are as before.",
+    "I-8": "The pool runs on between the east spur and the shore; the bridge to the east room is open. As before."
+   },
+   "summary": "The stairway down to 99/1 now runs on under the gallery with both sides dashed, so it no longer ends at the wall. The rest of the map is as it was. Two blemishes are left, both for compose: the end of that way does not fade, and the shore under the new bridge is not dashed."
   }
  ],
  "findings": [
@@ -49,6 +70,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-2.2 still crosses the bridge as one solid line; compose has not changed it"
     }
    ]
   },
@@ -81,6 +109,13 @@
       "wall-7",
       "wall-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the way goes on 34 px past the passage under the gallery with both sides dashed, and is seen to run on below the wall. Only the fade is missing; the cartographer cannot make it, so it is now a finding of its own for compose"
     }
    ],
    "role": "cartographer",
@@ -100,7 +135,39 @@
    "category": "design",
    "title": "The stairway down to 99/1 ends against the gallery's wall",
    "text": "The way from the garden's south door goes down to -16 yalms and leaves this map at (992, 1088), north into the tunnel of 99/1 (1184, 1344). Here its two sides stop at the wall line at y 1082 with only 6 px of way past the passage. It reads as stairs up into the gallery, which it passes far below. Right: let the way go on north past the passage at least 32 px, under the gallery, with dashed sides that fade out (E-02), so that it is seen to run on below the wall and not to end at it.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-8/b4",
+   "box": [
+    983,
+    1052,
+    1001,
+    1082
+   ],
+   "ids": [
+    "wall-7",
+    "wall-8",
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The way on from the south stairway ends without a fade",
+   "text": "Past the passage to 99/1 at (992, 1088) the covered way runs on under the gallery, and its two dashed sides stop at y 1054 at full strength. A way past a passage fades out at its open end (E-02). The cartographer reports that compose gave this way neither sides nor a fade, whatever class or shape its floor had, and so drew the sides by hand. Right would be: the last stretch of both sides fades out to the north, as the covered passage to 99/2 at (960, 928) fades to the west.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
