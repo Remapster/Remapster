@@ -77,6 +77,15 @@ class ByHand(unittest.TestCase):
     def test_no_map_goes_over_one_set_lower(self):
         self.assertEqual(L.propose(tower(0, 16, 32, 48), {3: 1})[0], {1: 0, 2: 1, 3: 1, 4: 2})
 
+    def test_one_number_parts_two_maps_of_a_close_call(self):
+        self.assertEqual(L.propose(tower(0, 5, 20), {2: 1})[0], {1: 0, 2: 1, 3: 2})
+        self.assertEqual(L.propose(tower(0, 5, 20), {1: 0})[0], {1: 0, 2: 0, 3: 1})        # as the guess has it
+        self.assertEqual(L.propose(tower(0, 7, 20), {2: 0})[0], {1: 0, 2: 0, 3: 1})        # and together
+
+    def test_the_height_of_the_map_set_by_hand_counts_not_the_group(self):
+        floors = {1: floor(0), 2: floor(5, x=(20, 30)), 3: floor(6.5, x=(40, 50)), 4: floor(20)}
+        self.assertEqual(L.propose(floors, {2: 0})[0], {1: 0, 2: 0, 3: 0, 4: 1})
+
     def test_side_by_side_the_others_stay(self):
         self.assertEqual(L.propose({1: floor(0), 2: floor(0, x=(20, 30))}, {2: 1})[0], {1: 0, 2: 1})
 
@@ -178,6 +187,9 @@ class Zone(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, 'map 2: "level" is a whole number from 0'):
                 self.zone({1: 0, 2: 16}, m2=wrong)
             self.assertEqual(zonefile.load(900, self.repo)['maps'][1], {'id': 2, 'name': None, **wrong})
+        self.zone({1: 0, 2: 16, 3: None}, m3={'part_of': '900/1'})
+        with self.assertRaises(SystemExit):
+            self.mg('900/3', '--set', '1')
         for argv in (['900/2', '--set', '-1'], ['--set', '1'], ['900/9', '--set', '1'], ['900/2'], ['901']):
             with self.assertRaises(SystemExit, msg=argv):
                 self.zone({1: 0, 2: 16})
@@ -203,11 +215,12 @@ class Zone(unittest.TestCase):
         git('add', '-A')
         git('commit', '-qm', 'x')
         b = Bundle('900/1', self.repo)
-        self.assertEqual(advance.zone_levels(b, self.repo), [])
+        self.assertEqual(advance.zone_levels(b, self.repo), ([], None))
         self.zone({1: 0, 2: 16, }, m2={'level': 1, 'level_by_hand': True}, m1={'level': 0})
-        self.assertEqual(advance.zone_levels(b, self.repo), ['zones/900/zone.json'])
+        self.assertEqual(advance.zone_levels(b, self.repo), (['zones/900/zone.json'], None))
         self.zone({1: 0, 2: 16}, m1={'name': 'A Name'}, m2={'level': 1, 'level_by_hand': True})
-        self.assertEqual(advance.zone_levels(b, self.repo), [])
+        self.assertRegex(advance.zone_levels(b, self.repo)[1], 'zones/900/zone.json has new levels and other changes')
+        self.assertEqual(advance.zone_levels(b, self.repo)[0], [])
 
 
 if __name__ == '__main__':

@@ -316,7 +316,7 @@ For the artist:
 2. Colours: the theme palette is measured off the art. Are there exact values (ink, light italic, field-exit red, residential blue) per parchment style?
 3. Can the compass, banner ribbons, floor diamonds, crests, legend frames, arrows and stamps be delivered as SVG symbols, so the generated maps reuse the drawn shapes?
 4. Exit label colours in towns: red for fields and dungeons, dark for other town zones, blue for the Residential Area. Is that the rule, and do fields ever use red?
-5. Floor stack: what counts as a level? Oztroja map 1 shows 4 levels for 7 maps; Pso'Xja map 5 shows 2.
+5. Floor stack: what counts as a level? Answered 2026-12-24: a storey by height, so Oztroja has 5 for its 7 maps, and an editor corrects a map's level in `zone.json` (mapgen's SPEC 43). Pso'Xja map 5 shows 2 on the hand-drawn map; the heights give 4.
 6. Floor names ("First Floor", "Upper Floor", "Lily Tower"): is there a source list, or should they be written per map?
 7. Compass and banner placement: any rule beyond "a free corner", for example always bottom-right unless the map is there?
 8. Which decorative elements should a generated map get automatically: terrain stamps by terrain type, scenery mountains outside the map, context ghosts? Or are those always hand-placed?

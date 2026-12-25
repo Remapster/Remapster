@@ -1729,12 +1729,12 @@ To correct one: `mg levels 9/2 9/6 --set 2`, then `mg title` and `mg compose` fo
 
 - When no map lies over another, all are on level 0, whatever the heights. Maps that share less than 5% of their ground only meet at a stair.
 - Else a map less than 6 yalm above the lowest one of a level (`NEAR`) is on that level too, and a higher one begins the next.
-- Round the levels set by hand: a map at the height of such a one gets its level, and the others are numbered to fit between them.
+- Round the levels set by hand: a map within 4 yalm of such a one in height goes to its level with it, and the others are numbered to fit between them. So to part two maps of a close call, raise the higher one. To part maps of one height, set each of them.
 - It prints the close calls, and holds nothing back for them: a height between 4 and 8 yalm, two maps over each other on one level, a map that is the higher one on the whole but lies under the other, an overlap near the 5%, a level with no map on it, and each number it changed.
 
 **A partly finished zone.** A map without height maps has no level, unless an editor set one. The floor indicator is there once every map to draw has a level, and in a zone with more levels than one.
 
-**When a level changes**, other maps of the zone may show an old column. compose writes what the title shows into `map.svg` (`<rm:mapgen level="1/5">`), and `levels.late` compares that with `zone.json`. `mg title`, `mg levels` and a run name the finished maps that need `mg title` and `mg compose`; `mg stale` and `ximap` say it of their map. It is no reason for a new run or review. A run commits `zone.json` with the map when nothing but levels changed in it.
+**When a level changes**, other maps of the zone may show an old column. compose writes what the title shows into `map.svg` (`<rm:mapgen level="1/5">`), and `levels.late` compares that with `zone.json`. `mg title`, `mg levels` and a run name the finished maps that need `mg title` and `mg compose`; `mg stale` and `ximap` say it of their map. A mistake in a level stops none of them: compose warns and leaves the indicator out. A new level is no reason for a new run or review. A run commits `zone.json` with the map when nothing but levels changed in it, and else says that it is left to commit.
 
 **Finished maps** get a title with `mg title <map>` (or `--finished`) and `mg compose <map>`, then `mg picture <map>`; commit `title.json`, `map.svg` and the picture. The title alone does not make them out of date, the letters of section 44 do.
 

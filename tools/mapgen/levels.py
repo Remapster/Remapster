@@ -15,8 +15,8 @@ place. It is never worked out from the names or numbers of the maps. A map's hei
 - No map lies over another (`over`): they lie side by side, all on level 0. A cave that slopes is no tower.
 - Else a map less than NEAR yalm above the lowest one of a level is on that level too, and a higher one begins the next.
 - That is a guess where the heights are not clear. Such close calls are said, and hold nothing back.
-- Round the levels set by hand: a map at the height of such a one gets its level, the others are numbered to fit between them. Where
-  the maps lie side by side, the others stay at 0.
+- Round the levels set by hand: a map within SAME yalm of such a one in height gets its level, the others are numbered to fit
+  between them. Where the maps lie side by side, the others stay at 0.
 - A map without height maps has no level, unless an editor gave it one. The indicator is there once every map to draw has a level.
 """
 import argparse
@@ -104,14 +104,17 @@ def propose(floors, hand=None):
             groups[-1].append(k)
         else:
             groups.append([k])
-    out, below = {}, -1                           # below: the highest level so far
-    for n, group in enumerate(groups):
-        said = [k for k in group if k in hand]
-        above = min((hand[k] for g in groups[n + 1:] for k in g if k in hand), default=None)
-        fits = below + 1 if above is None else max(below, min(below + 1, above), 0)
-        for k in group:
-            out[k] = hand[k] if k in hand else hand[min(said, key=lambda s: abs(at[s] - at[k]))] if said else fits
-        below = max(below, *(out[k] for k in group))
+    out = dict(hand)
+    for k in ids:                                 # at the height of a map set by hand: on its level
+        near = min(hand, key=lambda j: abs(at[j] - at[k]), default=None)
+        if k not in out and near is not None and abs(at[near] - at[k]) <= SAME:
+            out[k] = hand[near]
+    firsts = {g[0] for g in groups}
+    for i, k in enumerate(ids):                   # upwards, so that all below k are settled
+        if k not in out:
+            below = max((out[j] for j in ids[:i]), default=-1)
+            above = min((out[j] for j in ids[i:] if j in out), default=below + 1)
+            out[k] = max(below, min(below + 1, above)) if k in firsts else out[ids[i - 1]]
     for a, b in stacked:                          # a is the lower one by its median
         if out[a] == out[b] and unsure(a, b):
             close.append(f'maps {a} and {b} lie one over the other but are on one level ({at[a]:.1f} and {at[b]:.1f})')
@@ -122,20 +125,22 @@ def propose(floors, hand=None):
 
 # ---- zone.json ----------------------------------------------------------------------------------------------------------
 
-def check(doc):
-    """zone.json, or SystemExit with what is wrong in its levels."""
-    for m in doc['maps']:
-        level = m.get(LEVEL)
-        if LEVEL in m and (type(level) is not int or level < 0) or HAND in m and (m[HAND] is not True or LEVEL not in m):
-            raise SystemExit(f'zone.json of zone {doc.get("zone")}, map {m["id"]}: "{LEVEL}" is a whole number from 0, the lowest, and '
-                             f'"{HAND}": true stands beside one that an editor gave')
-    return doc
+def _bad(m):
+    level = m.get(LEVEL)
+    return LEVEL in m and (type(level) is not int or level < 0) or HAND in m and (m[HAND] is not True or LEVEL not in m)
+
+
+def wrong(doc):
+    """What is wrong in the levels of a zone.json, or None."""
+    m = next(filter(_bad, doc['maps']), None)
+    return m and (f'zone.json of zone {doc.get("zone")}, map {m["id"]}: "{LEVEL}" is a whole number from 0, the lowest, and '
+                  f'"{HAND}": true stands beside one that an editor gave')
 
 
 def of(doc, mid):
-    """(the level of a map, how many the zone has) for the floor indicator; (None, None) when a map to draw has no level yet, or for
-    a map that is not one to draw."""
-    have = {m['id']: m.get(LEVEL) for m in zonefile.to_draw(check(doc))}
+    """(the level of a map, how many the zone has) for the floor indicator; (None, None) when a map to draw has no level yet or a
+    mistake in it (`wrong`), or for a map that is not one to draw."""
+    have = {m['id']: None if _bad(m) else m.get(LEVEL) for m in zonefile.to_draw(doc)}
     if mid not in have or None in have.values():
         return None, None
     return have[mid], max(have.values()) + 1
@@ -173,7 +178,8 @@ def late_maps(zone, repo='.'):
 
 def fill(zone, repo='.', dry=False, change=None):
     """Work out the levels of a zone's maps and write them to zone.json, all but those set by hand. `change(entry)` first, on every
-    entry: an editor's. Returns the Levels, None for a zone without a zone.json."""
+    entry: an editor's. Returns the Levels, None for a zone without a zone.json;
+    SystemExit when it has a mistake in its levels."""
     doc = zonefile.load(zone, repo)
     if doc is None:
         return None
@@ -183,7 +189,8 @@ def fill(zone, repo='.', dry=False, change=None):
     was = {m['id']: m.get(LEVEL) for m in doc['maps']}
     for m in doc['maps'] if change else ():
         change(m)
-    check(doc)
+    if wrong(doc):
+        raise SystemExit(wrong(doc))
     hand = {m['id']: m[LEVEL] for m in doc['maps'] if m.get(HAND)}
     found, close = propose(floors, hand)
     found |= hand
@@ -253,8 +260,8 @@ def main(argv):
             p.error('--set and --auto: name the maps')
         for k in a.keys:
             zone, mid = map(int, zonefile.told(k).split('/'))
-            if not any(m['id'] == mid for m in (zonefile.load(zone) or {'maps': []})['maps']):
-                p.error(f'{k}: zone.json of zone {zone} has no such map')
+            if not any(m['id'] == mid for m in zonefile.to_draw(zonefile.load(zone) or {'maps': []})):
+                p.error(f'{k}: zone.json of zone {zone} has no such map to draw')
             by_zone.setdefault(zone, set()).add(mid)
     elif wrong := [k for k in a.keys if not k.isdigit()]:
         p.error(f'{wrong[0]}: name whole zones, or say --set N or --auto')
