@@ -57,6 +57,8 @@ def _clip(el, blended):
         return
     if el.get('transform') or el.get('clip-path') or 'clip-path' in (el.get('style') or ''):
         group = etree.Element(f'{SVG}g', {**ROUND, 'clip-path': REF})
+        if blend := re.search(r'mix-blend-mode:\s*[\w-]+', el.get('style') or ''):
+            group.set('style', blend[0])            # the group would shut it off from what lies under it
         group.tail, el.tail = el.tail, None
         el.getparent().replace(el, group)
         group.append(el)

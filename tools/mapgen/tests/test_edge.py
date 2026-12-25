@@ -132,6 +132,17 @@ class Maps(unittest.TestCase):
                 self.assertEqual((row > 0).sum(), (clean > 0).sum())
                 self.assertEqual(etree.tostring(E.off(root)), was)
 
+    def test_a_moved_shape_that_blends_still_does(self):
+        """librsvg would blend it either way, browsers and Inkscape would not."""
+        root = etree.fromstring(f'<svg xmlns="{E.SVG[1:-1]}" viewBox="0 0 512 512"><defs/><metadata><m:mapgen xmlns:m="urn:remapster"/></metadata>'
+                                '<g id="mine"><path id="p" transform="translate(9 0)" style="fill:#88f;mix-blend-mode:multiply" d="M0,0H99V99Z"/></g></svg>')
+        was = etree.tostring(root)
+        E.lay(root, TOKENS, paper.Theme(TOKENS, paper.DEFAULT), REPO)
+        group = by_id(root, 'p').getparent()
+        self.assertEqual((group.get('clip-path'), group.get('style'), group.getparent().get('id')), (E.REF, 'mix-blend-mode:multiply', 'mine'))
+        self.assertIsNone(group.getparent().get('clip-path'))
+        self.assertEqual(etree.tostring(E.off(root)), was)
+
     def test_a_map_that_inkscape_saved(self):
         """It puts every attribute on a line of its own, and copies the clip for the parts of a group that is taken apart."""
         flat = self.composed(False)
